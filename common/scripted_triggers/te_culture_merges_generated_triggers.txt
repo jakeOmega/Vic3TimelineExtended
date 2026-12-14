@@ -12760,7 +12760,7 @@ te_cmg_oghuz_turkic_can_start = {
 # Any scope. The hindustani merge's result has switched into a higher merge's (R33): the merge then joins, converts,
 # measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
 te_cmg_hindustani_result_switched = {
-	always = no
+	has_global_variable = te_cm_switched_hindustani
 }
 
 # Country scope. Is this country a candidate for the hindustani merge (its entry shows, its census runs)? The
@@ -12780,6 +12780,7 @@ te_cmg_hindustani_is_candidate = {
 	}
 	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_hindustani ?= 2 }
+	NOT = { te_cmg_hindustani_result_switched = yes }
 }
 
 # Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
@@ -12806,7 +12807,7 @@ te_cmg_hindustani_core_ok = {
 
 # Any scope. hindustani is free for the hindustani merge.
 te_cmg_hindustani_hindustani_available = {
-	always = yes
+	NOT = { global_var:te_cm_in_hindustani ?= 39 }
 }
 
 # Country scope. hindustani passes its gates for the hindustani merge now: held and accepted, free for it,
@@ -12818,13 +12819,15 @@ te_cmg_hindustani_hindustani_measured = {
 }
 
 # Country scope. hindustani (tier 1) passes its gates and can join the hindustani merge now: it has not switched
-# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+# (R32), the merge's own result has not (R33) and no higher merge has joined that result (R38), and the rest
+# of its gates hold.
 te_cmg_hindustani_hindustani_can_join = {
 	var:te_cm_ok_hindustani_hindustani ?= 1
 	te_cmg_hindustani_hindustani_available = yes
 	NOT = { global_var:te_cm_joined_hindustani_hindustani ?= 1 }
 	NOT = { has_global_variable = te_cm_switched_hindustani }
 	NOT = { te_cmg_hindustani_result_switched = yes }
+	NOT = { has_global_variable = te_cm_in_hindustani }
 	te_cm_tier_tech = { TIER = 1 }
 }
 
@@ -12848,13 +12851,15 @@ te_cmg_hindustani_avadhi_switched_in = {
 }
 
 # Country scope. avadhi (tier 1) passes its gates and can join the hindustani merge now: it has not switched
-# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+# (R32), the merge's own result has not (R33) and no higher merge has joined that result (R38), and the rest
+# of its gates hold.
 te_cmg_hindustani_avadhi_can_join = {
 	var:te_cm_ok_hindustani_avadhi ?= 1
 	te_cmg_hindustani_avadhi_available = yes
 	NOT = { global_var:te_cm_joined_hindustani_avadhi ?= 1 }
 	NOT = { has_global_variable = te_cm_switched_avadhi }
 	NOT = { te_cmg_hindustani_result_switched = yes }
+	NOT = { has_global_variable = te_cm_in_hindustani }
 	te_cm_tier_tech = { TIER = 1 }
 }
 
@@ -12878,13 +12883,15 @@ te_cmg_hindustani_bundeli_switched_in = {
 }
 
 # Country scope. bundeli (tier 1) passes its gates and can join the hindustani merge now: it has not switched
-# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+# (R32), the merge's own result has not (R33) and no higher merge has joined that result (R38), and the rest
+# of its gates hold.
 te_cmg_hindustani_bundeli_can_join = {
 	var:te_cm_ok_hindustani_bundeli ?= 1
 	te_cmg_hindustani_bundeli_available = yes
 	NOT = { global_var:te_cm_joined_hindustani_bundeli ?= 1 }
 	NOT = { has_global_variable = te_cm_switched_bundeli }
 	NOT = { te_cmg_hindustani_result_switched = yes }
+	NOT = { has_global_variable = te_cm_in_hindustani }
 	te_cm_tier_tech = { TIER = 1 }
 }
 
@@ -12908,13 +12915,15 @@ te_cmg_hindustani_chhattisgarhi_switched_in = {
 }
 
 # Country scope. chhattisgarhi (tier 1) passes its gates and can join the hindustani merge now: it has not switched
-# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+# (R32), the merge's own result has not (R33) and no higher merge has joined that result (R38), and the rest
+# of its gates hold.
 te_cmg_hindustani_chhattisgarhi_can_join = {
 	var:te_cm_ok_hindustani_chhattisgarhi ?= 1
 	te_cmg_hindustani_chhattisgarhi_available = yes
 	NOT = { global_var:te_cm_joined_hindustani_chhattisgarhi ?= 1 }
 	NOT = { has_global_variable = te_cm_switched_chhattisgarhi }
 	NOT = { te_cmg_hindustani_result_switched = yes }
+	NOT = { has_global_variable = te_cm_in_hindustani }
 	te_cm_tier_tech = { TIER = 1 }
 }
 
@@ -12938,13 +12947,15 @@ te_cmg_hindustani_bageli_switched_in = {
 }
 
 # Country scope. bageli (tier 1) passes its gates and can join the hindustani merge now: it has not switched
-# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+# (R32), the merge's own result has not (R33) and no higher merge has joined that result (R38), and the rest
+# of its gates hold.
 te_cmg_hindustani_bageli_can_join = {
 	var:te_cm_ok_hindustani_bageli ?= 1
 	te_cmg_hindustani_bageli_available = yes
 	NOT = { global_var:te_cm_joined_hindustani_bageli ?= 1 }
 	NOT = { has_global_variable = te_cm_switched_bageli }
 	NOT = { te_cmg_hindustani_result_switched = yes }
+	NOT = { has_global_variable = te_cm_in_hindustani }
 	te_cm_tier_tech = { TIER = 1 }
 }
 
@@ -13079,12 +13090,15 @@ te_cmg_hindustani_can_carry_on = {
 	}
 	te_cm_tier_tech = { TIER = 1 }
 	global_var:te_cm_state_hindustani ?= 2
+	NOT = { te_cmg_hindustani_result_switched = yes }
 }
 
 # Any scope. A culture of the hindustani merge is still to be had: it has neither joined nor switched, is free of
 # other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
 # its rows and the census's own wanted test read the census's record of it, the global te_cm_open_hindustani.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_hindustani_outstanding = {
+	NOT = { has_global_variable = te_cm_in_hindustani }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_hindustani_avadhi ?= 1 }
@@ -13330,6 +13344,10 @@ te_cmg_hindustani_can_start = {
 	custom_tooltip = {
 		text = te_cm_tt_idle
 		NOR = { global_var:te_cm_state_hindustani ?= 1 global_var:te_cm_state_hindustani ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cm_tt_result_not_merged_on
+		NOT = { te_cmg_hindustani_result_switched = yes }
 	}
 	custom_tooltip = {
 		text = te_cmg_hindustani_primary_tt
@@ -23664,9 +23682,1804 @@ te_cmg_south_african_can_start = {
 	}
 }
 
+# ---- indic (hindustani, bihari, marathi, gujarati, rajput, oriya) ----
+
+# Any scope. The indic merge's result has switched into a higher merge's (R33): the merge then joins, converts,
+# measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
+te_cmg_indic_result_switched = {
+	always = no
+}
+
+# Country scope. Is this country a candidate for the indic merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
+te_cmg_indic_is_candidate = {
+	te_cm_system_enabled = yes
+	exists = cu:cm_indic
+	OR = {
+		country_has_primary_culture = cu:hindustani
+		country_has_primary_culture = cu:bihari
+		country_has_primary_culture = cu:marathi
+		country_has_primary_culture = cu:gujarati
+		country_has_primary_culture = cu:rajput
+		country_has_primary_culture = cu:oriya
+		country_has_primary_culture = cu:cm_indic
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	NOT = { global_var:te_cm_state_indic ?= 2 }
+}
+
+# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
+# tier 2, has its years together), or one that joined this merge and has switched.
+te_cmg_indic_core_ok = {
+	OR = {
+		AND = {
+			te_cmg_indic_hindustani_measured = yes
+			te_cmg_indic_hindustani_years_met = yes
+		}
+		te_cmg_indic_hindustani_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_indic_bihari_measured = yes
+			te_cm_tier_tech = { TIER = 1 }
+		}
+		te_cmg_indic_bihari_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_indic_marathi_measured = yes
+			te_cmg_indic_marathi_years_met = yes
+		}
+		te_cmg_indic_marathi_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_indic_gujarati_measured = yes
+			te_cm_tier_tech = { TIER = 2 }
+			te_cmg_indic_gujarati_years_met = yes
+		}
+		te_cmg_indic_gujarati_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_indic_rajput_measured = yes
+			te_cm_tier_tech = { TIER = 2 }
+			te_cmg_indic_rajput_years_met = yes
+		}
+		te_cmg_indic_rajput_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_indic_oriya_measured = yes
+			te_cm_tier_tech = { TIER = 1 }
+		}
+		te_cmg_indic_oriya_switched_in = yes
+	}
+}
+
+# Any scope. hindustani is free for the indic merge.
+te_cmg_indic_hindustani_available = {
+	NOT = { global_var:te_cm_in_hindustani ?= 23 }
+	OR = {
+		AND = {
+			global_var:te_cm_state_hindustani ?= 2
+			te_cmg_hindustani_all_switched = yes
+		}
+		NOR = {
+			global_var:te_cm_joined_hindustani_avadhi ?= 1
+			global_var:te_cm_joined_hindustani_bundeli ?= 1
+			global_var:te_cm_joined_hindustani_chhattisgarhi ?= 1
+			global_var:te_cm_joined_hindustani_bageli ?= 1
+		}
+	}
+}
+
+# Country scope. hindustani passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_hindustani_measured = {
+	var:te_cm_ok_indic_hindustani ?= 1
+	te_cmg_indic_hindustani_available = yes
+	NOT = { has_global_variable = te_cm_switched_hindustani }
+}
+
+# Country scope. hindustani (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_hindustani_years_met = {
+	has_variable = te_cm_years_indic_hindustani
+	trigger_if = { limit = { has_variable = te_cm_years_indic_hindustani } var:te_cm_years_indic_hindustani >= te_cm_years_tier3 }
+}
+
+# Country scope. hindustani joined the indic merge and has switched into its result.
+te_cmg_indic_hindustani_switched_in = {
+	global_var:te_cm_joined_indic_hindustani ?= 1
+	has_global_variable = te_cm_switched_hindustani
+}
+
+# Country scope. hindustani (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_hindustani_can_join = {
+	var:te_cm_ok_indic_hindustani ?= 1
+	te_cmg_indic_hindustani_available = yes
+	NOT = { global_var:te_cm_joined_indic_hindustani ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_hindustani }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_hindustani_years_met = yes
+}
+
+# Any scope. bihari is free for the indic merge.
+te_cmg_indic_bihari_available = {
+	always = yes
+}
+
+# Country scope. bihari passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_bihari_measured = {
+	var:te_cm_ok_indic_bihari ?= 1
+	te_cmg_indic_bihari_available = yes
+	NOT = { has_global_variable = te_cm_switched_bihari }
+}
+
+# Country scope. bihari joined the indic merge and has switched into its result.
+te_cmg_indic_bihari_switched_in = {
+	global_var:te_cm_joined_indic_bihari ?= 1
+	has_global_variable = te_cm_switched_bihari
+}
+
+# Country scope. bihari (tier 1) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_bihari_can_join = {
+	var:te_cm_ok_indic_bihari ?= 1
+	te_cmg_indic_bihari_available = yes
+	NOT = { global_var:te_cm_joined_indic_bihari ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_bihari }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+}
+
+# Any scope. marathi is free for the indic merge.
+te_cmg_indic_marathi_available = {
+	always = yes
+}
+
+# Country scope. marathi passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_marathi_measured = {
+	var:te_cm_ok_indic_marathi ?= 1
+	te_cmg_indic_marathi_available = yes
+	NOT = { has_global_variable = te_cm_switched_marathi }
+}
+
+# Country scope. marathi (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_marathi_years_met = {
+	has_variable = te_cm_years_indic_marathi
+	trigger_if = { limit = { has_variable = te_cm_years_indic_marathi } var:te_cm_years_indic_marathi >= te_cm_years_tier3 }
+}
+
+# Country scope. marathi joined the indic merge and has switched into its result.
+te_cmg_indic_marathi_switched_in = {
+	global_var:te_cm_joined_indic_marathi ?= 1
+	has_global_variable = te_cm_switched_marathi
+}
+
+# Country scope. marathi (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_marathi_can_join = {
+	var:te_cm_ok_indic_marathi ?= 1
+	te_cmg_indic_marathi_available = yes
+	NOT = { global_var:te_cm_joined_indic_marathi ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_marathi }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_marathi_years_met = yes
+}
+
+# Any scope. gujarati is free for the indic merge.
+te_cmg_indic_gujarati_available = {
+	always = yes
+}
+
+# Country scope. gujarati passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_gujarati_measured = {
+	var:te_cm_ok_indic_gujarati ?= 1
+	te_cmg_indic_gujarati_available = yes
+	NOT = { has_global_variable = te_cm_switched_gujarati }
+}
+
+# Country scope. gujarati (tier 1b) has spent the years together its tier asks for.
+te_cmg_indic_gujarati_years_met = {
+	has_variable = te_cm_years_indic_gujarati
+	trigger_if = { limit = { has_variable = te_cm_years_indic_gujarati } var:te_cm_years_indic_gujarati >= te_cm_years_tier2 }
+}
+
+# Country scope. gujarati joined the indic merge and has switched into its result.
+te_cmg_indic_gujarati_switched_in = {
+	global_var:te_cm_joined_indic_gujarati ?= 1
+	has_global_variable = te_cm_switched_gujarati
+}
+
+# Country scope. gujarati (tier 1b) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_gujarati_can_join = {
+	var:te_cm_ok_indic_gujarati ?= 1
+	te_cmg_indic_gujarati_available = yes
+	NOT = { global_var:te_cm_joined_indic_gujarati ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_gujarati }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 2 }
+	te_cmg_indic_gujarati_years_met = yes
+}
+
+# Any scope. rajput is free for the indic merge.
+te_cmg_indic_rajput_available = {
+	always = yes
+}
+
+# Country scope. rajput passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_rajput_measured = {
+	var:te_cm_ok_indic_rajput ?= 1
+	te_cmg_indic_rajput_available = yes
+	NOT = { has_global_variable = te_cm_switched_rajput }
+}
+
+# Country scope. rajput (tier 1b) has spent the years together its tier asks for.
+te_cmg_indic_rajput_years_met = {
+	has_variable = te_cm_years_indic_rajput
+	trigger_if = { limit = { has_variable = te_cm_years_indic_rajput } var:te_cm_years_indic_rajput >= te_cm_years_tier2 }
+}
+
+# Country scope. rajput joined the indic merge and has switched into its result.
+te_cmg_indic_rajput_switched_in = {
+	global_var:te_cm_joined_indic_rajput ?= 1
+	has_global_variable = te_cm_switched_rajput
+}
+
+# Country scope. rajput (tier 1b) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_rajput_can_join = {
+	var:te_cm_ok_indic_rajput ?= 1
+	te_cmg_indic_rajput_available = yes
+	NOT = { global_var:te_cm_joined_indic_rajput ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_rajput }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 2 }
+	te_cmg_indic_rajput_years_met = yes
+}
+
+# Any scope. oriya is free for the indic merge.
+te_cmg_indic_oriya_available = {
+	always = yes
+}
+
+# Country scope. oriya passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_oriya_measured = {
+	var:te_cm_ok_indic_oriya ?= 1
+	te_cmg_indic_oriya_available = yes
+	NOT = { has_global_variable = te_cm_switched_oriya }
+}
+
+# Country scope. oriya joined the indic merge and has switched into its result.
+te_cmg_indic_oriya_switched_in = {
+	global_var:te_cm_joined_indic_oriya ?= 1
+	has_global_variable = te_cm_switched_oriya
+}
+
+# Country scope. oriya (tier 1) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_oriya_can_join = {
+	var:te_cm_ok_indic_oriya ?= 1
+	te_cmg_indic_oriya_available = yes
+	NOT = { global_var:te_cm_joined_indic_oriya ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_oriya }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+}
+
+# Any scope. bengali is free for the indic merge.
+te_cmg_indic_bengali_available = {
+	always = yes
+}
+
+# Country scope. bengali passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_bengali_measured = {
+	var:te_cm_ok_indic_bengali ?= 1
+	te_cmg_indic_bengali_available = yes
+	NOT = { has_global_variable = te_cm_switched_bengali }
+}
+
+# Country scope. bengali joined the indic merge and has switched into its result.
+te_cmg_indic_bengali_switched_in = {
+	global_var:te_cm_joined_indic_bengali ?= 1
+	has_global_variable = te_cm_switched_bengali
+}
+
+# Country scope. bengali (tier 1) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_bengali_can_join = {
+	var:te_cm_ok_indic_bengali ?= 1
+	te_cmg_indic_bengali_available = yes
+	NOT = { global_var:te_cm_joined_indic_bengali ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_bengali }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+	var:te_cm_sol_ok_indic_bengali ?= 1
+}
+
+# Any scope. panjabi is free for the indic merge.
+te_cmg_indic_panjabi_available = {
+	always = yes
+}
+
+# Country scope. panjabi passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_panjabi_measured = {
+	var:te_cm_ok_indic_panjabi ?= 1
+	te_cmg_indic_panjabi_available = yes
+	NOT = { has_global_variable = te_cm_switched_panjabi }
+}
+
+# Country scope. panjabi (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_panjabi_years_met = {
+	has_variable = te_cm_years_indic_panjabi
+	trigger_if = { limit = { has_variable = te_cm_years_indic_panjabi } var:te_cm_years_indic_panjabi >= te_cm_years_tier3 }
+}
+
+# Country scope. panjabi joined the indic merge and has switched into its result.
+te_cmg_indic_panjabi_switched_in = {
+	global_var:te_cm_joined_indic_panjabi ?= 1
+	has_global_variable = te_cm_switched_panjabi
+}
+
+# Country scope. panjabi (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_panjabi_can_join = {
+	var:te_cm_ok_indic_panjabi ?= 1
+	te_cmg_indic_panjabi_available = yes
+	NOT = { global_var:te_cm_joined_indic_panjabi ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_panjabi }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_panjabi_years_met = yes
+	var:te_cm_sol_ok_indic_panjabi ?= 1
+}
+
+# Any scope. sindi is free for the indic merge.
+te_cmg_indic_sindi_available = {
+	always = yes
+}
+
+# Country scope. sindi passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_sindi_measured = {
+	var:te_cm_ok_indic_sindi ?= 1
+	te_cmg_indic_sindi_available = yes
+	NOT = { has_global_variable = te_cm_switched_sindi }
+}
+
+# Country scope. sindi (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_sindi_years_met = {
+	has_variable = te_cm_years_indic_sindi
+	trigger_if = { limit = { has_variable = te_cm_years_indic_sindi } var:te_cm_years_indic_sindi >= te_cm_years_tier3 }
+}
+
+# Country scope. sindi joined the indic merge and has switched into its result.
+te_cmg_indic_sindi_switched_in = {
+	global_var:te_cm_joined_indic_sindi ?= 1
+	has_global_variable = te_cm_switched_sindi
+}
+
+# Country scope. sindi (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_sindi_can_join = {
+	var:te_cm_ok_indic_sindi ?= 1
+	te_cmg_indic_sindi_available = yes
+	NOT = { global_var:te_cm_joined_indic_sindi ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_sindi }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_sindi_years_met = yes
+	var:te_cm_sol_ok_indic_sindi ?= 1
+}
+
+# Any scope. assamese is free for the indic merge.
+te_cmg_indic_assamese_available = {
+	always = yes
+}
+
+# Country scope. assamese passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_assamese_measured = {
+	var:te_cm_ok_indic_assamese ?= 1
+	te_cmg_indic_assamese_available = yes
+	NOT = { has_global_variable = te_cm_switched_assamese }
+}
+
+# Country scope. assamese (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_assamese_years_met = {
+	has_variable = te_cm_years_indic_assamese
+	trigger_if = { limit = { has_variable = te_cm_years_indic_assamese } var:te_cm_years_indic_assamese >= te_cm_years_tier3 }
+}
+
+# Country scope. assamese joined the indic merge and has switched into its result.
+te_cmg_indic_assamese_switched_in = {
+	global_var:te_cm_joined_indic_assamese ?= 1
+	has_global_variable = te_cm_switched_assamese
+}
+
+# Country scope. assamese (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_assamese_can_join = {
+	var:te_cm_ok_indic_assamese ?= 1
+	te_cmg_indic_assamese_available = yes
+	NOT = { global_var:te_cm_joined_indic_assamese ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_assamese }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_assamese_years_met = yes
+	var:te_cm_sol_ok_indic_assamese ?= 1
+}
+
+# Any scope. kashmiri is free for the indic merge.
+te_cmg_indic_kashmiri_available = {
+	always = yes
+}
+
+# Country scope. kashmiri passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_kashmiri_measured = {
+	var:te_cm_ok_indic_kashmiri ?= 1
+	te_cmg_indic_kashmiri_available = yes
+	NOT = { has_global_variable = te_cm_switched_kashmiri }
+}
+
+# Country scope. kashmiri (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_kashmiri_years_met = {
+	has_variable = te_cm_years_indic_kashmiri
+	trigger_if = { limit = { has_variable = te_cm_years_indic_kashmiri } var:te_cm_years_indic_kashmiri >= te_cm_years_tier3 }
+}
+
+# Country scope. kashmiri joined the indic merge and has switched into its result.
+te_cmg_indic_kashmiri_switched_in = {
+	global_var:te_cm_joined_indic_kashmiri ?= 1
+	has_global_variable = te_cm_switched_kashmiri
+}
+
+# Country scope. kashmiri (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_kashmiri_can_join = {
+	var:te_cm_ok_indic_kashmiri ?= 1
+	te_cmg_indic_kashmiri_available = yes
+	NOT = { global_var:te_cm_joined_indic_kashmiri ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_kashmiri }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_kashmiri_years_met = yes
+	var:te_cm_sol_ok_indic_kashmiri ?= 1
+}
+
+# Any scope. kho is free for the indic merge.
+te_cmg_indic_kho_available = {
+	always = yes
+}
+
+# Country scope. kho passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_kho_measured = {
+	var:te_cm_ok_indic_kho ?= 1
+	te_cmg_indic_kho_available = yes
+	NOT = { has_global_variable = te_cm_switched_kho }
+}
+
+# Country scope. kho (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_kho_years_met = {
+	has_variable = te_cm_years_indic_kho
+	trigger_if = { limit = { has_variable = te_cm_years_indic_kho } var:te_cm_years_indic_kho >= te_cm_years_tier3 }
+}
+
+# Country scope. kho joined the indic merge and has switched into its result.
+te_cmg_indic_kho_switched_in = {
+	global_var:te_cm_joined_indic_kho ?= 1
+	has_global_variable = te_cm_switched_kho
+}
+
+# Country scope. kho (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_kho_can_join = {
+	var:te_cm_ok_indic_kho ?= 1
+	te_cmg_indic_kho_available = yes
+	NOT = { global_var:te_cm_joined_indic_kho ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_kho }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_kho_years_met = yes
+	var:te_cm_sol_ok_indic_kho ?= 1
+}
+
+# Any scope. nepali is free for the indic merge.
+te_cmg_indic_nepali_available = {
+	always = yes
+}
+
+# Country scope. nepali passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_nepali_measured = {
+	var:te_cm_ok_indic_nepali ?= 1
+	te_cmg_indic_nepali_available = yes
+	NOT = { has_global_variable = te_cm_switched_nepali }
+}
+
+# Country scope. nepali (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_nepali_years_met = {
+	has_variable = te_cm_years_indic_nepali
+	trigger_if = { limit = { has_variable = te_cm_years_indic_nepali } var:te_cm_years_indic_nepali >= te_cm_years_tier3 }
+}
+
+# Country scope. nepali joined the indic merge and has switched into its result.
+te_cmg_indic_nepali_switched_in = {
+	global_var:te_cm_joined_indic_nepali ?= 1
+	has_global_variable = te_cm_switched_nepali
+}
+
+# Country scope. nepali (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_nepali_can_join = {
+	var:te_cm_ok_indic_nepali ?= 1
+	te_cmg_indic_nepali_available = yes
+	NOT = { global_var:te_cm_joined_indic_nepali ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_nepali }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_nepali_years_met = yes
+	var:te_cm_sol_ok_indic_nepali ?= 1
+}
+
+# Any scope. pahari is free for the indic merge.
+te_cmg_indic_pahari_available = {
+	always = yes
+}
+
+# Country scope. pahari passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_pahari_measured = {
+	var:te_cm_ok_indic_pahari ?= 1
+	te_cmg_indic_pahari_available = yes
+	NOT = { has_global_variable = te_cm_switched_pahari }
+}
+
+# Country scope. pahari (tier 2) has spent the years together its tier asks for.
+te_cmg_indic_pahari_years_met = {
+	has_variable = te_cm_years_indic_pahari
+	trigger_if = { limit = { has_variable = te_cm_years_indic_pahari } var:te_cm_years_indic_pahari >= te_cm_years_tier3 }
+}
+
+# Country scope. pahari joined the indic merge and has switched into its result.
+te_cmg_indic_pahari_switched_in = {
+	global_var:te_cm_joined_indic_pahari ?= 1
+	has_global_variable = te_cm_switched_pahari
+}
+
+# Country scope. pahari (tier 2) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_pahari_can_join = {
+	var:te_cm_ok_indic_pahari ?= 1
+	te_cmg_indic_pahari_available = yes
+	NOT = { global_var:te_cm_joined_indic_pahari ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_pahari }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_indic_pahari_years_met = yes
+	var:te_cm_sol_ok_indic_pahari ?= 1
+}
+
+# Any scope. sinhala is free for the indic merge.
+te_cmg_indic_sinhala_available = {
+	always = yes
+}
+
+# Country scope. sinhala passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_sinhala_measured = {
+	var:te_cm_ok_indic_sinhala ?= 1
+	te_cmg_indic_sinhala_available = yes
+	NOT = { has_global_variable = te_cm_switched_sinhala }
+}
+
+# Country scope. sinhala (tier 1b) has spent the years together its tier asks for.
+te_cmg_indic_sinhala_years_met = {
+	has_variable = te_cm_years_indic_sinhala
+	trigger_if = { limit = { has_variable = te_cm_years_indic_sinhala } var:te_cm_years_indic_sinhala >= te_cm_years_tier2 }
+}
+
+# Country scope. sinhala joined the indic merge and has switched into its result.
+te_cmg_indic_sinhala_switched_in = {
+	global_var:te_cm_joined_indic_sinhala ?= 1
+	has_global_variable = te_cm_switched_sinhala
+}
+
+# Country scope. sinhala (tier 1b) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_sinhala_can_join = {
+	var:te_cm_ok_indic_sinhala ?= 1
+	te_cmg_indic_sinhala_available = yes
+	NOT = { global_var:te_cm_joined_indic_sinhala ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_sinhala }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 2 }
+	te_cmg_indic_sinhala_years_met = yes
+	var:te_cm_sol_ok_indic_sinhala ?= 1
+}
+
+# Any scope. deccani is free for the indic merge.
+te_cmg_indic_deccani_available = {
+	always = yes
+}
+
+# Country scope. deccani passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_deccani_measured = {
+	var:te_cm_ok_indic_deccani ?= 1
+	te_cmg_indic_deccani_available = yes
+	NOT = { has_global_variable = te_cm_switched_deccani }
+}
+
+# Country scope. deccani (tier 1b) has spent the years together its tier asks for.
+te_cmg_indic_deccani_years_met = {
+	has_variable = te_cm_years_indic_deccani
+	trigger_if = { limit = { has_variable = te_cm_years_indic_deccani } var:te_cm_years_indic_deccani >= te_cm_years_tier2 }
+}
+
+# Country scope. deccani joined the indic merge and has switched into its result.
+te_cmg_indic_deccani_switched_in = {
+	global_var:te_cm_joined_indic_deccani ?= 1
+	has_global_variable = te_cm_switched_deccani
+}
+
+# Country scope. deccani (tier 1b) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_deccani_can_join = {
+	var:te_cm_ok_indic_deccani ?= 1
+	te_cmg_indic_deccani_available = yes
+	NOT = { global_var:te_cm_joined_indic_deccani ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_deccani }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 2 }
+	te_cmg_indic_deccani_years_met = yes
+	var:te_cm_sol_ok_indic_deccani ?= 1
+}
+
+# Any scope. pathan is free for the indic merge.
+te_cmg_indic_pathan_available = {
+	always = yes
+}
+
+# Country scope. pathan passes its gates for the indic merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_indic_pathan_measured = {
+	var:te_cm_ok_indic_pathan ?= 1
+	te_cmg_indic_pathan_available = yes
+	NOT = { has_global_variable = te_cm_switched_pathan }
+}
+
+# Country scope. pathan (tier 1b) has spent the years together its tier asks for.
+te_cmg_indic_pathan_years_met = {
+	has_variable = te_cm_years_indic_pathan
+	trigger_if = { limit = { has_variable = te_cm_years_indic_pathan } var:te_cm_years_indic_pathan >= te_cm_years_tier2 }
+}
+
+# Country scope. pathan joined the indic merge and has switched into its result.
+te_cmg_indic_pathan_switched_in = {
+	global_var:te_cm_joined_indic_pathan ?= 1
+	has_global_variable = te_cm_switched_pathan
+}
+
+# Country scope. pathan (tier 1b) passes its gates and can join the indic merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_indic_pathan_can_join = {
+	var:te_cm_ok_indic_pathan ?= 1
+	te_cmg_indic_pathan_available = yes
+	NOT = { global_var:te_cm_joined_indic_pathan ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_pathan }
+	NOT = { te_cmg_indic_result_switched = yes }
+	te_cm_tier_tech = { TIER = 2 }
+	te_cmg_indic_pathan_years_met = yes
+	var:te_cm_sol_ok_indic_pathan ?= 1
+}
+
+# Any scope. Is the yearly census of the indic merge worth running? An idle merge with a
+# candidate; a running one whose starter is alive and which still has a part that has neither
+# switched nor left the world; or a complete one (owner, 2026-12-12: it belongs to no one) with a culture
+# still converting, or one still to be had and a country that could bring it in. An absorb merge's
+# result never switches, so it doesn't count. Not once the merge's own result has switched into a
+# higher merge's (R33): nothing more is joined or measured.
+te_cmg_indic_census_wanted = {
+	OR = {
+		AND = {
+			NOR = { global_var:te_cm_state_indic ?= 1 global_var:te_cm_state_indic ?= 2 }
+			any_country = { te_cmg_indic_is_candidate = yes }
+		}
+		AND = {
+			global_var:te_cm_state_indic ?= 2
+			NOT = { te_cmg_indic_result_switched = yes }
+			OR = {
+				AND = {
+					global_var:te_cm_joined_indic_hindustani ?= 1
+					NOT = { has_global_variable = te_cm_switched_hindustani }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_bihari ?= 1
+					NOT = { has_global_variable = te_cm_switched_bihari }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_marathi ?= 1
+					NOT = { has_global_variable = te_cm_switched_marathi }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_gujarati ?= 1
+					NOT = { has_global_variable = te_cm_switched_gujarati }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_rajput ?= 1
+					NOT = { has_global_variable = te_cm_switched_rajput }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_oriya ?= 1
+					NOT = { has_global_variable = te_cm_switched_oriya }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_bengali ?= 1
+					NOT = { has_global_variable = te_cm_switched_bengali }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_panjabi ?= 1
+					NOT = { has_global_variable = te_cm_switched_panjabi }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_sindi ?= 1
+					NOT = { has_global_variable = te_cm_switched_sindi }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_assamese ?= 1
+					NOT = { has_global_variable = te_cm_switched_assamese }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_kashmiri ?= 1
+					NOT = { has_global_variable = te_cm_switched_kashmiri }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_kho ?= 1
+					NOT = { has_global_variable = te_cm_switched_kho }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_nepali ?= 1
+					NOT = { has_global_variable = te_cm_switched_nepali }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_pahari ?= 1
+					NOT = { has_global_variable = te_cm_switched_pahari }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_sinhala ?= 1
+					NOT = { has_global_variable = te_cm_switched_sinhala }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_deccani ?= 1
+					NOT = { has_global_variable = te_cm_switched_deccani }
+				}
+				AND = {
+					global_var:te_cm_joined_indic_pathan ?= 1
+					NOT = { has_global_variable = te_cm_switched_pathan }
+				}
+				AND = {
+					global_var:te_cm_open_indic ?= 1
+					any_country = { te_cmg_indic_can_carry_on = yes }
+				}
+			}
+		}
+		AND = {
+			global_var:te_cm_state_indic ?= 1
+			exists = global_var:te_cm_starter_indic
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { is_country_alive = yes }
+			}
+			NOT = { te_cmg_indic_result_switched = yes }
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_hindustani }
+					any_country = { culture_percent_country = { target = cu:hindustani value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_bihari }
+					any_country = { culture_percent_country = { target = cu:bihari value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_marathi }
+					any_country = { culture_percent_country = { target = cu:marathi value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_gujarati }
+					any_country = { culture_percent_country = { target = cu:gujarati value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_rajput }
+					any_country = { culture_percent_country = { target = cu:rajput value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_oriya }
+					any_country = { culture_percent_country = { target = cu:oriya value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_bengali }
+					any_country = { culture_percent_country = { target = cu:bengali value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_panjabi }
+					any_country = { culture_percent_country = { target = cu:panjabi value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_sindi }
+					any_country = { culture_percent_country = { target = cu:sindi value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_assamese }
+					any_country = { culture_percent_country = { target = cu:assamese value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_kashmiri }
+					any_country = { culture_percent_country = { target = cu:kashmiri value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_kho }
+					any_country = { culture_percent_country = { target = cu:kho value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_nepali }
+					any_country = { culture_percent_country = { target = cu:nepali value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_pahari }
+					any_country = { culture_percent_country = { target = cu:pahari value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_sinhala }
+					any_country = { culture_percent_country = { target = cu:sinhala value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_deccani }
+					any_country = { culture_percent_country = { target = cu:deccani value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_pathan }
+					any_country = { culture_percent_country = { target = cu:pathan value > 0 } }
+				}
+			}
+		}
+	}
+}
+
+# Any scope. The indic merge's starter is missing, or is no longer a living country. Each read of the
+# starter sits in a trigger_if behind its exists: the entry's tooltip lists every child of an AND, so a
+# guard beside the read stops nothing there (2026-11-08). A trigger_if passes when its limit fails.
+te_cmg_indic_starter_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_indic }
+		global_var:te_cm_starter_indic = { is_country_alive = no }
+	}
+}
+
+# Country scope. This country started the indic merge, which is running or complete: it is the global starter,
+# or it carries te_cm_started_indic (set by te_cm_start_merge, inherited by a civil war's winner, which
+# continues the nation) while the global starter is missing or dead.
+te_cmg_indic_is_starter = {
+	OR = {
+		global_var:te_cm_state_indic ?= 1
+		global_var:te_cm_state_indic ?= 2
+	}
+	OR = {
+		AND = {
+			exists = global_var:te_cm_starter_indic
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_indic }
+				this = global_var:te_cm_starter_indic
+			}
+		}
+		AND = {
+			has_variable = te_cm_started_indic
+			te_cmg_indic_starter_gone = yes
+		}
+	}
+}
+
+# Country scope. The indic merge is running or complete under another living country: this one is not its
+# global starter and carries no te_cm_started_indic.
+te_cmg_indic_has_other_starter = {
+	OR = {
+		global_var:te_cm_state_indic ?= 1
+		global_var:te_cm_state_indic ?= 2
+	}
+	exists = global_var:te_cm_starter_indic
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_indic }
+		global_var:te_cm_starter_indic = { is_country_alive = yes }
+		NOT = { this = global_var:te_cm_starter_indic }
+	}
+	NOT = { has_variable = te_cm_started_indic }
+}
+
+# Country scope. Could this country carry the complete indic merge on (owner, 2026-12-12)? A complete merge belongs to
+# no one: any country with the result or a core culture as a primary culture and the merge's technology brings in
+# a culture that qualifies in it, at its census (te_cmg_settle). is_candidate with the state test turned round.
+te_cmg_indic_can_carry_on = {
+	te_cm_system_enabled = yes
+	exists = cu:cm_indic
+	OR = {
+		country_has_primary_culture = cu:hindustani
+		country_has_primary_culture = cu:bihari
+		country_has_primary_culture = cu:marathi
+		country_has_primary_culture = cu:gujarati
+		country_has_primary_culture = cu:rajput
+		country_has_primary_culture = cu:oriya
+		country_has_primary_culture = cu:cm_indic
+	}
+	te_cm_tier_tech = { TIER = 3 }
+	global_var:te_cm_state_indic ?= 2
+}
+
+# Any scope. A culture of the indic merge is still to be had: it has neither joined nor switched, is free of
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_indic.
+te_cmg_indic_outstanding = {
+	OR = {
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_hindustani ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_hindustani }
+			te_cmg_indic_hindustani_available = yes
+			any_country = { culture_percent_country = { target = cu:hindustani value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_bihari ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_bihari }
+			te_cmg_indic_bihari_available = yes
+			any_country = { culture_percent_country = { target = cu:bihari value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_marathi ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_marathi }
+			te_cmg_indic_marathi_available = yes
+			any_country = { culture_percent_country = { target = cu:marathi value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_gujarati ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_gujarati }
+			te_cmg_indic_gujarati_available = yes
+			any_country = { culture_percent_country = { target = cu:gujarati value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_rajput ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_rajput }
+			te_cmg_indic_rajput_available = yes
+			any_country = { culture_percent_country = { target = cu:rajput value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_oriya ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_oriya }
+			te_cmg_indic_oriya_available = yes
+			any_country = { culture_percent_country = { target = cu:oriya value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_bengali ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_bengali }
+			te_cmg_indic_bengali_available = yes
+			any_country = { culture_percent_country = { target = cu:bengali value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_panjabi ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_panjabi }
+			te_cmg_indic_panjabi_available = yes
+			any_country = { culture_percent_country = { target = cu:panjabi value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_sindi ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_sindi }
+			te_cmg_indic_sindi_available = yes
+			any_country = { culture_percent_country = { target = cu:sindi value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_assamese ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_assamese }
+			te_cmg_indic_assamese_available = yes
+			any_country = { culture_percent_country = { target = cu:assamese value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_kashmiri ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_kashmiri }
+			te_cmg_indic_kashmiri_available = yes
+			any_country = { culture_percent_country = { target = cu:kashmiri value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_kho ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_kho }
+			te_cmg_indic_kho_available = yes
+			any_country = { culture_percent_country = { target = cu:kho value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_nepali ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_nepali }
+			te_cmg_indic_nepali_available = yes
+			any_country = { culture_percent_country = { target = cu:nepali value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_pahari ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_pahari }
+			te_cmg_indic_pahari_available = yes
+			any_country = { culture_percent_country = { target = cu:pahari value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_sinhala ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_sinhala }
+			te_cmg_indic_sinhala_available = yes
+			any_country = { culture_percent_country = { target = cu:sinhala value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_deccani ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_deccani }
+			te_cmg_indic_deccani_available = yes
+			any_country = { culture_percent_country = { target = cu:deccani value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_indic_pathan ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_pathan }
+			te_cmg_indic_pathan_available = yes
+			any_country = { culture_percent_country = { target = cu:pathan value > 0 } }
+		}
+	}
+}
+
+# Country scope. This country converts hindustani in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_hindustani, set beside the global
+# te_cm_by_hindustani and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_hindustani_drives = {
+	global_var:te_cm_joined_indic_hindustani ?= 1
+	NOT = { has_global_variable = te_cm_switched_hindustani }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_hindustani }
+		has_variable = te_cm_brought_indic_hindustani
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts bihari in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_bihari, set beside the global
+# te_cm_by_bihari and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_bihari_drives = {
+	global_var:te_cm_joined_indic_bihari ?= 1
+	NOT = { has_global_variable = te_cm_switched_bihari }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_bihari }
+		has_variable = te_cm_brought_indic_bihari
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts marathi in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_marathi, set beside the global
+# te_cm_by_marathi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_marathi_drives = {
+	global_var:te_cm_joined_indic_marathi ?= 1
+	NOT = { has_global_variable = te_cm_switched_marathi }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_marathi }
+		has_variable = te_cm_brought_indic_marathi
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts gujarati in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_gujarati, set beside the global
+# te_cm_by_gujarati and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_gujarati_drives = {
+	global_var:te_cm_joined_indic_gujarati ?= 1
+	NOT = { has_global_variable = te_cm_switched_gujarati }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_gujarati }
+		has_variable = te_cm_brought_indic_gujarati
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts rajput in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_rajput, set beside the global
+# te_cm_by_rajput and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_rajput_drives = {
+	global_var:te_cm_joined_indic_rajput ?= 1
+	NOT = { has_global_variable = te_cm_switched_rajput }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_rajput }
+		has_variable = te_cm_brought_indic_rajput
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts oriya in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_oriya, set beside the global
+# te_cm_by_oriya and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_oriya_drives = {
+	global_var:te_cm_joined_indic_oriya ?= 1
+	NOT = { has_global_variable = te_cm_switched_oriya }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_oriya }
+		has_variable = te_cm_brought_indic_oriya
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts bengali in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_bengali, set beside the global
+# te_cm_by_bengali and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_bengali_drives = {
+	global_var:te_cm_joined_indic_bengali ?= 1
+	NOT = { has_global_variable = te_cm_switched_bengali }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_bengali }
+		has_variable = te_cm_brought_indic_bengali
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts panjabi in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_panjabi, set beside the global
+# te_cm_by_panjabi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_panjabi_drives = {
+	global_var:te_cm_joined_indic_panjabi ?= 1
+	NOT = { has_global_variable = te_cm_switched_panjabi }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_panjabi }
+		has_variable = te_cm_brought_indic_panjabi
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts sindi in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_sindi, set beside the global
+# te_cm_by_sindi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_sindi_drives = {
+	global_var:te_cm_joined_indic_sindi ?= 1
+	NOT = { has_global_variable = te_cm_switched_sindi }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_sindi }
+		has_variable = te_cm_brought_indic_sindi
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts assamese in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_assamese, set beside the global
+# te_cm_by_assamese and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_assamese_drives = {
+	global_var:te_cm_joined_indic_assamese ?= 1
+	NOT = { has_global_variable = te_cm_switched_assamese }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_assamese }
+		has_variable = te_cm_brought_indic_assamese
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts kashmiri in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_kashmiri, set beside the global
+# te_cm_by_kashmiri and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_kashmiri_drives = {
+	global_var:te_cm_joined_indic_kashmiri ?= 1
+	NOT = { has_global_variable = te_cm_switched_kashmiri }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_kashmiri }
+		has_variable = te_cm_brought_indic_kashmiri
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts kho in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_kho, set beside the global
+# te_cm_by_kho and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_kho_drives = {
+	global_var:te_cm_joined_indic_kho ?= 1
+	NOT = { has_global_variable = te_cm_switched_kho }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_kho }
+		has_variable = te_cm_brought_indic_kho
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts nepali in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_nepali, set beside the global
+# te_cm_by_nepali and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_nepali_drives = {
+	global_var:te_cm_joined_indic_nepali ?= 1
+	NOT = { has_global_variable = te_cm_switched_nepali }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_nepali }
+		has_variable = te_cm_brought_indic_nepali
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts pahari in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_pahari, set beside the global
+# te_cm_by_pahari and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_pahari_drives = {
+	global_var:te_cm_joined_indic_pahari ?= 1
+	NOT = { has_global_variable = te_cm_switched_pahari }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_pahari }
+		has_variable = te_cm_brought_indic_pahari
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts sinhala in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_sinhala, set beside the global
+# te_cm_by_sinhala and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_sinhala_drives = {
+	global_var:te_cm_joined_indic_sinhala ?= 1
+	NOT = { has_global_variable = te_cm_switched_sinhala }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_sinhala }
+		has_variable = te_cm_brought_indic_sinhala
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts deccani in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_deccani, set beside the global
+# te_cm_by_deccani and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_deccani_drives = {
+	global_var:te_cm_joined_indic_deccani ?= 1
+	NOT = { has_global_variable = te_cm_switched_deccani }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_deccani }
+		has_variable = te_cm_brought_indic_deccani
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. This country converts pathan in the complete indic merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_indic_pathan, set beside the global
+# te_cm_by_pathan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_indic_pathan_drives = {
+	global_var:te_cm_joined_indic_pathan ?= 1
+	NOT = { has_global_variable = te_cm_switched_pathan }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_pathan }
+		has_variable = te_cm_brought_indic_pathan
+	}
+	trigger_else = {
+		te_cmg_indic_is_starter = yes
+	}
+}
+
+# Country scope. As the driver of hindustani in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_hindustani_converts = {
+	var:te_cm_ok_indic_hindustani ?= 1
+}
+
+# Country scope. As the driver of bihari in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_bihari_converts = {
+	var:te_cm_ok_indic_bihari ?= 1
+}
+
+# Country scope. As the driver of marathi in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_marathi_converts = {
+	var:te_cm_ok_indic_marathi ?= 1
+}
+
+# Country scope. As the driver of gujarati in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_gujarati_converts = {
+	var:te_cm_ok_indic_gujarati ?= 1
+}
+
+# Country scope. As the driver of rajput in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_rajput_converts = {
+	var:te_cm_ok_indic_rajput ?= 1
+}
+
+# Country scope. As the driver of oriya in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_oriya_converts = {
+	var:te_cm_ok_indic_oriya ?= 1
+}
+
+# Country scope. As the driver of bengali in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_bengali_converts = {
+	var:te_cm_ok_indic_bengali ?= 1
+	var:te_cm_sol_ok_indic_bengali ?= 1
+}
+
+# Country scope. As the driver of panjabi in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_panjabi_converts = {
+	var:te_cm_ok_indic_panjabi ?= 1
+	var:te_cm_sol_ok_indic_panjabi ?= 1
+}
+
+# Country scope. As the driver of sindi in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_sindi_converts = {
+	var:te_cm_ok_indic_sindi ?= 1
+	var:te_cm_sol_ok_indic_sindi ?= 1
+}
+
+# Country scope. As the driver of assamese in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_assamese_converts = {
+	var:te_cm_ok_indic_assamese ?= 1
+	var:te_cm_sol_ok_indic_assamese ?= 1
+}
+
+# Country scope. As the driver of kashmiri in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_kashmiri_converts = {
+	var:te_cm_ok_indic_kashmiri ?= 1
+	var:te_cm_sol_ok_indic_kashmiri ?= 1
+}
+
+# Country scope. As the driver of kho in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_kho_converts = {
+	var:te_cm_ok_indic_kho ?= 1
+	var:te_cm_sol_ok_indic_kho ?= 1
+}
+
+# Country scope. As the driver of nepali in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_nepali_converts = {
+	var:te_cm_ok_indic_nepali ?= 1
+	var:te_cm_sol_ok_indic_nepali ?= 1
+}
+
+# Country scope. As the driver of pahari in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_pahari_converts = {
+	var:te_cm_ok_indic_pahari ?= 1
+	var:te_cm_sol_ok_indic_pahari ?= 1
+}
+
+# Country scope. As the driver of sinhala in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_sinhala_converts = {
+	var:te_cm_ok_indic_sinhala ?= 1
+	var:te_cm_sol_ok_indic_sinhala ?= 1
+}
+
+# Country scope. As the driver of deccani in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_deccani_converts = {
+	var:te_cm_ok_indic_deccani ?= 1
+	var:te_cm_sol_ok_indic_deccani ?= 1
+}
+
+# Country scope. As the driver of pathan in the complete indic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indic_pathan_converts = {
+	var:te_cm_ok_indic_pathan ?= 1
+	var:te_cm_sol_ok_indic_pathan ?= 1
+}
+
+# Country scope. This country converts a culture in the complete indic merge.
+te_cmg_indic_drives_any = {
+	OR = {
+		te_cmg_indic_hindustani_drives = yes
+		te_cmg_indic_bihari_drives = yes
+		te_cmg_indic_marathi_drives = yes
+		te_cmg_indic_gujarati_drives = yes
+		te_cmg_indic_rajput_drives = yes
+		te_cmg_indic_oriya_drives = yes
+		te_cmg_indic_bengali_drives = yes
+		te_cmg_indic_panjabi_drives = yes
+		te_cmg_indic_sindi_drives = yes
+		te_cmg_indic_assamese_drives = yes
+		te_cmg_indic_kashmiri_drives = yes
+		te_cmg_indic_kho_drives = yes
+		te_cmg_indic_nepali_drives = yes
+		te_cmg_indic_pahari_drives = yes
+		te_cmg_indic_sinhala_drives = yes
+		te_cmg_indic_deccani_drives = yes
+		te_cmg_indic_pathan_drives = yes
+	}
+}
+
+# Country scope. This country carries the complete indic merge on: it converts a culture in it, or it could bring
+# one in while one is still to be had (te_cm_open_indic, the census's record). The census measures such a
+# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider
+# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.
+te_cmg_indic_carries_on = {
+	global_var:te_cm_state_indic ?= 2
+	NOT = { te_cmg_indic_result_switched = yes }
+	OR = {
+		te_cmg_indic_drives_any = yes
+		AND = {
+			global_var:te_cm_open_indic ?= 1
+			te_cmg_indic_can_carry_on = yes
+		}
+	}
+}
+
+# Any scope. No part of the indic merge that joined is still unswitched: a part that joins late, after the
+# core has switched and the merge is complete, keeps the merge from concluding until it has switched too.
+te_cmg_indic_all_switched = {
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_indic_hindustani ?= 1
+			NOT = { has_global_variable = te_cm_switched_hindustani }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_bihari ?= 1
+			NOT = { has_global_variable = te_cm_switched_bihari }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_marathi ?= 1
+			NOT = { has_global_variable = te_cm_switched_marathi }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_gujarati ?= 1
+			NOT = { has_global_variable = te_cm_switched_gujarati }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_rajput ?= 1
+			NOT = { has_global_variable = te_cm_switched_rajput }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_oriya ?= 1
+			NOT = { has_global_variable = te_cm_switched_oriya }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_bengali ?= 1
+			NOT = { has_global_variable = te_cm_switched_bengali }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_panjabi ?= 1
+			NOT = { has_global_variable = te_cm_switched_panjabi }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_sindi ?= 1
+			NOT = { has_global_variable = te_cm_switched_sindi }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_assamese ?= 1
+			NOT = { has_global_variable = te_cm_switched_assamese }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+			NOT = { has_global_variable = te_cm_switched_kashmiri }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_kho ?= 1
+			NOT = { has_global_variable = te_cm_switched_kho }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_nepali ?= 1
+			NOT = { has_global_variable = te_cm_switched_nepali }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_pahari ?= 1
+			NOT = { has_global_variable = te_cm_switched_pahari }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_sinhala ?= 1
+			NOT = { has_global_variable = te_cm_switched_sinhala }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_deccani ?= 1
+			NOT = { has_global_variable = te_cm_switched_deccani }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_pathan ?= 1
+			NOT = { has_global_variable = te_cm_switched_pathan }
+		}
+	}
+}
+
+# Any scope. The indic merge's core is switched: no core part that joined is left unswitched, and at least one
+# has switched. The second clause keeps an optional part that switches first from completing a merge whose core
+# has not begun. te_cm_switch_part sets the merge's state to 2 on this.
+te_cmg_indic_core_switched = {
+	OR = {
+		AND = {
+			global_var:te_cm_joined_indic_hindustani ?= 1
+			has_global_variable = te_cm_switched_hindustani
+		}
+		AND = {
+			global_var:te_cm_joined_indic_bihari ?= 1
+			has_global_variable = te_cm_switched_bihari
+		}
+		AND = {
+			global_var:te_cm_joined_indic_marathi ?= 1
+			has_global_variable = te_cm_switched_marathi
+		}
+		AND = {
+			global_var:te_cm_joined_indic_gujarati ?= 1
+			has_global_variable = te_cm_switched_gujarati
+		}
+		AND = {
+			global_var:te_cm_joined_indic_rajput ?= 1
+			has_global_variable = te_cm_switched_rajput
+		}
+		AND = {
+			global_var:te_cm_joined_indic_oriya ?= 1
+			has_global_variable = te_cm_switched_oriya
+		}
+	}
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_indic_hindustani ?= 1
+			NOT = { has_global_variable = te_cm_switched_hindustani }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_bihari ?= 1
+			NOT = { has_global_variable = te_cm_switched_bihari }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_marathi ?= 1
+			NOT = { has_global_variable = te_cm_switched_marathi }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_gujarati ?= 1
+			NOT = { has_global_variable = te_cm_switched_gujarati }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_rajput ?= 1
+			NOT = { has_global_variable = te_cm_switched_rajput }
+		}
+		AND = {
+			global_var:te_cm_joined_indic_oriya ?= 1
+			NOT = { has_global_variable = te_cm_switched_oriya }
+		}
+	}
+}
+
+# Country scope. Does the indic merge reach this country? One of its primary cultures is a culture of the merge (a
+# core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
+# core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
+te_cmg_indic_involves = {
+	OR = {
+		country_has_primary_culture = cu:hindustani
+		country_has_primary_culture = cu:bihari
+		country_has_primary_culture = cu:marathi
+		country_has_primary_culture = cu:gujarati
+		country_has_primary_culture = cu:rajput
+		country_has_primary_culture = cu:oriya
+		country_has_primary_culture = cu:bengali
+		country_has_primary_culture = cu:panjabi
+		country_has_primary_culture = cu:sindi
+		country_has_primary_culture = cu:assamese
+		country_has_primary_culture = cu:kashmiri
+		country_has_primary_culture = cu:kho
+		country_has_primary_culture = cu:nepali
+		country_has_primary_culture = cu:pahari
+		country_has_primary_culture = cu:sinhala
+		country_has_primary_culture = cu:deccani
+		country_has_primary_culture = cu:pathan
+		country_has_primary_culture = cu:cm_indic
+		any_scope_state = {
+			state_region = {
+				OR = {
+					is_homeland = cu:hindustani
+					is_homeland = cu:bihari
+					is_homeland = cu:marathi
+					is_homeland = cu:gujarati
+					is_homeland = cu:rajput
+					is_homeland = cu:oriya
+					is_homeland = cu:bengali
+					is_homeland = cu:panjabi
+					is_homeland = cu:sindi
+					is_homeland = cu:assamese
+					is_homeland = cu:kashmiri
+					is_homeland = cu:kho
+					is_homeland = cu:nepali
+					is_homeland = cu:pahari
+					is_homeland = cu:sinhala
+					is_homeland = cu:deccani
+					is_homeland = cu:pathan
+				}
+			}
+		}
+	}
+}
+
+# Country scope. Can this country start the indic merge now? The merge is idle, a core culture is
+# primary, the technology is known, every core slot is met, the standard-of-living gap is closed, the
+# component merges are complete and no vanilla entry on a core part is still open in any country (or the wait ran its course).
+# Each condition sits in its own custom_tooltip, which the button and the entry show as a reason.
+te_cmg_indic_can_start = {
+	hidden_trigger = {
+		exists = cu:cm_indic
+	}
+	custom_tooltip = {
+		text = te_cm_tt_idle
+		NOR = { global_var:te_cm_state_indic ?= 1 global_var:te_cm_state_indic ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cmg_indic_primary_tt
+		OR = {
+			country_has_primary_culture = cu:hindustani
+			country_has_primary_culture = cu:bihari
+			country_has_primary_culture = cu:marathi
+			country_has_primary_culture = cu:gujarati
+			country_has_primary_culture = cu:rajput
+			country_has_primary_culture = cu:oriya
+			country_has_primary_culture = cu:cm_indic
+		}
+	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
+	custom_tooltip = {
+		text = te_cm_tt_tech_3
+		te_cm_tier_tech = { TIER = 3 }
+	}
+	custom_tooltip = {
+		text = te_cmg_indic_core_1_tt
+		OR = {
+			AND = {
+				te_cmg_indic_hindustani_measured = yes
+				te_cmg_indic_hindustani_years_met = yes
+			}
+			te_cmg_indic_hindustani_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_indic_core_2_tt
+		OR = {
+			AND = {
+				te_cmg_indic_bihari_measured = yes
+				te_cm_tier_tech = { TIER = 1 }
+			}
+			te_cmg_indic_bihari_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_indic_core_3_tt
+		OR = {
+			AND = {
+				te_cmg_indic_marathi_measured = yes
+				te_cmg_indic_marathi_years_met = yes
+			}
+			te_cmg_indic_marathi_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_indic_core_4_tt
+		OR = {
+			AND = {
+				te_cmg_indic_gujarati_measured = yes
+				te_cm_tier_tech = { TIER = 2 }
+				te_cmg_indic_gujarati_years_met = yes
+			}
+			te_cmg_indic_gujarati_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_indic_core_5_tt
+		OR = {
+			AND = {
+				te_cmg_indic_rajput_measured = yes
+				te_cm_tier_tech = { TIER = 2 }
+				te_cmg_indic_rajput_years_met = yes
+			}
+			te_cmg_indic_rajput_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_indic_core_6_tt
+		OR = {
+			AND = {
+				te_cmg_indic_oriya_measured = yes
+				te_cm_tier_tech = { TIER = 1 }
+			}
+			te_cmg_indic_oriya_switched_in = yes
+		}
+	}
+	trigger_if = {
+		limit = { has_variable = te_cm_sol_gap_indic }
+		custom_tooltip = {
+			text = te_cmg_indic_sol_tt
+			var:te_cm_sol_ok_indic ?= 1
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = te_cm_tt_sol
+			var:te_cm_sol_ok_indic ?= 1
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_indic_comp_hindustani_tt
+		global_var:te_cm_state_hindustani ?= 2
+	}
+}
+
 # ---- Switched parts ----
 
-# Culture scope. This culture is one of the 132 that can switch into a merge's result, and it has.
+# Culture scope. This culture is one of the 149 that can switch into a merge's result, and it has.
 # A test for the flavor patches of spec 7 (party names, formable names ...); nothing reads it yet.
 te_cmg_is_switched_part = {
 	OR = {
@@ -24198,6 +26011,74 @@ te_cmg_is_switched_part = {
 			has_global_variable = te_cm_switched_khoisan
 			this = cu:khoisan
 		}
+		AND = {
+			has_global_variable = te_cm_switched_hindustani
+			this = cu:hindustani
+		}
+		AND = {
+			has_global_variable = te_cm_switched_bihari
+			this = cu:bihari
+		}
+		AND = {
+			has_global_variable = te_cm_switched_marathi
+			this = cu:marathi
+		}
+		AND = {
+			has_global_variable = te_cm_switched_gujarati
+			this = cu:gujarati
+		}
+		AND = {
+			has_global_variable = te_cm_switched_rajput
+			this = cu:rajput
+		}
+		AND = {
+			has_global_variable = te_cm_switched_oriya
+			this = cu:oriya
+		}
+		AND = {
+			has_global_variable = te_cm_switched_bengali
+			this = cu:bengali
+		}
+		AND = {
+			has_global_variable = te_cm_switched_panjabi
+			this = cu:panjabi
+		}
+		AND = {
+			has_global_variable = te_cm_switched_sindi
+			this = cu:sindi
+		}
+		AND = {
+			has_global_variable = te_cm_switched_assamese
+			this = cu:assamese
+		}
+		AND = {
+			has_global_variable = te_cm_switched_kashmiri
+			this = cu:kashmiri
+		}
+		AND = {
+			has_global_variable = te_cm_switched_kho
+			this = cu:kho
+		}
+		AND = {
+			has_global_variable = te_cm_switched_nepali
+			this = cu:nepali
+		}
+		AND = {
+			has_global_variable = te_cm_switched_pahari
+			this = cu:pahari
+		}
+		AND = {
+			has_global_variable = te_cm_switched_sinhala
+			this = cu:sinhala
+		}
+		AND = {
+			has_global_variable = te_cm_switched_deccani
+			this = cu:deccani
+		}
+		AND = {
+			has_global_variable = te_cm_switched_pathan
+			this = cu:pathan
+		}
 	}
 }
 
@@ -24205,7 +26086,7 @@ te_cmg_is_switched_part = {
 # culture's homeland in ROOT alone: it is a part that has switched, and the culture it switched into is
 # a homeland of the state too (owner, 2026-11-07). The part's homeland follows its successor's: once that is removed
 # (te_cmg_remove_switched_part_homelands) the part's goes with it. Not behind the rule: it is about map state.
-# has_global_variable comes first in every clause, so a game with nothing switched prunes all 132 at once.
+# has_global_variable comes first in every clause, so a game with nothing switched prunes all 149 at once.
 te_cmg_switched_part_kept = {
 	OR = {
 		AND = {
@@ -24868,6 +26749,91 @@ te_cmg_switched_part_kept = {
 			this = cu:khoisan
 			ROOT.state_region = { is_homeland = global_var:te_cm_switched_khoisan }
 		}
+		AND = {
+			has_global_variable = te_cm_switched_hindustani
+			this = cu:hindustani
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_hindustani }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_bihari
+			this = cu:bihari
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_bihari }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_marathi
+			this = cu:marathi
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_marathi }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_gujarati
+			this = cu:gujarati
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_gujarati }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_rajput
+			this = cu:rajput
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_rajput }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_oriya
+			this = cu:oriya
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_oriya }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_bengali
+			this = cu:bengali
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_bengali }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_panjabi
+			this = cu:panjabi
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_panjabi }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_sindi
+			this = cu:sindi
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_sindi }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_assamese
+			this = cu:assamese
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_assamese }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_kashmiri
+			this = cu:kashmiri
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_kashmiri }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_kho
+			this = cu:kho
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_kho }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_nepali
+			this = cu:nepali
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_nepali }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_pahari
+			this = cu:pahari
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_pahari }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_sinhala
+			this = cu:sinhala
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_sinhala }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_deccani
+			this = cu:deccani
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_deccani }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_pathan
+			this = cu:pathan
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_pathan }
+		}
 	}
 }
 
@@ -25236,6 +27202,33 @@ te_cmg_south_african_untouched = {
 		has_global_variable = te_cm_joined_south_african_nguni
 		has_global_variable = te_cm_joined_south_african_griqua
 		has_global_variable = te_cm_joined_south_african_khoisan
+	}
+}
+
+# Any scope. The indic merge never began: it is idle and no part has joined it (a merge returned to idle
+# keeps its joined parts). Its result then has no people, and no country should have it as a primary culture:
+# a formable's definition lists it (zz_te_culture_merge_definitions.txt), and forming adds every culture listed.
+te_cmg_indic_untouched = {
+	NOR = {
+		global_var:te_cm_state_indic ?= 1
+		global_var:te_cm_state_indic ?= 2
+		has_global_variable = te_cm_joined_indic_hindustani
+		has_global_variable = te_cm_joined_indic_bihari
+		has_global_variable = te_cm_joined_indic_marathi
+		has_global_variable = te_cm_joined_indic_gujarati
+		has_global_variable = te_cm_joined_indic_rajput
+		has_global_variable = te_cm_joined_indic_oriya
+		has_global_variable = te_cm_joined_indic_bengali
+		has_global_variable = te_cm_joined_indic_panjabi
+		has_global_variable = te_cm_joined_indic_sindi
+		has_global_variable = te_cm_joined_indic_assamese
+		has_global_variable = te_cm_joined_indic_kashmiri
+		has_global_variable = te_cm_joined_indic_kho
+		has_global_variable = te_cm_joined_indic_nepali
+		has_global_variable = te_cm_joined_indic_pahari
+		has_global_variable = te_cm_joined_indic_sinhala
+		has_global_variable = te_cm_joined_indic_deccani
+		has_global_variable = te_cm_joined_indic_pathan
 	}
 }
 
@@ -26329,5 +28322,109 @@ te_cmg_part_held_griqua = {
 }
 
 te_cmg_part_held_khoisan = {
+	always = no
+}
+
+te_cmg_part_held_hindustani = {
+	always = no
+}
+
+te_cmg_part_held_bihari = {
+	always = no
+}
+
+te_cmg_part_held_marathi = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_uneasy_raj
+			}
+		}
+	}
+}
+
+te_cmg_part_held_gujarati = {
+	always = no
+}
+
+te_cmg_part_held_rajput = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_uneasy_raj
+			}
+		}
+	}
+}
+
+te_cmg_part_held_oriya = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_uneasy_raj
+			}
+		}
+	}
+}
+
+te_cmg_part_held_bengali = {
+	always = no
+}
+
+te_cmg_part_held_panjabi = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_uneasy_raj
+			}
+		}
+	}
+}
+
+te_cmg_part_held_sindi = {
+	always = no
+}
+
+te_cmg_part_held_assamese = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_uneasy_raj
+			}
+		}
+	}
+}
+
+te_cmg_part_held_kashmiri = {
+	always = no
+}
+
+te_cmg_part_held_kho = {
+	always = no
+}
+
+te_cmg_part_held_nepali = {
+	always = no
+}
+
+te_cmg_part_held_pahari = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_uneasy_raj
+			}
+		}
+	}
+}
+
+te_cmg_part_held_sinhala = {
+	always = no
+}
+
+te_cmg_part_held_deccani = {
+	always = no
+}
+
+te_cmg_part_held_pathan = {
 	always = no
 }

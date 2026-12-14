@@ -83,8 +83,8 @@ te_cmg_settle = {
 # Country scope: the start button's effect. The country starts the merge and brings in the parts it holds
 # that qualify now. Only an idle merge starts: a second click on the same day finds it running.
 # Last, every other human country hears of the start (te_cm_tell_start). The merges that take this one:
-# hungarian, dutch, finnish, anglophone, brazilian, chinese, arab, persian, hindustani, latin, pan_slavic,
-# pan_turkic, pan_malay, east_african, mongol, polynesian, canadian, belgian, swiss, south_african.
+# hungarian, dutch, finnish, anglophone, brazilian, chinese, arab, persian, latin, pan_slavic, pan_turkic, pan_malay,
+# east_african, mongol, polynesian, canadian, belgian, swiss, south_african, indic.
 te_cmg_start = {
 	if = {
 		limit = { NOR = { global_var:te_cm_state_$MERGE$ ?= 1 global_var:te_cm_state_$MERGE$ ?= 2 } }
@@ -99,7 +99,7 @@ te_cmg_start = {
 # Not once its result has switched into a wider culture (R36): that culture has gone, and a start would make it a
 # primary culture again. The button's can_start says so too; this is the guard behind it.
 # Last, every other human country hears of the start (te_cm_tell_start). The merges that take this one:
-# east_slavic, french, british, american, oghuz_turkic, filipino, nguni.
+# east_slavic, french, british, american, oghuz_turkic, hindustani, filipino, nguni.
 te_cmg_start_switchable = {
 	if = {
 		limit = {
@@ -4383,10 +4383,13 @@ te_cmg_census_hindustani_country = {
 
 # Country scope. Joins every part of the hindustani merge that can join now and isn't waiting on a
 # vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the
-# merge's own result has switched into a higher merge's (R33).
+# merge's own result has switched into a higher merge's (R33), nor once a higher merge has joined it (R38).
 te_cmg_hindustani_join_ready = {
 	if = {
-		limit = { NOT = { te_cmg_hindustani_result_switched = yes } }
+		limit = {
+			NOT = { te_cmg_hindustani_result_switched = yes }
+			NOT = { has_global_variable = te_cm_in_hindustani }
+		}
 		if = {
 			limit = {
 				te_cmg_hindustani_avadhi_can_join = yes
@@ -7350,6 +7353,458 @@ te_cmg_south_african_join_ready = {
 	}
 }
 
+# ---- indic ----
+
+# Country scope: one candidate (or the running merge's starter). Measures every part that hasn't
+# switched, then the standard-of-living gap over the core parts, te_cm_sol_ok_indic, with hysteresis:
+# it closes above te_cm_sol_gap_close and reopens below te_cm_sol_gap_open, and opens only while every
+# core slot is met (has a figure, or joined and switched). Each optional part then gets its own gate,
+# te_cm_sol_ok_indic_<culture>, over the core range plus that part; with no core figure left, against the
+# result's (walked only then, and only while an optional part whose own gates are on has not switched, joined or
+# not: the gate of a part that has joined must keep following the result, or one dip would freeze it for good).
+# The status row names the core gap's two ends: te_cm_sol_best_indic and te_cm_sol_worst_indic (cultures),
+# te_cm_sol_hi_indic, te_cm_sol_lo_indic and te_cm_sol_gap_indic, removed while no core part has a figure.
+te_cmg_census_indic_country = {
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_hindustani } }
+		te_cm_census_part = { MERGE = indic CULTURE = hindustani RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_bihari } }
+		te_cm_census_part = { MERGE = indic CULTURE = bihari RESULT = cm_indic TIER = 1 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_marathi } }
+		te_cm_census_part = { MERGE = indic CULTURE = marathi RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_gujarati } }
+		te_cm_census_part = { MERGE = indic CULTURE = gujarati RESULT = cm_indic TIER = 2 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_rajput } }
+		te_cm_census_part = { MERGE = indic CULTURE = rajput RESULT = cm_indic TIER = 2 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_oriya } }
+		te_cm_census_part = { MERGE = indic CULTURE = oriya RESULT = cm_indic TIER = 1 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_bengali } }
+		te_cm_census_part = { MERGE = indic CULTURE = bengali RESULT = cm_indic TIER = 1 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_panjabi } }
+		te_cm_census_part = { MERGE = indic CULTURE = panjabi RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_sindi } }
+		te_cm_census_part = { MERGE = indic CULTURE = sindi RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_assamese } }
+		te_cm_census_part = { MERGE = indic CULTURE = assamese RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_kashmiri } }
+		te_cm_census_part = { MERGE = indic CULTURE = kashmiri RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_kho } }
+		te_cm_census_part = { MERGE = indic CULTURE = kho RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_nepali } }
+		te_cm_census_part = { MERGE = indic CULTURE = nepali RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_pahari } }
+		te_cm_census_part = { MERGE = indic CULTURE = pahari RESULT = cm_indic TIER = 3 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_sinhala } }
+		te_cm_census_part = { MERGE = indic CULTURE = sinhala RESULT = cm_indic TIER = 2 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_deccani } }
+		te_cm_census_part = { MERGE = indic CULTURE = deccani RESULT = cm_indic TIER = 2 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_pathan } }
+		te_cm_census_part = { MERGE = indic CULTURE = pathan RESULT = cm_indic TIER = 2 }
+	}
+	set_local_variable = { name = te_cm_sg_min value = 999 }
+	set_local_variable = { name = te_cm_sg_max value = -1 }
+	set_local_variable = { name = te_cm_sg_n value = 0 }
+	set_local_variable = { name = te_cm_sg_slots value = 0 }
+	set_local_variable = { name = te_cm_sg_all value = 0 }
+	if = {
+		limit = { te_cmg_indic_hindustani_measured = yes }
+		te_cm_sol_track = { MERGE = indic CULTURE = hindustani }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_cmg_indic_hindustani_measured = yes
+				te_cmg_indic_hindustani_switched_in = yes
+			}
+		}
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { te_cmg_indic_bihari_measured = yes }
+		te_cm_sol_track = { MERGE = indic CULTURE = bihari }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_cmg_indic_bihari_measured = yes
+				te_cmg_indic_bihari_switched_in = yes
+			}
+		}
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { te_cmg_indic_marathi_measured = yes }
+		te_cm_sol_track = { MERGE = indic CULTURE = marathi }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_cmg_indic_marathi_measured = yes
+				te_cmg_indic_marathi_switched_in = yes
+			}
+		}
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { te_cmg_indic_gujarati_measured = yes }
+		te_cm_sol_track = { MERGE = indic CULTURE = gujarati }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_cmg_indic_gujarati_measured = yes
+				te_cmg_indic_gujarati_switched_in = yes
+			}
+		}
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { te_cmg_indic_rajput_measured = yes }
+		te_cm_sol_track = { MERGE = indic CULTURE = rajput }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_cmg_indic_rajput_measured = yes
+				te_cmg_indic_rajput_switched_in = yes
+			}
+		}
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { te_cmg_indic_oriya_measured = yes }
+		te_cm_sol_track = { MERGE = indic CULTURE = oriya }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_cmg_indic_oriya_measured = yes
+				te_cmg_indic_oriya_switched_in = yes
+			}
+		}
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { local_var:te_cm_sg_slots = 6 }
+		set_local_variable = { name = te_cm_sg_all value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_cm_sol_ok_indic } }
+		set_variable = { name = te_cm_sol_ok_indic value = 0 }
+	}
+	if = {
+		limit = { local_var:te_cm_sg_n > 0 }
+		set_local_variable = { name = te_cm_sg_gap value = local_var:te_cm_sg_max }
+		change_local_variable = { name = te_cm_sg_gap subtract = local_var:te_cm_sg_min }
+		set_variable = { name = te_cm_sol_best_indic value = local_var:te_cm_sg_best }
+		set_variable = { name = te_cm_sol_worst_indic value = local_var:te_cm_sg_worst }
+		set_variable = { name = te_cm_sol_hi_indic value = local_var:te_cm_sg_max }
+		set_variable = { name = te_cm_sol_lo_indic value = local_var:te_cm_sg_min }
+		set_variable = { name = te_cm_sol_gap_indic value = local_var:te_cm_sg_gap }
+		if = {
+			limit = { var:te_cm_sol_ok_indic = 1 }
+			if = {
+				limit = { local_var:te_cm_sg_gap > te_cm_sol_gap_close }
+				set_variable = { name = te_cm_sol_ok_indic value = 0 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					local_var:te_cm_sg_gap < te_cm_sol_gap_open
+					local_var:te_cm_sg_all = 1
+				}
+				set_variable = { name = te_cm_sol_ok_indic value = 1 }
+			}
+		}
+	}
+	else = {
+		remove_variable = te_cm_sol_best_indic
+		remove_variable = te_cm_sol_worst_indic
+		remove_variable = te_cm_sol_hi_indic
+		remove_variable = te_cm_sol_lo_indic
+		remove_variable = te_cm_sol_gap_indic
+	}
+	set_local_variable = { name = te_cm_sg_ref value = 0 }
+	if = {
+		limit = {
+			local_var:te_cm_sg_n = 0
+			local_var:te_cm_sg_all = 1
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_bengali }
+					var:te_cm_ok_indic_bengali ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_panjabi }
+					var:te_cm_ok_indic_panjabi ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_sindi }
+					var:te_cm_ok_indic_sindi ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_assamese }
+					var:te_cm_ok_indic_assamese ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_kashmiri }
+					var:te_cm_ok_indic_kashmiri ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_kho }
+					var:te_cm_ok_indic_kho ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_nepali }
+					var:te_cm_ok_indic_nepali ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_pahari }
+					var:te_cm_ok_indic_pahari ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_sinhala }
+					var:te_cm_ok_indic_sinhala ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_deccani }
+					var:te_cm_ok_indic_deccani ?= 1
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_pathan }
+					var:te_cm_ok_indic_pathan ?= 1
+				}
+			}
+		}
+		# Country scope: the candidate (or the running merge's starter). The indic result's average standard of
+		# living, pop-weighted, over its pops in the sphere's part of the core parts' homeland states (a state
+		# that is the homeland of several counts once). Sets te_cm_sg_ref, 0 when the result has no pops there.
+		# The reference an optional part is held against once no core part has a figure left; run only then.
+		save_temporary_scope_as = te_cm_starter
+		set_local_variable = { name = te_cm_sg_rpops value = 0 }
+		set_local_variable = { name = te_cm_sg_rsolw value = 0 }
+		every_country = {
+			limit = { te_cm_in_sphere = yes }
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = { is_homeland = cu:hindustani }
+						state_region = { is_homeland = cu:bihari }
+						state_region = { is_homeland = cu:marathi }
+						state_region = { is_homeland = cu:gujarati }
+						state_region = { is_homeland = cu:rajput }
+						state_region = { is_homeland = cu:oriya }
+					}
+				}
+				every_scope_pop = {
+					limit = { culture = cu:cm_indic }
+					change_local_variable = { name = te_cm_sg_rpops add = total_size }
+					change_local_variable = { name = te_cm_sg_rsolw add = { value = standard_of_living multiply = total_size } }
+				}
+			}
+		}
+		if = {
+			limit = { local_var:te_cm_sg_rpops >= 1 }
+			set_local_variable = {
+				name = te_cm_sg_ref
+				value = {
+					value = local_var:te_cm_sg_rsolw
+					divide = local_var:te_cm_sg_rpops
+				}
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_bengali } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = bengali }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_panjabi } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = panjabi }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_sindi } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = sindi }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_assamese } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = assamese }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_kashmiri } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = kashmiri }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_kho } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = kho }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_nepali } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = nepali }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_pahari } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = pahari }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_sinhala } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = sinhala }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_deccani } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = deccani }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_pathan } }
+		te_cm_sol_gate_part = { MERGE = indic CULTURE = pathan }
+	}
+	te_cmg_settle = { MERGE = indic }
+}
+
+# Country scope. Joins every part of the indic merge that can join now and isn't waiting on a
+# vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the
+# merge's own result has switched into a higher merge's (R33).
+te_cmg_indic_join_ready = {
+	if = {
+		limit = { NOT = { te_cmg_indic_result_switched = yes } }
+		if = {
+			limit = {
+				te_cmg_indic_hindustani_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = hindustani INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_bihari_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = bihari INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_marathi_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = marathi INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_gujarati_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = gujarati INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_rajput_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = rajput INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_oriya_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = oriya INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_bengali_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = bengali INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_panjabi_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = panjabi INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_sindi_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = sindi INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_assamese_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = assamese INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_kashmiri_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = kashmiri INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_kho_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = kho INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_nepali_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = nepali INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_pahari_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = pahari INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_sinhala_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = sinhala INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_deccani_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = deccani INDEX = 39 }
+		}
+		if = {
+			limit = {
+				te_cmg_indic_pathan_can_join = yes
+			}
+			te_cm_join_part = { MERGE = indic CULTURE = pathan INDEX = 39 }
+		}
+	}
+}
+
 # ---- All merges ----
 
 # Any scope. A merge whose starter no longer exists, or is no longer a living country, is picked up by the
@@ -8611,6 +9066,52 @@ te_cmg_release_lost_starters = {
 		te_cm_release_part = { MERGE = south_african CULTURE = griqua INDEX = 38 PART = south_african_griqua }
 		te_cm_release_part = { MERGE = south_african CULTURE = khoisan INDEX = 38 PART = south_african_khoisan }
 	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_indic ?= 1
+				global_var:te_cm_state_indic ?= 2
+			}
+			te_cmg_indic_starter_gone = yes
+		}
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = te_cm_started_indic
+			}
+			if = {
+				limit = { te_cmg_indic_starter_gone = yes }
+				set_global_variable = { name = te_cm_starter_indic value = this }
+			}
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_indic ?= 1
+			te_cmg_indic_starter_gone = yes
+		}
+		te_cm_release_starter = { MERGE = indic }
+	}
+	if = {
+		limit = { global_var:te_cm_state_indic ?= 2 }
+		te_cm_release_part = { MERGE = indic CULTURE = hindustani INDEX = 39 PART = indic_hindustani }
+		te_cm_release_part = { MERGE = indic CULTURE = bihari INDEX = 39 PART = indic_bihari }
+		te_cm_release_part = { MERGE = indic CULTURE = marathi INDEX = 39 PART = indic_marathi }
+		te_cm_release_part = { MERGE = indic CULTURE = gujarati INDEX = 39 PART = indic_gujarati }
+		te_cm_release_part = { MERGE = indic CULTURE = rajput INDEX = 39 PART = indic_rajput }
+		te_cm_release_part = { MERGE = indic CULTURE = oriya INDEX = 39 PART = indic_oriya }
+		te_cm_release_part = { MERGE = indic CULTURE = bengali INDEX = 39 PART = indic_bengali }
+		te_cm_release_part = { MERGE = indic CULTURE = panjabi INDEX = 39 PART = indic_panjabi }
+		te_cm_release_part = { MERGE = indic CULTURE = sindi INDEX = 39 PART = indic_sindi }
+		te_cm_release_part = { MERGE = indic CULTURE = assamese INDEX = 39 PART = indic_assamese }
+		te_cm_release_part = { MERGE = indic CULTURE = kashmiri INDEX = 39 PART = indic_kashmiri }
+		te_cm_release_part = { MERGE = indic CULTURE = kho INDEX = 39 PART = indic_kho }
+		te_cm_release_part = { MERGE = indic CULTURE = nepali INDEX = 39 PART = indic_nepali }
+		te_cm_release_part = { MERGE = indic CULTURE = pahari INDEX = 39 PART = indic_pahari }
+		te_cm_release_part = { MERGE = indic CULTURE = sinhala INDEX = 39 PART = indic_sinhala }
+		te_cm_release_part = { MERGE = indic CULTURE = deccani INDEX = 39 PART = indic_deccani }
+		te_cm_release_part = { MERGE = indic CULTURE = pathan INDEX = 39 PART = indic_pathan }
+	}
 }
 
 # Any scope. First records, for each complete merge, whether a culture is still to be had (the global
@@ -9075,6 +9576,18 @@ te_cmg_census_all = {
 	else_if = {
 		limit = { has_global_variable = te_cm_open_south_african }
 		remove_global_variable = te_cm_open_south_african
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_indic ?= 2
+			NOT = { te_cmg_indic_result_switched = yes }
+			te_cmg_indic_outstanding = yes
+		}
+		set_global_variable = { name = te_cm_open_indic value = 1 }
+	}
+	else_if = {
+		limit = { has_global_variable = te_cm_open_indic }
+		remove_global_variable = te_cm_open_indic
 	}
 	if = {
 		limit = {
@@ -10174,9 +10687,18 @@ te_cmg_census_all = {
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_cm_switched_hindustani }
-			te_cmg_hindustani_census_wanted = yes
+			OR = {
+				te_cmg_hindustani_census_wanted = yes
+				te_cmg_indic_census_wanted = yes
+			}
 		}
-		te_cm_census_culture = { CULTURE = hindustani }
+		if = {
+			limit = { global_var:te_cm_joined_indic_hindustani ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = hindustani RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = hindustani }
+		}
 	}
 	if = {
 		limit = {
@@ -10984,6 +11506,214 @@ te_cmg_census_all = {
 		}
 	}
 	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_bihari }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_bihari ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = bihari RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = bihari }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_marathi }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_marathi ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = marathi RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = marathi }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_gujarati }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_gujarati ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = gujarati RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = gujarati }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_rajput }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_rajput ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = rajput RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = rajput }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_oriya }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_oriya ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = oriya RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = oriya }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_bengali }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_bengali ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = bengali RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = bengali }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_panjabi }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_panjabi ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = panjabi RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = panjabi }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_sindi }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_sindi ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = sindi RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = sindi }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_assamese }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_assamese ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = assamese RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = assamese }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_kashmiri }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_kashmiri ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = kashmiri RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = kashmiri }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_kho }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_kho ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = kho RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = kho }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_nepali }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_nepali ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = nepali RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = nepali }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_pahari }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_pahari ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = pahari RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = pahari }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_sinhala }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_sinhala ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = sinhala RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = sinhala }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_deccani }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_deccani ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = deccani RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = deccani }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_pathan }
+			te_cmg_indic_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_indic_pathan ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = pathan RESULT = cm_indic }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = pathan }
+		}
+	}
+	if = {
 		limit = { te_cmg_german_census_wanted = yes }
 		te_cmg_census = { MERGE = german }
 	}
@@ -11134,6 +11864,10 @@ te_cmg_census_all = {
 	if = {
 		limit = { te_cmg_south_african_census_wanted = yes }
 		te_cmg_census = { MERGE = south_african }
+	}
+	if = {
+		limit = { te_cmg_indic_census_wanted = yes }
+		te_cmg_census = { MERGE = indic }
 	}
 }
 
@@ -18124,6 +18858,732 @@ te_cmg_yearly_country = {
 					}
 				}
 				te_cm_convert_part = { MERGE = south_african CULTURE = khoisan RESULT = cm_south_african TIER = 4 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_indic ?= 1
+			exists = global_var:te_cm_starter_indic
+			NOT = { te_cmg_indic_result_switched = yes }
+		}
+		global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+		if = {
+			limit = {
+				scope:te_cm_starter = { is_country_alive = yes }
+				te_cm_in_sphere = yes
+				scope:te_cm_starter = {
+					te_cmg_indic_core_ok = yes
+					var:te_cm_sol_ok_indic ?= 1
+				}
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_hindustani ?= 1
+					NOT = { has_global_variable = te_cm_switched_hindustani }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_hindustani ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = hindustani RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_bihari ?= 1
+					NOT = { has_global_variable = te_cm_switched_bihari }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_bihari ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = bihari RESULT = cm_indic TIER = 1 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_marathi ?= 1
+					NOT = { has_global_variable = te_cm_switched_marathi }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_marathi ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = marathi RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_gujarati ?= 1
+					NOT = { has_global_variable = te_cm_switched_gujarati }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_gujarati ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = gujarati RESULT = cm_indic TIER = 2 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_rajput ?= 1
+					NOT = { has_global_variable = te_cm_switched_rajput }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_rajput ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = rajput RESULT = cm_indic TIER = 2 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_oriya ?= 1
+					NOT = { has_global_variable = te_cm_switched_oriya }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_oriya ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = oriya RESULT = cm_indic TIER = 1 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_bengali ?= 1
+					NOT = { has_global_variable = te_cm_switched_bengali }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_bengali ?= 1
+						var:te_cm_sol_ok_indic_bengali ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = bengali RESULT = cm_indic TIER = 1 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_panjabi ?= 1
+					NOT = { has_global_variable = te_cm_switched_panjabi }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_panjabi ?= 1
+						var:te_cm_sol_ok_indic_panjabi ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = panjabi RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_sindi ?= 1
+					NOT = { has_global_variable = te_cm_switched_sindi }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_sindi ?= 1
+						var:te_cm_sol_ok_indic_sindi ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = sindi RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_assamese ?= 1
+					NOT = { has_global_variable = te_cm_switched_assamese }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_assamese ?= 1
+						var:te_cm_sol_ok_indic_assamese ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = assamese RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_kashmiri ?= 1
+					NOT = { has_global_variable = te_cm_switched_kashmiri }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_kashmiri ?= 1
+						var:te_cm_sol_ok_indic_kashmiri ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = kashmiri RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_kho ?= 1
+					NOT = { has_global_variable = te_cm_switched_kho }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_kho ?= 1
+						var:te_cm_sol_ok_indic_kho ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = kho RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_nepali ?= 1
+					NOT = { has_global_variable = te_cm_switched_nepali }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_nepali ?= 1
+						var:te_cm_sol_ok_indic_nepali ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = nepali RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_pahari ?= 1
+					NOT = { has_global_variable = te_cm_switched_pahari }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_pahari ?= 1
+						var:te_cm_sol_ok_indic_pahari ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = pahari RESULT = cm_indic TIER = 3 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_sinhala ?= 1
+					NOT = { has_global_variable = te_cm_switched_sinhala }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_sinhala ?= 1
+						var:te_cm_sol_ok_indic_sinhala ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = sinhala RESULT = cm_indic TIER = 2 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_deccani ?= 1
+					NOT = { has_global_variable = te_cm_switched_deccani }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_deccani ?= 1
+						var:te_cm_sol_ok_indic_deccani ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = deccani RESULT = cm_indic TIER = 2 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_indic_pathan ?= 1
+					NOT = { has_global_variable = te_cm_switched_pathan }
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_pathan ?= 1
+						var:te_cm_sol_ok_indic_pathan ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = pathan RESULT = cm_indic TIER = 2 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:te_cm_state_indic ?= 2
+			NOT = { te_cmg_indic_result_switched = yes }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_hindustani ?= 1
+				NOT = { has_global_variable = te_cm_switched_hindustani }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_hindustani }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = hindustani } } }
+					global_var:te_cm_by_hindustani = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_hindustani ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = hindustani RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_bihari ?= 1
+				NOT = { has_global_variable = te_cm_switched_bihari }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_bihari }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = bihari } } }
+					global_var:te_cm_by_bihari = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_bihari ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = bihari RESULT = cm_indic TIER = 1 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_marathi ?= 1
+				NOT = { has_global_variable = te_cm_switched_marathi }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_marathi }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = marathi } } }
+					global_var:te_cm_by_marathi = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_marathi ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = marathi RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_gujarati ?= 1
+				NOT = { has_global_variable = te_cm_switched_gujarati }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_gujarati }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = gujarati } } }
+					global_var:te_cm_by_gujarati = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_gujarati ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = gujarati RESULT = cm_indic TIER = 2 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_rajput ?= 1
+				NOT = { has_global_variable = te_cm_switched_rajput }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_rajput }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = rajput } } }
+					global_var:te_cm_by_rajput = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_rajput ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = rajput RESULT = cm_indic TIER = 2 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_oriya ?= 1
+				NOT = { has_global_variable = te_cm_switched_oriya }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_oriya }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = oriya } } }
+					global_var:te_cm_by_oriya = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_oriya ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = oriya RESULT = cm_indic TIER = 1 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_bengali ?= 1
+				NOT = { has_global_variable = te_cm_switched_bengali }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_bengali }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = bengali } } }
+					global_var:te_cm_by_bengali = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_bengali ?= 1
+						var:te_cm_sol_ok_indic_bengali ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = bengali RESULT = cm_indic TIER = 1 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_panjabi ?= 1
+				NOT = { has_global_variable = te_cm_switched_panjabi }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_panjabi }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = panjabi } } }
+					global_var:te_cm_by_panjabi = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_panjabi ?= 1
+						var:te_cm_sol_ok_indic_panjabi ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = panjabi RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_sindi ?= 1
+				NOT = { has_global_variable = te_cm_switched_sindi }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_sindi }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = sindi } } }
+					global_var:te_cm_by_sindi = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_sindi ?= 1
+						var:te_cm_sol_ok_indic_sindi ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = sindi RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_assamese ?= 1
+				NOT = { has_global_variable = te_cm_switched_assamese }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_assamese }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = assamese } } }
+					global_var:te_cm_by_assamese = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_assamese ?= 1
+						var:te_cm_sol_ok_indic_assamese ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = assamese RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_kashmiri ?= 1
+				NOT = { has_global_variable = te_cm_switched_kashmiri }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_kashmiri }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = kashmiri } } }
+					global_var:te_cm_by_kashmiri = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_kashmiri ?= 1
+						var:te_cm_sol_ok_indic_kashmiri ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = kashmiri RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_kho ?= 1
+				NOT = { has_global_variable = te_cm_switched_kho }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_kho }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = kho } } }
+					global_var:te_cm_by_kho = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_kho ?= 1
+						var:te_cm_sol_ok_indic_kho ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = kho RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_nepali ?= 1
+				NOT = { has_global_variable = te_cm_switched_nepali }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_nepali }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = nepali } } }
+					global_var:te_cm_by_nepali = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_nepali ?= 1
+						var:te_cm_sol_ok_indic_nepali ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = nepali RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_pahari ?= 1
+				NOT = { has_global_variable = te_cm_switched_pahari }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_pahari }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = pahari } } }
+					global_var:te_cm_by_pahari = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_pahari ?= 1
+						var:te_cm_sol_ok_indic_pahari ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = pahari RESULT = cm_indic TIER = 3 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_sinhala ?= 1
+				NOT = { has_global_variable = te_cm_switched_sinhala }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_sinhala }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = sinhala } } }
+					global_var:te_cm_by_sinhala = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_sinhala ?= 1
+						var:te_cm_sol_ok_indic_sinhala ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = sinhala RESULT = cm_indic TIER = 2 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_deccani ?= 1
+				NOT = { has_global_variable = te_cm_switched_deccani }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_deccani }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = deccani } } }
+					global_var:te_cm_by_deccani = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_deccani ?= 1
+						var:te_cm_sol_ok_indic_deccani ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = deccani RESULT = cm_indic TIER = 2 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_pathan ?= 1
+				NOT = { has_global_variable = te_cm_switched_pathan }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_pathan }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = pathan } } }
+					global_var:te_cm_by_pathan = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_indic_starter_gone = yes } exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_indic_pathan ?= 1
+						var:te_cm_sol_ok_indic_pathan ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = indic CULTURE = pathan RESULT = cm_indic TIER = 2 }
 			}
 		}
 	}
@@ -25528,6 +26988,685 @@ te_cmg_dominance_all = {
 			}
 		}
 	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_indic ?= 2
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					NOT = { te_cmg_indic_starter_gone = yes }
+				}
+			}
+			NOT = { te_cmg_indic_result_switched = yes }
+		}
+		set_local_variable = { name = te_cm_tl_any value = 0 }
+		set_local_variable = { name = te_cm_tl_done value = 0 }
+		set_local_variable = { name = te_cm_tl_hindustani value = 0 }
+		set_local_variable = { name = te_cm_tl_bihari value = 0 }
+		set_local_variable = { name = te_cm_tl_marathi value = 0 }
+		set_local_variable = { name = te_cm_tl_gujarati value = 0 }
+		set_local_variable = { name = te_cm_tl_rajput value = 0 }
+		set_local_variable = { name = te_cm_tl_oriya value = 0 }
+		set_local_variable = { name = te_cm_tl_bengali value = 0 }
+		set_local_variable = { name = te_cm_tl_panjabi value = 0 }
+		set_local_variable = { name = te_cm_tl_sindi value = 0 }
+		set_local_variable = { name = te_cm_tl_assamese value = 0 }
+		set_local_variable = { name = te_cm_tl_kashmiri value = 0 }
+		set_local_variable = { name = te_cm_tl_kho value = 0 }
+		set_local_variable = { name = te_cm_tl_nepali value = 0 }
+		set_local_variable = { name = te_cm_tl_pahari value = 0 }
+		set_local_variable = { name = te_cm_tl_sinhala value = 0 }
+		set_local_variable = { name = te_cm_tl_deccani value = 0 }
+		set_local_variable = { name = te_cm_tl_pathan value = 0 }
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_hindustani ?= 1
+				NOT = { has_global_variable = te_cm_switched_hindustani }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = hindustani }
+			te_cm_switch_part = { MERGE = indic CULTURE = hindustani RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_bihari ?= 1
+				NOT = { has_global_variable = te_cm_switched_bihari }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = bihari }
+			te_cm_switch_part = { MERGE = indic CULTURE = bihari RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_marathi ?= 1
+				NOT = { has_global_variable = te_cm_switched_marathi }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = marathi }
+			te_cm_switch_part = { MERGE = indic CULTURE = marathi RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_gujarati ?= 1
+				NOT = { has_global_variable = te_cm_switched_gujarati }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = gujarati }
+			te_cm_switch_part = { MERGE = indic CULTURE = gujarati RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_rajput ?= 1
+				NOT = { has_global_variable = te_cm_switched_rajput }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = rajput }
+			te_cm_switch_part = { MERGE = indic CULTURE = rajput RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_oriya ?= 1
+				NOT = { has_global_variable = te_cm_switched_oriya }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = oriya }
+			te_cm_switch_part = { MERGE = indic CULTURE = oriya RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_bengali ?= 1
+				NOT = { has_global_variable = te_cm_switched_bengali }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = bengali }
+			te_cm_switch_part = { MERGE = indic CULTURE = bengali RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_panjabi ?= 1
+				NOT = { has_global_variable = te_cm_switched_panjabi }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = panjabi }
+			te_cm_switch_part = { MERGE = indic CULTURE = panjabi RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_sindi ?= 1
+				NOT = { has_global_variable = te_cm_switched_sindi }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = sindi }
+			te_cm_switch_part = { MERGE = indic CULTURE = sindi RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_assamese ?= 1
+				NOT = { has_global_variable = te_cm_switched_assamese }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = assamese }
+			te_cm_switch_part = { MERGE = indic CULTURE = assamese RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_kashmiri ?= 1
+				NOT = { has_global_variable = te_cm_switched_kashmiri }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = kashmiri }
+			te_cm_switch_part = { MERGE = indic CULTURE = kashmiri RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_kho ?= 1
+				NOT = { has_global_variable = te_cm_switched_kho }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = kho }
+			te_cm_switch_part = { MERGE = indic CULTURE = kho RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_nepali ?= 1
+				NOT = { has_global_variable = te_cm_switched_nepali }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = nepali }
+			te_cm_switch_part = { MERGE = indic CULTURE = nepali RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_pahari ?= 1
+				NOT = { has_global_variable = te_cm_switched_pahari }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = pahari }
+			te_cm_switch_part = { MERGE = indic CULTURE = pahari RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_sinhala ?= 1
+				NOT = { has_global_variable = te_cm_switched_sinhala }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = sinhala }
+			te_cm_switch_part = { MERGE = indic CULTURE = sinhala RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_deccani ?= 1
+				NOT = { has_global_variable = te_cm_switched_deccani }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = deccani }
+			te_cm_switch_part = { MERGE = indic CULTURE = deccani RESULT = cm_indic }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_pathan ?= 1
+				NOT = { has_global_variable = te_cm_switched_pathan }
+			}
+			te_cm_census_dominance = { MERGE = indic CULTURE = pathan }
+			te_cm_switch_part = { MERGE = indic CULTURE = pathan RESULT = cm_indic }
+		}
+		if = {
+			limit = { local_var:te_cm_tl_any = 1 }
+			# The indic merge's tell: the other human countries hear what this pass switched or completed.
+			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
+			if = {
+				limit = { exists = global_var:te_cm_starter_indic }
+				global_var:te_cm_starter_indic = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
+			}
+			cu:cm_indic = { save_scope_as = te_cm_ev_result }
+			every_country = {
+				limit = { is_ai = no }
+				if = {
+					limit = {
+						local_var:te_cm_tl_done = 1
+						NOT = { this = scope:te_cm_ev_starter }
+					}
+					if = {
+						limit = { te_cmg_indic_involves = yes }
+						te_cm_ev_clear_part = yes
+						if = {
+							limit = {
+								local_var:te_cm_tl_hindustani = 1
+								country_has_primary_culture = cu:hindustani
+							}
+							te_cm_ev_note_part = { CULTURE = hindustani }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_bihari = 1
+								country_has_primary_culture = cu:bihari
+							}
+							te_cm_ev_note_part = { CULTURE = bihari }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_marathi = 1
+								country_has_primary_culture = cu:marathi
+							}
+							te_cm_ev_note_part = { CULTURE = marathi }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_gujarati = 1
+								country_has_primary_culture = cu:gujarati
+							}
+							te_cm_ev_note_part = { CULTURE = gujarati }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_rajput = 1
+								country_has_primary_culture = cu:rajput
+							}
+							te_cm_ev_note_part = { CULTURE = rajput }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_oriya = 1
+								country_has_primary_culture = cu:oriya
+							}
+							te_cm_ev_note_part = { CULTURE = oriya }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_bengali = 1
+								country_has_primary_culture = cu:bengali
+							}
+							te_cm_ev_note_part = { CULTURE = bengali }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_panjabi = 1
+								country_has_primary_culture = cu:panjabi
+							}
+							te_cm_ev_note_part = { CULTURE = panjabi }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_sindi = 1
+								country_has_primary_culture = cu:sindi
+							}
+							te_cm_ev_note_part = { CULTURE = sindi }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_assamese = 1
+								country_has_primary_culture = cu:assamese
+							}
+							te_cm_ev_note_part = { CULTURE = assamese }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_kashmiri = 1
+								country_has_primary_culture = cu:kashmiri
+							}
+							te_cm_ev_note_part = { CULTURE = kashmiri }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_kho = 1
+								country_has_primary_culture = cu:kho
+							}
+							te_cm_ev_note_part = { CULTURE = kho }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_nepali = 1
+								country_has_primary_culture = cu:nepali
+							}
+							te_cm_ev_note_part = { CULTURE = nepali }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_pahari = 1
+								country_has_primary_culture = cu:pahari
+							}
+							te_cm_ev_note_part = { CULTURE = pahari }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_sinhala = 1
+								country_has_primary_culture = cu:sinhala
+							}
+							te_cm_ev_note_part = { CULTURE = sinhala }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_deccani = 1
+								country_has_primary_culture = cu:deccani
+							}
+							te_cm_ev_note_part = { CULTURE = deccani }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_pathan = 1
+								country_has_primary_culture = cu:pathan
+							}
+							te_cm_ev_note_part = { CULTURE = pathan }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_hindustani = 1
+								te_cm_tied_to = { CULTURE = hindustani }
+							}
+							te_cm_ev_note_part = { CULTURE = hindustani }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_bihari = 1
+								te_cm_tied_to = { CULTURE = bihari }
+							}
+							te_cm_ev_note_part = { CULTURE = bihari }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_marathi = 1
+								te_cm_tied_to = { CULTURE = marathi }
+							}
+							te_cm_ev_note_part = { CULTURE = marathi }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_gujarati = 1
+								te_cm_tied_to = { CULTURE = gujarati }
+							}
+							te_cm_ev_note_part = { CULTURE = gujarati }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_rajput = 1
+								te_cm_tied_to = { CULTURE = rajput }
+							}
+							te_cm_ev_note_part = { CULTURE = rajput }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_oriya = 1
+								te_cm_tied_to = { CULTURE = oriya }
+							}
+							te_cm_ev_note_part = { CULTURE = oriya }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_bengali = 1
+								te_cm_tied_to = { CULTURE = bengali }
+							}
+							te_cm_ev_note_part = { CULTURE = bengali }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_panjabi = 1
+								te_cm_tied_to = { CULTURE = panjabi }
+							}
+							te_cm_ev_note_part = { CULTURE = panjabi }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_sindi = 1
+								te_cm_tied_to = { CULTURE = sindi }
+							}
+							te_cm_ev_note_part = { CULTURE = sindi }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_assamese = 1
+								te_cm_tied_to = { CULTURE = assamese }
+							}
+							te_cm_ev_note_part = { CULTURE = assamese }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_kashmiri = 1
+								te_cm_tied_to = { CULTURE = kashmiri }
+							}
+							te_cm_ev_note_part = { CULTURE = kashmiri }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_kho = 1
+								te_cm_tied_to = { CULTURE = kho }
+							}
+							te_cm_ev_note_part = { CULTURE = kho }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_nepali = 1
+								te_cm_tied_to = { CULTURE = nepali }
+							}
+							te_cm_ev_note_part = { CULTURE = nepali }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_pahari = 1
+								te_cm_tied_to = { CULTURE = pahari }
+							}
+							te_cm_ev_note_part = { CULTURE = pahari }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_sinhala = 1
+								te_cm_tied_to = { CULTURE = sinhala }
+							}
+							te_cm_ev_note_part = { CULTURE = sinhala }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_deccani = 1
+								te_cm_tied_to = { CULTURE = deccani }
+							}
+							te_cm_ev_note_part = { CULTURE = deccani }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_pathan = 1
+								te_cm_tied_to = { CULTURE = pathan }
+							}
+							te_cm_ev_note_part = { CULTURE = pathan }
+						}
+						te_cm_tell_complete = yes
+					}
+					else = {
+						post_notification = te_cm_merge_complete_notice
+					}
+				}
+				else_if = {
+					limit = { local_var:te_cm_tl_done = 0 }
+					if = {
+						limit = {
+							local_var:te_cm_tl_hindustani = 1
+							te_cm_tied_to = { CULTURE = hindustani }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_hindustani }
+								NOT = { this = global_var:te_cm_by_hindustani }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = hindustani }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_bihari = 1
+							te_cm_tied_to = { CULTURE = bihari }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_bihari }
+								NOT = { this = global_var:te_cm_by_bihari }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = bihari }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_marathi = 1
+							te_cm_tied_to = { CULTURE = marathi }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_marathi }
+								NOT = { this = global_var:te_cm_by_marathi }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = marathi }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_gujarati = 1
+							te_cm_tied_to = { CULTURE = gujarati }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_gujarati }
+								NOT = { this = global_var:te_cm_by_gujarati }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = gujarati }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_rajput = 1
+							te_cm_tied_to = { CULTURE = rajput }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_rajput }
+								NOT = { this = global_var:te_cm_by_rajput }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = rajput }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_oriya = 1
+							te_cm_tied_to = { CULTURE = oriya }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_oriya }
+								NOT = { this = global_var:te_cm_by_oriya }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = oriya }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_bengali = 1
+							te_cm_tied_to = { CULTURE = bengali }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_bengali }
+								NOT = { this = global_var:te_cm_by_bengali }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = bengali }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_panjabi = 1
+							te_cm_tied_to = { CULTURE = panjabi }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_panjabi }
+								NOT = { this = global_var:te_cm_by_panjabi }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = panjabi }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_sindi = 1
+							te_cm_tied_to = { CULTURE = sindi }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_sindi }
+								NOT = { this = global_var:te_cm_by_sindi }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = sindi }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_assamese = 1
+							te_cm_tied_to = { CULTURE = assamese }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_assamese }
+								NOT = { this = global_var:te_cm_by_assamese }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = assamese }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_kashmiri = 1
+							te_cm_tied_to = { CULTURE = kashmiri }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_kashmiri }
+								NOT = { this = global_var:te_cm_by_kashmiri }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = kashmiri }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_kho = 1
+							te_cm_tied_to = { CULTURE = kho }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_kho }
+								NOT = { this = global_var:te_cm_by_kho }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = kho }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_nepali = 1
+							te_cm_tied_to = { CULTURE = nepali }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_nepali }
+								NOT = { this = global_var:te_cm_by_nepali }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = nepali }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_pahari = 1
+							te_cm_tied_to = { CULTURE = pahari }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_pahari }
+								NOT = { this = global_var:te_cm_by_pahari }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = pahari }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_sinhala = 1
+							te_cm_tied_to = { CULTURE = sinhala }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_sinhala }
+								NOT = { this = global_var:te_cm_by_sinhala }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = sinhala }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_deccani = 1
+							te_cm_tied_to = { CULTURE = deccani }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_deccani }
+								NOT = { this = global_var:te_cm_by_deccani }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = deccani }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_pathan = 1
+							te_cm_tied_to = { CULTURE = pathan }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_pathan }
+								NOT = { this = global_var:te_cm_by_pathan }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = pathan }
+					}
+				}
+			}
+		}
+	}
 }
 
 # Country scope. Run monthly (on_monthly_pulse_country, behind the rule) and by te_cmg_formed_country: for every
@@ -26063,6 +28202,74 @@ te_cmg_monthly_country = {
 		limit = { has_global_variable = te_cm_switched_khoisan }
 		te_cm_monthly_switched_culture = { CULTURE = khoisan }
 	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_hindustani }
+		te_cm_monthly_switched_culture = { CULTURE = hindustani }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_bihari }
+		te_cm_monthly_switched_culture = { CULTURE = bihari }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_marathi }
+		te_cm_monthly_switched_culture = { CULTURE = marathi }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_gujarati }
+		te_cm_monthly_switched_culture = { CULTURE = gujarati }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_rajput }
+		te_cm_monthly_switched_culture = { CULTURE = rajput }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_oriya }
+		te_cm_monthly_switched_culture = { CULTURE = oriya }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_bengali }
+		te_cm_monthly_switched_culture = { CULTURE = bengali }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_panjabi }
+		te_cm_monthly_switched_culture = { CULTURE = panjabi }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_sindi }
+		te_cm_monthly_switched_culture = { CULTURE = sindi }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_assamese }
+		te_cm_monthly_switched_culture = { CULTURE = assamese }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_kashmiri }
+		te_cm_monthly_switched_culture = { CULTURE = kashmiri }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_kho }
+		te_cm_monthly_switched_culture = { CULTURE = kho }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_nepali }
+		te_cm_monthly_switched_culture = { CULTURE = nepali }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_pahari }
+		te_cm_monthly_switched_culture = { CULTURE = pahari }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_sinhala }
+		te_cm_monthly_switched_culture = { CULTURE = sinhala }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_deccani }
+		te_cm_monthly_switched_culture = { CULTURE = deccani }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_pathan }
+		te_cm_monthly_switched_culture = { CULTURE = pathan }
+	}
 }
 
 # Any scope; scope:te_cm_switched_result = the culture a part switched into. Follows the chain to the culture
@@ -26070,6 +28277,13 @@ te_cmg_monthly_country = {
 # cm_latin. The lowest result first, so one pass reaches the end. Without it the monthly upkeep would give a
 # country cm_italian back each month after removing it.
 te_cmg_resolve_switched_result = {
+	if = {
+		limit = {
+			has_global_variable = te_cm_switched_hindustani
+			scope:te_cm_switched_result ?= cu:hindustani
+		}
+		global_var:te_cm_switched_hindustani = { save_temporary_scope_as = te_cm_switched_result }
+	}
 	if = {
 		limit = {
 			has_global_variable = te_cm_switched_cm_nguni
@@ -27167,6 +29381,107 @@ te_cmg_strip_untouched_results = {
 		remove_primary_culture = cu:cm_south_african
 		te_cm_chk_strip = { CULTURE = cm_south_african }
 	}
+	if = {
+		limit = {
+			exists = cu:cm_indic
+			country_has_primary_culture = cu:cm_indic
+			OR = {
+				te_cmg_indic_untouched = yes
+				NOR = {
+					has_variable = te_cm_started_indic
+					has_variable = te_cm_converted_indic
+					culture_percent_country = { target = cu:cm_indic value > 0 }
+					AND = {
+						has_global_variable = te_cm_switched_hindustani
+						country_has_primary_culture = cu:hindustani
+					}
+					AND = {
+						has_global_variable = te_cm_switched_bihari
+						country_has_primary_culture = cu:bihari
+					}
+					AND = {
+						has_global_variable = te_cm_switched_marathi
+						country_has_primary_culture = cu:marathi
+					}
+					AND = {
+						has_global_variable = te_cm_switched_gujarati
+						country_has_primary_culture = cu:gujarati
+					}
+					AND = {
+						has_global_variable = te_cm_switched_rajput
+						country_has_primary_culture = cu:rajput
+					}
+					AND = {
+						has_global_variable = te_cm_switched_oriya
+						country_has_primary_culture = cu:oriya
+					}
+					AND = {
+						has_global_variable = te_cm_switched_bengali
+						country_has_primary_culture = cu:bengali
+					}
+					AND = {
+						has_global_variable = te_cm_switched_panjabi
+						country_has_primary_culture = cu:panjabi
+					}
+					AND = {
+						has_global_variable = te_cm_switched_sindi
+						country_has_primary_culture = cu:sindi
+					}
+					AND = {
+						has_global_variable = te_cm_switched_assamese
+						country_has_primary_culture = cu:assamese
+					}
+					AND = {
+						has_global_variable = te_cm_switched_kashmiri
+						country_has_primary_culture = cu:kashmiri
+					}
+					AND = {
+						has_global_variable = te_cm_switched_kho
+						country_has_primary_culture = cu:kho
+					}
+					AND = {
+						has_global_variable = te_cm_switched_nepali
+						country_has_primary_culture = cu:nepali
+					}
+					AND = {
+						has_global_variable = te_cm_switched_pahari
+						country_has_primary_culture = cu:pahari
+					}
+					AND = {
+						has_global_variable = te_cm_switched_sinhala
+						country_has_primary_culture = cu:sinhala
+					}
+					AND = {
+						has_global_variable = te_cm_switched_deccani
+						country_has_primary_culture = cu:deccani
+					}
+					AND = {
+						has_global_variable = te_cm_switched_pathan
+						country_has_primary_culture = cu:pathan
+					}
+					AND = {
+						has_global_variable = te_cm_switched_avadhi
+						country_has_primary_culture = cu:avadhi
+					}
+					AND = {
+						has_global_variable = te_cm_switched_bundeli
+						country_has_primary_culture = cu:bundeli
+					}
+					AND = {
+						has_global_variable = te_cm_switched_chhattisgarhi
+						country_has_primary_culture = cu:chhattisgarhi
+					}
+					AND = {
+						has_global_variable = te_cm_switched_bageli
+						country_has_primary_culture = cu:bageli
+					}
+				}
+			}
+			any_primary_culture = { NOT = { this = cu:cm_indic } }
+		}
+		remove_primary_culture = cu:cm_indic
+		te_cm_chk_strip = { CULTURE = cm_indic }
+	}
 }
 
 # Any scope. Once a month, with no rule gate (te_cm_fervor_on_action): a merged culture takes the traditions of the
@@ -27459,22 +29774,6 @@ te_cmg_copy_fervor_all = {
 		te_cm_copy_fervor = { CULTURE = baluchi }
 	}
 	if = {
-		limit = { has_global_variable = te_cm_switched_avadhi }
-		te_cm_copy_fervor = { CULTURE = avadhi }
-	}
-	if = {
-		limit = { has_global_variable = te_cm_switched_bundeli }
-		te_cm_copy_fervor = { CULTURE = bundeli }
-	}
-	if = {
-		limit = { has_global_variable = te_cm_switched_chhattisgarhi }
-		te_cm_copy_fervor = { CULTURE = chhattisgarhi }
-	}
-	if = {
-		limit = { has_global_variable = te_cm_switched_bageli }
-		te_cm_copy_fervor = { CULTURE = bageli }
-	}
-	if = {
 		limit = { has_global_variable = te_cm_switched_tamil }
 		te_cm_copy_fervor = { CULTURE = tamil }
 	}
@@ -27655,6 +29954,74 @@ te_cmg_copy_fervor_all = {
 		te_cm_copy_fervor = { CULTURE = khoisan }
 	}
 	if = {
+		limit = { has_global_variable = te_cm_switched_hindustani }
+		te_cm_copy_fervor = { CULTURE = hindustani }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_bihari }
+		te_cm_copy_fervor = { CULTURE = bihari }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_marathi }
+		te_cm_copy_fervor = { CULTURE = marathi }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_gujarati }
+		te_cm_copy_fervor = { CULTURE = gujarati }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_rajput }
+		te_cm_copy_fervor = { CULTURE = rajput }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_oriya }
+		te_cm_copy_fervor = { CULTURE = oriya }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_bengali }
+		te_cm_copy_fervor = { CULTURE = bengali }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_panjabi }
+		te_cm_copy_fervor = { CULTURE = panjabi }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_sindi }
+		te_cm_copy_fervor = { CULTURE = sindi }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_assamese }
+		te_cm_copy_fervor = { CULTURE = assamese }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_kashmiri }
+		te_cm_copy_fervor = { CULTURE = kashmiri }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_kho }
+		te_cm_copy_fervor = { CULTURE = kho }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_nepali }
+		te_cm_copy_fervor = { CULTURE = nepali }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_pahari }
+		te_cm_copy_fervor = { CULTURE = pahari }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_sinhala }
+		te_cm_copy_fervor = { CULTURE = sinhala }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_deccani }
+		te_cm_copy_fervor = { CULTURE = deccani }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_pathan }
+		te_cm_copy_fervor = { CULTURE = pathan }
+	}
+	if = {
 		limit = { has_global_variable = te_cm_switched_north_italian }
 		te_cm_copy_fervor = { CULTURE = north_italian }
 	}
@@ -27757,6 +30124,22 @@ te_cmg_copy_fervor_all = {
 	if = {
 		limit = { has_global_variable = te_cm_switched_turkmen }
 		te_cm_copy_fervor = { CULTURE = turkmen }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_avadhi }
+		te_cm_copy_fervor = { CULTURE = avadhi }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_bundeli }
+		te_cm_copy_fervor = { CULTURE = bundeli }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_chhattisgarhi }
+		te_cm_copy_fervor = { CULTURE = chhattisgarhi }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_bageli }
+		te_cm_copy_fervor = { CULTURE = bageli }
 	}
 	if = {
 		limit = { has_global_variable = te_cm_switched_javan }
@@ -30147,6 +32530,98 @@ te_cmg_formed_country = {
 			add_primary_culture = cu:cm_south_african
 		}
 	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_indic ?= 1
+				global_var:te_cm_state_indic ?= 2
+			}
+			exists = global_var:te_cm_starter_indic
+			OR = {
+				has_variable = te_cm_started_indic
+				AND = {
+					has_variable = te_cm_converted_indic
+					OR = {
+						AND = {
+							global_var:te_cm_joined_indic_hindustani ?= 1
+							country_has_primary_culture = cu:hindustani
+						}
+						AND = {
+							global_var:te_cm_joined_indic_bihari ?= 1
+							country_has_primary_culture = cu:bihari
+						}
+						AND = {
+							global_var:te_cm_joined_indic_marathi ?= 1
+							country_has_primary_culture = cu:marathi
+						}
+						AND = {
+							global_var:te_cm_joined_indic_gujarati ?= 1
+							country_has_primary_culture = cu:gujarati
+						}
+						AND = {
+							global_var:te_cm_joined_indic_rajput ?= 1
+							country_has_primary_culture = cu:rajput
+						}
+						AND = {
+							global_var:te_cm_joined_indic_oriya ?= 1
+							country_has_primary_culture = cu:oriya
+						}
+						AND = {
+							global_var:te_cm_joined_indic_bengali ?= 1
+							country_has_primary_culture = cu:bengali
+						}
+						AND = {
+							global_var:te_cm_joined_indic_panjabi ?= 1
+							country_has_primary_culture = cu:panjabi
+						}
+						AND = {
+							global_var:te_cm_joined_indic_sindi ?= 1
+							country_has_primary_culture = cu:sindi
+						}
+						AND = {
+							global_var:te_cm_joined_indic_assamese ?= 1
+							country_has_primary_culture = cu:assamese
+						}
+						AND = {
+							global_var:te_cm_joined_indic_kashmiri ?= 1
+							country_has_primary_culture = cu:kashmiri
+						}
+						AND = {
+							global_var:te_cm_joined_indic_kho ?= 1
+							country_has_primary_culture = cu:kho
+						}
+						AND = {
+							global_var:te_cm_joined_indic_nepali ?= 1
+							country_has_primary_culture = cu:nepali
+						}
+						AND = {
+							global_var:te_cm_joined_indic_pahari ?= 1
+							country_has_primary_culture = cu:pahari
+						}
+						AND = {
+							global_var:te_cm_joined_indic_sinhala ?= 1
+							country_has_primary_culture = cu:sinhala
+						}
+						AND = {
+							global_var:te_cm_joined_indic_deccani ?= 1
+							country_has_primary_culture = cu:deccani
+						}
+						AND = {
+							global_var:te_cm_joined_indic_pathan ?= 1
+							country_has_primary_culture = cu:pathan
+						}
+					}
+				}
+			}
+			NOT = { country_has_primary_culture = cu:cm_indic }
+			NOT = { te_cmg_indic_result_switched = yes }
+		}
+		global_var:te_cm_starter_indic = { save_temporary_scope_as = te_cm_starter }
+		if = {
+			limit = { te_cm_in_sphere = yes }
+			add_primary_culture = cu:cm_indic
+		}
+	}
 }
 
 # State region scope. Dynamic Homeland Progress has just removed the homeland of scope:te_cm_removed_culture here
@@ -31377,6 +33852,155 @@ te_cmg_remove_switched_part_homelands = {
 		}
 		remove_homeland = cu:khoisan
 	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_hindustani ?= scope:te_cm_removed_culture
+			is_homeland = cu:hindustani
+		}
+		remove_homeland = cu:hindustani
+		# State region scope. The homeland of hindustani has just been removed here: so is that of each part that switched into it,
+		# and, down the chain, of the parts that switched into those.
+		if = {
+			limit = {
+				global_var:te_cm_switched_avadhi ?= cu:hindustani
+				is_homeland = cu:avadhi
+			}
+			remove_homeland = cu:avadhi
+		}
+		if = {
+			limit = {
+				global_var:te_cm_switched_bundeli ?= cu:hindustani
+				is_homeland = cu:bundeli
+			}
+			remove_homeland = cu:bundeli
+		}
+		if = {
+			limit = {
+				global_var:te_cm_switched_chhattisgarhi ?= cu:hindustani
+				is_homeland = cu:chhattisgarhi
+			}
+			remove_homeland = cu:chhattisgarhi
+		}
+		if = {
+			limit = {
+				global_var:te_cm_switched_bageli ?= cu:hindustani
+				is_homeland = cu:bageli
+			}
+			remove_homeland = cu:bageli
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_bihari ?= scope:te_cm_removed_culture
+			is_homeland = cu:bihari
+		}
+		remove_homeland = cu:bihari
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_marathi ?= scope:te_cm_removed_culture
+			is_homeland = cu:marathi
+		}
+		remove_homeland = cu:marathi
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_gujarati ?= scope:te_cm_removed_culture
+			is_homeland = cu:gujarati
+		}
+		remove_homeland = cu:gujarati
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_rajput ?= scope:te_cm_removed_culture
+			is_homeland = cu:rajput
+		}
+		remove_homeland = cu:rajput
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_oriya ?= scope:te_cm_removed_culture
+			is_homeland = cu:oriya
+		}
+		remove_homeland = cu:oriya
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_bengali ?= scope:te_cm_removed_culture
+			is_homeland = cu:bengali
+		}
+		remove_homeland = cu:bengali
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_panjabi ?= scope:te_cm_removed_culture
+			is_homeland = cu:panjabi
+		}
+		remove_homeland = cu:panjabi
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_sindi ?= scope:te_cm_removed_culture
+			is_homeland = cu:sindi
+		}
+		remove_homeland = cu:sindi
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_assamese ?= scope:te_cm_removed_culture
+			is_homeland = cu:assamese
+		}
+		remove_homeland = cu:assamese
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_kashmiri ?= scope:te_cm_removed_culture
+			is_homeland = cu:kashmiri
+		}
+		remove_homeland = cu:kashmiri
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_kho ?= scope:te_cm_removed_culture
+			is_homeland = cu:kho
+		}
+		remove_homeland = cu:kho
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_nepali ?= scope:te_cm_removed_culture
+			is_homeland = cu:nepali
+		}
+		remove_homeland = cu:nepali
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_pahari ?= scope:te_cm_removed_culture
+			is_homeland = cu:pahari
+		}
+		remove_homeland = cu:pahari
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_sinhala ?= scope:te_cm_removed_culture
+			is_homeland = cu:sinhala
+		}
+		remove_homeland = cu:sinhala
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_deccani ?= scope:te_cm_removed_culture
+			is_homeland = cu:deccani
+		}
+		remove_homeland = cu:deccani
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_pathan ?= scope:te_cm_removed_culture
+			is_homeland = cu:pathan
+		}
+		remove_homeland = cu:pathan
+	}
 }
 
 # ---- The console menu's dump (events/te_debug_cm_events.txt, option D) ----
@@ -31700,5 +34324,26 @@ te_cmg_debug_dump = {
 		te_cm_debug_dump_part = { MERGE = south_african CULTURE = nguni SOL_OK = te_cm_sol_ok_south_african_nguni }
 		te_cm_debug_dump_part = { MERGE = south_african CULTURE = griqua SOL_OK = te_cm_sol_ok_south_african_griqua }
 		te_cm_debug_dump_part = { MERGE = south_african CULTURE = khoisan SOL_OK = te_cm_sol_ok_south_african_khoisan }
+	}
+	if = {
+		limit = { OR = { global_var:te_cm_state_indic ?= 1 global_var:te_cm_state_indic ?= 2 te_cmg_indic_is_candidate = yes } }
+		te_cm_debug_dump_merge = { MERGE = indic }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = hindustani SOL_OK = te_cm_sol_ok_indic }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = bihari SOL_OK = te_cm_sol_ok_indic }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = marathi SOL_OK = te_cm_sol_ok_indic }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = gujarati SOL_OK = te_cm_sol_ok_indic }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = rajput SOL_OK = te_cm_sol_ok_indic }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = oriya SOL_OK = te_cm_sol_ok_indic }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = bengali SOL_OK = te_cm_sol_ok_indic_bengali }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = panjabi SOL_OK = te_cm_sol_ok_indic_panjabi }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = sindi SOL_OK = te_cm_sol_ok_indic_sindi }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = assamese SOL_OK = te_cm_sol_ok_indic_assamese }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = kashmiri SOL_OK = te_cm_sol_ok_indic_kashmiri }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = kho SOL_OK = te_cm_sol_ok_indic_kho }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = nepali SOL_OK = te_cm_sol_ok_indic_nepali }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = pahari SOL_OK = te_cm_sol_ok_indic_pahari }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = sinhala SOL_OK = te_cm_sol_ok_indic_sinhala }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = deccani SOL_OK = te_cm_sol_ok_indic_deccani }
+		te_cm_debug_dump_part = { MERGE = indic CULTURE = pathan SOL_OK = te_cm_sol_ok_indic_pathan }
 	}
 }

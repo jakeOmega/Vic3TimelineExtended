@@ -481,6 +481,19 @@ MERGES: tuple[Merge, ...] = (
         optional=(_p("xhosa"), _p("nguni"), _p("griqua"), _p("khoisan")),
         cross_family=True,
     ),
+    # Tier 3 (cross-family spec section 9.3): the Indo-Aryan peoples of India around Hindustani, a new culture rather
+    # than Hindustani absorbing the rest (after the Bengali Language Movement and the anti-Hindi agitations, that would
+    # read as Hindi imposition). Bengali, Panjabi and Sindhi are optional: partition puts most of their people outside
+    # India, so as core cultures they would hold up a post-partition India, as Walloon held up France.
+    Merge(
+        "indic", "cm_indic", _new("Indic", 250, 120, 0),
+        core=(_p("hindustani"), _p("bihari"), _p("marathi"), _p("gujarati"), _p("rajput"), _p("oriya")),
+        optional=(
+            _p("bengali"), _p("panjabi"), _p("sindi"), _p("assamese"), _p("kashmiri"), _p("kho"), _p("nepali"),
+            _p("pahari"), _p("sinhala"), _p("deccani"), _p("pathan"),
+        ),
+        components=("hindustani",),
+    ),
 )
 
 _BY_KEY = {m.key: m for m in MERGES}

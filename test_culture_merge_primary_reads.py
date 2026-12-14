@@ -145,7 +145,7 @@ class InventoryTest(unittest.TestCase):
         # The start tags: the ones a merged culture is never added to.
         self.assertEqual(
             sorted(tag for tag, formable in self.inventory["formables"].items() if formable["exists_at_start"]),
-            ["CLM", "FRA", "GBR", "POL", "PRU", "RUS", "SPA", "SWE", "USA"],
+            ["CLM", "FRA", "GBR", "MUG", "PAN", "POL", "PRU", "RUS", "SPA", "SWE", "USA"],
         )
 
 
@@ -541,7 +541,7 @@ class VanillaTriggerTest(unittest.TestCase):
             self.assertEqual(body, expected + " }", name)
             wanted = {s for c in listed if c in self.inventory["parts"] for s in cfg.successors_of(c)} - set(listed)
             self.assertEqual(set(added), wanted, name)
-        self.assertEqual(gen.trigger_override_additions(self.inventory)["has_indian_primary_culture"], ["cm_dravidian"])
+        self.assertEqual(gen.trigger_override_additions(self.inventory)["has_indian_primary_culture"], ["cm_indic", "cm_dravidian"])
 
     def test_the_file_holds_nothing_else(self):
         self.assertEqual(sorted(re.findall(r"^(\w+) = \{", self.text, re.M)), sorted(ledger.TRIGGER_OVERRIDES))

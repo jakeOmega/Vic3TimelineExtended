@@ -6506,3 +6506,596 @@ te_cmg_south_african_opt_khoisan_sol_gap = {
 		min = 0
 	}
 }
+
+# ---- indic ----
+
+# Country scope (the starter). The smallest result share among the core parts of the indic merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_indic_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_indic_hindustani ?= 1
+				global_var:te_cm_joined_indic_bihari ?= 1
+				global_var:te_cm_joined_indic_marathi ?= 1
+				global_var:te_cm_joined_indic_gujarati ?= 1
+				global_var:te_cm_joined_indic_rajput ?= 1
+				global_var:te_cm_joined_indic_oriya ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_hindustani ?= 1
+				NOT = { has_global_variable = te_cm_switched_hindustani }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_hindustani }
+				max = global_var:te_cm_dom_indic_hindustani
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_bihari ?= 1
+				NOT = { has_global_variable = te_cm_switched_bihari }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_bihari }
+				max = global_var:te_cm_dom_indic_bihari
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_marathi ?= 1
+				NOT = { has_global_variable = te_cm_switched_marathi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_marathi }
+				max = global_var:te_cm_dom_indic_marathi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_gujarati ?= 1
+				NOT = { has_global_variable = te_cm_switched_gujarati }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_gujarati }
+				max = global_var:te_cm_dom_indic_gujarati
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_rajput ?= 1
+				NOT = { has_global_variable = te_cm_switched_rajput }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_rajput }
+				max = global_var:te_cm_dom_indic_rajput
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_oriya ?= 1
+				NOT = { has_global_variable = te_cm_switched_oriya }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_oriya }
+				max = global_var:te_cm_dom_indic_oriya
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_indic_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_indic_hindustani ?= 1
+				global_var:te_cm_joined_indic_bihari ?= 1
+				global_var:te_cm_joined_indic_marathi ?= 1
+				global_var:te_cm_joined_indic_gujarati ?= 1
+				global_var:te_cm_joined_indic_rajput ?= 1
+				global_var:te_cm_joined_indic_oriya ?= 1
+				global_var:te_cm_joined_indic_bengali ?= 1
+				global_var:te_cm_joined_indic_panjabi ?= 1
+				global_var:te_cm_joined_indic_sindi ?= 1
+				global_var:te_cm_joined_indic_assamese ?= 1
+				global_var:te_cm_joined_indic_kashmiri ?= 1
+				global_var:te_cm_joined_indic_kho ?= 1
+				global_var:te_cm_joined_indic_nepali ?= 1
+				global_var:te_cm_joined_indic_pahari ?= 1
+				global_var:te_cm_joined_indic_sinhala ?= 1
+				global_var:te_cm_joined_indic_deccani ?= 1
+				global_var:te_cm_joined_indic_pathan ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_hindustani ?= 1
+				NOT = { has_global_variable = te_cm_switched_hindustani }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_hindustani }
+				max = global_var:te_cm_dom_indic_hindustani
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_bihari ?= 1
+				NOT = { has_global_variable = te_cm_switched_bihari }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_bihari }
+				max = global_var:te_cm_dom_indic_bihari
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_marathi ?= 1
+				NOT = { has_global_variable = te_cm_switched_marathi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_marathi }
+				max = global_var:te_cm_dom_indic_marathi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_gujarati ?= 1
+				NOT = { has_global_variable = te_cm_switched_gujarati }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_gujarati }
+				max = global_var:te_cm_dom_indic_gujarati
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_rajput ?= 1
+				NOT = { has_global_variable = te_cm_switched_rajput }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_rajput }
+				max = global_var:te_cm_dom_indic_rajput
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_oriya ?= 1
+				NOT = { has_global_variable = te_cm_switched_oriya }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_oriya }
+				max = global_var:te_cm_dom_indic_oriya
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_bengali ?= 1
+				NOT = { has_global_variable = te_cm_switched_bengali }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_bengali }
+				max = global_var:te_cm_dom_indic_bengali
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_panjabi ?= 1
+				NOT = { has_global_variable = te_cm_switched_panjabi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_panjabi }
+				max = global_var:te_cm_dom_indic_panjabi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_sindi ?= 1
+				NOT = { has_global_variable = te_cm_switched_sindi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_sindi }
+				max = global_var:te_cm_dom_indic_sindi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_assamese ?= 1
+				NOT = { has_global_variable = te_cm_switched_assamese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_assamese }
+				max = global_var:te_cm_dom_indic_assamese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_kashmiri ?= 1
+				NOT = { has_global_variable = te_cm_switched_kashmiri }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_kashmiri }
+				max = global_var:te_cm_dom_indic_kashmiri
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_kho ?= 1
+				NOT = { has_global_variable = te_cm_switched_kho }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_kho }
+				max = global_var:te_cm_dom_indic_kho
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_nepali ?= 1
+				NOT = { has_global_variable = te_cm_switched_nepali }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_nepali }
+				max = global_var:te_cm_dom_indic_nepali
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_pahari ?= 1
+				NOT = { has_global_variable = te_cm_switched_pahari }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_pahari }
+				max = global_var:te_cm_dom_indic_pahari
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_sinhala ?= 1
+				NOT = { has_global_variable = te_cm_switched_sinhala }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_sinhala }
+				max = global_var:te_cm_dom_indic_sinhala
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_deccani ?= 1
+				NOT = { has_global_variable = te_cm_switched_deccani }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_deccani }
+				max = global_var:te_cm_dom_indic_deccani
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_indic_pathan ?= 1
+				NOT = { has_global_variable = te_cm_switched_pathan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_indic_pathan }
+				max = global_var:te_cm_dom_indic_pathan
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the indic merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_indic_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_indic ?= 2 }
+		value = te_cmg_indic_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_indic_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_indic_bar_pct = {
+	value = te_cmg_indic_progress
+	multiply = 100
+}
+
+# Country scope. The years hindustani pops have been held and accepted together for the indic merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_indic_hindustani_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_indic_hindustani }
+		value = var:te_cm_years_indic_hindustani
+		max = te_cm_years_tier3
+	}
+}
+
+# Country scope. The years marathi pops have been held and accepted together for the indic merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_indic_marathi_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_indic_marathi }
+		value = var:te_cm_years_indic_marathi
+		max = te_cm_years_tier3
+	}
+}
+
+# Country scope. The years gujarati pops have been held and accepted together for the indic merge, up to the
+# te_cm_years_tier2 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_indic_gujarati_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_indic_gujarati }
+		value = var:te_cm_years_indic_gujarati
+		max = te_cm_years_tier2
+	}
+}
+
+# Country scope. The years rajput pops have been held and accepted together for the indic merge, up to the
+# te_cm_years_tier2 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_indic_rajput_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_indic_rajput }
+		value = var:te_cm_years_indic_rajput
+		max = te_cm_years_tier2
+	}
+}
+
+# Country scope. The standard-of-living gap bengali's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_bengali_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_bengali
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_bengali
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap panjabi's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_panjabi_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_panjabi
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_panjabi
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap sindi's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_sindi_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_sindi
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_sindi
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap assamese's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_assamese_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_assamese
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_assamese
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap kashmiri's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_kashmiri_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_kashmiri
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_kashmiri
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap kho's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_kho_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_kho
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_kho
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap nepali's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_nepali_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_nepali
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_nepali
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap pahari's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_pahari_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_pahari
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_pahari
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap sinhala's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_sinhala_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_sinhala
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_sinhala
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap deccani's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_deccani_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_deccani
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_deccani
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap pathan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_indic_opt_pathan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_indic_pathan
+		}
+		value = var:te_cm_sol_hi_indic
+		subtract = var:te_cm_sol_indic_pathan
+		min = 0
+	}
+}

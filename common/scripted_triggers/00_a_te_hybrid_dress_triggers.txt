@@ -9,11 +9,11 @@
 # Generator: scripts/generators/assimilation_cultures_dress.py (through gen_assimilation_cultures.py);
 # docs/systems/mod_systems/assimilation_cultures.md § Dress.
 
-# te_hcg_is_hybrid (culture scope): the culture is one of the 620 hybrids. The 9
-# minted heritages are the hybrids' own. The 51 African hybrids share vanilla's
+# te_hcg_is_hybrid (culture scope): the culture is one of the 629 hybrids. The 9
+# minted heritages are the hybrids' own. The 52 African hybrids share vanilla's
 # heritage_african_diaspora with Afro-American and its kin, so behind that trait they are named.
 # A culture that is no hybrid costs 10 trait tests, and a vanilla diaspora culture
-# 51 comparisons more.
+# 52 comparisons more.
 te_hcg_is_hybrid = {
 	OR = {
 		has_discrimination_trait = heritage_hc_central_asian
@@ -79,6 +79,7 @@ te_hcg_is_hybrid = {
 				cu:hc_cm_canadian_african ?= this
 				cu:hc_cm_belgian_african ?= this
 				cu:hc_cm_swiss_african ?= this
+				cu:hc_cm_indic_african ?= this
 			}
 		}
 	}
@@ -759,6 +760,7 @@ indian_clothes_trigger = {
 							has_discrimination_trait = language_southern_indic
 							has_discrimination_trait = language_tamil_tulu
 							has_discrimination_trait = language_western_indic
+							has_discrimination_trait = language_cm_indic
 						}
 						te_hcg_is_hybrid = yes
 					}
@@ -1169,6 +1171,7 @@ indian_clothes_pop_trigger = {
 							has_discrimination_trait = language_southern_indic
 							has_discrimination_trait = language_tamil_tulu
 							has_discrimination_trait = language_western_indic
+							has_discrimination_trait = language_cm_indic
 						}
 						te_hcg_is_hybrid = yes
 					}
@@ -1306,6 +1309,7 @@ common_child_outfit_trigger = {
 								has_discrimination_trait = language_cm_pan_malay
 								has_discrimination_trait = language_cm_east_african
 								has_discrimination_trait = language_cm_south_african
+								has_discrimination_trait = language_cm_indic
 							}
 						}
 					}

@@ -11121,3 +11121,2535 @@ te_cmg_south_african_opt_khoisan = {
 		localization_key = te_cmg_south_african_opt_khoisan_ready
 	}
 }
+
+te_cmg_indic_opt_bengali = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_bengali_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_bengali_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_bengali
+		}
+		localization_key = te_cmg_indic_opt_bengali_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_bengali ?= 1
+			NOT = { te_cmg_indic_bengali_drives = yes }
+			has_global_variable = te_cm_dom_indic_bengali
+		}
+		localization_key = te_cmg_indic_opt_bengali_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_bengali ?= 1
+			NOT = { te_cmg_indic_bengali_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_bengali_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_bengali ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_bengali
+			has_variable = te_cm_held_indic_bengali
+			NOT = {
+				var:te_cm_ok_indic_bengali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_bengali ?= 1
+			has_variable = te_cm_held_indic_bengali
+			NOT = {
+				var:te_cm_ok_indic_bengali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_bengali ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_bengali
+			NOT = {
+				var:te_cm_sol_ok_indic_bengali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_bengali ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_bengali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_bengali ?= 1
+			has_global_variable = te_cm_dom_indic_bengali
+		}
+		localization_key = te_cmg_indic_opt_bengali_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_bengali ?= 1
+		}
+		localization_key = te_cmg_indic_opt_bengali_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_bengali_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 1 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_bengali
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_bengali ?= 1
+			}
+			has_variable = te_cm_held_indic_bengali
+			var:te_cm_held_indic_bengali < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_bengali_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_bengali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_accept
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_bengali ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_bengali ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_bengali
+			te_cmg_indic_opt_bengali_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_bengali_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_bengali ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_bengali
+		}
+		localization_key = te_cmg_indic_opt_bengali_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_bengali ?= 1
+			}
+			has_variable = te_cm_sol_indic_bengali
+		}
+		localization_key = te_cmg_indic_opt_bengali_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_bengali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_bengali_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_bengali_ready
+	}
+}
+
+te_cmg_indic_opt_panjabi = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_panjabi_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_panjabi_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_panjabi
+		}
+		localization_key = te_cmg_indic_opt_panjabi_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_panjabi ?= 1
+			NOT = { te_cmg_indic_panjabi_drives = yes }
+			has_global_variable = te_cm_dom_indic_panjabi
+		}
+		localization_key = te_cmg_indic_opt_panjabi_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_panjabi ?= 1
+			NOT = { te_cmg_indic_panjabi_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_panjabi_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_panjabi ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_panjabi
+			has_variable = te_cm_held_indic_panjabi
+			NOT = {
+				var:te_cm_ok_indic_panjabi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_panjabi ?= 1
+			has_variable = te_cm_held_indic_panjabi
+			NOT = {
+				var:te_cm_ok_indic_panjabi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_panjabi ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_panjabi
+			NOT = {
+				var:te_cm_sol_ok_indic_panjabi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_panjabi ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_panjabi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_panjabi ?= 1
+			has_global_variable = te_cm_dom_indic_panjabi
+		}
+		localization_key = te_cmg_indic_opt_panjabi_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_panjabi ?= 1
+		}
+		localization_key = te_cmg_indic_opt_panjabi_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_panjabi_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 3 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_panjabi
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_panjabi ?= 1
+			}
+			has_variable = te_cm_held_indic_panjabi
+			var:te_cm_held_indic_panjabi < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_panjabi_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_panjabi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_panjabi
+			NOT = {
+				te_cmg_indic_panjabi_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_panjabi ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_panjabi ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_panjabi
+			te_cmg_indic_opt_panjabi_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_panjabi_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_panjabi ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_panjabi
+		}
+		localization_key = te_cmg_indic_opt_panjabi_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_panjabi ?= 1
+			}
+			has_variable = te_cm_sol_indic_panjabi
+		}
+		localization_key = te_cmg_indic_opt_panjabi_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_panjabi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_panjabi_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_panjabi_ready
+	}
+}
+
+te_cmg_indic_opt_sindi = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_sindi_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_sindi_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_sindi
+		}
+		localization_key = te_cmg_indic_opt_sindi_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_sindi ?= 1
+			NOT = { te_cmg_indic_sindi_drives = yes }
+			has_global_variable = te_cm_dom_indic_sindi
+		}
+		localization_key = te_cmg_indic_opt_sindi_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_sindi ?= 1
+			NOT = { te_cmg_indic_sindi_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_sindi_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sindi ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_sindi
+			has_variable = te_cm_held_indic_sindi
+			NOT = {
+				var:te_cm_ok_indic_sindi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sindi ?= 1
+			has_variable = te_cm_held_indic_sindi
+			NOT = {
+				var:te_cm_ok_indic_sindi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sindi ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_sindi
+			NOT = {
+				var:te_cm_sol_ok_indic_sindi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sindi ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_sindi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sindi ?= 1
+			has_global_variable = te_cm_dom_indic_sindi
+		}
+		localization_key = te_cmg_indic_opt_sindi_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sindi ?= 1
+		}
+		localization_key = te_cmg_indic_opt_sindi_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_sindi_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 3 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_sindi
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_sindi ?= 1
+			}
+			has_variable = te_cm_held_indic_sindi
+			var:te_cm_held_indic_sindi < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_sindi_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_sindi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_sindi
+			NOT = {
+				te_cmg_indic_sindi_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sindi ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sindi ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_sindi
+			te_cmg_indic_opt_sindi_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_sindi_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sindi ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_sindi
+		}
+		localization_key = te_cmg_indic_opt_sindi_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sindi ?= 1
+			}
+			has_variable = te_cm_sol_indic_sindi
+		}
+		localization_key = te_cmg_indic_opt_sindi_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sindi ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_sindi_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_sindi_ready
+	}
+}
+
+te_cmg_indic_opt_assamese = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_assamese_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_assamese_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_assamese
+		}
+		localization_key = te_cmg_indic_opt_assamese_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_assamese ?= 1
+			NOT = { te_cmg_indic_assamese_drives = yes }
+			has_global_variable = te_cm_dom_indic_assamese
+		}
+		localization_key = te_cmg_indic_opt_assamese_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_assamese ?= 1
+			NOT = { te_cmg_indic_assamese_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_assamese_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_assamese ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_assamese
+			has_variable = te_cm_held_indic_assamese
+			NOT = {
+				var:te_cm_ok_indic_assamese ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_assamese ?= 1
+			has_variable = te_cm_held_indic_assamese
+			NOT = {
+				var:te_cm_ok_indic_assamese ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_assamese ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_assamese
+			NOT = {
+				var:te_cm_sol_ok_indic_assamese ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_assamese ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_assamese ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_assamese ?= 1
+			has_global_variable = te_cm_dom_indic_assamese
+		}
+		localization_key = te_cmg_indic_opt_assamese_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_assamese ?= 1
+		}
+		localization_key = te_cmg_indic_opt_assamese_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_assamese_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 3 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_assamese
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_assamese ?= 1
+			}
+			has_variable = te_cm_held_indic_assamese
+			var:te_cm_held_indic_assamese < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_assamese_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_assamese ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_assamese
+			NOT = {
+				te_cmg_indic_assamese_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_assamese ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_assamese ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_assamese
+			te_cmg_indic_opt_assamese_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_assamese_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_assamese ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_assamese
+		}
+		localization_key = te_cmg_indic_opt_assamese_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_assamese ?= 1
+			}
+			has_variable = te_cm_sol_indic_assamese
+		}
+		localization_key = te_cmg_indic_opt_assamese_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_assamese ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_assamese_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_assamese_ready
+	}
+}
+
+te_cmg_indic_opt_kashmiri = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_kashmiri_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_kashmiri
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+			NOT = { te_cmg_indic_kashmiri_drives = yes }
+			has_global_variable = te_cm_dom_indic_kashmiri
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+			NOT = { te_cmg_indic_kashmiri_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_kashmiri
+			has_variable = te_cm_held_indic_kashmiri
+			NOT = {
+				var:te_cm_ok_indic_kashmiri ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+			has_variable = te_cm_held_indic_kashmiri
+			NOT = {
+				var:te_cm_ok_indic_kashmiri ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_kashmiri
+			NOT = {
+				var:te_cm_sol_ok_indic_kashmiri ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_kashmiri ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+			has_global_variable = te_cm_dom_indic_kashmiri
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kashmiri ?= 1
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_kashmiri_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 3 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_kashmiri
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_kashmiri ?= 1
+			}
+			has_variable = te_cm_held_indic_kashmiri
+			var:te_cm_held_indic_kashmiri < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_kashmiri ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_kashmiri
+			NOT = {
+				te_cmg_indic_kashmiri_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kashmiri ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kashmiri ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_kashmiri
+			te_cmg_indic_opt_kashmiri_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kashmiri ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_kashmiri
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kashmiri ?= 1
+			}
+			has_variable = te_cm_sol_indic_kashmiri
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kashmiri ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_kashmiri_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_kashmiri_ready
+	}
+}
+
+te_cmg_indic_opt_kho = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_kho_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_kho_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_kho
+		}
+		localization_key = te_cmg_indic_opt_kho_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_kho ?= 1
+			NOT = { te_cmg_indic_kho_drives = yes }
+			has_global_variable = te_cm_dom_indic_kho
+		}
+		localization_key = te_cmg_indic_opt_kho_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_kho ?= 1
+			NOT = { te_cmg_indic_kho_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_kho_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kho ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_kho
+			has_variable = te_cm_held_indic_kho
+			NOT = {
+				var:te_cm_ok_indic_kho ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kho ?= 1
+			has_variable = te_cm_held_indic_kho
+			NOT = {
+				var:te_cm_ok_indic_kho ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kho ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_kho
+			NOT = {
+				var:te_cm_sol_ok_indic_kho ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kho ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_kho ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kho ?= 1
+			has_global_variable = te_cm_dom_indic_kho
+		}
+		localization_key = te_cmg_indic_opt_kho_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_kho ?= 1
+		}
+		localization_key = te_cmg_indic_opt_kho_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_kho_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 3 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_kho
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_kho ?= 1
+			}
+			has_variable = te_cm_held_indic_kho
+			var:te_cm_held_indic_kho < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_kho_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_kho ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_kho
+			NOT = {
+				te_cmg_indic_kho_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kho ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kho ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_kho
+			te_cmg_indic_opt_kho_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_kho_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kho ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_kho
+		}
+		localization_key = te_cmg_indic_opt_kho_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kho ?= 1
+			}
+			has_variable = te_cm_sol_indic_kho
+		}
+		localization_key = te_cmg_indic_opt_kho_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_kho ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_kho_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_kho_ready
+	}
+}
+
+te_cmg_indic_opt_nepali = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_nepali_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_nepali_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_nepali
+		}
+		localization_key = te_cmg_indic_opt_nepali_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_nepali ?= 1
+			NOT = { te_cmg_indic_nepali_drives = yes }
+			has_global_variable = te_cm_dom_indic_nepali
+		}
+		localization_key = te_cmg_indic_opt_nepali_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_nepali ?= 1
+			NOT = { te_cmg_indic_nepali_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_nepali_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_nepali ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_nepali
+			has_variable = te_cm_held_indic_nepali
+			NOT = {
+				var:te_cm_ok_indic_nepali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_nepali ?= 1
+			has_variable = te_cm_held_indic_nepali
+			NOT = {
+				var:te_cm_ok_indic_nepali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_nepali ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_nepali
+			NOT = {
+				var:te_cm_sol_ok_indic_nepali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_nepali ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_nepali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_nepali ?= 1
+			has_global_variable = te_cm_dom_indic_nepali
+		}
+		localization_key = te_cmg_indic_opt_nepali_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_nepali ?= 1
+		}
+		localization_key = te_cmg_indic_opt_nepali_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_nepali_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 3 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_nepali
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_nepali ?= 1
+			}
+			has_variable = te_cm_held_indic_nepali
+			var:te_cm_held_indic_nepali < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_nepali_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_nepali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_nepali
+			NOT = {
+				te_cmg_indic_nepali_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_nepali ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_nepali ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_nepali
+			te_cmg_indic_opt_nepali_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_nepali_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_nepali ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_nepali
+		}
+		localization_key = te_cmg_indic_opt_nepali_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_nepali ?= 1
+			}
+			has_variable = te_cm_sol_indic_nepali
+		}
+		localization_key = te_cmg_indic_opt_nepali_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_nepali ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_nepali_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_nepali_ready
+	}
+}
+
+te_cmg_indic_opt_pahari = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_pahari_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_pahari_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_pahari
+		}
+		localization_key = te_cmg_indic_opt_pahari_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_pahari ?= 1
+			NOT = { te_cmg_indic_pahari_drives = yes }
+			has_global_variable = te_cm_dom_indic_pahari
+		}
+		localization_key = te_cmg_indic_opt_pahari_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_pahari ?= 1
+			NOT = { te_cmg_indic_pahari_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_pahari_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pahari ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_pahari
+			has_variable = te_cm_held_indic_pahari
+			NOT = {
+				var:te_cm_ok_indic_pahari ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pahari ?= 1
+			has_variable = te_cm_held_indic_pahari
+			NOT = {
+				var:te_cm_ok_indic_pahari ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pahari ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_pahari
+			NOT = {
+				var:te_cm_sol_ok_indic_pahari ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pahari ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_pahari ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pahari ?= 1
+			has_global_variable = te_cm_dom_indic_pahari
+		}
+		localization_key = te_cmg_indic_opt_pahari_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pahari ?= 1
+		}
+		localization_key = te_cmg_indic_opt_pahari_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_pahari_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 3 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_pahari
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_pahari ?= 1
+			}
+			has_variable = te_cm_held_indic_pahari
+			var:te_cm_held_indic_pahari < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_pahari_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_pahari ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_pahari
+			NOT = {
+				te_cmg_indic_pahari_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pahari ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pahari ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_pahari
+			te_cmg_indic_opt_pahari_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_pahari_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pahari ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_pahari
+		}
+		localization_key = te_cmg_indic_opt_pahari_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pahari ?= 1
+			}
+			has_variable = te_cm_sol_indic_pahari
+		}
+		localization_key = te_cmg_indic_opt_pahari_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pahari ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_pahari_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_pahari_ready
+	}
+}
+
+te_cmg_indic_opt_sinhala = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_sinhala_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_sinhala_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_sinhala
+		}
+		localization_key = te_cmg_indic_opt_sinhala_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_sinhala ?= 1
+			NOT = { te_cmg_indic_sinhala_drives = yes }
+			has_global_variable = te_cm_dom_indic_sinhala
+		}
+		localization_key = te_cmg_indic_opt_sinhala_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_sinhala ?= 1
+			NOT = { te_cmg_indic_sinhala_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_sinhala_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sinhala ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_sinhala
+			has_variable = te_cm_held_indic_sinhala
+			NOT = {
+				var:te_cm_ok_indic_sinhala ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sinhala ?= 1
+			has_variable = te_cm_held_indic_sinhala
+			NOT = {
+				var:te_cm_ok_indic_sinhala ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sinhala ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_sinhala
+			NOT = {
+				var:te_cm_sol_ok_indic_sinhala ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sinhala ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_sinhala ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sinhala ?= 1
+			has_global_variable = te_cm_dom_indic_sinhala
+		}
+		localization_key = te_cmg_indic_opt_sinhala_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_sinhala ?= 1
+		}
+		localization_key = te_cmg_indic_opt_sinhala_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_sinhala_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 2 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_sinhala
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_sinhala ?= 1
+			}
+			has_variable = te_cm_held_indic_sinhala
+			var:te_cm_held_indic_sinhala < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_sinhala_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_sinhala ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_sinhala
+			NOT = {
+				te_cmg_indic_sinhala_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sinhala ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sinhala ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_sinhala
+			te_cmg_indic_opt_sinhala_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_sinhala_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sinhala ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_sinhala
+		}
+		localization_key = te_cmg_indic_opt_sinhala_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sinhala ?= 1
+			}
+			has_variable = te_cm_sol_indic_sinhala
+		}
+		localization_key = te_cmg_indic_opt_sinhala_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_sinhala ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_sinhala_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_sinhala_ready
+	}
+}
+
+te_cmg_indic_opt_deccani = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_deccani_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_deccani_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_deccani
+		}
+		localization_key = te_cmg_indic_opt_deccani_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_deccani ?= 1
+			NOT = { te_cmg_indic_deccani_drives = yes }
+			has_global_variable = te_cm_dom_indic_deccani
+		}
+		localization_key = te_cmg_indic_opt_deccani_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_deccani ?= 1
+			NOT = { te_cmg_indic_deccani_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_deccani_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_deccani ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_deccani
+			has_variable = te_cm_held_indic_deccani
+			NOT = {
+				var:te_cm_ok_indic_deccani ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_deccani ?= 1
+			has_variable = te_cm_held_indic_deccani
+			NOT = {
+				var:te_cm_ok_indic_deccani ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_deccani ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_deccani
+			NOT = {
+				var:te_cm_sol_ok_indic_deccani ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_deccani ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_deccani ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_deccani ?= 1
+			has_global_variable = te_cm_dom_indic_deccani
+		}
+		localization_key = te_cmg_indic_opt_deccani_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_deccani ?= 1
+		}
+		localization_key = te_cmg_indic_opt_deccani_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_deccani_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 2 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_deccani
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_deccani ?= 1
+			}
+			has_variable = te_cm_held_indic_deccani
+			var:te_cm_held_indic_deccani < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_deccani_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_deccani ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_deccani
+			NOT = {
+				te_cmg_indic_deccani_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_deccani ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_deccani ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_deccani
+			te_cmg_indic_opt_deccani_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_deccani_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_deccani ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_deccani
+		}
+		localization_key = te_cmg_indic_opt_deccani_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_deccani ?= 1
+			}
+			has_variable = te_cm_sol_indic_deccani
+		}
+		localization_key = te_cmg_indic_opt_deccani_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_deccani ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_deccani_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_deccani_ready
+	}
+}
+
+te_cmg_indic_opt_pathan = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_indic_pathan_switched_in = yes
+		}
+		localization_key = te_cmg_indic_opt_pathan_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_pathan
+		}
+		localization_key = te_cmg_indic_opt_pathan_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_pathan ?= 1
+			NOT = { te_cmg_indic_pathan_drives = yes }
+			has_global_variable = te_cm_dom_indic_pathan
+		}
+		localization_key = te_cmg_indic_opt_pathan_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_indic ?= 2
+			global_var:te_cm_joined_indic_pathan ?= 1
+			NOT = { te_cmg_indic_pathan_drives = yes }
+		}
+		localization_key = te_cmg_indic_opt_pathan_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pathan ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_pathan
+			has_variable = te_cm_held_indic_pathan
+			NOT = {
+				var:te_cm_ok_indic_pathan ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pathan ?= 1
+			has_variable = te_cm_held_indic_pathan
+			NOT = {
+				var:te_cm_ok_indic_pathan ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pathan ?= 1
+			global_var:te_cm_state_indic ?= 2
+			has_global_variable = te_cm_idle_pathan
+			NOT = {
+				var:te_cm_sol_ok_indic_pathan ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pathan ?= 1
+			NOT = {
+				var:te_cm_sol_ok_indic_pathan ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pathan ?= 1
+			has_global_variable = te_cm_dom_indic_pathan
+		}
+		localization_key = te_cmg_indic_opt_pathan_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indic_pathan ?= 1
+		}
+		localization_key = te_cmg_indic_opt_pathan_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_indic_pathan_available = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 2 }
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_indic_pathan
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_pathan ?= 1
+			}
+			has_variable = te_cm_held_indic_pathan
+			var:te_cm_held_indic_pathan < te_cm_hold_open
+		}
+		localization_key = te_cmg_indic_opt_pathan_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_indic_pathan ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_indic_pathan
+			NOT = {
+				te_cmg_indic_pathan_years_met = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pathan ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_indic_hindustani_measured = yes
+						te_cmg_indic_hindustani_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_bihari_measured = yes
+						te_cmg_indic_bihari_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_marathi_measured = yes
+						te_cmg_indic_marathi_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_gujarati_measured = yes
+						te_cmg_indic_gujarati_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_rajput_measured = yes
+						te_cmg_indic_rajput_switched_in = yes
+					}
+					OR = {
+						te_cmg_indic_oriya_measured = yes
+						te_cmg_indic_oriya_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pathan ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_pathan
+			te_cmg_indic_opt_pathan_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_indic_opt_pathan_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pathan ?= 1
+			}
+			has_variable = te_cm_sol_hi_indic
+			has_variable = te_cm_sol_lo_indic
+			has_variable = te_cm_sol_indic_pathan
+		}
+		localization_key = te_cmg_indic_opt_pathan_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pathan ?= 1
+			}
+			has_variable = te_cm_sol_indic_pathan
+		}
+		localization_key = te_cmg_indic_opt_pathan_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_indic_pathan ?= 1
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_indic ?= 1
+					te_cmg_indic_is_starter = yes
+				}
+				te_cmg_indic_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_indic_opt_pathan_ready_running
+	}
+	text = {
+		localization_key = te_cmg_indic_opt_pathan_ready
+	}
+}

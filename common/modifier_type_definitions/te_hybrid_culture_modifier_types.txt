@@ -4967,6 +4967,78 @@ state_hc_cm_south_african_southeast_asian_standard_of_living_add = {
 	}
 }
 
+state_hc_cm_indic_african_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_hc_cm_indic_central_asian_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_hc_cm_indic_east_asian_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_hc_cm_indic_european_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_hc_cm_indic_indigenous_american_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_hc_cm_indic_indigenous_oceanic_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_hc_cm_indic_middle_eastern_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_hc_cm_indic_north_asian_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_hc_cm_indic_southeast_asian_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # ---- as vanilla's 10_country_cultural_acceptance_culture_modifier_types.txt ----
 
 country_hc_anglophone_african_cultural_acceptance_add = {
@@ -9929,6 +10001,78 @@ country_hc_cm_south_african_southeast_asian_cultural_acceptance_add = {
 	}
 }
 
+country_hc_cm_indic_african_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_hc_cm_indic_central_asian_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_hc_cm_indic_east_asian_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_hc_cm_indic_european_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_hc_cm_indic_indigenous_american_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_hc_cm_indic_indigenous_oceanic_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_hc_cm_indic_middle_eastern_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_hc_cm_indic_north_asian_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_hc_cm_indic_southeast_asian_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # ---- as vanilla's 11_country_fervor_taget_culture_modifier_types.txt ----
 
 country_fervor_target_hc_anglophone_african_add = {
@@ -14884,6 +15028,78 @@ country_fervor_target_hc_cm_south_african_south_asian_add = {
 }
 
 country_fervor_target_hc_cm_south_african_southeast_asian_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_african_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_central_asian_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_east_asian_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_european_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_indigenous_american_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_indigenous_oceanic_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_middle_eastern_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_north_asian_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_hc_cm_indic_southeast_asian_add = {
 	decimals = 1
 	color = good
 	game_data = {

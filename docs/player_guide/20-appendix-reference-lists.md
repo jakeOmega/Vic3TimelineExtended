@@ -143,7 +143,7 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 
 ## Culture merge list
 
-The 38 merges from [Culture merges](08-states.md#culture-merges). Tier is the
+The 39 merges from [Culture merges](08-states.md#culture-merges). Tier is the
 tier a merge starts on; a culture marked with another tier joins on that
 tier's conditions. A merge marked existing folds its constituent cultures into a
 culture the game already has. A culture in the last column doesn't join while
@@ -194,6 +194,7 @@ a law or literacy must keep holding, or the merge pauses.
 | Belgian | Flemish, Wallonian | none | 3 | The Cross-Family Culture Merges rule. Shares Flemish with Dutch and Wallonian with French: whichever runs first takes it |
 | Swiss | Alemannic, Franco-Provençal | none | 3 | The Cross-Family Culture Merges rule. Shares Alemannic with German: whichever runs first takes it |
 | South African | Zulu (tier 2; Greater Nguni once that merge is complete), Sotho (tier 1), Tswana (tier 1), Boer | Xhosa (tier 1), Nguni (tier 1), Griqua (tier 1b), Khoisan | 3 | The Cross-Family Culture Merges rule |
+| Indic | Hindustani, Bihari (tier 1), Marathi, Gujarati (tier 1b), Rajput (tier 1b), Oriya (tier 1) | Bengali (tier 1), Panjabi, Sindhi, Assamese, Kashmiri, Kho, Nepali, Pahari, Sinhala (tier 1b), Deccani (tier 1b), Pathan (tier 1b) | 2 | The Hindustani merge complete |
 
 ## City-state list
 

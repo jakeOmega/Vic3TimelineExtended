@@ -186,6 +186,13 @@ The events and feed notices that tell a human country of a merge another country
 - **The Cross-Family rule off.** At game setup: no cross-family entry appears anywhere. Switched off mid-game in a running Belgian merge: the entry hides and pauses, no culture joins, and Flemish and Wallonian pops already joined keep converting. Back on: the entry returns where it stood.
 - **South African.** A country with Zulu, Sotho, Tswana and Boer pops: Boer's row asks for Universal Translation, Zulu's for Television and 50 years, Sotho's and Tswana's for neither.
 
+## Indic (2026-12-14)
+
+- **The component.** India (or the Mughals) with Television: the Indic entry lists the Hindustani merge as a condition until that merge is complete, then Hindustani's slot reads as met through the Hindustani culture.
+- **Optional Bengali after partition.** A post-partition India starts Indic without Bengal; Bengali, Panjabi and Sindhi rows read as not held, and the merge runs.
+- **Ceylon.** British Ceylon made independent after Sinhala switched into Indic becomes Ceylon with Sinhala added; a month later the upkeep has replaced it with Indic.
+- **Party names.** A country with Indic as its primary culture still gets the Bharatiya Janata and Aam Aadmi party names.
+
 ## A full German merge in an observer game
 
 Start 1836, observe, speed up. See, in order: Prussia becomes a candidate once Pan-Nationalism is known, and can start once it has formed Germany and its sphere holds both core parts; an AI press starts the merge (or the player's, with the button); Alemannic and Eastern German join when they qualify; North and South German pops convert a few percent a year in Prussia and its subjects; the entry's bar climbs; at 60% of the pops in a part's homeland states that part switches and its diaspora converts in every country; the merge turns complete once both core parts have switched; the entry concludes; Austria, which has German pops, gets the result as a primary culture within a month. Take option D at the start, the switch and the end, and keep the `TE_SELF_CHECK` lines. Expected span with developed-state conversion: about 20 years from the start if Prussia's sphere holds all of each part's homeland, longer for a smaller hold (about 31 years at 80%).

@@ -607,6 +607,7 @@ CULTURE_MERGE_RESULT_KEYS = (
     "cm_belgian", "language_cm_belgian", "language_group_cm_belgian",
     "cm_swiss", "language_cm_swiss", "language_group_cm_swiss", "heritage_cm_swiss",
     "cm_south_african", "language_cm_south_african", "language_group_cm_south_african", "heritage_cm_south_african",
+    "cm_indic", "language_cm_indic", "heritage_cm_indic",
 )
 
 # Ordered list of output categories.

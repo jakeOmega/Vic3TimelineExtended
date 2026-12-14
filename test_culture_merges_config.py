@@ -139,7 +139,8 @@ class RosterTest(unittest.TestCase):
         """Appendix A's tier column: 1, except 1b (here 2) and tier 2 (here 3)."""
         expected = {"anglophone": 2, "latin": 3, "pan_slavic": 3, "pan_turkic": 3, "pan_malay": 3, "east_african": 3,
                     # cross-family spec section 9.2: tier 4, opened by Universal Translation
-                    "canadian": 4, "belgian": 4, "swiss": 4, "south_african": 4}
+                    "canadian": 4, "belgian": 4, "swiss": 4, "south_african": 4,
+                    "indic": 3}
         for m in cfg.MERGES:
             tiers = {
                 c: cfg.derive_tier(m, c, self.cultures)
@@ -263,6 +264,8 @@ class RosterTest(unittest.TestCase):
                 "mongol", "polynesian",
                 # Cross-family spec section 9.2, the tier 4 merges inside one heritage group.
                 "canadian", "belgian", "swiss", "south_african",
+                # Cross-family spec section 9.3: Indic, around the Hindustani merge.
+                "indic",
             ],
         )
 
@@ -420,6 +423,7 @@ class RepresentationTest(unittest.TestCase):
             ("latin", "platine"): ["argentine", "platinean", "uruguayan"],
             ("pan_malay", "filipino"): ["filipino"],
             ("south_african", "nguni"): ["nguni", "xhosa", "zulu"],
+            ("indic", "hindustani"): ["hindustani"],
         })
 
     def test_the_declared_peers_share_cultures_and_name_each_other(self):

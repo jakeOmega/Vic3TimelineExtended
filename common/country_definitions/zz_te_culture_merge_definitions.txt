@@ -23,8 +23,12 @@ INJECT:AST = {
 	cultures = { cm_anglophone }
 }
 
+INJECT:BGL = {
+	cultures = { cm_indic }
+}
+
 INJECT:BHT = {
-	cultures = { cm_dravidian }
+	cultures = { cm_indic cm_dravidian }
 }
 
 INJECT:CAN = {
@@ -75,6 +79,10 @@ INJECT:GER = {
 	cultures = { cm_german }
 }
 
+INJECT:GUJ = {
+	cultures = { cm_indic }
+}
+
 INJECT:HRE = {
 	cultures = { cm_german cm_czechoslovak cm_pan_slavic cm_belgian cm_latin cm_swiss cm_italian cm_yugoslav }
 }
@@ -111,8 +119,20 @@ INJECT:MGB = {
 	cultures = { cm_arab }
 }
 
+INJECT:MHR = {
+	cultures = { cm_indic }
+}
+
 INJECT:NGF = {
 	cultures = { cm_german }
+}
+
+INJECT:ORI = {
+	cultures = { cm_indic }
+}
+
+INJECT:PAK = {
+	cultures = { cm_indic }
 }
 
 INJECT:PEU = {
@@ -125,6 +145,10 @@ INJECT:PLC = {
 
 INJECT:PLT = {
 	cultures = { cm_latin cm_platine }
+}
+
+INJECT:RAJ = {
+	cultures = { cm_indic }
 }
 
 INJECT:RHN = {

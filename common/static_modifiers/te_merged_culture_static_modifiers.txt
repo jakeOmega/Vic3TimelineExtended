@@ -255,6 +255,16 @@ cm_south_african_standard_of_living_modifier_negative = {
 	state_cm_south_african_standard_of_living_add = 1
 }
 
+cm_indic_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_indic_standard_of_living_add = 1
+}
+
+cm_indic_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_indic_standard_of_living_add = 1
+}
+
 # ---- as vanilla's 10_culture_cultural_acceptance_modifiers.txt ----
 
 cm_german_cultural_acceptance_modifier_positive = {
@@ -507,6 +517,16 @@ cm_south_african_cultural_acceptance_modifier_negative = {
 	country_cm_south_african_cultural_acceptance_add = 1
 }
 
+cm_indic_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_indic_cultural_acceptance_add = 1
+}
+
+cm_indic_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_indic_cultural_acceptance_add = 1
+}
+
 # ---- as vanilla's 11_culture_fervor_target_modifiers.txt ----
 
 cm_german_fervor_target_modifier_positive = {
@@ -757,4 +777,14 @@ cm_south_african_fervor_target_modifier_positive = {
 cm_south_african_fervor_target_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_fervor_target_cm_south_african_add = 1
+}
+
+cm_indic_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_indic_add = 1
+}
+
+cm_indic_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_indic_add = 1
 }

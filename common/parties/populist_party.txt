@@ -78,6 +78,7 @@ populist_party = {
 						country_has_primary_culture = cu:tamil
 						country_has_primary_culture = cu:kannada
 						country_has_primary_culture = cu:cm_dravidian
+						country_has_primary_culture = cu:cm_indic
 					}
 				}
 			}
