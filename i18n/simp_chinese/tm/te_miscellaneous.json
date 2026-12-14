@@ -29619,6 +29619,58 @@
   "en": "#header [concept_pollution_impact]#!\\n$TOOLTIP_DELIMITER$\\nEach state's [concept_pollution_impact], shown for $building_national_park$ in place of [concept_productivity]. Each staffed level of the park cuts its state's [concept_generated_pollution].\\n\\nThis column can't be sorted.",
   "zh": "#header [concept_pollution_impact]#!\\n$TOOLTIP_DELIMITER$\\n显示各地区的[concept_pollution_impact]，在$building_national_park$一栏中取代[concept_productivity]显示。公园的每个已配员等级会削减其所在地区的[concept_generated_pollution]。\\n\\n此列无法排序。"
  },
+ "te_bulk_build_confirm_everywhere": {
+  "en": "Queue one more level in each state that can take one?",
+  "zh": "在每个可以容纳的州再排队建造一个等级？"
+ },
+ "te_bulk_build_confirm_missing": {
+  "en": "Queue one level in each state without one?",
+  "zh": "在每个尚无该建筑的州排队建造一个等级？"
+ },
+ "te_bulk_build_confirm_tt": {
+  "en": "There is no undo. Each queued level must be canceled by hand in the construction queue.",
+  "zh": "此操作无法撤销。每个已排队的等级都必须在建造队列中手动取消。"
+ },
+ "te_bulk_build_count_tt": {
+  "en": "The number of your states that would get a level",
+  "zh": "将获得一个等级的州的数量"
+ },
+ "te_bulk_build_everywhere": {
+  "en": "Everywhere",
+  "zh": "所有州"
+ },
+ "te_bulk_build_everywhere_effect_tt": {
+  "en": "Queues one more level as government construction in each of your states that can take one.",
+  "zh": "在你每个可以再容纳一个等级的州，以政府建造方式再排队建造一个等级。"
+ },
+ "te_bulk_build_everywhere_tt": {
+  "en": "Queue one more level in each of your states that can take one, whether or not it already has some.",
+  "zh": "在你每个可以再容纳一个等级的州再排队建造一个等级，无论该州是否已有。"
+ },
+ "te_bulk_build_label": {
+  "en": "Build in every state:",
+  "zh": "在每个州建造："
+ },
+ "te_bulk_build_label_tt": {
+  "en": "Queues this building as government construction in many of your states with one click. Each button asks you to confirm first, because queued levels can only be canceled one at a time in the construction queue.",
+  "zh": "一键在你的许多州将此建筑加入政府建造队列。每个按钮都会先请你确认，因为已排队的等级只能在建造队列中逐个取消。"
+ },
+ "te_bulk_build_missing": {
+  "en": "Where Missing",
+  "zh": "缺失处"
+ },
+ "te_bulk_build_missing_effect_tt": {
+  "en": "Queues one level as government construction in each of your states that can take one and has none.",
+  "zh": "在你每个可以容纳且尚无该建筑的州，以政府建造方式排队建造一个等级。"
+ },
+ "te_bulk_build_missing_tt": {
+  "en": "Queue one level in each of your states that can take one and has none, built or queued.",
+  "zh": "在你每个可以容纳且尚无该建筑（无论已建成还是已排队）的州排队建造一个等级。"
+ },
+ "te_bulk_build_some_site_tt": {
+  "en": "At least one of your states can take a level",
+  "zh": "至少有一个州可以容纳一个等级"
+ },
  "te_bulk_tariff_effect_cd_export": {
   "en": "[Concept('concept_trade','$concept_exports|q$')] can be set for all [Concept('concept_good','$concept_goods|q$')] again within a week, then not for 3 months",
   "zh": "一周内可再次为所有[Concept('concept_good','$concept_goods|q$')]设定[Concept('concept_trade','$concept_exports|q$')]，此后3个月内不可再设"

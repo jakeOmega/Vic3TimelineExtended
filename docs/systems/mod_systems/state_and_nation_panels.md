@@ -52,6 +52,17 @@ When the player picks a building to construct, vanilla lists the states it can g
 - **Open:** the Settlement Authority (frontier density), the Grid Transfer Station and the other state-funded buildings; adding one is a `COLUMNS` row.
 - **In game:** unverified; `docs/testing/build-list-columns-playtest.md`.
 
+## Build in Every State
+
+When the player picks a building to construct, the list of states gains, for a few public buildings, a bar under its filters that queues the building in many states at once (Jake, 2026-12-14: "It is painful to do it one at a time when you have hundreds of states"). `gui/00_te_bulk_build.gui`:
+
+- **Buttons:** Where Missing queues one level in every state of the player's that can take one and has none, built or queued (a queued new building is already a building of that type, at level 0). Everywhere queues one more level in every state that can take one. Both are government construction (`start_building_construction`, as the Grid's Build button and the AI pass). "Can take one" is the engine's own `can_construct_building` (`te_bulk_build_site`).
+- **Confirmation:** a click arms a row in the buttons' place with a question, the number of states it reaches and Confirm / Cancel. No effect takes a queued level out again, so a misclick must not queue hundreds. The armed flag is the client's (`GetVariableSystem`, `te_bulk_build_arm_*`), not saved.
+- **Buildings** (`scripts/generators/gen_bulk_build.py`, table `BUILDINGS`): National Park, Network Infrastructure, State Youth Centers, Airport, Highway, Railway, Port, Government Administration, University, Public Housing, Grid Transfer Station. Adding one is a row there and a re-run.
+- **How:** the GUI can't hand a building type to script (BuildingType has no `MakeScope`), so each building has its own scripted GUI and count, generated; the bar shows the row whose building `MapListBuildingPanel.GetBuildingType` is. The saved scope `te_bulk_build_mode` carries the button (0 Where Missing, 1 Everywhere). The panel type `build_building_map_list_panel` is redefined (gotcha #30), vanilla's but for one `### MOD: Build in every state` block; a mod that also redefines it would lose the bar.
+- **Player only:** the AI never uses it; its own construction is the engine's and the AI pass's.
+- **In game:** unverified; `docs/testing/build-list-columns-playtest.md` § Build in Every State.
+
 ## Nation Tab
 
 Spec: `docs/superpowers/archive/specs/2026-10-17-national-modifiers-tab-design.md`. The first tab of the Timeline Extended window (`gui/te_systems_window.gui`), always open: no journal entry, no game rule, so the window's launcher has no rule gate either. Everything reads the shown country, `Country`, which each mount supplies: the player's in the window, any country's in National Info, where the tab is public and shows another country all of it, with no control to hide (spec `docs/superpowers/specs/2026-11-02-charts-help-national-info-design.md` § 6.4; `test_te_system_tab_bodies.py`, and `test_nation_tab.py`'s `ForeignViewTest`). The modifier types' names the type rows splice keep `GetPlayer`: they render wherever the engine names a type and ask only a game rule (`WORLD_LOC`).

@@ -220,6 +220,23 @@ what moved, if vanilla moves a line it hooks onto. It writes:
 
 This generator runs explicitly; it is not a post-load regenerator.
 
+## Build in Every State (explicit regeneration)
+
+Run `python3 scripts/generators/gen_bulk_build.py` after changing its
+`BUILDINGS` table, or after a vanilla patch, with
+`test_fixtures/vanilla_gui/map_list_panel.gui` replaced by the new vanilla file;
+`--check` writes nothing and exits 1 when a file is stale.
+`test_bulk_build.py` fails while one is, and the generator raises if vanilla
+moves the line it hooks onto (`construction_filters = {}`). It writes:
+
+| File | Owner script | Input |
+|---|---|---|
+| `gui/00_te_bulk_build.gui` | `scripts/generators/gen_bulk_build.py` | `test_fixtures/vanilla_gui/map_list_panel.gui` (vanilla, byte for byte): the construction list's panel `build_building_map_list_panel` with one `### MOD: Build in every state` block that instances the bar under the filters, and the bar's types `te_bulk_build_bar` (a row for each building in `BUILDINGS`) and `te_bulk_build_row` |
+| `common/scripted_guis/te_bulk_build_sguis_generated.txt` | `scripts/generators/gen_bulk_build.py` | `BUILDINGS`: one scripted GUI a building, `te_bulk_build_<short>_sgui`, saved scope `te_bulk_build_mode` |
+| `common/script_values/te_bulk_build_values_generated.txt` | `scripts/generators/gen_bulk_build.py` | `BUILDINGS`: one count a building, `te_bulk_build_count_<short>`, read with the same saved scope |
+
+This generator runs explicitly; it is not a post-load regenerator.
+
 ## Tooling data
 
 | File / glob | Owner script | Input | Notes |

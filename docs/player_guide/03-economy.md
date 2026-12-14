@@ -243,6 +243,24 @@ to spare buys nothing and its queue waits, unless it is short of bureaucracy:
 then it buys about a fifth of its income's worth. They buy nothing at all while
 debt has paused their construction.
 
+## Building in every state at once
+
+When you pick one of these buildings to construct, the list of states it opens
+has a "Build in every state" row under its filters: National Park, Network
+Infrastructure, State Youth Centers, Airport, Highway, Railway, Port,
+Government Administration, University, Public Housing and Grid Transfer
+Station.
+
+- **Where Missing** queues one level in each of your states that can take one
+  and has none, built or already queued.
+- **Everywhere** queues one more level in each of your states that can take
+  one, whether or not it has some already.
+
+Both add government construction to your queue. Each button first asks you to
+confirm and shows how many states it will reach, because queued levels can only
+be canceled one at a time in the construction queue. A button is grayed out
+when none of your states qualifies.
+
 ## Construction costs in rich countries
 
 Two mechanics make construction more expensive as a country grows rich, and both work in

@@ -29691,6 +29691,58 @@
   "en": "#header [concept_pollution_impact]#!\\n$TOOLTIP_DELIMITER$\\nEach state's [concept_pollution_impact], shown for $building_national_park$ in place of [concept_productivity]. Each staffed level of the park cuts its state's [concept_generated_pollution].\\n\\nThis column can't be sorted.",
   "ru": "#header [concept_pollution_impact]#!\\n$TOOLTIP_DELIMITER$\\n[concept_pollution_impact] каждой области показан для $building_national_park$ вместо [Concept('concept_productivity','производительности')]. Каждый укомплектованный уровень парка снижает [Concept('concept_generated_pollution','создаваемое загрязнение')] своей области.\\n\\nЭтот столбец нельзя сортировать."
  },
+ "te_bulk_build_confirm_everywhere": {
+  "en": "Queue one more level in each state that can take one?",
+  "ru": "Поставить в очередь ещё один уровень в каждом штате, который может его принять?"
+ },
+ "te_bulk_build_confirm_missing": {
+  "en": "Queue one level in each state without one?",
+  "ru": "Поставить в очередь по уровню в каждом штате, где его нет?"
+ },
+ "te_bulk_build_confirm_tt": {
+  "en": "There is no undo. Each queued level must be canceled by hand in the construction queue.",
+  "ru": "Отменить это нельзя. Каждый поставленный в очередь уровень придётся отменять вручную в очереди строительства."
+ },
+ "te_bulk_build_count_tt": {
+  "en": "The number of your states that would get a level",
+  "ru": "Число ваших штатов, которые получат уровень"
+ },
+ "te_bulk_build_everywhere": {
+  "en": "Everywhere",
+  "ru": "Везде"
+ },
+ "te_bulk_build_everywhere_effect_tt": {
+  "en": "Queues one more level as government construction in each of your states that can take one.",
+  "ru": "Ставит в очередь государственного строительства ещё один уровень в каждом вашем штате, который может его принять."
+ },
+ "te_bulk_build_everywhere_tt": {
+  "en": "Queue one more level in each of your states that can take one, whether or not it already has some.",
+  "ru": "Ставит в очередь ещё один уровень в каждом вашем штате, который может его принять, независимо от того, есть ли там уже уровни."
+ },
+ "te_bulk_build_label": {
+  "en": "Build in every state:",
+  "ru": "Строить во всех штатах:"
+ },
+ "te_bulk_build_label_tt": {
+  "en": "Queues this building as government construction in many of your states with one click. Each button asks you to confirm first, because queued levels can only be canceled one at a time in the construction queue.",
+  "ru": "Одним щелчком ставит это здание в очередь государственного строительства во многих ваших штатах. Каждая кнопка сначала просит подтверждения, потому что уровни в очереди можно отменить только по одному в очереди строительства."
+ },
+ "te_bulk_build_missing": {
+  "en": "Where Missing",
+  "ru": "Где нет"
+ },
+ "te_bulk_build_missing_effect_tt": {
+  "en": "Queues one level as government construction in each of your states that can take one and has none.",
+  "ru": "Ставит в очередь государственного строительства один уровень в каждом вашем штате, который может его принять и где его нет."
+ },
+ "te_bulk_build_missing_tt": {
+  "en": "Queue one level in each of your states that can take one and has none, built or queued.",
+  "ru": "Ставит в очередь один уровень в каждом вашем штате, который может его принять и где ещё нет ни построенного, ни поставленного в очередь."
+ },
+ "te_bulk_build_some_site_tt": {
+  "en": "At least one of your states can take a level",
+  "ru": "Хотя бы один ваш штат может принять уровень"
+ },
  "te_bulk_tariff_effect_cd_export": {
   "en": "[Concept('concept_trade','$concept_exports|q$')] can be set for all [Concept('concept_good','$concept_goods|q$')] again within a week, then not for 3 months",
   "ru": "[Concept('concept_trade','$concept_exports|q$')]: все [Concept('concept_good','$concept_goods|q$')] снова можно настроить в течение недели, затем не ранее чем через 3 мес."
@@ -41178,6 +41230,54 @@
  "te_pa_box_opp_none": {
   "en": "No [concept_political_movement] with #v [Country.MakeScope.ScriptValue('te_pa_camp_mv_min')|%0]#! [Concept('concept_political_movement_support','$concept_political_movement_support_short|q$')] or more opposes it.",
   "ru": "Ни одно [concept_political_movement|l], у которого [Concept('concept_political_movement_support','$concept_political_movement_support_short|q$')] — #v [Country.MakeScope.ScriptValue('te_pa_camp_mv_min')|%0]#! или более, не выступает против неё."
+ },
+ "te_pa_brief_fig_n": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]",
+  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]"
+ },
+ "te_pa_brief_fig_n_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]"
+ },
+ "te_pa_brief_fig_n_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]"
+ },
+ "te_pa_brief_fig_top": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]",
+  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]"
+ },
+ "te_pa_brief_fig_top_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]"
+ },
+ "te_pa_brief_fig_top_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]"
+ },
+ "te_pa_brief_fig_u": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]",
+  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]"
+ },
+ "te_pa_brief_fig_u_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]"
+ },
+ "te_pa_brief_fig_u_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]"
+ },
+ "te_pa_brief_fig_x": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]",
+  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]"
+ },
+ "te_pa_brief_fig_x_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]"
+ },
+ "te_pa_brief_fig_x_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]"
  },
  "te_pa_brief_first": {
   "en": "The first brief is drawn up in January, from the deeds of the months before it.",
@@ -61202,53 +61302,5 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "ru": "Финансирование психического здоровья молодёжи"
- },
- "te_pa_brief_fig_n": {
-  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]",
-  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]"
- },
- "te_pa_brief_fig_n_k": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]",
-  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]"
- },
- "te_pa_brief_fig_n_n": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]",
-  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]"
- },
- "te_pa_brief_fig_top": {
-  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]",
-  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]"
- },
- "te_pa_brief_fig_top_k": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]",
-  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]"
- },
- "te_pa_brief_fig_top_n": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]",
-  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]"
- },
- "te_pa_brief_fig_u": {
-  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]",
-  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]"
- },
- "te_pa_brief_fig_u_k": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]",
-  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]"
- },
- "te_pa_brief_fig_u_n": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]",
-  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]"
- },
- "te_pa_brief_fig_x": {
-  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]",
-  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]"
- },
- "te_pa_brief_fig_x_k": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]",
-  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]"
- },
- "te_pa_brief_fig_x_n": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]",
-  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]"
  }
 }
