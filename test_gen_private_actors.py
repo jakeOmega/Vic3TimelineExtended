@@ -817,16 +817,22 @@ class VersionTest(unittest.TestCase):
         import dataclasses
 
         plan = gen.build_plan(state())
-        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56})
+        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56, 74687: 62})
+        # the technologies added later are numbered last (cfg.RESEARCH_APPENDED), so no earlier number moves
+        appended = [t.key for t in plan.research if t.key in cfg.RESEARCH_APPENDED]
+        self.assertEqual(appended, list(cfg.RESEARCH_APPENDED))
+        self.assertEqual([t.key for t in plan.research[len(plan.research) - len(appended):]], appended)
         self.assertEqual([law.key for law in plan.laws[53:56]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
         # colonial step 2b: the Colonization group after the trade candidates (cfg.LAW_GROUPS_AFTER_TRADE)
         self.assertEqual({law.group for law in plan.laws[56:]}, {"lawgroup_colonization"})
         for version, count in cfg.COMPATIBLE_VERSIONS.items():
             with self.subTest(version=version):
-                self.assertTrue(0 < count < len(plan.laws))
+                self.assertTrue(0 < count <= len(plan.laws))
                 self.assertNotEqual(version, plan.version())
-                self.assertEqual(dataclasses.replace(plan, laws=plan.laws[:count]).version(), version)
-        self.assertEqual(plan.compatible_versions(), [44548, 77877])
+                later = len(appended) - cfg.COMPATIBLE_RESEARCH_APPENDED.get(version, 0)
+                research = plan.research[:len(plan.research) - later]
+                self.assertEqual(dataclasses.replace(plan, laws=plan.laws[:count], research=research).version(), version)
+        self.assertEqual(plan.compatible_versions(), [44548, 74687, 77877])
         # the generator writes no entry that is not (a wrong count, an unknown version, the present one, or another
         # list changed under it), so a save stamped with one gets the full treatment
         bad = {

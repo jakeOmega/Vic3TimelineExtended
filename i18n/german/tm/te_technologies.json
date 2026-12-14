@@ -1522,5 +1522,13 @@
  "world_wide_web_desc": {
   "en": "The World Wide Web has transformed the way we access and share information. It has created a global platform for collaboration and innovation, connecting us all in a vast network of knowledge.",
   "de": "Das World Wide Web hat verändert, wie wir auf Informationen zugreifen und sie teilen. Es hat eine globale Plattform für Zusammenarbeit und Innovation geschaffen und uns alle in einem gewaltigen Netzwerk des Wissens verbunden."
+ },
+ "universal_translation": {
+  "en": "Universal Translation",
+  "de": "Universelle Übersetzung"
+ },
+ "universal_translation_desc": {
+  "en": "Real-time translation in every earpiece and on every screen, cheap enough that the language a person was raised in no longer decides whom they can work, study or argue with. A farmer in Anatolia reads the Basque press, and a nurse from Kerala takes a shift in Tamil Nadu without learning a word of Tamil. Peoples kept apart for centuries by grammar can now meet as neighbors.",
+  "de": "Echtzeitübersetzung in jedem Ohrhörer und auf jedem Bildschirm, so billig, dass die Sprache, mit der jemand aufgewachsen ist, nicht mehr darüber entscheidet, mit wem er arbeiten, lernen oder streiten kann. Ein Bauer in Anatolien liest die baskische Presse, und eine Krankenschwester aus Kerala übernimmt eine Schicht in Tamil Nadu, ohne ein Wort Tamil zu lernen. Völker, die die Grammatik jahrhundertelang getrennt hielt, können sich nun als Nachbarn begegnen."
  }
 }

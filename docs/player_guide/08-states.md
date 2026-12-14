@@ -329,6 +329,11 @@ tiers III to V of the Cultural Plurality principle +0.25 to +0.5.
 Affirmative Action +20 (all Minority Rights laws), and Cultural Plurality tiers
 III to V give +5 to +10. Without either modifier there is no floor.
 
+Universal Translation (era 11, after Generative AI) narrows the language gap for
+good: it raises your acceptance of cultures that share no language with yours by
+10, and of those that share only a language family by 5, under every citizenship
+law.
+
 These matter most where migration keeps bringing new communities into a state.
 Pops that a culture merge or the Hybrid Cultures language step converts where
 they live are not newcomers, so the culture they become carries no penalty in

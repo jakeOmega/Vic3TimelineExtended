@@ -49,7 +49,7 @@ te_pa_gen_un_lean_scale = 20
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
 # te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends
 # (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.
-te_pa_gen_version = 74687
+te_pa_gen_version = 90111
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is
@@ -29928,6 +29928,7 @@ te_pa_gen_research_now = {
 	else_if = { limit = { is_researching_technology = wireless_internet NOT = { has_technology_researched = wireless_internet } has_technology_researched = world_wide_web has_technology_researched = personal_computers } value = 367 }
 	else_if = { limit = { is_researching_technology = world_wide_web NOT = { has_technology_researched = world_wide_web } has_technology_researched = fiber_optics has_technology_researched = computer_networks } value = 368 }
 	else_if = { limit = { is_researching_technology = zeppelins NOT = { has_technology_researched = zeppelins } has_technology_researched = steel_frame_buildings } value = 369 }
+	else_if = { limit = { is_researching_technology = universal_translation NOT = { has_technology_researched = universal_translation } has_technology_researched = generative_ai } value = 370 }
 }
 
 # Standing's resting level (second pass § 6.7; the owner's four sources, 2026-11-29). The terms are hand-written

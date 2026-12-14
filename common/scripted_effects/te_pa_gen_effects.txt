@@ -113581,6 +113581,10 @@ te_pa_gen_research_grant = {
 		limit = { var:te_pa_rs_tech ?= 369 }
 		te_pa_gen_research_era_4 = { TECH = zeppelins }
 	}
+	else_if = {
+		limit = { var:te_pa_rs_tech ?= 370 }
+		te_pa_gen_research_era_11 = { TECH = universal_translation }
+	}
 }
 
 # Era 1: research_share of 7500 is 375 at 8 steps.

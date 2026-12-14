@@ -5609,6 +5609,10 @@ te_pa_ledger_tech = {
 		localization_key = zeppelins
 	}
 	text = {
+		trigger = { var:te_pa_l_tech ?= 370 }
+		localization_key = universal_translation
+	}
+	text = {
 		localization_key = te_pa_tech_unknown
 	}
 }
@@ -8437,6 +8441,10 @@ te_pa_fw_tech_name = {
 		localization_key = zeppelins
 	}
 	text = {
+		trigger = { var:te_pa_r_fw_tech ?= 370 }
+		localization_key = universal_translation
+	}
+	text = {
 		localization_key = te_pa_tech_unknown
 	}
 }
@@ -10197,6 +10205,10 @@ te_pa_rs_last_tech_name = {
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 369 }
 		localization_key = zeppelins
+	}
+	text = {
+		trigger = { var:te_pa_r_rs_last_tech ?= 370 }
+		localization_key = universal_translation
 	}
 	text = {
 		localization_key = te_pa_tech_unknown
