@@ -405,7 +405,7 @@ class TeardownTests(unittest.TestCase):
         self.assertFalse(_trigger(gate, {}, {c: False for c in self.GATE_CLAUSES}))
 
     def test_the_self_check_reads_the_mark_the_gate_admits(self):
-        self.assertIn("var:decol_support_signed ?= prev", _norm(_def(EFFECTS, "decol_support_refresh")))
+        self.assertIn("var:decol_support_signed ?= prev", _norm(_def(EFFECTS, "decol_support_selfcheck")))
         self.assertIn("set_variable = { name = decol_support_signed value = root days = 62 }",
                       _norm(_block(ACTION, "accept_effect")))
 
@@ -582,11 +582,11 @@ class ArithmeticTests(unittest.TestCase):
 
 class SelfCheckTests(unittest.TestCase):
     def test_once_a_game_with_both_verdicts(self):
-        body = _def(EFFECTS, "decol_support_refresh")
+        body = _def(EFFECTS, "decol_support_selfcheck")
         self.assertIn("set_global_variable = te_sc_decol_support_pact", body)
         self.assertIn("TE_SELF_CHECK OK decol_support_pact", body)
         self.assertIn("TE_SELF_CHECK BROKEN decol_support_pact", body)
-        self.assertIn("has_variable = decol_support_signed", _def(EFFECTS, "decol_support_refresh"))
+        self.assertIn("decol_support_selfcheck = yes", _def(EFFECTS, "decol_support_refresh"))
 
     def test_listed_on_the_play_test_list(self):
         self.assertIn("decol_support_pact", _raw("docs", "testing", "colonial-holdings-playtest.md"))

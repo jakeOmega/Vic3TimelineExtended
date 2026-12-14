@@ -49,41 +49,7 @@ decol_support_refresh = {
 		}
 		remove_variable = decol_support_months
 	}
-	# TE_SELF_CHECK decol_support_pact (2026-12-04): once a game, the first pass
-	# after a subject accepted says whether the overlord's side reads the mod's
-	# pact (has_diplomatic_pact with the action's own type, from the overlord, as
-	# vanilla's AI reads da_support_regime). The whole support rests on that read:
-	# BROKEN means no term, no cost, no ramp. Degenerate cases are left out: the
-	# rule switched off, the entry ended, the subject freed or at war with us,
-	# each of which ends the support anyway. The acceptance's mark
-	# (decol_support_signed, 62 days) names the overlord, so another overlord's
-	# mark is not read. Fallback if BROKEN: track the pact in a variable on the
-	# subject, set in accept_effect and cleared in manual_break_effect and
-	# auto_break_effect (docs/testing/colonial-holdings-playtest.md, Self-checks).
-	# Scope: country (the overlord).
-	every_direct_subject = {
-		limit = {
-			has_variable = decol_support_signed
-			var:decol_support_signed ?= prev
-		}
-		if = {
-			limit = {
-				NOT = { has_global_variable = te_sc_decol_support_pact }
-				has_game_rule = decolonization_enabled
-				has_journal_entry = je_colonial_empire
-				NOT = { has_war_with = prev }
-			}
-			set_global_variable = te_sc_decol_support_pact
-			if = {
-				limit = { decol_support_pact_held = yes }
-				debug_log = "TE_SELF_CHECK OK decol_support_pact subject=[THIS.GetCountry.GetNameNoFormatting] (the overlord's monthly pass read the Support Colonial Empire pact it had signed) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN decol_support_pact subject=[THIS.GetCountry.GetNameNoFormatting] (a subject accepted Support Colonial Empire, but the overlord's has_diplomatic_pact does not read the pact, so the support gives and costs nothing; take the fallback in colonial-holdings-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-		}
-		remove_variable = decol_support_signed
-	}
+	decol_support_selfcheck = yes
 	if = {
 		limit = { local_var:decol_support_n > 0 }
 		add_modifier = {
@@ -109,3 +75,40 @@ decol_support_refresh = {
 	}
 }
 
+# TE_SELF_CHECK decol_support_pact (2026-12-04): once a game, the first pass
+# after a subject accepted says whether the overlord's side reads the mod's
+# pact (has_diplomatic_pact with the action's own type, from the overlord, as
+# vanilla's AI reads da_support_regime). The whole support rests on that read:
+# BROKEN means no term, no cost, no ramp. Degenerate cases are left out: the
+# rule switched off, the entry ended, the subject freed or at war with us,
+# each of which ends the support anyway. The acceptance's mark
+# (decol_support_signed, 62 days) names the overlord, so another overlord's
+# mark is not read. Fallback if BROKEN: track the pact in a variable on the
+# subject, set in accept_effect and cleared in manual_break_effect and
+# auto_break_effect (docs/testing/colonial-holdings-playtest.md, Self-checks).
+# Scope: country (the overlord).
+decol_support_selfcheck = {
+	every_direct_subject = {
+		limit = {
+			has_variable = decol_support_signed
+			var:decol_support_signed ?= prev
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_sc_decol_support_pact }
+				has_game_rule = decolonization_enabled
+				has_journal_entry = je_colonial_empire
+				NOT = { has_war_with = prev }
+			}
+			set_global_variable = te_sc_decol_support_pact
+			if = {
+				limit = { decol_support_pact_held = yes }
+				debug_log = "TE_SELF_CHECK OK decol_support_pact subject=[THIS.GetCountry.GetNameNoFormatting] (the overlord's monthly pass read the Support Colonial Empire pact it had signed) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN decol_support_pact subject=[THIS.GetCountry.GetNameNoFormatting] (a subject accepted Support Colonial Empire, but the overlord's has_diplomatic_pact does not read the pact, so the support gives and costs nothing; take the fallback in colonial-holdings-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_variable = decol_support_signed
+	}
+}

@@ -1,4 +1,99 @@
-﻿# apply_decolonization_path's legacy: the former-colony mark, the programme's
+﻿# Path-dependent legacy applied to a newly decolonized country.
+# Scope: the new country. form_decolonized_country calls it after
+# create_dynamic_country returns, not from on_created: a scope saved before the
+# create (scope:decolonizing_parent) is unset inside on_created, so every
+# `exists` guard below failed and the whole legacy was skipped (2026-10-05 log
+# and save: no country it formed held former_overlord or a legacy modifier).
+# ROOT is the caller's root here, so the new country is
+# scope:decolonized_new_country.
+# Reads the decolonizing parent's policy-time variables to decide which
+# legacy modifier, starting laws/IG clout, and diplomatic relations to apply.
+#
+# Relations between the new country and the former colonizer compose two
+# signals additively:
+#   1. Parent policy: Iron Fist −50, Commonwealth +30, Quiet Assimilation +15
+#      (set inside the per-policy if/else_if blocks below).
+#   2. Release type: round table +25, single grant −10, planned liquidation
+#      −25 (applied after, reading decolonization_path_* variables on the
+#      parent set by colonial_empire_buttons.txt). Together: round table
+#      from a Commonwealth parent → +55 (very friendly); planned from an
+#      Iron Fist parent → −75 (hostile).
+#
+# At the end, also applies a 12-month "liberation contagion" -1.0/mo bar
+# drain to every other country running the colonial-empire JE, one copy at a
+# time per empire (decol_liberation_contagion). Produces the historical wave
+# pattern: India 1947 → Burma, Ceylon, Indonesia.
+# Last, it sends the new country the Nationalization Question (.15).
+#
+# A war of independence (decol_iw_fight, decolonization_war_effects.txt) forms
+# the rebels with decol_iw_forming on the parent: they get the rebels' marks
+# (decol_iw_rebels_formed) and the contagion, since the declaration is what
+# inspires, and the rest waits for the war's end: no former-colony mark (no
+# post-independence events mid-war), no legacy, no relations, no .15. A lost
+# war runs decol_iw_aftermath_bloody; talks, and a war that never began, run
+# decol_path_legacy and send .15 then.
+apply_decolonization_path = {
+	save_scope_as = decolonized_new_country
+	if = {
+		limit = { scope:decolonizing_parent ?= { has_variable = decol_iw_forming } }
+		decol_iw_rebels_formed = yes
+	}
+	else = {
+		decol_path_legacy = yes
+	}
+	# apply_decolonization_path's liberation contagion. Scope: the new country.
+	# Liberation contagion: every other country running the colonial-empire JE
+	# feels a 12-month -1.0/mo drain on its stability bar. Independence
+	# elsewhere accelerates the next wave.
+	# One copy per empire at a time. This runs once per country formed, and
+	# Planned Full Decolonization (decolonization_events.401.a, which the AI
+	# takes through ce_planned_decolonization) forms one for every eligible
+	# state in a single effect, so an unguarded add stacked a copy per new
+	# country: one AI liquidation gave every other empire ~20 Colonial Crisis
+	# modifiers, -20 a month on a 0-100 bar (2026-10-10 report). The timed
+	# variable is readable at once by the loop's next pass, which a
+	# has_modifier guard may not be.
+	every_country = {
+		limit = {
+			has_journal_entry = je_colonial_empire
+			NOT = { this = scope:decolonizing_parent }
+			NOT = { this = scope:decolonized_new_country }
+			NOT = { has_variable = decol_liberation_contagion }
+			# Not the overlord of the country it left: its own subject's
+			# release is no contagion from abroad (2026-12-04).
+			NOT = { any_subject_or_below = { this = scope:decolonizing_parent } }
+		}
+		set_variable = { name = decol_liberation_contagion months = 12 }
+		# One notice per copy, so one a year at most; it names the new
+		# country and the empire it left.
+		if = {
+			limit = { exists = scope:decolonizing_parent }
+			post_notification = decol_liberation_contagion_notice
+		}
+		add_modifier = {
+			name = colonial_stability_negative_event
+			months = 12
+		}
+	}
+	if = {
+		limit = {
+			NOT = { scope:decolonizing_parent ?= { has_variable = decol_iw_forming } }
+		}
+		# The Nationalization Question (decolonization_events.15), for every
+		# country formed here (owner ruling, 2026-09-26). Its usual sender,
+		# on_become_independent, is for a subject made independent, which a country
+		# created by create_dynamic_country never was. A week's delay lets the new
+		# country's GDP and foreign-ownership figures, which .15's trigger reads,
+		# settle first. If the engine also sends on_become_independent, the
+		# nationalization_cooldown_var .15 sets in immediate stops a second firing.
+		# The week is waited out in the hidden .81, which has no trigger: .15's
+		# is false while those figures settle, and a delayed event whose trigger
+		# is false when queued seems to be dropped (#1596).
+		trigger_event = { id = decolonization_events.81 days = 7 }
+	}
+}
+
+# apply_decolonization_path's legacy: the former-colony mark, the programme's
 # legacy, and the relations by policy and release type; a country given a
 # legacy hears of it in decolonization_events.22, through the hidden .82 a
 # day later (#1596: .22's trigger reads the legacy modifier added in the same
@@ -829,98 +924,7 @@ form_decolonized_country = { # scope (THIS) is capital state of new country
 		scope:new_country_capital.owner ?= {
 			if = {
 				limit = { NOT = { this = scope:decolonizing_parent } }
-				# Path-dependent legacy applied to a newly decolonized country.
-				# Scope: the new country. form_decolonized_country calls it after
-				# create_dynamic_country returns, not from on_created: a scope saved before the
-				# create (scope:decolonizing_parent) is unset inside on_created, so every
-				# `exists` guard below failed and the whole legacy was skipped (2026-10-05 log
-				# and save: no country it formed held former_overlord or a legacy modifier).
-				# ROOT is the caller's root here, so the new country is
-				# scope:decolonized_new_country.
-				# Reads the decolonizing parent's policy-time variables to decide which
-				# legacy modifier, starting laws/IG clout, and diplomatic relations to apply.
-				#
-				# Relations between the new country and the former colonizer compose two
-				# signals additively:
-				#   1. Parent policy: Iron Fist −50, Commonwealth +30, Quiet Assimilation +15
-				#      (set inside the per-policy if/else_if blocks below).
-				#   2. Release type: round table +25, single grant −10, planned liquidation
-				#      −25 (applied after, reading decolonization_path_* variables on the
-				#      parent set by colonial_empire_buttons.txt). Together: round table
-				#      from a Commonwealth parent → +55 (very friendly); planned from an
-				#      Iron Fist parent → −75 (hostile).
-				#
-				# At the end, also applies a 12-month "liberation contagion" -1.0/mo bar
-				# drain to every other country running the colonial-empire JE, one copy at a
-				# time per empire (decol_liberation_contagion). Produces the historical wave
-				# pattern: India 1947 → Burma, Ceylon, Indonesia.
-				# Last, it sends the new country the Nationalization Question (.15).
-				#
-				# A war of independence (decol_iw_fight, decolonization_war_effects.txt) forms
-				# the rebels with decol_iw_forming on the parent: they get the rebels' marks
-				# (decol_iw_rebels_formed) and the contagion, since the declaration is what
-				# inspires, and the rest waits for the war's end: no former-colony mark (no
-				# post-independence events mid-war), no legacy, no relations, no .15. A lost
-				# war runs decol_iw_aftermath_bloody; talks, and a war that never began, run
-				# decol_path_legacy and send .15 then.
-				save_scope_as = decolonized_new_country
-				if = {
-					limit = { scope:decolonizing_parent ?= { has_variable = decol_iw_forming } }
-					decol_iw_rebels_formed = yes
-				}
-				else = {
-					decol_path_legacy = yes
-				}
-				# apply_decolonization_path's liberation contagion. Scope: the new country.
-				# Liberation contagion: every other country running the colonial-empire JE
-				# feels a 12-month -1.0/mo drain on its stability bar. Independence
-				# elsewhere accelerates the next wave.
-				# One copy per empire at a time. This runs once per country formed, and
-				# Planned Full Decolonization (decolonization_events.401.a, which the AI
-				# takes through ce_planned_decolonization) forms one for every eligible
-				# state in a single effect, so an unguarded add stacked a copy per new
-				# country: one AI liquidation gave every other empire ~20 Colonial Crisis
-				# modifiers, -20 a month on a 0-100 bar (2026-10-10 report). The timed
-				# variable is readable at once by the loop's next pass, which a
-				# has_modifier guard may not be.
-				every_country = {
-					limit = {
-						has_journal_entry = je_colonial_empire
-						NOT = { this = scope:decolonizing_parent }
-						NOT = { this = scope:decolonized_new_country }
-						NOT = { has_variable = decol_liberation_contagion }
-						# Not the overlord of the country it left: its own subject's
-						# release is no contagion from abroad (2026-12-04).
-						NOT = { any_subject_or_below = { this = scope:decolonizing_parent } }
-					}
-					set_variable = { name = decol_liberation_contagion months = 12 }
-					# One notice per copy, so one a year at most; it names the new
-					# country and the empire it left.
-					if = {
-						limit = { exists = scope:decolonizing_parent }
-						post_notification = decol_liberation_contagion_notice
-					}
-					add_modifier = {
-						name = colonial_stability_negative_event
-						months = 12
-					}
-				}
-				if = {
-					limit = {
-						NOT = { scope:decolonizing_parent ?= { has_variable = decol_iw_forming } }
-					}
-					# The Nationalization Question (decolonization_events.15), for every
-					# country formed here (owner ruling, 2026-09-26). Its usual sender,
-					# on_become_independent, is for a subject made independent, which a country
-					# created by create_dynamic_country never was. A week's delay lets the new
-					# country's GDP and foreign-ownership figures, which .15's trigger reads,
-					# settle first. If the engine also sends on_become_independent, the
-					# nationalization_cooldown_var .15 sets in immediate stops a second firing.
-					# The week is waited out in the hidden .81, which has no trigger: .15's
-					# is false while those figures settle, and a delayed event whose trigger
-					# is false when queued seems to be dropped (#1596).
-					trigger_event = { id = decolonization_events.81 days = 7 }
-				}
+				apply_decolonization_path = yes
 				# TE_SELF_CHECK decol_new_country_religion (#1499), once a game
 				# for each kind of parent: the new country holds the religion
 				# passed in (the parent's, read through `.religion`; or, from

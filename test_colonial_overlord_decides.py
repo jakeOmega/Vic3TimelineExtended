@@ -292,7 +292,7 @@ class DeclarationTests(unittest.TestCase):
 
 class ContagionTests(unittest.TestCase):
     def test_the_overlord_is_spared(self):
-        contagion = _norm(_def(EFFECTS, "form_decolonized_country"))
+        contagion = _norm(_def(EFFECTS, "apply_decolonization_path"))
         self.assertIn("NOT = { any_subject_or_below = { this = scope:decolonizing_parent } }", contagion)
 
 

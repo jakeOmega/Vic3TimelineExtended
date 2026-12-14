@@ -1871,8 +1871,8 @@ class LiberationContagionTest(unittest.TestCase):
     def setUp(self):
         decol = _read(DECOLONIZATION)
         # apply_decolonization_path calls the contagion once for every country it forms.
-        self.assertIn("has_journal_entry = je_colonial_empire", _block(decol, "form_decolonized_country"))
-        self.path = _strip_comments(_block(decol, "form_decolonized_country"))
+        self.assertIn("has_journal_entry = je_colonial_empire", _block(decol, "apply_decolonization_path"))
+        self.path = _strip_comments(_block(decol, "apply_decolonization_path"))
 
     def _contagion_blocks(self):
         blocks = []
@@ -1914,8 +1914,8 @@ class DecolonizedCultureScopeTest(unittest.TestCase):
     def setUpClass(cls):
         decol = _read(DECOLONIZATION)
         cls.helper = _strip_comments(_block(decol, "form_decolonized_country"))
-        cls.legacy = _strip_comments(_block(decol, "form_decolonized_country") + _block(decol, "decol_path_legacy")
-                                     + _block(decol, "form_decolonized_country"))
+        cls.legacy = _strip_comments(_block(decol, "apply_decolonization_path") + _block(decol, "decol_path_legacy")
+                                     + _block(decol, "apply_decolonization_path"))
         cls.pick = _strip_comments(_block(decol, "decol_choose_release_culture"))
 
     def test_the_capital_and_parent_are_saved_on_every_call(self):
