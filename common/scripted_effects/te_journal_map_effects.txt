@@ -54,35 +54,31 @@ te_jmap_set_area = {
 			global_var:te_jmap_opt_area ?= 1 # false when unset: a tooltip walks this writing nothing
 			NOT = { has_global_variable = te_jmap_opt_cont }
 		}
-		te_jmap_default_continent = yes
+		# The continent the player's capital stands in; Europe for a country with no capital. Country scope.
+		set_global_variable = { name = te_jmap_opt_cont value = 1 }
+		if = {
+			limit = { capital ?= { te_jmap_in_continent_asia = yes } }
+			set_global_variable = { name = te_jmap_opt_cont value = 2 }
+		}
+		else_if = {
+			limit = { capital ?= { te_jmap_in_continent_africa = yes } }
+			set_global_variable = { name = te_jmap_opt_cont value = 3 }
+		}
+		else_if = {
+			limit = { capital ?= { te_jmap_in_continent_north_america = yes } }
+			set_global_variable = { name = te_jmap_opt_cont value = 4 }
+		}
+		else_if = {
+			limit = { capital ?= { te_jmap_in_continent_south_america = yes } }
+			set_global_variable = { name = te_jmap_opt_cont value = 5 }
+		}
+		else_if = {
+			limit = { capital ?= { te_jmap_in_continent_oceania = yes } }
+			set_global_variable = { name = te_jmap_opt_cont value = 6 }
+		}
 	}
 	te_jmap_apply_options = yes
 	debug_log = "TE_JMAP area $AREA$ date=[TimeKeeper.GetCurrentDate.GetString] (a Map Room option ran: the area's states are marked and the pick's range measured again before the page reopens)"
-}
-
-# The continent the player's capital stands in; Europe for a country with no capital. Country scope.
-te_jmap_default_continent = {
-	set_global_variable = { name = te_jmap_opt_cont value = 1 }
-	if = {
-		limit = { capital ?= { te_jmap_in_continent_asia = yes } }
-		set_global_variable = { name = te_jmap_opt_cont value = 2 }
-	}
-	else_if = {
-		limit = { capital ?= { te_jmap_in_continent_africa = yes } }
-		set_global_variable = { name = te_jmap_opt_cont value = 3 }
-	}
-	else_if = {
-		limit = { capital ?= { te_jmap_in_continent_north_america = yes } }
-		set_global_variable = { name = te_jmap_opt_cont value = 4 }
-	}
-	else_if = {
-		limit = { capital ?= { te_jmap_in_continent_south_america = yes } }
-		set_global_variable = { name = te_jmap_opt_cont value = 5 }
-	}
-	else_if = {
-		limit = { capital ?= { te_jmap_in_continent_oceania = yes } }
-		set_global_variable = { name = te_jmap_opt_cont value = 6 }
-	}
 }
 
 # CONT: 1 Europe, 2 Asia, 3 Africa, 4 North America, 5 South America, 6 Oceania. The continent buttons show only
@@ -1220,7 +1216,34 @@ te_jmap_fp_store = {
 					te_jmap_fp_lead_set = yes
 				}
 			}
-			te_jmap_fp_selfcheck = yes
+			# TE_SELF_CHECK jmap_firm_store (docs/testing/journal-map-modes-playtest.md, check 39). The map rests on a global
+			# variable holding a company, which no other part of the mod keeps (companies are kept in state, container and company
+			# variables). Once a game, at the first store a click asked for (scope:te_jmap_fp_clicked) of a firm with a seat, which
+			# every store marks: OK when the global reads back as the clicked company and its seat's state was marked, BROKEN
+			# otherwise. The fallback, if BROKEN: keep the firm's row container (te_pa_r_firm's holder) in the global and read the
+			# firm through it.
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_jmap_fp_selfcheck_done }
+					exists = scope:te_jmap_fp_clicked
+					scope:te_jmap_fp_clicked = { has_variable = te_pa_seat }
+				}
+				set_global_variable = te_jmap_fp_selfcheck_done
+				if = {
+					limit = {
+						global_var:te_jmap_fp_firm ?= scope:te_jmap_fp_clicked
+						has_global_variable_list = te_jmap_fp_states
+						any_in_global_list = {
+							variable = te_jmap_fp_states
+							has_variable = te_jmap_fp_seat
+						}
+					}
+					debug_log = "TE_SELF_CHECK OK jmap_firm_store states=[GetGlobalVariable('te_jmap_fp_count').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (the chosen firm reads back from the global and its seat's state is marked)"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN jmap_firm_store states=[GetGlobalVariable('te_jmap_fp_count').GetValue|0] (a click chose a firm with a seat, but the global did not read back as it or its seat's state was not marked: the One Firm map is empty; take the fallback in docs/testing/journal-map-modes-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
 		}
 		else = {
 			remove_global_variable = te_jmap_fp_firm
@@ -1405,33 +1428,3 @@ te_jmap_fp_monthly = {
 	}
 }
 
-# TE_SELF_CHECK jmap_firm_store (docs/testing/journal-map-modes-playtest.md, check 39). The map rests on a global
-# variable holding a company, which no other part of the mod keeps (companies are kept in state, container and company
-# variables). Once a game, at the first store a click asked for (scope:te_jmap_fp_clicked) of a firm with a seat, which
-# every store marks: OK when the global reads back as the clicked company and its seat's state was marked, BROKEN
-# otherwise. The fallback, if BROKEN: keep the firm's row container (te_pa_r_firm's holder) in the global and read the
-# firm through it.
-te_jmap_fp_selfcheck = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_jmap_fp_selfcheck_done }
-			exists = scope:te_jmap_fp_clicked
-			scope:te_jmap_fp_clicked = { has_variable = te_pa_seat }
-		}
-		set_global_variable = te_jmap_fp_selfcheck_done
-		if = {
-			limit = {
-				global_var:te_jmap_fp_firm ?= scope:te_jmap_fp_clicked
-				has_global_variable_list = te_jmap_fp_states
-				any_in_global_list = {
-					variable = te_jmap_fp_states
-					has_variable = te_jmap_fp_seat
-				}
-			}
-			debug_log = "TE_SELF_CHECK OK jmap_firm_store states=[GetGlobalVariable('te_jmap_fp_count').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (the chosen firm reads back from the global and its seat's state is marked)"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN jmap_firm_store states=[GetGlobalVariable('te_jmap_fp_count').GetValue|0] (a click chose a firm with a seat, but the global did not read back as it or its seat's state was not marked: the One Firm map is empty; take the fallback in docs/testing/journal-map-modes-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-	}
-}

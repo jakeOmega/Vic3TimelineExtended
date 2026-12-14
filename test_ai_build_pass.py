@@ -180,7 +180,7 @@ class TheOrder(unittest.TestCase):
         self.assertLess(state, start)
         self.assertLess(start, build)
         self.assertIn("set_variable = { name = te_ai_build_pass_recent value = yes days = 45 }", queue)
-        self.assertIn("te_ai_build_pass_count_effect = yes", queue)
+        self.assertIn("NOT = { has_variable = te_ai_build_pass_count }", queue)
 
     def test_the_follow_comes_first_and_the_month_of_waiting_last(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_build_pass_effect"))

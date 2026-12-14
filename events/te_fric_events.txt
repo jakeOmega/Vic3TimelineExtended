@@ -10,7 +10,36 @@ te_fric.1 = {
 	immediate = {
 		every_scope_state = {
 			limit = { has_variable = te_fr_u2_want }
-			te_fric_selfcheck_support_verdict = yes
+			# THIS = a state holding te_fr_u2_want (te_fric.1, a week after te_fric_selfcheck_support_arm): the engine's
+			# cultural-majority support multiplier against the one wanted, to 0.01 (other lines may have moved in the week: a
+			# BROKEN line names both figures).
+			set_variable = { name = te_fr_u2_now value = modifier:state_pop_support_movement_cultural_majority_mult }
+			set_local_variable = {
+				name = te_fr_u2d
+				value = {
+					value = var:te_fr_u2_now
+					subtract = var:te_fr_u2_want
+				}
+			}
+			if = {
+				limit = { local_var:te_fr_u2d < 0 }
+				set_local_variable = {
+					name = te_fr_u2d
+					value = {
+						value = local_var:te_fr_u2d
+						multiply = -1
+					}
+				}
+			}
+			if = {
+				limit = { local_var:te_fr_u2d <= 0.01 }
+				debug_log = "TE_SELF_CHECK OK friction_support_read state=[THIS.GetState.GetNameNoFormatting] read=[THIS.Var('te_fr_u2_now').GetValue|3] want=[THIS.Var('te_fr_u2_want').GetValue|3] (the state sums the four modifiers' support lines at their multipliers) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN friction_support_read state=[THIS.GetState.GetNameNoFormatting] read=[THIS.Var('te_fr_u2_now').GetValue|3] want=[THIS.Var('te_fr_u2_want').GetValue|3] (the state's sum is not the four modifiers at their multipliers, or another line moved in the week; the fallback is a ladder of static modifiers at tenths: cultural_friction.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_variable = te_fr_u2_now
+			remove_variable = te_fr_u2_want
 		}
 	}
 }

@@ -36,15 +36,3 @@
 # te_history_record_banking_effects.txt does it.
 # ============================================================================
 
-# One sample per metric per month, taken from je_global_warming's monthly pulse.
-# Scope: country
-te_history_record_global_warming_samples = {
-	if = {
-		limit = {
-			has_game_rule = global_warming_enabled
-			has_journal_entry = je_global_warming
-		}
-		te_history_record_sample = { METRIC = gw_temp  VALUE = temperature_anomaly_display }
-		te_history_record_sample = { METRIC = gw_share VALUE = gw_share_pct_display }
-	}
-}

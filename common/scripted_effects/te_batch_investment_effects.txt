@@ -158,39 +158,35 @@ te_bi_try_batch = {
 		}
 		if = {
 			limit = { can_queue_building_levels = local_var:te_bi_n }
-			te_bi_place = yes
+			# Building scope: queue local_var:te_bi_n levels of this building. te_bi_placing is up while the levels are queued, so
+			# the hook passes over each of them; it holds the count of those that came back.
+			#
+			# The self-check's START line goes out before the first batch of two levels or more, not after: nothing in the mod has
+			# queued construction from inside a construction hook before, and if the engine cannot take it the game stops here
+			# with that line the last of its kind in debug.log.
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_bi_checked_queue }
+					local_var:te_bi_n >= 2
+				}
+				set_global_variable = { name = te_bi_log_asked value = local_var:te_bi_n }
+				debug_log = "TE_SELF_CHECK START batch_invest_queue asked=[SCOPE.ScriptValue('te_bi_log_asked_g')|0] (a first batch is about to be queued from inside on_start_expanding_building; two verdict lines follow, batch_invest_queue and batch_invest_reentry. None, and the game gone: the engine does not take a level queued from inside its own hook. One: the engine dropped a templated line)"
+			}
+			set_local_variable = { name = te_bi_did value = 0 }
+			set_global_variable = { name = te_bi_placing value = 0 }
+			te_bi_queue_batch = yes
+			owner = { te_bi_after_batch = yes }
+			remove_global_variable = te_bi_placing
+			if = {
+				limit = { has_global_variable = te_bi_nested_queue }
+				remove_global_variable = te_bi_nested_queue
+			}
 		}
 		else = {
 			owner = {
 				change_variable = { name = te_bi_capped add = 1 }
 			}
 		}
-	}
-}
-
-# Building scope: queue local_var:te_bi_n levels of this building. te_bi_placing is up while the levels are queued, so
-# the hook passes over each of them; it holds the count of those that came back.
-#
-# The self-check's START line goes out before the first batch of two levels or more, not after: nothing in the mod has
-# queued construction from inside a construction hook before, and if the engine cannot take it the game stops here
-# with that line the last of its kind in debug.log.
-te_bi_place = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_bi_checked_queue }
-			local_var:te_bi_n >= 2
-		}
-		set_global_variable = { name = te_bi_log_asked value = local_var:te_bi_n }
-		debug_log = "TE_SELF_CHECK START batch_invest_queue asked=[SCOPE.ScriptValue('te_bi_log_asked_g')|0] (a first batch is about to be queued from inside on_start_expanding_building; two verdict lines follow, batch_invest_queue and batch_invest_reentry. None, and the game gone: the engine does not take a level queued from inside its own hook. One: the engine dropped a templated line)"
-	}
-	set_local_variable = { name = te_bi_did value = 0 }
-	set_global_variable = { name = te_bi_placing value = 0 }
-	te_bi_queue_batch = yes
-	owner = { te_bi_after_batch = yes }
-	remove_global_variable = te_bi_placing
-	if = {
-		limit = { has_global_variable = te_bi_nested_queue }
-		remove_global_variable = te_bi_nested_queue
 	}
 }
 
@@ -355,25 +351,21 @@ te_bi_monthly = {
 	}
 	else_if = {
 		limit = { NOT = { has_variable = te_bi_watch } }
-		te_bi_watch_start = yes
+		# Country scope: start counting this country's picks. Every variable the hook reads is set here, together, and
+		# te_bi_clear removes them together, so has_variable = te_bi_watch stands for all of them. They are country variables
+		# and no lists, so a revolution's winner inherits them and carries on.
+		set_variable = te_bi_watch
+		set_variable = {
+			name = te_bi_seen
+			value = construction_queue_num_queued_private_levels
+		}
+		set_variable = { name = te_bi_months_on value = 0 }
+		set_variable = { name = te_bi_blind_months value = 0 }
+		te_bi_reset_month = yes
 	}
 	else = {
 		te_bi_month_end = yes
 	}
-}
-
-# Country scope: start counting this country's picks. Every variable the hook reads is set here, together, and
-# te_bi_clear removes them together, so has_variable = te_bi_watch stands for all of them. They are country variables
-# and no lists, so a revolution's winner inherits them and carries on.
-te_bi_watch_start = {
-	set_variable = te_bi_watch
-	set_variable = {
-		name = te_bi_seen
-		value = construction_queue_num_queued_private_levels
-	}
-	set_variable = { name = te_bi_months_on value = 0 }
-	set_variable = { name = te_bi_blind_months value = 0 }
-	te_bi_reset_month = yes
 }
 
 te_bi_reset_month = {

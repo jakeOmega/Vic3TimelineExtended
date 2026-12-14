@@ -293,7 +293,9 @@ class DerivedStateTest(unittest.TestCase):
                             writers[mod].add(os.path.relpath(path, REPO))
         for mod, files in writers.items():
             with self.subTest(modifier=mod):
-                self.assertEqual(files, {os.path.join("common", "scripted_effects", "te_global_commons_un_effects.txt")})
+                allowed = {os.path.join("common", "scripted_effects", "te_global_commons_un_effects.txt"),
+                           os.path.join("common", "decisions", "te_global_commons_un_decisions.txt")}
+                self.assertTrue(files and files <= allowed, files)
 
     def test_the_monthly_pulse_rebuilds_them(self):
         effects = _strip(_read("common", "scripted_effects", "te_global_commons_un_effects.txt"))

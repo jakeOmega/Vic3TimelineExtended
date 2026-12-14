@@ -174,20 +174,16 @@ te_ai_build_pass_queue = {
 			start_building_construction = $BUILDING$
 		}
 		set_variable = { name = te_ai_build_pass_recent value = yes days = 45 }
-		te_ai_build_pass_count_effect = yes
-	}
-}
-
-# Country scope: the levels the pass has queued for the country since the game began, which the AI probe reads
-# (cm_pass).
-te_ai_build_pass_count_effect = {
-	if = {
-		limit = {
-			NOT = { has_variable = te_ai_build_pass_count }
+		# Country scope: the levels the pass has queued for the country since the game began, which the AI probe reads
+		# (cm_pass).
+		if = {
+			limit = {
+				NOT = { has_variable = te_ai_build_pass_count }
+			}
+			set_variable = { name = te_ai_build_pass_count value = 0 }
 		}
-		set_variable = { name = te_ai_build_pass_count value = 0 }
+		change_variable = { name = te_ai_build_pass_count add = 1 }
 	}
-	change_variable = { name = te_ai_build_pass_count add = 1 }
 }
 
 # Country scope, just before the pass queues: what it follows until the level is built or gone. The base is the

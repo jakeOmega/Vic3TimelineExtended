@@ -843,7 +843,7 @@ class TestCountryStep(unittest.TestCase):
                 lines = [t for _s, t in eng.logs if t.startswith("TE_FRICTION ")]
                 self.assertEqual(len(lines), want)
         # the twin's log reader reads the line's shape
-        fields = re.findall(r"(\w+)=\[", flat(block_text(EFFECTS, "te_fric_country_log")))
+        fields = re.findall(r"(\w+)=\[", flat(block_text(EFFECTS, "te_fric_country_step")))
         self.assertEqual(fields, ["tag", "f", "B", "s", "acc", "X", "gap", "m", "Xe", "date"])
         sample = ("TE_FRICTION tag=USA f=4.00 B=2.50 s=100.0 acc=35.0 X=0.710 gap=-1.00 m=1.100 Xe=0.781 "
                   "date=1850.1.1")

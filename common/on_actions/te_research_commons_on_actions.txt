@@ -88,7 +88,14 @@ te_rc_on_acquired = {
 					te_rc_in_commons = yes
 					NOT = { has_variable = te_rc_granted_recent }
 				}
-				te_rc_share_acquired = yes
+				# Country scope, a member or leader of a Research Commons that acquired a
+				# technology by research, spread or an event (not a grant: the caller skips a
+				# country holding te_rc_granting). Runs the whole ladder at once, which shares
+				# the technology whatever add_technology_researched does with a scope (§ 11
+				# fact 7: unread, so the ladder's literal keys are used) and honors the
+				# generator's exclusion list, which a scope can't be tested against. Cost: one
+				# pass, 738 any_power_bloc_member checks, per acquisition.
+				power_bloc = { te_rc_sync_pass = yes }
 			}
 		}
 	}

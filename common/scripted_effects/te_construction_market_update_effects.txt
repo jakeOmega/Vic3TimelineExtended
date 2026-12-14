@@ -528,7 +528,20 @@ te_construction_market_site_crew = {
 					limit = {
 						NOT = { has_variable = te_cm_site_crew_uncut }
 					}
-					te_construction_market_add_crew_cut = yes
+					# State scope. The modifier and the variable that says it is there go on and
+					# come off together, so that nothing has to ask has_modifier.
+					if = {
+						limit = {
+							NOT = { has_variable = te_cm_site_crew_cut }
+						}
+						add_modifier = {
+							name = te_construction_market_crew_modifier
+						}
+						set_variable = {
+							name = te_cm_site_crew_cut
+							value = 1
+						}
+					}
 				}
 			}
 			# Cut by a purchase button, between two weekly passes: the next
@@ -568,23 +581,6 @@ te_construction_market_site_crew = {
 	else = {
 		state = {
 			te_construction_market_clear_crew = yes
-		}
-	}
-}
-
-# State scope. The modifier and the variable that says it is there go on and
-# come off together, so that nothing has to ask has_modifier.
-te_construction_market_add_crew_cut = {
-	if = {
-		limit = {
-			NOT = { has_variable = te_cm_site_crew_cut }
-		}
-		add_modifier = {
-			name = te_construction_market_crew_modifier
-		}
-		set_variable = {
-			name = te_cm_site_crew_cut
-			value = 1
 		}
 	}
 }
@@ -779,88 +775,6 @@ te_cm_site_delivery_selfcheck_arm = {
 	}
 }
 
-te_construction_market_update_price_stabilizer = {
-	# if = {
-	# 	limit = {
-	# 		NOT = {
-	# 			has_variable = te_construction_market_price_stabilizer
-	# 		}
-	# 	}
-	set_variable = {
-		name = te_construction_market_price_stabilizer
-		value = te_construction_market_price_stabilizer_next_value
-	}
-	# }
-	# else = {
-
-	# 	if = {
-	# 		limit = { var:te_construction_market_price_stabilizer < te_construction_market_price }
-	# 		change_variable = {
-	# 			name = te_construction_market_price_stabilizer
-	# 			add = 10
-	# 		}
-	# 	}
-	# 	else = {
-	# 		change_variable = {
-	# 			name = te_construction_market_price_stabilizer
-	# 			subtract = 10
-	# 		}
-	# 	}
-	# }
-}
-
-# Fixed Budget mode: move the quantity the budget buys 1 / N of the way toward
-# budget / this week's price (te_construction_market_budget_quantity_next_value;
-# why only part of the way, and how N follows the market:
-# te_construction_market_target_values.txt). Runs in the weekly pulse after the
-# price stabilizer and before the sites are sized.
-te_construction_market_update_budget_quantity = {
-	if = {
-		limit = {
-			te_construction_market_budget_mode_on = yes
-		}
-		set_variable = {
-			name = te_construction_market_budget_quantity
-			value = te_construction_market_budget_quantity_next_value
-		}
-	}
-}
-
-
-# Construction panel mode buttons. Each carries the purchase over, so the
-# switch itself changes nothing that week: Fixed Budget starts from what the
-# purchase costs now (te_construction_market_budget_seed), Fixed Quantity from
-# the quantity the budget is buying now. The two effects write the variable
-# before changing the mode, because te_construction_market_public_setting reads
-# the mode.
-te_construction_market_switch_to_budget_mode = {
-	te_construction_market_init_target = yes
-	set_variable = {
-		name = te_construction_market_public_budget
-		value = te_construction_market_budget_seed
-	}
-	set_variable = {
-		name = te_construction_market_budget_quantity
-		value = te_construction_market_budget_seed_quantity
-	}
-	set_variable = te_construction_market_budget_mode
-	te_construction_market_country_update_private_share = yes
-	te_construction_market_apply_per_site_modifier = yes
-}
-
-te_construction_market_switch_to_quantity_mode = {
-	te_construction_market_init_target = yes
-	set_variable = {
-		name = te_construction_market_public_target
-		value = {
-			value = te_construction_market_public_setting
-			round = yes
-		}
-	}
-	remove_variable = te_construction_market_budget_mode
-	te_construction_market_country_update_private_share = yes
-	te_construction_market_apply_per_site_modifier = yes
-}
 
 
 # Fixed Budget +/- buttons: change the weekly budget by $AMOUNT$ (negative to

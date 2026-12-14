@@ -294,17 +294,6 @@ te_rc_selfcheck_entry_add = {
 
 # ---- A technology acquired on its own ----------------------------------------
 
-# Country scope, a member or leader of a Research Commons that acquired a
-# technology by research, spread or an event (not a grant: the caller skips a
-# country holding te_rc_granting). Runs the whole ladder at once, which shares
-# the technology whatever add_technology_researched does with a scope (§ 11
-# fact 7: unread, so the ladder's literal keys are used) and honors the
-# generator's exclusion list, which a scope can't be tested against. Cost: one
-# pass, 738 any_power_bloc_member checks, per acquisition.
-te_rc_share_acquired = {
-	power_bloc = { te_rc_sync_pass = yes }
-}
-
 # ---- Leaving -----------------------------------------------------------------
 
 # Country scope: je_research_commons ended (its invalid outcome: no longer in a
@@ -329,7 +318,14 @@ te_rc_entry_ended = {
 te_rc_detect_leaver = {
 	if = {
 		limit = { te_rc_has_left_commons = yes }
-		te_rc_start_institutes_left_behind = yes
+		# Country scope: Institutes Left Behind starts, at full strength for ten years
+		# falling to nothing (design § 6.4: the country keeps what it learned, since
+		# script can't take a technology away).
+		set_variable = { name = te_rc_ilb_months value = 120 }
+		# Today's monthly step skips it: one apply a day (te_rc_monthly_country).
+		set_variable = { name = te_rc_ilb_new days = 1 }
+		te_rc_ilb_apply = yes
+		debug_log = "TE_RC left country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] (Institutes Left Behind for 120 months)"
 	}
 	if = {
 		limit = {
@@ -343,17 +339,6 @@ te_rc_detect_leaver = {
 		remove_variable = te_rc_production
 		remove_variable = te_rc_paid_months
 	}
-}
-
-# Country scope: Institutes Left Behind starts, at full strength for ten years
-# falling to nothing (design § 6.4: the country keeps what it learned, since
-# script can't take a technology away).
-te_rc_start_institutes_left_behind = {
-	set_variable = { name = te_rc_ilb_months value = 120 }
-	# Today's monthly step skips it: one apply a day (te_rc_monthly_country).
-	set_variable = { name = te_rc_ilb_new days = 1 }
-	te_rc_ilb_apply = yes
-	debug_log = "TE_RC left country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] (Institutes Left Behind for 120 months)"
 }
 
 # Country scope: the dynamic-modifier pattern's one refresh. The old copy goes

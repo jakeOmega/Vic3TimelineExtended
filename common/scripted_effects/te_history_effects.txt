@@ -98,34 +98,30 @@ te_history_touch_month = {
 			add_to_variable_list = { name = te_hist target = scope:te_hist_new }
 			set_variable = { name = te_hist_cur value = scope:te_hist_new }
 			set_variable = { name = te_hist_cur_i value = var:te_hist_now_i }
-			te_history_prune_samples = yes
+			# Evict the oldest sample once the list is over cap. Exactly one sample is
+			# added per month, so removing one per creation keeps the list at the cap.
+			# `order_by` rather than raw list position, so eviction is correct however the
+			# engine orders the underlying list.
+			# Scope: country
+			if = {
+				# `any_in_*list = { count >= N }` rather than `*variable_list_size`: in 1.14
+				# the engine rejects that trigger's documented `target` key at load
+				# ("Failed to read 'target'"), so the limit never passed. N is cap + 1.
+				limit = { any_in_list = { variable = te_hist count >= 241 has_tag = te_hist_sample } } # te_history_sample_cap + 1
+				ordered_in_list = {
+					variable = te_hist
+					position = 0
+					order_by = te_history_sample_order
+					save_scope_as = te_hist_evicted
+				}
+				if = {
+					limit = { exists = scope:te_hist_evicted }
+					remove_list_variable = { name = te_hist target = scope:te_hist_evicted }
+					scope:te_hist_evicted = { destroy_container = yes }
+					te_history_sort_samples = yes
+				}
+			}
 			te_history_refresh_since = yes
-		}
-	}
-}
-
-# Evict the oldest sample once the list is over cap. Exactly one sample is
-# added per month, so removing one per creation keeps the list at the cap.
-# `order_by` rather than raw list position, so eviction is correct however the
-# engine orders the underlying list.
-# Scope: country
-te_history_prune_samples = {
-	if = {
-		# `any_in_*list = { count >= N }` rather than `*variable_list_size`: in 1.14
-		# the engine rejects that trigger's documented `target` key at load
-		# ("Failed to read 'target'"), so the limit never passed. N is cap + 1.
-		limit = { any_in_list = { variable = te_hist count >= 241 has_tag = te_hist_sample } } # te_history_sample_cap + 1
-		ordered_in_list = {
-			variable = te_hist
-			position = 0
-			order_by = te_history_sample_order
-			save_scope_as = te_hist_evicted
-		}
-		if = {
-			limit = { exists = scope:te_hist_evicted }
-			remove_list_variable = { name = te_hist target = scope:te_hist_evicted }
-			scope:te_hist_evicted = { destroy_container = yes }
-			te_history_sort_samples = yes
 		}
 	}
 }

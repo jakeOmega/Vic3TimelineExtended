@@ -1569,7 +1569,48 @@ un_chamber_regime_lines = {
 	# The seabed under the Law of the Sea (the Global Commons, §3): our standing
 	# under the regime, read from variables and the hooks, so it is a line of
 	# its own under the convention's.
-	un_chamber_seabed_lines = yes
+	# Our standing on the seabed under the Law of the Sea (§3), under the
+	# convention's own line, once its seabed terms are awake: the regime, then our
+	# part in it (royalties paid, the reserved half, a defection and its five
+	# years). Read-only; it reads only modifiers and variables, since the chamber
+	# re-renders it every frame (no level count here).
+	# Scope: country (a member)
+	if = {
+		limit = {
+			te_seabed_terms_awake = yes
+			te_seabed_itlos_ratified = yes
+		}
+		if = {
+			limit = { te_seabed_regime_is_regulated = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_regulated
+		}
+		else_if = {
+			limit = { te_seabed_regime_is_scramble = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_scramble
+		}
+		else = {
+			custom_tooltip_no_bullet = je_un_chamber_seabed_open
+		}
+		if = {
+			limit = { te_seabed_royalty_paying = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_royalty
+		}
+		if = {
+			limit = { te_seabed_on_unilateral = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_defected
+		}
+		else_if = {
+			limit = { te_seabed_party_cooling = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_cooling
+		}
+		else_if = {
+			limit = {
+				te_seabed_regime_is_regulated = yes
+				te_seabed_reserved_half_eligible = yes
+			}
+			custom_tooltip_no_bullet = je_un_chamber_seabed_reserved
+		}
+	}
 	un_chamber_convention_line = { CONVENTION = physical_protection LINE = je_un_chamber_conv_physical_protection }
 	un_chamber_convention_line = { CONVENTION = narcotics_control LINE = je_un_chamber_conv_narcotics }
 	un_chamber_convention_line = { CONVENTION = cultural_diversity LINE = je_un_chamber_conv_cultural_diversity }

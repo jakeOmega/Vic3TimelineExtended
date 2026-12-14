@@ -533,7 +533,7 @@ class ConventionTests(unittest.TestCase):
             with self.subTest(modifier=modifier):
                 expected = {"un_conventions_end"}
                 if modifier == "un_antarctic_treaty_modifier":
-                    expected |= {"te_antarctic_treaty_denounce", "te_antarctic_treaty_lapse"}
+                    expected |= {"te_decision_denounce_antarctic_treaty", "te_gc_un_global_monthly"}
                 self.assertEqual(clears.get(modifier), expected)
 
     def test_the_regime_layer_no_longer_rescales_them(self):

@@ -122,7 +122,15 @@ je_covert_warfare = {
 
 	on_monthly_pulse = {
 		effect = {
-			te_scaling_inherited_selfcheck_rebel_entry = yes		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
+			# Country scope: Covert Warfare's monthly pulse. Marks rebels who run an
+			# entry of their own, which scaling_inherited must not count.
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_sc_scaling_inherited_done }
+					is_revolutionary = yes
+				}
+				set_variable = te_sc_cw_rebel_entry
+			}		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
 			# ---- AI Funding Management ----
 			# AI automatically manages funding level based on financial health,
 			# strategic need, active operations, and cost awareness.

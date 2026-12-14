@@ -45,7 +45,7 @@ DEMOG = ("common", "scripted_effects", "te_demog_history_effects.txt")
 # KEY -> what the call must pass, read off the store's own helpers.
 STORES = {
     "hist": {"LIST": "te_hist", "TMP": "te_hist_tmp", "TAG": "te_hist_sample",
-             "PRUNE": "te_history_prune_samples", "SOURCE": HISTORY},
+             "PRUNE": "te_history_touch_month", "SOURCE": HISTORY},
     "dg": {"LIST": "te_dg_hist", "TMP": "te_dg_hist_tmp", "TAG": "te_dg_hist_sample",
            "PRUNE": "te_demog_history_record", "SOURCE": DEMOG},
 }
@@ -121,7 +121,7 @@ class StoreTests(unittest.TestCase):
                 break
             i += 1
         loop = body[m.end():i]
-        for name in ("$PRUNE$", "te_history_prune_samples", "te_demog_history_record",
+        for name in ("$PRUNE$", "te_history_touch_month", "te_demog_history_record",
                      "te_history_sort_samples", "te_demog_history_sort", "te_history_cw_sort"):
             with self.subTest(called=name):
                 self.assertNotIn(name, loop)
@@ -145,7 +145,7 @@ class StoreTests(unittest.TestCase):
 class SelfCheckTests(unittest.TestCase):
     def test_both_lines_say_ok_and_broken_once_a_game(self):
         text = _read(*EFFECTS)
-        read = _block(text, "te_history_cw_selfcheck_read")
+        read = _block(text, "te_history_repair_after_civil_war")
         kept = _block(text, "te_history_cw_selfcheck_kept")
         for verdict in ("OK", "BROKEN"):
             with self.subTest(verdict=verdict):

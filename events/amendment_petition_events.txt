@@ -1927,7 +1927,23 @@ amendment_petition_events.19 = {
 
 	option = { # The duty pays the stake
 		name = amendment_petition_events.19.a
-		te_inh_swap_duties_for_endowment = { SPONSOR = scope:petition_sponsor_ig }
+		# Country scope. Swap Estate Duties for the Birthright Endowment on the law
+		# in force (the Endowment petition, amendment_petition_events.19). The
+		# Endowment goes on first, so its `possible` (which does not ask about the
+		# duty) is read with the duty still there; whether add_amendment sees a
+		# removal made earlier in the same block is not known (spec §9), and this
+		# order makes it not matter. SPONSOR is the sponsoring interest group.
+		active_law:lawgroup_inheritance ?= {
+			add_amendment = {
+				type = amendment_birthright_endowment
+				sponsor = scope:petition_sponsor_ig
+				cooldown = 60
+			}
+			random_scope_amendment = {
+				limit = { amendment_type:amendment_estate_duties ?= this.type }
+				remove_amendment = yes
+			}
+		}
 		scope:petition_sponsor_ig = {
 			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
 		}
