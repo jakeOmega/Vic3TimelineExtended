@@ -225,7 +225,11 @@ te_debug_nuclear.3 = { # REVIEWED 2026-09-26: console-only test event (`event te
 		name = te_debug_nuclear.3.c
 		custom_tooltip = {
 			text = te_debug_nuclear.3.tt_age
-			nd_taboo_debug_age_clock = yes
+			# Console only: ten more years without use.
+			if = {
+				limit = { has_global_variable = nd_taboo }
+				change_global_variable = { name = nd_taboo_quiet_years add = 10 }
+			}
 		}
 	}
 	# The world's monthly step now (the one console exception to its

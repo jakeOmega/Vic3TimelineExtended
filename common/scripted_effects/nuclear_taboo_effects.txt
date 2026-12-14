@@ -266,14 +266,6 @@ nd_taboo_debug_set = {
 	set_global_variable = { name = nd_taboo_band value = nd_taboo_band_value }
 }
 
-# Console only: ten more years without use.
-nd_taboo_debug_age_clock = {
-	if = {
-		limit = { has_global_variable = nd_taboo }
-		change_global_variable = { name = nd_taboo_quiet_years add = 10 }
-	}
-}
-
 # The Assembly's verdict on a nuclear use (spec §7.3), from un_vote.2's option
 # on a condemnation of a country the docket took up for a nuclear strike
 # (nd_taboo_verdict_pending). PASSED = yes: the world said no. PASSED = no —
@@ -420,55 +412,6 @@ nd_taboo_refresh_treaty_ceiling = {
 			}
 		}
 		remove_variable = nd_tb_new_ceiling
-	}
-}
-
-# The UN Treaty on the Prohibition of Nuclear Weapons (redesign phase 7,
-# docs/systems/un_redesign_design.md §0.12 item 8). A party is held to its
-# arsenal at ratification, a fifth less every five years and nothing after 25
-# (nd_taboo_ban_ceiling_now_value); a party that held none may build none.
-# The ceiling is its own variable, nd_tpnw_ceiling, never nd_treaty_ceiling,
-# which nd_taboo_refresh_treaty_ceiling rebuilds from the treaty articles every
-# month: the lowest of the three binds (nd_taboo_effective_ceiling_value), so
-# the ban never lifts a lower ceiling another treaty or our own set. The
-# arsenal is recorded the first month we are a party, and the clock counts
-# from then, while the UN is above Moribund. Leaving the treaty while it
-# stands (leaving the UN) is a walk-out, as leaving an arms-control treaty
-# is; its lapse with the UN's dissolution is not.
-# Scope: country (nd_taboo_country_monthly).
-nd_taboo_refresh_ban_ceiling = {
-	if = {
-		limit = { nd_taboo_is_ban_party = yes }
-		if = {
-			limit = { NOT = { has_variable = nd_tpnw_base } }
-			set_variable = { name = nd_tpnw_base value = nd_stockpile }
-			set_variable = { name = nd_tpnw_months value = 0 }
-		}
-		# The clock stands still while the UN is Moribund, where every
-		# convention is dormant (un_convention_multiplier): the ceiling holds
-		# but does not step down.
-		else_if = {
-			limit = { NOT = { un_tier_is_moribund = yes } }
-			change_variable = { name = nd_tpnw_months add = 1 }
-		}
-		set_variable = { name = nd_tpnw_ceiling value = nd_taboo_ban_ceiling_now_value }
-	}
-	else_if = {
-		limit = { has_variable = nd_tpnw_base }
-		if = {
-			limit = { has_global_variable = un_agency_tpnw }
-			nd_taboo_ledger_add_weighted = { POINTS = nd_taboo_ledger_walkout }
-			debug_log = "TE_TABOO: a party left the Prohibition Treaty"
-		}
-		remove_variable = nd_tpnw_base
-		if = {
-			limit = { has_variable = nd_tpnw_months }
-			remove_variable = nd_tpnw_months
-		}
-		if = {
-			limit = { has_variable = nd_tpnw_ceiling }
-			remove_variable = nd_tpnw_ceiling
-		}
 	}
 }
 
@@ -701,42 +644,6 @@ nd_taboo_dismantle_complete = {
 	debug_log = "TE_TABOO: an arsenal was dismantled"
 }
 
-# nuclear_taboo.20's option: what the world gives a country that gave the bomb
-# up of its own accord — more the more it has come to fear the weapon.
-# nd_taboo_renounce_mult is set by the event's immediate, so the option's
-# preview shows the right prestige.
-nd_taboo_renunciation_rewards = {
-	add_modifier = {
-		name = nd_taboo_renunciation_prestige
-		years = 20
-		is_decaying = yes
-		multiplier = root.var:nd_taboo_renounce_mult
-	}
-	custom_tooltip = {
-		text = nd_taboo_tt_renounce_relations
-		every_country = {
-			limit = { NOT = { this = ROOT } }
-			change_relations = { country = ROOT value = nd_taboo_renounce_relations_value }
-		}
-	}
-	every_interest_group = {
-		limit = { nd_ig_is_restraint = yes }
-		add_modifier = {
-			name = ig_approval_positive_modifier
-			days = normal_modifier_time
-			is_decaying = yes
-		}
-	}
-	every_interest_group = {
-		limit = { nd_ig_is_hawk = yes }
-		add_modifier = {
-			name = ig_approval_negative_modifier
-			days = normal_modifier_time
-			is_decaying = yes
-		}
-	}
-}
-
 # The AI's arsenal (spec §5.4), flagged every sixth month by
 # nd_ai_review_posture and run from nd_taboo_country_monthly before its one
 # refresh of the hold, so it calls the cores and never refreshes itself.
@@ -827,7 +734,52 @@ nd_taboo_country_monthly = {
 		# ---- the ceiling an arms-control treaty sets us, and walk-outs ----
 		nd_taboo_refresh_treaty_ceiling = yes
 		# ---- the UN Prohibition Treaty's ceiling (redesign phase 7) ----
-		nd_taboo_refresh_ban_ceiling = yes
+		# The UN Treaty on the Prohibition of Nuclear Weapons (redesign phase 7,
+		# docs/systems/un_redesign_design.md §0.12 item 8). A party is held to its
+		# arsenal at ratification, a fifth less every five years and nothing after 25
+		# (nd_taboo_ban_ceiling_now_value); a party that held none may build none.
+		# The ceiling is its own variable, nd_tpnw_ceiling, never nd_treaty_ceiling,
+		# which nd_taboo_refresh_treaty_ceiling rebuilds from the treaty articles every
+		# month: the lowest of the three binds (nd_taboo_effective_ceiling_value), so
+		# the ban never lifts a lower ceiling another treaty or our own set. The
+		# arsenal is recorded the first month we are a party, and the clock counts
+		# from then, while the UN is above Moribund. Leaving the treaty while it
+		# stands (leaving the UN) is a walk-out, as leaving an arms-control treaty
+		# is; its lapse with the UN's dissolution is not.
+		# Scope: country (nd_taboo_country_monthly).
+		if = {
+			limit = { nd_taboo_is_ban_party = yes }
+			if = {
+				limit = { NOT = { has_variable = nd_tpnw_base } }
+				set_variable = { name = nd_tpnw_base value = nd_stockpile }
+				set_variable = { name = nd_tpnw_months value = 0 }
+			}
+			# The clock stands still while the UN is Moribund, where every
+			# convention is dormant (un_convention_multiplier): the ceiling holds
+			# but does not step down.
+			else_if = {
+				limit = { NOT = { un_tier_is_moribund = yes } }
+				change_variable = { name = nd_tpnw_months add = 1 }
+			}
+			set_variable = { name = nd_tpnw_ceiling value = nd_taboo_ban_ceiling_now_value }
+		}
+		else_if = {
+			limit = { has_variable = nd_tpnw_base }
+			if = {
+				limit = { has_global_variable = un_agency_tpnw }
+				nd_taboo_ledger_add_weighted = { POINTS = nd_taboo_ledger_walkout }
+				debug_log = "TE_TABOO: a party left the Prohibition Treaty"
+			}
+			remove_variable = nd_tpnw_base
+			if = {
+				limit = { has_variable = nd_tpnw_months }
+				remove_variable = nd_tpnw_months
+			}
+			if = {
+				limit = { has_variable = nd_tpnw_ceiling }
+				remove_variable = nd_tpnw_ceiling
+			}
+		}
 		# ---- dismantling, or warheads above the ceiling that binds ----
 		if = {
 			limit = { nd_taboo_is_dismantling = yes }
@@ -841,7 +793,20 @@ nd_taboo_country_monthly = {
 			nd_taboo_retire_step = yes
 		}
 		nd_taboo_refresh_held = yes
-		nd_taboo_record_history = yes
+		# Two monthly series for the panel's chart, stored per tracked country for the
+		# reason the UN authority and global-warming series are (te_history_chart
+		# reads the country's own list; te_history_global_warming_effects.txt). No
+		# markers: the store's pips are shared with other systems and would go
+		# unexplained. te_history_record_sample gates on te_history_country_is_tracked
+		# itself. Scope: country (nd_taboo_country_monthly).
+		if = {
+			limit = {
+				has_global_variable = nd_taboo
+				has_global_variable = nd_taboo_target
+			}
+			te_history_record_sample = { METRIC = nd_taboo VALUE = global_var:nd_taboo }
+			te_history_record_sample = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }
+		}
 	}
 	# ---- a run as the taboo-breaker that has lapsed: its stamps go
 	# (nd_taboo_breaker_note_use). Outside the birth guard, which they
@@ -859,23 +824,6 @@ nd_taboo_country_monthly = {
 			NOT = { has_variable = nd_taboo_breaker_last_use }
 		}
 		remove_variable = nd_taboo_breaker_price
-	}
-}
-
-# Two monthly series for the panel's chart, stored per tracked country for the
-# reason the UN authority and global-warming series are (te_history_chart
-# reads the country's own list; te_history_global_warming_effects.txt). No
-# markers: the store's pips are shared with other systems and would go
-# unexplained. te_history_record_sample gates on te_history_country_is_tracked
-# itself. Scope: country (nd_taboo_country_monthly).
-nd_taboo_record_history = {
-	if = {
-		limit = {
-			has_global_variable = nd_taboo
-			has_global_variable = nd_taboo_target
-		}
-		te_history_record_sample = { METRIC = nd_taboo VALUE = global_var:nd_taboo }
-		te_history_record_sample = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }
 	}
 }
 
