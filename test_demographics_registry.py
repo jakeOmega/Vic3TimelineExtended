@@ -6201,14 +6201,13 @@ class TestHistory(unittest.TestCase):
         self.assertIn("name = $TO$", body)
 
     def test_the_store_holds_100_and_each_eviction_sorts_again(self):
-        prune = self.block("te_demog_history_prune")
+        prune = self.block("te_demog_history_record")
         self.assertRegex(prune, r"any_in_list = \{ variable = te_dg_hist count >= 101 has_tag = te_dg_hist_sample \}")
         self.assertIn("cap 100", prune)
         self.assertIn("order_by = te_history_sample_order", prune)
         self.assertLess(prune.index("remove_list_variable"), prune.index("destroy_container = yes"))
         self.assertLess(prune.index("destroy_container = yes"), prune.index("te_demog_history_sort = yes"))
-        self.assertIn("fills the hole", re.sub(r"\n#\s*", " ", self.text))   # the eviction comment (CH's)
-        self.assertIn("te_demog_history_prune = yes", self.block("te_demog_history_record"))
+        self.assertIn("variable = te_dg_hist", self.block("te_demog_history_record"))
 
     def test_the_sort_builds_the_copy_before_clearing_the_list(self):
         sort = self.block("te_demog_history_sort")

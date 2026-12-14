@@ -83,7 +83,26 @@ te_demog_history_record = {
 					set_variable = { name = te_hist_i value = te_demog_year }
 				}
 				add_to_variable_list = { name = te_dg_hist target = scope:te_dg_hist_new }
-				te_demog_history_prune = yes
+				# Scope: country. Evict the oldest sample once the list is over the cap (cap 100,
+				# so 101 trips it). `order_by`, not raw list position, so eviction is right
+				# whatever order the engine keeps the list in. `remove_list_variable` fills the
+				# hole with the list's LAST element, which breaks the oldest-first order, so
+				# every eviction sorts again.
+				if = {
+					limit = { any_in_list = { variable = te_dg_hist count >= 101 has_tag = te_dg_hist_sample } } # cap 100 + 1
+					ordered_in_list = {
+						variable = te_dg_hist
+						position = 0
+						order_by = te_history_sample_order
+						save_scope_as = te_dg_hist_evicted
+					}
+					if = {
+						limit = { exists = scope:te_dg_hist_evicted }
+						remove_list_variable = { name = te_dg_hist target = scope:te_dg_hist_evicted }
+						scope:te_dg_hist_evicted = { destroy_container = yes }
+						te_demog_history_sort = yes
+					}
+				}
 				# Commit the guard only after the sample has been stored.
 				set_variable = { name = te_dg_hist_year value = te_demog_year }
 			}
@@ -120,7 +139,37 @@ te_demog_history_record = {
 					}
 					te_demog_history_causes = yes
 				}
-				te_demog_history_markers = yes
+				# Scope: a sample container, with scope:te_dg_hist_owner the country (issue #1029): the year's marker pips. War dead
+				# past a share of the people in the calendar year (te_demog_history_note_war); a famine in a month of the year
+				# (te_demog_history_note_famine); a demographic event (te_demog_history_note_event). A pip once set stays for the year:
+				# the yearly pulse's run only adds.
+				if = {
+					limit = {
+						scope:te_dg_hist_owner = {
+							has_variable = te_dg_war_mk_year
+							var:te_dg_war_mk_year = te_demog_year
+						}
+					}
+					set_variable = { name = te_dg_h_mk_war value = 1 }
+				}
+				if = {
+					limit = {
+						scope:te_dg_hist_owner = {
+							has_variable = te_dg_famine_year
+							var:te_dg_famine_year = te_demog_year
+						}
+					}
+					set_variable = { name = te_dg_h_mk_famine value = 1 }
+				}
+				if = {
+					limit = {
+						scope:te_dg_hist_owner = {
+							has_variable = te_dg_wv_year
+							var:te_dg_wv_year = te_demog_year
+						}
+					}
+					set_variable = { name = te_dg_h_mk_event value = 1 }
+				}
 			}
 			# the charts' axes (life expectancy's 2026-10-20, the other four 2026-11-14)
 			te_demog_history_axes = yes
@@ -158,40 +207,6 @@ te_demog_history_share = {
 			value = scope:te_dg_hist_owner.var:te_dg_dc_$SLICE$
 			divide = { value = scope:te_dg_hist_owner.var:te_dg_dc_total min = 1 }
 		}
-	}
-}
-
-# Scope: a sample container, with scope:te_dg_hist_owner the country (issue #1029): the year's marker pips. War dead
-# past a share of the people in the calendar year (te_demog_history_note_war); a famine in a month of the year
-# (te_demog_history_note_famine); a demographic event (te_demog_history_note_event). A pip once set stays for the year:
-# the yearly pulse's run only adds.
-te_demog_history_markers = {
-	if = {
-		limit = {
-			scope:te_dg_hist_owner = {
-				has_variable = te_dg_war_mk_year
-				var:te_dg_war_mk_year = te_demog_year
-			}
-		}
-		set_variable = { name = te_dg_h_mk_war value = 1 }
-	}
-	if = {
-		limit = {
-			scope:te_dg_hist_owner = {
-				has_variable = te_dg_famine_year
-				var:te_dg_famine_year = te_demog_year
-			}
-		}
-		set_variable = { name = te_dg_h_mk_famine value = 1 }
-	}
-	if = {
-		limit = {
-			scope:te_dg_hist_owner = {
-				has_variable = te_dg_wv_year
-				var:te_dg_wv_year = te_demog_year
-			}
-		}
-		set_variable = { name = te_dg_h_mk_event value = 1 }
 	}
 }
 
@@ -275,29 +290,6 @@ te_demog_history_copy = {
 	if = {
 		limit = { scope:te_dg_hist_owner = { has_variable = $FROM$ } }
 		set_variable = { name = $TO$ value = scope:te_dg_hist_owner.var:$FROM$ }
-	}
-}
-
-# Scope: country. Evict the oldest sample once the list is over the cap (cap 100,
-# so 101 trips it). `order_by`, not raw list position, so eviction is right
-# whatever order the engine keeps the list in. `remove_list_variable` fills the
-# hole with the list's LAST element, which breaks the oldest-first order, so
-# every eviction sorts again.
-te_demog_history_prune = {
-	if = {
-		limit = { any_in_list = { variable = te_dg_hist count >= 101 has_tag = te_dg_hist_sample } } # cap 100 + 1
-		ordered_in_list = {
-			variable = te_dg_hist
-			position = 0
-			order_by = te_history_sample_order
-			save_scope_as = te_dg_hist_evicted
-		}
-		if = {
-			limit = { exists = scope:te_dg_hist_evicted }
-			remove_list_variable = { name = te_dg_hist target = scope:te_dg_hist_evicted }
-			scope:te_dg_hist_evicted = { destroy_container = yes }
-			te_demog_history_sort = yes
-		}
 	}
 }
 

@@ -56,7 +56,7 @@ def _share():
 
 class WarPipTests(unittest.TestCase):
     def test_the_pip_no_longer_reads_the_devastation_slice(self):
-        markers = _block(_read(HISTORY), "te_demog_history_markers")
+        markers = _block(_read(HISTORY), "te_demog_history_record")
         self.assertNotIn("te_dg_dc_war", markers)
         self.assertIn("var:te_dg_war_mk_year = te_demog_year", markers)
         self.assertIn("set_variable = { name = te_dg_h_mk_war value = 1 }", markers)

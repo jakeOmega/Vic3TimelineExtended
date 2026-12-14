@@ -742,7 +742,17 @@ te_demog_seed_off_pulse = {
 # the state's population.
 te_demog_seed = {
 	# §2.6: the US frontier's 1836 seed, marked by history (te_demog_resettle_effects.txt), before te_dg_reseed goes
-	te_demog_frontier_begin = yes
+	# THIS = a state at the start of te_demog_seed, before it removes te_dg_reseed. Sets local te_dg_fr_on and the ratios.
+	set_local_variable = { name = te_dg_fr_on value = 0 }
+	if = {
+		limit = { has_variable = te_dg_frontier }
+		set_local_variable = { name = te_dg_fr_on value = 1 }
+		te_demog_frontier_ratios = yes
+		if = {
+			limit = { has_variable = te_dg_reseed }
+			remove_variable = te_dg_frontier
+		}
+	}
 	if = {
 		limit = { has_variable = te_dg_reseed }
 		remove_variable = te_dg_reseed
@@ -2553,23 +2563,6 @@ te_demog_cause_deaths_second = {
 	}
 }
 
-# THIS = a country, in te_demog_country_census (issue #1029): the sums of its states' deaths by cause, locals
-# te_dg_c_dc_<slice>, over the states that have them (a census from before this build has none until its next step).
-te_demog_cause_deaths_country_init = {
-	set_local_variable = { name = te_dg_c_dc_inf value = 0 }
-	set_local_variable = { name = te_dg_c_dc_ext value = 0 }
-	set_local_variable = { name = te_dg_c_dc_chr value = 0 }
-	set_local_variable = { name = te_dg_c_dc_work value = 0 }
-	set_local_variable = { name = te_dg_c_dc_mat value = 0 }
-	set_local_variable = { name = te_dg_c_dc_war value = 0 }
-	set_local_variable = { name = te_dg_c_dc_kill value = 0 }
-	set_local_variable = { name = te_dg_c_dc_inf_top value = 0 }
-	set_local_variable = { name = te_dg_c_dc_chr_top value = 0 }
-	set_local_variable = { name = te_dg_c_dc_ext_top value = 0 }
-	set_local_variable = { name = te_dg_c_dc_work_top value = 0 }
-	set_local_variable = { name = te_dg_c_dc_war_top value = 0 }
-}
-
 # THIS = a census state, in te_demog_country_census's walk (the locals are the country's effect's).
 te_demog_cause_deaths_country_add = {
 	if = {
@@ -2770,12 +2763,31 @@ te_demog_country_census = {
 	set_local_variable = { name = te_dg_c_cdrm_pm value = 0 }
 	set_local_variable = { name = te_dg_c_mat_w value = 0 }
 	set_local_variable = { name = te_dg_c_mat_p value = 0 }
-	te_demog_cause_deaths_country_init = yes
+	# THIS = a country, in te_demog_country_census (issue #1029): the sums of its states' deaths by cause, locals
+	# te_dg_c_dc_<slice>, over the states that have them (a census from before this build has none until its next step).
+	set_local_variable = { name = te_dg_c_dc_inf value = 0 }
+	set_local_variable = { name = te_dg_c_dc_ext value = 0 }
+	set_local_variable = { name = te_dg_c_dc_chr value = 0 }
+	set_local_variable = { name = te_dg_c_dc_work value = 0 }
+	set_local_variable = { name = te_dg_c_dc_mat value = 0 }
+	set_local_variable = { name = te_dg_c_dc_war value = 0 }
+	set_local_variable = { name = te_dg_c_dc_kill value = 0 }
+	set_local_variable = { name = te_dg_c_dc_inf_top value = 0 }
+	set_local_variable = { name = te_dg_c_dc_chr_top value = 0 }
+	set_local_variable = { name = te_dg_c_dc_ext_top value = 0 }
+	set_local_variable = { name = te_dg_c_dc_work_top value = 0 }
+	set_local_variable = { name = te_dg_c_dc_war_top value = 0 }
 	# uploaded minds: the year's uploads and eligible deaths (te_demog_um_effects.txt)
 	te_demog_um_country_init = yes
 	te_demog_practices_country_init = yes
 	# phase 3: Family Limitation's and Cultural Hegemony's inputs (te_demog_fl_effects.txt)
-	te_demog_fl_country_init = yes
+	# THIS = a country at its census (te_demog_country_census): the sums, initialised before the walk over the states,
+	# added inside it (after the local te_dg_c_s_pm, the state's people in millions) and stored after it.
+	set_local_variable = { name = te_dg_c_fl_agr value = 0 }
+	set_local_variable = { name = te_dg_c_fl_lit value = 0 }
+	set_local_variable = { name = te_dg_c_fl_ero value = 0 }
+	set_local_variable = { name = te_dg_c_des_w value = 0 }
+	set_local_variable = { name = te_dg_c_des_n value = 0 }
 	# phase 2 step 2: the work figures' people-weighted sums (te_demog_work_effects.txt)
 	te_demog_work_country_init = yes
 	# phase 3: the late figures' (te_demog_lx_effects.txt)
@@ -2785,7 +2797,19 @@ te_demog_country_census = {
 		te_demog_add_bands_to_root = yes
 		set_local_variable = { name = te_dg_c_s_pm value = { value = var:te_dg_people divide = 1000000 } }
 		te_demog_practices_country_add = yes
-		te_demog_fl_country_add = yes
+		# THIS = a census state, inside the country's walk; under Full only, the sums' only reader (a census state has the
+		# walk's te_dg_agr_share and te_dg_lit: the walk runs before the census each year, whatever the rule).
+		if = {
+			limit = { te_demog_effects_run = yes }
+			change_local_variable = { name = te_dg_c_fl_agr add = { value = var:te_dg_agr_share multiply = local_var:te_dg_c_s_pm } }
+			change_local_variable = { name = te_dg_c_fl_lit add = { value = var:te_dg_lit multiply = local_var:te_dg_c_s_pm } }
+			change_local_variable = { name = te_dg_c_fl_ero add = { value = te_demog_pr_erosion_contraception multiply = local_var:te_dg_c_s_pm } }
+			if = {
+				limit = { has_variable = te_dg_desired }
+				change_local_variable = { name = te_dg_c_des_w add = { value = var:te_dg_desired multiply = var:te_dg_w1549 } }
+				change_local_variable = { name = te_dg_c_des_n add = var:te_dg_w1549 }
+			}
+		}
 		te_demog_work_country_add = yes
 		te_demog_lx_country_add = yes
 		set_local_variable = { name = te_dg_c_s_um value = { value = var:te_dg_urban divide = 100000 } }
@@ -2897,7 +2921,17 @@ te_demog_country_census = {
 		te_demog_band_figures = { B = te_dg_cb }
 		te_demog_store_figures = yes
 		te_demog_practices_country_store = yes
-		te_demog_fl_country_store = yes
+		# THIS = the country, after the walk, with at least one census state (local te_dg_c_pm, its people in millions).
+		if = {
+			limit = { te_demog_effects_run = yes }
+			set_variable = { name = te_dg_fl_agr value = { value = local_var:te_dg_c_fl_agr divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
+			set_variable = { name = te_dg_fl_lit value = { value = local_var:te_dg_c_fl_lit divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
+			set_variable = { name = te_dg_fl_ero value = { value = local_var:te_dg_c_fl_ero divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
+			if = {
+				limit = { local_var:te_dg_c_des_n > 0 }
+				set_variable = { name = te_dg_desired value = { value = local_var:te_dg_c_des_w divide = { value = local_var:te_dg_c_des_n min = 1 } } }
+			}
+		}
 		te_demog_lx_country_store = yes
 		# phase 2 step 2: the work figures, then the pension and health bills
 		te_demog_work_country_store = yes

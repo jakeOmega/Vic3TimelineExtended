@@ -191,16 +191,3 @@ te_demog_rs_selfcheck = {
 # re-seeds it, te_dg_reseed) both do, and the second takes the mark off, so a later re-seed (a census gap, an emptied ring)
 # starts at the state's own equilibrium. Census off: te_demog_country_game_start takes the mark off at once.
 
-# THIS = a state at the start of te_demog_seed, before it removes te_dg_reseed. Sets local te_dg_fr_on and the ratios.
-te_demog_frontier_begin = {
-	set_local_variable = { name = te_dg_fr_on value = 0 }
-	if = {
-		limit = { has_variable = te_dg_frontier }
-		set_local_variable = { name = te_dg_fr_on value = 1 }
-		te_demog_frontier_ratios = yes
-		if = {
-			limit = { has_variable = te_dg_reseed }
-			remove_variable = te_dg_frontier
-		}
-	}
-}

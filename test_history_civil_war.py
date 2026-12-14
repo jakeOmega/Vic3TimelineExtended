@@ -47,7 +47,7 @@ STORES = {
     "hist": {"LIST": "te_hist", "TMP": "te_hist_tmp", "TAG": "te_hist_sample",
              "PRUNE": "te_history_prune_samples", "SOURCE": HISTORY},
     "dg": {"LIST": "te_dg_hist", "TMP": "te_dg_hist_tmp", "TAG": "te_dg_hist_sample",
-           "PRUNE": "te_demog_history_prune", "SOURCE": DEMOG},
+           "PRUNE": "te_demog_history_record", "SOURCE": DEMOG},
 }
 
 
@@ -87,7 +87,7 @@ class StoreTests(unittest.TestCase):
         sample_cap = re.search(r"^te_history_sample_cap\s*=\s*(\d+)", _read("common", "script_values", "te_history_values.txt"), re.M)
         caps = {"hist": int(sample_cap.group(1)),
                 "dg": int(re.search(r"count\s*>=\s*(\d+)\s+has_tag\s*=\s*te_dg_hist_sample",
-                                    _block(_read(*DEMOG), "te_demog_history_prune")).group(1)) - 1}
+                                    _block(_read(*DEMOG), "te_demog_history_record")).group(1)) - 1}
         for key, want in STORES.items():
             got = calls[key]
             with self.subTest(store=key):
@@ -121,7 +121,7 @@ class StoreTests(unittest.TestCase):
                 break
             i += 1
         loop = body[m.end():i]
-        for name in ("$PRUNE$", "te_history_prune_samples", "te_demog_history_prune",
+        for name in ("$PRUNE$", "te_history_prune_samples", "te_demog_history_record",
                      "te_history_sort_samples", "te_demog_history_sort", "te_history_cw_sort"):
             with self.subTest(called=name):
                 self.assertNotIn(name, loop)

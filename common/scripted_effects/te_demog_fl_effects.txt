@@ -23,46 +23,6 @@
 # State variable (Full): te_dg_hegemon, the factor the state's last step used (absent at 1).
 # ============================================================================
 
-# THIS = a country at its census (te_demog_country_census): the sums, initialised before the walk over the states,
-# added inside it (after the local te_dg_c_s_pm, the state's people in millions) and stored after it.
-te_demog_fl_country_init = {
-	set_local_variable = { name = te_dg_c_fl_agr value = 0 }
-	set_local_variable = { name = te_dg_c_fl_lit value = 0 }
-	set_local_variable = { name = te_dg_c_fl_ero value = 0 }
-	set_local_variable = { name = te_dg_c_des_w value = 0 }
-	set_local_variable = { name = te_dg_c_des_n value = 0 }
-}
-
-# THIS = a census state, inside the country's walk; under Full only, the sums' only reader (a census state has the
-# walk's te_dg_agr_share and te_dg_lit: the walk runs before the census each year, whatever the rule).
-te_demog_fl_country_add = {
-	if = {
-		limit = { te_demog_effects_run = yes }
-		change_local_variable = { name = te_dg_c_fl_agr add = { value = var:te_dg_agr_share multiply = local_var:te_dg_c_s_pm } }
-		change_local_variable = { name = te_dg_c_fl_lit add = { value = var:te_dg_lit multiply = local_var:te_dg_c_s_pm } }
-		change_local_variable = { name = te_dg_c_fl_ero add = { value = te_demog_pr_erosion_contraception multiply = local_var:te_dg_c_s_pm } }
-		if = {
-			limit = { has_variable = te_dg_desired }
-			change_local_variable = { name = te_dg_c_des_w add = { value = var:te_dg_desired multiply = var:te_dg_w1549 } }
-			change_local_variable = { name = te_dg_c_des_n add = var:te_dg_w1549 }
-		}
-	}
-}
-
-# THIS = the country, after the walk, with at least one census state (local te_dg_c_pm, its people in millions).
-te_demog_fl_country_store = {
-	if = {
-		limit = { te_demog_effects_run = yes }
-		set_variable = { name = te_dg_fl_agr value = { value = local_var:te_dg_c_fl_agr divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
-		set_variable = { name = te_dg_fl_lit value = { value = local_var:te_dg_c_fl_lit divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
-		set_variable = { name = te_dg_fl_ero value = { value = local_var:te_dg_c_fl_ero divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
-		if = {
-			limit = { local_var:te_dg_c_des_n > 0 }
-			set_variable = { name = te_dg_desired value = { value = local_var:te_dg_c_des_w divide = { value = local_var:te_dg_c_des_n min = 1 } } }
-		}
-	}
-}
-
 # THIS = ROOT = a country, straight after its census at game start (te_demog_country_game_start), under Full: the
 # seed and the line, no step. France's history modifier comes off and the same modifier goes back on at its share's
 # multiplier, 1 at 0.6: the same +0.6 in its means.

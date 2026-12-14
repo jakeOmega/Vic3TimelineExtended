@@ -244,9 +244,7 @@ class TestFamilyLimitationScript(unittest.TestCase):
         clock = _block(re.sub(r"#[^\n]*", "", _text(FAST_EFFECTS)), "te_demog_country_clock_census")
         self.assertLess(clock.index("te_demog_country_census = yes"), clock.index("te_demog_phase3_yearly = yes"))
         census = _block(effects, "te_demog_country_census")
-        for name in ("te_demog_fl_country_init", "te_demog_fl_country_add", "te_demog_fl_country_store"):
-            self.assertEqual(census.count(f"{name} = yes"), 1, name)
-        self.assertLess(census.index("te_dg_c_s_pm"), census.index("te_demog_fl_country_add = yes"))
+        self.assertLess(census.index("te_dg_c_s_pm"), census.index("change_local_variable = { name = te_dg_c_fl_agr add = { value = var:te_dg_agr_share multiply = local_var:te_dg_c_s_pm } }"))
 
 
 class TestCulturalHegemonyDrift(unittest.TestCase):
