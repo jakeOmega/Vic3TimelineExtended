@@ -2511,7 +2511,7 @@ class TestInterestGroupClasses(unittest.TestCase):
     def test_rewards_pay_hawks_and_doves(self):
         effects = strip_comments(read(CRISIS_EFFECTS))
         self.assertIn("nd_ig_is_hawk = yes", block(effects, "nd_reward_hawks"))
-        self.assertIn("nd_ig_is_restraint = yes", block(effects, "nd_crisis_apply_outcome_side"))
+        self.assertIn("nd_ig_is_restraint = yes", block(effects, "nd_reward_doves"))
 
 
 IG_VARS = ["nd_ig_class", "nd_ig_lean", "nd_ig_strength", "nd_ig_term_doctrine", "nd_ig_term_readiness",

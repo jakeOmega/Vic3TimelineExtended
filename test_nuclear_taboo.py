@@ -68,7 +68,7 @@ class TestScoreCore(unittest.TestCase):
         writes = re.compile(r"name = (?:nd_taboo|nd_taboo_ledger|nd_taboo_quiet_years|nd_tb_\w+)\b"
                             r"(?= (?:value|add|subtract|multiply))")
         for path in script_files():
-            if path == TABOO_EFFECTS or path.name == "te_debug_nuclear_events.txt":
+            if path == TABOO_EFFECTS:
                 continue
             text = strip_comments(read(path))
             self.assertNotRegex(text, writes, path.relative_to(ROOT).as_posix())
@@ -627,7 +627,7 @@ class TestExits(unittest.TestCase):
     def test_last_warhead_event(self):
         events = strip_comments(read(TABOO_EVENTS))
         body = block(events, "nuclear_taboo.20")
-        self.assertIn("name = nd_taboo_renunciation_prestige", body)
+        self.assertIn("nd_taboo_renunciation_rewards = yes", body)
         self.assertIn("name = nd_taboo_renounce_mult value = nd_taboo_renounce_mult_value", block(body, "immediate"))
         self.assertIn("trigger_event = { id = nuclear_taboo.20 }", block(self.taboo, "nd_taboo_dismantle_complete"))
 
@@ -899,10 +899,10 @@ class TestPanel(unittest.TestCase):
         self.assertIn("custom_tooltip_no_bullet = nd_taboo_bd_target", body)
 
     def test_chart_records_and_draws_both_series(self):
-        record = block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly")
+        record = block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_record_history")
         self.assertIn("te_history_record_sample = { METRIC = nd_taboo VALUE = global_var:nd_taboo }", record)
         self.assertIn("te_history_record_sample = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }", record)
-        self.assertIn("has_global_variable = nd_taboo", block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly"))
+        self.assertIn("nd_taboo_record_history = yes", block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly"))
         # each chart is its generated wrapper's (gen_te_history_charts.py)
         charts = history_charts(self.gui[self.gui.index("nd_taboo_hist_closed"):])
         self.assertEqual(len(charts), 2)
@@ -1267,11 +1267,11 @@ class TestUN(unittest.TestCase):
         # The ban never writes nd_treaty_ceiling, which the treaty refresh
         # rebuilds from the articles every month, and it joins the effective
         # ceiling and the hold through its own variable.
-        refresh = block(self.taboo, "nd_taboo_country_monthly")
+        refresh = block(self.taboo, "nd_taboo_refresh_ban_ceiling")
         self.assertNotIn("nd_treaty_ceiling", refresh)
         self.assertIn("name = nd_tpnw_ceiling value = nd_taboo_ban_ceiling_now_value", refresh)
         monthly = block(self.taboo, "nd_taboo_country_monthly")
-        self.assertLess(monthly.index("set_variable = { name = nd_tpnw_base value = nd_stockpile }"), monthly.index("nd_taboo_refresh_held = yes"))
+        self.assertLess(monthly.index("nd_taboo_refresh_ban_ceiling = yes"), monthly.index("nd_taboo_refresh_held = yes"))
         self.assertIn("nd_taboo_ban_ceiling_binds = yes", block(self.values, "nd_taboo_effective_ceiling_value"))
         self.assertIn("has_variable = nd_tpnw_ceiling",
                       block(strip_comments(read(TABOO_TRIGGERS)), "nd_taboo_has_ceiling"))

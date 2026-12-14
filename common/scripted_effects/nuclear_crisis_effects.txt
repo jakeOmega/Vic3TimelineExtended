@@ -1938,14 +1938,7 @@ nd_crisis_apply_outcome_side = {
 		}
 		custom_tooltip = {
 			text = nd_tt_outcome_doves_approve
-			every_interest_group = {
-				limit = { nd_ig_is_restraint = yes }
-				add_modifier = {
-					name = ig_approval_positive_modifier
-					days = normal_modifier_time
-					is_decaying = yes
-				}
-			}
+			nd_reward_doves = yes
 		}
 	}
 	# ---- a trade (11) ----------------------------------------------------------
@@ -2061,6 +2054,17 @@ nd_reward_hawks = {
 				days = normal_modifier_time
 				is_decaying = yes
 			}
+		}
+	}
+}
+
+nd_reward_doves = {
+	every_interest_group = {
+		limit = { nd_ig_is_restraint = yes }
+		add_modifier = {
+			name = ig_approval_positive_modifier
+			days = normal_modifier_time
+			is_decaying = yes
 		}
 	}
 }
