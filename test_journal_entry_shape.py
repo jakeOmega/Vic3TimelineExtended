@@ -687,5 +687,38 @@ class ScalingModifierTreeTest(unittest.TestCase):
         self.assertEqual(found, [])
 
 
+# A title reaching its country through a data context: the journal's Concluded list draws a finished entry's title
+# with `[ConcludedJournalEntry.GetName]`, where ROOT is null (vanilla's journal.gui). The pledge entries' titles read
+# ROOT.GetCountry and logged 5,310 lines in the owner's game of 2026-12-13, about 175 a second while the panel showed
+# a concluded pledge. A player-only entry reads GetPlayer, as je_banking_cycle's title does.
+TITLE_CONTEXT = re.compile(r"\[\s*(ROOT|THIS|SCOPE|JournalEntry|PREV)\.")
+
+
+def entry_titles() -> dict[str, str]:
+    """Each mod journal entry's English title, by the entry's key."""
+    keys = {m.group(1) for path in JE_DIR.glob("*.txt")
+            for m in re.finditer(r"^(?:INJECT:|REPLACE:|TRY_INJECT:|TRY_REPLACE:)?(je_\w+)\s*=\s*\{",
+                                 path.read_text(encoding="utf-8-sig"), re.M)}
+    titles = {}
+    for path in (ROOT / "localization" / "english").rglob("*.yml"):
+        for m in re.finditer(r'^ (je_\w+):\d* "(.*)"\s*$', path.read_text(encoding="utf-8-sig"), re.M):
+            if m.group(1) in keys:
+                titles[m.group(1)] = m.group(2)
+    return titles
+
+
+class TitleContextTest(unittest.TestCase):
+    def test_the_pattern(self):
+        self.assertRegex("Pledge: [ROOT.GetCountry.GetCustom('x')]", TITLE_CONTEXT)
+        self.assertNotRegex("[GetPlayer.GetCustom('te_banking_cycle_title')]", TITLE_CONTEXT)
+
+    def test_no_title_reads_a_data_context(self):
+        titles = entry_titles()
+        self.assertGreater(len(titles), 50)
+        found = sorted(key for key, title in titles.items() if TITLE_CONTEXT.search(title))
+        self.assertEqual(found, [], "a journal entry's title reads ROOT or another context, which the journal's "
+                                    "Concluded list does not supply: read the country through GetPlayer")
+
+
 if __name__ == "__main__":
     unittest.main()

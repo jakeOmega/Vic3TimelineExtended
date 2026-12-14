@@ -9628,8 +9628,8 @@
   "zh": "根据人口普查和国家状况绘制的世界地图。用上方的按钮选择地图。悬停在地区上可查看其数值。地图只在此页面打开时显示。左上角的眼睛可使页面淡出，让你看到其后的地图。"
  },
  "je_te_pa_pledge_1": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_1')]",
-  "zh": "承诺：[ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_1')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]",
+  "zh": "承诺：[GetPlayer.GetCustom('te_pa_pje_kind_name_1')]"
  },
  "je_te_pa_pledge_1_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_1')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9664,8 +9664,8 @@
   "zh": "我们向[ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName]承诺，为其在[ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName]的特许权提供法律依据。还剩#v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#!个月。与[ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName]缔结投资权条约可履行承诺。点名该公司的$corporate_concessions$条款，或该地区的所有者成为我们的附属国，同样可以。若截止时仍无任何依据，承诺即告破裂。"
  },
  "je_te_pa_pledge_2": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_2')]",
-  "zh": "承诺：[ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_2')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]",
+  "zh": "承诺：[GetPlayer.GetCustom('te_pa_pje_kind_name_2')]"
  },
  "je_te_pa_pledge_2_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9700,8 +9700,8 @@
   "zh": "我们向[ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName]承诺，为其在[ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName]的特许权提供法律依据。还剩#v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#!个月。与[ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName]缔结投资权条约可履行承诺。点名该公司的$corporate_concessions$条款，或该地区的所有者成为我们的附属国，同样可以。若截止时仍无任何依据，承诺即告破裂。"
  },
  "je_te_pa_pledge_3": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_3')]",
-  "zh": "承诺：[ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_3')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]",
+  "zh": "承诺：[GetPlayer.GetCustom('te_pa_pje_kind_name_3')]"
  },
  "je_te_pa_pledge_3_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9736,8 +9736,8 @@
   "zh": "我们向[ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName]承诺，为其在[ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName]的特许权提供法律依据。还剩#v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#!个月。与[ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName]缔结投资权条约可履行承诺。点名该公司的$corporate_concessions$条款，或该地区的所有者成为我们的附属国，同样可以。若截止时仍无任何依据，承诺即告破裂。"
  },
  "je_te_pa_pledge_4": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_4')]",
-  "zh": "承诺：[ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_4')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]",
+  "zh": "承诺：[GetPlayer.GetCustom('te_pa_pje_kind_name_4')]"
  },
  "je_te_pa_pledge_4_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_4')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9772,8 +9772,8 @@
   "zh": "我们向[ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName]承诺，为其在[ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName]的特许权提供法律依据。还剩#v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#!个月。与[ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName]缔结投资权条约可履行承诺。点名该公司的$corporate_concessions$条款，或该地区的所有者成为我们的附属国，同样可以。若截止时仍无任何依据，承诺即告破裂。"
  },
  "je_te_pa_pledge_5": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_5')]",
-  "zh": "承诺：[ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_5')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]",
+  "zh": "承诺：[GetPlayer.GetCustom('te_pa_pje_kind_name_5')]"
  },
  "je_te_pa_pledge_5_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_5')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9808,8 +9808,8 @@
   "zh": "我们向[ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName]承诺，为其在[ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName]的特许权提供法律依据。还剩#v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#!个月。与[ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName]缔结投资权条约可履行承诺。点名该公司的$corporate_concessions$条款，或该地区的所有者成为我们的附属国，同样可以。若截止时仍无任何依据，承诺即告破裂。"
  },
  "je_te_pa_pledge_6": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_6')]",
-  "zh": "承诺：[ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_6')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]",
+  "zh": "承诺：[GetPlayer.GetCustom('te_pa_pje_kind_name_6')]"
  },
  "je_te_pa_pledge_6_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_6')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
