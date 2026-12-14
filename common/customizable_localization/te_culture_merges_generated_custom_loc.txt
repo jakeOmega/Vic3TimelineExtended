@@ -202,6 +202,22 @@ te_cm_core_names = {
 		localization_key = te_cmg_west_african_core_names
 	}
 	text = {
+		trigger = { cu:cm_native_american ?= this }
+		localization_key = te_cmg_native_american_core_names
+	}
+	text = {
+		trigger = { cu:cm_mesoamerican ?= this }
+		localization_key = te_cmg_mesoamerican_core_names
+	}
+	text = {
+		trigger = { cu:cm_native_south_american ?= this }
+		localization_key = te_cmg_native_south_american_core_names
+	}
+	text = {
+		trigger = { cu:cm_siberian ?= this }
+		localization_key = te_cmg_siberian_core_names
+	}
+	text = {
 		localization_key = te_cmg_core_names_none
 	}
 }
@@ -404,6 +420,22 @@ te_cm_core_switched = {
 	text = {
 		trigger = { cu:cm_west_african ?= this }
 		localization_key = te_cmg_west_african_core_switched
+	}
+	text = {
+		trigger = { cu:cm_native_american ?= this }
+		localization_key = te_cmg_native_american_core_switched
+	}
+	text = {
+		trigger = { cu:cm_mesoamerican ?= this }
+		localization_key = te_cmg_mesoamerican_core_switched
+	}
+	text = {
+		trigger = { cu:cm_native_south_american ?= this }
+		localization_key = te_cmg_native_south_american_core_switched
+	}
+	text = {
+		trigger = { cu:cm_siberian ?= this }
+		localization_key = te_cmg_siberian_core_switched
 	}
 	text = {
 		localization_key = te_cmg_core_switched_none

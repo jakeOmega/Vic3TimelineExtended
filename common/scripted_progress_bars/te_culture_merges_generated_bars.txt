@@ -440,3 +440,39 @@ te_cmg_west_african_bar = {
 	min_value = 0
 	max_value = 100
 }
+
+te_cmg_native_american_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_mesoamerican_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_native_south_american_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_siberian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

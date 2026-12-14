@@ -145,6 +145,8 @@ class RosterTest(unittest.TestCase):
         threshold = {"latin_american": 3, "pan_bantu": 3}
         # Cross-family spec section 9.1: the eight tier 4 threshold merges.
         threshold.update(dict.fromkeys(TIER4_THRESHOLD, 4))
+        # Cross-family spec section 9.5: the four indigenous merges, tier 4 with tier 2's technology and years.
+        threshold.update(dict.fromkeys(INDIGENOUS, 4))
         for m in cfg.MERGES:
             if m.threshold is not None:
                 self.assertEqual(m.threshold.tier, threshold[m.key], m.key)
@@ -279,6 +281,8 @@ class RosterTest(unittest.TestCase):
                 # Cross-family spec section 9.1, the eight tier 4 threshold merges.
                 "european", "indian", "middle_eastern", "ethiopian", "pan_american", "east_asian", "southeast_asian",
                 "west_african",
+                # Cross-family spec section 9.5, the four indigenous merges (tier 4 with tier 2's technology).
+                "native_american", "mesoamerican", "native_south_american", "siberian",
             ],
         )
 
@@ -415,6 +419,7 @@ class RosterTest(unittest.TestCase):
 
 TIER4_THRESHOLD = ("european", "indian", "middle_eastern", "ethiopian", "pan_american", "east_asian",
                    "southeast_asian", "west_african")
+INDIGENOUS = ("native_american", "mesoamerican", "native_south_american", "siberian")
 
 
 class RepresentationTest(unittest.TestCase):

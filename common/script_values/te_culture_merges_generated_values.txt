@@ -21275,3 +21275,1967 @@ te_cmg_west_african_opt_fang_sol_gap = {
 		min = 0
 	}
 }
+
+# ---- native_american ----
+
+# Country scope (the starter). The smallest result share among the core parts of the native_american merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_native_american_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_native_american_algonquian ?= 1
+				global_var:te_cm_joined_native_american_cree ?= 1
+				global_var:te_cm_joined_native_american_siouan ?= 1
+				global_var:te_cm_joined_native_american_dakota ?= 1
+				global_var:te_cm_joined_native_american_iroquoian ?= 1
+				global_var:te_cm_joined_native_american_cherokee ?= 1
+				global_var:te_cm_joined_native_american_muskogean ?= 1
+				global_var:te_cm_joined_native_american_caddoan ?= 1
+				global_var:te_cm_joined_native_american_comanche ?= 1
+				global_var:te_cm_joined_native_american_apache ?= 1
+				global_var:te_cm_joined_native_american_navajo ?= 1
+				global_var:te_cm_joined_native_american_pueblo ?= 1
+				global_var:te_cm_joined_native_american_oodham ?= 1
+				global_var:te_cm_joined_native_american_paiute ?= 1
+				global_var:te_cm_joined_native_american_nez_perce ?= 1
+				global_var:te_cm_joined_native_american_salish ?= 1
+				global_var:te_cm_joined_native_american_hokan ?= 1
+				global_var:te_cm_joined_native_american_athabaskan ?= 1
+				global_var:te_cm_joined_native_american_inuit ?= 1
+				global_var:te_cm_joined_native_american_metis ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_algonquian ?= 1
+				NOT = { has_global_variable = te_cm_switched_algonquian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_algonquian }
+				max = global_var:te_cm_dom_native_american_algonquian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_cree ?= 1
+				NOT = { has_global_variable = te_cm_switched_cree }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_cree }
+				max = global_var:te_cm_dom_native_american_cree
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_siouan ?= 1
+				NOT = { has_global_variable = te_cm_switched_siouan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_siouan }
+				max = global_var:te_cm_dom_native_american_siouan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_dakota ?= 1
+				NOT = { has_global_variable = te_cm_switched_dakota }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_dakota }
+				max = global_var:te_cm_dom_native_american_dakota
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_iroquoian ?= 1
+				NOT = { has_global_variable = te_cm_switched_iroquoian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_iroquoian }
+				max = global_var:te_cm_dom_native_american_iroquoian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_cherokee ?= 1
+				NOT = { has_global_variable = te_cm_switched_cherokee }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_cherokee }
+				max = global_var:te_cm_dom_native_american_cherokee
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_muskogean ?= 1
+				NOT = { has_global_variable = te_cm_switched_muskogean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_muskogean }
+				max = global_var:te_cm_dom_native_american_muskogean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_caddoan ?= 1
+				NOT = { has_global_variable = te_cm_switched_caddoan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_caddoan }
+				max = global_var:te_cm_dom_native_american_caddoan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_comanche ?= 1
+				NOT = { has_global_variable = te_cm_switched_comanche }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_comanche }
+				max = global_var:te_cm_dom_native_american_comanche
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_apache ?= 1
+				NOT = { has_global_variable = te_cm_switched_apache }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_apache }
+				max = global_var:te_cm_dom_native_american_apache
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_navajo ?= 1
+				NOT = { has_global_variable = te_cm_switched_navajo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_navajo }
+				max = global_var:te_cm_dom_native_american_navajo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_pueblo ?= 1
+				NOT = { has_global_variable = te_cm_switched_pueblo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_pueblo }
+				max = global_var:te_cm_dom_native_american_pueblo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_oodham ?= 1
+				NOT = { has_global_variable = te_cm_switched_oodham }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_oodham }
+				max = global_var:te_cm_dom_native_american_oodham
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_paiute ?= 1
+				NOT = { has_global_variable = te_cm_switched_paiute }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_paiute }
+				max = global_var:te_cm_dom_native_american_paiute
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_nez_perce ?= 1
+				NOT = { has_global_variable = te_cm_switched_nez_perce }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_nez_perce }
+				max = global_var:te_cm_dom_native_american_nez_perce
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_salish ?= 1
+				NOT = { has_global_variable = te_cm_switched_salish }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_salish }
+				max = global_var:te_cm_dom_native_american_salish
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_hokan ?= 1
+				NOT = { has_global_variable = te_cm_switched_hokan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_hokan }
+				max = global_var:te_cm_dom_native_american_hokan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_athabaskan ?= 1
+				NOT = { has_global_variable = te_cm_switched_athabaskan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_athabaskan }
+				max = global_var:te_cm_dom_native_american_athabaskan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_inuit ?= 1
+				NOT = { has_global_variable = te_cm_switched_inuit }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_inuit }
+				max = global_var:te_cm_dom_native_american_inuit
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_metis ?= 1
+				NOT = { has_global_variable = te_cm_switched_metis }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_metis }
+				max = global_var:te_cm_dom_native_american_metis
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_native_american_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_native_american_algonquian ?= 1
+				global_var:te_cm_joined_native_american_cree ?= 1
+				global_var:te_cm_joined_native_american_siouan ?= 1
+				global_var:te_cm_joined_native_american_dakota ?= 1
+				global_var:te_cm_joined_native_american_iroquoian ?= 1
+				global_var:te_cm_joined_native_american_cherokee ?= 1
+				global_var:te_cm_joined_native_american_muskogean ?= 1
+				global_var:te_cm_joined_native_american_caddoan ?= 1
+				global_var:te_cm_joined_native_american_comanche ?= 1
+				global_var:te_cm_joined_native_american_apache ?= 1
+				global_var:te_cm_joined_native_american_navajo ?= 1
+				global_var:te_cm_joined_native_american_pueblo ?= 1
+				global_var:te_cm_joined_native_american_oodham ?= 1
+				global_var:te_cm_joined_native_american_paiute ?= 1
+				global_var:te_cm_joined_native_american_nez_perce ?= 1
+				global_var:te_cm_joined_native_american_salish ?= 1
+				global_var:te_cm_joined_native_american_hokan ?= 1
+				global_var:te_cm_joined_native_american_athabaskan ?= 1
+				global_var:te_cm_joined_native_american_inuit ?= 1
+				global_var:te_cm_joined_native_american_metis ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_algonquian ?= 1
+				NOT = { has_global_variable = te_cm_switched_algonquian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_algonquian }
+				max = global_var:te_cm_dom_native_american_algonquian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_cree ?= 1
+				NOT = { has_global_variable = te_cm_switched_cree }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_cree }
+				max = global_var:te_cm_dom_native_american_cree
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_siouan ?= 1
+				NOT = { has_global_variable = te_cm_switched_siouan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_siouan }
+				max = global_var:te_cm_dom_native_american_siouan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_dakota ?= 1
+				NOT = { has_global_variable = te_cm_switched_dakota }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_dakota }
+				max = global_var:te_cm_dom_native_american_dakota
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_iroquoian ?= 1
+				NOT = { has_global_variable = te_cm_switched_iroquoian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_iroquoian }
+				max = global_var:te_cm_dom_native_american_iroquoian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_cherokee ?= 1
+				NOT = { has_global_variable = te_cm_switched_cherokee }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_cherokee }
+				max = global_var:te_cm_dom_native_american_cherokee
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_muskogean ?= 1
+				NOT = { has_global_variable = te_cm_switched_muskogean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_muskogean }
+				max = global_var:te_cm_dom_native_american_muskogean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_caddoan ?= 1
+				NOT = { has_global_variable = te_cm_switched_caddoan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_caddoan }
+				max = global_var:te_cm_dom_native_american_caddoan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_comanche ?= 1
+				NOT = { has_global_variable = te_cm_switched_comanche }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_comanche }
+				max = global_var:te_cm_dom_native_american_comanche
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_apache ?= 1
+				NOT = { has_global_variable = te_cm_switched_apache }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_apache }
+				max = global_var:te_cm_dom_native_american_apache
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_navajo ?= 1
+				NOT = { has_global_variable = te_cm_switched_navajo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_navajo }
+				max = global_var:te_cm_dom_native_american_navajo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_pueblo ?= 1
+				NOT = { has_global_variable = te_cm_switched_pueblo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_pueblo }
+				max = global_var:te_cm_dom_native_american_pueblo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_oodham ?= 1
+				NOT = { has_global_variable = te_cm_switched_oodham }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_oodham }
+				max = global_var:te_cm_dom_native_american_oodham
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_paiute ?= 1
+				NOT = { has_global_variable = te_cm_switched_paiute }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_paiute }
+				max = global_var:te_cm_dom_native_american_paiute
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_nez_perce ?= 1
+				NOT = { has_global_variable = te_cm_switched_nez_perce }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_nez_perce }
+				max = global_var:te_cm_dom_native_american_nez_perce
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_salish ?= 1
+				NOT = { has_global_variable = te_cm_switched_salish }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_salish }
+				max = global_var:te_cm_dom_native_american_salish
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_hokan ?= 1
+				NOT = { has_global_variable = te_cm_switched_hokan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_hokan }
+				max = global_var:te_cm_dom_native_american_hokan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_athabaskan ?= 1
+				NOT = { has_global_variable = te_cm_switched_athabaskan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_athabaskan }
+				max = global_var:te_cm_dom_native_american_athabaskan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_inuit ?= 1
+				NOT = { has_global_variable = te_cm_switched_inuit }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_inuit }
+				max = global_var:te_cm_dom_native_american_inuit
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_american_metis ?= 1
+				NOT = { has_global_variable = te_cm_switched_metis }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_american_metis }
+				max = global_var:te_cm_dom_native_american_metis
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the native_american merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_native_american_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_native_american ?= 2 }
+		value = te_cmg_native_american_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_native_american_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_native_american_bar_pct = {
+	value = te_cmg_native_american_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap algonquian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_algonquian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_algonquian
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_algonquian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cree's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_cree_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_cree
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_cree
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap siouan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_siouan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_siouan
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_siouan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap dakota's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_dakota_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_dakota
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_dakota
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap iroquoian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_iroquoian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_iroquoian
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_iroquoian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cherokee's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_cherokee_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_cherokee
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_cherokee
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap muskogean's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_muskogean_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_muskogean
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_muskogean
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap caddoan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_caddoan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_caddoan
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_caddoan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap comanche's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_comanche_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_comanche
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_comanche
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap apache's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_apache_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_apache
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_apache
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap navajo's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_navajo_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_navajo
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_navajo
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap pueblo's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_pueblo_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_pueblo
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_pueblo
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap oodham's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_oodham_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_oodham
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_oodham
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap paiute's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_paiute_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_paiute
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_paiute
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap nez_perce's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_nez_perce_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_nez_perce
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_nez_perce
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap salish's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_salish_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_salish
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_salish
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap hokan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_hokan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_hokan
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_hokan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap athabaskan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_athabaskan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_athabaskan
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_athabaskan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap inuit's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_inuit_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_inuit
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_inuit
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap metis's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_american_opt_metis_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_american
+			has_variable = te_cm_sol_native_american_metis
+		}
+		value = var:te_cm_sol_ref_native_american
+		subtract = var:te_cm_sol_native_american_metis
+		min = 0
+	}
+}
+
+# ---- mesoamerican ----
+
+# Country scope (the starter). The smallest result share among the core parts of the mesoamerican merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_mesoamerican_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_mesoamerican_nahua ?= 1
+				global_var:te_cm_joined_mesoamerican_mayan ?= 1
+				global_var:te_cm_joined_mesoamerican_zapotec ?= 1
+				global_var:te_cm_joined_mesoamerican_mixtec ?= 1
+				global_var:te_cm_joined_mesoamerican_tarascan ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_nahua ?= 1
+				NOT = { has_global_variable = te_cm_switched_nahua }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_nahua }
+				max = global_var:te_cm_dom_mesoamerican_nahua
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_mayan ?= 1
+				NOT = { has_global_variable = te_cm_switched_mayan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_mayan }
+				max = global_var:te_cm_dom_mesoamerican_mayan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_zapotec ?= 1
+				NOT = { has_global_variable = te_cm_switched_zapotec }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_zapotec }
+				max = global_var:te_cm_dom_mesoamerican_zapotec
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_mixtec ?= 1
+				NOT = { has_global_variable = te_cm_switched_mixtec }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_mixtec }
+				max = global_var:te_cm_dom_mesoamerican_mixtec
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_tarascan ?= 1
+				NOT = { has_global_variable = te_cm_switched_tarascan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_tarascan }
+				max = global_var:te_cm_dom_mesoamerican_tarascan
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_mesoamerican_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_mesoamerican_nahua ?= 1
+				global_var:te_cm_joined_mesoamerican_mayan ?= 1
+				global_var:te_cm_joined_mesoamerican_zapotec ?= 1
+				global_var:te_cm_joined_mesoamerican_mixtec ?= 1
+				global_var:te_cm_joined_mesoamerican_tarascan ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_nahua ?= 1
+				NOT = { has_global_variable = te_cm_switched_nahua }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_nahua }
+				max = global_var:te_cm_dom_mesoamerican_nahua
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_mayan ?= 1
+				NOT = { has_global_variable = te_cm_switched_mayan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_mayan }
+				max = global_var:te_cm_dom_mesoamerican_mayan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_zapotec ?= 1
+				NOT = { has_global_variable = te_cm_switched_zapotec }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_zapotec }
+				max = global_var:te_cm_dom_mesoamerican_zapotec
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_mixtec ?= 1
+				NOT = { has_global_variable = te_cm_switched_mixtec }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_mixtec }
+				max = global_var:te_cm_dom_mesoamerican_mixtec
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mesoamerican_tarascan ?= 1
+				NOT = { has_global_variable = te_cm_switched_tarascan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mesoamerican_tarascan }
+				max = global_var:te_cm_dom_mesoamerican_tarascan
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the mesoamerican merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_mesoamerican_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_mesoamerican ?= 2 }
+		value = te_cmg_mesoamerican_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_mesoamerican_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_mesoamerican_bar_pct = {
+	value = te_cmg_mesoamerican_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap nahua's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_mesoamerican_opt_nahua_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_mesoamerican
+			has_variable = te_cm_sol_mesoamerican_nahua
+		}
+		value = var:te_cm_sol_ref_mesoamerican
+		subtract = var:te_cm_sol_mesoamerican_nahua
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap mayan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_mesoamerican_opt_mayan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_mesoamerican
+			has_variable = te_cm_sol_mesoamerican_mayan
+		}
+		value = var:te_cm_sol_ref_mesoamerican
+		subtract = var:te_cm_sol_mesoamerican_mayan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap zapotec's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_mesoamerican_opt_zapotec_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_mesoamerican
+			has_variable = te_cm_sol_mesoamerican_zapotec
+		}
+		value = var:te_cm_sol_ref_mesoamerican
+		subtract = var:te_cm_sol_mesoamerican_zapotec
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap mixtec's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_mesoamerican_opt_mixtec_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_mesoamerican
+			has_variable = te_cm_sol_mesoamerican_mixtec
+		}
+		value = var:te_cm_sol_ref_mesoamerican
+		subtract = var:te_cm_sol_mesoamerican_mixtec
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap tarascan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_mesoamerican_opt_tarascan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_mesoamerican
+			has_variable = te_cm_sol_mesoamerican_tarascan
+		}
+		value = var:te_cm_sol_ref_mesoamerican
+		subtract = var:te_cm_sol_mesoamerican_tarascan
+		min = 0
+	}
+}
+
+# ---- native_south_american ----
+
+# Country scope (the starter). The smallest result share among the core parts of the native_south_american merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_native_south_american_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_native_south_american_quechua ?= 1
+				global_var:te_cm_joined_native_south_american_aimara ?= 1
+				global_var:te_cm_joined_native_south_american_muisca ?= 1
+				global_var:te_cm_joined_native_south_american_amazonian ?= 1
+				global_var:te_cm_joined_native_south_american_tupinamba ?= 1
+				global_var:te_cm_joined_native_south_american_guarani ?= 1
+				global_var:te_cm_joined_native_south_american_patagonian ?= 1
+				global_var:te_cm_joined_native_south_american_guajiro ?= 1
+				global_var:te_cm_joined_native_south_american_miskito ?= 1
+				global_var:te_cm_joined_native_south_american_cariban ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_quechua ?= 1
+				NOT = { has_global_variable = te_cm_switched_quechua }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_quechua }
+				max = global_var:te_cm_dom_native_south_american_quechua
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_aimara ?= 1
+				NOT = { has_global_variable = te_cm_switched_aimara }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_aimara }
+				max = global_var:te_cm_dom_native_south_american_aimara
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_muisca ?= 1
+				NOT = { has_global_variable = te_cm_switched_muisca }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_muisca }
+				max = global_var:te_cm_dom_native_south_american_muisca
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_amazonian ?= 1
+				NOT = { has_global_variable = te_cm_switched_amazonian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_amazonian }
+				max = global_var:te_cm_dom_native_south_american_amazonian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_tupinamba ?= 1
+				NOT = { has_global_variable = te_cm_switched_tupinamba }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_tupinamba }
+				max = global_var:te_cm_dom_native_south_american_tupinamba
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_guarani ?= 1
+				NOT = { has_global_variable = te_cm_switched_guarani }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_guarani }
+				max = global_var:te_cm_dom_native_south_american_guarani
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_patagonian ?= 1
+				NOT = { has_global_variable = te_cm_switched_patagonian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_patagonian }
+				max = global_var:te_cm_dom_native_south_american_patagonian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_guajiro ?= 1
+				NOT = { has_global_variable = te_cm_switched_guajiro }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_guajiro }
+				max = global_var:te_cm_dom_native_south_american_guajiro
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_miskito ?= 1
+				NOT = { has_global_variable = te_cm_switched_miskito }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_miskito }
+				max = global_var:te_cm_dom_native_south_american_miskito
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_cariban ?= 1
+				NOT = { has_global_variable = te_cm_switched_cariban }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_cariban }
+				max = global_var:te_cm_dom_native_south_american_cariban
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_native_south_american_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_native_south_american_quechua ?= 1
+				global_var:te_cm_joined_native_south_american_aimara ?= 1
+				global_var:te_cm_joined_native_south_american_muisca ?= 1
+				global_var:te_cm_joined_native_south_american_amazonian ?= 1
+				global_var:te_cm_joined_native_south_american_tupinamba ?= 1
+				global_var:te_cm_joined_native_south_american_guarani ?= 1
+				global_var:te_cm_joined_native_south_american_patagonian ?= 1
+				global_var:te_cm_joined_native_south_american_guajiro ?= 1
+				global_var:te_cm_joined_native_south_american_miskito ?= 1
+				global_var:te_cm_joined_native_south_american_cariban ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_quechua ?= 1
+				NOT = { has_global_variable = te_cm_switched_quechua }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_quechua }
+				max = global_var:te_cm_dom_native_south_american_quechua
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_aimara ?= 1
+				NOT = { has_global_variable = te_cm_switched_aimara }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_aimara }
+				max = global_var:te_cm_dom_native_south_american_aimara
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_muisca ?= 1
+				NOT = { has_global_variable = te_cm_switched_muisca }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_muisca }
+				max = global_var:te_cm_dom_native_south_american_muisca
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_amazonian ?= 1
+				NOT = { has_global_variable = te_cm_switched_amazonian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_amazonian }
+				max = global_var:te_cm_dom_native_south_american_amazonian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_tupinamba ?= 1
+				NOT = { has_global_variable = te_cm_switched_tupinamba }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_tupinamba }
+				max = global_var:te_cm_dom_native_south_american_tupinamba
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_guarani ?= 1
+				NOT = { has_global_variable = te_cm_switched_guarani }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_guarani }
+				max = global_var:te_cm_dom_native_south_american_guarani
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_patagonian ?= 1
+				NOT = { has_global_variable = te_cm_switched_patagonian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_patagonian }
+				max = global_var:te_cm_dom_native_south_american_patagonian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_guajiro ?= 1
+				NOT = { has_global_variable = te_cm_switched_guajiro }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_guajiro }
+				max = global_var:te_cm_dom_native_south_american_guajiro
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_miskito ?= 1
+				NOT = { has_global_variable = te_cm_switched_miskito }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_miskito }
+				max = global_var:te_cm_dom_native_south_american_miskito
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_native_south_american_cariban ?= 1
+				NOT = { has_global_variable = te_cm_switched_cariban }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_native_south_american_cariban }
+				max = global_var:te_cm_dom_native_south_american_cariban
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the native_south_american merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_native_south_american_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_native_south_american ?= 2 }
+		value = te_cmg_native_south_american_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_native_south_american_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_native_south_american_bar_pct = {
+	value = te_cmg_native_south_american_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap quechua's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_quechua_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_quechua
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_quechua
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap aimara's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_aimara_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_aimara
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_aimara
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap muisca's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_muisca_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_muisca
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_muisca
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap amazonian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_amazonian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_amazonian
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_amazonian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap tupinamba's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_tupinamba_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_tupinamba
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_tupinamba
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap guarani's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_guarani_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_guarani
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_guarani
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap patagonian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_patagonian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_patagonian
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_patagonian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap guajiro's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_guajiro_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_guajiro
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_guajiro
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap miskito's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_miskito_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_miskito
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_miskito
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cariban's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_native_south_american_opt_cariban_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_native_south_american
+			has_variable = te_cm_sol_native_south_american_cariban
+		}
+		value = var:te_cm_sol_ref_native_south_american
+		subtract = var:te_cm_sol_native_south_american_cariban
+		min = 0
+	}
+}
+
+# ---- siberian ----
+
+# Country scope (the starter). The smallest result share among the core parts of the siberian merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_siberian_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_siberian_yakut ?= 1
+				global_var:te_cm_joined_siberian_tuvan ?= 1
+				global_var:te_cm_joined_siberian_evenki ?= 1
+				global_var:te_cm_joined_siberian_chukchi ?= 1
+				global_var:te_cm_joined_siberian_ugrian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_yakut ?= 1
+				NOT = { has_global_variable = te_cm_switched_yakut }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_yakut }
+				max = global_var:te_cm_dom_siberian_yakut
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_tuvan ?= 1
+				NOT = { has_global_variable = te_cm_switched_tuvan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_tuvan }
+				max = global_var:te_cm_dom_siberian_tuvan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_evenki ?= 1
+				NOT = { has_global_variable = te_cm_switched_evenki }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_evenki }
+				max = global_var:te_cm_dom_siberian_evenki
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_chukchi ?= 1
+				NOT = { has_global_variable = te_cm_switched_chukchi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_chukchi }
+				max = global_var:te_cm_dom_siberian_chukchi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_ugrian ?= 1
+				NOT = { has_global_variable = te_cm_switched_ugrian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_ugrian }
+				max = global_var:te_cm_dom_siberian_ugrian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_siberian_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_siberian_yakut ?= 1
+				global_var:te_cm_joined_siberian_tuvan ?= 1
+				global_var:te_cm_joined_siberian_evenki ?= 1
+				global_var:te_cm_joined_siberian_chukchi ?= 1
+				global_var:te_cm_joined_siberian_ugrian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_yakut ?= 1
+				NOT = { has_global_variable = te_cm_switched_yakut }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_yakut }
+				max = global_var:te_cm_dom_siberian_yakut
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_tuvan ?= 1
+				NOT = { has_global_variable = te_cm_switched_tuvan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_tuvan }
+				max = global_var:te_cm_dom_siberian_tuvan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_evenki ?= 1
+				NOT = { has_global_variable = te_cm_switched_evenki }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_evenki }
+				max = global_var:te_cm_dom_siberian_evenki
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_chukchi ?= 1
+				NOT = { has_global_variable = te_cm_switched_chukchi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_chukchi }
+				max = global_var:te_cm_dom_siberian_chukchi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_siberian_ugrian ?= 1
+				NOT = { has_global_variable = te_cm_switched_ugrian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_siberian_ugrian }
+				max = global_var:te_cm_dom_siberian_ugrian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the siberian merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_siberian_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_siberian ?= 2 }
+		value = te_cmg_siberian_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_siberian_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_siberian_bar_pct = {
+	value = te_cmg_siberian_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap yakut's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_siberian_opt_yakut_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_siberian
+			has_variable = te_cm_sol_siberian_yakut
+		}
+		value = var:te_cm_sol_ref_siberian
+		subtract = var:te_cm_sol_siberian_yakut
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap tuvan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_siberian_opt_tuvan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_siberian
+			has_variable = te_cm_sol_siberian_tuvan
+		}
+		value = var:te_cm_sol_ref_siberian
+		subtract = var:te_cm_sol_siberian_tuvan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap evenki's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_siberian_opt_evenki_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_siberian
+			has_variable = te_cm_sol_siberian_evenki
+		}
+		value = var:te_cm_sol_ref_siberian
+		subtract = var:te_cm_sol_siberian_evenki
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap chukchi's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_siberian_opt_chukchi_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_siberian
+			has_variable = te_cm_sol_siberian_chukchi
+		}
+		value = var:te_cm_sol_ref_siberian
+		subtract = var:te_cm_sol_siberian_chukchi
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap ugrian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_siberian_opt_ugrian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_siberian
+			has_variable = te_cm_sol_siberian_ugrian
+		}
+		value = var:te_cm_sol_ref_siberian
+		subtract = var:te_cm_sol_siberian_ugrian
+		min = 0
+	}
+}

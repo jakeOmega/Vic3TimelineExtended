@@ -70546,3 +70546,2100 @@ hc_cm_west_african_southeast_asian = {
 		1 = asian
 	}
 }
+
+# hc_cm_native_american_african: names, religion and graphics from cm_native_american, ethnicities from hausa
+hc_cm_native_american_african = {
+	color = rgb{ 158 78 79 }
+	religion = animist
+	heritage = heritage_african_diaspora
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = african
+	}
+}
+
+# hc_cm_native_american_central_asian: names, religion and graphics from cm_native_american, ethnicities from uzbek
+hc_cm_native_american_central_asian = {
+	color = rgb{ 170 83 56 }
+	religion = animist
+	heritage = heritage_hc_central_asian
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = central_asian
+	}
+}
+
+# hc_cm_native_american_east_asian: names, religion and graphics from cm_native_american, ethnicities from han
+hc_cm_native_american_east_asian = {
+	color = rgb{ 190 80 39 }
+	religion = animist
+	heritage = heritage_hc_east_asian
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian_east
+	}
+}
+
+# hc_cm_native_american_european: names, religion and graphics from cm_native_american, ethnicities from north_german
+hc_cm_native_american_european = {
+	color = rgb{ 126 79 65 }
+	religion = animist
+	heritage = heritage_hc_european
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = caucasian
+	}
+}
+
+# hc_cm_native_american_indigenous_oceanic: names, religion and graphics from cm_native_american, ethnicities from melanesian
+hc_cm_native_american_indigenous_oceanic = {
+	color = rgb{ 188 90 104 }
+	religion = animist
+	heritage = heritage_hc_indigenous_oceanic
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = polynesian
+	}
+}
+
+# hc_cm_native_american_middle_eastern: names, religion and graphics from cm_native_american, ethnicities from maghrebi
+hc_cm_native_american_middle_eastern = {
+	color = rgb{ 113 78 31 }
+	religion = animist
+	heritage = heritage_hc_middle_eastern
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = arab
+	}
+}
+
+# hc_cm_native_american_north_asian: names, religion and graphics from cm_native_american, ethnicities from manchu
+hc_cm_native_american_north_asian = {
+	color = rgb{ 212 144 57 }
+	religion = animist
+	heritage = heritage_hc_north_asian
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian
+	}
+}
+
+# hc_cm_native_american_south_asian: names, religion and graphics from cm_native_american, ethnicities from bengali
+hc_cm_native_american_south_asian = {
+	color = rgb{ 137 69 61 }
+	religion = animist
+	heritage = heritage_hc_south_asian
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = indian
+	}
+}
+
+# hc_cm_native_american_southeast_asian: names, religion and graphics from cm_native_american, ethnicities from javan
+hc_cm_native_american_southeast_asian = {
+	color = rgb{ 172 79 72 }
+	religion = animist
+	heritage = heritage_hc_southeast_asian
+	language = language_cm_native_american
+	traditions = { }
+	male_common_first_names = {
+		Catecahassa Cottawamago Cheeseekau Gakiiwegwanebi Hokoleskwa Kekewepelethy Lalawethika
+		Lawoughqua MihS_ihkinaahkwa Moluntha Mahthela Muscquaconocah Puckenshinwa Penagashea
+		Pepquannakek Paxinosa Peteusha PepekitaakamhS_i Quatawapea Spemica_Lawba Shemanetoo
+		Wawahchepaehai Weyapiersenwah WeS_ihS_imo Wiliwi Alexis Baptiste Felix_2 Jacob James Joe Louis
+		Maskipitonew Samson Hehaka Inkpaduta Istahba Mahpiya Monkaushka Sinte Tamaha Thahca Thasunke
+		Thathanka Thaoyate_Duta Wanbdisapa Wanata Akwiraron Akwirente Domagaya Ga-Na-Gua Guyasuta
+		Ganio-dai-io Gyantwachia Hadawa-ko Hayonhwonhish Honayawas Hutgohsodoneh Kaintwakon Skenandoa
+		Sganyodaiyo Sakokwenionkwas Sagoyewatha Sayenqueraghta Sigwaahdohgwih Sosondowa Tanacharison
+		Thaonawyuthe Tejonihokarawa Taignoagny Tewahangarahken Andrew Charles Dennis Edward Elias Frank
+		Jeremiah Joel John Lewis Tahlonteeskee Takatoka Thomas William Alexander Billy Gideon Joseph
+		Jack Kose Micanopy Peter Roley Sam Solomon Apuckshunubbee Benjamin Greenwood Hollis
+		Mushulatubbee Pushmataha Tuskaloosa Esihabit Huupi-pahati Hitetetsi Isaviah Isananaka Ketsumse
+		Mopechucope Nocona Puhihwitsikwasu Parosawano Pocheha-quehip Pahayoko Quanah Quenah-evah
+		Tabby-nocca Tawaquenah Waakakwasi Wulea-boo Klaesh Lomayumtewa Tuba Yukiuma Barboncito
+		Digul_Chee Ganado Henry_Chee Herrero Manuelito Mariano Narbona Zarcillos Alchesay Amisoli
+		Cochise Geronimo Loco Mangas Naiche Nana Taza Victorio David Henry Herandez JosE_ Paul Antonga
+		Arapeen Canalla Cameahwait Colorow Guero Ignacio Kanosh Ouray Owitze Paseego Pinquanah Pocatello
+		Posey Sanpitch Sapiah Sapinero Severo Tabby-To-Hwanah Tse-Ne-Gat Walkara Washakie Wirasuap
+		Allalimya_Takanin Apash_Wyakaikt Ellis Hahtalekin Hallalhotsoot Hinmatoowyalahtqit
+		Husishusis_Kute Ippakness_Wayhayken Ollokot Peopeo_Kiskiok_Hihih Sousouquee Toohoolhoolzote
+		Tuekakas Cumshewa Cuneah Dah-egin Gush_X-een Guujaaw Hluugitgaa Masset Ninstints Skaay Skidegate
+		Tahaygen Wiisheyksh Xhuuyaa Aurelio Camilo Estanislao Kagama Numaga Pahninee Tau-Gu Tenaya
+		Tutsegabit Virgil Caubvick Ernie Germaine Markoosie Ipeelee Jose_2 Kenojuak Naalak Pitseolak
+		Steve Simeonie Titus Amroise-Dydime Daniel Gabriel Jaque
+	}
+	female_common_first_names = {
+		Haayiitaapama Methoataske MayataakwipiiwehS_i Nonhelema Peahchepeahso WelepiiwehS_i Amelia Freda
+		Glecia Georgina Judy Rosanna Shirley Tishynah Tuhbenahneequay Tekarihogen Verna Pi_tamaka
+		Topahhdewin Wakanmaniwin Wakantakawin Wakhan_Inazin_Win Azayamankawin Akat Alliquippa Dehhewanis
+		Gahonnoneh Gowongo Kaniehtiio Kateri Kawisenhawe Lydia Tekakwitha Tyonajanegen Amanda Barbara
+		Eva Frances Jenny Lilah Martha Norma Rebecca Rowena Ruth Sharon Virginia Wahnenauhi Ann Cindoche
+		Delilah Kecharte Lucy Polly Polikissut Yulaka Owanah Rosella Samantha Ahuhwuthtakum Chony
+		Mahchettawookey Naduah Topsannah Toepay Tonarcy Weakeah Dahteste Grace Nampeyo Otellie Claudeen
+		Geraldine Jacqueline Maria Pablita Theresa Alfonsita Crucita Elizabeth Evelina Geronima Helen
+		Juanita Lisa Laurencita Louise Margaret Martina Ramita Susan Vera Claudia Gladys Rosa Sadie
+		Chipeta Nanawu Pearl Shawsheen Wenega Heyoon_Yoyikt Khapkhaponimi Ansnaq Jadal_q-eganga
+		Kung_Jaadee Kwiigeliones K-woiyang Qawkuna Skil_Kew_Wat Anna Aurelia Candida Cayetana Elena
+		Julia Louisa Mineru Omesia Pamahas Alacie Beatrice Josephine Madeline Mina Mitiarjuk Sheila
+		Blance Charlotte Helene_2 Josephte Julie Laura Marie-Anne Michele Rosalie
+	}
+	noble_last_names = {
+		Ahenakew Ahtahkakoop Kahkewistahaw Lathlin Hakadah Ohiya_S-a Tamaha Wakinyanduta Wowinape Abeel
+		Brant Blacksnake Chaussi Cornplanter Boudinot Christie Ridge Ross Rogers Vann Ahhajumba Bowlegs
+		Brim Checote McIntosh Stedham Cole LeFlore Smallwood Roberts Hois Kwahadi Kotsoteka Nokoni
+		Penateka Yamparika Begaye Katchongva Naha Sekaquaptewa Begay Dodge Hastiin_Dagha K-aayelii
+		Abeita Herrera Potsunu Romero Crane Delgado House Timbimboo Timpanog Tussawehee Umatilla Alpowai
+		Lamatta Pikunin Wallowa Gispwudwada Idinsaw Taantakwaan Y-akwa-lanas Ahwahne Chochenyo Cucunuchi
+		Gashowu Lakisamni Okwanuchu Tawalimnu Winnemucca Wukchumni Ynitia Atagotaaluk Tullaugaq Lepine
+		Riel Sayer
+	}
+	common_last_names = {
+		Chalahgawtha Eskippakithiki Hokolesqua Kispokotha KaskE_ Mecoce Opessa Pekowi Peckuwe
+		ShipakA_kamithagI_ Thawikila Assiniwi Buffalo Callahan Crane Decoteau Douglas Kiskiyew Piche
+		Rain Saddleback Duta Gleska Huste Iyotake Kohkophapi Kramarae Luta Pecan_Wakpa Sapa Thankja
+		Witko Bennett Buck Brant Crants Gibson Heron Hubbard Jemison Lyons Longboat Mohawk Montour
+		Pallan Parker Pierce Plummer Seneca Steele Watt Awiakta Allstring Ashtola Antowie Ballard
+		Buffington Benge Bumeatt Barley Boggs Burner Baldridge Broom Bearmeat Bushead Bechunter Cowart
+		Cheek Crawfeeder Cahoost Chickleece Coulson Cullake Downing Dick Deerhead Dreadfulwater Dunbeans
+		Euker Fields Fish Frog Fry Falling Gilbreath Grimmett Grass Geeska Grasshopper Grubworm Graves
+		Harris Hass Hogshooter Harnage Harriss Justice Kary Lowry Lamar Lasley Love Lauchee Lowen
+		Landrum Lyingfish Mayes McIntosh Mankiller McCamin Muskrat McCray More Mays McDaniel Neal
+		Nockman Orr Owane Potter Peck Proctor Pritchett Ruddle Reed Sinnes Shine Scrimsher Sanders
+		Sankier Snail Sixkiller Still Salterfield Salloee Sweecullee Swimmer Thompson Tehee Thayah
+		Timpson Tucker Towie Toter Vickory Vann Wolf Wickliff Weaver Woodard Walkingstick Anderson
+		Arthur Beaver Barnett Berryhill Coppinger Carr Davis Fixico Hicks Hardage Harjo Isaac Jones
+		McQueen Powell Perryman Prince Yoholo Folsom Hightower Lomahaftewa McCurtain Oklahombi Pickens
+		Pitchlynn Esarosavit Itehtah_o Ketahtoh Jupe Motso Motsai Pohee Pigianigwai Pahnaixte Tenawa
+		Tanima Tekapwai Wahkoh Wohoi WahaToya Wia_ne Banyacya Chapella Evehema Honyestewa Humetewa Ishii
+		Loloma Lomayesva Zachai Ch_ilhanjini Da_ghaaii Delagado Grande Largos Martinez Naat_aa Redcloud
+		To_tso_nii Zah Arivaipa Cibecue Coyotero Jicarilla Llanero Mescalero Nateges Naranjo Tonto
+		Alvarez_2 Dagardo Hill Lafayet Ridge Smith Box Daggett Estep Manning Rael Teton Trahant Trudell
+		Piatote Daaxan Hak Ni-isyuus Psday Yahgulanaas Abinanti Aguilar Follis Masten Perez Pico
+		Sandoval Sarris Telles Teyoc Thom Tillohash Alakannuark Arreak Ashoona Enuaraq Evaloarjuk
+		Ipeelee Irgittuq Keenainak Kunuk Kusugak Maksagak Nappaaluk Nutarak Paniloo Piugattuk Pudluk
+		Tiktaalaaq Ungallaq Quissa Sivuarapik Bruce Clarence Dumont Lacerte Lesperance Martin Vandal
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian
+	}
+}
+
+# hc_cm_mesoamerican_african: names, religion and graphics from cm_mesoamerican, ethnicities from hausa
+hc_cm_mesoamerican_african = {
+	color = rgb{ 138 138 104 }
+	religion = catholic
+	heritage = heritage_african_diaspora
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = african
+	}
+}
+
+# hc_cm_mesoamerican_central_asian: names, religion and graphics from cm_mesoamerican, ethnicities from uzbek
+hc_cm_mesoamerican_central_asian = {
+	color = rgb{ 150 143 81 }
+	religion = catholic
+	heritage = heritage_hc_central_asian
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = central_asian
+	}
+}
+
+# hc_cm_mesoamerican_east_asian: names, religion and graphics from cm_mesoamerican, ethnicities from han
+hc_cm_mesoamerican_east_asian = {
+	color = rgb{ 170 140 64 }
+	religion = catholic
+	heritage = heritage_hc_east_asian
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian_east
+	}
+}
+
+# hc_cm_mesoamerican_european: names, religion and graphics from cm_mesoamerican, ethnicities from north_german
+hc_cm_mesoamerican_european = {
+	color = rgb{ 106 139 90 }
+	religion = catholic
+	heritage = heritage_hc_european
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = caucasian
+	}
+}
+
+# hc_cm_mesoamerican_indigenous_oceanic: names, religion and graphics from cm_mesoamerican, ethnicities from melanesian
+hc_cm_mesoamerican_indigenous_oceanic = {
+	color = rgb{ 168 150 129 }
+	religion = catholic
+	heritage = heritage_hc_indigenous_oceanic
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = polynesian
+	}
+}
+
+# hc_cm_mesoamerican_middle_eastern: names, religion and graphics from cm_mesoamerican, ethnicities from maghrebi
+hc_cm_mesoamerican_middle_eastern = {
+	color = rgb{ 93 138 56 }
+	religion = catholic
+	heritage = heritage_hc_middle_eastern
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = arab
+	}
+}
+
+# hc_cm_mesoamerican_north_asian: names, religion and graphics from cm_mesoamerican, ethnicities from manchu
+hc_cm_mesoamerican_north_asian = {
+	color = rgb{ 192 204 82 }
+	religion = catholic
+	heritage = heritage_hc_north_asian
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian
+	}
+}
+
+# hc_cm_mesoamerican_south_asian: names, religion and graphics from cm_mesoamerican, ethnicities from bengali
+hc_cm_mesoamerican_south_asian = {
+	color = rgb{ 117 129 86 }
+	religion = catholic
+	heritage = heritage_hc_south_asian
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = indian
+	}
+}
+
+# hc_cm_mesoamerican_southeast_asian: names, religion and graphics from cm_mesoamerican, ethnicities from javan
+hc_cm_mesoamerican_southeast_asian = {
+	color = rgb{ 152 139 97 }
+	religion = catholic
+	heritage = heritage_hc_southeast_asian
+	language = language_cm_mesoamerican
+	traditions = { }
+	male_common_first_names = {
+		Antonio Carlos Diego Emiliano Emilio Felipe Fernando Francisco Gaspar Hernando Hilario Ignacio
+		Isaac Jacinto Jesus JosE_ Juan Julio Lorenzo Manuel Marcial Mario Martin_2 Natalio Oliverio
+		Pedro Roberto Rodolfo Santiago VI_ctor Agustin Akbal Alejandro Andres Anibal Armando Bernardo
+		Crescencio Cristobal_2 Cuautehmoc Humberto Luis Miguel Ramiro Rolando Yumil Alberto Alfonso
+		Alfredo Benito CE_sar Eduardo Eugenio_2 Gabriel Gilberto Gregorio Macario Nazario Nicolas_2
+		Pablo Porfirio Rufino Arturo Cenobio Daniel Everardo Gerardo Gumersindo Hector Leobardo
+		Marco_Antonio Melchor Ricardo Salvador Samuel Sergio Silvano Silvestre
+	}
+	female_common_first_names = {
+		Antonia Celsa Cleofas Eva Jovita Laureana Margarita Maria Marta Matilde Modesta Ramona Ana
+		Catarina Concepcion Cristina Elvia Felipa Paula Rigoberta Rosalina Thelma Amaranta Blanca
+		Delfina Eufrosina Lina Sofia Violeta Amalia Erendira
+	}
+	noble_last_names = {
+		Altamirano Cortes Gonzalez Moyotlan Neri Palafox Salazar Zapata Ay Ceel Chan Chi Pat Pec Poot
+		Charis Henestrosa Juarez Tamayo Calderon Cristobal_2 Ochoa Paniagua Ocampo
+	}
+	common_last_names = {
+		Ahuactzin Atlanteco Badiano Bernardino Coaguila Coyotl Cuautlaxahue Gutierrez Hernandez
+		Huanitzin Itzel Ixtlilxochitl Jimenez Matlacuahuac Mayahuel Moxo Munoz Nahui Ocelotl Panecatl
+		Tlaxca Tletla Tzehe Valeriano Xaxalpa Xochitl Zapotitla Zicotencatl Ak_ab_al Cal Canek Canul
+		Carrillo Ceh Chee Choc Coc Curruchic Ixquiac Kan Lopez Manzanero Mas Menchu Mes Merida Osorio
+		Pek Pop Puk Shal Sho Tecu Teul Tuyuc Xicara Xiloj Alonso Antunez Cabrera Cajigas Chacon Chinas
+		Fernandez Gamboa Garcia Gonzalez Guzman Isael Matus Morales Nayeli Orozco Ortiz Pineda Rojas
+		Ruiz_2 Suarez Vichido Almonte Arredondo Arriaga Aureoles Bernal Brito Cano Cuevas Dimas Esquivel
+		Estrada Galeana Gallardo Gomez Maciel Magana Medrano Mena Tinoco Toryo Vargas Zendejas
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian
+	}
+}
+
+# hc_cm_native_south_american_african: names, religion and graphics from cm_native_south_american, ethnicities from hausa
+hc_cm_native_south_american_african = {
+	color = rgb{ 133 68 74 }
+	religion = catholic
+	heritage = heritage_african_diaspora
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = african
+	}
+}
+
+# hc_cm_native_south_american_central_asian: names, religion and graphics from cm_native_south_american, ethnicities from uzbek
+hc_cm_native_south_american_central_asian = {
+	color = rgb{ 145 73 51 }
+	religion = catholic
+	heritage = heritage_hc_central_asian
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = central_asian
+	}
+}
+
+# hc_cm_native_south_american_east_asian: names, religion and graphics from cm_native_south_american, ethnicities from han
+hc_cm_native_south_american_east_asian = {
+	color = rgb{ 165 70 34 }
+	religion = catholic
+	heritage = heritage_hc_east_asian
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian_east
+	}
+}
+
+# hc_cm_native_south_american_european: names, religion and graphics from cm_native_south_american, ethnicities from north_german
+hc_cm_native_south_american_european = {
+	color = rgb{ 101 69 60 }
+	religion = catholic
+	heritage = heritage_hc_european
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = caucasian
+	}
+}
+
+# hc_cm_native_south_american_indigenous_oceanic: names, religion and graphics from cm_native_south_american, ethnicities from melanesian
+hc_cm_native_south_american_indigenous_oceanic = {
+	color = rgb{ 163 80 99 }
+	religion = catholic
+	heritage = heritage_hc_indigenous_oceanic
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = polynesian
+	}
+}
+
+# hc_cm_native_south_american_middle_eastern: names, religion and graphics from cm_native_south_american, ethnicities from maghrebi
+hc_cm_native_south_american_middle_eastern = {
+	color = rgb{ 88 68 26 }
+	religion = catholic
+	heritage = heritage_hc_middle_eastern
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = arab
+	}
+}
+
+# hc_cm_native_south_american_north_asian: names, religion and graphics from cm_native_south_american, ethnicities from manchu
+hc_cm_native_south_american_north_asian = {
+	color = rgb{ 187 134 52 }
+	religion = catholic
+	heritage = heritage_hc_north_asian
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian
+	}
+}
+
+# hc_cm_native_south_american_south_asian: names, religion and graphics from cm_native_south_american, ethnicities from bengali
+hc_cm_native_south_american_south_asian = {
+	color = rgb{ 112 59 56 }
+	religion = catholic
+	heritage = heritage_hc_south_asian
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = indian
+	}
+}
+
+# hc_cm_native_south_american_southeast_asian: names, religion and graphics from cm_native_south_american, ethnicities from javan
+hc_cm_native_south_american_southeast_asian = {
+	color = rgb{ 147 69 67 }
+	religion = catholic
+	heritage = heritage_hc_southeast_asian
+	language = language_cm_native_south_american
+	traditions = { }
+	male_common_first_names = {
+		Agustin Alejandro Antauro Antonio Basilio Daniel Diego Eugenio_2 Facundo Felipe Francisco
+		Gustavo Hilario Inca Isaac Jose_Maria Julio Lorenzo Manuel Marcos Mariano Martin_2 Nicolas_2
+		Osvaldo RenE_ Roberto Simon_2 Tupac Ulises VI_ctor Bartolome Carlos David Eduardo Enrique Evo
+		Gregorio Hugo JosE_ Juan Juan_Jose Mario Maximo Ramon Santiago Vicente Victor_Hugo Alonso
+		Brizuela Comerio Enriquillo Guama Jumacao Mabey Nasio Ornofay Pedro Yaureibo Anibal Augusto
+		Bento Bernardo CE_sar Donato Duarte Ernesto Estevao_2 Fernando Gabriel Graciano JoA_o Kananoe
+		Leopoldo Lucas Miguel Nuno Paulinho Raoni Rafael_2 Sebastiao Sergio Simao Vasco Zeferino Oscar_2
+		Andre Diogo Emilio Eusebio Filipe Fabio_2 Gaspar Goncalo Henrique Inacio Jordao_2 Luis_2 Lucio
+		Mateus Nicolau Paulo Roque Tomas Vitor Alvaro Aniceto Camilo Claudio Emiliano Felix Jacinto
+		Jesus Luis Narciso Pablo Rodrigo Teodoro Aquiles Arturo Aucan Aurelio Gerardo Ignacio Melchor
+		Raul_2 Baltasar Celestino Fidel Mateo Sebastian Alexander Albert Bedford Clarence Colvin Clement
+		Eugene Francis Henry Jonathan Jeremy Lowry Matthew Morton Perry Robin Stephen Steadman Sean
+		Timothy Trelawney Thomas William Wellington Brigido Damaso Domingo Eloy Esteban Ebedimu Enes
+		Geronimo Gunfuli Jaime Marco Pantaleon Segundo Seme_n Uboni
+	}
+	female_common_first_names = {
+		Angelica Casimira Felicita Juanita Luzmila Mercedes Micael Nilda Savina Silvia Adela Bartolina
+		Blanca Carola Celsa Claudia Eliza Ermelina Gregoria Hercilia Lindaura Maria Maxima Modesta Sara
+		Ubalda Veronica Anacaona Barbe Casiguaya Ines Isabel Tinima Yahima Yuisa Catarina Clara Cristina
+		Teresa Antonia Bartira Joana Margarida Emilia Janequeo Juana Rosario Ximena Lido Patricia Hazel
+		Irene Inez Lyndia Mary Rosalyn Aurelia Haya Isani Woryi
+	}
+	noble_last_names = {
+		Collahuazo Duchicela Poma Quispe Santa_Cruz Apaza Cusicanqui Katari Sisa Vargas Baitiquiri
+		de_Iguanama Majibacoa Wakanik Aikana Amahuaca Apetina Baniwa Bororo Canela Guaycuru Hupda Jecupe
+		Metuktire Minuane Nambikwara Paiakan Parintintin Umutina Wayana Yanomami Caiubi Jaguaranha
+		Maracaiaguacu Paraguacu Piquerobi Rodelas Tibirica Anzoategui Campero Tiaraju Tumpa Calfucura
+		Colipi Conoepan Melin Namuncura Paillalef Quilapan Aapashuna Epieyu Iguana Tijuana Ulewana
+		Briton Brigales Boccaterra Cuthbert Clarence Hendy Hanibal Hodgson MacDonald Morrison Otway
+		Patterson Chatoyer Kalina Panapi
+	}
+	common_last_names = {
+		Arguedas Barrientos Cajahuanca Canchata Chambi Chihuan Cusurichi Espejo Frisancho Gamarra Guaman
+		Guayasamin Gutierrez Heredia Humala Iturri Lazarte Luduena Melgarejo Noguera Palacios Patino
+		Rodriguez Roncaglia Sosa Sumac Toledo Vargas Wallparrimachi Ayme Calisaya Cardenas Castilla
+		Chino Choquehuanca Condori Corahua Hoffmann Huachua Huallpa Larico Machaca Mamani Morales
+		Paredes Penaranda Puma Quilca Quispe Rivera Sisa Tamayo Taquiri Torres Yllanes Yucra Barreiro
+		Carrera Coa Guani Mendez Mexias Nibonri Arawak Arawa Bororo Garifuna Guayana Ge Jeiko Kaingang
+		Kalinago Kamakan Karaja Kayapo Matses Maxakali Puri Timbira Xavante Xerente Xokieng Yanomamo
+		Caetes Potiguara Tabajara Tamoios Temimino Tupinamba Tupiniquim Abjaisu Ayegua Camba Chuaie
+		Correa Cunhagatu Diaz_2 Fernandez Galeano Gonzalez Guaracay Guarani Guerrero Gomez Jopara Lopez
+		Mongelos Morla Ortiz Parave Picagua Rodas Riquelme Rivarola Tarayu Torga Velazquez Yaguarete
+		Yrahi Alvarez Aliwen Amuylifko Aukan Ayllapan Bravo Chiguay Cumin Curumilla Epulewfu Foyelkay
+		Guaiquil Huichaman Ilwen Kayupi Kumlafken Kvlapi Levinanco Lincoman Marifil Melifilu Millakoyam
+		Millapani Nahuel Paillacar Pillancar Quelin Remultray Unquen Waikimill Yankvleufu Nanku
+		Jayaliyuu Jusayuu Pausayuu Sapuana Uliana Uliyuu Uraliyyu Walapuana Walepushana Eirakajaule
+		Pimienta Velasquez Kanakantui Lumoulein Armstrong Cunningham Dilson Hall Haymond Hewlett Israel
+		Johnson Le_Shaw McCrea Newport Pitts Pym Robinson Warren Wood Weaver Baltazar Colo_n Flores
+		Lorenzano Martinez Pae_z Palacio Rivero Ramos Zapata
+	}
+	male_regal_first_names = {
+		Augustus Andrew Charles Edward Frederic George Jeremy Peter Robert
+	}
+	female_regal_first_names = {
+		Agnes Anne Frederica Juliana Joanna Matilda Victoria
+	}
+	graphics = decentralised_americas
+	ethnicities = {
+		1 = asian
+	}
+}
+
+# hc_cm_siberian_african: names, religion and graphics from cm_siberian, ethnicities from hausa
+hc_cm_siberian_african = {
+	color = rgb{ 93 138 179 }
+	religion = orthodox
+	heritage = heritage_african_diaspora
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = african
+	}
+}
+
+# hc_cm_siberian_central_asian: names, religion and graphics from cm_siberian, ethnicities from uzbek
+hc_cm_siberian_central_asian = {
+	color = rgb{ 105 143 156 }
+	religion = orthodox
+	heritage = heritage_hc_central_asian
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = central_asian
+	}
+}
+
+# hc_cm_siberian_east_asian: names, religion and graphics from cm_siberian, ethnicities from han
+hc_cm_siberian_east_asian = {
+	color = rgb{ 125 140 139 }
+	religion = orthodox
+	heritage = heritage_hc_east_asian
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = asian_east
+	}
+}
+
+# hc_cm_siberian_european: names, religion and graphics from cm_siberian, ethnicities from north_german
+hc_cm_siberian_european = {
+	color = rgb{ 61 139 165 }
+	religion = orthodox
+	heritage = heritage_hc_european
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = caucasian
+	}
+}
+
+# hc_cm_siberian_indigenous_american: names, religion and graphics from cm_siberian, ethnicities from quechua
+hc_cm_siberian_indigenous_american = {
+	color = rgb{ 118 180 184 }
+	religion = orthodox
+	heritage = heritage_hc_indigenous_american
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = native_american
+	}
+}
+
+# hc_cm_siberian_indigenous_oceanic: names, religion and graphics from cm_siberian, ethnicities from melanesian
+hc_cm_siberian_indigenous_oceanic = {
+	color = rgb{ 123 150 204 }
+	religion = orthodox
+	heritage = heritage_hc_indigenous_oceanic
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = polynesian
+	}
+}
+
+# hc_cm_siberian_middle_eastern: names, religion and graphics from cm_siberian, ethnicities from maghrebi
+hc_cm_siberian_middle_eastern = {
+	color = rgb{ 48 138 131 }
+	religion = orthodox
+	heritage = heritage_hc_middle_eastern
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = arab
+	}
+}
+
+# hc_cm_siberian_south_asian: names, religion and graphics from cm_siberian, ethnicities from bengali
+hc_cm_siberian_south_asian = {
+	color = rgb{ 72 129 161 }
+	religion = orthodox
+	heritage = heritage_hc_south_asian
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = indian
+	}
+}
+
+# hc_cm_siberian_southeast_asian: names, religion and graphics from cm_siberian, ethnicities from javan
+hc_cm_siberian_southeast_asian = {
+	color = rgb{ 107 139 172 }
+	religion = orthodox
+	heritage = heritage_hc_southeast_asian
+	language = language_cm_siberian
+	traditions = { }
+	male_common_first_names = {
+		Aysen Aytal Elley Manchaary Nyurgun Donduk Salchak Galsan Kaadyr-ool Maksim Kongar-ool
+		Kaigal-ool Sergey Mongush Gennadi Oyun-ool Sherig-ool Aldyn-ool Ay-demir Qolxoz-Bay Afanasiy
+		Aleksandr Diniyar Gabdull Grigory Mirsayet Sihabetdin Viktor Alitet Amulyat Atyk Omryn Tenevil
+		Umqy Dmitri Ivan Jukka Santeri Vladimir
+	}
+	female_common_first_names = {
+		Anna Natalia Sardana Zoya Khertek Sainkho Belek Borbak-kis Anay-kis Kara-Kat Chudur Choduraa
+		Belek-maa Osku-saar Galina Gitingev Gyrongav Aili Margareta Marja Nasti
+	}
+	noble_last_names = {
+		Anabar Darkhan Kigilyakh Khan Khergyntov Ubmeje Nuorane Gajka Kaise Saiva Keite Magga Guoladat
+	}
+	common_last_names = {
+		Okhlopkov Ondar Pinigin Shishigin Shtyrov Sivtsev Kuular Toka Anchimaa Bicheldey Munzuk Shoygu
+		Tumat Sat Kuvezin Namtchylak Sevek Bilyaletdinov Chaoke Khovalyg Krakovetsky Nemtushkin Nulgynet
+		Potanin Shaimiev Shashkov Shchapov Yadrintsev Keulkut Nutetein Otke Rytkheu Tenevil Kokko
+		Likhachev Mamin Minin Sibiriak Tikhanov Zubov
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = asian
+	}
+}

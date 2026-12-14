@@ -211,6 +211,10 @@ INJECT:TRH = {
 	cultures = { cm_middle_eastern cm_pan_turkic cm_oghuz_turkic }
 }
 
+INJECT:TWT = {
+	cultures = { cm_native_south_american }
+}
+
 INJECT:UNL = {
 	cultures = { cm_european cm_belgian cm_latin }
 }

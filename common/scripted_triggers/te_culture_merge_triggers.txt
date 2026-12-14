@@ -51,6 +51,13 @@ te_cm_tier_tech_4 = {
 	NOT = { has_game_rule = culture_merges_cross_family_disabled }
 }
 
+# A tier 4 part of a merge that takes tier 2's technology (Merge.tech_tier, the indigenous merges, cross-family spec
+# section 9.5): Mass Media, with tier 4's Cross-Family Culture Merges rule.
+te_cm_tier_tech_2_xf = {
+	has_technology_researched = mass_media
+	NOT = { has_game_rule = culture_merges_cross_family_disabled }
+}
+
 # Country scope, against scope:te_cm_starter (the caller sets it): the starter
 # itself, a subject of it at any depth, or a member of the power bloc it leads
 # (the bloc's members include its leader). A member of a bloc the starter only

@@ -1060,7 +1060,7 @@ def can_carry_on_lines(merge: cfg.Merge, merges: tuple[cfg.Merge, ...], tier: in
     lines.append("OR = {")
     lines += ["\tcountry_has_primary_culture = cu:%s" % c for c in _primary_cultures(merge)]
     lines.append("}")
-    lines.append("te_cm_tier_tech = { TIER = %d }" % tier)
+    lines.append(tech_line(merge, tier))
     lines.append("global_var:te_cm_state_%s ?= 2" % merge.key)
     if result_can_switch(merge, merges):
         lines.append("NOT = { %s }" % _result_switched(merge))
@@ -1168,6 +1168,32 @@ def _years_clause(tier: int) -> str:
     """The counter a tier 2, 3 or 4 part must have reached: the 1b years, or the tier-2 years for tiers 3 and 4 (the
     cross-family spec's 50 years)."""
     return "te_cm_years_tier2" if tier == 2 else "te_cm_years_tier3"
+
+
+def tech_tier(merge: cfg.Merge, tier: int) -> int:
+    """The tier whose technology and years a part of ``tier`` takes: its own, or the merge's ``tech_tier`` where that is
+    lower (the indigenous merges, cross-family spec section 9.5: tier 4's rules with tier 2's technology and years)."""
+    if merge.tech_tier is not None and tier > merge.tech_tier:
+        return merge.tech_tier
+    return tier
+
+
+def tech_line(merge: cfg.Merge, tier: int) -> str:
+    """``te_cm_tier_tech`` for a part of ``tier``. A tier 4 part that takes a lower tier's technology takes the
+    Cross-Family Culture Merges rule with it (``te_cm_tier_tech_<n>_xf``), as tier 4's own trigger does."""
+    gate = tech_tier(merge, tier)
+    token = "%d_xf" % gate if gate != tier and tier == 4 else "%d" % gate
+    return "te_cm_tier_tech = { TIER = %s }" % token
+
+
+def years_for(merge: cfg.Merge, tier: int) -> str:
+    """The years counter a part of ``tier`` must reach in this merge (``tech_tier`` applied)."""
+    return _years_clause(tech_tier(merge, tier))
+
+
+def tech_name(merge: cfg.Merge, tier: int) -> str:
+    """The technology a part of ``tier`` needs in this merge (``tech_tier`` applied)."""
+    return TIER_TECH[tech_tier(merge, tier)]
 
 
 def years_so_far_value(key: str, culture: str) -> str:
@@ -1383,8 +1409,8 @@ def _write_start_items(out: "_Script", merge: cfg.Merge, tier: int, tiers: dict[
         # a player waits on, and the button must not pass for a country that is no candidate.
         out.line("hidden_trigger = { te_cm_tier_tech = { TIER = %d } }" % CANDIDATE_TIER)
     with out.block("custom_tooltip"):
-        out.line("text = te_cm_tt_tech_%d" % tier)
-        out.line("te_cm_tier_tech = { TIER = %d }" % tier)
+        out.line("text = te_cm_tt_tech_%d" % tech_tier(merge, tier))
+        out.line(tech_line(merge, tier))
     if merge.gate:
         with out.block("custom_tooltip"):
             out.line("text = te_cmg_%s_gate_tt" % key)
@@ -1481,8 +1507,8 @@ def _write_threshold_start_items(out: "_Script", merge: cfg.Merge, tier: int, me
     if tier != CANDIDATE_TIER:
         out.line("hidden_trigger = { te_cm_tier_tech = { TIER = %d } }" % CANDIDATE_TIER)
     with out.block("custom_tooltip"):
-        out.line("text = te_cm_tt_tech_%d" % tier)
-        out.line("te_cm_tier_tech = { TIER = %d }" % tier)
+        out.line("text = te_cm_tt_tech_%d" % tech_tier(merge, tier))
+        out.line(tech_line(merge, tier))
     if merge.gate:
         with out.block("custom_tooltip"):
             out.line("text = te_cmg_%s_gate_tt" % key)
@@ -1600,7 +1626,7 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
                 out.line("# Country scope. %s (tier %s) has spent the years together its tier asks for." % (culture, TIER_LABEL[ctier]))
                 with out.block("te_cmg_%s_%s_years_met" % (key, culture)):
                     out.line("has_variable = %s" % years)
-                    out.line("trigger_if = { limit = { has_variable = %s } var:%s >= %s }" % (years, years, _years_clause(ctier)))
+                    out.line("trigger_if = { limit = { has_variable = %s } var:%s >= %s }" % (years, years, years_for(merge, ctier)))
             if not _is_absorb_result(merge, culture):
                 out.line()
                 out.line("# Country scope. %s joined the %s merge and has switched into its result." % (culture, key))
@@ -1622,7 +1648,7 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
                 out.line("NOT = { %s }" % _result_switched(merge))
                 if result_can_switch(merge, merges):
                     out.line("NOT = { %s }" % _result_joined_higher(merge))
-                out.line("te_cm_tier_tech = { TIER = %d }" % ctier)
+                out.line(tech_line(merge, ctier))
                 if ctier > 1:
                     out.line("te_cmg_%s_%s_years_met = yes" % (key, culture))
                 if culture in optional:
@@ -3390,13 +3416,13 @@ def render_values(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) ->
             counter = "te_cm_years_%s_%s" % (key, culture)
             out.line()
             out.line("# Country scope. The years %s pops have been held and accepted together for the %s merge, up to the" % (culture, key))
-            out.line("# %s its tier asks for: the figure its start condition shows. 0 before the census sets the counter." % _years_clause(tiers[culture]))
+            out.line("# %s its tier asks for: the figure its start condition shows. 0 before the census sets the counter." % years_for(merge, tiers[culture]))
             with out.block(years_so_far_value(key, culture)):
                 out.line("value = 0")
                 with out.block("if"):
                     out.line("limit = { has_variable = %s }" % counter)
                     out.line("value = var:%s" % counter)
-                    out.line("max = %s" % _years_clause(tiers[culture]))
+                    out.line("max = %s" % years_for(merge, tiers[culture]))
         if core_waits(merge):
             counter = "te_cm_wait_years_%s" % key
             out.line()
@@ -3598,7 +3624,7 @@ def threshold_status_rows(merge: cfg.Merge, base: str, sv: str) -> list[Row]:
             "The cultures that qualify hold %s of the roster's homeland population, and %s is needed to begin. A culture "
             "qualifies once our sphere holds most of its homeland, gives it $full_acceptance$ for %s years, and its standard "
             "of living is within %s of the qualifying cultures' average or above it."
-            % (var.format(share_var(key)), sv.format("te_cm_th_start_share", "%0"), sv.format(_years_clause(merge.threshold.tier), "0"),
+            % (var.format(share_var(key)), sv.format("te_cm_th_start_share", "%0"), sv.format(years_for(merge, merge.threshold.tier), "0"),
                sv.format("te_cm_sol_gap_open", "0"))),
     ]
     for index, pillar in enumerate(merge.threshold.pillars, start=1):
@@ -3822,8 +3848,8 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
         rows.append(
             Row(
                 base + "tech",
-                ["NOT = { te_cm_tier_tech = { TIER = %d } }" % start],
-                "The merge needs $%s$ before it can begin." % TIER_TECH[start],
+                ["NOT = { %s }" % tech_line(merge, start)],
+                "The merge needs $%s$ before it can begin." % tech_name(merge, start),
             )
         )
     for part in core_waits(merge):
@@ -3969,8 +3995,8 @@ def optional_rows(merge: cfg.Merge, culture: str, vanilla: dict, merges: tuple[c
     if part.gate:
         rows.append(Row(base + "gate", _negated(["%s = yes" % part.gate.trigger]),
                         "%s pops can join only once %s." % (name, part.gate.clause)))
-    rows.append(Row(base + "tech", _negated(["te_cm_tier_tech = { TIER = %d }" % tier]),
-                    "%s pops can join only once $%s$ is researched." % (name, TIER_TECH[tier])))
+    rows.append(Row(base + "tech", _negated([tech_line(merge, tier)]),
+                    "%s pops can join only once $%s$ is researched." % (name, tech_name(merge, tier))))
     rows.append(Row(base + "unmeasured", _negated(["has_variable = %s" % ok]),
                     "%s pops have not been counted yet: the next yearly census counts them." % name))
     rows.append(Row(base + "hold", _negated(["var:%s ?= 1" % ok]) + ["has_variable = %s" % held, "var:%s < te_cm_hold_open" % held],
@@ -3987,7 +4013,7 @@ def optional_rows(merge: cfg.Merge, culture: str, vanilla: dict, merges: tuple[c
         years = "te_cm_years_%s_%s" % (key, culture)
         rows.append(Row(base + "years", ["has_variable = %s" % years] + _negated(["te_cmg_%s_%s_years_met = yes" % (key, culture)]),
                         "%s pops have not been held and accepted together long enough: %s of %s years."
-                        % (name, var.format(years, "0"), sv.format(_years_clause(tier), "0"))))
+                        % (name, var.format(years, "0"), sv.format(years_for(merge, tier), "0"))))
     # The gap: compared only once every core slot is counted, against the best-off core culture while a core culture has a
     # figure (te_cm_sol_hi_<m>, kept by the census with _lo_<m>), else against the result's pops in the core homelands. It
     # counts only a shortfall: a culture better off than the core is never kept out.
@@ -4352,7 +4378,7 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
                 "The cultures that qualify hold at least %s of the roster's homeland population: our sphere holds most of each "
                 "one's homeland and gives it $full_acceptance$ for %s years, and its standard of living is within %s of the "
                 "qualifying cultures' average or above it. At the last census they held %s."
-                % (sv.format("te_cm_th_start_share", "%0"), sv.format(_years_clause(merge.threshold.tier), "0"),
+                % (sv.format("te_cm_th_start_share", "%0"), sv.format(years_for(merge, merge.threshold.tier), "0"),
                    sv.format("te_cm_sol_gap_open", "0"), var.format(share_var(key))))
             for index, pillar in enumerate(merge.threshold.pillars, start=1):
                 out["te_cmg_%s_pillar_%d_tt" % (key, index)] = (

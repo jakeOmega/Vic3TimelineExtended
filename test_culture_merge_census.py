@@ -900,13 +900,14 @@ class TriggerShapeTest(unittest.TestCase):
                 self.assertIn("NOT = { te_cmg_%s_result_switched = yes }" % merge.key, body)
                 joined_higher = "NOT = { has_global_variable = te_cm_in_%s }" % merge.result
                 self.assertEqual(joined_higher in body, gen.result_can_switch(merge, cfg.MERGES), (merge.key, culture))
-                self.assertIn("te_cm_tier_tech = { TIER = %d }" % tier, body)
+                # A merge's tech_tier lowers a part's technology and years (cross-family spec section 9.5).
+                self.assertIn(gen.tech_line(merge, tier), body)
                 years = "te_cm_years_%s_%s" % (merge.key, culture)
                 if tier == 1:
                     self.assertNotIn("te_cm_years", body)
                     self.assertNotIn("years_met", body)
                 else:
-                    needed = "te_cm_years_tier2" if tier == 2 else "te_cm_years_tier3"
+                    needed = "te_cm_years_tier2" if gen.tech_tier(merge, tier) == 2 else "te_cm_years_tier3"
                     self.assertIn("te_cmg_%s_%s_years_met = yes" % (merge.key, culture), body)
                     self.assertEqual(
                         self.trig("te_cmg_%s_%s_years_met" % (merge.key, culture)),

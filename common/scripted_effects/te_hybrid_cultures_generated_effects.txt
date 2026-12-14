@@ -1280,4 +1280,68 @@ te_hcg_save_targets = {
 		cu:hc_cm_west_african_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
 		set_local_variable = { name = te_hc_has_targets value = 1 }
 	}
+	else_if = {
+		limit = {
+			scope:te_hc_host = { has_discrimination_trait = language_cm_native_american }
+			exists = cu:hc_cm_native_american_african
+		}
+		cu:hc_cm_native_american_african = { save_temporary_scope_as = te_hc_t_african }
+		cu:hc_cm_native_american_central_asian = { save_temporary_scope_as = te_hc_t_central_asian }
+		cu:hc_cm_native_american_east_asian = { save_temporary_scope_as = te_hc_t_east_asian }
+		cu:hc_cm_native_american_european = { save_temporary_scope_as = te_hc_t_european }
+		cu:hc_cm_native_american_indigenous_oceanic = { save_temporary_scope_as = te_hc_t_indigenous_oceanic }
+		cu:hc_cm_native_american_middle_eastern = { save_temporary_scope_as = te_hc_t_middle_eastern }
+		cu:hc_cm_native_american_north_asian = { save_temporary_scope_as = te_hc_t_north_asian }
+		cu:hc_cm_native_american_south_asian = { save_temporary_scope_as = te_hc_t_south_asian }
+		cu:hc_cm_native_american_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
+		set_local_variable = { name = te_hc_has_targets value = 1 }
+	}
+	else_if = {
+		limit = {
+			scope:te_hc_host = { has_discrimination_trait = language_cm_mesoamerican }
+			exists = cu:hc_cm_mesoamerican_african
+		}
+		cu:hc_cm_mesoamerican_african = { save_temporary_scope_as = te_hc_t_african }
+		cu:hc_cm_mesoamerican_central_asian = { save_temporary_scope_as = te_hc_t_central_asian }
+		cu:hc_cm_mesoamerican_east_asian = { save_temporary_scope_as = te_hc_t_east_asian }
+		cu:hc_cm_mesoamerican_european = { save_temporary_scope_as = te_hc_t_european }
+		cu:hc_cm_mesoamerican_indigenous_oceanic = { save_temporary_scope_as = te_hc_t_indigenous_oceanic }
+		cu:hc_cm_mesoamerican_middle_eastern = { save_temporary_scope_as = te_hc_t_middle_eastern }
+		cu:hc_cm_mesoamerican_north_asian = { save_temporary_scope_as = te_hc_t_north_asian }
+		cu:hc_cm_mesoamerican_south_asian = { save_temporary_scope_as = te_hc_t_south_asian }
+		cu:hc_cm_mesoamerican_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
+		set_local_variable = { name = te_hc_has_targets value = 1 }
+	}
+	else_if = {
+		limit = {
+			scope:te_hc_host = { has_discrimination_trait = language_cm_native_south_american }
+			exists = cu:hc_cm_native_south_american_african
+		}
+		cu:hc_cm_native_south_american_african = { save_temporary_scope_as = te_hc_t_african }
+		cu:hc_cm_native_south_american_central_asian = { save_temporary_scope_as = te_hc_t_central_asian }
+		cu:hc_cm_native_south_american_east_asian = { save_temporary_scope_as = te_hc_t_east_asian }
+		cu:hc_cm_native_south_american_european = { save_temporary_scope_as = te_hc_t_european }
+		cu:hc_cm_native_south_american_indigenous_oceanic = { save_temporary_scope_as = te_hc_t_indigenous_oceanic }
+		cu:hc_cm_native_south_american_middle_eastern = { save_temporary_scope_as = te_hc_t_middle_eastern }
+		cu:hc_cm_native_south_american_north_asian = { save_temporary_scope_as = te_hc_t_north_asian }
+		cu:hc_cm_native_south_american_south_asian = { save_temporary_scope_as = te_hc_t_south_asian }
+		cu:hc_cm_native_south_american_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
+		set_local_variable = { name = te_hc_has_targets value = 1 }
+	}
+	else_if = {
+		limit = {
+			scope:te_hc_host = { has_discrimination_trait = language_cm_siberian }
+			exists = cu:hc_cm_siberian_african
+		}
+		cu:hc_cm_siberian_african = { save_temporary_scope_as = te_hc_t_african }
+		cu:hc_cm_siberian_central_asian = { save_temporary_scope_as = te_hc_t_central_asian }
+		cu:hc_cm_siberian_east_asian = { save_temporary_scope_as = te_hc_t_east_asian }
+		cu:hc_cm_siberian_european = { save_temporary_scope_as = te_hc_t_european }
+		cu:hc_cm_siberian_indigenous_american = { save_temporary_scope_as = te_hc_t_indigenous_american }
+		cu:hc_cm_siberian_indigenous_oceanic = { save_temporary_scope_as = te_hc_t_indigenous_oceanic }
+		cu:hc_cm_siberian_middle_eastern = { save_temporary_scope_as = te_hc_t_middle_eastern }
+		cu:hc_cm_siberian_south_asian = { save_temporary_scope_as = te_hc_t_south_asian }
+		cu:hc_cm_siberian_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
+		set_local_variable = { name = te_hc_has_targets value = 1 }
+	}
 }

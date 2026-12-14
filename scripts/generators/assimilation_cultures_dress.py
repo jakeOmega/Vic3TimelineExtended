@@ -93,6 +93,7 @@ VANILLA_PIN: dict = {
         "european_clothes_pop_trigger": "d11f3158773d1102",
         "arabic_clothes_pop_trigger": "9bb3f44723b5fb7a",
         "indigenous_oceanic_clothes_trigger": "10cc51e6d3f168b4",
+        "circumpolar_clothes_pop_trigger": "7b902b8d1e68b2de",
         "african_clothes_pop_trigger": "38104a8c677a4843",
         "native_american_clothes_pop_trigger": "89d82e46e5156749",
         "south_east_asia_clothes_pop_trigger": "7770daded46bebd7",
