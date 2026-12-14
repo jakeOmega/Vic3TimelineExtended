@@ -964,7 +964,34 @@ nuclear_tactical_strike = {
 	# site lays its staff off, and the count above is of the dead.
 	custom_tooltip = {
 		text = nuclear_tactical_strike_installations_tt
-		nuclear_tactical_strike_damage_installations = yes
+		# State scope. A tactical strike's damage to the installations it hit: each
+		# naval fortification and military base loses half its levels, an odd level
+		# going on a coin flip, so a level-1 site is destroyed half the time. Records
+		# the levels lost in tactical_nuclear_strike_levels_destroyed for
+		# nuclear_weapon_events.5. Left standing: barracks and conscription centres
+		# (units recruit from them), naval administration (ships are assigned to it)
+		# and the naval logistics centre (the engine re-spawns its levels from
+		# formation supply).
+		set_variable = { name = tactical_nuclear_strike_levels_destroyed value = 0 }
+		if = {
+			limit = { has_building = building_naval_fortification }
+			nuclear_strike_halve_building = {
+				BUILDING = building_naval_fortification
+				PMS = nuclear_strike_naval_fortification_pms
+			}
+		}
+		if = {
+			limit = {
+				has_building = building_military_base
+				# create_building refuses an owner without the unlocking
+				# technology, and a refused rebuild would lose the whole base.
+				owner = { has_technology_researched = trench_works }
+			}
+			nuclear_strike_halve_building = {
+				BUILDING = building_military_base
+				PMS = nuclear_strike_military_base_pms
+			}
+		}
 	}
 	add_modifier = {
 		name = tactical_nuke_aftermath
@@ -1002,37 +1029,6 @@ nuclear_tactical_strike = {
 			limit = { NOT = { has_global_variable = world_first_nuclear_weapon_used } }
 			set_global_variable = { name = world_first_nuclear_weapon_used value = yes }
 			trigger_event = { id = nuclear_weapon_events.17 }
-		}
-	}
-}
-
-# State scope. A tactical strike's damage to the installations it hit: each
-# naval fortification and military base loses half its levels, an odd level
-# going on a coin flip, so a level-1 site is destroyed half the time. Records
-# the levels lost in tactical_nuclear_strike_levels_destroyed for
-# nuclear_weapon_events.5. Left standing: barracks and conscription centres
-# (units recruit from them), naval administration (ships are assigned to it)
-# and the naval logistics centre (the engine re-spawns its levels from
-# formation supply).
-nuclear_tactical_strike_damage_installations = {
-	set_variable = { name = tactical_nuclear_strike_levels_destroyed value = 0 }
-	if = {
-		limit = { has_building = building_naval_fortification }
-		nuclear_strike_halve_building = {
-			BUILDING = building_naval_fortification
-			PMS = nuclear_strike_naval_fortification_pms
-		}
-	}
-	if = {
-		limit = {
-			has_building = building_military_base
-			# create_building refuses an owner without the unlocking
-			# technology, and a refused rebuild would lose the whole base.
-			owner = { has_technology_researched = trench_works }
-		}
-		nuclear_strike_halve_building = {
-			BUILDING = building_military_base
-			PMS = nuclear_strike_military_base_pms
 		}
 	}
 }

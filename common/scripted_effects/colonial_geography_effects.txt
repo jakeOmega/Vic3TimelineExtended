@@ -178,7 +178,53 @@ ce_refresh_separation = {
 		}
 	}
 
-	ce_fill_bloc_selfcheck = yes
+	# TE_SELF_CHECK ce_bloc_fill (2026-12-04): once a game, the first subject whose
+	# capital borders its overlord's land (not across a strait) reports whether
+	# the rings walked into that land, as they must in their first ring, and
+	# whether the overlord carries this pass's bloc mark (ce_fill_bloc, still set
+	# here). The mark rules out a false OK from a state that was the subject's
+	# last month and kept its link. OK reads ce_fill_every_bloc_member's $EFFECT$
+	# parameter on the overlord, the overlord link as an effect, the front list
+	# (ce_fill_rings) and the owner test the rings make; it does not exercise
+	# every_direct_subject (a sibling's or our own subjects' land), which the
+	# play-test list checks by hand. BROKEN means a subject's land joined through
+	# its overlord's still reads separated
+	# (docs/testing/colonial-holdings-playtest.md). Scope: country (us), at the
+	# end of the pass.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_sc_ce_bloc_fill }
+			is_subject = yes
+		}
+		overlord = { save_temporary_scope_as = ce_sc_overlord }
+		if = {
+			limit = {
+				capital ?= {
+					any_neighbouring_state = {
+						owner = scope:ce_sc_overlord
+						NOT = { has_variable = ce_strait_end }
+					}
+				}
+			}
+			set_global_variable = te_sc_ce_bloc_fill
+			if = {
+				limit = {
+					scope:ce_sc_overlord = { var:ce_fill_bloc ?= scope:ce_fill_country }
+					capital = {
+						any_neighbouring_state = {
+							owner = scope:ce_sc_overlord
+							NOT = { has_variable = ce_strait_end }
+							var:ce_linked ?= scope:ce_fill_country
+						}
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK ce_bloc_fill subject=[THIS.GetCountry.GetNameNoFormatting] overlord=[SCOPE.sCountry('ce_sc_overlord').GetNameNoFormatting] (the separation fill walked into the overlord's state beside the subject's capital) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN ce_bloc_fill subject=[THIS.GetCountry.GetNameNoFormatting] overlord=[SCOPE.sCountry('ce_sc_overlord').GetNameNoFormatting] (the overlord's state beside the subject's capital is not joined, or the overlord lacks this pass's bloc mark: the bloc walk in ce_refresh_separation did not reach it, so a subject's land joined through its overlord's still reads separated) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
 	ce_fill_every_bloc_member = { EFFECT = ce_fill_bloc_end }
 	set_variable = ce_separation_cached
 }
@@ -222,56 +268,6 @@ ce_fill_front_selfcheck = {
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN ce_fill_front country=[THIS.GetCountry.GetNameNoFormatting] (a state of ours beside the capital is not joined: the front list in ce_fill_rings did not run, so every state but the capital reads separated; go back to the ring fill, colonial-holdings-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-	}
-}
-
-# TE_SELF_CHECK ce_bloc_fill (2026-12-04): once a game, the first subject whose
-# capital borders its overlord's land (not across a strait) reports whether
-# the rings walked into that land, as they must in their first ring, and
-# whether the overlord carries this pass's bloc mark (ce_fill_bloc, still set
-# here). The mark rules out a false OK from a state that was the subject's
-# last month and kept its link. OK reads ce_fill_every_bloc_member's $EFFECT$
-# parameter on the overlord, the overlord link as an effect, the front list
-# (ce_fill_rings) and the owner test the rings make; it does not exercise
-# every_direct_subject (a sibling's or our own subjects' land), which the
-# play-test list checks by hand. BROKEN means a subject's land joined through
-# its overlord's still reads separated
-# (docs/testing/colonial-holdings-playtest.md). Scope: country (us), at the
-# end of the pass.
-ce_fill_bloc_selfcheck = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_sc_ce_bloc_fill }
-			is_subject = yes
-		}
-		overlord = { save_temporary_scope_as = ce_sc_overlord }
-		if = {
-			limit = {
-				capital ?= {
-					any_neighbouring_state = {
-						owner = scope:ce_sc_overlord
-						NOT = { has_variable = ce_strait_end }
-					}
-				}
-			}
-			set_global_variable = te_sc_ce_bloc_fill
-			if = {
-				limit = {
-					scope:ce_sc_overlord = { var:ce_fill_bloc ?= scope:ce_fill_country }
-					capital = {
-						any_neighbouring_state = {
-							owner = scope:ce_sc_overlord
-							NOT = { has_variable = ce_strait_end }
-							var:ce_linked ?= scope:ce_fill_country
-						}
-					}
-				}
-				debug_log = "TE_SELF_CHECK OK ce_bloc_fill subject=[THIS.GetCountry.GetNameNoFormatting] overlord=[SCOPE.sCountry('ce_sc_overlord').GetNameNoFormatting] (the separation fill walked into the overlord's state beside the subject's capital) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN ce_bloc_fill subject=[THIS.GetCountry.GetNameNoFormatting] overlord=[SCOPE.sCountry('ce_sc_overlord').GetNameNoFormatting] (the overlord's state beside the subject's capital is not joined, or the overlord lacks this pass's bloc mark: the bloc walk in ce_refresh_separation did not reach it, so a subject's land joined through its overlord's still reads separated) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
 		}
 	}
 }

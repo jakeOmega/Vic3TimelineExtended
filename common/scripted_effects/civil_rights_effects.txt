@@ -176,25 +176,6 @@ cr_rebuild_outcome_modifier = {
 	}
 }
 
-# Every outcome modifier a je_civil_rights resolution event can grant: the five
-# victories (.200, .220-.223), the hollow victory (.240, both options) and the
-# oppressive aftermath (.100, five options). The other failure events (.230-.232)
-# add only radicals, which live on the pops and need no rebuild.
-cr_rebuild_outcome_modifiers = {
-	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_federal_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_grassroots_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_gradualist_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_coopted_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_hollow_victory_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = civil_disobedience_crackdown_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_order_restored_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_assimilation_drive_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_segregation_enforced_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_political_suppression_modifier }
-	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_expulsion_modifier }
-}
-
 # The outcome modifier has run its ten years: nothing is left to rebuild.
 # civil_rights_resolved stays.
 cr_forget_outcome_modifiers = {
@@ -431,7 +412,22 @@ cr_drop_rebel_run_state = {
 # The revolutionaries won and continue the nation.
 cr_rebuild_after_civil_war = {
 	# A resolved struggle: the outcome modifier, for the time it had left.
-	cr_rebuild_outcome_modifiers = yes
+	# Every outcome modifier a je_civil_rights resolution event can grant: the five
+	# victories (.200, .220-.223), the hollow victory (.240, both options) and the
+	# oppressive aftermath (.100, five options). The other failure events (.230-.232)
+	# add only radicals, which live on the pops and need no rebuild.
+	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_federal_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_grassroots_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_gradualist_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_coopted_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_hollow_victory_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = civil_disobedience_crackdown_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_order_restored_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_assimilation_drive_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_segregation_enforced_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_political_suppression_modifier }
+	cr_rebuild_outcome_modifier = { MODIFIER = movement_crushed_expulsion_modifier }
 
 	# A struggle still in progress: the entry itself is inherited with its bar,
 	# and its counters survive (immediate sees cr_run_in_progress). Restore the

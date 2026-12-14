@@ -594,7 +594,7 @@ class ScriptShapeTests(unittest.TestCase):
         self.assertEqual(self._norm("ce_fill_bloc_end"), "remove_variable = ce_fill_bloc")
         # The self-check needs the overlord's bloc mark, not only a joined state.
         self.assertIn("scope:ce_sc_overlord = { var:ce_fill_bloc ?= scope:ce_fill_country }",
-                      self._norm("ce_fill_bloc_selfcheck"))
+                      self._norm("ce_refresh_separation"))
 
     def test_the_fill_makes_the_near_tests_after_the_rings(self):
         norm = " ".join(_block(GEO_EFFECTS, "ce_refresh_separation").split())

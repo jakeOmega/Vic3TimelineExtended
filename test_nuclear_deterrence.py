@@ -417,16 +417,16 @@ class TestTacticalInstallationDamage(unittest.TestCase):
                          self.VANILLA_NAVAL_FORTIFICATION_PMS | injected)
 
     def test_only_sites_without_units_are_damaged(self):
-        body = block(self.effects, "nuclear_tactical_strike_damage_installations")
+        body = block(self.effects, "nuclear_tactical_strike")
         self.assertEqual(set(re.findall(r"BUILDING = (\w+)", body)),
                          {"building_naval_fortification", "building_military_base"})
-        self.assertIn("nuclear_tactical_strike_damage_installations = yes", block(self.effects, "nuclear_tactical_strike"))
+        self.assertIn("set_variable = { name = tactical_nuclear_strike_levels_destroyed value = 0 }", block(self.effects, "nuclear_tactical_strike"))
 
     def test_base_rebuild_is_guarded_by_its_unlocking_tech(self):
         base = block(strip_comments(read(MILITARY_BASE_FILE)), "building_military_base")
         tech = re.findall(r"\b(\w+)", block(base, "unlocking_technologies"))
         self.assertEqual(len(tech), 1)
-        body = block(self.effects, "nuclear_tactical_strike_damage_installations")
+        body = block(self.effects, "nuclear_tactical_strike")
         self.assertIn(f"has_technology_researched = {tech[0]}", body)
 
 
