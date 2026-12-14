@@ -1806,6 +1806,7 @@ te_tax_gen_sync_goods = {
 	if = { limit = { has_consumption_tax = g:tanks } remove_taxed_goods = g:tanks }
 	if = { limit = { has_consumption_tax = g:tech_metals } remove_taxed_goods = g:tech_metals }
 	if = { limit = { has_consumption_tax = g:tools } remove_taxed_goods = g:tools }
+	if = { limit = { has_consumption_tax = g:works_investment } remove_taxed_goods = g:works_investment }
 }
 
 # Drift (te_tax_detect_drift, te_tax_collection_effects.txt): +1 to te_tax_drift_goods for
@@ -1879,6 +1880,7 @@ te_tax_gen_count_goods_drift = {
 	if = { limit = { has_consumption_tax = g:tanks } change_variable = { name = te_tax_drift_goods add = 1 } }
 	if = { limit = { has_consumption_tax = g:tech_metals } change_variable = { name = te_tax_drift_goods add = 1 } }
 	if = { limit = { has_consumption_tax = g:tools } change_variable = { name = te_tax_drift_goods add = 1 } }
+	if = { limit = { has_consumption_tax = g:works_investment } change_variable = { name = te_tax_drift_goods add = 1 } }
 }
 
 # Customs (plan Task 15; docs/systems/tax_code_schema.md, "Customs schedule"). The native

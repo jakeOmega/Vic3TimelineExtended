@@ -531,6 +531,13 @@ te_pa_act = {
 		limit = { te_pa_can_open_concession = yes }
 		te_pa_do_open_concession = yes
 	}
+	# Build Works (the brief of 2026-12-14, Feature 2; te_pa_wk_effects.txt): a level of one of its types it owns, its
+	# Funds and the investment pool paying, after the concession like the laboratory. No shortage is noted: the cost is
+	# the site's, which the search decides.
+	if = {
+		limit = { te_pa_can_works = yes }
+		te_pa_do_works = yes
+	}
 	# P4 of the play-test notes of 2026-12-04: a large firm whose holdings at home are all at their ceilings takes a
 	# new kind of holding, and a concession under its cap by size, whatever its goal (te_pa_do_diversify). No shortage
 	# is noted: it spends money it has no better use for, as the rivals' verbs below do.

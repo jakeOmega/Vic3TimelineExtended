@@ -44,7 +44,7 @@ class GeneratedTest(unittest.TestCase):
                          "python3 scripts/generators/gen_pa_privatize.py")
 
     def test_every_eligible_type_is_scanned_and_given(self):
-        firms, buildings = gen.sectors_and_buildings(state())
+        firms, buildings, _rural = gen.sectors_and_buildings(state())
         index = {b: n for n, b in enumerate(buildings, start=1)}
         src = text(GEN_EFFECTS)
         scan, give = block(src, "te_pa_gen_pz_scan"), block(src, "te_pa_gen_pz_give")
@@ -192,6 +192,14 @@ class AccountingTest(unittest.TestCase):
         for needle in ("te_pa_pz_no_queue = yes", "te_pa_pz_g_value >= 1", "te_pa_pz_g_value <= te_pa_pz_g_max",
                        "te_pa_pz_dom_private_value < te_pa_pz_f_max"):
             self.assertIn(needle, trig)
+
+    def test_a_line_binds_its_container(self):
+        # A list row's datacontext is the scope, not the container: without the binding no line drew in game
+        # (the privatization probe, 2026-12-14).
+        gui = text("gui/te_pa_window.gui")
+        line = gui[gui.index("type te_pa_pz_line"):]
+        line = line[:line.index("\n\t}\n")]
+        self.assertIn('datacontext = "[Scope.GetScriptContainer]"', line)
 
 
 if __name__ == "__main__":

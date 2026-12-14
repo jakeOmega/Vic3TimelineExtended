@@ -624,7 +624,7 @@ WALKS = {
     "te_pa_monthly": {"every_company": ["S4", "S2", "own", "own", "S5", "S5", "S5", "S5", "own", "S5", "own", "own"]},
     "te_pa_quarter": {"every_company": ["own", "S5", "S2", "S5"], "any_company": ["S5"], "random_company": ["S5"]},
     "te_pa_rows_check": {"any_company": ["S2"], "every_company": ["S2", "firm"]},
-    "te_pa_teardown": {"every_company": ["firm", "firm", "firm", "S5", "S5", "S2"]},
+    "te_pa_teardown": {"every_company": ["firm", "firm", "firm", "firm", "S5", "S5", "S2"]},
     # S5: a shared module's walk, given a movement sibling when a movement actor joins the module (46 sites in 30
     # definitions on 2026-12-04, and the press list's walk)
     "te_pa_actions_resume": {"every_company": ["S5"]},
@@ -668,6 +668,7 @@ WALKS = {
     # firm: picks among firms, or the firm's own content in a shared module (49 sites in 36 definitions on
     # 2026-12-04), and the walks over the cartels' and a suit's buyers' lists
     "te_pa_abroad_resume": {"every_company": ["firm"]},
+    "te_pa_wk_resume": {"every_company": ["firm"]},
     "te_pa_can_declare_suit": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_can_press_cartel_but_money": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_debug_lawtip_read": {"any_company": ["firm"]},

@@ -5558,3 +5558,3278 @@ te_pa_pz_gov_to = {
 	else_if = { limit = { root.var:te_pa_pz_gc ?= 199 } create_building = { building = $B$ add_ownership = { country = { country = scope:te_pa_home levels = 199 } } } }
 	else_if = { limit = { root.var:te_pa_pz_gc ?= 200 } create_building = { building = $B$ add_ownership = { country = { country = scope:te_pa_home levels = 200 } } } }
 }
+
+# Company scope, the firm at its turn (scope:te_pa_home its country): Build Works' site search, its types in
+# the sector's order, the first with a site winning (te_pa_wk_try; R = yes for a rural type, which may also go
+# to an unincorporated home state).
+te_pa_gen_wk_pick = {
+	if = {
+		limit = { is_company_type = company_type:company_a_markwald_and_company }
+		te_pa_wk_try = { B = building_rice_farm N = 57 R = yes }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_airbus }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ajinomoto }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_sugar N = 77 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_drinks N = 70 R = no }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_aker_mek }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_alibaba }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_allatini_mills }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_amazon }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_persian_oil }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company }
+		te_pa_wk_try = { B = building_sulfur_mine N = 67 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ansaldo }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ap_moller }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_apple }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_radio N = 19 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_argentinian_wine }
+		te_pa_wk_try = { B = building_vineyard N = 83 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_armstrong_whitworth }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_asml }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_assam_company }
+		te_pa_wk_try = { B = building_tea_plantation N = 78 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_axiom_space }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+		te_pa_wk_try = { B = building_tourism_industry N = 82 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_b_grimm }
+		te_pa_wk_try = { B = building_rice_farm N = 57 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bacardi }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+		te_pa_wk_try = { B = building_glassworks N = 25 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bae_systems }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basf }
+		te_pa_wk_try = { B = building_synthetics_plant N = 68 R = no }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_advanced_materials }
+		te_pa_wk_try = { B = building_advanced_material_fabricator N = 1 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_aerospace }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_1 }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+		te_pa_wk_try = { B = building_rye_farm N = 60 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_2 }
+		te_pa_wk_try = { B = building_rice_farm N = 57 R = yes }
+		te_pa_wk_try = { B = building_millet_farm N = 38 R = yes }
+		te_pa_wk_try = { B = building_maize_farm N = 36 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_autarky }
+		te_pa_wk_try = { B = building_synthetics_plant_oil N = 73 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_rubber N = 75 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_biotechnology }
+		te_pa_wk_try = { B = building_synthetics_plant_sugar N = 77 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_meat N = 72 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_fruit N = 71 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_drinks N = 70 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_biomass N = 69 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_chemicals }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant N = 68 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_biomass N = 69 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_1 }
+		te_pa_wk_try = { B = building_opium_plantation N = 46 R = yes }
+		te_pa_wk_try = { B = building_tea_plantation N = 78 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_2 }
+		te_pa_wk_try = { B = building_coffee_plantation N = 13 R = yes }
+		te_pa_wk_try = { B = building_sugar_plantation N = 66 R = yes }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electrics }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_radio N = 19 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electronics }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_entertainment }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+		te_pa_wk_try = { B = building_tourism_industry N = 82 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fabrics }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+		te_pa_wk_try = { B = building_livestock_ranch N = 34 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fishing }
+		te_pa_wk_try = { B = building_fishing_wharf N = 22 R = yes }
+		te_pa_wk_try = { B = building_whaling_station N = 84 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_food }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_forestry }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_rubber_plantation N = 59 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_gold_mining }
+		te_pa_wk_try = { B = building_gold_mine N = 26 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_home_goods }
+		te_pa_wk_try = { B = building_glassworks N = 25 R = no }
+		te_pa_wk_try = { B = building_furniture_manufactory N = 24 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metal_mining }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_lead_mine N = 32 R = yes }
+		te_pa_wk_try = { B = building_copper_mine N = 14 R = yes }
+		te_pa_wk_try = { B = building_bauxite_mine N = 9 R = yes }
+		te_pa_wk_try = { B = building_chromium_mine N = 11 R = yes }
+		te_pa_wk_try = { B = building_manganese_mine N = 37 R = yes }
+		te_pa_wk_try = { B = building_specialty_alloy_metal_mine N = 64 R = yes }
+		te_pa_wk_try = { B = building_precious_minor_base_metal_mine N = 53 R = yes }
+		te_pa_wk_try = { B = building_nickel_cobalt_mine N = 42 R = yes }
+		te_pa_wk_try = { B = building_lithium_mine N = 33 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metalworks }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_mineral_mining }
+		te_pa_wk_try = { B = building_sulfur_mine N = 67 R = yes }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_rare_earth_metals_mine N = 55 R = yes }
+		te_pa_wk_try = { B = building_platinum_group_metals_mine N = 49 R = yes }
+		te_pa_wk_try = { B = building_graphite_mine N = 27 R = yes }
+		te_pa_wk_try = { B = building_phosphate_mine N = 48 R = yes }
+		te_pa_wk_try = { B = building_potash_mine N = 51 R = yes }
+		te_pa_wk_try = { B = building_industrial_mineral_salt_mine N = 30 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_motors }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_munitions }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+		te_pa_wk_try = { B = building_explosives_factory N = 21 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_oil }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+		te_pa_wk_try = { B = building_synthetics_plant_oil N = 73 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_paper }
+		te_pa_wk_try = { B = building_paper_mill N = 47 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_power }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+		te_pa_wk_try = { B = building_hydro_plant N = 29 R = no }
+		te_pa_wk_try = { B = building_renewable_energy_plant N = 56 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_shipyards }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_silk_and_dye }
+		te_pa_wk_try = { B = building_silk_plantation N = 62 R = yes }
+		te_pa_wk_try = { B = building_dye_plantation N = 16 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_software }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_steel }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_synthetics }
+		te_pa_wk_try = { B = building_synthetics_plant N = 68 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_silk N = 76 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_textiles }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_weapons }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_wine_and_fruit }
+		te_pa_wk_try = { B = building_vineyard N = 83 R = yes }
+		te_pa_wk_try = { B = building_banana_plantation N = 8 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basileiades }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bayer }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant N = 68 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_silk N = 76 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_biomass N = 69 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bengal_coal_company }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bgi }
+		te_pa_wk_try = { B = building_synthetics_plant_opium N = 74 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_fruit N = 71 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bhp_group }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_copper_mine N = 14 R = yes }
+		te_pa_wk_try = { B = building_potash_mine N = 51 R = yes }
+		te_pa_wk_try = { B = building_nickel_cobalt_mine N = 42 R = yes }
+		te_pa_wk_try = { B = building_ocean_mine N = 44 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biocon }
+		te_pa_wk_try = { B = building_synthetics_plant_opium N = 74 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_biomass N = 69 R = no }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biontech }
+		te_pa_wk_try = { B = building_synthetics_plant_opium N = 74 R = no }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_blackberry }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boeing }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bolckow_vaughan }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_rubber_plantation N = 59 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_dyeing_company }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boston_dynamics }
+		te_pa_wk_try = { B = building_robotics_industry N = 58 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bp }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+		te_pa_wk_try = { B = building_synthetics_plant_oil N = 73 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_branobel }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_broken_hill_proprietary_company }
+		te_pa_wk_try = { B = building_gold_mine N = 26 R = yes }
+		te_pa_wk_try = { B = building_copper_mine N = 14 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bunge_born }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+		te_pa_wk_try = { B = building_maize_farm N = 36 R = yes }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bytedance }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_calcutta_electric }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_caribbean_petroleum }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_catl }
+		te_pa_wk_try = { B = building_advanced_material_fabricator N = 1 R = no }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ccci }
+		te_pa_wk_try = { B = building_rubber_plantation N = 59 R = yes }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cfr }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cgv }
+		te_pa_wk_try = { B = building_vineyard N = 83 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_chr_hansens }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cochlear }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_colt_firearms }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas }
+		te_pa_wk_try = { B = building_livestock_ranch N = 34 R = yes }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cordoba_railway }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_csfa }
+		te_pa_wk_try = { B = building_sulfur_mine N = 67 R = yes }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dassault_aviation }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_david_sassoon }
+		te_pa_wk_try = { B = building_opium_plantation N = 46 R = yes }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_de_beers }
+		te_pa_wk_try = { B = building_gold_mine N = 26 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_disney }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+		te_pa_wk_try = { B = building_tourism_industry N = 82 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dmc }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dobrush_paper }
+		te_pa_wk_try = { B = building_paper_mill N = 47 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_douro_wine_company }
+		te_pa_wk_try = { B = building_vineyard N = 83 R = yes }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dupont }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_rubber N = 75 R = no }
+		te_pa_wk_try = { B = building_explosives_factory N = 21 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_duro_y_compania }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_east_india_company }
+		te_pa_wk_try = { B = building_tea_plantation N = 78 R = yes }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+		te_pa_wk_try = { B = building_opium_plantation N = 46 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eea }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_egyptian_rail }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_el_aguila }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_electricidad_de_caracas }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_elso_budapesti_gozmalom }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eni }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ericsson }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_erste_brunner }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_espana_industrial }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estaleiro_maua }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estanifera_llallagua }
+		te_pa_wk_try = { B = building_lead_mine N = 32 R = yes }
+		te_pa_wk_try = { B = building_copper_mine N = 14 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_famae }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fanuc }
+		te_pa_wk_try = { B = building_robotics_industry N = 58 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fcm }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferranti_ltd }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_radio N = 19 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferrari }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiat }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiskars }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_foochow_arsenal }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ford_motor }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_franco_belge }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundicao_ipanema }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundidora_monterrey }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_galician_carpathian_oil }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gazprom }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gebruder_thonet }
+		te_pa_wk_try = { B = building_furniture_manufactory N = 24 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_genentech }
+		te_pa_wk_try = { B = building_synthetics_plant_opium N = 74 R = no }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_biomass N = 69 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_general_electric }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_radio N = 19 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_getzner_mutter }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_google }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gotaverken }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gran_azucarera }
+		te_pa_wk_try = { B = building_sugar_plantation N = 66 R = yes }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_livestock_ranch N = 34 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_great_indian_railway }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_grodno_tobacco }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guinness }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guthrie }
+		te_pa_wk_try = { B = building_coffee_plantation N = 13 R = yes }
+		te_pa_wk_try = { B = building_tea_plantation N = 78 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gwr }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanka_precision }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanyang_arsenal }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hbc }
+		te_pa_wk_try = { B = building_fishing_wharf N = 22 R = yes }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hispano_suiza }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hp }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_huawei }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hyundai }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ig_farben }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant N = 68 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_rubber N = 75 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ikea }
+		te_pa_wk_try = { B = building_furniture_manufactory N = 24 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ilva }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_arsenal }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_ethiopian_railways }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_tobacco }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infosys }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infrastructure }
+		te_pa_wk_try = { B = building_highway N = 28 R = no }
+		te_pa_wk_try = { B = building_airport N = 3 R = no }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingen }
+		te_pa_wk_try = { B = building_tourism_industry N = 82 R = no }
+		te_pa_wk_try = { B = building_livestock_ranch N = 34 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingolstadt_electrical_company }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_intel }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_iranian_state_railway }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_izhevsk_arms_plant }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_j_p_coats }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jakub_klein }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_paper_mill N = 47 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jardine_matheson }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus }
+		te_pa_wk_try = { B = building_silk_plantation N = 62 R = yes }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jingdezhen }
+		te_pa_wk_try = { B = building_glassworks N = 25 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_brown }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_cockerill }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_holt }
+		te_pa_wk_try = { B = building_rubber_plantation N = 59 R = yes }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_hughes }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsr }
+		te_pa_wk_try = { B = building_synthetics_plant_rubber N = 75 R = no }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsw_steel }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kablin }
+		te_pa_wk_try = { B = building_paper_mill N = 47 R = no }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kaiping_mining }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kharitonenko_and_son }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+		te_pa_wk_try = { B = building_rye_farm N = 60 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kinkozan_sobei }
+		te_pa_wk_try = { B = building_glassworks N = 25 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kirgizian_mining_company }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_klanicko_drustvo }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+		te_pa_wk_try = { B = building_livestock_ranch N = 34 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen }
+		te_pa_wk_try = { B = building_glassworks N = 25 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kouppas }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kreenholmi_manufaktuur }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+		te_pa_wk_try = { B = building_livestock_ranch N = 34 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_krupp }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_la_rosada }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lanfang_kongsi }
+		te_pa_wk_try = { B = building_gold_mine N = 26 R = yes }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lee_wilson }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lilpop }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lkab }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lockheed_martin }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ludwig_moser_and_sons }
+		te_pa_wk_try = { B = building_glassworks N = 25 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_madura_mills }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maison_worth }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_malaxa }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_manfred_weiss }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantero_seta }
+		te_pa_wk_try = { B = building_silk_plantation N = 62 R = yes }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantetsu }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_glassworks N = 25 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maple_and_co }
+		te_pa_wk_try = { B = building_furniture_manufactory N = 24 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maslosoyuz }
+		te_pa_wk_try = { B = building_livestock_ranch N = 34 R = yes }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_massey_harris }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mate_gavrilovic }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mav }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_megastructure_consortium }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+		te_pa_wk_try = { B = building_advanced_material_fabricator N = 1 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_michelin }
+		te_pa_wk_try = { B = building_rubber_plantation N = 59 R = yes }
+		te_pa_wk_try = { B = building_synthetics_plant_rubber N = 75 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_microsoft }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mines_anzin }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_misr }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsubishi }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_paper_mill N = 47 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsui }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+		te_pa_wk_try = { B = building_silk_plantation N = 62 R = yes }
+		te_pa_wk_try = { B = building_dye_plantation N = 16 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_monsanto }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_maize_farm N = 36 R = yes }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+		te_pa_wk_try = { B = building_sugar_plantation N = 66 R = yes }
+		te_pa_wk_try = { B = building_synthetics_plant_sugar N = 77 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_moscow_irrigation_company }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+		te_pa_wk_try = { B = building_rice_farm N = 57 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mozambique_company }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+		te_pa_wk_try = { B = building_tea_plantation N = 78 R = yes }
+		te_pa_wk_try = { B = building_millet_farm N = 38 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nam_dinh }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_national_iranian_oil }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nederlandse_petroleum }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_netflix }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_neurovault }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nhm }
+		te_pa_wk_try = { B = building_coffee_plantation N = 13 R = yes }
+		te_pa_wk_try = { B = building_sugar_plantation N = 66 R = yes }
+		te_pa_wk_try = { B = building_dye_plantation N = 16 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nicolas_portalis }
+		te_pa_wk_try = { B = building_silk_plantation N = 62 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nintendo }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_noda_shoyu }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nokia }
+		te_pa_wk_try = { B = building_paper_mill N = 47 R = no }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_norsk_hydro }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_novo_nordisk }
+		te_pa_wk_try = { B = building_synthetics_plant_opium N = 74 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_biomass N = 69 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_sugar N = 77 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nvidia }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oevg }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_office_cherifien_des_phosphates }
+		te_pa_wk_try = { B = building_sulfur_mine N = 67 R = yes }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company }
+		te_pa_wk_try = { B = building_tea_plantation N = 78 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_openai }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_opium_export_monopoly }
+		te_pa_wk_try = { B = building_opium_plantation N = 46 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oracle }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_orient_express }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_consolidated_mining }
+		te_pa_wk_try = { B = building_gold_mine N = 26 R = yes }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_development_company }
+		te_pa_wk_try = { B = building_rice_farm N = 57 R = yes }
+		te_pa_wk_try = { B = building_millet_farm N = 38 R = yes }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ottoman_tobacco_regie }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_panama_company }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_paradox }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pedro_domecq }
+		te_pa_wk_try = { B = building_vineyard N = 83 R = yes }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pernambuco_textiles }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_perskhlopok }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_persshelk }
+		te_pa_wk_try = { B = building_silk_plantation N = 62 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_peruvian_amazon }
+		te_pa_wk_try = { B = building_rubber_plantation N = 59 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_petrobras }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pfizer }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_opium N = 74 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_philips }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_radio N = 19 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pirelli }
+		te_pa_wk_try = { B = building_rubber_plantation N = 59 R = yes }
+		te_pa_wk_try = { B = building_synthetics_plant_rubber N = 75 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_poznanski_cotton_products }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_prussian_state_railways }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_putilov_company }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ralli_brothers }
+		te_pa_wk_try = { B = building_rice_farm N = 57 R = yes }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ramirez }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+		te_pa_wk_try = { B = building_fishing_wharf N = 22 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rejoovenesense }
+		te_pa_wk_try = { B = building_synthetics_plant_opium N = 74 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_biomass N = 69 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rekal }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_reliance }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_renault }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_resita_works }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rheinmetall }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+		te_pa_wk_try = { B = building_explosives_factory N = 21 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ricordi }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roche }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_opium N = 74 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rodriguez_arguelles_y_cia }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rolls_royce }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_romanian_star }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosatom }
+		te_pa_wk_try = { B = building_nuclear_plant N = 43 R = no }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+		te_pa_wk_try = { B = building_advanced_material_fabricator N = 1 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roscosmos }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosen_association }
+		te_pa_wk_try = { B = building_synthetics_plant_meat N = 72 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_biomass N = 69 R = no }
+		te_pa_wk_try = { B = building_robotics_industry N = 58 R = no }
+		te_pa_wk_try = { B = building_livestock_ranch N = 34 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rossi }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russian_american_company }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+		te_pa_wk_try = { B = building_whaling_station N = 84 R = yes }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russo-baltic_wagon_factory }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saint_etienne }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_samsung }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_radio N = 19 R = no }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_san_miguel }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sao_paulo_railway }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sap }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saudi_aramco }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_savva_morozov }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schichau }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schneider_creusot }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_secn }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shell }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_rubber N = 75 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkat_shemali }
+		te_pa_wk_try = { B = building_cotton_plantation N = 15 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkate_eslamiya }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shopify }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+		te_pa_wk_try = { B = building_highway N = 28 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siam_electrical_company_limited }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sibur }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_synthetics_plant_rubber N = 75 R = no }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siemens_and_halske }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_skoda }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_logging_camp N = 35 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_mokta_el_hadid }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_sulfur_mine N = 67 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_softbank }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sony }
+		te_pa_wk_try = { B = building_electrics_industry_appliances N = 18 R = no }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_spacex }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_explosives_factory N = 21 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_standard_oil }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_steel_brothers }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+		te_pa_wk_try = { B = building_rice_farm N = 57 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stt }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sudamericana_de_vapores }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_suez_company }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sumitomo }
+		te_pa_wk_try = { B = building_copper_mine N = 14 R = yes }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sunhwaguk }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+		te_pa_wk_try = { B = building_rice_farm N = 57 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tashkent_railroad }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tata }
+		te_pa_wk_try = { B = building_textile_mill N = 79 R = no }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tencent }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tessier_ashpool }
+		te_pa_wk_try = { B = building_software_industry N = 63 R = no }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_thyssen }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tokyo_electric_light_company }
+		te_pa_wk_try = { B = building_power_plant N = 52 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_toyota }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+		te_pa_wk_try = { B = building_robotics_industry N = 58 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_trubia }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tsmc }
+		te_pa_wk_try = { B = building_electronic_components_and_semiconductor_industry N = 20 R = no }
+		te_pa_wk_try = { B = building_advanced_material_fabricator N = 1 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_turkish_petroleum }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tycho_manufacturing }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+		te_pa_wk_try = { B = building_advanced_material_fabricator N = 1 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_uniao_fabril }
+		te_pa_wk_try = { B = building_chemical_plant N = 10 R = no }
+		te_pa_wk_try = { B = building_wheat_farm N = 85 R = yes }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_fruit }
+		te_pa_wk_try = { B = building_sugar_plantation N = 66 R = yes }
+		te_pa_wk_try = { B = building_banana_plantation N = 8 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_tobacco_factories }
+		te_pa_wk_try = { B = building_tobacco_plantation N = 80 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_universal }
+		te_pa_wk_try = { B = building_art_academy N = 5 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ursus }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_us_steel }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vale }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+		te_pa_wk_try = { B = building_nickel_cobalt_mine N = 42 R = yes }
+		te_pa_wk_try = { B = building_manganese_mine N = 37 R = yes }
+		te_pa_wk_try = { B = building_bauxite_mine N = 9 R = yes }
+		te_pa_wk_try = { B = building_copper_mine N = 14 R = yes }
+		te_pa_wk_try = { B = building_potash_mine N = 51 R = yes }
+		te_pa_wk_try = { B = building_ocean_mine N = 44 R = no }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_tooling_workshop N = 81 R = no }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_verizon }
+		te_pa_wk_try = { B = building_network_infrastructure N = 41 R = no }
+		te_pa_wk_try = { B = building_electrics_industry N = 17 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vodka_monopoly }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+		te_pa_wk_try = { B = building_vineyard N = 83 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_volkswagen }
+		te_pa_wk_try = { B = building_automotive_industry N = 7 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+		te_pa_wk_try = { B = building_highway N = 28 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_wadia_shipbuilders }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_artillery_foundry N = 6 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_west_ural_petroleum }
+		te_pa_wk_try = { B = building_oil_rig N = 45 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_white_star_line }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_cramp }
+		te_pa_wk_try = { B = building_shipyard N = 61 R = no }
+		te_pa_wk_try = { B = building_motor_industry N = 39 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_sandford }
+		te_pa_wk_try = { B = building_steel_mill N = 65 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft }
+		te_pa_wk_try = { B = building_coal_mine N = 12 R = yes }
+		te_pa_wk_try = { B = building_iron_mine N = 31 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yasuda }
+		te_pa_wk_try = { B = building_sulfur_mine N = 67 R = yes }
+		te_pa_wk_try = { B = building_railway N = 54 R = no }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ynchausti_y_compania }
+		te_pa_wk_try = { B = building_food_industry N = 23 R = no }
+		te_pa_wk_try = { B = building_port N = 50 R = no }
+		te_pa_wk_try = { B = building_sugar_plantation N = 66 R = yes }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
+		te_pa_wk_try = { B = building_aerospace_industry N = 2 R = no }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_zastava }
+		te_pa_wk_try = { B = building_arms_industry N = 4 R = no }
+		te_pa_wk_try = { B = building_munition_plant N = 40 R = no }
+	}
+}
+
+# Company scope, the firm, its works done (scope:te_pa_home its country, scope:te_pa_wk_s the works' state,
+# var:te_pa_wk_bt the building type by number): te_pa_wk_place_at for its type and that building type.
+te_pa_gen_wk_place = {
+	if = {
+		limit = { is_company_type = company_type:company_a_markwald_and_company }
+		if = { limit = { var:te_pa_wk_bt ?= 57 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_a_markwald_and_company B = building_rice_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_a_markwald_and_company B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_airbus }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_airbus B = building_aerospace_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_airbus B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ajinomoto }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ajinomoto B = building_food_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 77 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ajinomoto B = building_synthetics_plant_sugar } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 70 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ajinomoto B = building_synthetics_plant_drinks } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ajinomoto B = building_electronic_components_and_semiconductor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_aker_mek }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_aker_mek B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_aker_mek B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_alibaba }
+		if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_alibaba B = building_network_infrastructure } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_alibaba B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_allatini_mills }
+		if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_allatini_mills B = building_wheat_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_allatini_mills B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_altos_hornos_de_vizcaya B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_altos_hornos_de_vizcaya B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_amazon }
+		if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_amazon B = building_network_infrastructure } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_amazon B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_persian_oil }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_anglo_persian_oil B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company }
+		if = { limit = { var:te_pa_wk_bt ?= 67 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_anglo_sicilian_sulphur_company B = building_sulfur_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ansaldo }
+		if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ansaldo B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ansaldo B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ansaldo B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ap_moller }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ap_moller B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_apple }
+		if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_apple B = building_electrics_industry_appliances } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_apple B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 19 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_apple B = building_electrics_industry_radio } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_argentinian_wine }
+		if = { limit = { var:te_pa_wk_bt ?= 83 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_argentinian_wine B = building_vineyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_armstrong_whitworth }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_armstrong_whitworth B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_armstrong_whitworth B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_armstrong_whitworth B = building_munition_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_asml }
+		if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_asml B = building_tooling_workshop } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_asml B = building_electronic_components_and_semiconductor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_assam_company }
+		if = { limit = { var:te_pa_wk_bt ?= 78 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_assam_company B = building_tea_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_axiom_space }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_axiom_space B = building_aerospace_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 82 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_axiom_space B = building_tourism_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_b_grimm }
+		if = { limit = { var:te_pa_wk_bt ?= 57 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_b_grimm B = building_rice_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bacardi }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bacardi B = building_food_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 25 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bacardi B = building_glassworks } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bae_systems }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bae_systems B = building_aerospace_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bae_systems B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bae_systems B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bae_systems B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basf }
+		if = { limit = { var:te_pa_wk_bt ?= 68 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basf B = building_synthetics_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basf B = building_chemical_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_advanced_materials }
+		if = { limit = { var:te_pa_wk_bt ?= 1 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_advanced_materials B = building_advanced_material_fabricator } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_aerospace }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_aerospace B = building_aerospace_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_1 }
+		if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_agriculture_1 B = building_wheat_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 60 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_agriculture_1 B = building_rye_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_2 }
+		if = { limit = { var:te_pa_wk_bt ?= 57 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_agriculture_2 B = building_rice_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 38 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_agriculture_2 B = building_millet_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 36 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_agriculture_2 B = building_maize_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_autarky }
+		if = { limit = { var:te_pa_wk_bt ?= 73 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_autarky B = building_synthetics_plant_oil } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 75 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_autarky B = building_synthetics_plant_rubber } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_biotechnology }
+		if = { limit = { var:te_pa_wk_bt ?= 77 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_biotechnology B = building_synthetics_plant_sugar } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 72 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_biotechnology B = building_synthetics_plant_meat } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 71 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_biotechnology B = building_synthetics_plant_fruit } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 70 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_biotechnology B = building_synthetics_plant_drinks } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 69 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_biotechnology B = building_synthetics_plant_biomass } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_chemicals }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_chemicals B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 68 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_chemicals B = building_synthetics_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 69 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_chemicals B = building_synthetics_plant_biomass } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_1 }
+		if = { limit = { var:te_pa_wk_bt ?= 46 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_colonial_plantations_1 B = building_opium_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 78 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_colonial_plantations_1 B = building_tea_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_2 }
+		if = { limit = { var:te_pa_wk_bt ?= 13 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_colonial_plantations_2 B = building_coffee_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 66 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_colonial_plantations_2 B = building_sugar_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_colonial_plantations_2 B = building_tobacco_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electrics }
+		if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_electrics B = building_electrics_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 19 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_electrics B = building_electrics_industry_radio } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_electrics B = building_electrics_industry_appliances } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electronics }
+		if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_electronics B = building_electronic_components_and_semiconductor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_entertainment }
+		if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_entertainment B = building_art_academy } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 82 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_entertainment B = building_tourism_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fabrics }
+		if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_fabrics B = building_cotton_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 34 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_fabrics B = building_livestock_ranch } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fishing }
+		if = { limit = { var:te_pa_wk_bt ?= 22 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_fishing B = building_fishing_wharf } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 84 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_fishing B = building_whaling_station } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_food }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_food B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_forestry }
+		if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_forestry B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 59 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_forestry B = building_rubber_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_gold_mining }
+		if = { limit = { var:te_pa_wk_bt ?= 26 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_gold_mining B = building_gold_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_home_goods }
+		if = { limit = { var:te_pa_wk_bt ?= 25 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_home_goods B = building_glassworks } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 24 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_home_goods B = building_furniture_manufactory } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metal_mining }
+		if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 32 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_lead_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 14 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_copper_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 9 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_bauxite_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 11 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_chromium_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 37 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_manganese_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 64 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_specialty_alloy_metal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 53 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_precious_minor_base_metal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 42 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_nickel_cobalt_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 33 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metal_mining B = building_lithium_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metalworks }
+		if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_metalworks B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_mineral_mining }
+		if = { limit = { var:te_pa_wk_bt ?= 67 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_mineral_mining B = building_sulfur_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_mineral_mining B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 55 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_mineral_mining B = building_rare_earth_metals_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 49 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_mineral_mining B = building_platinum_group_metals_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 27 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_mineral_mining B = building_graphite_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 48 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_mineral_mining B = building_phosphate_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 51 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_mineral_mining B = building_potash_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 30 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_mineral_mining B = building_industrial_mineral_salt_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_motors }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_motors B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_motors B = building_automotive_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_munitions }
+		if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_munitions B = building_munition_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 21 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_munitions B = building_explosives_factory } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_oil }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_oil B = building_oil_rig } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 73 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_oil B = building_synthetics_plant_oil } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_paper }
+		if = { limit = { var:te_pa_wk_bt ?= 47 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_paper B = building_paper_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_power }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_power B = building_power_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 29 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_power B = building_hydro_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 56 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_power B = building_renewable_energy_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_shipyards }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_shipyards B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_silk_and_dye }
+		if = { limit = { var:te_pa_wk_bt ?= 62 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_silk_and_dye B = building_silk_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 16 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_silk_and_dye B = building_dye_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_software }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_software B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_steel }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_steel B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_synthetics }
+		if = { limit = { var:te_pa_wk_bt ?= 68 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_synthetics B = building_synthetics_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 76 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_synthetics B = building_synthetics_plant_silk } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_textiles }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_textiles B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_weapons }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_weapons B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_weapons B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_wine_and_fruit }
+		if = { limit = { var:te_pa_wk_bt ?= 83 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_wine_and_fruit B = building_vineyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 8 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basic_wine_and_fruit B = building_banana_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basileiades }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basileiades B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_basileiades B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bayer }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bayer B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 68 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bayer B = building_synthetics_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 76 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bayer B = building_synthetics_plant_silk } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 69 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bayer B = building_synthetics_plant_biomass } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bengal_coal_company }
+		if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bengal_coal_company B = building_coal_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bgi }
+		if = { limit = { var:te_pa_wk_bt ?= 74 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bgi B = building_synthetics_plant_opium } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 71 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bgi B = building_synthetics_plant_fruit } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bgi B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bhp_group }
+		if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bhp_group B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bhp_group B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 14 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bhp_group B = building_copper_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 51 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bhp_group B = building_potash_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 42 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bhp_group B = building_nickel_cobalt_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 44 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bhp_group B = building_ocean_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biocon }
+		if = { limit = { var:te_pa_wk_bt ?= 74 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_biocon B = building_synthetics_plant_opium } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 69 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_biocon B = building_synthetics_plant_biomass } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_biocon B = building_chemical_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biontech }
+		if = { limit = { var:te_pa_wk_bt ?= 74 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_biontech B = building_synthetics_plant_opium } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_biontech B = building_chemical_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_blackberry }
+		if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_blackberry B = building_network_infrastructure } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_blackberry B = building_electrics_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_blackberry B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_blackberry B = building_electrics_industry_appliances } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boeing }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_boeing B = building_aerospace_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_boeing B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bolckow_vaughan }
+		if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bolckow_vaughan B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bolckow_vaughan B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bolckow_vaughan B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation }
+		if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bombay_burmah_trading_corporation B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 59 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bombay_burmah_trading_corporation B = building_rubber_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_dyeing_company }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bombay_dyeing_company B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boston_dynamics }
+		if = { limit = { var:te_pa_wk_bt ?= 58 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_boston_dynamics B = building_robotics_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bp }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bp B = building_oil_rig } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 73 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bp B = building_synthetics_plant_oil } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_branobel }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_branobel B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_broken_hill_proprietary_company }
+		if = { limit = { var:te_pa_wk_bt ?= 26 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_broken_hill_proprietary_company B = building_gold_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 14 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_broken_hill_proprietary_company B = building_copper_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bunge_born }
+		if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bunge_born B = building_wheat_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 36 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bunge_born B = building_maize_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bunge_born B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bytedance }
+		if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bytedance B = building_art_academy } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_bytedance B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_calcutta_electric }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_calcutta_electric B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_caribbean_petroleum }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_caribbean_petroleum B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_catl }
+		if = { limit = { var:te_pa_wk_bt ?= 1 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_catl B = building_advanced_material_fabricator } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_catl B = building_chemical_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ccci }
+		if = { limit = { var:te_pa_wk_bt ?= 59 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ccci B = building_rubber_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ccci B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ccci B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cfr }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_cfr B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cgv }
+		if = { limit = { var:te_pa_wk_bt ?= 83 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_cgv B = building_vineyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_chr_hansens }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_chr_hansens B = building_food_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_chr_hansens B = building_chemical_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cochlear }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_cochlear B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_cochlear B = building_electrics_industry_appliances } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_colt_firearms }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_colt_firearms B = building_arms_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas }
+		if = { limit = { var:te_pa_wk_bt ?= 34 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_compania_sansinena_de_carnes_congeladas B = building_livestock_ranch } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_compania_sansinena_de_carnes_congeladas B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cordoba_railway }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_cordoba_railway B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_csfa }
+		if = { limit = { var:te_pa_wk_bt ?= 67 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_csfa B = building_sulfur_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_csfa B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_da_afghan_nassaji_sherkat B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dassault_aviation }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dassault_aviation B = building_aerospace_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dassault_aviation B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dassault_aviation B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_david_sassoon }
+		if = { limit = { var:te_pa_wk_bt ?= 46 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_david_sassoon B = building_opium_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_david_sassoon B = building_cotton_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_de_beers }
+		if = { limit = { var:te_pa_wk_bt ?= 26 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_de_beers B = building_gold_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_disney }
+		if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_disney B = building_art_academy } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 82 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_disney B = building_tourism_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dmc }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dmc B = building_textile_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dmc B = building_coal_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dobrush_paper }
+		if = { limit = { var:te_pa_wk_bt ?= 47 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dobrush_paper B = building_paper_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_douro_wine_company }
+		if = { limit = { var:te_pa_wk_bt ?= 83 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_douro_wine_company B = building_vineyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_douro_wine_company B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dupont }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dupont B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 75 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dupont B = building_synthetics_plant_rubber } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 21 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_dupont B = building_explosives_factory } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_duro_y_compania }
+		if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_duro_y_compania B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_duro_y_compania B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_duro_y_compania B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_east_india_company }
+		if = { limit = { var:te_pa_wk_bt ?= 78 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_east_india_company B = building_tea_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_east_india_company B = building_tobacco_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 46 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_east_india_company B = building_opium_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eea }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_eea B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_egyptian_rail }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_egyptian_rail B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_el_aguila }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_el_aguila B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_electricidad_de_caracas }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_electricidad_de_caracas B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_elso_budapesti_gozmalom }
+		if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_elso_budapesti_gozmalom B = building_wheat_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_elso_budapesti_gozmalom B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eni }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_eni B = building_oil_rig } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_eni B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_eni B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ericsson }
+		if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ericsson B = building_electrics_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_erste_brunner }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_erste_brunner B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_erste_brunner B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_espana_industrial }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_espana_industrial B = building_textile_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_espana_industrial B = building_cotton_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estaleiro_maua }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_estaleiro_maua B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_estaleiro_maua B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estanifera_llallagua }
+		if = { limit = { var:te_pa_wk_bt ?= 32 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_estanifera_llallagua B = building_lead_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 14 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_estanifera_llallagua B = building_copper_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_famae }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_famae B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_famae B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_famae B = building_munition_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fanuc }
+		if = { limit = { var:te_pa_wk_bt ?= 58 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fanuc B = building_robotics_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fanuc B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fcm }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fcm B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fcm B = building_automotive_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferranti_ltd }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ferranti_ltd B = building_power_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ferranti_ltd B = building_electrics_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 19 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ferranti_ltd B = building_electrics_industry_radio } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferrari }
+		if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ferrari B = building_automotive_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ferrari B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiat }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fiat B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fiat B = building_automotive_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiskars }
+		if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fiskars B = building_tooling_workshop } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fiskars B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fiskars B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_foochow_arsenal }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_foochow_arsenal B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_foochow_arsenal B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ford_motor }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ford_motor B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ford_motor B = building_automotive_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_franco_belge }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_franco_belge B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_franco_belge B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundicao_ipanema }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fundicao_ipanema B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fundicao_ipanema B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundidora_monterrey }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fundidora_monterrey B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_fundidora_monterrey B = building_coal_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_galician_carpathian_oil }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_galician_carpathian_oil B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gazprom }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gazprom B = building_oil_rig } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gazprom B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gebruder_thonet }
+		if = { limit = { var:te_pa_wk_bt ?= 24 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gebruder_thonet B = building_furniture_manufactory } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_genentech }
+		if = { limit = { var:te_pa_wk_bt ?= 74 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_genentech B = building_synthetics_plant_opium } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_genentech B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 69 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_genentech B = building_synthetics_plant_biomass } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_general_electric }
+		if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_general_electric B = building_electrics_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_general_electric B = building_power_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 19 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_general_electric B = building_electrics_industry_radio } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_general_electric B = building_electrics_industry_appliances } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_getzner_mutter }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_getzner_mutter B = building_textile_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_getzner_mutter B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_google }
+		if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_google B = building_network_infrastructure } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_google B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gotaverken }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gotaverken B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gotaverken B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gotaverken B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gran_azucarera }
+		if = { limit = { var:te_pa_wk_bt ?= 66 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gran_azucarera B = building_sugar_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gran_azucarera B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 34 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gran_azucarera B = building_livestock_ranch } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_great_indian_railway }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_great_indian_railway B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_grodno_tobacco }
+		if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_grodno_tobacco B = building_tobacco_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guinness }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_guinness B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guthrie }
+		if = { limit = { var:te_pa_wk_bt ?= 13 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_guthrie B = building_coffee_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 78 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_guthrie B = building_tea_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gwr }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_gwr B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanka_precision }
+		if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hanka_precision B = building_electronic_components_and_semiconductor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hanka_precision B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hanseong_jeongi_hoesa B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanyang_arsenal }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hanyang_arsenal B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hanyang_arsenal B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hanyang_arsenal B = building_munition_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hbc }
+		if = { limit = { var:te_pa_wk_bt ?= 22 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hbc B = building_fishing_wharf } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hbc B = building_logging_camp } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hispano_suiza }
+		if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hispano_suiza B = building_automotive_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hispano_suiza B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hp }
+		if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hp B = building_electrics_industry_appliances } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hp B = building_electronic_components_and_semiconductor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_huawei }
+		if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_huawei B = building_network_infrastructure } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_huawei B = building_electrics_industry_appliances } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_huawei B = building_electrics_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hyundai }
+		if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hyundai B = building_automotive_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hyundai B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_hyundai B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ig_farben }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ig_farben B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 68 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ig_farben B = building_synthetics_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 75 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ig_farben B = building_synthetics_plant_rubber } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ikea }
+		if = { limit = { var:te_pa_wk_bt ?= 24 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ikea B = building_furniture_manufactory } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ilva }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ilva B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ilva B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_arsenal }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_imperial_arsenal B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_imperial_arsenal B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_ethiopian_railways }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_imperial_ethiopian_railways B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_tobacco }
+		if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_imperial_tobacco B = building_tobacco_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infosys }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_infosys B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infrastructure }
+		if = { limit = { var:te_pa_wk_bt ?= 28 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_infrastructure B = building_highway } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 3 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_infrastructure B = building_airport } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_infrastructure B = building_railway } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_infrastructure B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingen }
+		if = { limit = { var:te_pa_wk_bt ?= 82 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ingen B = building_tourism_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 34 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ingen B = building_livestock_ranch } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingolstadt_electrical_company }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ingolstadt_electrical_company B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_intel }
+		if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_intel B = building_electronic_components_and_semiconductor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_iranian_state_railway }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_iranian_state_railway B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_izhevsk_arms_plant }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_izhevsk_arms_plant B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_izhevsk_arms_plant B = building_munition_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_j_p_coats }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_j_p_coats B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jakub_klein }
+		if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jakub_klein B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 47 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jakub_klein B = building_paper_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jardine_matheson }
+		if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jardine_matheson B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus }
+		if = { limit = { var:te_pa_wk_bt ?= 62 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jiangnan_weaving_bureaus B = building_silk_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jiangnan_weaving_bureaus B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jingdezhen }
+		if = { limit = { var:te_pa_wk_bt ?= 25 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jingdezhen B = building_glassworks } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_brown }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_brown B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_brown B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_cockerill }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_cockerill B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_cockerill B = building_tooling_workshop } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_cockerill B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_holt }
+		if = { limit = { var:te_pa_wk_bt ?= 59 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_holt B = building_rubber_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_holt B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_holt B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_hughes }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_hughes B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_hughes B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_john_hughes B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsr }
+		if = { limit = { var:te_pa_wk_bt ?= 75 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jsr B = building_synthetics_plant_rubber } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jsr B = building_chemical_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsw_steel }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_jsw_steel B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kablin }
+		if = { limit = { var:te_pa_wk_bt ?= 47 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kablin B = building_paper_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kablin B = building_logging_camp } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kaiping_mining }
+		if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kaiping_mining B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kaiping_mining B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kharitonenko_and_son }
+		if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kharitonenko_and_son B = building_wheat_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 60 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kharitonenko_and_son B = building_rye_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kinkozan_sobei }
+		if = { limit = { var:te_pa_wk_bt ?= 25 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kinkozan_sobei B = building_glassworks } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kirgizian_mining_company }
+		if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kirgizian_mining_company B = building_coal_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_klanicko_drustvo }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_klanicko_drustvo B = building_food_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 34 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_klanicko_drustvo B = building_livestock_ranch } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen }
+		if = { limit = { var:te_pa_wk_bt ?= 25 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_konigliche_porzellan_manufaktur_meissen B = building_glassworks } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kouppas }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kouppas B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kouppas B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kreenholmi_manufaktuur }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kreenholmi_manufaktuur B = building_textile_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 34 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_kreenholmi_manufaktuur B = building_livestock_ranch } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_krupp }
+		if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_krupp B = building_munition_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_krupp B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_krupp B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_la_rosada }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_la_rosada B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_la_rosada B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_la_rosada B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lanfang_kongsi }
+		if = { limit = { var:te_pa_wk_bt ?= 26 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lanfang_kongsi B = building_gold_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lanfang_kongsi B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lee_wilson }
+		if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lee_wilson B = building_cotton_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lee_wilson B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lee_wilson B = building_wheat_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lilpop }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lilpop B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lilpop B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lilpop B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lkab }
+		if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lkab B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lockheed_martin }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lockheed_martin B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lockheed_martin B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_lockheed_martin B = building_aerospace_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ludwig_moser_and_sons }
+		if = { limit = { var:te_pa_wk_bt ?= 25 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ludwig_moser_and_sons B = building_glassworks } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_madura_mills }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_madura_mills B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maison_worth }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_maison_worth B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_malaxa }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_malaxa B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_malaxa B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_manfred_weiss }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_manfred_weiss B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_manfred_weiss B = building_munition_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_manfred_weiss B = building_automotive_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantero_seta }
+		if = { limit = { var:te_pa_wk_bt ?= 62 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mantero_seta B = building_silk_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mantero_seta B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantetsu }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mantetsu B = building_railway } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mantetsu B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 25 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mantetsu B = building_glassworks } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maple_and_co }
+		if = { limit = { var:te_pa_wk_bt ?= 24 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_maple_and_co B = building_furniture_manufactory } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_maschinenfabrik_oerlikon B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_maschinenfabrik_oerlikon B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maslosoyuz }
+		if = { limit = { var:te_pa_wk_bt ?= 34 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_maslosoyuz B = building_livestock_ranch } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_maslosoyuz B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_massey_harris }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_massey_harris B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_massey_harris B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mate_gavrilovic }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mate_gavrilovic B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mav }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mav B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mav B = building_tooling_workshop } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_megastructure_consortium }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_megastructure_consortium B = building_aerospace_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 1 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_megastructure_consortium B = building_advanced_material_fabricator } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_michelin }
+		if = { limit = { var:te_pa_wk_bt ?= 59 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_michelin B = building_rubber_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 75 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_michelin B = building_synthetics_plant_rubber } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_microsoft }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_microsoft B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mines_anzin }
+		if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mines_anzin B = building_coal_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_misr }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_misr B = building_textile_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_misr B = building_cotton_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsubishi }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mitsubishi B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mitsubishi B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 47 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mitsubishi B = building_paper_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsui }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mitsui B = building_textile_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 62 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mitsui B = building_silk_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 16 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mitsui B = building_dye_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_monsanto }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_monsanto B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 36 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_monsanto B = building_maize_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_monsanto B = building_cotton_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 66 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_monsanto B = building_sugar_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 77 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_monsanto B = building_synthetics_plant_sugar } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_moscow_irrigation_company }
+		if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_moscow_irrigation_company B = building_cotton_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 57 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_moscow_irrigation_company B = building_rice_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mozambique_company }
+		if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mozambique_company B = building_cotton_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 78 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mozambique_company B = building_tea_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 38 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_mozambique_company B = building_millet_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nam_dinh }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nam_dinh B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_national_iranian_oil }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_national_iranian_oil B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nederlandse_petroleum }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nederlandse_petroleum B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_netflix }
+		if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_netflix B = building_art_academy } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_netflix B = building_network_infrastructure } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_neurovault }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_neurovault B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_neurovault B = building_electronic_components_and_semiconductor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nhm }
+		if = { limit = { var:te_pa_wk_bt ?= 13 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nhm B = building_coffee_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 66 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nhm B = building_sugar_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 16 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nhm B = building_dye_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nicolas_portalis }
+		if = { limit = { var:te_pa_wk_bt ?= 62 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nicolas_portalis B = building_silk_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nintendo }
+		if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nintendo B = building_art_academy } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nintendo B = building_electrics_industry_appliances } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nintendo B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_noda_shoyu }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_noda_shoyu B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nokia }
+		if = { limit = { var:te_pa_wk_bt ?= 47 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nokia B = building_paper_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nokia B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nokia B = building_power_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nokia B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_norsk_hydro }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_norsk_hydro B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_norsk_hydro B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_novo_nordisk }
+		if = { limit = { var:te_pa_wk_bt ?= 74 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_novo_nordisk B = building_synthetics_plant_opium } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 69 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_novo_nordisk B = building_synthetics_plant_biomass } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 77 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_novo_nordisk B = building_synthetics_plant_sugar } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nvidia }
+		if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nvidia B = building_electronic_components_and_semiconductor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_nvidia B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oesterreichisch_alpine_montangesellschaft B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oesterreichisch_alpine_montangesellschaft B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oevg }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oevg B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oevg B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_office_cherifien_des_phosphates }
+		if = { limit = { var:te_pa_wk_bt ?= 67 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_office_cherifien_des_phosphates B = building_sulfur_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_office_cherifien_des_phosphates B = building_chemical_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company }
+		if = { limit = { var:te_pa_wk_bt ?= 78 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ong_lung_sheng_tea_company B = building_tea_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_openai }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_openai B = building_software_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_opium_export_monopoly }
+		if = { limit = { var:te_pa_wk_bt ?= 46 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_opium_export_monopoly B = building_opium_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oracle }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oracle B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oracle B = building_network_infrastructure } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_orient_express }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_orient_express B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_consolidated_mining }
+		if = { limit = { var:te_pa_wk_bt ?= 26 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oriental_consolidated_mining B = building_gold_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oriental_consolidated_mining B = building_logging_camp } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_development_company }
+		if = { limit = { var:te_pa_wk_bt ?= 57 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oriental_development_company B = building_rice_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 38 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oriental_development_company B = building_millet_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_oriental_development_company B = building_wheat_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ottoman_tobacco_regie }
+		if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ottoman_tobacco_regie B = building_tobacco_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_panama_company }
+		if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_panama_company B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_paradox }
+		if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_paradox B = building_art_academy } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_paradox B = building_electrics_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pedro_domecq }
+		if = { limit = { var:te_pa_wk_bt ?= 83 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_pedro_domecq B = building_vineyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_pedro_domecq B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pernambuco_textiles }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_pernambuco_textiles B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_perskhlopok }
+		if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_perskhlopok B = building_cotton_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_persshelk }
+		if = { limit = { var:te_pa_wk_bt ?= 62 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_persshelk B = building_silk_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_peruvian_amazon }
+		if = { limit = { var:te_pa_wk_bt ?= 59 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_peruvian_amazon B = building_rubber_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_petrobras }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_petrobras B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pfizer }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_pfizer B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 74 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_pfizer B = building_synthetics_plant_opium } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_philips }
+		if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_philips B = building_electrics_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 19 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_philips B = building_electrics_industry_radio } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_philips B = building_electrics_industry_appliances } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pirelli }
+		if = { limit = { var:te_pa_wk_bt ?= 59 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_pirelli B = building_rubber_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 75 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_pirelli B = building_synthetics_plant_rubber } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_poznanski_cotton_products }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_poznanski_cotton_products B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_prussian_state_railways }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_prussian_state_railways B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_putilov_company }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_putilov_company B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_putilov_company B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_putilov_company B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ralli_brothers }
+		if = { limit = { var:te_pa_wk_bt ?= 57 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ralli_brothers B = building_rice_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ralli_brothers B = building_wheat_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ramirez }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ramirez B = building_food_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 22 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ramirez B = building_fishing_wharf } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rejoovenesense }
+		if = { limit = { var:te_pa_wk_bt ?= 74 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rejoovenesense B = building_synthetics_plant_opium } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 69 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rejoovenesense B = building_synthetics_plant_biomass } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rekal }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rekal B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rekal B = building_network_infrastructure } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_reliance }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_reliance B = building_oil_rig } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_reliance B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_reliance B = building_network_infrastructure } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_renault }
+		if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_renault B = building_automotive_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_renault B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_resita_works }
+		if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_resita_works B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_resita_works B = building_tooling_workshop } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_resita_works B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rheinmetall }
+		if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rheinmetall B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rheinmetall B = building_munition_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 21 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rheinmetall B = building_explosives_factory } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ricordi }
+		if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ricordi B = building_art_academy } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roche }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_roche B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 74 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_roche B = building_synthetics_plant_opium } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rodriguez_arguelles_y_cia }
+		if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rodriguez_arguelles_y_cia B = building_tobacco_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rolls_royce }
+		if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rolls_royce B = building_automotive_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rolls_royce B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rolls_royce B = building_aerospace_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_romanian_star }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_romanian_star B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosatom }
+		if = { limit = { var:te_pa_wk_bt ?= 43 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rosatom B = building_nuclear_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rosatom B = building_power_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 1 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rosatom B = building_advanced_material_fabricator } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roscosmos }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_roscosmos B = building_aerospace_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosen_association }
+		if = { limit = { var:te_pa_wk_bt ?= 72 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rosen_association B = building_synthetics_plant_meat } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 69 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rosen_association B = building_synthetics_plant_biomass } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 58 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rosen_association B = building_robotics_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 34 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rosen_association B = building_livestock_ranch } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rossi }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rossi B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_rossi B = building_munition_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russian_american_company }
+		if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_russian_american_company B = building_logging_camp } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 84 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_russian_american_company B = building_whaling_station } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_russian_american_company B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russo-baltic_wagon_factory }
+		if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_russo-baltic_wagon_factory B = building_automotive_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saint_etienne }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_saint_etienne B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_saint_etienne B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_saint_etienne B = building_munition_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_samsung }
+		if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_samsung B = building_electrics_industry_appliances } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 19 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_samsung B = building_electrics_industry_radio } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_samsung B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_san_miguel }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_san_miguel B = building_food_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sao_paulo_railway }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sao_paulo_railway B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sap }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sap B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sap B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saudi_aramco }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_saudi_aramco B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_savva_morozov }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_savva_morozov B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schichau }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_schichau B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_schichau B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schneider_creusot }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_schneider_creusot B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_schneider_creusot B = building_artillery_foundry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_schneider_creusot B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_secn }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_secn B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_secn B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shell }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_shell B = building_oil_rig } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_shell B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 75 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_shell B = building_synthetics_plant_rubber } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkat_shemali }
+		if = { limit = { var:te_pa_wk_bt ?= 15 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sherkat_shemali B = building_cotton_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkate_eslamiya }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sherkate_eslamiya B = building_textile_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shopify }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_shopify B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_shopify B = building_network_infrastructure } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 28 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_shopify B = building_highway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siam_electrical_company_limited }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_siam_electrical_company_limited B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sibur }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sibur B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 75 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sibur B = building_synthetics_plant_rubber } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sibur B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siemens_and_halske }
+		if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_siemens_and_halske B = building_electrics_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_siemens_and_halske B = building_electrics_industry_appliances } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_skoda }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_skoda B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_skoda B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_skoda B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin }
+		if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_societe_francaise_charbonnages_du_tonkin B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 35 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_societe_francaise_charbonnages_du_tonkin B = building_logging_camp } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_mokta_el_hadid }
+		if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_societe_mokta_el_hadid B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 67 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_societe_mokta_el_hadid B = building_sulfur_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_softbank }
+		if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_softbank B = building_network_infrastructure } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sony }
+		if = { limit = { var:te_pa_wk_bt ?= 18 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sony B = building_electrics_industry_appliances } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sony B = building_electronic_components_and_semiconductor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sony B = building_art_academy } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_spacex }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_spacex B = building_aerospace_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_stabilimento_tecnico_di_fiume B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 21 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_stabilimento_tecnico_di_fiume B = building_explosives_factory } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_standard_oil }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_standard_oil B = building_oil_rig } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_standard_oil B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_steel_brothers }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_steel_brothers B = building_oil_rig } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 57 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_steel_brothers B = building_rice_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stt }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_stt B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_stt B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sudamericana_de_vapores }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sudamericana_de_vapores B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_suez_company }
+		if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_suez_company B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sumitomo }
+		if = { limit = { var:te_pa_wk_bt ?= 14 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sumitomo B = building_copper_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sumitomo B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sumitomo B = building_chemical_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sunhwaguk }
+		if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sunhwaguk B = building_tobacco_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 57 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_sunhwaguk B = building_rice_farm } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tashkent_railroad }
+		if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tashkent_railroad B = building_railway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tata }
+		if = { limit = { var:te_pa_wk_bt ?= 79 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tata B = building_textile_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tata B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tencent }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tencent B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tencent B = building_art_academy } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tencent B = building_network_infrastructure } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tessier_ashpool }
+		if = { limit = { var:te_pa_wk_bt ?= 63 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tessier_ashpool B = building_software_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tessier_ashpool B = building_network_infrastructure } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_thyssen }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_thyssen B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_thyssen B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tokyo_electric_light_company }
+		if = { limit = { var:te_pa_wk_bt ?= 52 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tokyo_electric_light_company B = building_power_plant } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_toyota }
+		if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_toyota B = building_automotive_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 58 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_toyota B = building_robotics_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_trubia }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_trubia B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_trubia B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tsmc }
+		if = { limit = { var:te_pa_wk_bt ?= 20 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tsmc B = building_electronic_components_and_semiconductor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 1 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tsmc B = building_advanced_material_fabricator } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_turkish_petroleum }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_turkish_petroleum B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tycho_manufacturing }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tycho_manufacturing B = building_aerospace_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 1 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_tycho_manufacturing B = building_advanced_material_fabricator } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_uniao_fabril }
+		if = { limit = { var:te_pa_wk_bt ?= 10 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_uniao_fabril B = building_chemical_plant } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 85 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_uniao_fabril B = building_wheat_farm } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_uniao_fabril B = building_tobacco_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_fruit }
+		if = { limit = { var:te_pa_wk_bt ?= 66 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_united_fruit B = building_sugar_plantation } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 8 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_united_fruit B = building_banana_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_tobacco_factories }
+		if = { limit = { var:te_pa_wk_bt ?= 80 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_united_tobacco_factories B = building_tobacco_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_universal }
+		if = { limit = { var:te_pa_wk_bt ?= 5 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_universal B = building_art_academy } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ursus }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ursus B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_us_steel }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_us_steel B = building_steel_mill } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_us_steel B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_us_steel B = building_coal_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vale }
+		if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vale B = building_iron_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 42 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vale B = building_nickel_cobalt_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 37 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vale B = building_manganese_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 9 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vale B = building_bauxite_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 14 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vale B = building_copper_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 51 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vale B = building_potash_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 44 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vale B = building_ocean_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vale B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel }
+		if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_van_vlissingen_en_dudok_van_heel B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 81 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_van_vlissingen_en_dudok_van_heel B = building_tooling_workshop } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_van_vlissingen_en_dudok_van_heel B = building_shipyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_verizon }
+		if = { limit = { var:te_pa_wk_bt ?= 41 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_verizon B = building_network_infrastructure } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 17 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_verizon B = building_electrics_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vodka_monopoly }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vodka_monopoly B = building_food_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 83 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_vodka_monopoly B = building_vineyard } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_volkswagen }
+		if = { limit = { var:te_pa_wk_bt ?= 7 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_volkswagen B = building_automotive_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_volkswagen B = building_motor_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 28 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_volkswagen B = building_highway } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_wadia_shipbuilders }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_wadia_shipbuilders B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 6 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_wadia_shipbuilders B = building_artillery_foundry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_west_ural_petroleum }
+		if = { limit = { var:te_pa_wk_bt ?= 45 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_west_ural_petroleum B = building_oil_rig } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_white_star_line }
+		if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_white_star_line B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_cramp }
+		if = { limit = { var:te_pa_wk_bt ?= 61 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_william_cramp B = building_shipyard } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 39 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_william_cramp B = building_motor_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_sandford }
+		if = { limit = { var:te_pa_wk_bt ?= 65 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_william_sandford B = building_steel_mill } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft }
+		if = { limit = { var:te_pa_wk_bt ?= 12 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_witkowitzer_bergbau_und_huttengewerkschaft B = building_coal_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 31 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_witkowitzer_bergbau_und_huttengewerkschaft B = building_iron_mine } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yasuda }
+		if = { limit = { var:te_pa_wk_bt ?= 67 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_yasuda B = building_sulfur_mine } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 54 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_yasuda B = building_railway } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_yasuda B = building_port } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ynchausti_y_compania }
+		if = { limit = { var:te_pa_wk_bt ?= 23 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ynchausti_y_compania B = building_food_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 50 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ynchausti_y_compania B = building_port } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 66 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_ynchausti_y_compania B = building_sugar_plantation } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
+		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_yoyodyne_propulsion B = building_aerospace_industry } } }
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_zastava }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_zastava B = building_arms_industry } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { TYPE = company_zastava B = building_munition_plant } } }
+	}
+}

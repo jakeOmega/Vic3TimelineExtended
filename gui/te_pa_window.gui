@@ -3016,6 +3016,11 @@ types te_pa_window_types
 					text = "te_pa_pz_heading_right"
 				}
 			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_r_wk_left'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_wk_line_tt"
+				text = "te_pa_wk_line"
+			}
 			flowcontainer = {
 				direction = horizontal
 				ignoreinvisible = yes
@@ -3061,6 +3066,7 @@ types te_pa_window_types
 	### One line of the list, its container the datacontext: the building,
 	### state and levels, then the three terms.
 	type te_pa_pz_line = flowcontainer {
+		datacontext = "[Scope.GetScriptContainer]"
 		visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_pz_firm').GetCompany.GetNameNoFormatting )]"
 		direction = vertical
 		ignoreinvisible = yes

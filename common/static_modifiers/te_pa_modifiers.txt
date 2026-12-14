@@ -412,3 +412,15 @@ te_pa_osa_protect_auth = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_authority_cost_add = 1
 }
+
+# Build Works (te_pa_wk_effects.txt): a firm's headquarters buys its works' construction good each week, and makes
+# works_investment, a good at a fixed price, that pays the purchase back. Per unit (te_pa_wk_in_units,
+# te_pa_wk_out_units), re-applied monthly from te_pa_wk_monthly alone.
+te_pa_wk_hq_input = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	goods_input_construction_add = 1
+}
+te_pa_wk_hq_output = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	goods_output_works_investment_add = 1
+}

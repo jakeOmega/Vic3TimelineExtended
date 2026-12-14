@@ -642,6 +642,10 @@ PA_LEDGER = {
     260: ("state", "buys government levels at the market rate"),
     261: ("state", "buys government levels at a discount"),
     262: ("state", "is granted government levels"),
+    # Build Works (te_pa_wk_effects.txt; 263-265): a firm's own works begin, stand, or stop.
+    263: ("routine", "begins works on a level it will own"),
+    264: ("outcome", "completes a level it owns"),
+    265: ("outcome", "stops its works, the unspent money refunded"),
     # The actor chassis S3, a movement actor's own lines (te_pa_ma_effects.txt; 340-359 the chassis's): its record
     # attached, re-formed and suspended (S4's), and a new voice, the record's own events; its condition weakening, a
     # threshold crossed. Its goals' (301-339, S5) are added when they land; the organizations' (360 and up) below.

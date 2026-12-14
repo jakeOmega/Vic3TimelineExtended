@@ -713,6 +713,8 @@
  goods_output_transportation_mult_desc:0 "A bonus or penalty to the amount of @transportation! $transportation$ produced by buildings"
  goods_output_wood_mult:0 "Building @wood! $wood$ output"
  goods_output_wood_mult_desc:0 "A bonus or penalty to the amount of @wood! $wood$ produced by buildings"
+ goods_output_works_investment_add:0 "$works_investment$ Output"
+ goods_output_works_investment_add_desc:0 "The amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works buy"
  goods_trade_advantage_aeroplanes_mult:0 "[concept_trade_advantage] for [GetGoods('aeroplanes').GetName]"
  goods_trade_advantage_aeroplanes_mult_desc:0 "An increase or decrease in overall [concept_trade_advantage] for [GetGoods('aeroplanes').GetName]."
  goods_trade_advantage_ammunition_mult:0 "[concept_trade_advantage] for [GetGoods('ammunition').GetName]"

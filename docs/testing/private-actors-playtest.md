@@ -79,6 +79,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 |---|---|---|---|---|
 | `pa_rows_sort` (the final polish of 2026-12-13) | the first monthly pulse after the change with two firms or more of different Market Power or Funds | the firms' roster is stored highest first after the sort (`te_pa_ov_rows_sort`, picking position 0 one at a time) | a row reads above the one before it: the stored order is not the order the list was filled in | sort on negated keys and walk them the same way; check the Demographics States table, which relies on the same fill |
 | `pa_privatize_transfer` (Directed Privatization, 2026-12-14) | the first transfer from a firm's Privatize to This Firm list | the building's level is the one before (`level=L->L`) and the government's levels read `want_gov` after (`gov` = `want_gov`): the two-call read of the firm's and the government's counts held, and the in-place write moved `moved` levels | the level moved, or the government kept another count: the two-call read or the in-place write went wrong | list only buildings the government owns whole, and write the firm's block as k (the case read in game in PR #2634) |
+| `pa_works_place` (Build Works, 2026-12-14) | the first works that ends | the level rose by exactly one (`level=L->L+1`): the company block built a new site at 1, or the two-call read wrote the firm's count back as C + 1 | the level did not rise by one: the block or the read went wrong | place on new sites only, the case read in PR #2477 |
+| `pa_works_hq_input` (Build Works, 2026-12-14) | armed at the first monthly refresh of a works under Free Market Construction, read at that firm's next | the construction good's buy orders in the headquarters' market rose by half the headquarters' input or more (`buy_before`, `buy_after`, `want`) | they did not: the building modifier missed its market, or other buyers fell (read the numbers before judging) | a timed country modifier of construction demand on the home, as the brief names |
 | `firm_share` | after 20 firms' turns whose sector has two levels or more at home | some read a share above 0 and below 1 (`between`): the `company_owned_levels` ladder and the sector's levels both read | `zero` = all: the ladder matched nothing; `full` = all: `te_pa_g_sector_levels` reads too low | zero: a ladder of `company_employed_levels`; full: sum `b:<type>.level` over the owner's states for the sector |
 | `firm_executive` (probe 7) | after the first 20 firms' turns | every firm had an executive (`executive` = `firms`), each held exactly one character ideology, and some held a personality trait | `executive` below `firms`: some company has none; `with_trait` 0: `has_trait` doesn't reach through `company.executive`; `one_ideology` below `executive`: `has_ideology` doesn't | none needed for a missing executive (its temperament is neutral, built); no traits: drop `TRAIT_TEMPERAMENT` and read the ideology alone; no ideology: drop `IDEOLOGY_TEMPERAMENT` |
 | `firm_hq` (second pass § 6.4) | after 20 turns of firms whose type is known and whose sector has levels at home | some firm's own headquarters was found (`found` above 0): `is_building_type = building_<type key>` finds the company's headquarters building in the state the last turn found it in or in its home country (read in game on 1.15.2 for Kouppas), recorded as `te_pa_hq_state`. `hq_is_seat` counts the firms whose headquarters stands in their seat (the home state with most levels of their types, which stays the seat either way), `capital` those seated at the capital for want of one | `found=0`: `te_pa_gen_hq_find` found no headquarters (read `error.log` for "Invalid building type") | what the readings fall back on already: owned levels from the levels ladder, no headquarters' state shown; the seat does not depend on it |
@@ -7097,3 +7099,22 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       levels are untouched, and `TE_SELF_CHECK OK pa_privatize_transfer` comes with the first transfer.
 1372. **The cap.** A building with 100 or more levels in domestic private hands is not offered; the list re-reads
       after each transfer.
+
+### Build Works (items 1373 to 1379; 2026-12-14)
+
+1373. **A works begins.** With a Dominance firm holding Funds above its upkeep and the pool full, wait for its turn: ledger
+      line 263 names the building, the state, the cost and the months; its Funds fell by a tenth of the cost and the pool
+      by nine tenths (no more than half the pool); its page shows "Works under way" with the months left.
+1374. **The headquarters' purchase.** Under Free Market Construction, open the headquarters: "Works: Construction Bought"
+      and "Works: Investment Returned"; its construction input and its Works Investment output, priced so its profit
+      moves by little; `TE_SELF_CHECK pa_works_hq_input` a month on. The construction good's market shows the demand.
+1375. **The level stands.** At the works' end: line 264, one more level of the building, the firm's own (its
+      headquarters' count up one), the rest of the building's owners unchanged; `TE_SELF_CHECK OK pa_works_place`.
+1376. **Abroad.** A firm seeking Security Abroad builds only in its concessions' states; the level is its own, its home's
+      investors counted.
+1377. **A stop.** Let the works' state change hands (release it, or lose it in a war): line 265 with the sum back, the
+      Funds and the pool up by the unspent share, the headquarters' modifiers gone.
+1378. **Rule off.** Switch the rule off with works under way: each stops (265), the money back; switched on, the firm's wait
+      is what it was.
+1379. **Direct construction.** With Free Market Construction off, the works run with no headquarters modifiers and place the
+      level at the end.
