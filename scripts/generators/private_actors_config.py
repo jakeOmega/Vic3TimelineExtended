@@ -2292,7 +2292,18 @@ AI_WILL_DO_MIRROR = {
 COMPATIBLE_VERSIONS = {
     77877: 53,  # laws 54 to 56 (Free Trade, Protectionism, Mercantilism) appended on 2026-11-29; 1 to 53 unchanged
     44548: 56,  # laws 57 to 62 (the Colonization group, LAW_GROUPS_AFTER_TRADE) appended on 2026-12-11; 1 to 56 unchanged
+    74687: 62,  # Universal Translation appended to the researchable technologies on 2026-12-14 (RESEARCH_APPENDED)
 }
+
+# The researchable technologies added after the alphabetical numbering was first saved, numbered after every other
+# in this order (research_catalog), so a new technology moves no number a save holds. A new one goes at the end, and
+# the version before it gets a COMPATIBLE_VERSIONS entry.
+RESEARCH_APPENDED = (
+    "universal_translation",  # 2026-12-14, culture merges across language families
+)
+
+# How many of RESEARCH_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
+COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {}
 
 # ---------------------------------------------------------------------------
 # Temperament (§ 5.3): what the executive's personality traits and ideology say about the firm

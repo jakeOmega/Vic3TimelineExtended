@@ -8,7 +8,11 @@
 # mark is re-stamped and its firms assessed afresh, with nothing lapsed (te_pa_gen_ver_check,
 # te_pa_gen_ver_state, te_pa_gen_ver_old). False when VAR is unset or holds any other version.
 te_pa_gen_ver_compatible = {
-	var:$VAR$ ?= 0  # none listed: a version is five digits, so 0 never matches
+	OR = {
+		var:$VAR$ ?= 44548  # 56 laws numbered
+		var:$VAR$ ?= 74687  # 62 laws numbered
+		var:$VAR$ ?= 77877  # 53 laws numbered
+	}
 }
 
 # Scope: a company. Its sector has the feature (the flag te_pa_gen_assess wrote).
@@ -11138,16 +11142,16 @@ te_pa_gen_fv_tech_held = {
 		AND = { var:te_pa_fv_tw ?= 346 owner = { has_technology_researched = television_broadcasting } }
 		AND = { var:te_pa_fv_tw ?= 349 owner = { has_technology_researched = threshing_machine } }
 		AND = { var:te_pa_fv_tw ?= 350 owner = { has_technology_researched = transistors } }
-		AND = { var:te_pa_fv_tw ?= 357 owner = { has_technology_researched = urban_planning } }
-		AND = { var:te_pa_fv_tw ?= 359 owner = { has_technology_researched = vactrains } }
-		AND = { var:te_pa_fv_tw ?= 360 owner = { has_technology_researched = vacuum_canning } }
-		AND = { var:te_pa_fv_tw ?= 361 owner = { has_technology_researched = video_games } }
-		AND = { var:te_pa_fv_tw ?= 362 owner = { has_technology_researched = virtual_reality } }
-		AND = { var:te_pa_fv_tw ?= 363 owner = { has_technology_researched = von_neumann_machines } }
-		AND = { var:te_pa_fv_tw ?= 364 owner = { has_technology_researched = vulcanization } }
-		AND = { var:te_pa_fv_tw ?= 367 owner = { has_technology_researched = watertube_boiler } }
-		AND = { var:te_pa_fv_tw ?= 368 owner = { has_technology_researched = wireless_internet } }
-		AND = { var:te_pa_fv_tw ?= 369 owner = { has_technology_researched = world_wide_web } }
+		AND = { var:te_pa_fv_tw ?= 356 owner = { has_technology_researched = urban_planning } }
+		AND = { var:te_pa_fv_tw ?= 358 owner = { has_technology_researched = vactrains } }
+		AND = { var:te_pa_fv_tw ?= 359 owner = { has_technology_researched = vacuum_canning } }
+		AND = { var:te_pa_fv_tw ?= 360 owner = { has_technology_researched = video_games } }
+		AND = { var:te_pa_fv_tw ?= 361 owner = { has_technology_researched = virtual_reality } }
+		AND = { var:te_pa_fv_tw ?= 362 owner = { has_technology_researched = von_neumann_machines } }
+		AND = { var:te_pa_fv_tw ?= 363 owner = { has_technology_researched = vulcanization } }
+		AND = { var:te_pa_fv_tw ?= 366 owner = { has_technology_researched = watertube_boiler } }
+		AND = { var:te_pa_fv_tw ?= 367 owner = { has_technology_researched = wireless_internet } }
+		AND = { var:te_pa_fv_tw ?= 368 owner = { has_technology_researched = world_wide_web } }
 		always = no
 	}
 }

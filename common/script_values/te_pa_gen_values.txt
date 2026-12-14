@@ -49,7 +49,7 @@ te_pa_gen_un_lean_scale = 20
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
 # te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends
 # (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.
-te_pa_gen_version = 68127
+te_pa_gen_version = 90111
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is
@@ -29913,22 +29913,22 @@ te_pa_gen_research_now = {
 	else_if = { limit = { is_researching_technology = triage NOT = { has_technology_researched = triage } has_technology_researched = logistics } value = 352 }
 	else_if = { limit = { is_researching_technology = universal_basic_income NOT = { has_technology_researched = universal_basic_income } has_technology_researched = digital_education has_technology_researched = LGBTQ_rights_movement } value = 353 }
 	else_if = { limit = { is_researching_technology = universal_digital_identity NOT = { has_technology_researched = universal_digital_identity } has_technology_researched = cybersecurity has_technology_researched = social_media } value = 354 }
-	else_if = { limit = { is_researching_technology = universal_translation NOT = { has_technology_researched = universal_translation } has_technology_researched = generative_ai } value = 355 }
-	else_if = { limit = { is_researching_technology = unmanned_aerial_vehicles NOT = { has_technology_researched = unmanned_aerial_vehicles } has_technology_researched = supersonic_aircraft } value = 356 }
-	else_if = { limit = { is_researching_technology = urban_planning NOT = { has_technology_researched = urban_planning } has_technology_researched = urbanization } value = 357 }
-	else_if = { limit = { is_researching_technology = urbanization NOT = { has_technology_researched = urbanization } } value = 358 }
-	else_if = { limit = { is_researching_technology = vactrains NOT = { has_technology_researched = vactrains } has_technology_researched = autonomous_vehicles has_technology_researched = quantum_materials } value = 359 }
-	else_if = { limit = { is_researching_technology = vacuum_canning NOT = { has_technology_researched = vacuum_canning } has_technology_researched = mechanized_workshops } value = 360 }
-	else_if = { limit = { is_researching_technology = video_games NOT = { has_technology_researched = video_games } has_technology_researched = television_broadcasting } value = 361 }
-	else_if = { limit = { is_researching_technology = virtual_reality NOT = { has_technology_researched = virtual_reality } has_technology_researched = social_media has_technology_researched = knowledge_economy } value = 362 }
-	else_if = { limit = { is_researching_technology = von_neumann_machines NOT = { has_technology_researched = von_neumann_machines } has_technology_researched = molecular_assemblers has_technology_researched = orbital_manufacturing } value = 363 }
-	else_if = { limit = { is_researching_technology = vulcanization NOT = { has_technology_researched = vulcanization } has_technology_researched = rubber_mastication } value = 364 }
-	else_if = { limit = { is_researching_technology = war_propaganda NOT = { has_technology_researched = war_propaganda } has_technology_researched = enlistment_offices } value = 365 }
-	else_if = { limit = { is_researching_technology = wargaming NOT = { has_technology_researched = wargaming } has_technology_researched = military_statistics } value = 366 }
-	else_if = { limit = { is_researching_technology = watertube_boiler NOT = { has_technology_researched = watertube_boiler } has_technology_researched = atmospheric_engine } value = 367 }
-	else_if = { limit = { is_researching_technology = wireless_internet NOT = { has_technology_researched = wireless_internet } has_technology_researched = world_wide_web has_technology_researched = personal_computers } value = 368 }
-	else_if = { limit = { is_researching_technology = world_wide_web NOT = { has_technology_researched = world_wide_web } has_technology_researched = fiber_optics has_technology_researched = computer_networks } value = 369 }
-	else_if = { limit = { is_researching_technology = zeppelins NOT = { has_technology_researched = zeppelins } has_technology_researched = steel_frame_buildings } value = 370 }
+	else_if = { limit = { is_researching_technology = unmanned_aerial_vehicles NOT = { has_technology_researched = unmanned_aerial_vehicles } has_technology_researched = supersonic_aircraft } value = 355 }
+	else_if = { limit = { is_researching_technology = urban_planning NOT = { has_technology_researched = urban_planning } has_technology_researched = urbanization } value = 356 }
+	else_if = { limit = { is_researching_technology = urbanization NOT = { has_technology_researched = urbanization } } value = 357 }
+	else_if = { limit = { is_researching_technology = vactrains NOT = { has_technology_researched = vactrains } has_technology_researched = autonomous_vehicles has_technology_researched = quantum_materials } value = 358 }
+	else_if = { limit = { is_researching_technology = vacuum_canning NOT = { has_technology_researched = vacuum_canning } has_technology_researched = mechanized_workshops } value = 359 }
+	else_if = { limit = { is_researching_technology = video_games NOT = { has_technology_researched = video_games } has_technology_researched = television_broadcasting } value = 360 }
+	else_if = { limit = { is_researching_technology = virtual_reality NOT = { has_technology_researched = virtual_reality } has_technology_researched = social_media has_technology_researched = knowledge_economy } value = 361 }
+	else_if = { limit = { is_researching_technology = von_neumann_machines NOT = { has_technology_researched = von_neumann_machines } has_technology_researched = molecular_assemblers has_technology_researched = orbital_manufacturing } value = 362 }
+	else_if = { limit = { is_researching_technology = vulcanization NOT = { has_technology_researched = vulcanization } has_technology_researched = rubber_mastication } value = 363 }
+	else_if = { limit = { is_researching_technology = war_propaganda NOT = { has_technology_researched = war_propaganda } has_technology_researched = enlistment_offices } value = 364 }
+	else_if = { limit = { is_researching_technology = wargaming NOT = { has_technology_researched = wargaming } has_technology_researched = military_statistics } value = 365 }
+	else_if = { limit = { is_researching_technology = watertube_boiler NOT = { has_technology_researched = watertube_boiler } has_technology_researched = atmospheric_engine } value = 366 }
+	else_if = { limit = { is_researching_technology = wireless_internet NOT = { has_technology_researched = wireless_internet } has_technology_researched = world_wide_web has_technology_researched = personal_computers } value = 367 }
+	else_if = { limit = { is_researching_technology = world_wide_web NOT = { has_technology_researched = world_wide_web } has_technology_researched = fiber_optics has_technology_researched = computer_networks } value = 368 }
+	else_if = { limit = { is_researching_technology = zeppelins NOT = { has_technology_researched = zeppelins } has_technology_researched = steel_frame_buildings } value = 369 }
+	else_if = { limit = { is_researching_technology = universal_translation NOT = { has_technology_researched = universal_translation } has_technology_researched = generative_ai } value = 370 }
 }
 
 # Standing's resting level (second pass § 6.7; the owner's four sources, 2026-11-29). The terms are hand-written
