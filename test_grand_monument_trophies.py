@@ -543,7 +543,11 @@ class PanelTests(unittest.TestCase):
                                                                     r"(?m)^\ttype gm_monument_row = flowcontainer \{")))
         self.assertIn("gm_tr_take_button = {}", squash(raw_block_at(read(STATE_WIDGETS),
                                                                     r"(?m)^\ttype te_state_gm_card = flowcontainer \{")))
-        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {} te_state_gm_trophy_card = {}", squash(strip_comments(read(STATES_PANEL))))
+        # The Local Affairs tab (2026-12-13): the monument and its site in one section, the trophies in the next.
+        local_affairs = squash(strip_comments(read(STATE_WIDGETS)))
+        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {}", local_affairs)
+        self.assertIn("te_state_gm_trophy_card = {}", local_affairs)
+        self.assertLess(local_affairs.index("te_state_gm_site_card = {}"), local_affairs.index("te_state_gm_trophy_card = {}"))
 
     def test_flags_say_their_default(self):
         gui = strip_comments(read(TR_GUI))
@@ -619,20 +623,21 @@ class StateCardViewTests(unittest.TestCase):
                          "value = 0 if = { limit = { has_variable = gm_tr_here_grandeur } "
                          "value = var:gm_tr_here_grandeur }")
 
-    def test_three_buttons_choose_the_view(self):
+    def test_two_buttons_choose_the_view(self):
+        # Collapsed is the Local Affairs section's fold since 2026-12-13 (one collapse control, the header's chevron).
         card = self.type_body("te_state_gm_trophy_card")
-        self.assertNotIn("GetVariableSystem.Toggle", card, "a Toggle flag cannot hold three views")
+        self.assertNotIn("GetVariableSystem.Toggle", card, "the view is one of two values, not a fold")
+        self.assertNotIn("collapsed", card)
         buttons = re.findall(
             r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ enabled = "([^"]+)" '
             r'onclick = "([^"]+)" \} blockoverride "tr_view_button_text" \{ text = "(\w+)" \} \}', card)
         self.assertEqual([(b[0], b[3]) for b in buttons],
                          [("gm_state_tr_view_full_tt", "gm_state_tr_view_full"),
-                          ("gm_state_tr_view_short_tt", "gm_state_tr_view_short"),
-                          ("gm_state_tr_view_collapsed_tt", "gm_state_tr_view_collapsed")])
+                          ("gm_state_tr_view_short_tt", "gm_state_tr_view_short")])
         # Full is the unset value; each button is off while its own view shows.
         self.assertEqual(buttons[0][1:3], (f"[GetVariableSystem.Exists('{self.VIEW}')]",
                                            f"[GetVariableSystem.Clear('{self.VIEW}')]"))
-        for (_, enabled, onclick, _), view in zip(buttons[1:], ("short", "collapsed")):
+        for (_, enabled, onclick, _), view in zip(buttons[1:], ("short",)):
             self.assertEqual(enabled, f"[Not(GetVariableSystem.HasValue('{self.VIEW}', '{view}'))]")
             self.assertEqual(onclick, f"[GetVariableSystem.Set('{self.VIEW}', '{view}')]")
 
@@ -643,7 +648,7 @@ class StateCardViewTests(unittest.TestCase):
                            r'item = \{ (\w+) = \{ datacontext = "\[Scope\.GetScriptContainer\]" \}', card)
         self.assertEqual(lists, [(f"[Not(GetVariableSystem.Exists('{self.VIEW}'))]", "gm_tr_row_site"),
                                  (f"[GetVariableSystem.HasValue('{self.VIEW}', 'short')]", "gm_tr_row_short")])
-        self.assertEqual(card.count("GetList('gm_trophies_here')"), 2, "Collapsed lists no trophy")
+        self.assertEqual(card.count("GetList('gm_trophies_here')"), 2, "one list a view")
 
     def test_the_summary_shows_but_for_a_full_view_of_one_trophy(self):
         card = self.type_body("te_state_gm_trophy_card")
@@ -656,12 +661,13 @@ class StateCardViewTests(unittest.TestCase):
         row = self.type_body("gm_tr_row_short")
         self.assertNotIn("gm_tr_picture", row, "no pictures")
         self.assertIn('tooltip = "gm_tr_short_tt" text = "gm_tr_short_line"', row)
-        # 374 + 6 + 130 = the card's 510 inside its margins: the button at the
-        # row size (17) fits "Bring It Home" (GM-17).
-        self.assertIn("spacing = 6", row)
-        self.assertIn("minimumsize = { 374 -1 } maximumsize = { 374 -1 }", row)
-        self.assertIn('blockoverride "tr_button_layout" { size = { 130 26 } parentanchor = vcenter }', row)
-        self.assertEqual(374 + 6 + 130, 530 - 2 * 10)
+        # The line takes the card's whole 510 inside its margins, the button under it at its right: at 374 beside
+        # the button "Royal Palace of Kumasi — the gold regalia (2 Grandeur)" broke before its last word (owner,
+        # 2026-12-13). The button at the row size (17) fits "Bring It Home" (GM-17).
+        self.assertIn("direction = vertical", row)
+        self.assertIn("minimumsize = { 510 -1 } maximumsize = { 510 -1 }", row)
+        self.assertIn('blockoverride "tr_button_layout" { size = { 130 26 } parentanchor = right }', row)
+        self.assertEqual(510, 530 - 2 * 10)
         # The same scripted GUI, shown and run the same way, as the Full row's button.
         pick = r'blockoverride "tr_button" \{ (.*?) \} blockoverride "tr_button_text"'
         self.assertEqual(re.search(pick, row).group(1), re.search(pick, self.type_body("gm_tr_row_site")).group(1))
@@ -1258,8 +1264,8 @@ class AlsoStandingHereTests(unittest.TestCase):
             self.assertIn(key, L, key)
 
     def test_one_card_holds_the_primary_and_the_rest(self):
-        panel = squash(strip_comments(read(STATES_PANEL)))
-        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {} te_state_gm_trophy_card = {}", panel)
+        panel = squash(strip_comments(read(STATE_WIDGETS)))
+        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {}", panel)
         self.assertNotIn("te_state_gm_monument_card", panel)
         self.assertNotIn("te_state_gm_monument_card", strip_comments(self.gui))
         card = squash(strip_comments(raw_block_at(read(STATE_WIDGETS), r"(?m)^\ttype te_state_gm_card = flowcontainer \{")))

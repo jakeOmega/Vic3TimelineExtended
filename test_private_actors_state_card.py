@@ -432,11 +432,12 @@ class CardGuiTest(unittest.TestCase):
         cls.loc = _all_loc()
 
     def test_the_card_is_mounted_once_in_the_state_panel(self):
+        # The first section of the Local Affairs tab (owner's brief, 2026-12-13), not the Overview.
         panel = re.sub(r"\s+", " ", _no_comments(_read(STATES_PANEL)))
-        self.assertEqual(panel.count("te_state_pa_card = {}"), 1)
-        self.assertIn("te_state_tourism_card = {} te_state_pa_card = {}", panel)
-        overview = _type_body(_read(STATES_PANEL), "state_panel_overview_content")
-        self.assertIn("te_state_pa_card = {}", overview)
+        self.assertNotIn("te_state_pa_card = {}", panel)
+        affairs = re.sub(r"\s+", " ", _type_body(self.gui, "te_state_local_affairs_content"))
+        self.assertEqual(affairs.count("te_state_pa_card = {}"), 1)
+        self.assertLess(affairs.index("te_state_pa_card = {}"), affairs.index("te_state_gm_card = {}"))
 
     def test_it_lists_the_states_lines_and_hides_while_there_are_none(self):
         self.assertIn("datamodel = \"[State.MakeScope.GetList('te_pa_st_cards')]\"", self.card)
@@ -500,9 +501,13 @@ class CardGuiTest(unittest.TestCase):
         self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_line')", self.line)
         self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v1')", self.line)
         self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v2')", self.line)
-        # the lab's edge is the whole country's, and the card says so
-        self.assertIn("te_pa_k_lab_note", self.line)
-        self.assertIn("whole country", self.loc["te_pa_k_lab_note"])
+        # the lab's edge is the whole country's, and its figures' hover says so, not a line under every lab
+        # (owner's brief, 2026-12-13)
+        self.assertNotIn("te_pa_k_lab_note\"", self.line)
+        for key in ("te_pa_k_v1_lab_tt", "te_pa_k_v2_lab_tt"):
+            self.assertIn(f"'{key}'", self.line)
+            self.assertIn("$te_pa_k_lab_note_tt$", self.loc[key])
+        self.assertIn("in every state", self.loc["te_pa_k_lab_note_tt"])
 
 
 class CardWidthTest(unittest.TestCase):
@@ -563,8 +568,6 @@ class CardWidthTest(unittest.TestCase):
         for key in ("te_pa_link_trouble", "te_pa_k_l_cost"):
             self.fits(key, 136)
         self.assertLessEqual(len("+100.0%") * self.units["row"] * 1.1, 100)
-        self.assertIn("minimumsize = { 476 -1 }", self.line)
-        self.fits("te_pa_k_lab_note", 476)
 
     def test_the_buttons(self):
         self.assertIn("size = { 510 26 }", self.line)

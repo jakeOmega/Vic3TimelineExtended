@@ -3944,8 +3944,8 @@
   "de": "Bauwesen"
  },
  "TE_STATE_CLIMATE_TT": {
-  "en": "#bold [concept_local_climate]#!\\nThe climate where most of this region's people live. Every part of a split region shares the region's climate. Comfort is what it costs the state in [concept_migration_pull].\\n\\nHover a reading for what it measures and costs.",
-  "de": "#bold [concept_local_climate]#!\\nDas Klima dort, wo die meisten Menschen dieser Region leben. Jeder Teil einer geteilten Region teilt das Klima der Region. Der Komfort ist das, was es den Staat an [concept_migration_pull] kostet.\\n\\nBewegen Sie den Mauszeiger über einen Messwert, um zu sehen, was er misst und kostet."
+  "en": "#bold [concept_local_climate]#!\\nThe climate where most of this region's people live. Every part of a split region shares the region's climate. Comfort is what it costs the state in [concept_migration_pull].\\n\\nHover a reading for what it measures and costs.[SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')), And(Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5')))), 'TE_STATE_CLIMATE_TT_COMFORT_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_WORKS_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_FARM_NONE', 'te_pa_empty')]",
+  "de": "#bold [concept_local_climate]#!\\nDas Klima dort, wo die meisten Menschen dieser Region leben. Jeder Teil einer geteilten Region teilt das Klima der Region. Der Komfort ist das, was es den Staat an [concept_migration_pull] kostet.\\n\\nBewegen Sie den Mauszeiger über einen Messwert, um zu sehen, was er misst und kostet.[SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')), And(Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5')))), 'TE_STATE_CLIMATE_TT_COMFORT_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_WORKS_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_FARM_NONE', 'te_pa_empty')]"
  },
  "TE_STATE_CROWDING_ROW_POP": {
   "en": "Population",
@@ -4063,13 +4063,13 @@
   "en": "Generated",
   "de": "Erzeugt"
  },
- "TE_STATE_RB_IN_BLOC": {
-  "en": "In the regional bloc seated in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!",
-  "de": "Im Regionalblock mit Sitz in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!"
- },
  "TE_STATE_RB_NO_BLOC": {
   "en": "In no bloc",
   "de": "In keinem Block"
+ },
+ "TE_STATE_RB_SEAT_TT": {
+  "en": "Seated in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!",
+  "de": "Mit Sitz in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!"
  },
  "TE_STATE_RB_STATUS": {
   "en": "Regional Bloc",
@@ -17323,14 +17323,6 @@
   "en": "#v 1#! more monument, adding #v [State.MakeScope.ScriptValue('gm_state_secondary_grandeur')|0]#! of the building's #v [State.MakeScope.ScriptValue('gm_state_grandeur')|0]#! [concept_grandeur]",
   "de": "#v 1#! weiteres Monument, das #v [State.MakeScope.ScriptValue('gm_state_secondary_grandeur')|0]#! von den #v [State.MakeScope.ScriptValue('gm_state_grandeur')|0]#! [concept_grandeur] des Gebäudes beisteuert"
  },
- "gm_state_mon_view_collapsed": {
-  "en": "Collapsed",
-  "de": "Eingeklappt"
- },
- "gm_state_mon_view_collapsed_tt": {
-  "en": "#b Collapsed#!\\nOnly how many more monuments stand here and what they add to the building.",
-  "de": "#b Eingeklappt#!\\nNur wie viele weitere Monumente hier stehen und was sie dem Gebäude hinzufügen."
- },
  "gm_state_mon_view_full": {
   "en": "Full",
   "de": "Voll"
@@ -17386,14 +17378,6 @@
  "gm_state_tr_summary_tt": {
   "en": "#b What they count for#!\\nEach trophy counts for half the grandeur carried off, its levels and its years, rounded up, in the standing [concept_grandeur] of whoever holds this state, #v [State.GetOwner.GetName]#!. That raises their [concept_prestige] and [concept_cultural_pull], and the Armed Forces approve of it.",
   "de": "#b Wofür sie zählen#!\\nJede Trophäe zählt mit der Hälfte der fortgeschafften Grandeur, ihrer Stufen und ihrer Jahre, aufgerundet, zur bestehenden [concept_grandeur] des Besitzers dieses Staates, #v [State.GetOwner.GetAltName('GEN')]#!. Das erhöht [concept_prestige] und [Concept('concept_cultural_pull', 'kulturelle Anziehungskraft')] des Besitzers, und die Streitkräfte befürworten es."
- },
- "gm_state_tr_view_collapsed": {
-  "en": "Collapsed",
-  "de": "Eingeklappt"
- },
- "gm_state_tr_view_collapsed_tt": {
-  "en": "#b Collapsed#!\\nOnly how many trophies stand here and what they count for together.",
-  "de": "#b Eingeklappt#!\\nNur, wie viele Trophäen hier stehen und wofür sie zusammen zählen."
  },
  "gm_state_tr_view_full": {
   "en": "Full",
@@ -37855,6 +37839,14 @@
   "en": "#b Show on the Map#!\\nOpens the Map Room on the ocean basins, each coastal state in its basin's color. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei den Meeresbecken, jeder Küstenstaat in der Farbe seines Beckens. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
  },
+ "te_jmap_tile_crowding_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on crowding, each state colored by its population against its crowding threshold. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum bei der Überfüllung, jeder Staat gefärbt nach seiner Bevölkerung im Verhältnis zu seiner Überfüllungsschwelle. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
+ },
+ "te_jmap_tile_wealth_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Dynastic Wealth, each state colored by how concentrated its wealth is. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "de": "#b Auf der Karte zeigen#!\\nÖffnet den Kartenraum beim Dynastischen Vermögen, jeder Staat gefärbt danach, wie konzentriert sein Vermögen ist. Die Karte wird angezeigt, solange ihre Seite geöffnet ist. Das Auge oben links auf der Seite macht die Seite durchsichtig, sodass die ganze Karte zu sehen ist."
+ },
  "te_jmap_trim_default": {
   "en": "Trim 4 Each End",
   "de": "Je Ende 4 abschneiden"
@@ -38894,6 +38886,42 @@
  "te_jud_votes_legitimacy": {
   "en": "Supremacy of Statute",
   "de": "Vorrang des Gesetzes"
+ },
+ "te_la_gm_header": {
+  "en": "Grand Monuments",
+  "de": "Große Monumente"
+ },
+ "te_la_gm_header_tt": {
+  "en": "#b Grand Monuments#!\\nThe Grand Monument that stands in this state, the monuments beside it and a construction site, with what each gives the state. Its header gives how many stand here and the building's [concept_grandeur].",
+  "de": "#b Große Monumente#!\\nDas Große Monument, das in diesem Staat steht, die Monumente daneben und eine Baustelle, jeweils mit dem, was sie dem Staat geben. Die Kopfzeile nennt, wie viele hier stehen, und die [concept_grandeur] des Gebäudes."
+ },
+ "te_la_gm_sum_site": {
+  "en": "Construction site",
+  "de": "Baustelle"
+ },
+ "te_la_pa_sum_firms": {
+  "en": "Firms #v [State.MakeScope.ScriptValue('te_la_pa_firms')|0]#!",
+  "de": "Unternehmen #v [State.MakeScope.ScriptValue('te_la_pa_firms')|0]#!"
+ },
+ "te_la_pa_sum_locals": {
+  "en": "Locals #v [State.MakeScope.ScriptValue('te_la_pa_locals')|0]#!",
+  "de": "Ortsgruppen #v [State.MakeScope.ScriptValue('te_la_pa_locals')|0]#!"
+ },
+ "te_la_pa_sum_none": {
+  "en": "No holdings",
+  "de": "Keine Beteiligungen"
+ },
+ "te_la_tour_header": {
+  "en": "Tourism",
+  "de": "Tourismus"
+ },
+ "te_la_tour_header_tt": {
+  "en": "#b Tourism#!\\nWhere this state's [concept_tourism_output] and [concept_tourism_throughput] come from, each source with a bar toward its cap, and the modifiers on the state now.",
+  "de": "#b Tourismus#!\\nWoher der [concept_tourism_output] und der [concept_tourism_throughput] dieses Staates kommen, jede Quelle mit einem Balken bis zu ihrer Obergrenze, und die Modifikatoren, die jetzt auf dem Staat liegen."
+ },
+ "te_la_tour_summary": {
+  "en": "Output #v [State.MakeScope.ScriptValue('total_tourism_output_bonus_percent')|+=0%]#! · Throughput #v [State.MakeScope.ScriptValue('total_tourism_throughput_bonus_percent')|+=0%]#!",
+  "de": "Ertrag #v [State.MakeScope.ScriptValue('total_tourism_output_bonus_percent')|+=0%]#! · Durchsatz #v [State.MakeScope.ScriptValue('total_tourism_throughput_bonus_percent')|+=0%]#!"
  },
  "te_law_tax_delta_effects": {
   "en": "#tooltippable #tooltip:[Law.GetTooltipTag],te_law_tax_delta_effects_tt $te_law_tax_delta_effects_label$#!#!",
@@ -44826,10 +44854,6 @@
  "te_pa_k_l_trouble": {
   "en": "Trouble",
   "de": "Ärger"
- },
- "te_pa_k_lab_note": {
-  "en": "Its throughput counts in the whole country.",
-  "de": "Sein Durchsatz zählt im ganzen Land."
  },
  "te_pa_k_lab_note_tt": {
   "en": "The laboratory's throughput is the country's: it reaches the firm's building types in every state, not this one alone.",
@@ -58867,10 +58891,6 @@
   "en": "#v None#!",
   "de": "#v Keine#!"
  },
- "te_state_climate_comfort_none_tt": {
-  "en": "#bold Comfort#!\\nThis climate neither costs the state [concept_migration_pull] nor adds any.",
-  "de": "#bold Komfort#!\\nDieses Klima kostet den Staat weder [concept_migration_pull], noch verleiht es ihm welche."
- },
  "te_state_climate_comfort_tt": {
   "en": "#bold Comfort#!\\nWhat this climate does to the state's [concept_migration_pull]: [State.MakeScope.ScriptValue('te_climate_effect_now')|+=0]%, worked out again once a year. Now: heat #R -[State.MakeScope.ScriptValue('te_climate_heat_term')|0]%#!, frost #R -[State.MakeScope.ScriptValue('te_climate_cold_term')|0]%#!, winter [State.MakeScope.ScriptValue('te_climate_winter_draw')|+=0]%, sunshine [State.MakeScope.ScriptValue('te_climate_sun_draw')|+=1]%, dry land #R -[State.MakeScope.ScriptValue('te_climate_dry_term')|0]%#!, malaria #R -[State.MakeScope.ScriptValue('te_climate_disease_term')|0]%#!. The parts are today's. The total follows at the next yearly update. A cost is at most [State.MakeScope.ScriptValue('te_climate_penalty_max')|0]%, and the best climate, a mild, sunny winter after a mild summer, draws [State.MakeScope.ScriptValue('te_climate_comfort_best')|+=0]%. The owner's technologies move each part toward the best, and the last of them bring every state there.",
   "de": "#bold Komfort#!\\nWas dieses Klima für die [concept_migration_pull] des Staates bewirkt: [State.MakeScope.ScriptValue('te_climate_effect_now')|+=0]%, jährlich neu berechnet. Jetzt: Hitze #R -[State.MakeScope.ScriptValue('te_climate_heat_term')|0]%#!, Frost #R -[State.MakeScope.ScriptValue('te_climate_cold_term')|0]%#!, Winter [State.MakeScope.ScriptValue('te_climate_winter_draw')|+=0]%, Sonnenschein [State.MakeScope.ScriptValue('te_climate_sun_draw')|+=1]%, trockenes Land #R -[State.MakeScope.ScriptValue('te_climate_dry_term')|0]%#!, Malaria #R -[State.MakeScope.ScriptValue('te_climate_disease_term')|0]%#!. Die Teile sind die heutigen. Die Summe folgt bei der nächsten jährlichen Aktualisierung. Ein Abzug beträgt höchstens [State.MakeScope.ScriptValue('te_climate_penalty_max')|0]%, und das beste Klima, ein milder, sonniger Winter nach einem milden Sommer, zieht [State.MakeScope.ScriptValue('te_climate_comfort_best')|+=0]% an. Die Technologien des Besitzers rücken jeden Teil näher an das beste heran, und die letzten von ihnen bringen jeden Staat dorthin."
@@ -58918,6 +58938,10 @@
  "te_state_climate_works_tt": {
   "en": "#bold Building#!\\nHow much this climate slows [concept_construction] and weakens [concept_infrastructure] here: #R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#! each. It is worked out once a year, or sooner once the world's temperature moves [State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C. Hard frost and scarce water both count.\\n\\nThe coldest month has #v [State.MakeScope.ScriptValue('te_climate_frost')|0]#! degrees of frost now. The owner's technologies ease #v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#! of it, and each degree left past [State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0] costs [State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%, up to [State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%: #R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#! now. Scarce water costs [State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%, and the owner's technologies ease #v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#! of it: #R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#! now. These parts are today's, and the total catches up at the next update.",
   "de": "#bold Bauwesen#!\\nWie stark dieses Klima [concept_construction] verlangsamt und [concept_infrastructure] hier schwächt: jeweils #R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#!. Der Wert wird einmal im Jahr berechnet, oder früher, sobald sich die Temperatur der Welt um [State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C verändert. Strenger Frost und knappes Wasser zählen beide.\\n\\nDer kälteste Monat hat derzeit #v [State.MakeScope.ScriptValue('te_climate_frost')|0]#! Grad Frost. Die Technologien des Besitzerlandes mildern #v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#! davon, und jeder verbleibende Grad über [State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0] hinaus kostet [State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%, bis zu [State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%: derzeit #R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#!. Knappes Wasser kostet [State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%, und die Technologien des Besitzerlandes mildern #v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#! davon: derzeit #R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#!. Diese Teile gelten für heute, und die Summe zieht bei der nächsten Aktualisierung nach."
+ },
+ "te_state_grid_open_tab_tt": {
+  "en": "#b View Power Grids#!\\nOpens the Power Grids tab of the Timeline Extended window, with this grid and its stations.",
+  "de": "#b Stromnetze ansehen#!\\nÖffnet den Reiter „Stromnetze“ des Fensters „Timeline Extended“ mit diesem Netz und seinen Stationen."
  },
  "te_state_pa_card_title_tt": {
   "en": "#b $te_pa_system_name$#!\\nWhat the firms hold in this state and what each holding does here. A holding kept secret is not listed. The lines are brought up to date each quarter.",
@@ -59015,6 +59039,14 @@
   "en": "Open a Local Here",
   "de": "Ortsgruppe hier eröffnen"
  },
+ "te_state_pa_lc_head": {
+  "en": "Ask an Organization to Open a Local",
+  "de": "Eine Organisation um eine Ortsgruppe bitten"
+ },
+ "te_state_pa_lc_head_tt": {
+  "en": "#b Ask an Organization to Open a Local#!\\nThe organizations the government may ask to open a local in this state. Open the list to choose one and ask it.",
+  "de": "#b Eine Organisation um eine Ortsgruppe bitten#!\\nDie Organisationen, die die Regierung bitten kann, in diesem Staat eine Ortsgruppe zu eröffnen. Öffnen Sie die Liste, um eine auszuwählen und sie zu bitten."
+ },
  "te_state_pa_lc_who": {
   "en": "Our [ScriptContainer.GetCustom('te_pa_org_name_c')]",
   "de": "Unsere Organisation: [ScriptContainer.GetCustom('te_pa_org_name_c')]"
@@ -59022,6 +59054,34 @@
  "te_state_pa_lc_who_tt": {
   "en": "#b $te_state_pa_lc_btn$#!\\nWe may ask the [ScriptContainer.GetCustom('te_pa_org_name_c')], the organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting], for a local branch in this state, paid in its [concept_te_pa_favor]. Each of our organizations that opens locals has its own line.",
   "de": "#b $te_state_pa_lc_btn$#!\\nWir können die [ScriptContainer.GetCustom('te_pa_org_name_c')], die Organisation der Bewegung [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting], um eine Ortsgruppe in diesem Staat bitten, bezahlt mit ihrer [concept_te_pa_favor]. Jede unserer Organisationen, die Ortsgruppen eröffnet, hat ihre eigene Zeile."
+ },
+ "te_state_rb_nm_faith": {
+  "en": "The [State.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting] [State.GetCustom('te_rb_st_nm_body')]",
+  "de": "[State.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting]-[State.GetCustom('te_rb_st_nm_body')]"
+ },
+ "te_state_rb_nm_people": {
+  "en": "The [State.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting] [State.GetCustom('te_rb_st_nm_body')]",
+  "de": "[State.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting]-[State.GetCustom('te_rb_st_nm_body')]"
+ },
+ "te_state_rb_nm_seat": {
+  "en": "The [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName] [State.GetCustom('te_rb_st_nm_body')]",
+  "de": "[State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]-[State.GetCustom('te_rb_st_nm_body')]"
+ },
+ "te_state_rb_nm_trait": {
+  "en": "The [State.GetCustom('te_rb_st_nm_desc')][State.GetCustom('te_rb_st_nm_unit')] [State.GetCustom('te_rb_st_nm_body')]",
+  "de": "[State.GetCustom('te_rb_st_nm_desc')][State.GetCustom('te_rb_st_nm_unit')][State.GetCustom('te_rb_st_nm_body')]"
+ },
+ "te_state_rb_open_tt": {
+  "en": "#b Open the Bloc's Page#!\\nOpens this regional bloc's page in the Private Actors window.",
+  "de": "#b Seite des Blocks öffnen#!\\nÖffnet die Seite dieses Regionalblocks im Fenster „Private Akteure“."
+ },
+ "te_state_tab_local_affairs": {
+  "en": "Local Affairs",
+  "de": "Lokales"
+ },
+ "te_state_tab_local_affairs_tt": {
+  "en": "#b Local Affairs#!\\nWhat the firms and organizations hold in this state, the Grand Monuments and trophies that stand here, and its tourism. Each section opens from its header.",
+  "de": "#b Lokales#!\\nWas die Unternehmen und Organisationen in diesem Staat besitzen, die Großen Monumente und Trophäen, die hier stehen, und sein Tourismus. Jeder Abschnitt öffnet sich über seine Kopfzeile."
  },
  "te_state_tourism_appeal_moved_line": {
   "en": "\\n\\n#v [State.MakeScope.ScriptValue('tourism_heritage_moved')|0%]#! of it is counted in its monuments instead (Monuments below, and a $building_grand_monument$'s line in #bold All modifiers#!), or in ruins still to be dug, and goes with them.",

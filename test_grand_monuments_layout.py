@@ -1457,6 +1457,7 @@ class LabelBudgetTest(unittest.TestCase):
 # ---- The state view's card (te_state_gm_card) ------------------------------
 STATE_GUI = os.path.join(REPO, "gui", "te_state_panel_widgets.gui")
 STATES_PANEL = os.path.join(REPO, "gui", "states_panel.gui")
+STATE_WIDGETS = os.path.join(REPO, "gui", "te_state_panel_widgets.gui")
 WINDOW = os.path.join(REPO, "gui", "te_systems_window.gui")
 # the window's strip, templates and tab mounts (scripts/generators/gen_te_systems_window.py)
 WINDOW_GENERATED = os.path.join(REPO, "gui", "te_systems_window_generated.gui")
@@ -1480,10 +1481,15 @@ class StateCardTest(unittest.TestCase):
     def test_instanced_after_the_mods_tiles_above_the_tourism_card(self):
         # gui/state-tiles: the mod's tiles, then its full-width cards, after vanilla's whole
         # Overview; the monument's cards sit over the tourism card, whose Monuments row they feed.
+        # Since 2026-12-13 the cards are on the Local Affairs tab, the Overview ending with the tiles: the
+        # monument and its site in one section, the trophies in the next, then tourism.
         panel = _squash(_strip_comments(_read(STATES_PANEL)))
-        self.assertEqual(panel.count("te_state_gm_card = {}"), 1)
-        self.assertIn("te_state_tiles = {} te_state_gm_card = {} te_state_gm_site_card = {} "
-                      "te_state_gm_trophy_card = {} te_state_tourism_card = {}", panel)
+        self.assertNotIn("te_state_gm_card = {}", panel)
+        affairs = _squash(_strip_comments(_type_body(_read(STATE_WIDGETS), "te_state_local_affairs_content")))
+        self.assertEqual(affairs.count("te_state_gm_card = {}"), 1)
+        order = [affairs.index(n) for n in ("te_state_gm_card = {} te_state_gm_site_card = {}",
+                                             "te_state_gm_trophy_card = {}", "te_state_tourism_card = {}")]
+        self.assertEqual(order, sorted(order))
 
     def test_shown_only_while_a_monument_stands(self):
         self.assertTrue(self.flat.startswith(
@@ -2159,18 +2165,22 @@ class ListViewsTest(unittest.TestCase):
         text = self.texts["gm"] if f"type {name} = " in self.texts["gm"] else self.texts["tr"]
         return _squash(_strip_comments(_type_body(text, name)))
 
+    # The state view's two lists lost Collapsed to their Local Affairs section's fold (2026-12-13).
+    STATE_LISTS = ("te_state_gm_trophy_card", "te_state_gm_beside")
+
     def test_every_list_has_the_three_views(self):
         for name, (var, prefix) in self.LISTS.items():
+            views = ("full", "short") if name in self.STATE_LISTS else ("full", "short", "collapsed")
             body = self._body(name)
             self.assertNotIn(f"GetVariableSystem.Toggle('{var}')", body, name)
             buttons = re.findall(
                 r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ enabled = "([^"]+)" '
                 r'onclick = "([^"]+)" \} blockoverride "tr_view_button_text" \{ text = "(\w+)" \} \}', body)
             self.assertEqual([(b[0], b[3]) for b in buttons],
-                             [(f"{prefix}{v}_tt", f"{prefix}{v}") for v in ("full", "short", "collapsed")], name)
+                             [(f"{prefix}{v}_tt", f"{prefix}{v}") for v in views], name)
             self.assertEqual(buttons[0][1:3], (f"[GetVariableSystem.Exists('{var}')]",
                                                f"[GetVariableSystem.Clear('{var}')]"), name)
-            for (_, enabled, onclick, _), view in zip(buttons[1:], ("short", "collapsed")):
+            for (_, enabled, onclick, _), view in zip(buttons[1:], views[1:]):
                 self.assertEqual(enabled, f"[Not(GetVariableSystem.HasValue('{var}', '{view}'))]", name)
                 self.assertEqual(onclick, f"[GetVariableSystem.Set('{var}', '{view}')]", name)
         self.assertEqual(len({var for var, _ in self.LISTS.values()}), len(self.LISTS), "a variable each")
@@ -2202,13 +2212,19 @@ class ListViewsTest(unittest.TestCase):
 
     def test_the_short_rows_widths(self):
         # The state card's 510 (as gm_tr_row_short) and the panel's 480 (as gm_mon_row_short).
-        for name, text, button in (("gm_mon_row_site_short", 374, 130), ("gm_tr_row_held_short", 344, 130)):
+        # The state card's line takes its whole 510, its buttons under it (owner, 2026-12-13: at 374 a long name
+        # broke before its grandeur's last word); the panel's keeps 344 beside its button.
+        site = self._body("gm_mon_row_site_short")
+        self.assertTrue(site.startswith("direction = vertical ignoreinvisible = yes spacing = 2 "), site[:80])
+        self.assertEqual(site.count("minimumsize = { 510 -1 } maximumsize = { 510 -1 }"), 1)
+        for name, text, button in (("gm_tr_row_held_short", 344, 130),):
             row = self._body(name)
             self.assertTrue(row.startswith("direction = horizontal ignoreinvisible = yes spacing = 6 "), name)
             self.assertEqual(row.count(f"minimumsize = {{ {text} -1 }} maximumsize = {{ {text} -1 }}"), 1, name)
-            self.assertIn('blockoverride "tr_button_layout" { size = { 130 26 } } '
-                          'blockoverride "tr_button_text_width" { max_width = 124 }', row, name)
             self.assertIn(text + 6 + button, (510, 480), name)
+        for name in ("gm_mon_row_site_short", "gm_tr_row_held_short"):
+            self.assertIn('blockoverride "tr_button_layout" { size = { 130 26 } } '
+                          'blockoverride "tr_button_text_width" { max_width = 124 }', self._body(name), name)
         self.assertIn("minimumsize = { 480 -1 } maximumsize = { 480 -1 }", self._body("gm_tr_row_abroad_short"))
         for name in ("gm_mon_row_site_short", "gm_tr_row_held_short", "gm_tr_row_abroad_short"):
             for picture in ("gm_picture", "gm_tr_picture", "gm_tr_trophy_picture"):
@@ -2275,14 +2291,14 @@ class ListViewsTest(unittest.TestCase):
         loc = _all_loc()
         width = int(re.search(r"size = \{ (\d+) ", _type_body(self.texts["tr"], "gm_tr_view_button")).group(1))
         for prefix in ("gm_state_mon_view_", "gm_je_tr_view_", "gm_je_abroad_view_"):
-            for view in ("full", "short", "collapsed"):
+            for view in ("full", "short") if prefix == "gm_state_mon_view_" else ("full", "short", "collapsed"):
                 text = _rendered(loc[prefix + view], loc, "")
                 self.assertLessEqual(len(text) * UNITS["gm_fontsize_row"] * MARGIN, width, prefix + view)
         for key in ("gm_button_tr_return_it", "gm_button_tr_bring_home"):
             self.assertLessEqual(len(_rendered(loc[key], loc, "")) * UNITS["gm_fontsize_row"] * MARGIN, 124, key)
-        # Also Standing Here's title beside the three buttons (88 * 3 + 4 * 2), in the header's 510.
+        # Also Standing Here's title beside the two buttons (88 * 2 + 4), in the header's 510.
         title = _rendered(loc["gm_state_mon_header"], loc, "")
-        self.assertLessEqual(len(title) * UNITS["gm_fontsize_heading"] * MARGIN + 3 * width + 2 * 4, 510)
+        self.assertLessEqual(len(title) * UNITS["gm_fontsize_heading"] * MARGIN + 2 * width + 4, 510)
 
 
 class HeldByLineTest(unittest.TestCase):
