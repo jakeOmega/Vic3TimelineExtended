@@ -321,7 +321,7 @@ class CulturalHegemonyHistoryTests(unittest.TestCase):
         effects = read("common/scripted_effects/cultural_hegemony_effects.txt")
         call = "te_history_record_cultural_hegemony_models = yes"
         self.assertEqual(effects.count(call), 1)
-        self.assertLess(effects.index("ch_finish_all_model_buckets = yes"), effects.index(call))
+        self.assertLess(effects.index("ch_finish_model_bucket = { MODEL = communist }"), effects.index(call))
         self.assertNotIn("te_history_record_cultural_hegemony_marker", effects)
         self.assertNotIn("te_history_record_cultural_hegemony_samples", read("common/journal_entries/je_cultural_hegemony.txt"))
 

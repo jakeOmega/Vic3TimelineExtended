@@ -341,7 +341,17 @@ je_covert_warfare = {
 			covert_watch_monthly = yes
 
 			# ---- Age operation durations ----
-			covert_ops_age_all_durations = yes
+			# Age every running operation by one month, then restate its display phase.
+			# A new operation starts at 0, so its first pulse reads as month 1.
+			# Scope: country
+			if = {
+				limit = { has_variable_list = iw_ops }
+				every_in_list = {
+					variable = iw_ops
+					change_variable = { name = iw_duration add = 1 }
+					covert_op_refresh_phase = yes
+				}
+			}
 
 			# ---- Our caught operations (the attacker's side) ----
 			# Before the detection roll: frees an exposure lock or a pending

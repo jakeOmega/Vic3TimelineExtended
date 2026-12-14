@@ -260,7 +260,17 @@ te_ai_build_pass_down_start = {
 # level of that kind for the country for a year (THE PASS's BACKOFF_DAYS, written here as the literal a timed variable
 # takes). A level of the kind taken down there lowers the base, so it reads as neither.
 te_ai_build_pass_follow = {
-	te_ai_build_pass_watch = yes
+	# Country scope, monthly: built, then gone again. Where a state the pass built a level in holds fewer levels of the
+	# kind within two years than once it was built (the engine's budget AI cuts what thin reserves bought, as Bengal's
+	# universities went from 7 to 1 in 1924-1939; or a private level of the kind there was downsized empty), the kind
+	# backs off for a year, as for a level lost while queued, so that the pass does not rebuild what the budget will not
+	# keep. The fall is counted for the self-check's line.
+	te_ai_build_pass_watch_one = { KIND = university BUILDING = building_university }
+	te_ai_build_pass_watch_one = { KIND = administration BUILDING = building_government_administration }
+	te_ai_build_pass_watch_one = { KIND = railway BUILDING = building_railway }
+	te_ai_build_pass_watch_one = { KIND = power_plant BUILDING = building_power_plant }
+	te_ai_build_pass_watch_one = { KIND = highway BUILDING = building_highway }
+	te_ai_build_pass_watch_one = { KIND = airport BUILDING = building_airport }
 	if = {
 		limit = {
 			has_variable = te_ai_build_pass_pending_kind
@@ -283,7 +293,44 @@ te_ai_build_pass_follow = {
 				}
 				te_ai_build_pass_tally = { OUTCOME = built }
 			}
-			te_ai_build_pass_watch_start = yes
+			# Country scope, at "built": the level is watched for two years (730 days) in its state, by its kind, at the levels
+			# of the kind that state then holds.
+			if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 1
+				}
+				te_ai_build_pass_watch_set = { KIND = university }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 2
+				}
+				te_ai_build_pass_watch_set = { KIND = administration }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 3
+				}
+				te_ai_build_pass_watch_set = { KIND = railway }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 4
+				}
+				te_ai_build_pass_watch_set = { KIND = power_plant }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 5
+				}
+				te_ai_build_pass_watch_set = { KIND = highway }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 6
+				}
+				te_ai_build_pass_watch_set = { KIND = airport }
+			}
 			te_ai_build_pass_pending_clear = yes
 		}
 		else_if = {
@@ -300,7 +347,43 @@ te_ai_build_pass_follow = {
 				}
 				te_ai_build_pass_tally = { OUTCOME = lost }
 			}
-			te_ai_build_pass_backoff = yes
+			# Country scope: no level of the lost level's kind for a year.
+			if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 1
+				}
+				set_variable = { name = te_ai_build_pass_backoff_university value = yes days = 365 }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 2
+				}
+				set_variable = { name = te_ai_build_pass_backoff_administration value = yes days = 365 }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 3
+				}
+				set_variable = { name = te_ai_build_pass_backoff_railway value = yes days = 365 }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 4
+				}
+				set_variable = { name = te_ai_build_pass_backoff_power_plant value = yes days = 365 }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 5
+				}
+				set_variable = { name = te_ai_build_pass_backoff_highway value = yes days = 365 }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 6
+				}
+				set_variable = { name = te_ai_build_pass_backoff_airport value = yes days = 365 }
+			}
 			te_ai_build_pass_pending_clear = yes
 		}
 		else_if = {
@@ -357,64 +440,11 @@ te_ai_build_pass_tally = {
 	}
 }
 
-# Country scope, at "built": the level is watched for two years (730 days) in its state, by its kind, at the levels
-# of the kind that state then holds.
-te_ai_build_pass_watch_start = {
-	if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 1
-		}
-		te_ai_build_pass_watch_set = { KIND = university }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 2
-		}
-		te_ai_build_pass_watch_set = { KIND = administration }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 3
-		}
-		te_ai_build_pass_watch_set = { KIND = railway }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 4
-		}
-		te_ai_build_pass_watch_set = { KIND = power_plant }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 5
-		}
-		te_ai_build_pass_watch_set = { KIND = highway }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 6
-		}
-		te_ai_build_pass_watch_set = { KIND = airport }
-	}
-}
 te_ai_build_pass_watch_set = {
 	set_variable = { name = te_ai_build_pass_watch_state_$KIND$ value = var:te_ai_build_pass_pending_state days = 730 }
 	set_variable = { name = te_ai_build_pass_watch_level_$KIND$ value = te_ai_build_pass_tracked_levels days = 730 }
 }
 
-# Country scope, monthly: built, then gone again. Where a state the pass built a level in holds fewer levels of the
-# kind within two years than once it was built (the engine's budget AI cuts what thin reserves bought, as Bengal's
-# universities went from 7 to 1 in 1924-1939; or a private level of the kind there was downsized empty), the kind
-# backs off for a year, as for a level lost while queued, so that the pass does not rebuild what the budget will not
-# keep. The fall is counted for the self-check's line.
-te_ai_build_pass_watch = {
-	te_ai_build_pass_watch_one = { KIND = university BUILDING = building_university }
-	te_ai_build_pass_watch_one = { KIND = administration BUILDING = building_government_administration }
-	te_ai_build_pass_watch_one = { KIND = railway BUILDING = building_railway }
-	te_ai_build_pass_watch_one = { KIND = power_plant BUILDING = building_power_plant }
-	te_ai_build_pass_watch_one = { KIND = highway BUILDING = building_highway }
-	te_ai_build_pass_watch_one = { KIND = airport BUILDING = building_airport }
-}
 te_ai_build_pass_watch_one = {
 	if = {
 		limit = {
@@ -427,46 +457,6 @@ te_ai_build_pass_watch_one = {
 		change_global_variable = { name = te_ai_build_pass_down_$KIND$ add = 1 }
 		remove_variable = te_ai_build_pass_watch_state_$KIND$
 		remove_variable = te_ai_build_pass_watch_level_$KIND$
-	}
-}
-
-# Country scope: no level of the lost level's kind for a year.
-te_ai_build_pass_backoff = {
-	if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 1
-		}
-		set_variable = { name = te_ai_build_pass_backoff_university value = yes days = 365 }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 2
-		}
-		set_variable = { name = te_ai_build_pass_backoff_administration value = yes days = 365 }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 3
-		}
-		set_variable = { name = te_ai_build_pass_backoff_railway value = yes days = 365 }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 4
-		}
-		set_variable = { name = te_ai_build_pass_backoff_power_plant value = yes days = 365 }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 5
-		}
-		set_variable = { name = te_ai_build_pass_backoff_highway value = yes days = 365 }
-	}
-	else_if = {
-		limit = {
-			var:te_ai_build_pass_pending_kind = 6
-		}
-		set_variable = { name = te_ai_build_pass_backoff_airport value = yes days = 365 }
 	}
 }
 

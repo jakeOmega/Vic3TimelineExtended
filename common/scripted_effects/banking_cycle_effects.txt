@@ -2322,20 +2322,6 @@ banking_crisis_wave_init = {
 	te_demog_wc_shock = { AMOUNT = -5 }
 }
 
-# Increment wave tracking when a contagion crash triggers in a target country.
-# Called from event .7 after block when its own roll crashed (banking_contagion_own_roll_crashed).
-banking_crisis_wave_increment = {
-	if = {
-		limit = { NOT = { has_variable = banking_crisis_wave_counted } }
-		set_variable = { name = banking_crisis_wave_counted value = 1 }
-		if = {
-			limit = { has_global_variable = great_depression_wave_count }
-			change_global_variable = { name = great_depression_wave_count add = 1 }
-			change_global_variable = { name = great_depression_wave_gdp add = this_country_gdp_value }
-		}
-	}
-}
-
 # Check if the crisis wave has reached Great Depression thresholds.
 # Requirements:
 #   - No Great Depression yet this game (great_depression_occurred)
@@ -2432,22 +2418,6 @@ banking_change_cycle_value = {
 			text = $TEXT$
 			change_variable = { name = finance_cycle_value add = $ADD$ }
 		}
-	}
-}
-
-# The Sovereign Debt Scare's partial default: option C of
-# banking_cycle_events.10, .110 and .160 (#448). A quarter of the debt is
-# written off (banking_partial_default_haircut). The tooltip is ours: the
-# engine's own clear_scaled_debt line reads "cleared by a factor of 0.19 of
-# GDP", which is neither the share written off nor a share of GDP. The event
-# is drawn only while the debt is priced (scaled_debt > 0.25), so there is
-# always debt to write off; the option is clicked days later, by when it may
-# have shrunk, and a quarter of what is left is still a quarter.
-# Scope: country
-banking_partial_default_write_off = {
-	custom_tooltip = {
-		text = banking_partial_default_write_off_tt
-		clear_scaled_debt = banking_partial_default_haircut
 	}
 }
 

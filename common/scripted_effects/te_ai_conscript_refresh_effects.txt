@@ -53,49 +53,45 @@ te_ai_conscript_refresh_effect = {
 				NOT = { has_variable = te_ai_conscript_cleared }
 				te_ai_conscript_center_stale = yes
 			}
-			te_ai_conscript_refresh_sample = yes
-			remove_building = building_conscription_center
-			set_variable = { name = te_ai_conscript_cleared years = 5 }
-		}
-	}
-}
-
-# TEMPORARY self-check (2026-11-18, #1877): does an AI rebuild a removed conscription center, and in current types?
-# Measured once (two countries in one save, at peace); this reads it in every game. The first center the pass clears
-# is counted before its removal (te_ai_conscript_refresh_sample) and again three months on, from the world's monthly
-# pulse (te_ai_conscript_refresh_selfcheck, te_ai_conscript_refresh_verdict). Once read:
-#   START       a plain marker, logged first: with no verdict line after it, the templated line was dropped.
-#   OK          the state has a conscription center again, with at least one battalion and none of them stale.
-#   BROKEN no_center  no center or no battalion there: the AI does not rebuild a removed center. Fallback: take the
-#               pass's on_action line out and take this to the owner.
-#   BROKEN stale      the rebuilt battalions are stale again: the country's formation defaults are themselves out of
-#               date. Fallback: skip a country whose conscripts the AI rebuilds stale (the five-year mark already
-#               stops the churn).
-#   NO_VERDICT  the state changed owner, it or its country is gone, or the country is at war, before the verdict:
-#               re-armed for the next clear.
-# Play-test row: docs/testing/ai-economy-playtest.md § The AI conscript refresh. Delete the sample's call, the
-# verdict, the selfcheck on_action and te_ai_conscript_refresh_values.txt once it reads.
-#
-# State scope, the state about to be cleared.
-te_ai_conscript_refresh_sample = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_ai_conscript_sc_state }
-			NOT = { has_global_variable = te_ai_conscript_sc_done }
-		}
-		set_global_variable = { name = te_ai_conscript_sc_state value = this }
-		set_global_variable = { name = te_ai_conscript_sc_country value = owner }
-		set_global_variable = { name = te_ai_conscript_sc_months value = 0 }
-		set_global_variable = { name = te_ai_conscript_sc_before value = 0 }
-		set_global_variable = { name = te_ai_conscript_sc_before_stale value = 0 }
-		b:building_conscription_center = {
-			every_combat_unit = {
-				change_global_variable = { name = te_ai_conscript_sc_before add = 1 }
-				if = {
-					limit = { te_ai_conscript_unit_stale = yes }
-					change_global_variable = { name = te_ai_conscript_sc_before_stale add = 1 }
+			# TEMPORARY self-check (2026-11-18, #1877): does an AI rebuild a removed conscription center, and in current types?
+			# Measured once (two countries in one save, at peace); this reads it in every game. The first center the pass clears
+			# is counted before its removal (te_ai_conscript_refresh_sample) and again three months on, from the world's monthly
+			# pulse (te_ai_conscript_refresh_selfcheck, te_ai_conscript_refresh_verdict). Once read:
+			#   START       a plain marker, logged first: with no verdict line after it, the templated line was dropped.
+			#   OK          the state has a conscription center again, with at least one battalion and none of them stale.
+			#   BROKEN no_center  no center or no battalion there: the AI does not rebuild a removed center. Fallback: take the
+			#               pass's on_action line out and take this to the owner.
+			#   BROKEN stale      the rebuilt battalions are stale again: the country's formation defaults are themselves out of
+			#               date. Fallback: skip a country whose conscripts the AI rebuilds stale (the five-year mark already
+			#               stops the churn).
+			#   NO_VERDICT  the state changed owner, it or its country is gone, or the country is at war, before the verdict:
+			#               re-armed for the next clear.
+			# Play-test row: docs/testing/ai-economy-playtest.md § The AI conscript refresh. Delete the sample's call, the
+			# verdict, the selfcheck on_action and te_ai_conscript_refresh_values.txt once it reads.
+			#
+			# State scope, the state about to be cleared.
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_ai_conscript_sc_state }
+					NOT = { has_global_variable = te_ai_conscript_sc_done }
+				}
+				set_global_variable = { name = te_ai_conscript_sc_state value = this }
+				set_global_variable = { name = te_ai_conscript_sc_country value = owner }
+				set_global_variable = { name = te_ai_conscript_sc_months value = 0 }
+				set_global_variable = { name = te_ai_conscript_sc_before value = 0 }
+				set_global_variable = { name = te_ai_conscript_sc_before_stale value = 0 }
+				b:building_conscription_center = {
+					every_combat_unit = {
+						change_global_variable = { name = te_ai_conscript_sc_before add = 1 }
+						if = {
+							limit = { te_ai_conscript_unit_stale = yes }
+							change_global_variable = { name = te_ai_conscript_sc_before_stale add = 1 }
+						}
+					}
 				}
 			}
+			remove_building = building_conscription_center
+			set_variable = { name = te_ai_conscript_cleared years = 5 }
 		}
 	}
 }
