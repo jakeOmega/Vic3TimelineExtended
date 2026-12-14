@@ -1100,10 +1100,9 @@ class PackageThreeTest(unittest.TestCase):
                       "te_pa_pv_coerce_cost_org = yes } else = { te_pa_pv_coerce_cost_firm = yes }", enforce)
         # the yearly charge: quiet, so the fade's grace doesn't restart; short of Favor, the player is asked
         charge = flat(block(PV_EFFECTS, "te_pa_pv_neg_charge"))
-        self.assertIn("te_pa_fv_pv_charge = { ID = $ID$ }", charge)
         self.assertIn("set_variable = { name = te_pa_fv_quiet value = 1 } te_pa_favor_set = { BY = "
                       "te_pa_fv_by_pv_$ID$_neg WHY = spent } remove_variable = te_pa_fv_quiet",
-                      flat(block("common/scripted_effects/te_pa_favor_effects.txt", "te_pa_fv_pv_charge")))
+                      flat(block(PV_EFFECTS, "te_pa_pv_neg_charge")))
         self.assertIn("set_variable = { name = te_pa_pv_$ID$_ask value = 1 }", charge)
         # every agreed liability is charged at its actor's turn and has the Favor read the charge names: the
         # read is undefined if missed, and three of the 2026-12-08 liabilities first shipped without it
@@ -1283,7 +1282,7 @@ class PackageThreeTest(unittest.TestCase):
         self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pv_gold_quarter_value USE = other }", quarter)
         self.assertIn("add_treasury = var:te_pa_pv_gold_take", quarter)
         trust = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter"))
-        self.assertLess(trust.index("te_pa_levy_quarter = yes"), trust.index("save_scope_as = te_pa_gold_firm"))
+        self.assertLess(trust.index("te_pa_holds_proven_cartel = no"), trust.index("save_scope_as = te_pa_gold_firm"))
         bold = flat(block("common/script_values/te_pa_protect_values.txt", "te_pa_ladder_bold_value"))
         self.assertIn("add = te_pa_bd_gold_value", bold)
         self.assertIn("subtract = te_pa_bd_gold_points", flat(block(PV_VALUES, "te_pa_bd_gold_value")))
@@ -2025,7 +2024,8 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
                          "set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder } "
                          "set_variable = { name = te_pa_share value = te_pa_share_value }")
         # the turn reads them first, as it did, and the contract before it is stamped and its row copied
-        self.assertTrue(flat(block(CORE_EFFECTS, "te_pa_read_position")).startswith("te_pa_read_levels = yes"))
+        turn = flat(block(CORE_EFFECTS, "te_pa_turn"))
+        self.assertLess(turn.index("te_pa_read_levels = yes"), turn.index("name = te_pa_cond value = te_pa_cond_value"))
         proc = flat(block(PV_EFFECTS, "te_pa_pv_proc_set"))
         self.assertTrue(proc.startswith("te_pa_read_levels = yes te_pa_pv_grant_set"))
 

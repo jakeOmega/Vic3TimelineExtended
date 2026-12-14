@@ -257,7 +257,16 @@ te_pa_campaign_spend = {
 				save_scope_as = te_pa_note_party
 				add_momentum = te_pa_cm_mom_a_value
 			}
-			te_pa_debug_momentum_after = yes
+			# Company scope, in te_pa_campaign_spend straight after the armed add_momentum: the party's momentum read at once.
+			if = {
+				limit = {
+					has_global_variable = te_pa_sc_mom_armed
+					NOT = { has_global_variable = te_pa_sc_mom_now }
+				}
+				scope:te_pa_cm_party ?= {
+					set_global_variable = { name = te_pa_sc_mom_now value = te_pa_party_momentum }
+				}
+			}
 			te_pa_cm_cmp_part = { WHO = te_pa_cm_bet_ig SH = te_pa_cm_sh_a_value }
 			if = {
 				limit = { exists = scope:te_pa_cm_party2 }
@@ -288,7 +297,29 @@ te_pa_campaign_spend = {
 			limit = { exists = scope:te_pa_cm_mv }
 			if = {
 				limit = { te_pa_is_ma = no }
-				te_pa_camp_mv_spend = yes
+				# Company scope, te_pa_campaign_spend once the money is spent (scope:te_pa_home its country, scope:te_pa_cm_mv the
+				# movement, te_pa_cm_units what it bought, te_pa_cm_hidden its secret part): the units, signed, onto the country's
+				# total for the movement's type; the secret part's onto the firm's own record of it, so an exposure takes it back; the
+				# ledger's lines. No wager: a movement is in no government.
+				scope:te_pa_home = {
+					set_variable = { name = te_pa_cm_stage value = scope:te_pa_stake_firm.var:te_pa_cm_units }
+					change_variable = { name = te_pa_cm_stage multiply = scope:te_pa_stake_firm.var:te_pa_cm_mv_sign }
+					te_pa_gen_mvm_add = yes
+					remove_variable = te_pa_cm_stage
+				}
+				if = {
+					limit = { var:te_pa_cm_hidden > 0 }
+					te_pa_gen_cmv_add = yes
+				}
+				clear_saved_scope = te_pa_cm_mvn
+				scope:te_pa_cm_mv = { save_scope_value_as = { name = te_pa_cm_mvn value = te_pa_gen_mv_n } }
+				if = {
+					limit = { var:te_pa_cm_mv_sign ?= 1 }
+					te_pa_camp_mv_lines = { VERB = 183 }
+				}
+				else = {
+					te_pa_camp_mv_lines = { VERB = 184 }
+				}
 			}
 		}
 		else_if = {
@@ -1435,7 +1466,9 @@ te_pa_pol_refresh = {
 	te_pa_pol_view_clear = yes
 	te_pa_gen_pol_view_rebuild = yes
 	# The third pass's laws track: the movement rows (te_pa_campaign_effects.txt).
-	te_pa_mv_view_refresh = yes
+	# Country scope, te_pa_pol_refresh (scope:te_pa_pv_home saved): the movement rows again, destroyed and made anew.
+	te_pa_mv_view_clear = yes
+	te_pa_gen_mv_view_rebuild = yes
 	set_variable = { name = te_pa_pol_secret value = 0 }
 	every_company = {
 		limit = { te_pa_v_cm_secret > 0 }
@@ -1885,7 +1918,13 @@ te_pa_politics_clear = {
 	te_pa_drop = { VAR = te_pa_pl_back }
 	te_pa_drop = { VAR = te_pa_pl_back_until }
 	# The third pass's laws track: its campaign for a law (te_pa_campaign_effects.txt).
-	te_pa_camp_clear = yes
+	# Company scope, te_pa_politics_clear (the company disbanded; scope:te_pa_home its country): its campaign and what it
+	# would petition for go.
+	te_pa_camp_drop = yes
+	te_pa_drop = { VAR = te_pa_want_law }
+	te_pa_drop = { VAR = te_pa_want_ask }
+	# its records of secret movement money (what it gave stays in the totals and fades)
+	te_pa_gen_cmv_clear = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -2168,7 +2207,12 @@ te_pa_answer_law_grant = {
 				te_pa_pledge_back_mark = yes
 			}
 			te_pa_pledge_back_tt = yes
-			te_pa_fv_pledge_law = yes
+			# Company scope, the petitioner (scope:te_pa_home its country, the record te_pa_pt_* open), inside the pledge's branch
+			# of Take it up for a law (te_pa_pt_take_law): what it pays when kept, shown with the comparison the owner asked for.
+			custom_tooltip = {
+				text = te_pa_fv_pledge_law_tt
+				set_variable = { name = te_pa_fv_pl_pts value = te_pa_fv_pts_law }
+			}
 		}
 	}
 	else = {
@@ -2260,7 +2304,21 @@ te_pa_pt_take_tariff = {
 			scope:te_pa_home = { te_pa_debug_tariff_arm = yes }
 		}
 		te_pa_pledge_back_tt = yes
-		te_pa_fv_pledge_tariff = yes
+		# The same for a tariff (te_pa_pt_take_tariff's pledge branch): a relief record's tariff is a rescue's, the rest a
+		# tariff's.
+		if = {
+			limit = { scope:te_pa_home = { var:te_pa_pt_kind ?= 4 } }
+			custom_tooltip = {
+				text = te_pa_fv_pledge_rescue_tariff_tt
+				set_variable = { name = te_pa_fv_pl_pts value = te_pa_fv_pts_tariff_pledge }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_pa_fv_pledge_tariff_tt
+				set_variable = { name = te_pa_fv_pl_pts value = te_pa_fv_pts_tariff_pledge }
+			}
+		}
 	}
 	else = {
 		custom_tooltip = te_pa_pt_tariff_moot_tt

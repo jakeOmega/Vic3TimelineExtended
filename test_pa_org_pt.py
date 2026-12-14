@@ -1163,7 +1163,7 @@ class ReviewTest(unittest.TestCase):
         # te_pa_actions_teardown clears the slot only where a firm holds it (te_pa_move_firm); an organization's petition
         # (te_pa_move_org) ran on at the rule's return with its ask gone, and an AI government's answer paid a
         # refusal's or a stand-aside's costs for nothing
-        actions = one_line("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_actions_teardown")
+        actions = one_line("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("if = { limit = { has_variable = te_pa_move_firm } te_pa_move_clear = yes }", actions)
         teardown = one_line(OSA_EFFECTS, "te_pa_osa_teardown")
         self.assertIn("if = { limit = { has_variable = te_pa_move_org } te_pa_move_clear = yes }", teardown)

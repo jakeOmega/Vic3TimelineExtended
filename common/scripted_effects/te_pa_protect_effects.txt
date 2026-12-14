@@ -106,7 +106,11 @@ te_pa_pr_nat_petition = {
 te_pa_answer_protection_grant = {
 	custom_tooltip = te_pa_pr_back_tt
 	custom_tooltip = te_pa_pr_back_conn_tt
-	te_pa_fv_back_pledge = yes
+	# Company scope, Back (te_pa_answer_protection_grant): twice the base when the pledge is kept (in a country the
+	# treaty won, te_pa_gp_keep; on the frontier its ten years out with the trading post still its own); broken, -30
+	# (te_pa_gp_break). The hover only: the record is written after the Back itself (te_pa_fv_back_record), which may
+	# attach no pledge.
+	custom_tooltip = te_pa_fv_back_pledge_tt
 	hidden_effect = { te_pa_pr_back_do = yes te_pa_fv_back_record = yes }
 }
 
@@ -1327,7 +1331,9 @@ te_pa_gp_break = {
 			te_pa_conn_set = { TO = te_pa_conn_after_broken WHY = ev }
 		}
 	}
-	te_pa_fv_gp_broken = yes
+	# Company scope, a protection pledge broken (te_pa_gp_break): -30, and the record goes.
+	te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }
+	te_pa_fv_back_drop = yes
 	te_pa_gp_line = { VERB = 152 BOTH = no }
 	if = {
 		limit = { scope:te_pa_home = { is_ai = no } }

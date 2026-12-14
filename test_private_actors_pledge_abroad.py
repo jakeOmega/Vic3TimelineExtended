@@ -275,12 +275,12 @@ class AvengeTest(unittest.TestCase):
         for want in ("set_variable = { name = te_pa_pr_pb_until value = te_pa_pr_broken_until }",
                      "te_pa_bold_swing_add = { AMOUNT = te_pa_pr_swing_broken }",
                      "te_pa_conn_set = { TO = te_pa_conn_after_broken WHY = ev }",
-                     "te_pa_fv_gp_broken = yes", "te_pa_gp_line = { VERB = 152 BOTH = no }",
+                     "te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }", "te_pa_gp_line = { VERB = 152 BOTH = no }",
                      "post_notification = te_pa_pledge_broken_abroad"):
             self.assertIn(want, brk)
         self.assertLess(brk.index("te_pa_pje_end = { KIND = 4 HOW = 2 }"), brk.index("te_pa_gp_drop = yes"))
         self.assertIn("te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }",
-                      block(text(FAVOR_FX), "te_pa_fv_gp_broken"))
+                      block(text(PROTECT_FX), "te_pa_gp_break"))
 
     def test_a_back_after_the_loss_opens_the_avenge_clock(self):
         back_do = block(text(PROTECT_FX), "te_pa_pr_back_do")
@@ -480,7 +480,7 @@ class FinalReviewTest(unittest.TestCase):
         fv = block(text(ROOT / "common/script_values/te_pa_favor_values.txt"), "te_pa_fv_pts_basis_due")
         self.assertIn("if = { limit = { has_variable = te_pa_rp_ext } multiply = te_pa_pl_ext_fv_mult }", fv)
         keep = block(text(ROOT / "common/scripted_effects/te_pa_rights_effects.txt"), "te_pa_rights_keep")
-        self.assertLess(keep.index("te_pa_fv_rights_kept = yes"), keep.index("te_pa_rights_done = yes"))
+        self.assertLess(keep.index("te_pa_fv_petition_paid = { PTS = te_pa_fv_pts_basis_due }"), keep.index("te_pa_rights_done = yes"))
 
     def test_a_treaty_clock_press_seen_is_logged_and_told(self):
         # Important 5: § 12.2 rule 5, a play out of this system says who pressed for it, in the treaty clock too

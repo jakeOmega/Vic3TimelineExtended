@@ -323,7 +323,7 @@ class HookTest(unittest.TestCase):
     def test_the_month_runs_after_both_pledges(self):
         body = block(text(CORE), "te_pa_monthly")
         self.assertLess(body.index("te_pa_org_monthly = yes"), body.index("te_pa_pje_refresh = { N = 1 }"))
-        self.assertLess(body.index("te_pa_debug_tariff_read = yes"), body.index("te_pa_pje_refresh = { N = 1 }"))
+        self.assertLess(body.index("NOT = { has_global_variable = te_pa_sc_tariff_done }"), body.index("te_pa_pje_refresh = { N = 1 }"))
 
 
 if __name__ == "__main__":

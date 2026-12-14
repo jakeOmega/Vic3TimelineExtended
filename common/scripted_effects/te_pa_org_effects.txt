@@ -224,7 +224,15 @@ te_pa_org_quarter = {
 			te_pa_strength_step = { H = press }
 		}
 		# Holding requests step 4: its locals' steps, each on its state (te_pa_lc_effects.txt).
-		te_pa_lc_quarter = yes
+		# Its locals' step: counted first (the span reads the count), then each takes the strength module's step on its own
+		# figures (its ceiling, its upkeep from the organization's Funds, a local above its ceiling worn down toward it, the next
+		# point's price) and is saved back onto its state; a local worn or unpaid to 0 ends. Nothing for a type that holds no
+		# locals.
+		if = {
+			limit = { te_pa_gen_lc_keyed = yes }
+			set_variable = { name = te_pa_lc_cap value = te_pa_lc_cap_value }
+			te_pa_gen_lc_do = { DO = te_pa_lc_quarter_mv }
+		}
 		# slice B1 (§ 10.1, § 11.2): a Favored organization of the other side costs it Standing, as a Favored rival
 		# costs a firm (te_pa_orgv_b_effects.txt)
 		# Movement scope, an organization at its quarter, not frozen: where the government Favors an organization of the other
@@ -381,7 +389,17 @@ te_pa_org_stage_set = {
 			set_variable = { name = te_pa_stage_month value = te_history_month_index }
 			te_pa_org_holdings_move = yes
 			# Holding requests step 4: its locals' modifiers follow the stage within the month (te_pa_lc_effects.txt).
-			te_pa_lc_restage = yes
+			# Political movement scope, its stage set (te_pa_org_stage_set, after its holdings move): each local's multiplier
+			# re-saved for the new stage. Since the fall ends every local (te_pa_lc_fall), a stage change finds locals only
+			# between the open stages, where the multiplier stays as it was; the re-save is the guard that a local found at a
+			# closed stage takes no modifier past the state's next pulse.
+			if = {
+				limit = {
+					te_pa_gen_lc_keyed = yes
+					te_pa_v_lc_n > 0
+				}
+				te_pa_gen_lc_do = { DO = te_pa_lc_restage_mv }
+			}
 			te_pa_org_stage_log = yes
 			# A1b (§ 21.17): at Underground or Armed its recognition lapses and Hold Back ends (te_pa_osa_stage_after).
 			# Political movement scope, inside te_pa_org_stage_set after a change (te_pa_org_to its new stage): at Underground or
@@ -660,7 +678,19 @@ te_pa_org_buy = {
 			te_pa_strength_buy = { H = cell N = $N$ }
 			te_pa_strength_buy = { H = arm N = $N$ }
 			# Holding requests step 4: its locals after its three, at the open stages (closed, their ceiling is 0)
-			te_pa_lc_buy = { N = $N$ }
+			# Up to N points a local, in the order they opened, within the quarter's budget and above the reserve, as each holding
+			# buys (te_pa_strength_buy); then each local's trend (te_pa_strength_trend: from its strength at the step, so only at the
+			# quarter: at the turn's roll-over no step's start is kept and the trend is left as it was). N is staged on the
+			# organization for the walk (te_pa_lc_buy_n).
+			if = {
+				limit = {
+					te_pa_gen_lc_keyed = yes
+					te_pa_v_lc_n > 0
+				}
+				set_variable = { name = te_pa_lc_buy_n value = $N$ }
+				te_pa_gen_lc_do = { DO = te_pa_lc_buy_mv }
+				remove_variable = te_pa_lc_buy_n
+			}
 		}
 	}
 }

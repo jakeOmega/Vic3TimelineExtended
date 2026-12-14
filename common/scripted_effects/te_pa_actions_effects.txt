@@ -183,19 +183,6 @@ te_pa_sa_levy = {
 	}
 }
 
-# Grant a charter unasked (§ 6.5 without the petition): te_pa_charter_grant, logged as the frame's grant of kind
-# charter with no reason given (the state's own choice).
-te_pa_sa_charter = {
-	save_scope_as = te_pa_home
-	clear_saved_scope = te_pa_mv_target
-	scope:te_pa_act_firm ?= {
-		te_pa_charter_grant = yes
-		te_pa_fv_charter = { HOW = unasked }
-		hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
-		te_pa_move_log = { VERB = 31 KIND = charter }
-	}
-}
-
 # ---------------------------------------------------------------------------
 # The case (company scope, the firm sued; scope:te_pa_home its country)
 # ---------------------------------------------------------------------------
@@ -226,7 +213,22 @@ te_pa_case_begin = {
 te_pa_case_monthly = {
 	if = {
 		limit = { te_pa_case_pressable = yes }
-		te_pa_case_press_tally = yes
+		# Company scope, a cartel suit's month (te_pa_case_monthly, before any verdict): the lowest level held since the last
+		# tally joins it (te_pa_case_press_floor_auth_value), its authority added to te_pa_case_press_sum and the month to
+		# te_pa_case_press_n; then the floor starts again at the level in force. The verdict reads the average
+		# (te_pa_case_press_avg_value), so a month counts at the lowest level kept through it: Heavy Pressure set the day
+		# before the pulse and dropped the day after buys nothing (the review of 2026-11-29).
+		if = {
+			limit = { NOT = { has_variable = te_pa_case_press_sum } }
+			set_variable = { name = te_pa_case_press_sum value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = te_pa_case_press_n } }
+			set_variable = { name = te_pa_case_press_n value = 0 }
+		}
+		change_variable = { name = te_pa_case_press_sum add = te_pa_case_press_floor_auth_value }
+		change_variable = { name = te_pa_case_press_n add = 1 }
+		set_variable = { name = te_pa_case_press_floor value = te_pa_case_press_level_value }
 	}
 	# Task 6: a case over the men it hired against its workers has its own verdict (te_pa_labor_case_verdict,
 	# te_pa_workforce_effects.txt).
@@ -309,25 +311,6 @@ te_pa_case_verdict = {
 # ---------------------------------------------------------------------------
 # Pressing the court (a cartel suit's three levels; te_pa_actions_values.txt § Bring suit)
 # ---------------------------------------------------------------------------
-
-# Company scope, a cartel suit's month (te_pa_case_monthly, before any verdict): the lowest level held since the last
-# tally joins it (te_pa_case_press_floor_auth_value), its authority added to te_pa_case_press_sum and the month to
-# te_pa_case_press_n; then the floor starts again at the level in force. The verdict reads the average
-# (te_pa_case_press_avg_value), so a month counts at the lowest level kept through it: Heavy Pressure set the day
-# before the pulse and dropped the day after buys nothing (the review of 2026-11-29).
-te_pa_case_press_tally = {
-	if = {
-		limit = { NOT = { has_variable = te_pa_case_press_sum } }
-		set_variable = { name = te_pa_case_press_sum value = 0 }
-	}
-	if = {
-		limit = { NOT = { has_variable = te_pa_case_press_n } }
-		set_variable = { name = te_pa_case_press_n value = 0 }
-	}
-	change_variable = { name = te_pa_case_press_sum add = te_pa_case_press_floor_auth_value }
-	change_variable = { name = te_pa_case_press_n add = 1 }
-	set_variable = { name = te_pa_case_press_floor value = te_pa_case_press_level_value }
-}
 
 # Company scope. The case's level: LEVEL 0 (No Pressure, the variable unset), 1 (Pressure) or 2 (Heavy Pressure). The
 # month's floor follows a fall at once; a rise counts from the next tally, unless the case opened today
@@ -498,38 +481,6 @@ te_pa_press_ai_pick = {
 # ---------------------------------------------------------------------------
 # The quarter's levy (company scope, from te_pa_trust_quarter; scope:te_pa_home its country)
 # ---------------------------------------------------------------------------
-
-# The levy ends when its cartel is no longer open (ended, secret, or illegal under a new law). Otherwise the firm pays
-# its levy (half the rents its cartel added to its Funds this quarter, te_pa_levy_quarter_value) out of its Funds
-# through te_pa_spend_funds (USE = other), and the treasury receives the same sum: firm to state (second pass § 6.1),
-# staged on the country from the sum the spend took (te_pa_spend_amt). A firm that can't pay pays nothing this
-# quarter.
-te_pa_levy_quarter = {
-	if = {
-		limit = { has_variable = te_pa_levy }
-		if = {
-			limit = {
-				OR = {
-					te_pa_holds_proven_cartel = no
-					te_pa_cartel_lawful = no
-				}
-			}
-			te_pa_drop = { VAR = te_pa_levy }
-		}
-		else = {
-			save_scope_as = te_pa_levy_firm
-			te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }
-			if = {
-				limit = { var:te_pa_spent ?= 1 }
-				owner = {
-					set_variable = { name = te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt }
-					add_treasury = var:te_pa_levy_take
-					remove_variable = te_pa_levy_take
-				}
-			}
-		}
-	}
-}
 
 # ---------------------------------------------------------------------------
 # An AI government (§ 12.1)
@@ -723,33 +674,6 @@ te_pa_ord_cmd_follow = {
 # ---------------------------------------------------------------------------
 # The teardown and the clear
 # ---------------------------------------------------------------------------
-
-# Country scope, te_pa_teardown (the rule switched off): the approval modifiers the actions and the charters applied
-# (on interest groups, timed), the declared move and the month's candidates (so no alert shows), and the staging
-# variables. A firm's own marks (a case, a levy, an inquiry, a charter) stay with its record, so switching the rule
-# back on resumes them.
-te_pa_actions_teardown = {
-	# Each removal only where the scope holds the modifier: one it lacks logs a line in error.log a call
-	# (scripting_best_practices.md, "Deleted-tool migration").
-	every_interest_group = {
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_charter_resented }
-	}
-	# The suits' pressure: its authority cost goes, the levels, floors and tallies stay with the cases, and the month
-	# puts the cost back once the rule is on again (te_pa_press_month). One copy: the refresh applies one an effect.
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_suit_pressure }
-	# Issue #2202: grandfathering's legitimacy cost (te_pa_trust_effects.txt); its end month stays, moved on by
-	# te_pa_actions_resume, and te_pa_ch_monthly's refresh applies it again once the rule is back.
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_ch_grandfathered }
-	te_pa_drop = { VAR = te_pa_suit_view }
-	if = {
-		limit = { has_variable = te_pa_move_firm }
-		te_pa_move_clear = yes
-	}
-	te_pa_move_cand_clear = yes
-	te_pa_drop = { VAR = te_pa_levy_take }
-	te_pa_drop = { VAR = te_pa_sa_ai_done }
-}
 
 # Country scope, te_pa_resume (the rule on again after a teardown; scope:te_pa_home saved, te_pa_off_gap the months it
 # was off). Off pauses and on resumes (the owner's rule for game rules): every month index the state's actions and the

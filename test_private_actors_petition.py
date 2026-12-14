@@ -529,7 +529,7 @@ class PledgeKeptTest(unittest.TestCase):
         self.assertLess(on.index("save_scope_as = te_pa_home"), resume)
         self.assertLess(on.index("set_variable = { name = te_pa_off_gap value = te_pa_off_gap_value }"), resume)
         for later in ("te_pa_gen_ver_check = yes", "te_pa_rows_check = yes", "te_pa_turn = yes",
-                      "te_pa_quarter = yes", "te_pa_debug_tariff_read = yes", "has_variable = te_pa_move_firm"):
+                      "te_pa_quarter = yes", "NOT = { has_global_variable = te_pa_sc_tariff_done }", "has_variable = te_pa_move_firm"):
             with self.subTest(later=later):
                 self.assertLess(resume, on.index(later))
         self.assertLess(resume, on.index("remove_variable = te_pa_off_month"))
@@ -657,10 +657,11 @@ class AnswerReadsTest(unittest.TestCase):
 
 class SelfCheckTest(unittest.TestCase):
     def test_the_two_probes_have_their_lines_and_rows(self):
+        # (the probe's read sits in the month, te_pa_monthly)
         debug = text("common/scripted_effects/te_pa_debug_effects.txt")
         playtest = text(PLAYTEST)
-        self.assertIn("TE_SELF_CHECK OK tariff_from_script", debug)
-        self.assertIn("TE_SELF_CHECK BROKEN tariff_from_script", debug)
+        self.assertIn("TE_SELF_CHECK OK tariff_from_script", debug + text(POLITICS_EFFECTS) + text("common/scripted_effects/te_pa_core_effects.txt"))
+        self.assertIn("TE_SELF_CHECK BROKEN tariff_from_script", debug + text(POLITICS_EFFECTS) + text("common/scripted_effects/te_pa_core_effects.txt"))
         self.assertIn("| `tariff_from_script`", playtest)
         # probe 13 is retired (2026-11-29): nothing arms it, its row records what it found and the fallback taken
         self.assertNotIn("ai_keeps_enactment", debug)
@@ -671,14 +672,15 @@ class SelfCheckTest(unittest.TestCase):
             self.assertIn(needed, row)
         # probe 14's read comes before any pledge's re-assert in the month
         monthly = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
-        self.assertLess(monthly.index("te_pa_debug_tariff_read"), monthly.index("te_pa_pledge_monthly"))
+        self.assertLess(monthly.index("NOT = { has_global_variable = te_pa_sc_tariff_done }"),
+                        monthly.index("te_pa_pledge_monthly"))
 
     def test_the_tariff_check_counts_a_level_beyond_the_ask_as_held(self):
         # 2026-11-29: the check asked for the level itself, so a tariff the government moved further the firm's way,
         # which the pledge counts as kept (te_pa_pt_tariff_met), read BROKEN. It records the ask and reads the
         # shortfall that way; both lines print it.
         debug = "common/scripted_effects/te_pa_debug_effects.txt"
-        arm, read = block(debug, "te_pa_debug_tariff_arm"), block(debug, "te_pa_debug_tariff_read")
+        arm, read = block(debug, "te_pa_debug_tariff_arm"), block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
         self.assertIn("set_global_variable = { name = te_pa_sc_tariff_ask value = var:te_pa_pt_ask }", arm)
         self.assertIn("limit = { te_pa_sc_tariff_short < te_pa_sc_size_tolerance }", read)
         self.assertEqual(read.count("tariff_from_script ask=[GetGlobalVariable('te_pa_sc_tariff_ask')"), 2)

@@ -104,25 +104,6 @@ te_pa_di_migrate = {
 	}
 }
 
-# Country scope, the system's month (te_pa_core_effects.txt): an old save's investigation moved into its list; an
-# actor gone or no longer ours drops out; without the Covert Warfare entry every one is called off, since each fills a
-# covert operation slot (Jake, 2026-12-13); then the figures are staged afresh, so a change in Intelligence Capacity or
-# Tradecraft shows within the month.
-te_pa_di_month = {
-	te_pa_di_migrate = yes
-	save_scope_as = te_pa_home
-	if = {
-		limit = { te_pa_di_agency_on = yes }
-		te_pa_di_prune = { P = 1 }
-		te_pa_di_prune = { P = 2 }
-		te_pa_di_prune = { P = 3 }
-		te_pa_di_refresh = yes
-	}
-	else = {
-		te_pa_di_close_all = yes
-	}
-}
-
 # Country scope, the system's quarter: an AI government with the Covert Warfare entry and a free covert operation slot
 # keeps one investigation, at priority 1, on the most dangerous actor it has: an Armed organization, then a criminal
 # network at Organized or above, then an Underground organization. It calls off its investigations once none watches

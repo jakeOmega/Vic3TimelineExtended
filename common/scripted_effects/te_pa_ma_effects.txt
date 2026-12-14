@@ -44,7 +44,20 @@ te_pa_ma_turn = {
 	# The year's fade of Grievance, first, as the firm's turn has it.
 	te_pa_griev_fade_year = yes
 	# Colonial step 2: Development Investment's second fade for an independence organization (te_pa_ce_effects.txt).
-	te_pa_ce_turn = yes
+	# Political movement scope, an organization, at its turn (te_pa_ma_turn, after the shared fade): colonial step 2's
+	# Development Investment. An independence organization's Grievance fades again by te_pa_ce_invest_fade a year at the
+	# full programme, a third of it a level (te_pa_ce_invest_keep), the way Federal Patronage's second fade works on a
+	# regional bloc. Read off the side its last quarter wrote.
+	if = {
+		limit = {
+			var:te_pa_ce_side ?= 1
+			owner ?= { te_pa_ce_invest_on = yes }
+			has_variable = te_pa_griev
+			var:te_pa_griev > 0
+		}
+		change_variable = { name = te_pa_griev multiply = te_pa_ce_invest_keep }
+		te_pa_griev_tidy = yes
+	}
 	# Health: its condition against its last turn's support, then this turn's support as the last. A variable set to
 	# 0 holds no value, so a support of 0 removes the field and the next turn reads no last support (condition 0).
 	# The chassis S3: a turn on which it turns to weakening is a ledger line (343), as a firm's failing is; the first
@@ -485,7 +498,22 @@ te_pa_ma_suspend = {
 	if = {
 		limit = { te_pa_gen_org_built = yes }
 		te_pa_org_suspend = yes
-		te_pa_fb_let_go = yes
+		# Political movement scope, its suspend (te_pa_ma_suspend, saved as scope:te_pa_ma_gone): no operation abroad keeps
+		# naming it; each picks again at its next month (te_pa_fb_op_month).
+		every_country = {
+			limit = { has_variable_list = iw_ops }
+			every_in_list = {
+				variable = iw_ops
+				limit = {
+					OR = {
+						has_tag = iw_op_fund_org
+						has_tag = iw_op_undermine_org
+					}
+					var:iw_fb_org ?= scope:te_pa_ma_gone
+				}
+				remove_variable = iw_fb_org
+			}
+		}
 	}
 	if = {
 		limit = {

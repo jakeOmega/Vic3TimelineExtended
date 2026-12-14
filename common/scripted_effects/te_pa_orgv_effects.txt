@@ -148,7 +148,18 @@ te_pa_orgv_turn = {
 		te_pa_orgv_choose_goal = yes
 		te_pa_orgv_act = yes
 		# Holding requests step 4 (§ 4.6): its own verb, a local opened, beside its one verb (te_pa_lc_effects.txt).
-		te_pa_lc_turn = yes
+		# While its open body is open, under its cap (te_pa_lc_cap_value), with half a year's dues in Funds, and its locals built
+		# up (te_pa_lc_built_up: its first full before its second, then fewer than te_pa_rec_build_at_once still building), it
+		# opens a local in the state its archetype picks (te_pa_lc_pick), for a quarter's dues. A local ends at its
+		# organization's fall to Underground or Armed or a ban (te_pa_lc_fall, its line 473 or 474), in a state another
+		# country takes (te_pa_lc_state_one), or worn to 0, unpaid or above a lowered ceiling (te_pa_lc_step_one, its line 471).
+		if = {
+			limit = {
+				te_pa_gen_lc_keyed = yes
+				te_pa_org_h_open = { H = org }
+			}
+			te_pa_gen_lc_do = { DO = te_pa_lc_turn_mv }
+		}
 		# Slice B1 (§ 10.9): the Paramilitary's March, at a Militant turn whose verb was Rally or Street Fight.
 		te_pa_orgv_march_turn = yes
 		clear_saved_scope = te_pa_orgv_foe
@@ -1044,7 +1055,17 @@ te_pa_orgv_unname = {
 			te_pa_orgv_unname_one = { H = cell }
 		}
 		# Holding requests step 4 (the review's L2): its locals' pressure that firm pressed (te_pa_lc_effects.txt).
-		te_pa_lc_unname = yes
+		# Country scope, te_pa_orgv_unname (a firm dissolved: scope:te_pa_rv_gone, still live): a local whose pressure that firm
+		# pressed no longer names it (its author is always a firm: only strikebreaking presses a local), so nothing holds a
+		# company the engine has deleted.
+		if = {
+			limit = { has_variable_list = te_pa_lc_states }
+			every_in_list = {
+				variable = te_pa_lc_states
+				limit = { exists = this }
+				te_pa_gen_lc_each = { DO = te_pa_lc_unname_one }
+			}
+		}
 	}
 }
 # Movement scope, an organization: holding H's author goes if it is the dissolved firm. The firms' own unnaming
@@ -1195,13 +1216,39 @@ te_pa_orgv_sb_hit = {
 		# Holding requests step 4 (§ 4.6; the review's L2): its own local at the firm's seat takes the press while its
 		# pressure is below the cap, and what it has no room for spills onto the open body; else the open body takes it
 		# all (te_pa_lc_effects.txt)
-		te_pa_lc_sb_press = { KNOWN = $KNOWN$ }
+		# Political movement scope, te_pa_orgv_sb_hit while its open body is open (scope:te_pa_hit_firm the firm that broke a
+		# strike, KNOWN 1 open, 0 secret): its own local at the firm's seat takes the press, 5 (te_pa_orgv_sb_step), while its
+		# pressure is below te_pa_rv_cap (the review's L2, the coordinator's decision): the local takes what it has room for,
+		# and the rest of the step spills onto the open body (te_pa_lc_sb_spill), so no press is lost and a local at the cap is
+		# no shield. Each press writes its record as the open body's does: the local's author and knownness
+		# (te_pa_st_lc_<MV>_rv_by, _rv_known) and the organization's year's tally of pressure taken (te_pa_rv_org_in_acc, the
+		# open body's, which the locals' presses join: a local is its open body in one state). te_pa_lc_sb_done tells the hook
+		# a local took the press; te_pa_lc_sb_rest, the step left for the open body (0 where the local took it all).
+		if = {
+			limit = {
+				te_pa_gen_lc_keyed = yes
+				scope:te_pa_hit_firm ?= { exists = var:te_pa_seat }
+			}
+			clear_saved_scope = te_pa_lc_at
+			clear_saved_scope = te_pa_lc_sb_home
+			scope:te_pa_hit_firm = {
+				var:te_pa_seat ?= { save_scope_as = te_pa_lc_at }
+				owner ?= { save_scope_as = te_pa_lc_sb_home }
+			}
+			set_variable = { name = te_pa_lc_sb_known value = $KNOWN$ }
+			te_pa_gen_lc_do = { DO = te_pa_lc_sb_mv }
+			remove_variable = te_pa_lc_sb_known
+		}
 		if = {
 			limit = { has_variable = te_pa_lc_sb_done }
 			remove_variable = te_pa_lc_sb_done
 			if = {
 				limit = { te_pa_lc_v_sb_rest > 0 }
-				te_pa_lc_sb_spill = { KNOWN = $KNOWN$ }
+				# Political movement scope, the hook, where a local took part of a press (te_pa_lc_sb_rest above 0): the rest presses
+				# its open body through the one writer, its author and knownness with it, as te_pa_orgv_sb_press does with the whole.
+				te_pa_rv_set = { H = org TO = te_pa_lc_rv_after_spill WHY = in }
+				set_variable = { name = te_pa_rv_org_by value = scope:te_pa_hit_firm }
+				set_variable = { name = te_pa_rv_org_known value = $KNOWN$ }
 			}
 			remove_variable = te_pa_lc_sb_rest
 		}

@@ -486,7 +486,7 @@ HOOK_SITES = [
     (FV_EFFECTS, "te_pa_fv_req_peace", "peace"),
     # P3: a new company town on request pays a year's welfare in the asked state, the welfare verb's yield (a move
     # pays none)
-    ("common/scripted_effects/te_pa_hreq_effects.txt", "te_pa_hr_town_req", "welfare"),
+    ("common/scripted_effects/te_pa_hreq_effects.txt", "te_pa_hr_do_htown", "welfare"),
 ]
 
 
@@ -526,10 +526,17 @@ class HookTest(unittest.TestCase):
         sb = body("te_pa_orgv_sb_hit")
         # (holding requests step 4: its local at the firm's seat takes the press first where one stands with room below
         # the cap, the rest spilling onto the open body, the open body otherwise; test_pa_locals.py's VerbTest)
-        self.assertIn("limit = { te_pa_org_floored_org = yes } te_pa_lc_sb_press = { KNOWN = $KNOWN$ } if = { limit = "
-                      "{ has_variable = te_pa_lc_sb_done } remove_variable = te_pa_lc_sb_done if = { limit = { "
-                      "te_pa_lc_v_sb_rest > 0 } te_pa_lc_sb_spill = { KNOWN = $KNOWN$ } } remove_variable = "
-                      "te_pa_lc_sb_rest } else = { te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ } }", sb)
+        sb = re.sub(r"\s+", " ", re.sub(r"#[^\n]*", "", block(ORGV_EFFECTS, "te_pa_orgv_sb_hit")))
+        org = sb[sb.index("limit = { te_pa_org_floored_org = yes }"):sb.index("limit = { te_pa_org_floored_cell = yes }")]
+        press = org.index("te_pa_gen_lc_do = { DO = te_pa_lc_sb_mv }")
+        done = org.index("if = { limit = { has_variable = te_pa_lc_sb_done } remove_variable = te_pa_lc_sb_done")
+        spill = org.index("if = { limit = { te_pa_lc_v_sb_rest > 0 } te_pa_rv_set = { H = org TO = te_pa_lc_rv_after_spill")
+        self.assertLess(press, done)
+        self.assertLess(done, spill)
+        self.assertIn("set_variable = { name = te_pa_lc_sb_known value = $KNOWN$ }", org[:press])
+        self.assertIn("set_variable = { name = te_pa_rv_org_known value = $KNOWN$ }", org[spill:])
+        self.assertIn("remove_variable = te_pa_lc_sb_rest } else = { te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ } }",
+                      org[spill:])
         self.assertIn("limit = { te_pa_org_floored_cell = yes } te_pa_orgv_sb_press = { H = cell KNOWN = $KNOWN$ }", sb)
         self.assertIn("te_pa_orgv_outrage = { TO = te_pa_orgv_outrage_after_sb }", sb)
         press = body("te_pa_orgv_sb_press")

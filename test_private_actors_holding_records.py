@@ -1706,7 +1706,7 @@ class FoundingKeepsTest(unittest.TestCase):
         self.founds_beside(world, run, "lab", act[at:end], "B")
 
     def test_the_three_requests(self):
-        for h, do, where in (("town", "te_pa_hr_town_req = yes", "C"), ("found", "te_pa_hr_do_hfound = yes", "C"),
+        for h, do, where in (("town", "te_pa_hr_do_htown = yes", "C"), ("found", "te_pa_hr_do_hfound = yes", "C"),
                              ("lab", "te_pa_hr_do_hlab = yes", "B")):
             with self.subTest(request=do):
                 c, world, run = self.firm()
@@ -1971,7 +1971,7 @@ class SeveralShownTest(unittest.TestCase):
 
     def test_the_map_marks_every_laboratory(self):
         world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
-        run.run("te_pa_cn_map_marks = yes", world.firm)
+        run.run("te_pa_abroad_firm_quarter = yes", world.firm)
         marked = [s for s in world.states.values() if "te_pa_st_lab" in s.vars]
         self.assertEqual(len(marked), 2, "both laboratories' states")
         self.assertIn(other.vars["te_pa_rec_state"], marked)

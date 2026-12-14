@@ -346,7 +346,13 @@ te_pa_rights_pledge_monthly = {
 # the concession.
 te_pa_rights_keep = {
 	te_pa_conn_set = { TO = te_pa_conn_after_rp_kept WHY = ev }
-	te_pa_fv_rights_kept = yes
+	# Kept (te_pa_rights_keep, scope:te_pa_rp_host_now the host): twice the base, and the host paid once. A host whose
+	# basis had paid the unasked 12 already (a basis since lapsed and now won back on petition) pays the rest of the 24.
+	te_pa_fv_petition_paid = { PTS = te_pa_fv_pts_basis_due }
+	if = {
+		limit = { exists = scope:te_pa_rp_host_now }
+		add_to_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_rp_host_now }
+	}
 	te_pa_pje_end = { KIND = 3 HOW = 1 }
 	te_pa_rights_done = yes
 	te_pa_rights_line = { VERB = 162 }

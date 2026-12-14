@@ -299,7 +299,15 @@ te_pa_osa_ban = {
 		scope:te_pa_home = { te_pa_osa_refresh = yes }
 		# Holding requests step 4 (the review's F1): its locals end at the ban, its open body closed, also where its
 		# movement's uprising keeps the stage from moving (te_pa_lc_effects.txt); before the row's sync, so its count is 0.
-		te_pa_lc_fall_click = yes
+		# Political movement scope, A1b's Ban (te_pa_osa_ban): the fall behind a click-only marker, as te_pa_osa_stage_click is
+		# (a button's hover walks its effect writing nothing, so the walk would read the index unset every frame). Where the
+		# ban's stage change has already ended them, it finds none and does nothing.
+		set_variable = te_pa_lc_click
+		if = {
+			limit = { has_variable = te_pa_lc_click }
+			remove_variable = te_pa_lc_click
+			te_pa_lc_fall = yes
+		}
 		te_pa_row_sync = yes
 	}
 }
@@ -822,7 +830,15 @@ te_pa_org_turn = {
 	te_pa_orgv_rv_fade = { H = org }
 	te_pa_orgv_rv_fade = { H = cell }
 	# Holding requests step 4: each local's own pressure, as its open body's (te_pa_lc_effects.txt).
-	te_pa_lc_rv_turn = yes
+	# Political movement scope, its turn (te_pa_orgv_rv_turn, scope:te_pa_home its country): each local's own pressure fades
+	# by te_pa_rv_fade, as its open body's does, and goes at 0.
+	if = {
+		limit = {
+			te_pa_gen_lc_keyed = yes
+			te_pa_v_lc_n > 0
+		}
+		te_pa_gen_lc_do = { DO = te_pa_lc_rv_turn_mv }
+	}
 	te_pa_rv_tally = { K = rv_org_in }
 	te_pa_rv_tally = { K = rv_cell_in }
 	te_pa_rv_tally = { K = rv_org_fade }
@@ -1712,7 +1728,23 @@ te_pa_osa_teardown = {
 		}
 	}
 	# Holding requests step 4: its organizations' locals' state modifiers; the locals stay (te_pa_lc_effects.txt).
-	te_pa_lc_teardown = yes
+	# Country scope, te_pa_osa_teardown (the rule switched off): every local's modifier off the states of its index (the
+	# state pulse applies nothing with the rule off); the locals stay, so the rule back on re-applies them at each state's
+	# next pulse.
+	if = {
+		limit = { has_variable_list = te_pa_lc_states }
+		every_in_list = {
+			variable = te_pa_lc_states
+			limit = { exists = this }
+			te_pa_gen_lc_remove_all = yes
+		}
+	}
+	# The organization page's rows (te_pa_k_lc_mv): their lines go with every state card (te_pa_cards_teardown).
+	if = {
+		limit = { has_variable_list = te_pa_lc_rows }
+		clear_variable_list = te_pa_lc_rows
+	}
+	te_pa_drop = { VAR = te_pa_lc_cards_due }
 	# Organizations A2b: a petition an organization had under way goes, as a firm's does (te_pa_actions_teardown), its
 	# marks with it. The firms' teardown clears the country's slot only where a firm holds it (te_pa_move_firm), so the
 	# organization's (te_pa_move_org) is cleared here: left, it ran on at the rule's return with its ask gone, and its
@@ -1830,7 +1862,13 @@ te_pa_org_suspend = {
 	# Organizations A2a (§ 21.8): its authorship of a firm's town pressure goes.
 	te_pa_orgv_suspend = yes
 	# Holding requests step 4: its locals' modifiers come off at their states' next pulse; the locals wait.
-	te_pa_lc_suspend = yes
+	# Political movement scope, its suspend (te_pa_org_suspend: the movement gone, its record kept): each local's multiplier
+	# 0, so its modifier comes off at the state's next pulse; the local stands, unstepped, and its first quarter back writes
+	# the multiplier again.
+	if = {
+		limit = { te_pa_gen_lc_keyed = yes }
+		te_pa_gen_lc_do = { DO = te_pa_lc_suspend_mv }
+	}
 	# Slice D: its press leaves its country's list (its strength waits with the record; the list takes it again at the
 	# quarter after it re-forms, te_pa_presses_rebuild).
 	if = {

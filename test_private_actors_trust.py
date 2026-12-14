@@ -342,10 +342,10 @@ class DispatchTest(unittest.TestCase):
                     self.assertIn(f"te_pa_do_{verb}", self.effects)
 
     def test_each_branch_pairs_its_trigger_with_its_effect(self):
-        # the goals' lists are written into te_pa_act: each branch a verb's trigger opens runs that verb's effect,
-        # or, where the effect's body is written into it, runs no other verb's
+        # the goals' lists, the abroad list among them, are written into te_pa_act: each branch a verb's trigger
+        # opens runs that verb's effect, or, where the effect's body is written into it, runs no other verb's
         paired = 0
-        for name in ("te_pa_act", "te_pa_act_abroad"):
+        for name in ("te_pa_act",):
             for key, value in walk(self.effects[name][1]):
                 if key not in ("if", "else_if"):
                     continue
@@ -1057,7 +1057,8 @@ class CartelCutTest(unittest.TestCase):
         term = text[text.index("\nte_pa_sc_cob_law_value = {"):]
         self.assertNotIn("law_freedom_of_contract", term[:term.index("\n}\n")])
         # judged from the monthly pulse, every country, until one qualifies; no longer at a cartel's refresh
-        self.assertIn("te_pa_debug_co_bonus = yes", debug[debug.index("\nte_pa_debug_monthly = {"):][:400])
+        monthly = debug[debug.index("\nte_pa_debug_monthly = {"):]
+        self.assertIn("te_pa_debug_co_bonus = yes", monthly[:monthly.index("\n}\n")])
         self.assertNotIn("te_pa_debug_co_bonus", (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig"))
 
     def test_the_self_check_has_its_row(self):
@@ -1135,7 +1136,7 @@ class ProofTest(unittest.TestCase):
 
     def test_what_needs_proof(self):
         self.assertEqual(self.tops_with(r"te_pa_holds_proven_cartel yes|te_pa_holds_proven_cartel no"),
-                         {"te_pa_case_verdict", "te_pa_levy_quarter", "te_pa_sa_suable", "te_pa_case_pressable",
+                         {"te_pa_case_verdict", "te_pa_quarter", "te_pa_sa_suable", "te_pa_case_pressable",
                           "te_pa_sa_can_levy", "te_pa_sa_can_sue_row", "te_pa_sa_can_levy_row"})
         triggers = te_pa("common/scripted_triggers")
         sues = [k for k, _ in walk(triggers["te_pa_ord_sues"][1])]

@@ -133,7 +133,7 @@ class KindTest(unittest.TestCase):
         self.assertEqual(first, ("te_pa_move_open", "yes"))
 
     def test_first_in_the_abroad_list_and_money_after_the_bribe(self):
-        lst = block(ABROAD, "te_pa_act_abroad")
+        lst = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
         order = [lst.index(k) for k in ("te_pa_can_declare_protection", "te_pa_can_hire_force", "te_pa_can_bribe",
                                          "te_pa_can_cm_abroad")]
         self.assertEqual(order, sorted(order))
@@ -152,7 +152,7 @@ class KindTest(unittest.TestCase):
         self.assertIn("max = te_pa_pr_rank_cap", rank)
         cap = int(parse(VALUES)["te_pa_pr_rank_cap"][1])
         self.assertLess(cap, int(parse("common/script_values/te_pa_relief_values.txt")["te_pa_relief_rank_base"][1]))
-        self.assertIn("te_pa_move_nom_rank value = te_pa_pr_rank_value", block("common/scripted_effects/te_pa_abroad_effects.txt", "te_pa_act_abroad"))
+        self.assertIn("te_pa_move_nom_rank value = te_pa_pr_rank_value", block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act"))
 
     def test_the_end_event(self):
         event = block(EVENTS, "te_pa.140")

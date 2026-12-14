@@ -119,7 +119,7 @@ class RefreshTest(unittest.TestCase):
         self.assertIn("te_pa_cards_refresh = yes", quarter)
 
     def test_the_three_clicks_refresh_behind_a_marker(self):
-        expel = _txt_block(_no_comments(_read(ABROAD_FX)), "te_pa_cmd_expel")
+        expel = _txt_block(_no_comments(_read(SGUIS)), "te_pa_ab_expel_sgui")
         inquire = _txt_block(_no_comments(_read(SGUIS)), "te_pa_ab_inquire_sgui")
         town = _txt_block(_no_comments(_read(SGUIS)), "te_pa_sa_break_town_sgui")
         for name, body in (("expel", expel), ("inquire", inquire), ("break_town", town)):
@@ -139,13 +139,13 @@ class RefreshTest(unittest.TestCase):
 
     def test_a_refresh_clears_before_it_builds(self):
         refresh = _txt_block(self.fx, "te_pa_cards_refresh")
-        clear = refresh.index("te_pa_cards_clear = yes")
+        clear = refresh.index("clear_variable_list = te_pa_lc_rows")
         for later in ("te_pa_k_firm_lines = yes", "te_pa_k_orphan_line = yes", "te_pa_k_post_line = yes",
                       "te_pa_k_cn_line = { N = 1 }", "te_pa_k_cn_line = { N = 2 }"):
             with self.subTest(step=later):
                 self.assertLess(clear, refresh.index(later))
         # it clears the states it made the lines of, and any state of its own a former owner's refresh made
-        clear_body = _txt_block(self.fx, "te_pa_cards_clear")
+        clear_body = _txt_block(self.fx, "te_pa_cards_refresh")
         self.assertIn("variable = te_pa_card_states", clear_body)
         self.assertIn("var:te_pa_st_cards_by ?= scope:te_pa_k_c", clear_body)
         self.assertIn("owner ?= scope:te_pa_k_c", clear_body)
@@ -195,9 +195,11 @@ class SecrecyTest(unittest.TestCase):
         # and a secret strikebreaking's harsh town is owed, not built (te_pa_sb_town_owed). A row's shown copies are the
         # tab's; the card reads the holdings on the states, which are never secret.
         script = self.fx + self.sv + self.tr
+        # (but te_pa_r_lc_*, the locals' head fields the refresh writes on an organization's row as it lists the locals)
         for name in ("te_pa_cartel", "te_pa_reg", "te_pa_press", "te_pa_sb_", "te_pa_r_"):
             with self.subTest(read=name):
-                self.assertNotRegex(script, rf"\b{name}(?:\b|_)" if not name.endswith("_") else rf"\b{name}")
+                self.assertNotRegex(script, rf"\b{name}(?:\b|_)" if not name.endswith("_")
+                                    else rf"\b{name}(?!lc_)" if name == "te_pa_r_" else rf"\b{name}")
         # A concession kept quietly: no firm and no home on its line, as the host's Abroad row ("a foreign firm").
         line = _txt_block(self.fx, "te_pa_k_cn_line")
         quiet = re.search(r"limit = \{ NOT = \{ te_pa_cn_is_quiet = \{ N = \$N\$ \} \} \}", line)
@@ -380,11 +382,11 @@ class AbroadButtonsTest(unittest.TestCase):
 
     def test_the_line_carries_every_row_field_the_buttons_read(self):
         triggers = _no_comments(_read(ABROAD_TR)) + _no_comments(_read(PROTECT_TR))
-        fx = _no_comments(_read(ABROAD_FX)) + _no_comments(_read(PROTECT_FX))
+        fx = _no_comments(_read(ABROAD_FX)) + _no_comments(_read(PROTECT_FX)) + _no_comments(_read(SGUIS))
         read = set()
         for name, source in (("te_pa_ab_can_expel_row", triggers), ("te_pa_ab_row_stands", triggers),
                              ("te_pa_ab_slot_is_row", triggers), ("te_pa_ab_can_inquire_row", triggers),
-                             ("te_pa_cmd_expel", fx), ("te_pa_ab_inquire_sgui", _no_comments(_read(SGUIS)))):
+                             ("te_pa_ab_expel_sgui", fx), ("te_pa_ab_inquire_sgui", fx)):
             read |= set(re.findall(r"var:(te_pa_ab_\w+)", _txt_block(source, name)))
         self.assertLessEqual({"te_pa_ab_state", "te_pa_ab_n", "te_pa_ab_home", "te_pa_ab_type", "te_pa_ab_inq"}, read)
         fill = _txt_block(_no_comments(_read(ABROAD_FX)), "te_pa_ab_row_fill")
@@ -581,7 +583,7 @@ class SelfCheckTest(unittest.TestCase):
 
     def test_the_self_check_and_its_row(self):
         fx = _no_comments(_read(DEBUG_FX))
-        arm = _txt_block(fx, "te_pa_debug_card_arm")
+        arm = _txt_block(_no_comments(_read(CARD_FX)), "te_pa_cards_refresh")
         read = _txt_block(fx, "te_pa_debug_card_read")
         self.assertIn("te_pa_sc_card_done", arm)
         self.assertIn("variable = te_pa_st_cards", arm)
@@ -591,7 +593,7 @@ class SelfCheckTest(unittest.TestCase):
         # a list rebuilt since the arm (a click, the quarter) is a degenerate input: disarmed, armed again later
         self.assertIn("var:te_pa_st_cards_q", read)
         self.assertIn("te_pa_debug_card_read = yes", _txt_block(fx, "te_pa_debug_monthly"))
-        self.assertIn("te_pa_debug_card_arm = yes", _txt_block(_no_comments(_read(CARD_FX)), "te_pa_cards_refresh"))
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_card_done }", _txt_block(_no_comments(_read(CARD_FX)), "te_pa_cards_refresh"))
         doc = _read(PLAYTEST)
         row = next((line for line in doc.splitlines() if line.startswith("| `state_card_list`")), None)
         self.assertIsNotNone(row, "no play-test row for state_card_list")

@@ -194,7 +194,7 @@ class StandingAnchorTest(unittest.TestCase):
                 self.assertIn(f"has_variable = te_pa_sn_{t} }} value = var:te_pa_sn_{t}", values[f"te_pa_v_sn_{t}"])
         # One writer puts each term (and the foundation's floor beside them) on the firm, at the quarter, before the
         # anchor; the row copies each, and the wage share.
-        write = block(CORE_EFFECTS, "te_pa_stand_terms_write")
+        write = block(CORE_EFFECTS, "te_pa_accrue")
         sync = block(CORE_EFFECTS, "te_pa_row_sync")
         for t in (*SN_TERMS, "found"):
             with self.subTest(term=t):
@@ -202,7 +202,7 @@ class StandingAnchorTest(unittest.TestCase):
                 self.assertIn(f"FROM = te_pa_sn_{t} TO = te_pa_r_sn_{t} }}", sync)
         self.assertIn("FROM = te_pa_wage_share TO = te_pa_r_wage_share }", sync)
         accrue = block(CORE_EFFECTS, "te_pa_accrue")
-        self.assertLess(accrue.index("te_pa_stand_terms_write = yes"),
+        self.assertLess(accrue.index("set_variable = { name = te_pa_sn_cartel value = te_pa_sn_cartel_value }"),
                         accrue.index("name = te_pa_stand_anchor_now value = te_pa_stand_anchor"))
         self.assertLess(accrue.index("name = te_pa_stand_anchor_now value = te_pa_stand_anchor"),
                         accrue.index("te_pa_stand_after_quarter"))
@@ -282,7 +282,7 @@ class StandingAnchorTest(unittest.TestCase):
             self.assertIn(needed, values["te_pa_wg_b_va_here"])
         self.assertIn("value = weekly_profit", values["te_pa_wg_b_pr_here"])
         self.assertIn("multiply = te_pa_weeks_a_year", values["te_pa_wg_b_pr_here"])
-        read_ = block(CORE_EFFECTS, "te_pa_wage_read")
+        read_ = block(CORE_EFFECTS, "te_pa_turn")
         self.assertLess(read_.index("name = te_pa_wg_va value = 0"), read_.index("te_pa_gen_wage_walk = yes"))
         self.assertLess(read_.index("te_pa_gen_wage_walk = yes"),
                         read_.index("set_variable = { name = te_pa_wage_share value = te_pa_wage_share_value }"))
@@ -299,7 +299,7 @@ class StandingAnchorTest(unittest.TestCase):
         self.assertNotIn("save_scope_value_as", building)
         self.assertIn("te_pa_drop = { VAR = te_pa_wg_jobs }", read_)
         turn = block(CORE_EFFECTS, "te_pa_turn")
-        self.assertLess(turn.index("te_pa_read_seat = yes"), turn.index("te_pa_wage_read = yes"))
+        self.assertLess(turn.index("te_pa_read_seat = yes"), turn.index("save_scope_as = te_pa_wg_firm"))
         # The self-check: both lines, its degenerate inputs left out, its row.
         debug = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_wage_share")
         for needed in ("TE_SELF_CHECK OK wage_share", "TE_SELF_CHECK BROKEN wage_share", "level >= 5", "occupancy >= 0.8",
@@ -557,8 +557,8 @@ class RowSecrecyTest(unittest.TestCase):
         self.assertIn("te_pa_tally_move = { K = inc_conc_hid }", tally)
         self.assertNotIn("te_pa_inc_conc_hid", sync)
         # The Concessions track's C3: the concessions' share is the privilege its hosts pay, and a quiet slot's sum
-        # joins the hidden tally where it is paid (te_pa_cn_pay, test_private_actors_privilege.py).
-        pay = effects["te_pa_cn_pay"]
+        # joins the hidden tally where it is paid (te_pa_cn_strength_step, test_private_actors_privilege.py).
+        pay = effects["te_pa_cn_strength_step"]  # where a slot pays its privilege
         self.assertLess(pay.index("te_pa_cn_is_quiet = { N = $N$ }"),
                         pay.index("change_variable = { name = te_pa_inc_conc_hid_acc add = te_pa_cn_priv_paid_value }"))
         # The regulator's Connections never reach the row's spent while it is unknown: its capture, upkeep and points

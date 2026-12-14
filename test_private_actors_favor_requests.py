@@ -46,11 +46,15 @@ CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 STATE_GUI = "gui/te_state_panel_widgets.gui"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 NEW_FX = ("te_pa_fv_req_inv", "te_pa_fv_req_inv", "te_pa_fv_inv_mark", "te_pa_fv_inv_state_monthly",
-          "te_pa_fv_inv_unmark", "te_pa_fv_inv_end", "te_pa_fv_inv_list_open", "te_pa_fv_inv_list_monthly",
-          "te_pa_fv_inv_list_close", "te_pa_fv_inv_list_clear", "te_pa_fv_inv_rows_clear", "te_pa_fv_req_peace",
-          "te_pa_fv_peace_welfare", "te_pa_fv_req_peace", "te_pa_fv_peace_end", "te_pa_fv_req2_quarter",
-          "te_pa_fv_ai_inv", "te_pa_fv_ai_peace", "te_pa_fv_req2_teardown", "te_pa_fv_req2_resume",
+          "te_pa_fv_inv_state_monthly", "te_pa_fv_inv_end", "te_pa_fv_inv_list_open", "te_pa_fv_inv_list_clear",
+          "te_pa_fv_inv_rows_clear", "te_pa_fv_req_peace", "te_pa_fv_req_peace", "te_pa_fv_req_peace",
+          "te_pa_fv_peace_end", "te_pa_fv_firm_quarter", "te_pa_fv_ai_inv", "te_pa_fv_ai_peace", "te_pa_fv_req2_resume",
           "te_pa_fv_req_inv", "te_pa_fv_debug_inv_read", "te_pa_fv_debug_inv_disarm")
+# where the requests' monthly list, the unlist button and the rule's teardown now run (each host's own body: its
+# tooltips' keys)
+HOSTS = (("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"),
+         ("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"),
+         ("common/scripted_guis/te_pa_sguis.txt", "te_pa_fv_inv_unlist_sgui"))
 NEW_TR = ("te_pa_fv_investing", "te_pa_fv_inv_law_directs", "te_pa_fv_inv_could", "te_pa_fv_inv_open",
           "te_pa_fv_inv_pulls_here", "te_pa_fv_inv_own_slot_draws", "te_pa_fv_inv_list_shown", "te_pa_fv_can_inv_line",
           "te_pa_fv_ai_inv_ok", "te_pa_fv_keeps_peace", "te_pa_fv_peace_free", "te_pa_fv_peace_court_barred",
@@ -230,7 +234,8 @@ class InvestHereTest(unittest.TestCase):
         self.assertEqual(here, "te_pa_fv_investing = yes var:te_pa_fv_inv_state ?= scope:te_pa_ih_st "
                                "owner = { te_pa_private_ownership_ended = no }")
         self.assertIn("owner ?= { every_company", walk)
-        self.assertIn("limit = { var:te_pa_st_ih_n ?= 0 } te_pa_fv_inv_unmark = yes", walk)
+        self.assertIn("limit = { var:te_pa_st_ih_n ?= 0 } te_pa_drop = { VAR = te_pa_st_ih } te_pa_drop = { VAR = te_pa_st_ih_n }",
+                      walk)
         # the concession's own caller passes its slot's type and pull
         self.assertIn("te_pa_gen_cn_pull_add = { T = te_pa_c$N$_type V = te_pa_cn_pull_value }",
                       block(ABROAD, "te_pa_cn_mult_write"))
@@ -266,16 +271,16 @@ class InvestHereTest(unittest.TestCase):
         self.assertEqual(set(cfg.RESOURCE_GROUPS), resource)
 
     def test_the_ends(self):
-        quarter = flat(block(FX, "te_pa_fv_req2_quarter"))
+        quarter = flat(block(FX, "te_pa_fv_firm_quarter"))
         self.assertLess(quarter.index("te_pa_fv_inv_end = { VERB = 248 }"), quarter.index("VERB = 247"))
         self.assertLess(quarter.index("VERB = 247"), quarter.index("VERB = 246"))
         self.assertIn("NOT = { var:te_pa_fv_inv_state ?= { owner ?= scope:te_pa_home } }", quarter)
         self.assertLess(quarter.index("te_pa_fv_peace_end = { VERB = 251 }"), quarter.index("VERB = 250"))
-        self.assertIn("te_pa_fv_req2_quarter = yes", flat(block(FX, "te_pa_fv_firm_quarter")))
+        self.assertIn("te_pa_fv_inv_end = { VERB = 248 }", flat(block(FX, "te_pa_fv_firm_quarter")))
         end = flat(block(FX, "te_pa_fv_inv_end"))
         self.assertIn("te_pa_drop = { VAR = te_pa_fv_inv_until } te_pa_drop = { VAR = te_pa_fv_inv_state }", end)
         # no refund: no Favor moves at an end
-        for name in ("te_pa_fv_inv_end", "te_pa_fv_peace_end", "te_pa_fv_req2_quarter"):
+        for name in ("te_pa_fv_inv_end", "te_pa_fv_peace_end", "te_pa_fv_firm_quarter"):
             self.assertNotIn("te_pa_favor_set", block(FX, name))
 
 
@@ -302,7 +307,7 @@ class StateCardTest(unittest.TestCase):
         self.assertNotRegex(sgui, r"(?<!ai_)is_valid")
         self.assertIn("owner = root", flat(block(TR, "te_pa_fv_inv_list_shown")))
         self.assertIn("te_pa_fv_inv_on > 0", flat(block(TR, "te_pa_fv_inv_list_shown")))
-        self.assertIn("te_pa_fv_inv_list_monthly = yes", flat(block(FX, "te_pa_fv_monthly")))
+        self.assertIn("has_variable = te_pa_ih_open", flat(block(CORE, "te_pa_monthly")))
 
     def test_the_card(self):
         gui = read(STATE_GUI)
@@ -342,10 +347,8 @@ class KeepThePeaceTest(unittest.TestCase):
         self.assertIn("text = te_pa_fv_peace_does_tt set_variable = { name = te_pa_fv_peace_until value = "
                       "te_pa_fv_peace_until_value }", req)
         self.assertIn("te_pa_fv_req_line = { VERB = 249 }", req)
-        self.assertIn("text = te_pa_fv_peace_welfare_tt te_pa_fv_peace_welfare = yes", req)
-        welfare = flat(block(FX, "te_pa_fv_peace_welfare"))
-        self.assertEqual(welfare, "set_variable = te_pa_fv_click if = { limit = { has_variable = te_pa_fv_click } "
-                                  "remove_variable = te_pa_fv_click te_pa_do_welfare = yes }")
+        self.assertIn("text = te_pa_fv_peace_welfare_tt set_variable = te_pa_fv_click if = { limit = { has_variable = "
+                      "te_pa_fv_click } remove_variable = te_pa_fv_click te_pa_do_welfare = yes }", req)
         self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_welfare_cost_value USE = labor }",
                       flat(block(WF_FX, "te_pa_do_welfare")))
         self.assertEqual(flat(block(TR, "te_pa_fv_keeps_peace")), "te_pa_fv_v_peace_until > te_history_month_index")
@@ -431,13 +434,14 @@ class RuleClearAndSurfacesTest(unittest.TestCase):
 
     def test_the_rule_off_and_on(self):
         core = read(CORE)
-        teardown = core[core.index("te_pa_fv_teardown = yes"):]
-        self.assertTrue(teardown.split("\n", 2)[2].lstrip().startswith("te_pa_fv_req2_teardown = yes"))
+        teardown = flat(code(core[core.index("te_pa_fv_teardown = yes") + len("te_pa_fv_teardown = yes"):]))
+        self.assertTrue(teardown.startswith("if = { limit = { has_global_variable_list = te_pa_ih_states } "
+                                            "every_in_global_list = { variable = te_pa_ih_states"))
         self.assertIn("te_pa_fv_req2_resume = yes", flat(block(CORE, "te_pa_resume")))
         resume = flat(block(FX, "te_pa_fv_req2_resume"))
         for var in ("te_pa_fv_inv_until", "te_pa_fv_peace_until"):
             self.assertIn(f"te_pa_month_shift = {{ VAR = {var} }}", resume)
-        down = flat(block(FX, "te_pa_fv_req2_teardown"))
+        down = flat(block(CORE, "te_pa_teardown"))
         self.assertIn("every_in_global_list = { variable = te_pa_ih_states te_pa_gen_cn_pull_clear = yes }", down)
         self.assertIn("te_pa_fv_inv_list_clear = yes", down)
 
@@ -461,11 +465,10 @@ class RuleClearAndSurfacesTest(unittest.TestCase):
     def test_every_key_has_loc(self):
         strings = loc()
         keys = set()
-        for rel, names in ((FX, NEW_FX), (TR, NEW_TR)):
-            for name in names:
-                body = code(block(rel, name))
-                keys |= set(re.findall(r"custom_tooltip = (\w+)", body))
-                keys |= set(re.findall(r"text = (\w+)", body))
+        for rel, name in [(FX, n) for n in NEW_FX] + [(TR, n) for n in NEW_TR] + list(HOSTS):
+            body = code(block(rel, name))
+            keys |= set(re.findall(r"custom_tooltip = (\w+)", body))
+            keys |= set(re.findall(r"text = (\w+)", body))
         keys |= {"te_pa_fv_pay_inv_tt", "te_pa_fv_pay_peace_tt", "te_pa_fv_inv_list_does_tt"}
         gui = pa_gui(ROOT) + read(STATE_GUI)
         keys |= {k for k in re.findall(r'(?:text|tooltip) = "(te_(?:pa_fv|state_pa_inv)\w*)"', gui)}

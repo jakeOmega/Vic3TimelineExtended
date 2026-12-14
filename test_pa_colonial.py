@@ -61,14 +61,14 @@ class ImperialTest(unittest.TestCase):
 class WiringTest(unittest.TestCase):
     def test_the_quarter(self):
         quarter = body(CORE, "te_pa_quarter")
-        start, firm = quarter.index("te_pa_ce_start = yes"), quarter.index("te_pa_ce_firm_add = yes")
+        start, firm = quarter.index("set_variable = { name = te_pa_ce_ind_acc value = 0 }"), quarter.index("set_variable = { name = te_pa_ce_side value = 3 }")
         end = quarter.index("te_pa_ce_end = yes")
         self.assertLess(start, quarter.rfind("every_company = {", 0, firm))
         self.assertLess(start, firm)
         self.assertLess(quarter.index("te_pa_ca_quarter = yes"), end)
         ma = body("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_quarter_one")
         self.assertLess(ma.index("te_pa_ce_org_add = yes"), ma.rindex("te_pa_row_sync = yes"))
-        self.assertIn("te_pa_ce_clear = yes", body(CORE, "te_pa_teardown"))
+        self.assertIn("remove_variable = te_pa_ce_ind", body(CORE, "te_pa_teardown"))
 
     def test_the_row_copy_beside_the_policies(self):
         text = read(CORE)
@@ -209,12 +209,12 @@ class ProgrammesTest(unittest.TestCase):
             self.assertIn(">= 1", text)
 
     def test_the_hidden_count(self):
-        start = body(CE, "te_pa_ce_start")
+        start = body(CORE, "te_pa_quarter")
         self.assertIn("te_pa_ce_ind_hid_acc value = 0", start)
         add = body(CE, "te_pa_ce_org_add")
         self.assertIn("limit = { te_pa_v_stage >= 3 }", add)
         self.assertIn("name = te_pa_ce_ind_hid_n value = var:te_pa_ce_ind_hid_acc", body(CE, "te_pa_ce_end"))
-        self.assertIn("remove_variable = te_pa_ce_ind_hid_n", body(CE, "te_pa_ce_clear"))
+        self.assertIn("remove_variable = te_pa_ce_ind_hid_n", body(CORE, "te_pa_teardown"))
 
     def test_garrison_exposure(self):
         expose = body("common/script_values/te_pa_osa_values.txt", "te_pa_org_expose_value")
@@ -227,8 +227,8 @@ class ProgrammesTest(unittest.TestCase):
 
     def test_investment_fade_at_the_turn(self):
         turn = body("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_turn")
-        self.assertLess(turn.index("te_pa_griev_fade_year = yes"), turn.index("te_pa_ce_turn = yes"))
-        fade = body(CE, "te_pa_ce_turn")
+        self.assertLess(turn.index("te_pa_griev_fade_year = yes"), turn.index("var:te_pa_ce_side ?= 1"))
+        fade = body("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_turn")
         self.assertIn("var:te_pa_ce_side ?= 1", fade)
         self.assertIn("multiply = te_pa_ce_invest_keep", fade)
         # the full programme nearly doubles the shared 5% fade (0.95 x 0.95: 9.75% a year), so a Grievance of 10 is

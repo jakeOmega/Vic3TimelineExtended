@@ -15,30 +15,6 @@
 #   te_pa_ce_imp, te_pa_ce_imp_orgs_n, te_pa_ce_imp_firms_n   the colonial interest's support (te_pa_ce_imp_cap at
 #                   most) and the number of organizations and firms behind it
 
-# Country scope, te_pa_quarter before the walks.
-te_pa_ce_start = {
-	set_variable = { name = te_pa_ce_ind_acc value = 0 }
-	set_variable = { name = te_pa_ce_imp_acc value = 0 }
-	set_variable = { name = te_pa_ce_ind_n_acc value = 0 }
-	set_variable = { name = te_pa_ce_ind_armed_acc value = 0 }
-	set_variable = { name = te_pa_ce_ind_hid_acc value = 0 }
-	set_variable = { name = te_pa_ce_imp_orgs_acc value = 0 }
-	set_variable = { name = te_pa_ce_imp_firms_acc value = 0 }
-}
-
-# Scope: a company, a firm, at its quarter (scope:te_pa_home its country).
-te_pa_ce_firm_add = {
-	if = {
-		limit = { te_pa_ce_is_colonial_firm = yes }
-		set_variable = { name = te_pa_ce_side value = 3 }
-		set_variable = { name = te_pa_ce_term value = te_pa_ce_imp_firm_value }
-		te_pa_ce_add_imp = { KIND = firms }
-	}
-	else = {
-		te_pa_ce_drop = yes
-	}
-}
-
 # Scope: a political movement, an organization or a bare movement actor, at its quarter.
 te_pa_ce_org_add = {
 	if = {
@@ -103,39 +79,10 @@ te_pa_ce_end = {
 	remove_variable = te_pa_ce_imp_firms_acc
 }
 
-# Country scope, te_pa_teardown: the sums go, so the bar's leaves read 0 while the rule is off. The actors' own
-# te_pa_ce_term and te_pa_ce_side stay with their records and are written again at the first quarter back.
-te_pa_ce_clear = {
-	remove_variable = te_pa_ce_ind
-	remove_variable = te_pa_ce_imp
-	remove_variable = te_pa_ce_ind_n
-	remove_variable = te_pa_ce_ind_armed
-	remove_variable = te_pa_ce_ind_hid_n
-	remove_variable = te_pa_ce_imp_orgs_n
-	remove_variable = te_pa_ce_imp_firms_n
-}
-
 # Scope: the row, at its sync (scope:te_pa_sync_firm the actor): the page's Colonial Empire line.
 te_pa_ce_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ce_term TO = te_pa_r_ce_term }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ce_side TO = te_pa_r_ce_side }
-}
-
-# Political movement scope, an organization, at its turn (te_pa_ma_turn, after the shared fade): colonial step 2's
-# Development Investment. An independence organization's Grievance fades again by te_pa_ce_invest_fade a year at the
-# full programme, a third of it a level (te_pa_ce_invest_keep), the way Federal Patronage's second fade works on a
-# regional bloc. Read off the side its last quarter wrote.
-te_pa_ce_turn = {
-	if = {
-		limit = {
-			var:te_pa_ce_side ?= 1
-			owner ?= { te_pa_ce_invest_on = yes }
-			has_variable = te_pa_griev
-			var:te_pa_griev > 0
-		}
-		change_variable = { name = te_pa_griev multiply = te_pa_ce_invest_keep }
-		te_pa_griev_tidy = yes
-	}
 }
 
 # ---------------------------------------------------------------------------

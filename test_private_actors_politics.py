@@ -846,8 +846,7 @@ class LawTooltipTest(unittest.TestCase):
     def test_the_self_check(self):
         debug = text("common/scripted_effects/te_pa_debug_effects.txt")
         body = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_lawtip_read")
-        self.assertIn("te_pa_debug_lawtip_read = yes", block("common/scripted_effects/te_pa_debug_effects.txt",
-                                                             "te_pa_debug_politics_monthly"))
+        self.assertIn("te_pa_debug_lawtip_read = yes", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"))
         self.assertIn("NOT = { has_global_variable = te_pa_sc_lawtip_done }", body)
         self.assertIn("set_global_variable = { name = te_pa_sc_lawtip_done value = 1 }", body)
         # the degenerate case left out: a law no firm stands on
@@ -910,7 +909,8 @@ class LawTooltipTest(unittest.TestCase):
 class LedgerAndChecksTest(unittest.TestCase):
     def test_task_5s_codes_sit_in_its_block(self):
         # Task 5a's 40-49 and Task 5b's 50-59
-        verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text(POLITICS_EFFECTS))}
+        # (but the campaign's movement lines, te_pa_camp_mv_lines 183-184, which the campaign spend writes)
+        verbs = {int(v) for v in re.findall(r"(?<!te_pa_camp_mv_lines = \{ )\bVERB = (\d+)", text(POLITICS_EFFECTS))}
         self.assertTrue(verbs)
         self.assertLessEqual(verbs, set(range(40, 60)))
         # the OPEN argument carries 43 and 44 to te_pa_cm_line's VERB
@@ -922,7 +922,9 @@ class LedgerAndChecksTest(unittest.TestCase):
 
     def test_the_self_checks_have_their_rows(self):
         playtest = text(PLAYTEST)
-        debug = text("common/scripted_effects/te_pa_debug_effects.txt")
+        # (the reads sit in the month, te_pa_monthly, and the spend, te_pa_politics_effects.txt)
+        debug = (text("common/scripted_effects/te_pa_debug_effects.txt") + text(POLITICS_EFFECTS)
+                 + text("common/scripted_effects/te_pa_core_effects.txt"))
         for name in ("law_progress", "momentum_from_pulse"):
             with self.subTest(check=name):
                 self.assertIn(f"| `{name}`", playtest)

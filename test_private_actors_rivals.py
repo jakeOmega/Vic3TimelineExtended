@@ -640,8 +640,8 @@ class VerbTest(unittest.TestCase):
             with self.subTest(file=rel):
                 self.assertNotIn("is_ai", code(read(rel)))
         ai = code(block(FV_FX, "te_pa_fv_ai_quarter"))
-        self.assertNotIn("te_pa_fv_req_leave", ai)
-        self.assertNotIn("is_ai", flat(block(FV_FX, "te_pa_fv_req_leave")))
+        self.assertNotIn("te_pa_fv_leave_until", ai)  # the AI never asks a firm to leave its rivals be
+        self.assertNotIn("is_ai", flat(block(SGUIS, "te_pa_fv_leave_sgui")))
 
 
 class SecrecyTest(unittest.TestCase):
@@ -735,7 +735,7 @@ class LeaveThemBeTest(unittest.TestCase):
         sgui = flat(block(SGUIS, "te_pa_fv_leave_sgui"))
         self.assertIn("ai_is_valid = { always = no }", sgui)
         self.assertIn("is_valid = { te_pa_fv_can_leave_row = yes }", sgui)
-        self.assertIn("te_pa_fv_req_leave = yes", sgui)
+        self.assertIn("save_scope_as = te_pa_home", sgui)
         row = flat(block(FV_TR, "te_pa_fv_can_leave_row"))
         for need in ("te_pa_sa_row_ours = yes", "te_pa_fv_owned_ok = yes", "text = te_pa_fv_leave_already_tt",
                      "te_pa_fv_affords = { PRICE = te_pa_fv_price_leave }"):
@@ -754,11 +754,12 @@ class LeaveThemBeTest(unittest.TestCase):
         users.add(4)  # Press War's own goal (te_pa_rv_war_willing)
         self.assertEqual({int(g) for g in re.findall(r"var:te_pa_goal \?= (\d)", verbs)}, users)
         self.assertIn("AND = { te_pa_v_press > 0 te_pa_rv_war_willing = yes }", verbs)
-        req = flat(block(FV_FX, "te_pa_fv_req_leave"))
+        req = flat(block(SGUIS, "te_pa_fv_leave_sgui"))
         self.assertLess(req.index("te_pa_fv_pay = { REQ = leave }"), req.index("name = te_pa_fv_leave_until"))
         self.assertIn("te_pa_fv_req_line = { VERB = 240 }", req)
-        self.assertIn("te_pa_ledger_firm = { VERB = 241 }", flat(block(FV_FX, "te_pa_fv_leave_turn")))
-        self.assertIn("te_pa_fv_leave_turn = yes", flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn")))
+        turn = flat(block(CORE, "te_pa_turn"))
+        self.assertIn("te_pa_ledger_firm = { VERB = 241 }", turn)
+        self.assertIn("has_variable = te_pa_fv_leave_until", turn)
         self.assertIn("te_pa_month_shift = { VAR = te_pa_fv_leave_until }", flat(block(FV_FX, "te_pa_favor_resume")))
         self.assertIn("te_pa_drop = { VAR = te_pa_fv_leave_until }", flat(block(FV_FX, "te_pa_favor_clear")))
         gui = pa_gui(ROOT)
@@ -851,7 +852,7 @@ class RuleTest(unittest.TestCase):
             return value == "te_history_month_index" or "te_history_month_index" in script.get(value, "")
 
         stored = set()
-        bodies = code(read(FX)) + block(POLITICS, "te_pa_press_discredit_apply") + block(FV_FX, "te_pa_fv_req_leave")
+        bodies = code(read(FX)) + block(POLITICS, "te_pa_press_discredit_apply") + block(SGUIS, "te_pa_fv_leave_sgui")
         for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+) \}", bodies):
             if month_based(value):
                 stored.add(name)
@@ -889,7 +890,8 @@ class SurfaceTest(unittest.TestCase):
 
     def test_the_ledger_codes(self):
         # the verbs' bodies are written into te_pa_act, the turn's and the resume's rivals steps into the chassis's
-        fx = code(read(FX)) + code(read(FV_FX)) + code(read(TRUST)) + code(read(CORE))
+        fx = (code(read(FX)) + code(read(FV_FX)) + code(read(TRUST)) + code(read(CORE))
+              + code(block(SGUIS, "te_pa_fv_leave_sgui")))
         # the rivals' reserved 230-244 (pa4's Favor requests hold 245-254 in the same Favor file)
         # pa7: 231, the secret undercut, is retired (a cartel is always known) and its line with it
         live = set(range(230, 242)) - {231}

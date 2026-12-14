@@ -497,9 +497,8 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # A cartel suit's pressure on the court (the owner, 2026-11-29): its authority cost comes off the country,
         # and the Grant hover's pointer at a suit petition's target; each case's level and tally stay with its
         # record (off pauses, on resumes), and the month's refresh puts the cost back once the rule is on again.
-        self.assertIn("te_pa_actions_teardown", keys(self.effects["te_pa_teardown"]))
         actions = top("common/scripted_effects/te_pa_actions_effects.txt")
-        teardown = actions["te_pa_actions_teardown"]
+        teardown = self.effects["te_pa_teardown"]
         # removed only where held, since a removal of a modifier the country lacks logs a line a call
         self.assertIn(("MODIFIER", "te_pa_suit_pressure"), pairs(walk(teardown.children)))
         self.assertNotIn(("remove_modifier", "te_pa_suit_pressure"), pairs(walk(teardown.children)))
@@ -593,9 +592,10 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # list te_pa_st_cards) are destroyed and the index te_pa_card_states cleared, once for the world: the first
         # country's teardown takes them all, and the next finds the index gone. Nothing rebuilds them with the rule off
         # (te_pa_quarter, the clicks); the rule back on, each country's next quarter makes them again.
-        self.assertIn("te_pa_cards_teardown", keys(self.effects["te_pa_teardown"]))
         cards = top("common/scripted_effects/te_pa_card_effects.txt")
-        teardown = cards["te_pa_cards_teardown"]
+        # the teardown's branch over the index of card states
+        teardown = next(n for n in self.effects["te_pa_teardown"].children
+                        if ("has_global_variable_list", "te_pa_card_states") in pairs(walk(n.children)))
         found = pairs(walk(teardown.children))
         self.assertIn(("has_global_variable_list", "te_pa_card_states"), found)
         self.assertIn(("variable", "te_pa_card_states"), found)
@@ -619,9 +619,7 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # its modifier at its next pulse
         self.assertIn("te_pa_osa_teardown", keys(self.effects["te_pa_teardown"]))
         osa = top("common/scripted_effects/te_pa_osa_effects.txt")
-        self.assertIn("te_pa_lc_teardown", keys(osa["te_pa_osa_teardown"]))
-        lc = top("common/scripted_effects/te_pa_lc_effects.txt")
-        teardown = lc["te_pa_lc_teardown"]
+        teardown = osa["te_pa_osa_teardown"]
         found = pairs(walk(teardown.children))
         self.assertIn(("variable", "te_pa_lc_states"), found)
         self.assertIn(("te_pa_gen_lc_remove_all", "yes"), found)

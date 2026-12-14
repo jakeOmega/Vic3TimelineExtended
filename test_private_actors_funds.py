@@ -236,7 +236,7 @@ class OutsideMoneyTest(unittest.TestCase):
         self.assertIn("add = te_pa_rl_cap_raise_value", block(CORE_VALUES, "te_pa_funds_cap"))
 
     def test_the_levy_goes_to_the_treasury(self):
-        levy = code(block(ACTIONS_EFFECTS, "te_pa_levy_quarter"))
+        levy = code(block(CORE_EFFECTS, "te_pa_quarter"))
         spend = levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }")
         stage = levy.index("set_variable = { name = te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt }")
         pay = levy.index("add_treasury = var:te_pa_levy_take")
@@ -311,15 +311,15 @@ class TextTest(unittest.TestCase):
 class SelfCheckTest(unittest.TestCase):
     def test_funds_retained_reads_the_pool_around_the_debit(self):
         retain = code(block(CORE_EFFECTS, "te_pa_retain_quarter"))
-        arm, debit, check = (retain.index("te_pa_debug_retain_arm = yes"),
+        arm, debit, check = (retain.index("NOT = { has_global_variable = te_pa_sc_fr_done }"),
                              retain.index("add_investment_pool = te_pa_retain_pool_hit"),
-                             retain.index("te_pa_debug_retain_read = yes"))
+                             retain.index("remove_variable = te_pa_sc_fr_armed"))
         self.assertLess(arm, debit)
         self.assertLess(debit, check)
-        debug = read(DEBUG_EFFECTS)
+        debug = read(DEBUG_EFFECTS) + read(CORE_EFFECTS)  # the read sits in the quarter, beside its debit
         self.assertIn("TE_SELF_CHECK OK funds_retained", debug)
         self.assertIn("TE_SELF_CHECK BROKEN funds_retained", debug)
-        armed = code(block(DEBUG_EFFECTS, "te_pa_debug_retain_arm"))
+        armed = code(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_retain_quarter"))
         self.assertIn("te_pa_sc_retain_min", armed)
         self.assertIn("NOT = { has_global_variable = te_pa_sc_fr_done }", armed)
         self.assertIn("funds_retained", read(PLAYTEST))

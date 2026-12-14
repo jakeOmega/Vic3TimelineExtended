@@ -226,9 +226,9 @@ class NoBasisTest(unittest.TestCase):
 
     def test_a_concession_with_no_basis_is_the_firms_ask(self):
         slot = block(self.abroad, "te_pa_cn_slot_quarter")
-        self.assertLess(slot.index("te_pa_cn_tally = { N = $N$ }"), slot.index("te_pa_cn_held_ask_try = { N = $N$ }"))
-        try_ = block(self.abroad, "te_pa_cn_held_ask_try")
-        limit = try_[try_.index("limit = {"):try_.index("save_scope_as")]
+        pick = slot.index("save_scope_as = te_pa_cn_hask_pick")
+        self.assertLess(slot.index("te_pa_cn_tally = { N = $N$ }"), pick)
+        limit = slot[slot.rindex("limit = {", 0, pick):pick]
         for needed in ("var:te_pa_c$N$_basis ?= 0", "te_pa_cn_ask_ok = yes", "NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
                        "NOT = { var:te_pa_c$N$_answer ?= -1 }",
                        "var:te_pa_c$N$_str > scope:te_pa_cn_firm.var:te_pa_cn_hask_best"):
@@ -238,9 +238,9 @@ class NoBasisTest(unittest.TestCase):
         walk = quarter.index("every_in_global_list")
         self.assertLess(quarter.index("set_variable = { name = te_pa_cn_hask_best value = 0 }"), walk)
         self.assertLess(quarter.index("clear_saved_scope = te_pa_cn_hask_pick"), walk)
-        self.assertLess(walk, quarter.index("te_pa_cn_held_ask_write = yes"))
-        self.assertLess(quarter.index("te_pa_cn_held_ask_write = yes"), quarter.index("te_pa_cn_drop_firm = yes"))
-        write = block(self.abroad, "te_pa_cn_held_ask_write")
+        self.assertLess(walk, quarter.index("set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_hask_pick }"))
+        self.assertLess(quarter.index("set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_hask_pick }"), quarter.index("te_pa_cn_drop_firm = yes"))
+        write = block(self.abroad, "te_pa_abroad_firm_quarter")
         for line in ("set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_hask_pick }",
                      "set_variable = { name = te_pa_cn_ask_host value = scope:te_pa_cn_hask_pick.owner }",
                      "set_variable = { name = te_pa_cn_ask_held value = 1 }"):
@@ -264,7 +264,7 @@ class NoBasisTest(unittest.TestCase):
 
     def test_the_held_ask_goes_with_the_ask(self):
         for name, path in (("te_pa_rights_done", RIGHTS_EFFECTS), ("te_pa_do_declare_rights", RIGHTS_EFFECTS),
-                           ("te_pa_abroad_clear", ABROAD_EFFECTS)):
+                           ("te_pa_clear_firm", "common/scripted_effects/te_pa_core_effects.txt")):
             with self.subTest(effect=name):
                 self.assertIn("te_pa_drop = { VAR = te_pa_cn_ask_held }", block(text(path), name))
 
@@ -366,7 +366,7 @@ class PledgeTest(unittest.TestCase):
                                   r"\s*te_pa_rights_pledge_monthly = yes")
         core = text(CORE_EFFECTS)
         pulse = block(core, "te_pa_monthly")
-        self.assertLess(pulse.index("te_pa_debug_tariff_read = yes"), pulse.index("te_pa_rights_mark_declared = yes"))
+        self.assertLess(pulse.index("NOT = { has_global_variable = te_pa_sc_tariff_done }"), pulse.index("te_pa_rights_mark_declared = yes"))
         self.assertLess(pulse.index("te_pa_move_settle = yes"), pulse.index("te_pa_rights_mark_declared = yes"))
 
     def test_the_pledge_is_kept_broken_or_lapses(self):
@@ -875,7 +875,7 @@ class RightsKeptTest(unittest.TestCase):
         # the petition's mark goes: a petition awaiting its answer is a declared move, which goes with the rule
         self.assertIn("te_pa_drop = { VAR = te_pa_rights_marked }", teardown)
         self.assertNotIn("every_company", teardown)
-        self.assertIn("te_pa_move_clear", self.reach("te_pa_actions_teardown"))
+        self.assertIn("te_pa_move_clear", reached)  # a declared move goes with the rule
 
     def test_the_resume_shifts_every_month_stamp_and_nothing_else(self):
         # what script stamps with a month index: te_history_month_index itself, or a value that adds to it
@@ -1333,7 +1333,7 @@ class OverlordBasisSelfCheckTest(unittest.TestCase):
         self.assertIn("var:te_pa_cn_basis_now ?= 2", check)
         self.assertIn("Fallback", check)
         abroad = text("common/scripted_effects/te_pa_abroad_effects.txt")
-        for caller in ("te_pa_cn_site_weigh", "te_pa_cn_basis_read"):
+        for caller in ("te_pa_cn_site_weigh", "te_pa_cn_slot_quarter"):
             body = block(abroad, caller)
             self.assertLess(body.index("te_pa_cn_basis_write = yes"), body.index("te_pa_debug_rob_check = yes"))
         playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")

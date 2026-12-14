@@ -186,7 +186,7 @@ class RowCopyTest(unittest.TestCase):
         w.mv.vars["te_pa_row"] = row
         run = runner(w)
         run.saved["te_pa_k_c"] = w.home
-        run.run("te_pa_k_lc_lines = yes", w.home)
+        run.run("te_pa_cards_refresh = yes", w.home)
         return row, [r for r in w.home.lists.get("te_pa_lc_rows", []) if r.vars.get("te_pa_k_mv") is w.mv]
 
     def test_the_row_carries_its_type_its_country_and_its_cap(self):
@@ -268,7 +268,7 @@ class RowCopyTest(unittest.TestCase):
         monthly = code(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"))
         hook = flat(monthly).index("limit = { has_variable = te_pa_lc_cards_due } te_pa_cards_refresh = yes")
         self.assertLess(flat(monthly).index("te_pa_quarter = yes"), hook)
-        self.assertIn("te_pa_drop = { VAR = te_pa_lc_cards_due }", block(LC_FX, "te_pa_lc_teardown"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_lc_cards_due }", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_teardown"))
 
     def test_the_row_sync_calls_it(self):
         self.assertIn("te_pa_lc_row_copy = yes", block(ORG_FX, "te_pa_org_row_copy"))
@@ -280,7 +280,7 @@ class CardLineTest(unittest.TestCase):
     def lines(self, w):
         run = runner(w)
         run.saved["te_pa_k_c"] = w.home
-        run.run("te_pa_k_lc_lines = yes", w.home)
+        run.run("te_pa_cards_refresh = yes", w.home)
         return w.home.lists.get("te_pa_lc_rows", [])
 
     def test_a_line_a_local_with_its_own_figures(self):
@@ -354,10 +354,9 @@ class CardLineTest(unittest.TestCase):
 
     def test_made_by_the_refresh_and_cleared_with_it(self):
         refresh = block(CARD_FX, "te_pa_cards_refresh")
-        self.assertIn("te_pa_k_lc_lines = yes", refresh)
-        self.assertLess(refresh.index("te_pa_cards_clear = yes"), refresh.index("te_pa_k_lc_lines = yes"))
-        self.assertIn("clear_variable_list = te_pa_lc_rows", block(CARD_FX, "te_pa_cards_clear"))
-        self.assertIn("clear_variable_list = te_pa_lc_rows", block(LC_FX, "te_pa_lc_teardown"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_lc_cards_due }", refresh)
+        self.assertIn("clear_variable_list = te_pa_lc_rows", refresh)
+        self.assertIn("clear_variable_list = te_pa_lc_rows", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_teardown"))
         # the click's refresh after a request
         self.assertIn("te_pa_cards_refresh_click = yes", block(SGUIS, "te_pa_lc_rq_sgui"))
         self.assertIn("te_pa_row_sync = yes", block(SGUIS, "te_pa_lc_rq_sgui"))
@@ -418,7 +417,7 @@ class ButtonTest(unittest.TestCase):
         # nothing is keyed by archetype any more, in the GUI, the loc or the script
         for rel in (STATE_GUI, SGUIS, LC_TR, LC_FX, "common/script_values/te_pa_lc_values.txt"):
             self.assertNotIn("te_pa_lc_rq_arch", read(rel), rel)
-        self.assertNotIn("random_political_movement", block(LC_FX, "te_pa_lc_rq_find"))
+        self.assertNotIn("random_political_movement", block(SGUIS, "te_pa_lc_rq_sgui"))
         # the trigger that finds the organization reads the request's generated key, written from the config's list
         self.assertIn("te_pa_gen_lc_rq_keyed = yes", block(LC_TR, "te_pa_lc_rq_is"))
         self.assertIn("te_pa_lc_rq_is = yes", block(LC_TR, "te_pa_lc_rq_row_is"))
@@ -529,9 +528,8 @@ class ButtonTest(unittest.TestCase):
         # and opens nothing
         sgui = flat(block(SGUIS, "te_pa_lc_rq_sgui"))
         self.assertIn("hidden_effect = { set_variable = te_pa_lc_rq_click if = { limit = { has_variable = "
-                      "te_pa_lc_rq_click } remove_variable = te_pa_lc_rq_click te_pa_lc_rq_find = yes "
-                      "scope:te_pa_lc_rq_mv ?= { if = { limit = { te_pa_lc_rq_can = yes } te_pa_lc_rq = yes "
-                      "te_pa_row_sync = yes } } te_pa_cards_refresh_click = yes } }", sgui)
+                      "te_pa_lc_rq_click } remove_variable = te_pa_lc_rq_click ", sgui)
+        self.assertIn("scope:te_pa_lc_rq_mv ?= { if = { limit = { te_pa_lc_rq_can = yes } ", sgui)
         w = world()
         for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
             w.states[s].vars["_pop"] = pop

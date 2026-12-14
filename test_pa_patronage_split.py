@@ -387,8 +387,8 @@ class OwnersReadTest(unittest.TestCase):
         self.assertIn("te_pa_gen_hq_find = yes", block(CORE_EFFECTS, "te_pa_hq_locate"))
         turn = block(CORE_EFFECTS, "te_pa_turn")
         self.assertIn("save_scope_as = te_pa_firm", turn[:turn.index("te_pa_hq_locate = yes")])
-        self.assertLess(turn.index("te_pa_hq_locate = yes"), turn.index("te_pa_read_main = yes"))
-        self.assertLess(turn.index("te_pa_read_main = yes"), turn.index("te_pa_gen_assess = yes"))
+        self.assertLess(turn.index("te_pa_hq_locate = yes"), turn.index("te_pa_gen_main_pick = yes"))
+        self.assertLess(turn.index("te_pa_gen_main_pick = yes"), turn.index("te_pa_gen_assess = yes"))
         self.assertLess(turn.index("te_pa_gen_assess = yes"), turn.index("te_pa_read_power = yes"))
 
     def test_the_kinds_and_their_groups(self):
@@ -403,7 +403,7 @@ class OwnersReadTest(unittest.TestCase):
         self.assertIn("clear_saved_scope = te_pa_own_found", read)
         for var in ("te_pa_own_cap", "te_pa_own_ari"):
             self.assertIn(f"remove_variable = {var}", read)
-        self.assertLess(read.index("te_pa_debug_own_read = yes"), read.index("remove_variable = te_pa_own_cap"))
+        self.assertLess(read.index("NOT = { has_global_variable = te_pa_sc_own_done }"), read.index("remove_variable = te_pa_own_cap"))
         # the owner's words where the rule is set down
         self.assertIn("rather than their usual in an abstract sense", text(CORE_EFFECTS))
         # the walk: the headquarters' state's pops that work there
@@ -414,7 +414,7 @@ class OwnersReadTest(unittest.TestCase):
         self.assertIn("workplace ?= { this = scope:te_pa_hq }", block(CORE_TRIGGERS, "te_pa_hq_employs"))
 
     def test_the_self_check(self):
-        check = block(DEBUG_EFFECTS, "te_pa_debug_own_read")
+        check = block(CORE_EFFECTS, "te_pa_own_read")
         self.assertIn("NOT = { has_global_variable = te_pa_sc_own_done }", check)
         self.assertIn("occupancy >= 0.5", check)
         self.assertIn("TE_SELF_CHECK OK owners_read", check)

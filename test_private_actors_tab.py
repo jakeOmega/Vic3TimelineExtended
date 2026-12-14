@@ -336,8 +336,8 @@ class StructureTest(unittest.TestCase):
         # the record: from the rows (so a concession kept quietly stays out), all three fields or none, after them
         fx = _no_comments(_read(os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")))
         refresh = _txt_block(fx, "te_pa_ab_refresh")
-        self.assertGreater(refresh.index("te_pa_ab_worst_write = yes"), refresh.rindex("LIST = te_pa_ab_out"))
-        write = _txt_block(fx, "te_pa_ab_worst_write")
+        self.assertGreater(refresh.index("te_pa_ab_worst_clear = yes"), refresh.rindex("LIST = te_pa_ab_out"))
+        write = _txt_block(fx, "te_pa_ab_refresh")
         self.assertIn("variable = te_pa_ab_out", write)
         self.assertIn("order_by = te_pa_ab_trouble_order", write)
         self.assertLess(write.index("te_pa_ab_worst_clear = yes"), write.index("ordered_in_list"))

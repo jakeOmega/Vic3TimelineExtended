@@ -79,7 +79,7 @@ class OperationTest(unittest.TestCase):
         self.assertIn("exists = scope:te_pa_fb_chosen", pick)
 
     def test_switching_starts_over(self):
-        switch = body(FB_E, "te_pa_fb_switch")
+        switch = body(FB_E, "te_pa_fb_launch")
         self.assertIn("set_variable = { name = iw_duration value = 0 }", switch)
         self.assertIn("covert_op_refresh_phase = yes", switch)
         self.assertIn("set_variable = { name = iw_fb_org value = scope:te_pa_fb_chosen }", switch)
@@ -251,7 +251,7 @@ class UndermineTest(unittest.TestCase):
         sg = read("common/scripted_guis/covert_warfare_sguis.txt")
         self.assertIn("te_pa_fb_launch = { K = ub TYPE = undermine_org ACTION = covert_undermine_org_action CODE = 19 }", sg)
         self.assertIn("te_pa_fb_launch = { K = fb TYPE = fund_org ACTION = covert_fund_org_action CODE = 18 }", sg)
-        self.assertIn("has_tag = iw_op_undermine_org", body(FB_E, "te_pa_fb_let_go"))
+        self.assertIn("has_tag = iw_op_undermine_org", body("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_suspend"))
 
 
 CH_E = "common/scripted_effects/cultural_hegemony_effects.txt"
@@ -410,7 +410,7 @@ class AbroadPopupTest(unittest.TestCase):
         self.assertIn("scope:iw_new_op ?= { te_pa_fb_pick = { K = $K$ } }", launch)
         self.assertIn("save_scope_as = te_pa_fb_chosen", launch)
         # an operation already running there turns to the organization
-        self.assertIn("te_pa_fb_switch = { K = $K$ }", launch)
+        self.assertIn("set_variable = { name = iw_fb_org value = scope:te_pa_fb_chosen }", launch)
 
     def test_no_cycle_left(self):
         for path in ("common/scripted_guis/covert_warfare_sguis.txt",

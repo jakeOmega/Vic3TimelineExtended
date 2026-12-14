@@ -139,7 +139,36 @@ te_pa_retrench_step = {
 		# (te_pa_cn_cut_weakest, te_pa_abroad_effects.txt); its quarter reads te_pa_retrench_cuts = { STAGE =
 		# te_pa_retrench_concession } for its upkeep (te_pa_cn_upkeep_value), as the other holdings' upkeep values do.
 		set_variable = { name = te_pa_retrench_month value = te_history_month_index }
-		te_pa_cn_cut_weakest = yes
+		# Company scope, te_pa_retrench_concession_cut (Task 8, § 11.1's last cut). Its weakest concession it still pays for out of
+		# its Funds is marked unpaid: its upkeep (te_pa_cn_upkeep_value) reads 0 while the firm retrenches, so it pays nothing
+		# and decays unpaid. One that pays for itself is left alone (te_pa_cn_weak_try).
+		save_scope_as = te_pa_cn_firm
+		owner = { save_scope_as = te_pa_home }
+		set_variable = { name = te_pa_cn_best value = 1000 }
+		clear_saved_scope = te_pa_cn_weak
+		if = {
+			limit = { has_global_variable_list = te_pa_concession_states }
+			every_in_global_list = {
+				variable = te_pa_concession_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_weak_try = { N = 1 }
+				te_pa_cn_weak_try = { N = 2 }
+			}
+		}
+		if = {
+			limit = { exists = scope:te_pa_cn_weak }
+			scope:te_pa_cn_weak = {
+				if = {
+					limit = { var:te_pa_cn_weak_n ?= 1 }
+					set_variable = { name = te_pa_c1_unpaid value = 1 }
+				}
+				else = {
+					set_variable = { name = te_pa_c2_unpaid value = 1 }
+				}
+				remove_variable = te_pa_cn_weak_n
+			}
+		}
+		remove_variable = te_pa_cn_best
 	}
 }
 
@@ -541,7 +570,24 @@ te_pa_relief_let_fail = {
 # cartel, the captured regulator, the press, the company town (Task 6's te_pa_town), the laboratory and the
 # foundation, whose state takes its new strength now; and (Task 9) each of its concessions abroad.
 te_pa_holdings_scale = {
-	te_pa_cn_scale = { KEEP = $KEEP$ }
+	# Company scope (Task 8's te_pa_holdings_scale): each of its concessions keeps KEEP of its strength.
+	save_scope_as = te_pa_cn_firm
+	owner = { save_scope_as = te_pa_home }
+	if = {
+		limit = { has_global_variable_list = te_pa_concession_states }
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { te_pa_cn_holds_firm = yes }
+			if = {
+				limit = { te_pa_cn_slot_of = { N = 1 } }
+				set_variable = { name = te_pa_c1_str value = { value = var:te_pa_c1_str multiply = $KEEP$ } }
+			}
+			if = {
+				limit = { te_pa_cn_slot_of = { N = 2 } }
+				set_variable = { name = te_pa_c2_str value = { value = var:te_pa_c2_str multiply = $KEEP$ } }
+			}
+		}
+	}
 	te_pa_holding_scale_one = { H = cartel KEEP = $KEEP$ }
 	te_pa_holding_scale_one = { H = reg KEEP = $KEEP$ }
 	te_pa_holding_scale_one = { H = press KEEP = $KEEP$ }

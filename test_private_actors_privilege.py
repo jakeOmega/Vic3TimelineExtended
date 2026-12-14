@@ -176,7 +176,7 @@ class PrivilegeTest(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertAlmostEqual(self.at("te_pa_cn_priv_week_value", slot(code, levels=4)) * weeks, up * 0.75)
         # the levels are read only where a basis licenses real investment, and only in the quarter's pay_write
-        write = block(self.effects, "te_pa_cn_pay_write")
+        write = block(self.effects, "te_pa_cn_slot_quarter")
         read = write.index("te_pa_gen_cn_owned_levels")
         limit = write.rindex("limit = {", 0, read)
         self.assertIn("var:te_pa_cn_w_basis >= 1", write[limit:read])
@@ -200,11 +200,10 @@ class PrivilegeTest(unittest.TestCase):
                 self.assertEqual(self.at("te_pa_cn_trade_week_value", slot(code, kind=2)), 0)
         self.assertEqual(self.at("te_pa_cn_priv_week_value", slot(2, s=0, levels=4)), 0)
         quarter = block(self.effects, "te_pa_cn_slot_quarter")
-        self.assertLess(quarter.index("te_pa_cn_basis_read = { N = $N$ }"),
-                        quarter.index("te_pa_cn_pay_write = { N = $N$ }"))
-        self.assertLess(quarter.index("te_pa_cn_pay_write = { N = $N$ }"), quarter.index("te_pa_cn_save = { N = $N$ }"))
-        for name in ("te_pa_cn_pay_write", "te_pa_cn_pay"):
-            self.assertNotIn("te_pa_cn_has_basis", block(self.effects, name), "the saved basis is last quarter's")
+        self.assertLess(quarter.index("te_pa_cn_basis_write = yes"), quarter.index("set_variable = { name = te_pa_cn_w_pw value = te_pa_cn_priv_week_value }"))
+        self.assertLess(quarter.index("set_variable = { name = te_pa_cn_w_pw value = te_pa_cn_priv_week_value }"), quarter.index("te_pa_cn_save = { N = $N$ }"))
+        for body in (quarter, block(text(STRENGTH_EFFECTS), "te_pa_cn_strength_step")):
+            self.assertNotIn("te_pa_cn_has_basis", body, "the saved basis is last quarter's")
         for name in ("te_pa_cn_priv_week_value", "te_pa_cn_trade_week_value", "te_pa_cn_priv_mult_value"):
             self.assertNotIn("te_pa_cn_has_basis", block(text(VALUES), name))
 
@@ -221,7 +220,7 @@ class PrivilegeTest(unittest.TestCase):
         # well under privilege at the same strength
         self.assertLess(0.5, float(self.values["te_pa_cn_priv_mult_base"][1]))
         # kept quietly, it pays no trade (its home believes it closed, and a post would name the firm)
-        write = block(self.effects, "te_pa_cn_pay_write")
+        write = block(self.effects, "te_pa_cn_slot_quarter")
         tw = write.index("name = te_pa_cn_w_tw value = te_pa_cn_trade_week_value")
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", write[write.rindex("limit = {", 0, tw):tw])
 
@@ -261,8 +260,8 @@ class PayTest(unittest.TestCase):
     def test_privilege_is_paid_as_concessions_income(self):
         # paid once a quarter, from the strength step that charges its upkeep (PaidQuarterTest)
         step = block(text(STRENGTH_EFFECTS), "te_pa_cn_strength_step")
-        self.assertEqual(step.count("te_pa_cn_pay = { N = $N$ }"), 1)
-        body = block(self.effects, "te_pa_cn_pay")
+        self.assertEqual(step.count("te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }"), 1)
+        body = step
         firm = body.index("scope:te_pa_cn_firm = {")
         income = body.index("te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }")
         self.assertLess(firm, income)
@@ -283,7 +282,7 @@ class PayTest(unittest.TestCase):
                           block(self.effects, "te_pa_cn_save"))
 
     def test_trade_is_its_own_source(self):
-        body = block(self.effects, "te_pa_cn_pay")
+        body = block(text(STRENGTH_EFFECTS), "te_pa_cn_strength_step")
         self.assertIn("te_pa_income = { AMOUNT = te_pa_cn_trade_paid_value SRC = trade }", body)
         paid = block(text(VALUES), "te_pa_cn_trade_paid_value")
         self.assertIn("var:te_pa_cn_w_tw", paid)
@@ -303,8 +302,15 @@ class PayTest(unittest.TestCase):
 
     def test_the_host_pays_only_through_its_budget(self):
         # Review Focus 4: an empty treasury is ordinary debt; nothing takes the money another way
-        for name in ("te_pa_cn_host_refresh", "te_pa_cn_host_add", "te_pa_cn_pay", "te_pa_cn_pay_write"):
-            body = block(self.effects, name)
+        quarter = block(text(CORE_EFFECTS), "te_pa_quarter")
+        step = block(text(STRENGTH_EFFECTS), "te_pa_cn_strength_step")
+        # the host's refresh in its quarter, and the pay in the step (whose spends are the firm's upkeep)
+        parts = {"refresh": quarter[quarter.index("save_scope_as = te_pa_cn_payer"):
+                                     quarter.index("add_modifier = { name = te_pa_cn_host_privileges")],
+                 "te_pa_cn_host_add": block(self.effects, "te_pa_cn_host_add"),
+                 "pay": step[step.index("te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }"):step.index("name = te_pa_inc_conc_hid_acc add")],
+                 "te_pa_cn_slot_quarter": block(self.effects, "te_pa_cn_slot_quarter")}
+        for name, body in parts.items():
             with self.subTest(effect=name):
                 for bad in ("add_treasury", "te_pa_spend_funds", "add_investment_pool"):
                     self.assertNotIn(bad, body)
@@ -319,8 +325,8 @@ class PayTest(unittest.TestCase):
         self.assertRegex(loc, rf'\n {MODIFIER}_desc:0 "')
 
     def test_the_host_modifier_follows_the_pattern(self):
-        body = block(self.effects, "te_pa_cn_host_refresh")
-        self.assertIn("save_scope_as = te_pa_cn_payer", body)
+        quarter = block(text(CORE_EFFECTS), "te_pa_quarter")
+        body = quarter[quarter.index("save_scope_as = te_pa_cn_payer"):]
         zero = body.index("set_variable = { name = te_pa_cn_priv_wk value = 0 }")
         walk_at = body.index("every_in_global_list = {")
         self.assertLess(zero, walk_at)
@@ -339,13 +345,9 @@ class PayTest(unittest.TestCase):
             for key, _op, value in walk(parse(path.relative_to(ROOT))):
                 if key == "add_modifier" and isinstance(value, (dict, list)) and get(value, "name") == MODIFIER:
                     sites.append(path.name)
-        self.assertEqual(sites, ["te_pa_abroad_effects.txt"])
-        # called once, from each country's own quarter, after the Abroad rows
-        quarter = block(text(CORE_EFFECTS), "te_pa_quarter")
-        self.assertLess(quarter.index("te_pa_ab_refresh = yes"), quarter.index("te_pa_cn_host_refresh = yes"))
-        calls = [p.name for p in sorted((ROOT / "common").rglob("*.txt"))
-                 if "te_pa_cn_host_refresh = yes" in p.read_text(encoding="utf-8-sig")]
-        self.assertEqual(calls, ["te_pa_core_effects.txt"])
+        self.assertEqual(len(sites), 1)
+        # in each country's own quarter, after the Abroad rows
+        self.assertLess(quarter.index("te_pa_ab_refresh = yes"), quarter.index("save_scope_as = te_pa_cn_payer"))
         # each standing slot of another home's, written lately, adds what it pays a week
         add_body = block(self.effects, "te_pa_cn_host_add")
         for needed in ("var:te_pa_c$N$_pw > 0", "var:te_pa_c$N$_str > 0", "has_variable = te_pa_c$N$_home",
@@ -357,8 +359,10 @@ class PayTest(unittest.TestCase):
     def test_no_walk_misses_a_state_while_the_index_is_missing(self):
         # the rule off, on and off again within a quarter: the state pulse puts the modifiers back on states the index
         # the first teardown cleared no longer lists; the host's refresh and the teardown's world walk rebuild it first
-        refresh = block(self.effects, "te_pa_cn_host_refresh")
-        self.assertLess(refresh.index("te_pa_cn_index_check = yes"), refresh.index("every_in_global_list = {"))
+        refresh = block(text(CORE_EFFECTS), "te_pa_quarter")
+        payer = refresh.index("save_scope_as = te_pa_cn_payer")
+        self.assertLess(refresh.index("te_pa_cn_index_check = yes"), payer)
+        self.assertLess(payer, refresh.index("every_in_global_list = {", payer))
         teardown = block(self.effects, "te_pa_abroad_teardown")
         latch = teardown.index("set_global_variable = { name = te_pa_cn_torn value = 1 }")
         check = teardown.index("te_pa_cn_index_check = yes")
@@ -431,7 +435,7 @@ class ExpelReasonTest(unittest.TestCase):
         limit = declare[declare.index("limit = {"):declare.index("te_pa_ex_declare = { N = $N$ WHY = 5 }")]
         self.assertEqual(sorted(re.findall(r"te_pa_ex_cost_part > (\w+)", limit)),
                          ["te_pa_ex_firm_part", "te_pa_ex_gov_part", "te_pa_ex_law_part", "te_pa_ex_trouble_part"])
-        best = block(text(EFFECTS), "te_pa_ex_ai_quarter")
+        best = block(text(CORE_EFFECTS), "te_pa_quarter")
         self.assertIn("set_variable = { name = te_pa_ex_best value = te_pa_ex_line }", best)
         self.assertIn("limit = { var:te_pa_ex_try > scope:te_pa_ex_host.var:te_pa_ex_best }", text(EFFECTS))
 
@@ -537,13 +541,13 @@ class PaidQuarterTest(unittest.TestCase):
         return upk, pw, tw, need
 
     def test_the_quarter_is_priced_before_its_upkeep_is_charged(self):
-        order = [self.quarter.index(x) for x in ("te_pa_cn_basis_read = { N = $N$ }", "te_pa_cn_pay_write = { N = $N$ }",
+        order = [self.quarter.index(x) for x in ("te_pa_cn_basis_write = yes", "set_variable = { name = te_pa_cn_w_pw value = te_pa_cn_priv_week_value }",
                                                  "te_pa_cn_strength_step = { N = $N$ }", "te_pa_cn_save = { N = $N$ }")]
         self.assertEqual(order, sorted(order))
-        self.assertNotIn("te_pa_cn_pay = { N = $N$ }", self.quarter)
+        self.assertNotIn("te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }", self.quarter)
         # the step: what the firm needs staged, the pay before the spend, under the test that it can settle
         need = self.step.index("name = te_pa_cn_need value = te_pa_cn_settle_need_value")
-        pay = self.step.index("te_pa_cn_pay = { N = $N$ }")
+        pay = self.step.index("save_scope_as = te_pa_cn_state")
         spend = self.step.index("te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }")
         self.assertLess(need, pay)
         self.assertLess(pay, spend)
@@ -551,12 +555,8 @@ class PaidQuarterTest(unittest.TestCase):
         self.assertIn("var:te_pa_c$N$_upk > 0", limit)
         self.assertIn("scope:te_pa_cn_firm = { te_pa_v_funds >= scope:te_pa_cn_state.var:te_pa_cn_need }", limit)
         self.assertIn("remove_variable = te_pa_cn_need", self.step)
-        # the step is the pay's one caller
-        calls = [p.name for p in sorted((ROOT / "common").rglob("*.txt"))
-                 if "te_pa_cn_pay = { N = $N$ }" in p.read_text(encoding="utf-8-sig")]
-        self.assertEqual(calls, ["te_pa_strength_effects.txt"])
         # pay_write prices it at the strength the quarter starts at, the one the step charges the upkeep at
-        write = block(self.effects, "te_pa_cn_pay_write")
+        write = block(self.effects, "te_pa_cn_slot_quarter")
         self.assertIn("set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }", write)
         self.assertIn("set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }",
                       self.step[:self.step.index("te_pa_cn_upkeep_value")])
@@ -582,7 +582,7 @@ class PaidQuarterTest(unittest.TestCase):
         self.assertAlmostEqual(need, upk * 0.25)
         self.assertGreater(need, 0, "Funds at 0 are below it: the pay's test fails, and so the quarter is unpaid")
         # the cn_privilege_cost self-check arms on the host's sum of what its slots pay, so never on an unpaid one
-        self.assertIn("var:te_pa_cn_priv_wk >= 1", block(self.effects, "te_pa_cn_priv_debug_arm"))
+        self.assertIn("var:te_pa_cn_priv_wk >= 1", block(text(CORE_EFFECTS), "te_pa_quarter"))
 
     def test_a_concession_that_covers_its_upkeep_keeps_itself(self):
         weeks = self.at("te_pa_cn_weeks_quarter", {})
@@ -627,7 +627,7 @@ class PaidQuarterTest(unittest.TestCase):
         self.assertIn("te_pa_c<N>_sf", self.effects[:self.effects.index("te_pa_do_open_concession = {")])
 
     def test_income_and_spending_stay_gross(self):
-        pay = block(self.effects, "te_pa_cn_pay")
+        pay = self.step
         self.assertIn("te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }", pay)
         self.assertIn("te_pa_income = { AMOUNT = te_pa_cn_trade_paid_value SRC = trade }", pay)
         # the whole upkeep is spent: the staged amount is the slot's upkeep, never netted against the pay
@@ -649,20 +649,20 @@ class SelfCheckTest(unittest.TestCase):
         effects = text(EFFECTS)
         self.assertIn("TE_SELF_CHECK OK cn_privilege_cost", effects)
         self.assertIn("TE_SELF_CHECK BROKEN cn_privilege_cost", effects)
-        refresh = block(effects, "te_pa_cn_host_refresh")
-        arm = refresh.index("te_pa_cn_priv_debug_arm = yes")
+        refresh = block(text(CORE_EFFECTS), "te_pa_quarter")
+        arm = refresh.index("set_global_variable = { name = te_pa_sc_cnp_armed value = 1 }")
         self.assertLess(arm, refresh.index(f"remove_modifier = {MODIFIER}"))
-        armer = block(effects, "te_pa_cn_priv_debug_arm")
+        armer = refresh[refresh.rindex("limit = {", 0, arm):arm]
         self.assertIn(f"NOT = {{ has_modifier = {MODIFIER} }}", armer, "a first application, or before is stale")
         self.assertIn("var:te_pa_cn_priv_wk >= 1", armer)
-        self.assertIn("te_pa_cn_priv_debug_read = yes", block(effects, "te_pa_ex_monthly"))
+        self.assertIn("te_pa_cn_priv_debug_read = yes", block(text(CORE_EFFECTS), "te_pa_monthly"))
         reader = block(effects, "te_pa_cn_priv_debug_read")
         for word in ("owned=", "of=", "levels=", "want=", "before=", "after="):
             self.assertIn(word, reader)
         self.assertIn("modifier:country_te_budget_expense_energy_industry_add",
                       block(text(VALUES), "te_pa_cn_priv_mirror_read"))
         # the owned-levels count (fact 5) gathered where the levels are read
-        self.assertIn("te_pa_cn_priv_debug_seen = yes", block(effects, "te_pa_cn_pay_write"))
+        self.assertIn("has_global_variable = te_pa_sc_cnp_lv_wait", block(effects, "te_pa_cn_slot_quarter"))
         self.assertRegex(text(PLAYTEST), r"\| `cn_privilege_cost`")
 
     def test_the_line_says_when_it_tested_no_owned_levels(self):
@@ -682,7 +682,7 @@ class SelfCheckTest(unittest.TestCase):
         self.assertIn("TE_SELF_CHECK OK cn_privilege_cost levels_read=untested ", get(untested, "debug_log"))
         self.assertIn("TE_SELF_CHECK BROKEN cn_privilege_cost ", get(broken, "debug_log"))
         self.assertEqual(get(untested, "set_global_variable"), {"name": ("=", "te_pa_sc_cnp_lv_wait"), "value": ("=", "1")})
-        seen = block(effects, "te_pa_cn_priv_debug_seen")
+        seen = block(effects, "te_pa_cn_slot_quarter")
         info = seen[:seen.index("TE_PA_INFO cn_privilege_cost_levels")]
         for needed in ("has_global_variable = te_pa_sc_cnp_lv_wait", "var:te_pa_cn_lv_now > 0",
                        "remove_global_variable = te_pa_sc_cnp_lv_wait"):

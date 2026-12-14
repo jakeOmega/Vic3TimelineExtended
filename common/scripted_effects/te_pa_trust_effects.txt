@@ -81,7 +81,80 @@ te_pa_act = {
 		te_pa_drop = { VAR = te_pa_g_labor_enacting }
 	}
 	# The third pass's laws track (te_pa_campaign_effects.txt): the law it would petition for, and its campaign for it.
-	te_pa_camp_turn = yes
+	# Company scope (scope:te_pa_firm the firm, scope:te_pa_home its country). The law it would petition for is read; a
+	# campaign for another law, or for none, ends; one begins where the firm would petition for a law it cannot petition
+	# for now (not ripe, the country's wait, its Connections, another petition under way), so a firm whose law is ripe at
+	# once petitions with no campaign line before it; the campaign's readings are taken for the page.
+	# Company scope. The law its goal would petition for now (te_pa_pt_pick's law asks, in its order), or none.
+	te_pa_drop = { VAR = te_pa_want_law }
+	te_pa_drop = { VAR = te_pa_want_ask }
+	if = {
+		limit = {
+			var:te_pa_goal ?= 4
+			te_pa_pt_ask_law = yes
+		}
+		set_variable = { name = te_pa_want_ask value = 1 }
+		set_variable = { name = te_pa_want_law value = var:te_pa_g_law_best_law }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 1
+			te_pa_pt_ask_input_tariff = no
+			te_pa_pt_ask_antitrust = yes
+		}
+		set_variable = { name = te_pa_want_ask value = 4 }
+		set_variable = { name = te_pa_want_law value = te_pa_gen_law_index_law_trust_busting }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 6
+			te_pa_pt_ask_labor = yes
+		}
+		set_variable = { name = te_pa_want_ask value = 5 }
+		set_variable = { name = te_pa_want_law value = var:te_pa_g_labor_best_law }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_camp_law
+			te_pa_camp_keeps = no
+		}
+		# Company scope (scope:te_pa_home its country). The campaign ends: 182 where its law is in force, 181 otherwise (its
+		# goal or its pick changed).
+		save_scope_as = te_pa_cl_firm
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_cl_law value = scope:te_pa_cl_firm.var:te_pa_camp_law }
+		}
+		if = {
+			limit = { scope:te_pa_home = { te_pa_camp_law_won = yes } }
+			te_pa_camp_line = { VERB = 182 }
+		}
+		else = {
+			te_pa_camp_line = { VERB = 181 }
+		}
+		scope:te_pa_home = { remove_variable = te_pa_cl_law }
+		te_pa_camp_drop = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_pa_camp_law }
+			te_pa_camp_may_begin = yes
+			te_pa_can_declare_law = no
+		}
+		# Company scope (scope:te_pa_home its country). The campaign begins (verb 180, the law named).
+		set_variable = { name = te_pa_camp_law value = var:te_pa_want_law }
+		set_variable = { name = te_pa_camp_ask value = var:te_pa_want_ask }
+		set_variable = { name = te_pa_camp_month value = te_history_month_index }
+		te_pa_camp_line = { VERB = 180 }
+		# The law_camp_chance self-check reads its first reading (te_pa_debug_effects.txt).
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_cc_done } }
+			set_variable = { name = te_pa_sc_cc_first value = 1 }
+		}
+	}
+	if = {
+		limit = { has_variable = te_pa_camp_law }
+		te_pa_camp_read = yes
+	}
 	if = {
 		limit = { var:te_pa_goal ?= 1 }
 		# Cheaper Inputs (§ 6.3): a buyer of a proven cartel's good petitions the state to sue it (a declared move, Task 4b);
@@ -203,7 +276,37 @@ te_pa_act = {
 	else_if = {
 		limit = { var:te_pa_goal ?= 3 }
 		save_scope_as = te_pa_cn_firm
-		te_pa_act_abroad = yes
+		# Company scope, the turn. Its most troubled concession's answer: first the petition for protection (§ 7.4, Task 10's
+		# kind protection: at Trouble 60 or a declared expulsion), then hired force for a forceful executive (and for anyone
+		# but a pacifist once a bribe is working or can't be paid), else bribes, else "a friendlier government" (§ 8.6, Task
+		# 10): secret campaign money in the host for its side least hostile to foreign property (te_pa_protect_effects.txt).
+		# Each reads te_pa_cn_answerable, which reads the worst concession's slot again as this firm's (scope:te_pa_cn_firm,
+		# which te_pa_act saves before it calls this list).
+		# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+		te_pa_note_short = { VERB = hire_force }
+		te_pa_note_short = { VERB = bribe }
+		te_pa_note_short = { VERB = cm_abroad }
+		if = {
+			limit = { te_pa_can_declare_protection = yes }
+			# Company scope, the turn (first in te_pa_act_abroad). Its most troubled concession's state is the move's target;
+			# its rank is its goal score with its executive's group and its posture's weight (step 8 of the frame).
+			te_pa_move_ask_clear = yes
+			var:te_pa_cn_worst ?= { save_scope_as = te_pa_move_nom_target }
+			set_variable = { name = te_pa_move_nom_rank value = te_pa_pr_rank_value }
+			te_pa_move_nominate = { KIND = protection }
+		}
+		else_if = {
+			limit = { te_pa_can_hire_force = yes }
+			te_pa_do_hire_force = yes
+		}
+		else_if = {
+			limit = { te_pa_can_bribe = yes }
+			te_pa_do_bribe = yes
+		}
+		else_if = {
+			limit = { te_pa_can_cm_abroad = yes }
+			te_pa_do_cm_abroad = yes
+		}
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 4 }
@@ -228,7 +331,25 @@ te_pa_act = {
 			scope:te_pa_home = {
 				set_variable = { name = te_pa_speed_law value = te_pa_gen_enacting_law_index }
 				set_variable = { name = te_pa_speed_law_month value = te_history_month_index }
-				te_pa_debug_progress_arm = yes
+				# law_progress (probe 10), armed in country scope inside te_pa_do_speed just before the first add_law_progress: the
+				# law (the table's number), the enactment's phase and setbacks before it, and whether a firm set the same law back in
+				# the last year (te_pa_stall_law_recent: "a setback and progress in one year"). Degenerate inputs left out: an
+				# enactment one setback from failing, which a natural setback could end.
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pa_sc_prog_done }
+						NOT = { has_global_variable = te_pa_sc_prog_armed }
+						te_pa_gen_enacting_law_index > 0
+						enactment_setback_count < max_setbacks_minus_one
+					}
+					set_global_variable = { name = te_pa_sc_prog_armed value = 1 }
+					set_global_variable = { name = te_pa_sc_prog_country value = this }
+					set_global_variable = { name = te_pa_sc_prog_month value = te_history_month_index }
+					set_global_variable = { name = te_pa_sc_prog_phase0 value = te_pa_sc_phase_value }
+					set_global_variable = { name = te_pa_sc_prog_setbacks0 value = te_pa_sc_setbacks_value }
+					set_global_variable = { name = te_pa_sc_prog_with_setback value = te_pa_stall_law_recent }
+					set_variable = { name = te_pa_sc_prog_law value = te_pa_gen_enacting_law_index }
+				}
 				add_law_progress = te_pa_speed_progress
 			}
 			save_scope_as = te_pa_l_actor
@@ -1164,7 +1285,14 @@ te_pa_state_monthly = {
 			te_pa_gen_lc_any_here = yes
 			te_pa_on = yes
 		}
-		te_pa_lc_state_monthly = yes
+		# Each key's local here that no longer stands in its holder's state ends (its holder's organization cannot reach it),
+		# unless the state is held in a civil war by the uprising against its holder (te_pa_lc_held_in_war): it waits, its
+		# modifier off, for the war's end (te_pa_lc_cw_take where the uprising won). A local whose holder is gone ends. Then each
+		# key's modifier is removed and re-added at its local's multiplier while the local stands in its holder's state and its
+		# organization is open (te_pa_gen_lc_refresh, the one refresh site; te_pa_lc_on).
+		te_pa_gen_lc_each = { DO = te_pa_lc_state_one }
+		te_pa_gen_lc_each = { DO = te_pa_lc_sc_one }
+		te_pa_gen_lc_refresh = yes
 	}
 	# Organizations A2b: a Union's Sabotage at a firm's seat ends where the state changes owner (A2b's review,
 	# te_pa_orgv_effects.txt).
@@ -1393,7 +1521,13 @@ te_pa_answer_charter_refuse = {
 te_pa_answer_suit_grant = {
 	if = {
 		limit = { scope:te_pa_mv_target ?= { te_pa_sa_suable = yes } }
-		te_pa_fv_suit_asked = yes
+		# Company scope, the petitioner (a buyer seeking Cheaper Inputs), the suit petition's Grant (te_pa_answer_suit_grant,
+		# before the case begins): twice the base, at once, and stamped so the case's own earn passes it over.
+		custom_tooltip = {
+			text = te_pa_fv_suit_asked_tt
+			set_variable = { name = te_pa_fv_suit_month value = te_history_month_index }
+			te_pa_fv_petition_paid = { PTS = te_pa_fv_pts_suit }
+		}
 		custom_tooltip = {
 			text = te_pa_answer_suit_grant_tt
 			scope:te_pa_mv_target = { te_pa_case_begin = yes }
@@ -1441,7 +1575,17 @@ te_pa_charter_grant = {
 		}
 		te_pa_conn_set = { TO = te_pa_conn_after_charter WHY = ev }
 		te_pa_gen_charter_grant = yes
-		te_pa_debug_charter_arm = yes
+		# charter_monopoly (Task 4b), armed in company scope inside te_pa_charter_grant, just after the first charter's
+		# add_company_monopoly (an effect's result may not be read in the block that makes it, so the read waits a month).
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_charter_done }
+				NOT = { has_global_variable = te_pa_sc_charter_armed }
+			}
+			set_global_variable = { name = te_pa_sc_charter_armed value = 1 }
+			set_global_variable = { name = te_pa_sc_charter_firm value = this }
+			set_global_variable = { name = te_pa_sc_charter_month value = te_history_month_index }
+		}
 	}
 }
 

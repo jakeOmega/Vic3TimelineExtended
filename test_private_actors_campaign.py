@@ -215,11 +215,12 @@ class ChanceReadTest(unittest.TestCase):
 class CampaignStateTest(unittest.TestCase):
     def test_the_turn_reads_it_before_the_goals_verbs(self):
         act = block(TRUST_EFFECTS, "te_pa_act")
-        self.assertLess(act.index("has_variable = te_pa_sb_town_owed"), act.index("te_pa_camp_turn = yes"))
-        self.assertLess(act.index("te_pa_camp_turn = yes"), act.index("te_pa_note_short = { VERB = press_cartel }"))
+        self.assertLess(act.index("has_variable = te_pa_sb_town_owed"), act.index("te_pa_drop = { VAR = te_pa_want_law }"))
+        self.assertLess(act.index("te_pa_drop = { VAR = te_pa_want_law }"),
+                        act.index("te_pa_note_short = { VERB = press_cartel }"))
 
     def test_it_begins_only_where_the_firm_cannot_petition_now(self):
-        turn = block(CAMP_EFFECTS, "te_pa_camp_turn")
+        turn = block(TRUST_EFFECTS, "te_pa_act")
         self.assertRegex(turn, r"NOT = \{ has_variable = te_pa_camp_law \}\s*te_pa_camp_may_begin = yes\s*"
                                r"te_pa_can_declare_law = no")
         may = block(CAMP_TRIGGERS, "te_pa_camp_may_begin")
@@ -231,7 +232,7 @@ class CampaignStateTest(unittest.TestCase):
             self.assertNotIn(absent, may)
 
     def test_the_want_is_the_petitions_law(self):
-        pick = block(CAMP_EFFECTS, "te_pa_want_pick")
+        pick = block(TRUST_EFFECTS, "te_pa_act")
         for goal, ask, law in (("4", "1", "var:te_pa_g_law_best_law"),
                                ("1", "4", "te_pa_gen_law_index_law_trust_busting"),
                                ("6", "5", "var:te_pa_g_labor_best_law")):
@@ -244,10 +245,10 @@ class CampaignStateTest(unittest.TestCase):
             self.assertIn(f"name = te_pa_move_law value = {law}", petition)
 
     def test_its_lines(self):
-        end = block(CAMP_EFFECTS, "te_pa_camp_end")
+        end = block(TRUST_EFFECTS, "te_pa_act")
         self.assertRegex(end, r"te_pa_camp_law_won = yes \} \}\s*te_pa_camp_line = \{ VERB = 182 \}")
         self.assertIn("te_pa_camp_line = { VERB = 181 }", end)
-        self.assertIn("te_pa_camp_line = { VERB = 180 }", block(CAMP_EFFECTS, "te_pa_camp_begin"))
+        self.assertIn("te_pa_camp_line = { VERB = 180 }", block(TRUST_EFFECTS, "te_pa_act"))
         custom = text(CUSTOM_LOC)
         for verb in (180, 181, 182):
             self.assertIn(f"localization_key = te_pa_ledger_verb_{verb}", custom)
@@ -256,7 +257,7 @@ class CampaignStateTest(unittest.TestCase):
         opened = block(POLITICS_EFFECTS, "te_pa_pt_open")
         self.assertIn("scope:te_pa_pt_new = { te_pa_camp_to_petition = yes }", opened)
         self.assertNotIn("te_pa_camp_line", block(CAMP_EFFECTS, "te_pa_camp_to_petition"))
-        self.assertIn("te_pa_camp_clear = yes", block(POLITICS_EFFECTS, "te_pa_politics_clear"))
+        self.assertIn("te_pa_camp_drop = yes", block(POLITICS_EFFECTS, "te_pa_politics_clear"))
         drop = block(CAMP_EFFECTS, "te_pa_camp_drop")
         sets = set(re.findall(r"set_variable = \{ name = (te_pa_camp_\w+)", text(CAMP_EFFECTS)))
         for var in sets:
@@ -421,7 +422,7 @@ class OwnershipEndedTest(unittest.TestCase):
         money = block(CAMP_VALUES, "te_pa_camp_money_value")
         self.assertIn("if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 1 }", money)
         self.assertIn("set_variable = { name = te_pa_camp_money_shown value = te_pa_camp_money_value }",
-                      block(CAMP_EFFECTS, "te_pa_camp_row_sync"))
+                      block(CORE_EFFECTS, "te_pa_row_sync"))
         loc = text("localization/english/te_miscellaneous_l_english.yml")
         line = re.search(r"(?m)^ te_pa_aw_camp:0 \"(.*)\"$", loc).group(1)
         self.assertIn("te_pa_camp_money_line", line)
@@ -574,7 +575,7 @@ class MovementMoneyTest(unittest.TestCase):
                              ("te_pa_camp_mv_floor", "0.05")):
             self.assertRegex(values, rf"(?m)^{name} = {re.escape(number)}$")
         # signed by the side: the stage is the units times the sign
-        spend = block(CAMP_EFFECTS, "te_pa_camp_mv_spend")
+        spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
         self.assertIn("change_variable = { name = te_pa_cm_stage multiply = scope:te_pa_stake_firm.var:te_pa_cm_mv_sign }",
                       spend)
 
@@ -607,12 +608,12 @@ class MovementMoneyTest(unittest.TestCase):
         self.assertIn("te_pa_gen_mv_fundable = yes", counts)
         # the spend site: momentum, then a movement, then patronage, each only once the money is spent
         site = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
-        self.assertLess(site.index("var:te_pa_spent ?= 1"), site.index("te_pa_camp_mv_spend = yes"))
+        self.assertLess(site.index("var:te_pa_spent ?= 1"), site.index("set_variable = { name = te_pa_cm_stage value = scope:te_pa_stake_firm.var:te_pa_cm_units }"))
         self.assertLess(site.index("exists = scope:te_pa_cm_party"), site.index("exists = scope:te_pa_cm_mv"))
         self.assertLess(site.index("exists = scope:te_pa_cm_mv"), site.index("exists = scope:te_pa_cm_ig"))
 
     def test_secrecy(self):
-        spend = block(CAMP_EFFECTS, "te_pa_camp_mv_spend")
+        spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
         self.assertRegex(spend, r"limit = \{ var:te_pa_cm_hidden > 0 \}\s*te_pa_gen_cmv_add = yes")
         self.assertIn("te_pa_cm_mv_secret_units", block(CAMP_EFFECTS, "te_pa_cmv_add_one"))
         self.assertIn("multiply = te_pa_v_cm_mv_sign", block(CAMP_VALUES, "te_pa_cm_mv_secret_units"))
@@ -622,17 +623,18 @@ class MovementMoneyTest(unittest.TestCase):
         expose = block(POLITICS_EFFECTS, "te_pa_expose_cm")
         self.assertLess(expose.index("te_pa_gen_cms_take = yes"), expose.index("te_pa_gen_cmv_take = yes"))
         take = block(CAMP_EFFECTS, "te_pa_cmv_take_one")
-        self.assertIn("te_pa_mvm_take_one = { MV = $MV$ }", take)
+        # the movement's total loses what this firm staged in it
+        self.assertIn("change_variable = { name = te_pa_mvt_$MV$ subtract = te_pa_v_cm_stage }", take)
         self.assertIn("remove_variable = te_pa_cmv_$MV$", take)
         firm_quarter = block(POLITICS_EFFECTS, "te_pa_politics_firm_quarter")
         self.assertIn("te_pa_gen_cmv_quarter = yes", firm_quarter)
         self.assertIn("te_pa_gen_cmv_clear = yes", firm_quarter)
-        self.assertIn("te_pa_gen_cmv_clear = yes", block(CAMP_EFFECTS, "te_pa_camp_clear"))
+        self.assertIn("te_pa_gen_cmv_clear = yes", block(POLITICS_EFFECTS, "te_pa_politics_clear"))
 
     def test_the_ledger_lines(self):
         import gen_ai_probe
 
-        spend = block(CAMP_EFFECTS, "te_pa_camp_mv_spend")
+        spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
         self.assertRegex(spend, r"var:te_pa_cm_mv_sign \?= 1 \}\s*te_pa_camp_mv_lines = \{ VERB = 183 \}")
         self.assertIn("te_pa_camp_mv_lines = { VERB = 184 }", spend)
         finder = block(CAMP_EFFECTS, "te_pa_camp_ledger_replacing")
@@ -650,14 +652,13 @@ class MovementMoneyTest(unittest.TestCase):
 
     def test_the_rule_off_and_the_rows(self):
         teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
-        self.assertIn("te_pa_camp_teardown = yes", teardown)
-        down = block(CAMP_EFFECTS, "te_pa_camp_teardown")
+        down = teardown
         self.assertIn("te_pa_gen_mvm_remove_all = yes", down)
         self.assertIn("te_pa_mv_view_clear = yes", down)
         # the totals stay, so the next quarter after the rule comes back re-applies them, as patronage's
         self.assertNotIn("te_pa_mvt_", down)
         refresh = block(POLITICS_EFFECTS, "te_pa_pol_refresh")
-        self.assertLess(refresh.index("te_pa_gen_pol_view_rebuild = yes"), refresh.index("te_pa_mv_view_refresh = yes"))
+        self.assertLess(refresh.index("te_pa_gen_pol_view_rebuild = yes"), refresh.index("te_pa_mv_view_clear = yes"))
         gui = pa_gui(ROOT)
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_mv_view')]\"", gui)
         self.assertIn("IsDataModelEmpty( Country.MakeScope.GetList('te_pa_mv_view') )", gui)
@@ -679,19 +680,21 @@ class SelfCheckTest(unittest.TestCase):
 
     def test_both_log_ok_and_broken_and_are_listed_with_a_fallback(self):
         debug = text(DEBUG_EFFECTS)
+        # (law_camp_mv_modifier's read sits in the month, te_pa_monthly)
+        checks = debug + text("common/scripted_effects/te_pa_core_effects.txt")
         table = text(PLAYTEST)
         for name in ("law_camp_chance", "law_camp_chance_enacting", "law_camp_mv_modifier", "law_pick_chance",
                      "law_pick_factor"):
             with self.subTest(name=name):
-                self.assertIn(f"TE_SELF_CHECK OK {name} ", debug)
-                self.assertIn(f"TE_SELF_CHECK BROKEN {name} ", debug)
+                self.assertIn(f"TE_SELF_CHECK OK {name} ", checks)
+                self.assertIn(f"TE_SELF_CHECK BROKEN {name} ", checks)
                 self.assertRegex(debug, rf"(?m)^#   {name}\b")  # the header's list
                 row = re.search(rf"(?m)^\| `{name}`.*\|$", table)
                 self.assertIsNotNone(row, f"{name} has no row in the play-test list's Self-checks table")
                 self.assertEqual(row.group(0).count(" | "), 4, "Line, When, OK, BROKEN and Fallback")
 
     def test_the_chance_check_reads_each_campaigns_first_reading_once(self):
-        begin = block(CAMP_EFFECTS, "te_pa_camp_begin")
+        begin = block(TRUST_EFFECTS, "te_pa_act")
         self.assertRegex(begin, r"limit = \{ NOT = \{ has_global_variable = te_pa_sc_cc_done \} \}\s*"
                                 r"set_variable = \{ name = te_pa_sc_cc_first value = 1 \}")
         self.assertIn("te_pa_drop = { VAR = te_pa_sc_cc_first }", block(CAMP_EFFECTS, "te_pa_camp_drop"))
@@ -737,7 +740,7 @@ class SelfCheckTest(unittest.TestCase):
         self.assertEqual(verdict.count("TE_SELF_CHECK BROKEN law_camp_chance"), 2)
         self.assertIn("te_pa_gen_camp_chance disagrees with te_pa_gen_try_chance", verdict)
         # the campaign begins only for a law its pick read above the floor (a want law, the same turn)
-        self.assertIn("te_pa_want_pick = yes", block(CAMP_EFFECTS, "te_pa_camp_turn").split("te_pa_camp_begin")[0])
+        self.assertIn("te_pa_drop = { VAR = te_pa_want_law }", block(TRUST_EFFECTS, "te_pa_act").split("te_pa_camp_keeps = no")[0])
 
     def test_the_pick_check_samples_firms_with_a_law_past_the_cheap_tests(self):
         turn = block(DEBUG_EFFECTS, "te_pa_debug_turn")
@@ -823,8 +826,8 @@ class SelfCheckTest(unittest.TestCase):
                       re.sub(r"\s+", " ", block(CAMP_VALUES, "te_pa_sc_cmm_min_mult")))
         # money against can arm it too: its full total moves the reading by the size against, at least the move
         self.assertGreaterEqual(cfg.NUMBERS["camp_mv_cap_against"], 0.025)
-        self.assertIn("te_pa_debug_camp_mv_read = yes", block(DEBUG_EFFECTS, "te_pa_debug_politics_monthly"))
-        read = block(DEBUG_EFFECTS, "te_pa_debug_camp_mv_read")
+        self.assertIn("has_variable = te_pa_sc_cmm_month", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"))
+        read = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
         self.assertIn("te_history_month_index > var:te_pa_sc_cmm_month", read)
         self.assertIn("te_pa_sc_cmm_gap < te_pa_sc_cmm_tolerance", read)
 
@@ -889,7 +892,7 @@ class ReviewFixesTest(unittest.TestCase):
         read = block(CAMP_EFFECTS, "te_pa_camp_read")
         self.assertNotIn("te_pa_gen_want_", read)
         # its law in force after the enactment: 182
-        self.assertIn("te_pa_camp_line = { VERB = 182 }", block(CAMP_EFFECTS, "te_pa_camp_end"))
+        self.assertIn("te_pa_camp_line = { VERB = 182 }", block(TRUST_EFFECTS, "te_pa_act"))
 
     def test_g_one_wording_under_publicly_funded_elections(self):
         money = block(CAMP_VALUES, "te_pa_camp_money_value")

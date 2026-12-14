@@ -81,7 +81,7 @@ def kinds() -> dict[str, int]:
 
 
 # The declaring verbs written into the goals list that calls them
-DECLARE_HOST = {"suit": "te_pa_act", "protection": "te_pa_act_abroad"}
+DECLARE_HOST = {"suit": "te_pa_act", "protection": "te_pa_act"}
 
 
 class FrameTest(unittest.TestCase):
@@ -333,7 +333,7 @@ class KindTest(unittest.TestCase):
     def test_each_declaring_verb_is_in_a_goals_list(self):
         listed = set()
         for name, (_op, body) in self.effects.items():
-            if name == "te_pa_act" or name.startswith("te_pa_act_"):
+            if name.startswith("te_pa_act_") or name == "te_pa_act":  # goal 3's list is te_pa_act's own branch
                 listed |= {k for k, _ in walk(body) if k.startswith("te_pa_do_declare_")}
                 # the suit's and protection's declaring written into the list
                 listed |= {f"te_pa_do_declare_{dict(v)['KIND'][1]}" for k, v in walk(body)
@@ -711,7 +711,7 @@ class StateActionsTest(unittest.TestCase):
 
     def test_the_levy_moves_money_once(self):
         # second pass § 6.1: the firm pays from its Funds and the treasury receives the sum the spend took
-        levy = block(ACTIONS_EFFECTS, "te_pa_levy_quarter")
+        levy = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
         spend, take, pay = (levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }"),
                             levy.index("te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt"),
                             levy.index("add_treasury = var:te_pa_levy_take"))
@@ -762,9 +762,9 @@ class AlertsTest(unittest.TestCase):
                 self.assertFalse([k for k in reader if self.LIST_KEYS.search(k)])
 
     def test_the_teardown_clears_the_alerts_condition(self):
-        teardown = block(ACTIONS_EFFECTS, "te_pa_actions_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("te_pa_move_clear = yes", teardown)
-        self.assertIn("te_pa_actions_teardown = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers }", block("common/scripted_effects/te_pa_core_effects.txt",
                                                              "te_pa_teardown"))
         clear = block(MOVES_EFFECTS, "te_pa_move_clear")
         for var in ("te_pa_move_firm", "te_pa_move_months", "te_pa_move_hand", "te_pa_move_kind"):

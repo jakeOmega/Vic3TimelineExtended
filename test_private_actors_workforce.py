@@ -591,7 +591,8 @@ class LedgerAndChecksTest(unittest.TestCase):
 
     def test_the_self_checks_have_their_rows(self):
         playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
-        debug = text("common/scripted_effects/te_pa_debug_effects.txt")
+        # (probe 12's read sits in the state month, te_pa_wf_state_monthly)
+        debug = text("common/scripted_effects/te_pa_debug_effects.txt") + text(WF_EFFECTS)
         for name, row in (("state_throughput_reach", "| `state_throughput_reach` (probe 12)"),
                           ("strike_read", "| `strike_read` (probe 15)")):
             with self.subTest(check=name):

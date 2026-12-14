@@ -476,8 +476,9 @@ class TurnTest(unittest.TestCase):
                     "te_pa_gen_ma_temper_force", "te_pa_gen_ma_temper_patern", "te_pa_gen_ma_temper_attach",
                     "ordered_supporting_character", "ordered_influenced_interest_group"):
             self.assertIn(own, self.turn)
-        for firms in ("te_pa_gen_assess", "te_pa_read_position", "te_pa_read_power", "te_pa_read_temperament",
-                      "te_pa_read_seat", "te_pa_wage_read", "te_pa_gen_law_pick", "te_pa_score_goals",
+        # (the firm's position read, te_pa_cond_value, and its wage read, te_pa_gen_wage_walk, are its turn's own)
+        for firms in ("te_pa_gen_assess", "te_pa_cond_value", "te_pa_read_power", "te_pa_read_temperament",
+                      "te_pa_read_seat", "te_pa_gen_wage_walk", "te_pa_gen_law_pick", "te_pa_score_goals",
                       "te_pa_choose_goal", "te_pa_act", "te_pa_relief_turn", "te_pa_politics_turn", "te_pa_rv_turn",
                       "te_pa_expose_rolls", "te_pa_notices", "te_pa_debug_turn", "executive"):
             self.assertNotRegex(self.turn, rf"\b{firms}\b")
@@ -556,7 +557,7 @@ class QuarterTest(unittest.TestCase):
     def test_standing_drifts_to_its_anchor_with_no_terms_and_the_age_and_grievance_as_the_firms(self):
         self.assertIn("set_variable = { name = te_pa_stand_anchor_now value = te_pa_stand_anchor }", self.quarter)
         self.assertIn("set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }", self.quarter)
-        self.assertNotIn("te_pa_stand_terms_write", self.quarter)
+        self.assertNotIn("te_pa_sn_", self.quarter)  # no standing terms (the firm's, written in te_pa_accrue)
         self.assertNotIn("te_pa_favored_rival_quarter", self.quarter)
         accrue = lines(block(CORE_EFFECTS, "te_pa_accrue"))
         tail = accrue[accrue.index("change_variable = { name = te_pa_age_q add = 1 }"):]
@@ -607,7 +608,7 @@ class RowsTest(unittest.TestCase):
         # Market Power and its parts, the secret holdings' figures, the concessions, the firm holdings' trend and the
         # rivals' part: the firm's side only (§ 7.6)
         for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_reg_shown", "TO = te_pa_r_cn_n",
-                      "te_pa_trend_shown", "TO = te_pa_r_rv_cartel", "te_pa_bd_write", "te_pa_watch_write",
+                      "te_pa_reg_dy_shown", "TO = te_pa_r_rv_cartel", "te_pa_bd_write", "te_pa_watch_write",
                       "TO = te_pa_r_goal"):
             with self.subTest(firms=firms):
                 self.assertIn(firms, firm)

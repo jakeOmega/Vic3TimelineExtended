@@ -1159,7 +1159,12 @@ te_pa_pv_neg_charge = {
 		}
 		if = {
 			limit = { te_pa_v_fv >= te_pa_gen_pv_$ID$_neg_favor }
-			te_pa_fv_pv_charge = { ID = $ID$ }
+			# Actor scope: a negotiated liability's yearly Favor charge (the privileges spec § 5.6, call 29; te_pa_pv_neg_charge),
+			# ID its PV_GRANTS id. A spend that leaves the fade's grace as it was (te_pa_fv_quiet), as Favored's point does: the
+			# government pays for a standing arrangement and does the actor no new turn.
+			set_variable = { name = te_pa_fv_quiet value = 1 }
+			te_pa_favor_set = { BY = te_pa_fv_by_pv_$ID$_neg WHY = spent }
+			remove_variable = te_pa_fv_quiet
 			if = {
 				limit = {
 					te_pa_v_fv < te_pa_gen_pv_$ID$_neg_favor

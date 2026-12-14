@@ -346,7 +346,7 @@ class FurtherRecordTest(unittest.TestCase):
 
     def test_the_firm_pays_first_and_founds_beside_what_it_holds(self):
         for req, use in (("htown", "labor"), ("hfound", "found"), ("hlab", "found"), ("hcn", "abroad")):
-            do = flat(block(HFX, "te_pa_hr_town_req" if req == "htown" else f"te_pa_hr_do_{req}"))
+            do = flat(block(HFX, "te_pa_hr_do_htown" if req == "htown" else f"te_pa_hr_do_{req}"))
             with self.subTest(request=req):
                 self.assertIn(f"te_pa_spend_funds = {{ AMOUNT = te_pa_hr_cost_{req}_value USE = {use} }}", do)
                 self.assertLess(do.index("te_pa_spend_funds"), do.index("limit = { var:te_pa_spent ?= 1 }"))
@@ -362,14 +362,15 @@ class FurtherRecordTest(unittest.TestCase):
                                        do.index(f"name = te_pa_{kind}_state value = scope:te_pa_fv_inv_st"))
                     # the full founding cost, whatever it holds
                     self.assertNotIn("if", flat(block(HV, f"te_pa_hr_cost_{req}_value")))
-        town = flat(block(HFX, "te_pa_hr_town_req"))
+        town = flat(block(HFX, "te_pa_hr_do_htown"))
         # requests found mild towns only (§ 9 decision 15): nothing here sets the town harsh
         self.assertNotIn("te_pa_town_harsh value", town)
         req = flat(block(HFX, "te_pa_hr_req"))
         self.assertLess(req.index("te_pa_fv_pay = { REQ = $REQ$ }"), req.index("te_pa_hr_do_$REQ$ = yes"))
         self.assertIn("te_pa_fv_req_line = { VERB = $VERB$ }", req)
-        self.assertEqual(flat(block(HFX, "te_pa_hr_do_htown")),
-                         "custom_tooltip = { text = te_pa_hr_does_htown_tt te_pa_hr_town_req = yes }")
+        # the town's founding runs behind its one line of tooltip
+        self.assertTrue(town.startswith("custom_tooltip = { text = te_pa_hr_does_htown_tt "), town)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_htown_value", town)
 
     def test_past_the_cap_each_one_at_or_above_it_costs_half_the_base(self):
         self.assertEqual(numbers(HV)["te_pa_hr_rec_over"], 0.5)
@@ -432,7 +433,7 @@ class RunTest(unittest.TestCase):
         can = flat(block(HTR, "te_pa_hr_can"))
         self.assertIn("te_pa_can_afford = { AMOUNT = te_pa_hr_cost_$REQ$_value }", can)
         for req in REQS:
-            body = flat(block(HFX, "te_pa_hr_town_req" if req == "htown" else f"te_pa_hr_do_{req}"))
+            body = flat(block(HFX, "te_pa_hr_do_htown" if req == "htown" else f"te_pa_hr_do_{req}"))
             with self.subTest(request=req):
                 self.assertIn(f"te_pa_spend_funds = {{ AMOUNT = te_pa_hr_cost_{req}_value ", body)
 

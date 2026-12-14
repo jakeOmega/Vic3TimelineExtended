@@ -227,7 +227,7 @@ class HoldingsTest(unittest.TestCase):
         # (U3: one of the ceiling's terms, summed in te_pa_ct_cn_raw; test_private_actors_ceiling_terms.py)
         self.assertIn("add = te_pa_ct_cn_legal_value",
                       block(read("common/script_values/te_pa_abroad_values.txt"), "te_pa_ct_cn_raw"))
-        self.assertLess(slot.index("te_pa_cn_basis_read = { N = $N$ }"), slot.index("te_pa_cn_strength_step = { N = $N$ }"))
+        self.assertLess(slot.index("te_pa_cn_basis_write = yes"), slot.index("te_pa_cn_strength_step = { N = $N$ }"))
 
     def test_the_step_writes_the_four_figures(self):
         step = block(read(STRENGTH_EFFECTS), "te_pa_strength_step")
@@ -664,16 +664,16 @@ class TrendTest(unittest.TestCase):
         # pa7: only the regulator can be secret; a cartel's trend is copied as it stands
         for h in ("reg",):
             with self.subTest(holding=h):
-                self.assertIn(f"te_pa_trend_shown = {{ H = {h} }}", sync)
+                # unset while secret or not yet measured, else the trend as it stands
+                self.assertRegex(sync, rf"te_pa_drop = \{{ VAR = te_pa_{h}_dy_shown \}}\s*if = \{{\s*limit = \{{\s*"
+                                       rf"var:te_pa_{h}_known \?= 1\s*has_variable = te_pa_{h}_dy\s*\}}\s*"
+                                       rf"set_variable = \{{ name = te_pa_{h}_dy_shown value = var:te_pa_{h}_dy \}}")
                 self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = te_pa_{h}_dy_shown "
                               f"TO = te_pa_r_{h}_dy }}", sync)
         for h in ("cartel", "press", "found", "town", "lab"):
             with self.subTest(holding=h):
                 self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = te_pa_{h}_dy TO = te_pa_r_{h}_dy }}",
                               sync)
-        shown = block(read(CORE_EFFECTS), "te_pa_trend_shown")
-        self.assertIn("var:te_pa_$H$_known ?= 1", shown)
-        self.assertIn("te_pa_drop = { VAR = te_pa_$H$_dy_shown }", shown)
 
 
 if __name__ == "__main__":

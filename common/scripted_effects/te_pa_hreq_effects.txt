@@ -154,22 +154,19 @@ te_pa_hr_terms_hcn = {
 te_pa_hr_do_htown = {
 	custom_tooltip = {
 		text = te_pa_hr_does_htown_tt
-		te_pa_hr_town_req = yes
-	}
-}
-te_pa_hr_town_req = {
-	te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_htown_value USE = labor }
-	if = {
-		limit = { var:te_pa_spent ?= 1 }
-		scope:te_pa_fv_inv_st = { add_loyalists_in_state = { value = te_pa_welfare_loyalists } }
-		te_pa_stand_set = { TO = te_pa_stand_after_welfare }
-		scope:te_pa_home = { te_pa_strike_ease = yes }
-		te_pa_org_hit = { WHAT = welfare }
-		te_pa_rec_detach = { H = town }
-		set_variable = { name = te_pa_town value = te_pa_town_start }
-		set_variable = { name = te_pa_town_state value = scope:te_pa_fv_inv_st }
-		te_pa_town_write_state = yes
-		te_pa_rec_settle = { H = town }
+		te_pa_spend_funds = { AMOUNT = te_pa_hr_cost_htown_value USE = labor }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			scope:te_pa_fv_inv_st = { add_loyalists_in_state = { value = te_pa_welfare_loyalists } }
+			te_pa_stand_set = { TO = te_pa_stand_after_welfare }
+			scope:te_pa_home = { te_pa_strike_ease = yes }
+			te_pa_org_hit = { WHAT = welfare }
+			te_pa_rec_detach = { H = town }
+			set_variable = { name = te_pa_town value = te_pa_town_start }
+			set_variable = { name = te_pa_town_state value = scope:te_pa_fv_inv_st }
+			te_pa_town_write_state = yes
+			te_pa_rec_settle = { H = town }
+		}
 	}
 }
 
@@ -336,48 +333,3 @@ te_pa_hr_ai = {
 # The state card's list (te_pa_fv_inv_list_open, te_pa_favor_effects.txt), its kinds
 # ---------------------------------------------------------------------------
 
-# Country scope (ROOT the player), the list's click: the kind the button passed (scope:te_pa_hr_kind, a number the GUI
-# makes) onto te_pa_hr_k, for the walk; 1, Invest Here, where it passed none of the five.
-te_pa_hr_kind_read = {
-	set_variable = { name = te_pa_hr_k value = 1 }
-	if = {
-		limit = { scope:te_pa_hr_kind = 2 }
-		set_variable = { name = te_pa_hr_k value = 2 }
-	}
-	else_if = {
-		limit = { scope:te_pa_hr_kind = 3 }
-		set_variable = { name = te_pa_hr_k value = 3 }
-	}
-	else_if = {
-		limit = { scope:te_pa_hr_kind = 4 }
-		set_variable = { name = te_pa_hr_k value = 4 }
-	}
-	else_if = {
-		limit = { scope:te_pa_hr_kind = 5 }
-		set_variable = { name = te_pa_hr_k value = 5 }
-	}
-}
-
-# Container scope, a new line (scope:te_pa_act_firm its firm, scope:te_pa_fv_inv_st its state): the figures its kind's
-# site term reads, stored at the click. They describe the firm and the state as they were then; the price, a call to
-# action, reads live in the button's hover.
-te_pa_hr_line_figures = {
-	if = {
-		limit = { var:te_pa_ih_kind ?= 5 }
-		set_variable = { name = te_pa_ih_cn_n value = te_pa_hr_act_cn_n }
-		set_variable = { name = te_pa_ih_cn_max value = te_pa_hr_act_cn_max }
-	}
-	else_if = {
-		limit = {
-			has_variable = te_pa_ih_kind
-			var:te_pa_ih_kind > 1
-		}
-		set_variable = { name = te_pa_ih_here value = te_pa_hr_act_here }
-		set_variable = { name = te_pa_ih_seat value = te_pa_hr_act_seat }
-		if = {
-			limit = { var:te_pa_ih_kind ?= 3 }
-			set_variable = { name = te_pa_ih_lit value = te_pa_hr_act_lit_here }
-			set_variable = { name = te_pa_ih_low value = te_pa_hr_act_lit_low }
-		}
-	}
-}
