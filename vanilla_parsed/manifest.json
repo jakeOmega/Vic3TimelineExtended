@@ -3,7 +3,7 @@
  "game_version": "1.15.3",
  "game_version_source": "launcher-settings.json",
  "parser_fingerprint": "514ae4d688553886",
- "built_at": "2026-12-01T17:41:47+00:00",
+ "built_at": "2026-12-14T03:55:30+00:00",
  "entity_types": {
   "Building Groups": {
    "dir": "game/common/building_groups",
@@ -361,6 +361,14 @@
   "file": "localization_english_files.json",
   "keys": 108359
  },
+ "localization_engine": {
+  "dirs": [
+   "jomini/localization",
+   "clausewitz/localization"
+  ],
+  "file": "localization_engine_english_keys.json",
+  "keys": 916
+ },
  "state_history": {
   "dir": "game/common/history/states",
   "file": "history/states.json",
@@ -388,6 +396,34 @@
  },
  "parse_failures": [],
  "sources": {
+  "clausewitz/localization/cw_date_l_english.yml": {
+   "size": 888,
+   "sha256": "1cb5860bb50c8c31480b370f4de0fb292819d99a4dd17320e48deea5bd86e1e0"
+  },
+  "clausewitz/localization/cw_localize_l_english.yml": {
+   "size": 268,
+   "sha256": "f0f93957a0867da8552a3f33cfdddb80e835617d3d8235477ffa911a4567f186"
+  },
+  "clausewitz/localization/cw_mods_l_english.yml": {
+   "size": 520,
+   "sha256": "baf988a5e5ee2d8d477193248794f1f7e0858f11a54097a07c08a9711940a51d"
+  },
+  "clausewitz/localization/cw_settings_l_english.yml": {
+   "size": 14880,
+   "sha256": "7ef1f1ab43b04fb855967d7efe2beb704dcdedd2bd13c10fcea52ec988c67b48"
+  },
+  "clausewitz/localization/cw_settings_warnings_l_english.yml": {
+   "size": 318,
+   "sha256": "eb084bb6999d451cdd1c1c3999368ebabce0e6c6fd15bf797aa806c83c2ac3a4"
+  },
+  "clausewitz/localization/cw_tools_l_english.yml": {
+   "size": 6419,
+   "sha256": "20a95b507f30ee24c0d45b7c76f73afe654a786699f4c7ccca63b562e9942b54"
+  },
+  "clausewitz/localization/text_utils/cw_text_utils_l_english.yml": {
+   "size": 76,
+   "sha256": "31f03fa7c9cb12e1bcf833707876f75cb026f3518e48a82da6c66a025424afc2"
+  },
   "game/common/ai_ship_categories/00_ai_ship_categories.txt": {
    "size": 451,
    "sha256": "6ab66ae0cf181e3bec27f5f3a9fc7f84fc0f27339f58f8c150bab5a06db4806e"
@@ -6503,6 +6539,90 @@
   "game/localization/english/unit_veterancy_levels_l_english.yml": {
    "size": 305,
    "sha256": "2b52a9d1be3f934c99729024a830127439d7ab8c1d32d38add7dd5e155f1c0ad"
+  },
+  "jomini/localization/account/account_gui_l_english.yml": {
+   "size": 4826,
+   "sha256": "52d87084cf99d116399a878830d690a43584cb51695a0c18710659f6f3c3af93"
+  },
+  "jomini/localization/achievements/achievements_l_english.yml": {
+   "size": 989,
+   "sha256": "b6abf6de81aaee34017b2ebef6c47110769684d48cb371eb8183a5a1fe644534"
+  },
+  "jomini/localization/credits/credits_l_english.yml": {
+   "size": 166,
+   "sha256": "2557e2e3b6bbefd2ed13174122312a152b241d680c9433e1c2482eacbdb49f81"
+  },
+  "jomini/localization/frontend/frontend_l_english.yml": {
+   "size": 368,
+   "sha256": "672b45958845f9a56f21f39a7078e995c7f9e2518512708af4d294718520b2c0"
+  },
+  "jomini/localization/jomini/coat_of_arms/coat_of_arms_l_english.yml": {
+   "size": 148,
+   "sha256": "b66206b82e77eec526a92e75dbb1f5730ab0e6c89f0f887d1affa40c080a4dd3"
+  },
+  "jomini/localization/jomini/date_l_english.yml": {
+   "size": 116,
+   "sha256": "64b3223bedbd016cea776bbad023d78c36867a314a0800a566cdb4afe378de00"
+  },
+  "jomini/localization/jomini/errors_l_english.yml": {
+   "size": 305,
+   "sha256": "b4841dd9c7df2dcbd558efd13399dd467db9bb060b6df50800d8d6864b2dfe8c"
+  },
+  "jomini/localization/jomini/formatting_l_english.yml": {
+   "size": 55,
+   "sha256": "97deb228c6e2484d378506fb88133dd4fe798bb6fbc88c76e99f629ee4dd089d"
+  },
+  "jomini/localization/jomini/jomini_graphics_settings_l_english.yml": {
+   "size": 289,
+   "sha256": "01733dee6298e541d824e03448c04858aecfd8431fe8437a384d8dfb9bb4e328"
+  },
+  "jomini/localization/jomini/jomini_portraits_l_english.yml": {
+   "size": 484,
+   "sha256": "7a67f97bfc1a9e461184b32c4c528050290b8b034e13e5d6ade6fc2f97a07eb9"
+  },
+  "jomini/localization/jomini/multiplayer_gui/multiplayer_gui_l_english.yml": {
+   "size": 13625,
+   "sha256": "d142597ce700fdba80d43469b40c288128e56984bec744aed498a6880d5e7db6"
+  },
+  "jomini/localization/jomini/notifications_l_english.yml": {
+   "size": 939,
+   "sha256": "e97840318a995414ba600b2a85b7eb833ee83010481b446236f05b9e5338b678"
+  },
+  "jomini/localization/jomini/script_system/script_system_l_english.yml": {
+   "size": 3510,
+   "sha256": "292e7e89aed8803a37486ff1009e4b8cee4e41a8cc34b39dff44f88747c3047f"
+  },
+  "jomini/localization/jomini/script_system/trigger_system_l_english.yml": {
+   "size": 395,
+   "sha256": "8046f1d033e20f1604493a5f2acc4fedc75121d01177b8b145b605f32e06b804"
+  },
+  "jomini/localization/loadsave_l_english.yml": {
+   "size": 1030,
+   "sha256": "eba9f9c11699476342423500929c797cd153afa86e0dc91bf203983378721e4a"
+  },
+  "jomini/localization/modifiers/modifiers_l_english.yml": {
+   "size": 227,
+   "sha256": "d3743040ce06ee734d0571c1a79fd2ff9045bc123308251709483488973c5d55"
+  },
+  "jomini/localization/modifiers/modifiers_v2_l_english.yml": {
+   "size": 412,
+   "sha256": "d6c76eb9c595b138f2e58dabea991d4763209344d8e1f0d9b18c28c2faeb1040"
+  },
+  "jomini/localization/music_player_l_english.yml": {
+   "size": 1354,
+   "sha256": "6e6a901c37faf0b2c94f774a428fa2f0ccc45580b9b99c145c2533cd8639ac99"
+  },
+  "jomini/localization/pdx_account/pdx_account_l_english.yml": {
+   "size": 5737,
+   "sha256": "8eef99d97f7ad89d3c1278db4d946cd8eb7c445c24692579b857869032f24e69"
+  },
+  "jomini/localization/settings/settings_l_english.yml": {
+   "size": 2014,
+   "sha256": "4e5e555dee3929c89c26a4f00cdc6374ee9428ed91890a3dc707c198b4fce893"
+  },
+  "jomini/localization/social/social_l_english.yml": {
+   "size": 2303,
+   "sha256": "8cae5e61cfcda98e384ba4572d68fc27f50ec5702cd271feb5aadacd73584d0a"
   }
  }
 }

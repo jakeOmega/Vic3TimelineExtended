@@ -38583,7 +38583,7 @@
   "en": "#b Grand Monuments#!\\nThe Grand Monument that stands in this state, the monuments beside it and a construction site, with what each gives the state. Its header gives how many stand here and the building's [concept_grandeur].",
   "zh": "#b 宏伟奇观#!\\n矗立在该地区的宏伟奇观、其旁的奇观以及建设工地，各自附有它们给予该地区的效果。标题显示此处矗立的数量以及该建筑的[concept_grandeur]。"
  },
- "te_la_gm_sum_site": {
+ "te_la_gm_sum_csite": {
   "en": "Construction site",
   "zh": "建设工地"
  },
