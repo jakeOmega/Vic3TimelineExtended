@@ -38895,7 +38895,7 @@
   "en": "#b Grand Monuments#!\\nThe Grand Monument that stands in this state, the monuments beside it and a construction site, with what each gives the state. Its header gives how many stand here and the building's [concept_grandeur].",
   "de": "#b Große Monumente#!\\nDas Große Monument, das in diesem Staat steht, die Monumente daneben und eine Baustelle, jeweils mit dem, was sie dem Staat geben. Die Kopfzeile nennt, wie viele hier stehen, und die [concept_grandeur] des Gebäudes."
  },
- "te_la_gm_sum_site": {
+ "te_la_gm_sum_csite": {
   "en": "Construction site",
   "de": "Baustelle"
  },

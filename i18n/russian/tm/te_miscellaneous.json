@@ -38671,7 +38671,7 @@
   "en": "#b Grand Monuments#!\\nThe Grand Monument that stands in this state, the monuments beside it and a construction site, with what each gives the state. Its header gives how many stand here and the building's [concept_grandeur].",
   "ru": "#b Великие монументы#!\\nВеликий монумент, стоящий в этой области, монументы рядом с ним и стройплощадка — каждый с тем, что он даёт области. В заголовке указано, сколько их здесь стоит, и [concept_grandeur] здания."
  },
- "te_la_gm_sum_site": {
+ "te_la_gm_sum_csite": {
   "en": "Construction site",
   "ru": "Стройплощадка"
  },

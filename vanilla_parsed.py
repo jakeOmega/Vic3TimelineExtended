@@ -33,6 +33,11 @@ Layout (all JSON, pretty-printed so a vanilla bump diffs line by line):
         localization_english_files.json
                                       each loc key's source file,
                                       {file under the loc dir: [keys]}
+        localization_engine_english_keys.json
+                                      the engine libraries' English loc keys
+                                      (jomini/, clausewitz/), sorted: the game
+                                      loads them beside its own, and a mod key
+                                      sharing one's hash loses a string
 
 Value encoding: the parser produces str, dict (str keys), list, and 2-tuples
 `(operator, value)`. JSON has no tuple, so a tuple is written as a JSON array
@@ -102,6 +107,11 @@ LOC_REL_DIR = "game/localization/english"
 # Each loc key's source file, relative to the game root: the corpus style report
 # (scripts/analysis/loc_corpus.py) groups vanilla's non-event text by file.
 LOC_FILES_FILE = "localization_english_files.json"
+# The engine libraries' English loc (the Paradox account screens, the engine's own panels): the game loads these keys
+# beside game/localization, so a mod key whose hash one of them shares loses a string (test_loc_hash_collisions.py;
+# te_la_gm_sum_site and the account screen's POPS_LOGIN_RESET_PASSWORD_EMAIL_SENT, 2026-12-13). Keys only.
+ENGINE_LOC_FILE = "localization_engine_english_keys.json"
+ENGINE_LOC_REL_DIRS = ("jomini/localization", "clausewitz/localization")
 COMMON_REL_DIR = "game/common"
 # The start map (#901). Its files are effect scripts that ModState's top-level
 # merge cannot hold, so state_history reads them and the snapshot keeps its
@@ -304,7 +314,27 @@ def _source_files(game_root: str) -> list[str]:
     loc_dir = os.path.join(game_root, *LOC_REL_DIR.split("/"))
     if os.path.isdir(loc_dir):
         files.extend(iter_loc_files(loc_dir))
+    files.extend(_engine_loc_files(game_root))
     return files
+
+
+def _engine_loc_files(game_root: str) -> list[str]:
+    """The engine libraries' English loc files (ENGINE_LOC_REL_DIRS), sorted, as absolute paths."""
+    out = []
+    for rel in ENGINE_LOC_REL_DIRS:
+        top = os.path.join(game_root, *rel.split("/"))
+        for dirpath, _dirs, names in os.walk(top):
+            out.extend(os.path.join(dirpath, n) for n in names if n.endswith("_l_english.yml"))
+    return sorted(out)
+
+
+def engine_loc_keys(game_root: str) -> list[str]:
+    """Every key of the engine libraries' English loc files, sorted."""
+    keys = set()
+    for path in _engine_loc_files(game_root):
+        with open(path, "r", encoding="utf-8-sig") as f:
+            keys.update(key for key, _value in mod_state.iter_loc_lines(f.read()))
+    return sorted(keys)
 
 
 def _sha256(path: str) -> str:
@@ -447,6 +477,8 @@ def build(game_root: str, out_dir: str = DEFAULT_DIR, *,
     for key, rel in loc_files.items():
         by_file.setdefault(rel[len(loc_prefix):] if rel.startswith(loc_prefix) else rel, []).append(key)
     files[LOC_FILES_FILE] = _dumps({f: sorted(keys) for f, keys in sorted(by_file.items())})
+    engine_keys = engine_loc_keys(game_root)
+    files[ENGINE_LOC_FILE] = _dumps(engine_keys)
     # Plain strings, lists and dicts: nothing for the tuple encoding to do.
     history = state_history.parse_dir(_state_history_dir(game_root))
     files[STATE_HISTORY_FILE] = _dumps(history)
@@ -472,6 +504,11 @@ def build(game_root: str, out_dir: str = DEFAULT_DIR, *,
             "dir": LOC_REL_DIR,
             "file": LOC_FILES_FILE,
             "keys": len(loc_files),
+        },
+        "localization_engine": {
+            "dirs": list(ENGINE_LOC_REL_DIRS),
+            "file": ENGINE_LOC_FILE,
+            "keys": len(engine_keys),
         },
         "state_history": {
             "dir": STATE_HISTORY_REL_DIR,
@@ -657,6 +694,13 @@ def load_localization_files(snapshot_dir: str = DEFAULT_DIR, *,
     return {key: f"{LOC_REL_DIR}/{rel}" for rel, keys in by_file.items() for key in keys}
 
 
+def load_engine_loc_keys(snapshot_dir: str = DEFAULT_DIR, *,
+                         manifest: Optional[dict] = None) -> Optional[list]:
+    """The engine libraries' English loc keys (jomini/, clausewitz/), sorted. None when there is no snapshot or it
+    was built before they were added."""
+    return _section(snapshot_dir, manifest, "localization_engine")
+
+
 def load_lookup(entity_type: str, snapshot_dir: str = DEFAULT_DIR, *,
                 manifest: Optional[dict] = None) -> Optional[dict]:
     """A VANILLA_LOOKUP_DIRS type's table from the snapshot, {name: {"file":
@@ -790,6 +834,8 @@ def check(snapshot_dir: str = DEFAULT_DIR, game_root: Optional[str] = None, *,
         code.append(f"the defines ({DEFINES_REL_DIR}) are not in the snapshot")
     if (manifest.get("localization_files") or {}).get("file") != LOC_FILES_FILE:
         code.append("the localization source files are not in the snapshot")
+    if (manifest.get("localization_engine") or {}).get("file") != ENGINE_LOC_FILE:
+        code.append("the engine libraries' localization keys are not in the snapshot")
     snap_lookup = {
         et: info.get("dir") for et, info in (manifest.get("lookup_types") or {}).items()
     }
