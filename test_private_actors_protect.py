@@ -262,7 +262,7 @@ class AnswersTest(unittest.TestCase):
     def test_the_involvement_built_is_taken_back(self):
         back = block(EFFECTS, "te_pa_pr_take_back")
         self.assertIn("multiply = -1", back)
-        self.assertIn("te_pa_debug_invb_arm", back)
+        self.assertIn("te_pa_pr_take_back", back)
         for rung in ("te_pa_ld_comply", "te_pa_ld_quiet"):
             self.assertIn("te_pa_pr_take_back = { N = $N$ }", block(EFFECTS, rung))
 

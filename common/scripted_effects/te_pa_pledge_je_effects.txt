@@ -178,7 +178,13 @@ te_pa_pje_extend = {
 			}
 			else_if = {
 				limit = { scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 2 } }
-				te_pa_org_pl_extend = yes
+				# The pledge's journal entry's Announce Delay (te_pa_pje_extend): its deadline te_pa_pl_ext_months later, once, and its
+				# keeping's Favor halved (te_pa_org_pl_kept_fv_value reads the mark).
+				if = {
+					limit = { has_variable = te_pa_org_pl_until }
+					change_variable = { name = te_pa_org_pl_until add = te_pa_pl_ext_months }
+				}
+				set_variable = { name = te_pa_org_pl_ext value = 1 }
 			}
 			te_pa_row_sync = yes
 		}

@@ -944,7 +944,7 @@ class ArmedVerbTest(unittest.TestCase):
         # A2b's review: never a head of state or an heir (§ 10.10 gives them to its carriers alone, not the Union)
         self.assertIn("is_ruler_of_any_country = no", target)
         self.assertIn("is_heir_of_own_country = no", target)
-        kill = block(ORGV_EFFECTS, "te_pa_orgv_assn_kill")
+        kill = block(ORGV_EFFECTS, "te_pa_orgv_assn_attempt")
         self.assertLess(kill.index("te_pa_exec"), kill.index("kill_character"))
 
     def test_the_self_check_can_fail(self):
@@ -1068,7 +1068,7 @@ class SharedRequestTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_org_down_law value = te_pa_fv_enacting_n }", back)
         self.assertIn("set_variable = { name = te_pa_org_back_law value = te_pa_fv_enacting_n }", back)
         # the marks go at the settlement and at its quarter
-        self.assertIn("te_pa_ofv_settled = yes", one_line("common/scripted_effects/te_pa_favor_effects.txt",
+        self.assertIn("has_variable = te_pa_org_down_law", one_line("common/scripted_effects/te_pa_favor_effects.txt",
                                                          "te_pa_fv_law_settled"))
         self.assertIn("te_pa_ofv_quarter = yes", one_line(OSA_EFFECTS, "te_pa_osa_quarter"))
 

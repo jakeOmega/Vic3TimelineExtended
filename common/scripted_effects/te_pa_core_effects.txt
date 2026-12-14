@@ -2256,7 +2256,20 @@ te_pa_watch_write = {
 		set_variable = { name = te_pa_watch_cn value = 1 }
 	}
 	# Issue #2160: a holding under a rival's pressure near its ceiling (te_pa_rivals_effects.txt).
-	te_pa_rv_watch_write = yes
+	# Company scope, te_pa_watch_write: the Watch line's item, a holding the state knows of under pressure, still
+	# pressable, whose strength stands within te_pa_rv_watch_line below its ceiling (one more attack would put it above
+	# and wear it down). The first
+	# such holding in the card's order (cartel, press, company town, laboratory): te_pa_watch_rv 1, which (te_pa_watch_rv_h:
+	# 1 cartel, 2 press, 3 town, 4 laboratory) and how far below (te_pa_watch_rv_gap).
+	set_variable = { name = te_pa_watch_rv value = 0 }
+	set_variable = { name = te_pa_watch_rv_h value = 0 }
+	set_variable = { name = te_pa_watch_rv_gap value = 0 }
+	te_pa_rv_watch_try = { H = cartel CODE = 1 }
+	te_pa_rv_watch_try = { H = press CODE = 2 }
+	te_pa_rv_watch_try = { H = town CODE = 3 }
+	te_pa_rv_watch_try = { H = lab CODE = 4 }
+	te_pa_drop = { VAR = te_pa_rv_w_s }
+	te_pa_drop = { VAR = te_pa_rv_w_ceil }
 }
 
 # Company scope, te_pa_watch_write: goal G (code CODE) is the best other goal so far, by pressure times weight, while it

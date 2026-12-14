@@ -580,15 +580,6 @@ te_pa_org_pl_line = {
 		set_variable = { name = te_pa_l_olaw value = scope:te_pa_org_line_mv.var:te_pa_org_pl_law }
 	}
 }
-# The pledge's journal entry's Announce Delay (te_pa_pje_extend): its deadline te_pa_pl_ext_months later, once, and its
-# keeping's Favor halved (te_pa_org_pl_kept_fv_value reads the mark).
-te_pa_org_pl_extend = {
-	if = {
-		limit = { has_variable = te_pa_org_pl_until }
-		change_variable = { name = te_pa_org_pl_until add = te_pa_pl_ext_months }
-	}
-	set_variable = { name = te_pa_org_pl_ext value = 1 }
-}
 te_pa_org_pl_drop = {
 	te_pa_drop = { VAR = te_pa_org_pl_law }
 	te_pa_drop = { VAR = te_pa_org_pl_until }
@@ -609,7 +600,13 @@ te_pa_org_talks_open = {
 		te_pa_org_talks_state = yes
 		if = {
 			limit = { NOT = { has_variable = te_pa_org_talks_a1 } }
-			te_pa_org_terms_answer = yes
+			if = {
+				limit = { te_pa_org_terms_value >= te_pa_org_terms_line }
+				te_pa_org_terms_settle = yes
+			}
+			else = {
+				te_pa_org_terms_break = { VERB = 384 NOTE = yes }
+			}
 		}
 		else = {
 			set_variable = { name = te_pa_org_talks_round value = 1 }
@@ -1245,23 +1242,6 @@ te_pa_ofv_cm_secret_tt = {
 	}
 }
 
-# Country scope, te_pa_fv_law_settled (the sides settled): its organizations' marks on the enactment go, so a mark
-# cannot carry into a later enactment of the same law (the firms' rule, the exploit review).
-te_pa_ofv_settled = {
-	if = {
-		limit = { te_pa_gen_ma_any_hosted = yes }
-		every_political_movement = {
-			limit = {
-				OR = {
-					has_variable = te_pa_org_down_law
-					has_variable = te_pa_org_back_law
-				}
-			}
-			te_pa_drop = { VAR = te_pa_org_down_law }
-			te_pa_drop = { VAR = te_pa_org_back_law }
-		}
-	}
-}
 # Its quarter (te_pa_osa_quarter): a mark on an enactment that has ended goes (a law outside the sides' table settles
 # with no te_pa_fv_law_settled).
 te_pa_ofv_quarter = {

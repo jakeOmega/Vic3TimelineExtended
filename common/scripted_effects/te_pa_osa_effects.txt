@@ -521,15 +521,6 @@ te_pa_osa_terms = {
 		te_pa_row_sync = yes
 	}
 }
-te_pa_org_terms_answer = {
-	if = {
-		limit = { te_pa_org_terms_value >= te_pa_org_terms_line }
-		te_pa_org_terms_settle = yes
-	}
-	else = {
-		te_pa_org_terms_break = { VERB = 384 NOTE = yes }
-	}
-}
 # Accepted (§ 10.5): as Lay Down Arms with no Favor spent (its wing to 0, Underground if banned else Militant, five
 # years' pledge), with what the deal gives (te_pa_org_tk_set, slice A2b: the asks the talks kept, or with no talks its
 # Demand's law pledged where one is open and Recognition where the offer gives it: a Union, National or Reform

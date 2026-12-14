@@ -388,25 +388,20 @@ te_pa_rv_by_shown = {
 		set_variable = { name = te_pa_rv_$H$_by_shown value = var:te_pa_rv_$H$_by }
 	}
 	# Organizations A2a (§ 11.2): an organization's press (the Union's Drive and Strike on a town), shown apart.
-	te_pa_orgv_by_shown = { H = $H$ }
+	# Company scope, te_pa_rv_by_shown (te_pa_rv_row_prep): holding H's organization author as the state knows it, set
+	# while that press was open and the organization lives (its record), unset otherwise; the firm's row copies the town's
+	# (te_pa_r_rv_town_by_mv) and its card names the movement's organization.
+	te_pa_drop = { VAR = te_pa_rv_$H$_by_mv_shown }
+	if = {
+		limit = {
+			var:te_pa_rv_$H$_known ?= 1
+			te_pa_rv_by_org = { H = $H$ }
+			var:te_pa_rv_$H$_by ?= { has_variable = te_pa_init }
+		}
+		set_variable = { name = te_pa_rv_$H$_by_mv_shown value = var:te_pa_rv_$H$_by }
+	}
 }
 
-# Company scope, te_pa_watch_write: the Watch line's item, a holding the state knows of under pressure, still
-# pressable, whose strength stands within te_pa_rv_watch_line below its ceiling (one more attack would put it above
-# and wear it down). The first
-# such holding in the card's order (cartel, press, company town, laboratory): te_pa_watch_rv 1, which (te_pa_watch_rv_h:
-# 1 cartel, 2 press, 3 town, 4 laboratory) and how far below (te_pa_watch_rv_gap).
-te_pa_rv_watch_write = {
-	set_variable = { name = te_pa_watch_rv value = 0 }
-	set_variable = { name = te_pa_watch_rv_h value = 0 }
-	set_variable = { name = te_pa_watch_rv_gap value = 0 }
-	te_pa_rv_watch_try = { H = cartel CODE = 1 }
-	te_pa_rv_watch_try = { H = press CODE = 2 }
-	te_pa_rv_watch_try = { H = town CODE = 3 }
-	te_pa_rv_watch_try = { H = lab CODE = 4 }
-	te_pa_drop = { VAR = te_pa_rv_w_s }
-	te_pa_drop = { VAR = te_pa_rv_w_ceil }
-}
 te_pa_rv_watch_try = {
 	if = {
 		limit = {

@@ -885,7 +885,7 @@ class SurfaceTest(unittest.TestCase):
         self.assertIn("AND = { has_variable = te_pa_r_out_rival var:te_pa_r_out_rival > 0 }",
                       flat(block(WINDOW_VALUES, "te_pa_page_funds_read")))
         self.assertIn("te_pa_r_watch_rv", flat(block(WINDOW_VALUES, "te_pa_page_watch_n")))
-        self.assertIn("te_pa_rv_watch_write = yes", code(block(CORE, "te_pa_watch_write")))
+        self.assertIn("set_variable = { name = te_pa_watch_rv value = 0 }", code(block(CORE, "te_pa_watch_write")))
         self.assertIn('text = "te_pa_watch_rv"', gui)
 
     def test_the_ledger_codes(self):

@@ -149,7 +149,45 @@ te_pa_orgv_d_strike = {
 		}
 		if = {
 			limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
-			te_pa_orgv_d_neighbor = yes
+			# Pop scope, a victim with no kin country (§ 21.18): the neighboring country whose citizenship law is most open
+			# (Multicultural, then Cultural Exclusion, then the rest), ties to population, saved as scope:te_pa_orgv_d_dest; it
+			# joins the kin list (it received the emigrants: D1) with D1's -5, once. Read by law, never by a people.
+			ordered_country = {
+				limit = {
+					te_pa_orgv_d_neighbor_ok = yes
+					has_law = law_type:law_multicultural
+				}
+				order_by = te_pa_orgv_d_country_pop
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_orgv_d_dest
+				te_pa_orgv_d_receiver = yes
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
+				ordered_country = {
+					limit = {
+						te_pa_orgv_d_neighbor_ok = yes
+						has_law = law_type:law_cultural_exclusion
+					}
+					order_by = te_pa_orgv_d_country_pop
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_orgv_d_dest
+					te_pa_orgv_d_receiver = yes
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
+				ordered_country = {
+					limit = { te_pa_orgv_d_neighbor_ok = yes }
+					order_by = te_pa_orgv_d_country_pop
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_orgv_d_dest
+					te_pa_orgv_d_receiver = yes
+				}
+			}
 		}
 		# slaves stay (move_partial_pop would free them)
 		if = {
@@ -172,47 +210,6 @@ te_pa_orgv_d_strike = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_unrest }
 	add_modifier = { name = te_pa_org_unrest days = short_modifier_time }
 	te_pa_orgv_selfcheck_deed = yes
-}
-# Pop scope, a victim with no kin country (§ 21.18): the neighboring country whose citizenship law is most open
-# (Multicultural, then Cultural Exclusion, then the rest), ties to population, saved as scope:te_pa_orgv_d_dest; it
-# joins the kin list (it received the emigrants: D1) with D1's -5, once. Read by law, never by a people.
-te_pa_orgv_d_neighbor = {
-	ordered_country = {
-		limit = {
-			te_pa_orgv_d_neighbor_ok = yes
-			has_law = law_type:law_multicultural
-		}
-		order_by = te_pa_orgv_d_country_pop
-		position = 0
-		check_range_bounds = no
-		save_scope_as = te_pa_orgv_d_dest
-		te_pa_orgv_d_receiver = yes
-	}
-	if = {
-		limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
-		ordered_country = {
-			limit = {
-				te_pa_orgv_d_neighbor_ok = yes
-				has_law = law_type:law_cultural_exclusion
-			}
-			order_by = te_pa_orgv_d_country_pop
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_orgv_d_dest
-			te_pa_orgv_d_receiver = yes
-		}
-	}
-	if = {
-		limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
-		ordered_country = {
-			limit = { te_pa_orgv_d_neighbor_ok = yes }
-			order_by = te_pa_orgv_d_country_pop
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_orgv_d_dest
-			te_pa_orgv_d_receiver = yes
-		}
-	}
 }
 # Country scope, a receiving neighbor (scope:te_pa_home the deed's country): kept on the kin list once, with D1's -5
 # unless two tolerated deeds have counted it already.

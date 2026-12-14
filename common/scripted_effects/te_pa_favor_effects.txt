@@ -383,7 +383,21 @@ te_pa_fv_law_settled = {
 		te_pa_drop = { VAR = te_pa_fv_back_law }
 	}
 	# Organizations A2b: an organization's marks on the enactment go too (te_pa_org_pt_effects.txt).
-	te_pa_ofv_settled = yes
+	# Country scope, te_pa_fv_law_settled (the sides settled): its organizations' marks on the enactment go, so a mark
+	# cannot carry into a later enactment of the same law (the firms' rule, the exploit review).
+	if = {
+		limit = { te_pa_gen_ma_any_hosted = yes }
+		every_political_movement = {
+			limit = {
+				OR = {
+					has_variable = te_pa_org_down_law
+					has_variable = te_pa_org_back_law
+				}
+			}
+			te_pa_drop = { VAR = te_pa_org_down_law }
+			te_pa_drop = { VAR = te_pa_org_back_law }
+		}
+	}
 }
 
 # ---------------------------------------------------------------------------

@@ -371,7 +371,84 @@ te_pa_orgv_assn_leader_attempt = {
 	}
 	if = {
 		limit = { local_var:te_pa_orgv_aim ?= 0 }
-		te_pa_orgv_pick_leader = yes
+		# Its leader (§ 21.18), saved as scope:te_pa_orgv_victim: for the Paramilitary the Trade Unions' leader, or else the
+		# voice of the strongest left organization (scope:te_pa_orgv_foe_tgt); for the Vanguard and the Legitimist the leader of
+		# the governing group most hostile to it (te_pa_orgv_pick_gov_ig, scope:te_pa_orgv_ig_tgt).
+		clear_saved_scope = te_pa_orgv_victim
+		clear_saved_scope = te_pa_orgv_ig_tgt
+		clear_saved_scope = te_pa_orgv_foe_tgt
+		if = {
+			limit = { te_pa_orgv_right = yes }
+			owner = {
+				random_interest_group = {
+					limit = { te_pa_orgv_tgt_unions = yes }
+					save_scope_as = te_pa_orgv_ig_tgt
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
+				owner = {
+					ordered_political_movement = {
+						limit = { te_pa_orgv_tgt_voice = yes }
+						order_by = te_pa_orgv_fight_str
+						position = 0
+						check_range_bounds = no
+						save_scope_as = te_pa_orgv_foe_tgt
+					}
+				}
+			}
+		}
+		else = {
+			# The governing group most hostile to it (§ 21.18): strongly disapproving of its Demand, then disapproving, then any,
+			# each pass the group with most clout; its stance read in the group's own limit (te_pa_gen_od_ig_below).
+			owner = {
+				ordered_interest_group = {
+					limit = {
+						te_pa_orgv_tgt_gov_ig = yes
+						te_pa_gen_od_ig_below = { STANCE = disapprove }
+					}
+					order_by = ig_clout
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_orgv_ig_tgt
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
+				owner = {
+					ordered_interest_group = {
+						limit = {
+							te_pa_orgv_tgt_gov_ig = yes
+							te_pa_gen_od_ig_below = { STANCE = neutral }
+						}
+						order_by = ig_clout
+						position = 0
+						check_range_bounds = no
+						save_scope_as = te_pa_orgv_ig_tgt
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
+				owner = {
+					ordered_interest_group = {
+						limit = { te_pa_orgv_tgt_gov_ig = yes }
+						order_by = ig_clout
+						position = 0
+						check_range_bounds = no
+						save_scope_as = te_pa_orgv_ig_tgt
+					}
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:te_pa_orgv_ig_tgt }
+			scope:te_pa_orgv_ig_tgt = { leader = { save_scope_as = te_pa_orgv_victim } }
+		}
+		else_if = {
+			limit = { exists = scope:te_pa_orgv_foe_tgt }
+			scope:te_pa_orgv_foe_tgt = { var:te_pa_exec = { save_scope_as = te_pa_orgv_victim } }
+		}
 	}
 	if = {
 		limit = {
@@ -406,89 +483,6 @@ te_pa_orgv_assn_leader_attempt = {
 	clear_saved_scope = te_pa_orgv_victim
 	clear_saved_scope = te_pa_orgv_ig_tgt
 	clear_saved_scope = te_pa_orgv_foe_tgt
-}
-# Its leader (§ 21.18), saved as scope:te_pa_orgv_victim: for the Paramilitary the Trade Unions' leader, or else the
-# voice of the strongest left organization (scope:te_pa_orgv_foe_tgt); for the Vanguard and the Legitimist the leader of
-# the governing group most hostile to it (te_pa_orgv_pick_gov_ig, scope:te_pa_orgv_ig_tgt).
-te_pa_orgv_pick_leader = {
-	clear_saved_scope = te_pa_orgv_victim
-	clear_saved_scope = te_pa_orgv_ig_tgt
-	clear_saved_scope = te_pa_orgv_foe_tgt
-	if = {
-		limit = { te_pa_orgv_right = yes }
-		owner = {
-			random_interest_group = {
-				limit = { te_pa_orgv_tgt_unions = yes }
-				save_scope_as = te_pa_orgv_ig_tgt
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
-			owner = {
-				ordered_political_movement = {
-					limit = { te_pa_orgv_tgt_voice = yes }
-					order_by = te_pa_orgv_fight_str
-					position = 0
-					check_range_bounds = no
-					save_scope_as = te_pa_orgv_foe_tgt
-				}
-			}
-		}
-	}
-	else = {
-		te_pa_orgv_pick_gov_ig = yes
-	}
-	if = {
-		limit = { exists = scope:te_pa_orgv_ig_tgt }
-		scope:te_pa_orgv_ig_tgt = { leader = { save_scope_as = te_pa_orgv_victim } }
-	}
-	else_if = {
-		limit = { exists = scope:te_pa_orgv_foe_tgt }
-		scope:te_pa_orgv_foe_tgt = { var:te_pa_exec = { save_scope_as = te_pa_orgv_victim } }
-	}
-}
-# The governing group most hostile to it (§ 21.18): strongly disapproving of its Demand, then disapproving, then any,
-# each pass the group with most clout; its stance read in the group's own limit (te_pa_gen_od_ig_below).
-te_pa_orgv_pick_gov_ig = {
-	owner = {
-		ordered_interest_group = {
-			limit = {
-				te_pa_orgv_tgt_gov_ig = yes
-				te_pa_gen_od_ig_below = { STANCE = disapprove }
-			}
-			order_by = ig_clout
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_orgv_ig_tgt
-		}
-	}
-	if = {
-		limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
-		owner = {
-			ordered_interest_group = {
-				limit = {
-					te_pa_orgv_tgt_gov_ig = yes
-					te_pa_gen_od_ig_below = { STANCE = neutral }
-				}
-				order_by = ig_clout
-				position = 0
-				check_range_bounds = no
-				save_scope_as = te_pa_orgv_ig_tgt
-			}
-		}
-	}
-	if = {
-		limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
-		owner = {
-			ordered_interest_group = {
-				limit = { te_pa_orgv_tgt_gov_ig = yes }
-				order_by = ig_clout
-				position = 0
-				check_range_bounds = no
-				save_scope_as = te_pa_orgv_ig_tgt
-			}
-		}
-	}
 }
 # The attempt on a leader: succeeds at te_pa_orgv_assn_chance (the Union's). A success kills him (te_pa_orgv_kill: the
 # references the mod keeps to him dropped first), its line 423 or 425 (424 or 426 with its author unknown) and a notice;
@@ -647,7 +641,18 @@ te_pa_orgv_regicide_attempt = {
 				te_pa_ledger_add = { VERB = 429 KNOWN = 1 }
 				remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_regicide_shock }
 				add_modifier = { name = te_pa_org_regicide_shock days = normal_modifier_time }
-				te_pa_orgv_selfcheck_regicide = yes
+				# The design's in-game check (§ 10.10: "the engine's own succession follows, as for any death"; unread whether
+				# kill_character on a head of state takes and the engine names a successor): armed at the first head of state killed,
+				# the country kept in a global (te_pa_sc_org_regicide_country) and the victim marked (te_pa_orgv_victim, which the kill
+				# takes with him); read a month on (te_pa_orgv_selfcheck_regicide_read, te_pa_org_monthly): OK when the country has a
+				# ruler who is not the marked character, BROKEN when it has none or still the marked one. A country gone before the read
+				# leaves no verdict, and the next kill arms it again. Fallback: drop the head of state from the carriers' aims
+				# (te_pa_orgv_regicide_open: the heir alone, or neither).
+				if = {
+					limit = { NOT = { has_global_variable = te_pa_sc_org_regicide_month } }
+					set_global_variable = { name = te_pa_sc_org_regicide_month value = te_history_month_index }
+					set_global_variable = { name = te_pa_sc_org_regicide_country value = this }
+				}
 			}
 			te_pa_orgv_kill = yes
 			te_pa_org_regicide_answer = { EVENT = te_pa_org.30 }
@@ -926,20 +931,6 @@ te_pa_org_regicide_ai = {
 # Self-check org_regicide_succession (docs/testing/private-actors-playtest.md § Self-checks)
 # ---------------------------------------------------------------------------
 
-# The design's in-game check (§ 10.10: "the engine's own succession follows, as for any death"; unread whether
-# kill_character on a head of state takes and the engine names a successor): armed at the first head of state killed,
-# the country kept in a global (te_pa_sc_org_regicide_country) and the victim marked (te_pa_orgv_victim, which the kill
-# takes with him); read a month on (te_pa_orgv_selfcheck_regicide_read, te_pa_org_monthly): OK when the country has a
-# ruler who is not the marked character, BROKEN when it has none or still the marked one. A country gone before the read
-# leaves no verdict, and the next kill arms it again. Fallback: drop the head of state from the carriers' aims
-# (te_pa_orgv_regicide_open: the heir alone, or neither).
-te_pa_orgv_selfcheck_regicide = {
-	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_org_regicide_month } }
-		set_global_variable = { name = te_pa_sc_org_regicide_month value = te_history_month_index }
-		set_global_variable = { name = te_pa_sc_org_regicide_country value = this }
-	}
-}
 # Country scope, te_pa_org_monthly: the verdict, a month after the arm.
 te_pa_orgv_selfcheck_regicide_read = {
 	if = {
