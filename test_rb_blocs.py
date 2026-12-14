@@ -120,12 +120,29 @@ class EntryTest(unittest.TestCase):
             step = do or call
             if not order or order[-1] != step:
                 order.append(step)
-        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_pm_states", "te_rb_rel_list", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor_one",
+        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_pm_states", "te_rb_rel_list", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor_check",
                                  "te_rb_cap_trim", "te_rb_means", "te_rb_anchor_rings", "te_rb_displace_check",
                                  "te_rb_seed_historic", "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_form_check",
                                  "te_rb_assign_pass", "te_rb_anchor_check",
                                  "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_name_all", "te_rb_pm_bloc", "te_rb_store",
                                  "te_rb_self_checks"])
+
+
+class NameClashTest(unittest.TestCase):
+    """A scripted effect that shares a script value's name never ran in the owner's game: te_rb_floor (the
+    regional blocs' floor check, which reads the te_rb_floor value) left one-state blocs standing 115 refreshes with
+    te_rb_floor_n 0 (2026-12-13). No effect may share a script value's name: the five other clashes it found were renamed the same day."""
+
+    @staticmethod
+    def _tops(pattern):
+        names = set()
+        for f in ROOT.glob(pattern):
+            names |= set(re.findall(r"^([A-Za-z_]\w*)\s*=", f.read_text(encoding="utf-8-sig"), re.M))
+        return names
+
+    def test_no_effect_shares_a_script_values_name(self):
+        clash = self._tops("common/scripted_effects/*.txt") & self._tops("common/script_values/*.txt")
+        self.assertEqual(sorted(clash), [])
 
 
 class SlotTest(unittest.TestCase):

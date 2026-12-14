@@ -7,7 +7,7 @@ The mod is written in English. `localization/english/` is the only loc the repo 
 
 None of the generated `.yml` is committed. The translation memory is.
 
-Three languages have one: German (`german/`), Spanish (`spanish/`) and Russian (`russian/`), all machine-translated.
+Four languages have one: German (`german/`), Spanish (`spanish/`), Russian (`russian/`) and Simplified Chinese (`simp_chinese/`), all machine-translated.
 
 ## What's here
 
@@ -21,14 +21,14 @@ Three languages have one: German (`german/`), Spanish (`spanish/`) and Russian (
 
 `scripts/i18n/translate_loc.py` keeps what differs between languages in four tables, each taken from what the base game's own loc does in that language (issue #566 has the survey):
 
-| Table | German | Spanish | Russian |
-|---|---|---|---|
-| `TM_FIELDS`: the TM field, and `--field`'s default | `de` | `es` | `ru` |
-| `COUNTRY_FORMS`: declined country names, reached through `GetAltName('<FORM>')` | seven forms per name (`NOM` … `NACH`), translated in the glossary chunk | none: names stay `GetName`, and merge rejects a `GetAltName` | none for now, as for Spanish: vanilla declines (`RU_CL_RP` …, issue #566), but the first run had no game files to read its forms from, so the brief phrases around the name («страна X») |
-| `QUOTES`, `QUOTE_MARKS`: the marks merge rewrites the English's `\"…\"` and a stray `"` into | „…“ with ‚…‘ inside | «…» with “…” inside | «…» with „…“ inside |
-| `THOUSANDS_SEPARATOR`, `CLOSED_PERCENT`: what merge writes for 1,000, and whether 10 % closes up | 1.000, 10% | 1 000 with a no-break space, 10% | 1 000 with a no-break space, 10% |
+| Table | German | Spanish | Russian | Simplified Chinese |
+|---|---|---|---|---|
+| `TM_FIELDS`: the TM field, and `--field`'s default | `de` | `es` | `ru` | `zh` |
+| `COUNTRY_FORMS`: declined country names, reached through `GetAltName('<FORM>')` | seven forms per name (`NOM` … `NACH`), translated in the glossary chunk | none: names stay `GetName`, and merge rejects a `GetAltName` | none for now, as for Spanish: vanilla declines (`RU_CL_RP` …, issue #566), but the first run had no game files to read its forms from, so the brief phrases around the name («страна X») | none: Chinese doesn't decline |
+| `QUOTES`, `QUOTE_MARKS`: the marks merge rewrites the English's `\"…\"` and a stray `"` into | „…“ with ‚…‘ inside | «…» with “…” inside | «…» with „…“ inside | “…” with ‘…’ inside, as vanilla |
+| `THOUSANDS_SEPARATOR`, `CLOSED_PERCENT`: what merge writes for 1,000, and whether 10 % closes up | 1.000, 10% | 1 000 with a no-break space, 10% | 1 000 with a no-break space, 10% | no entry: merge leaves 2.5 and 1,000 as written, as Chinese reads them; the brief asks for 10% |
 
-A new language needs a row in each table it differs in, a `BRIEF.md` (copy the nearest one and rewrite its grammar, number, quote and voice sections against the base game's loc in that language), and an empty `terms.json`. Pass `--language <folder>` to every command below; the default is German.
+Chinese also has a row in two smaller tables: `LENGTH_RATIO` (a translation may run from 0.12 to 1.0 times the English's length, against 0.6 to 2.2 for the others) and `UNINFLECTED` (`check-terms` looks for a rendering whole, with no stems). A new language needs a row in each table it differs in, a `BRIEF.md` (copy the nearest one and rewrite its grammar, number, quote and voice sections against the base game's loc in that language), and an empty `terms.json`. Pass `--language <folder>` to every command below; the default is German.
 
 ## When the English changes
 
@@ -157,6 +157,15 @@ The fifteenth update pass (December 2026, before the release) brought all three 
 - **English prose names some laws by other names than the laws have.** It says Devolution and Feudal Contracts for the state-power laws named Devolved Administration and Traditional Vassalage, and Rehabilitation-Focused and Intrusive Surveillance for longer law names. The agents translated the prose word: German *Dezentralisierung*, Spanish *Devolución*, Russian *Деволюция*. Before settling a law's name in prose, look up the `law_*` key in the memory and use its translation. The three English lines that named the state-power laws now print them with `$law_federal_system$`, `$law_devolution$` and `$law_feudal_contracts$` references, and the translations carry the same references, so they follow each law's own name.
 - **A label can collide with an everyday word, or with another label.** Spanish *cartel* is a poster, as event flavor uses it about twenty times, and the memory spells the crime cartel *cártel* (236 times). The label had *Cartel*. Russian gave the Delegated Administration privilege the name of the Devolved Administration law, *Делегированное управление*; the privilege is now *Делегированное администрирование*. The check that no two lines with different English share a translation found the second.
 - **The per-label count found the splits again, best over multi-word labels.** Russian had the Fiscal Compact three ways (*фискальный пакт* on the label, *соглашение* and *договор* in prose), all three languages had Turf War two ways, German Boldness (*Kühnheit*, *Wagemut*) and swing state (*Wackelstaat*, *Wechselstaat*), Spanish Boldness (*osadía*, *audacia*). One-word labels drown in false positives (Weight, Strike, Pledge); counting only labels of two words or more left a short list to read.
+
+The Simplified Chinese run (December 2026, before the release) translated the whole mod in one pass, in a cloud container with no game install but with the base game's loc from the `jakeOmega/vic3` repository (`VIC3_BASE_GAME=/home/user/vic3`, game 1.15.3), so it was the first run whose chunks carried VANILLA TERMS: 48,942 keys and about 751,000 words, all of them translated. `terms.json` was seeded with 48 base-game terms read from vanilla's Chinese (人群, 利益集团, 国家集团, 权威力, 地区, 列强, 附属, 国际地位 for rank …) and the mod names the other languages' lists share. The names chunk (2,908 keys) ignores `--max-keys`, so a script split it into four chunks of 727; with a fifth and sixth hand-made chunk of the short labels other lines insert by `$key$`, six agents finished them in about ten minutes. `prepare --templates te_ timeline_extended` then cut 71 content chunks, whose 2,095 examples stood for 14,448 copies, and 71 Sonnet agents went out eight at a time on a rolling basis, three to eight minutes each. Merge rejected about 50 lines, nearly all a concept link, `$key$` or `#lore` the English doesn't have; they went back out as one 57-line chunk. `expand` left 10 copies out (a changed display text), written by hand. A script then aligned about 500 lines to their labels, and gave the 3,223 `te_pa_generated` names a memory entry in Chinese order with no space (`$company_X$$te_pa_holding_town$`, `$building_X$[concept_throughput]`). Cost wasn't measured. What the run adds for the next language:
+
+- **Chinese needs its own length ratio and whole-word term check.** A Chinese line runs a quarter to a half of the English's characters, so `LENGTH_RATIO` lets it run from 0.12 to 1.0. Chinese doesn't inflect, so `check-terms` looks for each rendering whole (`UNINFLECTED`).
+- **Pass settled terms in every prompt instead of `refresh`.** `refresh` over 63 chunks took six minutes. Appending a list of settled terms to the prompt (the UN's tiers, the Private Actors' labels, 枢纽 for a Strategic Reserve hub) held them across waves; terms coined in one wave's reports went into the next wave's list.
+- **A base-game word can already mean something else in vanilla's Chinese.** The agents named the UN's International Standing 国际地位, which is vanilla's word for a country's rank; it is now 国际声誉. Check each new mod term against vanilla's loc before settling it.
+- **The splits were across chunks again**, and a per-term count found them: Grand Monuments as 纪念碑 (a memorial) beside the settled 宏伟奇观 and vanilla's 奇观 for its monuments group, Market Power two ways, Fiscal Compact, Outlier Region, Relief Line three ways, the World Court as 世界法院 and 国际法院, the UN's tier names. The Militant stage stayed 好战 in prose after its label became 激进. All now follow the label.
+- **The display-text scan must allow a space after the comma.** `Concept('id', 'text')` and `Concept('id','text')` both occur; a regex for only the second found 9 English display texts, one for both found 40 more.
+- **Not checked without the game:** the regional bloc names, assembled from parts in English order, which Chinese reads in the same order; and whether the game's Chinese font draws every character the agents used.
 
 `merge` also drops every TM entry, in every file, whose key the English no longer has. In a feature branch that translates only its own files (`prepare --files te_tax`), revert the other TM files it pruned (`git checkout -- i18n/<language>/tm/<file>.json`) so the pruning lands with a translation pass instead.
 

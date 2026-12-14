@@ -139,7 +139,7 @@ te_pa_retrench_step = {
 			te_pa_retrench_has_concession = yes
 		}
 		te_pa_retrench_cut = { STAGE = te_pa_retrench_concession VERB = 103 }
-		te_pa_retrench_cut_concession = yes
+		te_pa_retrench_concession_cut = yes
 	}
 }
 
@@ -209,7 +209,7 @@ te_pa_retrench_cut = {
 # Company scope. Task 9's hook, the last of the order: its weakest concession it still pays for is marked unpaid
 # (te_pa_cn_cut_weakest, te_pa_abroad_effects.txt); its quarter reads te_pa_retrench_cuts = { STAGE =
 # te_pa_retrench_concession } for its upkeep (te_pa_cn_upkeep_value), as the other holdings' upkeep values do.
-te_pa_retrench_cut_concession = {
+te_pa_retrench_concession_cut = {
 	set_variable = { name = te_pa_retrench_month value = te_history_month_index }
 	te_pa_cn_cut_weakest = yes
 }

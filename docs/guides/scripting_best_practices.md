@@ -4250,10 +4250,12 @@ refresh (#2505, 2026-12-10) dissolved a bloc under the floor through its dispatc
 whose body calls `$DO$ = { N = 1 }` and so on for each bloc; `te_rb_floor` was also the floor's script value
 (`te_rb_weights_generated.txt`). The effect never ran, in any game, for three days: the owner's 1961 save of 2026-12-13
 held every bloc's `te_rb_floor_n` at the 0 its creation sets, with blocs at 0.4% of their country's people still
-standing. The only trace was one load-time line per dispatch site, `Unknown effect N at
+standing, and one-state blocs 115 refreshes old. It is `te_rb_floor_check` now (#2612). The only trace was one load-time line per dispatch site, `Unknown effect N at
 common/scripted_effects/te_rb_effects.txt:<line>`: the engine read `te_rb_floor = { N = 1 }` as something other than
 the effect and did not know the key `N` in it. Nothing else is logged when the call runs. Whether a `= yes` call to such
-an effect resolves to it was never read in game; the same triage renamed all five of those too.
+an effect resolves to it was never read in game; the five other effects that shared a value's name, all called `= yes`,
+were renamed the same day (#2614: `te_demog_um_l100`, `te_pa_orgv_c_parallel_end`, `te_pa_press_discredit`,
+`te_pa_retrench_concession`, `te_seabed_unilateral_relations`).
 
 A scripted trigger is worse off still: where a trigger is read, `name = yes` or `name > 0`, the engine takes the value,
 logs `Left side and right side during comparison were of different types (left was 'value', right was 'boolean')` and
@@ -4261,8 +4263,9 @@ fails the test. Keep the Peace's AI request failed that way every quarter of a 6
 
 Vanilla 1.15.3 shares no name between its 1,383 scripted effects or 1,024 scripted triggers and its 822 script values;
 its one effect-and-trigger pair, `assert`, is read in two different contexts. Name the effect for what it does
-(`te_rb_floor_one`, `te_pa_do_discredit_press`), and keep the noun for the value. `test_script_name_collisions.py`
-fails on a mod effect or trigger that shares a name with any script value, mod or vanilla, and the reverse.
+(`te_rb_floor_check`, `te_pa_press_discredit_apply`), and keep the noun for the value. `test_script_name_collisions.py`
+fails on a mod effect or trigger that shares a name with any script value, mod or vanilla, and the reverse;
+`test_rb_blocs.py`'s `NameClashTest` checks the mod's effects against the mod's values.
 
 **In a log:** `Unknown effect <PARAM>` at a dispatcher's `$DO$ = { <PARAM> = … }` line, with the key one the callees
 all take, means the name passed as `DO` there is also a script value. It is no harmless load-time notice.
@@ -4274,6 +4277,10 @@ wrong type in '<file>:<line>'. Got value of type 'none'` at each read, and 0 whe
 `pv_movement_sum`, 2026-12-13, five quarters of the owner's game). A movement's attraction is not readable as a
 modifier sum from script, so a check of how a movement's modifiers stack has to read its effect (a movement's support
 over time) by hand. Another modifier read in movement scope was not tried.
+
+## `ordered_*` Without `position`, `min` or `max` Runs on Every Element
+
+An `ordered_*` effect that names no `position`, `min` or `max` runs its body on every element, largest first. A `save_scope_as` or `set_variable` inside it is written once per element, so it ends on the **smallest**. The Private Actors Year in Brief named the smallest giver as the one who gave the most: £392K beside £36.4M spent by nine actors, where the firms had given millions each (the owner's save, 2026-12-13; every country's brief in the save showed the same, a top of £250, the spend floor, beside thousands). Eleven other picks had the same slip: regional blocs' seats and seeds, foreign backing's target, resource transition's retirement order, debris, the world war rival, banking's fraternal ally and the AI's nuclear backing. A pick says `max = 1` (or `position = 0`). A pass that is meant to walk every element, as the leaderboards do (`update_nuclear_powers_ranking`, the cultural hegemony board), says so in a comment containing "every element" just above it. `test_ordered_iterators.py` fails on any `ordered_*` with neither.
 
 ## `ordered_scope_state` `position = N` + `check_range_bounds = no` Clamps Out-of-Range
 

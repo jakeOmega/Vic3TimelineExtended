@@ -117,7 +117,7 @@ te_seabed_unilateral_cost_mult = 1.5
 # choice is free.
 te_seabed_policy_lock_months = 60
 # Relations a year with each other Unilateral claimant sharing a home basin.
-# Applied as half from each side (te_seabed_apply_unilateral_relations), since
+# Applied as half from each side (te_seabed_unilateral_relations_apply), since
 # relations are one figure for the pair.
 te_seabed_unilateral_relations = -10
 te_seabed_unilateral_relations_half = {

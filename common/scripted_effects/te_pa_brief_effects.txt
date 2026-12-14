@@ -413,6 +413,7 @@ te_pa_brief_roll_one = {
 						has_variable = te_pa_br_$K$_a
 					}
 					order_by = te_pa_brief_order_value
+					max = 1
 					save_scope_as = te_pa_l_actor
 				}
 				scope:te_pa_br_new = {

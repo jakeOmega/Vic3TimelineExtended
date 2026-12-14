@@ -135,7 +135,7 @@ te_rb_refresh = {
 	te_rb_div_store = yes
 	te_rb_each = { DO = te_rb_repin }
 	te_rb_each = { DO = te_rb_means }
-	te_rb_each = { DO = te_rb_floor_one }
+	te_rb_each = { DO = te_rb_floor_check }
 	te_rb_cap_trim = yes
 	te_rb_each = { DO = te_rb_means }
 	te_rb_each = { DO = te_rb_anchor_rings }
@@ -382,6 +382,7 @@ te_rb_repin = {
 						is_incorporated = yes
 					}
 					order_by = var:te_rb_w
+					max = 1
 					save_scope_as = te_rb_top
 				}
 			}
@@ -449,7 +450,10 @@ te_rb_means = {
 
 # Country scope: bloc N under the floor (te_rb_floor of the country's weight, or one state) counts the refresh; at
 # te_rb_floor_checks running it dissolves into its neighbors (724), unless it is the country's last.
-te_rb_floor_one = {
+# Named te_rb_floor until 2026-12-13, the name of the script value it reads: the floor never counted in the owner's
+# game (a save held one-state blocs 115 refreshes old with te_rb_floor_n 0), so an effect that shares a script
+# value's name never runs (test_rb_blocs.py's NameClashTest). Self-check rb_floor_counts.
+te_rb_floor_check = {
 	var:te_rb_b$N$ = {
 		if = {
 			limit = {
@@ -463,6 +467,15 @@ te_rb_floor_one = {
 		else = {
 			set_variable = { name = te_rb_floor_n value = 0 }
 		}
+	}
+	# once a game: the counter moves (it never did under the old name)
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_floor_done }
+			var:te_rb_b$N$.var:te_rb_floor_n >= 1
+		}
+		set_global_variable = te_rb_sc_floor_done
+		debug_log = "TE_SELF_CHECK OK rb_floor_counts country=[THIS.GetCountry.GetTagName] (a bloc under the floor counted a refresh toward dissolving) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	if = {
 		limit = {
@@ -836,6 +849,7 @@ te_rb_anchor_check = {
 			is_incorporated = yes
 		}
 		order_by = var:te_rb_w
+		max = 1
 		save_scope_as = te_rb_top
 	}
 	var:te_rb_b$N$ = {
@@ -928,6 +942,7 @@ te_rb_seed_one = {
 		ordered_scope_state = {
 			limit = { te_rb_seed_ok = yes }
 			order_by = te_rb_seed_score
+			max = 1
 			save_scope_as = te_rb_seed
 		}
 		if = {
@@ -989,6 +1004,7 @@ te_rb_displace_check = {
 		ordered_scope_state = {
 			limit = { te_rb_seed_ok = yes }
 			order_by = te_rb_seed_score
+			max = 1
 			save_scope_as = te_rb_chal
 		}
 	}

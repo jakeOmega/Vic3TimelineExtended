@@ -10,8 +10,10 @@ dissolved a bloc under the floor through `te_rb_each = { DO = te_rb_floor }`, an
 script value (te_rb_weights_generated.txt). The effect never ran. The engine logged only `Unknown effect N at
 common/scripted_effects/te_rb_effects.txt:<line>`, once per launch at each `$DO$ = { N = n }` line of the dispatcher,
 which an earlier triage had called harmless; the owner's 1961 save (2026-12-13) held every bloc's `te_rb_floor_n` at
-the 0 its creation sets, with blocs at 0.4% of their country still standing. The same triage renamed the five other
-effects that shared a value's name, all called `= yes`: whether that form resolves to the effect was never read in game.
+the 0 its creation sets, with blocs at 0.4% of their country still standing (renamed `te_rb_floor_check`, #2612). The
+five other effects that shared a value's name, all called `= yes`, were renamed the same day (#2614): whether that form
+resolves to the effect was never read in game. `test_rb_blocs.py`'s NameClashTest checks the mod's effects against the
+mod's values; this file adds vanilla's names, the triggers and the `INJECT:`-style directives.
 
 Vanilla 1.15.3 defines 1,383 scripted effects, 1,024 scripted triggers and 822 script values and shares no name between
 a value and either of the others. An effect and a trigger may share a name (vanilla's `assert` does): neither is read

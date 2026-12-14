@@ -223,9 +223,6 @@ ALLOW = {
     # S2. The strength module's quarter and the roll-over (te_pa_ma_quarter_one, te_pa_ma_turn) read what only a firm's
     # own modules write. Each read is guarded and reads 0 or nothing on a movement actor, which holds no holding, no
     # concession and no verb until S5.
-    # The row for te_pa_v_cn_upk_sum went on 2026-12-13: te_pa_cn_strength_step, one of its two writers, read as bound
-    # only through the effect that shared the value te_pa_retrench_concession's name (te_pa_retrench_cuts reads the
-    # value; the effect is te_pa_retrench_cut_concession now), so the reach no longer reports the read.
     ("databound", "te_pa_strength_rollover", "var:te_pa_short_of_funds"):
         "The turn's shortage mark (te_pa_note_short), set only in a firm's verb lists: read as has_variable. A movement "
         "actor takes no verb until S5, so it is never short and its roll-over runs, buying nothing while it holds no "

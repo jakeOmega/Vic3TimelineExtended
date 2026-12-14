@@ -598,7 +598,7 @@ class VerbTest(unittest.TestCase):
         self.assertIn("te_pa_holds_harsh_town = yes", flat(tr["te_pa_rv_stir_target"]))
         self.assertIn("te_pa_v_bold >= te_pa_rv_town_bold", flat(tr["te_pa_can_stir_town_but_money"]))
         self.assertIn("name = te_pa_press_disc_month value = te_history_month_index",
-                      flat(block(POLITICS, "te_pa_do_discredit_press")))
+                      flat(block(POLITICS, "te_pa_press_discredit_apply")))
 
     def test_no_attack_is_paid_for_where_it_would_not_bite(self):
         self.assertEqual(flat(block(TR, "te_pa_rv_pressable")),
@@ -852,7 +852,7 @@ class RuleTest(unittest.TestCase):
             return value == "te_history_month_index" or "te_history_month_index" in script.get(value, "")
 
         stored = set()
-        bodies = code(read(FX)) + block(POLITICS, "te_pa_do_discredit_press") + block(FV_FX, "te_pa_fv_req_leave")
+        bodies = code(read(FX)) + block(POLITICS, "te_pa_press_discredit_apply") + block(FV_FX, "te_pa_fv_req_leave")
         for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+) \}", bodies):
             if month_based(value):
                 stored.add(name)

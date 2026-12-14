@@ -579,7 +579,7 @@ te_demog_um_sex_sums = {
 # THIS = a state, in te_demog_um_step after the late sweep (demographics_uploads.l100_counting): Living to 100 with an
 # upload counting as living, the state's blended table (te_demog_lx_tables') with the treated's infection and chronic
 # deaths x (1 - local te_dg_um_u, the share of them that uploaded); women's and men's averaged, into te_dg_um_l100.
-te_demog_um_l100_store = {
+te_demog_um_l100_read = {
 	set_local_variable = { name = te_dg_um_lf value = 100000 }
 	set_local_variable = { name = te_dg_um_lm value = 100000 }
 	set_local_variable = { name = te_dg_um_q value = local_var:te_dg_lxu_qf0 }

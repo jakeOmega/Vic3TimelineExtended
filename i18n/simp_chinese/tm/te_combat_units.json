@@ -1,0 +1,250 @@
+{
+ "battle_condition_fortified_bastion": {
+  "en": "Fortified Bastion",
+  "zh": "坚固堡垒"
+ },
+ "battle_condition_fortified_bastion_desc": {
+  "en": "A purpose-built bastion of hardened positions, interlocking firing arcs, and protected reserves — designed to absorb modern firepower and bleed the assault.",
+  "zh": "专门修建的堡垒，由加固阵地、交叉火力和受保护的预备队构成——旨在吸收现代火力，让进攻者流尽鲜血。"
+ },
+ "battle_condition_fortified_position": {
+  "en": "Fortified Position",
+  "zh": "设防阵地"
+ },
+ "battle_condition_fortified_position_desc": {
+  "en": "The defender holds prepared field fortifications — earthworks, trenches, and forward strongpoints — multiplying defensive depth at the cost of maneuver.",
+  "zh": "守军据守预先构筑的野战工事——土垒、战壕和前沿支撑点——以牺牲机动为代价成倍增加防御纵深。"
+ },
+ "battle_condition_fortified_stronghold": {
+  "en": "Fortified Stronghold",
+  "zh": "设防要塞"
+ },
+ "battle_condition_fortified_stronghold_desc": {
+  "en": "Layered concrete bunkers and pre-sited fields of fire turn the battle space into a regional stronghold. Attackers must grind through every emplacement.",
+  "zh": "层层叠叠的混凝土地堡和预先设定的射界，把战场变成一座区域性要塞。进攻者必须逐一啃下每一处工事。"
+ },
+ "battle_condition_impregnable_fortress": {
+  "en": "Impregnable Fortress",
+  "zh": "坚不可摧的堡垒"
+ },
+ "battle_condition_impregnable_fortress_desc": {
+  "en": "Decades of territorial-defense investment have produced an effectively impregnable fortress complex. The attacker faces overwhelming layered defense at every axis of approach.",
+  "zh": "数十年的领土防御投入，造就了一座实际上坚不可摧的堡垒群。进攻者在每个进攻方向上都面对压倒性的层层防御。"
+ },
+ "combat_unit_group_aircraft": {
+  "en": "Aircraft",
+  "zh": "飞机"
+ },
+ "combat_unit_group_aircraft_desc": {
+  "en": "Small battalions that strike enemy positions from the air and, in later eras, from orbit.",
+  "zh": "从空中、在后来的时代还从轨道攻击敌军阵地的小型营。"
+ },
+ "combat_unit_group_tanks": {
+  "en": "Heavy Tanks",
+  "zh": "重型坦克"
+ },
+ "combat_unit_group_tanks_desc": {
+  "en": "Armored units that break into enemy positions and hold the ground they take.",
+  "zh": "突入敌军阵地并守住所占地盘的装甲部队。"
+ },
+ "combat_unit_type_DEW_tank": {
+  "en": "DEW Tank",
+  "zh": "定向能坦克"
+ },
+ "combat_unit_type_DEW_tank_desc": {
+  "en": "DEW tanks are equipped with directed-energy weapons, which can fire powerful beams of energy at enemy targets.\\n\\nCost at base prices: #N @money!89100 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_DEW_tank')|0] #!",
+  "zh": "定向能坦克配备定向能武器，能向敌方目标发射强大的能量束。\\n\\n基础价格成本：#N @money!89100 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_DEW_tank')|0] #!"
+ },
+ "combat_unit_type_armored_infantry": {
+  "en": "Armored Infantry",
+  "zh": "装甲步兵"
+ },
+ "combat_unit_type_armored_infantry_desc": {
+  "en": "Armored infantry fight mounted in armored vehicles, not just travel in them, providing protection and mobility on the battlefield.\\n\\nCost at base prices: #N @money!1100 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_armored_infantry')|0] #!",
+  "zh": "装甲步兵乘装甲车辆作战，而不只是乘它们行进，在战场上提供防护和机动能力。\\n\\n基础价格成本：#N @money!1100 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_armored_infantry')|0] #!"
+ },
+ "combat_unit_type_bioenhanced_marines": {
+  "en": "Bioenhanced Marines",
+  "zh": "生化强化陆战队"
+ },
+ "combat_unit_type_bioenhanced_marines_desc": {
+  "en": "Marines whose biology has been re-engineered for combat: heightened reflexes, fatigue resistance, accelerated wound healing, and pharmacologically-managed cognition. A small bioenhanced detachment can match the combat output of a much larger conventional force.\\n\\nCost at base prices: #N @money!54710 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bioenhanced_marines')|0] #!",
+  "zh": "生理机能经过重新设计、专为作战而生的陆战队员：反应敏捷、抗疲劳、伤口加速愈合，认知由药物调控。一支小小的生化强化分队，战斗输出就能媲美规模大得多的常规部队。\\n\\n基础价格成本：#N @money!54710 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bioenhanced_marines')|0] #!"
+ },
+ "combat_unit_type_bomber_aircraft": {
+  "en": "Propeller Aircraft",
+  "zh": "螺旋桨飞机"
+ },
+ "combat_unit_type_bomber_aircraft_desc": {
+  "en": "Early aircraft capable of delivering bombs or establishing air superiority.\\n\\nCost at base prices: #N @money!7400 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bomber_aircraft')|0] #!",
+  "zh": "早期飞机，能够投放炸弹或夺取制空权。\\n\\n基础价格成本：#N @money!7400 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bomber_aircraft')|0] #!"
+ },
+ "combat_unit_type_combined_arms_marines": {
+  "en": "Combined Arms Marines",
+  "zh": "合成兵种陆战队"
+ },
+ "combat_unit_type_combined_arms_marines_desc": {
+  "en": "Marines integrated with mechanized vehicles, attack helicopters, and modern combined-arms doctrine. Capable of seizing a beachhead and pushing inland against entrenched defenders without waiting for follow-on forces.\\n\\nCost at base prices: #N @money!2170 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_combined_arms_marines')|0] #!",
+  "zh": "与机械化车辆、攻击直升机和现代合成兵种战术相结合的陆战队。能够夺取滩头阵地并向内陆推进，对抗据守的守军，无需等待后续部队。\\n\\n基础价格成本：#N @money!2170 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_combined_arms_marines')|0] #!"
+ },
+ "combat_unit_type_grey_goo": {
+  "en": "Utility Fog Phalanx",
+  "zh": "效用雾方阵"
+ },
+ "combat_unit_type_grey_goo_desc": {
+  "en": "Self-organizing clouds of programmable nanomachines that reshape themselves to the battlefield. Utility fog can harden into shields, disperse into reconnaissance dust, or engulf enemies in microscopic disassembly.\\n\\nCost at base prices: #N @money!24150 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_grey_goo')|0] #!",
+  "zh": "可编程纳米机器组成的自组织云团，能随战场环境改变形态。效用雾可以硬化成盾牌，散布成侦察尘埃，或以微观拆解吞没敌人。\\n\\n基础价格成本：#N @money!24150 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_grey_goo')|0] #!"
+ },
+ "combat_unit_type_guided_artillery_projectiles": {
+  "en": "Guided Artillery Projectiles",
+  "zh": "制导炮弹"
+ },
+ "combat_unit_type_guided_artillery_projectiles_desc": {
+  "en": "Guided artillery projectiles enable precision artillery strikes previously out of reach.\\n\\nCost at base prices: #N @money!3880 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_guided_artillery_projectiles')|0] #!",
+  "zh": "制导炮弹使过去无法企及的精确炮击成为可能。\\n\\n基础价格成本：#N @money!3880 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_guided_artillery_projectiles')|0] #!"
+ },
+ "combat_unit_type_holographic_ambush_combat_vehicle": {
+  "en": "Holographic Ambush Combat Vehicle",
+  "zh": "全息伏击战车"
+ },
+ "combat_unit_type_holographic_ambush_combat_vehicle_desc": {
+  "en": "Holographic ambush combat vehicles are capable of projecting holographic decoys to confuse and distract enemy forces.\\n\\nCost at base prices: #N @money!33600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_holographic_ambush_combat_vehicle')|0] #!",
+  "zh": "全息伏击战车能够投射全息诱饵，迷惑并分散敌军。\\n\\n基础价格成本：#N @money!33600 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_holographic_ambush_combat_vehicle')|0] #!"
+ },
+ "combat_unit_type_jet_powered_fighters": {
+  "en": "Jet-Powered Aircraft",
+  "zh": "喷气式飞机"
+ },
+ "combat_unit_type_jet_powered_fighters_desc": {
+  "en": "Jet-powered aircraft are faster and more maneuverable than propeller-driven aircraft, enabling more effective air combat.\\n\\nCost at base prices: #N @money!13800 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_jet_powered_fighters')|0] #!",
+  "zh": "喷气式飞机比螺旋桨飞机更快、更灵活，使空战更加有效。\\n\\n基础价格成本：#N @money!13800 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_jet_powered_fighters')|0] #!"
+ },
+ "combat_unit_type_light_scout_tanks": {
+  "en": "Modern Scout Tank",
+  "zh": "现代侦察坦克"
+ },
+ "combat_unit_type_light_scout_tanks_desc": {
+  "en": "Modern scout tanks are fast and maneuverable, providing reconnaissance and support for ground forces.\\n\\nCost at base prices: #N @money!6630 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_light_scout_tanks')|0] #!",
+  "zh": "现代侦察坦克快速灵活，为地面部队提供侦察和支援。\\n\\n基础价格成本：#N @money!6630 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_light_scout_tanks')|0] #!"
+ },
+ "combat_unit_type_main_battle_tank": {
+  "en": "Main Battle Tanks",
+  "zh": "主战坦克"
+ },
+ "combat_unit_type_main_battle_tank_desc": {
+  "en": "Main battle tanks are heavily armored and armed with powerful cannons, providing the backbone of ground forces.\\n\\nCost at base prices: #N @money!9500 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_main_battle_tank')|0] #!",
+  "zh": "主战坦克装甲厚重，配备威力强大的火炮，是地面部队的中坚。\\n\\n基础价格成本：#N @money!9500 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_main_battle_tank')|0] #!"
+ },
+ "combat_unit_type_motorized_artillery": {
+  "en": "Motorized Artillery",
+  "zh": "机动火炮"
+ },
+ "combat_unit_type_motorized_artillery_desc": {
+  "en": "Motorized artillery combines the power of traditional artillery with the mobility and speed of motor vehicles.\\n\\nCost at base prices: #N @money!1900 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_motorized_artillery')|0] #!",
+  "zh": "机动火炮把传统火炮的威力与机动车辆的机动性和速度结合在一起。\\n\\n基础价格成本：#N @money!1900 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_motorized_artillery')|0] #!"
+ },
+ "combat_unit_type_networked_guided_artillery_projectiles": {
+  "en": "Networked Guided Artillery Projectiles",
+  "zh": "联网制导炮弹"
+ },
+ "combat_unit_type_networked_guided_artillery_projectiles_desc": {
+  "en": "Networked guided artillery projectiles enable precisely placed and timed barrages of artillery fire.\\n\\nCost at base prices: #N @money!9600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_guided_artillery_projectiles')|0] #!",
+  "zh": "联网制导炮弹能实现位置和时间都精确安排的炮火齐射。\\n\\n基础价格成本：#N @money!9600 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_guided_artillery_projectiles')|0] #!"
+ },
+ "combat_unit_type_networked_marines": {
+  "en": "Networked Marines",
+  "zh": "联网陆战队"
+ },
+ "combat_unit_type_networked_marines_desc": {
+  "en": "Marine fireteams fighting alongside companion drones, exoskeletons, and joint all-domain command (JADC2) data feeds. Each operator commands a small swarm of robotic combatants, multiplying their effective firepower while reducing personnel exposure.\\n\\nCost at base prices: #N @money!24600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_marines')|0] #!",
+  "zh": "陆战火力小组与伴随无人机、外骨骼和联合全域指挥（JADC2）数据流并肩作战。每名操作员指挥一小群机器人战斗单位，成倍提高有效火力，同时减少人员暴露。\\n\\n基础价格成本：#N @money!24600 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_marines')|0] #!"
+ },
+ "combat_unit_type_orbital_bombardment": {
+  "en": "Orbital Bombardment",
+  "zh": "轨道轰炸"
+ },
+ "combat_unit_type_orbital_bombardment_desc": {
+  "en": "Orbital bombardment is the use of space-based weapons platforms to deliver powerful and precise strikes on enemy targets.\\n\\nCost at base prices: #N @money!18900 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_bombardment')|0] #!",
+  "zh": "轨道轰炸是利用天基武器平台对敌方目标实施强大而精确的打击。\\n\\n基础价格成本：#N @money!18900 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_bombardment')|0] #!"
+ },
+ "combat_unit_type_orbital_precision_antimatter_strikes": {
+  "en": "Orbital Precision Antimatter Strikes",
+  "zh": "轨道精确反物质打击"
+ },
+ "combat_unit_type_orbital_precision_antimatter_strikes_desc": {
+  "en": "Orbital precision antimatter strikes are the most powerful and precise weapons in existence, capable of destroying entire armies in a single strike.\\n\\nCost at base prices: #N @money!38700 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_precision_antimatter_strikes')|0] #!",
+  "zh": "轨道精确反物质打击是现存威力最大、最精确的武器，一击即可摧毁整支军队。\\n\\n基础价格成本：#N @money!38700 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_precision_antimatter_strikes')|0] #!"
+ },
+ "combat_unit_type_orbital_tactical_vehicles": {
+  "en": "Orbital Tactical Vehicles",
+  "zh": "轨道战术载具"
+ },
+ "combat_unit_type_orbital_tactical_vehicles_desc": {
+  "en": "Orbital tactical vehicles are capable of deploying from space to the battlefield, providing a powerful and versatile means of transportation.\\n\\nCost at base prices: #N @money!77600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_tactical_vehicles')|0] #!",
+  "zh": "轨道战术载具能够从太空直接部署到战场，是强大而多用途的运输手段。\\n\\n基础价格成本：#N @money!77600 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_tactical_vehicles')|0] #!"
+ },
+ "combat_unit_type_orbital_weapons_platforms": {
+  "en": "Orbital Weapons Platforms",
+  "zh": "轨道武器平台"
+ },
+ "combat_unit_type_orbital_weapons_platforms_desc": {
+  "en": "Orbital weapons platforms are advanced space-based weapons systems, able to deliver powerful strikes on enemy targets from orbit or deploy to the battlefield.\\n\\nCost at base prices: #N @money!137600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_weapons_platforms')|0] #!",
+  "zh": "轨道武器平台是先进的天基武器系统，能从轨道上对敌方目标实施强大打击，或部署到战场上。\\n\\n基础价格成本：#N @money!137600 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_weapons_platforms')|0] #!"
+ },
+ "combat_unit_type_railgun_tank": {
+  "en": "Railgun Tank",
+  "zh": "电磁轨道炮坦克"
+ },
+ "combat_unit_type_railgun_tank_desc": {
+  "en": "Railgun tanks are equipped with powerful railguns, which can fire projectiles at extremely high velocities.\\n\\nCost at base prices: #N @money!46560 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_railgun_tank')|0] #!",
+  "zh": "电磁轨道炮坦克配备强大的电磁轨道炮，能以极高的速度发射弹丸。\\n\\n基础价格成本：#N @money!46560 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_railgun_tank')|0] #!"
+ },
+ "combat_unit_type_reactive_armor_tank": {
+  "en": "Reactive Armor Tank",
+  "zh": "反应装甲坦克"
+ },
+ "combat_unit_type_reactive_armor_tank_desc": {
+  "en": "Reactive armor tanks are equipped with reactive armor, which can reduce the effectiveness of enemy anti-tank weapons.\\n\\nCost at base prices: #N @money!16550 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_reactive_armor_tank')|0] #!",
+  "zh": "反应装甲坦克配备反应装甲，可削弱敌方反坦克武器的效力。\\n\\n基础价格成本：#N @money!16550 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_reactive_armor_tank')|0] #!"
+ },
+ "combat_unit_type_robotic_soldiers": {
+  "en": "Robotic Soldiers",
+  "zh": "机器人士兵"
+ },
+ "combat_unit_type_robotic_soldiers_desc": {
+  "en": "Robotic soldiers are autonomous combat units that can be deployed in place of human soldiers.\\n\\nCost at base prices: #N @money!5950 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_robotic_soldiers')|0] #!",
+  "zh": "机器人士兵是可以取代人类士兵部署的自主战斗单位。\\n\\n基础价格成本：#N @money!5950 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_robotic_soldiers')|0] #!"
+ },
+ "combat_unit_type_stealth_aircraft": {
+  "en": "Stealth Aircraft",
+  "zh": "隐形飞机"
+ },
+ "combat_unit_type_stealth_aircraft_desc": {
+  "en": "Stealth aircraft are designed to avoid detection by enemy radar, enabling them to penetrate enemy airspace and strike targets with minimal risk.\\n\\nCost at base prices: #N @money!29000 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_aircraft')|0] #!",
+  "zh": "隐形飞机旨在躲避敌方雷达探测，使其能够突破敌方领空，以极小的风险打击目标。\\n\\n基础价格成本：#N @money!29000 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_aircraft')|0] #!"
+ },
+ "combat_unit_type_stealth_marines": {
+  "en": "Stealth Marines",
+  "zh": "隐形陆战队"
+ },
+ "combat_unit_type_stealth_marines_desc": {
+  "en": "Special-operations marines equipped with stealth gear, encrypted comms, and small-unit tactics. They infiltrate before the main landing, neutralize coastal sensors and command nodes, and devastate static defenses through surgical strikes.\\n\\nCost at base prices: #N @money!7040 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_marines')|0] #!",
+  "zh": "配备隐形装备、加密通信和小队战术的特种作战陆战队。他们在主力登陆之前渗透，瘫痪沿海传感器和指挥节点，并通过外科手术式打击摧毁固定防御。\\n\\n基础价格成本：#N @money!7040 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_marines')|0] #!"
+ },
+ "combat_unit_type_stealth_reconnaissance_drone_carrier": {
+  "en": "Stealth Reconnaissance Drone Carrier",
+  "zh": "隐形侦察无人机母舰"
+ },
+ "combat_unit_type_stealth_reconnaissance_drone_carrier_desc": {
+  "en": "Stealth reconnaissance drone carriers are capable of deploying large numbers of stealth reconnaissance drones to gather intelligence on enemy positions and movements.\\n\\nCost at base prices: #N @money!17400 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_reconnaissance_drone_carrier')|0] #!",
+  "zh": "隐形侦察无人机母舰能够部署大量隐形侦察无人机，收集敌军位置和动向的情报。\\n\\n基础价格成本：#N @money!17400 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_reconnaissance_drone_carrier')|0] #!"
+ },
+ "combat_unit_type_swarm_bots": {
+  "en": "Swarm Bots",
+  "zh": "蜂群机器人"
+ },
+ "combat_unit_type_swarm_bots_desc": {
+  "en": "Swarm bots are small, autonomous robots that can be deployed in large numbers to overwhelm enemy forces.\\n\\nCost at base prices: #N @money!11910 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_swarm_bots')|0] #!",
+  "zh": "蜂群机器人是小型自主机器人，可大量部署以压倒敌军。\\n\\n基础价格成本：#N @money!11910 #!\\n当前[Concept('concept_market_price', '市场价格')]成本：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_swarm_bots')|0] #!"
+ }
+}

@@ -1,0 +1,1670 @@
+{
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_affirmative_action": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups receive preferential treatment in education, employment, and other areas to counteract past [concept_discrimination] and promote diversity and inclusion#!#!",
+  "zh": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 少数群体在教育、就业等方面获得优待，以抵消过往的[concept_discrimination]并促进多元与包容#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_cultural_assimilation": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups are pressured to conform to the dominant culture, leading to increased [concept_assimilation] but extensive resistance and radicalization#!#!",
+  "zh": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 少数群体被迫服从主体文化，导致[concept_assimilation]增加，但也引发广泛抵制和激进化#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_discrimination": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups face systemic [concept_discrimination] and unequal treatment in various aspects of life, such as employment, education, housing, and public services#!#!",
+  "zh": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 少数群体在就业、教育、住房和公共服务等生活各方面遭受系统性[concept_discrimination]和不平等对待#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_ghettoization": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups are [concept_marginalized] and isolated from the rest of society, leading to social and economic disparities, limited opportunities, and little [concept_assimilation]#!#!",
+  "zh": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 少数群体被[concept_marginalized]并与社会其他部分隔离，造成社会和经济差距、机会有限，且几乎没有[concept_assimilation]#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_indifference": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups receive little attention or support from the government, leading to social and economic disparities from private [concept_discrimination] and neglect#!#!",
+  "zh": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 少数群体几乎得不到政府的关注或支持，私人[concept_discrimination]和忽视造成社会和经济差距#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_protection": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ Minority groups are supported and empowered by the government, leading to increased social inclusion and equality, though the dominant group may resent the perceived favoritism#!#!",
+  "zh": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 少数群体得到政府的支持和赋权，社会包容和平等程度提高，但主体群体可能对其眼中的偏袒心怀不满#!#!"
+ },
+ "EFFECTS_ON_ACCEPTANCE_law_minority_rights_violent_hostility": {
+  "en": "#tooltippable #tooltip:$BREAKDOWN_TAG$ The government actively and violently suppresses minority groups, leading to widespread [concept_discrimination], persecution, and abuses#!#!",
+  "zh": "#tooltippable #tooltip:$BREAKDOWN_TAG$ 政府主动以暴力镇压少数群体，造成广泛的[concept_discrimination]、迫害和虐待#!#!"
+ },
+ "law_active_persecution": {
+  "en": "Active Persecution",
+  "zh": "积极迫害"
+ },
+ "law_active_persecution_desc": {
+  "en": "LGBTQ+ individuals face active persecution, with laws criminalizing same-sex relationships and gender nonconformity. Severe penalties and social stigmatization limit the rights and freedoms of [concept_lgbtq_rights_movement] individuals.",
+  "zh": "LGBTQ+人士遭受积极迫害，法律将同性关系和性别不符常规定为犯罪。严厉的惩罚和社会污名限制了[concept_lgbtq_rights_movement]人士的权利和自由。"
+ },
+ "law_algorithmic_governance": {
+  "en": "Algorithmic Governance",
+  "zh": "算法治理"
+ },
+ "law_algorithmic_governance_desc": {
+  "en": "Supreme political authority is vested in artificial intelligence, which determines the state's objectives and directs their implementation. Human institutions serve in advisory and executive capacities.",
+  "zh": "最高政治权力归于人工智能，由它确定国家目标并指挥其实施。人类机构担任顾问和执行角色。"
+ },
+ "law_algorithmic_jurisprudence": {
+  "en": "Algorithmic Jurisprudence",
+  "zh": "算法司法"
+ },
+ "law_algorithmic_jurisprudence_desc": {
+  "en": "Models decide routine cases and draft judgments for the rest, and human judges sign them. The rulings are fast and consistent, and as impartial as whoever trains the models.",
+  "zh": "模型裁决日常案件，并为其余案件起草判决，由人类法官签署。裁决快速而一致，其公正程度取决于训练模型的人。"
+ },
+ "law_automated_bureaucracy": {
+  "en": "Automated Bureaucracy",
+  "zh": "自动化官僚体制"
+ },
+ "law_automated_bureaucracy_desc": {
+  "en": "Autonomous systems administer the state's institutions within mandates established by its political authorities. Human officials retain oversight, but routine administration and operational decisions are entrusted to machines.",
+  "zh": "自主系统在政治当局设定的授权范围内管理国家机构。人类官员保留监督权，但日常行政和操作性决策交由机器负责。"
+ },
+ "law_automation_dividend": {
+  "en": "Automation Dividend",
+  "zh": "自动化红利"
+ },
+ "law_automation_dividend_desc": {
+  "en": "What the machines make belongs to everyone, paid out as a dividend on the nation's robots and code.",
+  "zh": "机器的产出属于所有人，以国家机器人和代码的红利形式发放。"
+ },
+ "law_auxiliary_fleet": {
+  "en": "Auxiliary Fleet",
+  "zh": "辅助舰队"
+ },
+ "law_auxiliary_fleet_desc": {
+  "en": "The fleet's purpose is to sustain the army at extreme distance — sealift, [concept_naval_invasion], and forward logistics. Operational reach and amphibious capability are unmatched, but the surface combat fleet is hollowed out in favor of [Concept('concept_supply_ship', 'supply ships')] and transports.",
+  "zh": "舰队的宗旨是在极远距离上维持陆军——海运、[concept_naval_invasion]和前线后勤。作战半径和两栖能力无与伦比，但水面战斗舰队被削弱，转而重视[Concept('concept_supply_ship', '补给船')]和运输船。"
+ },
+ "law_ban_on_genetic_modification": {
+  "en": "Ban on Genetic Modification",
+  "zh": "基因改造禁令"
+ },
+ "law_ban_on_genetic_modification_desc": {
+  "en": "Fearing the unknown consequences, the state prohibits all forms of genetic engineering.",
+  "zh": "出于对未知后果的恐惧，国家禁止一切形式的基因工程。"
+ },
+ "law_basic_protections": {
+  "en": "Basic Protections",
+  "zh": "基本保护"
+ },
+ "law_basic_protections_desc": {
+  "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
+  "zh": "LGBTQ+人士享有基本的法律保护，例如同性关系不再入罪。然而，对[concept_lgbtq_rights_movement]的保护范围可能有限，也未必得到充分执行。"
+ },
+ "law_central_bank_independence": {
+  "en": "Central Bank Independence",
+  "zh": "央行独立"
+ },
+ "law_central_bank_independence_desc": {
+  "en": "A technocratic central bank manages liquidity and expectations. Powerful stabilization tools are available at arm’s length from day-to-day politics.",
+  "zh": "一家技术官僚主导的中央银行管理流动性和预期。强有力的稳定工具与日常政治保持一定距离。"
+ },
+ "law_civic_monolingualism": {
+  "en": "Civic Monolingualism",
+  "zh": "公民单一语言制"
+ },
+ "law_civic_monolingualism_desc": {
+  "en": "Compulsory schooling and public life operate in a single civic language. Proficiency becomes a gateway to citizenship, office, and social mobility.",
+  "zh": "义务教育和公共生活使用单一的公民语言。熟练程度成为获得公民身份、公职和社会流动的门槛。"
+ },
+ "law_clade_citizenship": {
+  "en": "Clade Citizenship",
+  "zh": "演化支公民权"
+ },
+ "law_clade_citizenship_desc": {
+  "en": "A change of body may be passed to one's children, and people born to a different body plan are citizens from birth, whether they breathe water or were built for low gravity. The state builds its schools, workplaces, housing and medicine for them as for anyone.",
+  "zh": "身体上的改变可以传给子女，生来具有不同身体形态的人，无论是能在水中呼吸还是为低重力而造，从出生起就是公民。国家为他们建造学校、工作场所、住房并提供医疗，一如对待其他人。"
+ },
+ "law_command_cooperative_economy": {
+  "en": "Command/Cooperative Economy",
+  "zh": "计划/合作经济"
+ },
+ "law_command_cooperative_economy_desc": {
+  "en": "Large firms are socialized or reorganized into public and worker cooperatives. Prices and output are directed, prioritizing equity and stability over market competition.",
+  "zh": "大型企业被社会化，或重组为公共合作社和工人合作社。价格和产出由上而下指令，优先考虑公平与稳定而非市场竞争。"
+ },
+ "law_commodity_money": {
+  "en": "Commodity Money",
+  "zh": "商品货币"
+ },
+ "law_commodity_money_desc": {
+  "en": "A commodity, such as gold or silver, is used directly as currency. A national bank can set a discount rate on it. The bank can make credit no more than a point cheaper than the world's, or three points costlier. The coin is the metal, and metal leaves for wherever it earns more.",
+  "zh": "直接使用黄金或白银等商品作为货币。国家银行可以为其设定贴现率。银行使信贷最多比世界水平便宜一个点，或贵三个点。硬币就是金属，而金属会流向收益更高的地方。"
+ },
+ "law_communal_child_rearing": {
+  "en": "Communal Child-Rearing",
+  "zh": "集体育儿"
+ },
+ "law_communal_child_rearing_desc": {
+  "en": "The family is a relic of bourgeois individualism. To ensure absolute equality of opportunity and loyalty to the state above all, children will be raised collectively by the state in public crèches and dormitories. Without $building_state_youth_centers$ raising children communally, working parents have fewer children.",
+  "zh": "家庭是资产阶级个人主义的遗物。为确保机会绝对平等并使对国家的忠诚高于一切，儿童将由国家在公共托儿所和宿舍中集体抚养。没有$building_state_youth_centers$集体抚养儿童时，在职父母生育的子女较少。"
+ },
+ "law_comprehensive_rights": {
+  "en": "Anti-Discrimination Laws",
+  "zh": "反歧视法"
+ },
+ "law_comprehensive_rights_desc": {
+  "en": "LGBTQ+ individuals have legal rights under [concept_lgbtq_rights_movement] legislation, including anti-[concept_discrimination] laws and protections from hate crimes. However, they may lack some aspects of full social equality, such as marriage equality or adoption rights.",
+  "zh": "LGBTQ+人士依据[concept_lgbtq_rights_movement]立法享有法律权利，包括反[concept_discrimination]法和仇恨犯罪保护。然而，他们可能仍缺乏完全社会平等的某些方面，例如婚姻平权或收养权。"
+ },
+ "law_constitutional_review": {
+  "en": "Constitutional Review",
+  "zh": "违宪审查"
+ },
+ "law_constitutional_review_desc": {
+  "en": "The courts may strike down any law that breaches the written constitution. Ordinary majorities govern within it, and changing its core is slow.",
+  "zh": "法院可以废止任何违反成文宪法的法律。普通多数在宪法框架内执政，而修改其核心内容十分缓慢。"
+ },
+ "law_contracted_administration": {
+  "en": "Contracted Administration",
+  "zh": "外包行政"
+ },
+ "law_contracted_administration_desc": {
+  "en": "Private firms carry out much of the state's administration under contract. A smaller civil service writes and oversees the contracts, and the firms that win them answer for results rather than procedure.",
+  "zh": "私营企业承担国家的大部分行政事务，并依合同运作。规模较小的公务员体系负责起草和监督合同，中标的企业对结果负责，而不是对程序负责。"
+ },
+ "law_corporate_genetic_licensing": {
+  "en": "Corporate Genetic Licensing",
+  "zh": "企业基因许可"
+ },
+ "law_corporate_genetic_licensing_desc": {
+  "en": "Genetic modification is a profitable enterprise, and its use is restricted to licensed corporations.",
+  "zh": "基因改造是一项有利可图的事业，其使用仅限于获得许可的公司。"
+ },
+ "law_creative_commons": {
+  "en": "Creative Commons",
+  "zh": "知识共享"
+ },
+ "law_creative_commons_desc": {
+  "en": "Intellectual property protection is based on a Creative Commons philosophy, which encourages sharing and collaboration. Creators can choose from various licenses to determine how their works may be used, adapted, or redistributed by others.",
+  "zh": "知识产权保护建立在知识共享理念之上，鼓励分享与协作。创作者可以从多种许可中选择，以决定他人如何使用、改编或再分发其作品。"
+ },
+ "law_decentralized_cryptocurrency": {
+  "en": "Decentralized Cryptocurrency",
+  "zh": "去中心化加密货币"
+ },
+ "law_decentralized_cryptocurrency_desc": {
+  "en": "A monetary system built on distributed cryptographic networks rather than central bank authority. Transactions are pseudonymous and resistant to state control, enabling frictionless cross-border trade but undermining tax collection and amplifying financial volatility.",
+  "zh": "一种建立在分布式加密网络之上、而非中央银行权威之上的货币体系。交易匿名，难以受国家控制，使跨境贸易畅通无阻，但损害税收，并加剧金融波动。"
+ },
+ "law_devolution": {
+  "en": "Devolved Administration",
+  "zh": "权力下放行政"
+ },
+ "law_devolution_desc": {
+  "en": "Significant powers are delegated to regional governments, granting them a high degree of autonomy.",
+  "zh": "大量权力下放给地方政府，赋予其高度自治权。"
+ },
+ "law_digital_currency": {
+  "en": "Digital Currency",
+  "zh": "数字货币"
+ },
+ "law_digital_currency_desc": {
+  "en": "A form of currency that exists only in digital form, with transactions conducted electronically.",
+  "zh": "一种仅以数字形式存在的货币，交易以电子方式进行。"
+ },
+ "law_direct_democracy": {
+  "en": "Collective Governance",
+  "zh": "集体治理"
+ },
+ "law_direct_democracy_desc": {
+  "en": "No one person holds supreme executive power. Authority rests with a body of equals: an assembly of voters, a party presidium, a college of bureaus, a federation of communes or a council of the powerful, depending on who holds power. Whoever chairs it is first among equals, not a ruler.",
+  "zh": "没有任何一个人掌握最高行政权力。权威归于一个平等者组成的机构：选民大会、党的主席团、局委会、公社联邦或权贵议事会，取决于谁掌握权力。主持者只是同侪之首，而不是统治者。"
+ },
+ "law_directed_credit_development_banks": {
+  "en": "Directed Credit & Development Banks",
+  "zh": "定向信贷与开发银行"
+ },
+ "law_directed_credit_development_banks_desc": {
+  "en": "Private banks remain in the driver's seat, but state-backed development institutions co-finance priority sectors and absorb risk that private capital won't. The state guides; it does not own.",
+  "zh": "私人银行仍占主导地位，但国家支持的发展机构为重点行业共同出资，并承担私人资本不愿承担的风险。国家引导，但不拥有。"
+ },
+ "law_dirigisme": {
+  "en": "Dirigiste Policy",
+  "zh": "国家指导政策"
+ },
+ "law_dirigisme_desc": {
+  "en": "The state cultivates national champions, coordinates cartels under supervision, and steers investment for strategic aims, accepting higher concentration to accelerate development.",
+  "zh": "国家培育民族龙头企业，在监督下协调卡特尔，并为战略目标引导投资，为加速发展而接受更高的集中度。"
+ },
+ "law_donation_limits": {
+  "en": "Donation Limits",
+  "zh": "捐款上限"
+ },
+ "law_donation_limits_desc": {
+  "en": "Caps are placed on how much any single entity can donate to a political campaign, aiming to reduce the influence of wealth.",
+  "zh": "对任何单一主体向政治竞选活动捐款的数额设置上限，旨在减少财富的影响。"
+ },
+ "law_equal_inheritance": {
+  "en": "Forced Heirship",
+  "zh": "强制继承"
+ },
+ "law_equal_inheritance_desc": {
+  "en": "The law reserves every child a fixed share of the estate, as the Napoleonic Code does. Farms divide with each generation, so peasants have fewer children to keep the plot whole and stay on the land, while the great fortunes slowly dissolve.",
+  "zh": "法律为每个子女保留固定份额的遗产，一如《拿破仑法典》。农场代代分割，因此自给农为保住地块完整并留在土地上而减少生育，而巨额财富则缓慢瓦解。"
+ },
+ "law_executive_tribunals": {
+  "en": "Executive Tribunals",
+  "zh": "行政法庭"
+ },
+ "law_executive_tribunals_desc": {
+  "en": "The officials who govern also judge. A magistrate collects the taxes, keeps the peace and hears the cases of the district, and a judge who displeases the ruler is replaced.",
+  "zh": "执政的官员同时也是法官。地方官员征税、维持治安，并审理本区的案件，让统治者不快的法官会被撤换。"
+ },
+ "law_federal_system": {
+  "en": "Federal System",
+  "zh": "联邦制"
+ },
+ "law_federal_system_desc": {
+  "en": "Power is shared between the central government and its constituent political units.",
+  "zh": "权力由中央政府与其组成的各政治单位共享。"
+ },
+ "law_feudal_contracts": {
+  "en": "Traditional Vassalage",
+  "zh": "传统封臣制"
+ },
+ "law_feudal_contracts_desc": {
+  "en": "The state is a tapestry of personal oaths and traditional obligations.",
+  "zh": "国家是由个人誓约和传统义务编织的一幅挂毯。"
+ },
+ "law_fiat_currency": {
+  "en": "Fiat Money",
+  "zh": "法定货币"
+ },
+ "law_fiat_currency_desc": {
+  "en": "Money that has no intrinsic value and is not backed by a physical commodity. Its value is derived from the trust and confidence of the people who use it.",
+  "zh": "没有内在价值、也没有实物商品支撑的货币。其价值来源于使用者的信任和信心。"
+ },
+ "law_fossil_expansion_moratorium": {
+  "en": "Fossil Expansion Moratorium",
+  "zh": "化石能源扩张暂停令"
+ },
+ "law_fossil_expansion_moratorium_desc": {
+  "en": "The country draws a line under the fossil economy's growth. What already burns may go on burning, but the age of new mines, rigs and plants is over.",
+  "zh": "国家为化石经济的增长划下一条界线。已在燃烧的可以继续燃烧，但新建矿山、钻井和电厂的时代已经结束。"
+ },
+ "law_free_mutual_banking": {
+  "en": "Free & Mutual Banking",
+  "zh": "自由与互助银行业"
+ },
+ "law_free_mutual_banking_desc": {
+  "en": "A patchwork of private and cooperative banks clears through mutual arrangements. Some informal coordination is possible, but there is no true central bank.",
+  "zh": "由私人银行和合作银行组成的松散体系，通过互助安排进行清算。可以有一些非正式协调，但没有真正的中央银行。"
+ },
+ "law_free_testation": {
+  "en": "Freedom of Testation",
+  "zh": "遗嘱自由"
+ },
+ "law_free_testation_desc": {
+  "en": "The owner's will decides who inherits, and no share is reserved for the children. A family firm can pass whole to the heir who runs it, and a fortune can go to a foundation instead of a dynasty.",
+  "zh": "由所有者的遗嘱决定谁来继承，不为子女保留任何份额。家族企业可以完整传给经营它的继承人，财富也可以交给基金会而非王朝。"
+ },
+ "law_freedom_of_contract": {
+  "en": "Freedom of Contract",
+  "zh": "契约自由"
+ },
+ "law_freedom_of_contract_desc": {
+  "en": "The state largely abstains from competition policy. Firms may consolidate and coordinate absent fraud, prioritizing property rights and low administrative burden.",
+  "zh": "国家在很大程度上不介入竞争政策。只要没有欺诈，企业可以合并和协调，优先考虑产权和低行政负担。"
+ },
+ "law_freedom_of_information": {
+  "en": "Freedom of Information",
+  "zh": "信息自由"
+ },
+ "law_freedom_of_information_desc": {
+  "en": "Comprehensive laws guaranteeing the public's right to access government information, subject to certain exceptions for national security or privacy concerns.",
+  "zh": "全面的法律保障公众获取政府信息的权利，但涉及国家安全或隐私问题时有若干例外。"
+ },
+ "law_full_equality_and_protection": {
+  "en": "Full Equality and Protection",
+  "zh": "完全平等与保护"
+ },
+ "law_full_equality_and_protection_desc": {
+  "en": "LGBTQ+ individuals enjoy full legal and social equality under [concept_lgbtq_rights_movement] legislation, including marriage equality and adoption rights with robust protections against [concept_discrimination] and hate crimes.",
+  "zh": "LGBTQ+人士依据[concept_lgbtq_rights_movement]立法享有完全的法律和社会平等，包括婚姻平权和收养权，并有针对[concept_discrimination]和仇恨犯罪的有力保护。"
+ },
+ "law_gold_standard": {
+  "en": "Gold Standard",
+  "zh": "金本位"
+ },
+ "law_gold_standard_desc": {
+  "en": "The currency is backed by a fixed amount of gold, and the government guarantees to exchange paper money for gold at a fixed rate.",
+  "zh": "货币由固定数量的黄金支撑，政府保证按固定汇率将纸币兑换为黄金。"
+ },
+ "law_guilds_chartered_monopolies": {
+  "en": "Guilds and Chartered Monopolies",
+  "zh": "行会与特许垄断"
+ },
+ "law_guilds_chartered_monopolies_desc": {
+  "en": "Exclusive charters and guild privileges govern market entry. Rents flow to the crown and corporations, trading dynamism for stability and control.",
+  "zh": "排他性特许状和行会特权决定进入市场的资格。租金流向王室和公司，以活力换取稳定和控制。"
+ },
+ "law_human_labor_quotas": {
+  "en": "Human Labor Quotas",
+  "zh": "人类劳动配额"
+ },
+ "law_human_labor_quotas_desc": {
+  "en": "Work that people can do is kept for people. Factories, shops and farms keep their staff and give up what the machines would have made.",
+  "zh": "人能做的工作留给人。工厂、商店和农场保留其员工，并放弃机器本可创造的产出。"
+ },
+ "law_human_purity": {
+  "en": "Human Purity",
+  "zh": "人类纯洁性"
+ },
+ "law_human_purity_desc": {
+  "en": "[concept_human_augmentation_system] is strictly prohibited, based on the belief that human beings should remain in their natural state. Laws enforce the preservation of human purity, and those attempting to modify themselves face severe penalties.",
+  "zh": "严格禁止[concept_human_augmentation_system]，其依据是人类应当保持自然状态。法律强制维护人类纯洁性，试图改造自身者将面临严厉处罚。"
+ },
+ "law_humanitarian_regulations": {
+  "en": "Humanitarian Regulations",
+  "zh": "人道主义规定"
+ },
+ "law_humanitarian_regulations_desc": {
+  "en": "Comprehensive protections for civilians, prisoners of war and the wounded and sick of both sides. A nation that keeps them is trusted to keep its other promises, and more of its own wounded come home. Strategic nuclear strikes are forbidden unless we or a country we protect have been struck, or we face annexation or subjugation in a war we are fighting.",
+  "zh": "全面保护平民、战俘以及双方的伤病员。遵守这些规定的国家被信任会遵守其其他承诺，而且更多的己方伤员得以归来。禁止战略核打击，除非我们或我们保护的国家遭到打击，或我们在所参与的战争中面临被吞并或被征服。"
+ },
+ "law_informal_government_secrecy": {
+  "en": "Informal Government Secrecy",
+  "zh": "非正式政府保密"
+ },
+ "law_informal_government_secrecy_desc": {
+  "en": "Limited transparency and accountability, with government information kept confidential and access restricted to certain officials or agencies.",
+  "zh": "透明度和问责有限，政府信息保密，只有某些官员或机构可以查阅。"
+ },
+ "law_international_ai_oversight": {
+  "en": "International Oversight",
+  "zh": "国际监督"
+ },
+ "law_international_ai_oversight_desc": {
+  "en": "Under a treaty administered through the United Nations, our laboratories report every large training run and open their doors to international inspectors, as nuclear plants do.",
+  "zh": "根据通过联合国管理的条约，我们的实验室须报告每一次大规模训练，并向国际检查员开放大门，一如核电站。"
+ },
+ "law_international_ai_oversight_falls_tt": {
+  "en": "If we leave the United Nations, or it dissolves, this law falls to $law_national_ai_licensing$",
+  "zh": "如果我们退出联合国，或联合国解散，该法律将退回$law_national_ai_licensing$"
+ },
+ "law_international_ai_oversight_needs_un_tt": {
+  "en": "We are a member of the United Nations",
+  "zh": "我们是联合国成员"
+ },
+ "law_intrusive_surveillance": {
+  "en": "Intrusive Surveillance System",
+  "zh": "侵入式监控系统"
+ },
+ "law_intrusive_surveillance_desc": {
+  "en": "An extensive surveillance system monitors citizens' activities, both online and offline. Personal information is collected, stored, and used by the government to control and manipulate society, with little or no privacy protection.",
+  "zh": "一套庞大的监控系统监视公民在线上和线下的活动。个人信息被政府收集、存储并用于控制和操纵社会，几乎没有或完全没有隐私保护。"
+ },
+ "law_judicial_supremacy": {
+  "en": "Judicial Supremacy",
+  "zh": "司法至上"
+ },
+ "law_judicial_supremacy_desc": {
+  "en": "The courts decide only the cases brought before them, and the government still governs. But the courts' reading of the constitution binds the legislature, reaches rights the text does not name, and no ordinary law can overturn it.",
+  "zh": "法院只裁决提交给它们的案件，政府仍然执政。但法院对宪法的解释约束立法机关，涉及文本未列明的权利，任何普通法律都无法推翻。"
+ },
+ "law_legal_limbo": {
+  "en": "Legal Limbo",
+  "zh": "法律真空"
+ },
+ "law_legal_limbo_desc": {
+  "en": "LGBTQ+ rights are neither criminalized nor protected, and authorities mostly ignore the issue. This leaves LGBTQ+ individuals vulnerable to [concept_lgbtq_rights_movement] gaps, leaving them [concept_discrimination] and mistreatment, with no legal recourse or support.",
+  "zh": "LGBTQ+权利既不被入罪，也不受保护，当局大多对这一问题视而不见。这使LGBTQ+人士容易受到[concept_lgbtq_rights_movement]空白的影响，遭受[concept_discrimination]和虐待，却没有法律救济或支持。"
+ },
+ "law_licensed_modification": {
+  "en": "Licensed Modification",
+  "zh": "许可改造"
+ },
+ "law_licensed_modification_desc": {
+  "en": "Licensed clinics may reshape an adult's body on request, after counseling and a waiting period. Boards decide which changes are safe and which go too far, and a modified citizen's papers record what was done.",
+  "zh": "持牌诊所可以应成年人的要求改造其身体，但须经过咨询和等待期。委员会决定哪些改变是安全的、哪些走得太远，而经过改造的公民的证件会记录所做的改变。"
+ },
+ "law_limited_war": {
+  "en": "Limited War",
+  "zh": "有限战争"
+ },
+ "law_limited_war_desc": {
+  "en": "War is fought for limited aims with proportionate force, sparing civilians and civilian [concept_infrastructure]. Crises are slow to become wars, and the public follows the fighting from a distance. No nuclear strike, strategic or tactical, may be ordered except in answer to one or to save the nation.",
+  "zh": "战争以有限目标和相称的力量进行，避免伤及平民和民用[concept_infrastructure]。危机不易演变为战争，公众只是远观战事。除非作为对核打击的回应或为拯救国家，否则不得下令实施任何核打击，无论战略还是战术。"
+ },
+ "law_linguistic_purity": {
+  "en": "Linguistic Purity",
+  "zh": "语言纯洁性"
+ },
+ "law_linguistic_purity_desc": {
+  "en": "The state suppresses minority languages in public life and enforces a single national language as a marker of loyalty and identity.",
+  "zh": "国家在公共生活中压制少数语言，并强制推行单一的国家语言，将其作为忠诚和身份的标志。"
+ },
+ "law_liquid_democracy": {
+  "en": "Liquid Democracy",
+  "zh": "流动民主"
+ },
+ "law_liquid_democracy_desc": {
+  "en": "Every citizen may vote on every question put to the nation, or delegate the vote, issue by issue, to anyone they trust. A delegation can be withdrawn at any moment, so those who carry many votes carry them only as long as their voters allow.",
+  "zh": "每位公民都可以对向全国提出的每个问题投票，也可以逐项议题把投票权委托给任何自己信任的人。委托可以随时撤回，因此握有许多票的人，只能在选民允许的时间内握有这些票。"
+ },
+ "law_littoral_defense": {
+  "en": "Littoral Defense",
+  "zh": "沿海防御"
+ },
+ "law_littoral_defense_desc": {
+  "en": "The fleet exists to defend the home coast, not to project power abroad. Dense flotillas of small craft and reinforced coastal [concept_fortification_system] make landings costly for any aggressor, but the navy cannot operate far from port and capital ships are deliberately neglected.",
+  "zh": "舰队的存在是为了保卫本土海岸，而不是向海外投射力量。密集的小型舰艇编队和加固的沿海[concept_fortification_system]使任何侵略者的登陆代价高昂，但海军无法远离港口作战，主力舰也被刻意忽视。"
+ },
+ "law_local_vernacular": {
+  "en": "Local Vernacular",
+  "zh": "地方方言"
+ },
+ "law_local_vernacular_desc": {
+  "en": "Administration and schooling follow local custom. The state sets no uniform language standard, producing a patchwork of practices and identities.",
+  "zh": "行政和教育遵循地方习俗。国家不设统一的语言标准，由此产生了由各种做法和身份拼成的百衲被。"
+ },
+ "law_managed_fossil_phaseout": {
+  "en": "Managed Fossil Phaseout",
+  "zh": "有序淘汰化石能源"
+ },
+ "law_managed_fossil_phaseout_desc": {
+  "en": "The state takes charge of the fossil economy's decline. Rather than wait for the market or the climate to force the issue, it buys out the mines, rigs and plants and closes them in an orderly retreat.",
+  "zh": "国家接管化石经济的衰退。它不等待市场或气候来逼迫，而是收购矿山、钻井和电厂，并有序地关闭。"
+ },
+ "law_mandatory_augmentation": {
+  "en": "Mandatory Augmentation",
+  "zh": "强制增强"
+ },
+ "law_mandatory_augmentation_desc": {
+  "en": "[concept_human_augmentation_system] is not only allowed but mandatory for certain segments of the population or specific roles, such as military personnel or other specialized [Concept('concept_profession', 'professions')]. The government enforces and oversees the augmentation process.",
+  "zh": "[concept_human_augmentation_system]不仅被允许，而且对某些人群或特定角色是强制的，例如军人或其他专门的[Concept('concept_profession', '职业')]。政府强制执行并监督增强过程。"
+ },
+ "law_medical_augmentation_only": {
+  "en": "Medical Augmentation Only",
+  "zh": "仅限医疗增强"
+ },
+ "law_medical_augmentation_only_desc": {
+  "en": "[concept_human_augmentation_system] is strictly regulated and limited to medical purposes, such as correcting disabilities or treating severe illnesses. Enhancement of human abilities beyond natural limitations is prohibited.",
+  "zh": "[concept_human_augmentation_system]受到严格管制，仅限于医疗目的，例如矫正残疾或治疗严重疾病。禁止将人类能力增强到超出自然限度。"
+ },
+ "law_minimal_privacy_protection": {
+  "en": "Minimal Privacy Protection",
+  "zh": "最低限度隐私保护"
+ },
+ "law_minimal_privacy_protection_desc": {
+  "en": "Basic privacy rights exist, primarily focused on physical spaces. No comprehensive [concept_digital_rights_system] framework exists for data protection or surveillance restrictions.",
+  "zh": "存在基本的隐私权，主要集中在物理空间。没有针对数据保护或监控限制的全面[concept_digital_rights_system]框架。"
+ },
+ "law_ministry_of_commerce": {
+  "en": "Ministry of Commerce Established",
+  "zh": "商务部已设立"
+ },
+ "law_ministry_of_commerce_desc": {
+  "en": "The Ministry of Commerce regulates trade policies, promotes economic growth, and ensures fair business practices.",
+  "zh": "商务部负责规范贸易政策、促进经济增长，并确保公平的商业行为。"
+ },
+ "law_ministry_of_consumer_protection": {
+  "en": "Ministry of Consumer Protection Established",
+  "zh": "消费者保护部已设立"
+ },
+ "law_ministry_of_consumer_protection_desc": {
+  "en": "The Ministry of Consumer Protection manages the nation's consumer protection efforts, including the regulation of product safety and the enforcement of consumer rights.",
+  "zh": "消费者保护部负责管理国家的消费者保护工作，包括规范产品安全和执行消费者权利。"
+ },
+ "law_ministry_of_culture": {
+  "en": "Ministry of Culture Established",
+  "zh": "文化部已设立"
+ },
+ "law_ministry_of_culture_desc": {
+  "en": "The Ministry of Culture promotes the nation's cultural heritage, arts, and creative industries, fostering national identity and cultural diversity.",
+  "zh": "文化部负责弘扬国家的文化遗产、艺术和创意产业，培育民族认同和文化多样性。"
+ },
+ "law_ministry_of_foreign_affairs": {
+  "en": "Ministry of Foreign Affairs Established",
+  "zh": "外交部已设立"
+ },
+ "law_ministry_of_foreign_affairs_desc": {
+  "en": "The Ministry of Foreign Affairs manages the nation's diplomatic relations, international treaties, and foreign policy.",
+  "zh": "外交部负责管理国家的外交关系、国际条约和外交政策。"
+ },
+ "law_ministry_of_intelligence_and_security": {
+  "en": "Ministry of Intelligence and Security Established",
+  "zh": "情报与安全部已设立"
+ },
+ "law_ministry_of_intelligence_and_security_desc": {
+  "en": "The Ministry of Intelligence and Security manages national security, conducting intelligence operations and ensuring internal stability.",
+  "zh": "情报与安全部负责管理国家安全，开展情报行动并确保国内稳定。"
+ },
+ "law_ministry_of_international_aid": {
+  "en": "Ministry of International Aid Established",
+  "zh": "国际援助部已设立"
+ },
+ "law_ministry_of_international_aid_desc": {
+  "en": "The Ministry of International Aid manages the nation's international aid efforts, including the provision of humanitarian assistance and the promotion of development.",
+  "zh": "国际援助部负责管理国家的国际援助工作，包括提供人道主义援助和促进发展。"
+ },
+ "law_ministry_of_propaganda": {
+  "en": "Ministry of Propaganda Established",
+  "zh": "宣传部已设立"
+ },
+ "law_ministry_of_propaganda_desc": {
+  "en": "The Ministry of Propaganda manages the nation's propaganda efforts, including the dissemination of information and the promotion of government policies.",
+  "zh": "宣传部负责管理国家的宣传工作，包括传播信息和宣传政府政策。"
+ },
+ "law_ministry_of_refugee_affairs": {
+  "en": "Ministry of Refugee Affairs Established",
+  "zh": "难民事务部已设立"
+ },
+ "law_ministry_of_refugee_affairs_desc": {
+  "en": "The Ministry of Refugee Affairs manages the nation's refugee policies, including the processing of asylum claims and the resettlement of refugees.",
+  "zh": "难民事务部负责管理国家的难民政策，包括处理庇护申请和安置难民。"
+ },
+ "law_ministry_of_religion": {
+  "en": "Ministry of Religion Established",
+  "zh": "宗教部已设立"
+ },
+ "law_ministry_of_religion_desc": {
+  "en": "The Ministry of Religion manages the nation's religious affairs, including the regulation of religious institutions and the enforcement of religious laws.",
+  "zh": "宗教部负责管理国家的宗教事务，包括规范宗教机构和执行宗教法律。"
+ },
+ "law_ministry_of_science": {
+  "en": "Ministry of Science Established",
+  "zh": "科学部已设立"
+ },
+ "law_ministry_of_science_desc": {
+  "en": "The Ministry of Science manages the nation's scientific research, technological development, and innovation efforts.",
+  "zh": "科学部负责管理国家的科学研究、技术发展和创新工作。"
+ },
+ "law_ministry_of_the_environment": {
+  "en": "Ministry of the Environment Established",
+  "zh": "环境部已设立"
+ },
+ "law_ministry_of_the_environment_desc": {
+  "en": "The Ministry of Environment is tasked with the protection and conservation of the [concept_pollution_system] and the nation's natural resources, implementing policies for clean air, water, and soil.",
+  "zh": "环境部负责保护和养护[concept_pollution_system]及国家的自然资源，实施清洁空气、水和土壤的政策。"
+ },
+ "law_ministry_of_thought_control": {
+  "en": "Ministry of Thought Control Established",
+  "zh": "思想管制部已设立"
+ },
+ "law_ministry_of_thought_control_desc": {
+  "en": "The Ministry of Thought Control manages the nation's censorship and surveillance efforts, including the monitoring of communications and the suppression of dissent.",
+  "zh": "思想控制部负责管理国家的审查和监控工作，包括监视通信和压制异见。"
+ },
+ "law_ministry_of_urban_planning": {
+  "en": "Ministry of Urban Planning Established",
+  "zh": "城镇规划部已设立"
+ },
+ "law_ministry_of_urban_planning_desc": {
+  "en": "The Ministry of Urban Planning manages the nation's urban planning efforts, including the development of [concept_infrastructure] and the regulation of land use.",
+  "zh": "城市规划部负责管理国家的城市规划工作，包括发展[concept_infrastructure]和规范土地使用。"
+ },
+ "law_ministry_of_war": {
+  "en": "Ministry of War Established",
+  "zh": "战争部已设立"
+ },
+ "law_ministry_of_war_desc": {
+  "en": "The Ministry of War is responsible for the defense of the nation, overseeing military strategy, operations, and personnel.",
+  "zh": "战争部负责国家的国防，监督军事战略、行动和人员。"
+ },
+ "law_minority_rights_affirmative_action": {
+  "en": "Affirmative Action",
+  "zh": "平权法案"
+ },
+ "law_minority_rights_affirmative_action_desc": {
+  "en": "The government implements policies to address historical [concept_discrimination] and promote equal opportunities for minority groups.",
+  "zh": "政府实施政策，以解决历史上的[concept_discrimination]，并促进少数群体的平等机会。"
+ },
+ "law_minority_rights_cultural_assimilation": {
+  "en": "Cultural Assimilation",
+  "zh": "文化同化"
+ },
+ "law_minority_rights_cultural_assimilation_desc": {
+  "en": "The government promotes the [concept_assimilation] of minority groups into the dominant culture, suppressing their distinct identities and traditions.",
+  "zh": "政府推动少数群体融入主体文化的[concept_assimilation]，压制其独特的身份和传统。"
+ },
+ "law_minority_rights_discrimination": {
+  "en": "Discrimination",
+  "zh": "歧视"
+ },
+ "law_minority_rights_discrimination_desc": {
+  "en": "The government discriminates against minority groups, treating them as second-class citizens and limiting their rights and opportunities.",
+  "zh": "政府歧视少数群体，将其视为二等公民，并限制其权利和机会。"
+ },
+ "law_minority_rights_ghettoization": {
+  "en": "Ghettoization",
+  "zh": "隔离区化"
+ },
+ "law_minority_rights_ghettoization_desc": {
+  "en": "The government enforces segregation and isolation of minority groups, confining them to specific areas or neighborhoods.",
+  "zh": "政府强制隔离少数群体，将他们限制在特定的区域或街区。"
+ },
+ "law_minority_rights_indifference": {
+  "en": "Indifference",
+  "zh": "漠不关心"
+ },
+ "law_minority_rights_indifference_desc": {
+  "en": "The government is indifferent to the rights and needs of minority groups, neither actively supporting nor oppressing them.",
+  "zh": "政府对少数群体的权利和需求漠不关心，既不积极支持，也不压迫他们。"
+ },
+ "law_minority_rights_protection": {
+  "en": "Protection",
+  "zh": "保护"
+ },
+ "law_minority_rights_protection_desc": {
+  "en": "The government actively protects the rights and interests of minority groups, ensuring their safety, equality, and opportunities.",
+  "zh": "政府积极保护少数群体的权利和利益，确保其安全、平等和机会。"
+ },
+ "law_minority_rights_violent_hostility": {
+  "en": "Violent Hostility",
+  "zh": "暴力对抗"
+ },
+ "law_minority_rights_violent_hostility_desc": {
+  "en": "Minorities are violently oppressed by the government.",
+  "zh": "少数群体遭到政府的暴力压迫。"
+ },
+ "law_moderate_data_privacy": {
+  "en": "Moderate Data Privacy",
+  "zh": "适度数据隐私"
+ },
+ "law_moderate_data_privacy_desc": {
+  "en": "Comprehensive data protection laws are in place, including limitations on government surveillance and private data collection. Exceptions exist for national security or public interest purposes, and enforcement may be inconsistent.",
+  "zh": "已有全面的数据保护法律，包括对政府监控和私人数据收集的限制。出于国家安全或公共利益目的存在例外，执法可能前后不一。"
+ },
+ "law_morphological_freedom": {
+  "en": "Morphological Freedom",
+  "zh": "形态自由"
+ },
+ "law_morphological_freedom_desc": {
+  "en": "An adult may remake their own body as they choose, with no board to ask. The change ends with them: it may not be passed to a child or chosen for one, and schools, workplaces and housing stay built for the body people are born with.",
+  "zh": "成年人可以按自己的意愿改造自己的身体，无需请示任何委员会。改变到此为止：不得传给子女，也不得为子女选择，学校、工作场所和住房仍按人们天生的身体来建造。"
+ },
+ "law_multilingual_federalism": {
+  "en": "Multilingual Federalism",
+  "zh": "多语言联邦制"
+ },
+ "law_multilingual_federalism_desc": {
+  "en": "Multiple co-official languages are recognized by region, with rights to courts, schooling, and administration in the local tongue and a federal lingua franca for coordination.",
+  "zh": "按地区承认多种共同官方语言，享有以当地语言接受法庭审判、教育和行政服务的权利，并设有联邦通用语以便协调。"
+ },
+ "law_national_ai_licensing": {
+  "en": "National Licensing",
+  "zh": "国家许可"
+ },
+ "law_national_ai_licensing_desc": {
+  "en": "Training a model beyond a set size needs a license. The labs stay in private hands, but they submit their systems for testing, and a regulator decides what may be released.",
+  "zh": "训练超过一定规模的模型需要许可。实验室仍掌握在私人手中，但它们须提交系统接受测试，由监管机构决定哪些可以发布。"
+ },
+ "law_national_bank": {
+  "en": "National Bank Established",
+  "zh": "国家银行已设立"
+ },
+ "law_national_bank_desc": {
+  "en": "The National Bank oversees the country's monetary policy and the [concept_banking_cycle], ensuring economic stability and [concept_financial_regulation].",
+  "zh": "国家银行负责监管国家的货币政策和[concept_banking_cycle]，确保经济稳定和[concept_financial_regulation]。"
+ },
+ "law_natural_form": {
+  "en": "Natural Form",
+  "zh": "自然形态"
+ },
+ "law_natural_form_desc": {
+  "en": "The law makes no room for changing a body for its own sake. Surgery and gene therapy are for the sick and the injured, and a body is expected to look as it was born. Those who want more must go abroad, or to the back-street clinics.",
+  "zh": "法律不允许为改变身体而改变身体。手术和基因疗法只为病人和伤者而设，人们的身体应当保持天生的样子。想要更多的人只能出国，或去地下诊所。"
+ },
+ "law_neocameralism": {
+  "en": "Neocameralism",
+  "zh": "新官房主义"
+ },
+ "law_neocameralism_desc": {
+  "en": "A political system where the state is organized as a joint-stock corporation, with shareholders having control over government functions and policies.",
+  "zh": "一种政治体制，国家被组织成一家股份公司，股东掌控政府职能和政策。"
+ },
+ "law_neocolonialism": {
+  "en": "Neocolonialism",
+  "zh": "新殖民主义"
+ },
+ "law_neocolonialism_desc": {
+  "en": "A [concept_decolonization_system]-era form of indirect control and exploitation where powerful nations or corporations exert influence over less developed countries, often through economic, political, or cultural means.",
+  "zh": "一种[concept_decolonization_system]时代的间接控制和剥削形式，强大的国家或公司通过经济、政治或文化手段对欠发达国家施加影响。"
+ },
+ "law_net_neutrality": {
+  "en": "Net Neutrality",
+  "zh": "网络中立"
+ },
+ "law_net_neutrality_desc": {
+  "en": "All internet data must be treated equally, preventing service providers from creating 'fast lanes' for preferred content.",
+  "zh": "所有互联网数据必须被平等对待，防止服务提供商为偏好的内容开辟“快车道”。"
+ },
+ "law_no_augmentation": {
+  "en": "No Augmentation",
+  "zh": "禁止增强"
+ },
+ "law_no_augmentation_desc": {
+  "en": "[concept_human_augmentation_system] technologies mostly do not exist or are in their infancy. No augmentations have been allowed to market and society has not yet addressed the ethical, legal, and social implications of human modification.",
+  "zh": "[concept_human_augmentation_system]技术大多尚不存在或处于起步阶段。尚无任何增强技术获准上市，社会也尚未面对人体改造的伦理、法律和社会影响。"
+ },
+ "law_no_campaign_finance_laws": {
+  "en": "No Campaign Finance Laws",
+  "zh": "无竞选资金法"
+ },
+ "law_no_campaign_finance_laws_desc": {
+  "en": "The state does not regulate political donations, as no formal elections take place.",
+  "zh": "由于不举行正式选举，国家不对政治捐款加以监管。"
+ },
+ "law_no_frontier_ai_policy": {
+  "en": "No Frontier AI Policy",
+  "zh": "无前沿人工智能政策"
+ },
+ "law_no_frontier_ai_policy_closed_tt": {
+  "en": "Only before $ai_agents$: once machines act on their own, the frontier has to be governed",
+  "zh": "仅在$ai_agents$之前：一旦机器能够自主行动，就必须对前沿加以治理"
+ },
+ "law_no_frontier_ai_policy_desc": {
+  "en": "No machine yet acts on its own, so there is no frontier to govern. The question waits on the technology.",
+  "zh": "尚无机器能够自主行动，因此没有需要治理的前沿。这个问题要等技术成熟后再说。"
+ },
+ "law_no_internet_policy": {
+  "en": "No Internet Policy",
+  "zh": "无互联网政策"
+ },
+ "law_no_internet_policy_desc": {
+  "en": "The state has no policy regarding the governance of global digital networks.",
+  "zh": "国家对全球数字网络的治理没有任何政策。"
+ },
+ "law_no_ip_protection": {
+  "en": "No IP Protection",
+  "zh": "无知识产权保护"
+ },
+ "law_no_ip_protection_desc": {
+  "en": "Intellectual property is not recognized or protected, allowing for open creation, distribution, and use of inventions, artistic works, and other forms of intellectual property without legal consequences or restrictions.",
+  "zh": "知识产权不被承认或保护，发明、艺术作品和其他形式的知识产权可以自由创作、分发和使用，没有法律后果或限制。"
+ },
+ "law_no_ministry_of_commerce": {
+  "en": "No Ministry of Commerce",
+  "zh": "无商务部"
+ },
+ "law_no_ministry_of_commerce_desc": {
+  "en": "We have no Ministry of Commerce.",
+  "zh": "我们没有商务部。"
+ },
+ "law_no_ministry_of_consumer_protection": {
+  "en": "No Ministry of Consumer Protection",
+  "zh": "无消费者保护部"
+ },
+ "law_no_ministry_of_consumer_protection_desc": {
+  "en": "We have no Ministry of Consumer Protection.",
+  "zh": "我们没有消费者保护部。"
+ },
+ "law_no_ministry_of_culture": {
+  "en": "No Ministry of Culture",
+  "zh": "无文化部"
+ },
+ "law_no_ministry_of_culture_desc": {
+  "en": "We have no Ministry of Culture.",
+  "zh": "我们没有文化部。"
+ },
+ "law_no_ministry_of_foreign_affairs": {
+  "en": "No Ministry of Foreign Affairs",
+  "zh": "无外交部"
+ },
+ "law_no_ministry_of_foreign_affairs_desc": {
+  "en": "We have no Ministry of Foreign Affairs.",
+  "zh": "我们没有外交部。"
+ },
+ "law_no_ministry_of_intelligence_and_security": {
+  "en": "No Ministry of Intelligence and Security",
+  "zh": "无情报与安全部"
+ },
+ "law_no_ministry_of_intelligence_and_security_desc": {
+  "en": "We have no Ministry of Intelligence and Security.",
+  "zh": "我们没有情报与安全部。"
+ },
+ "law_no_ministry_of_international_aid": {
+  "en": "No Ministry of International Aid",
+  "zh": "无国际援助部"
+ },
+ "law_no_ministry_of_international_aid_desc": {
+  "en": "We have no Ministry of International Aid.",
+  "zh": "我们没有国际援助部。"
+ },
+ "law_no_ministry_of_labor": {
+  "en": "No Ministry of Labor",
+  "zh": "无劳工部"
+ },
+ "law_no_ministry_of_labor_desc": {
+  "en": "We have no Ministry of Labor.",
+  "zh": "我们没有劳动部。"
+ },
+ "law_no_ministry_of_propaganda": {
+  "en": "No Ministry of Propaganda",
+  "zh": "无宣传部"
+ },
+ "law_no_ministry_of_propaganda_desc": {
+  "en": "We have no Ministry of Propaganda.",
+  "zh": "我们没有宣传部。"
+ },
+ "law_no_ministry_of_refugee_affairs": {
+  "en": "No Ministry of Refugee Affairs",
+  "zh": "无难民事务部"
+ },
+ "law_no_ministry_of_refugee_affairs_desc": {
+  "en": "We have no Ministry of Refugee Affairs.",
+  "zh": "我们没有难民事务部。"
+ },
+ "law_no_ministry_of_religion": {
+  "en": "No Ministry of Religion",
+  "zh": "无宗教部"
+ },
+ "law_no_ministry_of_religion_desc": {
+  "en": "We have no Ministry of Religion.",
+  "zh": "我们没有宗教部。"
+ },
+ "law_no_ministry_of_science": {
+  "en": "No Ministry of Science",
+  "zh": "无科学部"
+ },
+ "law_no_ministry_of_science_desc": {
+  "en": "We have no Ministry of Science.",
+  "zh": "我们没有科学部。"
+ },
+ "law_no_ministry_of_the_environment": {
+  "en": "No Ministry of the Environment",
+  "zh": "无环境部"
+ },
+ "law_no_ministry_of_the_environment_desc": {
+  "en": "We have no Ministry of the Environment.",
+  "zh": "我们没有环境部。"
+ },
+ "law_no_ministry_of_thought_control": {
+  "en": "No Ministry of Thought Control",
+  "zh": "无思想管制部"
+ },
+ "law_no_ministry_of_thought_control_desc": {
+  "en": "We have no Ministry of Thought Control.",
+  "zh": "我们没有思想控制部。"
+ },
+ "law_no_ministry_of_urban_planning": {
+  "en": "No Ministry of Urban Planning",
+  "zh": "无城镇规划部"
+ },
+ "law_no_ministry_of_urban_planning_desc": {
+  "en": "We have no Ministry of Urban Planning.",
+  "zh": "我们没有城市规划部。"
+ },
+ "law_no_ministry_of_war": {
+  "en": "No Ministry of War",
+  "zh": "无战争部"
+ },
+ "law_no_ministry_of_war_desc": {
+  "en": "We have no Ministry of War.",
+  "zh": "我们没有战争部。"
+ },
+ "law_no_national_bank": {
+  "en": "No National Bank",
+  "zh": "无国家银行"
+ },
+ "law_no_national_bank_desc": {
+  "en": "We have no National Bank.",
+  "zh": "我们没有国家银行。"
+ },
+ "law_non_inheritable_usage_rights": {
+  "en": "Possession by Use",
+  "zh": "凭使用占有"
+ },
+ "law_non_inheritable_usage_rights_desc": {
+  "en": "Land and workshops belong to those who work them, not to an owner who can bequeath them. When a holder dies, the commune that uses the holding reallocates it. Nothing passes to the state. With nothing to leave their children, families save less.",
+  "zh": "土地和作坊属于耕作和经营它们的人，而非可以遗赠的所有者。持有人去世时，使用该份地的公社重新分配。没有任何东西移交给国家。由于没有东西可留给子女，家庭储蓄减少。"
+ },
+ "law_open_government": {
+  "en": "Open Government",
+  "zh": "开放政府"
+ },
+ "law_open_government_desc": {
+  "en": "Government operates with transparency and accountability, proactively providing public access to information, decision-making processes, and official records.",
+  "zh": "政府以透明和问责的方式运作，主动向公众提供信息、决策过程和官方记录的查阅渠道。"
+ },
+ "law_open_source_genetics": {
+  "en": "Open-Source Genetics",
+  "zh": "开源遗传学"
+ },
+ "law_open_source_genetics_desc": {
+  "en": "The genetic code is the shared heritage of all life. Research and modification are placed in the public domain to accelerate progress.",
+  "zh": "基因密码是所有生命共有的遗产。研究和改造被置于公共领域，以加快进步。"
+ },
+ "law_open_source_innovation": {
+  "en": "Open Source Innovation",
+  "zh": "开源创新"
+ },
+ "law_open_source_innovation_desc": {
+  "en": "Intellectual property protection is geared towards fostering innovation and collaboration, with a focus on open-source [Concept('concept_power_bloc_principle', 'principles')]. Creators are encouraged to share their work, while still retaining certain rights and receiving recognition for their contributions.",
+  "zh": "知识产权保护旨在促进创新与协作，侧重于开源[Concept('concept_power_bloc_principle', '原则')]。鼓励创作者分享作品，同时仍保留某些权利并因其贡献获得认可。"
+ },
+ "law_open_weights": {
+  "en": "Open Weights",
+  "zh": "开放权重"
+ },
+ "law_open_weights_desc": {
+  "en": "Frontier models must be published in full, for anyone to study, run and improve. Nothing at the frontier stays secret for long, here or abroad.",
+  "zh": "前沿模型必须完整公布，供任何人研究、运行和改进。无论在国内还是国外，前沿的任何东西都不会长久保密。"
+ },
+ "law_open_weights_world_spread_tt": {
+  "en": "While we are a [concept_major_power] or greater, every country gains #v +100#! [concept_technology_spread] from $global_technological_development$, up to #v +300#! from all the countries that hold this law",
+  "zh": "当我们为[concept_major_power]或更高时，每个国家从$global_technological_development$获得#v +100#![concept_technology_spread]，持有该法律的所有国家最多合计提供#v +300#!"
+ },
+ "law_partible": {
+  "en": "Customary Inheritance",
+  "zh": "习惯继承"
+ },
+ "law_partible_desc": {
+  "en": "No national rule decides who inherits: local custom does, so estates are divided in one province and kept whole in the next.",
+  "zh": "没有全国性的规则决定谁来继承：由地方习俗决定，因此一个省的地产被分割，而下一个省的则保持完整。"
+ },
+ "law_penal_labor_camps": {
+  "en": "Penal Labor Camps",
+  "zh": "劳改营"
+ },
+ "law_penal_labor_camps_desc": {
+  "en": "Convicts and political prisoners serve their sentences as forced labor in state camps, digging the mines, felling the forests and working the plantations. The camps cow the opposition and pay part of their own way, but a government that runs them loses the trust of its own people.",
+  "zh": "罪犯和政治犯在国家营地以强制劳动服刑，开采矿山、砍伐森林、耕作种植园。营地震慑反对派，并抵消部分自身开支，但运营它们的政府会失去本国人民的信任。"
+ },
+ "law_population_control_measures": {
+  "en": "Population Control Measures",
+  "zh": "人口控制措施"
+ },
+ "law_population_control_measures_desc": {
+  "en": "The state takes direct action to manage the size and growth of its populace. These measures can range from strict limits on the number of children to state-guided eugenics programs, all in the name of the greater national good.",
+  "zh": "国家采取直接行动来管理其人口的规模和增长。这些措施的范围从严格限制子女数量到国家主导的优生计划，一切都以更大的国家利益为名。"
+ },
+ "law_post-scarcity": {
+  "en": "Post-Scarcity Economy",
+  "zh": "后稀缺经济"
+ },
+ "law_post-scarcity_desc": {
+  "en": "In this economic model, advanced technologies and efficient resource management have achieved [concept_post_scarcity_system], making scarcity a thing of the past. All essential goods and services are readily available to every citizen, nullifying traditional economic challenges tied to supply and demand.",
+  "zh": "在这种经济模式下，先进技术和高效的资源管理已经实现了[concept_post_scarcity_system]，使稀缺成为过去。每位公民都能随时获得所有基本商品和服务，与供需相关的传统经济挑战就此消除。"
+ },
+ "law_prescribed_form": {
+  "en": "Prescribed Form",
+  "zh": "规定形式"
+ },
+ "law_prescribed_form_desc": {
+  "en": "The state decides what a citizen looks like, and the clinics that once sold change now enforce sameness. No one can be told apart by face, skin or frame, and no one may choose otherwise.",
+  "zh": "国家决定公民的模样，曾经出售改造服务的诊所如今强制推行千人一面。没有人能凭面孔、肤色或身形被区分，也没有人可以选择与此不同的样子。"
+ },
+ "law_primogeniture": {
+  "en": "Primogeniture & Entail",
+  "zh": "长子继承与限嗣继承"
+ },
+ "law_primogeniture_desc": {
+  "en": "The eldest son inherits the estate whole, and entail binds each heir to pass it on undivided. The great houses last for generations. The younger sons make their way in the army, the church, the colonies and the city.",
+  "zh": "长子完整继承地产，限嗣继承使每位继承人必须将其不加分割地传下去。豪门得以延续数代。次子则在军队、教会、殖民地和城市中谋生。"
+ },
+ "law_private_ai_labs": {
+  "en": "Private Labs",
+  "zh": "私营实验室"
+ },
+ "law_private_ai_labs_desc": {
+  "en": "Companies race to build the most capable systems, raising capital on each new model. They move fast, and they guard their secrets only as well as a company can.",
+  "zh": "企业竞相打造最强大的系统，并凭每个新模型融资。它们行动迅速，对机密的保护也只能做到企业所能做到的程度。"
+ },
+ "law_private_military_contractors": {
+  "en": "Private Military Contractors",
+  "zh": "私营军事承包商"
+ },
+ "law_private_military_contractors_desc": {
+  "en": "The state contracts private firms to wage its wars. Operations abroad gain plausible deniability and the home front tolerates protracted conflicts, but contractors are expensive, line-combat performance suffers, and reliance on mercenaries draws international suspicion.",
+  "zh": "国家雇用私营公司来打仗。海外行动获得了可信的否认余地，国内也能容忍长期冲突，但承包商价格昂贵，战线作战表现不佳，依赖雇佣兵还会招致国际社会的猜疑。"
+ },
+ "law_private_policing": {
+  "en": "Private Policing",
+  "zh": "私营警务"
+ },
+ "law_private_policing_desc": {
+  "en": "Licensed private firms carry out most ordinary police work, hired and directed by property owners, businesses and residents' associations, while a smaller public force backs them up. Wealthy districts are well guarded and poor ones are left to fend for themselves.",
+  "zh": "持牌的私营企业承担大部分日常警务工作，由业主、企业和居民协会雇用和指挥，规模较小的公共力量在背后支援。富裕的街区受到良好守卫，贫穷的街区则只能自谋生路。"
+ },
+ "law_pro_capital_ministry_of_labor": {
+  "en": "Pro-Capital Ministry of Labor Established",
+  "zh": "已设立亲资本的劳工部"
+ },
+ "law_pro_capital_ministry_of_labor_desc": {
+  "en": "The Ministry of Labor regulates employment laws, employer rights, and labor market conditions, aiming to ensure qualified workers are trained and employed where needed.",
+  "zh": "劳动部负责规范就业法律、雇主权利和劳动力市场状况，旨在确保合格的工人在需要的地方得到培训和雇用。"
+ },
+ "law_pro_labor_ministry_of_labor": {
+  "en": "Pro-Labor Ministry of Labor Established",
+  "zh": "已设立亲劳工的劳工部"
+ },
+ "law_pro_labor_ministry_of_labor_desc": {
+  "en": "The Ministry of Labor regulates employment laws, worker rights, and labor market conditions, aiming to ensure qualified workers are trained and employed where needed.",
+  "zh": "劳动部负责规范就业法律、工人权利和劳动力市场状况，旨在确保合格的工人在需要的地方得到培训和雇用。"
+ },
+ "law_pro_natalist_subsidies": {
+  "en": "Pro-Natalist Policy",
+  "zh": "鼓励生育政策"
+ },
+ "law_pro_natalist_subsidies_desc": {
+  "en": "Through propaganda, incentives, or even coercion, this policy encourages higher birthrates.",
+  "zh": "通过宣传、激励甚至强制，这一政策鼓励更高的出生率。"
+ },
+ "law_protected_class": {
+  "en": "Protected Class",
+  "zh": "受保护群体"
+ },
+ "law_protected_class_desc": {
+  "en": "[concept_discrimination] on the basis of gender is prohibited by law, and individuals are protected from unfair treatment or bias based on gender.",
+  "zh": "法律禁止基于性别的[concept_discrimination]，个人免受基于性别的不公正对待或偏见。"
+ },
+ "law_prudential_narrow_banking": {
+  "en": "Prudential / Narrow Banking",
+  "zh": "审慎/窄银行业"
+ },
+ "law_prudential_narrow_banking_desc": {
+  "en": "Commercial deposits are walled off from speculation. Banks can lend only against safe assets, capping crashes and volatility at the cost of slower capital formation - capitalists have less room to take risks.",
+  "zh": "商业存款与投机隔离。银行只能以安全资产为抵押放贷，以资本形成放缓为代价，限制崩盘和波动——资本家冒险的空间更小。"
+ },
+ "law_publicly_funded_elections": {
+  "en": "Publicly Funded Elections",
+  "zh": "公费选举"
+ },
+ "law_publicly_funded_elections_desc": {
+  "en": "The state provides funding for political campaigns to create a level playing field, paid for by the taxpayer.",
+  "zh": "国家为政治竞选提供资金，以创造公平的竞争环境，费用由纳税人承担。"
+ },
+ "law_punishment_focused_criminal_justice": {
+  "en": "Punishment-Focused Criminal Justice",
+  "zh": "惩罚导向的刑事司法"
+ },
+ "law_punishment_focused_criminal_justice_desc": {
+  "en": "A criminal justice system that emphasizes punishment and retribution, with a focus on deterrence and incapacitation.",
+  "zh": "一种强调惩罚和报复的刑事司法体系，注重威慑和使罪犯丧失行为能力。"
+ },
+ "law_regulated_augmentation_market": {
+  "en": "Regulated Augmentation Market",
+  "zh": "受监管的增强市场"
+ },
+ "law_regulated_augmentation_market_desc": {
+  "en": "[concept_human_augmentation_system] is legal and regulated by the government, with strict controls on safety, ethical considerations, and distribution. Access to augmentation technologies is limited by factors such as affordability or [concept_pop_qualifications].",
+  "zh": "[concept_human_augmentation_system]合法并受政府监管，对安全、伦理考量和分配有严格控制。获取增强技术受负担能力或[concept_pop_qualifications]等因素限制。"
+ },
+ "law_regulated_utilities": {
+  "en": "Regulated Utilities",
+  "zh": "受监管的公用事业"
+ },
+ "law_regulated_utilities_desc": {
+  "en": "Network industries are treated as natural monopolies or unbundled ‘pipes.’ Access, rates, and interconnection are set by regulators to ensure fair, reliable service.",
+  "zh": "网络型行业被视为自然垄断或拆分的“管道”。接入、费率和互联由监管机构设定，以确保公平可靠的服务。"
+ },
+ "law_rehabilitation_focused_criminal_justice": {
+  "en": "Rehabilitation-Focused Criminal Justice",
+  "zh": "矫正导向的刑事司法"
+ },
+ "law_rehabilitation_focused_criminal_justice_desc": {
+  "en": "A criminal justice system that emphasizes rehabilitation and reintegration of offenders into society.",
+  "zh": "一种强调改造罪犯并使其重新融入社会的刑事司法体系。"
+ },
+ "law_religious_courts": {
+  "en": "Religious Courts",
+  "zh": "宗教法庭"
+ },
+ "law_religious_courts_desc": {
+  "en": "Clerical judges apply religious law to most disputes, beside whatever the ruler decrees. They answer to the faith rather than to the state. Should the state separate itself from religion, state courts replace them.",
+  "zh": "神职法官对大多数纠纷适用宗教法，与统治者的诏令并行。他们对信仰负责，而不是对国家负责。若国家与宗教分离，则由国家法院取而代之。"
+ },
+ "law_restorative_justice": {
+  "en": "Restorative Justice",
+  "zh": "修复式司法"
+ },
+ "law_restorative_justice_desc": {
+  "en": "A criminal justice system that focuses on repairing harm caused by criminal behavior.",
+  "zh": "一种注重修复犯罪行为所造成伤害的刑事司法体系。"
+ },
+ "law_robot_tax": {
+  "en": "Robot Tax",
+  "zh": "机器人税"
+ },
+ "law_robot_tax_desc": {
+  "en": "A machine that does a worker's job pays toward the state the worker once paid for. The robots stay at their posts, and their owners pay for the privilege.",
+  "zh": "做着工人工作的机器，要向工人曾经缴税的国家付费。机器人留在岗位上，其所有者为这一特权买单。"
+ },
+ "law_state_ai_monopoly": {
+  "en": "State Monopoly",
+  "zh": "国家垄断"
+ },
+ "law_state_ai_monopoly_desc": {
+  "en": "Only the state may build at the frontier. Its laboratories sit behind security clearances, and their systems serve the government and the armed forces first.",
+  "zh": "只有国家可以在前沿从事研发。其实验室置于保密许可之后，其系统首先服务于政府和军队。"
+ },
+ "law_state_controlled_internet": {
+  "en": "State-Controlled Internet",
+  "zh": "国家管控互联网"
+ },
+ "law_state_controlled_internet_desc": {
+  "en": "The state heavily monitors, censors, and controls all internet traffic within its borders.",
+  "zh": "国家严密监视、审查并控制境内的所有互联网流量。"
+ },
+ "law_state_eugenics_program": {
+  "en": "State Eugenics Program",
+  "zh": "国家优生计划"
+ },
+ "law_state_eugenics_program_desc": {
+  "en": "Heredity becomes a matter of state. Officials screen the population for 'fitness', decide who may marry and bear children, and, as the science allows, direct the evolution of the populace itself.",
+  "zh": "遗传成为国家的事务。官员对人口进行“优劣”筛查，决定谁可以结婚生育，并随着科学的进步，直接引导人口自身的演化。"
+ },
+ "law_state_intellectual_property": {
+  "en": "State Intellectual Property",
+  "zh": "国家知识产权"
+ },
+ "law_state_intellectual_property_desc": {
+  "en": "Patents, copyrights, and industrial designs are owned by the state and licensed freely to domestic firms. Foreign access is gated and expensive. State research bureaus coordinate where private R&D would otherwise duplicate effort, but the apparatus consumes administrative capacity and starves the capitalist [concept_investment_pool] of monopoly rents.",
+  "zh": "专利、著作权和工业设计归国家所有，并免费许可给国内企业。外国获取受限且代价高昂。国家研究机构在私人研发本会重复投入之处进行协调，但这套机构消耗行政力，并使资本家的[concept_investment_pool]失去垄断租金。"
+ },
+ "law_state_led_language_reform": {
+  "en": "State-Led Language Reform",
+  "zh": "国家主导的语言改革"
+ },
+ "law_state_led_language_reform_desc": {
+  "en": "Script changes, orthographic simplification, standard grammar, and terminology planning are mandated and funded to modernize [concept_literacy]-or to revive an ancestral or constructed language.",
+  "zh": "文字改革、正字法简化、标准语法和术语规划由国家下令并出资，以提升[concept_literacy]，或复兴一种祖先语言或人造语言。"
+ },
+ "law_state_owned_banking": {
+  "en": "State-Owned Banking",
+  "zh": "国有银行业"
+ },
+ "law_state_owned_banking_desc": {
+  "en": "Private banks have been dissolved or absorbed. All credit allocation is conducted by state-owned institutions answering to the central plan. The cycle of speculative excess and crash is replaced with the steady drumbeat of administrative capacity, but capitalist investment dries up.",
+  "zh": "私人银行已被解散或吸收。所有信贷分配都由服从中央计划的国有机构进行。投机过度与崩盘的循环被行政能力的稳定鼓点取代，但资本家的投资随之枯竭。"
+ },
+ "law_state_secrets": {
+  "en": "State Secrets",
+  "zh": "国家机密"
+ },
+ "law_state_secrets_desc": {
+  "en": "Government information is classified as state secrets, with strict controls on access and dissemination. Unauthorized disclosure of state secrets is a criminal offense.",
+  "zh": "政府信息被列为国家机密，对查阅和传播有严格控制。擅自泄露国家机密属于刑事犯罪。"
+ },
+ "law_state_sponsored_family_planning": {
+  "en": "State-Sponsored Family Planning",
+  "zh": "国家资助的计划生育"
+ },
+ "law_state_sponsored_family_planning_desc": {
+  "en": "Empowering citizens with the knowledge and means to choose the size of their own family is a hallmark of a modern, healthy society. The state provides education and access to contraception to manage population growth.",
+  "zh": "让公民掌握知识和手段，自行选择家庭规模，是现代健康社会的标志。国家提供教育和避孕途径，以控制人口增长。"
+ },
+ "law_state_universal_heir": {
+  "en": "State as Universal Heir",
+  "zh": "国家作为全民继承人"
+ },
+ "law_state_universal_heir_desc": {
+  "en": "Private property ends with its owner's life: estates pass to the state, which administers them for the nation. With nothing to leave their children, families save less.",
+  "zh": "私有财产随所有者的生命而终结：遗产归国家，由国家为全国管理。由于没有东西可留给子女，家庭储蓄减少。"
+ },
+ "law_statutory_courts": {
+  "en": "Statutory Courts",
+  "zh": "成文法法院"
+ },
+ "law_statutory_courts_desc": {
+  "en": "Judges hold office for life or by career and cannot be dismissed for their rulings, but they apply the law as written. Whoever makes the law, a parliament or a king in council, has the last word: no court can strike it down.",
+  "zh": "法官终身任职或按职业生涯任职，不能因裁决而被罢免，但他们按成文法适用法律。无论是议会还是御前会议的国王，制定法律的一方拥有最终决定权：没有任何法院可以废止它。"
+ },
+ "law_strict_ip_protection": {
+  "en": "Strict IP Protection",
+  "zh": "严格的知识产权保护"
+ },
+ "law_strict_ip_protection_desc": {
+  "en": "Intellectual property protection is heavily enforced, with extended durations for patents, copyrights, and trademarks. Infringement penalties are severe, prioritizing creator rights and revenue over collaboration and innovation.",
+  "zh": "知识产权保护得到严格执行，专利、著作权和商标的期限延长。侵权处罚严厉，优先保护创作者权利和收益，而非协作与创新。"
+ },
+ "law_strong_privacy_rights": {
+  "en": "Strong Privacy Rights",
+  "zh": "强隐私权"
+ },
+ "law_strong_privacy_rights_desc": {
+  "en": "Privacy rights are enshrined in the constitution or equivalent legal framework. Extensive laws protect personal privacy in both physical and digital realms, with strict [concept_digital_rights_system] laws and robust enforcement mechanisms.",
+  "zh": "隐私权被载入宪法或同等法律框架。广泛的法律在物理和数字领域保护个人隐私，设有严格的[concept_digital_rights_system]法律和有力的执行机制。"
+ },
+ "law_total_war": {
+  "en": "Total War",
+  "zh": "总体战"
+ },
+ "law_total_war_desc": {
+  "en": "No restrictions on warfare. The whole population and economy are mobilized, and enemy civilians and civilian [concept_infrastructure] are legitimate targets. Our armies hit harder and lay waste to what they occupy, and the home front shrugs off its losses, but the world sees a nation that answers to no rules.",
+  "zh": "对战争没有任何限制。全体人口和经济都被动员起来，敌方平民和民用[concept_infrastructure]都是正当目标。我们的军队打击更重，并将占领之地化为荒废，大后方对损失漠然处之，但世界看到的是一个不受任何规则约束的国家。"
+ },
+ "law_traditional_family_structure": {
+  "en": "Traditional Family Structure",
+  "zh": "传统家庭结构"
+ },
+ "law_traditional_family_structure_desc": {
+  "en": "The nuclear family is the natural bedrock of society. The state's role is not to interfere, but to uphold this institution through its example and other laws.",
+  "zh": "核心家庭是社会天然的基石。国家的职责不是干预，而是通过自身表率和其他法律来维护这一制度。"
+ },
+ "law_traditional_heredity": {
+  "en": "Traditional Heredity",
+  "zh": "传统遗传观"
+ },
+ "law_traditional_heredity_desc": {
+  "en": "An individual's traits are determined by their lineage and divine will. The concept of altering this inheritance is not a matter for state legislation.",
+  "zh": "个人的禀赋由血统和神的旨意决定。改变这种遗传的设想不属于国家立法的范畴。"
+ },
+ "law_traditional_ip_protection": {
+  "en": "Traditional IP Protection",
+  "zh": "传统知识产权保护"
+ },
+ "law_traditional_ip_protection_desc": {
+  "en": "Intellectual property is protected under a traditional system, with patents, copyrights, and trademarks offering exclusive rights to creators for a limited time. Enforcement and infringement penalties are moderate, balancing protection with innovation.",
+  "zh": "知识产权受传统制度保护，专利、版权和商标在有限期限内赋予创作者专有权利。执法与侵权处罚力度适中，在保护与创新之间取得平衡。"
+ },
+ "law_traditional_rules_of_war": {
+  "en": "Traditional Rules of War",
+  "zh": "传统战争规则"
+ },
+ "law_traditional_rules_of_war_desc": {
+  "en": "War is the business of armies and is fought by custom: chivalry, just war theory and the soldier's code of honor. Nothing is forbidden and nothing is promised to other nations, and an officer corps raised on the code holds steady under fire and learns fast.",
+  "zh": "战争是军队的事业，依照惯例进行：骑士精神、正义战争理论和军人的荣誉准则。没有什么被明令禁止，也不向其他国家许下任何承诺，而在这套准则下成长起来的军官团在炮火下沉着稳健，学习迅速。"
+ },
+ "law_trust_busting": {
+  "en": "Antitrust Enforcement",
+  "zh": "反垄断执法"
+ },
+ "law_trust_busting_desc": {
+  "en": "Courts police cartels and abusive conduct, scrutinizing mergers case-by-case. Collusion is deterred while scale economies are preserved where lawful.",
+  "zh": "法院监管卡特尔和滥用市场地位的行为，逐案审查并购。合谋受到遏制，而合法的规模经济得以保留。"
+ },
+ "law_ubiquitous_translation": {
+  "en": "Ubiquitous Translation",
+  "zh": "无处不在的翻译"
+ },
+ "law_ubiquitous_translation_desc": {
+  "en": "Machine and institutional translation remove most language barriers. Services must accommodate any language, shifting policy from [concept_assimilation] to seamless access.",
+  "zh": "机器翻译和机构翻译消除了大部分语言障碍。各项服务必须兼顾任何语言，政策重心从[concept_assimilation]转向无缝的信息获取。"
+ },
+ "law_unitary_state": {
+  "en": "Unitary State",
+  "zh": "单一制国家"
+ },
+ "law_unitary_state_desc": {
+  "en": "All administrative power is concentrated in the hands of the central government.",
+  "zh": "所有行政权力都集中在中央政府手中。"
+ },
+ "law_universal_banking_light_prudence": {
+  "en": "Universal Banking (Light Prudence)",
+  "zh": "全能银行业（轻度审慎）"
+ },
+ "law_universal_banking_light_prudence_desc": {
+  "en": "Large, diversified banks face limited prudential rules. Authorities can temper exuberance but lack a full central bank toolkit.",
+  "zh": "大型多元化银行只受有限的审慎监管。当局可以抑制过度繁荣，却缺少完整的央行工具箱。"
+ },
+ "law_universal_basic_income": {
+  "en": "Universal Basic Income",
+  "zh": "全民基本收入"
+ },
+ "law_universal_basic_income_desc": {
+  "en": "A [concept_post_scarcity_system] policy providing a guaranteed, unconditional income is provided to all citizens, regardless of employment status, wealth, or other factors. This financial safety net aims to reduce poverty, stimulate economic growth, and support individual freedom and well-being.",
+  "zh": "一项[concept_post_scarcity_system]政策：向所有公民发放有保障的无条件收入，不论其就业状况、财富或其他因素。这一经济安全网旨在减少贫困、刺激经济增长，并保障个人自由与福祉。"
+ },
+ "law_unregulated_banking": {
+  "en": "Unregulated Banking",
+  "zh": "无监管银行业"
+ },
+ "law_unregulated_banking_desc": {
+  "en": "Banks operate freely with minimal oversight. Credit flows cheaply - until it doesn’t. The state has no formal tools to stabilize the cycle.",
+  "zh": "银行几乎不受监管，自由经营。信贷廉价流动——直到不再如此。国家没有任何正式工具来稳定周期。"
+ },
+ "law_unregulated_donations": {
+  "en": "Unregulated Donations",
+  "zh": "无监管捐款"
+ },
+ "law_unregulated_donations_desc": {
+  "en": "Wealthy individuals and corporations are free to donate unlimited funds to political campaigns, ensuring their voices are heard.",
+  "zh": "富人和企业可以不受限制地向政治竞选捐款，确保自己的声音被听到。"
+ },
+ "law_unregulated_internet": {
+  "en": "Unregulated Internet",
+  "zh": "无监管互联网"
+ },
+ "law_unregulated_internet_desc": {
+  "en": "The internet is a free and open frontier of information and commerce.",
+  "zh": "互联网是信息与商业的自由开放前沿。"
+ },
+ "law_unrestricted_augmentation": {
+  "en": "Unrestricted Augmentation",
+  "zh": "不受限制的增强"
+ },
+ "law_unrestricted_augmentation_desc": {
+  "en": "[concept_human_augmentation_system] is unregulated, allowing for open development, distribution, and use of enhancement technologies. This fosters rapid advancements but may result in significant ethical, social, and safety concerns.",
+  "zh": "[concept_human_augmentation_system]不受监管，增强技术可以公开开发、分发和使用。这促进了快速进步，但可能引发严重的伦理、社会和安全问题。"
+ },
+ "law_unrestricted_automation": {
+  "en": "Unrestricted Automation",
+  "zh": "不受限制的自动化"
+ },
+ "law_unrestricted_automation_desc": {
+  "en": "Owners put machines to work wherever they pay, and keep what the machines make.",
+  "zh": "业主只要有利可图就让机器干活，并留下机器的全部产出。"
+ },
+ "law_unrestricted_extraction": {
+  "en": "Unrestricted Extraction",
+  "zh": "不受限制的开采"
+ },
+ "law_unrestricted_extraction_desc": {
+  "en": "Coal mines, oil rigs and power plants are built, expanded and kept as their owners see fit.",
+  "zh": "煤矿、油井和发电厂由业主自行决定建造、扩建和维持。"
+ },
+ "law_war_crimes_forbidden": {
+  "en": "War Crimes Forbidden",
+  "zh": "禁止战争罪"
+ },
+ "law_war_crimes_forbidden_desc": {
+  "en": "The laws and customs of war are codified, from the treatment of prisoners to the conduct of a military occupation, and their violation becomes a war crime with individual responsibility. Territory taken under these rules is held with less damage and less bitterness.",
+  "zh": "战争法规与惯例被编纂成文，从对待战俘到军事占领的行为准则皆在其列，违反者构成战争罪并追究个人责任。依这些规则占领的领土，受到的破坏更小，积怨也更少。"
+ },
+ "lawgroup_LGBTQ_rights": {
+  "en": "LGBTQ+ Rights",
+  "zh": "LGBTQ+权利"
+ },
+ "lawgroup_LGBTQ_rights_desc": {
+  "en": "The extent to which [concept_lgbtq_rights_movement] rights are recognized, protected, and supported in society.",
+  "zh": "社会对[concept_lgbtq_rights_movement]权利的承认、保护和支持程度。"
+ },
+ "lawgroup_antitrust": {
+  "en": "Antitrust & Market Structure",
+  "zh": "反垄断与市场结构"
+ },
+ "lawgroup_antitrust_desc": {
+  "en": "Regulates market concentration, monopolies, mergers, and access to essential networks, balancing scale with contestability and consumer welfare.",
+  "zh": "规范市场集中度、垄断、并购和对基础网络的接入，在规模与可竞争性及消费者福利之间取得平衡。"
+ },
+ "lawgroup_automation_policy": {
+  "en": "Automation Policy",
+  "zh": "自动化政策"
+ },
+ "lawgroup_automation_policy_desc": {
+  "en": "Whether robots and AI may do the work people did, and who gains when they do. [GetLawType('law_robot_tax').GetName] and [GetLawType('law_automation_dividend').GetName] scale with our automated share, now #v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!: the part of our automatable building levels that run a robotic or AI-managed [concept_production_method]. Under [GetLawType('law_unrestricted_automation').GetName] a rise in the share puts workers out of work. Under [GetLawType('law_robot_tax').GetName] that cost is halved. Last year the share rose #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#! points.",
+  "zh": "机器人和人工智能是否可以取代人类的工作，以及由此获益的是谁。[GetLawType('law_robot_tax').GetName]和[GetLawType('law_automation_dividend').GetName]随我国的自动化占比而变化，目前为#v [GetPlayer.MakeScope.ScriptValue('te_ap_share_display')|%0]#!：即可自动化的建筑等级中，采用机器人或人工智能管理的[concept_production_method]所占的比例。在[GetLawType('law_unrestricted_automation').GetName]下，该占比上升会使工人失业。在[GetLawType('law_robot_tax').GetName]下，这一代价减半。去年该占比上升了#v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_rise_display')|1]#!点。"
+ },
+ "lawgroup_bodily_autonomy": {
+  "en": "Bodily Autonomy",
+  "zh": "身体自主权"
+ },
+ "lawgroup_bodily_autonomy_desc": {
+  "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
+  "zh": "人们可以在多大程度上改变自己身体的样貌，从皮肤和性征到毛发和尾巴。在最极端的情况下，问题在于这种改变能否遗传给子女，使他们生来就是拥有独特身躯的公民。身体能做什么则是另一个问题，由[concept_human_augmentation_system]法律规定。"
+ },
+ "lawgroup_criminal_justice": {
+  "en": "Criminal Justice",
+  "zh": "刑事司法"
+ },
+ "lawgroup_criminal_justice_desc": {
+  "en": "The form and function of the criminal justice system: what follows a conviction, and how offenders are punished or rehabilitated.",
+  "zh": "刑事司法制度的形式与职能：定罪之后会发生什么，罪犯如何受到惩罚或改造。"
+ },
+ "lawgroup_electoral_finance": {
+  "en": "Electoral Finance",
+  "zh": "选举经费"
+ },
+ "lawgroup_electoral_finance_desc": {
+  "en": "Regulates the influence of money in political campaigns.",
+  "zh": "规范金钱对政治竞选的影响。"
+ },
+ "lawgroup_family_reproductive_policy": {
+  "en": "Family & Reproductive Policy",
+  "zh": "家庭与生育政策"
+ },
+ "lawgroup_family_reproductive_policy_desc": {
+  "en": "Determines the state's role in defining the family structure and influencing the procreation of its populace.",
+  "zh": "决定国家在界定家庭结构和影响民众生育方面的角色。"
+ },
+ "lawgroup_financial_regulation": {
+  "en": "Financial Regulation",
+  "zh": "金融监管"
+ },
+ "lawgroup_financial_regulation_desc": {
+  "en": "Governs the behavior of banks and financial institutions, regulating the [concept_banking_cycle] and [concept_financial_regulation].",
+  "zh": "管理银行和金融机构的行为，规范[concept_banking_cycle]和[concept_financial_regulation]。"
+ },
+ "lawgroup_frontier_ai_control": {
+  "en": "Frontier AI Control",
+  "zh": "前沿人工智能管控"
+ },
+ "lawgroup_frontier_ai_control_desc": {
+  "en": "Who may build the most capable artificial intelligence systems, who may see how they work, and who answers for what they do.",
+  "zh": "谁可以构建能力最强的人工智能系统，谁可以了解其运作方式，以及谁来为其行为负责。"
+ },
+ "lawgroup_genetic_rights": {
+  "en": "Genetic Rights",
+  "zh": "基因权利"
+ },
+ "lawgroup_genetic_rights_desc": {
+  "en": "Governs heredity: whether the state may decide who bears children, and who may engineer the genes of flora, fauna and humanity itself.",
+  "zh": "管理遗传：国家是否可以决定谁来生育，以及谁可以对动植物乃至人类本身进行基因工程。"
+ },
+ "lawgroup_human_augmentation": {
+  "en": "Human Augmentation",
+  "zh": "人体增强"
+ },
+ "lawgroup_human_augmentation_desc": {
+  "en": "The extent to which [concept_human_augmentation_system] rights and regulations, through genetics, mechanical augmentation, or other means, are recognized and managed in society.",
+  "zh": "社会对通过基因、机械增强或其他手段实现的[concept_human_augmentation_system]权利与规范的承认和管理程度。"
+ },
+ "lawgroup_inheritance": {
+  "en": "Inheritance Laws",
+  "zh": "继承法"
+ },
+ "lawgroup_inheritance_desc": {
+  "en": "Who inherits an estate. The law in force and its amendments move the target the [concept_inheritance_concentration] drifts toward: now #v [GetPlayer.MakeScope.ScriptValue('te_inh_concentration_display')|0]#!, heading for #v [GetPlayer.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!.",
+  "zh": "谁来继承遗产。现行法律及其修正案会改变[concept_inheritance_concentration]趋向的目标：目前为#v [GetPlayer.MakeScope.ScriptValue('te_inh_concentration_display')|0]#!，正趋向#v [GetPlayer.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!。"
+ },
+ "lawgroup_intellectual_property": {
+  "en": "Intellectual Property",
+  "zh": "知识产权"
+ },
+ "lawgroup_intellectual_property_desc": {
+  "en": "The extent to which the creation, use, and distribution of intellectual property are regulated and protected in society.",
+  "zh": "社会对知识产权的创造、使用和传播的规范与保护程度。"
+ },
+ "lawgroup_internet_governance": {
+  "en": "Internet Governance",
+  "zh": "互联网治理"
+ },
+ "lawgroup_internet_governance_desc": {
+  "en": "Defines the state's control over the [concept_digital_rights_system].",
+  "zh": "界定国家对[concept_digital_rights_system]的控制。"
+ },
+ "lawgroup_judiciary": {
+  "en": "Judiciary",
+  "zh": "司法体系"
+ },
+ "lawgroup_judiciary_desc": {
+  "en": "Who judges disputes and the government's own acts, how independent the judges are, and whether they can overturn the law.",
+  "zh": "谁来裁决纠纷和政府自身的行为，法官的独立程度如何，以及他们能否推翻法律。"
+ },
+ "lawgroup_language_policy": {
+  "en": "Language Policy",
+  "zh": "语言政策"
+ },
+ "lawgroup_language_policy_desc": {
+  "en": "Governs the official status of languages, schooling standards, and how the state manages [concept_assimilation] and linguistic rights.",
+  "zh": "管理语言的官方地位、学校教育标准，以及国家如何处理[concept_assimilation]和语言权利。"
+ },
+ "lawgroup_ministry_of_commerce": {
+  "en": "Ministry of Commerce",
+  "zh": "商务部"
+ },
+ "lawgroup_ministry_of_commerce_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Commerce allows for the regulation of trade policies, economic growth, and business practices.",
+  "zh": "作为[concept_ministry_system]的一部分，设立商务部可以管理贸易政策、经济增长和商业行为。"
+ },
+ "lawgroup_ministry_of_consumer_protection": {
+  "en": "Ministry of Consumer Protection",
+  "zh": "消费者保护部"
+ },
+ "lawgroup_ministry_of_consumer_protection_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Consumer Protection allows for the management of consumer rights, product safety, and fair trade practices.",
+  "zh": "作为[concept_ministry_system]的一部分，设立消费者保护部可以管理消费者权利、产品安全和公平贸易行为。"
+ },
+ "lawgroup_ministry_of_culture": {
+  "en": "Ministry of Culture",
+  "zh": "文化部"
+ },
+ "lawgroup_ministry_of_culture_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Culture allows for the promotion of national heritage, arts, and creative industries.",
+  "zh": "作为[concept_ministry_system]的一部分，设立文化部可以推动民族遗产、艺术和创意产业的发展。"
+ },
+ "lawgroup_ministry_of_foreign_affairs": {
+  "en": "Ministry of Foreign Affairs",
+  "zh": "外交部"
+ },
+ "lawgroup_ministry_of_foreign_affairs_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Foreign Affairs allows for the management of diplomatic relations, international treaties, and foreign policy.",
+  "zh": "作为[concept_ministry_system]的一部分，设立外交部可以管理外交关系、国际条约和外交政策。"
+ },
+ "lawgroup_ministry_of_intelligence_and_security": {
+  "en": "Ministry of Intelligence and Security",
+  "zh": "情报与安全部"
+ },
+ "lawgroup_ministry_of_intelligence_and_security_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Intelligence and Security allows for the management of national security, intelligence operations, and internal stability.",
+  "zh": "作为[concept_ministry_system]的一部分，设立情报与安全部可以管理国家安全、情报行动和内部稳定。"
+ },
+ "lawgroup_ministry_of_international_aid": {
+  "en": "Ministry of International Aid",
+  "zh": "国际援助部"
+ },
+ "lawgroup_ministry_of_international_aid_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of International Aid allows for the management of international aid efforts, humanitarian assistance, and development projects.",
+  "zh": "作为[concept_ministry_system]的一部分，设立国际援助部可以管理国际援助、人道主义救援和发展项目。"
+ },
+ "lawgroup_ministry_of_labor": {
+  "en": "Ministry of Labor",
+  "zh": "劳动部"
+ },
+ "lawgroup_ministry_of_labor_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Labor allows for the regulation of employment laws, worker rights, and labor market conditions.",
+  "zh": "作为[concept_ministry_system]的一部分，设立劳动部可以规范就业法律、工人权利和劳动力市场状况。"
+ },
+ "lawgroup_ministry_of_propaganda": {
+  "en": "Ministry of Propaganda",
+  "zh": "宣传部"
+ },
+ "lawgroup_ministry_of_propaganda_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Propaganda allows for the management of information dissemination, public relations, and government messaging.",
+  "zh": "作为[concept_ministry_system]的一部分，设立宣传部可以管理信息传播、公共关系和政府宣传口径。"
+ },
+ "lawgroup_ministry_of_refugee_affairs": {
+  "en": "Ministry of Refugee Affairs",
+  "zh": "难民事务部"
+ },
+ "lawgroup_ministry_of_refugee_affairs_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Refugee Affairs allows for the management of refugee policies, asylum claims, and resettlement efforts.",
+  "zh": "作为[concept_ministry_system]的一部分，设立难民事务部可以管理难民政策、庇护申请和安置工作。"
+ },
+ "lawgroup_ministry_of_religion": {
+  "en": "Ministry of Religion",
+  "zh": "宗教部"
+ },
+ "lawgroup_ministry_of_religion_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Religion allows for the management of religious affairs, including the regulation of religious institutions and the enforcement of religious laws.",
+  "zh": "作为[concept_ministry_system]的一部分，设立宗教部可以管理宗教事务，包括规范宗教机构和执行宗教法律。"
+ },
+ "lawgroup_ministry_of_science": {
+  "en": "Ministry of Science",
+  "zh": "科学部"
+ },
+ "lawgroup_ministry_of_science_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Science allows for the management of scientific research, technological development, and innovation.",
+  "zh": "作为[concept_ministry_system]的一部分，设立科学部可以管理科学研究、技术发展和创新。"
+ },
+ "lawgroup_ministry_of_the_environment": {
+  "en": "Ministry of the Environment",
+  "zh": "环境部"
+ },
+ "lawgroup_ministry_of_the_environment_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of the Environment allows for the protection and conservation of natural resources, environmental policies, and sustainability efforts.",
+  "zh": "作为[concept_ministry_system]的一部分，设立环境部可以保护和养护自然资源，并推进环境政策和可持续发展。"
+ },
+ "lawgroup_ministry_of_thought_control": {
+  "en": "Ministry of Thought Control",
+  "zh": "思想控制部"
+ },
+ "lawgroup_ministry_of_thought_control_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Thought Control allows for the management of censorship, surveillance, and suppression of dissent.",
+  "zh": "作为[concept_ministry_system]的一部分，设立思想控制部可以管理审查、监控和对异见的压制。"
+ },
+ "lawgroup_ministry_of_urban_planning": {
+  "en": "Ministry of Urban Planning",
+  "zh": "城市规划部"
+ },
+ "lawgroup_ministry_of_urban_planning_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of Urban Planning allows for the management of urban development, [concept_infrastructure], and land use policies.",
+  "zh": "作为[concept_ministry_system]的一部分，设立城市规划部可以管理城市发展、[concept_infrastructure]和土地使用政策。"
+ },
+ "lawgroup_ministry_of_war": {
+  "en": "Ministry of War",
+  "zh": "战争部"
+ },
+ "lawgroup_ministry_of_war_desc": {
+  "en": "As part of the [concept_ministry_system], the establishment of a Ministry of War allows for the management of military affairs, defense strategy, and national security.",
+  "zh": "作为[concept_ministry_system]的一部分，设立战争部可以管理军事事务、国防战略和国家安全。"
+ },
+ "lawgroup_minority_rights": {
+  "en": "Minority Rights",
+  "zh": "少数群体权利"
+ },
+ "lawgroup_minority_rights_desc": {
+  "en": "How the state treats its minorities, from violent persecution to preference in schooling and work.",
+  "zh": "国家如何对待少数群体，从暴力迫害到在教育和就业中给予优待。"
+ },
+ "lawgroup_monetary_policy": {
+  "en": "Monetary Policy",
+  "zh": "货币政策"
+ },
+ "lawgroup_monetary_policy_desc": {
+  "en": "The form money take and the extent to which the government controls the money supply, interest rates, and inflation in the economy.",
+  "zh": "货币的形态，以及政府对经济中的货币供应、利率和通货膨胀的控制程度。"
+ },
+ "lawgroup_national_bank": {
+  "en": "National Bank",
+  "zh": "国家银行"
+ },
+ "lawgroup_national_bank_desc": {
+  "en": "The establishment of a National Bank allows for the regulation of monetary policy, [concept_financial_regulation], and economic growth.",
+  "zh": "设立国家银行可以调控货币政策、[concept_financial_regulation]和经济增长。"
+ },
+ "lawgroup_privacy_rights": {
+  "en": "Privacy Rights",
+  "zh": "隐私权"
+ },
+ "lawgroup_privacy_rights_desc": {
+  "en": "The extent to which personal privacy is protected and regulated in society.",
+  "zh": "社会对个人隐私的保护和规范程度。"
+ },
+ "lawgroup_resource_transition": {
+  "en": "Resource Transition",
+  "zh": "资源转型"
+ },
+ "lawgroup_resource_transition_desc": {
+  "en": "Whether the state lets coal mines, oil rigs and power plants keep growing, freezes them, or retires them: the [concept_fossil_transition]. Part of the [concept_ministry_system]'s environmental agenda: both restrictive laws need a Ministry of the Environment, and lapse if it is abolished.",
+  "zh": "国家是让煤矿、油井和发电厂继续增长，还是冻结，还是逐步淘汰：即[concept_fossil_transition]。这是[concept_ministry_system]环境议程的一部分：两项限制性法律都需要环境部，环境部一旦被废除，法律即告失效。"
+ },
+ "lawgroup_right_to_information": {
+  "en": "Right to Information",
+  "zh": "信息权"
+ },
+ "lawgroup_right_to_information_desc": {
+  "en": "The extent to which citizens have the right to access information held by the government and other public bodies.",
+  "zh": "公民获取政府和其他公共机构所掌握信息的权利范围。"
+ },
+ "lawgroup_rules_of_war": {
+  "en": "Rules of War",
+  "zh": "战争规则"
+ },
+ "lawgroup_rules_of_war_desc": {
+  "en": "The extent to which the conduct of war is regulated and governed by international laws and treaties.",
+  "zh": "战争行为受国际法和条约规范与约束的程度。"
+ },
+ "lawgroup_state_power": {
+  "en": "State Power",
+  "zh": "国家权力"
+ },
+ "lawgroup_state_power_desc": {
+  "en": "Defines the distribution of power between the central government and regional administrations.",
+  "zh": "界定中央政府与地方行政机构之间的权力分配。"
+ }
+}
