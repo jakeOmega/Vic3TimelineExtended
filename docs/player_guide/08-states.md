@@ -483,7 +483,7 @@ Every merge is in the [Culture merge list](20-appendix-reference-lists.md#cultur
 
 Each merge has a journal entry under Timeline Extended Systems, such as Cultural
 Merge: German. It appears once one of the merge's core cultures is a primary
-culture of yours and you have the technology for its tier. Until the merge can
+culture of yours and you have Pan-nationalism, whatever the merge's tier. Until the merge can
 start, the entry lists its conditions and checks off each one that holds; then a
 button, Begin the German Merge, starts it, and its tooltip lists anything still
 missing. The AI starts a merge as soon as it qualifies. Only one country runs
@@ -519,9 +519,9 @@ Each constituent culture has a tier, set by how close it is to the others:
 | 2 | A language family | Television | 50 years held and accepted together, and the merges it builds on complete (French and Italian for Latin) |
 
 A merge starts on its core cultures' tiers, and each optional culture joins on
-its own. The years count from when you have the technology for the merge's tier
-and one of its core cultures as a primary culture, and only while the culture is
-held and accepted; they keep what they have when it isn't. The culture's condition
+its own. The years count from when you have Pan-nationalism and one of the
+merge's core cultures as a primary culture, even before you have the technology
+for the merge's tier, and only while the culture is held and accepted; they keep what they have when it isn't. The culture's condition
 in the journal entry gives its years so far against the years it needs. The mod sets some tiers by
 hand where history differs from the game's traits: Occitan and Wallonian join
 French at tier 1, Catalan at tier 2.

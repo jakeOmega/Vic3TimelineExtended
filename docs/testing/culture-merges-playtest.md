@@ -164,8 +164,14 @@ The events and feed notices that tell a human country of a merge another country
 ## Cost
 
 - **The census, late game, rule on vs off.** Load one late save (1950 or later), run the date across a year's first pulse with the rule on, then switch the rule off on the same save (it can flip mid-game) and run the same days again. Compare the seconds each takes; the census walks every homeland state of each wanted culture once and once more per candidate and part. Note how many merges were running.
+- **Candidates from Pan-nationalism (2026-12-14).** Every merge's census now runs from Pan-nationalism, whatever its tier, so tier 1b and 2 merges (Anglophone, Latin, Pan-Slavic, Pan-Turkic, Pan-Malay, East African) are censused decades earlier than before. Time the census year on a 1900 save against `main` before the change.
 - **`te_cmg_switched_part_kept`** has 117 clauses, each pruned on `has_global_variable`, wherever `te_homeland_removal_has_candidate` runs. Watch Dynamic Homeland Progress's monthly tick on a late save with several switches.
 - **The availability test** (an `OR` of a state read, `all_switched`'s `NOR` of up to eleven `AND`s, and a `NOR` of joined reads) for the slot cultures that are another merge's result (Latin, Anglophone, Pan-Slavic, Pan-Turkic, Pan-Malay), in `can_join`, `measured` and the SoL gap.
+
+## Years together from Pan-nationalism (2026-12-14)
+
+- **A tier 2 merge's entry before Television.** With Pan-nationalism and a Latin or Pan-Slavic core culture primary, see the inactive entry; its Television line unchecked, and each core culture's years so far climbing a year per census while it is held and accepted. The status line names Television once every other condition holds (`je_te_cm_<m>_status_tech`).
+- **Starting the day the technology lands.** A country that had the years before Television can press Begin as soon as it researches it.
 
 ## A full German merge in an observer game
 

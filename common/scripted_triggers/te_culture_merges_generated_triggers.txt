@@ -17,10 +17,12 @@ te_cmg_german_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the german merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the german merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_german_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_german
@@ -600,10 +602,12 @@ te_cmg_italian_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the italian merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the italian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_italian_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_italian
@@ -1121,10 +1125,12 @@ te_cmg_scandinavian_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the scandinavian merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the scandinavian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_scandinavian_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_scandinavian
@@ -1715,10 +1721,12 @@ te_cmg_east_slavic_result_switched = {
 	has_global_variable = te_cm_switched_cm_east_slavic
 }
 
-# Country scope. Can this country start the east_slavic merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the east_slavic merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_east_slavic_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_east_slavic
@@ -2314,10 +2322,12 @@ te_cmg_yugoslav_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the yugoslav merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the yugoslav merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_yugoslav_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_yugoslav
@@ -3025,10 +3035,12 @@ te_cmg_czechoslovak_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the czechoslovak merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the czechoslovak merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_czechoslovak_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_czechoslovak
@@ -3537,10 +3549,12 @@ te_cmg_hungarian_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the hungarian merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the hungarian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_hungarian_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -3884,10 +3898,12 @@ te_cmg_dutch_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the dutch merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the dutch merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_dutch_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -4231,10 +4247,12 @@ te_cmg_finnish_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the finnish merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the finnish merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_finnish_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -4584,10 +4602,12 @@ te_cmg_french_gate_ok = {
 	te_cm_gate_schooling = yes
 }
 
-# Country scope. Can this country start the french merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the french merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_french_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -5123,10 +5143,12 @@ te_cmg_british_core_left = {
 	}
 }
 
-# Country scope. Can this country start the british merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the british merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_british_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -5503,10 +5525,12 @@ te_cmg_american_gate_ok = {
 	te_cm_gate_slavery_settled = yes
 }
 
-# Country scope. Can this country start the american merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the american merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_american_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_american
@@ -6082,10 +6106,12 @@ te_cmg_anglophone_gate_ok = {
 	te_cm_gate_slavery_banned = yes
 }
 
-# Country scope. Can this country start the anglophone merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the anglophone merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_anglophone_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_anglophone
@@ -6095,7 +6121,7 @@ te_cmg_anglophone_is_candidate = {
 		country_has_primary_culture = cu:cm_american
 		country_has_primary_culture = cu:cm_anglophone
 	}
-	te_cm_tier_tech = { TIER = 2 }
+	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_anglophone ?= 2 }
 }
 
@@ -7018,6 +7044,7 @@ te_cmg_anglophone_can_start = {
 			country_has_primary_culture = cu:cm_anglophone
 		}
 	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
 	custom_tooltip = {
 		text = te_cm_tt_tech_2
 		te_cm_tier_tech = { TIER = 2 }
@@ -7074,10 +7101,12 @@ te_cmg_brazilian_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the brazilian merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the brazilian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_brazilian_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -7861,10 +7890,12 @@ te_cmg_platine_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the platine merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the platine merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_platine_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_platine
@@ -8501,10 +8532,12 @@ te_cmg_andean_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the andean merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the andean merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_andean_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_andean
@@ -9124,10 +9157,12 @@ te_cmg_gran_colombian_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the gran_colombian merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the gran_colombian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_gran_colombian_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_gran_colombian
@@ -9648,10 +9683,12 @@ te_cmg_chinese_gate_ok = {
 	te_cm_gate_schooling = yes
 }
 
-# Country scope. Can this country start the chinese merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the chinese merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_chinese_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -10203,10 +10240,12 @@ te_cmg_japanese_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the japanese merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the japanese merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_japanese_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -10560,10 +10599,12 @@ te_cmg_arab_gate_ok = {
 	te_cm_gate_schooling = yes
 }
 
-# Country scope. Can this country start the arab merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the arab merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_arab_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_arab
@@ -11527,10 +11568,12 @@ te_cmg_persian_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the persian merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the persian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_persian_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -12192,10 +12235,12 @@ te_cmg_oghuz_turkic_result_switched = {
 	has_global_variable = te_cm_switched_cm_oghuz_turkic
 }
 
-# Country scope. Can this country start the oghuz_turkic merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the oghuz_turkic merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_oghuz_turkic_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_oghuz_turkic
@@ -12707,10 +12752,12 @@ te_cmg_hindustani_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the hindustani merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the hindustani merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_hindustani_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -13351,10 +13398,12 @@ te_cmg_dravidian_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the dravidian merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the dravidian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_dravidian_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_dravidian
@@ -13961,10 +14010,12 @@ te_cmg_indonesian_gate_ok = {
 	}
 }
 
-# Country scope. Can this country start the indonesian merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the indonesian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_indonesian_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_indonesian
@@ -14669,10 +14720,12 @@ te_cmg_filipino_result_switched = {
 	has_global_variable = te_cm_switched_filipino
 }
 
-# Country scope. Can this country start the filipino merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the filipino merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_filipino_is_candidate = {
 	te_cm_system_enabled = yes
 	OR = {
@@ -15224,10 +15277,12 @@ te_cmg_nguni_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the nguni merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the nguni merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_nguni_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_nguni
@@ -15738,10 +15793,12 @@ te_cmg_latin_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the latin merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the latin merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_latin_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_latin
@@ -15752,7 +15809,7 @@ te_cmg_latin_is_candidate = {
 		country_has_primary_culture = cu:portuguese
 		country_has_primary_culture = cu:cm_latin
 	}
-	te_cm_tier_tech = { TIER = 3 }
+	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_latin ?= 2 }
 }
 
@@ -16863,6 +16920,7 @@ te_cmg_latin_can_start = {
 			country_has_primary_culture = cu:cm_latin
 		}
 	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
 	custom_tooltip = {
 		text = te_cm_tt_tech_3
 		te_cm_tier_tech = { TIER = 3 }
@@ -16938,10 +16996,12 @@ te_cmg_pan_slavic_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the pan_slavic merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the pan_slavic merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_pan_slavic_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_pan_slavic
@@ -16951,7 +17011,7 @@ te_cmg_pan_slavic_is_candidate = {
 		country_has_primary_culture = cu:cm_yugoslav
 		country_has_primary_culture = cu:cm_pan_slavic
 	}
-	te_cm_tier_tech = { TIER = 3 }
+	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_pan_slavic ?= 2 }
 }
 
@@ -17708,6 +17768,7 @@ te_cmg_pan_slavic_can_start = {
 			country_has_primary_culture = cu:cm_pan_slavic
 		}
 	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
 	custom_tooltip = {
 		text = te_cm_tt_tech_3
 		te_cm_tier_tech = { TIER = 3 }
@@ -17777,10 +17838,12 @@ te_cmg_pan_turkic_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the pan_turkic merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the pan_turkic merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_pan_turkic_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_pan_turkic
@@ -17792,7 +17855,7 @@ te_cmg_pan_turkic_is_candidate = {
 		country_has_primary_culture = cu:kirgiz
 		country_has_primary_culture = cu:cm_pan_turkic
 	}
-	te_cm_tier_tech = { TIER = 3 }
+	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_pan_turkic ?= 2 }
 }
 
@@ -18786,6 +18849,7 @@ te_cmg_pan_turkic_can_start = {
 			country_has_primary_culture = cu:cm_pan_turkic
 		}
 	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
 	custom_tooltip = {
 		text = te_cm_tt_tech_3
 		te_cm_tier_tech = { TIER = 3 }
@@ -18868,10 +18932,12 @@ te_cmg_pan_malay_result_switched = {
 	always = no
 }
 
-# Country scope. Can this country start the pan_malay merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the pan_malay merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_pan_malay_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_pan_malay
@@ -18880,7 +18946,7 @@ te_cmg_pan_malay_is_candidate = {
 		country_has_primary_culture = cu:filipino
 		country_has_primary_culture = cu:cm_pan_malay
 	}
-	te_cm_tier_tech = { TIER = 3 }
+	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_pan_malay ?= 2 }
 }
 
@@ -19288,6 +19354,7 @@ te_cmg_pan_malay_can_start = {
 			country_has_primary_culture = cu:cm_pan_malay
 		}
 	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
 	custom_tooltip = {
 		text = te_cm_tt_tech_3
 		te_cm_tier_tech = { TIER = 3 }
@@ -19349,10 +19416,12 @@ te_cmg_east_african_gate_ok = {
 	te_cm_gate_schooling = yes
 }
 
-# Country scope. Can this country start the east_african merge? The system is on, a core culture is
-# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a
-# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where
-# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).
+# Country scope. Is this country a candidate for the east_african merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
 te_cmg_east_african_is_candidate = {
 	te_cm_system_enabled = yes
 	exists = cu:cm_east_african
@@ -19362,7 +19431,7 @@ te_cmg_east_african_is_candidate = {
 		country_has_primary_culture = cu:sukuma
 		country_has_primary_culture = cu:cm_east_african
 	}
-	te_cm_tier_tech = { TIER = 3 }
+	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_east_african ?= 2 }
 }
 
@@ -20184,6 +20253,7 @@ te_cmg_east_african_can_start = {
 			country_has_primary_culture = cu:cm_east_african
 		}
 	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
 	custom_tooltip = {
 		text = te_cm_tt_tech_3
 		te_cm_tier_tech = { TIER = 3 }
