@@ -140,7 +140,7 @@ class RetoolingScript:
                 self.scheduled.append(dict(kv(value), scope=scope, saved=self.saved.get(SAVED)))
             elif key.startswith("scope:"):
                 self.apply(self.saved[key.split(":", 1)[1]], value)
-            elif key == "te_railway_note_train_method":
+            elif key == "state":
                 pass                                  # the marker is part of the stub state
             elif key in self.effects:
                 self.apply(scope, self.effects[key][1])

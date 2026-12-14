@@ -223,7 +223,7 @@ class CulturalShareTests(unittest.TestCase):
         self.assertLess(sweep.start(), cached)
         self.assertLess(cached, marker)
         self.assertLess(marker, body.index("ordered_country = {"))
-        self.assertLess(marker, body.index("ch_finish_all_model_buckets = yes"))
+        self.assertLess(marker, body.index("ch_finish_model_bucket = { MODEL = communist }"))
         self.assertNotIn("global_raw_cultural_pull", read(VALUES) + effects)
 
     def test_a_save_without_the_marker_recounts_at_the_next_monthly_pulse(self):

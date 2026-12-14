@@ -1050,7 +1050,7 @@ class BoardTest(unittest.TestCase):
 
     def test_built_after_the_census_and_refreshed_for_players(self):
         census = _block(self.effects, "ch_yearly_global_update")
-        self.assertLess(census.index("ch_finish_all_model_buckets = yes"), census.index("ch_board_rebuild = yes"))
+        self.assertLess(census.index("ch_finish_model_bucket = { MODEL = communist }"), census.index("ch_board_rebuild = yes"))
         self.assertLess(census.index("set_global_variable = { name = ch_ranked_total"), census.index("ch_board_rebuild = yes"))
         monthly = _block(self.effects, "ch_monthly_country_update")
         self.assertRegex(monthly, r"limit = \{ is_player = yes \}\s*ch_leaders_display_write = yes\s*ch_board_refresh_capitals = yes")

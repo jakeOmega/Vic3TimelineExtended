@@ -189,7 +189,7 @@ class PulseOrderTests(unittest.TestCase):
         je = _text(JE)
         ops = je.index("covert_ops_sync_all = yes")
         nets = je.index("covert_nets_sync = yes")
-        age = je.index("covert_ops_age_all_durations = yes")
+        age = je.index("variable = iw_ops")
         self.assertLess(ops, nets)
         self.assertLess(nets, age)
 

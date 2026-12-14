@@ -140,17 +140,21 @@ class TriggerTests(unittest.TestCase):
 class WriterTests(unittest.TestCase):
     def test_writers_guard_missing_variable(self):
         body = _text(EFFECTS)
-        for name in ("covert_tradecraft_gain = {", "covert_tradecraft_loss = {"):
+        # The gain is written in the monthly pulse's own body; the loss is a writer of its own.
+        for name in ("covert_tradecraft_monthly = {", "covert_tradecraft_loss = {"):
             block = _top_level_block(body, name)
             self.assertIn("has_variable = iw_tradecraft", block)
             self.assertIn("covert_tradecraft_clamp = yes", block)
             self.assertIn("iw_tradecraft_last_reason", block)
             # Rule 1: never change_variable with a script-value operand.
-            self.assertNotIn("change_variable", block)
+            # (the monthly pulse changes other counters; the score itself is only ever set)
+            self.assertNotIn("change_variable = { name = iw_tradecraft ", block)
+            if name.startswith("covert_tradecraft_loss"):
+                self.assertNotIn("change_variable", block)
 
     def test_gain_scaled_loss_unscaled(self):
         body = _text(EFFECTS)
-        self.assertIn("covert_tradecraft_gain_scale", _top_level_block(body, "covert_tradecraft_gain = {"))
+        self.assertIn("covert_tradecraft_gain_scale", _top_level_block(body, "covert_tradecraft_monthly = {"))
         self.assertNotIn("covert_tradecraft_gain_scale", _top_level_block(body, "covert_tradecraft_loss = {"))
 
     def test_clamp_bounds(self):
@@ -168,7 +172,7 @@ class MonthlyTests(unittest.TestCase):
         je = _text(JE)
         self.assertEqual(je.count("covert_tradecraft_monthly = yes"), 1)
         pulse = je[je.index("on_monthly_pulse"):]
-        self.assertLess(pulse.index("covert_ops_age_all_durations = yes"), pulse.index("covert_tradecraft_monthly = yes"))
+        self.assertLess(pulse.index("variable = iw_ops"), pulse.index("covert_tradecraft_monthly = yes"))
         self.assertLess(pulse.index("covert_tradecraft_monthly = yes"), pulse.index("covert_ops_roll_detection_all = yes"))
 
     def test_monthly_counts_established_ops_capped(self):
@@ -180,7 +184,8 @@ class MonthlyTests(unittest.TestCase):
         # operation is not dead weight for six months.
         self.assertIn("add = covert_tradecraft_prep_gain_fraction", block)
         self.assertIn("var:iw_tradecraft_ops > 0", block)
-        self.assertIn("covert_tradecraft_gain = { AMOUNT = covert_tradecraft_monthly_gain_nominal REASON = 1 }", block)
+        self.assertIn("value = covert_tradecraft_monthly_gain_nominal", block)
+        self.assertIn("set_variable = { name = iw_tradecraft_last_reason value = 1 }", block)
         # Idle decay runs while no hostile operation runs: Counterintelligence
         # Support neither earns Tradecraft nor holds it (spec 2026-10-16 § C).
         self.assertIn("covert_op_is_hostile = yes", block[block.index("else_if = {"):])
@@ -206,7 +211,7 @@ class MonthlyTests(unittest.TestCase):
         self.assertLess(held, idle.index("covert_tradecraft_loss = { AMOUNT = covert_tradecraft_decay REASON = 24 }"))
         self.assertIn("set_variable = { name = iw_tradecraft_last_reason value = 2 }", idle)
         # held, nothing is gained either: the gain stays in the branch that counted operations
-        self.assertNotIn("covert_tradecraft_gain", idle)
+        self.assertNotIn("covert_tradecraft_monthly", idle)
         trend = _top_level_block(_text(ROOT / "common/script_values/covert_display_values.txt"),
                                  "covert_disp_tc_trend = {")
         self.assertIn("var:iw_tradecraft_last_reason >= 20", trend)

@@ -718,7 +718,24 @@ covert_priority_down_sgui = {
 	}
 
 	effect = {
-		covert_effect_priority_down = yes
+		if = {
+			limit = { scope:iw_op ?= { covert_op_priority_at_least = { N = 3 } } }
+			custom_tooltip = iw_priority_to_2_tt
+		}
+		else = {
+			custom_tooltip = iw_priority_to_1_tt
+		}
+		hidden_effect = {
+			scope:iw_op ?= {
+				if = {
+					limit = { NOT = { has_variable = iw_priority } }
+					set_variable = { name = iw_priority value = 1 }
+				}
+				change_variable = { name = iw_priority subtract = 1 }
+				clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }
+			}
+			covert_apply_priority_change = yes
+		}
 	}
 
 	ai_is_valid = {

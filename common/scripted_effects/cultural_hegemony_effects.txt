@@ -781,25 +781,6 @@ ch_finish_model_bucket = {
 	change_global_variable = { name = ch_ideology_$MODEL$_share multiply = 100 }
 }
 
-# Scope: any
-ch_finish_all_model_buckets = {
-	ch_finish_model_bucket = { MODEL = communist }
-	ch_finish_model_bucket = { MODEL = anarchist }
-	ch_finish_model_bucket = { MODEL = fascist }
-	ch_finish_model_bucket = { MODEL = corporatist }
-	ch_finish_model_bucket = { MODEL = socialist }
-	ch_finish_model_bucket = { MODEL = royalist_absolutist }
-	ch_finish_model_bucket = { MODEL = royalist_constitutional }
-	ch_finish_model_bucket = { MODEL = religious }
-	ch_finish_model_bucket = { MODEL = reactionary }
-	ch_finish_model_bucket = { MODEL = military_junta }
-	ch_finish_model_bucket = { MODEL = liberal }
-	ch_finish_model_bucket = { MODEL = other }
-	ch_finish_model_bucket = { MODEL = technocratic }
-	ch_finish_model_bucket = { MODEL = republican }
-	ch_finish_model_bucket = { MODEL = developmentalist_junta }
-}
-
 # Scope: country. Classifies it and adds it to its model's totals.
 # Also keeps the rebuild's own snapshot of the model: var:ch_model_census (this
 # rebuild) and var:ch_model_census_prev (the one before). var:ch_model itself is
@@ -1114,7 +1095,22 @@ ch_yearly_global_update = {
 		every_country = {
 			ch_add_country_to_model_totals = yes
 		}
-		ch_finish_all_model_buckets = yes
+		# Scope: any
+		ch_finish_model_bucket = { MODEL = communist }
+		ch_finish_model_bucket = { MODEL = anarchist }
+		ch_finish_model_bucket = { MODEL = fascist }
+		ch_finish_model_bucket = { MODEL = corporatist }
+		ch_finish_model_bucket = { MODEL = socialist }
+		ch_finish_model_bucket = { MODEL = royalist_absolutist }
+		ch_finish_model_bucket = { MODEL = royalist_constitutional }
+		ch_finish_model_bucket = { MODEL = religious }
+		ch_finish_model_bucket = { MODEL = reactionary }
+		ch_finish_model_bucket = { MODEL = military_junta }
+		ch_finish_model_bucket = { MODEL = liberal }
+		ch_finish_model_bucket = { MODEL = other }
+		ch_finish_model_bucket = { MODEL = technocratic }
+		ch_finish_model_bucket = { MODEL = republican }
+		ch_finish_model_bucket = { MODEL = developmentalist_junta }
 		# The Top Cultural Powers board, now the ranks and models are set.
 		ch_board_rebuild = yes
 		# One immutable global snapshot per calendar year, even after wars.

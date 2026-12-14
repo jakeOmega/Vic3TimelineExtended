@@ -213,10 +213,10 @@ class ThePass(unittest.TestCase):
 
     def test_it_clears_each_stale_center_not_cleared_in_five_years(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_effect"))
-        limit = effect[effect.index("every_scope_state = { limit = {"):effect.index("te_ai_conscript_refresh_sample")]
+        limit = effect[effect.index("every_scope_state = { limit = {"):effect.index("NOT = { has_global_variable = te_ai_conscript_sc_state }")]
         self.assertIn("NOT = { has_variable = te_ai_conscript_cleared }", limit)
         self.assertIn("te_ai_conscript_center_stale = yes", limit)
-        steps = ["te_ai_conscript_refresh_sample = yes", "remove_building = building_conscription_center",
+        steps = ["NOT = { has_global_variable = te_ai_conscript_sc_state }", "remove_building = building_conscription_center",
                  "set_variable = { name = te_ai_conscript_cleared years = 5 }"]
         at = [effect.index(step) for step in steps]
         self.assertEqual(at, sorted(at), "sample the self-check, then remove, then mark the five years")
@@ -233,9 +233,9 @@ class TheSelfCheck(unittest.TestCase):
         self.assertFalse(re.search(r"(?m)^ +\S", raw.decode("utf-8-sig")))
 
     def test_the_sample_is_taken_once_and_counts_what_it_clears(self):
-        sample = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_sample"))
-        self.assertTrue(sample.startswith("if = { limit = { NOT = { has_global_variable = te_ai_conscript_sc_state } "
-                                          "NOT = { has_global_variable = te_ai_conscript_sc_done } }"))
+        sample = _norm(_block(_code(EFFECTS), "te_ai_conscript_refresh_effect"))
+        self.assertIn("if = { limit = { NOT = { has_global_variable = te_ai_conscript_sc_state } "
+                      "NOT = { has_global_variable = te_ai_conscript_sc_done } }", sample)
         for part in ("set_global_variable = { name = te_ai_conscript_sc_state value = this }",
                      "set_global_variable = { name = te_ai_conscript_sc_country value = owner }",
                      "set_global_variable = { name = te_ai_conscript_sc_months value = 0 }",

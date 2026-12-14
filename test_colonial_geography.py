@@ -535,7 +535,7 @@ class ScriptShapeTests(unittest.TestCase):
 
     def test_the_fill_reads_the_two_link_tests(self):
         fill = _block(GEO_EFFECTS, "ce_refresh_separation")
-        expand = self._norm("ce_fill_expand")
+        expand = self._norm("ce_fill_rings")
         start = _block(GEO_EFFECTS, "ce_fill_bloc_start")
         # A front state links into each neighbour of our bloc not yet joined.
         self.assertIn("every_neighbouring_state = { limit = { NOT = { var:ce_linked ?= scope:ce_fill_country } "
@@ -561,12 +561,13 @@ class ScriptShapeTests(unittest.TestCase):
                          "set_variable = { name = ce_linked value = scope:ce_fill_country } "
                          "save_temporary_scope_as = ce_fill_marked scope:ce_fill_country = { add_to_variable_list = { "
                          "name = ce_fill_next target = scope:ce_fill_marked } set_variable = ce_fill_ring }")
-        self.assertEqual(self._norm("ce_fill_rings"),
-                         "while = { limit = { has_variable = ce_fill_ring } remove_variable = ce_fill_ring "
-                         "every_in_list = { variable = ce_fill_next save_temporary_scope_as = ce_fill_moved "
-                         "scope:ce_fill_country = { add_to_variable_list = { name = ce_fill_front target = "
-                         "scope:ce_fill_moved } } } clear_variable_list = ce_fill_next every_in_list = { variable = "
-                         "ce_fill_front ce_fill_expand = yes } clear_variable_list = ce_fill_front }")
+        rings = self._norm("ce_fill_rings")
+        self.assertIn("while = { limit = { has_variable = ce_fill_ring } remove_variable = ce_fill_ring "
+                      "every_in_list = { variable = ce_fill_next save_temporary_scope_as = ce_fill_moved "
+                      "scope:ce_fill_country = { add_to_variable_list = { name = ce_fill_front target = "
+                      "scope:ce_fill_moved } } } clear_variable_list = ce_fill_next every_in_list = { variable = "
+                      "ce_fill_front save_temporary_scope_as = ce_fill_from", rings)
+        self.assertTrue(rings.endswith("} clear_variable_list = ce_fill_front }"))
         self.assertIn("TE_SELF_CHECK OK ce_fill_front", GEO_EFFECTS)
 
     def test_the_bloc(self):
@@ -602,10 +603,10 @@ class ScriptShapeTests(unittest.TestCase):
         # can have joined a state beside the capital (at the pass's end a close homeland
         # there would join through the states-in-the-way allowance and read OK).
         self.assertIn("capital = { save_scope_as = ce_fill_capital ce_fill_mark = yes } ce_fill_rings = yes "
-                      "ce_fill_front_selfcheck = yes every_scope_state", norm)
-        self.assertEqual(norm.count("ce_fill_front_selfcheck = yes"), 1)
+                      "if = { limit = { NOT = { has_global_variable = te_sc_ce_fill_front }", norm)
+        self.assertEqual(norm.count("NOT = { has_global_variable = te_sc_ce_fill_front }"), 1)
         rings = norm.index("ce_fill_rings = yes")
-        tier = norm.index("ce_fill_set_tier = yes")
+        tier = norm.index("NOT = { ce_culture_related_to_fill_country = yes }")
         loop = norm.index("while = { limit = { has_variable = ce_fill_grew }")
         island = norm.index("ce_fill_near_island = yes")
         gap = norm.index("ce_fill_states_in_the_way = yes")
@@ -613,9 +614,9 @@ class ScriptShapeTests(unittest.TestCase):
         self.assertLess(tier, loop)  # once a pass, not once a ring
         self.assertLess(loop, island)
         self.assertLess(island, gap)
-        self.assertEqual(norm.count("ce_fill_set_tier = yes"), 1)
+        self.assertEqual(norm.count("NOT = { ce_culture_related_to_fill_country = yes }"), 1)
         self.assertIn("every_scope_state = { limit = { NOT = { var:ce_linked ?= scope:ce_fill_country } } "
-                      "ce_fill_set_tier = yes }", norm)
+                      "if = { limit = { any_scope_culture = { NOT = { ce_culture_related_to_fill_country = yes }", norm)
         # The island pass marks what it joins, and step 3 clears the marks.
         self.assertIn("ce_fill_near_island = yes } ce_fill_mark = yes set_variable = ce_sea_linked", norm)
         self.assertIn("every_scope_state = { remove_variable = ce_sea_linked remove_variable = ce_fill_tier", norm)
@@ -625,15 +626,15 @@ class ScriptShapeTests(unittest.TestCase):
                       "set_variable = ce_fill_grew } } ce_fill_rings = yes }", norm)
 
     def test_the_closeness(self):
-        tier = self._norm("ce_fill_set_tier")
+        tier = self._norm("ce_refresh_separation")
         share = ("prev = { culture_percent_state = { target = prev value > colonial_state_indigenous_min_share } }")
-        self.assertEqual(tier, "if = { limit = { any_scope_culture = { NOT = { ce_culture_related_to_fill_country = "
+        self.assertIn("if = { limit = { any_scope_culture = { NOT = { ce_culture_related_to_fill_country = "
                                "yes } %s } } set_variable = { name = ce_fill_tier value = 0 } } else_if = { limit = { "
                                "any_scope_culture = { NOT = { ce_culture_close_to_fill_country = yes } %s } } "
                                "set_variable = { name = ce_fill_tier value = 1 } } else_if = { limit = { "
                                "any_scope_culture = { %s } } set_variable = { name = ce_fill_tier value = 2 } } "
                                # No culture over the share (empty or very mixed): distant, as the model's default.
-                               "else = { set_variable = { name = ce_fill_tier value = 0 } }" % (share, share, share))
+                               "else = { set_variable = { name = ce_fill_tier value = 0 } }" % (share, share, share), tier)
         self.assertEqual(" ".join(_block(GEO_TRIGGERS, "ce_culture_close_to_fill_country").split()),
                          "OR = { shares_heritage_trait_with_any_primary_culture = scope:ce_fill_country "
                          "shares_language_trait_with_any_primary_culture = scope:ce_fill_country }")

@@ -1266,30 +1266,6 @@ covert_tradecraft_clamp = {
 	clamp_variable = { name = iw_tradecraft min = 0 max = covert_tradecraft_max }
 }
 
-# Add experience. $AMOUNT$ is nominal; diminishing returns scale it down above
-# half (covert_tradecraft_gain_scale). set_variable with an inline value block,
-# not change_variable, which does not reliably resolve a script-value operand.
-# Parameters: $AMOUNT$ = nominal points (number or script value, >= 0)
-#             $REASON$ = reason code (table above)
-# Scope: operator country
-covert_tradecraft_gain = {
-	if = {
-		limit = { has_variable = iw_tradecraft }
-		set_variable = {
-			name = iw_tradecraft
-			value = {
-				value = var:iw_tradecraft
-				add = {
-					value = $AMOUNT$
-					multiply = covert_tradecraft_gain_scale
-				}
-			}
-		}
-		covert_tradecraft_clamp = yes
-		set_variable = { name = iw_tradecraft_last_reason value = $REASON$ }
-	}
-}
-
 # Lose experience. Not scaled: a burn costs the same at any score.
 # Parameters: $AMOUNT$ = points (number or script value, >= 0)
 #             $REASON$ = reason code (table above)
@@ -1386,7 +1362,27 @@ covert_tradecraft_monthly = {
 	clamp_variable = { name = iw_tradecraft_ops min = 0 max = covert_tradecraft_ops_counted }
 	if = {
 		limit = { var:iw_tradecraft_ops > 0 }
-		covert_tradecraft_gain = { AMOUNT = covert_tradecraft_monthly_gain_nominal REASON = 1 }
+		# Add experience. $AMOUNT$ is nominal; diminishing returns scale it down above
+		# half (covert_tradecraft_gain_scale). set_variable with an inline value block,
+		# not change_variable, which does not reliably resolve a script-value operand.
+		# Parameters: $AMOUNT$ = nominal points (number or script value, >= 0)
+		#             $REASON$ = reason code (table above)
+		# Scope: operator country
+		if = {
+			limit = { has_variable = iw_tradecraft }
+			set_variable = {
+				name = iw_tradecraft
+				value = {
+					value = var:iw_tradecraft
+					add = {
+						value = covert_tradecraft_monthly_gain_nominal
+						multiply = covert_tradecraft_gain_scale
+					}
+				}
+			}
+			covert_tradecraft_clamp = yes
+			set_variable = { name = iw_tradecraft_last_reason value = 1 }
+		}
 	}
 	else_if = {
 		limit = {
@@ -1553,20 +1549,6 @@ covert_ops_sync_all = {
 	covert_op_sync = { TYPE = undermine_org ACTION = covert_undermine_org_action DEFENSE_MOD = country_covert_defense_ideological_add CODE = 19 }
 	# The sync reaps lapsed containers without going through covert_op_destroy.
 	covert_refresh_priority_cost = yes
-}
-
-# Age every running operation by one month, then restate its display phase.
-# A new operation starts at 0, so its first pulse reads as month 1.
-# Scope: country
-covert_ops_age_all_durations = {
-	if = {
-		limit = { has_variable_list = iw_ops }
-		every_in_list = {
-			variable = iw_ops
-			change_variable = { name = iw_duration add = 1 }
-			covert_op_refresh_phase = yes
-		}
-	}
 }
 
 # THE one place the operation phase is turned into something a widget can read.
@@ -3087,14 +3069,6 @@ covert_funding_record_raise = {
 	}
 }
 
-covert_funding_clear_hold = {
-	remove_variable = iw_funding_raised_1
-	remove_variable = iw_funding_raised_2
-	remove_variable = iw_funding_raised_3
-	remove_variable = iw_funding_raised_4
-	remove_variable = iw_funding_raised_5
-}
-
 covert_effect_increase_funding = {
 	custom_tooltip = iw_increase_funding_effect_tt
 	hidden_effect = {
@@ -3166,7 +3140,11 @@ covert_effect_stand_down = {
 # the rule's return reopens starts at 0 with nothing held.
 covert_stop_for_rule = {
 	set_variable = { name = iw_funding_level value = 0 }
-	covert_funding_clear_hold = yes
+	remove_variable = iw_funding_raised_1
+	remove_variable = iw_funding_raised_2
+	remove_variable = iw_funding_raised_3
+	remove_variable = iw_funding_raised_4
+	remove_variable = iw_funding_raised_5
 	if = {
 		limit = { has_variable_list = iw_nets }
 		every_in_list = {
@@ -3257,27 +3235,6 @@ covert_effect_priority_up = {
 				set_variable = { name = iw_priority value = 1 }
 			}
 			change_variable = { name = iw_priority add = 1 }
-			clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }
-		}
-		covert_apply_priority_change = yes
-	}
-}
-
-covert_effect_priority_down = {
-	if = {
-		limit = { scope:iw_op ?= { covert_op_priority_at_least = { N = 3 } } }
-		custom_tooltip = iw_priority_to_2_tt
-	}
-	else = {
-		custom_tooltip = iw_priority_to_1_tt
-	}
-	hidden_effect = {
-		scope:iw_op ?= {
-			if = {
-				limit = { NOT = { has_variable = iw_priority } }
-				set_variable = { name = iw_priority value = 1 }
-			}
-			change_variable = { name = iw_priority subtract = 1 }
 			clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }
 		}
 		covert_apply_priority_change = yes
