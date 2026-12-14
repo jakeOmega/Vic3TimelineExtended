@@ -21,6 +21,7 @@ VALUES = ROOT / "common/script_values/te_culture_merge_values.txt"
 THRESHOLD = tuple(m for m in cfg.MERGES if m.threshold is not None)
 TIER3 = tuple(m for m in THRESHOLD if m.threshold.tier == 3)
 TIER4 = tuple(m for m in THRESHOLD if m.threshold.tier == 4)
+INDIGENOUS = tuple(m for m in TIER4 if m.tech_tier is not None)
 
 
 def text_of(path: Path) -> str:
@@ -51,7 +52,11 @@ class RosterTest(unittest.TestCase):
     def test_the_threshold_merges(self):
         self.assertEqual({m.key for m in TIER3}, {"latin_american", "pan_bantu"})
         self.assertEqual({m.key for m in TIER4}, {"european", "indian", "middle_eastern", "ethiopian", "pan_american",
-                                                  "east_asian", "southeast_asian", "west_african"})
+                                                  "east_asian", "southeast_asian", "west_african", "native_american",
+                                                  "mesoamerican", "native_south_american", "siberian"})
+        # Cross-family spec section 9.5: the indigenous merges take tier 2's technology and years.
+        self.assertEqual({m.key: m.tech_tier for m in INDIGENOUS},
+                         dict.fromkeys(("native_american", "mesoamerican", "native_south_american", "siberian"), 2))
         by_key = {m.key: m for m in THRESHOLD}
         self.assertEqual(by_key["latin_american"].threshold.lead, "mexican")
         self.assertEqual(by_key["latin_american"].threshold.pillars, ("language_hispanophone", "language_lusophone"))
@@ -84,7 +89,7 @@ class RosterTest(unittest.TestCase):
 
     def test_new_merges_sit_at_the_end(self):
         # The 1-based roster position is the te_cm_in_<c> index a save holds.
-        self.assertEqual([m.key for m in cfg.MERGES[-10:]], ["latin_american", "pan_bantu"] + [m.key for m in TIER4])
+        self.assertEqual([m.key for m in cfg.MERGES[-14:]], ["latin_american", "pan_bantu"] + [m.key for m in TIER4])
 
     def test_tier_4_pillars_are_language_families_and_hand_set_parts_are_outside_the_lead_group(self):
         vanilla = gen.load_vanilla()

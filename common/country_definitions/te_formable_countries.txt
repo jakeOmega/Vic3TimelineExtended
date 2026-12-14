@@ -485,6 +485,7 @@ UNE = {
 		cm_indian
 		cm_east_asian
 		cm_southeast_asian
+		cm_native_south_american
 	}
 	capital = STATE_WEST_SWITZERLAND
 }

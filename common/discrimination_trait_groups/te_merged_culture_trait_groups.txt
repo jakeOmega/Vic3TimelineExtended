@@ -59,3 +59,23 @@ language_group_cm_southeast_asian = {
 language_group_cm_west_african = {
 	type = language
 }
+
+# Native American
+language_group_cm_native_american = {
+	type = language
+}
+
+# Mesoamerican
+language_group_cm_mesoamerican = {
+	type = language
+}
+
+# Native South American
+language_group_cm_native_south_american = {
+	type = language
+}
+
+# Siberian
+language_group_cm_siberian = {
+	type = language
+}

@@ -619,6 +619,10 @@ CULTURE_MERGE_RESULT_KEYS = (
     "cm_east_asian", "language_cm_east_asian", "language_group_cm_east_asian", "heritage_cm_east_asian",
     "cm_southeast_asian", "language_cm_southeast_asian", "language_group_cm_southeast_asian", "heritage_cm_southeast_asian",
     "cm_west_african", "language_cm_west_african", "language_group_cm_west_african", "heritage_cm_west_african",
+    "cm_native_american", "language_cm_native_american", "language_group_cm_native_american", "heritage_cm_native_american",
+    "cm_mesoamerican", "language_cm_mesoamerican", "language_group_cm_mesoamerican",
+    "cm_native_south_american", "language_cm_native_south_american", "language_group_cm_native_south_american", "heritage_cm_native_south_american",
+    "cm_siberian", "language_cm_siberian", "language_group_cm_siberian",
 )
 
 # Ordered list of output categories.

@@ -365,6 +365,46 @@ cm_west_african_standard_of_living_modifier_negative = {
 	state_cm_west_african_standard_of_living_add = 1
 }
 
+cm_native_american_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_native_american_standard_of_living_add = 1
+}
+
+cm_native_american_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_native_american_standard_of_living_add = 1
+}
+
+cm_mesoamerican_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_mesoamerican_standard_of_living_add = 1
+}
+
+cm_mesoamerican_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_mesoamerican_standard_of_living_add = 1
+}
+
+cm_native_south_american_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_native_south_american_standard_of_living_add = 1
+}
+
+cm_native_south_american_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_native_south_american_standard_of_living_add = 1
+}
+
+cm_siberian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_siberian_standard_of_living_add = 1
+}
+
+cm_siberian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_siberian_standard_of_living_add = 1
+}
+
 # ---- as vanilla's 10_culture_cultural_acceptance_modifiers.txt ----
 
 cm_german_cultural_acceptance_modifier_positive = {
@@ -727,6 +767,46 @@ cm_west_african_cultural_acceptance_modifier_negative = {
 	country_cm_west_african_cultural_acceptance_add = 1
 }
 
+cm_native_american_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_native_american_cultural_acceptance_add = 1
+}
+
+cm_native_american_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_native_american_cultural_acceptance_add = 1
+}
+
+cm_mesoamerican_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_mesoamerican_cultural_acceptance_add = 1
+}
+
+cm_mesoamerican_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_mesoamerican_cultural_acceptance_add = 1
+}
+
+cm_native_south_american_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_native_south_american_cultural_acceptance_add = 1
+}
+
+cm_native_south_american_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_native_south_american_cultural_acceptance_add = 1
+}
+
+cm_siberian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_siberian_cultural_acceptance_add = 1
+}
+
+cm_siberian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_siberian_cultural_acceptance_add = 1
+}
+
 # ---- as vanilla's 11_culture_fervor_target_modifiers.txt ----
 
 cm_german_fervor_target_modifier_positive = {
@@ -1087,4 +1167,44 @@ cm_west_african_fervor_target_modifier_positive = {
 cm_west_african_fervor_target_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_fervor_target_cm_west_african_add = 1
+}
+
+cm_native_american_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_native_american_add = 1
+}
+
+cm_native_american_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_native_american_add = 1
+}
+
+cm_mesoamerican_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_mesoamerican_add = 1
+}
+
+cm_mesoamerican_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_mesoamerican_add = 1
+}
+
+cm_native_south_american_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_native_south_american_add = 1
+}
+
+cm_native_south_american_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_native_south_american_add = 1
+}
+
+cm_siberian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_siberian_add = 1
+}
+
+cm_siberian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_siberian_add = 1
 }

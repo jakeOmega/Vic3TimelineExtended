@@ -85,7 +85,8 @@ def start_tier(merge):
 
 # The merges that start at tier 4 and mint a language family of their own (gen_culture_merges.own_family).
 OWN_FAMILY_MERGES = ("canadian", "belgian", "swiss", "south_african", "european", "indian", "middle_eastern", "ethiopian",
-                     "pan_american", "east_asian", "southeast_asian", "west_african")
+                     "pan_american", "east_asian", "southeast_asian", "west_african", "native_american", "mesoamerican",
+                     "native_south_american", "siberian")
 
 class CommittedFilesTest(unittest.TestCase):
     def test_the_committed_files_are_current(self):
@@ -236,8 +237,9 @@ class TraitTest(unittest.TestCase):
         self.assertEqual(
             sorted(m.key for m in starts),
             ["belgian", "canadian", "east_african", "east_asian", "ethiopian", "european", "indian", "indic", "latin",
-             "latin_american", "middle_eastern", "pan_american", "pan_bantu", "pan_malay", "pan_slavic", "pan_turkic",
-             "south_african", "southeast_asian", "swiss", "west_african"],
+             "latin_american", "mesoamerican", "middle_eastern", "native_american", "native_south_american",
+             "pan_american", "pan_bantu", "pan_malay", "pan_slavic", "pan_turkic", "siberian", "south_african",
+             "southeast_asian", "swiss", "west_african"],
         )
         languages = {key for key in self.traits if key.startswith("language_")}
         self.assertEqual(languages, {f"language_cm_{m.key}" for m in starts})
@@ -268,9 +270,9 @@ class TraitTest(unittest.TestCase):
                 if len(core_heritages(merge)) > 1:
                     expected.add(f"heritage_cm_{merge.key}")
         self.assertEqual(set(self.traits), expected)
-        # Swiss, South African, Indic, Pan-Bantu and the eight tier 4 threshold merges mint a heritage; Canadian, Belgian
-        # and Latin American share theirs
-        self.assertEqual(len(expected), 35)
+        # Swiss, South African, Indic, Pan-Bantu, the eight tier 4 threshold merges, Native American and Native South
+        # American mint a heritage; Canadian, Belgian, Latin American, Mesoamerican and Siberian share theirs
+        self.assertEqual(len(expected), 41)
 
     def test_a_culture_below_tier_3_uses_no_minted_trait(self):
         for merge in cfg.MERGES:
@@ -334,7 +336,7 @@ class StaticModifierTest(unittest.TestCase):
 
     def test_every_new_result_has_the_six_in_vanillas_shape(self):
         news = [merge.result for merge in cfg.MERGES if merge.new is not None]
-        self.assertEqual(len(news), 36)
+        self.assertEqual(len(news), 40)
         expected = {key for culture in news for key in gen.culture_static_modifier_keys(culture)}
         self.assertEqual(set(self.mods), expected)
         for culture in news:

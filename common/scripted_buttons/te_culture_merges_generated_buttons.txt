@@ -1128,3 +1128,107 @@ te_cmg_start_west_african_button = {
 		}
 	}
 }
+
+te_cmg_start_native_american_button = {
+	name = "te_cmg_start_native_american_button"
+	desc = "te_cmg_start_native_american_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_native_american ?= 1 global_var:te_cm_state_native_american ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_native_american_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_native_american_effect_tt
+			te_cmg_start = { MERGE = native_american RESULT = cm_native_american }
+		}
+	}
+}
+
+te_cmg_start_mesoamerican_button = {
+	name = "te_cmg_start_mesoamerican_button"
+	desc = "te_cmg_start_mesoamerican_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_mesoamerican ?= 1 global_var:te_cm_state_mesoamerican ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_mesoamerican_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_mesoamerican_effect_tt
+			te_cmg_start = { MERGE = mesoamerican RESULT = cm_mesoamerican }
+		}
+	}
+}
+
+te_cmg_start_native_south_american_button = {
+	name = "te_cmg_start_native_south_american_button"
+	desc = "te_cmg_start_native_south_american_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_native_south_american ?= 1 global_var:te_cm_state_native_south_american ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_native_south_american_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_native_south_american_effect_tt
+			te_cmg_start = { MERGE = native_south_american RESULT = cm_native_south_american }
+		}
+	}
+}
+
+te_cmg_start_siberian_button = {
+	name = "te_cmg_start_siberian_button"
+	desc = "te_cmg_start_siberian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_siberian ?= 1 global_var:te_cm_state_siberian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_siberian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_siberian_effect_tt
+			te_cmg_start = { MERGE = siberian RESULT = cm_siberian }
+		}
+	}
+}

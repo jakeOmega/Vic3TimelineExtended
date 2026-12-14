@@ -206,13 +206,21 @@ The events and feed notices that tell a human country of a merge another country
 
 ## Tier 4 threshold merges (2026-12-14)
 
-- **The entries.** An 1836 France with Pan-nationalism holding a large sphere: the European entry appears once the sphere holds 30% of the roster's homeland pop, with a row for every held culture; Spanish, Italian and German rows join on their own tiers, Armenian (tier 4) waits for Universal Translation.
+- **The entries.** An 1836 France with Pan-nationalism holding a large sphere: the European entry appears once the sphere holds 30% of the roster's homeland pop, with a row for every held culture; every row waits for Universal Translation and 50 years together.
 - **Lower merges as parts.** On a save where the German merge is complete, the European entry shows a German row (the `cm_german` culture) and none for North or South German, which have switched.
 - **Peers.** A Russian sphere holding Armenia: European and Middle Eastern both list Armenian, and whichever takes it in first keeps it; the other's row reads as taken. Same for Zhuang and Vietnamese (East Asian and Southeast Asian), Manipuri, Lushai and Naga (Indian and Southeast Asian), and Tiv and Fang (West African and Pan-Bantu).
 - **Language family.** Once a European merge completes, its result's language reads as its own family in the culture panel, and the European language's hybrids (`hc_cm_european_<group>`) appear in assimilation.
 - **India's Hindu nationalism.** With `cm_southeast_asian` as Siam's primary culture, `has_indian_primary_culture` stays false there (it is left out of the restated trigger); with `cm_indian` it holds.
 - **Ethiopia.** With `cm_ethiopian` as primary, the Ethiopian dynamic country names still apply as they do for Amhara.
 - **File size and load time.** The generated culture-merge files grew by about a third: check the game's load time against 1.15.3 main and that nothing logs a script-size error.
+
+## Indigenous merges (2026-12-14)
+
+- **Mass Media, not Universal Translation.** A released Maya or Nahua state with Mass Media (add the other cultures' states to its sphere by console): once its sphere holds 30% of the Mesoamerican roster's homeland pop, the entry appears; each row needs 30 years together, Full Acceptance (80, not 90), and Mass Media, and the start condition names Mass Media. Console option D shows `te_cm_years_mesoamerican_<c>` counting from Pan-nationalism.
+- **The rule.** Switch the Cross-Family Culture Merges rule off mid-game: no new Mesoamerican culture joins and no idle merge starts, while cultures already joined keep converting, as for the tier 4 merges.
+- **Settler states.** The United States holding most Plains homelands, with no Native American primary culture: no Native American entry.
+- **Siberian.** Russia never sees the Siberian entry; a released Yakutia does. Its hybrids dress like Yakut (`circumpolar_clothes_pop_trigger`, restated).
+- **Peru-Bolivia and Tawantinsuyu.** With `cm_native_south_american` as a primary culture, Tawantinsuyu (TWT) stays formable and the Peru-Bolivian Confederation entry reads sensibly.
 
 ## A full German merge in an observer game
 

@@ -295,6 +295,38 @@ state_cm_west_african_standard_of_living_add = {
 	}
 }
 
+state_cm_native_american_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_cm_mesoamerican_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_cm_native_south_american_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_cm_siberian_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # ---- as vanilla's 10_country_cultural_acceptance_culture_modifier_types.txt ----
 
 country_cm_german_cultural_acceptance_add = {
@@ -585,6 +617,38 @@ country_cm_west_african_cultural_acceptance_add = {
 	}
 }
 
+country_cm_native_american_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_cm_mesoamerican_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_cm_native_south_american_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_cm_siberian_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # ---- as vanilla's 11_country_fervor_taget_culture_modifier_types.txt ----
 
 country_fervor_target_cm_german_add = {
@@ -868,6 +932,38 @@ country_fervor_target_cm_southeast_asian_add = {
 }
 
 country_fervor_target_cm_west_african_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_native_american_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_mesoamerican_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_native_south_american_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_siberian_add = {
 	decimals = 1
 	color = good
 	game_data = {

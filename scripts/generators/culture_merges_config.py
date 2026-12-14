@@ -147,6 +147,10 @@ class Merge:
     # A threshold merge (cross-family spec section 7): no core, a roster of optional parts, a population threshold and
     # pillars. None for a merge with a core.
     threshold: Threshold | None = None
+    # The tier whose technology and years every part takes where its own tier is higher (cross-family spec section 9.5:
+    # the indigenous merges take tier 4's rules with tier 2's technology, Mass Media, and its 30 years). Acceptance and
+    # the Cross-Family Culture Merges rule stay the part's own tier's. None for every other merge.
+    tech_tier: int | None = None
 
 
 def first_culture(merge: "Merge") -> str:
@@ -744,6 +748,65 @@ MERGES: tuple[Merge, ...] = (
         cross_family=True,
         peers=("pan_bantu",),
     ),
+    # The indigenous merges (cross-family spec section 9.5): tier 4's rules with tier 2's technology and years
+    # (tech_tier=2), since their shared identities formed in the 20th century through a colonial common language and
+    # shared struggle, not through translation. Only a country with one of their cultures as a primary culture starts
+    # one, so never a settler state. Every culture shares the lead's heritage group, so none is set by hand.
+    # Native American: the nine North American heritages. Algonquian leads: the language family of Tecumseh's
+    # confederacy, which the pillars follow (Algic, Siouan, Iroquoian). Metis (a Romance language, Subarctic heritage)
+    # is in by heritage.
+    Merge(
+        "native_american", "cm_native_american", _new("Native American", 190, 80, 30),
+        core=(),
+        optional=(
+            # Algic
+            _p("algonquian"), _p("cree"),
+            # Siouan
+            _p("siouan"), _p("dakota"),
+            # Iroquoian
+            _p("iroquoian"), _p("cherokee"),
+            # The rest
+            _p("muskogean"), _p("caddoan"), _p("comanche"), _p("apache"), _p("navajo"), _p("pueblo"), _p("oodham"),
+            _p("paiute"), _p("nez_perce"), _p("salish"), _p("hokan"), _p("athabaskan"), _p("inuit"), _p("metis"),
+        ),
+        threshold=Threshold("algonquian", ("language_group_algic", "language_group_siouan", "language_group_iroquoian"), 4),
+        cross_family=True,
+        tech_tier=2,
+    ),
+    # Mesoamerican: the Mesoamerican heritage, Uto-Aztecan, Mayan and Oto-Manguean. Nahua leads. The Pan-Maya movement
+    # is the nearest modern parallel.
+    Merge(
+        "mesoamerican", "cm_mesoamerican", _new("Mesoamerican", 150, 200, 80),
+        core=(),
+        optional=(_p("nahua"), _p("mayan"), _p("zapotec"), _p("mixtec"), _p("tarascan")),
+        threshold=Threshold("nahua", ("language_group_uto_aztecan", "language_group_mayan", "language_group_oto_manguean"), 4),
+        cross_family=True,
+        tech_tier=2,
+    ),
+    # Native South American: the Andean, Amazonian, Atlantic, Guarani, Patagonian and Caribbean heritages, Quechuan and
+    # Tupian (the designer's pillars). Quechua leads.
+    Merge(
+        "native_south_american", "cm_native_south_american", _new("Native South American", 140, 60, 20),
+        core=(),
+        optional=(
+            _p("quechua"), _p("aimara"), _p("muisca"), _p("amazonian"), _p("tupinamba"), _p("guarani"),
+            _p("patagonian"), _p("guajiro"), _p("miskito"), _p("cariban"),
+        ),
+        threshold=Threshold("quechua", ("language_group_quechuan", "language_group_tupian"), 4),
+        cross_family=True,
+        tech_tier=2,
+    ),
+    # Siberian: the Siberian heritage, Turkic and Tungusic. Yakut leads. Russia cannot start it, since no Siberian
+    # culture is a Russian primary culture; the nearest modern parallel is the association of the small-numbered
+    # indigenous peoples of the North (1990).
+    Merge(
+        "siberian", "cm_siberian", _new("Siberian", 60, 200, 230),
+        core=(),
+        optional=(_p("yakut"), _p("tuvan"), _p("evenki"), _p("chukchi"), _p("ugrian")),
+        threshold=Threshold("yakut", ("language_group_turkic", "language_group_tungusic"), 4),
+        cross_family=True,
+        tech_tier=2,
+    ),
 )
 
 _BY_KEY = {m.key: m for m in MERGES}
@@ -958,9 +1021,14 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
                 errors.append("%s: a threshold merge's part is one culture; a lower result is a part of its own" % where)
             if m.components or any(p.wait_for for p in m.optional):
                 errors.append("%s: a threshold merge has no components and no waits" % where)
+            if m.tech_tier is not None and (th.tier != 4 or m.tech_tier not in (1, 2, 3)):
+                errors.append("%s: tech_tier lowers a tier 4 threshold merge's technology to tier 1, 2 or 3" % where)
             for pillar in th.pillars:
                 if not any(pillar in pillars_of(c, cultures, merges) for p in m.optional for c in p.cultures):
                     errors.append("%s: no part belongs to pillar %s" % (where, pillar))
+        elif m.tech_tier is not None:
+            errors.append("%s: only a threshold merge takes a tech_tier" % where)
+            continue
         elif not m.core or any(not p.cultures for p in m.core + m.optional):
             errors.append("%s: core parts, and every part's cultures, must not be empty" % where)
             continue

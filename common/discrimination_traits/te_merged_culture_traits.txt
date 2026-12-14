@@ -209,3 +209,39 @@ heritage_cm_west_african = {
 	type = heritage
 	trait_group = heritage_group_african
 }
+
+# Native American
+language_cm_native_american = {
+	type = language
+	trait_group = language_group_cm_native_american
+}
+
+# Native American
+heritage_cm_native_american = {
+	type = heritage
+	trait_group = heritage_group_indigenous_american
+}
+
+# Mesoamerican
+language_cm_mesoamerican = {
+	type = language
+	trait_group = language_group_cm_mesoamerican
+}
+
+# Native South American
+language_cm_native_south_american = {
+	type = language
+	trait_group = language_group_cm_native_south_american
+}
+
+# Native South American
+heritage_cm_native_south_american = {
+	type = heritage
+	trait_group = heritage_group_indigenous_american
+}
+
+# Siberian
+language_cm_siberian = {
+	type = language
+	trait_group = language_group_cm_siberian
+}
