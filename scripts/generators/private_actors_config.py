@@ -609,7 +609,7 @@ MA_DERIVED_FIELDS: tuple = (
     "te_pa_org_slot", "te_pa_mv_slot_chal_n",
     # the privileges spec (package 4): the media pair's rung and Rally's, each written where its modifier is applied
     # (te_pa_pv_media_apply, te_pa_orgv_rally_apply) and dropped where it goes; a movement restored without the
-    # modifier has it applied again at its quarter before anything reads the rung (the pv_movement_sum self-check)
+    # modifier has it applied again at its quarter before anything reads the rung (the card; a save's reading by hand)
     "te_pa_pv_media_m", "te_pa_org_rally_m",
     # the movement page's Political Ties (the owner, 2026-12-08: "Movements should probably get a political ties and
     # patronage section to match firms"): what its open money gave each group (te_pa_pu_<group>, one an interest group

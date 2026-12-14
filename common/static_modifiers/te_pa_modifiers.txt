@@ -345,7 +345,7 @@ te_pa_org_sabotaged_infra = {
 # for two years, at its network's reach (days = 365 and 730, timed: the one copy at a state, removed before it is
 # added; te_pa_orgv_c_effects.txt's ladders, 0.25 to 1.5). Their descriptions name no author. The state changing hands,
 # a Sweep of the organization (Parallel Administration) or the rule switched off ends them (te_pa_orgv_mark_end,
-# te_pa_orgv_c_parallel_end, te_pa_orgv_c_teardown).
+# te_pa_orgv_c_parallel_break, te_pa_orgv_c_teardown).
 te_pa_org_disobey = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	state_tax_collection_mult = -0.15

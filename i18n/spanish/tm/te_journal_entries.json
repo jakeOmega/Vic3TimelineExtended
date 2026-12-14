@@ -9796,8 +9796,8 @@
   "es": "Mapas del mundo trazados a partir del censo y del estado del reino. Elige un mapa con los botones de arriba. Pasa el cursor por un estado para ver su cifra. El mapa solo se muestra mientras esta página está abierta. El ojo de la esquina superior izquierda atenúa la página para que puedas ver el mapa que hay detrás."
  },
  "je_te_pa_pledge_1": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_1')]",
-  "es": "Compromiso: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_1')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]",
+  "es": "Compromiso: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]"
  },
  "je_te_pa_pledge_1_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_1')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9836,8 +9836,8 @@
   "es": "Nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] a dar una base legal a su concesión en [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName]. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! meses. Un tratado de derechos de inversión con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] cumple el compromiso. También lo cumple un artículo de $corporate_concessions$ que nombre a la compañía, o que el propietario del estado sea nuestro súbdito. Si al vencer el plazo no hay ninguna base legal, el compromiso queda roto."
  },
  "je_te_pa_pledge_2": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_2')]",
-  "es": "Compromiso: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_2')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]",
+  "es": "Compromiso: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]"
  },
  "je_te_pa_pledge_2_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9876,8 +9876,8 @@
   "es": "Nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] a dar una base legal a su concesión en [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName]. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! meses. Un tratado de derechos de inversión con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] cumple el compromiso. También lo cumple un artículo de $corporate_concessions$ que nombre a la compañía, o que el propietario del estado sea nuestro súbdito. Si al vencer el plazo no hay ninguna base legal, el compromiso queda roto."
  },
  "je_te_pa_pledge_3": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_3')]",
-  "es": "Compromiso: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_3')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]",
+  "es": "Compromiso: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]"
  },
  "je_te_pa_pledge_3_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9916,8 +9916,8 @@
   "es": "Nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] a dar una base legal a su concesión en [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName]. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! meses. Un tratado de derechos de inversión con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] cumple el compromiso. También lo cumple un artículo de $corporate_concessions$ que nombre a la compañía, o que el propietario del estado sea nuestro súbdito. Si al vencer el plazo no hay ninguna base legal, el compromiso queda roto."
  },
  "je_te_pa_pledge_4": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_4')]",
-  "es": "Compromiso: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_4')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]",
+  "es": "Compromiso: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]"
  },
  "je_te_pa_pledge_4_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_4')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9952,8 +9952,8 @@
   "es": "Nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] a dar una base legal a su concesión en [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName]. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! meses. Un tratado de derechos de inversión con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] cumple el compromiso. También lo cumple un artículo de $corporate_concessions$ que nombre a la compañía, o que el propietario del estado sea nuestro súbdito. Si al vencer el plazo no hay ninguna base legal, el compromiso queda roto."
  },
  "je_te_pa_pledge_5": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_5')]",
-  "es": "Compromiso: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_5')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]",
+  "es": "Compromiso: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]"
  },
  "je_te_pa_pledge_5_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_5')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9988,8 +9988,8 @@
   "es": "Nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] a dar una base legal a su concesión en [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName]. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! meses. Un tratado de derechos de inversión con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] cumple el compromiso. También lo cumple un artículo de $corporate_concessions$ que nombre a la compañía, o que el propietario del estado sea nuestro súbdito. Si al vencer el plazo no hay ninguna base legal, el compromiso queda roto."
  },
  "je_te_pa_pledge_6": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_6')]",
-  "es": "Compromiso: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_6')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]",
+  "es": "Compromiso: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]"
  },
  "je_te_pa_pledge_6_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_6')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",

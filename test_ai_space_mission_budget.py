@@ -130,7 +130,7 @@ class Country:
 
     def __init__(self, income, price=BASE_PRICE, mission=4, ceiling=None, throughput_modifier=0.0,
                  funding=None, techs=ALL_TECH, ai=True, in_default=False, bankrupt=False, program=True,
-                 cost_lc=0.0):
+                 cost_lc=0.0, level=1):
         self.income = income
         self.price = max(price, BASE_PRICE)   # sr_launch_capacity_unit_price: never below base
         self.throughput_modifier = throughput_modifier
@@ -143,6 +143,7 @@ class Country:
         self.vars = {}       # name -> value
         self.expiry = {}     # timed variable -> months left
         self.pms = {"mission": MISSION[mission], "ceiling": ceiling or NONE} if program else None
+        self.level = level   # the program's level: 0 while its first level is being built
         self.colonization_goal = 300.0   # sr_solar_colonization_goal: the Moon's, stage 0
         self.lunar_open = True           # sr_sites_lunar_open
         self.inner_open = True           # sr_colonization_inner_open
@@ -311,6 +312,8 @@ class Script:
             return True
         if key == "has_active_production_method":
             return value in c.pms.values()
+        if key == "level":                               # in the program's scope
+            return self.COMPARE[op](c.level, self.number(value, c))
         m = re.fullmatch(r"sr_milestone_billed_(\w+)", key)
         if m:
             return (m.group(1) in c.funding) == yes
@@ -367,7 +370,8 @@ class Script:
                 group = "ceiling" if pm.startswith("pm_sr_mission_ceiling_") else "mission"
                 assert pm in (CEILING.values() if group == "ceiling" else MISSION.values()) or pm == NONE, pm
                 assert pm != c.pms[group], f"a switch to the method already active: {pm}"
-                if not (group == "ceiling" and self.ignore_ceiling_switch):
+                # A switch does not hold on a building still at level 0 (the Netherlands' program, 2026-12-13).
+                if not (group == "ceiling" and self.ignore_ceiling_switch) and c.level >= 1:
                     c.pms[group] = pm
                     self.switches.append((group, pm))
             elif key == "custom_tooltip":
@@ -1107,6 +1111,26 @@ class PassTest(unittest.TestCase):
         self.script.month(c)
         self.assertEqual(len(self.script.log), 1)
         self.assertIn("still on Any Mission at two monthly reviews in a row", self.script.log[0])
+
+    def test_a_program_still_being_built_is_not_judged(self):
+        # The owner's game of 2026-12-13: the Netherlands' program sat at level 0 for months, on Any Mission
+        # whatever the pass set, and read BROKEN; once open it took its ceiling at the next review.
+        c = Country(income_for(0.05, self.units(2)), mission=1, level=0)
+        self.script.month(c, 4)
+        self.assertEqual(self.script.log, [])
+        self.assertEqual(c.ceiling, 0)
+        c.level = 1
+        self.script.month(c, 3)
+        self.assertEqual(self.script.log, [])
+        self.assertEqual((c.mission, c.ceiling), (2, 2))
+        # a save from before the level test: the unbuilt program's reviews had marked Any Mission once
+        c = Country(income_for(0.05, self.units(2)), mission=1, level=0)
+        c.vars["sr_ai_mission_none_seen"] = "yes"
+        self.script.month(c, 2)
+        self.assertNotIn("sr_ai_mission_none_seen", c.vars)
+        c.level = 1
+        self.script.month(c)
+        self.assertEqual(self.script.log, [])
 
     def test_nothing_reads_a_variable_it_has_not_set(self):
         # The evaluator fails on an unguarded var: read; a fresh program, a player's and a

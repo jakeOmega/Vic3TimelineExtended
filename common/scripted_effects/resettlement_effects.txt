@@ -377,8 +377,14 @@ resettlement_run_destination = {
 			limit = { NOT = { has_variable = rs_elig_code } }
 			set_variable = { name = rs_elig_code value = -1 }
 		}
+		# has_variable: always true here, the code set just above; the debug console's option
+		# (te_debug_resettlement.1) walks this in its tooltip and writes nothing, so the code is unset there and the
+		# limit stops at its first false line (tooltip_walk_variable_audit, 2026-12-13).
 		if = {
-			limit = { NOT = { var:rs_elig_code = scope:rs_destination.var:rs_programme } }
+			limit = {
+				has_variable = rs_elig_code
+				NOT = { var:rs_elig_code = scope:rs_destination.var:rs_programme }
+			}
 			every_scope_state = {
 				limit = { has_variable = rs_elig }
 				remove_variable = rs_elig

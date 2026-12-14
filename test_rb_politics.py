@@ -169,5 +169,47 @@ class NameTest(unittest.TestCase):
                 self.assertIsNone(re.search(r"var:te_rb_nm(_s)?\b", bare(text(path))))
 
 
+class NamingWalkTest(unittest.TestCase):
+    """Both naming walks reach every bloc a country can hold. An ordered_ walk's max is a count (min = 0 max = N runs
+    on N elements, measured in game 2026-11-28), and at max = 4 with te_rb_cap_max at 5 a country's fifth bloc was
+    never named: DAR, RUS and UNA each had one in the owner's exit save of 2026-12-13."""
+
+    def test_the_walks_reach_the_cap(self):
+        cap = re.search(r"^te_rb_cap_max = (\d+)", text(ROOT / "common/script_values/te_rb_weights_generated.txt"),
+                        re.M)
+        self.assertIsNotNone(cap)
+        effects = top_level(EFFECTS)
+        for name in ("te_rb_name_all", "te_rb_nm_dedupe"):
+            with self.subTest(effect=name):
+                walk = re.search(r"ordered_in_list = \{.*?\bmax = (\d+)", effects[name], re.S)
+                self.assertIsNotNone(walk)
+                self.assertGreaterEqual(int(walk.group(1)), int(cap.group(1)))
+
+
+class NameCopyTest(unittest.TestCase):
+    """A copy of a bloc's name part is guarded by that part. The monthly te_rb_nm_ub_n gives every bloc its unit and
+    body words, named or not (a country's fifth bloc went unnamed while the naming walk ran on four), so te_rb_nm_b
+    stood for a name that wasn't there: the ledger copied the unset
+    te_rb_nm into a variable has_variable sees and no read can fetch, and te_rb_nm_unit logged 189 lines (the owner's
+    game of 2026-12-13, three of 35 blocs unnamed at the exit save)."""
+
+    COPY = re.compile(r"value\s*=\s*scope:(\w+)\.var:(te_rb_nm\w*)\s*\}")
+    # te_rb_nm_dedupe walks the list te_rb_name_one has just named, with the same limit, so every bloc there has one
+    NAMED_JUST_BEFORE = {("te_rb_effects.txt", "te_rb_nm_dedupe", "te_rb_nm")}
+
+    def test_each_copy_is_guarded_by_its_part(self):
+        seen = 0
+        for path in ROOT.joinpath("common").rglob("*.txt"):
+            for name, body in top_level(path).items():
+                for m in self.COPY.finditer(body):
+                    seen += 1
+                    if (path.name, name, m.group(2)) in self.NAMED_JUST_BEFORE:
+                        continue
+                    with self.subTest(file=path.name, effect=name, var=m.group(2)):
+                        before = body[max(0, m.start() - 600):m.start()]
+                        self.assertRegex(before, r"has_variable\s*=\s*" + m.group(2) + r"\b")
+        self.assertGreaterEqual(seen, 8)
+
+
 if __name__ == "__main__":
     unittest.main()

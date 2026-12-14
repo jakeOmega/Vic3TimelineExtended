@@ -403,8 +403,6 @@ REF_KINDS = {
     ("scope", "te_pa_act_firm"): "either",
     ("scope", "te_pa_org_ev_mv"): "movement",
     ("scope", "te_pa_sc_supp_mv"): "movement",
-    # the privileges spec's U2: the pv_movement_sum self-check's movement (te_pa_debug_pv_movement_sum)
-    ("scope", "te_pa_sc_pvms_mv"): "movement",
     # the privileges spec's package 5: counter-polarization's overmighty organization and rival movement
     # (te_pa_pv_counter_quarter, te_pa_pv_counter_note), the notice's organization, and a ledger line's other movement
     ("scope", "te_pa_pv_cr_org"): "movement",
