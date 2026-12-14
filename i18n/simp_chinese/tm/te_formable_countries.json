@@ -1,0 +1,878 @@
+{
+ "AFU": {
+  "en": "African Union",
+  "zh": "非洲联盟"
+ },
+ "AFU_ADJ": {
+  "en": "African",
+  "zh": "非洲"
+ },
+ "AFU_DEF": {
+  "en": "African Union",
+  "zh": "非洲联盟"
+ },
+ "BHA": {
+  "en": "India",
+  "zh": "印度"
+ },
+ "BHA_ADJ": {
+  "en": "Indian",
+  "zh": "印度"
+ },
+ "BHA_DEF": {
+  "en": "Union of India",
+  "zh": "印度联邦"
+ },
+ "DAR": {
+  "en": "Dar-Al-Islam",
+  "zh": "达尔伊斯兰"
+ },
+ "DAR_ADJ": {
+  "en": "Islamic",
+  "zh": "伊斯兰"
+ },
+ "DAR_DEF": {
+  "en": "Union of Dar-Al-Islam",
+  "zh": "达尔伊斯兰联盟"
+ },
+ "EAF": {
+  "en": "East African Federation",
+  "zh": "东非联邦"
+ },
+ "EAF_ADJ": {
+  "en": "East African",
+  "zh": "东非"
+ },
+ "EAF_DEF": {
+  "en": "East African Federation",
+  "zh": "东非联邦"
+ },
+ "EUN": {
+  "en": "European Union",
+  "zh": "欧洲联盟"
+ },
+ "EUN_ADJ": {
+  "en": "European",
+  "zh": "欧洲"
+ },
+ "EUN_DEF": {
+  "en": "European Union",
+  "zh": "欧洲联盟"
+ },
+ "INM": {
+  "en": "Intermarium",
+  "zh": "间海"
+ },
+ "INM_ADJ": {
+  "en": "Intermarian",
+  "zh": "间海"
+ },
+ "INM_DEF": {
+  "en": "Intermarium Federation",
+  "zh": "间海联邦"
+ },
+ "NUS": {
+  "en": "Indonesia",
+  "zh": "印度尼西亚"
+ },
+ "NUS_ADJ": {
+  "en": "Indonesian",
+  "zh": "印度尼西亚"
+ },
+ "NUS_DEF": {
+  "en": "State of Indonesia",
+  "zh": "印度尼西亚国"
+ },
+ "UNA": {
+  "en": "North American Union",
+  "zh": "北美联盟"
+ },
+ "UNA_ADJ": {
+  "en": "North American",
+  "zh": "北美"
+ },
+ "UNA_DEF": {
+  "en": "North American Union",
+  "zh": "北美联盟"
+ },
+ "UNE": {
+  "en": "United Earth",
+  "zh": "联合地球"
+ },
+ "UNE_ADJ": {
+  "en": "Terran",
+  "zh": "地球"
+ },
+ "UNE_DEF": {
+  "en": "United Earth",
+  "zh": "联合地球"
+ },
+ "ZHO": {
+  "en": "China",
+  "zh": "中国"
+ },
+ "ZHO_ADJ": {
+  "en": "Chinese",
+  "zh": "中国"
+ },
+ "ZHO_DEF": {
+  "en": "State of China",
+  "zh": "中国"
+ },
+ "dp_leadership_african_union": {
+  "en": "African Leadership",
+  "zh": "非洲领导权"
+ },
+ "dp_leadership_african_union_desc": {
+  "en": "Start a $dp_leadership_african_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_african_union_tooltip_desc$",
+  "zh": "发起$dp_leadership_african_union$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_african_union_tooltip_desc$"
+ },
+ "dp_leadership_african_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the African [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出非洲[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_bharat": {
+  "en": "Indian Leadership",
+  "zh": "印度领导权"
+ },
+ "dp_leadership_bharat_desc": {
+  "en": "Start a $dp_leadership_bharat$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_bharat_tooltip_desc$",
+  "zh": "发起$dp_leadership_bharat$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_bharat_tooltip_desc$"
+ },
+ "dp_leadership_bharat_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Indian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出印度[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_china": {
+  "en": "Contest Leadership of China",
+  "zh": "争夺中国领导权"
+ },
+ "dp_leadership_china_desc": {
+  "en": "Start a $dp_leadership_china$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_china_tooltip_desc$",
+  "zh": "发起$dp_leadership_china$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_china_tooltip_desc$"
+ },
+ "dp_leadership_china_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Chinese [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出中国[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_dar_al_islam": {
+  "en": "Caliphal Leadership",
+  "zh": "哈里发领导权"
+ },
+ "dp_leadership_dar_al_islam_desc": {
+  "en": "Start a $dp_leadership_dar_al_islam$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_dar_al_islam_tooltip_desc$",
+  "zh": "发起$dp_leadership_dar_al_islam$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_dar_al_islam_tooltip_desc$"
+ },
+ "dp_leadership_dar_al_islam_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Islamic [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出伊斯兰[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_east_african_federation": {
+  "en": "East African Leadership",
+  "zh": "东非领导权"
+ },
+ "dp_leadership_east_african_federation_desc": {
+  "en": "Start a $dp_leadership_east_african_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_african_federation_tooltip_desc$",
+  "zh": "发起$dp_leadership_east_african_federation$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_african_federation_tooltip_desc$"
+ },
+ "dp_leadership_east_african_federation_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East African [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出东非[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_european_union": {
+  "en": "European Leadership",
+  "zh": "欧洲领导权"
+ },
+ "dp_leadership_european_union_desc": {
+  "en": "Start a $dp_leadership_european_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_european_union_tooltip_desc$",
+  "zh": "发起$dp_leadership_european_union$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_european_union_tooltip_desc$"
+ },
+ "dp_leadership_european_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the European [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出欧洲[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_indonesia": {
+  "en": "Indonesian Leadership",
+  "zh": "印度尼西亚领导权"
+ },
+ "dp_leadership_indonesia_desc": {
+  "en": "Start a $dp_leadership_indonesia$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_indonesia_tooltip_desc$",
+  "zh": "发起$dp_leadership_indonesia$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_indonesia_tooltip_desc$"
+ },
+ "dp_leadership_indonesia_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Indonesian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出印度尼西亚[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_intermarium": {
+  "en": "Intermarium Leadership",
+  "zh": "间海领导权"
+ },
+ "dp_leadership_intermarium_desc": {
+  "en": "Start a $dp_leadership_intermarium$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_intermarium_tooltip_desc$",
+  "zh": "发起$dp_leadership_intermarium$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_intermarium_tooltip_desc$"
+ },
+ "dp_leadership_intermarium_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Intermarium [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出海间地带[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_united_earth": {
+  "en": "Terran Leadership",
+  "zh": "地球领导权"
+ },
+ "dp_leadership_united_earth_desc": {
+  "en": "Start a $dp_leadership_united_earth$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_earth_tooltip_desc$",
+  "zh": "发起$dp_leadership_united_earth$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_earth_tooltip_desc$"
+ },
+ "dp_leadership_united_earth_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Terran [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出地球[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_united_north_america": {
+  "en": "North American Leadership",
+  "zh": "北美领导权"
+ },
+ "dp_leadership_united_north_america_desc": {
+  "en": "Start a $dp_leadership_united_north_america$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_north_america_tooltip_desc$",
+  "zh": "发起$dp_leadership_united_north_america$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_united_north_america_tooltip_desc$"
+ },
+ "dp_leadership_united_north_america_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the North American [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出北美[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_unify_african_union": {
+  "en": "Unify the African Union",
+  "zh": "统一非洲联盟"
+ },
+ "dp_unify_african_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all African [concept_homeland] states held by other nations.",
+  "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有非洲[concept_homeland]地区。"
+ },
+ "dp_unify_dar_al_islam": {
+  "en": "Unify the Dar-Al-Islam",
+  "zh": "统一达尔伊斯兰"
+ },
+ "dp_unify_dar_al_islam_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Islamic [concept_homeland] states held by other nations.",
+  "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有伊斯兰[concept_homeland]地区。"
+ },
+ "dp_unify_east_african_federation": {
+  "en": "Unify East Africa",
+  "zh": "统一东非"
+ },
+ "dp_unify_east_african_federation_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all East African [concept_homeland] states held by other nations.",
+  "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有东非[concept_homeland]地区。"
+ },
+ "dp_unify_european_union": {
+  "en": "Unify the European Union",
+  "zh": "统一欧洲联盟"
+ },
+ "dp_unify_european_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all European [concept_homeland] states held by other nations.",
+  "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有欧洲[concept_homeland]地区。"
+ },
+ "dp_unify_intermarium": {
+  "en": "Unify the Intermarium",
+  "zh": "统一间海"
+ },
+ "dp_unify_intermarium_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Intermarium [concept_homeland] states held by other nations.",
+  "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有海间地带[concept_homeland]地区。"
+ },
+ "dp_unify_united_earth": {
+  "en": "Unify Earth",
+  "zh": "统一地球"
+ },
+ "dp_unify_united_earth_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex every land [concept_state] held by other nations on Earth.",
+  "zh": "将发起[concept_war_goal]设为吞并其他国家在地球上持有的每一个陆地[concept_state]。"
+ },
+ "dp_unify_united_north_america": {
+  "en": "Unify North America",
+  "zh": "统一北美"
+ },
+ "dp_unify_united_north_america_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all North American [concept_homeland] states held by other nations.",
+  "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有北美[concept_homeland]地区。"
+ },
+ "dyn_c_african_empire": {
+  "en": "African Empire",
+  "zh": "非洲帝国"
+ },
+ "dyn_c_african_imperium": {
+  "en": "African Imperium",
+  "zh": "非洲统御国"
+ },
+ "dyn_c_african_technate": {
+  "en": "United African Technate",
+  "zh": "非洲联合专家国"
+ },
+ "dyn_c_african_union": {
+  "en": "African Union",
+  "zh": "非洲联盟"
+ },
+ "dyn_c_akhand_bharat": {
+  "en": "Akhand Bharat",
+  "zh": "阿肯德婆罗多"
+ },
+ "dyn_c_akhand_bharati_adj": {
+  "en": "Akhand Bharati",
+  "zh": "阿肯德婆罗多"
+ },
+ "dyn_c_american_imperial_adj": {
+  "en": "American Imperial",
+  "zh": "美利坚帝国"
+ },
+ "dyn_c_american_imperial_union": {
+  "en": "American Imperial Union",
+  "zh": "美利坚帝国联盟"
+ },
+ "dyn_c_american_technate": {
+  "en": "American Technate",
+  "zh": "美利坚专家国"
+ },
+ "dyn_c_associated_trusts_of_america": {
+  "en": "Associated Trusts of America",
+  "zh": "美利坚联合托拉斯"
+ },
+ "dyn_c_bharati_adj": {
+  "en": "Bharati",
+  "zh": "婆罗多"
+ },
+ "dyn_c_bharatiya_adj": {
+  "en": "Bharatiya",
+  "zh": "婆罗多"
+ },
+ "dyn_c_bharatiya_samrajya": {
+  "en": "Bharatiya Samrajya",
+  "zh": "婆罗多帝国"
+ },
+ "dyn_c_bharatiya_vigyan_sangha": {
+  "en": "Bharatiya Vigyan Sangha",
+  "zh": "婆罗多科学协会"
+ },
+ "dyn_c_byz_adj": {
+  "en": "East Roman",
+  "zh": "东罗马"
+ },
+ "dyn_c_byz_caliphate_of_rum": {
+  "en": "Caliphate of Rum",
+  "zh": "鲁姆哈里发国"
+ },
+ "dyn_c_byz_commonwealth_of_the_demes": {
+  "en": "Commonwealth of the Demes",
+  "zh": "德莫联邦"
+ },
+ "dyn_c_byz_commune_of_new_rome": {
+  "en": "Commune of New Rome",
+  "zh": "新罗马公社"
+ },
+ "dyn_c_byz_commune_of_the_romans": {
+  "en": "Commune of the Romans",
+  "zh": "罗马人公社"
+ },
+ "dyn_c_byz_consortium_of_the_golden_horn": {
+  "en": "Consortium of the Golden Horn",
+  "zh": "金角湾财团"
+ },
+ "dyn_c_byz_despotate_of_epirus": {
+  "en": "Despotate of Epirus",
+  "zh": "伊庇鲁斯专制君主国"
+ },
+ "dyn_c_byz_despotate_of_the_morea": {
+  "en": "Despotate of the Morea",
+  "zh": "摩里亚专制君主国"
+ },
+ "dyn_c_byz_despotate_of_the_romans": {
+  "en": "Despotate of the Romans",
+  "zh": "罗马人专制君主国"
+ },
+ "dyn_c_byz_east_roman_consortium": {
+  "en": "East Roman Consortium",
+  "zh": "东罗马财团"
+ },
+ "dyn_c_byz_east_roman_state": {
+  "en": "East Roman State",
+  "zh": "东罗马国"
+ },
+ "dyn_c_byz_empire_of_nicaea": {
+  "en": "Empire of Nicaea",
+  "zh": "尼西亚帝国"
+ },
+ "dyn_c_byz_empire_of_the_romans": {
+  "en": "Empire of the Romans",
+  "zh": "罗马人帝国"
+ },
+ "dyn_c_byz_empire_of_thessalonica": {
+  "en": "Empire of Thessalonica",
+  "zh": "塞萨洛尼卡帝国"
+ },
+ "dyn_c_byz_empire_of_trebizond": {
+  "en": "Empire of Trebizond",
+  "zh": "特拉布宗帝国"
+ },
+ "dyn_c_byz_latin_empire": {
+  "en": "Latin Empire",
+  "zh": "拉丁帝国"
+ },
+ "dyn_c_byz_latin_patriarchate": {
+  "en": "Latin Patriarchate of Constantinople",
+  "zh": "君士坦丁堡拉丁牧首区"
+ },
+ "dyn_c_byz_logothesion_of_the_romans": {
+  "en": "Logothesion of the Romans",
+  "zh": "罗马人洛戈泰西翁"
+ },
+ "dyn_c_byz_patriarchate_of_new_rome": {
+  "en": "Patriarchate of New Rome",
+  "zh": "新罗马牧首区"
+ },
+ "dyn_c_byz_politeia_of_the_romans": {
+  "en": "Politeia of the Romans",
+  "zh": "罗马人政体"
+ },
+ "dyn_c_byz_roman_empire": {
+  "en": "Roman Empire",
+  "zh": "罗马帝国"
+ },
+ "dyn_c_byz_roman_empire_adj": {
+  "en": "Roman",
+  "zh": "罗马"
+ },
+ "dyn_c_byz_sultanate_of_rum": {
+  "en": "Sultanate of Rum",
+  "zh": "鲁姆苏丹国"
+ },
+ "dyn_c_caliphate_adj": {
+  "en": "Caliphal",
+  "zh": "哈里发"
+ },
+ "dyn_c_catholic_federation_of_three_seas": {
+  "en": "Catholic Federation of the Three Seas",
+  "zh": "三海天主教联邦"
+ },
+ "dyn_c_celestial_adj": {
+  "en": "Celestial",
+  "zh": "天朝"
+ },
+ "dyn_c_celestial_empire": {
+  "en": "Celestial Empire",
+  "zh": "天朝帝国"
+ },
+ "dyn_c_celestial_peoples_adj": {
+  "en": "Celestial People's",
+  "zh": "天朝人民"
+ },
+ "dyn_c_celestial_peoples_federation": {
+  "en": "Celestial People's Federation",
+  "zh": "天朝人民联邦"
+ },
+ "dyn_c_chinese_imperial_adj": {
+  "en": "Chinese Imperial",
+  "zh": "中华帝国"
+ },
+ "dyn_c_continental_adj": {
+  "en": "Continental",
+  "zh": "大陆"
+ },
+ "dyn_c_continental_technate": {
+  "en": "Continental Technate",
+  "zh": "大陆专家国"
+ },
+ "dyn_c_cosmic_soviet_adj": {
+  "en": "Cosmic Soviet",
+  "zh": "宇宙苏维埃"
+ },
+ "dyn_c_cosmic_soviet_union": {
+  "en": "Cosmic Soviet Union",
+  "zh": "宇宙苏维埃联盟"
+ },
+ "dyn_c_crown_of_saint_stephen": {
+  "en": "Crown of Saint Stephen",
+  "zh": "圣斯蒂芬王冠领地"
+ },
+ "dyn_c_crown_of_saint_stephen_adj": {
+  "en": "Hungarian",
+  "zh": "匈牙利"
+ },
+ "dyn_c_east_african_confederation": {
+  "en": "East African Confederation",
+  "zh": "东非邦联"
+ },
+ "dyn_c_east_african_federation": {
+  "en": "East African Federation",
+  "zh": "东非联邦"
+ },
+ "dyn_c_east_african_imperium": {
+  "en": "East African Imperium",
+  "zh": "东非统御国"
+ },
+ "dyn_c_east_african_technate": {
+  "en": "East African Technate",
+  "zh": "东非专家国"
+ },
+ "dyn_c_empire_of_earth": {
+  "en": "Empire of Earth",
+  "zh": "地球帝国"
+ },
+ "dyn_c_empire_of_greater_ethiopia": {
+  "en": "Empire of Greater Ethiopia",
+  "zh": "大埃塞俄比亚帝国"
+ },
+ "dyn_c_empire_of_the_americas": {
+  "en": "Empire of the Americas",
+  "zh": "美洲帝国"
+ },
+ "dyn_c_european_imperial_adj": {
+  "en": "European Imperial",
+  "zh": "欧洲帝国"
+ },
+ "dyn_c_european_imperial_federation": {
+  "en": "European Imperial Federation",
+  "zh": "欧洲帝国联邦"
+ },
+ "dyn_c_european_imperium": {
+  "en": "European Imperium",
+  "zh": "欧洲统御国"
+ },
+ "dyn_c_european_soviet_adj": {
+  "en": "European Soviet",
+  "zh": "欧洲苏维埃"
+ },
+ "dyn_c_european_technate": {
+  "en": "European Technate",
+  "zh": "欧洲专家国"
+ },
+ "dyn_c_european_union": {
+  "en": "European Union",
+  "zh": "欧洲联盟"
+ },
+ "dyn_c_federal_district_of_columbia": {
+  "en": "Federal District of Columbia",
+  "zh": "哥伦比亚联邦特区"
+ },
+ "dyn_c_great_qing_empire": {
+  "en": "Empire of the Great Qing",
+  "zh": "大清帝国"
+ },
+ "dyn_c_great_yuan_empire": {
+  "en": "Empire of the Great Yuan",
+  "zh": "大元帝国"
+ },
+ "dyn_c_greater_chinese_adj": {
+  "en": "Greater Chinese",
+  "zh": "大中华"
+ },
+ "dyn_c_greater_chinese_empire": {
+  "en": "Greater Chinese Empire",
+  "zh": "大中华帝国"
+ },
+ "dyn_c_greater_ethiopian_adj": {
+  "en": "Ethiopian",
+  "zh": "埃塞俄比亚"
+ },
+ "dyn_c_hindu_rashtra": {
+  "en": "Hindu Rashtra",
+  "zh": "印度教国"
+ },
+ "dyn_c_hindu_rashtra_adj": {
+  "en": "Hindu Rashtra",
+  "zh": "印度教国"
+ },
+ "dyn_c_holy_terran_adj": {
+  "en": "Holy Terran",
+  "zh": "神圣地球"
+ },
+ "dyn_c_holy_terran_dominion": {
+  "en": "Holy Terran Dominion",
+  "zh": "神圣地球领"
+ },
+ "dyn_c_house_of_wisdom": {
+  "en": "House of Wisdom",
+  "zh": "智慧宫"
+ },
+ "dyn_c_house_of_wisdom_adj": {
+  "en": "Bayt al-Hikma",
+  "zh": "智慧宫"
+ },
+ "dyn_c_imamate_of_east_africa": {
+  "en": "Imamate of East Africa",
+  "zh": "东非伊玛目国"
+ },
+ "dyn_c_imperial_federation_adj": {
+  "en": "Imperial Federal",
+  "zh": "帝国联邦"
+ },
+ "dyn_c_imperial_federation_of_earth": {
+  "en": "Imperial Federation of Earth",
+  "zh": "地球帝国联邦"
+ },
+ "dyn_c_imperial_mexican_adj": {
+  "en": "Imperial Mexican",
+  "zh": "墨西哥帝国"
+ },
+ "dyn_c_imperial_union_of_america": {
+  "en": "Imperial Union of America",
+  "zh": "美洲帝国联盟"
+ },
+ "dyn_c_indonesia_raya": {
+  "en": "Indonesia Raya",
+  "zh": "大印度尼西亚"
+ },
+ "dyn_c_indonesia_raya_adj": {
+  "en": "Indonesia Raya",
+  "zh": "大印度尼西亚"
+ },
+ "dyn_c_indonesian_technical_union": {
+  "en": "Indonesian Technical Union",
+  "zh": "印度尼西亚技术联盟"
+ },
+ "dyn_c_intermarium": {
+  "en": "Intermarium",
+  "zh": "间海"
+ },
+ "dyn_c_islamic_federation": {
+  "en": "Islamic Federation",
+  "zh": "伊斯兰联邦"
+ },
+ "dyn_c_islamic_socialist_republic": {
+  "en": "Islamic Socialist Republic",
+  "zh": "伊斯兰社会主义共和国"
+ },
+ "dyn_c_islamic_sultanate": {
+  "en": "Islamic Sultanate",
+  "zh": "伊斯兰苏丹国"
+ },
+ "dyn_c_majapahit_revival": {
+  "en": "Majapahit Revival",
+  "zh": "满者伯夷复兴"
+ },
+ "dyn_c_national_estates_of_america": {
+  "en": "National Estates of America",
+  "zh": "美利坚国民等级会议"
+ },
+ "dyn_c_negara_islam_adj": {
+  "en": "Indonesian Islamic",
+  "zh": "印尼伊斯兰"
+ },
+ "dyn_c_negara_islam_indonesia": {
+  "en": "Negara Islam Indonesia",
+  "zh": "印度尼西亚伊斯兰国"
+ },
+ "dyn_c_new_canaan": {
+  "en": "New Canaan",
+  "zh": "新迦南"
+ },
+ "dyn_c_north_american_royal_adj": {
+  "en": "North American Royal",
+  "zh": "北美王国"
+ },
+ "dyn_c_north_american_soviet_adj": {
+  "en": "North American Soviet",
+  "zh": "北美苏维埃"
+ },
+ "dyn_c_north_american_union": {
+  "en": "North American Union",
+  "zh": "北美联盟"
+ },
+ "dyn_c_nusantara_empire": {
+  "en": "Nusantara Empire",
+  "zh": "努山塔拉帝国"
+ },
+ "dyn_c_nusantara_empire_adj": {
+  "en": "Nusantaran",
+  "zh": "努山塔拉"
+ },
+ "dyn_c_ottoman_caliphate": {
+  "en": "Ottoman Caliphate",
+  "zh": "奥斯曼哈里发国"
+ },
+ "dyn_c_ottoman_caliphate_adj": {
+  "en": "Ottoman",
+  "zh": "奥斯曼"
+ },
+ "dyn_c_pan_african_socialist_federation": {
+  "en": "Pan-African Socialist Federation",
+  "zh": "泛非社会主义联邦"
+ },
+ "dyn_c_pan_african_theocracy": {
+  "en": "Pan-African Theocracy",
+  "zh": "泛非神权国"
+ },
+ "dyn_c_pan_islamic_league": {
+  "en": "Pan-Islamic League",
+  "zh": "泛伊斯兰联盟"
+ },
+ "dyn_c_pax_americana": {
+  "en": "Pax Americana",
+  "zh": "美式和平"
+ },
+ "dyn_c_pax_americana_adj": {
+  "en": "Pax Americana",
+  "zh": "美式和平"
+ },
+ "dyn_c_peoples_republic_of_bharat": {
+  "en": "People's Republic of Bharat",
+  "zh": "婆罗多人民共和国"
+ },
+ "dyn_c_peoples_republic_of_indonesia": {
+  "en": "People's Republic of Indonesia",
+  "zh": "印度尼西亚人民共和国"
+ },
+ "dyn_c_polish_lithuanian_commonwealth": {
+  "en": "Polish-Lithuanian Commonwealth",
+  "zh": "波兰-立陶宛联邦"
+ },
+ "dyn_c_promethean_adj": {
+  "en": "Promethean",
+  "zh": "普罗米修斯"
+ },
+ "dyn_c_promethean_empire": {
+  "en": "Promethean Empire",
+  "zh": "普罗米修斯帝国"
+ },
+ "dyn_c_qing_imperial_adj": {
+  "en": "Qing Imperial",
+  "zh": "清帝国"
+ },
+ "dyn_c_rashidun_adj": {
+  "en": "Rashidun",
+  "zh": "正统哈里发"
+ },
+ "dyn_c_rashidun_caliphate": {
+  "en": "Rashidun Caliphate",
+  "zh": "正统哈里发国"
+ },
+ "dyn_c_republic_of_china": {
+  "en": "Republic of China",
+  "zh": "中华民国"
+ },
+ "dyn_c_republic_of_india": {
+  "en": "Republic of India",
+  "zh": "印度共和国"
+ },
+ "dyn_c_republic_of_indonesia": {
+  "en": "Republic of Indonesia",
+  "zh": "印度尼西亚共和国"
+ },
+ "dyn_c_republique_mondiale": {
+  "en": "République Mondiale",
+  "zh": "世界共和国"
+ },
+ "dyn_c_republique_mondiale_adj": {
+  "en": "Mondiale",
+  "zh": "世界"
+ },
+ "dyn_c_safavid_adj": {
+  "en": "Safavid",
+  "zh": "萨法维"
+ },
+ "dyn_c_safavid_caliphate": {
+  "en": "Safavid Caliphate",
+  "zh": "萨法维哈里发国"
+ },
+ "dyn_c_sinocybernetic_adj": {
+  "en": "Sinocybernetic",
+  "zh": "中华赛博"
+ },
+ "dyn_c_solomonic_african_empire": {
+  "en": "Solomonic African Empire",
+  "zh": "所罗门非洲帝国"
+ },
+ "dyn_c_soviet_federation_of_north_america": {
+  "en": "Soviet Federation of North America",
+  "zh": "北美苏维埃联邦"
+ },
+ "dyn_c_state_and_district_of_america": {
+  "en": "State and District of America",
+  "zh": "美利坚州与特区"
+ },
+ "dyn_c_technocratic_republic_of_china": {
+  "en": "Technocratic Republic of China",
+  "zh": "中国技术治国共和国"
+ },
+ "dyn_c_terran_imperial_adj": {
+  "en": "Terran Imperial",
+  "zh": "地球帝国"
+ },
+ "dyn_c_terran_imperium": {
+  "en": "Terran Imperium",
+  "zh": "地球统御国"
+ },
+ "dyn_c_terran_socialist_adj": {
+  "en": "Terran Socialist",
+  "zh": "地球社会主义"
+ },
+ "dyn_c_terran_socialist_federation": {
+  "en": "Terran Socialist Federation",
+  "zh": "地球社会主义联邦"
+ },
+ "dyn_c_terran_technate": {
+  "en": "Terran Technate",
+  "zh": "地球专家国"
+ },
+ "dyn_c_terran_technate_adj": {
+  "en": "Terran Technate",
+  "zh": "地球专家国"
+ },
+ "dyn_c_the_caliphate": {
+  "en": "The Caliphate",
+  "zh": "哈里发国"
+ },
+ "dyn_c_three_seas_adj": {
+  "en": "Three Seas",
+  "zh": "三海"
+ },
+ "dyn_c_three_seas_socialist_federation": {
+  "en": "Federation of Three Seas Soviets",
+  "zh": "三海苏维埃联邦"
+ },
+ "dyn_c_three_seas_technical_union": {
+  "en": "Three Seas Technical Union",
+  "zh": "三海技术联盟"
+ },
+ "dyn_c_ujamaa_adj": {
+  "en": "Ujamaa",
+  "zh": "乌贾马"
+ },
+ "dyn_c_ujamaa_federation": {
+  "en": "Ujamaa Federation",
+  "zh": "乌贾马联邦"
+ },
+ "dyn_c_union_of_european_socialist_republics": {
+  "en": "Union of European Socialist Republics",
+  "zh": "欧洲社会主义共和国联盟"
+ },
+ "dyn_c_united_crowns_of_north_america": {
+  "en": "United Crowns of North America",
+  "zh": "北美联合王冠"
+ },
+ "dyn_c_united_earth": {
+  "en": "United Earth",
+  "zh": "联合地球"
+ },
+ "dyn_c_vasudhaiva_kutumbakam": {
+  "en": "Vasudhaiva Kutumbakam",
+  "zh": "世界一家"
+ },
+ "dyn_c_vasudhaiva_kutumbakam_adj": {
+  "en": "Vasudhaiva",
+  "zh": "世界一家"
+ },
+ "dyn_c_weltbund": {
+  "en": "Weltbund",
+  "zh": "世界联盟"
+ },
+ "dyn_c_weltbund_adj": {
+  "en": "Weltbund",
+  "zh": "世界联盟"
+ },
+ "dyn_c_workers_commonwealth_of_america": {
+  "en": "Workers' Commonwealth of America",
+  "zh": "美利坚工人联邦"
+ },
+ "dyn_c_yuan_imperial_adj": {
+  "en": "Yuan Imperial",
+  "zh": "元帝国"
+ }
+}

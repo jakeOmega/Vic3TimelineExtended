@@ -1,0 +1,958 @@
+{
+ "DESELECT_IDEOLOGY_ARISTOCRATIC_GOVERNANCE": {
+  "en": "@red_cross! Aristocracy",
+  "zh": "@red_cross!贵族制"
+ },
+ "DESELECT_IDEOLOGY_ARISTOCRATIC_GOVERNANCE_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_aristocratic_governance').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_aristocratic_governance').GetName]"
+ },
+ "DESELECT_IDEOLOGY_CORPORATE_GOVERNANCE": {
+  "en": "@red_cross! Corporate Rule",
+  "zh": "@red_cross!企业统治"
+ },
+ "DESELECT_IDEOLOGY_CORPORATE_GOVERNANCE_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_corporate_governance').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_corporate_governance').GetName]"
+ },
+ "DESELECT_IDEOLOGY_EXPLOITATIVE_OUTLOOK": {
+  "en": "@red_cross! Exploitation",
+  "zh": "@red_cross!剥削"
+ },
+ "DESELECT_IDEOLOGY_EXPLOITATIVE_OUTLOOK_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_exploitative_outlook').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_exploitative_outlook').GetName]"
+ },
+ "DESELECT_IDEOLOGY_FREE_MARKET_ECONOMY": {
+  "en": "@red_cross! Divine Wealth",
+  "zh": "@red_cross!神圣财富"
+ },
+ "DESELECT_IDEOLOGY_FREE_MARKET_ECONOMY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_free_market_economy').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_free_market_economy').GetName]"
+ },
+ "DESELECT_IDEOLOGY_IMPERIALIST_OUTLOOK": {
+  "en": "@red_cross! Imperialism",
+  "zh": "@red_cross!帝国主义"
+ },
+ "DESELECT_IDEOLOGY_IMPERIALIST_OUTLOOK_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_imperialist_outlook').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_imperialist_outlook').GetName]"
+ },
+ "DESELECT_IDEOLOGY_IMPERIAL_CULT_ECONOMY": {
+  "en": "@red_cross! Enlightened Imperial Economy",
+  "zh": "@red_cross!开明帝国经济"
+ },
+ "DESELECT_IDEOLOGY_IMPERIAL_CULT_ECONOMY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_imperial_cult_economy').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_imperial_cult_economy').GetName]"
+ },
+ "DESELECT_IDEOLOGY_IMPERIAL_CULT_GOVERNANCE": {
+  "en": "@red_cross! Imperial Cult",
+  "zh": "@red_cross!帝国崇拜"
+ },
+ "DESELECT_IDEOLOGY_IMPERIAL_CULT_GOVERNANCE_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_imperial_cult_governance').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_imperial_cult_governance').GetName]"
+ },
+ "DESELECT_IDEOLOGY_IMPERIAL_CULT_SOCIETY": {
+  "en": "@red_cross! Imperial Society",
+  "zh": "@red_cross!帝国社会"
+ },
+ "DESELECT_IDEOLOGY_IMPERIAL_CULT_SOCIETY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_imperial_cult_society').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_imperial_cult_society').GetName]"
+ },
+ "DESELECT_IDEOLOGY_INCLUSIVE_SOCIETY": {
+  "en": "@red_cross! Inclusive Society",
+  "zh": "@red_cross!包容社会"
+ },
+ "DESELECT_IDEOLOGY_INCLUSIVE_SOCIETY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_inclusive_society').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_inclusive_society').GetName]"
+ },
+ "DESELECT_IDEOLOGY_ISOLATIONIST_OUTLOOK": {
+  "en": "@red_cross! Isolationism",
+  "zh": "@red_cross!孤立主义"
+ },
+ "DESELECT_IDEOLOGY_ISOLATIONIST_OUTLOOK_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_isolationist_outlook').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_isolationist_outlook').GetName]"
+ },
+ "DESELECT_IDEOLOGY_MERITOCRATIC_SOCIETY": {
+  "en": "@red_cross! Meritocracy",
+  "zh": "@red_cross!精英选拔制"
+ },
+ "DESELECT_IDEOLOGY_MERITOCRATIC_SOCIETY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_meritocratic_society').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_meritocratic_society').GetName]"
+ },
+ "DESELECT_IDEOLOGY_MILITARIST_OUTLOOK": {
+  "en": "@red_cross! Militarism",
+  "zh": "@red_cross!军国主义"
+ },
+ "DESELECT_IDEOLOGY_MILITARIST_OUTLOOK_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_militarist_outlook').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_militarist_outlook').GetName]"
+ },
+ "DESELECT_IDEOLOGY_PACIFIST_OUTLOOK": {
+  "en": "@red_cross! Pacifism",
+  "zh": "@red_cross!和平主义"
+ },
+ "DESELECT_IDEOLOGY_PACIFIST_OUTLOOK_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_pacifist_outlook').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_pacifist_outlook').GetName]"
+ },
+ "DESELECT_IDEOLOGY_REPUBLICAN_GOVERNANCE": {
+  "en": "@red_cross! Republicanism",
+  "zh": "@red_cross!共和主义"
+ },
+ "DESELECT_IDEOLOGY_REPUBLICAN_GOVERNANCE_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_republican_governance').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_republican_governance').GetName]"
+ },
+ "DESELECT_IDEOLOGY_SOCIALIST_ECONOMY": {
+  "en": "@red_cross! Divine Command Economy",
+  "zh": "@red_cross!神命计划经济"
+ },
+ "DESELECT_IDEOLOGY_SOCIALIST_ECONOMY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_socialist_economy').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_socialist_economy').GetName]"
+ },
+ "DESELECT_IDEOLOGY_SOCIAL_DEMOCRATIC_ECONOMY": {
+  "en": "@red_cross! Social Welfare",
+  "zh": "@red_cross!社会福利"
+ },
+ "DESELECT_IDEOLOGY_SOCIAL_DEMOCRATIC_ECONOMY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_social_democratic_economy').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_social_democratic_economy').GetName]"
+ },
+ "DESELECT_IDEOLOGY_TECHNOCRATIC_GOVERNANCE": {
+  "en": "@red_cross! Technocracy",
+  "zh": "@red_cross!技术治国"
+ },
+ "DESELECT_IDEOLOGY_TECHNOCRATIC_GOVERNANCE_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_technocratic_governance').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_technocratic_governance').GetName]"
+ },
+ "DESELECT_IDEOLOGY_THEOCRATIC_ECONOMY": {
+  "en": "@red_cross! Theocratic Economy",
+  "zh": "@red_cross!神权经济"
+ },
+ "DESELECT_IDEOLOGY_THEOCRATIC_ECONOMY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_theocratic_economy').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_theocratic_economy').GetName]"
+ },
+ "DESELECT_IDEOLOGY_THEOCRATIC_GOVERNANCE": {
+  "en": "@red_cross! Theocracy",
+  "zh": "@red_cross!神权制"
+ },
+ "DESELECT_IDEOLOGY_THEOCRATIC_GOVERNANCE_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_theocratic_governance').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_theocratic_governance').GetName]"
+ },
+ "DESELECT_IDEOLOGY_THEOCRATIC_OUTLOOK": {
+  "en": "@red_cross! Theocratic Expansion",
+  "zh": "@red_cross!神权扩张"
+ },
+ "DESELECT_IDEOLOGY_THEOCRATIC_OUTLOOK_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_theocratic_outlook').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_theocratic_outlook').GetName]"
+ },
+ "DESELECT_IDEOLOGY_THEOCRATIC_SOCIETY": {
+  "en": "@red_cross! Theocratic Society",
+  "zh": "@red_cross!神权社会"
+ },
+ "DESELECT_IDEOLOGY_THEOCRATIC_SOCIETY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_theocratic_society').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_theocratic_society').GetName]"
+ },
+ "DESELECT_IDEOLOGY_TOTALITARIAN_SOCIETY": {
+  "en": "@red_cross! Totalitarianism",
+  "zh": "@red_cross!极权主义"
+ },
+ "DESELECT_IDEOLOGY_TOTALITARIAN_SOCIETY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_totalitarian_society').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_totalitarian_society').GetName]"
+ },
+ "DESELECT_IDEOLOGY_TRADITIONALIST_ECONOMY": {
+  "en": "@red_cross! Traditionalism",
+  "zh": "@red_cross!传统主义"
+ },
+ "DESELECT_IDEOLOGY_TRADITIONALIST_ECONOMY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_traditionalist_economy').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_traditionalist_economy').GetName]"
+ },
+ "DESELECT_IDEOLOGY_TRADITIONALIST_SOCIETY": {
+  "en": "@red_cross! Social Orthodoxy",
+  "zh": "@red_cross!社会正统"
+ },
+ "DESELECT_IDEOLOGY_TRADITIONALIST_SOCIETY_DESC": {
+  "en": "Remove [GetIdeology('ideology_custom_religion_traditionalist_society').GetName]",
+  "zh": "移除[GetIdeology('ideology_custom_religion_traditionalist_society').GetName]"
+ },
+ "DESELECT_TRAIT_IMPERIAL_CULT_HAPPY": {
+  "en": "@red_cross! Imperial Glory (happy)",
+  "zh": "@red_cross!帝国荣耀（满意）"
+ },
+ "DESELECT_TRAIT_IMPERIAL_CULT_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_imperial_cult_happy$ #b happy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_imperial_cult_happy$这一#b 满意#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_IMPERIAL_CULT_LOYAL": {
+  "en": "@red_cross! Loyalty to the Empire (loyal)",
+  "zh": "@red_cross!效忠帝国（效忠）"
+ },
+ "DESELECT_TRAIT_IMPERIAL_CULT_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_imperial_cult_loyal$ #b loyal #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_imperial_cult_loyal$这一#b 效忠#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_IMPERIAL_CULT_UNHAPPY": {
+  "en": "@red_cross! Militarism and Conquest (unhappy)",
+  "zh": "@red_cross!军国主义与征服（不满）"
+ },
+ "DESELECT_TRAIT_IMPERIAL_CULT_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_imperial_cult_unhappy$ #b unhappy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_imperial_cult_unhappy$这一#b 不满#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_MARKET_LIBERAL_HAPPY": {
+  "en": "@red_cross! Prosperity Doctrine (happy)",
+  "zh": "@red_cross!繁荣神学（满意）"
+ },
+ "DESELECT_TRAIT_MARKET_LIBERAL_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_market_liberal_happy$ #b happy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_market_liberal_happy$这一#b 满意#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_MARKET_LIBERAL_LOYAL": {
+  "en": "@red_cross! Investing for the Afterlife (loyal)",
+  "zh": "@red_cross!为来世投资（效忠）"
+ },
+ "DESELECT_TRAIT_MARKET_LIBERAL_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_market_liberal_loyal$ #b loyal #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_market_liberal_loyal$这一#b 效忠#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_MARKET_LIBERAL_UNHAPPY": {
+  "en": "@red_cross! Opulence and Greed (unhappy)",
+  "zh": "@red_cross!奢靡与贪婪（不满）"
+ },
+ "DESELECT_TRAIT_MARKET_LIBERAL_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_market_liberal_unhappy$ #b unhappy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_market_liberal_unhappy$这一#b 不满#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_SOCIAL_DEMOCRAT_HAPPY": {
+  "en": "@red_cross! Secular Service (happy)",
+  "zh": "@red_cross!世俗服务（满意）"
+ },
+ "DESELECT_TRAIT_SOCIAL_DEMOCRAT_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_social_democrat_happy$ #b happy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_social_democrat_happy$这一#b 满意#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_SOCIAL_DEMOCRAT_LOYAL": {
+  "en": "@red_cross! Social Harmony (loyal)",
+  "zh": "@red_cross!社会和谐（效忠）"
+ },
+ "DESELECT_TRAIT_SOCIAL_DEMOCRAT_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_social_democrat_loyal$ #b loyal #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_social_democrat_loyal$这一#b 效忠#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_SOCIAL_DEMOCRAT_UNHAPPY": {
+  "en": "@red_cross! Inequality and Injustice (unhappy)",
+  "zh": "@red_cross!不平等与不公（不满）"
+ },
+ "DESELECT_TRAIT_SOCIAL_DEMOCRAT_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_social_democrat_unhappy$ #b unhappy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_social_democrat_unhappy$这一#b 不满#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_THEOCRATIC_HAPPY": {
+  "en": "@red_cross! Ecumenism (happy)",
+  "zh": "@red_cross!普世合一（满意）"
+ },
+ "DESELECT_TRAIT_THEOCRATIC_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_theocratic_happy$ #b happy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_theocratic_happy$这一#b 满意#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_THEOCRATIC_LOYAL": {
+  "en": "@red_cross! Divine Law (loyal)",
+  "zh": "@red_cross!神法（效忠）"
+ },
+ "DESELECT_TRAIT_THEOCRATIC_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_theocratic_loyal$ #b loyal #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_theocratic_loyal$这一#b 效忠#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_THEOCRATIC_UNHAPPY": {
+  "en": "@red_cross! Religious Persecution (unhappy)",
+  "zh": "@red_cross!宗教迫害（不满）"
+ },
+ "DESELECT_TRAIT_THEOCRATIC_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_theocratic_unhappy$ #b unhappy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_theocratic_unhappy$这一#b 不满#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_TOTALITARIAN_HAPPY": {
+  "en": "@red_cross! Unity and Conformity (happy)",
+  "zh": "@red_cross!团结与统一（满意）"
+ },
+ "DESELECT_TRAIT_TOTALITARIAN_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_totalitarian_happy$ #b happy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_totalitarian_happy$这一#b 满意#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_TOTALITARIAN_LOYAL": {
+  "en": "@red_cross! Order and Obedience (loyal)",
+  "zh": "@red_cross!秩序与服从（效忠）"
+ },
+ "DESELECT_TRAIT_TOTALITARIAN_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_totalitarian_loyal$ #b loyal #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_totalitarian_loyal$这一#b 效忠#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_TOTALITARIAN_UNHAPPY": {
+  "en": "@red_cross! Repression of Dissent (unhappy)",
+  "zh": "@red_cross!镇压异见（不满）"
+ },
+ "DESELECT_TRAIT_TOTALITARIAN_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_totalitarian_unhappy$ #b unhappy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_totalitarian_unhappy$这一#b 不满#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_TRADITIONALIST_HAPPY": {
+  "en": "@red_cross! Divine Right (happy)",
+  "zh": "@red_cross!君权神授（满意）"
+ },
+ "DESELECT_TRAIT_TRADITIONALIST_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_traditionalist_happy$ #b happy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_traditionalist_happy$这一#b 满意#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_TRADITIONALIST_LOYAL": {
+  "en": "@red_cross! Encourage Natalism (loyal)",
+  "zh": "@red_cross!鼓励生育（效忠）"
+ },
+ "DESELECT_TRAIT_TRADITIONALIST_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_traditionalist_loyal$ #b loyal #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_traditionalist_loyal$这一#b 效忠#![concept_interest_group_trait]"
+ },
+ "DESELECT_TRAIT_TRADITIONALIST_UNHAPPY": {
+  "en": "@red_cross! Obscurantism (unhappy)",
+  "zh": "@red_cross!蒙昧主义（不满）"
+ },
+ "DESELECT_TRAIT_TRADITIONALIST_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is no longer granted the $ig_trait_custom_religion_traditionalist_unhappy$ #b unhappy #![concept_interest_group_trait]",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]不再获得$ig_trait_custom_religion_traditionalist_unhappy$这一#b 不满#![concept_interest_group_trait]"
+ },
+ "SELECT_IDEOLOGY_ARISTOCRATIC_GOVERNANCE": {
+  "en": "Aristocracy",
+  "zh": "贵族制"
+ },
+ "SELECT_IDEOLOGY_ARISTOCRATIC_GOVERNANCE_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_aristocratic_governance').GetName]\\n$ideology_custom_religion_aristocratic_governance_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_aristocratic_governance').GetName]\\n$ideology_custom_religion_aristocratic_governance_desc$"
+ },
+ "SELECT_IDEOLOGY_CORPORATE_GOVERNANCE": {
+  "en": "Corporate Rule",
+  "zh": "企业统治"
+ },
+ "SELECT_IDEOLOGY_CORPORATE_GOVERNANCE_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_corporate_governance').GetName]\\n$ideology_custom_religion_corporate_governance_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_corporate_governance').GetName]\\n$ideology_custom_religion_corporate_governance_desc$"
+ },
+ "SELECT_IDEOLOGY_EXPLOITATIVE_OUTLOOK": {
+  "en": "Exploitation",
+  "zh": "剥削"
+ },
+ "SELECT_IDEOLOGY_EXPLOITATIVE_OUTLOOK_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_exploitative_outlook').GetName]\\n$ideology_custom_religion_exploitative_outlook_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_exploitative_outlook').GetName]\\n$ideology_custom_religion_exploitative_outlook_desc$"
+ },
+ "SELECT_IDEOLOGY_FREE_MARKET_ECONOMY": {
+  "en": "Divine Wealth",
+  "zh": "神圣财富"
+ },
+ "SELECT_IDEOLOGY_FREE_MARKET_ECONOMY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_free_market_economy').GetName]\\n$ideology_custom_religion_free_market_economy_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_free_market_economy').GetName]\\n$ideology_custom_religion_free_market_economy_desc$"
+ },
+ "SELECT_IDEOLOGY_IMPERIALIST_OUTLOOK": {
+  "en": "Imperialism",
+  "zh": "帝国主义"
+ },
+ "SELECT_IDEOLOGY_IMPERIALIST_OUTLOOK_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_imperialist_outlook').GetName]\\n$ideology_custom_religion_imperialist_outlook_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_imperialist_outlook').GetName]\\n$ideology_custom_religion_imperialist_outlook_desc$"
+ },
+ "SELECT_IDEOLOGY_IMPERIAL_CULT_ECONOMY": {
+  "en": "Enlightened Imperial Economy",
+  "zh": "开明帝国经济"
+ },
+ "SELECT_IDEOLOGY_IMPERIAL_CULT_ECONOMY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_imperial_cult_economy').GetName]\\n$ideology_custom_religion_imperial_cult_economy_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_imperial_cult_economy').GetName]\\n$ideology_custom_religion_imperial_cult_economy_desc$"
+ },
+ "SELECT_IDEOLOGY_IMPERIAL_CULT_GOVERNANCE": {
+  "en": "Imperial Cult",
+  "zh": "帝国崇拜"
+ },
+ "SELECT_IDEOLOGY_IMPERIAL_CULT_GOVERNANCE_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_imperial_cult_governance').GetName]\\n$ideology_custom_religion_imperial_cult_governance_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_imperial_cult_governance').GetName]\\n$ideology_custom_religion_imperial_cult_governance_desc$"
+ },
+ "SELECT_IDEOLOGY_IMPERIAL_CULT_SOCIETY": {
+  "en": "Imperial Society",
+  "zh": "帝国社会"
+ },
+ "SELECT_IDEOLOGY_IMPERIAL_CULT_SOCIETY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_imperial_cult_society').GetName]\\n$ideology_custom_religion_imperial_cult_society_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_imperial_cult_society').GetName]\\n$ideology_custom_religion_imperial_cult_society_desc$"
+ },
+ "SELECT_IDEOLOGY_INCLUSIVE_SOCIETY": {
+  "en": "Inclusive Society",
+  "zh": "包容社会"
+ },
+ "SELECT_IDEOLOGY_INCLUSIVE_SOCIETY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_inclusive_society').GetName]\\n$ideology_custom_religion_inclusive_society_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_inclusive_society').GetName]\\n$ideology_custom_religion_inclusive_society_desc$"
+ },
+ "SELECT_IDEOLOGY_ISOLATIONIST_OUTLOOK": {
+  "en": "Isolationism",
+  "zh": "孤立主义"
+ },
+ "SELECT_IDEOLOGY_ISOLATIONIST_OUTLOOK_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_isolationist_outlook').GetName]\\n$ideology_custom_religion_isolationist_outlook_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_isolationist_outlook').GetName]\\n$ideology_custom_religion_isolationist_outlook_desc$"
+ },
+ "SELECT_IDEOLOGY_MERITOCRATIC_SOCIETY": {
+  "en": "Meritocracy",
+  "zh": "精英选拔制"
+ },
+ "SELECT_IDEOLOGY_MERITOCRATIC_SOCIETY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_meritocratic_society').GetName]\\n$ideology_custom_religion_meritocratic_society_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_meritocratic_society').GetName]\\n$ideology_custom_religion_meritocratic_society_desc$"
+ },
+ "SELECT_IDEOLOGY_MILITARIST_OUTLOOK": {
+  "en": "Militarism",
+  "zh": "军国主义"
+ },
+ "SELECT_IDEOLOGY_MILITARIST_OUTLOOK_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_militarist_outlook').GetName]\\n$ideology_custom_religion_militarist_outlook_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_militarist_outlook').GetName]\\n$ideology_custom_religion_militarist_outlook_desc$"
+ },
+ "SELECT_IDEOLOGY_PACIFIST_OUTLOOK": {
+  "en": "Pacifism",
+  "zh": "和平主义"
+ },
+ "SELECT_IDEOLOGY_PACIFIST_OUTLOOK_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_pacifist_outlook').GetName]\\n$ideology_custom_religion_pacifist_outlook_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_pacifist_outlook').GetName]\\n$ideology_custom_religion_pacifist_outlook_desc$"
+ },
+ "SELECT_IDEOLOGY_REPUBLICAN_GOVERNANCE": {
+  "en": "Republicanism",
+  "zh": "共和主义"
+ },
+ "SELECT_IDEOLOGY_REPUBLICAN_GOVERNANCE_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_republican_governance').GetName]\\n$ideology_custom_religion_republican_governance_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_republican_governance').GetName]\\n$ideology_custom_religion_republican_governance_desc$"
+ },
+ "SELECT_IDEOLOGY_SOCIALIST_ECONOMY": {
+  "en": "Divine Command Economy",
+  "zh": "神命计划经济"
+ },
+ "SELECT_IDEOLOGY_SOCIALIST_ECONOMY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_socialist_economy').GetName]\\n$ideology_custom_religion_socialist_economy_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_socialist_economy').GetName]\\n$ideology_custom_religion_socialist_economy_desc$"
+ },
+ "SELECT_IDEOLOGY_SOCIAL_DEMOCRATIC_ECONOMY": {
+  "en": "Social Welfare",
+  "zh": "社会福利"
+ },
+ "SELECT_IDEOLOGY_SOCIAL_DEMOCRATIC_ECONOMY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_social_democratic_economy').GetName]\\n$ideology_custom_religion_social_democratic_economy_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_social_democratic_economy').GetName]\\n$ideology_custom_religion_social_democratic_economy_desc$"
+ },
+ "SELECT_IDEOLOGY_TECHNOCRATIC_GOVERNANCE": {
+  "en": "Technocracy",
+  "zh": "技术治国"
+ },
+ "SELECT_IDEOLOGY_TECHNOCRATIC_GOVERNANCE_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_technocratic_governance').GetName]\\n$ideology_custom_religion_technocratic_governance_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_technocratic_governance').GetName]\\n$ideology_custom_religion_technocratic_governance_desc$"
+ },
+ "SELECT_IDEOLOGY_THEOCRATIC_ECONOMY": {
+  "en": "Theocratic Economy",
+  "zh": "神权经济"
+ },
+ "SELECT_IDEOLOGY_THEOCRATIC_ECONOMY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_theocratic_economy').GetName]\\n$ideology_custom_religion_theocratic_economy_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_theocratic_economy').GetName]\\n$ideology_custom_religion_theocratic_economy_desc$"
+ },
+ "SELECT_IDEOLOGY_THEOCRATIC_GOVERNANCE": {
+  "en": "Theocracy",
+  "zh": "神权制"
+ },
+ "SELECT_IDEOLOGY_THEOCRATIC_GOVERNANCE_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_theocratic_governance').GetName]\\n$ideology_custom_religion_theocratic_governance_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_theocratic_governance').GetName]\\n$ideology_custom_religion_theocratic_governance_desc$"
+ },
+ "SELECT_IDEOLOGY_THEOCRATIC_OUTLOOK": {
+  "en": "Theocratic Expansion",
+  "zh": "神权扩张"
+ },
+ "SELECT_IDEOLOGY_THEOCRATIC_OUTLOOK_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_theocratic_outlook').GetName]\\n$ideology_custom_religion_theocratic_outlook_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_theocratic_outlook').GetName]\\n$ideology_custom_religion_theocratic_outlook_desc$"
+ },
+ "SELECT_IDEOLOGY_THEOCRATIC_SOCIETY": {
+  "en": "Theocratic Society",
+  "zh": "神权社会"
+ },
+ "SELECT_IDEOLOGY_THEOCRATIC_SOCIETY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_theocratic_society').GetName]\\n$ideology_custom_religion_theocratic_society_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_theocratic_society').GetName]\\n$ideology_custom_religion_theocratic_society_desc$"
+ },
+ "SELECT_IDEOLOGY_TOTALITARIAN_SOCIETY": {
+  "en": "Totalitarianism",
+  "zh": "极权主义"
+ },
+ "SELECT_IDEOLOGY_TOTALITARIAN_SOCIETY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_totalitarian_society').GetName]\\n$ideology_custom_religion_totalitarian_society_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_totalitarian_society').GetName]\\n$ideology_custom_religion_totalitarian_society_desc$"
+ },
+ "SELECT_IDEOLOGY_TRADITIONALIST_ECONOMY": {
+  "en": "Traditionalism",
+  "zh": "传统主义"
+ },
+ "SELECT_IDEOLOGY_TRADITIONALIST_ECONOMY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_traditionalist_economy').GetName]\\n$ideology_custom_religion_traditionalist_economy_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_traditionalist_economy').GetName]\\n$ideology_custom_religion_traditionalist_economy_desc$"
+ },
+ "SELECT_IDEOLOGY_TRADITIONALIST_SOCIETY": {
+  "en": "Social Orthodoxy",
+  "zh": "社会正统"
+ },
+ "SELECT_IDEOLOGY_TRADITIONALIST_SOCIETY_DESC": {
+  "en": "Add [GetIdeology('ideology_custom_religion_traditionalist_society').GetName]\\n$ideology_custom_religion_traditionalist_society_desc$",
+  "zh": "添加[GetIdeology('ideology_custom_religion_traditionalist_society').GetName]\\n$ideology_custom_religion_traditionalist_society_desc$"
+ },
+ "SELECT_TRAIT_IMPERIAL_CULT_HAPPY": {
+  "en": "Imperial Glory (happy)",
+  "zh": "帝国荣耀（满意）"
+ },
+ "SELECT_TRAIT_IMPERIAL_CULT_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_imperial_cult_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_imperial_cult_happy_desc$\\n\\n#b $state_decree_cost_mult$: #!#g -10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_imperial_cult_happy$这一#b 满意#![concept_interest_group_trait]\\n$ig_trait_custom_religion_imperial_cult_happy_desc$\\n\\n#b $state_decree_cost_mult$：#!#g -10%#!"
+ },
+ "SELECT_TRAIT_IMPERIAL_CULT_LOYAL": {
+  "en": "Loyalty to the Empire (loyal)",
+  "zh": "效忠帝国（效忠）"
+ },
+ "SELECT_TRAIT_IMPERIAL_CULT_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_imperial_cult_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_imperial_cult_loyal_desc$\\n\\n#b $country_authority_mult$: #!#g +10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_imperial_cult_loyal$这一#b 效忠#![concept_interest_group_trait]\\n$ig_trait_custom_religion_imperial_cult_loyal_desc$\\n\\n#b $country_authority_mult$：#!#g +10%#!"
+ },
+ "SELECT_TRAIT_IMPERIAL_CULT_UNHAPPY": {
+  "en": "Militarism and Conquest (unhappy)",
+  "zh": "军国主义与征服（不满）"
+ },
+ "SELECT_TRAIT_IMPERIAL_CULT_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_imperial_cult_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_imperial_cult_unhappy_desc$\\n\\n#b $state_conversion_mult$: #!#r -25%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_imperial_cult_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_imperial_cult_unhappy_desc$\\n\\n#b $state_conversion_mult$：#!#r -25%#!"
+ },
+ "SELECT_TRAIT_MARKET_LIBERAL_HAPPY": {
+  "en": "Prosperity Doctrine (happy)",
+  "zh": "繁荣神学（满意）"
+ },
+ "SELECT_TRAIT_MARKET_LIBERAL_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_market_liberal_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_happy_desc$\\n\\n#b $country_state_religion_wages_mult$: #!#g +10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_market_liberal_happy$这一#b 满意#![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_happy_desc$\\n\\n#b $country_state_religion_wages_mult$：#!#g +10%#!"
+ },
+ "SELECT_TRAIT_MARKET_LIBERAL_LOYAL": {
+  "en": "Investing for the Afterlife (loyal)",
+  "zh": "为来世投资（效忠）"
+ },
+ "SELECT_TRAIT_MARKET_LIBERAL_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_market_liberal_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_loyal_desc$\\n\\n#b $state_capitalists_investment_pool_efficiency_mult$: #!#g +10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_market_liberal_loyal$这一#b 效忠#![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_loyal_desc$\\n\\n#b $state_capitalists_investment_pool_efficiency_mult$：#!#g +10%#!"
+ },
+ "SELECT_TRAIT_MARKET_LIBERAL_UNHAPPY": {
+  "en": "Opulence and Greed (unhappy)",
+  "zh": "奢靡与贪婪（不满）"
+ },
+ "SELECT_TRAIT_MARKET_LIBERAL_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_market_liberal_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $state_upper_strata_expected_sol_add$: #!#r +3#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_market_liberal_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_market_liberal_unhappy_desc$\\n\\n#b $state_upper_strata_expected_sol_add$：#!#r +3#!"
+ },
+ "SELECT_TRAIT_SOCIAL_DEMOCRAT_HAPPY": {
+  "en": "Secular Service (happy)",
+  "zh": "世俗服务（满意）"
+ },
+ "SELECT_TRAIT_SOCIAL_DEMOCRAT_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_happy_desc$\\n\\n#b $country_bureaucracy_mult$: #!#g +10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_social_democrat_happy$这一#b 满意#![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_happy_desc$\\n\\n#b $country_bureaucracy_mult$：#!#g +10%#!"
+ },
+ "SELECT_TRAIT_SOCIAL_DEMOCRAT_LOYAL": {
+  "en": "Social Harmony (loyal)",
+  "zh": "社会和谐（效忠）"
+ },
+ "SELECT_TRAIT_SOCIAL_DEMOCRAT_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $state_lower_strata_expected_sol_add$: #!#g -1#!\\n #b $country_bureaucracy_investment_cost_factor_mult$: #!#g -10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_social_democrat_loyal$这一#b 效忠#![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_loyal_desc$\\n\\n#b $state_lower_strata_expected_sol_add$：#!#g -1#!\\n #b $country_bureaucracy_investment_cost_factor_mult$：#!#g -10%#!"
+ },
+ "SELECT_TRAIT_SOCIAL_DEMOCRAT_UNHAPPY": {
+  "en": "Inequality and Injustice (unhappy)",
+  "zh": "不平等与不公（不满）"
+ },
+ "SELECT_TRAIT_SOCIAL_DEMOCRAT_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_social_democrat_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $state_radicals_from_political_movements_mult$: #!#r +10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_social_democrat_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_social_democrat_unhappy_desc$\\n\\n#b $state_radicals_from_political_movements_mult$：#!#r +10%#!"
+ },
+ "SELECT_TRAIT_THEOCRATIC_HAPPY": {
+  "en": "Ecumenism (happy)",
+  "zh": "普世合一（满意）"
+ },
+ "SELECT_TRAIT_THEOCRATIC_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_theocratic_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_theocratic_happy_desc$\\n\\n#b $country_influence_mult$: #!#g +25%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_theocratic_happy$这一#b 满意#![concept_interest_group_trait]\\n$ig_trait_custom_religion_theocratic_happy_desc$\\n\\n#b $country_influence_mult$：#!#g +25%#!"
+ },
+ "SELECT_TRAIT_THEOCRATIC_LOYAL": {
+  "en": "Divine Law (loyal)",
+  "zh": "神法（效忠）"
+ },
+ "SELECT_TRAIT_THEOCRATIC_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_theocratic_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_theocratic_loyal_desc$\\n\\n#b $state_conversion_mult$: #!#g +25%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_theocratic_loyal$这一#b 效忠#![concept_interest_group_trait]\\n$ig_trait_custom_religion_theocratic_loyal_desc$\\n\\n#b $state_conversion_mult$：#!#g +25%#!"
+ },
+ "SELECT_TRAIT_THEOCRATIC_UNHAPPY": {
+  "en": "Religious Persecution (unhappy)",
+  "zh": "宗教迫害（不满）"
+ },
+ "SELECT_TRAIT_THEOCRATIC_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_theocratic_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_theocratic_unhappy_desc$\\n\\n#b $state_assimilation_mult$: #!#r -25%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_theocratic_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_theocratic_unhappy_desc$\\n\\n#b $state_assimilation_mult$：#!#r -25%#!"
+ },
+ "SELECT_TRAIT_TOTALITARIAN_HAPPY": {
+  "en": "Unity and Conformity (happy)",
+  "zh": "团结与统一（满意）"
+ },
+ "SELECT_TRAIT_TOTALITARIAN_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_totalitarian_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_mult$: #!#g -10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_totalitarian_happy$这一#b 满意#![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_happy_desc$\\n\\n#b $political_movement_radicalism_mult$：#!#g -10%#!"
+ },
+ "SELECT_TRAIT_TOTALITARIAN_LOYAL": {
+  "en": "Order and Obedience (loyal)",
+  "zh": "秩序与服从（效忠）"
+ },
+ "SELECT_TRAIT_TOTALITARIAN_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_totalitarian_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_loyal_desc$\\n\\n#b $country_institution_cost_institution_police_mult$: #!#g -25%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_totalitarian_loyal$这一#b 效忠#![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_loyal_desc$\\n\\n#b $country_institution_cost_institution_police_mult$：#!#g -25%#!"
+ },
+ "SELECT_TRAIT_TOTALITARIAN_UNHAPPY": {
+  "en": "Repression of Dissent (unhappy)",
+  "zh": "镇压异见（不满）"
+ },
+ "SELECT_TRAIT_TOTALITARIAN_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_totalitarian_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_unhappy_desc$\\n\\n#b $country_radicals_from_legitimacy_mult$: #!#r +10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_totalitarian_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_totalitarian_unhappy_desc$\\n\\n#b $country_radicals_from_legitimacy_mult$：#!#r +10%#!"
+ },
+ "SELECT_TRAIT_TRADITIONALIST_HAPPY": {
+  "en": "Divine Right (happy)",
+  "zh": "君权神授（满意）"
+ },
+ "SELECT_TRAIT_TRADITIONALIST_HAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_traditionalist_happy$ #b happy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_traditionalist_happy_desc$\\n\\n#b $country_authority_mult$: #!#g +10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_traditionalist_happy$这一#b 满意#![concept_interest_group_trait]\\n$ig_trait_custom_religion_traditionalist_happy_desc$\\n\\n#b $country_authority_mult$：#!#g +10%#!"
+ },
+ "SELECT_TRAIT_TRADITIONALIST_LOYAL": {
+  "en": "Encourage Natalism (loyal)",
+  "zh": "鼓励生育（效忠）"
+ },
+ "SELECT_TRAIT_TRADITIONALIST_LOYAL_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_traditionalist_loyal$ #b loyal #![concept_interest_group_trait]\\n$ig_trait_custom_religion_traditionalist_loyal_desc$\\n\\n#b $state_birth_rate_mult$: #!#g +2.5%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_traditionalist_loyal$这一#b 效忠#![concept_interest_group_trait]\\n$ig_trait_custom_religion_traditionalist_loyal_desc$\\n\\n#b $state_birth_rate_mult$：#!#g +2.5%#!"
+ },
+ "SELECT_TRAIT_TRADITIONALIST_UNHAPPY": {
+  "en": "Obscurantism (unhappy)",
+  "zh": "蒙昧主义（不满）"
+ },
+ "SELECT_TRAIT_TRADITIONALIST_UNHAPPY_DESC": {
+  "en": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName] is granted the $ig_trait_custom_religion_traditionalist_unhappy$ #b unhappy #![concept_interest_group_trait]\\n$ig_trait_custom_religion_traditionalist_unhappy_desc$\\n\\n#b $state_education_access_add$: #!#r -10%#!",
+  "zh": "[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]获得$ig_trait_custom_religion_traditionalist_unhappy$这一#b 不满#![concept_interest_group_trait]\\n$ig_trait_custom_religion_traditionalist_unhappy_desc$\\n\\n#b $state_education_access_add$：#!#r -10%#!"
+ },
+ "concept_custom_religion": {
+  "en": "Custom Religion",
+  "zh": "自定义宗教"
+ },
+ "concept_custom_religion_desc": {
+  "en": "A syncretic religion created by blending elements of existing religious traditions. Tracked through a [concept_journal_entry] system that allows countries to develop a unique faith combining aspects of their population's diverse religious backgrounds.",
+  "zh": "由现有宗教传统的元素融合而成的混合宗教。通过[concept_journal_entry]系统追踪，让国家能够结合境内人口多样的宗教背景，发展出独特的信仰。"
+ },
+ "concept_decline_of_religion": {
+  "en": "Decline of Religion",
+  "zh": "宗教衰落"
+ },
+ "concept_decline_of_religion_desc": {
+  "en": "A secularization trend reflecting the declining social influence of religious institutions. Tied to the Ministry of Religion [concept_institution]. May be partially countered by [concept_religious_revival] events. The secularization campaign decision can accelerate the process.",
+  "zh": "反映宗教机构社会影响力下降的世俗化趋势。与宗教部[concept_institution]挂钩。可被[concept_religious_revival]事件部分抵消。世俗化运动决议可以加速这一进程。"
+ },
+ "custom_religion_name_a": {
+  "en": "Celestial Brotherhood",
+  "zh": "天国兄弟会"
+ },
+ "custom_religion_name_b": {
+  "en": "The Path of Divine Liberation",
+  "zh": "神圣解放之路"
+ },
+ "custom_religion_name_c": {
+  "en": "Neohellenism",
+  "zh": "新希腊多神教"
+ },
+ "custom_religion_name_d": {
+  "en": "Prosperity of the Redeemed",
+  "zh": "得救者的繁荣"
+ },
+ "custom_religion_name_e": {
+  "en": "Universal Love Collective",
+  "zh": "普世之爱共同体"
+ },
+ "custom_religion_name_f": {
+  "en": "Sons of the Sacred Thunder",
+  "zh": "神圣雷霆之子"
+ },
+ "custom_religion_name_g": {
+  "en": "Temple of the Living Dawn",
+  "zh": "活晨曦圣殿"
+ },
+ "custom_religion_name_h": {
+  "en": "Church of the Reborn Savior",
+  "zh": "重生救主教会"
+ },
+ "custom_religion_name_i": {
+  "en": "Guardians of the Golden Lotus",
+  "zh": "金莲守护者"
+ },
+ "custom_religion_name_j": {
+  "en": "The Manifest Revelation",
+  "zh": "显现的启示"
+ },
+ "custom_religion_name_k": {
+  "en": "Anointed Church",
+  "zh": "受膏教会"
+ },
+ "custom_religion_name_l": {
+  "en": "Neo-Zen Emancipation",
+  "zh": "新禅宗解放运动"
+ },
+ "custom_religion_name_m": {
+  "en": "Imperial Cult",
+  "zh": "帝国崇拜"
+ },
+ "custom_religion_name_n": {
+  "en": "Martyrs of the Pure Light",
+  "zh": "纯光殉道者"
+ },
+ "custom_religion_name_o": {
+  "en": "The Eternal Flow",
+  "zh": "永恒之流"
+ },
+ "custom_religion_name_p": {
+  "en": "Dominion of the Infinite Flame",
+  "zh": "无限烈焰的统治"
+ },
+ "custom_religion_name_q": {
+  "en": "The Sacred Coil",
+  "zh": "神圣盘蛇"
+ },
+ "custom_religion_name_r": {
+  "en": "Church of the Sacred Machine",
+  "zh": "神圣机器教会"
+ },
+ "custom_religion_name_s": {
+  "en": "Union of the Blessed",
+  "zh": "蒙福者联盟"
+ },
+ "custom_religion_name_t": {
+  "en": "Brotherhood of the Soul",
+  "zh": "灵魂兄弟会"
+ },
+ "ig_trait_custom_religion_imperial_cult_happy": {
+  "en": "Imperial Glory",
+  "zh": "帝国荣耀"
+ },
+ "ig_trait_custom_religion_imperial_cult_happy_desc": {
+  "en": "Our religious authorities have declared that the empire is divinely ordained and that its ruler is a divine figure, encouraging the faithful to work for the glory and prosperity of the realm.",
+  "zh": "我国的宗教权威宣布帝国乃是天命所定，统治者是神圣的存在，鼓励信徒为帝国的荣耀与繁荣而奋斗。"
+ },
+ "ig_trait_custom_religion_imperial_cult_loyal": {
+  "en": "Loyalty to the Empire",
+  "zh": "效忠帝国"
+ },
+ "ig_trait_custom_religion_imperial_cult_loyal_desc": {
+  "en": "Our religious authorities have called for the faithful to pledge their loyalty to the empire and its ruler. They believe that obedience and devotion to the state are essential for the prosperity and security of the realm.",
+  "zh": "我国的宗教权威号召信徒向帝国及其统治者宣誓效忠。他们相信，对国家的服从与虔诚是帝国繁荣与安全的根本。"
+ },
+ "ig_trait_custom_religion_imperial_cult_unhappy": {
+  "en": "Militarism and Conquest",
+  "zh": "军国主义与征服"
+ },
+ "ig_trait_custom_religion_imperial_cult_unhappy_desc": {
+  "en": "Our subjects have come to view this religion as a mere arm of the state, hampering conversion efforts.",
+  "zh": "我国臣民已把这一宗教视为国家的附庸，这阻碍了传教皈依的努力。"
+ },
+ "ig_trait_custom_religion_market_liberal_happy": {
+  "en": "Prosperity Doctrine",
+  "zh": "繁荣神学"
+ },
+ "ig_trait_custom_religion_market_liberal_happy_desc": {
+  "en": "Our religious authorities have declared that wealth and prosperity are signs of divine favor, encouraging the faithful to see a rise in their material fortunes as a blessing from the divine.",
+  "zh": "我国的宗教权威宣布财富与繁荣是神眷的标志，鼓励信徒把物质境遇的改善视为神明赐予的福祉。"
+ },
+ "ig_trait_custom_religion_market_liberal_loyal": {
+  "en": "Investing for the Afterlife",
+  "zh": "为来世投资"
+ },
+ "ig_trait_custom_religion_market_liberal_loyal_desc": {
+  "en": "Our religious authorities have called for the faithful to invest in the future, believing that wealth and prosperity in this life will be rewarded in the afterlife.",
+  "zh": "我国的宗教权威号召信徒投资未来，相信今生的财富与繁荣将在来世得到回报。"
+ },
+ "ig_trait_custom_religion_market_liberal_unhappy": {
+  "en": "Opulence and Greed",
+  "zh": "奢靡与贪婪"
+ },
+ "ig_trait_custom_religion_market_liberal_unhappy_desc": {
+  "en": "Our religious authorities have called for the faithful to pursue wealth and material gain at all costs, and many are seeing their current situation as insufficiently opulent.",
+  "zh": "我国的宗教权威号召信徒不惜一切代价追求财富与物质利益，许多人因此觉得自己目前的处境还不够奢华。"
+ },
+ "ig_trait_custom_religion_social_democrat_happy": {
+  "en": "Secular Service",
+  "zh": "世俗服务"
+ },
+ "ig_trait_custom_religion_social_democrat_happy_desc": {
+  "en": "Our religious authorities have declared that service to the community and the common good is a sacred duty, encouraging the faithful to find fulfillment in helping others.",
+  "zh": "我国的宗教权威宣布，服务社群、造福公众是神圣的职责，鼓励信徒从帮助他人中获得满足。"
+ },
+ "ig_trait_custom_religion_social_democrat_loyal": {
+  "en": "Social Harmony",
+  "zh": "社会和谐"
+ },
+ "ig_trait_custom_religion_social_democrat_loyal_desc": {
+  "en": "Our religious authorities have called for the faithful to work together for the common good, believing that social harmony and cooperation are essential for a just and equitable society.",
+  "zh": "我国的宗教权威号召信徒为公共利益通力合作，相信社会和谐与协作是建立公正平等社会的根本。"
+ },
+ "ig_trait_custom_religion_social_democrat_unhappy": {
+  "en": "Inequality and Injustice",
+  "zh": "不平等与不公"
+ },
+ "ig_trait_custom_religion_social_democrat_unhappy_desc": {
+  "en": "Our religious authorities have called for the faithful to address social inequality and injustice, believing that these issues are a violation of divine [Concept('concept_power_bloc_principle', 'principles')] and a threat to social harmony.",
+  "zh": "我国的宗教权威号召信徒正视社会的不平等与不公，认为这些问题违背了神圣的[Concept('concept_power_bloc_principle', '原则')]，也威胁着社会和谐。"
+ },
+ "ig_trait_custom_religion_theocratic_happy": {
+  "en": "Ecumenism",
+  "zh": "普世合一"
+ },
+ "ig_trait_custom_religion_theocratic_happy_desc": {
+  "en": "Our religious authorities are working on behalf of the state to assist our diplomatic efforts.",
+  "zh": "我国的宗教权威正代表国家出力，协助我们的外交工作。"
+ },
+ "ig_trait_custom_religion_theocratic_loyal": {
+  "en": "Divine Law",
+  "zh": "神法"
+ },
+ "ig_trait_custom_religion_theocratic_loyal_desc": {
+  "en": "The favor of our religious authorities has allowed the state to cooperate with the church in converting the populace.",
+  "zh": "我国宗教权威的支持，使国家得以与教会合作，推动民众皈依。"
+ },
+ "ig_trait_custom_religion_theocratic_unhappy": {
+  "en": "Religious Persecution",
+  "zh": "宗教迫害"
+ },
+ "ig_trait_custom_religion_theocratic_unhappy_desc": {
+  "en": "Our religious authorities have called for the suppression of other faiths. Unfortunately, the faithful have taken this to mean that they should be hostile to other cultures.",
+  "zh": "我国的宗教权威号召压制其他信仰。不幸的是，信徒把这理解成了应当敌视其他文化。"
+ },
+ "ig_trait_custom_religion_totalitarian_happy": {
+  "en": "Unity and Conformity",
+  "zh": "团结与统一"
+ },
+ "ig_trait_custom_religion_totalitarian_happy_desc": {
+  "en": "Our religious authorities have declared that violent opposition to the state and its leaders is a sin, encouraging the faithful to embrace unity and conformity for the greater good.",
+  "zh": "我国的宗教权威宣布，对国家及其领导人的暴力反抗是一种罪孽，鼓励信徒为了更大的利益而拥护团结与统一。"
+ },
+ "ig_trait_custom_religion_totalitarian_loyal": {
+  "en": "Order and Obedience",
+  "zh": "秩序与服从"
+ },
+ "ig_trait_custom_religion_totalitarian_loyal_desc": {
+  "en": "Our religious authorities have called for the faithful to obey the state and its leaders without question. They believe that order and obedience are essential for the maintenance of social stability and the preservation of divine authority.",
+  "zh": "我国的宗教权威号召信徒无条件服从国家及其领导人。他们相信，秩序与服从是维护社会稳定、保全神圣权威的根本。"
+ },
+ "ig_trait_custom_religion_totalitarian_unhappy": {
+  "en": "Repression of Dissent",
+  "zh": "镇压异见"
+ },
+ "ig_trait_custom_religion_totalitarian_unhappy_desc": {
+  "en": "Our religious authorities have called for the suppression of dissent and nonconformity, leading to repression and violence against minority groups and those who oppose the state.",
+  "zh": "我国的宗教权威号召镇压异见与不循规者，导致少数群体和反对国家者遭到镇压与暴力对待。"
+ },
+ "ig_trait_custom_religion_traditionalist_happy": {
+  "en": "Divine Right",
+  "zh": "君权神授"
+ },
+ "ig_trait_custom_religion_traditionalist_happy_desc": {
+  "en": "Our religious authorities have declared that our society is divinely ordained and that our people are blessed by the divine.",
+  "zh": "我国的宗教权威宣布，我们的社会乃是天命所定，我国人民受到神明的庇佑。"
+ },
+ "ig_trait_custom_religion_traditionalist_loyal": {
+  "en": "Encourage Natalism",
+  "zh": "鼓励生育"
+ },
+ "ig_trait_custom_religion_traditionalist_loyal_desc": {
+  "en": "Our religious authorities have called for an increase in the birth rate among our faithful, believing that a larger population will strengthen our society and ensure the continuity of our traditions.",
+  "zh": "我国的宗教权威号召信徒提高出生率，相信更多的人口会壮大我们的社会，保证传统的延续。"
+ },
+ "ig_trait_custom_religion_traditionalist_unhappy": {
+  "en": "Obscurantism",
+  "zh": "蒙昧主义"
+ },
+ "ig_trait_custom_religion_traditionalist_unhappy_desc": {
+  "en": "Our religious authorities have called for the suppression of knowledge and the restriction of information, believing that ignorance is a virtue and that enlightenment leads to heresy.",
+  "zh": "我国的宗教权威号召压制知识、限制信息，认为无知是一种美德，而启蒙会导向异端。"
+ },
+ "ministry_religion_established_faith": {
+  "en": "Religion Ministry: Established Faith Privileges",
+  "zh": "宗教部：国教特权"
+ },
+ "ministry_religion_pluralist": {
+  "en": "Religion Ministry: Pluralist Framework",
+  "zh": "宗教部：多元框架"
+ },
+ "ministry_religion_pulpit_advance": {
+  "en": "Religion Ministry: Clergy Advance",
+  "zh": "宗教部：神职人员推进"
+ },
+ "ministry_religion_pulpit_advance_desc": {
+  "en": "A strong positive boost to ministry law enactment progress from a recent event.",
+  "zh": "近期事件大幅加快了部委法律的颁布进度。"
+ },
+ "ministry_religion_pulpit_cautious": {
+  "en": "Religion Ministry: Clergy Cautious Advance",
+  "zh": "宗教部：神职人员谨慎推进"
+ },
+ "ministry_religion_pulpit_cautious_desc": {
+  "en": "A smaller positive boost to ministry law enactment progress from a recent event.",
+  "zh": "近期事件小幅加快了部委法律的颁布进度。"
+ },
+ "ministry_religion_pulpit_stall": {
+  "en": "Religion Ministry: Clergy Stall",
+  "zh": "宗教部：神职人员停滞"
+ },
+ "new_religions_regulated_modifier": {
+  "en": "New Religions Regulated",
+  "zh": "新宗教受到管制"
+ },
+ "new_religions_regulated_modifier_desc": {
+  "en": "Regulation of new [Concept('concept_religious_movement', 'religious movements')] provides order but limits spiritual freedom.",
+  "zh": "对新[Concept('concept_religious_movement', '宗教运动')]的管制带来秩序，却限制了精神自由。"
+ },
+ "state_war_support_monthly_add_religion": {
+  "en": "Fervor Monthly Add",
+  "zh": "狂热每月增加"
+ },
+ "state_war_support_monthly_add_religion_desc": {
+  "en": "[concept_war_support] added monthly, multiplied by the [concept_clout] of the [GetInterestGroupVariant('ig_devout',GetPlayer).GetNameWithCountryVariant]. Each [Concept('concept_state','$concept_state|q$')] adds its share by population. Displayed in event tooltips as 'From Events'.",
+  "zh": "每月增加[concept_war_support]，乘以[GetInterestGroupVariant('ig_devout',GetPlayer).GetNameWithCountryVariant]的[concept_clout]。每个[Concept('concept_state','$concept_state|q$')]按其人口贡献相应份额。在事件提示中显示为“来自事件”。"
+ }
+}

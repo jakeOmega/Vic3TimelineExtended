@@ -247,6 +247,9 @@ class QuoteFormatTests(unittest.TestCase):
         # English-style “…” would close where nothing is open: left for the reader
         self.assertEqual(t.localize_quotes("Действие “Разрешить кризис”", "russian"), "Действие “Разрешить кризис”")
 
+    def test_chinese_curly_quotes_with_single_inside(self):
+        self.assertEqual(t.localize_quotes('他说：\\"我们说‘是’。\\"', "simp_chinese"), "他说：“我们说‘是’。”")
+
     def test_spanish_apostrophe_is_not_a_quote(self):
         self.assertEqual(t.localize_quotes('O’Higgins dijo \\"no\\"', "spanish"), "O’Higgins dijo «no»")
 
@@ -269,6 +272,19 @@ class RussianTermCheckTests(unittest.TestCase):
               "b": {"en": "Strategic Reserve falls", "ru": "Запас падает"}}
         self.assertEqual(t.term_mismatches(tm, {"Strategic Reserve": "Стратегический резерв растёт"}, "ru"),
                          [("b", "Strategic Reserve", "Стратегический резерв растёт")])
+
+    def test_chinese_renderings_must_appear_whole(self):
+        tm = {
+            "a": {"en": "The Regional Bloc grows.", "zh": "地区集团扩大。"},
+            "b": {"en": "The Regional Bloc grows.", "zh": "区域联盟扩大。"},
+        }
+        self.assertEqual(t.term_mismatches(tm, {"Regional Bloc": "地区集团"}, "zh"),
+                         [("b", "Regional Bloc", "地区集团")])
+
+    def test_chinese_length_ratio_allows_shorter_text(self):
+        en = "Raises the legitimacy of the government by a small amount."
+        self.assertEqual(t.check_translation(en, "略微提高政府的合法性。", "simp_chinese"), ([], []))
+        self.assertTrue(t.check_translation(en, "略微提高政府的合法性。", "german")[1])
 
 
 class QuoteRepairTests(unittest.TestCase):

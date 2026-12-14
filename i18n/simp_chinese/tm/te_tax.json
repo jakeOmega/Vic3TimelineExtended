@@ -1,0 +1,2842 @@
+{
+ "je_tax_code": {
+  "en": "Tax Code",
+  "zh": "税法"
+ },
+ "je_tax_code_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended when the $rule_te_tax_code_rule$ game rule was switched to Disabled, and the code with it",
+  "zh": "当$rule_te_tax_code_rule$游戏规则被切换为禁用时，$concept_journal_entry$随之结束，税法也一并废止"
+ },
+ "je_tax_code_reason_full": {
+  "en": "Every tax is set by law. A rate in the [concept_tax_code] stays until a [concept_tax_bill] changes it or its expiry comes. A reform starts as a draft, is introduced as a bill, passes once enough [Concept('concept_interest_group','$concept_interest_groups|q$')] commit to it, and takes effect on its [concept_tax_commencement].",
+  "zh": "每一项税收都由法律规定。[concept_tax_code]中的税率会一直保持，直到[concept_tax_bill]将其更改或到期。改革始于草案，以议案形式提出，待足够多的[Concept('concept_interest_group','$concept_interest_groups|q$')]表态支持后通过，并在其[concept_tax_commencement]时生效。"
+ },
+ "je_tax_code_reason_light": {
+  "en": "Your taxation law sets the range of every tax it levies. Within that range you set each rate in the [concept_tax_code] yourself, and collections follow a change within days. Your tax level follows the heaviest tax, and [Concept('concept_interest_group','$concept_interest_groups|q$')] react to each change.",
+  "zh": "你的税制法律规定了它所征各项税收的范围。在此范围内，你可自行设定[concept_tax_code]中的每一档税率，税款征收会在数日内随之调整。你的税收水平取决于最重的一项税，[Concept('concept_interest_group','$concept_interest_groups|q$')]会对每次调整作出反应。"
+ },
+ "je_tax_code_status_inactive": {
+  "en": "The tax code takes over once this country's taxation law has been carried over into it: at the start of the game, or when the country is founded.",
+  "zh": "本国的税制法律被移入税法后，税法即开始接管：游戏开始时，或国家建立时。"
+ },
+ "law_te_tax_code": {
+  "en": "Legislated Tax Code",
+  "zh": "立法税法典"
+ },
+ "law_te_tax_code_desc": {
+  "en": "This law sets no rates itself. Each tax is set by an amendment to it, and a tax with no amendment is not collected. To change a tax, open the Budget panel's Tax Code tab and draft a reform.",
+  "zh": "这项法律本身不设定任何税率。每项税收都由对它的修正案设定，没有修正案的税收不予征收。要更改税收，请打开财政面板的税法标签页并起草改革。"
+ },
+ "rule_te_tax_code_rule": {
+  "en": "Legislated Tax Code",
+  "zh": "立法税制"
+ },
+ "setting_te_tax_code_disabled": {
+  "en": "Tax Code Disabled",
+  "zh": "禁用税法"
+ },
+ "setting_te_tax_code_disabled_desc": {
+  "en": "Taxes work as in the base game. The five taxation laws set the rates and the tax level on the Budget panel is yours to move.",
+  "zh": "税收与基础游戏一致。由五项税制法律设定税率，财政面板上的税收水平由你调整。"
+ },
+ "setting_te_tax_code_enabled": {
+  "en": "Tax Code Enabled",
+  "zh": "启用税法"
+ },
+ "setting_te_tax_code_enabled_customs": {
+  "en": "Tax Code and Customs Enabled",
+  "zh": "启用税法与关税"
+ },
+ "setting_te_tax_code_enabled_customs_desc": {
+  "en": "Experimental. Works as Tax Code Enabled, and tariffs and subsidies are set by legislation as well. A country that owns its market legislates its import and export levels like any tax. AI countries legislate their taxes through the same bills, and their tariffs still follow the base game's trade decisions.",
+  "zh": "实验性功能。运作方式与启用税法相同，关税和补助金也改由立法设定。拥有本国市场的国家像对待任何税收一样，通过立法确定进口和出口水平。AI国家通过同样的议案立法征税，其关税仍遵循基础游戏的贸易决策。"
+ },
+ "setting_te_tax_code_enabled_desc": {
+  "en": "Experimental. Every country holds the Legislated Tax Code in place of a taxation law. To change a tax, draft a reform on the Budget panel's Tax Code tab and pass it as a bill. Tariffs and subsidies stay as in the base game. AI countries legislate through the same bills.",
+  "zh": "实验性功能。每个国家都以立法税法典取代税制法律。要更改税收，请在财政面板的税法标签页起草改革，并将其作为议案通过。关税和补助金与基础游戏一致。AI国家通过同样的议案立法。"
+ },
+ "setting_te_tax_code_light": {
+  "en": "Light Tax Code",
+  "zh": "轻量税法"
+ },
+ "setting_te_tax_code_light_desc": {
+  "en": "Experimental. The five taxation laws stay, each setting a range for every tax it levies. Within it you set each tax yourself on the Budget panel's Tax Code tab, with no bills, and your tax level follows your heaviest tax. AI countries keep choosing their tax level as in the base game.",
+  "zh": "实验性功能。五项税制法律保留，每项法律为其所征的各项税收设定一个范围。你可在此范围内于财政面板的税法标签页自行设定每项税收，无需议案，你的税收水平取决于你最重的一项税。AI国家仍像基础游戏那样选择其税收水平。"
+ },
+ "te_tax_bs_support_value": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_committed_share')|%0]#!, more than [GetPlayer.MakeScope.ScriptValue('te_tax_view_passage_share')|%0] needed",
+  "zh": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_committed_share')|%0]#!，需要超过[GetPlayer.MakeScope.ScriptValue('te_tax_view_passage_share')|%0]"
+ },
+ "te_tax_cu_changed_tt": {
+  "en": "The draft changes this level from existing law in the month it takes effect.",
+  "zh": "草案会在其生效当月，将此档位从现行法律更改。"
+ },
+ "te_tax_cu_lv_0": {
+  "en": "None",
+  "zh": "无"
+ },
+ "te_tax_cu_lv_m1": {
+  "en": "Low subsidy",
+  "zh": "低补助"
+ },
+ "te_tax_cu_lv_m2": {
+  "en": "High subsidy",
+  "zh": "高补助"
+ },
+ "te_tax_cu_lv_m3": {
+  "en": "Max subsidy",
+  "zh": "最高补助"
+ },
+ "te_tax_cu_lv_p1": {
+  "en": "Low tariff",
+  "zh": "低关税"
+ },
+ "te_tax_cu_lv_p2": {
+  "en": "High tariff",
+  "zh": "高关税"
+ },
+ "te_tax_cu_lv_p3": {
+  "en": "Max tariff",
+  "zh": "最高关税"
+ },
+ "te_tax_en_agrel": {
+  "en": "Agricultural Relief",
+  "zh": "农业减免"
+ },
+ "te_tax_en_agrel_tt": {
+  "en": "Halves (or cuts by a quarter) the wage tax for workers in agricultural buildings.",
+  "zh": "农业建筑中的工人所缴工资税减半（或减少四分之一）。"
+ },
+ "te_tax_en_goods": {
+  "en": "Taxed Goods",
+  "zh": "征税商品"
+ },
+ "te_tax_en_goods_tt": {
+  "en": "The goods on the code's taxed goods list. Pops pay the consumption tax rate above on each of them when they buy it.",
+  "zh": "税法征税商品清单上的商品。人群购买其中每一种商品时，都要按上方的消费税率缴税。"
+ },
+ "te_tax_en_regrel": {
+  "en": "Regional Relief",
+  "zh": "地区减免"
+ },
+ "te_tax_en_regrel_tt": {
+  "en": "Reduces all taxes collected from pops in the named states, at most three. A named state shows the relief among its modifiers.",
+  "zh": "减少对所列地区（至多三个）内人群征收的所有税收。被列入的地区会在其修正案中显示该减免。"
+ },
+ "te_tax_en_since_cons": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_cons_since_mo')|0]#!.",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_cons_since_mo')|0]#!起生效。"
+ },
+ "te_tax_en_since_div": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_div_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_div_since_mo')|0]#!.",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_en_div_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_div_since_mo')|0]#!起生效。"
+ },
+ "te_tax_en_since_head": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_head_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_head_since_mo')|0]#!.",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_head_since_mo')|0]#!起生效。"
+ },
+ "te_tax_en_since_land": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_land_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_land_since_mo')|0]#!.",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_land_since_mo')|0]#!起生效。"
+ },
+ "te_tax_en_since_none": {
+  "en": "In force since the code took over.",
+  "zh": "自税法接管起生效。"
+ },
+ "te_tax_en_since_wage": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_wage_since_mo')|0]#!.",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_wage_since_mo')|0]#!起生效。"
+ },
+ "te_tax_en_sunset_cons": {
+  "en": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_succ_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_cons_exp_mo')|0]#!",
+  "zh": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_succ_rate')|%0]#!，自#v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_cons_exp_mo')|0]#!起"
+ },
+ "te_tax_en_sunset_div": {
+  "en": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_div_succ_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_div_exp_mo')|0]#!",
+  "zh": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_div_succ_rate')|%1]#!，自#v [Country.MakeScope.ScriptValue('te_tax_view_en_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_div_exp_mo')|0]#!起"
+ },
+ "te_tax_en_sunset_head": {
+  "en": "→ @money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_succ_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_head_exp_mo')|0]#!",
+  "zh": "→ @money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_succ_rate')|2]#!，自#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_head_exp_mo')|0]#!起"
+ },
+ "te_tax_en_sunset_land": {
+  "en": "→ @money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_succ_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_land_exp_mo')|0]#!",
+  "zh": "→ @money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_succ_rate')|3]#!，自#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_land_exp_mo')|0]#!起"
+ },
+ "te_tax_en_sunset_tt": {
+  "en": "A temporary rate. On the 1st of that month it expires and the rate beneath it returns.",
+  "zh": "临时税率。该月1日到期，其下的税率随即恢复。"
+ },
+ "te_tax_en_sunset_wage": {
+  "en": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_succ_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_wage_exp_mo')|0]#!",
+  "zh": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_succ_rate')|%1]#!，自#v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_wage_exp_mo')|0]#!起"
+ },
+ "te_tax_enacted_header": {
+  "en": "Enacted Code",
+  "zh": "现行税法"
+ },
+ "te_tax_est_agrel": {
+  "en": "Agricultural relief reduces collections from agricultural wages, the wage tax of workers in agricultural buildings. This effect is not estimated.",
+  "zh": "农业减免会减少农业工资的征收额，即农业建筑中工人所缴的工资税。此效果不计入估算。"
+ },
+ "te_tax_est_ch_consumption": {
+  "en": "Consumption",
+  "zh": "消费"
+ },
+ "te_tax_est_ch_consumption_tt": {
+  "en": "The Budget's [concept_budget_consumption_taxes] line, which the consumption tax rate collects on the taxed goods.",
+  "zh": "财政中的[concept_budget_consumption_taxes]一栏，由对征税商品按消费税率征收。"
+ },
+ "te_tax_est_ch_dividends": {
+  "en": "Dividends",
+  "zh": "股息"
+ },
+ "te_tax_est_ch_dividends_tt": {
+  "en": "The Budget's [concept_budget_dividends_taxes] line, which the dividend tax collects.",
+  "zh": "财政中的[concept_budget_dividends_taxes]一栏，由股息税征收。"
+ },
+ "te_tax_est_ch_income": {
+  "en": "Income",
+  "zh": "收入"
+ },
+ "te_tax_est_ch_income_tt": {
+  "en": "The Budget's [concept_budget_income_taxes] line, which the wage tax collects.",
+  "zh": "财政中的[concept_budget_income_taxes]一栏，由工资税征收。"
+ },
+ "te_tax_est_ch_poll": {
+  "en": "Poll",
+  "zh": "人头"
+ },
+ "te_tax_est_ch_poll_tt": {
+  "en": "The Budget's [concept_budget_poll_taxes] line, which rural assessment and head tax both collect. While both are collected it is a range: today's receipts do not say how they divide.",
+  "zh": "财政中的[concept_budget_poll_taxes]一栏，乡村田赋和人头税都计入其中。两者同时征收时，这里是一个区间：目前的收入并不能说明二者如何划分。"
+ },
+ "te_tax_est_col_bill": {
+  "en": "With Bill",
+  "zh": "议案生效后"
+ },
+ "te_tax_est_col_delta": {
+  "en": "Change",
+  "zh": "更改"
+ },
+ "te_tax_est_col_law": {
+  "en": "Existing Law",
+  "zh": "现行法律"
+ },
+ "te_tax_est_col_line": {
+  "en": "Budget Line",
+  "zh": "财政栏目"
+ },
+ "te_tax_est_customs": {
+  "en": "Customs: no estimate (tariff revenue depends on trade volumes).",
+  "zh": "关税：无估算（关税收入取决于贸易量）。"
+ },
+ "te_tax_est_goods": {
+  "en": "Taxed goods: the effect depends on how much pops buy of these goods, so it is not estimated.",
+  "zh": "征税商品：其效果取决于人群购买这些商品的数量，因此不予估算。"
+ },
+ "te_tax_est_header": {
+  "en": "Revenue Estimate",
+  "zh": "收入估算"
+ },
+ "te_tax_est_header_tt": {
+  "en": "Each line is a [concept_tax_static_estimate]. A tax that was not collected at the snapshot, or any tax before the first snapshot, has no receipts to scale: it shows no current base and no figure.",
+  "zh": "每一行都是一项[concept_tax_static_estimate]。快照时未征收的税，或首次快照之前的任何税，都没有可供换算的收入：它既不显示当前基数，也不显示数值。"
+ },
+ "te_tax_est_nobase": {
+  "en": "No current base — estimate unavailable.",
+  "zh": "没有当前基数——无法估算。"
+ },
+ "te_tax_est_none": {
+  "en": "No economy snapshot yet: the first is taken the day after this country's taxes come under the code. Until then no tax has a current base to estimate from.",
+  "zh": "尚无经济快照：首次快照在本国税收纳入税法的次日生成。在此之前，任何税收都没有可供估算的当前基数。"
+ },
+ "te_tax_est_regrel": {
+  "en": "Regional relief: reduces collections in the named states. Each state above shows its own estimate.",
+  "zh": "地区减免：减少所列地区的征收额。上方每个地区各自显示其估算。"
+ },
+ "te_tax_est_stale": {
+  "en": "#R Estimate out of date:#! the snapshot of #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#! is from an earlier month, an earlier code or an earlier revision of the bill. It is taken again on the 1st.",
+  "zh": "#R 估算已过时：#!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!的快照来自更早的月份、更早的税法或议案的更早修订版。快照将于1日重新生成。"
+ },
+ "te_tax_est_static": {
+  "en": "[concept_tax_static_estimate] at today's economy, against the snapshot of #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!.",
+  "zh": "按今日经济状况计算的[concept_tax_static_estimate]，对照#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!的快照。"
+ },
+ "te_tax_hist_kind_approved": {
+  "en": "A bill passed.",
+  "zh": "一项议案获得通过。"
+ },
+ "te_tax_hist_kind_commenced": {
+  "en": "A passed bill took effect.",
+  "zh": "一项已通过的议案生效。"
+ },
+ "te_tax_hist_kind_customs_adopted_1": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_1_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "zh": "因条约或关税冷却期而保持了[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]个月的#v [Country.MakeScope.ScriptValue('te_tax_view_hist_1_inst')|0]#!项关税水平，已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_adopted_2": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_2_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "zh": "因条约或关税冷却期而保持了[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]个月的#v [Country.MakeScope.ScriptValue('te_tax_view_hist_2_inst')|0]#!项关税水平，已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_adopted_3": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_3_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "zh": "因条约或关税冷却期而保持了[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]个月的#v [Country.MakeScope.ScriptValue('te_tax_view_hist_3_inst')|0]#!项关税水平，已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_adopted_4": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_4_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "zh": "因条约或关税冷却期而保持了[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]个月的#v [Country.MakeScope.ScriptValue('te_tax_view_hist_4_inst')|0]#!项关税水平，已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_adopted_5": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_5_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "zh": "因条约或关税冷却期而保持了[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]个月的#v [Country.MakeScope.ScriptValue('te_tax_view_hist_5_inst')|0]#!项关税水平，已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_adopted_6": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_6_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "zh": "因条约或关税冷却期而保持了[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]个月的#v [Country.MakeScope.ScriptValue('te_tax_view_hist_6_inst')|0]#!项关税水平，已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_adopted_7": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_7_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "zh": "因条约或关税冷却期而保持了[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]个月的#v [Country.MakeScope.ScriptValue('te_tax_view_hist_7_inst')|0]#!项关税水平，已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_adopted_8": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_8_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "zh": "因条约或关税冷却期而保持了[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]个月的#v [Country.MakeScope.ScriptValue('te_tax_view_hist_8_inst')|0]#!项关税水平，已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_dropped": {
+  "en": "Customs changes were dropped from the open draft or the bill under debate, whichever had them. When a bill lost them, it opened a new revision. The country no longer owns its market.",
+  "zh": "开放中的草案或正在辩论的议案（以含有关税变更者为准）中的关税变更已被撤销。若议案失去了这些变更，则会开启新的修订版。该国不再拥有本国市场。"
+ },
+ "te_tax_hist_kind_customs_dropped_withdrawn": {
+  "en": "Customs changes dropped and the bill withdrawn: the country no longer owns its market, and the bill changed nothing else.",
+  "zh": "关税变更已撤销，议案已撤回：该国不再拥有本国市场，而该议案并无其他变更。"
+ },
+ "te_tax_hist_kind_customs_gained": {
+  "en": "The country now sets its own tariffs: its market's levels were carried over into the tax code.",
+  "zh": "该国现在自行设定关税：其市场的各档水平已被纳入税法。"
+ },
+ "te_tax_hist_kind_customs_lost": {
+  "en": "The country no longer owns its market: its market owner sets its tariffs, and the tax code's customs provisions wait unchanged.",
+  "zh": "该国不再拥有本国市场：其关税由市场所有者设定，税法中的关税条款原样搁置。"
+ },
+ "te_tax_hist_kind_held_conflict": {
+  "en": "A passed bill was held back: a change made outside legislation reached a provision it changes.",
+  "zh": "一项已通过的议案被搁置：立法之外的变更触及了它所更改的条款。"
+ },
+ "te_tax_hist_kind_held_missed": {
+  "en": "A passed bill was held back: its month went by before it could take effect.",
+  "zh": "一项已通过的议案被搁置：在其得以生效之前，它所定的月份已经过去。"
+ },
+ "te_tax_hist_kind_migrated": {
+  "en": "The taxation law's rates were carried over into the tax code.",
+  "zh": "税制法律的税率已被移入税法。"
+ },
+ "te_tax_hist_kind_obl_breached": {
+  "en": "A promise to an interest group was broken.",
+  "zh": "对某个利益集团的承诺被违背。"
+ },
+ "te_tax_hist_kind_obl_fulfilled": {
+  "en": "A promise to an interest group was kept.",
+  "zh": "对某个利益集团的承诺已兑现。"
+ },
+ "te_tax_hist_kind_obl_released": {
+  "en": "Promises lapsed with the bill they were made for.",
+  "zh": "承诺随其所依附的议案一并失效。"
+ },
+ "te_tax_hist_kind_obl_renegotiated": {
+  "en": "A promise to an interest group was renegotiated.",
+  "zh": "对某个利益集团的承诺被重新协商。"
+ },
+ "te_tax_hist_kind_other": {
+  "en": "The tax code changed.",
+  "zh": "税法发生了变更。"
+ },
+ "te_tax_hist_kind_released": {
+  "en": "A held bill was dropped.",
+  "zh": "一项被搁置的议案被撤销。"
+ },
+ "te_tax_hist_kind_repaired": {
+  "en": "The tax code was restored after a civil war.",
+  "zh": "内战后税法已恢复。"
+ },
+ "te_tax_hist_kind_rescheduled": {
+  "en": "A held bill was moved to next month.",
+  "zh": "一项被搁置的议案被推迟到下个月。"
+ },
+ "te_tax_hist_kind_sunset_cons": {
+  "en": "The temporary consumption tax rate expired.",
+  "zh": "临时消费税率已到期。"
+ },
+ "te_tax_hist_kind_sunset_div": {
+  "en": "The temporary dividend tax rate expired.",
+  "zh": "临时股息税率已到期。"
+ },
+ "te_tax_hist_kind_sunset_head": {
+  "en": "The temporary head tax expired.",
+  "zh": "临时人头税已到期。"
+ },
+ "te_tax_hist_kind_sunset_land": {
+  "en": "The temporary rural assessment expired.",
+  "zh": "临时乡村田赋已到期。"
+ },
+ "te_tax_hist_kind_sunset_wage": {
+  "en": "The temporary wage tax rate expired.",
+  "zh": "临时工资税率已到期。"
+ },
+ "te_tax_hist_kind_superseded": {
+  "en": "Part of a bill passed earlier was replaced by a new one.",
+  "zh": "先前通过的一项议案的部分内容被新议案取代。"
+ },
+ "te_tax_hist_version_tt": {
+  "en": "The code's version this change made.",
+  "zh": "此次变更所产生的税法版本。"
+ },
+ "te_tax_history_empty": {
+  "en": "No change has been recorded yet.",
+  "zh": "尚无变更记录。"
+ },
+ "te_tax_history_header": {
+  "en": "History",
+  "zh": "历史"
+ },
+ "te_tax_how_commencement": {
+  "en": "A passed bill takes effect all at once on the 1st of its month, and collections change then, never before. If the code was already updated once on the 1st, the bill takes effect on the 2nd instead. A bill passed later replaces whatever it has in common with an earlier bill, as long as the later bill takes effect no later than the earlier one. At most two passed bills can wait to take effect at once.",
+  "zh": "已通过的议案会在其所定月份的1日一次性全部生效，税款征收到那时才会变化，绝不提前。若税法在1日已更新过一次，则议案改在2日生效。后通过的议案会取代它与先前议案的共有部分，前提是后一项议案的生效时间不晚于前一项。同一时间至多可有两项已通过的议案等待生效。"
+ },
+ "te_tax_how_commencement_held": {
+  "en": "A passed bill is held back whole and changes nothing if a change made outside legislation reached one of its provisions before the bill took effect. The government can then only drop the bill. A bill whose month goes by is held back too. If that bill is at most #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, the government can move it to next month.",
+  "zh": "若在议案生效之前，立法之外的变更触及了它的某项条款，已通过的议案将整体被搁置，不产生任何变化。政府此时只能撤销该议案。所定月份已经过去的议案同样会被搁置。若该议案至多晚了#v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#!个月，且之后没有任何议案更改过它所更改的内容，政府可将其推迟到下个月。"
+ },
+ "te_tax_how_commencement_sunset": {
+  "en": "A temporary rate expires on the 1st of its month, and the rate beneath it returns. A later bill that changes the same tax replaces the expiry: a permanent change clears it, and a temporary one keeps the rate that was due to return.",
+  "zh": "临时税率在其所定月份的1日到期，其下的税率随即恢复。之后更改同一项税收的议案会取代这一到期安排：永久性变更会将其清除，临时性变更则保留原定要恢复的税率。"
+ },
+ "te_tax_how_customs": {
+  "en": "Under this rule the tax code also sets [concept_tariffs] and [concept_subventions]. Each tradeable good has an import and an export level, changed by a bill like any tax. Only the country that owns a market sets its levels: one trading in another's market sees them as set by that market's owner, and its bills cannot change them. A country that comes to own its market takes its levels into the code the next month.",
+  "zh": "在此规则下，税法还会设定[concept_tariffs]和[concept_subventions]。每种可交易商品都有进口和出口两档水平，像任何税收一样通过议案更改。只有拥有市场的国家才能设定其档位：在他国市场中交易的国家，看到的是由该市场所有者设定的档位，其议案无法更改。某国成为本国市场的所有者后，将在次月把其档位纳入税法。"
+ },
+ "te_tax_how_customs_sync": {
+  "en": "On the 1st of every month the code sets each level back. If a level does not take, because a treaty forbids it or the tariff cooldown refuses it, the code tries again each month. After #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! months in a row, the code takes the market's level instead, and the review marks the good as blocked. When the country loses its market, the code keeps its levels on record. The customs changes of the open draft and bill are dropped, and a passed bill that changes customs is held back.",
+  "zh": "每月1日，税法会将每一档水平重新设定。若某档水平未能生效，原因是条约禁止或关税冷却期拒绝，税法会每月重试。连续#v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#!个月后，税法将改为采用市场的档位，审阅界面会将该商品标记为受阻。该国失去其市场时，税法会保留其档位记录。开放草案和议案中的关税变更将被撤销，而更改关税的已通过议案会被搁置。"
+ },
+ "te_tax_how_drafting": {
+  "en": "A reform starts as a draft, and a draft changes nothing. Each tax moves in fixed steps. The draft names the month it takes effect, from next month to #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months ahead, with #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! months as the default. A change can be permanent, or it can expire after 6, 12, 24, 36 or 60 months. When it expires, the rate beneath it returns. Agricultural and regional relief move in bands of 25%, up to 50%. Regional relief names up to three of the country's incorporated states, each only while it stays the country's own. Choose States lists them. A draft opened while a bill is under debate starts from that bill.",
+  "zh": "改革始于草案，草案不会带来任何变化。每项税收按固定档位调整。草案须指明其生效月份，从下个月起至#v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#!个月之后，默认为#v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#!个月之后。变更可以是永久性的，也可以在6、12、24、36或60个月后到期。到期后，其下的税率恢复。农业减免和地区减免以25%为一档，至多50%。地区减免至多列出该国三个已整合地区，且每个地区仅在仍归该国所有时才有效。“选择地区”会列出这些地区。在议案辩论期间开启的草案，以该议案为起点。"
+ },
+ "te_tax_how_drafting_baseline": {
+  "en": "If a passed bill or a change made outside legislation alters a tax after the draft changed it, the draft must accept the new baseline before it can be introduced. It keeps its own value.",
+  "zh": "若草案更改某项税收之后，已通过的议案或立法之外的变更又改变了该税收，草案必须先接受新的基准，才能提出。草案保留它自己的值。"
+ },
+ "te_tax_how_header": {
+  "en": "How Tax Legislation Works",
+  "zh": "税收立法如何运作"
+ },
+ "te_tax_how_passage": {
+  "en": "Introducing the draft makes it a [concept_tax_bill] and opens debate. Each [concept_interest_group] weighs what the bill costs its members (its taxes, taxed goods and relief). The group also weighs its view of the taxation laws, the state of the budget on the 1st of the month, and whether the group is in government. A group that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! or more commits to the bill's current revision. A group that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below draws a red line.",
+  "zh": "提出草案会使其成为[concept_tax_bill]并开始辩论。每个[concept_interest_group]都会权衡议案给其成员带来的代价（税收、征税商品和减免）。该集团还会权衡它对各项税制法律的看法、当月1日的预算状况，以及它是否在政府中。得分达到#v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!或以上的集团会表态支持议案的当前修订版。得分在#v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#!或以下的集团会划出红线。"
+ },
+ "te_tax_how_passage_force": {
+  "en": "A bill short of a majority can be forced through by [concept_legislative_override_capacity] of at least 2, once committed groups hold #v [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]#! of the clout and every other condition is met. It costs [concept_authority] and [concept_legitimacy], angers the opposition and spends override capacity, as forcing a law through does, and lowers [concept_judicial_independence] by 10.",
+  "zh": "若[concept_legislative_override_capacity]至少为2，一项未获多数的议案可在表态支持的集团掌握了#v [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]#!的势力、且其他所有条件都满足时被强行通过。这会耗费[concept_authority]和[concept_legitimacy]，激怒反对派，并像强行通过法律那样消耗推翻能力，还会使[concept_judicial_independence]下降10。"
+ },
+ "te_tax_how_passage_offers": {
+  "en": "A group that has not committed may make one offer for each revision. The offer is a promise, a band of agricultural relief, or a change that softens what the bill raises, though never below existing law. Accepting any offer makes a new revision. Therefore, debate starts again and every group reconsiders. A group that is persuadable when we accept commits to the new revision. An opposed group, or one at its red line, only opposes the bill less. It commits only if its new score reaches the threshold. Promises accepted under a bill stay on each new revision until the bill passes, is withdrawn or is revised from the draft. A group never gains the same change twice in one bill. A promise already pending or binding cannot be made again.",
+  "zh": "尚未表态的集团，每个修订版可提出一次条件。条件可以是一项承诺、一档农业减免，或是放缓议案增税幅度的变更，但不会低于现行法律。接受任何条件都会产生新的修订版。因此，辩论会重新开始，所有集团都会重新考虑。我们接受时仍可争取的集团会表态支持新的修订版。持反对立场的集团，或已触及红线的集团，只会减轻对议案的反对。只有新的得分达到门槛，它才会表态支持。在某项议案下接受的承诺会保留在每个新的修订版上，直到议案通过、被撤回或从草案重新修订。同一项议案中，集团不会两次获得相同的变更。已在待定或已生效的承诺不能再次作出。"
+ },
+ "te_tax_how_passage_rule": {
+  "en": "The bill can pass once committed groups hold more than #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]#! of the [concept_clout] of every group that is not marginal, [concept_legitimacy] is at least #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!, and it has been debated for #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! days since its last revision. A minor bill, which moves at most two taxes by at most two steps each and no goods or relief, needs #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! days. Revising the bill releases every commitment and starts the debate again. Groups that opposed a bill that passes disapprove of the government, fading over #v [GetPlayer.MakeScope.ScriptValue('te_tax_opposed_approval_days')|0]#! days.",
+  "zh": "当表态支持的集团掌握了所有非边缘集团[concept_clout]的#v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]#!以上、[concept_legitimacy]至少为#v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!，且自上一次修订起已辩论#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!天时，议案即可通过。小型议案至多更改两项税收、每项至多两档，且不涉及商品或减免，只需辩论#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#!天。修订议案会解除所有表态，辩论重新开始。反对已通过议案的集团会不满政府，这种不满在#v [GetPlayer.MakeScope.ScriptValue('te_tax_opposed_approval_days')|0]#!天内逐渐消退。"
+ },
+ "te_tax_how_promises": {
+  "en": "To win an [concept_interest_group]'s commitment, the government can promise the group something besides the bill's own terms. The promise is recorded on the bill under debate. The promise binds only if that revision passes. A new revision or a withdrawn bill releases it. The promise starts when its bill takes effect, and it lapses without penalty if that bill is dropped or replaced before then. A promise does nothing by itself. It records what the government must bring about.",
+  "zh": "为争取某个[concept_interest_group]的支持，政府可以在议案条款之外向该集团许诺些什么。承诺记录在正在辩论的议案上。只有该修订版获得通过，承诺才具有约束力。新的修订版或议案被撤回时，承诺随之解除。承诺自其议案生效时起算，若该议案在此之前被撤销或被取代，承诺将无责失效。承诺本身不起任何作用，它只是记录政府必须做到的事。"
+ },
+ "te_tax_how_promises_kinds": {
+  "en": "A promise is one of four kinds:\\n• An institution at a level. We must reach the level within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! months a level from where the institution stands, plus #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#! months, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! months while the country has the institution. The level counted is the one reached, not the one the institution is growing to. A [concept_bureaucracy] deficit never breaks this promise. Instead, each month of deficit moves its deadline a month later, because the institution cannot grow meanwhile.\\n• No bureaucracy deficit. We must have none within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! months, and then keep it that way for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!.\\n• [concept_budget_military_wages] at a level or lower. We must reach the level within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! month, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. Only one such promise can run at a time.\\n• Fixed income above fixed expenses. We must hold it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months running within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!.\\n\\nA promise of something the country already has is a promise to maintain it. The budget and the bureaucracy count as they stood on the 1st of the month.",
+  "zh": "承诺共有四类：\\n• 某机构达到某一等级。我们必须在自该机构当前等级起、每升一级#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#!个月，另加#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#!个月的期限内达到该等级，然后在本国拥有该机构期间保持#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!个月。计入的是已达到的等级，而非机构正在成长到的等级。[concept_bureaucracy]赤字绝不会使此承诺落空。相反，赤字每持续一个月，期限就顺延一个月，因为机构在此期间无法成长。\\n• 无行政力赤字。我们必须在#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#!个月内消除赤字，然后保持#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!个月。\\n• [concept_budget_military_wages]在某一水平或更低。我们必须在#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#!个月内达到该水平，然后保持#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!个月。同一时间只能有一项此类承诺生效。\\n• 固定收入高于固定支出。我们必须在#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!内连续#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!个月保持这一状态，然后再保持#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!。\\n\\n对该国已有之物作出的承诺，就是维持它的承诺。预算和行政力按当月1日的状况计算。"
+ },
+ "te_tax_how_promises_outcomes": {
+  "en": "A promise kept for its whole term wins the group's approval and raises the group's trust in the government. A promise that only maintained what the group already had does neither. Missing the deadline breaks the promise. During its term, an institution level or a wage level must hold every month. A bureaucracy or budget promise breaks only once it has failed #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! months running. A broken promise costs the group's approval and its trust. Instead of breaking a promise already in force, the government can renegotiate it. Renegotiating costs that group's trust, and less approval than breaking the promise would. Each reaction fades over #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! days. Trust fades a step back toward neutral after #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! months without a kept, broken or renegotiated promise. Trust counts in the group's support for every later bill. Breaking a promise never repeals a tax bill.",
+  "zh": "整个期限内都兑现的承诺会赢得该集团的支持，并提高该集团对政府的信任。仅仅维持了该集团已有之物的承诺，则两者皆无。错过期限即为违背承诺。在期限内，机构等级或工资水平必须每月都达标。行政力或预算承诺只有在连续#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#!个月未达标后才会落空。违背承诺会损失该集团的支持度和信任。政府可以对已生效的承诺重新协商，而不是违背它。重新协商会损失该集团的信任，但损失的支持度比违背承诺要少。每种反应都在#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#!天内逐渐消退。若#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#!个月内既没有兑现、违背，也没有重新协商承诺，信任会向中立方向回落一档。信任会计入该集团对之后每一项议案的支持。违背承诺绝不会废止税收议案。"
+ },
+ "te_tax_how_replaces": {
+  "en": "The five taxation laws cannot be enacted under the tax code. The country holds the $law_te_tax_code$ instead, and each rate is an amendment to it. The tax level stays at Medium, because the code's rates are the whole tax, and the list of taxed goods is the code's.",
+  "zh": "五项税制法律无法在税法之下颁布。该国改为实行$law_te_tax_code$，每项税率都是对它的一项修正案。税收水平固定为中等，因为税法的税率就是全部税收，征税商品清单也归税法管辖。"
+ },
+ "te_tax_how_replaces_monthly": {
+  "en": "On the 1st of every month the code puts its rates, taxed goods and relief back in place, so a change made any other way lasts at most until then. Tariffs and subsidies are not part of these rates.",
+  "zh": "每月1日，税法会将其税率、征税商品和减免重新设定到位，因此以其他方式作出的变更至多持续到那时。关税和补助金不属于这些税率。"
+ },
+ "te_tax_how_replaces_monthly_customs": {
+  "en": "On the 1st of every month the code puts its rates, taxed goods and relief back in place. For a country that owns its market, the code also puts its tariffs and subsidies back in place. Therefore, a change made any other way lasts at most until then.",
+  "zh": "每月1日，税法会将其税率、征税商品和减免重新设定到位。对于拥有本国市场的国家，税法还会将其关税和补助金重新设定到位。因此，以其他方式作出的变更至多持续到那时。"
+ },
+ "te_tax_how_replaces_views": {
+  "en": "No group takes a stance on the tax code law itself. Instead, each group judges the code as the taxation law it comes closest to, taking the first of these that fits:\\n• $law_graduated_taxation$ if the code taxes wages at 10% or more and dividends at least as heavily\\n• $law_proportional_taxation$ if the code taxes wages at 10% or more and dividends at all\\n• $law_per_capita_based_taxation$ if the code levies a wage tax and a head tax\\n• $law_land_based_taxation$ if the code levies a rural assessment\\n• $law_consumption_based_taxation$ otherwise\\n\\nThe group's approval then counts as it would for that law, so the change to the code leaves the approval as it was. The judgment is renewed on the 1st of every month.",
+  "zh": "没有集团会对税法这项法律本身表态。相反，每个集团会把税法视为它最接近的那项税制法律，取以下第一个符合的：\\n• $law_graduated_taxation$，若税法对工资征税10%或以上，且对股息征税不低于工资\\n• $law_proportional_taxation$，若税法对工资征税10%或以上，且对股息有所征税\\n• $law_per_capita_based_taxation$，若税法征收工资税和人头税\\n• $law_land_based_taxation$，若税法征收乡村田赋\\n• 其余情况为$law_consumption_based_taxation$\\n\\n该集团的支持度随后按那项法律计算，因此税法的变更不会改变支持度。这一判断每月1日更新一次。"
+ },
+ "te_tax_how_sub_commencement": {
+  "en": "Commencement",
+  "zh": "生效"
+ },
+ "te_tax_how_sub_customs": {
+  "en": "Customs",
+  "zh": "关税"
+ },
+ "te_tax_how_sub_drafting": {
+  "en": "Drafting",
+  "zh": "起草"
+ },
+ "te_tax_how_sub_passage": {
+  "en": "Passage",
+  "zh": "通过"
+ },
+ "te_tax_how_sub_promises": {
+  "en": "Promises",
+  "zh": "承诺"
+ },
+ "te_tax_how_sub_replaces": {
+  "en": "What the Code Replaces",
+  "zh": "税法取代的内容"
+ },
+ "te_tax_ig_accept": {
+  "en": "Accept",
+  "zh": "接受"
+ },
+ "te_tax_ig_clout_tt": {
+  "en": "The group's [concept_clout]. Only groups that are not marginal count toward passage.",
+  "zh": "该集团的[concept_clout]。只有非边缘集团才计入议案的通过。"
+ },
+ "te_tax_ig_fisc": {
+  "en": "State of the Budget",
+  "zh": "财政状况"
+ },
+ "te_tax_ig_fisc_tt": {
+  "en": "The budget as it stood on the 1st of the month. In a deficit, a bill that raises revenue gains support and one that cuts it loses support. In surplus it is the other way round, half as strongly.",
+  "zh": "当月1日的预算状况。处于赤字时，增收的议案会获得支持，减收的议案会失去支持。处于盈余时则相反，力度减半。"
+ },
+ "te_tax_ig_gov": {
+  "en": "In Government",
+  "zh": "执政"
+ },
+ "te_tax_ig_gov_tt": {
+  "en": "Groups in government back the government's bill.",
+  "zh": "执政的集团会支持政府的议案。"
+ },
+ "te_tax_ig_ideo": {
+  "en": "Views on Taxation",
+  "zh": "对赋税的看法"
+ },
+ "te_tax_ig_ideo_tt": {
+  "en": "The group's view of progressive taxation, from its stances on the taxation laws, set against whether the bill makes taxes more or less progressive.",
+  "zh": "该集团对累进税制的看法，来自它对各项税制法律的立场，并与议案使税收更累进还是更不累进相对照。"
+ },
+ "te_tax_ig_mat": {
+  "en": "Cost to Members",
+  "zh": "成员负担"
+ },
+ "te_tax_ig_mat_tt": {
+  "en": "The score counts what the bill's changes cost the group's members, weighted by how much of each tax they pay. Taxing a good counts as a higher consumption tax. Staples count most and luxuries least. Relief the bill grants counts for the members it relieves: agricultural relief for rural folk and landowners, and regional relief for every group, though less for industrialists and the petty bourgeoisie.",
+  "zh": "得分计入议案的变更给该集团成员带来的代价，按他们所缴各项税收的比重加权。对某种商品征税按提高消费税计算。必需品权重最高，奢侈品最低。议案授予的减免会计入受益的成员：农业减免计入乡村民众和地主，地区减免计入每个集团，但对实业家和小市民较少。"
+ },
+ "te_tax_ig_offer_commits": {
+  "en": "In return it commits to the bill.",
+  "zh": "作为回报，它会表态支持议案。"
+ },
+ "te_tax_ig_offer_est_agrel": {
+  "en": "Revenue: reduces collections from agricultural wages. This is not estimated.",
+  "zh": "收入：减少农业工资的征收额。此项不予估算。"
+ },
+ "te_tax_ig_offer_est_cons": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.PredictConsumptionTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_cons') )|+K]#! a week against the bill.",
+  "zh": "收入：相对议案约每周@money!#v [Multiply_CFixedPoint( Country.PredictConsumptionTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_cons') )|+K]#!。"
+ },
+ "te_tax_ig_offer_est_div": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.PredictDividendsTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_div') )|+K]#! a week against the bill.",
+  "zh": "收入：相对议案约每周@money!#v [Multiply_CFixedPoint( Country.PredictDividendsTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_div') )|+K]#!。"
+ },
+ "te_tax_ig_offer_est_head": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_head') )|+K]#! a week against the bill.",
+  "zh": "收入：相对议案约每周@money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_head') )|+K]#!。"
+ },
+ "te_tax_ig_offer_est_head_shared": {
+  "en": "Revenue: between @money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_head') )|+K]#! and @money!#v 0#! a week against the bill: rural assessment and head tax share one Budget line, and today's receipts do not say how they divide.",
+  "zh": "收入：相对议案每周在@money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_head') )|+K]#!与@money!#v 0#!之间：乡村田赋和人头税共用同一财政栏目，目前的收入并不能说明二者如何划分。"
+ },
+ "te_tax_ig_offer_est_land": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_land') )|+K]#! a week against the bill.",
+  "zh": "收入：相对议案约每周@money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_land') )|+K]#!。"
+ },
+ "te_tax_ig_offer_est_land_shared": {
+  "en": "Revenue: between @money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_land') )|+K]#! and @money!#v 0#! a week against the bill: rural assessment and head tax share one Budget line, and today's receipts do not say how they divide.",
+  "zh": "收入：相对议案每周在@money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_land') )|+K]#!与@money!#v 0#!之间：乡村田赋和人头税共用同一财政栏目，目前的收入并不能说明二者如何划分。"
+ },
+ "te_tax_ig_offer_est_nobase": {
+  "en": "Revenue: no current base — estimate unavailable.",
+  "zh": "收入：没有当前基数——无法估算。"
+ },
+ "te_tax_ig_offer_est_untax": {
+  "en": "Revenue: the effect depends on how much pops buy of this good. This is not estimated.",
+  "zh": "收入：其效果取决于人群购买此商品的数量。此项不予估算。"
+ },
+ "te_tax_ig_offer_est_wage": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.GetIncomeTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_wage') )|+K]#! a week against the bill.",
+  "zh": "收入：相对议案约每周@money!#v [Multiply_CFixedPoint( Country.GetIncomeTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_wage') )|+K]#!。"
+ },
+ "te_tax_ig_offer_less": {
+  "en": "In return, the group will oppose the bill less. It commits only if its score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "zh": "作为回报，该集团将减轻对议案的反对。只有得分达到#v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!，它才会表态支持。"
+ },
+ "te_tax_ig_offer_lifts": {
+  "en": "In return, the group's score rises. The group commits only if the score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "zh": "作为回报，该集团的得分会上升。只有得分达到#v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!，该集团才会表态支持。"
+ },
+ "te_tax_ig_offer_tt": {
+  "en": "What the group asks for its support. Accepting makes a new revision: debate starts again and every group weighs it afresh, so a concession to one group can cost another's commitment. A group makes one offer a revision, never the same change twice in one bill and one promise a bill. A promise binds only if the bill passes.",
+  "zh": "该集团为换取支持而提出的要求。接受会产生新的修订版：辩论重新开始，每个集团都会重新权衡，因此对一个集团的让步可能让另一个集团不再表态支持。每个集团每个修订版只提出一个条件，同一项议案中绝不会两次提出相同的变更，每项议案至多一项承诺。承诺只有在议案通过时才具有约束力。"
+ },
+ "te_tax_ig_prom": {
+  "en": "Promises",
+  "zh": "承诺"
+ },
+ "te_tax_ig_prom_tt": {
+  "en": "Promises accepted under this bill. One made to this group counts while it stays on the bill, less if it only keeps what the group already has. Another group's promise of schools or health care counts for or against this group by its view of a country with none.",
+  "zh": "在此议案下接受的承诺。向该集团作出的承诺，只要还留在议案上就会计入，若只是维持该集团已有之物则计入较少。别的集团获得的学校或医疗承诺，会根据该集团对一个没有这些设施的国家的看法，对它产生有利或不利的影响。"
+ },
+ "te_tax_ig_score_tt": {
+  "en": "The group's score for the bill, from −100 to +100: the sum of its reasons.\\n$te_tax_ig_mat$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_mat')|=+0]\\n$te_tax_ig_ideo$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_ideo')|=+0]\\n$te_tax_ig_fisc$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_fisc')|=+0]\\n$te_tax_ig_gov$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_gov')|=+0]\\n$te_tax_ig_trust$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_trust')|=+0]\\n$te_tax_ig_prom$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_prom')|=+0]",
+  "zh": "该集团对议案的得分，范围从−100到+100：各项理由之和。\\n$te_tax_ig_mat$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_mat')|=+0]\\n$te_tax_ig_ideo$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_ideo')|=+0]\\n$te_tax_ig_fisc$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_fisc')|=+0]\\n$te_tax_ig_gov$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_gov')|=+0]\\n$te_tax_ig_trust$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_trust')|=+0]\\n$te_tax_ig_prom$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_prom')|=+0]"
+ },
+ "te_tax_ig_stance_1": {
+  "en": "#G Committed#!",
+  "zh": "#G 已表态#!"
+ },
+ "te_tax_ig_stance_2": {
+  "en": "Persuadable",
+  "zh": "可争取"
+ },
+ "te_tax_ig_stance_3": {
+  "en": "#R Opposed#!",
+  "zh": "#R 反对#!"
+ },
+ "te_tax_ig_stance_4": {
+  "en": "#R Red Line#!",
+  "zh": "#R 红线#!"
+ },
+ "te_tax_ig_stance_5": {
+  "en": "Marginal",
+  "zh": "边缘"
+ },
+ "te_tax_ig_stance_tt": {
+  "en": "Committed: counts toward passage for this revision. Persuadable: scores 0 or more, short of the #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! that commits. Opposed: scores below 0. Red line: scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below. Marginal: too little clout to count either way. Scores are weighed again every month. If the bill passes, every group scoring below 0 that has not committed disapproves of the government for a while.",
+  "zh": "已表态：计入本修订版的通过。可争取：得分在0或以上，但未达到表态所需的#v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!。反对：得分低于0。红线：得分在#v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#!或以下。边缘：势力太小，无论哪边都不计入。得分每月重新权衡。若议案通过，所有得分低于0且未表态的集团都会在一段时间内不满政府。"
+ },
+ "te_tax_ig_trust": {
+  "en": "Trust",
+  "zh": "信任"
+ },
+ "te_tax_ig_trust_tt": {
+  "en": "The group's trust in the government's word: each promise kept with it raises this, and each one broken or renegotiated lowers it. A kept promise that only maintained what the group already had does not raise it. After #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! months without either, it fades a step back toward neutral.",
+  "zh": "该集团对政府一言九鼎的信任：对其兑现的每项承诺都会使其上升，每项被违背或重新协商的承诺都会使其下降。仅仅维持了该集团已有之物的承诺不会使其上升。#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#!个月内两者都没有发生，信任会向中立方向回落一档。"
+ },
+ "te_tax_inst_cons": {
+  "en": "Consumption Tax",
+  "zh": "消费税"
+ },
+ "te_tax_inst_cons_tt": {
+  "en": "The [concept_consumption_tax] rate on every good on the taxed goods list, paid when pops buy it.",
+  "zh": "对税法征税商品清单上每种商品征收的[concept_consumption_tax]税率，在人群购买时缴纳。"
+ },
+ "te_tax_inst_div": {
+  "en": "Dividend Tax",
+  "zh": "股息税"
+ },
+ "te_tax_inst_div_tt": {
+  "en": "Taxes the dividends paid to pops who own private buildings. Collected as [concept_budget_dividends_taxes].",
+  "zh": "对拥有私人建筑的人群所获股息征税。以[concept_budget_dividends_taxes]形式征收。"
+ },
+ "te_tax_inst_head": {
+  "en": "Head Tax",
+  "zh": "人头税"
+ },
+ "te_tax_inst_head_tt": {
+  "en": "Taxes working adults who pay no rural assessment. Collected as [concept_budget_per_capita_taxes].",
+  "zh": "对不缴纳农村评税的在职劳力征税。以[concept_budget_per_capita_taxes]形式征收。"
+ },
+ "te_tax_inst_land": {
+  "en": "Rural Assessment",
+  "zh": "乡村田赋"
+ },
+ "te_tax_inst_land_tt": {
+  "en": "Taxes peasants and farmers working agricultural buildings, who then pay no head tax. Collected as [concept_budget_land_taxes].",
+  "zh": "对从事农业建筑工作的农民和农场主征税，这些人群随后不再缴纳人头税。以[concept_budget_land_taxes]形式征收。"
+ },
+ "te_tax_inst_wage": {
+  "en": "Wage Tax",
+  "zh": "工资税"
+ },
+ "te_tax_inst_wage_tt": {
+  "en": "Taxes the wages of employed pops. Collected as [concept_budget_income_taxes].",
+  "zh": "对在职人群的工资征税。以[concept_budget_income_taxes]形式征收。"
+ },
+ "te_tax_lt_col_range": {
+  "en": "Range",
+  "zh": "范围"
+ },
+ "te_tax_lt_col_range_tt": {
+  "en": "From no tax up to the taxation law's rate at a Very High tax level. A dividend tax under a law that levies none goes up to $te_tax_lt_extra_cap_div$.",
+  "zh": "从不征税，到税制法律在极高税收水平下所定的税率。在不征股息税的法律下，股息税至多可达$te_tax_lt_extra_cap_div$。"
+ },
+ "te_tax_lt_col_rate": {
+  "en": "Rate",
+  "zh": "税率"
+ },
+ "te_tax_lt_col_step": {
+  "en": "Step",
+  "zh": "档位"
+ },
+ "te_tax_lt_col_step_tt": {
+  "en": "The lowest tax level whose rate under the taxation law is at or above this rate. The highest step among the country's taxes is its tax level.",
+  "zh": "税制法律下税率不低于该税率的最低税收水平。国家各项税收中最高的档位即为其税收水平。"
+ },
+ "te_tax_lt_header": {
+  "en": "Tax Rates",
+  "zh": "税率"
+ },
+ "te_tax_lt_how_ai": {
+  "en": "AI countries keep choosing their tax level as in the base game, and their taxes follow it: every tax at the law's rate for that level. Under a law that levies no dividend tax they also levy the low one, at $law_proportional_taxation$'s rate for that level up to $te_tax_lt_extra_cap_div$. Their interest groups react to each change as yours do.",
+  "zh": "AI国家仍像基础游戏那样选择其税收水平，其各项税收随之而定：每项税收都按法律在该税收水平下的税率征收。在不征股息税的法律下，它们还会征收低额股息税，税率取$law_proportional_taxation$在该税收水平下的税率，至多$te_tax_lt_extra_cap_div$。它们的利益集团会像对你的税收一样对每次调整作出反应。"
+ },
+ "te_tax_lt_how_groups": {
+  "en": "Each change draws a reaction from every interest group, by how much of the tax its members pay and by its views on taxation. A reaction that pleases a group counts half as much as one that angers it. Reactions add up to at most ±10 approval and fade by about a third each month.",
+  "zh": "每次调整都会引起每个利益集团的反应，取决于其成员所缴该税的比重及其对赋税的看法。令集团满意的反应，其分量只有令其愤怒的反应的一半。反应累计至多±10支持度，并每月消退约三分之一。"
+ },
+ "te_tax_lt_how_header": {
+  "en": "How the Light Tax Code Works",
+  "zh": "轻量税法如何运作"
+ },
+ "te_tax_lt_how_law": {
+  "en": "When you enact another taxation law, every rate moves into the new law's range. A tax the new law does not levy stops, a tax you had cut to nothing stays at nothing, and a tax it adds starts at the new law's rate for your current tax level. A low dividend tax stays when the new law levies no dividend tax either, and stops under $law_traditionalism$. No tax ends up above the new law's rate for your current tax level, so a change of law never raises your tax level.",
+  "zh": "当你颁布另一项税制法律时，每项税率都会移入新法律的范围。新法律不征的税会停止征收，你已降为零的税保持为零，新法律新增的税则从新法律在你当前税收水平下的税率起步。若新法律同样不征股息税，低额股息税会保留，在$law_traditionalism$下则会停止。任何税收都不会高于新法律在你当前税收水平下的税率，因此更换法律绝不会使你的税收水平上升。"
+ },
+ "te_tax_lt_how_level": {
+  "en": "Each rate sits on a step: the lowest tax level whose rate under your law is at or above it. Your tax level is the highest step among your taxes, and its legitimacy, radicalism and expected standard of living effects apply as in the base game. A tax below that step is collected at its own rate, so lowering a tax costs revenue but lowers the tax level only when no other tax shares its step.",
+  "zh": "每项税率都位于某一档：你的法律下税率不低于它的最低税收水平。你的税收水平就是你各项税收中最高的档位，其合法性、激进程度和预期生活水平的效果与基础游戏一致。低于该档位的税收按其自身税率征收，因此降低某项税会损失收入，但只有当没有其他税与它同处一档时，才会降低税收水平。"
+ },
+ "te_tax_lt_how_native": {
+  "en": "The tax level buttons on the Budget panel are grayed, because your rates set the tax level. You still choose which goods carry consumption tax, and tariffs and subsidies work as in the base game.",
+  "zh": "财政面板上的税收水平按钮是灰色的，因为税收水平由你的税率决定。你仍可选择哪些商品征收消费税，关税和补助金与基础游戏一致。"
+ },
+ "te_tax_lt_how_rates": {
+  "en": "Each tax your taxation law levies has a range, from no tax at all up to the rate the law sets at a Very High tax level. You move each tax in steps within that range, and collections follow a change within days. There are no bills and no debate.\\n\\nA law that levies no dividend tax ($law_consumption_based_taxation$, $law_land_based_taxation$ or $law_per_capita_based_taxation$) still lets you levy a low one, from nothing up to $te_tax_lt_extra_cap_div$, unless $law_traditionalism$ is in force. It starts at nothing, and its steps are $law_proportional_taxation$'s.",
+  "zh": "你的税制法律所征的每项税收都有一个范围，从完全不征税，到法律在极高税收水平下所定的税率。你可在此范围内按档调整每项税收，税款征收会在数日内随之调整。没有议案，也没有辩论。\\n\\n不征股息税的法律（$law_consumption_based_taxation$、$law_land_based_taxation$或$law_per_capita_based_taxation$）仍允许你征收低额股息税，从零到$te_tax_lt_extra_cap_div$，除非$law_traditionalism$生效。它从零起步，其档位与$law_proportional_taxation$相同。"
+ },
+ "te_tax_lt_how_relief": {
+  "en": "Groups also judge whom we spare. A group whose members pay taxes we keep below our tax level approves of the code for as long as we do. The approval is +1 at about one tax level of relief on the taxes the group pays, and +2 at about two. Each group still judges our taxation law itself as in the base game.",
+  "zh": "集团还会评判我们放过了谁。若某集团的成员所缴的税被我们压在税收水平以下，只要我们保持这一状态，该集团就会认可税法。当该集团所缴各项税收约减免一个税收水平时支持度为+1，约减免两个时为+2。每个集团仍像基础游戏那样评判我们的税制法律本身。"
+ },
+ "te_tax_lt_how_sub_groups": {
+  "en": "Interest Groups",
+  "zh": "利益集团"
+ },
+ "te_tax_lt_how_sub_level": {
+  "en": "Tax Level",
+  "zh": "税收水平"
+ },
+ "te_tax_lt_how_sub_native": {
+  "en": "The Budget Panel and the AI",
+  "zh": "财政面板与AI"
+ },
+ "te_tax_lt_how_sub_rates": {
+  "en": "Rates",
+  "zh": "税率"
+ },
+ "te_tax_lt_intro": {
+  "en": "Click − or + to move a tax one step, shift-click to set it to zero or to the highest rate it may reach under your taxation law.",
+  "zh": "点击−或+可将一项税调整一档，按住Shift点击可将其设为零，或设为你的税制法律下所能达到的最高税率。"
+ },
+ "te_tax_lt_law_other": {
+  "en": "Another law",
+  "zh": "其他法律"
+ },
+ "te_tax_lt_law_short_law_consumption_based_taxation": {
+  "en": "Consumption",
+  "zh": "消费"
+ },
+ "te_tax_lt_law_short_law_graduated_taxation": {
+  "en": "Graduated",
+  "zh": "累进"
+ },
+ "te_tax_lt_law_short_law_land_based_taxation": {
+  "en": "Land-Based",
+  "zh": "土地"
+ },
+ "te_tax_lt_law_short_law_per_capita_based_taxation": {
+  "en": "Per-Capita",
+  "zh": "人均"
+ },
+ "te_tax_lt_law_short_law_proportional_taxation": {
+  "en": "Proportional",
+  "zh": "比例"
+ },
+ "te_tax_lt_level_unset": {
+  "en": "Not set",
+  "zh": "未设定"
+ },
+ "te_tax_lt_not_levied": {
+  "en": "Not levied",
+  "zh": "不征收"
+ },
+ "te_tax_lt_ov_law": {
+  "en": "Taxation Law",
+  "zh": "税制法律"
+ },
+ "te_tax_lt_ov_law_tt": {
+  "en": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nThe taxation law in force. Each tax the law levies may be set anywhere from zero up to the law's rate at a Very High tax level. Collections follow a change within days. A tax the law does not levy stays at zero. The one exception is a low dividend tax of up to $te_tax_lt_extra_cap_div$ under a law that levies no dividend tax, unless $law_traditionalism$ is in force. Enacting another taxation law moves every rate into the new law's range.",
+  "zh": "#b [Country.GetCustom('te_tax_lt_law')]#!\\n现行的税制法律。该法律所征的每项税收都可设在从零到法律在极高税收水平下所定税率之间的任意位置。税款征收会在数日内随之调整。法律不征的税保持为零。唯一的例外是，在不征股息税的法律下可征至多$te_tax_lt_extra_cap_div$的低额股息税，除非$law_traditionalism$生效。颁布另一项税制法律会将每项税率移入新法律的范围。"
+ },
+ "te_tax_lt_ov_level": {
+  "en": "Tax Level",
+  "zh": "税收水平"
+ },
+ "te_tax_lt_ov_level_tt": {
+  "en": "The highest step any of the country's taxes sits on. Its legitimacy, radicalism and expected standard of living effects are the base game's. A tax below that step is still collected at its own rate.\\n\\nSet by: [Country.GetCustom('te_tax_lt_setter')], a tax on the tax level's step. Lowering it lowers the tax level, unless another tax sits on the same step.",
+  "zh": "国家各项税收所处的最高档位。其合法性、激进程度和预期生活水平的效果与基础游戏一致。低于该档位的税收仍按其自身税率征收。\\n\\n决定者：[Country.GetCustom('te_tax_lt_setter')]，即处于税收水平档位上的一项税。降低它会降低税收水平，除非另有一项税与它同处一档。"
+ },
+ "te_tax_lt_row_cons_tt": {
+  "en": "$te_tax_inst_cons_tt$ Which goods carry it is chosen on the Budget panel, as in the base game.",
+  "zh": "$te_tax_inst_cons_tt$对哪些商品征收，与基础游戏一样在财政面板上选择。"
+ },
+ "te_tax_lt_tt_above_min": {
+  "en": "The tax is above zero.",
+  "zh": "这项税高于零。"
+ },
+ "te_tax_lt_tt_below_max": {
+  "en": "The tax is below the highest rate it may reach under your taxation law.",
+  "zh": "这项税低于你的税制法律下所能达到的最高税率。"
+ },
+ "te_tax_lt_tt_level_falls": {
+  "en": "#P Your tax level falls:#! no other tax sits on this step.",
+  "zh": "#P 你的税收水平将下降：#!没有其他税处于这一档。"
+ },
+ "te_tax_lt_tt_level_rises": {
+  "en": "#N Your tax level rises:#! this becomes your heaviest tax.",
+  "zh": "#N 你的税收水平将上升：#!这将成为你最重的一项税。"
+ },
+ "te_tax_lt_tt_levied": {
+  "en": "This tax can be levied under your taxation law.",
+  "zh": "在你的税制法律下可以征收这项税。"
+ },
+ "te_tax_lt_tt_step_down": {
+  "en": "Lowers this tax by one step.",
+  "zh": "将这项税降低一档。"
+ },
+ "te_tax_lt_tt_step_max": {
+  "en": "Raises this tax to the highest rate it may reach under your taxation law.",
+  "zh": "将这项税提高到你的税制法律下所能达到的最高税率。"
+ },
+ "te_tax_lt_tt_step_min": {
+  "en": "Lowers this tax to zero.",
+  "zh": "将这项税降为零。"
+ },
+ "te_tax_lt_tt_step_up": {
+  "en": "Raises this tax by one step.",
+  "zh": "将这项税提高一档。"
+ },
+ "te_tax_none": {
+  "en": "None",
+  "zh": "无"
+ },
+ "te_tax_obl_broken_modifier": {
+  "en": "Broken Tax Promise",
+  "zh": "被违背的税收承诺"
+ },
+ "te_tax_obl_broken_modifier_desc": {
+  "en": "The government broke a promise it made this group to pass a tax bill.",
+  "zh": "政府违背了为通过税收议案而向该集团作出的承诺。"
+ },
+ "te_tax_obl_header": {
+  "en": "Promises",
+  "zh": "承诺"
+ },
+ "te_tax_obl_ig_none": {
+  "en": "An interest group",
+  "zh": "某个利益集团"
+ },
+ "te_tax_obl_ig_tt": {
+  "en": "The [concept_interest_group] the promise was made to. It approves of the government when the promise is kept, and disapproves when it is broken or renegotiated.",
+  "zh": "获得承诺的[concept_interest_group]。承诺兑现时，它会认可政府；承诺被违背或重新协商时，它会不满政府。"
+ },
+ "te_tax_obl_kept_modifier": {
+  "en": "Kept Tax Promise",
+  "zh": "已兑现的税收承诺"
+ },
+ "te_tax_obl_kept_modifier_desc": {
+  "en": "The government kept a promise it made this group to pass a tax bill.",
+  "zh": "政府兑现了为通过税收议案而向该集团作出的承诺。"
+ },
+ "te_tax_obl_mode_maintain": {
+  "en": "Maintain:",
+  "zh": "维持："
+ },
+ "te_tax_obl_mode_reach": {
+  "en": "Reach:",
+  "zh": "达到："
+ },
+ "te_tax_obl_renegotiate": {
+  "en": "Renegotiate",
+  "zh": "重新协商"
+ },
+ "te_tax_obl_renegotiated_modifier": {
+  "en": "Renegotiated Tax Promise",
+  "zh": "重新协商的税收承诺"
+ },
+ "te_tax_obl_renegotiated_modifier_desc": {
+  "en": "The government asked to be released from a promise it made this group to pass a tax bill.",
+  "zh": "政府请求解除其为通过税收议案而向该集团作出的承诺。"
+ },
+ "te_tax_obl_st_bound": {
+  "en": "Binds when its bill takes effect",
+  "zh": "议案生效时具有约束力"
+ },
+ "te_tax_obl_st_due_1": {
+  "en": "Deliver by #v [Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_mo')|0]#!",
+  "zh": "须在#v [Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_mo')|0]#!前完成"
+ },
+ "te_tax_obl_st_due_2": {
+  "en": "Deliver by #v [Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_mo')|0]#!",
+  "zh": "须在#v [Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_mo')|0]#!前完成"
+ },
+ "te_tax_obl_st_due_3": {
+  "en": "Deliver by #v [Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_mo')|0]#!",
+  "zh": "须在#v [Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_mo')|0]#!前完成"
+ },
+ "te_tax_obl_st_due_4": {
+  "en": "Deliver by #v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!",
+  "zh": "须在#v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!前完成"
+ },
+ "te_tax_obl_st_failing_1": {
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
+  "zh": "#R 未达标#!#v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#!/#v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#!个月。保持至#v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!"
+ },
+ "te_tax_obl_st_failing_2": {
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
+  "zh": "#R 未达标#!#v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#!/#v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#!个月。保持至#v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!"
+ },
+ "te_tax_obl_st_failing_3": {
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!",
+  "zh": "#R 未达标#!#v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#!/#v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#!个月。保持至#v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!"
+ },
+ "te_tax_obl_st_failing_4": {
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!",
+  "zh": "#R 未达标#!#v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#!/#v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#!个月。保持至#v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!"
+ },
+ "te_tax_obl_st_maint_1": {
+  "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
+  "zh": "已完成；保持至#v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!"
+ },
+ "te_tax_obl_st_maint_2": {
+  "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
+  "zh": "已完成；保持至#v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!"
+ },
+ "te_tax_obl_st_maint_3": {
+  "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!",
+  "zh": "已完成；保持至#v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!"
+ },
+ "te_tax_obl_st_maint_4": {
+  "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!",
+  "zh": "已完成；保持至#v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!"
+ },
+ "te_tax_obl_st_pending": {
+  "en": "Pending: binds if the bill passes",
+  "zh": "待定：议案通过则具有约束力"
+ },
+ "te_tax_obl_st_surplus_1": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_o1_streak')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months in surplus, by #v [Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_o1_streak')|0]#!/#v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!个月处于盈余，期限#v [Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_mo')|0]#!"
+ },
+ "te_tax_obl_st_surplus_2": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_o2_streak')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months in surplus, by #v [Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_o2_streak')|0]#!/#v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!个月处于盈余，期限#v [Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_mo')|0]#!"
+ },
+ "te_tax_obl_st_surplus_3": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_o3_streak')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months in surplus, by #v [Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_o3_streak')|0]#!/#v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!个月处于盈余，期限#v [Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_mo')|0]#!"
+ },
+ "te_tax_obl_st_surplus_4": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_o4_streak')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months in surplus, by #v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_o4_streak')|0]#!/#v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!个月处于盈余，期限#v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!"
+ },
+ "te_tax_obl_state_tt": {
+  "en": "Pending: binds only if this revision of the bill passes. Bound: starts when its bill takes effect. Then it must be delivered by its deadline and kept for its term, checked on the 1st of every month. Once in force it can be renegotiated. Breaking it never repeals the bill.",
+  "zh": "待定：只有议案的这一修订版通过，才具有约束力。已生效：自其议案生效时起算。随后须在期限前完成，并在任期内保持，每月1日检查。一旦生效，可以重新协商。违背承诺绝不会废止议案。"
+ },
+ "te_tax_obl_what_bureaucracy": {
+  "en": "No [concept_bureaucracy] deficit",
+  "zh": "无[concept_bureaucracy]赤字"
+ },
+ "te_tax_obl_what_fiscal": {
+  "en": "Fixed income above fixed expenses",
+  "zh": "固定收入高于固定支出"
+ },
+ "te_tax_obl_what_inst_1": {
+  "en": "[Country.GetCustom('te_tax_obl_inst_1')] at level #v [Country.MakeScope.ScriptValue('te_tax_view_o1_target')|0]#!",
+  "zh": "[Country.GetCustom('te_tax_obl_inst_1')]达到#v [Country.MakeScope.ScriptValue('te_tax_view_o1_target')|0]#!级"
+ },
+ "te_tax_obl_what_inst_2": {
+  "en": "[Country.GetCustom('te_tax_obl_inst_2')] at level #v [Country.MakeScope.ScriptValue('te_tax_view_o2_target')|0]#!",
+  "zh": "[Country.GetCustom('te_tax_obl_inst_2')]达到#v [Country.MakeScope.ScriptValue('te_tax_view_o2_target')|0]#!级"
+ },
+ "te_tax_obl_what_inst_3": {
+  "en": "[Country.GetCustom('te_tax_obl_inst_3')] at level #v [Country.MakeScope.ScriptValue('te_tax_view_o3_target')|0]#!",
+  "zh": "[Country.GetCustom('te_tax_obl_inst_3')]达到#v [Country.MakeScope.ScriptValue('te_tax_view_o3_target')|0]#!级"
+ },
+ "te_tax_obl_what_inst_4": {
+  "en": "[Country.GetCustom('te_tax_obl_inst_4')] at level #v [Country.MakeScope.ScriptValue('te_tax_view_o4_target')|0]#!",
+  "zh": "[Country.GetCustom('te_tax_obl_inst_4')]达到#v [Country.MakeScope.ScriptValue('te_tax_view_o4_target')|0]#!级"
+ },
+ "te_tax_obl_what_none": {
+  "en": "A promise",
+  "zh": "一项承诺"
+ },
+ "te_tax_obl_what_tt": {
+  "en": "What was promised. Reach: something the country did not have when the promise was made. Maintain: something it already had, which it promised to keep. Only what has happened counts: an institution's level is the level it has reached, not the one it is growing to.",
+  "zh": "所许诺的内容。达到：作出承诺时该国尚不具备的事物。维持：该国已有、并承诺保持的事物。只有已经发生的才算数：机构的等级是它已达到的等级，而非它正在成长到的等级。"
+ },
+ "te_tax_obl_what_wages_high": {
+  "en": "[concept_budget_military_wages] at $expense_level_high$ or lower",
+  "zh": "[concept_budget_military_wages]为$expense_level_high$或更低"
+ },
+ "te_tax_obl_what_wages_low": {
+  "en": "[concept_budget_military_wages] at $expense_level_low$ or lower",
+  "zh": "[concept_budget_military_wages]为$expense_level_low$或更低"
+ },
+ "te_tax_obl_what_wages_medium": {
+  "en": "[concept_budget_military_wages] at $expense_level_medium$ or lower",
+  "zh": "[concept_budget_military_wages]为$expense_level_medium$或更低"
+ },
+ "te_tax_obl_what_wages_very_high": {
+  "en": "[concept_budget_military_wages] at $expense_level_very_high$ or lower",
+  "zh": "[concept_budget_military_wages]为$expense_level_very_high$或更低"
+ },
+ "te_tax_obl_what_wages_very_low": {
+  "en": "[concept_budget_military_wages] at $expense_level_very_low$ or lower",
+  "zh": "[concept_budget_military_wages]为$expense_level_very_low$或更低"
+ },
+ "te_tax_offer_agrel": {
+  "en": "Add a band of agricultural relief.",
+  "zh": "增加一档农业减免。"
+ },
+ "te_tax_offer_cut_cons": {
+  "en": "Raise the $te_tax_inst_cons$ one step less.",
+  "zh": "将$te_tax_inst_cons$少提高一档。"
+ },
+ "te_tax_offer_cut_div": {
+  "en": "Raise the $te_tax_inst_div$ one step less.",
+  "zh": "将$te_tax_inst_div$少提高一档。"
+ },
+ "te_tax_offer_cut_head": {
+  "en": "Raise the $te_tax_inst_head$ one step less.",
+  "zh": "将$te_tax_inst_head$少提高一档。"
+ },
+ "te_tax_offer_cut_land": {
+  "en": "Raise the $te_tax_inst_land$ one step less.",
+  "zh": "将$te_tax_inst_land$少提高一档。"
+ },
+ "te_tax_offer_cut_wage": {
+  "en": "Raise the $te_tax_inst_wage$ one step less.",
+  "zh": "将$te_tax_inst_wage$少提高一档。"
+ },
+ "te_tax_offer_none": {
+  "en": "No offer.",
+  "zh": "无条件。"
+ },
+ "te_tax_offer_prom_bureaucracy": {
+  "en": "Promise to end the [concept_bureaucracy] deficit and keep it ended.",
+  "zh": "承诺消除[concept_bureaucracy]赤字并保持无赤字。"
+ },
+ "te_tax_offer_prom_bureaucracy_maint": {
+  "en": "Promise to keep the [concept_bureaucracy] out of deficit.",
+  "zh": "承诺使[concept_bureaucracy]保持无赤字。"
+ },
+ "te_tax_offer_prom_fiscal": {
+  "en": "Promise to bring fixed income above fixed expenses and keep it there.",
+  "zh": "承诺使固定收入高于固定支出并保持这一状态。"
+ },
+ "te_tax_offer_prom_fiscal_maint": {
+  "en": "Promise to keep fixed income above fixed expenses.",
+  "zh": "承诺使固定收入保持高于固定支出。"
+ },
+ "te_tax_offer_prom_health": {
+  "en": "Promise $institution_health_system$ one level higher than it stands.",
+  "zh": "承诺使$institution_health_system$比现有等级高一级。"
+ },
+ "te_tax_offer_prom_health_maint": {
+  "en": "Promise to keep $institution_health_system$ at the level it has reached.",
+  "zh": "承诺使$institution_health_system$保持在已达到的等级。"
+ },
+ "te_tax_offer_prom_schools": {
+  "en": "Promise $institution_schools$ one level higher than it stands.",
+  "zh": "承诺使$institution_schools$比现有等级高一级。"
+ },
+ "te_tax_offer_prom_schools_maint": {
+  "en": "Promise to keep $institution_schools$ at the level it has reached.",
+  "zh": "承诺使$institution_schools$保持在已达到的等级。"
+ },
+ "te_tax_open_budget": {
+  "en": "Open Budget",
+  "zh": "打开财政面板"
+ },
+ "te_tax_open_budget_tt": {
+  "en": "Opens the Budget panel on its Tax Code tab, which shows these panels.",
+  "zh": "打开财政面板的税法标签页，这些面板就显示在那里。"
+ },
+ "te_tax_open_journal_tt": {
+  "en": "Opens $je_tax_code$ in the journal, which shows these same panels.",
+  "zh": "在日志中打开$je_tax_code$，其中显示相同的面板。"
+ },
+ "te_tax_ov_bill_blocked": {
+  "en": "#R Blocked#!",
+  "zh": "#R 受阻#!"
+ },
+ "te_tax_ov_bill_debating": {
+  "en": "Debating",
+  "zh": "辩论中"
+ },
+ "te_tax_ov_bill_head_tt": {
+  "en": "Revision #v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!, from #v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!.",
+  "zh": "第#v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!修订版，自#v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!起。"
+ },
+ "te_tax_ov_bill_month": {
+  "en": "#R Month has come#!",
+  "zh": "#R 月份已到#!"
+ },
+ "te_tax_ov_bill_none_tt": {
+  "en": "No bill is under debate. Introducing a draft makes it one.",
+  "zh": "没有议案在辩论中。提出草案会使其成为议案。"
+ },
+ "te_tax_ov_bill_offers": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_offers_open')|0]#! offers waiting",
+  "zh": "有#v [Country.MakeScope.ScriptValue('te_tax_view_offers_open')|0]#!项条件待处理"
+ },
+ "te_tax_ov_bill_offers_tt": {
+  "en": "Revision #v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!, from #v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!. #v [Country.MakeScope.ScriptValue('te_tax_view_offers_open')|0]#! [Concept('concept_interest_group','$concept_interest_groups|q$')] have an offer waiting on their card.",
+  "zh": "第#v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!修订版，自#v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!起。有#v [Country.MakeScope.ScriptValue('te_tax_view_offers_open')|0]#!个[Concept('concept_interest_group','$concept_interest_groups|q$')]在其卡片上留有待处理的条件。"
+ },
+ "te_tax_ov_bill_ready": {
+  "en": "#G Can pass#!",
+  "zh": "#G 可通过#!"
+ },
+ "te_tax_ov_bill_ready_tt": {
+  "en": "Revision #v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!, from #v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!. Every condition for passage is met: committed groups hold #v [Country.MakeScope.ScriptValue('te_tax_view_committed_share')|%0]#! of the clout, more than the [Country.MakeScope.ScriptValue('te_tax_view_passage_share')|%0] it needs.",
+  "zh": "第#v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!修订版，自#v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!起。通过的所有条件均已满足：表态支持的集团掌握了#v [Country.MakeScope.ScriptValue('te_tax_view_committed_share')|%0]#!的势力，超过所需的[Country.MakeScope.ScriptValue('te_tax_view_passage_share')|%0]。"
+ },
+ "te_tax_ov_bill_short": {
+  "en": "#R Short of support#!",
+  "zh": "#R 支持不足#!"
+ },
+ "te_tax_ov_code_next": {
+  "en": "Next: #v [Country.MakeScope.ScriptValue('te_tax_view_next_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_next_month_mo')|0]#!",
+  "zh": "下次：#v [Country.MakeScope.ScriptValue('te_tax_view_next_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_next_month_mo')|0]#!"
+ },
+ "te_tax_ov_code_next_tt": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_next_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_next_month_mo')|0]#!, when [Country.GetCustom('te_tax_ov_next_what')]",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_next_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_next_month_mo')|0]#!，届时[Country.GetCustom('te_tax_ov_next_what')]"
+ },
+ "te_tax_ov_code_quiet": {
+  "en": "No change due",
+  "zh": "无待生效的变更"
+ },
+ "te_tax_ov_code_tt": {
+  "en": "The code's version rises by one at every change to it: a passed bill taking effect, a temporary rate expiring, the carry-over from the taxation law.\\n\\nNext change: [SelectLocalization( GetScriptedGui('te_tax_show_next_change_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_ov_code_next_tt', 'te_tax_ov_next_change_none' )]\\nLast change: [SelectLocalization( GetScriptedGui('te_tax_show_last_change_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_ov_last_change_value', 'te_tax_none' )]\\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_month'), '(CFixedPoint)-1' ), 'te_tax_ov_snapshot_none_tt', 'te_tax_ov_snapshot_value_tt' )]",
+  "zh": "税法的版本在每次变更时加一：已通过的议案生效、临时税率到期、从税制法律移入。\\n\\n下次变更：[SelectLocalization( GetScriptedGui('te_tax_show_next_change_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_ov_code_next_tt', 'te_tax_ov_next_change_none' )]\\n上次变更：[SelectLocalization( GetScriptedGui('te_tax_show_last_change_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_ov_last_change_value', 'te_tax_none' )]\\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_month'), '(CFixedPoint)-1' ), 'te_tax_ov_snapshot_none_tt', 'te_tax_ov_snapshot_value_tt' )]"
+ },
+ "te_tax_ov_code_word": {
+  "en": "Version #v [Country.MakeScope.ScriptValue('te_tax_view_code_version')|0]#!",
+  "zh": "版本#v [Country.MakeScope.ScriptValue('te_tax_view_code_version')|0]#!"
+ },
+ "te_tax_ov_draft": {
+  "en": "Draft Reform",
+  "zh": "改革草案"
+ },
+ "te_tax_ov_draft_accept": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_tax_view_dr_rebase_count')|0] to accept#!",
+  "zh": "#R 待接受：[Country.MakeScope.ScriptValue('te_tax_view_dr_rebase_count')|0]#!"
+ },
+ "te_tax_ov_draft_blocked": {
+  "en": "#R Blocked#!",
+  "zh": "#R 受阻#!"
+ },
+ "te_tax_ov_draft_head_tt": {
+  "en": "The draft takes effect from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!.",
+  "zh": "草案自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起生效。"
+ },
+ "te_tax_ov_draft_none_tt": {
+  "en": "No draft is open. Draft a Reform starts one. A draft changes nothing until it is introduced as a [concept_tax_bill], passes and takes effect.",
+  "zh": "没有开放的草案。“起草改革”会开启一份草案。草案在作为[concept_tax_bill]提出、通过并生效之前，不会改变任何东西。"
+ },
+ "te_tax_ov_draft_open": {
+  "en": "Open",
+  "zh": "公开"
+ },
+ "te_tax_ov_draft_ready": {
+  "en": "Ready",
+  "zh": "就绪"
+ },
+ "te_tax_ov_draft_ready_tt": {
+  "en": "The draft takes effect from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#! and is ready: introduce it as a [concept_tax_bill], or revise the bill under debate with it.",
+  "zh": "草案自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起生效，且已就绪：可将其作为[concept_tax_bill]提出，或用它来修订正在辩论的议案。"
+ },
+ "te_tax_ov_draft_rebase_tt": {
+  "en": "The draft takes effect from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!. #R Changed since drafted:#! a passed bill or an outside change moved #v [Country.MakeScope.ScriptValue('te_tax_view_dr_rebase_count')|0]#! of its changes. Accept each at the top of Draft Reform.",
+  "zh": "草案自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起生效。#R 起草后已变更：#!已通过的议案或外部变更改动了它的#v [Country.MakeScope.ScriptValue('te_tax_view_dr_rebase_count')|0]#!项变更。请在“改革草案”顶部逐项接受。"
+ },
+ "te_tax_ov_draft_soon": {
+  "en": "#R Too soon#!",
+  "zh": "#R 为时过早#!"
+ },
+ "te_tax_ov_draft_value": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起"
+ },
+ "te_tax_ov_next_change_none": {
+  "en": "None scheduled",
+  "zh": "无计划变更"
+ },
+ "te_tax_ov_next_what_bill": {
+  "en": "a passed bill takes effect",
+  "zh": "一项已通过的议案生效"
+ },
+ "te_tax_ov_next_what_none": {
+  "en": "a scheduled change takes effect",
+  "zh": "一项计划中的变更生效"
+ },
+ "te_tax_ov_next_what_sunset_cons": {
+  "en": "the temporary consumption tax rate expires",
+  "zh": "临时消费税率到期"
+ },
+ "te_tax_ov_next_what_sunset_div": {
+  "en": "the temporary dividend tax rate expires",
+  "zh": "临时股息税率到期"
+ },
+ "te_tax_ov_next_what_sunset_head": {
+  "en": "the temporary head tax expires",
+  "zh": "临时人头税到期"
+ },
+ "te_tax_ov_next_what_sunset_land": {
+  "en": "the temporary rural assessment expires",
+  "zh": "临时乡村田赋到期"
+ },
+ "te_tax_ov_next_what_sunset_wage": {
+  "en": "the temporary wage tax rate expires",
+  "zh": "临时工资税率到期"
+ },
+ "te_tax_ov_none": {
+  "en": "None",
+  "zh": "无"
+ },
+ "te_tax_ov_obl_binding": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#! binding",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!项已生效"
+ },
+ "te_tax_ov_obl_due": {
+  "en": "Due #v [Country.MakeScope.ScriptValue('te_tax_view_obl_next_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_obl_next_due_mo')|0]#!",
+  "zh": "须在#v [Country.MakeScope.ScriptValue('te_tax_view_obl_next_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_obl_next_due_mo')|0]#!前完成"
+ },
+ "te_tax_ov_obl_failing": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0] failing#!",
+  "zh": "#R [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]项未达标#!"
+ },
+ "te_tax_ov_obl_ontrack": {
+  "en": "On track",
+  "zh": "进展顺利"
+ },
+ "te_tax_ov_obl_pending": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#! pending",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!项待定"
+ },
+ "te_tax_ov_obligations": {
+  "en": "Promises",
+  "zh": "承诺"
+ },
+ "te_tax_ov_obligations_tt": {
+  "en": "The government made these promises to [Concept('concept_interest_group','$concept_interest_groups|q$')] to pass its tax bills. A pending promise binds only if its bill passes. A binding promise is checked on the 1st of every month until it is kept or broken.\\n\\nBinding: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pending: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Failing a check: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!.",
+  "zh": "政府为通过其税收议案，向[Concept('concept_interest_group','$concept_interest_groups|q$')]作出了这些承诺。待定的承诺只有在其议案通过时才具有约束力。已生效的承诺每月1日检查，直至兑现或被违背。\\n\\n已生效：#v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!。待定：#v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!。检查未达标：#v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!。"
+ },
+ "te_tax_ov_package_a_awaiting": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, awaiting",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起，等待生效"
+ },
+ "te_tax_ov_package_a_conflict": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, #R held: conflict#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起，#R 已搁置：冲突#!"
+ },
+ "te_tax_ov_package_a_missed": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起，#R 已搁置：错过#!"
+ },
+ "te_tax_ov_package_awaiting_tt": {
+  "en": "Passed. It takes effect on the 1st of its month, all at once.",
+  "zh": "已通过。于所定月份的1日一次性全部生效。"
+ },
+ "te_tax_ov_package_b_awaiting": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, awaiting",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起，等待生效"
+ },
+ "te_tax_ov_package_b_conflict": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, #R held: conflict#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起，#R 已搁置：冲突#!"
+ },
+ "te_tax_ov_package_b_missed": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起，#R 已搁置：错过#!"
+ },
+ "te_tax_ov_package_conflict_tt": {
+  "en": "The passed bill is held back, and none of it applied. Before the bill could take effect, a change made outside legislation reached a provision it changes. The bill can only be dropped. To enact its terms, pass them again as a new bill.",
+  "zh": "已通过的议案被搁置，其内容一概未生效。在议案得以生效之前，立法之外的变更触及了它所更改的条款。该议案只能被撤销。要颁布其条款，须将其作为新议案重新通过。"
+ },
+ "te_tax_ov_package_missed_tt": {
+  "en": "The passed bill is held back, and none of it applied. Its month went by before the bill could take effect. If the bill is at most #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, it can be moved to next month. Otherwise it can only be dropped.",
+  "zh": "已通过的议案被搁置，其内容一概未生效。在议案得以生效之前，它所定的月份已经过去。若该议案至多晚了#v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#!个月，且之后没有任何议案更改过它所更改的内容，则可将其推迟到下个月。否则只能撤销。"
+ },
+ "te_tax_ov_passed": {
+  "en": "Passed Bills",
+  "zh": "已通过的议案"
+ },
+ "te_tax_ov_passed_awaiting": {
+  "en": "Awaiting",
+  "zh": "等待生效"
+ },
+ "te_tax_ov_passed_fig_a": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起"
+ },
+ "te_tax_ov_passed_fig_b": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起"
+ },
+ "te_tax_ov_passed_held": {
+  "en": "#R Held#!",
+  "zh": "#R 已搁置#!"
+ },
+ "te_tax_ov_passed_held_tt": {
+  "en": "A passed bill is held back, and none of it applies. Passed Bills says why: one whose month went by can be moved to next month, one an outside change reached can only be dropped.",
+  "zh": "已通过的议案被搁置，其内容一概不生效。“已通过的议案”会说明原因：所定月份已过的议案可推迟到下个月，被外部变更触及的议案只能撤销。"
+ },
+ "te_tax_ov_passed_none_tt": {
+  "en": "No passed bill is waiting to take effect.",
+  "zh": "没有已通过的议案在等待生效。"
+ },
+ "te_tax_ov_snapshot_none_tt": {
+  "en": "Economy snapshot: none yet. The first is taken the day after this country's taxes come under the code.",
+  "zh": "经济快照：暂无。首次快照在本国税收纳入税法的次日生成。"
+ },
+ "te_tax_ov_snapshot_stale": {
+  "en": ", #R out of date#!",
+  "zh": "，#R 已过时#!"
+ },
+ "te_tax_ov_snapshot_value_tt": {
+  "en": "Economy snapshot: #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#![SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_current'), '(CFixedPoint)1' ), 'te_tax_empty', 'te_tax_ov_snapshot_stale' )], what the [concept_tax_static_estimate] measures against\\nNet fixed income: @money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_net_fixed')|+K]#! a week\\nNet total income: @money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_net_total')|+K]#! a week\\n[concept_gdp]: @money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_gdp')|K]#!",
+  "zh": "经济快照：#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#![SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_current'), '(CFixedPoint)1' ), 'te_tax_empty', 'te_tax_ov_snapshot_stale' )]，[concept_tax_static_estimate]以此为对照\\n固定收入净额：@money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_net_fixed')|+K]#!每周\\n总收入净额：@money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_net_total')|+K]#!每周\\n[concept_gdp]：@money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_gdp')|K]#!"
+ },
+ "te_tax_pk_a_agrel_pct": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_agrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_agrel_pct')|0]%#!"
+ },
+ "te_tax_pk_a_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#!"
+ },
+ "te_tax_pk_a_cons_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_a_cons_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_a_cons_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_cons_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_succ_rate')|%0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_cons_exp_mo')|0]#!，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_succ_rate')|%0]#!"
+ },
+ "te_tax_pk_a_customs": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_customs_changed')|0]#! levels set from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起设定#v [Country.MakeScope.ScriptValue('te_tax_view_pa_customs_changed')|0]#!档水平"
+ },
+ "te_tax_pk_a_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#!"
+ },
+ "te_tax_pk_a_div_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_a_div_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_a_div_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_div_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_succ_rate')|%1]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_div_exp_mo')|0]#!，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_succ_rate')|%1]#!"
+ },
+ "te_tax_pk_a_goods": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_goods_changed')|0]#! goods taxed or exempted from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起对#v [Country.MakeScope.ScriptValue('te_tax_view_pa_goods_changed')|0]#!种商品征税或免税"
+ },
+ "te_tax_pk_a_head": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#!"
+ },
+ "te_tax_pk_a_head_conflict": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_a_head_missed": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_a_head_sun": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_head_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_succ_rate')|2]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_head_exp_mo')|0]#!，之后恢复为@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_succ_rate')|2]#!"
+ },
+ "te_tax_pk_a_land": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#!"
+ },
+ "te_tax_pk_a_land_conflict": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_a_land_missed": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_a_land_sun": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_land_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_succ_rate')|3]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_land_exp_mo')|0]#!，之后恢复为@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_succ_rate')|3]#!"
+ },
+ "te_tax_pk_a_regrel_pct": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_regrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_regrel_pct')|0]%#!"
+ },
+ "te_tax_pk_a_relief_none": {
+  "en": "None from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起无"
+ },
+ "te_tax_pk_a_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#!"
+ },
+ "te_tax_pk_a_wage_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_a_wage_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_a_wage_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_wage_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_succ_rate')|%1]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_wage_exp_mo')|0]#!，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_succ_rate')|%1]#!"
+ },
+ "te_tax_pk_b_agrel_pct": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_agrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_agrel_pct')|0]%#!"
+ },
+ "te_tax_pk_b_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#!"
+ },
+ "te_tax_pk_b_cons_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_b_cons_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_b_cons_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_cons_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_succ_rate')|%0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_cons_exp_mo')|0]#!，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_succ_rate')|%0]#!"
+ },
+ "te_tax_pk_b_customs": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_customs_changed')|0]#! levels set from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起设定#v [Country.MakeScope.ScriptValue('te_tax_view_pb_customs_changed')|0]#!档水平"
+ },
+ "te_tax_pk_b_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#!"
+ },
+ "te_tax_pk_b_div_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_b_div_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_b_div_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_div_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_succ_rate')|%1]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_div_exp_mo')|0]#!，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_succ_rate')|%1]#!"
+ },
+ "te_tax_pk_b_goods": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_goods_changed')|0]#! goods taxed or exempted from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起对#v [Country.MakeScope.ScriptValue('te_tax_view_pb_goods_changed')|0]#!种商品征税或免税"
+ },
+ "te_tax_pk_b_head": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#!"
+ },
+ "te_tax_pk_b_head_conflict": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_b_head_missed": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_b_head_sun": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_head_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_succ_rate')|2]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_head_exp_mo')|0]#!，之后恢复为@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_succ_rate')|2]#!"
+ },
+ "te_tax_pk_b_land": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#!"
+ },
+ "te_tax_pk_b_land_conflict": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_b_land_missed": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_b_land_sun": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_land_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_succ_rate')|3]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_land_exp_mo')|0]#!，之后恢复为@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_succ_rate')|3]#!"
+ },
+ "te_tax_pk_b_regrel_pct": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_regrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_regrel_pct')|0]%#!"
+ },
+ "te_tax_pk_b_relief_none": {
+  "en": "None from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起无"
+ },
+ "te_tax_pk_b_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#!"
+ },
+ "te_tax_pk_b_wage_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! —— #R 已搁置：冲突，不会生效。请撤销#!"
+ },
+ "te_tax_pk_b_wage_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! —— #R 已搁置：错过#!"
+ },
+ "te_tax_pk_b_wage_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_wage_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_succ_rate')|%1]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#!，持续至#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_wage_exp_mo')|0]#!，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_succ_rate')|%1]#!"
+ },
+ "te_tax_pk_goods_exempt": {
+  "en": "Exempts",
+  "zh": "免税"
+ },
+ "te_tax_pk_goods_taxed": {
+  "en": "Taxes",
+  "zh": "赋税"
+ },
+ "te_tax_pk_header": {
+  "en": "Passed Bills",
+  "zh": "已通过的议案"
+ },
+ "te_tax_pk_release": {
+  "en": "Drop",
+  "zh": "撤销"
+ },
+ "te_tax_pk_reschedule": {
+  "en": "Move to Next Month",
+  "zh": "推迟到下月"
+ },
+ "te_tax_pol_bar_tt": {
+  "en": "The [concept_clout] of interest groups committed to this revision of the bill (solid) and of those still persuadable (pale green), as a share of every group that is not marginal. Pale red is the share opposed or drawing a red line. The line marks the share passage must exceed.",
+  "zh": "表态支持本修订版的利益集团（实色）与仍可争取的集团（浅绿）的[concept_clout]，占所有非边缘集团的比例。浅红为反对或划出红线的比例。线条标出通过所必须超过的比例。"
+ },
+ "te_tax_pol_conditions": {
+  "en": "Conditions for Passage",
+  "zh": "通过条件"
+ },
+ "te_tax_pol_current": {
+  "en": "Outside Changes",
+  "zh": "外部变更"
+ },
+ "te_tax_pol_current_changed": {
+  "en": "#R Altered since introduced#!",
+  "zh": "#R 提出后已被改动#!"
+ },
+ "te_tax_pol_current_ok": {
+  "en": "None",
+  "zh": "无"
+ },
+ "te_tax_pol_current_tt": {
+  "en": "A change made outside legislation to a tax the bill changes, since the bill was introduced or last revised. Revise the bill to pass it over the new baseline.",
+  "zh": "自议案提出或上次修订以来，立法之外对议案所更改的某项税收作出的变更。请修订议案，使其在新的基准上通过。"
+ },
+ "te_tax_pol_debate": {
+  "en": "Debate",
+  "zh": "辩论"
+ },
+ "te_tax_pol_debate_done": {
+  "en": "Complete",
+  "zh": "已完成"
+ },
+ "te_tax_pol_debate_tt": {
+  "en": "A bill is debated for #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! days after its last revision before it can pass, #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! for a minor bill.",
+  "zh": "议案在其上次修订后须辩论#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!天方可通过，小型议案为#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#!天。"
+ },
+ "te_tax_pol_debate_tt_ni": {
+  "en": "A bill is debated for #v [Country.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! days after its last revision before it can pass, #v [Country.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! for a minor bill.",
+  "zh": "议案在其上次修订后须辩论#v [Country.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!天方可通过，小型议案为#v [Country.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#!天。"
+ },
+ "te_tax_pol_debate_value": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_debate_days_left')|0]#! days left",
+  "zh": "还剩#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_debate_days_left')|0]#!天"
+ },
+ "te_tax_pol_debate_value_ni": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_debate_days_left')|0]#! days left",
+  "zh": "还剩#v [Country.MakeScope.ScriptValue('te_tax_view_debate_days_left')|0]#!天"
+ },
+ "te_tax_pol_due": {
+  "en": "Takes Effect",
+  "zh": "生效"
+ },
+ "te_tax_pol_due_passed": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0] has come#!",
+  "zh": "#R [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]已到#!"
+ },
+ "te_tax_pol_due_tt": {
+  "en": "A bill can pass only before the month it takes effect. Once that month comes, move it to the next month.",
+  "zh": "议案只能在其生效月份之前通过。该月份一到，请将其推迟到下个月。"
+ },
+ "te_tax_pol_est_note": {
+  "en": "Revenue figures on offers are a [concept_tax_static_estimate], against the snapshot of #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!.",
+  "zh": "议案条件中的收入数字是[concept_tax_static_estimate]，对照#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!的快照。"
+ },
+ "te_tax_pol_est_note_stale": {
+  "en": "#R Estimate out of date:#! revenue figures on offers use the snapshot of #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!, from an earlier month, an earlier code or an earlier revision of the bill.",
+  "zh": "#R 估算已过时：#!议案条件中的收入数字使用#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!的快照，它来自更早的月份、更早的税法或议案的更早修订版。"
+ },
+ "te_tax_pol_est_tt": {
+  "en": "A [concept_tax_static_estimate] of one step of the tax, against its rate at the economy snapshot. Relief and goods offers are not estimated.",
+  "zh": "某项税收一档调整的[concept_tax_static_estimate]，对照其在经济快照时的税率。减免和商品条件不予估算。"
+ },
+ "te_tax_pol_force": {
+  "en": "Force Through",
+  "zh": "强行推行"
+ },
+ "te_tax_pol_groups": {
+  "en": "Interest Groups",
+  "zh": "利益集团"
+ },
+ "te_tax_pol_header": {
+  "en": "Bill Under Debate",
+  "zh": "辩论中的议案"
+ },
+ "te_tax_pol_legitimacy": {
+  "en": "Legitimacy",
+  "zh": "合法性"
+ },
+ "te_tax_pol_legitimacy_tt": {
+  "en": "The government's [concept_legitimacy] must be at least this to pass a tax bill.",
+  "zh": "政府的[concept_legitimacy]至少须达到此值，才能通过税收议案。"
+ },
+ "te_tax_pol_legitimacy_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_legitimacy')|0]#!, at least #v [Country.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#! needed",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_legitimacy')|0]#!，至少需要#v [Country.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!"
+ },
+ "te_tax_pol_met": {
+  "en": "#G Met#!",
+  "zh": "#G 已满足#!"
+ },
+ "te_tax_pol_pass": {
+  "en": "Pass",
+  "zh": "通过"
+ },
+ "te_tax_pol_reschedule": {
+  "en": "Move to Next Month",
+  "zh": "推迟到下月"
+ },
+ "te_tax_pol_revise": {
+  "en": "Revise Bill",
+  "zh": "修订议案"
+ },
+ "te_tax_pol_slot": {
+  "en": "Waiting Bills",
+  "zh": "等待中的议案"
+ },
+ "te_tax_pol_slot_free": {
+  "en": "Room for this one",
+  "zh": "还有空位"
+ },
+ "te_tax_pol_slot_full": {
+  "en": "#R Two already waiting#!",
+  "zh": "#R 已有两项在等待#!"
+ },
+ "te_tax_pol_slot_tt": {
+  "en": "At most two passed bills can wait to take effect at once.",
+  "zh": "同一时间至多可有两项已通过的议案等待生效。"
+ },
+ "te_tax_pol_support": {
+  "en": "Committed Clout",
+  "zh": "表态支持的势力"
+ },
+ "te_tax_pol_support_tt": {
+  "en": "Groups committed to this revision must hold more than this share of the [concept_clout] of every group that is not marginal.",
+  "zh": "表态支持本修订版的集团，须掌握所有非边缘集团[concept_clout]中超过此比例的份额。"
+ },
+ "te_tax_pol_threshold_tt": {
+  "en": "Passage needs more than #v [Country.MakeScope.ScriptValue('te_tax_passage_share')|%0]#! of the clout of the groups that are not marginal.",
+  "zh": "通过需要超过非边缘集团势力的#v [Country.MakeScope.ScriptValue('te_tax_passage_share')|%0]#!。"
+ },
+ "te_tax_pol_unmet": {
+  "en": "#R Not met#!",
+  "zh": "#R 未满足#!"
+ },
+ "te_tax_pol_withdraw": {
+  "en": "Withdraw",
+  "zh": "撤回"
+ },
+ "te_tax_relief_ag_1": {
+  "en": "Agricultural Tax Relief 25%",
+  "zh": "农业税收减免25%"
+ },
+ "te_tax_relief_ag_1_desc": {
+  "en": "The tax code lowers the wage tax paid by workers in agricultural buildings by a quarter.",
+  "zh": "税法将农业建筑中的工人所缴的工资税降低四分之一。"
+ },
+ "te_tax_relief_ag_2": {
+  "en": "Agricultural Tax Relief 50%",
+  "zh": "农业税收减免50%"
+ },
+ "te_tax_relief_ag_2_desc": {
+  "en": "The tax code halves the wage tax paid by workers in agricultural buildings.",
+  "zh": "税法将农业建筑中的工人所缴的工资税减半。"
+ },
+ "te_tax_relief_region_1": {
+  "en": "Regional Tax Relief 25%",
+  "zh": "地区税收减免25%"
+ },
+ "te_tax_relief_region_1_desc": {
+  "en": "The tax code names this state for regional relief. Every tax collected from its pops is lowered by a quarter.",
+  "zh": "税法将本地区列为地区减免对象。对其人群征收的每项税收都降低四分之一。"
+ },
+ "te_tax_relief_region_2": {
+  "en": "Regional Tax Relief 50%",
+  "zh": "地区税收减免50%"
+ },
+ "te_tax_relief_region_2_desc": {
+  "en": "The tax code names this state for regional relief. Every tax collected from its pops is halved.",
+  "zh": "税法将本地区列为地区减免对象。对其人群征收的每项税收都减半。"
+ },
+ "te_tax_rv_accept": {
+  "en": "Accept",
+  "zh": "接受"
+ },
+ "te_tax_rv_agrel": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_pct')|0]%#!"
+ },
+ "te_tax_rv_agrel_benefit": {
+  "en": "Workers in agricultural buildings, on their wage tax only.",
+  "zh": "农业建筑中的工人，仅限其工资税。"
+ },
+ "te_tax_rv_agrel_forgoes": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_pct')|0]%#! of the wage tax those workers would pay, against #v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_base_pct')|0]%#! under existing law.",
+  "zh": "这些工人本应缴纳的工资税的#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_pct')|0]%#!，而现行法律下为#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_base_pct')|0]%#!。"
+ },
+ "te_tax_rv_agrel_law": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_base_pct')|0]%#! in #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_base_pct')|0]%#!，自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起"
+ },
+ "te_tax_rv_bill": {
+  "en": "With This Bill",
+  "zh": "议案生效后"
+ },
+ "te_tax_rv_bill_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_rate')|%0]#!"
+ },
+ "te_tax_rv_bill_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_rate')|%1]#!"
+ },
+ "te_tax_rv_bill_head": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_rate')|2]#!"
+ },
+ "te_tax_rv_bill_land": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_rate')|3]#!"
+ },
+ "te_tax_rv_bill_sun_cons": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_succ_rate')|%0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_mo')|0]#!到期，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_succ_rate')|%0]#!"
+ },
+ "te_tax_rv_bill_sun_div": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_succ_rate')|%1]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_mo')|0]#!到期，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_succ_rate')|%1]#!"
+ },
+ "te_tax_rv_bill_sun_head": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_succ_rate')|2]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_mo')|0]#!到期，之后恢复为@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_succ_rate')|2]#!"
+ },
+ "te_tax_rv_bill_sun_land": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_succ_rate')|3]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_mo')|0]#!到期，之后恢复为@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_succ_rate')|3]#!"
+ },
+ "te_tax_rv_bill_sun_wage": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_succ_rate')|%1]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!到期，之后恢复为#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_succ_rate')|%1]#!"
+ },
+ "te_tax_rv_bill_tt": {
+  "en": "This value is what the bill would make of the tax from the month it takes effect, and until then it changes nothing. A temporary change reverts to the rate beneath it. That rate is the one existing law would then have.",
+  "zh": "此值是议案自生效当月起会使这项税收变成的样子，在此之前不会改变任何东西。临时变更到期后恢复为其下的税率，那是届时现行法律所定的税率。"
+ },
+ "te_tax_rv_bill_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_rate')|%1]#!"
+ },
+ "te_tax_rv_cu_blocked_exp": {
+  "en": "Exports blocked by a treaty or the tariff cooldown: the level the code set did not take, and the code took the market's instead. The bill may meet the same block.",
+  "zh": "出口被条约或关税冷却期阻止：税法所设的档位未能生效，税法改为采用了市场的档位。议案可能遇到同样的阻碍。"
+ },
+ "te_tax_rv_cu_blocked_imp": {
+  "en": "Imports blocked by a treaty or the tariff cooldown: the level the code set did not take, and the code took the market's instead. The bill may meet the same block.",
+  "zh": "进口被条约或关税冷却期阻止：税法所设的档位未能生效，税法改为采用了市场的档位。议案可能遇到同样的阻碍。"
+ },
+ "te_tax_rv_cu_exp": {
+  "en": "exports",
+  "zh": "出口"
+ },
+ "te_tax_rv_cu_imp": {
+  "en": "imports",
+  "zh": "进口"
+ },
+ "te_tax_rv_customs_dropped": {
+  "en": "Customs changes dropped: the country no longer owns its market, so the market's owner sets every tariff level. The draft's other changes stand.",
+  "zh": "关税变更已撤销：该国不再拥有本国市场，因此由市场所有者设定每一档关税水平。草案的其他变更保留。"
+ },
+ "te_tax_rv_customs_header": {
+  "en": "Customs",
+  "zh": "关税"
+ },
+ "te_tax_rv_customs_intro": {
+  "en": "Each level the bill changes: existing law's in the month the bill takes effect, then the bill's. The market's levels change from that month, when the code sets them.",
+  "zh": "议案所更改的每一档水平：先是议案生效当月现行法律所定的，再是议案所定的。市场的档位自该月起变化，由税法设定。"
+ },
+ "te_tax_rv_good_taxed": {
+  "en": "Taxed from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起征税"
+ },
+ "te_tax_rv_good_untaxed": {
+  "en": "Exempt from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起免税"
+ },
+ "te_tax_rv_goods_benefit": {
+  "en": "Pops who buy a good the bill stops taxing pay less for it. Pops who buy a good the bill starts taxing pay more for it. Staples weigh most with the interest groups, and luxuries weigh least.",
+  "zh": "购买议案停止征税的商品的人群，为其付出更少。购买议案开始征税的商品的人群，为其付出更多。必需品在利益集团眼中分量最重，奢侈品最轻。"
+ },
+ "te_tax_rv_goods_bill": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_count')|0]#! goods taxed from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起对#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_count')|0]#!种商品征税"
+ },
+ "te_tax_rv_goods_forgoes": {
+  "en": "The consumption tax on each good the bill stops taxing, at the consumption tax rate in force.",
+  "zh": "议案停止征税的每种商品的消费税，按现行的消费税率计算。"
+ },
+ "te_tax_rv_goods_law": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_base_count')|0]#! goods taxed",
+  "zh": "对#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_base_count')|0]#!种商品征税"
+ },
+ "te_tax_rv_header": {
+  "en": "Review the Draft",
+  "zh": "审阅草案"
+ },
+ "te_tax_rv_law": {
+  "en": "Existing Law",
+  "zh": "现行法律"
+ },
+ "te_tax_rv_law_tt": {
+  "en": "What the tax will be without this bill: its rate now, a temporary rate's expiry, and passed bills waiting to change it.",
+  "zh": "没有这项议案时这项税收会是什么样：它现在的税率、临时税率的到期，以及等待更改它的已通过议案。"
+ },
+ "te_tax_rv_nothing": {
+  "en": "The draft changes nothing yet.",
+  "zh": "草案尚未改变任何东西。"
+ },
+ "te_tax_rv_now_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_rate')|%0]#! now",
+  "zh": "现为#v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_rate')|%0]#!"
+ },
+ "te_tax_rv_now_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_div_rate')|%1]#! now",
+  "zh": "现为#v [Country.MakeScope.ScriptValue('te_tax_view_en_div_rate')|%1]#!"
+ },
+ "te_tax_rv_now_head": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_rate')|2]#! now",
+  "zh": "现为@money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_rate')|2]#!"
+ },
+ "te_tax_rv_now_land": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_rate')|3]#! now",
+  "zh": "现为@money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_rate')|3]#!"
+ },
+ "te_tax_rv_now_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_rate')|%1]#! now",
+  "zh": "现为#v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_rate')|%1]#!"
+ },
+ "te_tax_rv_passed": {
+  "en": "Passed Bill",
+  "zh": "已通过的议案"
+ },
+ "te_tax_rv_passed_tt": {
+  "en": "A passed bill. Unless its line says it is held back, it takes effect on the 1st of its month. One that takes effect in this bill's month or later loses its change to this tax to this bill when this bill passes.",
+  "zh": "一项已通过的议案。除非其所在行注明被搁置，否则它在所定月份的1日生效。在本议案所定月份或之后生效的议案，在本议案通过时，对这项税收的变更会被本议案取代。"
+ },
+ "te_tax_rv_rebase_cons": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_cons$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "zh": "自草案更改$te_tax_inst_cons$以来，已通过的议案或立法之外的变更又改动了它。请接受新的基准后再提出草案。草案保留它自己的税率。"
+ },
+ "te_tax_rv_rebase_customs": {
+  "en": "A passed bill or a market change moved the customs levels this draft changes.",
+  "zh": "已通过的议案或市场变化改动了本草案所更改的关税水平。"
+ },
+ "te_tax_rv_rebase_div": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_div$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "zh": "自草案更改$te_tax_inst_div$以来，已通过的议案或立法之外的变更又改动了它。请接受新的基准后再提出草案。草案保留它自己的税率。"
+ },
+ "te_tax_rv_rebase_goods": {
+  "en": "A passed bill or a change made outside legislation has altered the taxed goods since the draft changed them. Accept the new baseline to introduce the draft. The draft keeps its own goods.",
+  "zh": "自草案更改征税商品以来，已通过的议案或立法之外的变更又改动了它们。请接受新的基准后再提出草案。草案保留它自己的商品。"
+ },
+ "te_tax_rv_rebase_head": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_head$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "zh": "自草案更改$te_tax_inst_head$以来，已通过的议案或立法之外的变更又改动了它。请接受新的基准后再提出草案。草案保留它自己的税率。"
+ },
+ "te_tax_rv_rebase_header": {
+  "en": "Changed Since Drafted",
+  "zh": "起草后已变更"
+ },
+ "te_tax_rv_rebase_land": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_land$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "zh": "自草案更改$te_tax_inst_land$以来，已通过的议案或立法之外的变更又改动了它。请接受新的基准后再提出草案。草案保留它自己的税率。"
+ },
+ "te_tax_rv_rebase_relief": {
+  "en": "A passed bill or a change made outside legislation has altered relief since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own relief.",
+  "zh": "自草案更改减免以来，已通过的议案或立法之外的变更又改动了减免。请接受新的基准后再提出草案。草案保留它自己的减免。"
+ },
+ "te_tax_rv_rebase_wage": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_wage$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "zh": "自草案更改$te_tax_inst_wage$以来，已通过的议案或立法之外的变更又改动了它。请接受新的基准后再提出草案。草案保留它自己的税率。"
+ },
+ "te_tax_rv_regrel": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#!"
+ },
+ "te_tax_rv_regrel_benefit": {
+  "en": "Every pop in the named states, on every tax collected from them.",
+  "zh": "所列地区内的每个人群，涉及对其征收的每项税收。"
+ },
+ "te_tax_rv_regrel_forgoes": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#! of all taxes collected in the named states, against #v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_base_pct')|0]%#! under existing law. Each state shows what it collects now.",
+  "zh": "所列地区所征全部税收的#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#!，而现行法律下为#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_base_pct')|0]%#!。每个地区会显示它目前的征收额。"
+ },
+ "te_tax_rv_regrel_law": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_base_pct')|0]%#! in #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_base_pct')|0]%#!，自#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!起"
+ },
+ "te_tax_rv_regrel_state": {
+  "en": "[State.GetName]: [State.GetPopulationSize|Kv] pops, #variable @money![State.GetTaxationRevenue|K]#! a week in taxes",
+  "zh": "[State.GetName]：[State.GetPopulationSize|Kv]个人群，每周税收#variable @money![State.GetTaxationRevenue|K]#!"
+ },
+ "te_tax_rv_regrel_state_est": {
+  "en": "[State.GetName]: [State.GetPopulationSize|Kv] pops, #variable @money![State.GetTaxationRevenue|K]#! a week in taxes, @money!#v [Multiply_CFixedPoint( State.GetTaxationRevenue, State.MakeScope.ScriptValue('te_tax_view_est_regrel_state') )|+K]#! with this bill (static estimate)",
+  "zh": "[State.GetName]：[State.GetPopulationSize|Kv]个人群，每周税收#variable @money![State.GetTaxationRevenue|K]#!，有本议案时为@money!#v [Multiply_CFixedPoint( State.GetTaxationRevenue, State.MakeScope.ScriptValue('te_tax_view_est_regrel_state') )|+K]#!（静态估算）"
+ },
+ "te_tax_rv_relief_benefit": {
+  "en": "Benefits",
+  "zh": "受益者"
+ },
+ "te_tax_rv_relief_forgoes": {
+  "en": "Forgoes",
+  "zh": "放弃"
+ },
+ "te_tax_spectrum_auction_desc": {
+  "en": "Selling the airwaves to the highest bidders has cost the government public trust.",
+  "zh": "将电波频谱卖给出价最高者，使政府失去了公众的信任。"
+ },
+ "te_tax_spectrum_auction_proceeds": {
+  "en": "Spectrum Auction Proceeds",
+  "zh": "频谱拍卖收益"
+ },
+ "te_tax_spectrum_auction_proceeds_desc": {
+  "en": "Payments from the carriers that won the spectrum auction.",
+  "zh": "赢得频谱拍卖的运营商所支付的款项。"
+ },
+ "te_tax_sum_accept": {
+  "en": "Changes to Accept",
+  "zh": "待接受的变更"
+ },
+ "te_tax_sum_accept_tt": {
+  "en": "A passed bill or a change made outside legislation moved these provisions since the draft changed them. Accept each under Changed Since Drafted, at the top of Draft Reform, before the draft can be introduced. The draft keeps its own values.",
+  "zh": "自草案更改以来，已通过的议案或立法之外的变更改动了这些条款。须先在“改革草案”顶部的“起草后已变更”下逐项接受，草案才能提出。草案保留它自己的值。"
+ },
+ "te_tax_sum_changes": {
+  "en": "Changes",
+  "zh": "变更"
+ },
+ "te_tax_sum_changes_tt": {
+  "en": "How many taxes, taxed goods and reliefs the draft changes.",
+  "zh": "草案更改了多少项税收、征税商品和减免。"
+ },
+ "te_tax_sum_changes_value": {
+  "en": "Taxes #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_provisions')|0]#!, goods #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_goods_changed')|0]#!, relief #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_relief_changed')|0]#!",
+  "zh": "税收#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_provisions')|0]#!，商品#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_goods_changed')|0]#!，减免#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_relief_changed')|0]#!"
+ },
+ "te_tax_sum_class": {
+  "en": "Bill Class",
+  "zh": "议案类别"
+ },
+ "te_tax_sum_class_tt": {
+  "en": "A minor bill changes at most two taxes, each by at most two steps, and no goods or relief. It is debated for #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! days instead of #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!.",
+  "zh": "小型议案至多更改两项税收，每项至多两档，且不涉及商品或减免。它只需辩论#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#!天，而非#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!天。"
+ },
+ "te_tax_sum_customs": {
+  "en": "Customs Levels",
+  "zh": "关税水平"
+ },
+ "te_tax_sum_customs_tt": {
+  "en": "How many import and export levels the draft changes.",
+  "zh": "草案更改了多少档进口和出口水平。"
+ },
+ "te_tax_sum_discard": {
+  "en": "Discard",
+  "zh": "放弃"
+ },
+ "te_tax_sum_due": {
+  "en": "Takes Effect",
+  "zh": "生效"
+ },
+ "te_tax_sum_due_soon": {
+  "en": "#R A bill introduced today could not pass before this month. Choose a later month, or move the bill to the next month once this one comes.#!",
+  "zh": "#R 今天提出的议案赶不上在本月之前通过。请选择更晚的月份，或待本月到来后将议案推迟到下个月。#!"
+ },
+ "te_tax_sum_due_tt": {
+  "en": "The month the draft takes effect, and the earliest it can have if it is introduced today: a bill can pass only before its month comes, and only once its debate is over.",
+  "zh": "草案的生效月份，以及若今天提出它最早能定在哪个月：议案只能在其月份到来之前通过，且须在辩论结束之后。"
+ },
+ "te_tax_sum_due_value": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!, earliest #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_earliest_month_y')|0].[GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_earliest_month_mo')|0]#!",
+  "zh": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!，最早#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_earliest_month_y')|0].[GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_earliest_month_mo')|0]#!"
+ },
+ "te_tax_sum_introduce": {
+  "en": "Introduce",
+  "zh": "提出"
+ },
+ "te_tax_sum_major": {
+  "en": "Major, #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_debate_days')|0]#! days of debate",
+  "zh": "大型，辩论#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_debate_days')|0]#!天"
+ },
+ "te_tax_sum_minor": {
+  "en": "Minor, #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_debate_days')|0]#! days of debate",
+  "zh": "小型，辩论#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_debate_days')|0]#!天"
+ },
+ "te_tax_sum_revenue": {
+  "en": "Revenue",
+  "zh": "收入"
+ },
+ "te_tax_sum_revenue_lines_tt": {
+  "en": "Change a week by Budget line, against existing law:\\n$te_tax_est_ch_income$: @money![Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') )|+=K]\\n$te_tax_est_ch_dividends$: @money![Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') )|+=K]\\n$te_tax_est_ch_poll$: @money![Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') )|+=K][SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_shared'), '(CFixedPoint)1' ), 'te_tax_sum_revenue_poll_hi', 'te_tax_empty' )]\\n$te_tax_est_ch_consumption$: @money![Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') )|+=K]\\nA line with no current base counts as no change.",
+  "zh": "按财政栏目计算，相对现行法律每周的变化：\\n$te_tax_est_ch_income$：@money![Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') )|+=K]\\n$te_tax_est_ch_dividends$：@money![Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') )|+=K]\\n$te_tax_est_ch_poll$：@money![Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') )|+=K][SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_shared'), '(CFixedPoint)1' ), 'te_tax_sum_revenue_poll_hi', 'te_tax_empty' )]\\n$te_tax_est_ch_consumption$：@money![Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') )|+=K]\\n没有当前基数的栏目按无变化计算。"
+ },
+ "te_tax_sum_revenue_none": {
+  "en": "Not estimated",
+  "zh": "不予估算"
+ },
+ "te_tax_sum_revenue_partial": {
+  "en": "@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K] a week, in part",
+  "zh": "每周@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K]，部分估算"
+ },
+ "te_tax_sum_revenue_poll_hi": {
+  "en": " to @money![Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_hi') )|+=K]",
+  "zh": "至@money![Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_hi') )|+=K]"
+ },
+ "te_tax_sum_revenue_range": {
+  "en": "@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K] to @money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_hi') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K] a week",
+  "zh": "每周@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K]至@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_hi') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K]"
+ },
+ "te_tax_sum_revenue_tt": {
+  "en": "What the draft does to the taxes collected each week: the sum of the review's Revenue Estimate, a [concept_tax_static_estimate] at today's economy.",
+  "zh": "草案对每周所征税收的影响：审阅界面中收入估算之和，即按今日经济状况计算的[concept_tax_static_estimate]。"
+ },
+ "te_tax_sum_revenue_value": {
+  "en": "@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K] a week",
+  "zh": "每周@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K]"
+ },
+ "te_tax_sum_review": {
+  "en": "Review",
+  "zh": "审阅"
+ },
+ "te_tax_sum_review_hide": {
+  "en": "Hide Review",
+  "zh": "隐藏审阅"
+ },
+ "te_tax_sum_review_tt": {
+  "en": "Shows each change in the draft against the timeline of existing law.",
+  "zh": "对照现行法律的时间线，显示草案中的每项变更。"
+ },
+ "te_tax_sum_revise": {
+  "en": "Revise Bill",
+  "zh": "修订议案"
+ },
+ "te_tax_tab": {
+  "en": "Tax Code",
+  "zh": "税法"
+ },
+ "te_tax_tab_full_tt": {
+  "en": "The enacted tax code, the bills that would change it and its history.",
+  "zh": "现行税法、将更改它的议案及其历史。"
+ },
+ "te_tax_tab_light_tt": {
+  "en": "The taxes in force and the range your taxation law allows each.",
+  "zh": "现行的各项税收，以及你的税制法律允许每项税收所处的范围。"
+ },
+ "te_tax_tab_locked_tt": {
+  "en": "#b $te_tax_tab$#!\\nNot open yet. It opens once:\\n",
+  "zh": "#b $te_tax_tab$#!\\n尚未开放。满足以下条件后开放：\\n"
+ },
+ "te_tax_tt_bill_open": {
+  "en": "A tax bill is under debate.",
+  "zh": "有一项税收议案正在辩论。"
+ },
+ "te_tax_tt_cmd_accept_offer": {
+  "en": "Accepts the offer. The bill becomes a new revision: debate starts again, every interest group's commitment is released and weighed afresh, and the promises already accepted under this bill stay on it.",
+  "zh": "接受该条件。议案成为新的修订版：辩论重新开始，每个利益集团的表态都被解除并重新权衡，已在此议案下接受的承诺仍保留在上面。"
+ },
+ "te_tax_tt_cmd_draft_customs_down": {
+  "en": "Lowers this level by one step in the draft: a lower tariff, or a larger subsidy.",
+  "zh": "在草案中将这一档水平降低一档：更低的关税，或更多的补助金。"
+ },
+ "te_tax_tt_cmd_draft_customs_revert": {
+  "en": "Takes this level out of the draft. A bill made from it would leave the level as it is.",
+  "zh": "将这一档水平从草案中移除。据此制定的议案将保持这一档水平不变。"
+ },
+ "te_tax_tt_cmd_draft_customs_up": {
+  "en": "Raises this level by one step in the draft: a smaller subsidy, or a higher tariff.",
+  "zh": "在草案中将这一档水平提高一档：更少的补助金，或更高的关税。"
+ },
+ "te_tax_tt_cmd_draft_discard": {
+  "en": "Discards the draft and every change made in it, which cannot be recovered. The tax code and any bill under debate stay as they are.",
+  "zh": "放弃草案及其中的每项变更，无法恢复。税法和正在辩论的任何议案保持原样。"
+ },
+ "te_tax_tt_cmd_draft_due_earlier": {
+  "en": "Moves the month the draft takes effect one month earlier.",
+  "zh": "将草案的生效月份提前一个月。"
+ },
+ "te_tax_tt_cmd_draft_due_later": {
+  "en": "Moves the month the draft takes effect one month later.",
+  "zh": "将草案的生效月份推迟一个月。"
+ },
+ "te_tax_tt_cmd_draft_good": {
+  "en": "Changes whether the draft taxes this good. Pressed again, the draft leaves the good as it is.",
+  "zh": "更改草案是否对这种商品征税。再次按下，草案将保持该商品不变。"
+ },
+ "te_tax_tt_cmd_draft_new": {
+  "en": "Opens a draft reform of the tax code, copied from the bill under debate if there is one. No tax changes until a bill passes and takes effect.",
+  "zh": "开启税法的改革草案，若有正在辩论的议案则以其为蓝本。在议案通过并生效之前，不会有任何税收改变。"
+ },
+ "te_tax_tt_cmd_draft_rebase": {
+  "en": "Accepts the change to this part of the code. The draft keeps its own value.",
+  "zh": "接受税法这一部分的变更。草案保留它自己的值。"
+ },
+ "te_tax_tt_cmd_draft_relief_choose": {
+  "en": "Takes regional relief into the draft as existing law has it, with the states it names, and lists your incorporated states to name from. Pressed again, it updates the list.",
+  "zh": "将现行法律中的地区减免连同其所列地区一并纳入草案，并列出你的已整合地区供选择。再次按下会更新该列表。"
+ },
+ "te_tax_tt_cmd_draft_relief_down": {
+  "en": "Lowers this relief by 25% in the draft. At none, regional relief names no state.",
+  "zh": "在草案中将这项减免降低25%。降为无时，地区减免不列出任何地区。"
+ },
+ "te_tax_tt_cmd_draft_relief_max": {
+  "en": "Sets this relief to 50% in the draft.",
+  "zh": "在草案中将这项减免设为50%。"
+ },
+ "te_tax_tt_cmd_draft_relief_none": {
+  "en": "Sets this relief to none in the draft. Regional relief then names no state.",
+  "zh": "在草案中将这项减免设为无。此时地区减免不列出任何地区。"
+ },
+ "te_tax_tt_cmd_draft_relief_revert": {
+  "en": "Takes this relief out of the draft. A bill made from it would leave the relief, and any states it names, as they are.",
+  "zh": "将这项减免从草案中移除。据此制定的议案将保持该减免及其所列的任何地区不变。"
+ },
+ "te_tax_tt_cmd_draft_relief_state": {
+  "en": "Names this state for regional relief in the draft, or drops it if the draft names it already.",
+  "zh": "在草案中将本地区列为地区减免对象，若草案已列出它，则将其移除。"
+ },
+ "te_tax_tt_cmd_draft_relief_up": {
+  "en": "Raises this relief by 25% in the draft.",
+  "zh": "在草案中将这项减免提高25%。"
+ },
+ "te_tax_tt_cmd_draft_step_down": {
+  "en": "Lowers this tax by one step in the draft.",
+  "zh": "在草案中将该税种下调一档。"
+ },
+ "te_tax_tt_cmd_draft_step_max": {
+  "en": "Sets this tax to its highest rate in the draft.",
+  "zh": "在草案中将该税种设为最高税率。"
+ },
+ "te_tax_tt_cmd_draft_step_min": {
+  "en": "Sets this tax to zero in the draft.",
+  "zh": "在草案中将该税种设为零。"
+ },
+ "te_tax_tt_cmd_draft_step_revert": {
+  "en": "Takes this tax out of the draft. A bill made from it would leave the tax as it is.",
+  "zh": "将该税种从草案中移除。据此提出的议案将保持该税种不变。"
+ },
+ "te_tax_tt_cmd_draft_step_up": {
+  "en": "Raises this tax by one step in the draft.",
+  "zh": "在草案中将该税种上调一档。"
+ },
+ "te_tax_tt_cmd_draft_sunset_down": {
+  "en": "Brings this change's expiry forward. Below 6 months it becomes permanent.",
+  "zh": "提前这项变更的到期时间。低于6个月时将变为永久。"
+ },
+ "te_tax_tt_cmd_draft_sunset_up": {
+  "en": "Pushes this change's expiry back. A permanent change gets an expiry 6 months after it takes effect.",
+  "zh": "推迟这项变更的到期时间。永久变更将在生效6个月后到期。"
+ },
+ "te_tax_tt_cmd_force_through": {
+  "en": "Passes the bill by [concept_legislative_override_capacity], without a committed majority, and lowers [concept_judicial_independence] by 10.",
+  "zh": "凭[concept_legislative_override_capacity]强行通过议案，无需已承诺的多数支持，并使[concept_judicial_independence]降低10。"
+ },
+ "te_tax_tt_cmd_introduce": {
+  "en": "Introduces the draft as a tax bill. Debate starts, and each interest group decides whether to commit to it. No tax changes until the bill passes and takes effect.",
+  "zh": "将草案作为税收议案提出。辩论开始，各利益集团将决定是否对其作出承诺。在议案通过并生效之前，税制不会有任何变化。"
+ },
+ "te_tax_tt_cmd_obl_renegotiate": {
+  "en": "Releases the government from the promise. The group trusts the government a step less. Nothing already done is undone.",
+  "zh": "解除政府的这项承诺。该集团对政府的信任降低一档。已完成的事项不会撤销。"
+ },
+ "te_tax_tt_cmd_package_release": {
+  "en": "Drops the passed bill, making room for another to wait. Nothing it would have changed takes effect. To enact its terms, pass them again as a new bill.",
+  "zh": "放弃已通过的议案，为其他议案腾出等待位置。其原本要作出的变更都不会生效。若要实施其条款，需将它们作为新议案重新通过。"
+ },
+ "te_tax_tt_cmd_package_reschedule": {
+  "en": "The passed bill takes effect next month instead. Its expiry dates stay as approved.",
+  "zh": "已通过的议案改为下个月生效。其到期日期保持批准时的设定。"
+ },
+ "te_tax_tt_cmd_pass": {
+  "en": "Passes the bill. It takes effect on the 1st of its month ([concept_tax_commencement]) and replaces any change a passed bill had scheduled for the same provisions in or after that month.",
+  "zh": "通过议案。议案将在其所在月份的1日生效（[concept_tax_commencement]），并取代已通过议案在该月或之后为相同条款安排的任何变更。"
+ },
+ "te_tax_tt_cmd_reschedule": {
+  "en": "Moves the month the bill takes effect to next month. Interest groups keep their commitments.",
+  "zh": "将议案的生效月份改为下个月。各利益集团保持其承诺。"
+ },
+ "te_tax_tt_cmd_revise": {
+  "en": "Replaces the bill with the draft. Every interest group's commitment is released and debate starts again.",
+  "zh": "用草案替换议案。所有利益集团的承诺都将被解除，辩论重新开始。"
+ },
+ "te_tax_tt_cmd_withdraw": {
+  "en": "Withdraws the bill. Every interest group's commitment to it and every day of its debate are lost. A bill introduced later starts over. An open draft is kept. The tax code and the bills already passed stay as they are.",
+  "zh": "撤回议案。所有利益集团对其作出的承诺以及已辩论的全部天数都将作废。之后再提出的议案需要从头开始。未完成的草案会保留。税法和已通过的议案保持原样。"
+ },
+ "te_tax_tt_code_in_force": {
+  "en": "The tax code is in force.",
+  "zh": "税法已生效。"
+ },
+ "te_tax_tt_counts_as_graduated": {
+  "en": "The tax code taxes wages at 10% or more and dividends at least as heavily, as #b $law_graduated_taxation$#! does.",
+  "zh": "税法对工资征收10%或更高的税，对股息的征税不低于工资，与#b $law_graduated_taxation$#!相同。"
+ },
+ "te_tax_tt_counts_as_per_capita": {
+  "en": "The tax code levies both a wage tax and a head tax, as #b $law_per_capita_based_taxation$#! does.",
+  "zh": "税法同时征收工资税和人头税，与#b $law_per_capita_based_taxation$#!相同。"
+ },
+ "te_tax_tt_counts_as_proportional": {
+  "en": "The tax code taxes wages at 10% or more and taxes dividends, as #b $law_proportional_taxation$#! does.",
+  "zh": "税法对工资征收10%或更高的税，并对股息征税，与#b $law_proportional_taxation$#!相同。"
+ },
+ "te_tax_tt_customs_authority": {
+  "en": "The tax code sets this country's tariffs: it owns its market, under the customs option of the tax code rule.",
+  "zh": "由税法设定本国关税：本国拥有自己的市场，并选择了立法税制规则中的关税选项。"
+ },
+ "te_tax_tt_customs_room_down": {
+  "en": "The draft's level is above the largest subsidy.",
+  "zh": "草案中的该档位高于最大补助。"
+ },
+ "te_tax_tt_customs_room_up": {
+  "en": "The draft's level is below the highest tariff.",
+  "zh": "草案中的该档位低于最高关税。"
+ },
+ "te_tax_tt_customs_touched": {
+  "en": "The draft changes this level.",
+  "zh": "草案变更了该档位。"
+ },
+ "te_tax_tt_draft_baseline": {
+  "en": "No provision the draft changes has been altered since the draft changed it. Accept each such change under Changed Since Drafted, at the top of Draft Reform, first.",
+  "zh": "自草案作出变更以来，草案所变更的条款均未被改动。请先在“草案改革”顶部的“起草后变更”下接受每一项此类变更。"
+ },
+ "te_tax_tt_draft_changes": {
+  "en": "The draft changes at least one provision.",
+  "zh": "草案至少变更了一项条款。"
+ },
+ "te_tax_tt_draft_differs": {
+  "en": "The draft differs from the bill.",
+  "zh": "草案与议案不同。"
+ },
+ "te_tax_tt_draft_due_range": {
+  "en": "The draft takes effect between next month and #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months from now.",
+  "zh": "草案将在下个月至#v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#!个月后之间生效。"
+ },
+ "te_tax_tt_draft_good_known": {
+  "en": "The tax code can tax this good.",
+  "zh": "税法可对该商品征税。"
+ },
+ "te_tax_tt_draft_open": {
+  "en": "A draft reform is open.",
+  "zh": "有一份草案改革尚未完成。"
+ },
+ "te_tax_tt_draft_traditionalism": {
+  "en": "Under #b $law_traditionalism$#!, the draft leaves no wage tax and no dividend tax.",
+  "zh": "在#b $law_traditionalism$#!之下，草案不得保留工资税和股息税。"
+ },
+ "te_tax_tt_due_room_earlier": {
+  "en": "The draft takes effect later than next month.",
+  "zh": "草案的生效时间晚于下个月。"
+ },
+ "te_tax_tt_due_room_later": {
+  "en": "The draft takes effect sooner than #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months from now.",
+  "zh": "草案的生效时间早于#v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#!个月后。"
+ },
+ "te_tax_tt_force_authority": {
+  "en": "[concept_authority] produced is above the override's cost of [GetPlayer.MakeScope.ScriptValue('forced_law_through_event_authority_cost_medium')|0].",
+  "zh": "产生的[concept_authority]高于强行通过的成本[GetPlayer.MakeScope.ScriptValue('forced_law_through_event_authority_cost_medium')|0]。"
+ },
+ "te_tax_tt_force_capacity": {
+  "en": "[concept_legislative_override_capacity] is at least 2.",
+  "zh": "[concept_legislative_override_capacity]至少为2。"
+ },
+ "te_tax_tt_force_share": {
+  "en": "Committed interest groups hold at least [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0] of the clout of all groups that are not marginal (now [GetPlayer.MakeScope.ScriptValue('te_tax_committed_share')|%0]).",
+  "zh": "已承诺的利益集团至少占所有非边缘集团势力的[GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]（目前为[GetPlayer.MakeScope.ScriptValue('te_tax_committed_share')|%0]）。"
+ },
+ "te_tax_tt_force_short": {
+  "en": "The bill lacks the committed support to pass on its own.",
+  "zh": "议案缺少足够的已承诺支持，无法自行通过。"
+ },
+ "te_tax_tt_native_locked_goods": {
+  "en": "Set by the [concept_tax_code]. The taxed goods change by a bill on the Tax Code tab.",
+  "zh": "由[concept_tax_code]设定。应税商品需通过税法标签页上的议案来更改。"
+ },
+ "te_tax_tt_native_locked_level_full": {
+  "en": "Set by the [concept_tax_code], which holds the tax level at Medium. Its rates change by a bill on the Tax Code tab.",
+  "zh": "由[concept_tax_code]设定，其税负水平固定为中等。税率需通过税法标签页上的议案来更改。"
+ },
+ "te_tax_tt_native_locked_level_light": {
+  "en": "Set by your heaviest tax under the light [concept_tax_code]. Change the rates on the Tax Code tab.",
+  "zh": "由轻度[concept_tax_code]下你最重的税种决定。请在税法标签页上更改税率。"
+ },
+ "te_tax_tt_native_locked_tariff": {
+  "en": "Set by the [concept_tax_code]. Import and export levels change by a bill on the Tax Code tab.",
+  "zh": "由[concept_tax_code]设定。进口和出口档位需通过税法标签页上的议案来更改。"
+ },
+ "te_tax_tt_no_bill": {
+  "en": "No tax bill is under debate.",
+  "zh": "没有正在辩论的税收议案。"
+ },
+ "te_tax_tt_no_draft": {
+  "en": "No draft reform is open.",
+  "zh": "没有未完成的草案改革。"
+ },
+ "te_tax_tt_obl_active": {
+  "en": "The promise is in force: its bill has taken effect.",
+  "zh": "承诺已生效：其议案已经生效。"
+ },
+ "te_tax_tt_obl_inst_cap": {
+  "en": "The promised level is no higher than the institution can reach now.",
+  "zh": "承诺的档位不高于机构目前所能达到的水平。"
+ },
+ "te_tax_tt_obl_inst_reach": {
+  "en": "The promised level can be reached within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_horizon')|0]#! months of the bill taking effect.",
+  "zh": "承诺的档位可在议案生效后#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_horizon')|0]#!个月内达到。"
+ },
+ "te_tax_tt_obl_not_duplicate": {
+  "en": "No pending or binding promise already covers the same thing.",
+  "zh": "没有待定或具有约束力的承诺已涵盖同一事项。"
+ },
+ "te_tax_tt_obl_slot_free": {
+  "en": "Fewer than four promises are pending or binding.",
+  "zh": "待定或具有约束力的承诺少于四项。"
+ },
+ "te_tax_tt_obl_wages_above": {
+  "en": "Military wages are above the promised level now.",
+  "zh": "军队工资目前高于承诺的水平。"
+ },
+ "te_tax_tt_offer_agrel": {
+  "en": "The bill and the draft add a band of agricultural relief.",
+  "zh": "议案和草案都新增了一档农业减免。"
+ },
+ "te_tax_tt_offer_commits": {
+  "en": "The group is persuadable: it commits to the new revision.",
+  "zh": "该集团可以说服：它将对新的修订版作出承诺。"
+ },
+ "te_tax_tt_offer_cut_cons": {
+  "en": "The bill and the draft raise the $te_tax_inst_cons$ one step less.",
+  "zh": "议案和草案对$te_tax_inst_cons$的上调少一档。"
+ },
+ "te_tax_tt_offer_cut_div": {
+  "en": "The bill and the draft raise the $te_tax_inst_div$ one step less.",
+  "zh": "议案和草案对$te_tax_inst_div$的上调少一档。"
+ },
+ "te_tax_tt_offer_cut_head": {
+  "en": "The bill and the draft raise the $te_tax_inst_head$ one step less.",
+  "zh": "议案和草案对$te_tax_inst_head$的上调少一档。"
+ },
+ "te_tax_tt_offer_cut_land": {
+  "en": "The bill and the draft raise the $te_tax_inst_land$ one step less.",
+  "zh": "议案和草案对$te_tax_inst_land$的上调少一档。"
+ },
+ "te_tax_tt_offer_cut_wage": {
+  "en": "The bill and the draft raise the $te_tax_inst_wage$ one step less.",
+  "zh": "议案和草案对$te_tax_inst_wage$的上调少一档。"
+ },
+ "te_tax_tt_offer_draft": {
+  "en": "Your draft takes the same value, replacing any change you made there to it.",
+  "zh": "你的草案采用相同的数值，并取代你在该处对其所作的任何变更。"
+ },
+ "te_tax_tt_offer_feasible": {
+  "en": "The offer can still be carried out: the tax or relief has room to move, or the promise can still be delivered and no promise already covers the same thing.",
+  "zh": "该提议仍可兑现：税种或减免仍有调整空间，或者承诺仍可兑现且没有承诺已涵盖同一事项。"
+ },
+ "te_tax_tt_offer_made": {
+  "en": "The group has made an offer for this revision.",
+  "zh": "该集团已就本次修订提出提议。"
+ },
+ "te_tax_tt_offer_no_commit": {
+  "en": "The group opposes the bill: it takes the offer and opposes the bill less, and commits only if its new score reaches #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "zh": "该集团反对议案：它接受提议后对议案的反对会减轻，只有新的得分达到#v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!时才会作出承诺。"
+ },
+ "te_tax_tt_offer_not_committed": {
+  "en": "The group has not committed to this revision.",
+  "zh": "该集团尚未对本次修订作出承诺。"
+ },
+ "te_tax_tt_offer_not_marginal": {
+  "en": "The group is not marginal.",
+  "zh": "该集团不是边缘集团。"
+ },
+ "te_tax_tt_offer_promise": {
+  "en": "The promise is recorded on the bill. It binds only if the bill passes, and a revision from the draft drops it.",
+  "zh": "承诺已记录在议案上。仅当议案通过时才具有约束力，而依据草案作出的修订会使其失效。"
+ },
+ "te_tax_tt_package_delay": {
+  "en": "The delay since the approved month is at most [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0] months. A longer delay needs a new bill.",
+  "zh": "距批准月份的延迟至多为[GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]个月。更长的延迟需要新的议案。"
+ },
+ "te_tax_tt_package_held": {
+  "en": "This passed bill is held back from taking effect.",
+  "zh": "这项已通过的议案被搁置，暂不生效。"
+ },
+ "te_tax_tt_package_missed": {
+  "en": "This passed bill's month went by without it taking effect.",
+  "zh": "这项已通过的议案错过了其生效月份，未能生效。"
+ },
+ "te_tax_tt_package_unsuperseded": {
+  "en": "No bill passed since has changed a provision this one changes.",
+  "zh": "此后通过的议案均未变更该议案所变更的条款。"
+ },
+ "te_tax_tt_pass_changes": {
+  "en": "The bill changes something in existing law.",
+  "zh": "议案变更了现行法律中的某些内容。"
+ },
+ "te_tax_tt_pass_current": {
+  "en": "Nothing outside legislation has changed a provision the bill changes since the bill was introduced.",
+  "zh": "自议案提出以来，立法之外没有任何因素变更议案所变更的条款。"
+ },
+ "te_tax_tt_pass_debate": {
+  "en": "The bill has been debated for [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_required')|0] days since its last revision ([GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_left')|0] days left).",
+  "zh": "自上次修订以来，议案已辩论[GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_required')|0]天（还剩[GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_left')|0]天）。"
+ },
+ "te_tax_tt_pass_due": {
+  "en": "The bill's month has not yet come. If it has, move the bill to next month.",
+  "zh": "议案的月份尚未到来。如果已到来，请将议案移至下个月。"
+ },
+ "te_tax_tt_pass_legitimacy": {
+  "en": "Legitimacy is at least [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0].",
+  "zh": "合法性至少为[GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]。"
+ },
+ "te_tax_tt_pass_slot": {
+  "en": "Fewer than two passed bills are waiting to take effect.",
+  "zh": "等待生效的已通过议案少于两项。"
+ },
+ "te_tax_tt_pass_store": {
+  "en": "The bill meets the scheduler's rules for a passed bill.",
+  "zh": "议案符合调度器对已通过议案的规则。"
+ },
+ "te_tax_tt_pass_sunsets": {
+  "en": "Every expiry in the bill falls at least one month after the bill takes effect.",
+  "zh": "议案中的每个到期时间都至少在议案生效一个月之后。"
+ },
+ "te_tax_tt_pass_support": {
+  "en": "Committed interest groups hold more than [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0] of the clout of all groups that are not marginal (now [GetPlayer.MakeScope.ScriptValue('te_tax_committed_share')|%0]).",
+  "zh": "已承诺的利益集团占所有非边缘集团势力的比例超过[GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]（目前为[GetPlayer.MakeScope.ScriptValue('te_tax_committed_share')|%0]）。"
+ },
+ "te_tax_tt_rebase_needed": {
+  "en": "A passed bill or an outside change altered this part of the code after the draft changed it.",
+  "zh": "草案作出变更之后，已通过的议案或外部变更改动了税法的这一部分。"
+ },
+ "te_tax_tt_relief_depth_set": {
+  "en": "The draft's regional relief is at least 25%.",
+  "zh": "草案的地区减免至少为25%。"
+ },
+ "te_tax_tt_relief_not_max": {
+  "en": "The draft does not already set this relief to 50%.",
+  "zh": "草案尚未将该减免设为50%。"
+ },
+ "te_tax_tt_relief_not_none": {
+  "en": "The draft does not already set this relief to none.",
+  "zh": "草案尚未将该减免设为无。"
+ },
+ "te_tax_tt_relief_regional_in_draft": {
+  "en": "The draft changes regional relief (Choose States takes it into the draft).",
+  "zh": "草案变更了地区减免（“选择地区”会将其纳入草案）。"
+ },
+ "te_tax_tt_relief_room_down": {
+  "en": "The draft grants this relief.",
+  "zh": "草案给予了该减免。"
+ },
+ "te_tax_tt_relief_room_up": {
+  "en": "The draft's relief is below 50%.",
+  "zh": "草案的减免低于50%。"
+ },
+ "te_tax_tt_relief_state_eligible": {
+  "en": "The state is incorporated and this country's own.",
+  "zh": "该地区是已整合地区，且属于本国。"
+ },
+ "te_tax_tt_relief_state_given": {
+  "en": "A state is chosen.",
+  "zh": "已选择一个地区。"
+ },
+ "te_tax_tt_relief_states_at_most": {
+  "en": "The draft names at most three states for regional relief.",
+  "zh": "草案点名适用地区减免的地区至多三个。"
+ },
+ "te_tax_tt_relief_states_max": {
+  "en": "The draft names fewer than three states for regional relief.",
+  "zh": "草案点名适用地区减免的地区少于三个。"
+ },
+ "te_tax_tt_relief_states_named": {
+  "en": "The draft's regional relief names at least one state.",
+  "zh": "草案的地区减免至少点名了一个地区。"
+ },
+ "te_tax_tt_relief_states_own": {
+  "en": "Every state the draft names for regional relief is still this country's own and incorporated.",
+  "zh": "草案点名适用地区减免的每个地区仍属于本国，且为已整合地区。"
+ },
+ "te_tax_tt_relief_touched": {
+  "en": "The draft changes this relief.",
+  "zh": "草案变更了该减免。"
+ },
+ "te_tax_tt_reschedule_due_passed": {
+  "en": "The bill's month has come or passed.",
+  "zh": "议案的月份已到或已过。"
+ },
+ "te_tax_tt_step_not_max": {
+  "en": "The draft does not already set this tax to its highest rate.",
+  "zh": "草案尚未将该税种设为最高税率。"
+ },
+ "te_tax_tt_step_not_min": {
+  "en": "The draft does not already set this tax to zero.",
+  "zh": "草案尚未将该税种设为零。"
+ },
+ "te_tax_tt_step_room_down": {
+  "en": "The draft rate is above zero.",
+  "zh": "草案税率高于零。"
+ },
+ "te_tax_tt_step_room_up": {
+  "en": "The draft rate is below the highest the code allows.",
+  "zh": "草案税率低于税法允许的最高值。"
+ },
+ "te_tax_tt_step_touched": {
+  "en": "The draft changes this tax.",
+  "zh": "草案变更了该税种。"
+ },
+ "te_tax_tt_sunset_room_down": {
+  "en": "The change has an expiry.",
+  "zh": "该变更设有到期时间。"
+ },
+ "te_tax_tt_sunset_room_up": {
+  "en": "The change expires sooner than 60 months after it takes effect.",
+  "zh": "该变更在生效后不到60个月就会到期。"
+ },
+ "te_tax_tt_unlock_code": {
+  "en": "Your taxation law has been carried over into a tax code",
+  "zh": "你的税制法律已转入税法"
+ },
+ "te_tax_tt_vanilla_law_replaced": {
+  "en": "Not replaced by the $rule_te_tax_code_rule$ game rule",
+  "zh": "未被$rule_te_tax_code_rule$游戏规则取代"
+ },
+ "te_tax_wb_col_change": {
+  "en": "Change",
+  "zh": "更改"
+ },
+ "te_tax_wb_col_draft": {
+  "en": "Draft",
+  "zh": "草案"
+ },
+ "te_tax_wb_col_law": {
+  "en": "Law",
+  "zh": "法律"
+ },
+ "te_tax_wb_col_law_tt": {
+  "en": "The rate existing law will have in the month the draft takes effect: today's rate, unless a temporary rate expires or a passed bill takes effect before then. A tax the draft leaves alone keeps it, and the change is measured from it.",
+  "zh": "现行法律在草案生效当月的税率：即今天的税率，除非临时税率在此之前到期，或已通过的议案在此之前生效。草案未触及的税种保持该税率，变更以此为基准计算。"
+ },
+ "te_tax_wb_cu_cat_industrial": {
+  "en": "Industrial Goods",
+  "zh": "工业品"
+ },
+ "te_tax_wb_cu_cat_luxury": {
+  "en": "Luxuries",
+  "zh": "奢侈品"
+ },
+ "te_tax_wb_cu_cat_military": {
+  "en": "Military Goods",
+  "zh": "军用商品"
+ },
+ "te_tax_wb_cu_cat_staple": {
+  "en": "Staples",
+  "zh": "生活必需品"
+ },
+ "te_tax_wb_cu_col_exp": {
+  "en": "Exports",
+  "zh": "出口"
+ },
+ "te_tax_wb_cu_col_exp_tt": {
+  "en": "The good's export level: [concept_tariffs] above none, [concept_subventions] below.",
+  "zh": "该商品的出口档位：高于无为[concept_tariffs]，低于无为[concept_subventions]。"
+ },
+ "te_tax_wb_cu_col_imp": {
+  "en": "Imports",
+  "zh": "进口"
+ },
+ "te_tax_wb_cu_col_imp_tt": {
+  "en": "The good's import level: [concept_tariffs] above none, [concept_subventions] below.",
+  "zh": "该商品的进口档位：高于无为[concept_tariffs]，低于无为[concept_subventions]。"
+ },
+ "te_tax_wb_customs_intro": {
+  "en": "Each good has an import and an export level, [concept_subventions] below none and [concept_tariffs] above. Click minus or plus to move a level one step. Right-click either to take the level out of the draft.",
+  "zh": "每种商品都有进口档位和出口档位，低于无为[concept_subventions]，高于无为[concept_tariffs]。点击减号或加号可将档位移动一档。右键点击任一按钮可将该档位从草案中移除。"
+ },
+ "te_tax_wb_customs_member": {
+  "en": "Set by [Country.GetMarket.GetOwner.GetName]: this country trades in a market it does not own, and only the market's owner sets its tariffs and subsidies. The levels below are the market's. A bill here cannot change them.",
+  "zh": "由[Country.GetMarket.GetOwner.GetName]设定：本国在不属于自己的市场中进行贸易，只有市场的所有者才能设定其关税和补助。下方的档位是该市场的档位。此处的议案无法更改它们。"
+ },
+ "te_tax_wb_customs_native": {
+  "en": "Under this rule tariffs and subsidies are set in the Market panel, not by the tax code.",
+  "zh": "在此规则下，关税和补助在市场面板中设定，而不是由税法设定。"
+ },
+ "te_tax_wb_customs_pending": {
+  "en": "Customs come under the code next month: this country owns its market, and its tariff levels are carried over at the start of the month. Until then they are shown as the market has them.",
+  "zh": "海关将于下个月纳入税法：本国拥有自己的市场，其关税档位将在月初转入。在此之前，显示的是市场当前的档位。"
+ },
+ "te_tax_wb_due": {
+  "en": "Takes Effect",
+  "zh": "生效"
+ },
+ "te_tax_wb_due_tt": {
+  "en": "The month the reform takes effect, on the 1st: its [concept_tax_commencement]. From next month to #v [Country.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months ahead. The bill must pass before that month comes.",
+  "zh": "改革生效的月份，于该月1日生效：即其[concept_tax_commencement]。可选范围为下个月至#v [Country.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#!个月之后。议案必须在该月到来之前通过。"
+ },
+ "te_tax_wb_good_tax": {
+  "en": "Tax",
+  "zh": "税"
+ },
+ "te_tax_wb_good_taxed": {
+  "en": "Taxed",
+  "zh": "应税"
+ },
+ "te_tax_wb_good_taxed_changed": {
+  "en": "#v Taxed#!",
+  "zh": "#v 应税#!"
+ },
+ "te_tax_wb_good_undo": {
+  "en": "Undo",
+  "zh": "撤销"
+ },
+ "te_tax_wb_good_untax": {
+  "en": "Exempt",
+  "zh": "豁免"
+ },
+ "te_tax_wb_good_untaxed": {
+  "en": "Exempt",
+  "zh": "豁免"
+ },
+ "te_tax_wb_good_untaxed_changed": {
+  "en": "#v Exempt#!",
+  "zh": "#v 免税#!"
+ },
+ "te_tax_wb_goods_tt": {
+  "en": "How many goods are on the taxed goods list under existing law in the draft's month, and in the draft. Open the catalog to add or exempt goods.",
+  "zh": "在草案生效当月的现行法律下以及在草案中，应税商品清单上各有多少种商品。打开目录可添加商品或使其免税。"
+ },
+ "te_tax_wb_header": {
+  "en": "Draft Reform",
+  "zh": "改革草案"
+ },
+ "te_tax_wb_intro": {
+  "en": "Click − or + for one step, shift-click for zero or the highest rate, right-click to leave the tax as it is.",
+  "zh": "点击−或+调整一档，按住Shift点击可设为零或最高税率，右键点击则保持该税种不变。"
+ },
+ "te_tax_wb_new": {
+  "en": "Draft a Reform",
+  "zh": "起草改革"
+ },
+ "te_tax_wb_new_revision": {
+  "en": "Draft a Revision",
+  "zh": "起草修订"
+ },
+ "te_tax_wb_none": {
+  "en": "No draft is open.",
+  "zh": "没有未完成的草案。"
+ },
+ "te_tax_wb_none_bill": {
+  "en": "No draft is open. To change the bill under debate, draft a revision of it, edit the draft and revise the bill.",
+  "zh": "没有未完成的草案。若要更改正在辩论的议案，请起草该议案的修订，编辑草案，然后修订议案。"
+ },
+ "te_tax_wb_relief_choose": {
+  "en": "Choose States",
+  "zh": "选择地区"
+ },
+ "te_tax_wb_relief_choose_again": {
+  "en": "Update the State List",
+  "zh": "更新地区列表"
+ },
+ "te_tax_wb_relief_state_drop": {
+  "en": "Drop",
+  "zh": "撤销"
+ },
+ "te_tax_wb_relief_state_dropped": {
+  "en": "Dropped",
+  "zh": "已移除"
+ },
+ "te_tax_wb_relief_state_name_it": {
+  "en": "Name",
+  "zh": "点名"
+ },
+ "te_tax_wb_relief_state_named": {
+  "en": "Named",
+  "zh": "已点名"
+ },
+ "te_tax_wb_relief_state_pop_tt": {
+  "en": "The state's population: every pop here would pay less of every tax under regional relief.",
+  "zh": "该地区的人口：在地区减免下，这里的每个人群所缴的每种税都会减少。"
+ },
+ "te_tax_wb_relief_state_tax_tt": {
+  "en": "The taxes collected from the state's pops each week. Regional relief forgoes a quarter or half of them.",
+  "zh": "每周从该地区人群征收的税款。地区减免将放弃其中四分之一或一半。"
+ },
+ "te_tax_wb_relief_states": {
+  "en": "States named for regional relief:",
+  "zh": "适用地区减免的地区："
+ },
+ "te_tax_wb_row_agrel_tt": {
+  "en": "$te_tax_en_agrel_tt$ One step: 25%, up to 50%.",
+  "zh": "$te_tax_en_agrel_tt$每档：25%，至多50%。"
+ },
+ "te_tax_wb_row_cons_tt": {
+  "en": "$te_tax_inst_cons_tt$ One step: #v [Country.MakeScope.ScriptValue('te_tax_pct_step_cons')|0]%#!.",
+  "zh": "$te_tax_inst_cons_tt$每档：#v [Country.MakeScope.ScriptValue('te_tax_pct_step_cons')|0]%#!。"
+ },
+ "te_tax_wb_row_div_tt": {
+  "en": "$te_tax_inst_div_tt$ One step: #v [Country.MakeScope.ScriptValue('te_tax_pct_step_div')|1]%#!.",
+  "zh": "$te_tax_inst_div_tt$每档：#v [Country.MakeScope.ScriptValue('te_tax_pct_step_div')|1]%#!。"
+ },
+ "te_tax_wb_row_head_tt": {
+  "en": "$te_tax_inst_head_tt$ One step: @money!#v [Country.MakeScope.ScriptValue('te_tax_step_head')|2]#!.",
+  "zh": "$te_tax_inst_head_tt$每档：@money!#v [Country.MakeScope.ScriptValue('te_tax_step_head')|2]#!。"
+ },
+ "te_tax_wb_row_land_tt": {
+  "en": "$te_tax_inst_land_tt$ One step: @money!#v [Country.MakeScope.ScriptValue('te_tax_step_land')|3]#!.",
+  "zh": "$te_tax_inst_land_tt$每档：@money!#v [Country.MakeScope.ScriptValue('te_tax_step_land')|3]#!。"
+ },
+ "te_tax_wb_row_regrel_tt": {
+  "en": "$te_tax_en_regrel_tt$ One step: 25%, up to 50%. Right-click leaves it, and the states it names, as existing law has them.",
+  "zh": "$te_tax_en_regrel_tt$每档：25%，至多50%。右键点击可使其及其点名的地区保持现行法律的设定。"
+ },
+ "te_tax_wb_row_wage_tt": {
+  "en": "$te_tax_inst_wage_tt$ One step: #v [Country.MakeScope.ScriptValue('te_tax_pct_step_wage')|1]%#!.",
+  "zh": "$te_tax_inst_wage_tt$每档：#v [Country.MakeScope.ScriptValue('te_tax_pct_step_wage')|1]%#!。"
+ },
+ "te_tax_wb_sub_cons": {
+  "en": "Consumption",
+  "zh": "消费"
+ },
+ "te_tax_wb_sub_customs": {
+  "en": "Customs",
+  "zh": "关税"
+ },
+ "te_tax_wb_sub_dates": {
+  "en": "Dates",
+  "zh": "日期"
+ },
+ "te_tax_wb_sub_goods": {
+  "en": "Goods Catalog",
+  "zh": "商品目录"
+ },
+ "te_tax_wb_sub_income": {
+  "en": "Income",
+  "zh": "收入"
+ },
+ "te_tax_wb_sub_land": {
+  "en": "Land and Head",
+  "zh": "土地与人头"
+ },
+ "te_tax_wb_sub_relief": {
+  "en": "Relief",
+  "zh": "减免"
+ },
+ "te_tax_wb_sub_relief_states": {
+  "en": "Incorporated States",
+  "zh": "已整合地区"
+ },
+ "te_tax_wb_sun_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_sun')|0]#!个月，至#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_mo')|0]#!"
+ },
+ "te_tax_wb_sun_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_sun')|0]#!个月，至#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_mo')|0]#!"
+ },
+ "te_tax_wb_sun_head": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_sun')|0]#!个月，至#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_mo')|0]#!"
+ },
+ "te_tax_wb_sun_land": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_sun')|0]#!个月，至#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_mo')|0]#!"
+ },
+ "te_tax_wb_sun_permanent": {
+  "en": "Permanent",
+  "zh": "永久"
+ },
+ "te_tax_wb_sun_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_sun')|0]#!个月，至#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!"
+ },
+ "te_tax_wb_sunset_none": {
+  "en": "Change a tax above to give it an expiry.",
+  "zh": "更改上方的税种即可为其设定到期时间。"
+ }
+}

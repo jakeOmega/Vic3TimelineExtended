@@ -1,0 +1,626 @@
+{
+ "rule_assimilation_cultures_rule": {
+  "en": "Assimilation Across Heritages",
+  "zh": "跨传承同化"
+ },
+ "rule_banking_system_rule": {
+  "en": "Banking System",
+  "zh": "银行系统"
+ },
+ "rule_covert_warfare_rule": {
+  "en": "Covert Warfare",
+  "zh": "隐秘战争"
+ },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "zh": "文化摩擦"
+ },
+ "rule_cultural_hegemony_rule": {
+  "en": "Cultural Hegemony",
+  "zh": "文化霸权"
+ },
+ "rule_culture_merges_rule": {
+  "en": "Culture Merges",
+  "zh": "文化融合"
+ },
+ "rule_custom_religions_allowed_rule": {
+  "en": "Custom Religion Allowed",
+  "zh": "允许自定义宗教"
+ },
+ "rule_decolonization_rule": {
+  "en": "Decolonization",
+  "zh": "去殖民化"
+ },
+ "rule_demographics_rule": {
+  "en": "Demographics",
+  "zh": "人口统计"
+ },
+ "rule_free_market_construction_rule": {
+  "en": "Free Market Construction",
+  "zh": "自由市场建造"
+ },
+ "rule_global_commons_rule": {
+  "en": "Global Commons",
+  "zh": "全球公域"
+ },
+ "rule_global_warming_rule": {
+  "en": "Global Warming",
+  "zh": "全球变暖"
+ },
+ "rule_grand_monuments_rule": {
+  "en": "Grand Monuments",
+  "zh": "宏伟奇观"
+ },
+ "rule_heir_education_rule": {
+  "en": "Heir Education",
+  "zh": "继任者教育"
+ },
+ "rule_internal_resettlement_rule": {
+  "en": "Internal Resettlement",
+  "zh": "内部安置"
+ },
+ "rule_nuclear_weapons_rule": {
+  "en": "Nuclear Weapons",
+  "zh": "核武器"
+ },
+ "rule_social_movements_rule": {
+  "en": "Social Movements",
+  "zh": "社会运动"
+ },
+ "rule_space_race_rule": {
+  "en": "Space Race",
+  "zh": "太空竞赛"
+ },
+ "rule_te_batch_investment_rule": {
+  "en": "Batched Private Investment",
+  "zh": "批量民间投资"
+ },
+ "rule_te_principle_slots_rule": {
+  "en": "Power Bloc Principle Slots",
+  "zh": "国家集团原则栏位"
+ },
+ "rule_te_small_economy_construction_rule": {
+  "en": "Small-Economy Construction",
+  "zh": "小型经济体建造"
+ },
+ "rule_united_nations_rule": {
+  "en": "United Nations",
+  "zh": "联合国"
+ },
+ "rule_universal_aptitude_traits_rule": {
+  "en": "Universal Aptitude Traits",
+  "zh": "通用资质特质"
+ },
+ "rule_world_war_rule": {
+  "en": "World War",
+  "zh": "世界大战"
+ },
+ "setting_assimilation_cultures_hybrid": {
+  "en": "Hybrid Cultures",
+  "zh": "混合文化"
+ },
+ "setting_assimilation_cultures_hybrid_desc": {
+  "en": "A [concept_pop] of another heritage group takes up the majority's language and keeps its heritage, in a hybrid culture such as $hc_anglophone_african$. It joins the majority only if a $lawgroup_bodily_autonomy$ law allows it, or if its [concept_culture] shares a homeland you hold with a primary culture of a neighboring heritage group.",
+  "zh": "另一传承组的[concept_pop]会采用多数群体的语言并保留自己的传承，形成混合文化，例如$hc_anglophone_african$。只有当$lawgroup_bodily_autonomy$法律允许，或其[concept_culture]与你所持有的某处本土共享，且与相邻传承组的某个主流文化相关时，它才会并入多数群体。"
+ },
+ "setting_assimilation_cultures_none": {
+  "en": "None",
+  "zh": "无"
+ },
+ "setting_assimilation_cultures_none_desc": {
+  "en": "No hybrid cultures form, and no [concept_pop] joins a [concept_culture] of another heritage group unless a $lawgroup_bodily_autonomy$ law allows it or the two are of neighboring heritage groups and share a homeland you hold. Within a heritage group pops assimilate as before. Hybrid pops from another setting stay as they are.",
+  "zh": "不会形成混合文化，除非$lawgroup_bodily_autonomy$法律允许，或者双方属于相邻传承组并共享你所持有的某处本土，否则没有[concept_pop]会加入另一传承组的[concept_culture]。在同一传承组内，人群像以前一样同化。来自其他设置的混合人群保持原样。"
+ },
+ "setting_assimilation_cultures_unrestricted": {
+  "en": "Unrestricted",
+  "zh": "不受限制"
+ },
+ "setting_assimilation_cultures_unrestricted_desc": {
+  "en": "A [concept_pop] can join the largest primary [concept_culture] in its state whatever its heritage, as in the base game. For a pop of another heritage group the mod does this once a year, so the pop's panel does not show it. Hybrid pops from another setting join the majority at the usual rate.",
+  "zh": "无论传承如何，一个[concept_pop]都可以加入其所在地区最大的主流[concept_culture]，与基础游戏相同。对于属于其他传承组的人群，本模组每年处理一次，因此该人群的面板不会显示此事。来自其他设置的混血人群以通常速度加入多数文化。"
+ },
+ "setting_banking_system_disabled": {
+  "en": "Banking System Disabled",
+  "zh": "银行系统已禁用"
+ },
+ "setting_banking_system_disabled_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is disabled. [concept_financial_regulation] laws keep their general economic effects, such as Urban Center [concept_throughput], [concept_investment_pool] contributions, innovation, and government [concept_dividends], but banking-specific modifiers are inactive.",
+  "zh": "[concept_banking_cycle][concept_journal_entry]已禁用。[concept_financial_regulation]法律保留其一般经济效果，例如城镇中心[concept_throughput]、[concept_investment_pool]贡献、创新力和政府[concept_dividends]，但银行业专属的修正不再生效。"
+ },
+ "setting_banking_system_enabled": {
+  "en": "Banking System Enabled",
+  "zh": "银行系统已启用"
+ },
+ "setting_banking_system_enabled_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is active. [concept_financial_regulation] laws provide banking intervention tools, momentum effects, and crash chance modifiers that interact with the banking cycle system.",
+  "zh": "[concept_banking_cycle][concept_journal_entry]已激活。[concept_financial_regulation]法律提供银行业干预工具、势头效果和崩盘几率修正，并与银行业周期系统相互作用。"
+ },
+ "setting_banking_system_simplified": {
+  "en": "Banking System Simplified",
+  "zh": "银行系统已简化"
+ },
+ "setting_banking_system_simplified_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is active, without monetary policy: no policy rate to set, no inflation, no exchange rate, and no currency pegs, swap lines or shared currency. Your government still borrows at the world reference rate plus its own risk premium.",
+  "zh": "[concept_banking_cycle][concept_journal_entry]已激活，但没有货币政策：没有可设定的政策利率，没有通货膨胀，没有汇率，也没有货币挂钩、互换额度或共同货币。你的政府仍按世界基准利率加上自身风险溢价借款。"
+ },
+ "setting_covert_warfare_disabled": {
+  "en": "Covert Warfare Disabled",
+  "zh": "隐秘战争已禁用"
+ },
+ "setting_covert_warfare_disabled_desc": {
+  "en": "The covert warfare [concept_journal_entry] is disabled. [concept_intelligence_capacity] modifiers from technologies still appear but [concept_covert_operations] are unavailable.",
+  "zh": "隐秘战争[concept_journal_entry]已禁用。科技带来的[concept_intelligence_capacity]修正仍会显示，但[concept_covert_operations]不可用。"
+ },
+ "setting_covert_warfare_early_unlock": {
+  "en": "Covert Warfare: Early Unlock",
+  "zh": "隐秘战争：提前解锁"
+ },
+ "setting_covert_warfare_early_unlock_desc": {
+  "en": "The [concept_covert_warfare_system] [concept_journal_entry] opens with $central_archives$. Funding above Professional needs what opens it under Late Unlock, and only operations whose technology you have can be launched: espionage and wartime sabotage at first.",
+  "zh": "[concept_covert_warfare_system][concept_journal_entry]随$central_archives$开启。高于专业水平的资助需要延后解锁时用以开启它的条件，而且只能发起你已拥有相应科技的行动：起初是间谍活动和战时破坏。"
+ },
+ "setting_covert_warfare_enabled": {
+  "en": "Covert Warfare: Late Unlock",
+  "zh": "隐秘战争：延后解锁"
+ },
+ "setting_covert_warfare_enabled_desc": {
+  "en": "The [concept_covert_warfare_system] [concept_journal_entry] opens with $mainframe_computers$, $computer_networks$, $cyber_warfare$, $quantum_computing$ or $law_ministry_of_intelligence_and_security$. Nations build [concept_intelligence_capacity] through technology and [concept_literacy], and launch [concept_covert_operations] against rivals.",
+  "zh": "[concept_covert_warfare_system][concept_journal_entry]随$mainframe_computers$、$computer_networks$、$cyber_warfare$、$quantum_computing$或$law_ministry_of_intelligence_and_security$开启。各国通过科技和[concept_literacy]积累[concept_intelligence_capacity]，并对对手发起[concept_covert_operations]。"
+ },
+ "setting_cultural_hegemony_disabled": {
+  "en": "Cultural Hegemony Disabled",
+  "zh": "文化霸权已禁用"
+ },
+ "setting_cultural_hegemony_disabled_desc": {
+  "en": "The cultural hegemony [concept_journal_entry] is disabled. [concept_cultural_pull] modifiers from technologies and events still apply to tooltips but have no gameplay effect.",
+  "zh": "文化霸权[concept_journal_entry]已禁用。科技和事件带来的[concept_cultural_pull]修正仍会出现在提示中，但没有游戏效果。"
+ },
+ "setting_cultural_hegemony_early_unlock": {
+  "en": "Cultural Hegemony: Early Unlock",
+  "zh": "文化霸权：提前解锁"
+ },
+ "setting_cultural_hegemony_early_unlock_desc": {
+  "en": "As Late Unlock, but the [concept_journal_entry] opens once any country has the $electric_telegraph$, and International Cultural Outreach needs the telegraph rather than $mass_media$. The Global Media Campaign and the events about broadcast media still wait for $mass_media$.",
+  "zh": "与延后解锁相同，但[concept_journal_entry]在任一国家拥有$electric_telegraph$时即开启，国际文化交流需要的是电报而非$mass_media$。全球媒体宣传和有关广播媒体的事件仍要等到$mass_media$。"
+ },
+ "setting_cultural_hegemony_enabled": {
+  "en": "Cultural Hegemony: Late Unlock",
+  "zh": "文化霸权：延后解锁"
+ },
+ "setting_cultural_hegemony_enabled_desc": {
+  "en": "The [concept_cultural_hegemony_system] [concept_journal_entry] opens once any country has $mass_media$. Nations compete for global cultural influence through art, [concept_prestige], living standards, and technology, and the dominant cultural power attracts migrants.",
+  "zh": "[concept_cultural_hegemony_system][concept_journal_entry]在任一国家拥有$mass_media$时开启。各国通过艺术、[concept_prestige]、生活水平和科技竞争全球文化影响力，占主导地位的文化强国会吸引移民。"
+ },
+ "setting_culture_merges_disabled": {
+  "en": "Culture Merges Disabled",
+  "zh": "文化融合已禁用"
+ },
+ "setting_culture_merges_disabled_desc": {
+  "en": "Related cultures stay separate and no merge starts. Turned off mid-game, a running merge pauses where it stands: pops that have converted keep their new culture, and the merge resumes if the rule is turned back on. The laws, technologies and institutions that speed merges keep their other effects.",
+  "zh": "相关文化保持分离，不会开始融合。在游戏中途关闭时，进行中的融合会停在当前进度：已转变的人群保留其新文化，若重新开启规则，融合将继续。加快融合的法律、科技和机构保留其其他效果。"
+ },
+ "setting_culture_merges_enabled": {
+  "en": "Culture Merges Enabled",
+  "zh": "文化融合已启用"
+ },
+ "setting_culture_merges_enabled_desc": {
+  "en": "Related cultures can merge into one national culture. A country that holds most of a set of closely related cultures, such as $north_german$ and $south_german$, treats them as equals and has the right technology can start a merge, which takes a few decades.",
+  "zh": "相关文化可以融合成一个民族文化。如果一个国家持有一组密切相关文化中的大多数，例如$north_german$和$south_german$，视它们为平等，并拥有相应科技，就可以开始融合，这需要几十年时间。"
+ },
+ "setting_custom_religions_allowed": {
+  "en": "Custom Religions Allowed",
+  "zh": "允许自定义宗教"
+ },
+ "setting_custom_religions_allowed_desc": {
+  "en": "Custom religions are allowed in this game. You will receive a [concept_journal_entry] allowing you to select the ideology and name of your religion.",
+  "zh": "本局游戏允许自定义宗教。你将收到一个[concept_journal_entry]，可用来选择你的宗教的意识形态和名称。"
+ },
+ "setting_custom_religions_not_allowed": {
+  "en": "Custom Religions Not Allowed",
+  "zh": "不允许自定义宗教"
+ },
+ "setting_custom_religions_not_allowed_desc": {
+  "en": "Custom religions are not allowed in this game.",
+  "zh": "本局游戏不允许自定义宗教。"
+ },
+ "setting_decolonization_disabled": {
+  "en": "Decolonization Disabled",
+  "zh": "去殖民化已禁用"
+ },
+ "setting_decolonization_disabled_desc": {
+  "en": "The colonial empire [concept_journal_entry] is disabled. [concept_decolonization_system] technology effects still apply but the decolonization event chain and [concept_colonial_stability] tracking are inactive.",
+  "zh": "殖民帝国[concept_journal_entry]已禁用。[concept_decolonization_system]科技效果仍然生效，但去殖民化事件链和[concept_colonial_stability]追踪不再运作。"
+ },
+ "setting_decolonization_enabled": {
+  "en": "Decolonization Enabled",
+  "zh": "去殖民化已启用"
+ },
+ "setting_decolonization_enabled_desc": {
+  "en": "The colonial empire [concept_journal_entry] is active. Nations with overseas colonies face [concept_decolonization_system] pressures, [concept_colonial_stability] tracking, and related events after researching decolonization technology.",
+  "zh": "殖民帝国[concept_journal_entry]已激活。拥有海外殖民地的国家在研究去殖民化科技后，将面对[concept_decolonization_system]压力、[concept_colonial_stability]追踪和相关事件。"
+ },
+ "setting_demographics_disabled": {
+  "en": "Disabled",
+  "zh": "已禁用"
+ },
+ "setting_demographics_disabled_desc": {
+  "en": "No census and no Demographics panel. [concept_inheritance_concentration] still works.",
+  "zh": "没有人口普查，也没有人口统计面板。[concept_inheritance_concentration]仍然有效。"
+ },
+ "setting_demographics_display_only": {
+  "en": "Display only",
+  "zh": "仅显示"
+ },
+ "setting_demographics_display_only_desc": {
+  "en": "Experimental. The census and its panel only: births and deaths follow the game's own rules.",
+  "zh": "实验性。仅有人口普查及其面板：出生和死亡遵循游戏自身的规则。"
+ },
+ "setting_demographics_full": {
+  "en": "Full",
+  "zh": "完整"
+ },
+ "setting_demographics_full_desc": {
+  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them. Severe starvation, war and other shocks still apply.",
+  "zh": "实验性。每个地区保存按年龄和性别划分的人口普查，显示在人口统计面板上。人口普查决定出生、死亡和劳动力，取代大部分法律和科技对它们的效果。严重饥饿、战争和其他冲击仍然生效。"
+ },
+ "setting_free_market_construction_disabled": {
+  "en": "Free Market Construction Disabled",
+  "zh": "自由市场建造已禁用"
+ },
+ "setting_free_market_construction_disabled_desc": {
+  "en": "Construction works as in the base game, with the $te_construction_market_site$ as the construction sector. There is no construction good and no construction maintenance, and your economic-system law sets the private share. If the rule is changed in a running game, sectors and sites are converted within a day.",
+  "zh": "建造与基础游戏相同，以$te_construction_market_site$作为建造部门。没有建造商品，也没有建造维护，私营份额由你的经济体系法律决定。如果在进行中的游戏里更改此规则，部门和工地将在一天内完成转换。"
+ },
+ "setting_free_market_construction_enabled": {
+  "en": "Free Market Construction Enabled",
+  "zh": "自由市场建造已启用"
+ },
+ "setting_free_market_construction_enabled_desc": {
+  "en": "[concept_construction] is a traded good. $building_construction_sector$ buildings sell it, the government buys what you set in the construction panel, and investors buy from the [concept_investment_pool]. Industry and infrastructure use some as maintenance, and more after changing production methods. See [concept_te_construction_market].",
+  "zh": "[concept_construction]是一种可交易的商品。$building_construction_sector$建筑出售它，政府购买你在建造面板中设定的数量，投资者则从[concept_investment_pool]购买。工业和基础设施将其中一部分用作维护，更改生产方式后用得更多。参见[concept_te_construction_market]。"
+ },
+ "setting_free_market_construction_no_ai_retooling": {
+  "en": "Free Market Construction without AI Retooling Costs",
+  "zh": "自由市场建造（AI无设备改造成本）"
+ },
+ "setting_free_market_construction_no_ai_retooling_desc": {
+  "en": "As Free Market Construction Enabled, but AI countries pay no retooling costs: switching production methods does not raise the construction their buildings use as maintenance. Players still pay them. See [concept_te_construction_market].",
+  "zh": "与“自由市场建造：启用”相同，但AI国家无需支付设备改造成本：切换生产方式不会提高其建筑作为维护所消耗的建造力。玩家仍需支付。参见[concept_te_construction_market]。"
+ },
+ "setting_free_market_construction_no_maintenance": {
+  "en": "Free Market Construction without Maintenance",
+  "zh": "自由市场建造（无维护）"
+ },
+ "setting_free_market_construction_no_maintenance_desc": {
+  "en": "As Free Market Construction Enabled, but buildings use no construction as maintenance, so switching production methods costs none either. [concept_construction] is still traded, and a few company buildings use it in production. See [concept_te_construction_market].",
+  "zh": "与“自由市场建造：启用”相同，但建筑不消耗建造力作为维护，因此切换生产方式也无需任何成本。[concept_construction]仍会参与交易，少数公司建筑也会在生产中消耗它。参见[concept_te_construction_market]。"
+ },
+ "setting_free_market_construction_no_retooling": {
+  "en": "Free Market Construction without Retooling Costs",
+  "zh": "自由市场建造（无设备改造成本）"
+ },
+ "setting_free_market_construction_no_retooling_desc": {
+  "en": "As Free Market Construction Enabled, but buildings do not retool: switching production methods does not raise the construction a building uses as maintenance. See [concept_te_construction_market].",
+  "zh": "与“自由市场建造：启用”相同，但建筑无需改造设备：切换生产方式不会提高建筑作为维护所消耗的建造力。参见[concept_te_construction_market]。"
+ },
+ "setting_global_commons_disabled": {
+  "en": "Global Commons Disabled",
+  "zh": "全球公域：禁用"
+ },
+ "setting_global_commons_disabled_desc": {
+  "en": "The $building_ocean_mine$ is uncapped: any coastal state can build it without limit. The Law of the Sea has no seabed terms, and there are no Antarctic research stations and no Antarctic Treaty. Launch windows and orbital debris follow the Space Race rule.",
+  "zh": "$building_ocean_mine$不设上限：任何沿海地区都可以不受限制地建造。海洋法没有海床条款，也没有南极科考站和南极条约。发射窗口和轨道碎片遵循太空竞赛规则。"
+ },
+ "setting_global_commons_enabled": {
+  "en": "Global Commons Enabled",
+  "zh": "全球公域：启用"
+ },
+ "setting_global_commons_enabled_desc": {
+  "en": "The seabed is a commons. Each of five ocean basins holds a fixed pool of seabed licenses, shared out yearly among coastal countries by claim weight, and every $building_ocean_mine$ level needs one. The UN can regulate the seabed, and an Antarctic Treaty can close the Southern basin.",
+  "zh": "海床是公域。五大洋盆各有一份固定的海床许可池，每年按主张权重在沿海国家之间分配，每级$building_ocean_mine$都需要一份许可。联合国可以监管海床，南极条约可以封闭南部洋盆。"
+ },
+ "setting_global_warming_disabled": {
+  "en": "Global Warming Disabled",
+  "zh": "全球变暖：禁用"
+ },
+ "setting_global_warming_disabled_desc": {
+  "en": "The global warming [concept_journal_entry] is disabled. There is no climate change: greenhouse gas emissions are not tracked, the world does not warm, and no climate events occur. Policies and technologies that reduce [concept_pollution_system] still do so.",
+  "zh": "全球变暖[concept_journal_entry]已禁用。不存在气候变化：温室气体排放不被追踪，世界不会变暖，也不会发生气候事件。减少[concept_pollution_system]的政策和科技仍然有效。"
+ },
+ "setting_global_warming_enabled": {
+  "en": "Global Warming Enabled",
+  "zh": "全球变暖：启用"
+ },
+ "setting_global_warming_enabled_desc": {
+  "en": "The global warming [concept_journal_entry] is active. Greenhouse gas emissions are tracked and climate policies affect global temperature rise. Environmental modifiers provide both emissions reduction and [concept_pollution_system] reduction effects.",
+  "zh": "全球变暖[concept_journal_entry]已启用。温室气体排放会被追踪，气候政策会影响全球气温上升。环境类修正同时提供减排和减少[concept_pollution_system]的效果。"
+ },
+ "setting_grand_monuments_disabled": {
+  "en": "Grand Monuments Disabled",
+  "zh": "宏伟奇观：禁用"
+ },
+ "setting_grand_monuments_disabled_desc": {
+  "en": "The Grand Monument cannot be built, and no monument ceremony, contest, trophy or journal entry runs.",
+  "zh": "无法建造宏伟奇观，也不会运行任何奇观典礼、竞赛、战利品或日志条目。"
+ },
+ "setting_grand_monuments_enabled": {
+  "en": "Grand Monuments Enabled",
+  "zh": "宏伟奇观：启用"
+ },
+ "setting_grand_monuments_enabled_desc": {
+  "en": "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy.",
+  "zh": "各国可以为王冠、共和国、革命、领袖、信仰或民族兴建宏伟奇观。奇观所颂扬的对象可能随建造它的政权一同倒台，下一届政府将决定是拆除、重新献祭还是将其作为遗产保留。占领军可以将其作为战利品运走。"
+ },
+ "setting_grand_monuments_historical": {
+  "en": "Grand Monuments: Historical Only",
+  "zh": "宏伟奇观：仅限历史"
+ },
+ "setting_grand_monuments_historical_desc": {
+  "en": "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies.",
+  "zh": "1836年已存在的宏伟奇观依然矗立，考古仍可挖掘出被掩埋的奇观，但任何国家都不能新建，也不会被要求新建。政权仍会倒台，奇观仍会被重新献祭、拆除或作为战利品运走。"
+ },
+ "setting_heir_education_disabled": {
+  "en": "Heir Education Disabled",
+  "zh": "继任者教育：禁用"
+ },
+ "setting_heir_education_disabled_desc": {
+  "en": "The [concept_heir] education [concept_journal_entry] is disabled. Heirs do not receive education investments and their future capabilities are unaffected by this system. Characters only have administrative, diplomatic, and military aptitude traits if Universal Aptitude Traits is enabled.",
+  "zh": "[concept_heir]教育[concept_journal_entry]已禁用。继任者不会获得教育投资，其未来能力不受此系统影响。只有启用“通用才能特质”时，角色才会拥有行政、外交和军事才能特质。"
+ },
+ "setting_heir_education_enabled": {
+  "en": "Heir Education Enabled",
+  "zh": "继任者教育：启用"
+ },
+ "setting_heir_education_enabled_desc": {
+  "en": "The [concept_heir] education [concept_journal_entry] is active. Nations can invest in the education of their heirs, affecting their future capabilities and governance.",
+  "zh": "[concept_heir]教育[concept_journal_entry]已启用。各国可以投资培养继任者，影响其未来的能力和治理水平。"
+ },
+ "setting_internal_resettlement_ai_voluntary": {
+  "en": "Internal Resettlement: AI Voluntary Only",
+  "zh": "内部安置：AI仅限自愿"
+ },
+ "setting_internal_resettlement_ai_voluntary_desc": {
+  "en": "As enabled, but AI countries run only voluntary programs. Penal Transportation, Special Settlements and Rustication remain open to players.",
+  "zh": "与“启用”相同，但AI国家只运行自愿性项目。流放、特殊定居点和下放仍向玩家开放。"
+ },
+ "setting_internal_resettlement_disabled": {
+  "en": "Internal Resettlement Disabled",
+  "zh": "内部安置：禁用"
+ },
+ "setting_internal_resettlement_disabled_desc": {
+  "en": "The Settlement Authority cannot be built and no resettlement programs run.",
+  "zh": "无法建造安置管理局，也不运行任何安置项目。"
+ },
+ "setting_internal_resettlement_enabled": {
+  "en": "Internal Resettlement Enabled",
+  "zh": "内部安置：启用"
+ },
+ "setting_internal_resettlement_enabled_desc": {
+  "en": "Countries may build a Settlement Authority on a thinly populated frontier and run government resettlement programs into it, from land grants to penal transportation, as their laws allow.",
+  "zh": "各国可以在人烟稀少的边疆建造安置管理局，并依照本国法律向其中推行政府安置项目，从土地授予到流放运送不一而足。"
+ },
+ "setting_nuclear_weapons_disabled": {
+  "en": "Nuclear Weapons Disabled",
+  "zh": "核武器：禁用"
+ },
+ "setting_nuclear_weapons_disabled_desc": {
+  "en": "The nuclear weapons [concept_journal_entry] is disabled. Nuclear weapons technology can still be researched but the [concept_nuclear_program] progression, stockpile tracking, and related events are inactive.",
+  "zh": "核武器[concept_journal_entry]已禁用。核武器科技仍可研究，但[concept_nuclear_program]进程、库存追踪和相关事件均不启用。"
+ },
+ "setting_nuclear_weapons_enabled": {
+  "en": "Nuclear Weapons Enabled",
+  "zh": "核武器：启用"
+ },
+ "setting_nuclear_weapons_enabled_desc": {
+  "en": "The nuclear weapons [concept_journal_entry] is active. [Concept('concept_great_power', 'Great powers')] and eligible [Concept('concept_major_power', 'major powers')] can pursue nuclear weapons programs with funding levels, stockpile tracking, and related diplomatic consequences.",
+  "zh": "核武器[concept_journal_entry]已启用。[Concept('concept_great_power', '列强')]和符合条件的[Concept('concept_major_power', '主要政权')]可以推进核武器计划，涉及经费等级、库存追踪及相关外交后果。"
+ },
+ "setting_social_movements_disabled": {
+  "en": "Social Movements Disabled",
+  "zh": "社会运动：禁用"
+ },
+ "setting_social_movements_disabled_desc": {
+  "en": "The social movement journal entries are disabled: civil rights, human augmentation, morphological freedom, digital rights and surveillance, the post-scarcity transition, and mental health, with the events they fire. Related technologies and laws still exist.",
+  "zh": "社会运动日志条目已禁用：民权、人体增强、形态自由、数字权利与监控、后稀缺转型和心理健康，以及它们触发的事件。相关科技和法律仍然存在。"
+ },
+ "setting_social_movements_enabled": {
+  "en": "Social Movements Enabled",
+  "zh": "社会运动：启用"
+ },
+ "setting_social_movements_enabled_desc": {
+  "en": "The social movement journal entries are active. As nations research the relevant technologies, they work through civil rights, the human augmentation and morphological freedom debates, digital rights and surveillance, the post-scarcity transition, and mental health awareness.",
+  "zh": "社会运动日志条目已启用。随着各国研究相关科技，它们将经历民权、人体增强与形态自由之争、数字权利与监控、后稀缺转型和心理健康意识等议题。"
+ },
+ "setting_space_race_colonies_full": {
+  "en": "[concept_space_race]: Full Colonies",
+  "zh": "[concept_space_race]：完整殖民地"
+ },
+ "setting_space_race_colonies_full_desc": {
+  "en": "As Simple Colonies, and wars reach space. Space Command builds warships that fight between the planets and blockade, seize or destroy colonies, and marines garrison them. An enemy fleet in Earth orbit can stop your launches, and holding Earth orbit supports your troops on the ground.",
+  "zh": "在“简易殖民地”的基础上，战争也会延伸到太空。太空司令部建造在行星之间作战的战舰，封锁、夺取或摧毁殖民地，海军陆战队则负责驻守。敌方舰队进入地球轨道可以阻止你的发射，而控制地球轨道则能支援你在地面的部队。"
+ },
+ "setting_space_race_colonies_simple": {
+  "en": "[concept_space_race]: Simple Colonies",
+  "zh": "[concept_space_race]：简易殖民地"
+ },
+ "setting_space_race_colonies_simple_desc": {
+  "en": "As Races Only, and colonies are built up, held and lost. A colony fleet claims the site you choose when it lands, and settlers and modules fill the colony. A colony can be ceded by treaty or taken in war, and as it grows it can break away and live on as a free colony.",
+  "zh": "在“仅限竞赛”的基础上，殖民地可以被建设、守住和失去。殖民飞船降落时会占据你选定的地点，移民和模块则充实殖民地。殖民地可以通过条约割让或在战争中夺取，随着发展壮大，它还可能脱离母国，成为自由殖民地继续存在。"
+ },
+ "setting_space_race_disabled": {
+  "en": "[concept_space_race] Disabled",
+  "zh": "[concept_space_race]：禁用"
+ },
+ "setting_space_race_disabled_desc": {
+  "en": "The [concept_space_race] journal entries are disabled. Space-related technologies can still be researched but the milestone competition system, funding programs, and space race events are inactive.",
+  "zh": "[concept_space_race]日志条目已禁用。太空相关科技仍可研究，但里程碑竞赛系统、资助项目和太空竞赛事件均不启用。"
+ },
+ "setting_space_race_enabled": {
+  "en": "[concept_space_race]: Races Only",
+  "zh": "[concept_space_race]：仅限竞赛"
+ },
+ "setting_space_race_enabled_desc": {
+  "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
+  "zh": "[concept_space_race]日志条目已启用。[Concept('concept_great_power', '列强')]和[Concept('concept_major_power', '主要政权')]依其资助决定的节奏，竞逐从亚轨道飞行到星际探测器的各个里程碑。殖民地始终归属于建立它的政权。"
+ },
+ "setting_te_batch_investment_disabled": {
+  "en": "Batched Investment Disabled",
+  "zh": "批量投资：禁用"
+ },
+ "setting_te_batch_investment_disabled_desc": {
+  "en": "Investors always queue one building level at a time, as in the base game. In a very large late-game economy each week then takes longer to work out. Turned off mid-game, it applies at once.",
+  "zh": "投资者始终与基础游戏一样，每次只排队建造一级建筑。在规模极其庞大的后期经济中，每周的结算会因此耗时更长。游戏中途关闭，立即生效。"
+ },
+ "setting_te_batch_investment_enabled": {
+  "en": "Batched Investment Enabled",
+  "zh": "批量投资：启用"
+ },
+ "setting_te_batch_investment_enabled_desc": {
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to 10% of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "zh": "加快后期游戏节奏。当一国的投资者每周排队数百级建筑时，他们在国内选中的每座建筑会一次性增长至多相当于其规模10%的等级，而不是一级。他们在海外仍一次投资一级，因此流向海外的资金会减少。"
+ },
+ "setting_te_cultural_friction_disabled": {
+  "en": "Cultural Friction Disabled",
+  "zh": "文化摩擦：禁用"
+ },
+ "setting_te_cultural_friction_disabled_desc": {
+  "en": "Newcomers cost a country nothing politically beyond what the base game gives. The national mood and hard times do not move the cultural majority and fascist movements either. Turned off mid-game, it applies within a year.",
+  "zh": "除基础游戏已有的影响外，外来者不会给国家带来任何政治代价。国民情绪和艰难时世也不会推动文化多数派和法西斯运动。游戏中途关闭，一年内生效。"
+ },
+ "setting_te_cultural_friction_enabled": {
+  "en": "Cultural Friction Enabled",
+  "zh": "文化摩擦：启用"
+ },
+ "setting_te_cultural_friction_enabled_desc": {
+  "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
+  "zh": "每年，国家都会统计有多少与其主流文化不同的外来者迁入并定居。这种摩擦会提高对文化多数派和法西斯运动的支持，以及其组织的激进程度。激进的情绪和艰难时世同样会提高这种支持。"
+ },
+ "setting_te_principle_slots_eight": {
+  "en": "Up to Eight",
+  "zh": "至多八个"
+ },
+ "setting_te_principle_slots_eight_desc": {
+  "en": "A [concept_power_bloc] can hold up to #v 8#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]. On top of the base game's slots from [concept_power_bloc_rank] and members, each of $intergovernmental_organizations$, $containerization$, $globalization$ and $universal_digital_identity$ the leader has researched adds a slot.",
+  "zh": "[concept_power_bloc]至多可拥有#v 8#!项[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]。除基础游戏中由[concept_power_bloc_rank]和成员带来的栏位外，领袖每研究完成$intergovernmental_organizations$、$containerization$、$globalization$和$universal_digital_identity$之一，就增加一个栏位。"
+ },
+ "setting_te_principle_slots_four": {
+  "en": "Four (Base Game)",
+  "zh": "四个（基础游戏）"
+ },
+ "setting_te_principle_slots_four_desc": {
+  "en": "A [concept_power_bloc] holds up to #v 4#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')], opened by [concept_power_bloc_rank] and members as in the base game. Technologies add no slots.",
+  "zh": "[concept_power_bloc]至多拥有#v 4#!项[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]，与基础游戏一样由[concept_power_bloc_rank]和成员开启。科技不会增加栏位。"
+ },
+ "setting_te_private_actors_disabled": {
+  "en": "$te_pa_system_name$ Disabled",
+  "zh": "$te_pa_system_name$：禁用"
+ },
+ "setting_te_private_actors_disabled_desc": {
+  "en": "Companies take no part of their own, as in the base game.",
+  "zh": "与基础游戏一样，公司不会自行采取行动。"
+ },
+ "setting_te_private_actors_enabled": {
+  "en": "$te_pa_system_name$ Enabled",
+  "zh": "$te_pa_system_name$：启用"
+ },
+ "setting_te_private_actors_enabled_desc": {
+  "en": "Experimental. Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
+  "zh": "实验性功能。每家公司都成为拥有自身目标的企业，目标每年根据其市场、法律和工人状况确定。AI国家的企业行动方式相同。在进行中的游戏里关闭后，企业会停止运作，重新开启时再恢复。"
+ },
+ "setting_te_small_economy_construction_disabled": {
+  "en": "Full Cost for Every Country",
+  "zh": "所有国家全价"
+ },
+ "setting_te_small_economy_construction_disabled_desc": {
+  "en": "Every country pays the same price for construction, raised only by $construction_cost_scaling$ for rich countries with few idle workers.",
+  "zh": "每个国家支付相同的建造价格，只有闲置工人很少的富裕国家会因$construction_cost_scaling$而提高。"
+ },
+ "setting_te_small_economy_construction_enabled": {
+  "en": "A Tenth of the Cost for Small Economies",
+  "zh": "小型经济体仅需十分之一成本"
+ },
+ "setting_te_small_economy_construction_enabled_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 10% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "zh": "实验性功能。[concept_gdp]几乎为零的国家，其建造和建造维护只需10%的价格，并按直线上升，在GDP达到1000万时恢复全价。AI国家同样适用。在进行中的游戏里更改，将在各国下一次年度更新时生效。"
+ },
+ "setting_te_small_economy_construction_mild": {
+  "en": "Half the Cost for Small Economies",
+  "zh": "小型经济体仅需一半成本"
+ },
+ "setting_te_small_economy_construction_mild_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] half the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "zh": "实验性功能。[concept_gdp]几乎为零的国家，其建造和建造维护只需一半的价格，并按直线上升，在GDP达到1000万时恢复全价。AI国家同样适用。在进行中的游戏里更改，将在各国下一次年度更新时生效。"
+ },
+ "setting_te_small_economy_construction_standard": {
+  "en": "A Fifth of the Cost for Small Economies",
+  "zh": "小型经济体仅需五分之一成本"
+ },
+ "setting_te_small_economy_construction_standard_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 20% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "zh": "实验性功能。[concept_gdp]几乎为零的国家，其建造和建造维护只需20%的价格，并按直线上升，在GDP达到1000万时恢复全价。AI国家同样适用。在进行中的游戏里更改，将在各国下一次年度更新时生效。"
+ },
+ "setting_united_nations_disabled": {
+  "en": "United Nations Disabled",
+  "zh": "联合国：禁用"
+ },
+ "setting_united_nations_disabled_desc": {
+  "en": "The United Nations [concept_journal_entry] is disabled. Intergovernmental organization technology can still be researched but the UN founding, membership, voting, and related diplomatic events are inactive.",
+  "zh": "联合国[concept_journal_entry]已禁用。政府间组织科技仍可研究，但联合国的成立、成员资格、投票及相关外交事件均不启用。"
+ },
+ "setting_united_nations_early_unlock": {
+  "en": "United Nations: Early Unlock",
+  "zh": "联合国：提前解锁"
+ },
+ "setting_united_nations_early_unlock_desc": {
+  "en": "As Late Unlock, but a great power can found the organization with $multilateral_alliances$, as the League of Nations. Until some country has $intergovernmental_organizations$, it keeps that name and its charter can't be reformed, which holds it at Established or below.",
+  "zh": "与“延后解锁”相同，但列强可以凭借$multilateral_alliances$成立该组织，即国际联盟。在某个国家掌握$intergovernmental_organizations$之前，它沿用这个名称，其宪章也无法改革，因此它至多停留在“稳固”阶段。"
+ },
+ "setting_united_nations_enabled": {
+  "en": "United Nations: Late Unlock",
+  "zh": "联合国：延后解锁"
+ },
+ "setting_united_nations_enabled_desc": {
+  "en": "The United Nations [concept_journal_entry] opens with $intergovernmental_organizations$. Nations can found and join the UN, vote in the General Assembly, contribute to peacekeeping, and engage with UN-related diplomatic events.",
+  "zh": "联合国[concept_journal_entry]随$intergovernmental_organizations$开启。各国可以创建并加入联合国，在联合国大会投票，为维和行动出力，并参与与联合国相关的外交事件。"
+ },
+ "setting_universal_aptitude_traits_disabled": {
+  "en": "Universal Aptitude Traits Disabled",
+  "zh": "通用才能特质：禁用"
+ },
+ "setting_universal_aptitude_traits_disabled_desc": {
+  "en": "Administrative, diplomatic and military aptitude traits exist only with Heir Education enabled, and only rulers and heirs have them. A ruler who leaves the throne loses them, and regains the same ones on returning to power.",
+  "zh": "行政、外交和军事才能特质只在启用继任者教育时存在，且只有统治者和继任者拥有。统治者离开王座后会失去这些特质，重新掌权时会恢复原有的特质。"
+ },
+ "setting_universal_aptitude_traits_enabled": {
+  "en": "Universal Aptitude Traits Enabled",
+  "zh": "通用才能特质：启用"
+ },
+ "setting_universal_aptitude_traits_enabled_desc": {
+  "en": "Every adult character is assigned administrative, diplomatic, and military aptitude traits, even with Heir Education disabled (the traits simply cannot be shaped through education). Useful for total conversions where any character might gain a political role.",
+  "zh": "即使禁用继任者教育，每个成年角色也会获得行政、外交和军事才能特质（只是这些特质无法通过教育塑造）。适用于任何角色都可能担任政治职务的全面改版模组。"
+ },
+ "setting_world_war_disabled": {
+  "en": "World War Disabled",
+  "zh": "世界大战：禁用"
+ },
+ "setting_world_war_disabled_desc": {
+  "en": "The world war [concept_journal_entry] is disabled. Ideological tensions and world war events will not occur.",
+  "zh": "世界大战[concept_journal_entry]已禁用。意识形态紧张局势和世界大战事件不会发生。"
+ },
+ "setting_world_war_early_unlock": {
+  "en": "World War: Early Unlock",
+  "zh": "世界大战：提前解锁"
+ },
+ "setting_world_war_early_unlock_desc": {
+  "en": "As Late Unlock, but the [concept_journal_entry] opens with $trench_works$, and until $combined_arms$ a liberal great power and an autocratic one count as opposed, as in 1914. A world war begun before $combined_arms$ leaves room for another once a great power has it.",
+  "zh": "与“延后解锁”相同，但[concept_journal_entry]随$trench_works$开启，在$combined_arms$之前，自由主义列强与专制列强即视为敌对，一如1914年。在$combined_arms$之前爆发的世界大战，会在某个列强掌握它之后为再一次大战留出空间。"
+ },
+ "setting_world_war_enabled": {
+  "en": "World War: Late Unlock",
+  "zh": "世界大战：延后解锁"
+ },
+ "setting_world_war_enabled_desc": {
+  "en": "The world war [concept_journal_entry] opens for [Concept('concept_great_power', 'great powers')] with $combined_arms$. Ideological tensions between great powers can escalate into a global conflict with leadup, active war, and post-war phases.",
+  "zh": "世界大战[concept_journal_entry]随$combined_arms$向[Concept('concept_great_power', '列强')]开启。列强之间的意识形态紧张局势可能升级为全球冲突，经历酝酿、正式开战和战后阶段。"
+ }
+}
