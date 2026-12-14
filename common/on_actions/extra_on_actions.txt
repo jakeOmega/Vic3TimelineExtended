@@ -1184,7 +1184,40 @@ global_warming_events_on_action = {
 		gw_refresh_tariff_policies_effect = yes
 		if = {
 			limit = { has_game_rule = global_warming_enabled }
-			gw_rebase_annual_emissions_effect = yes
+			# Re-base the annual world emissions figure each January, as the change in the
+			# cumulative global variable since last January. O(1), and more truthful than
+			# re-summing every market: it reports what actually accumulated rather than
+			# re-estimating the current rate.
+			#
+			# `month = 0` is January (te_history_values.txt documents Jan = 0 ... Dec = 11).
+			# Scope: any (called from the global monthly pulse)
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_global_variable = gw_g_emis_prev } }
+					set_global_variable = {
+						name = gw_g_emis_prev
+						value = 0
+					}
+				}
+				if = {
+					limit = {
+						month = 0
+						has_global_variable = greenhouse_gas_emissions
+					}
+					set_global_variable = {
+						name = gw_g_global_emis
+						value = global_var:greenhouse_gas_emissions
+					}
+					change_global_variable = {
+						name = gw_g_global_emis
+						subtract = global_var:gw_g_emis_prev
+					}
+					set_global_variable = {
+						name = gw_g_emis_prev
+						value = global_var:greenhouse_gas_emissions
+					}
+				}
+			}
 			gw_refresh_global_counts_effect = yes
 			# The aerosol mask (Geoengineering) reads the counts just taken.
 			gw_aerosol_update_mask_effect = yes
