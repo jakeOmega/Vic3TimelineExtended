@@ -1,7 +1,9 @@
 """The Colonial Empire panels' layout (docs/guides/gui_style_guide.md): the
 section order, the collapse defaults, the overview and its gates, and where
 the explanations went. Modelled on test_un_layout.py."""
+import functools
 import glob
+import json
 import os
 import re
 import subprocess
@@ -1470,10 +1472,19 @@ MARGIN = 1.1
 LONGEST_STATE = "South Atlantic Islands"
 
 
+@functools.lru_cache(maxsize=None)
+def _vanilla_loc():
+    with open(os.path.join(REPO, "vanilla_parsed", "localization_english.json"), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def _visible_text(value):
-    """What a loc value shows: concept links become their display text, and
-    formatting codes and data reads are dropped (the caller supplies data)."""
+    """What a loc value shows: concept links become their display text, a
+    vanilla key quoted in one (`'$concept_interest_groups|q$'`) its vanilla
+    English, and formatting codes and data reads are dropped (the caller
+    supplies data)."""
     value = re.sub(r"\[Concept\('\w+',\s*'([^']*)'\)\]", r"\1", value)
+    value = re.sub(r"\$(\w+)\|q\$", lambda m: _vanilla_loc().get(m.group(1), m.group(0)), value)
     names = {"concept_turmoil": "Turmoil", "concept_great_power": "Great Power", "concept_interest_group": "Interest Group",
              "concept_acceptance": "Acceptance", "concept_colonial_overreach": _loc()["concept_colonial_overreach"],
              "concept_colonial_stability": _loc()["concept_colonial_stability"]}
