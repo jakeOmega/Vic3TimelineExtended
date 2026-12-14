@@ -294,7 +294,44 @@ te_pa_monthly = {
 		te_pa_org_deed_monthly = yes
 		# The Year in Brief (te_pa_brief_effects.txt): the month's revenue lost to the actors' tax marks, and in
 		# January the year's tallies made the brief.
-		te_pa_brief_month = yes
+		# Country scope, te_pa_monthly (scope:te_pa_home the country): the month's tax revenue lost to the actors' marks on its
+		# states, onto the tax kind's extra figure; then, in January, the roll.
+		te_pa_brief_init = yes
+		if = {
+			limit = {
+				gdp > 0
+				any_scope_state = { te_pa_brief_tax_marked = yes }
+			}
+			# its taxes a month for each pound of GDP: tax_income is a week's
+			set_local_variable = {
+				name = te_pa_br_tax_rate
+				value = {
+					value = tax_income
+					multiply = 4.345
+					divide = gdp
+				}
+			}
+			save_scope_as = te_pa_br_home
+			every_scope_state = {
+				limit = { te_pa_brief_tax_marked = yes }
+				# its share of the country's GDP at the country's rate, times what the marks withhold of what it would
+				# collect without them (collected = untouched x (1 + the state's whole tax collection modifier))
+				set_local_variable = {
+					name = te_pa_br_lost
+					value = {
+						value = local_var:te_pa_br_tax_rate
+						multiply = gdp
+						multiply = te_pa_brief_state_withheld
+						divide = te_pa_brief_state_collected
+					}
+				}
+				scope:te_pa_br_home = { te_pa_brief_inc = { VAR = te_pa_br_tax_x AMOUNT = local_var:te_pa_br_lost } }
+			}
+		}
+		if = {
+			limit = { te_history_month_index >= var:te_pa_br_next }
+			te_pa_brief_roll = yes
+		}
 		te_pa_ov_refresh = yes
 		te_pa_ov_rows_sort = yes
 		te_pa_debug_monthly = yes

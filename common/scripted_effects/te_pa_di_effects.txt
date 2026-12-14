@@ -48,45 +48,6 @@ te_pa_di_open = {
 	te_pa_di_refresh = yes
 }
 
-# Country scope, scope:te_pa_di_new the actor: call its investigation off.
-te_pa_di_close = {
-	if = {
-		limit = { exists = scope:te_pa_di_new }
-		te_pa_di_take = { P = 1 }
-		te_pa_di_take = { P = 2 }
-		te_pa_di_take = { P = 3 }
-	}
-	te_pa_di_refresh = yes
-}
-
-# Country scope, scope:te_pa_di_new the actor: a step of priority (te_pa_di_can_up / _down hold the gates).
-te_pa_di_up = {
-	if = {
-		limit = { scope:te_pa_di_new ?= { te_pa_di_at = { P = 2 } } }
-		te_pa_di_take = { P = 2 }
-		add_to_variable_list = { name = te_pa_di_p3 target = scope:te_pa_di_new }
-	}
-	else_if = {
-		limit = { scope:te_pa_di_new ?= { te_pa_di_at = { P = 1 } } }
-		te_pa_di_take = { P = 1 }
-		add_to_variable_list = { name = te_pa_di_p2 target = scope:te_pa_di_new }
-	}
-	te_pa_di_refresh = yes
-}
-te_pa_di_down = {
-	if = {
-		limit = { scope:te_pa_di_new ?= { te_pa_di_at = { P = 2 } } }
-		te_pa_di_take = { P = 2 }
-		add_to_variable_list = { name = te_pa_di_p1 target = scope:te_pa_di_new }
-	}
-	else_if = {
-		limit = { scope:te_pa_di_new ?= { te_pa_di_at = { P = 3 } } }
-		te_pa_di_take = { P = 3 }
-		add_to_variable_list = { name = te_pa_di_p2 target = scope:te_pa_di_new }
-	}
-	te_pa_di_refresh = yes
-}
-
 # Country scope, scope:te_pa_home the country: rebuild list $P$ with only the actors still ours and still of a kind an
 # investigation can watch; those gone or no longer ours drop out.
 te_pa_di_prune = {

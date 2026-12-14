@@ -45,12 +45,12 @@ GEN_PULL_VA = "common/script_values/te_pa_gen_pull_values.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 STATE_GUI = "gui/te_state_panel_widgets.gui"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
-NEW_FX = ("te_pa_fv_req_inv", "te_pa_fv_inv_terms_tt", "te_pa_fv_inv_mark", "te_pa_fv_inv_state_monthly",
+NEW_FX = ("te_pa_fv_req_inv", "te_pa_fv_req_inv", "te_pa_fv_inv_mark", "te_pa_fv_inv_state_monthly",
           "te_pa_fv_inv_unmark", "te_pa_fv_inv_end", "te_pa_fv_inv_list_open", "te_pa_fv_inv_list_monthly",
           "te_pa_fv_inv_list_close", "te_pa_fv_inv_list_clear", "te_pa_fv_inv_rows_clear", "te_pa_fv_req_peace",
-          "te_pa_fv_peace_welfare", "te_pa_fv_peace_terms_tt", "te_pa_fv_peace_end", "te_pa_fv_req2_quarter",
+          "te_pa_fv_peace_welfare", "te_pa_fv_req_peace", "te_pa_fv_peace_end", "te_pa_fv_req2_quarter",
           "te_pa_fv_ai_inv", "te_pa_fv_ai_peace", "te_pa_fv_req2_teardown", "te_pa_fv_req2_resume",
-          "te_pa_fv_debug_inv_arm", "te_pa_fv_debug_inv_read", "te_pa_fv_debug_inv_disarm")
+          "te_pa_fv_req_inv", "te_pa_fv_debug_inv_read", "te_pa_fv_debug_inv_disarm")
 NEW_TR = ("te_pa_fv_investing", "te_pa_fv_inv_law_directs", "te_pa_fv_inv_could", "te_pa_fv_inv_open",
           "te_pa_fv_inv_pulls_here", "te_pa_fv_inv_own_slot_draws", "te_pa_fv_inv_list_shown", "te_pa_fv_can_inv_line",
           "te_pa_fv_ai_inv_ok", "te_pa_fv_keeps_peace", "te_pa_fv_peace_free", "te_pa_fv_peace_court_barred",
@@ -124,7 +124,7 @@ class InvestPriceTest(unittest.TestCase):
         self.assertEqual(flat(block(VA, "te_pa_fv_price_inv")),
                          "value = te_pa_fv_price_inv_full min = te_pa_fv_price_least max = te_pa_favor_max")
         # the hover's lines, one a term, the law by name
-        terms = flat(block(FX, "te_pa_fv_inv_terms_tt"))
+        terms = flat(block(FX, "te_pa_fv_req_inv"))
         for key in ("te_pa_fv_inv_t_base_tt", "te_pa_fv_inv_t_bare_tt", "te_pa_fv_inv_t_laissez_tt",
                     "te_pa_fv_inv_t_interv_tt", "te_pa_fv_inv_t_dirigiste_tt"):
             self.assertIn(key, terms)
@@ -193,7 +193,7 @@ class InvestHereTest(unittest.TestCase):
         req = flat(block(FX, "te_pa_fv_req_inv"))
         self.assertIn("te_pa_fv_pay = { REQ = inv }", req)
         # the self-check arms before the state is marked (a mark already there is another firm's)
-        self.assertLess(req.index("te_pa_fv_debug_inv_arm = yes"), req.index("te_pa_fv_inv_mark = yes"))
+        self.assertLess(req.index("NOT = { has_global_variable = te_pa_sc_fv_inv_done }"), req.index("te_pa_fv_inv_mark = yes"))
         self.assertIn("text = te_pa_fv_inv_does_tt set_variable = { name = te_pa_fv_inv_state value = "
                       "scope:te_pa_fv_inv_st } set_variable = { name = te_pa_fv_inv_until value = "
                       "te_pa_fv_inv_until_value }", req)
@@ -538,7 +538,7 @@ class SelfCheckTest(unittest.TestCase):
 
     def test_the_check(self):
         self.assertIn("te_pa_fv_debug_inv_read = yes", flat(block(DEBUG, "te_pa_debug_monthly")))
-        arm = flat(block(FX, "te_pa_fv_debug_inv_arm"))
+        arm = flat(block(FX, "te_pa_fv_req_inv"))
         for part in ("NOT = { has_variable = te_pa_c1_str }", "NOT = { has_variable = te_pa_c2_str }",
                      "NOT = { has_variable = te_pa_st_ih }"):
             self.assertIn(part, arm)

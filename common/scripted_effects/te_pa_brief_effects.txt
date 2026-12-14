@@ -231,7 +231,23 @@ te_pa_brief_add = {
 			}
 			if = {
 				limit = { NOT = { var:te_pa_br_seen = local_var:te_pa_br_period_now } }
-				te_pa_brief_actor_reset = yes
+				# An actor's scope (a company, a political movement or a container): last period's tallies dropped, before its first
+				# deed of a new one. Every kind's K.
+				te_pa_drop = { VAR = te_pa_br_attack_a }
+				te_pa_drop = { VAR = te_pa_br_kill_a }
+				te_pa_drop = { VAR = te_pa_br_fight_a }
+				te_pa_drop = { VAR = te_pa_br_tax_a }
+				te_pa_drop = { VAR = te_pa_br_strike_a }
+				te_pa_drop = { VAR = te_pa_br_boycott_a }
+				te_pa_drop = { VAR = te_pa_br_rob_a }
+				te_pa_drop = { VAR = te_pa_br_pol_a }
+				te_pa_drop = { VAR = te_pa_br_defy_a }
+				te_pa_drop = { VAR = te_pa_br_nuke_a }
+				te_pa_drop = { VAR = te_pa_br_un_a }
+				te_pa_drop = { VAR = te_pa_br_sanct_a }
+				te_pa_drop = { VAR = te_pa_br_plot_a }
+				te_pa_drop = { VAR = te_pa_br_fb_a }
+				te_pa_drop = { VAR = te_pa_br_ord }
 				set_variable = { name = te_pa_br_seen value = local_var:te_pa_br_period_now }
 				scope:te_pa_br_home = { add_to_variable_list = { name = te_pa_br_who target = scope:te_pa_l_actor } }
 			}
@@ -240,67 +256,6 @@ te_pa_brief_add = {
 	}
 	else = {
 		te_pa_brief_inc = { VAR = te_pa_br_$K$_u AMOUNT = $AMOUNT$ }
-	}
-}
-
-# An actor's scope (a company, a political movement or a container): last period's tallies dropped, before its first
-# deed of a new one. Every kind's K.
-te_pa_brief_actor_reset = {
-	te_pa_drop = { VAR = te_pa_br_attack_a }
-	te_pa_drop = { VAR = te_pa_br_kill_a }
-	te_pa_drop = { VAR = te_pa_br_fight_a }
-	te_pa_drop = { VAR = te_pa_br_tax_a }
-	te_pa_drop = { VAR = te_pa_br_strike_a }
-	te_pa_drop = { VAR = te_pa_br_boycott_a }
-	te_pa_drop = { VAR = te_pa_br_rob_a }
-	te_pa_drop = { VAR = te_pa_br_pol_a }
-	te_pa_drop = { VAR = te_pa_br_defy_a }
-	te_pa_drop = { VAR = te_pa_br_nuke_a }
-	te_pa_drop = { VAR = te_pa_br_un_a }
-	te_pa_drop = { VAR = te_pa_br_sanct_a }
-	te_pa_drop = { VAR = te_pa_br_plot_a }
-	te_pa_drop = { VAR = te_pa_br_fb_a }
-	te_pa_drop = { VAR = te_pa_br_ord }
-}
-
-# Country scope, te_pa_monthly (scope:te_pa_home the country): the month's tax revenue lost to the actors' marks on its
-# states, onto the tax kind's extra figure; then, in January, the roll.
-te_pa_brief_month = {
-	te_pa_brief_init = yes
-	if = {
-		limit = {
-			gdp > 0
-			any_scope_state = { te_pa_brief_tax_marked = yes }
-		}
-		# its taxes a month for each pound of GDP: tax_income is a week's
-		set_local_variable = {
-			name = te_pa_br_tax_rate
-			value = {
-				value = tax_income
-				multiply = 4.345
-				divide = gdp
-			}
-		}
-		save_scope_as = te_pa_br_home
-		every_scope_state = {
-			limit = { te_pa_brief_tax_marked = yes }
-			# its share of the country's GDP at the country's rate, times what the marks withhold of what it would
-			# collect without them (collected = untouched x (1 + the state's whole tax collection modifier))
-			set_local_variable = {
-				name = te_pa_br_lost
-				value = {
-					value = local_var:te_pa_br_tax_rate
-					multiply = gdp
-					multiply = te_pa_brief_state_withheld
-					divide = te_pa_brief_state_collected
-				}
-			}
-			scope:te_pa_br_home = { te_pa_brief_inc = { VAR = te_pa_br_tax_x AMOUNT = local_var:te_pa_br_lost } }
-		}
-	}
-	if = {
-		limit = { te_history_month_index >= var:te_pa_br_next }
-		te_pa_brief_roll = yes
 	}
 }
 

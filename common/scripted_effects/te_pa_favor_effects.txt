@@ -194,7 +194,24 @@ te_pa_fv_firm_quarter = {
 			te_pa_fv_ease_end = { VERB = 215 }
 		}
 		else = {
-			te_pa_fv_debug_ease_arm = yes
+			# Company scope, the quarter (te_pa_fv_firm_quarter, before the country's refresh, te_pa_cut_refresh, applies the cut
+			# again): the first eased cartel whose main building type still holds a cut of 0.01 or more in its country
+			# (te_pa_cartel_applied; te_pa_gen_cut_main_pts, so the rise is large enough to read) arms it: the country's sum of the
+			# type's throughput modifier now, and the rise the refresh should give if this cartel's was the type's only part (the
+			# type's cut now, #2288: the cut is a building type's, summed over its cartels; the eased one adds nothing).
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_pa_sc_fv_ease_done }
+					NOT = { has_global_variable = te_pa_sc_fv_ease_armed }
+					has_variable = te_pa_cartel_applied
+					te_pa_fv_sc_ease_want >= te_pa_fv_sc_ease_min
+				}
+				set_global_variable = { name = te_pa_sc_fv_ease_armed value = 1 }
+				set_global_variable = { name = te_pa_sc_fv_ease_firm value = this }
+				set_global_variable = { name = te_pa_sc_fv_ease_want value = te_pa_fv_sc_ease_want }
+				set_global_variable = { name = te_pa_sc_fv_ease_c0 value = te_pa_gen_cartel_tp_country }
+				set_global_variable = { name = te_pa_sc_fv_ease_month value = te_history_month_index }
+			}
 		}
 	}
 	# Back abroad (review, finding 3): its pledge's ten years out, paid only where the concession is still its own
@@ -876,7 +893,30 @@ te_pa_fv_req_line = {
 te_pa_fv_req_ease = {
 	save_scope_as = te_pa_home
 	scope:te_pa_act_firm ?= {
-		te_pa_fv_ease_terms_tt = yes
+		# Company scope. Ease the Cartel's price in words, a line a term that applies (the law's by name).
+		custom_tooltip = te_pa_fv_ease_t_base_tt
+		if = {
+			limit = {
+				OR = {
+					var:te_pa_goal ?= 2
+					var:te_pa_goal ?= 5
+				}
+			}
+			custom_tooltip = te_pa_fv_ease_t_goal_tt
+		}
+		if = {
+			limit = { te_pa_cartel_lawful = yes }
+			custom_tooltip = te_pa_fv_ease_t_lawful_tt
+		}
+		else = {
+			custom_tooltip = te_pa_fv_ease_t_unlawful_tt
+		}
+		if = {
+			limit = { has_variable = te_pa_charter }
+			custom_tooltip = te_pa_fv_ease_t_charter_tt
+		}
+		te_pa_fv_griev_tt = yes
+		te_pa_fv_cap_tt = { REQ = ease }
 		te_pa_fv_pay = { REQ = ease }
 		custom_tooltip = {
 			text = te_pa_fv_ease_does_tt
@@ -885,33 +925,6 @@ te_pa_fv_req_ease = {
 		te_pa_fv_req_line = { VERB = 210 }
 		te_pa_row_sync = yes
 	}
-}
-
-# Company scope. Ease the Cartel's price in words, a line a term that applies (the law's by name).
-te_pa_fv_ease_terms_tt = {
-	custom_tooltip = te_pa_fv_ease_t_base_tt
-	if = {
-		limit = {
-			OR = {
-				var:te_pa_goal ?= 2
-				var:te_pa_goal ?= 5
-			}
-		}
-		custom_tooltip = te_pa_fv_ease_t_goal_tt
-	}
-	if = {
-		limit = { te_pa_cartel_lawful = yes }
-		custom_tooltip = te_pa_fv_ease_t_lawful_tt
-	}
-	else = {
-		custom_tooltip = te_pa_fv_ease_t_unlawful_tt
-	}
-	if = {
-		limit = { has_variable = te_pa_charter }
-		custom_tooltip = te_pa_fv_ease_t_charter_tt
-	}
-	te_pa_fv_griev_tt = yes
-	te_pa_fv_cap_tt = { REQ = ease }
 }
 
 # Stand Down (F3; it reads no law): on the law now being enacted, no stall and no money against it, for this enactment.
@@ -967,7 +980,16 @@ te_pa_fv_req_back = {
 			limit = { te_pa_fv_back_money_goes = yes }
 			custom_tooltip = {
 				text = te_pa_fv_back_money_tt
-				te_pa_fv_back_spend = yes
+				# Company scope (scope:te_pa_home). Back This Law's money: its stake the law being enacted, for it; the spend; its side
+				# on the law, for it (money it gave against the law before stays given), and the solicited mark on its secret part.
+				# A click-only marker (tooltip_walk_variable_audit): the spend's own staging is read later in its walk, so the hover
+				# walks none of it (te_pa_fv_back_money_tt says what it does).
+				set_variable = te_pa_fv_click
+				if = {
+					limit = { has_variable = te_pa_fv_click }
+					remove_variable = te_pa_fv_click
+					te_pa_fv_back_spend_now = yes
+				}
 			}
 			te_pa_fv_cm_risk_tt = yes
 		}
@@ -1022,18 +1044,6 @@ te_pa_fv_back_terms_tt = {
 	te_pa_fv_cap_tt = { REQ = back }
 }
 
-# Company scope (scope:te_pa_home). Back This Law's money: its stake the law being enacted, for it; the spend; its side
-# on the law, for it (money it gave against the law before stays given), and the solicited mark on its secret part.
-te_pa_fv_back_spend = {
-	# A click-only marker (tooltip_walk_variable_audit): the spend's own staging is read later in its walk, so the hover
-	# walks none of it (te_pa_fv_back_money_tt says what it does).
-	set_variable = te_pa_fv_click
-	if = {
-		limit = { has_variable = te_pa_fv_click }
-		remove_variable = te_pa_fv_click
-		te_pa_fv_back_spend_now = yes
-	}
-}
 te_pa_fv_back_spend_now = {
 	set_variable = { name = te_pa_stake_law value = te_pa_enacting_law_firm }
 	set_variable = { name = te_pa_stake_trade value = 0 }
@@ -1094,7 +1104,18 @@ te_pa_fv_req_gov = {
 		clear_saved_scope = te_pa_cm_ig
 		clear_saved_scope = te_pa_cm_bet_ig
 		te_pa_cm_pick_gov = yes
-		te_pa_fv_gov_terms_tt = yes
+		# Company scope. Back the Groups in Government's price in words.
+		custom_tooltip = te_pa_fv_gov_t_base_tt
+		if = {
+			limit = { owner = { te_pa_fv_gov_top_hostile > 0 } }
+			custom_tooltip = te_pa_fv_gov_t_hostile_tt
+		}
+		if = {
+			limit = { te_pa_fv_cm_some_secret = yes }
+			custom_tooltip = te_pa_fv_cm_t_secret_tt
+		}
+		te_pa_fv_griev_tt = yes
+		te_pa_fv_cap_tt = { REQ = gov }
 		te_pa_fv_pay = { REQ = gov }
 		if = {
 			limit = { exists = scope:te_pa_cm_party }
@@ -1133,21 +1154,6 @@ te_pa_fv_req_gov = {
 		}
 		te_pa_row_sync = yes
 	}
-}
-
-# Company scope. Back the Groups in Government's price in words.
-te_pa_fv_gov_terms_tt = {
-	custom_tooltip = te_pa_fv_gov_t_base_tt
-	if = {
-		limit = { owner = { te_pa_fv_gov_top_hostile > 0 } }
-		custom_tooltip = te_pa_fv_gov_t_hostile_tt
-	}
-	if = {
-		limit = { te_pa_fv_cm_some_secret = yes }
-		custom_tooltip = te_pa_fv_cm_t_secret_tt
-	}
-	te_pa_fv_griev_tt = yes
-	te_pa_fv_cap_tt = { REQ = gov }
 }
 
 # Company scope. The end of every request's price in words, in the order the price is worked: the laws' part (pa5,
@@ -1521,72 +1527,6 @@ te_pa_fv_tariff_clear = {
 # The self-check favor_cartel_eased (an eased cartel's part leaves the cut on its building types)
 # ---------------------------------------------------------------------------
 
-# Company scope, the quarter (te_pa_fv_firm_quarter, before the country's refresh, te_pa_cut_refresh, applies the cut
-# again): the first eased cartel whose main building type still holds a cut of 0.01 or more in its country
-# (te_pa_cartel_applied; te_pa_gen_cut_main_pts, so the rise is large enough to read) arms it: the country's sum of the
-# type's throughput modifier now, and the rise the refresh should give if this cartel's was the type's only part (the
-# type's cut now, #2288: the cut is a building type's, summed over its cartels; the eased one adds nothing).
-te_pa_fv_debug_ease_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_fv_ease_done }
-			NOT = { has_global_variable = te_pa_sc_fv_ease_armed }
-			has_variable = te_pa_cartel_applied
-			te_pa_fv_sc_ease_want >= te_pa_fv_sc_ease_min
-		}
-		set_global_variable = { name = te_pa_sc_fv_ease_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_fv_ease_firm value = this }
-		set_global_variable = { name = te_pa_sc_fv_ease_want value = te_pa_fv_sc_ease_want }
-		set_global_variable = { name = te_pa_sc_fv_ease_c0 value = te_pa_gen_cartel_tp_country }
-		set_global_variable = { name = te_pa_sc_fv_ease_month value = te_history_month_index }
-	}
-}
-
-# Country scope, the monthly pulse (te_pa_debug_monthly), a month or more after arming, before the next quarter: where
-# the type's cut is now gone (te_pa_gen_cut_main_pts 0: no other cartel cuts it), OK, the country's sum for the type
-# rose by the cut it held (to 0.002); BROKEN, it did not: the cut's modifier, taken off where its sum is 0, still cuts.
-# Where another cartel still cuts the type the reads don't compare, and the check waits for the next eased cartel.
-# Fallback: Ease the Cartel halves the cartel's strength for its term instead.
-te_pa_fv_debug_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_fv_ease_armed
-			NOT = { has_global_variable = te_pa_sc_fv_ease_done }
-		}
-		if = {
-			limit = {
-				OR = {
-					NOT = { global_var:te_pa_sc_fv_ease_firm ?= { has_variable = te_pa_fv_ease_until } }
-					AND = {
-						global_var:te_pa_sc_fv_ease_firm ?= { owner = root }
-						te_pa_fv_sc_ease_age >= 1
-						global_var:te_pa_sc_fv_ease_firm ?= { te_pa_gen_cut_main_pts > 0 }
-					}
-				}
-			}
-			te_pa_fv_debug_disarm = yes
-		}
-		else_if = {
-			limit = {
-				global_var:te_pa_sc_fv_ease_firm = { owner = root }
-				te_pa_fv_sc_ease_age >= 1
-			}
-			global_var:te_pa_sc_fv_ease_firm = {
-				set_global_variable = { name = te_pa_sc_fv_ease_c1 value = te_pa_gen_cartel_tp_country }
-			}
-			set_global_variable = { name = te_pa_sc_fv_ease_done value = 1 }
-			if = {
-				limit = { te_pa_fv_sc_ease_gap < te_pa_sc_rents_tolerance }
-				debug_log = "TE_SELF_CHECK OK favor_cartel_eased want=[GetGlobalVariable('te_pa_sc_fv_ease_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_fv_ease_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_fv_ease_c1').GetValue|3] country=[THIS.GetCountry.GetTagName] (an eased cartel's part leaves its type's cut: with no other cartel on the type, its modifier goes and the throughput comes back) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN favor_cartel_eased want=[GetGlobalVariable('te_pa_sc_fv_ease_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_fv_ease_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_fv_ease_c1').GetValue|3] country=[THIS.GetCountry.GetTagName] (the country's sum for the type did not rise by the cut it held, though no cartel cuts it now: the modifier taken off still cuts, or another line of the type's throughput moved the sum. Fallback: Ease the Cartel halves the cartel's strength for its term) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			te_pa_fv_debug_disarm = yes
-		}
-	}
-}
-
 te_pa_fv_debug_disarm = {
 	remove_global_variable = te_pa_sc_fv_ease_armed
 	remove_global_variable = te_pa_sc_fv_ease_firm
@@ -1639,10 +1579,47 @@ te_pa_fv_req_inv = {
 	save_scope_as = te_pa_home
 	scope:te_pa_act_firm ?= {
 		save_scope_as = te_pa_fv_inv_firm
-		te_pa_fv_inv_terms_tt = yes
+		# Company scope (scope:te_pa_fv_inv_st). Invest Here's price in words, a line a term that applies (the law by name).
+		custom_tooltip = te_pa_fv_inv_t_base_tt
+		if = {
+			limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = no } }
+			custom_tooltip = te_pa_fv_inv_t_bare_tt
+		}
+		if = {
+			limit = { owner = { has_law = law_type:law_laissez_faire } }
+			custom_tooltip = te_pa_fv_inv_t_laissez_tt
+		}
+		if = {
+			limit = { owner = { has_law = law_type:law_interventionism } }
+			custom_tooltip = te_pa_fv_inv_t_interv_tt
+		}
+		else_if = {
+			limit = { owner = { has_law = law_type:law_dirigisme } }
+			custom_tooltip = te_pa_fv_inv_t_dirigiste_tt
+		}
+		te_pa_fv_griev_tt = yes
+		te_pa_fv_cap_tt = { REQ = inv }
 		te_pa_fv_pay = { REQ = inv }
 		# The self-check arms before the state is marked: a mark already there is another firm's.
-		te_pa_fv_debug_inv_arm = yes
+		# Company scope (scope:te_pa_fv_inv_st), Invest Here's request. Armed once, on a state with no concession slot and no
+		# other firm leaning there, so its pull is this firm's alone: the state, the firm's type and the month.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_fv_inv_done }
+				NOT = { has_global_variable = te_pa_sc_fv_inv_armed }
+				has_variable = te_pa_g_type
+				scope:te_pa_fv_inv_st ?= {
+					NOT = { has_variable = te_pa_c1_str }
+					NOT = { has_variable = te_pa_c2_str }
+					NOT = { has_variable = te_pa_st_ih }
+				}
+			}
+			set_global_variable = { name = te_pa_sc_fv_inv_armed value = 1 }
+			set_global_variable = { name = te_pa_sc_fv_inv_state value = scope:te_pa_fv_inv_st }
+			set_global_variable = { name = te_pa_sc_fv_inv_firm value = this }
+			set_global_variable = { name = te_pa_sc_fv_inv_type value = var:te_pa_g_type }
+			set_global_variable = { name = te_pa_sc_fv_inv_month value = te_history_month_index }
+		}
 		custom_tooltip = {
 			text = te_pa_fv_inv_does_tt
 			set_variable = { name = te_pa_fv_inv_state value = scope:te_pa_fv_inv_st }
@@ -1653,29 +1630,6 @@ te_pa_fv_req_inv = {
 		te_pa_fv_req_line = { VERB = 245 }
 		te_pa_row_sync = yes
 	}
-}
-
-# Company scope (scope:te_pa_fv_inv_st). Invest Here's price in words, a line a term that applies (the law by name).
-te_pa_fv_inv_terms_tt = {
-	custom_tooltip = te_pa_fv_inv_t_base_tt
-	if = {
-		limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = no } }
-		custom_tooltip = te_pa_fv_inv_t_bare_tt
-	}
-	if = {
-		limit = { owner = { has_law = law_type:law_laissez_faire } }
-		custom_tooltip = te_pa_fv_inv_t_laissez_tt
-	}
-	if = {
-		limit = { owner = { has_law = law_type:law_interventionism } }
-		custom_tooltip = te_pa_fv_inv_t_interv_tt
-	}
-	else_if = {
-		limit = { owner = { has_law = law_type:law_dirigisme } }
-		custom_tooltip = te_pa_fv_inv_t_dirigiste_tt
-	}
-	te_pa_fv_griev_tt = yes
-	te_pa_fv_cap_tt = { REQ = inv }
 }
 
 # State scope. Marked for the state pulse, and into the index the teardown walks, once.
@@ -1961,7 +1915,26 @@ te_pa_fv_inv_rows_clear = {
 te_pa_fv_req_peace = {
 	save_scope_as = te_pa_home
 	scope:te_pa_act_firm ?= {
-		te_pa_fv_peace_terms_tt = yes
+		# Company scope. Keep the Peace's price in words, a line a term that applies (the Labour Associations law by name).
+		custom_tooltip = te_pa_fv_peace_t_base_tt
+		if = {
+			limit = { te_pa_v_patern < 0 }
+			custom_tooltip = te_pa_fv_peace_t_patern_tt
+		}
+		if = {
+			limit = { te_pa_fv_peace_court_barred = yes }
+			custom_tooltip = te_pa_fv_peace_t_court_tt
+		}
+		else_if = {
+			limit = { owner = { te_pa_sb_open_law = yes } }
+			custom_tooltip = te_pa_fv_peace_t_open_tt
+		}
+		else_if = {
+			limit = { owner = { te_pa_sb_secret_law = yes } }
+			custom_tooltip = te_pa_fv_peace_t_secret_tt
+		}
+		te_pa_fv_griev_tt = yes
+		te_pa_fv_cap_tt = { REQ = peace }
 		te_pa_fv_pay = { REQ = peace }
 		custom_tooltip = {
 			text = te_pa_fv_peace_does_tt
@@ -1987,29 +1960,6 @@ te_pa_fv_peace_welfare = {
 		remove_variable = te_pa_fv_click
 		te_pa_do_welfare = yes
 	}
-}
-
-# Company scope. Keep the Peace's price in words, a line a term that applies (the Labour Associations law by name).
-te_pa_fv_peace_terms_tt = {
-	custom_tooltip = te_pa_fv_peace_t_base_tt
-	if = {
-		limit = { te_pa_v_patern < 0 }
-		custom_tooltip = te_pa_fv_peace_t_patern_tt
-	}
-	if = {
-		limit = { te_pa_fv_peace_court_barred = yes }
-		custom_tooltip = te_pa_fv_peace_t_court_tt
-	}
-	else_if = {
-		limit = { owner = { te_pa_sb_open_law = yes } }
-		custom_tooltip = te_pa_fv_peace_t_open_tt
-	}
-	else_if = {
-		limit = { owner = { te_pa_sb_secret_law = yes } }
-		custom_tooltip = te_pa_fv_peace_t_secret_tt
-	}
-	te_pa_fv_griev_tt = yes
-	te_pa_fv_cap_tt = { REQ = peace }
 }
 
 # Company scope (scope:te_pa_home), the quarter: its five years out (250), or private ownership ended (251: no firm
@@ -2175,28 +2125,6 @@ te_pa_fv_req2_resume = {
 # The self-check favor_invest_pull (§ 1; Invest Here's own arm beside concession_draw, which reads whether the engine
 # honors the generated ai_value term at all)
 # ---------------------------------------------------------------------------
-
-# Company scope (scope:te_pa_fv_inv_st), Invest Here's request. Armed once, on a state with no concession slot and no
-# other firm leaning there, so its pull is this firm's alone: the state, the firm's type and the month.
-te_pa_fv_debug_inv_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_fv_inv_done }
-			NOT = { has_global_variable = te_pa_sc_fv_inv_armed }
-			has_variable = te_pa_g_type
-			scope:te_pa_fv_inv_st ?= {
-				NOT = { has_variable = te_pa_c1_str }
-				NOT = { has_variable = te_pa_c2_str }
-				NOT = { has_variable = te_pa_st_ih }
-			}
-		}
-		set_global_variable = { name = te_pa_sc_fv_inv_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_fv_inv_state value = scope:te_pa_fv_inv_st }
-		set_global_variable = { name = te_pa_sc_fv_inv_firm value = this }
-		set_global_variable = { name = te_pa_sc_fv_inv_type value = var:te_pa_g_type }
-		set_global_variable = { name = te_pa_sc_fv_inv_month value = te_history_month_index }
-	}
-}
 
 # Country scope, the monthly pulse (te_pa_debug_monthly), two months or more after arming, so a state pulse has run:
 # OK, the state reads the firm's pull on its type's first group, and nothing else's (one firm leaning there, no slot);

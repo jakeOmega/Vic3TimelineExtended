@@ -601,8 +601,8 @@ class PriceTest(unittest.TestCase):
                               "custom_tooltip = te_pa_fv_least_tt } "
                               "if = { limit = { te_pa_fv_price_$REQ$_full > te_pa_favor_max } "
                               "custom_tooltip = te_pa_fv_cap_tt }")
-        for req, terms in (("ease", "te_pa_fv_ease_terms_tt"), ("down", "te_pa_fv_req_down"),
-                           ("back", "te_pa_fv_back_terms_tt"), ("gov", "te_pa_fv_gov_terms_tt")):
+        for req, terms in (("ease", "te_pa_fv_req_ease"), ("down", "te_pa_fv_req_down"),
+                           ("back", "te_pa_fv_back_terms_tt"), ("gov", "te_pa_fv_req_gov")):
             with self.subTest(request=req):
                 body = flat(block(FX, terms))
                 self.assertIn(f"te_pa_fv_griev_tt = yes te_pa_fv_cap_tt = {{ REQ = {req} }}", body)
@@ -735,10 +735,10 @@ class PriceTest(unittest.TestCase):
                 with self.subTest(key=key):
                     self.assertIn(f"[GetPlayer.GetActiveLawFromGroup('{group}').GetName]", self.loc[key])
         # each term's line in the price's words is shown where the term applies
-        ease = flat(block(FX, "te_pa_fv_ease_terms_tt"))
+        ease = flat(block(FX, "te_pa_fv_req_ease"))
         self.assertIn("limit = { te_pa_cartel_lawful = yes } custom_tooltip = te_pa_fv_ease_t_lawful_tt } "
                       "else = { custom_tooltip = te_pa_fv_ease_t_unlawful_tt }", ease)
-        for name in ("te_pa_fv_back_terms_tt", "te_pa_fv_gov_terms_tt"):
+        for name in ("te_pa_fv_back_terms_tt", "te_pa_fv_req_gov"):
             self.assertIn("te_pa_fv_cm_some_secret = yes", flat(block(FX, name)))
 
     def test_every_request_writes_its_price_and_line(self):

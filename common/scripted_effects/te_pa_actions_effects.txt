@@ -183,15 +183,6 @@ te_pa_sa_levy = {
 	}
 }
 
-# Lift the levy: it ends. No line (the row shows it), and no cost.
-te_pa_sa_lift = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		te_pa_drop = { VAR = te_pa_levy }
-		te_pa_row_sync = yes
-	}
-}
-
 # Grant a charter unasked (§ 6.5 without the petition): te_pa_charter_grant, logged as the frame's grant of kind
 # charter with no reason given (the state's own choice).
 te_pa_sa_charter = {
@@ -701,9 +692,6 @@ te_pa_ord_set_suit = {
 }
 te_pa_ord_lift_suit = {
 	te_pa_drop = { VAR = te_pa_ord_suit }
-}
-te_pa_ord_set_watch = {
-	set_variable = { name = te_pa_ord_watch value = 1 }
 }
 te_pa_ord_lift_watch = {
 	te_pa_drop = { VAR = te_pa_ord_watch }

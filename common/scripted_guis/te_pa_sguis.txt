@@ -251,7 +251,12 @@ te_pa_sa_lift_sgui = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
 		custom_tooltip = {
 			text = te_pa_sa_lift_does_tt
-			te_pa_sa_lift = yes
+			# Lift the levy: it ends. No line (the row shows it), and no cost.
+			save_scope_as = te_pa_home
+			scope:te_pa_act_firm ?= {
+				te_pa_drop = { VAR = te_pa_levy }
+				te_pa_row_sync = yes
+			}
 		}
 	}
 }
@@ -1366,7 +1371,7 @@ te_pa_ord_watch_on_sgui = {
 	effect = {
 		custom_tooltip = {
 			text = te_pa_ord_watch_on_does_tt
-			te_pa_ord_set_watch = yes
+			set_variable = { name = te_pa_ord_watch value = 1 }
 		}
 	}
 }
