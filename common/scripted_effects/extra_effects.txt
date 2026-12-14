@@ -1522,25 +1522,6 @@ te_law_sweep_unbuilt_selfcheck = {
 # whose cadence matches how fast its inputs actually move.
 # ============================================================================
 
-# Refreshes the pollution_generation_mult_effect modifier.
-te_update_pollution_modifier = {
-	if = {
-		limit = { exists = owner }
-		if = {
-			limit = { has_modifier = pollution_generation_mult_effect }
-			remove_modifier = pollution_generation_mult_effect
-		}
-		add_modifier = {
-			name = pollution_generation_mult_effect
-			multiplier = institution_ministry_of_the_environment_pollution_generation
-		}
-		set_variable = {
-			name = prior_pollution_reduction
-			value = institution_ministry_of_the_environment_pollution_generation
-		}
-	}
-}
-
 # Refreshes the tourism_output and tourism_throughput modifiers. It also stores the state's
 # Base Appeal (te_tourism_base_appeal, 0-1, the state panel's row) for the Map Room's Tourism
 # Appeal map (common/journal_entries/te_journal_maps.txt): the score is a state_region chain
@@ -1576,35 +1557,6 @@ te_update_migration_crowding_modifier = {
 	}
 	else = {
 		remove_variable = migration_crowding_mult_applied
-	}
-}
-
-# Refreshes the free port tariff reduction modifiers.
-# Removes then re-applies so the multiplier reads the tariff rate
-# WITHOUT our own contribution, preventing negative tariffs.
-# has_free_port is kept in step with the treaty by
-# te_sync_state_treaty_articles (treaty_article_effects.txt), monthly.
-te_update_free_port_tariff = {
-	remove_modifier = free_port_tariff_import_modifier
-	remove_modifier = free_port_tariff_export_modifier
-	remove_modifier = free_port_state_modifier
-	if = {
-		limit = { has_variable = has_free_port }
-		add_modifier = free_port_state_modifier
-		if = {
-			limit = { free_port_tariff_import_cap > 0 }
-			add_modifier = { name = free_port_tariff_import_modifier multiplier = free_port_tariff_import_cap }
-		}
-		set_variable = { name = prior_free_port_import_cap value = free_port_tariff_import_cap }
-		if = {
-			limit = { free_port_tariff_export_cap > 0 }
-			add_modifier = { name = free_port_tariff_export_modifier multiplier = free_port_tariff_export_cap }
-		}
-		set_variable = { name = prior_free_port_export_cap value = free_port_tariff_export_cap }
-	}
-	else = {
-		remove_variable = prior_free_port_import_cap
-		remove_variable = prior_free_port_export_cap
 	}
 }
 
@@ -2066,55 +2018,6 @@ te_ai_decentralized_absorption_effect = {
 				annex = scope:irr_dc_target
 				# An armed country annexed: its arsenal settles to us (nuclear_custody_effects.txt).
 				nd_custody_reconcile_soon = yes
-			}
-		}
-	}
-}
-
-# AI-side Trade Center seed. Runs from on_yearly_pulse_country
-# (ROOT = the pulsing country).
-# A market with no Trade Center can neither import nor export, so its prices
-# run to the ends of PRICE_RANGE (0.999 in extra_defines.txt): a good it lacks
-# costs twice base, a good it has in surplus sells for a thousandth of base.
-# A port takes both ends at once: it cannot import its Steamers and Coal, whose
-# shortage cuts its output, or export the Merchant Marine it makes.
-# AI Jamaica in 1969 paid £22.5K a week in port subsidies on £1.8K of income.
-# The construction AI does not reliably build a market's first Trade Center,
-# so an AI country that leads a market with none gets a government-owned
-# level-1 Trade Center: in its market capital, or else its most populous state
-# that may host one. trade_center_construction_allowed keeps the trade laws in
-# force (Isolationism allows none; the Canton System and Sakoku allow one
-# state). A junior customs-union member trades through its leader's market.
-# Players build their own. That trigger reads scope:investor_country, which
-# only a construction sets, so the country saves itself as the investor first.
-te_ai_seed_trade_center_effect = {
-	if = {
-		limit = {
-			is_ai = yes
-			NOT = { is_country_type = decentralized }
-			is_junior_in_customs_union = no
-			market ?= {
-				NOT = { has_building = building_trade_center }
-			}
-		}
-		save_scope_as = investor_country
-		if = {
-			limit = {
-				market_capital ?= {
-					owner ?= ROOT	# a dead country's market capital has no valid owner (observer run, 2026-10-12)
-					trade_center_construction_allowed = yes
-				}
-			}
-			market_capital = {
-				te_create_seed_trade_center = yes
-			}
-		}
-		else = {
-			ordered_scope_state = {
-				limit = { trade_center_construction_allowed = yes }
-				order_by = state_population
-				max = 1
-				te_create_seed_trade_center = yes
 			}
 		}
 	}

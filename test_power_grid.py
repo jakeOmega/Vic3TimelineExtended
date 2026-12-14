@@ -284,7 +284,7 @@ class FlowModifierTest(unittest.TestCase):
         self.assertRegex(base, r"\bcountry_building_grid_transfer_station_require_subsidies_bool = yes\b")
 
     def test_modifiers_are_applied_with_local_variable_multipliers(self):
-        apply = _code(_top_level(_read(EFFECTS), "te_grid_set_station_modifiers_effect"))
+        apply = _code(_top_level(_read(EFFECTS), "te_grid_apply_station_modifiers_effect"))
         multipliers = re.findall(r"multiplier = (\S+)", apply)
         self.assertEqual(len(multipliers), 4)
         for value in multipliers:
@@ -569,7 +569,7 @@ class BalancingTest(unittest.TestCase):
         ratio = _top_level(values, "te_grid_flow_ratio_value")
         self.assertIn("add = var:te_grid_flow", ratio)
         self.assertIn("multiply = var:te_grid_efficiency", ratio)
-        target = _code(_top_level(_read(EFFECTS), "te_grid_set_price_target_effect"))
+        target = _code(_top_level(_read(EFFECTS), "te_grid_balance_region_effect"))
         self.assertIn("value = te_grid_flow_ratio_value", target)
         self.assertIn("value = te_grid_price_at_ratio_value", target)
         self.assertIn("remove_variable = te_grid_ratio_in", target)
@@ -1003,7 +1003,7 @@ class CrossMarketTest(unittest.TestCase):
             self.assertIn("add = var:te_grid_import_command", _top_level(self.values, name), name)
         for name in ("te_grid_upload_mult_value", "te_grid_download_supply_mult_value"):
             self.assertNotIn("te_grid_import", _top_level(self.values, name), name)
-        apply = _top_level(self.effects, "te_grid_set_station_modifiers_effect")
+        apply = _top_level(self.effects, "te_grid_apply_station_modifiers_effect")
         self.assertRegex(apply, r"name = modifier_grid_station_upload\n\s*multiplier = local_var:te_grid_upload_power_mult\b")
         self.assertRegex(apply, r"name = modifier_grid_station_upload_electricity\n\s*multiplier = local_var:te_grid_upload_electricity_mult\b")
         # Every path that applies the modifiers sets the Grid Power out multiplier.
