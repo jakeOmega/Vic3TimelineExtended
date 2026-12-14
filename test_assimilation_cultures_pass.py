@@ -1,6 +1,6 @@
 """The assimilation cultures' yearly pass: who is taken, what each pop becomes, and the shape of the walk.
 
-Design: docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md, § The pass and § The rule; the plan's
+Design: docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md, § The pass and § The rule; the plan's
 Task 5 holds the names. Once a year, from each country's own pulse and under every setting of the rule, the pass
 walks the country's incorporated states where a culture of another heritage group lives. In each it picks the host,
 the owner's primary culture with the most people there (the capital's host where none lives there, worked out once a

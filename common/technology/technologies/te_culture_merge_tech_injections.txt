@@ -1,4 +1,4 @@
-﻿# Culture Merges (docs/superpowers/specs/2026-11-07-culture-merges-design.md): the
+﻿# Culture Merges (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md): the
 # media that reach every household speed the merge of the cultures a country
 # holds (the reference mod's radio, film and propaganda terms). Injected modifier
 # blocks sum with vanilla's and with the other mod files' injections of the same

@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # ASSIMILATION CULTURES: values
 # (docs/systems/mod_systems/assimilation_cultures.md;
-#  docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md)
+#  docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md)
 # ============================================================================
 # The yearly pass (te_assimilation_culture_effects.txt) converts the pops the
 # engine no longer assimilates: those of another heritage group than every

@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # ASSIMILATION CULTURES: triggers
 # (docs/systems/mod_systems/assimilation_cultures.md;
-#  docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md)
+#  docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md)
 # ============================================================================
 
 # ---- The rule ----

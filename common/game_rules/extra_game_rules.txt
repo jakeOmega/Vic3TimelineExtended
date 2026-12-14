@@ -587,7 +587,7 @@ global_commons_rule = {
 	}
 }
 
-# Culture Merges (docs/superpowers/specs/2026-11-07-culture-merges-design.md):
+# Culture Merges (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md):
 # related cultures (North and South German) merge into one national culture
 # over a few decades, and once it dominates, every remaining pop of the parts
 # switches. Disabled, no merge starts or runs. On by default from 1.4.0

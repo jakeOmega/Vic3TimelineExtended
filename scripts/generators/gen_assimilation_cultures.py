@@ -2,7 +2,7 @@
 
 A hybrid culture (``hc_<language>_<group>``, ``hc_anglophone_african``) is what a pop becomes when it assimilates
 under a host of another heritage group and the game rule keeps its heritage: the host's language, its own heritage
-group (docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md § The cultures). One for each roster
+group (docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md § The cultures). One for each roster
 language and heritage group (``assimilation_cultures_config.pairs``), 584 in all. The pass that converts pops into
 them is hand-written; this writes only what each culture needs and the one ladder the pass calls.
 

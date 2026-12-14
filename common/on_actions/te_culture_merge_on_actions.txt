@@ -1,6 +1,6 @@
 ﻿# ============================================================================
 # CULTURE MERGES: the yearly pulse
-# (docs/superpowers/specs/2026-11-07-culture-merges-design.md; plan Task 4)
+# (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md; plan Task 4)
 # ============================================================================
 
 on_yearly_pulse_country = {

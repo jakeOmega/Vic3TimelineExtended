@@ -2,7 +2,7 @@
 
 A hybrid (``hc_<language>_<group>``, ``hc_anglophone_african``) is the culture a pop of one heritage group
 takes when it assimilates under a host of another and the game rule keeps its heritage: it speaks the host's
-language and keeps its own heritage group (docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md
+language and keeps its own heritage group (docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md
 § The cultures). ``gen_assimilation_cultures.py`` writes one for every roster language and every group but the
 one group that is the language's own cultures' only group (German needs no European hybrid).
 

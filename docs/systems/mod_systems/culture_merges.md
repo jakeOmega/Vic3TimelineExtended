@@ -2,7 +2,7 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-Spec: `docs/superpowers/specs/2026-11-07-culture-merges-design.md`; plan: `docs/superpowers/plans/2026-11-07-culture-merges.md`; play-test list: `docs/testing/culture-merges-playtest.md`. The build departs from the spec in places (the roster rulings, the completion rule, chaining, where the result becomes primary, and, since 2026-11-09, a switched part leaving the primary cultures where the spec kept it for good); this file and the script describe what was built.
+Spec: `docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md`; plan: `docs/superpowers/archive/plans/2026-11-07-culture-merges.md`; play-test list: `docs/testing/culture-merges-playtest.md`. The build departs from the spec in places (the roster rulings, the completion rule, chaining, where the result becomes primary, and, since 2026-11-09, a switched part leaving the primary cultures where the spec kept it for good); this file and the script describe what was built.
 
 ## Culture Merges System
 
@@ -148,7 +148,7 @@ No gate, the existing gates already carrying the history: Hindustani and Filipin
 
 ## Carrying a Complete Merge On
 
-Owner, 2026-12-12, after a 1934 save where Dar al-Islam annexed Persia, whose Persian merge was complete with Tajik and Mazanderani still to come: "it can be anyone who qualifies - they have the primary and at least one optional. Including the country that already finished." A running merge is unchanged: its starter runs it, and a merge with no living starter returns to idle for the next one (§ Culture Merges System, "Starters and civil wars"). Spec: `docs/superpowers/specs/2026-12-12-culture-merge-carry-on-design.md`.
+Owner, 2026-12-12, after a 1934 save where Dar al-Islam annexed Persia, whose Persian merge was complete with Tajik and Mazanderani still to come: "it can be anyone who qualifies - they have the primary and at least one optional. Including the country that already finished." A running merge is unchanged: its starter runs it, and a merge with no living starter returns to idle for the next one (§ Culture Merges System, "Starters and civil wars"). Spec: `docs/superpowers/archive/specs/2026-12-12-culture-merge-carry-on-design.md`.
 
 - **Who** (`te_cmg_<m>_can_carry_on`, country scope): the rule on; for a new result, the result exists; the result or a core culture primary; the start tier's technology; the merge complete and its result not switched; Brazil's content check. The starter, conquered or not, is just one such country.
 - **What is left** (`te_cmg_<m>_outstanding`): a joinable culture neither joined nor switched, available, with pops somewhere; for the eleven merges whose result can switch, none once a higher merge has joined the result (`te_cm_in_<r>`, R38 I1), since `join_ready` takes nothing then. The census records it in `te_cm_open_<m>` at its head, and every later read, its own wanted test included, reads that.

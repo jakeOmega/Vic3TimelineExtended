@@ -2,7 +2,7 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-Spec: `docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md` (the owner's decisions of 2026-11-25); plan: `docs/superpowers/plans/2026-11-25-assimilation-cultures.md`; play-test list: `docs/testing/assimilation-cultures-playtest.md`. This file and the script describe what was built; where they differ from the spec, the script holds.
+Spec: `docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md` (the owner's decisions of 2026-11-25); plan: `docs/superpowers/archive/plans/2026-11-25-assimilation-cultures.md`; play-test list: `docs/testing/assimilation-cultures-playtest.md`. This file and the script describe what was built; where they differ from the spec, the script holds.
 
 ## Assimilation Cultures System
 

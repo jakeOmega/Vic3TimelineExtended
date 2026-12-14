@@ -1,6 +1,6 @@
 """Generate the culture merges' mod data from the roster in culture_merges_config.py.
 
-A culture merge (docs/superpowers/specs/2026-11-07-culture-merges-design.md)
+A culture merge (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md)
 turns closely related cultures (North and South German) into one national
 culture. Merges that fold into an existing culture (Hungarian, Han) need no
 new data. The rest get a **result culture** (``cm_<merge key>``), and the
