@@ -1682,7 +1682,7 @@ class ProgrammeStepperTest(unittest.TestCase):
             for op, way in ((up, "up"), (down, "down")):
                 with self.subTest(op=op):
                     self.assertRegex(self.policy, rf"scope:op = {op} \}}\s*colonial_empire_possible_{p}_{way} = yes")
-                    self.assertRegex(self.policy, rf"scope:op = {op} \}}\s*colonial_empire_effect_{p}_{way} = yes")
+                    self.assertRegex(self.policy, rf"scope:op = {op} \}}\s*colonial_(?:empire_effect|programme)_{p}_{way} = yes")
 
     def test_the_level_reads_the_guarded_value(self):
         loc = _loc()

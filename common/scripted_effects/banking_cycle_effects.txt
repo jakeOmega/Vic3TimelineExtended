@@ -1998,7 +1998,14 @@ banking_contagion_reach = {
 				set_variable = { name = banking_crisis_wave_scared value = 1 }
 			}
 		}
-		banking_contagion_selfcheck_turned_away = yes
+		# banking_contagion_reach turned a reach away: this country's event answers for it.
+		if = {
+			limit = { has_variable = banking_contagion_turned_away }
+			change_variable = { name = banking_contagion_turned_away add = 1 }
+		}
+		else = {
+			set_variable = { name = banking_contagion_turned_away value = 1 }
+		}
 	}
 	else = {
 		banking_contagion_clear_stale = yes
@@ -2090,17 +2097,6 @@ banking_contagion_clear_stale = {
 # high until banking_contagion_clear_stale: a verdict skipped, never a false one. The event removes
 # contagion_crash at the end of its `after`, and nothing between this verdict and that removal may write it
 # or run another copy's `immediate` (a trigger_event with no delay there would run one inside the `after`).
-
-# banking_contagion_reach turned a reach away: this country's event answers for it.
-banking_contagion_selfcheck_turned_away = {
-	if = {
-		limit = { has_variable = banking_contagion_turned_away }
-		change_variable = { name = banking_contagion_turned_away add = 1 }
-	}
-	else = {
-		set_variable = { name = banking_contagion_turned_away value = 1 }
-	}
-}
 
 # Event .7's immediate, before its roll: one more copy open, and whether a roll came in with the event (a
 # saved scope rides into the events an `after` triggers, so a cascade's target arrives holding the upstream

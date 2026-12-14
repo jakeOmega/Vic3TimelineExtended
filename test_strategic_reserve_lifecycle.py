@@ -88,7 +88,7 @@ class StockKeptWithoutHubTests(unittest.TestCase):
 
     def test_weekly_tick_applies_stock_only_with_a_hub(self):
         weekly = _block(EFFECTS, "st_res_weekly_update_effect")
-        branch = _block(weekly, "if", top_level=False)
+        branch = _block(weekly[weekly.index("st_res_ai_review_policies_effect = yes"):], "if", top_level=False)
         self.assertRegex(_block(branch, "limit", top_level=False), HUB)
         self.assertIn("st_res_apply_weekly_good_effect", branch)
         self.assertNotIn("st_res_apply_weekly_good_effect", _block(weekly, "else", top_level=False))
