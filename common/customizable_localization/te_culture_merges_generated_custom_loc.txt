@@ -170,6 +170,38 @@ te_cm_core_names = {
 		localization_key = te_cmg_pan_bantu_core_names
 	}
 	text = {
+		trigger = { cu:cm_european ?= this }
+		localization_key = te_cmg_european_core_names
+	}
+	text = {
+		trigger = { cu:cm_indian ?= this }
+		localization_key = te_cmg_indian_core_names
+	}
+	text = {
+		trigger = { cu:cm_middle_eastern ?= this }
+		localization_key = te_cmg_middle_eastern_core_names
+	}
+	text = {
+		trigger = { cu:cm_ethiopian ?= this }
+		localization_key = te_cmg_ethiopian_core_names
+	}
+	text = {
+		trigger = { cu:cm_pan_american ?= this }
+		localization_key = te_cmg_pan_american_core_names
+	}
+	text = {
+		trigger = { cu:cm_east_asian ?= this }
+		localization_key = te_cmg_east_asian_core_names
+	}
+	text = {
+		trigger = { cu:cm_southeast_asian ?= this }
+		localization_key = te_cmg_southeast_asian_core_names
+	}
+	text = {
+		trigger = { cu:cm_west_african ?= this }
+		localization_key = te_cmg_west_african_core_names
+	}
+	text = {
 		localization_key = te_cmg_core_names_none
 	}
 }
@@ -340,6 +372,38 @@ te_cm_core_switched = {
 	text = {
 		trigger = { cu:cm_pan_bantu ?= this }
 		localization_key = te_cmg_pan_bantu_core_switched
+	}
+	text = {
+		trigger = { cu:cm_european ?= this }
+		localization_key = te_cmg_european_core_switched
+	}
+	text = {
+		trigger = { cu:cm_indian ?= this }
+		localization_key = te_cmg_indian_core_switched
+	}
+	text = {
+		trigger = { cu:cm_middle_eastern ?= this }
+		localization_key = te_cmg_middle_eastern_core_switched
+	}
+	text = {
+		trigger = { cu:cm_ethiopian ?= this }
+		localization_key = te_cmg_ethiopian_core_switched
+	}
+	text = {
+		trigger = { cu:cm_pan_american ?= this }
+		localization_key = te_cmg_pan_american_core_switched
+	}
+	text = {
+		trigger = { cu:cm_east_asian ?= this }
+		localization_key = te_cmg_east_asian_core_switched
+	}
+	text = {
+		trigger = { cu:cm_southeast_asian ?= this }
+		localization_key = te_cmg_southeast_asian_core_switched
+	}
+	text = {
+		trigger = { cu:cm_west_african ?= this }
+		localization_key = te_cmg_west_african_core_switched
 	}
 	text = {
 		localization_key = te_cmg_core_switched_none

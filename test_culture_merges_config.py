@@ -143,6 +143,8 @@ class RosterTest(unittest.TestCase):
                     "indic": 3}
         # Cross-family spec section 9.3: the threshold merges have no core; every part takes the merge's tier.
         threshold = {"latin_american": 3, "pan_bantu": 3}
+        # Cross-family spec section 9.1: the eight tier 4 threshold merges.
+        threshold.update(dict.fromkeys(TIER4_THRESHOLD, 4))
         for m in cfg.MERGES:
             if m.threshold is not None:
                 self.assertEqual(m.threshold.tier, threshold[m.key], m.key)
@@ -274,6 +276,9 @@ class RosterTest(unittest.TestCase):
                 "canadian", "belgian", "swiss", "south_african",
                 # Cross-family spec section 9.3: Indic, around the Hindustani merge, and the two threshold merges.
                 "indic", "latin_american", "pan_bantu",
+                # Cross-family spec section 9.1, the eight tier 4 threshold merges.
+                "european", "indian", "middle_eastern", "ethiopian", "pan_american", "east_asian", "southeast_asian",
+                "west_african",
             ],
         )
 
@@ -408,13 +413,17 @@ class RosterTest(unittest.TestCase):
             cfg.merge_by_key("no_such_merge")
 
 
+TIER4_THRESHOLD = ("european", "indian", "middle_eastern", "ethiopian", "pan_american", "east_asian",
+                   "southeast_asian", "west_african")
+
+
 class RepresentationTest(unittest.TestCase):
     """R38 M3, spec section 3: a merged part is represented by its result. Once a lower merge has switched the parts
     it shares with a higher merge, those pops are its result's, so the higher merge must list that result: as an
     alternative in the same slot for a core part (or the higher merge's core can never be met again), anywhere in the
     merge for an optional one (an optional slot need not be met, and one culture fills one slot)."""
 
-    def shared(self, merges=None):
+    def shared(self, merges=None, higher_threshold4=False):
         """(higher, lower) -> the slot cultures the two share, for every pair of merges that shares any."""
         merges = cfg.MERGES if merges is None else merges
         cases = {}
@@ -427,6 +436,8 @@ class RepresentationTest(unittest.TestCase):
                 # One of the two lists the other's result: never neither (a part would be lost), never both (a cycle).
                 self.assertNotEqual(a_in_b, b_in_a, (a.key, b.key, sorted(common)))
                 higher, lower = (b, a) if a_in_b else (a, b)
+                if (higher.key in TIER4_THRESHOLD) != higher_threshold4:
+                    continue
                 cases[(higher.key, lower.key)] = sorted(common)
         return cases
 
@@ -447,12 +458,30 @@ class RepresentationTest(unittest.TestCase):
             ("indic", "hindustani"): ["hindustani"],
         })
 
+    def test_each_tier_4_threshold_merge_lists_its_lower_merges_results(self):
+        # Cross-family spec section 9.1's stand-ins: every merge whose cultures a tier 4 threshold merge lists is lower,
+        # its result a part of its own.
+        lower = {}
+        for higher, low in self.shared(higher_threshold4=True):
+            lower.setdefault(higher, []).append(low)
+        self.assertEqual({k: sorted(v) for k, v in lower.items()}, {
+            "european": ["anglophone", "belgian", "british", "czechoslovak", "dutch", "east_slavic", "finnish", "french",
+                         "german", "hungarian", "italian", "latin", "pan_slavic", "scandinavian", "swiss", "yugoslav"],
+            "indian": ["dravidian", "hindustani", "indic"],
+            "middle_eastern": ["arab", "oghuz_turkic", "pan_turkic", "persian"],
+            "pan_american": ["american", "andean", "anglophone", "brazilian", "canadian", "gran_colombian",
+                             "latin_american", "platine"],
+            "east_asian": ["chinese", "japanese"],
+            "southeast_asian": ["filipino", "indonesian", "pan_malay"],
+        })
+
     def test_the_declared_peers_share_cultures_and_name_each_other(self):
         peers = {(a.key, b) for a in cfg.MERGES for b in a.peers}
         self.assertEqual(peers, {(b, a) for a, b in peers})
         self.assertEqual(sorted(p for p in peers if p[0] < p[1]), [
-            ("anglophone", "canadian"), ("belgian", "dutch"), ("belgian", "french"), ("german", "swiss"),
-            ("pan_bantu", "south_african"),
+            ("anglophone", "canadian"), ("belgian", "dutch"), ("belgian", "french"), ("east_asian", "southeast_asian"),
+            ("european", "middle_eastern"), ("european", "pan_american"), ("german", "swiss"),
+            ("indian", "southeast_asian"), ("pan_bantu", "south_african"), ("pan_bantu", "west_african"),
         ])
         for a, b in peers:
             self.assertTrue(set(part_cultures(cfg.merge_by_key(a))) & set(part_cultures(cfg.merge_by_key(b))), (a, b))
@@ -517,32 +546,36 @@ class PartsAndSuccessorsTest(unittest.TestCase):
             self.assertNotIn(m.result, cfg.parts_of(m.result), m.key)
 
     def test_successors_follow_the_chain(self):
-        self.assertEqual(cfg.successors_of("north_german"), {"cm_german"})
-        self.assertEqual(cfg.successors_of("corsican"), {"cm_italian", "cm_latin"})
-        self.assertEqual(cfg.successors_of("scottish"), {"british", "cm_anglophone"})
-        self.assertEqual(cfg.successors_of("yankee"), {"cm_american", "cm_anglophone"})
-        self.assertEqual(cfg.successors_of("russian"), {"cm_east_slavic", "cm_pan_slavic"})
+        self.assertEqual(cfg.successors_of("north_german"), {"cm_german", "cm_european"})
+        self.assertEqual(cfg.successors_of("corsican"), {"cm_italian", "cm_latin", "cm_european"})
+        # The Anglophone result is a part of both peers, European and Pan-American.
+        self.assertEqual(cfg.successors_of("scottish"), {"british", "cm_anglophone", "cm_european", "cm_pan_american"})
+        self.assertEqual(cfg.successors_of("yankee"), {"cm_american", "cm_anglophone", "cm_european", "cm_pan_american"})
+        self.assertEqual(cfg.successors_of("russian"), {"cm_east_slavic", "cm_pan_slavic", "cm_european"})
 
     def test_a_culture_is_not_its_own_successor(self):
         # French is the absorb result of its own merge, and a Latin part.
-        self.assertEqual(cfg.successors_of("french"), {"cm_latin"})
-        self.assertEqual(cfg.successors_of("catalan"), {"french", "cm_latin"})
+        self.assertEqual(cfg.successors_of("french"), {"cm_latin", "cm_european"})
+        self.assertEqual(cfg.successors_of("catalan"), {"french", "cm_latin", "cm_european"})
         for m in cfg.MERGES:
             for p in m.core + m.optional:
                 for c in p.cultures:
                     self.assertNotIn(c, cfg.successors_of(c), "%s in %s" % (c, m.key))
 
     def test_a_culture_no_merge_folds_away_has_none(self):
-        self.assertEqual(cfg.successors_of("hungarian"), set())
-        self.assertEqual(cfg.successors_of("han"), set())
-        self.assertEqual(cfg.successors_of("cm_latin"), set())
+        self.assertEqual(cfg.successors_of("tibetan"), set())
+        self.assertEqual(cfg.successors_of("cm_european"), set())
         self.assertEqual(cfg.successors_of("german"), set())
+        # A culture no lower merge folds away still goes into its tier 4 merge.
+        self.assertEqual(cfg.successors_of("hungarian"), {"cm_european"})
+        self.assertEqual(cfg.successors_of("han"), {"cm_east_asian"})
+        self.assertEqual(cfg.successors_of("cm_latin"), {"cm_european"})
 
     def test_a_culture_in_two_merges_gets_both_chains(self):
         # Dixie is an American core part and an Anglophone optional one.
-        self.assertEqual(cfg.successors_of("dixie"), {"cm_american", "cm_anglophone"})
-        # Platinean joins Platine and, as a part of its own, Latin American.
-        self.assertEqual(cfg.successors_of("platinean"), {"cm_platine", "cm_latin_american"})
+        self.assertEqual(cfg.successors_of("dixie"), {"cm_american", "cm_anglophone", "cm_european", "cm_pan_american"})
+        # Platinean joins Platine and, as a part of its own, Latin American and Pan-American.
+        self.assertEqual(cfg.successors_of("platinean"), {"cm_platine", "cm_latin_american", "cm_pan_american"})
 
     def test_successors_agree_with_parts_of(self):
         # Every direct result of a part lists that part in parts_of.

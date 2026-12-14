@@ -610,6 +610,15 @@ CULTURE_MERGE_RESULT_KEYS = (
     "cm_indic", "language_cm_indic", "heritage_cm_indic",
     "cm_latin_american", "language_cm_latin_american",
     "cm_pan_bantu", "language_cm_pan_bantu", "heritage_cm_pan_bantu",
+    # The tier 4 threshold merges: every one mints a language in a family of its own, and a heritage.
+    "cm_european", "language_cm_european", "language_group_cm_european", "heritage_cm_european",
+    "cm_indian", "language_cm_indian", "language_group_cm_indian", "heritage_cm_indian",
+    "cm_middle_eastern", "language_cm_middle_eastern", "language_group_cm_middle_eastern", "heritage_cm_middle_eastern",
+    "cm_ethiopian", "language_cm_ethiopian", "language_group_cm_ethiopian", "heritage_cm_ethiopian",
+    "cm_pan_american", "language_cm_pan_american", "language_group_cm_pan_american", "heritage_cm_pan_american",
+    "cm_east_asian", "language_cm_east_asian", "language_group_cm_east_asian", "heritage_cm_east_asian",
+    "cm_southeast_asian", "language_cm_southeast_asian", "language_group_cm_southeast_asian", "heritage_cm_southeast_asian",
+    "cm_west_african", "language_cm_west_african", "language_group_cm_west_african", "heritage_cm_west_african",
 )
 
 # Ordered list of output categories.

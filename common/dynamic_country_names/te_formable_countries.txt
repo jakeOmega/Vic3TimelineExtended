@@ -61,6 +61,7 @@ AFU = {
 					OR = {
 						has_culture = cu:amhara
 						has_culture = cu:tigray
+						has_culture = cu:cm_ethiopian
 					}
 				}
 			}
@@ -213,6 +214,7 @@ EAF = {
 						has_culture = cu:amhara
 						has_culture = cu:oromo
 						has_culture = cu:tigray
+						has_culture = cu:cm_ethiopian
 					}
 				}
 			}
@@ -566,7 +568,7 @@ ZHO = {
 			coa_def_monarchy_flag_trigger = yes
 			scope:actor ?= {
 				ruler ?= {
-					has_culture = cu:manchu
+					has_culture = cu:manchu # REVIEWED 2026-12-14 (culture_merge_ref): cm_east_asian left out: the Qing name is the Manchu dynasty's own
 				}
 			}
 		}
@@ -847,7 +849,7 @@ DAR = {
 			coa_def_monarchy_flag_trigger = yes
 			scope:actor ?= {
 				ruler ?= {
-					OR = {
+					OR = { # REVIEWED 2026-12-14 (culture_merge_ref): cm_middle_eastern left out: the Rashidun name is Arab, and a Middle Eastern ruler may be Turkish or Persian
 						has_culture = cu:mashriqi
 						has_culture = cu:maghrebi
 						has_culture = cu:bedouin
@@ -866,7 +868,7 @@ DAR = {
 		trigger = {
 			coa_def_monarchy_flag_trigger = yes
 			scope:actor ?= {
-				ruler ?= { has_culture = cu:persian }
+				ruler ?= { has_culture = cu:persian } # REVIEWED 2026-12-14 (culture_merge_ref): cm_middle_eastern left out: the Safavid name is Persian, and a Middle Eastern ruler may be Arab or Turkish
 			}
 		}
 	}

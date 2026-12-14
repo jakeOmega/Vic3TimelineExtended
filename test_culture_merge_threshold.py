@@ -19,6 +19,8 @@ EFFECTS = ROOT / "common/scripted_effects/te_culture_merge_effects.txt"
 VALUES = ROOT / "common/script_values/te_culture_merge_values.txt"
 
 THRESHOLD = tuple(m for m in cfg.MERGES if m.threshold is not None)
+TIER3 = tuple(m for m in THRESHOLD if m.threshold.tier == 3)
+TIER4 = tuple(m for m in THRESHOLD if m.threshold.tier == 4)
 
 
 def text_of(path: Path) -> str:
@@ -46,8 +48,10 @@ def squash(text: str) -> str:
 
 
 class RosterTest(unittest.TestCase):
-    def test_the_two_threshold_merges(self):
-        self.assertEqual({m.key for m in THRESHOLD}, {"latin_american", "pan_bantu"})
+    def test_the_threshold_merges(self):
+        self.assertEqual({m.key for m in TIER3}, {"latin_american", "pan_bantu"})
+        self.assertEqual({m.key for m in TIER4}, {"european", "indian", "middle_eastern", "ethiopian", "pan_american",
+                                                  "east_asian", "southeast_asian", "west_african"})
         by_key = {m.key: m for m in THRESHOLD}
         self.assertEqual(by_key["latin_american"].threshold.lead, "mexican")
         self.assertEqual(by_key["latin_american"].threshold.pillars, ("language_hispanophone", "language_lusophone"))
@@ -57,13 +61,14 @@ class RosterTest(unittest.TestCase):
     def test_no_core_and_one_culture_per_part_on_the_merge_tier(self):
         vanilla = gen.load_vanilla()
         for merge in THRESHOLD:
+            tier = merge.threshold.tier
             self.assertEqual(merge.core, (), merge.key)
-            self.assertEqual(merge.threshold.tier, 3, merge.key)
-            self.assertEqual(gen.start_tier(merge, vanilla, cfg.MERGES), 3, merge.key)
+            self.assertEqual(merge.cross_family, tier == 4, merge.key)
+            self.assertEqual(gen.start_tier(merge, vanilla, cfg.MERGES), tier, merge.key)
             self.assertIn(merge.threshold.lead, [p.cultures[0] for p in merge.optional], merge.key)
             for part in merge.optional:
                 self.assertEqual(len(part.cultures), 1, merge.key)
-                self.assertEqual(cfg.derive_tier(merge, part.cultures[0], vanilla, cfg.MERGES), 3, part.cultures)
+                self.assertEqual(cfg.derive_tier(merge, part.cultures[0], vanilla, cfg.MERGES), tier, part.cultures)
 
     def test_every_pillar_has_members(self):
         vanilla = gen.load_vanilla()
@@ -79,7 +84,19 @@ class RosterTest(unittest.TestCase):
 
     def test_new_merges_sit_at_the_end(self):
         # The 1-based roster position is the te_cm_in_<c> index a save holds.
-        self.assertEqual([m.key for m in cfg.MERGES[-2:]], ["latin_american", "pan_bantu"])
+        self.assertEqual([m.key for m in cfg.MERGES[-10:]], ["latin_american", "pan_bantu"] + [m.key for m in TIER4])
+
+    def test_tier_4_pillars_are_language_families_and_hand_set_parts_are_outside_the_lead_group(self):
+        vanilla = gen.load_vanilla()
+        for merge in TIER4:
+            self.assertTrue(all(p.startswith("language_group_") for p in merge.threshold.pillars), merge.key)
+            lead = cfg.culture_traits(merge.threshold.lead, vanilla, cfg.MERGES)[0]
+            for part in merge.optional:
+                culture = part.cultures[0]
+                heritage = cfg.culture_traits(culture, vanilla, cfg.MERGES)[0]
+                same = cfg.trait_group(heritage, vanilla) == cfg.trait_group(lead, vanilla)
+                # set by hand exactly where the heritage group differs (spec section 6)
+                self.assertEqual(part.tier == 4, not same, "%s/%s" % (merge.key, culture))
 
     def test_ethnicities_come_from_the_whole_roster(self):
         # The spec weighs by 1836 population, which the snapshot lacks: every roster culture weighs the same.

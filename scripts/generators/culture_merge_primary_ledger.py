@@ -88,6 +88,9 @@ WINDOW_END = "1936.1.1"
 # nothing but a list of cultures, so the copy is small and a vanilla patch to it shows as a changed list in the
 # inventory (``trigger_lists``). gen_culture_merges writes the copies.
 TRIGGER_OVERRIDES: tuple[str, ...] = ("has_indian_primary_culture",)
+# Successors a restated trigger leaves out. Vanilla's Indian list names Manipuri, Lushai and Naga, which can also join
+# Southeast Asian (a peer of Indian, cross-family spec section 8): a Southeast Asian Indonesia is not an Indian country.
+TRIGGER_OVERRIDE_LEFT_OUT: dict[str, tuple[str, ...]] = {"has_indian_primary_culture": ("cm_southeast_asian",)}
 
 
 def restated_government_types(inventory: dict | None = None) -> dict[str, list[str]]:
@@ -245,6 +248,9 @@ _CASE_DIRS = {
     "common/regional_exile_pools/": "siberian_exile",
 }
 
+_AFTER_1936 = ("only a tier 4 merge switches the part, and Universal Translation comes long after 1936, when no case "
+               "holds a part any more")
+
 # Rows the folder rules and the trace don't settle, by entity. A helper trigger or effect takes the disposition of
 # what calls it.
 _ENTITIES: dict[str, Disposition] = {
@@ -299,6 +305,26 @@ _ENTITIES: dict[str, Disposition] = {
     "culture_is_intuitive_slave_revolt_culture": Disposition(CASE, case="one_off_events"),
     # Brazil's Carnaval (Latin American, cross-family spec section 9.3): a yearly flavor event, filed by the same reasoning.
     "bp1_misc.1": Disposition(CASE, case="one_off_events"),
+    # Parts that only a tier 4 merge switches (cross-family spec section 9.1): Universal Translation comes in era 11,
+    # long after 1936, past which no case holds a part anyway, and these are 19th-century reads (Japan's Edo system and
+    # domains, the Qing's revolutions and unification, Korea's opening, Finland's formation, the Tsar's Greek clients).
+    "jap_abolish_edo_system": Disposition(MOOT, why=_AFTER_1936),
+    "character_is_daimyo": Disposition(MOOT, why=_AFTER_1936),
+    "character_is_taikun": Disposition(MOOT, why=_AFTER_1936),
+    "is_domain_alliance_gov": Disposition(MOOT, why=_AFTER_1936),
+    "japan_events.33": Disposition(MOOT, why=_AFTER_1936),
+    "on_revolution_start": Disposition(MOOT, why=_AFTER_1936),
+    "is_china_unification_pair": Disposition(MOOT, why=_AFTER_1936),
+    "independent_chinese_country_exists_in_region": Disposition(MOOT, why=_AFTER_1936),
+    "gg_korea.3": Disposition(MOOT, why=_AFTER_1936),
+    "formation.10": Disposition(MOOT, why=_AFTER_1936),
+    "tsarpoints_events.7": Disposition(MOOT, why=_AFTER_1936),
+    "tsarpoints_events.16": Disposition(MOOT, why=_AFTER_1936),
+    "historical_agitators.21": Disposition(CASE, case="one_off_events"),
+    "grant_state": Disposition(CASE, case="ai_weights"),
+    "austria_events.34": Disposition(COSMETIC, why="an event title"),
+    "on_country_released_common_effect": Disposition(
+        MOOT, why="read at the moment a country is released, when it has the cultures its definition lists"),
     # decisions
     "aus_organise_trialism": Disposition(CASE, case="trialism"),
     "austria_trialism.2": Disposition(CASE, case="trialism"),

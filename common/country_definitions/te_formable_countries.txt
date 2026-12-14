@@ -75,6 +75,9 @@ AFU = {
 		cm_nguni
 		cm_south_african
 		cm_pan_bantu
+		cm_middle_eastern
+		cm_west_african
+		cm_ethiopian
 	}
 	capital = STATE_OROMIA
 }
@@ -106,6 +109,7 @@ INM = {
 		cm_czechoslovak
 		cm_latin
 		cm_yugoslav
+		cm_european
 	}
 	capital = STATE_MAZOVIA
 }
@@ -139,6 +143,7 @@ EAF = {
 		# left its primary cultures can still form this tag. test_culture_merge_primary_reads.py lists what is missing.
 		cm_east_african
 		cm_pan_bantu
+		cm_ethiopian
 	}
 	capital = STATE_KENYA
 }
@@ -197,6 +202,8 @@ EUN = {
 		cm_yugoslav
 		cm_east_slavic
 		cm_belgian
+		cm_european
+		cm_pan_american
 	}
 	capital = STATE_FLANDERS
 }
@@ -225,6 +232,8 @@ UNA = {
 		cm_anglophone
 		cm_canadian
 		cm_latin_american
+		cm_european
+		cm_pan_american
 	}
 	capital = STATE_DISTRICT_OF_COLUMBIA
 }
@@ -247,6 +256,8 @@ ZHO = {
 		# Merged cultures (culture merges): what the cultures above become, so that a country whose parts have
 		# left its primary cultures can still form this tag. test_culture_merge_primary_reads.py lists what is missing.
 		cm_pan_turkic
+		cm_east_asian
+		cm_middle_eastern
 	}
 	capital = STATE_BEIJING
 }
@@ -286,6 +297,8 @@ BHA = {
 		# left its primary cultures can still form this tag. test_culture_merge_primary_reads.py lists what is missing.
 		cm_dravidian
 		cm_indic
+		cm_indian
+		cm_middle_eastern
 	}
 	capital = STATE_DELHI
 }
@@ -310,6 +323,7 @@ NUS = {
 		# left its primary cultures can still form this tag. test_culture_merge_primary_reads.py lists what is missing.
 		cm_indonesian
 		cm_pan_malay
+		cm_southeast_asian
 	}
 	capital = STATE_WEST_JAVA
 }
@@ -463,6 +477,14 @@ UNE = {
 		cm_indic
 		cm_latin_american
 		cm_pan_bantu
+		cm_european
+		cm_pan_american
+		cm_middle_eastern
+		cm_west_african
+		cm_ethiopian
+		cm_indian
+		cm_east_asian
+		cm_southeast_asian
 	}
 	capital = STATE_WEST_SWITZERLAND
 }
@@ -516,6 +538,11 @@ DAR = {
 		cm_pan_malay
 		cm_indic
 		cm_pan_bantu
+		cm_middle_eastern
+		cm_indian
+		cm_west_african
+		cm_ethiopian
+		cm_southeast_asian
 	}
 	capital = STATE_HEDJAZ
 }

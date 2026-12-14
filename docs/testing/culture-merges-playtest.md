@@ -204,6 +204,16 @@ The events and feed notices that tell a human country of a merge another country
 - **Latin.** The Latin entry no longer lists Platinean, Argentine, Uruguayan or Chilean. On a save where one of them had joined Latin, its pops stop converting into Latin and it can join Latin American; check that its row there reads sensibly and nothing logs an error.
 - **Brazil's Carnaval** (`bp1_misc.1`) and the Lei e Ordem party: with `cm_latin_american` as Brazil's primary culture, see whether Carnaval still fires (the ledger accepts that it may not) and the party is no longer named Lei e Ordem.
 
+## Tier 4 threshold merges (2026-12-14)
+
+- **The entries.** An 1836 France with Pan-nationalism holding a large sphere: the European entry appears once the sphere holds 30% of the roster's homeland pop, with a row for every held culture; Spanish, Italian and German rows join on their own tiers, Armenian (tier 4) waits for Universal Translation.
+- **Lower merges as parts.** On a save where the German merge is complete, the European entry shows a German row (the `cm_german` culture) and none for North or South German, which have switched.
+- **Peers.** A Russian sphere holding Armenia: European and Middle Eastern both list Armenian, and whichever takes it in first keeps it; the other's row reads as taken. Same for Zhuang and Vietnamese (East Asian and Southeast Asian), Manipuri, Lushai and Naga (Indian and Southeast Asian), and Tiv and Fang (West African and Pan-Bantu).
+- **Language family.** Once a European merge completes, its result's language reads as its own family in the culture panel, and the European language's hybrids (`hc_cm_european_<group>`) appear in assimilation.
+- **India's Hindu nationalism.** With `cm_southeast_asian` as Siam's primary culture, `has_indian_primary_culture` stays false there (it is left out of the restated trigger); with `cm_indian` it holds.
+- **Ethiopia.** With `cm_ethiopian` as primary, the Ethiopian dynamic country names still apply as they do for Amhara.
+- **File size and load time.** The generated culture-merge files grew by about a third: check the game's load time against 1.15.3 main and that nothing logs a script-size error.
+
 ## A full German merge in an observer game
 
 Start 1836, observe, speed up. See, in order: Prussia becomes a candidate once Pan-Nationalism is known, and can start once it has formed Germany and its sphere holds both core parts; an AI press starts the merge (or the player's, with the button); Alemannic and Eastern German join when they qualify; North and South German pops convert a few percent a year in Prussia and its subjects; the entry's bar climbs; at 60% of the pops in a part's homeland states that part switches and its diaspora converts in every country; the merge turns complete once both core parts have switched; the entry concludes; Austria, which has German pops, gets the result as a primary culture within a month. Take option D at the start, the switch and the end, and keep the `TE_SELF_CHECK` lines. Expected span with developed-state conversion: about 20 years from the start if Prussia's sphere holds all of each part's homeland, longer for a smaller hold (about 31 years at 80%).

@@ -317,6 +317,7 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
         self.assertIn(
             "if = { limit = { global_var:te_cm_joined_american_yankee ?= 1 } te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_american } } "
             "else_if = { limit = { global_var:te_cm_joined_anglophone_yankee ?= 1 } te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_anglophone } } "
+            "else_if = { limit = { global_var:te_cm_joined_pan_american_yankee ?= 1 } te_cm_census_culture_joined = { CULTURE = yankee RESULT = cm_pan_american } } "
             "else = { te_cm_census_culture = { CULTURE = yankee } }",
             census_all,
         )
@@ -737,7 +738,10 @@ class TriggerShapeTest(unittest.TestCase):
             "OR = { country_has_primary_culture = cu:north_german country_has_primary_culture = cu:south_german "
             "country_has_primary_culture = cu:cm_german } "
             "te_cm_tier_tech = { TIER = 1 } "
-            "NOT = { global_var:te_cm_state_german ?= 2 }",
+            # cm_german is a European part (cross-family spec section 9.1), so it can switch
+            "NOT = { global_var:te_cm_state_german ?= 2 } "
+            "NOT = { te_cmg_german_result_switched = yes } "
+            "te_cmg_german_core_left = yes",
         )
         # The result counts beside the core cultures (2026-11-09): a switched part leaves the primary cultures, so after
         # a merge returned to idle the result is all a country may have left of them. An absorb merge's result is
@@ -751,7 +755,8 @@ class TriggerShapeTest(unittest.TestCase):
         self.assertIn("NOT = { te_cmg_italian_result_switched = yes }", self.trig("te_cmg_italian_is_candidate"))
         self.assertIn("NOT = { te_cmg_french_result_switched = yes }", self.trig("te_cmg_french_is_candidate"))
         self.assertEqual(self.trig("te_cmg_italian_result_switched"), "has_global_variable = te_cm_switched_cm_italian")
-        self.assertNotIn("result_switched", self.trig("te_cmg_hungarian_is_candidate"))
+        # Mongol's result is a part of no other merge (Pan-Mongol, cross-family spec section 9.4).
+        self.assertNotIn("result_switched", self.trig("te_cmg_mongol_is_candidate"))
         # R38 M2: a merge whose core part another merge can take asks that it has not switched there.
         self.assertIn("te_cmg_american_core_left = yes", self.trig("te_cmg_american_is_candidate"))
         self.assertEqual(
@@ -759,7 +764,7 @@ class TriggerShapeTest(unittest.TestCase):
             "OR = { NOT = { has_global_variable = te_cm_switched_yankee } global_var:te_cm_joined_american_yankee ?= 1 } "
             "OR = { NOT = { has_global_variable = te_cm_switched_dixie } global_var:te_cm_joined_american_dixie ?= 1 }",
         )
-        self.assertNotIn("core_left", self.trig("te_cmg_german_is_candidate"))
+        self.assertNotIn("core_left", self.trig("te_cmg_mongol_is_candidate"))
 
     def test_candidate_needs_the_tech_of_the_highest_core_tier(self):
         for merge in CORE_MERGES:
