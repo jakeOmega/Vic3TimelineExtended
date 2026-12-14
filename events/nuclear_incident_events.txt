@@ -652,7 +652,24 @@ nuclear_incident.6 = {
 		name = nuclear_incident.6.a
 		nd_log_context = yes
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.6.a; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-		nd_reaffirm_nfu = yes
+		# Reaffirm no first use after a launch nobody ordered broke it
+		# (nuclear_incident.6 option a, #803). The government spends its own standing
+		# at home to tell the world the policy stands, and the world's doubt eases
+		# sooner: credibility drifts back by 2% of the gap a month
+		# (nd_credibility_step), and this returns half of the 30 the launch cost at
+		# once. The Broken Nuclear Pledge modifier and the restraint groups'
+		# disapproval run on: the pledge was still broken.
+		custom_tooltip = nd_tt_nfu_reaffirmed
+		add_modifier = {
+			name = nd_nfu_reaffirmed
+			days = short_modifier_time
+			is_decaying = yes
+		}
+		custom_tooltip = {
+			text = nd_tt_credibility_up_15
+			change_variable = { name = nd_credibility add = 15 }
+			clamp_variable = { name = nd_credibility min = 0 max = 100 }
+		}
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -671,7 +688,15 @@ nuclear_incident.6 = {
 		name = nuclear_incident.6.b
 		nd_log_context = yes
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.6.b; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-		nd_set_doctrine_2_after_breach = yes
+		# Leaving no first use after a launch nobody ordered broke it
+		# (nuclear_incident.6 option b, #803). The world already blames the launch,
+		# so the repudiation costs half what a deliberate one does (nd_set_doctrine's
+		# 20 and 10), and it still strikes the No-First-Strike Pledge amendment. It is
+		# charged here, so the shared core is told the move leaves nothing
+		# (LEAVES_NFU = no) and charges nothing more. The caller has checked
+		# nd_doctrine_nfu.
+		nd_repudiate_nfu = { CREDIBILITY = 10 INFAMY = 5 }
+		nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = no }
 		ai_chance = {
 			base = 1
 			modifier = {

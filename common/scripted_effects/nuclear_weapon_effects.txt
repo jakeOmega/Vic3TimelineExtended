@@ -308,34 +308,6 @@ nd_focus_park_into = {
 	}
 }
 
-# The weekly pulse's load-back, right after nd_custody_restore_progress: the
-# slot of the focus in force (there only after an activation) raises the live
-# figure, never lowers it, and goes. Raising only makes the custody carry and
-# this agree whichever comes first.
-nd_focus_restore = {
-	if = {
-		limit = {
-			nd_focus_is_icbms = yes
-			has_variable = nd_proj_icbm_progress
-		}
-		nd_focus_restore_slot = { SLOT = nd_proj_icbm_progress }
-	}
-	else_if = {
-		limit = {
-			nd_focus_is_submarines = yes
-			has_variable = nd_proj_sub_progress
-		}
-		nd_focus_restore_slot = { SLOT = nd_proj_sub_progress }
-	}
-	else_if = {
-		limit = {
-			nd_focus_is_warheads = yes
-			has_variable = nd_proj_warhead_progress
-		}
-		nd_focus_restore_slot = { SLOT = nd_proj_warhead_progress }
-	}
-}
-
 nd_focus_restore_slot = {
 	if = {
 		limit = {
@@ -429,30 +401,6 @@ nd_focus_choose = {
 	}
 }
 
-# The weekly pulse, after nd_focus_restore: a project in focus that lost a
-# lasting requirement (the coast lost, the technology gone, the leg fielded
-# some other way) returns the focus to Warheads, its progress parked for when
-# it is available again. A held project stays in focus: a hold is a pause, and
-# so is lost standing (spec §4.1, §4.4), which holds the whole programme
-# without moving its focus (nd_proj_*_lasting leaves the programme out).
-nd_focus_check_available = {
-	if = {
-		limit = {
-			OR = {
-				AND = {
-					nd_focus_is_icbms = yes
-					NOT = { nd_proj_icbms_lasting = yes }
-				}
-				AND = {
-					nd_focus_is_submarines = yes
-					NOT = { nd_proj_subs_lasting = yes }
-				}
-			}
-		}
-		nd_focus_set = { F = 1 }
-	}
-}
-
 # A project at its goal: the leg is fielded (LEG = icbms | subs, the variable
 # holding the year, for the panel). The project's progress is spent, the week's
 # overflow with it, and the focus returns to Warheads with their parked
@@ -542,30 +490,6 @@ nd_leg_notices_subs = {
 # under a quarter of it. ROOT is the country (je_nuclear_program's weekly
 # pulse, before the ledger).
 # ----------------------------------------------------------------------------
-nd_log_arsenal_watch = {
-	if = {
-		limit = { has_variable = nuclear_weapon_stockpile }
-		if = {
-			limit = { NOT = { has_variable = nd_log_next_milestone } }
-			set_variable = { name = nd_log_next_milestone value = 50 }
-		}
-		if = {
-			limit = { var:nuclear_weapon_stockpile >= var:nd_log_next_milestone }
-			debug_log = "TE_NUCLEAR: type=arsenal_milestone; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; stockpile=[THIS.Var('nuclear_weapon_stockpile').GetValue|0]; milestone=[THIS.Var('nd_log_next_milestone').GetValue|0]; funding=[THIS.Var('nuclear_weapons_program_funding').GetValue|0]; progress_mult=[THIS.ScriptValue('nd_log_progress_mult')|2]; desired=[THIS.ScriptValue('nuclear_ai_desired_stockpile')|0]; ai_cap=[THIS.ScriptValue('nuclear_ai_stockpile_cap')|0]; ai=[THIS.ScriptValue('nd_log_is_ai')|0]; innovation=[THIS.ScriptValue('nd_log_innovation')|0]; at_war=[THIS.ScriptValue('nd_log_at_war')|0]; rival_bigger=[THIS.ScriptValue('nd_log_rival_bigger')|0]; custody_total=[THIS.ScriptValue('nd_log_custody_total_value')|0]"
-			while = {
-				limit = { var:nuclear_weapon_stockpile >= var:nd_log_next_milestone }
-				change_variable = { name = nd_log_next_milestone multiply = 2 }
-			}
-		}
-		else_if = {
-			limit = {
-				var:nd_log_next_milestone > 50
-				var:nuclear_weapon_stockpile < nd_log_milestone_reset_line
-			}
-			set_variable = { name = nd_log_next_milestone value = 50 }
-		}
-	}
-}
 
 # ----------------------------------------------------------------------------
 # The single derivation site for everything the panel displays.

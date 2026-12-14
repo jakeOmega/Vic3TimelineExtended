@@ -882,84 +882,6 @@ nd_custody_new_regime = {
 # warheads on their soil for assurances from the United States, Britain and
 # Russia).
 
-# ROOT = a great power (nuclear_custody.10), scope:nd_bp_state saved. Joins
-# the powers pressing; the first to press schedules the offer a month out.
-nd_bp_press = {
-	custom_tooltip = nd_tt_bp_press
-	hidden_effect = {
-		scope:nd_bp_state = {
-			# Once the offer has been answered a late presser changes nothing.
-			if = {
-				limit = { NOT = { has_variable = nd_bp_answered } }
-				if = {
-					limit = {
-						OR = {
-							NOT = { has_variable_list = nd_bp_guarantors }
-							NOT = {
-								any_in_list = {
-									variable = nd_bp_guarantors
-									always = yes
-								}
-							}
-						}
-					}
-					# Through the hidden .14, which opens .11 when due (#1596): .11's
-					# trigger needs a guarantor in the list this presser joins below.
-					trigger_event = { id = nuclear_custody.14 days = 30 }
-				}
-				add_to_variable_list = { name = nd_bp_guarantors target = ROOT }
-			}
-		}
-	}
-}
-
-# ROOT = the new state (nuclear_custody.11's immediate). The lead guarantor —
-# the largest economy among the powers still able to stand behind the offer —
-# and how many there are.
-nd_bp_prepare_offer = {
-	set_variable = { name = nd_bp_count value = 0 }
-	every_in_list = {
-		variable = nd_bp_guarantors
-		limit = { nd_bp_guarantor_valid = { GUARANTOR = this STATE = ROOT } }
-		ROOT = { change_variable = { name = nd_bp_count add = 1 } }
-	}
-	# The lead: the largest economy among the powers a guarantee can actually
-	# be made with now (can_create_treaty runs the article's own gates:
-	# armed, relations above poor). A former parent that lost the war may
-	# press but fail them, and must not lead an offer it cannot sign.
-	ordered_in_list = {
-		variable = nd_bp_guarantors
-		limit = {
-			nd_bp_guarantor_valid = { GUARANTOR = this STATE = ROOT }
-			nd_bp_can_treaty_guarantee = { GUARANTOR = this STATE = ROOT }
-		}
-		order_by = gdp
-		position = 0
-		save_scope_as = nd_bp_lead
-	}
-}
-
-nd_bp_treaty_lead = {
-	create_treaty = {
-		first_country = $GUARANTOR$
-		second_country = $STATE$
-		is_draft = no
-		binding_period = { years = 10 }
-		articles_to_create = {
-			{
-				article = nuclear_disarmament
-				source_country = $STATE$
-				target_country = $GUARANTOR$
-			}
-			{
-				article = nuclear_guarantee
-				source_country = $GUARANTOR$
-				target_country = $STATE$
-			}
-		}
-	}
-}
-
 # Also the guarantee an armed power offers a proliferator's neighbour
 # (nuclear_weapon_events.25, #804).
 nd_bp_treaty_guarantee = {
@@ -1009,7 +931,24 @@ nd_bp_accept = {
 				exists = scope:nd_bp_lead
 				nd_bp_can_treaty_lead = { GUARANTOR = scope:nd_bp_lead STATE = ROOT }
 			}
-			nd_bp_treaty_lead = { GUARANTOR = scope:nd_bp_lead STATE = ROOT }
+			create_treaty = {
+				first_country = scope:nd_bp_lead
+				second_country = ROOT
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{
+						article = nuclear_disarmament
+						source_country = ROOT
+						target_country = scope:nd_bp_lead
+					}
+					{
+						article = nuclear_guarantee
+						source_country = scope:nd_bp_lead
+						target_country = ROOT
+					}
+				}
+			}
 		}
 		else_if = {
 			limit = {
@@ -1045,22 +984,6 @@ nd_bp_accept = {
 		nd_apply_posture_modifiers = yes
 		nd_ledger_refresh = yes
 		nd_bp_answer = { ANSWER = 1 }
-	}
-}
-
-# ROOT = the new state: "Keep them".
-nd_bp_refuse = {
-	custom_tooltip = {
-		text = nd_tt_bp_refuse
-		every_in_list = {
-			variable = nd_bp_guarantors
-			limit = { is_country_alive = yes }
-			change_relations = { country = ROOT value = -20 }
-		}
-		set_variable = { name = nd_bp_refused value = 1 days = 3650 }
-	}
-	hidden_effect = {
-		nd_bp_answer = { ANSWER = 2 }
 	}
 }
 

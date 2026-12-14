@@ -299,15 +299,46 @@ nd_posture_sgui = {
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 60 }
-			nd_taboo_ceiling_lower = yes
+			custom_tooltip = {
+				text = nd_taboo_tt_ceiling_lower
+				set_variable = { name = nd_warhead_ceiling value = nd_taboo_ceiling_lowered_value }
+			}
+			hidden_effect = {
+				# A player-set ceiling is not the AI review's own (M2, final-review.md).
+				if = {
+					limit = { has_variable = nd_ai_ceiling_from_review }
+					remove_variable = nd_ai_ceiling_from_review
+				}
+				nd_taboo_refresh_held = yes
+			}
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 61 }
-			nd_taboo_ceiling_raise = yes
+			custom_tooltip = {
+				text = nd_taboo_tt_ceiling_raise
+				set_variable = { name = nd_warhead_ceiling value = nd_taboo_ceiling_raised_value }
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_variable = nd_ai_ceiling_from_review }
+					remove_variable = nd_ai_ceiling_from_review
+				}
+				nd_taboo_refresh_held = yes
+			}
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 62 }
-			nd_taboo_ceiling_lift = yes
+			custom_tooltip = {
+				text = nd_taboo_tt_ceiling_lift
+				remove_variable = nd_warhead_ceiling
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_variable = nd_ai_ceiling_from_review }
+					remove_variable = nd_ai_ceiling_from_review
+				}
+				nd_taboo_refresh_held = yes
+			}
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 63 }
@@ -315,7 +346,10 @@ nd_posture_sgui = {
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 64 }
-			nd_taboo_dismantle_halt = yes
+			nd_taboo_dismantle_stop = yes
+			hidden_effect = {
+				nd_taboo_refresh_held = yes
+			}
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 70 }
@@ -361,7 +395,20 @@ nd_posture_sgui = {
 		}
 		else_if = {
 			limit = { exists = scope:op  scope:op = 79 }
-			nd_plan_order = yes
+			# Op 79: the order goes to the Launch Order (nuclear_weapon_events.31), where
+			# it is confirmed or stood down; a panel button has no confirmation box, and
+			# the event re-checks every gate at the moment of the launch.
+			custom_tooltip = nd_tt_plan_order
+			set_variable = nd_plan_click
+			if = {
+				limit = { has_variable = nd_plan_click }
+				remove_variable = nd_plan_click
+				if = {
+					limit = { exists = var:nd_plan_enemy }
+					var:nd_plan_enemy = { save_scope_as = nd_salvo_victim }
+					trigger_event = { id = nuclear_weapon_events.31 popup = yes }
+				}
+			}
 		}
 		# After every posture op (doctrine, readiness, authority, safeguards,
 		# hardening, the ceiling), the Survivors row and the posture's strike
@@ -882,7 +929,49 @@ nd_world_crisis_item_detail_sgui = {
 				var:nd_crisis_opponent = { save_temporary_scope_as = nd_wc_target }
 				custom_tooltip_no_bullet = nd_wc_detail_parties
 			}
-			nd_world_crisis_detail_lines = yes
+			# Issuer scope, display only: a World Crises row's hover
+			# (nd_world_crisis_item_detail_sgui). Every line reads the issuer's own record.
+			custom_tooltip_no_bullet = nd_wc_detail_dispute
+			if = {
+				limit = {
+					has_variable = nd_crisis_transit_weeks
+					var:nd_crisis_transit_weeks > 0
+				}
+				custom_tooltip_no_bullet = nd_wc_detail_transit
+			}
+			else_if = {
+				limit = {
+					has_variable = nd_crisis_deadline
+					has_variable = nd_crisis_weeks
+					var:nd_crisis_weeks < var:nd_crisis_deadline
+				}
+				custom_tooltip_no_bullet = nd_wc_detail_deadline
+			}
+			else = {
+				custom_tooltip_no_bullet = nd_wc_detail_deadline_passed
+			}
+			if = {
+				limit = {
+					has_variable = nd_crisis_talks
+					var:nd_crisis_talks = 1
+				}
+				custom_tooltip_no_bullet = nd_wc_detail_talks
+			}
+			else_if = {
+				limit = { nd_crisis_talks_open = yes }
+				custom_tooltip_no_bullet = nd_wc_detail_talks_notice
+			}
+			if = {
+				limit = {
+					has_variable = nd_crisis_backed
+					var:nd_crisis_backed = 1
+				}
+				custom_tooltip_no_bullet = nd_wc_detail_backed
+			}
+			if = {
+				limit = { nd_crisis_is_public = no }
+				custom_tooltip_no_bullet = nd_wc_detail_private
+			}
 			# Its backers (design 2026-12-01 §8), public as the backing is.
 			# Each is a country other than the root, so each prints once, after
 			# the root's lines (gui_modding_guide.md gotchas #18, #27).

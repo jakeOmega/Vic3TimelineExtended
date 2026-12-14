@@ -678,9 +678,9 @@ class TestStrikePreview(unittest.TestCase):
         self.assertEqual(squash(block(self.values, "nd_plan_pv_land_chance")),
                          "value = nuclear_strike_success_chance divide = 100")
         # The order's own warhead: the same picker and the same odds.
-        salvo = squash(block(self.effects, "nd_salvo_warhead"))
+        salvo = squash(block(self.effects, "nd_order_salvo"))
         self.assertIn("scope:nd_salvo_victim = { nd_salvo_pick_target = yes }", salvo)
-        self.assertIn("modifier = nuclear_strike_success_chance nd_salvo_hit = yes", salvo)
+        self.assertIn("random_list = { 0 = { modifier = nuclear_strike_success_chance ", salvo)
 
     def test_deaths_follow_the_strikes(self):
         """A tenth of the people the earlier warheads left, a quarter of that

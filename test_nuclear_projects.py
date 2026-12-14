@@ -128,9 +128,9 @@ class TestParking(unittest.TestCase):
 
     def test_restore_runs_after_the_custody_carry_and_raises_only(self):
         pulse = strip_comments(block(self.journal, "on_weekly_pulse"))
-        self.assertLess(pulse.index("has_variable = nuclear_weapon_program_progress"), pulse.index("nd_focus_restore = yes"))
-        self.assertLess(pulse.index("nd_focus_restore = yes"), pulse.index("nuclear_program_weekly_progress = yes"))
-        body = squash(block(self.effects, "nd_focus_restore"))
+        self.assertLess(pulse.index("has_variable = nuclear_weapon_program_progress"), pulse.index("nd_focus_restore_slot = {"))
+        self.assertLess(pulse.index("nd_focus_restore_slot = {"), pulse.index("nuclear_program_weekly_progress = yes"))
+        body = squash(pulse)
         for trigger, slot in (("nd_focus_is_icbms", SLOTS[2]), ("nd_focus_is_submarines", SLOTS[3]),
                               ("nd_focus_is_warheads", SLOTS[1])):
             self.assertIn(f"{trigger} = yes has_variable = {slot} }} nd_focus_restore_slot = {{ SLOT = {slot} }}", body)
@@ -245,9 +245,9 @@ class TestAvailability(unittest.TestCase):
 
     def test_an_unavailable_focus_returns_to_warheads_weekly(self):
         pulse = strip_comments(block(read(JOURNAL), "on_weekly_pulse"))
-        self.assertLess(pulse.index("nd_focus_restore = yes"), pulse.index("nd_focus_check_available = yes"))
-        self.assertLess(pulse.index("nd_focus_check_available = yes"), pulse.index("nuclear_program_weekly_progress = yes"))
-        body = squash(block(strip_comments(read(WEAPON_EFFECTS)), "nd_focus_check_available"))
+        self.assertLess(pulse.rindex("nd_focus_restore_slot = {"), pulse.index("nd_focus_set = { F = 1 }"))
+        self.assertLess(pulse.index("nd_focus_set = { F = 1 }"), pulse.index("nuclear_program_weekly_progress = yes"))
+        body = squash(pulse)
         self.assertIn("AND = { nd_focus_is_icbms = yes NOT = { nd_proj_icbms_lasting = yes } }", body)
         self.assertIn("AND = { nd_focus_is_submarines = yes NOT = { nd_proj_subs_lasting = yes } }", body)
         self.assertIn("nd_focus_set = { F = 1 }", body)
@@ -410,7 +410,7 @@ class TestLegRemoval(unittest.TestCase):
         # warheads' progress the removal loaded back.
         self.assertLess(entry.index("nd_delivery_remove_legs = yes"),
                         entry.index("set_variable = { name = nuclear_weapon_program_progress value = 0 }"))
-        dismantle = squash(block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_dismantle_complete"))
+        dismantle = squash(block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly"))
         self.assertLess(dismantle.index("nd_delivery_remove_legs = yes"),
                         dismantle.index("nd_apply_posture_modifiers = yes"))
 

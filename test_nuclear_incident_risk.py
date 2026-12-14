@@ -109,7 +109,10 @@ class TestPeacetimeExchangeContracts(unittest.TestCase):
             self.assertIn("nd_peacetime_incident_dispatch = yes", block(self.dispatch, name))
 
     def test_renewed_launch_invalidates_both_votes_and_popups(self):
-        renewed = block(self.effects, "nd_exchange_note_launch")
+        record = block(strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt")),
+                       "nd_record_nuclear_use")
+        at = record.index("limit = { nd_in_peacetime_exchange_with = { ENEMY = $VICTIM$ } }")
+        renewed = block(record[record.rindex("if = {", 0, at):], "if")
         self.assertEqual(renewed.count("name = nd_exchange_answer value = 0"), 2)
         self.assertIn("name = nd_exchange_revision add = 1", renewed)
         valid = block(self.triggers, "nd_exchange_offer_valid")
@@ -213,9 +216,12 @@ class TestObserverRecords(unittest.TestCase):
         self.assertEqual(results, {"yes", "no"})
 
     def test_weekly_samples_need_the_observer_switch(self):
-        effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_observer_effects.txt"))
-        for name in ("nd_log_risk_sample", "nd_log_crisis_sample"):
-            self.assertIn("has_global_variable = nd_observer_logging", block(effects, name))
+        for path, entry, kind in (("nuclear_deterrence_effects.txt", "nd_weekly_update", "type=risk;"),
+                                  ("nuclear_crisis_effects.txt", "nd_crisis_weekly_tick", "type=crisis_tick;")):
+            weekly = block(strip_comments(read(ROOT / "common/scripted_effects" / path)), entry)
+            at = weekly.index(kind)
+            self.assertIn("limit = { has_global_variable = nd_observer_logging }",
+                          weekly[weekly.rindex("if = {", 0, at):at], kind)
 
 
 class TestObserverReport(unittest.TestCase):

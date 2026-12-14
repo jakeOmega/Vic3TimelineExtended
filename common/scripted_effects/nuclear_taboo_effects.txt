@@ -35,11 +35,35 @@ nd_taboo_birth = {
 	}
 }
 
-# A save in which warheads already exist when the taboo arrives. The tradition
-# clock is the years since the world's first device when no weapon has ever
-# been used, 0 otherwise; the score starts at the target that clock implies,
-# not at 20. Scope: any.
-nd_taboo_seed_existing_world = {
+# ----------------------------------------------------------------------------
+# THE WORLD'S MONTHLY STEP
+# ----------------------------------------------------------------------------
+
+# Every part, then the target. Scope: any.
+nd_taboo_snapshot = {
+	set_global_variable = { name = nd_tb_base value = nd_taboo_base }
+	set_global_variable = { name = nd_tb_tradition value = nd_taboo_part_tradition_value }
+	set_global_variable = { name = nd_tb_postures value = nd_taboo_part_postures_value }
+	set_global_variable = { name = nd_tb_restraint value = nd_taboo_part_restraint_value }
+	set_global_variable = { name = nd_tb_un value = nd_taboo_part_un_value }
+	set_global_variable = { name = nd_tb_ledger value = global_var:nd_taboo_ledger }
+	set_global_variable = { name = nd_taboo_target value = nd_taboo_target_sum }
+}
+
+# From nd_taboo_monthly_on_action (global scope). Advances the clock, fades the
+# ledger, snapshots the parts and steps the score toward the target.
+nd_taboo_monthly_update = {
+	# The nuclear powers' leaderboard, once for the world. It ran from every
+	# active country's weekly pulse, which the entry being active for every
+	# country (nuke_triggers.txt) would have made ~200 sweeps a week.
+	update_nuclear_powers_ranking = yes
+	# The panel's list of the world's crises, for a record that ended without
+	# a close (nd_world_crises_refresh, nuclear_crisis_effects.txt).
+	nd_world_crises_refresh = yes
+	# A save in which warheads already exist when the taboo arrives. The tradition
+	# clock is the years since the world's first device when no weapon has ever
+	# been used, 0 otherwise; the score starts at the target that clock implies,
+	# not at 20. Scope: any.
 	if = {
 		limit = {
 			has_global_variable = world_first_nuclear_weapon
@@ -71,34 +95,6 @@ nd_taboo_seed_existing_world = {
 		set_global_variable = { name = nd_taboo_band value = nd_taboo_band_value }
 		debug_log = "TE_TABOO: seeded a world already in the nuclear age"
 	}
-}
-
-# ----------------------------------------------------------------------------
-# THE WORLD'S MONTHLY STEP
-# ----------------------------------------------------------------------------
-
-# Every part, then the target. Scope: any.
-nd_taboo_snapshot = {
-	set_global_variable = { name = nd_tb_base value = nd_taboo_base }
-	set_global_variable = { name = nd_tb_tradition value = nd_taboo_part_tradition_value }
-	set_global_variable = { name = nd_tb_postures value = nd_taboo_part_postures_value }
-	set_global_variable = { name = nd_tb_restraint value = nd_taboo_part_restraint_value }
-	set_global_variable = { name = nd_tb_un value = nd_taboo_part_un_value }
-	set_global_variable = { name = nd_tb_ledger value = global_var:nd_taboo_ledger }
-	set_global_variable = { name = nd_taboo_target value = nd_taboo_target_sum }
-}
-
-# From nd_taboo_monthly_on_action (global scope). Advances the clock, fades the
-# ledger, snapshots the parts and steps the score toward the target.
-nd_taboo_monthly_update = {
-	# The nuclear powers' leaderboard, once for the world. It ran from every
-	# active country's weekly pulse, which the entry being active for every
-	# country (nuke_triggers.txt) would have made ~200 sweeps a week.
-	update_nuclear_powers_ranking = yes
-	# The panel's list of the world's crises, for a record that ended without
-	# a close (nd_world_crises_refresh, nuclear_crisis_effects.txt).
-	nd_world_crises_refresh = yes
-	nd_taboo_seed_existing_world = yes
 	if = {
 		limit = { has_global_variable = nd_taboo }
 		change_global_variable = { name = nd_taboo_quiet_years add = nd_taboo_years_per_month }
@@ -226,7 +222,16 @@ nd_taboo_note_use_scaled = {
 			change_global_variable = { name = nd_taboo_quiet_years multiply = nd_taboo_clock_keep_first_use }
 			# Before the shock below: the run's price is the score as the
 			# use found it (THE TABOO-BREAKER, nuclear_taboo_values.txt).
-			nd_taboo_breaker_note_use = yes
+			# A first use by this country (nd_taboo_note_use_scaled, before the shock):
+			# open a run as the taboo-breaker at the price the use was charged, or extend
+			# the run it is in at that run's price (nd_taboo_price_value is the higher of
+			# the two). No timers: nd_taboo_breaker_live reads the date, and
+			# nd_taboo_country_monthly drops a lapsed run's stamps. The price is set
+			# first, while the old date still says whether a run is live.
+			# Scope: country (the striker)
+			set_variable = { name = nd_taboo_breaker_price value = nd_taboo_price_value }
+			set_variable = { name = nd_taboo_breaker_last_use value = game_date }
+			debug_log = "TE_TABOO: a first use opens or extends a run as the taboo-breaker; country=[THIS.GetCountry.GetNameNoFormatting]; price=[THIS.ScriptValue('nd_taboo_price_value')|1]"
 		}
 		# Only once the sets above have run: a strike option's tooltip walks
 		# this writing nothing (tooltip_walk_variable_audit).
@@ -243,19 +248,6 @@ nd_taboo_note_use_scaled = {
 		remove_global_variable = nd_tb_use_ledger
 		debug_log = "TE_TABOO: a nuclear weapon was used; score now [SCOPE.ScriptValue('nd_disp_taboo')|1]"
 	}
-}
-
-# A first use by this country (nd_taboo_note_use_scaled, before the shock):
-# open a run as the taboo-breaker at the price the use was charged, or extend
-# the run it is in at that run's price (nd_taboo_price_value is the higher of
-# the two). No timers: nd_taboo_breaker_live reads the date, and
-# nd_taboo_country_monthly drops a lapsed run's stamps. The price is set
-# first, while the old date still says whether a run is live.
-# Scope: country (the striker)
-nd_taboo_breaker_note_use = {
-	set_variable = { name = nd_taboo_breaker_price value = nd_taboo_price_value }
-	set_variable = { name = nd_taboo_breaker_last_use value = game_date }
-	debug_log = "TE_TABOO: a first use opens or extends a run as the taboo-breaker; country=[THIS.GetCountry.GetNameNoFormatting]; price=[THIS.ScriptValue('nd_taboo_price_value')|1]"
 }
 
 # Console only (te_debug_nuclear.3). Births the taboo if it is not yet, then
@@ -434,67 +426,6 @@ nd_taboo_refresh_held = {
 
 # ---- Reduce the Arsenal: the posture panel's ops 60 / 61 / 62 ----
 
-nd_taboo_ceiling_lower = {
-	custom_tooltip = {
-		text = nd_taboo_tt_ceiling_lower
-		set_variable = { name = nd_warhead_ceiling value = nd_taboo_ceiling_lowered_value }
-	}
-	hidden_effect = {
-		# A player-set ceiling is not the AI review's own (M2, final-review.md).
-		if = {
-			limit = { has_variable = nd_ai_ceiling_from_review }
-			remove_variable = nd_ai_ceiling_from_review
-		}
-		nd_taboo_refresh_held = yes
-	}
-}
-
-nd_taboo_ceiling_raise = {
-	custom_tooltip = {
-		text = nd_taboo_tt_ceiling_raise
-		set_variable = { name = nd_warhead_ceiling value = nd_taboo_ceiling_raised_value }
-	}
-	hidden_effect = {
-		if = {
-			limit = { has_variable = nd_ai_ceiling_from_review }
-			remove_variable = nd_ai_ceiling_from_review
-		}
-		nd_taboo_refresh_held = yes
-	}
-}
-
-nd_taboo_ceiling_lift = {
-	custom_tooltip = {
-		text = nd_taboo_tt_ceiling_lift
-		remove_variable = nd_warhead_ceiling
-	}
-	hidden_effect = {
-		if = {
-			limit = { has_variable = nd_ai_ceiling_from_review }
-			remove_variable = nd_ai_ceiling_from_review
-		}
-		nd_taboo_refresh_held = yes
-	}
-}
-
-# Warheads above the ceiling, a tenth of the excess a month, through the
-# custody ledger; each strengthens the taboo a little.
-nd_taboo_retire_step = {
-	set_variable = { name = nd_tb_retire value = nd_taboo_retire_this_month_value }
-	change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_tb_retire }
-	set_variable = {
-		name = nd_tb_retire_points
-		value = {
-			value = var:nd_tb_retire
-			multiply = nd_taboo_ledger_retire_per_warhead
-		}
-	}
-	nd_taboo_ledger_add = { POINTS = var:nd_tb_retire_points }
-	nd_ledger_refresh = yes
-	remove_variable = nd_tb_retire
-	remove_variable = nd_tb_retire_points
-}
-
 # ---- Dismantle the Arsenal: op 63, band-event options, and the AI ----
 # 12 months + 1 per 10 warheads above 20 (at most 36), evenly; readiness goes
 # to Recessed and is held there (nd_weekly_update, nd_can_set_readiness); the
@@ -547,149 +478,6 @@ nd_taboo_dismantle_stop = {
 	}
 }
 
-nd_taboo_dismantle_halt = {
-	nd_taboo_dismantle_stop = yes
-	hidden_effect = {
-		nd_taboo_refresh_held = yes
-	}
-}
-
-# One month of dismantling (nd_taboo_country_monthly). Completes when the
-# months run out, not when the stock happens to hit zero early.
-nd_taboo_dismantle_step = {
-	# Given up another way meanwhile (a disarmament article, a civil war
-	# dismantle): this dismantling is over, and the renunciation was not ours,
-	# so it stops without completing (no voluntary rewards, no lock).
-	if = {
-		limit = {
-			nd_stockpile <= 0
-			has_variable = nd_renounced
-		}
-		remove_variable = nd_dismantle_months_left
-		if = {
-			limit = { has_variable = nd_dismantle_retired }
-			remove_variable = nd_dismantle_retired
-		}
-	}
-	# A civil war of ours is still being fought (spec §5.2 forbids dismantling
-	# through one): nothing moves this month — no retirement, no countdown, no
-	# completion — so the schedule resumes where it left off once every civil
-	# war of ours is over (nuclear_custody_triggers.txt, nd_in_civil_war).
-	else_if = {
-		limit = { nd_in_civil_war = yes }
-		# Deliberately empty: the pause itself. Load-bearing (it claims this
-		# case ahead of the `else` below), so empty_effect_audit does not flag it.
-	}
-	else = {
-		if = {
-			limit = { NOT = { has_variable = nd_dismantle_retired } }
-			set_variable = { name = nd_dismantle_retired value = 0 }
-		}
-		set_variable = { name = nd_tb_retire value = nd_taboo_dismantle_this_month_value }
-		change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_tb_retire }
-		change_variable = { name = nd_dismantle_retired add = var:nd_tb_retire }
-		change_variable = { name = nd_dismantle_months_left subtract = 1 }
-		nd_ledger_refresh = yes
-		remove_variable = nd_tb_retire
-		if = {
-			limit = { var:nd_dismantle_months_left <= 0 }
-			nd_taboo_dismantle_complete = yes
-		}
-	}
-}
-
-# The last warhead gone. Only nd_taboo_dismantle_step calls it, from the
-# monthly half, which refreshes the hold and the possession cost once after it
-# — so this must not.
-nd_taboo_dismantle_complete = {
-	# The warheads actually taken apart, not the count at the start (I1,
-	# final-review.md): a civil war mid-dismantle can move stock out from under
-	# us without our choosing to give it up. Kept afterward, unlike the other
-	# nd_dismantle_* variables, so nuclear_taboo.20 can still read it — trigger_event
-	# renders after this whole block finishes, so removing it here would blank
-	# the event's read (the way nd_dismantle_start_stock is kept). Falls back
-	# to the start stock, and backfills the variable from it, for a dismantling
-	# begun before nd_dismantle_retired existed.
-	if = {
-		limit = { has_variable = nd_dismantle_retired }
-		nd_taboo_note_renunciation = { WARHEADS = var:nd_dismantle_retired }
-	}
-	else = {
-		nd_taboo_note_renunciation = { WARHEADS = var:nd_dismantle_start_stock }
-		set_variable = { name = nd_dismantle_retired value = var:nd_dismantle_start_stock }
-	}
-	set_variable = { name = nuclear_weapon_stockpile value = 0 }
-	set_variable = nd_renounced_locked
-	add_modifier = { name = nd_taboo_renounced }
-	if = {
-		limit = { has_modifier = nuclear_power }
-		remove_modifier = nuclear_power
-	}
-	remove_variable = nd_dismantle_months_left
-	if = {
-		limit = { has_variable = nd_warhead_ceiling }
-		remove_variable = nd_warhead_ceiling
-	}
-	if = {
-		limit = { has_variable = nd_ai_ceiling_from_review }
-		remove_variable = nd_ai_ceiling_from_review
-	}
-	nd_snap_public_estimate = yes
-	# The launchers go with the warheads (2026-11-20 delivery spec owner call
-	# 9): a country that resumes rebuilds its delivery.
-	nd_delivery_remove_legs = yes
-	nd_apply_posture_modifiers = yes
-	nd_ledger_refresh = yes
-	trigger_event = { id = nuclear_taboo.20 }
-	debug_log = "TE_TABOO: an arsenal was dismantled"
-}
-
-# The AI's arsenal (spec §5.4), flagged every sixth month by
-# nd_ai_review_posture and run from nd_taboo_country_monthly before its one
-# refresh of the hold, so it calls the cores and never refreshes itself.
-nd_taboo_ai_review_arsenal = {
-	if = {
-		limit = { nd_taboo_is_dismantling = yes }
-		if = {
-			limit = { nd_taboo_ai_would_halt = yes }
-			nd_taboo_dismantle_stop = yes
-		}
-	}
-	else_if = {
-		limit = { nd_taboo_ai_would_dismantle = yes }
-		random = {
-			chance = 20
-			nd_taboo_dismantle_begin = yes
-		}
-	}
-	else_if = {
-		limit = {
-			nd_taboo_burden_value > 0
-			nd_stockpile > nd_taboo_ai_reduce_line_value
-		}
-		set_variable = { name = nd_warhead_ceiling value = nuclear_ai_desired_stockpile }
-		# Marks this ceiling as the review's own (M2, final-review.md), so the
-		# Lift branch below undoes only what the review itself set, not a
-		# player's own cut through a band event.
-		set_variable = nd_ai_ceiling_from_review
-	}
-	else_if = {
-		limit = {
-			has_variable = nd_warhead_ceiling
-			var:nd_warhead_ceiling < nuclear_ai_desired_stockpile
-			OR = {
-				has_variable = nd_ai_ceiling_from_review
-				is_at_war = yes
-			}
-		}
-		remove_variable = nd_warhead_ceiling
-		if = {
-			limit = { has_variable = nd_ai_ceiling_from_review }
-			remove_variable = nd_ai_ceiling_from_review
-		}
-	}
-}
-
 # ----------------------------------------------------------------------------
 # THE COUNTRY HALF — je_nuclear_program's monthly pulse, ROOT = this country
 # ----------------------------------------------------------------------------
@@ -728,7 +516,49 @@ nd_taboo_country_monthly = {
 			remove_variable = nd_taboo_ai_arsenal_due
 			if = {
 				limit = { is_ai = yes }
-				nd_taboo_ai_review_arsenal = yes
+				# The AI's arsenal (spec §5.4), flagged every sixth month by
+				# nd_ai_review_posture and run from nd_taboo_country_monthly before its one
+				# refresh of the hold, so it calls the cores and never refreshes itself.
+				if = {
+					limit = { nd_taboo_is_dismantling = yes }
+					if = {
+						limit = { nd_taboo_ai_would_halt = yes }
+						nd_taboo_dismantle_stop = yes
+					}
+				}
+				else_if = {
+					limit = { nd_taboo_ai_would_dismantle = yes }
+					random = {
+						chance = 20
+						nd_taboo_dismantle_begin = yes
+					}
+				}
+				else_if = {
+					limit = {
+						nd_taboo_burden_value > 0
+						nd_stockpile > nd_taboo_ai_reduce_line_value
+					}
+					set_variable = { name = nd_warhead_ceiling value = nuclear_ai_desired_stockpile }
+					# Marks this ceiling as the review's own (M2, final-review.md), so the
+					# Lift branch below undoes only what the review itself set, not a
+					# player's own cut through a band event.
+					set_variable = nd_ai_ceiling_from_review
+				}
+				else_if = {
+					limit = {
+						has_variable = nd_warhead_ceiling
+						var:nd_warhead_ceiling < nuclear_ai_desired_stockpile
+						OR = {
+							has_variable = nd_ai_ceiling_from_review
+							is_at_war = yes
+						}
+					}
+					remove_variable = nd_warhead_ceiling
+					if = {
+						limit = { has_variable = nd_ai_ceiling_from_review }
+						remove_variable = nd_ai_ceiling_from_review
+					}
+				}
 			}
 		}
 		# ---- the ceiling an arms-control treaty sets us, and walk-outs ----
@@ -783,14 +613,110 @@ nd_taboo_country_monthly = {
 		# ---- dismantling, or warheads above the ceiling that binds ----
 		if = {
 			limit = { nd_taboo_is_dismantling = yes }
-			nd_taboo_dismantle_step = yes
+			# One month of dismantling (nd_taboo_country_monthly). Completes when the
+			# months run out, not when the stock happens to hit zero early.
+			# Given up another way meanwhile (a disarmament article, a civil war
+			# dismantle): this dismantling is over, and the renunciation was not ours,
+			# so it stops without completing (no voluntary rewards, no lock).
+			if = {
+				limit = {
+					nd_stockpile <= 0
+					has_variable = nd_renounced
+				}
+				remove_variable = nd_dismantle_months_left
+				if = {
+					limit = { has_variable = nd_dismantle_retired }
+					remove_variable = nd_dismantle_retired
+				}
+			}
+			# A civil war of ours is still being fought (spec §5.2 forbids dismantling
+			# through one): nothing moves this month — no retirement, no countdown, no
+			# completion — so the schedule resumes where it left off once every civil
+			# war of ours is over (nuclear_custody_triggers.txt, nd_in_civil_war).
+			else_if = {
+				limit = { nd_in_civil_war = yes }
+				# Deliberately empty: the pause itself. Load-bearing (it claims this
+				# case ahead of the `else` below), so empty_effect_audit does not flag it.
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_variable = nd_dismantle_retired } }
+					set_variable = { name = nd_dismantle_retired value = 0 }
+				}
+				set_variable = { name = nd_tb_retire value = nd_taboo_dismantle_this_month_value }
+				change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_tb_retire }
+				change_variable = { name = nd_dismantle_retired add = var:nd_tb_retire }
+				change_variable = { name = nd_dismantle_months_left subtract = 1 }
+				nd_ledger_refresh = yes
+				remove_variable = nd_tb_retire
+				if = {
+					limit = { var:nd_dismantle_months_left <= 0 }
+					# The last warhead gone. Only nd_taboo_dismantle_step calls it, from the
+					# monthly half, which refreshes the hold and the possession cost once after it
+					# — so this must not.
+					# The warheads actually taken apart, not the count at the start (I1,
+					# final-review.md): a civil war mid-dismantle can move stock out from under
+					# us without our choosing to give it up. Kept afterward, unlike the other
+					# nd_dismantle_* variables, so nuclear_taboo.20 can still read it — trigger_event
+					# renders after this whole block finishes, so removing it here would blank
+					# the event's read (the way nd_dismantle_start_stock is kept). Falls back
+					# to the start stock, and backfills the variable from it, for a dismantling
+					# begun before nd_dismantle_retired existed.
+					if = {
+						limit = { has_variable = nd_dismantle_retired }
+						nd_taboo_note_renunciation = { WARHEADS = var:nd_dismantle_retired }
+					}
+					else = {
+						nd_taboo_note_renunciation = { WARHEADS = var:nd_dismantle_start_stock }
+						set_variable = { name = nd_dismantle_retired value = var:nd_dismantle_start_stock }
+					}
+					set_variable = { name = nuclear_weapon_stockpile value = 0 }
+					set_variable = nd_renounced_locked
+					add_modifier = { name = nd_taboo_renounced }
+					if = {
+						limit = { has_modifier = nuclear_power }
+						remove_modifier = nuclear_power
+					}
+					remove_variable = nd_dismantle_months_left
+					if = {
+						limit = { has_variable = nd_warhead_ceiling }
+						remove_variable = nd_warhead_ceiling
+					}
+					if = {
+						limit = { has_variable = nd_ai_ceiling_from_review }
+						remove_variable = nd_ai_ceiling_from_review
+					}
+					nd_snap_public_estimate = yes
+					# The launchers go with the warheads (2026-11-20 delivery spec owner call
+					# 9): a country that resumes rebuilds its delivery.
+					nd_delivery_remove_legs = yes
+					nd_apply_posture_modifiers = yes
+					nd_ledger_refresh = yes
+					trigger_event = { id = nuclear_taboo.20 }
+					debug_log = "TE_TABOO: an arsenal was dismantled"
+				}
+			}
 		}
 		else_if = {
 			limit = {
 				nd_taboo_has_ceiling = yes
 				nd_stockpile > nd_taboo_effective_ceiling_value
 			}
-			nd_taboo_retire_step = yes
+			# Warheads above the ceiling, a tenth of the excess a month, through the
+			# custody ledger; each strengthens the taboo a little.
+			set_variable = { name = nd_tb_retire value = nd_taboo_retire_this_month_value }
+			change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_tb_retire }
+			set_variable = {
+				name = nd_tb_retire_points
+				value = {
+					value = var:nd_tb_retire
+					multiply = nd_taboo_ledger_retire_per_warhead
+				}
+			}
+			nd_taboo_ledger_add = { POINTS = var:nd_tb_retire_points }
+			nd_ledger_refresh = yes
+			remove_variable = nd_tb_retire
+			remove_variable = nd_tb_retire_points
 		}
 		nd_taboo_refresh_held = yes
 		# Two monthly series for the panel's chart, stored per tracked country for the
