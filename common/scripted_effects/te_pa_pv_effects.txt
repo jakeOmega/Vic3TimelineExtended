@@ -1705,7 +1705,7 @@ te_pa_pv_media_clear = {
 # Political movement scope, te_pa_pv_org_quarter (the one refresh site): MOD, te_pa_pv_media or te_pa_pv_throttle, at
 # the era's rung (§ 7.2, grant 6: Mass Media and Social Media scale both), removed first. Each rung a literal, as
 # Rally's: a movement's modifier resolves its multiplier against ROOT, the country. The rung is kept as
-# te_pa_pv_media_m, for the card and the pv_movement_sum self-check.
+# te_pa_pv_media_m, for the card.
 te_pa_pv_media_apply = {
 	remove_modifier_if_exists_effect = { MODIFIER = $MOD$ }
 	if = {

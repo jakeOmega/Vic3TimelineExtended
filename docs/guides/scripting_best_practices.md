@@ -4300,7 +4300,7 @@ all take, means the name passed as `DO` there is also a script value. It is no h
 
 In political-movement scope, `modifier:political_movement_pop_attraction_mult` came back of type `none`: `Value of
 wrong type in '<file>:<line>'. Got value of type 'none'` at each read, and 0 where the value was used (the self-check
-`pv_movement_sum`, 2026-12-13, five quarters of the owner's game). A movement's attraction is not readable as a
+`pv_movement_sum`, 2026-12-13, five quarters of the owner's game; retired for it). A movement's attraction is not readable as a
 modifier sum from script, so a check of how a movement's modifiers stack has to read its effect (a movement's support
 over time) by hand. Another modifier read in movement scope was not tried.
 
