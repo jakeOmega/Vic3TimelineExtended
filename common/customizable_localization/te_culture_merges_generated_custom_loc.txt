@@ -218,6 +218,10 @@ te_cm_core_names = {
 		localization_key = te_cmg_siberian_core_names
 	}
 	text = {
+		trigger = { cu:cm_pan_asian ?= this }
+		localization_key = te_cmg_pan_asian_core_names
+	}
+	text = {
 		localization_key = te_cmg_core_names_none
 	}
 }
@@ -436,6 +440,10 @@ te_cm_core_switched = {
 	text = {
 		trigger = { cu:cm_siberian ?= this }
 		localization_key = te_cmg_siberian_core_switched
+	}
+	text = {
+		trigger = { cu:cm_pan_asian ?= this }
+		localization_key = te_cmg_pan_asian_core_switched
 	}
 	text = {
 		localization_key = te_cmg_core_switched_none

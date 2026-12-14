@@ -23239,3 +23239,2034 @@ te_cmg_siberian_opt_ugrian_sol_gap = {
 		min = 0
 	}
 }
+
+# ---- pan_asian ----
+
+# Country scope (the starter). The smallest result share among the core parts of the pan_asian merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_pan_asian_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_pan_asian_han ?= 1
+				global_var:te_cm_joined_pan_asian_yue ?= 1
+				global_var:te_cm_joined_pan_asian_min ?= 1
+				global_var:te_cm_joined_pan_asian_hakka ?= 1
+				global_var:te_cm_joined_pan_asian_japanese ?= 1
+				global_var:te_cm_joined_pan_asian_ryukyuan ?= 1
+				global_var:te_cm_joined_pan_asian_korean ?= 1
+				global_var:te_cm_joined_pan_asian_miao ?= 1
+				global_var:te_cm_joined_pan_asian_yi ?= 1
+				global_var:te_cm_joined_pan_asian_vietnamese ?= 1
+				global_var:te_cm_joined_pan_asian_zhuang ?= 1
+				global_var:te_cm_joined_pan_asian_manchu ?= 1
+				global_var:te_cm_joined_pan_asian_javan ?= 1
+				global_var:te_cm_joined_pan_asian_malay ?= 1
+				global_var:te_cm_joined_pan_asian_sumatran ?= 1
+				global_var:te_cm_joined_pan_asian_bornean ?= 1
+				global_var:te_cm_joined_pan_asian_balinese ?= 1
+				global_var:te_cm_joined_pan_asian_batak ?= 1
+				global_var:te_cm_joined_pan_asian_dayak ?= 1
+				global_var:te_cm_joined_pan_asian_moluccan ?= 1
+				global_var:te_cm_joined_pan_asian_champa ?= 1
+				global_var:te_cm_joined_pan_asian_filipino ?= 1
+				global_var:te_cm_joined_pan_asian_tagalog ?= 1
+				global_var:te_cm_joined_pan_asian_visayan ?= 1
+				global_var:te_cm_joined_pan_asian_ilocano ?= 1
+				global_var:te_cm_joined_pan_asian_moro ?= 1
+				global_var:te_cm_joined_pan_asian_lumad ?= 1
+				global_var:te_cm_joined_pan_asian_thai ?= 1
+				global_var:te_cm_joined_pan_asian_lao ?= 1
+				global_var:te_cm_joined_pan_asian_shan ?= 1
+				global_var:te_cm_joined_pan_asian_khmer ?= 1
+				global_var:te_cm_joined_pan_asian_mon ?= 1
+				global_var:te_cm_joined_pan_asian_khmu ?= 1
+				global_var:te_cm_joined_pan_asian_burmese ?= 1
+				global_var:te_cm_joined_pan_asian_karen ?= 1
+				global_var:te_cm_joined_pan_asian_kachin ?= 1
+				global_var:te_cm_joined_pan_asian_manipuri ?= 1
+				global_var:te_cm_joined_pan_asian_lushai ?= 1
+				global_var:te_cm_joined_pan_asian_naga ?= 1
+				global_var:te_cm_joined_pan_asian_filipino_hispanophone ?= 1
+				global_var:te_cm_joined_pan_asian_filipino_mestizo ?= 1
+				global_var:te_cm_joined_pan_asian_cm_indonesian ?= 1
+				global_var:te_cm_joined_pan_asian_cm_pan_malay ?= 1
+				global_var:te_cm_joined_pan_asian_cm_east_asian ?= 1
+				global_var:te_cm_joined_pan_asian_cm_southeast_asian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_han ?= 1
+				NOT = { has_global_variable = te_cm_switched_han }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_han }
+				max = global_var:te_cm_dom_pan_asian_han
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_yue ?= 1
+				NOT = { has_global_variable = te_cm_switched_yue }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_yue }
+				max = global_var:te_cm_dom_pan_asian_yue
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_min ?= 1
+				NOT = { has_global_variable = te_cm_switched_min }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_min }
+				max = global_var:te_cm_dom_pan_asian_min
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_hakka ?= 1
+				NOT = { has_global_variable = te_cm_switched_hakka }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_hakka }
+				max = global_var:te_cm_dom_pan_asian_hakka
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_japanese ?= 1
+				NOT = { has_global_variable = te_cm_switched_japanese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_japanese }
+				max = global_var:te_cm_dom_pan_asian_japanese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_ryukyuan ?= 1
+				NOT = { has_global_variable = te_cm_switched_ryukyuan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_ryukyuan }
+				max = global_var:te_cm_dom_pan_asian_ryukyuan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_korean ?= 1
+				NOT = { has_global_variable = te_cm_switched_korean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_korean }
+				max = global_var:te_cm_dom_pan_asian_korean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_miao ?= 1
+				NOT = { has_global_variable = te_cm_switched_miao }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_miao }
+				max = global_var:te_cm_dom_pan_asian_miao
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_yi ?= 1
+				NOT = { has_global_variable = te_cm_switched_yi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_yi }
+				max = global_var:te_cm_dom_pan_asian_yi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_vietnamese ?= 1
+				NOT = { has_global_variable = te_cm_switched_vietnamese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_vietnamese }
+				max = global_var:te_cm_dom_pan_asian_vietnamese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_zhuang ?= 1
+				NOT = { has_global_variable = te_cm_switched_zhuang }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_zhuang }
+				max = global_var:te_cm_dom_pan_asian_zhuang
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_manchu ?= 1
+				NOT = { has_global_variable = te_cm_switched_manchu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_manchu }
+				max = global_var:te_cm_dom_pan_asian_manchu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_javan ?= 1
+				NOT = { has_global_variable = te_cm_switched_javan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_javan }
+				max = global_var:te_cm_dom_pan_asian_javan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_malay ?= 1
+				NOT = { has_global_variable = te_cm_switched_malay }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_malay }
+				max = global_var:te_cm_dom_pan_asian_malay
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_sumatran ?= 1
+				NOT = { has_global_variable = te_cm_switched_sumatran }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_sumatran }
+				max = global_var:te_cm_dom_pan_asian_sumatran
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_bornean ?= 1
+				NOT = { has_global_variable = te_cm_switched_bornean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_bornean }
+				max = global_var:te_cm_dom_pan_asian_bornean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_balinese ?= 1
+				NOT = { has_global_variable = te_cm_switched_balinese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_balinese }
+				max = global_var:te_cm_dom_pan_asian_balinese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_batak ?= 1
+				NOT = { has_global_variable = te_cm_switched_batak }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_batak }
+				max = global_var:te_cm_dom_pan_asian_batak
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_dayak ?= 1
+				NOT = { has_global_variable = te_cm_switched_dayak }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_dayak }
+				max = global_var:te_cm_dom_pan_asian_dayak
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_moluccan ?= 1
+				NOT = { has_global_variable = te_cm_switched_moluccan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_moluccan }
+				max = global_var:te_cm_dom_pan_asian_moluccan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_champa ?= 1
+				NOT = { has_global_variable = te_cm_switched_champa }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_champa }
+				max = global_var:te_cm_dom_pan_asian_champa
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_filipino ?= 1
+				NOT = { has_global_variable = te_cm_switched_filipino }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_filipino }
+				max = global_var:te_cm_dom_pan_asian_filipino
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_tagalog ?= 1
+				NOT = { has_global_variable = te_cm_switched_tagalog }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_tagalog }
+				max = global_var:te_cm_dom_pan_asian_tagalog
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_visayan ?= 1
+				NOT = { has_global_variable = te_cm_switched_visayan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_visayan }
+				max = global_var:te_cm_dom_pan_asian_visayan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_ilocano ?= 1
+				NOT = { has_global_variable = te_cm_switched_ilocano }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_ilocano }
+				max = global_var:te_cm_dom_pan_asian_ilocano
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_moro ?= 1
+				NOT = { has_global_variable = te_cm_switched_moro }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_moro }
+				max = global_var:te_cm_dom_pan_asian_moro
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_lumad ?= 1
+				NOT = { has_global_variable = te_cm_switched_lumad }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_lumad }
+				max = global_var:te_cm_dom_pan_asian_lumad
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_thai ?= 1
+				NOT = { has_global_variable = te_cm_switched_thai }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_thai }
+				max = global_var:te_cm_dom_pan_asian_thai
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_lao ?= 1
+				NOT = { has_global_variable = te_cm_switched_lao }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_lao }
+				max = global_var:te_cm_dom_pan_asian_lao
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_shan ?= 1
+				NOT = { has_global_variable = te_cm_switched_shan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_shan }
+				max = global_var:te_cm_dom_pan_asian_shan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_khmer ?= 1
+				NOT = { has_global_variable = te_cm_switched_khmer }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_khmer }
+				max = global_var:te_cm_dom_pan_asian_khmer
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_mon ?= 1
+				NOT = { has_global_variable = te_cm_switched_mon }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_mon }
+				max = global_var:te_cm_dom_pan_asian_mon
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_khmu ?= 1
+				NOT = { has_global_variable = te_cm_switched_khmu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_khmu }
+				max = global_var:te_cm_dom_pan_asian_khmu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_burmese ?= 1
+				NOT = { has_global_variable = te_cm_switched_burmese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_burmese }
+				max = global_var:te_cm_dom_pan_asian_burmese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_karen ?= 1
+				NOT = { has_global_variable = te_cm_switched_karen }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_karen }
+				max = global_var:te_cm_dom_pan_asian_karen
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_kachin ?= 1
+				NOT = { has_global_variable = te_cm_switched_kachin }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_kachin }
+				max = global_var:te_cm_dom_pan_asian_kachin
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_manipuri ?= 1
+				NOT = { has_global_variable = te_cm_switched_manipuri }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_manipuri }
+				max = global_var:te_cm_dom_pan_asian_manipuri
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_lushai ?= 1
+				NOT = { has_global_variable = te_cm_switched_lushai }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_lushai }
+				max = global_var:te_cm_dom_pan_asian_lushai
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_naga ?= 1
+				NOT = { has_global_variable = te_cm_switched_naga }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_naga }
+				max = global_var:te_cm_dom_pan_asian_naga
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_filipino_hispanophone ?= 1
+				NOT = { has_global_variable = te_cm_switched_filipino_hispanophone }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_filipino_hispanophone }
+				max = global_var:te_cm_dom_pan_asian_filipino_hispanophone
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_filipino_mestizo ?= 1
+				NOT = { has_global_variable = te_cm_switched_filipino_mestizo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_filipino_mestizo }
+				max = global_var:te_cm_dom_pan_asian_filipino_mestizo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_cm_indonesian ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_indonesian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_cm_indonesian }
+				max = global_var:te_cm_dom_pan_asian_cm_indonesian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_cm_pan_malay ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_pan_malay }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_cm_pan_malay }
+				max = global_var:te_cm_dom_pan_asian_cm_pan_malay
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_cm_east_asian ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_east_asian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_cm_east_asian }
+				max = global_var:te_cm_dom_pan_asian_cm_east_asian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_cm_southeast_asian ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_southeast_asian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_cm_southeast_asian }
+				max = global_var:te_cm_dom_pan_asian_cm_southeast_asian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_pan_asian_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_pan_asian_han ?= 1
+				global_var:te_cm_joined_pan_asian_yue ?= 1
+				global_var:te_cm_joined_pan_asian_min ?= 1
+				global_var:te_cm_joined_pan_asian_hakka ?= 1
+				global_var:te_cm_joined_pan_asian_japanese ?= 1
+				global_var:te_cm_joined_pan_asian_ryukyuan ?= 1
+				global_var:te_cm_joined_pan_asian_korean ?= 1
+				global_var:te_cm_joined_pan_asian_miao ?= 1
+				global_var:te_cm_joined_pan_asian_yi ?= 1
+				global_var:te_cm_joined_pan_asian_vietnamese ?= 1
+				global_var:te_cm_joined_pan_asian_zhuang ?= 1
+				global_var:te_cm_joined_pan_asian_manchu ?= 1
+				global_var:te_cm_joined_pan_asian_javan ?= 1
+				global_var:te_cm_joined_pan_asian_malay ?= 1
+				global_var:te_cm_joined_pan_asian_sumatran ?= 1
+				global_var:te_cm_joined_pan_asian_bornean ?= 1
+				global_var:te_cm_joined_pan_asian_balinese ?= 1
+				global_var:te_cm_joined_pan_asian_batak ?= 1
+				global_var:te_cm_joined_pan_asian_dayak ?= 1
+				global_var:te_cm_joined_pan_asian_moluccan ?= 1
+				global_var:te_cm_joined_pan_asian_champa ?= 1
+				global_var:te_cm_joined_pan_asian_filipino ?= 1
+				global_var:te_cm_joined_pan_asian_tagalog ?= 1
+				global_var:te_cm_joined_pan_asian_visayan ?= 1
+				global_var:te_cm_joined_pan_asian_ilocano ?= 1
+				global_var:te_cm_joined_pan_asian_moro ?= 1
+				global_var:te_cm_joined_pan_asian_lumad ?= 1
+				global_var:te_cm_joined_pan_asian_thai ?= 1
+				global_var:te_cm_joined_pan_asian_lao ?= 1
+				global_var:te_cm_joined_pan_asian_shan ?= 1
+				global_var:te_cm_joined_pan_asian_khmer ?= 1
+				global_var:te_cm_joined_pan_asian_mon ?= 1
+				global_var:te_cm_joined_pan_asian_khmu ?= 1
+				global_var:te_cm_joined_pan_asian_burmese ?= 1
+				global_var:te_cm_joined_pan_asian_karen ?= 1
+				global_var:te_cm_joined_pan_asian_kachin ?= 1
+				global_var:te_cm_joined_pan_asian_manipuri ?= 1
+				global_var:te_cm_joined_pan_asian_lushai ?= 1
+				global_var:te_cm_joined_pan_asian_naga ?= 1
+				global_var:te_cm_joined_pan_asian_filipino_hispanophone ?= 1
+				global_var:te_cm_joined_pan_asian_filipino_mestizo ?= 1
+				global_var:te_cm_joined_pan_asian_cm_indonesian ?= 1
+				global_var:te_cm_joined_pan_asian_cm_pan_malay ?= 1
+				global_var:te_cm_joined_pan_asian_cm_east_asian ?= 1
+				global_var:te_cm_joined_pan_asian_cm_southeast_asian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_han ?= 1
+				NOT = { has_global_variable = te_cm_switched_han }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_han }
+				max = global_var:te_cm_dom_pan_asian_han
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_yue ?= 1
+				NOT = { has_global_variable = te_cm_switched_yue }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_yue }
+				max = global_var:te_cm_dom_pan_asian_yue
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_min ?= 1
+				NOT = { has_global_variable = te_cm_switched_min }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_min }
+				max = global_var:te_cm_dom_pan_asian_min
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_hakka ?= 1
+				NOT = { has_global_variable = te_cm_switched_hakka }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_hakka }
+				max = global_var:te_cm_dom_pan_asian_hakka
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_japanese ?= 1
+				NOT = { has_global_variable = te_cm_switched_japanese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_japanese }
+				max = global_var:te_cm_dom_pan_asian_japanese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_ryukyuan ?= 1
+				NOT = { has_global_variable = te_cm_switched_ryukyuan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_ryukyuan }
+				max = global_var:te_cm_dom_pan_asian_ryukyuan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_korean ?= 1
+				NOT = { has_global_variable = te_cm_switched_korean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_korean }
+				max = global_var:te_cm_dom_pan_asian_korean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_miao ?= 1
+				NOT = { has_global_variable = te_cm_switched_miao }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_miao }
+				max = global_var:te_cm_dom_pan_asian_miao
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_yi ?= 1
+				NOT = { has_global_variable = te_cm_switched_yi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_yi }
+				max = global_var:te_cm_dom_pan_asian_yi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_vietnamese ?= 1
+				NOT = { has_global_variable = te_cm_switched_vietnamese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_vietnamese }
+				max = global_var:te_cm_dom_pan_asian_vietnamese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_zhuang ?= 1
+				NOT = { has_global_variable = te_cm_switched_zhuang }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_zhuang }
+				max = global_var:te_cm_dom_pan_asian_zhuang
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_manchu ?= 1
+				NOT = { has_global_variable = te_cm_switched_manchu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_manchu }
+				max = global_var:te_cm_dom_pan_asian_manchu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_javan ?= 1
+				NOT = { has_global_variable = te_cm_switched_javan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_javan }
+				max = global_var:te_cm_dom_pan_asian_javan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_malay ?= 1
+				NOT = { has_global_variable = te_cm_switched_malay }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_malay }
+				max = global_var:te_cm_dom_pan_asian_malay
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_sumatran ?= 1
+				NOT = { has_global_variable = te_cm_switched_sumatran }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_sumatran }
+				max = global_var:te_cm_dom_pan_asian_sumatran
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_bornean ?= 1
+				NOT = { has_global_variable = te_cm_switched_bornean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_bornean }
+				max = global_var:te_cm_dom_pan_asian_bornean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_balinese ?= 1
+				NOT = { has_global_variable = te_cm_switched_balinese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_balinese }
+				max = global_var:te_cm_dom_pan_asian_balinese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_batak ?= 1
+				NOT = { has_global_variable = te_cm_switched_batak }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_batak }
+				max = global_var:te_cm_dom_pan_asian_batak
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_dayak ?= 1
+				NOT = { has_global_variable = te_cm_switched_dayak }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_dayak }
+				max = global_var:te_cm_dom_pan_asian_dayak
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_moluccan ?= 1
+				NOT = { has_global_variable = te_cm_switched_moluccan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_moluccan }
+				max = global_var:te_cm_dom_pan_asian_moluccan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_champa ?= 1
+				NOT = { has_global_variable = te_cm_switched_champa }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_champa }
+				max = global_var:te_cm_dom_pan_asian_champa
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_filipino ?= 1
+				NOT = { has_global_variable = te_cm_switched_filipino }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_filipino }
+				max = global_var:te_cm_dom_pan_asian_filipino
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_tagalog ?= 1
+				NOT = { has_global_variable = te_cm_switched_tagalog }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_tagalog }
+				max = global_var:te_cm_dom_pan_asian_tagalog
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_visayan ?= 1
+				NOT = { has_global_variable = te_cm_switched_visayan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_visayan }
+				max = global_var:te_cm_dom_pan_asian_visayan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_ilocano ?= 1
+				NOT = { has_global_variable = te_cm_switched_ilocano }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_ilocano }
+				max = global_var:te_cm_dom_pan_asian_ilocano
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_moro ?= 1
+				NOT = { has_global_variable = te_cm_switched_moro }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_moro }
+				max = global_var:te_cm_dom_pan_asian_moro
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_lumad ?= 1
+				NOT = { has_global_variable = te_cm_switched_lumad }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_lumad }
+				max = global_var:te_cm_dom_pan_asian_lumad
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_thai ?= 1
+				NOT = { has_global_variable = te_cm_switched_thai }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_thai }
+				max = global_var:te_cm_dom_pan_asian_thai
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_lao ?= 1
+				NOT = { has_global_variable = te_cm_switched_lao }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_lao }
+				max = global_var:te_cm_dom_pan_asian_lao
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_shan ?= 1
+				NOT = { has_global_variable = te_cm_switched_shan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_shan }
+				max = global_var:te_cm_dom_pan_asian_shan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_khmer ?= 1
+				NOT = { has_global_variable = te_cm_switched_khmer }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_khmer }
+				max = global_var:te_cm_dom_pan_asian_khmer
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_mon ?= 1
+				NOT = { has_global_variable = te_cm_switched_mon }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_mon }
+				max = global_var:te_cm_dom_pan_asian_mon
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_khmu ?= 1
+				NOT = { has_global_variable = te_cm_switched_khmu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_khmu }
+				max = global_var:te_cm_dom_pan_asian_khmu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_burmese ?= 1
+				NOT = { has_global_variable = te_cm_switched_burmese }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_burmese }
+				max = global_var:te_cm_dom_pan_asian_burmese
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_karen ?= 1
+				NOT = { has_global_variable = te_cm_switched_karen }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_karen }
+				max = global_var:te_cm_dom_pan_asian_karen
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_kachin ?= 1
+				NOT = { has_global_variable = te_cm_switched_kachin }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_kachin }
+				max = global_var:te_cm_dom_pan_asian_kachin
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_manipuri ?= 1
+				NOT = { has_global_variable = te_cm_switched_manipuri }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_manipuri }
+				max = global_var:te_cm_dom_pan_asian_manipuri
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_lushai ?= 1
+				NOT = { has_global_variable = te_cm_switched_lushai }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_lushai }
+				max = global_var:te_cm_dom_pan_asian_lushai
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_naga ?= 1
+				NOT = { has_global_variable = te_cm_switched_naga }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_naga }
+				max = global_var:te_cm_dom_pan_asian_naga
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_filipino_hispanophone ?= 1
+				NOT = { has_global_variable = te_cm_switched_filipino_hispanophone }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_filipino_hispanophone }
+				max = global_var:te_cm_dom_pan_asian_filipino_hispanophone
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_filipino_mestizo ?= 1
+				NOT = { has_global_variable = te_cm_switched_filipino_mestizo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_filipino_mestizo }
+				max = global_var:te_cm_dom_pan_asian_filipino_mestizo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_cm_indonesian ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_indonesian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_cm_indonesian }
+				max = global_var:te_cm_dom_pan_asian_cm_indonesian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_cm_pan_malay ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_pan_malay }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_cm_pan_malay }
+				max = global_var:te_cm_dom_pan_asian_cm_pan_malay
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_cm_east_asian ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_east_asian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_cm_east_asian }
+				max = global_var:te_cm_dom_pan_asian_cm_east_asian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_asian_cm_southeast_asian ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_southeast_asian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_asian_cm_southeast_asian }
+				max = global_var:te_cm_dom_pan_asian_cm_southeast_asian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the pan_asian merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_pan_asian_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_pan_asian ?= 2 }
+		value = te_cmg_pan_asian_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_pan_asian_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_pan_asian_bar_pct = {
+	value = te_cmg_pan_asian_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap han's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_han_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_han
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_han
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap yue's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_yue_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_yue
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_yue
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap min's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_min_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_min
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_min
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap hakka's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_hakka_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_hakka
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_hakka
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap japanese's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_japanese_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_japanese
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_japanese
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap ryukyuan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_ryukyuan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_ryukyuan
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_ryukyuan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap korean's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_korean_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_korean
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_korean
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap miao's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_miao_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_miao
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_miao
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap yi's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_yi_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_yi
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_yi
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap vietnamese's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_vietnamese_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_vietnamese
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_vietnamese
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap zhuang's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_zhuang_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_zhuang
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_zhuang
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap manchu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_manchu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_manchu
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_manchu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap javan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_javan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_javan
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_javan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap malay's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_malay_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_malay
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_malay
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap sumatran's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_sumatran_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_sumatran
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_sumatran
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap bornean's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_bornean_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_bornean
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_bornean
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap balinese's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_balinese_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_balinese
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_balinese
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap batak's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_batak_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_batak
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_batak
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap dayak's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_dayak_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_dayak
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_dayak
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap moluccan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_moluccan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_moluccan
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_moluccan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap champa's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_champa_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_champa
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_champa
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap filipino's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_filipino_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_filipino
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_filipino
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap tagalog's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_tagalog_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_tagalog
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_tagalog
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap visayan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_visayan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_visayan
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_visayan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap ilocano's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_ilocano_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_ilocano
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_ilocano
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap moro's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_moro_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_moro
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_moro
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap lumad's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_lumad_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_lumad
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_lumad
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap thai's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_thai_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_thai
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_thai
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap lao's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_lao_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_lao
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_lao
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap shan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_shan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_shan
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_shan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap khmer's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_khmer_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_khmer
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_khmer
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap mon's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_mon_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_mon
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_mon
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap khmu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_khmu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_khmu
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_khmu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap burmese's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_burmese_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_burmese
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_burmese
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap karen's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_karen_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_karen
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_karen
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap kachin's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_kachin_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_kachin
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_kachin
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap manipuri's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_manipuri_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_manipuri
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_manipuri
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap lushai's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_lushai_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_lushai
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_lushai
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap naga's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_naga_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_naga
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_naga
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap filipino_hispanophone's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_filipino_hispanophone_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_filipino_hispanophone
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_filipino_hispanophone
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap filipino_mestizo's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_filipino_mestizo_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_filipino_mestizo
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_filipino_mestizo
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_indonesian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_cm_indonesian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_cm_indonesian
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_cm_indonesian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_pan_malay's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_cm_pan_malay_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_cm_pan_malay
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_cm_pan_malay
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_east_asian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_cm_east_asian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_cm_east_asian
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_cm_east_asian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_southeast_asian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_asian_opt_cm_southeast_asian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_asian
+			has_variable = te_cm_sol_pan_asian_cm_southeast_asian
+		}
+		value = var:te_cm_sol_ref_pan_asian
+		subtract = var:te_cm_sol_pan_asian_cm_southeast_asian
+		min = 0
+	}
+}

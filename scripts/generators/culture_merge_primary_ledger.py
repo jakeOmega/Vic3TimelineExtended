@@ -89,8 +89,9 @@ WINDOW_END = "1936.1.1"
 # inventory (``trigger_lists``). gen_culture_merges writes the copies.
 TRIGGER_OVERRIDES: tuple[str, ...] = ("has_indian_primary_culture",)
 # Successors a restated trigger leaves out. Vanilla's Indian list names Manipuri, Lushai and Naga, which can also join
-# Southeast Asian (a peer of Indian, cross-family spec section 8): a Southeast Asian Indonesia is not an Indian country.
-TRIGGER_OVERRIDE_LEFT_OUT: dict[str, tuple[str, ...]] = {"has_indian_primary_culture": ("cm_southeast_asian",)}
+# Southeast Asian and Pan-Asian (peers of Indian, cross-family spec section 8): a Southeast Asian Indonesia or a
+# Pan-Asian China is not an Indian country.
+TRIGGER_OVERRIDE_LEFT_OUT: dict[str, tuple[str, ...]] = {"has_indian_primary_culture": ("cm_southeast_asian", "cm_pan_asian")}
 
 
 def restated_government_types(inventory: dict | None = None) -> dict[str, list[str]]:

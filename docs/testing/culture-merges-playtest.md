@@ -222,6 +222,13 @@ The events and feed notices that tell a human country of a merge another country
 - **Siberian.** Russia never sees the Siberian entry; a released Yakutia does. Its hybrids dress like Yakut (`circumpolar_clothes_pop_trigger`, restated).
 - **Peru-Bolivia and Tawantinsuyu.** With `cm_native_south_american` as a primary culture, Tawantinsuyu (TWT) stays formable and the Peru-Bolivian Confederation entry reads sensibly.
 
+## The Pan-Asian capstone (2026-12-14)
+
+- **The wait.** China with Universal Translation and a sphere over East and Southeast Asia: no Pan-Asian start until East Asian or Southeast Asian is complete; the start condition names the gate, and `te_cm_gate_met_pan_asian` latches once one is.
+- **The pillars.** With East Asian complete, the start condition shows the East Asian pillar (the `cm_east_asian` pops) and the Southeast Asian pillar against 50% each; option D's `te_cm_th_p1/p2_pan_asian` match.
+- **The other side running.** Southeast Asian running under Indonesia: its joined cultures read as taken in the Pan-Asian entry, and the Southeast Asian pillar stays short until that merge is complete.
+- **The four-deep chain.** On a save where Javan switched into Indonesian, then Pan-Malay, Southeast Asian and Pan-Asian: Indonesia's primary culture ends at `cm_pan_asian` within a month, the fervor of every culture in the chain follows Pan-Asian's, and Javan homelands kept by Dynamic Homeland Progress stay while Pan-Asian is a homeland there.
+
 ## A full German merge in an observer game
 
 Start 1836, observe, speed up. See, in order: Prussia becomes a candidate once Pan-Nationalism is known, and can start once it has formed Germany and its sphere holds both core parts; an AI press starts the merge (or the player's, with the button); Alemannic and Eastern German join when they qualify; North and South German pops convert a few percent a year in Prussia and its subjects; the entry's bar climbs; at 60% of the pops in a part's homeland states that part switches and its diaspora converts in every country; the merge turns complete once both core parts have switched; the entry concludes; Austria, which has German pops, gets the result as a primary culture within a month. Take option D at the start, the switch and the end, and keep the `TE_SELF_CHECK` lines. Expected span with developed-state conversion: about 20 years from the start if Prussia's sphere holds all of each part's homeland, longer for a smaller hold (about 31 years at 80%).

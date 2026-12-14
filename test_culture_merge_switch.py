@@ -1583,7 +1583,9 @@ class StartGuardTest(unittest.TestCase):
                     # The tier 4 threshold merges' stand-ins (section 9.1).
                     "anglophone", "arab", "belgian", "canadian", "chinese", "dravidian", "dutch", "finnish", "german",
                     "hungarian", "indic", "japanese", "latin", "latin_american", "pan_malay", "pan_slavic",
-                    "pan_turkic", "persian", "scandinavian", "swiss"]),
+                    "pan_turkic", "persian", "scandinavian", "swiss",
+                    # The capstone's two peer merges (section 8).
+                    "east_asian", "southeast_asian"]),
         )
         for merge in cfg.MERGES:
             listed = any(merge.result in slot_cultures(other) for other in cfg.MERGES if other is not merge)

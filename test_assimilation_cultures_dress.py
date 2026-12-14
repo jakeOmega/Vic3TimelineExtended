@@ -209,7 +209,7 @@ class IsHybridTest(unittest.TestCase):
         parsed = parse_text((ROOT / dress.DRESS_OUT).read_text(encoding="utf-8-sig"))
         nodes = dress.nodes_of(parsed[dress.IS_HYBRID][1])
         hybrids = {pair.culture for pair, _, _ in ROSTER.hybrids}
-        self.assertEqual(len(hybrids), 755)
+        self.assertEqual(len(hybrids), 764)
         for culture, facts in FACTS.items():
             # The test reads the culture's traits and name, not the flag the evaluator also knows.
             plain = dress.Facts(facts.culture, facts.traits, facts.groups)

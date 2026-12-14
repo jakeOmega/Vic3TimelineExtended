@@ -96,7 +96,7 @@ class CulturesTest(unittest.TestCase):
         cls.cultures = parse(gen.CULTURES_OUT)
 
     def test_one_culture_per_pair_with_its_two_traits(self):
-        self.assertEqual(len(PAIRS), 755)
+        self.assertEqual(len(PAIRS), 764)
         self.assertEqual(list(self.cultures), [pair.culture for pair in PAIRS])
         for pair in PAIRS:
             body = self.cultures[pair.culture]
@@ -210,8 +210,8 @@ class LadderTest(unittest.TestCase):
 
     def test_the_ladder_has_a_branch_per_language_in_roster_order(self):
         branches = ladder()
-        self.assertEqual(len(branches), 83)
-        self.assertEqual([key for key, _ in branches], ["if"] + ["else_if"] * 82)
+        self.assertEqual(len(branches), 84)
+        self.assertEqual([key for key, _ in branches], ["if"] + ["else_if"] * 83)
         spoken = [re.findall(r"has_discrimination_trait = language_(\w+)", body) for _, body in branches]
         self.assertEqual(spoken, [[language.key] for language in cfg.languages(plan)])
 

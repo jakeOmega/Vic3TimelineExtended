@@ -623,6 +623,7 @@ CULTURE_MERGE_RESULT_KEYS = (
     "cm_mesoamerican", "language_cm_mesoamerican", "language_group_cm_mesoamerican",
     "cm_native_south_american", "language_cm_native_south_american", "language_group_cm_native_south_american", "heritage_cm_native_south_american",
     "cm_siberian", "language_cm_siberian", "language_group_cm_siberian",
+    "cm_pan_asian", "language_cm_pan_asian", "language_group_cm_pan_asian", "heritage_cm_pan_asian",
 )
 
 # Ordered list of output categories.

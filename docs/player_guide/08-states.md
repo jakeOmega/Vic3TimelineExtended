@@ -395,8 +395,8 @@ United States becomes Afro-American, in New York as in Georgia, while a Britain
 that has taken Georgia makes Afro-Americans there and Anglophone Africans in
 London. Either way the pop now shares your language but not your heritage, so
 it gets the acceptance your Citizenship law gives a shared language. Hybrid
-cultures exist for 83 languages: the most widely spoken in 1836, more of
-Africa's and the Americas', and the twenty-four new languages culture merges create.
+cultures exist for 84 languages: the most widely spoken in 1836, more of
+Africa's and the Americas', and the twenty-five new languages culture merges create.
 Where your majority culture's language has none, pops are treated as under
 None.
 
@@ -465,7 +465,7 @@ cultures already in it finish converting.
 
 ### Merges and their cultures
 
-The mod defines 53 merges. A merge's core cultures must all qualify before it
+The mod defines 54 merges. A merge's core cultures must all qualify before it
 can start; an optional culture joins once it qualifies too, while the merge runs
 or after it is complete. Most merges make a new culture, and thirteen, marked
 existing, fold their constituent cultures into one that already exists, as
@@ -576,6 +576,14 @@ pillars), Mesoamerican (Nahua; Uto-Aztecan, Mayan and Oto-Manguean),
 Native South American (Quechua; Quechuan and Tupian) and Siberian (Yakut;
 Turkic and Tungusic). Only a country with one of their cultures as a primary
 culture can start one.
+
+Pan-Asian is the last merge, over East Asian and Southeast Asian. It can start
+only once one of those two is complete, and then measures each of them as a
+pillar: the cultures that qualify, the finished merge's culture among them,
+must hold at least half of each side's homeland pops, not the usual quarter.
+While the other side's merge is still running, its cultures are taken, so
+Pan-Asian waits for that merge too. It takes Universal Translation and 50
+years together.
 
 Most merges also have a condition of their own: what history says had to be
 settled before these peoples became one. Some need a nation formed, and count

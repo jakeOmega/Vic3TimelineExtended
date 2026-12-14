@@ -1473,7 +1473,7 @@ def threshold_met_lines(merge: cfg.Merge) -> list[list[str]]:
     key = merge.key
     rows = [["has_variable = %s" % share_var(key), _at_least(share_var(key), "te_cm_th_start_share")]]
     for index in range(1, len(merge.threshold.pillars) + 1):
-        rows.append(["has_variable = %s" % pillar_var(key, index), _at_least(pillar_var(key, index), "te_cm_th_pillar_share")])
+        rows.append(["has_variable = %s" % pillar_var(key, index), _at_least(pillar_var(key, index), merge.threshold.pillar_share)])
     return rows
 
 
@@ -2317,14 +2317,14 @@ def _write_threshold_census(out: "_Script", merge: cfg.Merge, vanilla: dict, mer
                 with out.block("limit"):
                     out.line("var:%s >= te_cm_th_start_share" % run_share_var(key))
                     for index in range(1, len(pillars) + 1):
-                        out.line("var:%s >= te_cm_th_pillar_share" % run_pillar_var(key, index))
+                        out.line("var:%s >= %s" % (run_pillar_var(key, index), merge.threshold.pillar_share))
                 out.line("set_variable = { name = te_cm_th_run_%s value = 1 }" % key)
         with out.block("else_if"):
             with out.block("limit"):
                 with out.block("OR"):
                     out.line("var:%s < te_cm_th_stall_share" % run_share_var(key))
                     for index in range(1, len(pillars) + 1):
-                        out.line("var:%s < te_cm_th_pillar_share" % run_pillar_var(key, index))
+                        out.line("var:%s < %s" % (run_pillar_var(key, index), merge.threshold.pillar_share))
             out.line("set_variable = { name = te_cm_th_run_%s value = 0 }" % key)
     with out.block("else_if"):
         out.line("limit = { has_variable = te_cm_th_run_%s }" % key)
@@ -3585,7 +3585,10 @@ def _stalled_rows(merge: cfg.Merge, tiers: dict, not_done: list[str], sv: str) -
 
 
 def _pillar_name(pillar: str) -> str:
-    """A pillar's name for the player: its trait's own name (vanilla's loc for a language, heritage or family)."""
+    """A pillar's name for the player: its trait's own name (vanilla's loc for a language, heritage or family), or for a
+    capstone's peer merge (``merge:<key>``) its result's."""
+    if pillar.startswith("merge:"):
+        return "$%s$" % cfg.merge_by_key(pillar.removeprefix("merge:")).result
     return "$%s$" % pillar
 
 
@@ -3606,10 +3609,10 @@ def _threshold_stalled_rows(merge: cfg.Merge, base: str, stalled: list[str], sv:
         rows.append(
             Row(base + "pillar_%d" % index,
                 stalled + shut + ["has_variable = %s" % run_pillar_var(key, index),
-                                  "var:%s < te_cm_th_pillar_share" % run_pillar_var(key, index)],
+                                  "var:%s < %s" % (run_pillar_var(key, index), merge.threshold.pillar_share)],
                 "The merge is stalled: no culture converts while the %s cultures that joined and are still held make up only "
                 "%s of their homeland population, and %s is needed."
-                % (_pillar_name(pillar), var.format(run_pillar_var(key, index)), sv.format("te_cm_th_pillar_share", "%0"))))
+                % (_pillar_name(pillar), var.format(run_pillar_var(key, index)), sv.format(merge.threshold.pillar_share, "%0"))))
     rows.append(Row("te_cm_status_stalled", stalled + shut))
     return rows
 
@@ -3631,7 +3634,7 @@ def threshold_status_rows(merge: cfg.Merge, base: str, sv: str) -> list[Row]:
         rows.append(
             Row(base + "pillar_%d" % index, _negated(["AND = {"] + ["\t" + line for line in met[index]] + ["}"]),
                 "The %s cultures that qualify hold only %s of their homeland population, and every pillar of the merge needs "
-                "%s to begin." % (_pillar_name(pillar), var.format(pillar_var(key, index)), sv.format("te_cm_th_pillar_share", "%0"))))
+                "%s to begin." % (_pillar_name(pillar), var.format(pillar_var(key, index)), sv.format(merge.threshold.pillar_share, "%0"))))
     return rows
 
 
@@ -4293,7 +4296,7 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
                 "roster's homeland population, with %s of each of its pillars, %s. Those cultures found it, and over the "
                 "decades their pops become %s; once it holds most of a culture's homeland, every remaining pop of that "
                 "culture follows. Other cultures of the roster join once they qualify."
-                % (sv.format("te_cm_th_start_share", "%0"), sv.format("te_cm_th_pillar_share", "%0"),
+                % (sv.format("te_cm_th_start_share", "%0"), sv.format(merge.threshold.pillar_share, "%0"),
                    _names([p.strip("$") for p in map(_pillar_name, merge.threshold.pillars)]), result)
             )
         elif merge.new is not None:
@@ -4383,7 +4386,7 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
             for index, pillar in enumerate(merge.threshold.pillars, start=1):
                 out["te_cmg_%s_pillar_%d_tt" % (key, index)] = (
                     "The %s cultures that qualify hold at least %s of their homeland population. At the last census they "
-                    "held %s." % (_pillar_name(pillar), sv.format("te_cm_th_pillar_share", "%0"), var.format(pillar_var(key, index))))
+                    "held %s." % (_pillar_name(pillar), sv.format(merge.threshold.pillar_share, "%0"), var.format(pillar_var(key, index))))
         else:
             out["te_cmg_%s_primary_tt" % key] = "A core culture of the merge, or its result, is a primary culture here: %s." % _either(_primary_cultures(merge))
         start = start_tier(merge, vanilla, merges)

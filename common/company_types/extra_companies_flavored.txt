@@ -4782,6 +4782,7 @@ company_jsr = {
 		OR = { # owner, 2026-11-09: a company the mod keys on a culture is open to the culture it merges into
 			country_has_primary_culture = cu:japanese
 			country_has_primary_culture = cu:cm_east_asian
+			country_has_primary_culture = cu:cm_pan_asian
 		}
 	}
 	prosperity_modifier = {

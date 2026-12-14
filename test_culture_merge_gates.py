@@ -57,12 +57,14 @@ EXPECTED_MERGE_GATES = {
     "chinese": "te_cm_gate_schooling",
     "arab": "te_cm_gate_schooling",
     "east_african": "te_cm_gate_schooling",
+    # The capstone (cross-family spec section 8): one of its peer merges complete.
+    "pan_asian": "te_cm_gate_asian_peer_complete",
 }
 EXPECTED_PART_GATES = {
     ("american", "afro_american"): "te_cm_gate_slavery_banned",
     ("brazilian", "afro_brazilian"): "te_cm_gate_slavery_banned",
 }
-MILESTONES = {"te_cm_gate_meiji"} | {g for g in EXPECTED_MERGE_GATES.values() if g.startswith("te_cm_gate_formed_")}
+MILESTONES = {"te_cm_gate_meiji", "te_cm_gate_asian_peer_complete"} | {g for g in EXPECTED_MERGE_GATES.values() if g.startswith("te_cm_gate_formed_")}
 
 
 def gate_definitions():
@@ -88,9 +90,10 @@ def loc():
 class Country:
     """What the gate triggers read of one country."""
 
-    def __init__(self, tag="USA", laws=(), entries=(), variables=(), subject=False, literacy=0.0):
+    def __init__(self, tag="USA", laws=(), entries=(), variables=(), subject=False, literacy=0.0, globals_=None):
         self.tag, self.laws, self.entries, self.variables, self.subject = tag, set(laws), set(entries), set(variables), subject
         self.literacy = literacy
+        self.globals = dict(globals_ or {})  # global variables, read with ?= (unset is false)
 
 
 def evaluate(nodes, country):
@@ -122,6 +125,8 @@ def _one(n, country):
         return country.tag == k[2:]
     if k == "literacy_rate":
         return country.literacy >= script_value(v)
+    if k.startswith("global_var:"):
+        return country.globals.get(k.removeprefix("global_var:")) == float(v)
     if k.startswith("te_cm_gate_") and v == "yes":
         return gate(k, country)
     raise KeyError("the gate evaluator does not know %s" % k)
@@ -202,6 +207,13 @@ class TriggerFileTest(unittest.TestCase):
     def test_the_meiji_gate_opens_after_the_restoration(self):
         self.assertFalse(gate("te_cm_gate_meiji", Country("JAP", laws=["law_bakufu"])))
         self.assertTrue(gate("te_cm_gate_meiji", Country("JAP", laws=["law_bakufu"], variables=["japan_restoration_complete"])))
+
+    def test_the_capstone_waits_for_one_peer_merge_to_be_complete(self):
+        gate_name = "te_cm_gate_asian_peer_complete"
+        self.assertFalse(gate(gate_name, Country("CHI")))
+        self.assertFalse(gate(gate_name, Country("CHI", globals_={"te_cm_state_east_asian": 1})))
+        self.assertTrue(gate(gate_name, Country("CHI", globals_={"te_cm_state_east_asian": 2})))
+        self.assertTrue(gate(gate_name, Country("SIA", globals_={"te_cm_state_southeast_asian": 2})))
         self.assertFalse(gate("te_cm_gate_meiji", Country("JAP", entries=["je_meiji_restoration"])))
         self.assertTrue(gate("te_cm_gate_meiji", Country("JAP")))
 

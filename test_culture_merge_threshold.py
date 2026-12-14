@@ -53,7 +53,7 @@ class RosterTest(unittest.TestCase):
         self.assertEqual({m.key for m in TIER3}, {"latin_american", "pan_bantu"})
         self.assertEqual({m.key for m in TIER4}, {"european", "indian", "middle_eastern", "ethiopian", "pan_american",
                                                   "east_asian", "southeast_asian", "west_african", "native_american",
-                                                  "mesoamerican", "native_south_american", "siberian"})
+                                                  "mesoamerican", "native_south_american", "siberian", "pan_asian"})
         # Cross-family spec section 9.5: the indigenous merges take tier 2's technology and years.
         self.assertEqual({m.key: m.tech_tier for m in INDIGENOUS},
                          dict.fromkeys(("native_american", "mesoamerican", "native_south_american", "siberian"), 2))
@@ -89,12 +89,14 @@ class RosterTest(unittest.TestCase):
 
     def test_new_merges_sit_at_the_end(self):
         # The 1-based roster position is the te_cm_in_<c> index a save holds.
-        self.assertEqual([m.key for m in cfg.MERGES[-14:]], ["latin_american", "pan_bantu"] + [m.key for m in TIER4])
+        self.assertEqual([m.key for m in cfg.MERGES[-15:]], ["latin_american", "pan_bantu"] + [m.key for m in TIER4])
 
     def test_tier_4_pillars_are_language_families_and_hand_set_parts_are_outside_the_lead_group(self):
         vanilla = gen.load_vanilla()
         for merge in TIER4:
-            self.assertTrue(all(p.startswith("language_group_") for p in merge.threshold.pillars), merge.key)
+            # a capstone's pillars are its two peer merges (section 8)
+            kind = "merge:" if merge.key == "pan_asian" else "language_group_"
+            self.assertTrue(all(p.startswith(kind) for p in merge.threshold.pillars), merge.key)
             lead = cfg.culture_traits(merge.threshold.lead, vanilla, cfg.MERGES)[0]
             for part in merge.optional:
                 culture = part.cultures[0]
@@ -138,7 +140,7 @@ class TriggersTest(unittest.TestCase):
             for index in range(1, len(merge.threshold.pillars) + 1):
                 self.assertIn("text = te_cmg_%s_pillar_%d_tt has_variable = te_cm_th_p%d_%s"
                               % (merge.key, index, index, merge.key), body)
-                self.assertIn("var:te_cm_th_p%d_%s >= te_cm_th_pillar_share" % (index, merge.key), body)
+                self.assertIn("var:te_cm_th_p%d_%s >= %s" % (index, merge.key, merge.threshold.pillar_share), body)
 
     def test_complete_once_every_founder_switched(self):
         for merge in THRESHOLD:
