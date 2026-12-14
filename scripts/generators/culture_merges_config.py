@@ -121,11 +121,16 @@ class Threshold:
     (``language_hispanophone``), a heritage (``heritage_congolese``) or a language family (``language_group_romance``):
     a part belongs to the pillars its traits name (a result part counts as its first culture's traits). Every pillar
     must be met to start: its qualifying cultures hold a quarter of its homeland population. ``tier`` is every part's,
-    unless the roster sets a part's by hand."""
+    unless the roster sets a part's by hand.
+
+    A **capstone** (cross-family spec section 8) has two peer merges as its pillars, each written ``merge:<key>``: a
+    part belongs to it when it is in that merge's roster or is its result. ``pillar_share`` names the script value a
+    pillar's qualifying cultures must hold: the quarter every threshold merge asks, or the capstone's half."""
 
     lead: str
     pillars: tuple[str, ...]
     tier: int
+    pillar_share: str = "te_cm_th_pillar_share"
 
 
 @dataclass(frozen=True)
@@ -273,6 +278,12 @@ GATE_SCHOOLING_STANDARD = Gate(
     GATE_SCHOOLING.clause,
     "The shared standard language spread through the schools, whoever ran them, and through national broadcasts. The "
     "merge begins once the $law_public_schools$ law is in force or our literacy is at least %s." % _LITERACY_BAR)
+# Pan-Asian (cross-family spec section 8): the capstone begins once one of its two peer merges is complete.
+GATE_ASIAN_PEER_COMPLETE = Gate(
+    "te_cm_gate_asian_peer_complete", True,
+    "the $cm_east_asian$ or the $cm_southeast_asian$ merge is complete",
+    "A people spanning East and Southeast Asia could form only once one side had become one. The merge begins once the "
+    "$cm_east_asian$ or the $cm_southeast_asian$ merge is complete.")
 
 
 MERGES: tuple[Merge, ...] = (
@@ -618,7 +629,7 @@ MERGES: tuple[Merge, ...] = (
         ),
         threshold=Threshold("hindustani", ("language_group_indo_aryan", "language_group_dravidian"), 4),
         cross_family=True,
-        peers=("southeast_asian",),
+        peers=("southeast_asian", "pan_asian"),
     ),
     # Middle Eastern: the Middle Eastern and Central Asian heritage groups without Pathan, with Armenian (the
     # Persianate tradition), Sudanese and Haratin (Arabic-speaking, already in the Arab merge) and the four Pan-Turkic
@@ -807,6 +818,39 @@ MERGES: tuple[Merge, ...] = (
         cross_family=True,
         tech_tier=2,
     ),
+    # Pan-Asian, the capstone (cross-family spec section 8): East Asian and Southeast Asian are its two pillars
+    # (Threshold pillars "merge:<key>"), each met when the cultures of that merge's roster and its result that qualify
+    # hold half its homeland population (te_cm_th_capstone_pillar_share), and it waits until one of the two is complete
+    # (the milestone gate). While the other runs, its cultures are taken and the capstone waits. Han leads; every
+    # culture outside the East Asian heritage group is tier 4 by hand (Southeast Asian heritage, and Manchu). Chains
+    # reach depth four here (Javan, Indonesian, Pan-Malay, Southeast Asian, Pan-Asian). Peer of Indian (Manipuri,
+    # Lushai, Naga, through Southeast Asian's roster).
+    Merge(
+        "pan_asian", "cm_pan_asian", _new("Pan-Asian", 200, 60, 200),
+        core=(),
+        optional=(
+            # East Asian
+            _p("han"), _p("yue"), _p("min"), _p("hakka"), _p("japanese"), _p("ryukyuan"), _p("korean"), _p("miao"),
+            _p("yi"),
+            _p("vietnamese", tier=4), _p("zhuang", tier=4), _p("manchu", tier=4),
+            # Southeast Asian
+            _p("javan", tier=4), _p("malay", tier=4), _p("sumatran", tier=4), _p("bornean", tier=4),
+            _p("balinese", tier=4), _p("batak", tier=4), _p("dayak", tier=4), _p("moluccan", tier=4),
+            _p("champa", tier=4), _p("filipino", tier=4), _p("tagalog", tier=4), _p("visayan", tier=4),
+            _p("ilocano", tier=4), _p("moro", tier=4), _p("lumad", tier=4), _p("thai", tier=4), _p("lao", tier=4),
+            _p("shan", tier=4), _p("khmer", tier=4), _p("mon", tier=4), _p("khmu", tier=4), _p("burmese", tier=4),
+            _p("karen", tier=4), _p("kachin", tier=4), _p("manipuri", tier=4), _p("lushai", tier=4),
+            _p("naga", tier=4), _p("filipino_hispanophone", tier=4), _p("filipino_mestizo", tier=4),
+            # Lower results
+            _p("cm_indonesian", tier=4), _p("cm_pan_malay", tier=4), _p("cm_east_asian"),
+            _p("cm_southeast_asian", tier=4),
+        ),
+        gate=GATE_ASIAN_PEER_COMPLETE,
+        threshold=Threshold("han", ("merge:east_asian", "merge:southeast_asian"), 4,
+                            pillar_share="te_cm_th_capstone_pillar_share"),
+        cross_family=True,
+        peers=("indian",),
+    ),
 )
 
 _BY_KEY = {m.key: m for m in MERGES}
@@ -982,7 +1026,9 @@ def pillars_of(culture: str, cultures: dict, merges: tuple[Merge, ...] | None = 
     if traits is None:
         return set()
     heritage, language = traits
-    return {t for t in (heritage, language, trait_group(language, cultures)) if t}
+    peers = {"merge:%s" % m.key for m in merges
+             if m.result == culture or any(culture in p.cultures for p in m.core + m.optional)}
+    return {t for t in (heritage, language, trait_group(language, cultures)) if t} | peers
 
 
 # ---------------------------------------------------------------------------

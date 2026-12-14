@@ -327,6 +327,14 @@ state_cm_siberian_standard_of_living_add = {
 	}
 }
 
+state_cm_pan_asian_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # ---- as vanilla's 10_country_cultural_acceptance_culture_modifier_types.txt ----
 
 country_cm_german_cultural_acceptance_add = {
@@ -649,6 +657,14 @@ country_cm_siberian_cultural_acceptance_add = {
 	}
 }
 
+country_cm_pan_asian_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # ---- as vanilla's 11_country_fervor_taget_culture_modifier_types.txt ----
 
 country_fervor_target_cm_german_add = {
@@ -964,6 +980,14 @@ country_fervor_target_cm_native_south_american_add = {
 }
 
 country_fervor_target_cm_siberian_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_pan_asian_add = {
 	decimals = 1
 	color = good
 	game_data = {

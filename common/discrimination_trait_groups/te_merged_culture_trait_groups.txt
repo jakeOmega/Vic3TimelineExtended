@@ -79,3 +79,8 @@ language_group_cm_native_south_american = {
 language_group_cm_siberian = {
 	type = language
 }
+
+# Pan-Asian
+language_group_cm_pan_asian = {
+	type = language
+}

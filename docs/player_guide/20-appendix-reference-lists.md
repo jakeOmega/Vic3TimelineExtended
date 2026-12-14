@@ -209,6 +209,7 @@ a law or literacy must keep holding, or the merge pauses.
 | Mesoamerican | none: starts on a share | Nahua, Maya, Zapotec, Mixtec, Tarascan | 3 | Mass Media and 30 years together. Half the roster's homeland pops qualifying, a quarter of the Uto-Aztecan, the Mayan and the Oto-Manguean speakers' |
 | Native South American | none: starts on a share | Quechua, Aimara, Muisca, Amazonian, Tupinamba, Guarani, Patagonian, Guajiro, Miskito, Cariban | 3 | Mass Media and 30 years together. Half the roster's homeland pops qualifying, a quarter of the Quechuan and of the Tupian speakers' |
 | Siberian | none: starts on a share | Yakut, Tuvan, Evenki, Chukchi, Ugrian | 3 | Mass Media and 30 years together. Half the roster's homeland pops qualifying, a quarter of the Turkic and of the Tungusic speakers' |
+| Pan-Asian | none: starts on a share | Every East Asian and Southeast Asian culture, and the Indonesian, Pan-Malay, East Asian and Southeast Asian cultures | 3 | Only once the East Asian or the Southeast Asian merge is complete. Half the roster's homeland pops qualifying, and half of each of the two merges' own. Shares Manipuri, Lushai and Naga with Indian: whichever runs first takes them |
 
 ## City-state list
 

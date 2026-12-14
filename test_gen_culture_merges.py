@@ -86,7 +86,7 @@ def start_tier(merge):
 # The merges that start at tier 4 and mint a language family of their own (gen_culture_merges.own_family).
 OWN_FAMILY_MERGES = ("canadian", "belgian", "swiss", "south_african", "european", "indian", "middle_eastern", "ethiopian",
                      "pan_american", "east_asian", "southeast_asian", "west_african", "native_american", "mesoamerican",
-                     "native_south_american", "siberian")
+                     "native_south_american", "siberian", "pan_asian")
 
 class CommittedFilesTest(unittest.TestCase):
     def test_the_committed_files_are_current(self):
@@ -238,7 +238,7 @@ class TraitTest(unittest.TestCase):
             sorted(m.key for m in starts),
             ["belgian", "canadian", "east_african", "east_asian", "ethiopian", "european", "indian", "indic", "latin",
              "latin_american", "mesoamerican", "middle_eastern", "native_american", "native_south_american",
-             "pan_american", "pan_bantu", "pan_malay", "pan_slavic", "pan_turkic", "siberian", "south_african",
+             "pan_american", "pan_asian", "pan_bantu", "pan_malay", "pan_slavic", "pan_turkic", "siberian", "south_african",
              "southeast_asian", "swiss", "west_african"],
         )
         languages = {key for key in self.traits if key.startswith("language_")}
@@ -272,7 +272,7 @@ class TraitTest(unittest.TestCase):
         self.assertEqual(set(self.traits), expected)
         # Swiss, South African, Indic, Pan-Bantu, the eight tier 4 threshold merges, Native American and Native South
         # American mint a heritage; Canadian, Belgian, Latin American, Mesoamerican and Siberian share theirs
-        self.assertEqual(len(expected), 41)
+        self.assertEqual(len(expected), 43)
 
     def test_a_culture_below_tier_3_uses_no_minted_trait(self):
         for merge in cfg.MERGES:
@@ -336,7 +336,7 @@ class StaticModifierTest(unittest.TestCase):
 
     def test_every_new_result_has_the_six_in_vanillas_shape(self):
         news = [merge.result for merge in cfg.MERGES if merge.new is not None]
-        self.assertEqual(len(news), 40)
+        self.assertEqual(len(news), 41)
         expected = {key for culture in news for key in gen.culture_static_modifier_keys(culture)}
         self.assertEqual(set(self.mods), expected)
         for culture in news:

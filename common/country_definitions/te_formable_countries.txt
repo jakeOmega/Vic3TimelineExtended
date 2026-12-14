@@ -258,6 +258,7 @@ ZHO = {
 		cm_pan_turkic
 		cm_east_asian
 		cm_middle_eastern
+		cm_pan_asian
 	}
 	capital = STATE_BEIJING
 }
@@ -324,6 +325,7 @@ NUS = {
 		cm_indonesian
 		cm_pan_malay
 		cm_southeast_asian
+		cm_pan_asian
 	}
 	capital = STATE_WEST_JAVA
 }
@@ -486,6 +488,7 @@ UNE = {
 		cm_east_asian
 		cm_southeast_asian
 		cm_native_south_american
+		cm_pan_asian
 	}
 	capital = STATE_WEST_SWITZERLAND
 }
@@ -544,6 +547,7 @@ DAR = {
 		cm_west_african
 		cm_ethiopian
 		cm_southeast_asian
+		cm_pan_asian
 	}
 	capital = STATE_HEDJAZ
 }

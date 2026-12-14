@@ -245,3 +245,15 @@ language_cm_siberian = {
 	type = language
 	trait_group = language_group_cm_siberian
 }
+
+# Pan-Asian
+language_cm_pan_asian = {
+	type = language
+	trait_group = language_group_cm_pan_asian
+}
+
+# Pan-Asian
+heritage_cm_pan_asian = {
+	type = heritage
+	trait_group = heritage_group_east_asian
+}

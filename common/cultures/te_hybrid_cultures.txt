@@ -72643,3 +72643,1839 @@ hc_cm_siberian_southeast_asian = {
 		1 = asian
 	}
 }
+
+# hc_cm_pan_asian_african: names, religion and graphics from cm_pan_asian, ethnicities from hausa
+hc_cm_pan_asian_african = {
+	color = rgb{ 163 68 164 }
+	religion = confucian
+	heritage = heritage_african_diaspora
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = african
+	}
+}
+
+# hc_cm_pan_asian_central_asian: names, religion and graphics from cm_pan_asian, ethnicities from uzbek
+hc_cm_pan_asian_central_asian = {
+	color = rgb{ 175 73 141 }
+	religion = confucian
+	heritage = heritage_hc_central_asian
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = central_asian
+	}
+}
+
+# hc_cm_pan_asian_european: names, religion and graphics from cm_pan_asian, ethnicities from north_german
+hc_cm_pan_asian_european = {
+	color = rgb{ 131 69 150 }
+	religion = confucian
+	heritage = heritage_hc_european
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = caucasian
+	}
+}
+
+# hc_cm_pan_asian_indigenous_american: names, religion and graphics from cm_pan_asian, ethnicities from quechua
+hc_cm_pan_asian_indigenous_american = {
+	color = rgb{ 188 110 169 }
+	religion = confucian
+	heritage = heritage_hc_indigenous_american
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = native_american
+	}
+}
+
+# hc_cm_pan_asian_indigenous_oceanic: names, religion and graphics from cm_pan_asian, ethnicities from melanesian
+hc_cm_pan_asian_indigenous_oceanic = {
+	color = rgb{ 193 80 189 }
+	religion = confucian
+	heritage = heritage_hc_indigenous_oceanic
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = polynesian
+	}
+}
+
+# hc_cm_pan_asian_middle_eastern: names, religion and graphics from cm_pan_asian, ethnicities from maghrebi
+hc_cm_pan_asian_middle_eastern = {
+	color = rgb{ 118 68 116 }
+	religion = confucian
+	heritage = heritage_hc_middle_eastern
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = arab
+	}
+}
+
+# hc_cm_pan_asian_north_asian: names, religion and graphics from cm_pan_asian, ethnicities from manchu
+hc_cm_pan_asian_north_asian = {
+	color = rgb{ 217 134 142 }
+	religion = confucian
+	heritage = heritage_hc_north_asian
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = asian
+	}
+}
+
+# hc_cm_pan_asian_south_asian: names, religion and graphics from cm_pan_asian, ethnicities from bengali
+hc_cm_pan_asian_south_asian = {
+	color = rgb{ 142 59 146 }
+	religion = confucian
+	heritage = heritage_hc_south_asian
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = indian
+	}
+}
+
+# hc_cm_pan_asian_southeast_asian: names, religion and graphics from cm_pan_asian, ethnicities from javan
+hc_cm_pan_asian_southeast_asian = {
+	color = rgb{ 177 69 157 }
+	religion = confucian
+	heritage = heritage_hc_southeast_asian
+	language = language_cm_pan_asian
+	name_format = last_first
+	traditions = { }
+	male_common_first_names = {
+		Chen Cheng Deng Dong Gao Hsia Hu Huang Kong Kwong Li Liang Liao Liu Luo Ma Mao Pan Tan Wang Xie
+		Yang Yu Zhang Zhu Bing Du He Hou Lin Qin Sa Shen Wong Wu Xu Xue Yan Zheng Feng Hong Qiu Shi Shu
+		Soong Sun Tsai Ye Zhen Aritomo Gentaro Gonnohyoe Goro Hayao Heihachiro Hikonojo Hiroshi Hyoe
+		Iwao Jinzaburo Jiro Kageaki Kagenori Kantaro Kazushige Keisuke Kenkichi Kiyotaka Koichiro
+		Kotohito Kozo Kuranosuke Maresuke Masatake Masujiro Michitsura Mineo Mitsue Mitsuomi Nariaki
+		Nobuyoshi Rokuro Sadao Samata Shichiro Shigeru Shigeto Shinsaku Shoin Soroku Sotokichi Sukenori
+		Sukeyuki Sumiyoshi Tadakuni Takamori Takayoshi Takeaki Tamemoto Taro Taruhito Tetsutaro
+		Tomasaburo Tomonosuke Toshimichi Toshiyoshi Tsugumichi Yahachi Yasukata Yasuyoshi Yoshida
+		Yoshifuru Yoshika Yoshimichi Yoshinobu Yoshinori Yusaku ChO_ei ChO_gi ChO_ki Ien Igen Iki Izen
+		Junsoku Kamii KO_ki On ShO_ken Taku TarU_ Ton Ushii Bak Bong-haek Chwa-chin Gu Han Heong-gyo
+		Jeong Jo Kwon Mung-geun Ok Sang-ok Sang-yong Sim Yi Yun Bang Blong Chay Dia Hang Ka Kak Kao Mai
+		Mee Neng Pa Zong Zoua Bui_An Nguyen Nguyen_Phuoc Noang_Cao Ton_That Tran Truong Be Duc Hoang Le
+		Nong Quoc Quynh The Van Changlin Fu Guan Hesehn Mingzhu Nalan Oboi Songgotu Sonin Suksaha Tong
+		Zhao Abul Abdurrahman Ahmad Amir Anom Arifin Bambang Cirebon Haji Hasyim Karijosoedarmo Muhammad
+		Muhammad_Hasyim Muhieddin Marpuah Ngabdurohman Panembahan Safiuddin Sarip Slamet Solikin Soegija
+		Soeharto Soekarno Zainul Abdullah Al-Mukammal Ali Aziz Idris Isandar Ismail Jaafar Jalil
+		Muabidin Riayat Shahabuddin Tuanku Yusuf Wayan Made Nyoman Ketut Putu Kadek Komang Nengah Gede
+		Wayan_Balik Kiras Nerus Tifatul Daud Haimie Juhah Kanang Oevaang Pandelela Sugianto Suhaimi Tawi
+		Tjilik Denny Dominggus Edinho Ellyas Ignacio Jordao Jos Levi Michael Mohammad Sonny A_Nan At
+		Angsaraja Chi Dat Harideva Jatamah Jamlen Kabait Katip Krei_Brei Ladhuanpuguh Ly Mo Man Nraup
+		Nang Rome Rasunandana Sajan Saya Sajai Thak_Wa Tisundimahrai Tisuntiraydapaghoh Antonio Arcadio
+		Ariston Anastacio Abelardo Ariano Arturo Alejandro Ambrosio Aguedo Aurelio Basilio Domingo
+		Dominador Elpidio Eustacio Enrique Evaristo Epifanio Edilberto Esteban Eduardo Emigdio Felipe
+		Fausto Florencio Gregorio Hermogenes Hipolito Honorato Isidro Isaac JoaquI_n Juan Jaime Luis
+		Lorenzo Lazaro Luciano Manuel Mateo Miguel Maximino Mariano Marcelo Modesto Marcial Norberto
+		Narciso Policarpio Pedro Pablo Pantaleon Ramon Restituto Rafael Sergio Sofio Servillano
+		Sebastian Sixto Severino Tranquilino Telesforo TomA_s Trinidad Tiburcio Victoriano Vicente
+		Valentin Andres Benigno Benito Carlito Cleofas Claudio Cipriano Carlos Ceferino EsperidiO_n
+		Exequiel Estanislao Francisco Filemon Fortunato Floro Isabelo Isaias Jorge Leandro Marcelino
+		Melecio Prospero Quirino QuintI_n Rosario Rufino Santiago Toribio Zoilo Aliyud_Din Shakirul_Lah
+		Jamalul_Kiram Mohammed_Esmail_Kiram Badarud_Din Shahabud_Din Nasarud_Din Alimud_Din
+		Bantilan_Muizzud_Din Mohammad_Israel Sharapud_Din Mohammad_Pulalun_Kiram Jamalul_A_Lam Wasit
+		Mohammed Kiram Abdulmari Hussin Abdul Abdulmunir Iskandar Mangigin Kawasa Bayan Farouk Omar
+		Iskandar_Qudraullah Muhammad_Makakwa Chao Chulalongkorn Charoon Kashemsri Isariyalongkorn
+		Mongkut Mahidol Nangklao Naritsaranuwatiwong Nuam Phya Plaek Prajadhipok Piyararangsit Rangsit
+		Sirivongse Sanidh_Prayurasakdi Tuam Traidos Vajiravudh Yod Anurutha Chantha Manthaturath
+		Nanthasen Ong Phraya Sakkarin Setthathirath Sisavang Sukha Unkeo Unkham Hkam Hkun Hmu Hpa Hpo
+		Hseng Hswe Hso Lun Natsu Naw Nga Pe Pyi Shwe Than Ang Norodom Pok Satha Sisowath Thommo Laik-Gi
+		Taksin Tun Alaungphaya Bodawphaya Gabyidaw Hsinbyushin Maha Maung Mindon Minkyaw Naungdawkyi
+		Pagan Singu Tharawadi Thibaw Zeya La Paban Papw Po Sao Saw Ding Duwa Ga Hkyeng Hta Sama Sinwa U
+		Zan Bekendra Chandrakirti Charajit Chingthang Churachandra Devendra Genavira Harshachandra
+		Kulachanrda Marjit Moduchanrda Nara Pitambara Surachandra Darchhawna Kenneth Lalzuia
+		Lalnghinglova Lalthlamuong Lalsawma Liandala Lalrozama Lalawmpuia Lalrammawia Malsawmfela
+		Zirsangzela Zodingliana Angami_Zapi Dolly Gaidinliu Jadonang Khodao KevichU_sa Longri
+		Mayangnokcha PerietsU_ Thuingaleng Apolinario Alfonso Agapito Bernardino Balvino Crispulo
+		Celestino Deodato Diego Emilio Eugenio Feliciano Gaspar Graciano Gervasio Higinio Honorio Hugo
+		HilariO_n JosE_ Maximo Paulino Pio Simeon_2 Teodoro Victorino Artemio ElI_as Fulgencio Guillermo
+		Gabriel Hermano Inocencio Jacinto Justo Jacobo Justiniano Ladislao Leon_3 Leoncio Nicomedes
+		Protasio Paciano Valerio Zacarias
+	}
+	female_common_first_names = {
+		Akew Jin Jinhong Junying Qingtang Sanniang Shanziang Shih Taiqing Xiefen Xiugu Xuanjiao Yu
+		Yunmei Asako Chikako Ginko Gyokuran Kaho Keiko Kin Kumehachi Masako Miki Natsu Nobu Oi Rengetsu
+		Sayoko Teru Toyoko Tsuneko Magami Magushii MajirU_ MakamadU_ MakadU_ Manabetarugane MO_shii
+		Umitama Umitu Bingheogak Hwahyeop Jeongildang Seonhui Sinjeong Sunghee Yeongsuhap Yunjidang Bich
+		Hinh Lien Loan Mai Mai_Loan Thanh Yen Abahai Huixing Linggui Quejing Wanrong Wengjing Xingzhen
+		Megawati Siti Soimah Sunarti Soepiah Tatiek Yayuk Adibah Aishah Faridah Fatimah Maimunah
+		Nur_Maznah Rafidah Zaharah Zaleha Wayan Made Nyoman Ketut Putu Kadek Koming Nengah Wayan_Balik
+		Atiqah Fatin Sari Sharena Bellaetrix Bhaskaradevi Gaurendraksmi Mul Paramecvari Paramaratnastri
+		Surendradevi SU_ryadevI_ Tribhuvanadevi Tapasi Arcadia Antonia Ambrosia Carmen Dolores Damiana
+		Eulalia Juana Juliana Josefa Laureana Manuela MarI_a Margarita Marina Petrona Petra Paula
+		Silveria Silvestra Teresa Ursula Wenceslawa Aurora Benilda Basilisa Blasa Catalina Cecilia
+		Cresencia Cayetana Cerapia Dorotea Elisa Elvira Eufrocina Evangelina Gregoria Gabriela Januaria
+		Luisa Leona Mercedes Purita Patricia Rita Simeona Toribia Teodora Trinidad Victoria Amirah
+		Aminah Amanah Fatmawati Tahira Fatima Laisa Bahira Fayza Ghalia Nadia Noura Samira Sulafa Zeina
+		Zuhur Adorndibyanibha Abbhantripaja Bandhavanna Bismai Chandra Chudharatana Debsirindra Javalit
+		Prabha Prabai Pun Sirikit Sirabhorn Thao Valaya Vichitra Yaovabha Kham-Oun Khampeng Khampinh
+		Khamune Pheng Samathi Thongsy Charm Hearn Aut Bunlei Di Mey Ros Vanthy Vara Nokiang Tuu Thiha
+		Hsinbyumashin Supayalat Nan_Moe_Moe Nan_Ni_Ni Nang_Khin Naw_Ohn Naw_Paw Bawk_Ja Thaung Thin
+		Chaobiton Haripriya Konusana Kuranganayani Sheitamala Yumsangbi Baryl Joy Lalsangzuali
+		Lalrinpuii Laldenga Lalhlimpuii Nuchhungi Pravo Sangkhumi Vanhlupuii Vanlalawmpuii Alana Anungla
+		Easterine Hekani Mona Neidonuo TemsU_la Zuboni Felisa JerO_nima Librada Brijida Benita Cirila
+		Cristina Canuta Dionisia Filomena Hilaria Isabel Justina Melchora Marcela Mamerta Marcelina
+		Martiniana Pelagia Pascula Regina SalomE_ Saturnina Valentina
+	}
+	noble_last_names = {
+		Cui Li Nie Zhang Hayashi Ito Jutoku Kujo Matsudaira Mitsune Nabeshima Togo Tokugawa Narimasa
+		Matsumae Ii Mori Hachisuka Maeda Date Hotta Bak Chang Choe Gang Gim Gwon Han Hong Jo Kim Ko Min
+		Moon Na Namgung Park Shin Seong Seok Song Won Yi Le Ngo_Dinh Pham Truong-Minh Truong An Cheng
+		Chun Fu Gong Guo He Heng Hui Jingjin Keqin LiLu Ning Qian Rong Rui Shen Shuncheng Su Wen Xian
+		Xun Ying Yu Zheng Zhi Zhon Zhuang Guan Cakraningrat Djajadiningrat Djojohadikusumo
+		Hamengkubuwono Notomidjojo Pakualaman Soerjowinoto Sastrowardoyo Bendahara bin_Nik Jamalullail
+		I_Gusti Anak_Agung Tjokorda I_Dewa Ida Jero Manisia Marga_Sinambela Odapodap Panglima al_Qadri
+		Bahau Bukitan Kayan Kelabit Lawangan Murut Penan Punan Tidung Ukit Kolano Sjah Mastura Pagayawan
+		Bayang Masiu Bansayan Rogan Taporog Minitupad Borocot Bacolod Maribo Ramain Ditsaan Baloi Chakri
+		Praya_Siri Luang_Phrabang Ong Sao Ang Varman Konbaung Aung Kantarawadi U_bee Shatam Mungchi Lisu
+		Ningthouja Singh Angami Ao Changkija Golmei Kikon Kilemsungla de_AzcA_rraga de_la_AsunciO_n
+		de_Alcina Bermudez_de_Castro Basa de_BelE_n Camacho Carillo Enriquez Gallego Hernando Huerta
+		de_Luna de_Leon Mortera MartI_nez_de_Arizala MartI_nez_Santa_Cruz Mauricio Nunez Nozaleda Orbigo
+		de_Ocampo Palmero del_Pilar Paterno Pardo_de_Tavera de_Plasencia Rodriguez del_Rosario Regidor
+		de_Rada San_Agustin del_Saz-Orozco SeguI_ Sanchez de_Salcedo de_Salazar Tosca Ugarte de_Unamuno
+		de_Urdaneta Verzosa_de_LizA_rraga Zulaibar
+	}
+	common_last_names = {
+		Dong Fang Hu Jiang Jin Lu Ma Peng Qiu Shen Sun Tian Ting Wei Wu Ye Zhao Baochen Baozhen Debang
+		Fu Huiyin Nai-siong Nee Sen Shu Xin Zexu Dakai Fengjia Rengan Xiuqing Xiuquan Yatsen Yongfu
+		Yucheng Yunshan Zicai Akiyama Araki Arichi Arisugawa Dewa Enomoto Hasegawa Honjo Ichinohe Inoue
+		Itagaki Kabayama Kamimura Kamio Kanin Kataoka Kato Katsu Katsura Kawakami Kawamura Kido Kodama
+		Kuroda Kuroki Makino Masaki Minami Muto Nakamuta Nire Nogi Nozu Okada Oku Okubo Omura Osumi
+		Oyama Saigo Sakura Sato Shibayama Shimamura Shirakawa Suzuki Tachibana Takashima Takasugi Tamon
+		Terauchi Tsuboi Ueda Uehara Ugaki Uryu Yamagata Yamakawa Yamamoto Yamashita Yamaya Yashiro Yui
+		Bai Kin Miyagushiku Miyagusuku Nachijin Rin RyO_ Sai Tei Ufugushiku Bo Ch_ok Chung Guk Gyu Haung
+		Hwan Hyong Im Jip Mok Seo Seon Shinjong Si Taek Yong Cha Congwen Her Liangyu Lo Lyfoung Moua Pao
+		Sao Thao Vue Yang Zhiming Buu_Lan Cuong Han Khai Mien_Lam Mien_Trinh Nien Quang Than Trong_Hiep
+		Tuan Vinh_San vinh_Thuy Cao Chan Den Hau Khanh Manh Phach Phung Thu Trieu Kang_an Linge Shangzhi
+		Tiemei Xiangying Xingde Zhanshan Akbaruddin Alaeddin Djalaluddin Emiruddin Khairuddin Mufakhir
+		Muttakin Natadiningrat Nurus Salihin Sepuh Tajul Aadzam Bendahara Muadzam Murshidul Raja_Ahmad
+		Raja_Inu Riayat_Shah al-Khairat al-Marhum Ngakan Kompyang Sang Angkat Bako Bangun Berasa Berutu
+		Bintang Capah Cibro Gajah Kesogihen Kaloko Longga Meka Padang Pasi Saraan Sinamo Suka Tendang
+		Tinendung Turutan Bada Barieng Daukom Kitingan Koroh Langkau Ningkan Nyaring Oeray Ongkili
+		Rinong Riwut Sabran Sli Sulau Tie Bouma Hafiedz Leiwakabessy Lilipaly Mainaky Palyama Pattinama
+		Pelmelay Weisapy Amath Amu Bounthong Che Dung Ja Jam Kosem Le Nduai On Po Panduranga Raden Sumat
+		Touneh Yeu Yue Aballe Araneta Agrava Aguilera Arroyo Arejola Abella Alejandrino de_las_Alas
+		Aglipay Alindada Apacible Alandy Altamira Belarmino Bautista Bacani Baltazar Benitez Barretto
+		Burgos Buencamino BorbO_n Calleja Crisostomo Cruz Concepcion Cordero Cabigting Constantino
+		de_Castro Calderon Colmenar Carpio Chuidian Casitas David Donato Dancel Dizon Espinosa Echenique
+		Faller Flores Francisco Figueroa Ferrer Feliciano Garcia Gella Gutierrez Guzman Guerrero
+		Gonzales Hernandez Hilario Hizon Henson Icasaiano Ilagan Infante Jeciel Laurel Llorente Lopez
+		Laktaw Lugo Luna LeaN_o Limjap Leogardo de_Leon Lipana Molina Marquez Madrigal Molero MaxI_lom
+		Marco Marcabulos Mesina Montenegro Macapinlac Magsalin Mascardo Natividad Navarro Nepomuceno
+		Oliveros Oirola Paterno Paredes Pagulayan Pascual del_Pilar Panganiban del_Prado Paez Quirino
+		Ramas del_Rosario Rianzares Resureccion Romero de_la_Rama Rebello Rodriguez Roca Sanson Suico
+		Sumulong Serrano de_Santos Salamanca Sityar de_los_Santos Salvador Teopaco Tuazon Tirona Tongio
+		Tecson Tiongco Tongco TaN_edo Torralba Topacio Tolentino Veloso Villamor Velarde de_la_Vina
+		Valeriano Xerez Zaragoza Zamora Zandueta A_lvarez Bonifacio Crisologo Diaz Fernandez Florentino
+		Hidalgo Llanes Lizardo Marcos Montano Ortega Perez Pineda Pimentel Redondo Rubio Romulo Santos
+		Sanidad Teofilo Yldefonso Arellano Abutin Abog Awa Atangan Atay Balagtas Bunga Bunye Bugtong
+		Buhain Buhay Bonotan Bondoc Bihis Bilog Batongbacal Batongmalaque Batao Bataanon Baon Basa
+		Bantay Balubal Baluyut Balani Balagot Bahaghari Bagsic Bagasbas Babao Buaya Cornejo Corotan
+		Cayabyab Catubig Catig Catambay Catacataca Catacutan Carag Capinpin Candao Calumpang Camaganacan
+		Cajucom Calaycay Cahambing Caganap Caculitan Caacbay Dumagat Doon Diwa Dimayuga Dimawili
+		Dimabasa Dilag Dimaaliw Dalisay Dalandan Dakila Dahan Enverga Galang Gorricho Gulay Gumabay
+		Guinto Gubatan Gapusan Galos Gagalac Hilaga Inagpis Hinahon Hinampas Impoc Ilao Jamir Jacinto
+		Joson Kagalitan Katapang Katigbak Kalinisan Kalangitan Kalaw Kaibigan Lagman Lingad Leviste
+		Llanera Lumungsub Lumanta Lima Litao Liwanag Ligaya Labindalawa Lualhati Macabulos Mangalindan
+		Magsaysay Manalo MapU_a Marasigan Mijares Mulingtapang Mauban Mauhay Maulit Matulin Matamis
+		Masikip Maquindang Manotok Manlangit Manas Manalastas Magdato Macatunao Macalinaw Mababangloob
+		Nilooban Nasino Nacalaban Orongan Ontog Puno Punongbayan Pinpin Pilapil Pandac Panaligan
+		Palongpalong Pakingan Pagtalunan Pagtakhan Pagaspas Quilala Siojo Soldevilla Suguitan Sulit
+		Soliman Simsiman Sicat Sibug Sayoc Sambile Salonga Salaysay Salamat Saclolo Tumangan Tumibay
+		Tosoc Tinapay Taupo Tibay Tanguilig Tandang Talaba Tabil Tabangcura Tablan Ugale Ysagun Yson
+		Ysip Ylagan Yabes Amosin Ara-ay Adlao Babaylan Badjao Baidingo Baliad Baybay Binaoro Bongon
+		Bontuyan Catalon Cambonga Cabagnot Cabatingan Calag Calibugan Caliso Caritan Dajao Dadap Dagamac
+		Dalogdog Damaolao Dapat Gumisong Ibabao Igcasan Itum Julag-ay Jalosjos Jumao-as Lagac Lamdagan
+		Ligan Ligid Lumantas Lumapas Lungay Lumocso Macabuac Magbulos Maghuyop Magpatoc Malikay Mangayao
+		Mangubat Matunog Omapoy Omictin Ompad Ongoy Opus Pacaon Pagangpang Paglinawan Pagunsan Palicte
+		Pangcob Potot Quilong-quilong Salabsab Sumanpong Taboyayong Tampipi Tapay Tarongoy Toyhacao
+		Tudtud Tubaon Utak Visaya Agcaoili Abinsay Amoyo Bucaneg Bocobo Babila Centeno Casia CariN_o
+		Escoda Edralin Fojas Lazo Licop Ladao Manglal-lan Masakayan Nalundasan Novicio Nagtalon Pecson
+		Raquiza Saguitan Ugnay Ugali Zumel Janjalani Jikiri Sali Sahidulla Sulayman Akbar Asarul
+		Dimaporo Bago Ali Amin Hashim Usman Mangudadatu Arobiro Alonto Bayabao Balo-i Butig Borocot
+		Bacolod Bansayan Bayang Bubong Bualan Binidayan Boribid Basagad Ditsaan Digoa Dolangan Galawan
+		Ibango Kalawi Kabasagan Lumasa Lumbak Maranon Manabilang Masiu Minitupad Maribo Maguing Marawi
+		Marantao Malalis Malungun Madalum Madamba Matampay Pamatong Pagayawan Pualas Padas Pitakes
+		Pacasum Ramain Rogan Ragayan Sisianun Tampugaw Taporog Taluan Talagian Timbab Tugaya Unayan Wato
+		Bunnag Chichalerm Devahastin Hutasingha Inswang Kridakorn Nitithada Phonphayuhasena Phahonyothin
+		Praband Polphantin Rabibadhana Saovabha Suriyawongse Sinhaseni Sumontame Silpikul Thephatsadin
+		Yuktanandana Anuvong Bun Intharavong Kuman Long Supho Som Vong Cheng Hkawt Hmu Hpu Hung Kaw Lek
+		Leng Letya Min Mong Nan Pak Thi Ya Em Eng Mey Non Reachea Sieng Sinn Snguon Tong Maung Saw Soe
+		Bagyidaw Bandula Dabayin Myo Ne_Myo Thura Baw Bye Kye Kyi Lasa Law_Paw Lawi Nge Pun Pyatin U
+		Lahpai Lahtaw Maran Marip Nawng Nhkum Ratang Sin Akaba Devi Khomba Sharma Bualchhuak Chawngliana
+		Chakma Chawngthu Colney Fanai Hmar Hnamte Keivom Pachuau Ralte Rammawia Renthlei Sailo
+		Vanneihsangi Angami Ao Chang Changkija Golmei HU_mtsoe Jakhalu Kijungluba Kikon Kilemsungla Kire
+		Malangmei Meru Muivah Pamei Phizo Yanthan Amechazurra AlcA_ntara Araullo AvanceN_a Alvarez
+		Aquino Avilar Aguado AlguE_ Blanco Camacho Celis Cavezas Cabuco Conchu Cobo Dimalanta Dairo
+		Desiderio FullO_n Gregorio GinovE_s Guevara Guazon Herrera Iglesias Inocencio LocsI_n Luciano
+		Lallana Lapidario Mortera La_Madrid Mendoza Nozaleda Narvasa Nunez Osorio Palmero Palma Peralta
+		Rilles Reyes San_Agustin SeguI_ Sevilla Ugarte Vargas Vasquez Villar Aguainaldo AsunciO_n Diaz_2
+		Gomez Joaquin JU_lagay Lira Mabini Mangali Maranan Magpantay Matias Nakpil Nocon Ochoa Plata
+		Ramos Asico Biazon Chanco Cojuangco Cuyangkeng Goquilay Jalandoni Lacson Landicho Laoinco Locsin
+		Ongpin OsmeN_a Palanca Quebengco Sylianco Tanbengco Tanchanco Tanjuatco Tetangco Tiongson
+		Yaptinchay Yuchenco Yuchengco Yupangco
+	}
+	male_noble_first_names = {
+		Bang-bo Byung-guk Byung-hak Byung-si Choi-ung Don-in Du-seon Ha-eung Hong-jip Hunggun Gyu-ho
+		In-young Jeong-hui Jin Jo-sun Jung-yang Jwa-geun Kyung-jae Sang-hwang Sun-mok Sun-taek Won-yong
+		Yong-sun Yu-won
+	}
+	male_regal_first_names = {
+		HO_ I KO_ On Sei ShO_ Shoku Tai Ten Byeon Cheok Geum Gong Hui Hwan Myeong-bok San Antasena
+		Duksina Dorodjatun Gathot_Menol Ibnu_Jarot Kuseini Malikis_Solikin Mustojo Murtejo Sapardan
+		Sugandi Sundoro Surojo Sujana Sujadi Subadya Sayyidin_Malikul_Kusna Rama
+	}
+	female_regal_first_names = {
+		Ja-yeong Jeungsun Hyoyu Ok-jeong
+	}
+	regal_last_names = {
+		ShO_
+	}
+	graphics = east_asian
+	ethnicities = {
+		1 = asian
+	}
+}

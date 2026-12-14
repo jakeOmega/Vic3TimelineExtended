@@ -1072,7 +1072,7 @@ te_cmg_start_east_asian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_east_asian_effect_tt
-			te_cmg_start = { MERGE = east_asian RESULT = cm_east_asian }
+			te_cmg_start_switchable = { MERGE = east_asian RESULT = cm_east_asian }
 		}
 	}
 }
@@ -1098,7 +1098,7 @@ te_cmg_start_southeast_asian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_southeast_asian_effect_tt
-			te_cmg_start = { MERGE = southeast_asian RESULT = cm_southeast_asian }
+			te_cmg_start_switchable = { MERGE = southeast_asian RESULT = cm_southeast_asian }
 		}
 	}
 }
@@ -1229,6 +1229,32 @@ te_cmg_start_siberian_button = {
 		custom_tooltip = {
 			text = te_cmg_start_siberian_effect_tt
 			te_cmg_start = { MERGE = siberian RESULT = cm_siberian }
+		}
+	}
+}
+
+te_cmg_start_pan_asian_button = {
+	name = "te_cmg_start_pan_asian_button"
+	desc = "te_cmg_start_pan_asian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_pan_asian ?= 1 global_var:te_cm_state_pan_asian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_pan_asian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_pan_asian_effect_tt
+			te_cmg_start_gated = { MERGE = pan_asian RESULT = cm_pan_asian }
 		}
 	}
 }

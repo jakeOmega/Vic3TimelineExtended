@@ -116,7 +116,7 @@ INJECT:IBE = {
 }
 
 INJECT:IDN = {
-	cultures = { cm_indonesian cm_pan_malay cm_southeast_asian }
+	cultures = { cm_indonesian cm_pan_asian cm_pan_malay cm_southeast_asian }
 }
 
 INJECT:IRE = {
@@ -140,7 +140,7 @@ INJECT:KYR = {
 }
 
 INJECT:LAO = {
-	cultures = { cm_southeast_asian }
+	cultures = { cm_pan_asian cm_southeast_asian }
 }
 
 INJECT:LBY = {

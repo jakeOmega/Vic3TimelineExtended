@@ -147,6 +147,7 @@ class RosterTest(unittest.TestCase):
         threshold.update(dict.fromkeys(TIER4_THRESHOLD, 4))
         # Cross-family spec section 9.5: the four indigenous merges, tier 4 with tier 2's technology and years.
         threshold.update(dict.fromkeys(INDIGENOUS, 4))
+        threshold["pan_asian"] = 4  # the capstone (section 8): tier 4 technology and years
         for m in cfg.MERGES:
             if m.threshold is not None:
                 self.assertEqual(m.threshold.tier, threshold[m.key], m.key)
@@ -283,6 +284,8 @@ class RosterTest(unittest.TestCase):
                 "west_african",
                 # Cross-family spec section 9.5, the four indigenous merges (tier 4 with tier 2's technology).
                 "native_american", "mesoamerican", "native_south_american", "siberian",
+                # Cross-family spec section 8, the Pan-Asian capstone over East Asian and Southeast Asian.
+                "pan_asian",
             ],
         )
 
@@ -420,6 +423,7 @@ class RosterTest(unittest.TestCase):
 TIER4_THRESHOLD = ("european", "indian", "middle_eastern", "ethiopian", "pan_american", "east_asian",
                    "southeast_asian", "west_african")
 INDIGENOUS = ("native_american", "mesoamerican", "native_south_american", "siberian")
+CAPSTONES = ("pan_asian",)
 
 
 class RepresentationTest(unittest.TestCase):
@@ -441,7 +445,7 @@ class RepresentationTest(unittest.TestCase):
                 # One of the two lists the other's result: never neither (a part would be lost), never both (a cycle).
                 self.assertNotEqual(a_in_b, b_in_a, (a.key, b.key, sorted(common)))
                 higher, lower = (b, a) if a_in_b else (a, b)
-                if (higher.key in TIER4_THRESHOLD) != higher_threshold4:
+                if (higher.key in TIER4_THRESHOLD + CAPSTONES) != higher_threshold4:
                     continue
                 cases[(higher.key, lower.key)] = sorted(common)
         return cases
@@ -478,6 +482,8 @@ class RepresentationTest(unittest.TestCase):
                              "latin_american", "platine"],
             "east_asian": ["chinese", "japanese"],
             "southeast_asian": ["filipino", "indonesian", "pan_malay"],
+            # The capstone (section 8): its two peer merges and every merge below them.
+            "pan_asian": ["chinese", "east_asian", "filipino", "indonesian", "japanese", "pan_malay", "southeast_asian"],
         })
 
     def test_the_declared_peers_share_cultures_and_name_each_other(self):
@@ -486,7 +492,8 @@ class RepresentationTest(unittest.TestCase):
         self.assertEqual(sorted(p for p in peers if p[0] < p[1]), [
             ("anglophone", "canadian"), ("belgian", "dutch"), ("belgian", "french"), ("east_asian", "southeast_asian"),
             ("european", "middle_eastern"), ("european", "pan_american"), ("german", "swiss"),
-            ("indian", "southeast_asian"), ("pan_bantu", "south_african"), ("pan_bantu", "west_african"),
+            ("indian", "pan_asian"), ("indian", "southeast_asian"), ("pan_bantu", "south_african"),
+            ("pan_bantu", "west_african"),
         ])
         for a, b in peers:
             self.assertTrue(set(part_cultures(cfg.merge_by_key(a))) & set(part_cultures(cfg.merge_by_key(b))), (a, b))
@@ -570,10 +577,12 @@ class PartsAndSuccessorsTest(unittest.TestCase):
     def test_a_culture_no_merge_folds_away_has_none(self):
         self.assertEqual(cfg.successors_of("tibetan"), set())
         self.assertEqual(cfg.successors_of("cm_european"), set())
+        self.assertEqual(cfg.successors_of("cm_pan_asian"), set())
         self.assertEqual(cfg.successors_of("german"), set())
         # A culture no lower merge folds away still goes into its tier 4 merge.
         self.assertEqual(cfg.successors_of("hungarian"), {"cm_european"})
-        self.assertEqual(cfg.successors_of("han"), {"cm_east_asian"})
+        # Han goes into East Asian, and on into the Pan-Asian capstone.
+        self.assertEqual(cfg.successors_of("han"), {"cm_east_asian", "cm_pan_asian"})
         self.assertEqual(cfg.successors_of("cm_latin"), {"cm_european"})
 
     def test_a_culture_in_two_merges_gets_both_chains(self):
