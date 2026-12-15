@@ -61,7 +61,8 @@ CUSTOM_LOC_OUT = Path("common/customizable_localization/te_pa_gen_pz_custom_loc.
 # The firm's block's literal counts (the firm holds at most this many levels of the building after a transfer, so a
 # site where its country's private investors hold F_MAX or more can't be offered) and the government's (a site where the
 # government holds more can't be offered: what it keeps could not be written). 100 and 200 until 2026-12-15, then
-# 10,000 (the owner: levels above 1,000 are not unheard of).
+# 5,000 (the owner: levels above 1,000 are not unheard of; 10,000 loaded too, but each launch took about 45 s longer than at
+# 1,000; 5,000 should cost about half that, not measured).
 #
 # Load cost. create_building's add_ownership sets an owner's count rather than adding to it, so a count can't be built
 # from smaller steps: each count is one literal branch. te_pa_pz_firm_to and te_pa_pz_gov_to take $TYPE$/$B$, and the
@@ -71,8 +72,8 @@ CUSTOM_LOC_OUT = Path("common/customizable_localization/te_pa_gen_pz_custom_loc.
 # Now each ladder has one call site a pair (te_pa_gen_pz_firm_write) or a building type (te_pa_gen_pz_gov_write),
 # which the transfer and the works reach by number, so the load grows with (pairs + building types) x the limit.
 # Time a launch after raising either.
-F_MAX = 10000
-G_MAX = 10000
+F_MAX = 5000
+G_MAX = 5000
 
 # A ladder's branches in groups this size, an outer else_if a group, so a write tests about 2 x sqrt(n) limits rather
 # than n.
