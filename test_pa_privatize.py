@@ -255,11 +255,6 @@ class AccountingTest(unittest.TestCase):
         line = line[:line.index("\n\t}\n")]
         self.assertIn('datacontext = "[Scope.GetScriptContainer]"', line)
 
-
-if __name__ == "__main__":
-    unittest.main()
-
-
 class GovernmentCountTest(unittest.TestCase):
     def test_another_governments_levels_are_not_offered(self):
         """country_ownership_fraction counts every government's levels; the list holds it to the levels our
@@ -271,3 +266,7 @@ class GovernmentCountTest(unittest.TestCase):
         self.assertIn('value = "levels_owned_by_country(scope:te_pa_home)"', floor)
         self.assertIn("value = private_ownership_fraction", floor)
         self.assertIn("te_pa_pz_g_ours_floor", values)
+
+
+if __name__ == "__main__":
+    unittest.main()
