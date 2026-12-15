@@ -1521,7 +1521,7 @@ ship_mod_swarm_coordination_vessel_guns_high = {
 		ship_crew_damage_add = 160
 		ship_critical_hit_chance_add = 0.2
 		ship_vulnerability_add = 1
-		ship_screening_add = 56
+		ship_screening_add = 42
 	}
 	construction_goods = {
 		goods_input_ammunition_add = 815
