@@ -272,11 +272,7 @@ class GovernmentCountTest(unittest.TestCase):
         self.assertIn("te_pa_pz_g_ours_floor", values)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
-class PricingAndFavorWindowTest(unittest.TestCase):
+class PricingAndFavorTest(unittest.TestCase):
     def test_sell_uses_vanilla_privatization_price(self):
         """The owner, 2026-12-15: Sell matches what the investment pool pays to privatize in vanilla, a level's
         construction points (at least MIN_FAKE_CONSTRUCTION_COST) times PRIVATIZATION_PER_LEVEL_COST, read as defines."""
@@ -294,3 +290,8 @@ class PricingAndFavorWindowTest(unittest.TestCase):
         self.assertIn("te_pa_funds_cap", str(values["te_pa_pz_fv_base"]))
         for v in ("te_pa_pz_fv_window_cap", "te_pa_pz_fv_grant_cap", "te_pa_pz_fv_grant_per"):
             self.assertNotIn(v, values)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
