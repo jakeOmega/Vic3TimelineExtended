@@ -159,6 +159,28 @@ te_pa_pz_list_clear = {
 	te_pa_drop = { VAR = te_pa_pz_open_firm }
 }
 
+# Country scope (the player): the price paid, te_pa_pz_pay, comes in. The treasury takes what fits below its gold
+# reserve limit; the engine would drop the rest, so the rest goes to the investment pool (owner's pick, 2026-12-15;
+# the probe of 2026-12-14 saw a £1.73M sale add £0.71M to a treasury at its limit).
+te_pa_pz_pay_in = {
+	set_variable = { name = te_pa_pz_to_t value = var:te_pa_pz_pay }
+	if = {
+		limit = { var:te_pa_pz_to_t > te_pa_pz_treasury_room }
+		set_variable = { name = te_pa_pz_to_t value = te_pa_pz_treasury_room }
+	}
+	if = {
+		limit = { var:te_pa_pz_to_t > 0 }
+		add_treasury = var:te_pa_pz_to_t
+	}
+	set_variable = { name = te_pa_pz_to_p value = { value = var:te_pa_pz_pay subtract = var:te_pa_pz_to_t } }
+	if = {
+		limit = { var:te_pa_pz_to_p > 0 }
+		add_investment_pool = var:te_pa_pz_to_p
+	}
+	te_pa_drop = { VAR = te_pa_pz_to_t }
+	te_pa_drop = { VAR = te_pa_pz_to_p }
+}
+
 # Country scope (the player), scope:te_pa_pz_line the line: a line's Sell (TIER market), Discount (disc) or Grant
 # (grant), its ledger line VERB. The firm takes the tier's levels (te_pa_pz_k_<TIER>, read from its Funds now), pays the tier's price into the
 # treasury from its Funds (te_pa_spend_funds, USE works) and earns the tier's Favor (earned); a ledger line (VERB: 260,
@@ -198,7 +220,7 @@ te_pa_pz_do = {
 					te_pa_spend_funds = { AMOUNT = te_pa_pz_pay_value USE = works }
 					if = {
 						limit = { var:te_pa_spent ?= 1 }
-						root = { add_treasury = var:te_pa_pz_pay }
+						root = { te_pa_pz_pay_in = yes }
 					}
 				}
 				if = {

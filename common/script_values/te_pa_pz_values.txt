@@ -116,3 +116,11 @@ te_pa_pz_cost_disc = {
 te_pa_pz_pay_value = {
 	value = root.var:te_pa_pz_pay
 }
+
+# Country scope: how much more the treasury holds before the engine drops money over its gold reserve limit
+# (te_pa_pz_pay_in). A treasury in debt has room for the whole debt and the limit.
+te_pa_pz_treasury_room = {
+	value = gold_reserves_limit
+	subtract = gold_reserves
+	min = 0
+}

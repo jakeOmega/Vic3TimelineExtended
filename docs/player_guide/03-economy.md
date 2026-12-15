@@ -1455,7 +1455,7 @@ government's levels to the firm as it can pay for, at most 50 at a time:
 
 | Button | The firm pays | Favor |
 |---|---|---|
-| Sell | a level's construction cost at the market price, into your treasury | none |
+| Sell | a level's construction cost at the market price, into your treasury (past its gold reserve limit, into your investment pool) | none |
 | Discount | half of it | 2 for each 400 construction points moved, at most 15 |
 | Grant | nothing | 5 for each 400 construction points moved, at most 30 |
 
