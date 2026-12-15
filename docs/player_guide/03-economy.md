@@ -1457,9 +1457,13 @@ confirm:
 
 | Terms | The firm pays | Favor |
 |---|---|---|
-| Sell | a level's construction cost at the market price, into your treasury (past its gold reserve limit, into your investment pool) | none |
-| Discount | half of it | 2 for each 400 construction points moved, at most 15 |
-| Grant | nothing | 5 for each 400 construction points moved, at most 30 |
+| Sell | vanilla's privatization price, £250 for each construction point of a level, into your treasury (past its gold reserve limit, into your investment pool) | none |
+| Discount | half of it | 2 for each 400 construction points moved |
+| Grant | nothing | 5 for each 400 construction points moved |
+
+Favor counts double for a small firm (1% of your building levels or less) and
+half for a large one (4% or more). Privatizations earn one firm at most 30
+Favor in 5 years, counted from the first that earned it, whatever the terms.
 
 The firm pays from its Funds above a year's upkeep, so a firm short of Funds
 takes fewer levels. The building

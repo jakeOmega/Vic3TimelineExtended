@@ -1,18 +1,48 @@
 ﻿# Private Actors: Directed Privatization's numbers (docs/systems/mod_systems/private_actors.md § Directed
 # Privatization). Every figure is a first guess (the owner's brief of 2026-12-14 leaves the tuning to the builder).
 
-# A discounted sale's share of the market cost.
+# A discounted sale's share of the full price (a level's construction points × NEconomy PRIVATIZATION_PER_LEVEL_COST,
+# vanilla's privatization price: te_pa_pz_line_new).
 te_pa_pz_disc_share = 0.5
-# Favor a level earns, a level being te_pa_pz_unit_pts construction points (a medium building's), and the most one
-# transfer earns: none at the market rate, some at a discount, more as a grant. Earned Favor, so it restarts the fade's
-# grace (te_pa_fv_why_restarts_earned).
+# Favor a level earns, a level being te_pa_pz_unit_pts construction points (a medium building's): none at the full
+# price, some at a discount, more as a grant, times the firm's size factor (te_pa_pz_fv_size). Earned Favor, so it
+# restarts the fade's grace (te_pa_fv_why_restarts_earned).
 te_pa_pz_unit_pts = 400
 te_pa_pz_fv_disc_per = 2
-te_pa_pz_fv_disc_cap = 15
 te_pa_pz_fv_grant_per = 5
-te_pa_pz_fv_grant_cap = 30
 te_pa_pz_fv_market_per = 0
-te_pa_pz_fv_market_cap = 0
+# The most Favor privatizations earn one firm in a window of 5 years (the years are a literal in te_pa_pz_do), on all
+# terms together. The window opens at the first transfer that earns Favor (the firm's timed te_pa_pz_fv_win), and the
+# firm's te_pa_pz_fv_got counts what it has earned in it. It replaced a cap of 30 a transfer, which splitting a grant
+# into transfers of 6 levels got around (the owner, 2026-12-15).
+te_pa_pz_fv_window_cap = 30
+
+# Company scope (the firm). Favor counts for more to a small firm than to a large one: its share of its country's
+# building levels (te_pa_funds_level_share) against 2%, inverted and held to 0.5-2 (the owner, 2026-12-15: a grant
+# of 10 levels is a bigger deal to a tiny firm than to a giant). A firm with 1% of the levels or fewer earns twice the
+# base, one with 4% or more half.
+te_pa_pz_fv_size_ref = 0.02
+te_pa_pz_fv_size = {
+	value = te_pa_pz_fv_size_ref
+	divide = {
+		value = te_pa_funds_level_share
+		min = 0.001
+	}
+	min = 0.5
+	max = 2
+}
+# Company scope (the firm). The Favor privatizations can still earn it in the open window: all of it when none is open.
+te_pa_pz_fv_room = {
+	value = te_pa_pz_fv_window_cap
+	if = {
+		limit = {
+			has_variable = te_pa_pz_fv_win
+			has_variable = te_pa_pz_fv_got
+		}
+		subtract = var:te_pa_pz_fv_got
+	}
+	min = 0
+}
 
 # Country scope. A construction point's price: the construction good's (te_construction_market_price: its market price,
 # scaled as construction costs are), or under direct construction, which has no market for it, its base price scaled the
@@ -62,7 +92,7 @@ te_pa_pz_dom_private_value = {
 
 # A line's scope (te_pa_pz_effects.txt: var:te_pa_pz_firm, _state, _bt, _lv, _g, _pts, _cost, stored at the list's
 # click). What the firm can spend (its Funds above its reserve, te_pa_st_reserve_value), and the levels each tier moves:
-# all the government's (no more than te_pa_pz_k_max) as a grant, and as many as its Funds buy at the market rate or at
+# all the government's (no more than te_pa_pz_k_max) as a grant, and as many as its Funds buy at the full price or at
 # the discount.
 te_pa_pz_room = {
 	value = var:te_pa_pz_firm.te_pa_v_funds
@@ -164,7 +194,7 @@ te_pa_pz_pv_share = {
 		value = 0
 	}
 }
-# A level's market cost and construction points, the chosen line's.
+# A level's price and construction points, the chosen line's.
 te_pa_pz_pv_cost = {
 	value = 0
 	var:te_pa_pz_sel ?= { add = var:te_pa_pz_cost }
@@ -186,8 +216,6 @@ te_pa_pz_pv_fv = {
 		multiply = te_pa_pz_pv_pts
 		divide = te_pa_pz_unit_pts
 		multiply = te_pa_pz_fv_disc_per
-		max = te_pa_pz_fv_disc_cap
-		round = yes
 	}
 	else_if = {
 		limit = { var:te_pa_pz_tier ?= 3 }
@@ -195,9 +223,14 @@ te_pa_pz_pv_fv = {
 		multiply = te_pa_pz_pv_pts
 		divide = te_pa_pz_unit_pts
 		multiply = te_pa_pz_fv_grant_per
-		max = te_pa_pz_fv_grant_cap
-		round = yes
 	}
+	var:te_pa_pz_sel ?= {
+		var:te_pa_pz_firm ?= {
+			multiply = te_pa_pz_fv_size
+			max = te_pa_pz_fv_room
+		}
+	}
+	round = yes
 }
 te_pa_pz_pv_to_t = {
 	value = te_pa_pz_pv_pay
