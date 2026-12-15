@@ -32,7 +32,8 @@ remove cultures late in the game, when pop counts are highest and the game is sl
 ## 2. What the owner decided (2026-12-14)
 
 1. **A fourth tier for cross-family merges, gated on a new technology, Universal Translation** (era 11, after
-   Generative AI). Translation is necessary, not sufficient: every gate the other tiers have still applies (hold,
+   Globalization and Social Media; it was Generative AI until 2026-12-15, a production technology the society tree
+   could not draw a line from). Translation is necessary, not sufficient: every gate the other tiers have still applies (hold,
    acceptance, standard of living, years together).
 2. **The technology also narrows the language gap in acceptance** everywhere, for whoever researches it (§ 4).
 3. **Years together count before the technology.** The owner: "if you've had a European Union for 80 years when you
@@ -90,7 +91,7 @@ A merge has one of three **shapes**:
 
 ## 4. Universal Translation
 
-- `universal_translation`, era 11, category society, unlocked by Generative AI (era 10). Real-time translation in
+- `universal_translation`, era 11, category society, unlocked by Globalization and Social Media (era 9; Generative AI until 2026-12-15), and it unlocks the Ubiquitous Translation language law (Machine Learning until then). Real-time translation in
   every earpiece and on every screen, cheap enough that the language a person was raised in stops deciding whom they
   can work, study or argue with. It opens tier 4.
 - **Modifier:** `country_acceptance_no_shared_language_trait_add = 10` and
