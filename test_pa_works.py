@@ -115,7 +115,8 @@ class PlacingTest(unittest.TestCase):
         place = block(text(EFFECTS), "te_pa_wk_place_at")
         order = [place.index(s) for s in ("name = te_pa_wk_l0 value = scope:te_pa_wk_b.level",
                                           "name = te_pa_pz_fc value = 1",
-                                          "te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }",
+                                          "name = te_pa_pz_fp value = $P$",
+                                          "te_pa_gen_pz_firm_write = yes",
                                           "subtract = scope:te_pa_wk_b.level add = 1",
                                           "value = var:te_pa_pz_c add = 1")]
         self.assertEqual(order, sorted(order))
@@ -127,11 +128,12 @@ class PlacingTest(unittest.TestCase):
         pick = block(src, "te_pa_gen_wk_pick")
         place = block(src, "te_pa_gen_wk_place")
         index = {b: n for n, b in enumerate(buildings, start=1)}
+        pair = gen.pair_numbers(firms)
         for company, types in firms:
             for b in types:
                 r = "yes" if b in rural else "no"
                 self.assertIn(f"te_pa_wk_try = {{ B = {b} N = {index[b]} R = {r} }}", pick)
-                self.assertIn(f"te_pa_wk_place_at = {{ TYPE = {company} B = {b} }}", place)
+                self.assertIn(f"te_pa_wk_place_at = {{ B = {b} P = {pair[company, b]} }}", place)
         self.assertIn("building_iron_mine", rural)
         self.assertNotIn("building_steel_mill", rural)
 

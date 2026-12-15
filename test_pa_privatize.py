@@ -46,13 +46,18 @@ class GeneratedTest(unittest.TestCase):
     def test_every_eligible_type_is_scanned_and_given(self):
         firms, buildings, _rural = gen.sectors_and_buildings(state())
         index = {b: n for n, b in enumerate(buildings, start=1)}
+        pair = gen.pair_numbers(firms)
         src = text(GEN_EFFECTS)
         scan, give = block(src, "te_pa_gen_pz_scan"), block(src, "te_pa_gen_pz_give")
+        firm_write, gov_write = block(src, "te_pa_gen_pz_firm_write"), block(src, "te_pa_gen_pz_gov_write")
         for company, types in firms:
             for b in types:
                 self.assertIn(f"te_pa_pz_line_new = {{ B = {b} N = {index[b]} }}", scan)
                 self.assertIn(f"var:te_pa_pz_bt_n ?= {index[b]} }} scope:te_pa_pz_st = {{ te_pa_pz_move = "
-                              f"{{ TYPE = {company} B = {b} }}", give)
+                              f"{{ B = {b} P = {pair[company, b]} N = {index[b]} }}", give)
+                self.assertIn(f"root.var:te_pa_pz_fp ?= {pair[company, b]} }} te_pa_pz_firm_to = "
+                              f"{{ TYPE = {company} B = {b} }}", firm_write)
+                self.assertIn(f"root.var:te_pa_pz_gb ?= {index[b]} }} te_pa_pz_gov_to = {{ B = {b} }}", gov_write)
         for b in gen.EXCLUDED:
             self.assertNotIn(f"B = {b} ", src, f"{b} is excluded ({gen.EXCLUDED[b]})")
 
@@ -66,6 +71,32 @@ class GeneratedTest(unittest.TestCase):
             self.assertIn(f"type = $TYPE$ country = scope:te_pa_home levels = {n} }}", src)
         for n in gov:
             self.assertIn(f"country = {{ country = scope:te_pa_home levels = {n} }}", src)
+
+    def test_each_ladder_has_one_call_site_a_pair_or_type(self):
+        # The load cost (gen_pa_privatize.F_MAX's comment): a parameterized effect is expanded at every call site, so
+        # the 10,001-branch ladders are called only from the two generated writes, once a pair and once a type.
+        firms, buildings, _rural = gen.sectors_and_buildings(state())
+        src = text(GEN_EFFECTS)
+        firm_calls = src.count("te_pa_pz_firm_to = { TYPE")
+        gov_calls = src.count("te_pa_pz_gov_to = { B")
+        self.assertEqual(firm_calls, len(gen.pair_numbers(firms)))
+        self.assertEqual(firm_calls, block(src, "te_pa_gen_pz_firm_write").count("te_pa_pz_firm_to"))
+        self.assertEqual(gov_calls, len(buildings))
+        self.assertEqual(gov_calls, block(src, "te_pa_gen_pz_gov_write").count("te_pa_pz_gov_to"))
+        for path in (ROOT / "common").rglob("*.txt"):
+            if path.name == gen.EFFECTS_OUT.name:
+                continue
+            body = path.read_text(encoding="utf-8-sig")
+            self.assertNotIn("te_pa_pz_firm_to = {", body, path.name)
+            self.assertNotIn("te_pa_pz_gov_to = {", body, path.name)
+        # what the game expands at load, in ladder branches; 2026-12-15's hang was about 40 million
+        self.assertLess(firm_calls * (gen.F_MAX + 1) + gov_calls * (gen.G_MAX + 1), 8_000_000)
+
+    def test_ladder_groups_cover_each_number_once(self):
+        body = "\n".join(gen.ladder("v", [(n, f"x = {n}") for n in range(0, 251)], group=100))
+        self.assertEqual(re.findall(r"root\.var:v <= (\d+) \}", body), ["99", "199", "250"])
+        self.assertEqual([int(n) for n in re.findall(r"\?= (\d+) \}", body)], list(range(0, 251)))
+        self.assertTrue(body.startswith("\tif = {\n\t\tlimit = { root = { has_variable = v } }"))
 
     def test_bounds_agree(self):
         values = parse(str(gen.VALUES_OUT))
@@ -161,12 +192,12 @@ class ReadAndSetTest(unittest.TestCase):
                        "name = te_pa_pz_gc value = { value = var:te_pa_pz_g0 subtract = var:te_pa_pz_k }"):
             self.assertIn(needle, src)
         # the reads come after the calls they read, in order
-        order = [src.index(s) for s in ("te_pa_pz_l0 value", "te_pa_pz_gov_to", "te_pa_pz_l1 value",
-                                          "root.var:te_pa_pz_g0 >= 1", "te_pa_pz_firm_to", "te_pa_pz_l2 value")]
+        order = [src.index(s) for s in ("te_pa_pz_l0 value", "te_pa_gen_pz_gov_write = yes", "te_pa_pz_l1 value",
+                                          "root.var:te_pa_pz_g0 >= 1", "te_pa_gen_pz_firm_write = yes", "te_pa_pz_l2 value")]
         self.assertEqual(order, sorted(order))
         # where the government reads no block of ours, the firm's block is never touched and nothing is written back
         rest = src[src.index("\t\telse = {", src.index("root.var:te_pa_pz_g0 >= 1")):src.index("TE_PA_PZ_NO_BLOCK")]
-        self.assertNotIn("_to = {", rest)
+        self.assertNotIn("_write = yes", rest)
         self.assertIn("te_pa_pz_site_ok = { B = $B$ }", src)
 
 

@@ -59,7 +59,8 @@ te_pa_pz_line_new = {
 }
 
 # State scope (the line's state; ROOT and scope:te_pa_home the government, scope:te_pa_act_firm the firm), from
-# te_pa_gen_pz_give: firm type TYPE, building type B. The site is read again (te_pa_pz_site_ok). Then the government's
+# te_pa_gen_pz_give: building type B, P the firm/building pair's number and N the building type's (for the two
+# writes, te_pa_gen_pz_firm_write and _gov_write). The site is read again (te_pa_pz_site_ok). Then the government's
 # count G and the firm's C are read in two calls each (the brief's Addendum; the probe in docs/testing/probes/pa_two_call/
 # passed on 2026-12-14): the government's block set to 1 moves the level by 1 - G, so G = L0 - L1 + 1, and the firm's
 # the same. The firm takes k, root's te_pa_pz_k_want or fewer (no more than G, nor than te_pa_pz_f_max - C), and the two
@@ -87,8 +88,11 @@ te_pa_pz_move = {
 		root = {
 			set_variable = { name = te_pa_pz_l0 value = scope:te_pa_pz_b.level }
 			set_variable = { name = te_pa_pz_gc value = 1 }
+			# the pair's and the building type's numbers, for the two writes (te_pa_gen_pz_firm_write, _gov_write)
+			set_variable = { name = te_pa_pz_fp value = $P$ }
+			set_variable = { name = te_pa_pz_gb value = $N$ }
 		}
-		te_pa_pz_gov_to = { B = $B$ }
+		te_pa_gen_pz_gov_write = yes
 		b:$B$ = { save_scope_as = te_pa_pz_b }
 		root = {
 			set_variable = { name = te_pa_pz_l1 value = scope:te_pa_pz_b.level }
@@ -97,7 +101,7 @@ te_pa_pz_move = {
 		if = {
 			limit = { root.var:te_pa_pz_g0 >= 1 }
 			root = { set_variable = { name = te_pa_pz_fc value = 1 } }
-			te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+			te_pa_gen_pz_firm_write = yes
 			b:$B$ = { save_scope_as = te_pa_pz_b }
 			root = {
 				set_variable = { name = te_pa_pz_l2 value = scope:te_pa_pz_b.level }
@@ -107,8 +111,8 @@ te_pa_pz_move = {
 				set_variable = { name = te_pa_pz_fc value = { value = var:te_pa_pz_c add = var:te_pa_pz_k } }
 				set_variable = { name = te_pa_pz_gc value = { value = var:te_pa_pz_g0 subtract = var:te_pa_pz_k } }
 			}
-			te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
-			te_pa_pz_gov_to = { B = $B$ }
+			te_pa_gen_pz_firm_write = yes
+			te_pa_gen_pz_gov_write = yes
 			if = {
 				limit = { root.var:te_pa_pz_k >= 1 }
 				root = { set_variable = { name = te_pa_pz_moved value = var:te_pa_pz_k } }
@@ -313,6 +317,8 @@ te_pa_pz_do = {
 		te_pa_drop = { VAR = te_pa_pz_k }
 		te_pa_drop = { VAR = te_pa_pz_fc }
 		te_pa_drop = { VAR = te_pa_pz_gc }
+		te_pa_drop = { VAR = te_pa_pz_fp }
+		te_pa_drop = { VAR = te_pa_pz_gb }
 		te_pa_drop = { VAR = te_pa_pz_c }
 		te_pa_drop = { VAR = te_pa_pz_l0 }
 		te_pa_drop = { VAR = te_pa_pz_l1 }
