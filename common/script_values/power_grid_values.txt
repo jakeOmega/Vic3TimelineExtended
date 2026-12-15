@@ -1229,6 +1229,28 @@ te_grid_tab_profitable_disp = {
 	}
 }
 
+# Country scope: its states whose station is privately held, for Renationalize
+# Stations (2026-12-15): stored at the run's end with the rest, and again by
+# the button's effect, so the tab walks no states a frame.
+te_grid_tab_private_live = {
+	value = 0
+	every_scope_state = {
+		limit = { te_grid_state_has_private_station = yes }
+		add = 1
+	}
+}
+
+te_grid_tab_private_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_grid_tab_private }
+		value = var:te_grid_tab_private
+	}
+	else = {
+		value = te_grid_tab_private_live
+	}
+}
+
 # The net: profits less losses, negative when the stations cost the country.
 te_grid_tab_net_disp = {
 	value = te_grid_tab_profit_disp

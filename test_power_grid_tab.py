@@ -646,7 +646,7 @@ class StoredFlowsTest(unittest.TestCase):
     for (no station, or a save from before the store until its first run)
     reads the live one, as before."""
 
-    FLOWS = ("sent", "senders", "received", "receivers", "cost", "costly", "profit", "profitable")
+    FLOWS = ("sent", "senders", "received", "receivers", "cost", "costly", "profit", "profitable", "private")
 
     def setUp(self):
         self.values = _no_comments(_read(VALUES))
@@ -1249,6 +1249,50 @@ class IdleReasonTest(unittest.TestCase):
         self.assertIn("ScriptValue('te_grid_idle_reason_disp'), '(CFixedPoint)0' )", section)
         # The table's header keeps the legend alone: it has no State.
         self.assertNotIn("te_grid_why", self.loc["TE_STATE_GRID_ROW_MODE_TT"])
+
+
+class RenationalizeTest(unittest.TestCase):
+    """Renationalize Stations (owner, 2026-12-15): the engine won't nationalize a station, so a
+    button in Next Steps rebuilds each privately held one as the government's, shown only while
+    there is one and the economy isn't Laissez-Faire."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _read(GUI)
+        cls.loc = _all_loc()
+        cls.effects = _read(EFFECTS)
+        cls.sgui = _read(os.path.join(REPO, "common", "scripted_guis", "te_grid_sguis.txt"))
+        cls.triggers = _read(os.path.join(REPO, "common", "scripted_triggers", "power_grid_triggers.txt"))
+
+    @staticmethod
+    def _squash(text):
+        return re.sub(r"\s+", " ", re.sub(r"#[^\n]*", "", text))
+
+    def test_the_button_is_the_players_own(self):
+        panel = _type_body(self.gui, "te_grid_next_panel")
+        self.assertIn("using = te_own_country_only", panel)
+        self.assertIn("GetScriptedGui('te_grid_renationalize_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )", panel)
+        self.assertIn('visible = "[GetScriptedGui(\'te_grid_renationalize_sgui\').IsShown(', panel)
+        for key in ("te_grid_private_header", "te_grid_private_count", "te_grid_private_line",
+                    "te_grid_private_button", "te_grid_renationalize_effect_tt"):
+            self.assertIn(key, self.loc)
+
+    def test_shown_while_a_station_is_private_and_not_laissez_faire(self):
+        sgui = self._squash(_txt_block(self.sgui, "te_grid_renationalize_sgui"))
+        self.assertIn("is_shown = { te_grid_tab_private_disp > 0 NOT = { has_law = law_type:law_laissez_faire } }", sgui)
+        self.assertIn("custom_tooltip = { text = te_grid_renationalize_effect_tt te_grid_renationalize_effect = yes }", sgui)
+        trig = self._squash(_txt_block(self.triggers, "te_grid_state_has_private_station"))
+        self.assertIn("country_ownership_fraction < 0.995", trig)
+
+    def test_each_is_rebuilt_as_the_governments_with_its_order(self):
+        eff = self._squash(_txt_block(self.effects, "te_grid_renationalize_effect"))
+        self.assertIn("limit = { te_grid_state_has_private_station = yes } remove_building = building_grid_transfer_station "
+                      "create_building = { building = building_grid_transfer_station "
+                      "add_ownership = { country = { country = owner levels = 1 } } } te_grid_set_order_again_effect = yes", eff)
+        self.assertIn("set_variable = { name = te_grid_tab_private value = te_grid_tab_private_live }", eff)
+        again = self._squash(_txt_block(self.effects, "te_grid_set_order_again_effect"))
+        self.assertIn("te_grid_apply_station_modifiers_effect = yes", again)
+        self.assertNotIn("te_grid_power_rate value", again)
 
 
 if __name__ == "__main__":

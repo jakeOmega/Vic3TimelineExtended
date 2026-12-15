@@ -512,6 +512,7 @@ te_grid_store_tab_flows_effect = {
 	set_variable = { name = te_grid_tab_costly value = te_grid_tab_costly_live }
 	set_variable = { name = te_grid_tab_profit value = te_grid_tab_profit_live }
 	set_variable = { name = te_grid_tab_profitable value = te_grid_tab_profitable_live }
+	set_variable = { name = te_grid_tab_private value = te_grid_tab_private_live }
 }
 
 # Country scope, a country of the last run's record (te_grid_record_clear_effect):
@@ -549,6 +550,10 @@ te_grid_clear_tab_flows_effect = {
 	if = {
 		limit = { has_variable = te_grid_tab_profitable }
 		remove_variable = te_grid_tab_profitable
+	}
+	if = {
+		limit = { has_variable = te_grid_tab_private }
+		remove_variable = te_grid_tab_private
 	}
 }
 
@@ -3253,5 +3258,44 @@ te_grid_throughput_selfcheck_effect = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN grid_throughput (a station staffed=[SCOPE.ScriptValue('te_grid_chk_occupancy_g')|2] with throughput=[SCOPE.ScriptValue('te_grid_chk_throughput_read_g')|3] moved [SCOPE.ScriptValue('te_grid_chk_throughput_share_g')|3] of ordered=[SCOPE.ScriptValue('te_grid_chk_ordered_g')|0] over its throughput and staffing, outside 0.975 to 1.025: near 1 over 1 plus the throughput, the read isn't what cuts the lines; low, a shortage that began last week; see docs/testing/power-grid-playtest.md)"
 		}
+	}
+}
+
+# Country scope, from Renationalize Stations (te_grid_renationalize_sgui,
+# owner, 2026-12-15). The engine won't nationalize a station, so each one
+# held privately in its states is demolished and built again at once, every
+# level its owner's government's. The new building starts with no staff and
+# hires again (its job attractiveness is 5x), and its owners get nothing for
+# it. Its grid variables are the state's and stay; this month's order is set
+# again on the new building from them (te_grid_set_order_again_effect), so the
+# grid keeps its flow.
+te_grid_renationalize_effect = {
+	every_scope_state = {
+		limit = { te_grid_state_has_private_station = yes }
+		remove_building = building_grid_transfer_station
+		create_building = {
+			building = building_grid_transfer_station
+			add_ownership = { country = { country = owner levels = 1 } }
+		}
+		te_grid_set_order_again_effect = yes
+	}
+	set_variable = { name = te_grid_tab_private value = te_grid_tab_private_live }
+}
+
+# State scope, a state whose station was just built again. Puts this month's
+# order back on it, as te_grid_set_station_flow_effect set it, from the
+# state's stored order (te_grid_command, its rate and efficiency); a station
+# with no order yet waits for the next run, as a new one does.
+te_grid_set_order_again_effect = {
+	if = {
+		limit = {
+			has_variable = te_grid_flow
+			has_variable = te_grid_command
+		}
+		set_local_variable = { name = te_grid_upload_mult value = te_grid_upload_mult_value }
+		set_local_variable = { name = te_grid_upload_power_mult value = te_grid_upload_power_mult_value }
+		set_local_variable = { name = te_grid_download_mult value = te_grid_download_mult_value }
+		set_local_variable = { name = te_grid_download_supply_mult value = te_grid_download_supply_mult_value }
+		te_grid_apply_station_modifiers_effect = yes
 	}
 }

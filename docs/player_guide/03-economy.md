@@ -648,6 +648,11 @@ soon as it has a station. In Reach lists the countries whose stations could
 join yours but aren't your grid partners, each with a Draft Treaty button that
 opens a treaty draft with them; add a Grid Interconnection Agreement to it to
 join your grids.
+Private Stations shows up while companies or investors own any of your
+stations and your economy isn't Laissez-Faire. The game won't nationalize a
+station, so its Renationalize button demolishes each one and builds it again at
+once as your government's. The owners get nothing, and the new stations hire
+their staff again.
 
 A station's building panel shows its own grid in brief, and when the station
 moves nothing, the reason, with a button to the tab. National Info shows
