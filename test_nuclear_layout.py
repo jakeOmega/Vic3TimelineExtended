@@ -917,11 +917,12 @@ class LabelBudgetTest(unittest.TestCase):
     def test_the_lists(self):
         det, prog = _read(DETERRENCE), _read(PROGRAM)
         wc = _type_body(det, "nd_world_crisis_row")
-        # Narrowed for the Back / Withdraw cell (crisis backers, 2026-12-01).
+        # Two lines (owner, 2026-12-15): the stage and danger on the first,
+        # what it is over and Back threat / Withdraw on the second.
         self._fits(["nd_wc_item_stage"], 122, ROW, "world crisis stage")
-        self._fits(["nd_wc_item_danger"], 142, ROW, "world crisis danger")
-        self._fits(["nd_wc_btn_back", "nd_wc_btn_withdraw"], 80, ROW, "world crisis button")
-        for key, width in zip(re.findall(r'text = "(\w+)"', _type_body(det, "nd_world_crisis_head")), (108, 122, 142)):
+        self._fits(["nd_wc_item_danger"], 230, ROW, "world crisis danger")
+        self._fits(["nd_wc_btn_back", "nd_wc_btn_withdraw"], 110, ROW, "world crisis button")
+        for key, width in zip(re.findall(r'text = "(\w+)"', _type_body(det, "nd_world_crisis_head")), (108, 122, 230)):
             self._fits([key], width, ROW, "world crisis head")
         self.assertIn("size = { 122 28 }", wc)
         self._fits(["nuclear_program_power_estimate"], 80, ROW, "power estimate")
@@ -1803,7 +1804,7 @@ class TooltipKeysTest(unittest.TestCase):
     entry and no player (the root is the shown country), and nothing of the
     true count. The private sections' breakdowns are not asked there at all."""
 
-    PUBLIC = {"nd_taboo_breakdown_sgui", "nd_world_crisis_item_detail_sgui"}
+    PUBLIC = {"nd_taboo_breakdown_sgui", "nd_world_crisis_item_detail_sgui", "nd_world_crisis_over_sgui"}
     PRIVATE = {"nd_risk_breakdown_sgui", "nd_crisis_pressure_breakdown_sgui", "nd_crisis_danger_breakdown_sgui",
                "nd_crisis_next_pressure_sgui", "nd_reach_list_sgui", "nd_plan_enemy_sgui", "nd_crisis_opponent_sgui",
                "nd_last_crisis_sgui", "nd_home_list_sgui", "nd_home_footer_sgui", "nd_posture_sgui",

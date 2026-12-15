@@ -2470,7 +2470,7 @@ class TestWorldCrises(unittest.TestCase):
             self.assertIn("is_valid = { always = no }", body, name)
             self.assertIn("ai_is_valid = { always = no }", body, name)
             self.assertIn(name, self.gui, f"{name} is never drawn")
-        self.assertIn("custom_tooltip_no_bullet = nd_wc_detail_dispute", block(self.sguis, "nd_world_crisis_item_detail_sgui"))
+        self.assertIn("nd_wc_over_line = yes", block(self.sguis, "nd_world_crisis_item_detail_sgui"))
 
     def test_the_slots_are_gone(self):
         for old in ("nd_world_crisis_row_sgui", "nd_world_crisis_detail_sgui", "nd_world_crisis_slot_live",

@@ -2135,6 +2135,128 @@ nd_world_crises_refresh = {
 	}
 }
 
+# Issuer scope, display only: what the crisis is over, in one line naming the
+# countries (nd_wc_over_* in te_miscellaneous_l_english.yml). A World Crises
+# row draws it under its flags (nd_world_crisis_over_sgui) and its hover
+# opens with it (nd_world_crisis_item_detail_sgui). A guarantee or a strike on
+# a protégé names the protected country, nd_crisis_beneficiary, which
+# nd_crisis_classify_dispute keeps; the code alone ("A guarantee") left the
+# player asking whose (owner, 2026-12-15). Each named line is guarded by its
+# scope, and falls back to the dispute's word.
+nd_wc_over_line = {
+	save_temporary_scope_as = nd_wc_over_self
+	if = {
+		limit = { exists = var:nd_crisis_opponent }
+		var:nd_crisis_opponent = { save_temporary_scope_as = nd_wc_over_target }
+	}
+	if = {
+		limit = {
+			has_variable = nd_crisis_beneficiary
+			exists = var:nd_crisis_beneficiary
+		}
+		var:nd_crisis_beneficiary = { save_temporary_scope_as = nd_wc_over_ben }
+	}
+	if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 3
+			exists = scope:nd_wc_over_ben
+			scope:nd_wc_over_ben = { is_direct_subject_of = scope:nd_wc_over_self }
+		}
+		custom_tooltip_no_bullet = nd_wc_over_3_umbrella
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 3
+			exists = scope:nd_wc_over_ben
+		}
+		custom_tooltip_no_bullet = nd_wc_over_3
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 6
+			exists = scope:nd_wc_over_target
+			exists = scope:nd_wc_over_ben
+		}
+		custom_tooltip_no_bullet = nd_wc_over_6_ben
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 1
+		}
+		custom_tooltip_no_bullet = nd_wc_over_1
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 2
+		}
+		custom_tooltip_no_bullet = nd_wc_over_2
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 4
+			exists = scope:nd_wc_over_target
+		}
+		custom_tooltip_no_bullet = nd_wc_over_4
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 5
+			exists = scope:nd_wc_over_target
+		}
+		custom_tooltip_no_bullet = nd_wc_over_5
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 6
+			exists = scope:nd_wc_over_target
+		}
+		custom_tooltip_no_bullet = nd_wc_over_6
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 7
+			exists = scope:nd_wc_over_target
+		}
+		custom_tooltip_no_bullet = nd_wc_over_7
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 8
+			exists = scope:nd_wc_over_target
+		}
+		custom_tooltip_no_bullet = nd_wc_over_8
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 9
+			exists = scope:nd_wc_over_target
+		}
+		custom_tooltip_no_bullet = nd_wc_over_9
+	}
+	else_if = {
+		limit = {
+			has_variable = nd_crisis_dispute
+			var:nd_crisis_dispute = 10
+			exists = scope:nd_wc_over_target
+		}
+		custom_tooltip_no_bullet = nd_wc_over_10
+	}
+	else = {
+		custom_tooltip_no_bullet = nd_wc_detail_dispute
+	}
+}
+
 # Any scope: the parentless store that holds the panel's world lists
 # (nd_crises here, nd_powers in update_nuclear_powers_ranking). One container
 # for the whole world, reached through global_var:nd_lists_store, as the

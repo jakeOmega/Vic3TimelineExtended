@@ -823,11 +823,16 @@ types nuclear_deterrence_widget_types
 	### flags give each name on hover and open the country on a click. The row's
 	### hover, rooted at the issuer, names both and gives the dispute, the clock,
 	### talks, a guarantor and a private warning. A crisis of ours is tinted.
-	### A crisis we back is tinted lighter, and the last cell is our Back or
-	### Withdraw (design 2026-12-01 §8), the player's own.
-	### 6 + 40 + 4 + 20 + 4 + 40 + 4 + 122 + 4 + 142 + 4 + 84 + 6 = 480.
+	### A crisis we back is tinted lighter.
+	### Two lines (owner, 2026-12-15: crises are rare, so a row may take the
+	### room). The first is the state of it: the flags, the stage and the
+	### danger, 6 + 40 + 4 + 20 + 4 + 40 + 4 + 122 + 4 + 230 + 6 = 480. The
+	### second says what it is over, naming the protected country in a
+	### guarantee crisis (nd_world_crisis_over_sgui), and holds our Back threat
+	### or Withdraw (design 2026-12-01 §8), the player's own:
+	### 6 + 350 + 4 + 114 + 6 = 480.
 	type nd_world_crisis_row = widget {
-		size = { 480 30 }
+		size = { 480 60 }
 		tooltip = "[GetScriptedGui('nd_world_crisis_item_detail_sgui').ExecuteTooltip( GuiScope.SetRoot( State.GetOwner.MakeScope ).End )]"
 
 		icon = {
@@ -843,12 +848,12 @@ types nuclear_deterrence_widget_types
 			color = { 0.9 0.75 0.35 0.1 }
 			visible = "[And( Country.IsLocalPlayer, GetScriptedGui('nd_world_crisis_backing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End ) )]"
 		}
+		### The first line: who threatens whom, the stage, the danger.
 		flowcontainer = {
 			direction = horizontal
 			ignoreinvisible = yes
 			spacing = 4
-			position = { 6 0 }
-			parentanchor = vcenter
+			position = { 6 1 }
 
 			widget = {
 				size = { 40 28 }
@@ -886,7 +891,7 @@ types nuclear_deterrence_widget_types
 				text = "nd_wc_item_stage"
 			}
 			textbox = {
-				size = { 142 28 }
+				size = { 230 28 }
 				align = right|nobaseline
 				using = te_nuclear_fontsize_row
 				parentanchor = vcenter
@@ -894,17 +899,35 @@ types nuclear_deterrence_widget_types
 				alwaystransparent = yes
 				text = "nd_wc_item_danger"
 			}
-			### Back or Withdraw (design 2026-12-01 §8): the player's own
+		}
+		### The second line: what it is over, and our Back threat or Withdraw.
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+			position = { 6 31 }
+
+			textbox = {
+				size = { 350 28 }
+				align = left|nobaseline
+				using = te_nuclear_fontsize_row
+				parentanchor = vcenter
+				elide = right
+				alwaystransparent = yes
+				default_format = "#lore"
+				text = "[GetScriptedGui('nd_world_crisis_over_sgui').ExecuteTooltip( GuiScope.SetRoot( State.GetOwner.MakeScope ).End )]"
+			}
+			### Back threat or Withdraw (design 2026-12-01 §8): the player's own
 			### (te_own_country_only), a fixed slot whether the button shows
 			### or not. Greyed with the failing line when we cannot back.
 			widget = {
 				using = te_own_country_only
-				size = { 84 28 }
+				size = { 114 28 }
 				parentanchor = vcenter
 
 				button = {
 					using = default_button_action
-					size = { 80 26 }
+					size = { 110 26 }
 					parentanchor = center
 					datacontext = "[GetScriptedGui('nd_world_crisis_back_sgui')]"
 					visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'nd_wc_row_issuer', State.GetOwner.MakeScope ).End )]"
@@ -920,7 +943,7 @@ types nuclear_deterrence_widget_types
 		}
 	}
 
-	### World Crises' column heads, in its rows' cells.
+	### World Crises' column heads, over the rows' first line.
 	type nd_world_crisis_head = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -946,17 +969,13 @@ types nuclear_deterrence_widget_types
 			text = "nd_wc_head_stage"
 		}
 		textbox = {
-			size = { 142 24 }
+			size = { 230 24 }
 			align = right|nobaseline
 			using = te_nuclear_fontsize_row
 			parentanchor = vcenter
 			elide = right
 			default_format = "#lore"
 			text = "nd_wc_head_danger"
-		}
-		### Over the Back / Withdraw cell.
-		widget = {
-			size = { 84 24 }
 		}
 	}
 
