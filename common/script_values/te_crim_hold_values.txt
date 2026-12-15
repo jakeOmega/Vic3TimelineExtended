@@ -24,13 +24,13 @@ te_crim_h_base_cbo = 20
 # Pipeline's; what a point of Enforcement takes off each
 te_crim_h_opp_crk = 0.4
 te_crim_h_opp_cpl = 0.6
-te_crim_h_enf = 0.3
+te_crim_h_enf = 0.6
 # Bought Officials: the Policing law's room for them (Local Police, Private Policing, No Police), and what a point of
 # the courts' and internal security's Enforcement takes off
 te_crim_h_law_local = 15
 te_crim_h_law_private = 10
 te_crim_h_law_none = 5
-te_crim_h_courts = 1
+te_crim_h_courts = 2
 
 # The stage ladder (capacity 0-100): Organized from cap_org, Armed from cap_arm with Heat at heat_arm; falls below the
 # lower marks
@@ -330,6 +330,7 @@ te_crim_aim_s1 = {
 }
 te_crim_aim_s2 = {
 	value = te_crim_v_enf
+	multiply = 2	# Enforcement's terms were halved on 2026-12-15; the aim weighs it as before
 	if = { limit = { var:te_crim_aim ?= 2 } add = te_crim_aim_held }
 }
 te_crim_aim_s3 = {

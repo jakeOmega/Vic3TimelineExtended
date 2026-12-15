@@ -404,7 +404,7 @@ entry, in no country's journal.
 - **The twenty-second pass's one** (2026-12-11, Private Actors Phase 3 step 3c; the subnational spec's map, its name
   and its rule that the map never shows what the state doesn't know). 104 **Illicit Activity**, in Politics beside
   Locals, gated on `te_pa_on`: each state a country's criminal network works, plum by its rackets (`te_crim_rk_m` × 100,
-  fixed, full at 50: `te_jmap_crim_factor`), striped orange where a task force has located the network
+  fixed, full at 25: `te_jmap_crim_factor`), striped orange where a task force has located the network
   (`te_crim_loc_m`). It reads only the marks `te_crim_state_pulse` sets monthly on a worked state (`te_crim_rk_m`,
   `te_crim_tf_m`, `te_crim_pl_m`, `te_crim_seat_m`, `te_crim_loc_m`), so the network's Bought Officials never show,
   whoever looks. The hover gives the rackets and their cut to tax capacity, the turf war and smuggling where the state
