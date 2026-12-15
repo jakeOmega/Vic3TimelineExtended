@@ -931,7 +931,20 @@ nd_world_crisis_item_detail_sgui = {
 			}
 			# Issuer scope, display only: a World Crises row's hover
 			# (nd_world_crisis_item_detail_sgui). Every line reads the issuer's own record.
-			custom_tooltip_no_bullet = nd_wc_detail_dispute
+			# What it is over, as the row's second line says it, and for a
+			# guarantee why the issuer may speak for the protected country.
+			nd_wc_over_line = yes
+			if = {
+				limit = {
+					has_variable = nd_crisis_dispute
+					var:nd_crisis_dispute = 3
+					exists = scope:nd_wc_target
+					has_variable = nd_crisis_beneficiary
+					exists = var:nd_crisis_beneficiary
+				}
+				var:nd_crisis_beneficiary = { save_temporary_scope_as = nd_wc_ben }
+				custom_tooltip_no_bullet = nd_wc_detail_guarantee
+			}
 			if = {
 				limit = {
 					has_variable = nd_crisis_transit_weeks
@@ -987,6 +1000,24 @@ nd_world_crisis_item_detail_sgui = {
 	}
 }
 
+# A row's second line (owner, 2026-12-15): what the crisis is over, naming
+# the protected country in a guarantee crisis. Rooted at the row's issuer, as
+# the hover is; drawn as the line's text, so it is one line, no bullet.
+nd_world_crisis_over_sgui = {
+	scope = country
+	is_shown = {
+		nd_is_crisis_owner = yes
+	}
+	is_valid = { always = no }
+	ai_is_valid = { always = no }
+	effect = {
+		if = {
+			limit = { nd_is_crisis_owner = yes }
+			nd_wc_over_line = yes
+		}
+	}
+}
+
 # A row's Back / Withdraw (design 2026-12-01 §8), rooted at the panel's
 # country with the row's issuer as scope:nd_wc_row_issuer. The button sits in
 # a te_own_country_only slot, so ROOT is the local player. Shown to a country
@@ -1026,11 +1057,27 @@ nd_world_crisis_back_sgui = {
 	}
 	ai_is_valid = { always = no }
 	effect = {
+		# The button's tooltip opens by saying whose demand this is and on
+		# whom: "Back" alone read as backing down (owner, 2026-12-15).
+		if = {
+			limit = { exists = scope:nd_wc_row_issuer }
+			scope:nd_wc_row_issuer = {
+				var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_wc_back_target }
+			}
+		}
 		if = {
 			limit = { nd_backs_crisis_of = { ISSUER = scope:nd_wc_row_issuer } }
+			if = {
+				limit = { exists = scope:nd_wc_back_target }
+				custom_tooltip_no_bullet = nd_wc_withdraw_intro
+			}
 			nd_crisis_unback = yes
 		}
 		else = {
+			if = {
+				limit = { exists = scope:nd_wc_back_target }
+				custom_tooltip_no_bullet = nd_wc_back_intro
+			}
 			nd_crisis_back = { TARGET = scope:nd_wc_row_issuer.var:nd_crisis_opponent }
 		}
 	}

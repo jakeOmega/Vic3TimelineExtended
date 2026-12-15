@@ -58,7 +58,7 @@ strikes is a switch of its own.
 |---|---|---|
 | The Program | You have a program | Program funding (a stepper), warhead production a month, the time to the next warhead, and the year of your first device and whether it was the world's first |
 | Nuclear Crisis | You are in a crisis | A line naming your opponent, your side and the dispute; boxes for the stage, the weeks to the deadline, danger, pressure, whether the threat can be carried out and when the target is pressed next; your buttons under Our Moves; then Outcomes, what each ending would bring and do to your credibility |
-| World Crises | Any crisis is running, anywhere | Every crisis, yours included and tinted, most dangerous first: the two countries' flags, the stage, the danger and, while you hold warheads, a Back button (Withdraw once you back it; see [Backing another country's demand](#backing-another-countrys-demand)); hover a row for who threatened whom, the dispute, the deadline, any talks, whether it is public and who backs it. Private warnings are listed too, since governments know of them even when the public doesn't |
+| World Crises | Any crisis is running, anywhere | Every crisis, yours included and tinted, most dangerous first, two lines each: the two countries' flags, the stage and the danger, then what the crisis is over (in a guarantee crisis, the country being defended) and, while you hold warheads, a Back threat button (Withdraw once you back it; see [Backing another country's demand](#backing-another-countrys-demand)); hover a row for who threatened whom, the dispute, the deadline, any talks, whether it is public and who backs it. Private warnings are listed too, since governments know of them even when the public doesn't |
 | Nuclear Posture | You hold warheads | Doctrine, readiness (with the level it is moving to) and launch authority, each with a Change button that opens its choices; whether you disavow your strikes; your nuclear umbrella, warheads unaccounted for, upkeep and incident exposure |
 | Forces | You hold warheads | Survivability with its target and floor, first-strike survivors against your main rival, launch credit, your reach, command reliability, crew strain and the chance of a halt; safeguards and hardening under Investment; under Arsenal Size, warheads held beside the world's estimate, your arsenal ceiling and dismantling |
 | At Home | You hold warheads | A small table for each interest group with a view of your posture |
@@ -534,8 +534,9 @@ already in force or in the same treaty, or a shared power bloc, and more
 warheads than the world believes it has (none, if it has never tested). A
 guarantee already in force stays if these lapse. Either cover spares the country
 the war-support drain of facing a nuclear-armed enemy without the bomb, weighs
-your arsenal in any crisis against it, lets you open a crisis against a country
-in a war or play with it, and lets you retaliate for a strike on it under any
+your arsenal in any crisis against it, lets you open a crisis against any
+country at war with it or leading a diplomatic play against it (a conventional
+war or play is enough), and lets you retaliate for a strike on it under any
 doctrine. You are asked to answer when it is threatened or struck (see
 [Guarantors called in](#guarantors-called-in)).
 
@@ -609,7 +610,7 @@ you when that would end a treaty holding its alliance or defensive pact.
 ### Backing another country's demand
 
 A country already in a crisis can't be threatened by a second one, but a
-nuclear power can back the threat that was made. Press Back on the crisis's row
+nuclear power can back the threat that was made. Press Back threat on the crisis's row
 in World Crises (or, when the threat is over a bomb, the option in "A Bomb
 Nearly Built"). You need warheads and a quarrel of your own with the target,
 one of the disputes in the table above, or a place against it in a war or a diplomatic
