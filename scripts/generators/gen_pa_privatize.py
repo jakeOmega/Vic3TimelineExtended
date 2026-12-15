@@ -24,9 +24,12 @@ What it writes:
   the firm's type and the works' building type, in the works' state).
 * ``common/scripted_effects/te_pa_gen_pz_effects.txt``: ``te_pa_gen_pz_scan`` (country scope: a firm type's branch
   lists, for each of its types, the country's states where the site is eligible, ``te_pa_pz_line_new``),
-  ``te_pa_gen_pz_give`` (country scope: the line's firm type and building type, by number, to ``te_pa_pz_move``),
-  ``te_pa_pz_firm_to = { TYPE B }`` (the firm's count, 0 to ``F_MAX``, from root's ``te_pa_pz_fc``) and
-  ``te_pa_pz_gov_to = { B }`` (the government's, 0 to ``G_MAX``, from root's ``te_pa_pz_gc``).
+  ``te_pa_gen_pz_give`` (country scope: the line's firm type and building type, by number, to ``te_pa_pz_move``,
+  with the pair's number ``P`` and the building type's ``N``), ``te_pa_gen_pz_firm_write`` (root's ``te_pa_pz_fp``, a
+  pair's number, to ``te_pa_pz_firm_to = { TYPE B }``: the firm's count, 0 to ``F_MAX``, from root's ``te_pa_pz_fc``)
+  and ``te_pa_gen_pz_gov_write`` (root's ``te_pa_pz_gb``, a building type's number, to ``te_pa_pz_gov_to = { B }``:
+  the government's count, 0 to ``G_MAX``, from root's ``te_pa_pz_gc``). The two count ladders are expanded once a
+  pair and once a building type, never at the transfer's or the works' call sites (see ``F_MAX``).
 * ``common/script_values/te_pa_gen_pz_values.txt``: ``te_pa_pz_f_max``, ``te_pa_pz_g_max``.
 * ``common/customizable_localization/te_pa_gen_pz_custom_loc.txt``: ``te_pa_pz_bt_name``, a building type's name from
   its number (``var:te_pa_pz_bt`` on a line or a ledger entry).
@@ -57,14 +60,24 @@ CUSTOM_LOC_OUT = Path("common/customizable_localization/te_pa_gen_pz_custom_loc.
 
 # The firm's block's literal counts (the firm holds at most this many levels of the building after a transfer, so a
 # site where its country's private investors hold F_MAX or more can't be offered) and the government's (a site where the
-# government holds more can't be offered: what it keeps could not be written). Raised from 100 and 200 to 1,000 on
-# 2026-12-15. create_building's add_ownership sets an owner's count rather than adding to it, so a count can't be built
-# from smaller steps: each count is one literal else_if. The two effects take $TYPE$/$B$, so the engine expands the whole
-# chain at every call site (about 660 firm/building pairs, two or three calls each) when it loads the database. 10,000
-# (PR #2647; the owner: levels above 1,000 are not unheard of) hung the game at startup before the main menu, so keep
-# F_MAX times the call sites small, and time a launch after raising it.
-F_MAX = 1000
-G_MAX = 1000
+# government holds more can't be offered: what it keeps could not be written). 100 and 200 until 2026-12-15, then
+# 5,000 (the owner: levels above 1,000 are not unheard of; 10,000 loaded too, but each launch took about 45 s longer than at
+# 1,000; 5,000 should cost about half that, not measured).
+#
+# Load cost. create_building's add_ownership sets an owner's count rather than adding to it, so a count can't be built
+# from smaller steps: each count is one literal branch. te_pa_pz_firm_to and te_pa_pz_gov_to take $TYPE$/$B$, and the
+# engine expands a parameterized effect's whole body at every call site when it loads the database. PR #2647 called
+# them from te_pa_pz_move and te_pa_wk_place_at, two to four times a firm/building pair (about 660 pairs): at 10,000
+# about 40 million branches, and the game hung at startup before the main menu (2026-12-15; #2648 went back to 1,000).
+# Now each ladder has one call site a pair (te_pa_gen_pz_firm_write) or a building type (te_pa_gen_pz_gov_write),
+# which the transfer and the works reach by number, so the load grows with (pairs + building types) x the limit.
+# Time a launch after raising either.
+F_MAX = 5000
+G_MAX = 5000
+
+# A ladder's branches in groups this size, an outer else_if a group, so a write tests about 2 x sqrt(n) limits rather
+# than n.
+GROUP = 100
 
 # Building types a firm's sector lists that are never privatized, and why.
 EXCLUDED = {
@@ -104,6 +117,34 @@ def sectors_and_buildings(state):
     return out, buildings, rural
 
 
+def pair_numbers(firms) -> dict[tuple[str, str], int]:
+    """A number for each firm type and building type it lists, from 1 in the firms' order."""
+    out = {}
+    for company, types in firms:
+        for b in types:
+            out[company, b] = len(out) + 1
+    return out
+
+
+def ladder(var, items, group=GROUP) -> list[str]:
+    """An effect body that runs the body of the item whose number root's VAR holds, nothing when VAR is unset or
+    names none. ``items`` are (number, body) with the numbers rising; groups of ``group`` behind an outer
+    ``root.var:VAR <= <the group's last>``, so a write tests at most about two groups' worth of limits."""
+    items = list(items)
+    assert [n for n, _ in items] == sorted({n for n, _ in items}), f"{var}: numbers must rise, each once"
+    out = ["\tif = {", f"\t\tlimit = {{ root = {{ has_variable = {var} }} }}"]
+    for g in range(0, len(items), group):
+        chunk = items[g:g + group]
+        word = "if" if g == 0 else "else_if"
+        out += [f"\t\t{word} = {{", f"\t\t\tlimit = {{ root.var:{var} <= {chunk[-1][0]} }}"]
+        for m, (n, body) in enumerate(chunk):
+            inner = "if" if m == 0 else "else_if"
+            out += [f"\t\t\t{inner} = {{ limit = {{ root.var:{var} ?= {n} }} {body} }}"]
+        out += ["\t\t}"]
+    out += ["\t}"]
+    return out
+
+
 def render_effects(firms, buildings, rural=frozenset()) -> str:
     index = {b: n for n, b in enumerate(buildings, start=1)}
     lines = [HEADER]
@@ -127,6 +168,7 @@ def render_effects(firms, buildings, rural=frozenset()) -> str:
         "Country scope (ROOT and scope:te_pa_home the government), scope:te_pa_act_firm the firm, scope:te_pa_pz_st "
         "the line's state, var:te_pa_pz_bt_n the line's building type by number: te_pa_pz_move for that firm type "
         "and building type, in the state. A building type the firm's type does not list moves nothing.")
+    pair = pair_numbers(firms)
     lines += ["te_pa_gen_pz_give = {"]
     for n, (company, types) in enumerate(firms):
         word = "if" if n == 0 else "else_if"
@@ -134,26 +176,40 @@ def render_effects(firms, buildings, rural=frozenset()) -> str:
         for m, b in enumerate(types):
             inner = "if" if m == 0 else "else_if"
             lines += [f"\t\t{inner} = {{ limit = {{ var:te_pa_pz_bt_n ?= {index[b]} }} "
-                      f"scope:te_pa_pz_st = {{ te_pa_pz_move = {{ TYPE = {company} B = {b} }} }} }}"]
+                      f"scope:te_pa_pz_st = {{ te_pa_pz_move = {{ B = {b} "
+                      f"P = {pair[company, b]} N = {index[b]} }} }} }}"]
         lines += ["\t}"]
     lines += ["}", ""]
     lines += gpa._comment(
-        "State scope (the line's state), ROOT and scope:te_pa_home the government, from te_pa_pz_move: the firm's "
-        f"block set to root's te_pa_pz_fc (0 to {F_MAX}). Each block sets its owner's count and the level follows "
-        "(read in game, 2026-12-14).")
-    lines += ["te_pa_pz_firm_to = {"]
-    for k in range(0, F_MAX + 1):
-        word = "if" if k == 0 else "else_if"
-        lines += [f"\t{word} = {{ limit = {{ root.var:te_pa_pz_fc ?= {k} }} create_building = {{ building = $B$ "
-                  f"add_ownership = {{ company = {{ type = $TYPE$ country = scope:te_pa_home levels = {k} }} }} }} }}"]
+        "State scope (the building's state), ROOT and scope:te_pa_home the firm's country (the government at a "
+        "transfer, the firm's home at the works), root's te_pa_pz_fp a firm/building pair's number, from "
+        "te_pa_pz_move and te_pa_wk_place_at: te_pa_pz_firm_to for that pair. The ladder's one call site a pair (the "
+        "generator's F_MAX says why).")
+    lines += ["te_pa_gen_pz_firm_write = {"]
+    lines += ladder("te_pa_pz_fp", [(pair[c, b], f"te_pa_pz_firm_to = {{ TYPE = {c} B = {b} }}")
+                                    for c, types in firms for b in types])
     lines += ["}", ""]
     lines += gpa._comment(
-        f"The same for the government's block, from root's te_pa_pz_gc (0 to {G_MAX}).")
+        "The same for the government's block (ROOT and scope:te_pa_home the government), root's te_pa_pz_gb a "
+        "building type's number: te_pa_pz_gov_to for that type. One call site a building type.")
+    lines += ["te_pa_gen_pz_gov_write = {"]
+    lines += ladder("te_pa_pz_gb", [(index[b], f"te_pa_pz_gov_to = {{ B = {b} }}") for b in buildings])
+    lines += ["}", ""]
+    lines += gpa._comment(
+        "State scope, from te_pa_gen_pz_firm_write only: the firm's block set to root's te_pa_pz_fc "
+        f"(0 to {F_MAX}). Each block sets its owner's count and the level follows (read in game, 2026-12-14).")
+    lines += ["te_pa_pz_firm_to = {"]
+    lines += ladder("te_pa_pz_fc", [(k, f"create_building = {{ building = $B$ add_ownership = {{ company = {{ "
+                                        f"type = $TYPE$ country = scope:te_pa_home levels = {k} }} }} }}")
+                                    for k in range(0, F_MAX + 1)])
+    lines += ["}", ""]
+    lines += gpa._comment(
+        f"The same for the government's block, from root's te_pa_pz_gc (0 to {G_MAX}); from te_pa_gen_pz_gov_write "
+        "only.")
     lines += ["te_pa_pz_gov_to = {"]
-    for g in range(0, G_MAX + 1):
-        word = "if" if g == 0 else "else_if"
-        lines += [f"\t{word} = {{ limit = {{ root.var:te_pa_pz_gc ?= {g} }} create_building = {{ building = $B$ "
-                  f"add_ownership = {{ country = {{ country = scope:te_pa_home levels = {g} }} }} }} }}"]
+    lines += ladder("te_pa_pz_gc", [(g, f"create_building = {{ building = $B$ add_ownership = {{ country = {{ "
+                                        f"country = scope:te_pa_home levels = {g} }} }} }}")
+                                    for g in range(0, G_MAX + 1)])
     lines += ["}", ""]
     lines += gpa._comment(
         "Company scope, the firm at its turn (scope:te_pa_home its country): Build Works' site search, its types in "
@@ -178,7 +234,8 @@ def render_effects(firms, buildings, rural=frozenset()) -> str:
         for m, b in enumerate(types):
             inner = "if" if m == 0 else "else_if"
             lines += [f"\t\t{inner} = {{ limit = {{ var:te_pa_wk_bt ?= {index[b]} }} "
-                      f"scope:te_pa_wk_s = {{ te_pa_wk_place_at = {{ TYPE = {company} B = {b} }} }} }}"]
+                      f"scope:te_pa_wk_s = {{ te_pa_wk_place_at = {{ B = {b} "
+                      f"P = {pair[company, b]} }} }} }}"]
         lines += ["\t}"]
     lines += ["}"]
     return "\n".join(lines) + "\n"

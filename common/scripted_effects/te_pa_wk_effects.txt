@@ -299,7 +299,7 @@ te_pa_wk_clear = {
 }
 
 # State scope (the works' state; root and scope:te_pa_home the firm's country), from te_pa_gen_wk_place: one level of B
-# owned by the firm (TYPE), if the site can still take it (te_pa_wk_cap_ok, read again at the end: a cap reached while
+# owned by the firm (its type and B are the pair P, for te_pa_gen_pz_firm_write), if the site can still take it (te_pa_wk_cap_ok, read again at the end: a cap reached while
 # the works ran stops them). Where the building stands, the firm's count is read in two calls (the brief's Addendum,
 # the probe of 2026-12-14): its block at 1, C = L0 - L1 + 1, then at C + 1; where it does not, its block at 1 builds
 # it. root's te_pa_wk_placed is 1 when the level rose by one.
@@ -315,8 +315,11 @@ te_pa_wk_place_at = {
 			b:$B$ = { save_scope_as = te_pa_wk_b }
 			root = { set_variable = { name = te_pa_wk_l0 value = scope:te_pa_wk_b.level } }
 		}
-		root = { set_variable = { name = te_pa_pz_fc value = 1 } }
-		te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+		root = {
+			set_variable = { name = te_pa_pz_fc value = 1 }
+			set_variable = { name = te_pa_pz_fp value = $P$ }	# the pair's number, for te_pa_gen_pz_firm_write
+		}
+		te_pa_gen_pz_firm_write = yes
 		if = {
 			limit = { root.var:te_pa_wk_l0 > 0 }
 			b:$B$ = { save_scope_as = te_pa_wk_b }
@@ -324,7 +327,7 @@ te_pa_wk_place_at = {
 				set_variable = { name = te_pa_pz_c value = { value = var:te_pa_wk_l0 subtract = scope:te_pa_wk_b.level add = 1 } }
 				set_variable = { name = te_pa_pz_fc value = { value = var:te_pa_pz_c add = 1 max = te_pa_pz_f_max } }
 			}
-			te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+			te_pa_gen_pz_firm_write = yes
 		}
 		clear_saved_scope = te_pa_wk_b
 		if = {
@@ -359,6 +362,7 @@ te_pa_wk_place_at = {
 		root = {
 			remove_variable = te_pa_wk_l0
 			te_pa_drop = { VAR = te_pa_pz_fc }
+			te_pa_drop = { VAR = te_pa_pz_fp }
 			te_pa_drop = { VAR = te_pa_pz_c }
 		}
 	}

@@ -1458,7 +1458,7 @@ and no more than the firm can pay for), and the window shows what the firm pays,
 what reaches your treasury and the Favor it earns before you confirm. The levels
 fill the chosen buildings in list order, and each row shows its share. A
 building is grayed, with the reason on hover, while it has levels queued for
-construction, or when the government or private owners hold more than 1,000 of
+construction, or when the government or private owners hold more than 5,000 of
 its levels. The
 window remembers your last terms:
 
