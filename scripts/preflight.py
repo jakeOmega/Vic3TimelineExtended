@@ -401,18 +401,33 @@ def daily_left_out(tests, diff):
 # rests on these figures, never which tests run: a file not listed counts SHARD_DEFAULT_SECONDS, and a stale figure
 # only makes one part a little longer. Refresh them from a CI log's "slowest 40 files" (--file-durations).
 SHARD_WEIGHTS: dict[str, float] = {
-    # 2026-12-04: estimates on CI's faster runners from --durations and a local timing of these files. The suite's
-    # other files averaged about 4 s there.
-    "test_nation_tab.py": 250.0,
-    "test_journal_map_modes.py": 100.0,
-    "test_econ_growth_sim.py": 100.0,
-    "test_journal_map_scales.py": 45.0,
-    "test_te_rebind_country.py": 45.0,
-    "test_pa_identity_audit.py": 40.0,
-    "test_tax_code_generated.py": 40.0,
-    "test_pa_actor_reach.py": 40.0,
-    "test_demographics_harness.py": 40.0,
-    "test_seabed_allocation.py": 35.0,
+    # 2026-12-15: the 25 slowest files of the 2026-12-14 daily run's Python 3.12 job (its "slowest 40 files"; 815
+    # files, 6,962 s in all). The suite's other 790 files averaged about 4.6 s there.
+    "test_nation_tab.py": 411.0,
+    "test_pa_actor_reach.py": 306.0,
+    "test_econ_growth_sim.py": 176.0,
+    "test_launch_windows.py": 164.0,
+    "test_colony_ships.py": 146.0,
+    "test_loc_root_context_audit.py": 137.0,
+    "test_seabed_allocation.py": 125.0,
+    "test_te_rebind_country.py": 115.0,
+    "test_demographics_harness.py": 113.0,
+    "test_pa_identity_audit.py": 109.0,
+    "test_space_fleets.py": 108.0,
+    "test_private_actors_giants.py": 105.0,
+    "test_journal_map_scales.py": 105.0,
+    "test_journal_map_modes.py": 104.0,
+    "test_culture_merge_entries.py": 98.0,
+    "test_gen_non_english_loc.py": 96.0,
+    "test_demographics_fixed_point.py": 88.0,
+    "test_release_census_inputs.py": 87.0,
+    "test_demographics_registry.py": 85.0,
+    "test_culture_merge_census.py": 79.0,
+    "test_grand_monument_registry.py": 79.0,
+    "test_script_argument_audit.py": 73.0,
+    "test_private_actors_favor.py": 69.0,
+    "test_pa_privileges.py": 68.0,
+    "test_banking_overdraft_shed.py": 68.0,
 }
 SHARD_DEFAULT_SECONDS = 4.0
 

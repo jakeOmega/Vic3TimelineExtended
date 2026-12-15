@@ -245,7 +245,7 @@ of those checks: `.github/workflows/ci.yml` runs `preflight.py --ci --only <grou
 | `--daily` | The daily tier's tests too, whatever the diff, as a push to `main` and the daily run do |
 | `--quick` | Everything but the test suite: about 80 s |
 | `--changed [--base REF]` | Only checks the diff against `origin/main` (committed, uncommitted and untracked) can reach. The test run narrows only for a Python-only diff, to the changed tests and the test named for each changed module. For the loop while you work, not the gate before a push |
-| `--shard K/N` | Only part K of N of the test files, split by `SHARD_WEIGHTS` in about equal time: CI runs a pull request's tests as `1/2` and `2/2`, in two jobs |
+| `--shard K/N` | Only part K of N of the test files, split by `SHARD_WEIGHTS` in about equal time: CI runs every test run as `1/2` and `2/2`, in two jobs per Python version |
 | `--only NAME…` / `--skip NAME…` | Groups or check ids (`--list` shows both) |
 | `--jobs N` | Run the tests on N pytest workers and the audits N at a time, instead of one per CPU. Cap it when several runs share the machine (#1803) |
 | `--ci` | Stream each check's output under a log group, and run `organize_loc`'s writer as well as its `--check` |
@@ -347,7 +347,7 @@ day or something"):
 | Event | Python | Jobs | Tests |
 |---|---|---|---|
 | A pull request | 3.12, and 3.11 to byte-compile (`compile311`) | Checks (python, content, audits, docs) and the unit tests in two parts, side by side | The daily tier only where the pull request's diff (`--base HEAD^1`) reaches it |
-| A push to `main`, a run started by hand | 3.11 and 3.12 | Checks and the unit tests, one job each per version | Everything (`--daily`) |
+| A push to `main`, a run started by hand | 3.11 and 3.12 | Checks, one job per version, and the unit tests in two parts per version | Everything (`--daily`) |
 | The daily run, 10:23 UTC on `main` | 3.11 and 3.12 | The same, and on a failure or a timeout a job that opens the issue "CI: the daily run failed", or comments on the open one | Everything (`--daily`) |
 
 **The daily tier** is `scripts/preflight.py`'s `DAILY_TESTS`: test files, or single tests (`test_x.py::Class::test_y`),
