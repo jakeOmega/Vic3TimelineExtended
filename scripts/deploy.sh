@@ -5,6 +5,7 @@
 # Usage:
 #   ./scripts/deploy.sh            # dry-run (prints what would change)
 #   ./scripts/deploy.sh --apply    # actually syncs
+#   ./scripts/deploy.sh --apply --checksum   # copy only files whose contents changed (into a running game)
 #
 # The source is this repo; the destination is the Paradox mod folder on the
 # Windows side (reached from WSL via /mnt/c/...). Only files the Clausewitz
@@ -30,7 +31,17 @@ else
 fi
 
 APPLY=0
-if [[ "${1:-}" == "--apply" ]]; then APPLY=1; fi
+CHECKSUM=0
+for arg in "$@"; do
+  case "$arg" in
+    --apply) APPLY=1 ;;
+    # Compare contents, not times: a branch checkout gives every file a new mtime, so a plain deploy then
+    # rewrites the whole mod (139 MB on 2026-12-14) and a running game reloads all of it. Slower to compare,
+    # but copies only what changed: use it for a deploy into a running game.
+    --checksum) CHECKSUM=1 ;;
+    *) echo "Unknown argument: $arg (expected --apply, --checksum)" >&2; exit 2 ;;
+  esac
+done
 
 RSYNC_FLAGS=(
   -rtv                  # recursive, preserve times, verbose (omit -a: no perms/owner on /mnt/c)
@@ -41,6 +52,7 @@ RSYNC_FLAGS=(
   --no-group
 )
 [[ "$APPLY" -eq 0 ]] && RSYNC_FLAGS+=(--dry-run)
+[[ "$CHECKSUM" -eq 1 ]] && RSYNC_FLAGS+=(--checksum)
 
 LOC_GEN="$REPO_ROOT/scripts/generators/gen_non_english_loc.py"
 LOC_STAGE="$REPO_ROOT/build/localization"
