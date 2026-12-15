@@ -7109,7 +7109,7 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       government had no block for (nothing moved, one level left to the government): note the building.
 1381. **Price, buttons and the Favor window** (the owner, 2026-12-15). The popup's footer reads Cancel, then Confirm on the
       right. A Power Plants level (400 construction points) is priced at £100K (250 a point), in any year. Grant 6 levels
-      to a small firm (under 1% of the country's levels): the preview's Favor is about twice the base (6 × 5 = 30 → 30,
+      to a small firm (under 1% of the country's levels): the base 30 doubles to 60 and the preview shows 30 (
       the window's cap); a second grant the same year previews +0 and earns nothing. A firm with 4% or more earns half.
       Five years after its first such Favor the window opens again.
 
