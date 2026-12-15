@@ -839,6 +839,10 @@ _BUILTIN_ACCESSORS_BY_TYPE: dict[str, dict[str, str]] = {
         "GetType": "war_goal_type",
         "GetWar": "war",
         "GetWarGoalStakeholder": "country",
+        # The article an enforce goal holds (1.15.3 data types: a promote to ArticleDraft, which the catalog
+        # doesn't type, as the ArticleDraft constructor above is "value"). TE_WARGOAL_ARTICLE_COMPANY_LINE.
+        "GetArticleDraft": "value",
+        "GetArticleType": "article_type",
     },
     "war_goal_draft": {
         "Self": "war_goal_draft",
@@ -850,6 +854,7 @@ _BUILTIN_ACCESSORS_BY_TYPE: dict[str, dict[str, str]] = {
         "GetWarGoalStakeholder": "country",
         # #348: object-returning, typed from the 1.15.1 data types.
         "GetArticleType": "article_type",
+        "GetArticleDraft": "value",  # as war_goal's
         "GetCountryCreation": "country_creation",
         "GetCountryFormation": "country_formation",
         "GetCreator": "country",
