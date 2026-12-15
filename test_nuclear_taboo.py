@@ -925,8 +925,9 @@ class TestPanel(unittest.TestCase):
 
     def test_chart_records_and_draws_both_series(self):
         record = block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly")
-        self.assertIn("te_history_record_sample = { METRIC = nd_taboo VALUE = global_var:nd_taboo }", record)
-        self.assertIn("te_history_record_sample = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }", record)
+        # the yearly store (te_history_yearly_effects.txt): the taboo's lowest month a year, the target's last
+        self.assertIn("te_history_record_yearly_min = { METRIC = nd_taboo VALUE = global_var:nd_taboo }", record)
+        self.assertIn("te_history_record_yearly = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }", record)
         self.assertIn("has_global_variable = nd_taboo", block(strip_comments(read(TABOO_EFFECTS)), "nd_taboo_country_monthly"))
         # each chart is its generated wrapper's (gen_te_history_charts.py)
         charts = history_charts(self.gui[self.gui.index("nd_taboo_hist_closed"):])
