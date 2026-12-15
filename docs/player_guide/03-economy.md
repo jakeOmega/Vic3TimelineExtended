@@ -621,7 +621,10 @@ Electrical Capacitors. Its overview counts your stations and how many are on
 a grid, the grids they are on, the Electricity your stations send and receive
 a week, your transmission efficiency, and your Grid Interconnection Agreements,
 with the countries in reach: those whose stations border yours, or whose
-undersea cables reach yours, but that aren't joined to you.
+undersea cables reach yours, but that aren't joined to you. Subsidies and
+Profits show what your stations lost and made last week: a station is always
+subsidized, so your government pays its losses. A station that loses a lot is
+usually short of staff or of power to move.
 Under the boxes, Bloc partners counts the members of your bloc joined to you
 through its principle that you have no agreement with. National Generation,
 under your flag in the same frame, shows how much Electricity your power plants
@@ -629,10 +632,10 @@ made a week in all your states, by kind of plant (coal, oil, hydro, nuclear,
 renewables, fusion and space solar), each with its share of the total; power
 your stations received from a grid isn't counted. A card for each grid, named
 for its hub, gives its stations, its supply against its demand, its price,
-what it sends and delivers a week, its own generation by kind of plant (every
+what it sends and delivers a week, what its stations made or lost, its own generation by kind of plant (every
 state on it, a partner's too), and the flags of the countries on it. The
-Stations table lists each of your stations with its mode, flow, grid and
-staffing: first those on no grid, then those that move nothing or are short of
+Stations table lists each of your stations with its mode, flow, grid, weekly
+balance (red for a loss) and staffing: first those on no grid, then those that move nothing or are short of
 staff, then the rest, the largest flow first. It shows ten, and Show All lists
 the rest. Most figures are the
 last monthly balancing's, so a new station joins them on the 1st.

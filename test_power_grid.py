@@ -393,34 +393,40 @@ class BalancingTest(unittest.TestCase):
         return 1.0
 
     @classmethod
-    def flows_at(cls, states, q):
+    def clamp_price(cls, price):
+        return max(1 - cls.RANGE, min(1 + cls.RANGE, price))
+
+    @classmethod
+    def flows_at(cls, states, q, markups=None):
         """Each state's flow at the sending price q, in Electricity sent, as
-        te_grid_surplus_value reads it: a sender's LP / x(q) - LC, a
-        receiver's shortfall at q / eff over eff."""
-        send = cls.ratio_at(q)
+        te_grid_surplus_value reads it: a sender's LP / x(q / m) - LC, a
+        receiver's shortfall at q / (eff x m) over eff, m the state's markup
+        (te_grid_markup_value, 1 by default)."""
+        markups = markups or [1.0] * len(states)
         out = []
-        for lp, lc, eff in states:
+        for (lp, lc, eff), m in zip(states, markups):
+            send = cls.ratio_at(cls.clamp_price(q / m))
             if lp > lc * send:
                 out.append(lp / send - lc)
             else:
-                receive = cls.ratio_at(min(q / eff, 1 + cls.RANGE))
+                receive = cls.ratio_at(cls.clamp_price(q / eff / m))
                 out.append(-max(0.0, lc * receive - lp) / eff)
         return out
 
     @classmethod
-    def solve(cls, states, passes=12):
+    def solve(cls, states, passes=12, markups=None):
         """The balancing's sending price and targets, as
         te_grid_balance_region_effect computes them: `passes` halvings of the
         engine's price range on the sign of the grid's net flow."""
         lo, hi = 1 - cls.RANGE, 1 + cls.RANGE
         for _ in range(passes):
             mid = (lo + hi) / 2
-            if sum(cls.flows_at(states, mid)) > 0:
+            if sum(cls.flows_at(states, mid, markups)) > 0:
                 hi = mid
             else:
                 lo = mid
         q = (lo + hi) / 2
-        return q, cls.flows_at(states, q)
+        return q, cls.flows_at(states, q, markups)
 
     @staticmethod
     def balanced(targets):
@@ -432,13 +438,16 @@ class BalancingTest(unittest.TestCase):
         scale_down = up / down if down > up else 1
         return [t * scale_up if t > 0 else t * scale_down for t in targets]
 
-    def prices_after(self, states, flows):
+    def prices_after(self, states, flows, markups=None):
         """Each state's Electricity price over its base once its station moves
         its flow: an upload is a buy order in the sending state, a download's
-        Electricity a sell order in the receiving one."""
+        Electricity a sell order in the receiving one; times the state's
+        markup (a monopoly's), within the engine's range."""
+        markups = markups or [1.0] * len(states)
         out = []
-        for (lp, lc, eff), t in zip(states, flows):
-            out.append(self.engine_price(lp, lc + t) if t > 0 else self.engine_price(lp - t * eff, lc))
+        for (lp, lc, eff), t, m in zip(states, flows, markups):
+            p = self.engine_price(lp, lc + t) if t > 0 else self.engine_price(lp - t * eff, lc)
+            out.append(self.clamp_price(p * m))
         return out
 
     def test_engine_price_constants_are_the_mod_defines(self):
@@ -460,7 +469,8 @@ class BalancingTest(unittest.TestCase):
         values = _code(_read(VALUES))
         surplus = _top_level(values, "te_grid_surplus_value")
         self.assertIn("var:te_grid_local_production > te_grid_send_supply_value", surplus)
-        self.assertIn("divide = global_var:te_grid_send_ratio", surplus)
+        self.assertIn("divide = te_grid_send_ratio_value", surplus)
+        self.assertNotIn("global_var:te_grid_send_ratio", values)
         self.assertIn("value = te_grid_receive_shortfall_value", surplus)
         self.assertIn("divide = var:te_grid_efficiency", surplus)
         # The download is over efficiency once, in the surplus, not again in the target.
@@ -470,12 +480,21 @@ class BalancingTest(unittest.TestCase):
         # Both branches of the ratio for a sender as for a receiver, at the
         # sending price and at it over the receiver's efficiency.
         send = _top_level(values, "te_grid_send_ratio_value")
-        self.assertIn("global_var:te_grid_price < 1", send)
-        self.assertIn("global_var:te_grid_price > 1", send)
+        self.assertIn("te_grid_send_price_value < 1", send)
+        self.assertIn("te_grid_send_price_value > 1", send)
         self.assertEqual(send.count("multiply = te_grid_price_slope"), 2)
+        send_price = _top_level(values, "te_grid_send_price_value")
+        self.assertIn("value = global_var:te_grid_price", send_price)
+        self.assertIn("divide = te_grid_markup_value", send_price)
+        self.assertIn("min = te_grid_price_floor", send_price)
+        self.assertIn("max = te_grid_price_ceiling", send_price)
         receive_price = _top_level(values, "te_grid_receive_price_value")
         self.assertIn("divide = var:te_grid_efficiency", receive_price)
+        self.assertIn("divide = te_grid_markup_value", receive_price)
+        self.assertIn("min = te_grid_price_floor", receive_price)
         self.assertIn("max = te_grid_price_ceiling", receive_price)
+        supply = _top_level(values, "te_grid_send_supply_value")
+        self.assertIn("multiply = te_grid_send_ratio_value", supply)
         receive = _top_level(values, "te_grid_receive_ratio_value")
         self.assertEqual(receive.count("multiply = te_grid_price_slope"), 2)
         self.assertIn("divide = {", receive)
@@ -490,7 +509,7 @@ class BalancingTest(unittest.TestCase):
         self.assertEqual(balance.count("te_grid_set_price_midpoint_effect = yes"), 2)
         mid = _code(_top_level(_read(EFFECTS), "te_grid_set_price_midpoint_effect"))
         self.assertIn("multiply = 0.5", mid)
-        self.assertIn("value = te_grid_send_ratio_value", mid)
+        self.assertNotIn("te_grid_send_ratio", mid)
 
     def test_the_run_clears_the_price(self):
         clear = _code(_top_level(_read(EFFECTS), "te_grid_world_clear_effect"))
@@ -522,6 +541,72 @@ class BalancingTest(unittest.TestCase):
         self.assertAlmostEqual(prices[0], prices[1], delta=0.005)
         self.assertAlmostEqual(prices[2] * 0.75, prices[0], delta=0.005)
         self.assertAlmostEqual(prices[3] * 0.9, prices[0], delta=0.005)
+
+    def test_a_monopoly_markup_no_longer_makes_its_sender_lose(self):
+        # The owner's 1992 Ottoman grid in miniature (2026-12-15): a sender
+        # whose coal plants a monopolist holds (73% of its supply, so a markup
+        # of 1 + 0.9 x 0.73), a nuclear sender with none, and two receivers.
+        # Without the markup the coal sender's station bought at about 1.4
+        # times the grid's price and lost the difference; with it, every
+        # sender's price once the engine applies its markup is the grid's q,
+        # which is what its station is paid in Grid Power.
+        states = [(1.0e6, 27e3, 0.95), (1.7e6, 37e3, 0.95), (64, 1.8e6, 0.95), (1.2e3, 0.9e6, 0.95)]
+        markups = [1 + 0.9 * 0.73, 1.0, 1.0, 1.0]
+        # Before: the balancing ignored the markup.
+        q0, t0 = self.solve(states)
+        before = self.prices_after(states, self.balanced(t0), markups)
+        self.assertGreater(before[0] - q0, 0.3)
+        # After: aimed under the markup.
+        q, targets = self.solve(states, markups=markups)
+        flows = self.balanced(targets)
+        self.assertGreater(flows[0], 0)
+        self.assertGreater(flows[1], 0)
+        prices = self.prices_after(states, flows, markups)
+        self.assertAlmostEqual(prices[0], q, delta=0.01)
+        self.assertAlmostEqual(prices[1], q, delta=0.01)
+        self.assertAlmostEqual(prices[2] * 0.95, q, delta=0.01)
+        self.assertAlmostEqual(prices[3] * 0.95, q, delta=0.01)
+        # The marked-up sender sends less than it did, the other more.
+        self.assertLess(flows[0], self.balanced(t0)[0])
+        self.assertGreater(flows[1], self.balanced(t0)[1])
+
+    def test_a_markup_on_a_receiver_lowers_what_it_takes(self):
+        # A receiver whose own plants a monopolist holds sells delivered power
+        # at its markup, so the balancing aims its formula price at
+        # q / (eff x m) and it ends at q / eff all the same.
+        states = [(4000, 1000, 0.9), (500, 3000, 0.9)]
+        markups = [1.0, 1.1]
+        q, targets = self.solve(states, markups=markups)
+        flows = self.balanced(targets)
+        prices = self.prices_after(states, flows, markups)
+        self.assertAlmostEqual(prices[1] * 0.9, q, delta=0.01)
+        self.assertAlmostEqual(prices[0], q, delta=0.01)
+
+    def test_the_markup_is_read_and_applied(self):
+        effects = _code(_read(EFFECTS))
+        read = _top_level(effects, "te_grid_read_markup_effect")
+        self.assertIn("value = te_grid_chk_now_ratio_value", read)
+        self.assertIn("value = te_grid_price_at_ratio_value", read)
+        self.assertIn("value = te_grid_chk_price_now_value", read)
+        self.assertIn("divide = local_var:te_grid_markup_formula", read)
+        self.assertIn("clamp_variable = { name = te_grid_price_markup min = 0.5 max = 2.5 }", read)
+        self.assertIn("remove_variable = te_grid_ratio_in", read)
+        balance = _top_level(effects, "te_grid_balance_region_effect")
+        loop = balance[balance.index("te_grid_read_markup_effect = yes") - 200:]
+        # Read in the members' loop, before the production and consumption it
+        # is measured against are stored, and before the price is solved.
+        self.assertLess(balance.index("te_grid_read_markup_effect = yes"),
+                        balance.index("name = te_grid_local_production value = te_grid_local_production_value"))
+        self.assertLess(balance.index("te_grid_read_markup_effect = yes"), balance.index("count = 12"))
+        self.assertIn("variable = te_grid_region", loop)
+        self.assertIn("change_variable = { name = te_grid_price_target multiply = te_grid_markup_value }", balance)
+        record = _top_level(effects, "te_grid_chk_record_price_effect")
+        self.assertIn("change_global_variable = { name = te_grid_chk_elec_model multiply = te_grid_markup_value }", record)
+        self.assertIn("remove_variable = te_grid_price_markup", _top_level(effects, "te_grid_clear_state_effect"))
+        values = _code(_read(VALUES))
+        markup = _top_level(values, "te_grid_markup_value")
+        self.assertIn("value = var:te_grid_price_markup", markup)
+        self.assertIn("has_variable = te_grid_price_markup", markup)
 
     def test_a_state_between_the_two_prices_stays_off_the_grid(self):
         # At 75% a state whose own ratio lies between the sending and receiving
@@ -2021,7 +2106,7 @@ class RecordTest(unittest.TestCase):
     # The grid's generation by source (2026-11-14), the sums of its members' splits.
     MIX_SOURCES = ("coal", "oil", "hydro", "nuclear", "renewable", "fusion", "space_solar")
     REC_VARS = ("te_grid_rec_supply", "te_grid_rec_demand", "te_grid_rec_price", "te_grid_rec_sent",
-                "te_grid_rec_delivered", "te_grid_rec_countries", "te_grid_rec_markets") + tuple(
+                "te_grid_rec_delivered", "te_grid_rec_balance", "te_grid_rec_countries", "te_grid_rec_markets") + tuple(
                     f"te_grid_rec_mix_{src}" for src in MIX_SOURCES + ("total",))
 
     def setUp(self):
@@ -2072,6 +2157,7 @@ class RecordTest(unittest.TestCase):
             "te_grid_rec_price": "global_var:te_grid_price",
             "te_grid_rec_sent": "local_var:te_grid_rec_sent",
             "te_grid_rec_delivered": "local_var:te_grid_rec_delivered",
+            "te_grid_rec_balance": "local_var:te_grid_rec_balance",
             "te_grid_rec_countries": "local_var:te_grid_rec_countries",
             "te_grid_rec_markets": "local_var:te_grid_rec_markets",
             **{f"te_grid_rec_mix_{src}": f"local_var:te_grid_rec_mix_{src}" for src in self.MIX_SOURCES + ("total",)}})

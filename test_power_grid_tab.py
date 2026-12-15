@@ -35,6 +35,9 @@ LOC_DIR = os.path.join(REPO, "localization", "english")
 NUMBER = "9999"
 KILO = "99.9K"
 SHARE = "100%"
+# Money at |D: abbreviated, as "99.9M"; signed (|D+=) as "+99.9M".
+MONEY = "99.9M"
+SIGNED_MONEY = "+99.9M"
 # The longest state name a cell is held to: vanilla's longest English ones run
 # about 20 characters ("North Rhine-Westphalia" is 22, and wraps: the State and
 # Grid columns are multiline).
@@ -73,6 +76,7 @@ class _Budget:
         v = re.sub(r"\$(\w+)\$", lambda m: self.shown(m.group(1), number, depth + 1), v)
         v = re.sub(r"\[(concept_\w+)\]", lambda m: self.shown(m.group(1), number, depth + 1), v)
         v = re.sub(r"\[[^\[\]]*\]", number, v)
+        v = v.replace("@money!", "\u00a3")
         v = re.sub(r"#[A-Za-z_]+(?:;\S*)? ", "", v).replace("#!", "")
         return v.replace("\\n", "")
 
@@ -113,11 +117,12 @@ class WidthTest(_Budget, unittest.TestCase):
         for block in ("caption", "word", "fig"):
             self.assertEqual(self.type_box("te_grid_ov_cell", block), (column, "overview"))
         keys = sorted(set(re.findall(r"['\"](te_grid_ov_\w+_(?:cap|word|fig)\w*)['\"]", self.gui)))
-        self.assertEqual(len([k for k in keys if k.endswith("_cap")]), 6)
+        self.assertEqual(len([k for k in keys if k.endswith("_cap")]), 8)
         for key in keys:
             with self.subTest(key=key):
                 number = KILO if key in ("te_grid_ov_sent_fig", "te_grid_ov_received_fig") else (
-                    SHARE if key.startswith("te_grid_ov_efficiency") else NUMBER)
+                    SHARE if key.startswith("te_grid_ov_efficiency") else (
+                        MONEY if key in ("te_grid_ov_cost_fig", "te_grid_ov_profit_fig") else NUMBER))
                 self.fits(key, (column, "overview"), number)
 
     def test_headings(self):
@@ -212,17 +217,18 @@ class WidthTest(_Budget, unittest.TestCase):
                 self.fits(f"te_grid_card_mix_{src}_share", share, SHARE)
 
     def test_station_columns(self):
-        """State, Mode (an icon in a fixed cell), Flow, a gutter, Grid and Staff fill the 480 row
-        (2026-11-24: Flow and Grid were one column, "9.97K New York")."""
+        """State, Mode (an icon in a fixed cell), Flow, a gutter, Grid, Balance and Staff fill the
+        480 row (2026-11-24: Flow and Grid were one column, "9.97K New York"; 2026-12-15: Balance)."""
         cells = _type_body(self.gui, "te_grid_station_cells")
         widths = [int(w) for w in re.findall(r"maximumsize = \{ (\d+) -1 \}", cells)]
         fixed = [int(w) for w in re.findall(r"widget = \{\s*size = \{ (\d+) \d+ \}", cells)]
         spacing = int(re.search(r"spacing = (\d+)", cells).group(1))
-        self.assertEqual(len(widths) + len(fixed), 6)
-        self.assertEqual(sum(widths) + sum(fixed) + spacing * 5, 480)
+        self.assertEqual(len(widths) + len(fixed), 7)
+        self.assertEqual(sum(widths) + sum(fixed) + spacing * 6, 480)
         mode, gutter = fixed
         head = {"state": "te_grid_st_col_state", "flow": "te_grid_st_col_flow",
-                "grid": "te_grid_st_col_grid", "staff": "te_grid_st_col_staff"}
+                "grid": "te_grid_st_col_grid", "balance": "te_grid_st_col_balance",
+                "staff": "te_grid_st_col_staff"}
         for col, key in head.items():
             with self.subTest(head=col):
                 self.fits(key, self.type_box("te_grid_station_cells", f"cell_{col}"))
@@ -235,6 +241,7 @@ class WidthTest(_Budget, unittest.TestCase):
         flow = self.type_box("te_grid_station_cells", "cell_flow")
         self.fits("te_grid_st_flow", flow, KILO)
         self.fits("te_grid_st_flow_small", flow, "999")
+        self.fits("te_grid_st_balance", self.type_box("te_grid_station_cells", "cell_balance"), SIGNED_MONEY)
         staff = self.type_box("te_grid_station_cells", "cell_staff")
         for key in ("te_grid_st_staff_full", "te_grid_st_staff_short"):
             self.fits(key, staff, SHARE)
@@ -243,7 +250,7 @@ class WidthTest(_Budget, unittest.TestCase):
         # left-aligned past a gutter, so the two never run together.
         def box(col):
             return _block_from(cells, cells.rindex("textbox = {", 0, cells.index(f'block "cell_{col}"')) + len("textbox = "))
-        for col in ("flow", "staff"):
+        for col in ("flow", "balance", "staff"):
             self.assertIn("align = right|nobaseline", box(col))
         for col in ("state", "grid"):
             self.assertIn("align = left|nobaseline", box(col))
@@ -639,7 +646,7 @@ class StoredFlowsTest(unittest.TestCase):
     for (no station, or a save from before the store until its first run)
     reads the live one, as before."""
 
-    FLOWS = ("sent", "senders", "received", "receivers")
+    FLOWS = ("sent", "senders", "received", "receivers", "cost", "costly", "profit", "profitable")
 
     def setUp(self):
         self.values = _no_comments(_read(VALUES))

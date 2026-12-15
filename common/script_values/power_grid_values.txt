@@ -42,6 +42,16 @@
 # lost more in that case, (q - 1) x U. The readbacks divide the rate back
 # out, so everything the balancing reads is in Electricity sent.
 #
+# The engine marks a state's price up past the formula where a company holds
+# a monopoly on a building that makes Electricity there: by
+# MONOPOLY_PRICE_IMPACT (0.9 in this mod) times the monopolized share of its
+# supply. Balanced on the formula alone, such a sender bought at up to 1.65
+# of base and was paid q (the 1992 Ottoman save: £150M a week in station
+# subsidies). Since 2026-12-15 the run reads each member's markup M, its
+# price now over the formula's at its orders (te_grid_read_markup_effect,
+# te_grid_markup_value), and aims its formula price at q / M (a sender) or
+# q / (eff x M) (a receiver), so its real price comes out at the grid's.
+#
 # A grid that spans markets (a Grid Interconnection Agreement between two
 # countries in different markets) still uploads what it downloads, but not
 # within each market. Grid Power has a fixed price, so the market that sends
@@ -235,26 +245,55 @@ te_grid_price_slope = {
 # --- This month's flow --------------------------------------------------------
 
 # Read during te_grid_balance_region_effect, from the state variables it sets
-# (te_grid_local_production, te_grid_local_consumption, te_grid_efficiency),
-# the grid's sending price (global te_grid_price, over Electricity's base) and
-# the sell/buy ratio senders end at (global te_grid_send_ratio).
+# (te_grid_local_production, te_grid_local_consumption, te_grid_efficiency,
+# te_grid_price_markup) and the grid's sending price (global te_grid_price,
+# over Electricity's base).
 
-# Any scope. The sell/buy ratio at the sending price q: 1 + slope x (1 - q)
-# at or below base, 1 / (1 + slope x (q - 1)) above it.
+# The state's price markup: what the engine charged for Electricity at the
+# last run over what the formula gives at its orders (te_grid_read_markup_effect,
+# power_grid_effects.txt), 1 until it is first read. A monopoly is what moves it:
+# the engine multiplies a state's price by 1 + MONOPOLY_PRICE_IMPACT (0.9 in
+# extra_defines.txt) times the share of its supply a monopolist makes, so a
+# state whose coal plants a company holds the monopoly on sells at up to 1.9
+# times the formula's price (the owner's 1992 Ottoman save, 2026-12-15: 1.64 of
+# base in Northern Thrace where the formula gave 0.87, and the stations there
+# paid it, about 150M a week in subsidy). The balancing aims each state's
+# formula price at its target over the markup, so the price the engine then
+# charges is the target.
+te_grid_markup_value = {
+	value = 1
+	if = {
+		limit = { has_variable = te_grid_price_markup }
+		value = var:te_grid_price_markup
+	}
+}
+
+# The formula price a sender aims for: the sending price q over its markup,
+# within the engine's range. Its station buys at q itself once the markup is
+# applied.
+te_grid_send_price_value = {
+	value = global_var:te_grid_price
+	divide = te_grid_markup_value
+	min = te_grid_price_floor
+	max = te_grid_price_ceiling
+}
+
+# The sell/buy ratio at that price: 1 + slope x (1 - p) at or below base,
+# 1 / (1 + slope x (p - 1)) above it.
 te_grid_send_ratio_value = {
 	value = 1
 	if = {
-		limit = { global_var:te_grid_price < 1 }
+		limit = { te_grid_send_price_value < 1 }
 		value = 1
-		subtract = global_var:te_grid_price
+		subtract = te_grid_send_price_value
 		multiply = te_grid_price_slope
 		add = 1
 	}
 	else_if = {
-		limit = { global_var:te_grid_price > 1 }
+		limit = { te_grid_send_price_value > 1 }
 		value = 1
 		divide = {
-			value = global_var:te_grid_price
+			value = te_grid_send_price_value
 			subtract = 1
 			multiply = te_grid_price_slope
 			add = 1
@@ -262,11 +301,13 @@ te_grid_send_ratio_value = {
 	}
 }
 
-# The price a receiving state ends at: the sending price over its efficiency,
-# at most the engine's ceiling.
+# The formula price a receiving state aims for: the sending price over its
+# efficiency and its markup, within the engine's range.
 te_grid_receive_price_value = {
 	value = global_var:te_grid_price
 	divide = var:te_grid_efficiency
+	divide = te_grid_markup_value
+	min = te_grid_price_floor
 	max = te_grid_price_ceiling
 }
 
@@ -296,7 +337,7 @@ te_grid_receive_ratio_value = {
 # The supply a sender keeps its ratio at, against its own consumption.
 te_grid_send_supply_value = {
 	value = var:te_grid_local_consumption
-	multiply = global_var:te_grid_send_ratio
+	multiply = te_grid_send_ratio_value
 }
 
 # What a receiver lacks of its ratio at its price, in Electricity; 0 for a
@@ -315,7 +356,7 @@ te_grid_surplus_value = {
 	if = {
 		limit = { var:te_grid_local_production > te_grid_send_supply_value }
 		value = var:te_grid_local_production
-		divide = global_var:te_grid_send_ratio
+		divide = te_grid_send_ratio_value
 		subtract = var:te_grid_local_consumption
 	}
 	else = {
@@ -1071,6 +1112,136 @@ te_grid_tab_reach_disp = {
 			}
 			add = 1
 		}
+	}
+}
+
+# --- What the stations cost (2026-12-15) ---------------------------------------
+# A station's weekly balance is its building's weekly_profit: what it sold
+# less what it bought and paid in wages, last week. A station always runs
+# subsidized (base_values), so its owner's government pays any loss, the
+# Subsidies line of the budget, and a profit goes to its owners as dividends.
+# Settled at the grid's price, a station should come out about even; one that
+# loses much is paying more for its power than the grid aims for (until
+# 2026-12-15, a monopoly's markup) or has no flow to cover its wages.
+
+# State scope: the state's station's balance last week, live; 0 with none.
+te_grid_station_balance_disp = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			is_building_type = building_grid_transfer_station
+			level >= 1
+		}
+		add = weekly_profit
+	}
+}
+
+# Country scope: its stations' losses a week, as a positive sum, and how many
+# lose; its stations' profits, and how many make one. The overview's
+# Subsidies and Profits, stored at each run's end
+# (te_grid_store_tab_flows_effect) like Sent and Received, so the tab walks no
+# states a frame; the _live values when the run has stored nothing.
+te_grid_tab_cost_live = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			has_building = building_grid_transfer_station
+			te_grid_station_balance_disp < 0
+		}
+		subtract = te_grid_station_balance_disp
+	}
+}
+
+te_grid_tab_costly_live = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			has_building = building_grid_transfer_station
+			te_grid_station_balance_disp < 0
+		}
+		add = 1
+	}
+}
+
+te_grid_tab_profit_live = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			has_building = building_grid_transfer_station
+			te_grid_station_balance_disp > 0
+		}
+		add = te_grid_station_balance_disp
+	}
+}
+
+te_grid_tab_profitable_live = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			has_building = building_grid_transfer_station
+			te_grid_station_balance_disp > 0
+		}
+		add = 1
+	}
+}
+
+te_grid_tab_cost_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_grid_tab_cost }
+		value = var:te_grid_tab_cost
+	}
+	else = {
+		value = te_grid_tab_cost_live
+	}
+}
+
+te_grid_tab_costly_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_grid_tab_costly }
+		value = var:te_grid_tab_costly
+	}
+	else = {
+		value = te_grid_tab_costly_live
+	}
+}
+
+te_grid_tab_profit_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_grid_tab_profit }
+		value = var:te_grid_tab_profit
+	}
+	else = {
+		value = te_grid_tab_profit_live
+	}
+}
+
+te_grid_tab_profitable_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_grid_tab_profitable }
+		value = var:te_grid_tab_profitable
+	}
+	else = {
+		value = te_grid_tab_profitable_live
+	}
+}
+
+# The net: profits less losses, negative when the stations cost the country.
+te_grid_tab_net_disp = {
+	value = te_grid_tab_profit_disp
+	subtract = te_grid_tab_cost_disp
+}
+
+# State scope, a hub: its stations' balance a week at the last run, every
+# owner's (te_grid_rec_balance, te_grid_record_effect).
+te_grid_rec_balance_disp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_grid_rec_balance }
+		value = var:te_grid_rec_balance
 	}
 }
 

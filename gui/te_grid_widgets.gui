@@ -195,7 +195,7 @@ types te_grid_widget_types
 	}
 
 	### The overview: Stations and Grids, Sent and Received, Efficiency and
-	### Agreements (rule 4), then Bloc partners while there are any, then
+	### Agreements, Subsidies and Profits (rule 4), then Bloc partners while there are any, then
 	### National Generation (te_grid_mix_panel). Each box's hover says what it
 	### counts.
 	type te_grid_overview_panel = flowcontainer {
@@ -315,6 +315,45 @@ types te_grid_widget_types
 						}
 						blockoverride "fig" {
 							text = "te_grid_ov_agreements_fig"
+						}
+					}
+				}
+				### What the stations cost and made last week (2026-12-15): the
+				### losses the government covers as subsidies, and the profits
+				### paid to their owners (te_grid_tab_cost_disp,
+				### te_grid_tab_profit_disp).
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+
+					te_grid_ov_cell = {
+						tooltip = "te_grid_ov_cost_tt"
+						blockoverride "icon" {
+							texture = "gfx/interface/icons/building_icons/building_browser_filter_icons/filter_icons_subsidized.dds"
+						}
+						blockoverride "caption" {
+							text = "te_grid_ov_cost_cap"
+						}
+						blockoverride "word" {
+							text = "te_grid_ov_cost_word"
+						}
+						blockoverride "fig" {
+							text = "te_grid_ov_cost_fig"
+						}
+					}
+					te_grid_ov_cell = {
+						tooltip = "te_grid_ov_profit_tt"
+						blockoverride "icon" {
+							texture = "gfx/interface/icons/generic_icons/money.dds"
+						}
+						blockoverride "caption" {
+							text = "te_grid_ov_profit_cap"
+						}
+						blockoverride "word" {
+							text = "te_grid_ov_profit_word"
+						}
+						blockoverride "fig" {
+							text = "te_grid_ov_profit_fig"
 						}
 					}
 				}
@@ -747,6 +786,12 @@ types te_grid_widget_types
 				text = "[SelectLocalization( GreaterThan_CFixedPoint( State.MakeScope.ScriptValue('te_grid_rec_delivered_disp'), '(CFixedPoint)999' ), 'te_grid_card_delivered', 'te_grid_card_delivered_small' )]"
 			}
 		}
+		### What its stations made or lost last week, every owner's
+		### (te_grid_rec_balance_disp, 2026-12-15).
+		te_grid_cell = {
+			tooltip = "te_grid_card_balance_tt"
+			text = "te_grid_card_balance"
+		}
 		### The grid's generation (2026-11-14): every member's own, other
 		### countries' states included (the hub's te_grid_rec_mix_*), its total
 		### on a line, then a source to an icon with its share, those it has
@@ -960,10 +1005,10 @@ types te_grid_widget_types
 	### monthly run). The first ten always show and the rest under Show All
 	### (te_grid_stations_all_open; owner, 2026-11-03, the Demographics tab's
 	### Largest Cities), so 180 stations don't make a 180-row table. Each row is
-	### the state panel tile in brief, with the tile's hovers. State 156, Mode
+	### the state panel tile in brief, with the tile's hovers. State 120, Mode
 	### 40 (an icon, rule 4: its word on hover), Flow 48 (right-aligned, so the
-	### digits line up), a gutter of 12, Grid 156, Staff 48, and 4 between:
-	### 480. A state's or a hub's name wraps rather than elides.
+	### digits line up), a gutter of 12, Grid 120, Balance 68 (2026-12-15),
+	### Staff 48, and 4 between: 480. A state's or a hub's name wraps rather than elides.
 	### ----------------------------------------------------------------------
 	type te_grid_station_cells = flowcontainer {
 		direction = horizontal
@@ -971,8 +1016,8 @@ types te_grid_widget_types
 		spacing = 4
 
 		textbox = {
-			minimumsize = { 156 -1 }
-			maximumsize = { 156 -1 }
+			minimumsize = { 120 -1 }
+			maximumsize = { 120 -1 }
 			autoresize = yes
 			multiline = yes
 			align = left|nobaseline
@@ -997,13 +1042,21 @@ types te_grid_widget_types
 			size = { 12 1 }
 		}
 		textbox = {
-			minimumsize = { 156 -1 }
-			maximumsize = { 156 -1 }
+			minimumsize = { 120 -1 }
+			maximumsize = { 120 -1 }
 			autoresize = yes
 			multiline = yes
 			align = left|nobaseline
 			using = te_grid_fontsize_row
 			block "cell_grid" {}
+		}
+		textbox = {
+			minimumsize = { 68 -1 }
+			maximumsize = { 68 -1 }
+			autoresize = yes
+			align = right|nobaseline
+			using = te_grid_fontsize_row
+			block "cell_balance" {}
 		}
 		textbox = {
 			minimumsize = { 48 -1 }
@@ -1041,6 +1094,11 @@ types te_grid_widget_types
 			default_format = "#grey"
 			tooltip = "te_grid_st_col_grid_tt"
 			text = "te_grid_st_col_grid"
+		}
+		blockoverride "cell_balance" {
+			default_format = "#grey"
+			tooltip = "te_grid_st_col_balance_tt"
+			text = "te_grid_st_col_balance"
 		}
 		blockoverride "cell_staff" {
 			default_format = "#grey"
@@ -1104,6 +1162,12 @@ types te_grid_widget_types
 		### A full staff dimmed, a shortfall red, so the exceptions stand out
 		### (te_grid_station_wants_a_look's 99.5%). The full one prints 100%
 		### without reading the staffing again.
+		### Its building's weekly_profit, live: red a loss, which its owner's
+		### government pays as a subsidy (te_grid_station_balance_disp).
+		blockoverride "cell_balance" {
+			tooltip = "te_grid_st_balance_tt"
+			text = "te_grid_st_balance"
+		}
 		blockoverride "cell_staff" {
 			tooltip = "te_grid_st_staff_tt"
 			text = "[SelectLocalization( LessThan_CFixedPoint( State.MakeScope.ScriptValue('te_grid_station_staffing_disp'), '(CFixedPoint)0.995' ), 'te_grid_st_staff_short', 'te_grid_st_staff_full' )]"
