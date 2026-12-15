@@ -1448,6 +1448,58 @@ types te_grid_widget_types
 					}
 				}
 			}
+			### Private Stations (owner, 2026-12-15), only while a station in
+			### our states is privately held and the economy isn't
+			### Laissez-Faire (te_grid_renationalize_sgui's is_shown): how many,
+			### and Renationalize, which rebuilds each as the government's.
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_grid_renationalize_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+				margin_top = 8
+
+				te_grid_heading = {
+					blockoverride "heading_text" {
+						text = "te_grid_private_header"
+					}
+					blockoverride "heading_right" {
+						text = "te_grid_private_count"
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 8
+
+					textbox = {
+						minimumsize = { 372 -1 }
+						maximumsize = { 372 -1 }
+						autoresize = yes
+						multiline = yes
+						parentanchor = vcenter
+						align = left|nobaseline
+						using = te_grid_fontsize_row
+						text = "te_grid_private_line"
+					}
+					button = {
+						using = default_button_action
+						size = { 100 28 }
+						parentanchor = vcenter
+						enabled = "[GetScriptedGui('te_grid_renationalize_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						onclick = "[GetScriptedGui('te_grid_renationalize_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						tooltip = "[Concatenate( GetScriptedGui('te_grid_renationalize_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('te_grid_renationalize_sgui').ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 90
+							using = te_grid_fontsize_row
+							text = "te_grid_private_button"
+						}
+					}
+				}
+			}
 		}
 	}
 
