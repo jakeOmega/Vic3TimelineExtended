@@ -55,110 +55,180 @@ types te_bulk_build {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_national_park').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_national_park_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_national_park')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_national_park')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_national_park')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_national_park')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_network_infrastructure').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_network_infrastructure_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_network_infrastructure')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_network_infrastructure')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_network_infrastructure')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_network_infrastructure')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_state_youth_centers').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_state_youth_centers_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_state_youth_centers')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_state_youth_centers')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_state_youth_centers')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_state_youth_centers')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_airport').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_airport_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_airport')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_airport')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_airport')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_airport')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_highway').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_highway_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_highway')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_highway')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_highway')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_highway')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_railway').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_railway_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_railway')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_railway')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_railway')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_railway')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_port').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_port_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_port')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_port')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_port')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_port')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_government_administration').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_government_administration_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_government_administration')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_government_administration')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_government_administration')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_government_administration')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_university').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_university_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_university')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_university')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_university')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_university')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_public_housing').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_public_housing_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_public_housing')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_public_housing')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_public_housing')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_public_housing')|0]#!"
 			}
 		}
 		te_bulk_build_row = {
 			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_grid_transfer_station').Self )]"
 			datacontext = "[GetScriptedGui('te_bulk_build_grid_transfer_station_sgui')]"
 			blockoverride "te_bulk_build_count_missing" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).ScriptValue('te_bulk_build_count_grid_transfer_station')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_grid_transfer_station')|0]#!"
 			}
 			blockoverride "te_bulk_build_count_everywhere" {
-				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).ScriptValue('te_bulk_build_count_grid_transfer_station')|0]#!"
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_grid_transfer_station')|0]#!"
+			}
+		}
+		te_bulk_build_row = {
+			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_power_plant').Self )]"
+			datacontext = "[GetScriptedGui('te_bulk_build_power_plant_sgui')]"
+			blockoverride "te_bulk_build_count_missing" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_power_plant')|0]#!"
+			}
+			blockoverride "te_bulk_build_count_everywhere" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_power_plant')|0]#!"
+			}
+		}
+		te_bulk_build_row = {
+			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_hydro_plant').Self )]"
+			datacontext = "[GetScriptedGui('te_bulk_build_hydro_plant_sgui')]"
+			blockoverride "te_bulk_build_count_missing" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_hydro_plant')|0]#!"
+			}
+			blockoverride "te_bulk_build_count_everywhere" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_hydro_plant')|0]#!"
+			}
+		}
+		te_bulk_build_row = {
+			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_nuclear_plant').Self )]"
+			datacontext = "[GetScriptedGui('te_bulk_build_nuclear_plant_sgui')]"
+			blockoverride "te_bulk_build_count_missing" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_nuclear_plant')|0]#!"
+			}
+			blockoverride "te_bulk_build_count_everywhere" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_nuclear_plant')|0]#!"
+			}
+		}
+		te_bulk_build_row = {
+			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_renewable_energy_plant').Self )]"
+			datacontext = "[GetScriptedGui('te_bulk_build_renewable_energy_plant_sgui')]"
+			blockoverride "te_bulk_build_count_missing" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_renewable_energy_plant')|0]#!"
+			}
+			blockoverride "te_bulk_build_count_everywhere" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_renewable_energy_plant')|0]#!"
+			}
+		}
+		te_bulk_build_row = {
+			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_fusion_plant').Self )]"
+			datacontext = "[GetScriptedGui('te_bulk_build_fusion_plant_sgui')]"
+			blockoverride "te_bulk_build_count_missing" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_fusion_plant')|0]#!"
+			}
+			blockoverride "te_bulk_build_count_everywhere" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_fusion_plant')|0]#!"
+			}
+		}
+		te_bulk_build_row = {
+			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_trade_center').Self )]"
+			datacontext = "[GetScriptedGui('te_bulk_build_trade_center_sgui')]"
+			blockoverride "te_bulk_build_count_missing" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_trade_center')|0]#!"
+			}
+			blockoverride "te_bulk_build_count_everywhere" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_trade_center')|0]#!"
+			}
+		}
+		te_bulk_build_row = {
+			visible = "[ObjectsEqual( MapListBuildingPanel.GetBuildingType, GetBuildingType('building_power_bloc_statue').Self )]"
+			datacontext = "[GetScriptedGui('te_bulk_build_power_bloc_statue_sgui')]"
+			blockoverride "te_bulk_build_count_missing" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_power_bloc_statue')|0]#!"
+			}
+			blockoverride "te_bulk_build_count_everywhere" {
+				raw_text = "#v [GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).ScriptValue('te_bulk_build_count_power_bloc_statue')|0]#!"
 			}
 		}
 	}
@@ -191,8 +261,8 @@ types te_bulk_build {
 				using = default_button_action
 				size = { 150 30 }
 				parentanchor = vcenter
-				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
-				tooltip = "[Concatenate( Localize( 'te_bulk_build_missing_tt' ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ) )]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End )]"
+				tooltip = "[Concatenate( Localize( 'te_bulk_build_missing_tt' ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetVariableSystem.Clear( 'te_bulk_build_arm_everywhere' )]"
 				onclick = "[GetVariableSystem.Set( 'te_bulk_build_arm_missing', 'yes' )]"
 
@@ -211,8 +281,8 @@ types te_bulk_build {
 				using = default_button_action
 				size = { 150 30 }
 				parentanchor = vcenter
-				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				tooltip = "[Concatenate( Localize( 'te_bulk_build_everywhere_tt' ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End )]"
+				tooltip = "[Concatenate( Localize( 'te_bulk_build_everywhere_tt' ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End ) ) )]"
 				onclick = "[GetVariableSystem.Clear( 'te_bulk_build_arm_missing' )]"
 				onclick = "[GetVariableSystem.Set( 'te_bulk_build_arm_everywhere', 'yes' )]"
 
@@ -256,9 +326,9 @@ types te_bulk_build {
 				using = default_button_action
 				size = { 100 30 }
 				parentanchor = vcenter
-				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
-				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ) )]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End )]"
+				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End ) ) )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Clear( 'te_bulk_build_arm_missing' )]"
 
 				textbox = {
@@ -318,9 +388,9 @@ types te_bulk_build {
 				using = default_button_action
 				size = { 100 30 }
 				parentanchor = vcenter
-				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End )]"
+				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End ) ) )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'investor_country', GetPlayer.MakeScope ).End )]"
 				onclick = "[GetVariableSystem.Clear( 'te_bulk_build_arm_everywhere' )]"
 
 				textbox = {

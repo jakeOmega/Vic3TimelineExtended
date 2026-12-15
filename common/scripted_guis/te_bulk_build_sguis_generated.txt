@@ -5,7 +5,7 @@
 
 te_bulk_build_national_park_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -25,7 +25,7 @@ te_bulk_build_national_park_sgui = {
 
 te_bulk_build_network_infrastructure_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -45,7 +45,7 @@ te_bulk_build_network_infrastructure_sgui = {
 
 te_bulk_build_state_youth_centers_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -65,7 +65,7 @@ te_bulk_build_state_youth_centers_sgui = {
 
 te_bulk_build_airport_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -85,7 +85,7 @@ te_bulk_build_airport_sgui = {
 
 te_bulk_build_highway_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -105,7 +105,7 @@ te_bulk_build_highway_sgui = {
 
 te_bulk_build_railway_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -125,7 +125,7 @@ te_bulk_build_railway_sgui = {
 
 te_bulk_build_port_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -145,7 +145,7 @@ te_bulk_build_port_sgui = {
 
 te_bulk_build_government_administration_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -165,7 +165,7 @@ te_bulk_build_government_administration_sgui = {
 
 te_bulk_build_university_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -185,7 +185,7 @@ te_bulk_build_university_sgui = {
 
 te_bulk_build_public_housing_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -205,7 +205,7 @@ te_bulk_build_public_housing_sgui = {
 
 te_bulk_build_grid_transfer_station_sgui = {
 	scope = country
-	saved_scopes = { te_bulk_build_mode }
+	saved_scopes = { te_bulk_build_mode investor_country }
 
 	is_shown = {
 		always = yes
@@ -220,5 +220,145 @@ te_bulk_build_grid_transfer_station_sgui = {
 
 	effect = {
 		te_bulk_build_queue = { BUILDING = building_grid_transfer_station }
+	}
+}
+
+te_bulk_build_power_plant_sgui = {
+	scope = country
+	saved_scopes = { te_bulk_build_mode investor_country }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_bulk_build_some_site_tt
+			te_bulk_build_any_site = { BUILDING = building_power_plant }
+		}
+	}
+
+	effect = {
+		te_bulk_build_queue = { BUILDING = building_power_plant }
+	}
+}
+
+te_bulk_build_hydro_plant_sgui = {
+	scope = country
+	saved_scopes = { te_bulk_build_mode investor_country }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_bulk_build_some_site_tt
+			te_bulk_build_any_site = { BUILDING = building_hydro_plant }
+		}
+	}
+
+	effect = {
+		te_bulk_build_queue = { BUILDING = building_hydro_plant }
+	}
+}
+
+te_bulk_build_nuclear_plant_sgui = {
+	scope = country
+	saved_scopes = { te_bulk_build_mode investor_country }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_bulk_build_some_site_tt
+			te_bulk_build_any_site = { BUILDING = building_nuclear_plant }
+		}
+	}
+
+	effect = {
+		te_bulk_build_queue = { BUILDING = building_nuclear_plant }
+	}
+}
+
+te_bulk_build_renewable_energy_plant_sgui = {
+	scope = country
+	saved_scopes = { te_bulk_build_mode investor_country }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_bulk_build_some_site_tt
+			te_bulk_build_any_site = { BUILDING = building_renewable_energy_plant }
+		}
+	}
+
+	effect = {
+		te_bulk_build_queue = { BUILDING = building_renewable_energy_plant }
+	}
+}
+
+te_bulk_build_fusion_plant_sgui = {
+	scope = country
+	saved_scopes = { te_bulk_build_mode investor_country }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_bulk_build_some_site_tt
+			te_bulk_build_any_site = { BUILDING = building_fusion_plant }
+		}
+	}
+
+	effect = {
+		te_bulk_build_queue = { BUILDING = building_fusion_plant }
+	}
+}
+
+te_bulk_build_trade_center_sgui = {
+	scope = country
+	saved_scopes = { te_bulk_build_mode investor_country }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_bulk_build_some_site_tt
+			te_bulk_build_any_site = { BUILDING = building_trade_center }
+		}
+	}
+
+	effect = {
+		te_bulk_build_queue = { BUILDING = building_trade_center }
+	}
+}
+
+te_bulk_build_power_bloc_statue_sgui = {
+	scope = country
+	saved_scopes = { te_bulk_build_mode investor_country }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_bulk_build_some_site_tt
+			te_bulk_build_any_site = { BUILDING = building_power_bloc_statue }
+		}
+	}
+
+	effect = {
+		te_bulk_build_queue = { BUILDING = building_power_bloc_statue }
 	}
 }

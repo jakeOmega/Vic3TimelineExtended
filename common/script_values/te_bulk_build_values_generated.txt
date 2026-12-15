@@ -113,3 +113,73 @@ te_bulk_build_count_grid_transfer_station = {
 		add = 1
 	}
 }
+
+te_bulk_build_count_power_plant = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			te_bulk_build_site = { BUILDING = building_power_plant }
+		}
+		add = 1
+	}
+}
+
+te_bulk_build_count_hydro_plant = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			te_bulk_build_site = { BUILDING = building_hydro_plant }
+		}
+		add = 1
+	}
+}
+
+te_bulk_build_count_nuclear_plant = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			te_bulk_build_site = { BUILDING = building_nuclear_plant }
+		}
+		add = 1
+	}
+}
+
+te_bulk_build_count_renewable_energy_plant = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			te_bulk_build_site = { BUILDING = building_renewable_energy_plant }
+		}
+		add = 1
+	}
+}
+
+te_bulk_build_count_fusion_plant = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			te_bulk_build_site = { BUILDING = building_fusion_plant }
+		}
+		add = 1
+	}
+}
+
+te_bulk_build_count_trade_center = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			te_bulk_build_site = { BUILDING = building_trade_center }
+		}
+		add = 1
+	}
+}
+
+te_bulk_build_count_power_bloc_statue = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			te_bulk_build_site = { BUILDING = building_power_bloc_statue }
+		}
+		add = 1
+	}
+}
