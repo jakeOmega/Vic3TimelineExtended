@@ -19,6 +19,16 @@ te_pa_pz_no_queue = {
 	te_pa_pz_queued_value < 1
 }
 
+# State scope (scope:te_pa_home the government). B, a building type of a firm's. The site is listed: the building stands
+# and our government owns a level of it. A listed site te_pa_pz_site_ok refuses is shown grayed with the reason
+# (te_pa_pz_line_new's te_pa_pz_why; the owner, 2026-12-15: "Is that shown to the player anywhere?").
+te_pa_pz_site_seen = {
+	b:$B$ ?= {
+		level >= 1
+		te_pa_pz_g_value >= 1
+	}
+}
+
 # State scope (scope:te_pa_home the government). B, a building type of a firm's. The site may be handed to the firm: the
 # building stands, the government owns a level of it and no more than the dispatch can write (te_pa_pz_g_max), nothing
 # is queued, and its country's private investors hold fewer than te_pa_pz_f_max levels, so the firm's count, read at the
@@ -30,5 +40,15 @@ te_pa_pz_site_ok = {
 		te_pa_pz_g_value <= te_pa_pz_g_max
 		te_pa_pz_no_queue = yes
 		te_pa_pz_dom_private_value < te_pa_pz_f_max
+	}
+}
+
+# Country scope (the player). The lines picked in the privatize pop-up can take a level on terms T (market, disc,
+# grant: te_pa_pz_k_<T>, the firm's Funds read now): at least one picked line can.
+te_pa_pz_tier_open = {
+	any_in_list = {
+		variable = te_pa_pz_rows
+		has_variable = te_pa_pz_on
+		te_pa_pz_k_$T$ >= 1
 	}
 }

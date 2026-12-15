@@ -131,9 +131,9 @@ te_pa_pz_treasury_room = {
 	min = 0
 }
 
-# Country scope (the player): the privatize pop-up's preview of the line chosen (var:te_pa_pz_sel) on the terms chosen
-# (var:te_pa_pz_tier, 1 Sell, 2 Discount, 3 Grant), for the levels chosen (var:te_pa_pz_amt, or the most). What the
-# transfer will do, read as te_pa_pz_do will do it: the levels, the price, the Favor, and where the price goes.
+# Country scope (the player): the privatize pop-up's preview of the lines picked on the terms chosen (var:te_pa_pz_tier,
+# 1 Sell, 2 Discount, 3 Grant), for the levels chosen (var:te_pa_pz_amt, or the most). What the transfers will do, read
+# as te_pa_pz_do will do them: the levels, the price, the Favor, and where the price goes.
 # The terms chosen, 1 (Sell) when none.
 te_pa_pz_tier_now = {
 	value = 1
@@ -142,29 +142,16 @@ te_pa_pz_tier_now = {
 		value = var:te_pa_pz_tier
 	}
 }
-te_pa_pz_pv_max = {
-	value = 0
-	if = {
-		limit = { var:te_pa_pz_tier ?= 2 }
-		var:te_pa_pz_sel ?= { add = te_pa_pz_k_disc }
-	}
-	else_if = {
-		limit = { var:te_pa_pz_tier ?= 3 }
-		var:te_pa_pz_sel ?= { add = te_pa_pz_k_grant }
-	}
-	else = {
-		var:te_pa_pz_sel ?= { add = te_pa_pz_k_market }
-	}
-}
-te_pa_pz_pv_k = {
-	value = te_pa_pz_pv_max
-	if = {
-		limit = { has_variable = te_pa_pz_amt }
-		value = var:te_pa_pz_amt
-		max = te_pa_pz_pv_max
-	}
-	min = 0
-}
+# The selection (the owner, 2026-12-15: pick several buildings, or All). Lines are picked and dropped one click at a
+# time (te_pa_pz_on on the line); te_pa_pz_plan (te_pa_pz_effects.txt) runs after every change of the lines, the terms
+# or the levels and stores what Confirm will do: each picked line's levels (te_pa_pz_pl_k on the line), filled in the
+# list's order, the Funds spent line by line as the transfer will spend them, and the totals on the country
+# (te_pa_pz_pl_max, the most the terms allow; te_pa_pz_pl_k, _pay, _fv, for the levels chosen). The preview reads them.
+te_pa_pz_pv_max = { value = 0 if = { limit = { has_variable = te_pa_pz_pl_max } value = var:te_pa_pz_pl_max } }
+te_pa_pz_pv_k = { value = 0 if = { limit = { has_variable = te_pa_pz_pl_k } value = var:te_pa_pz_pl_k } }
+te_pa_pz_pv_pay = { value = 0 if = { limit = { has_variable = te_pa_pz_pl_pay } value = var:te_pa_pz_pl_pay } }
+te_pa_pz_pv_fv = { value = 0 if = { limit = { has_variable = te_pa_pz_pl_fv } value = var:te_pa_pz_pl_fv } }
+# The share of the full price the terms chosen charge, and the share they give away.
 te_pa_pz_pv_share = {
 	value = 1
 	if = {
@@ -176,38 +163,16 @@ te_pa_pz_pv_share = {
 		value = 0
 	}
 }
-# A level's price, the chosen line's.
-te_pa_pz_pv_cost = {
-	value = 0
-	var:te_pa_pz_sel ?= { add = var:te_pa_pz_cost }
-}
-te_pa_pz_pv_pay = {
-	value = te_pa_pz_pv_k
-	multiply = te_pa_pz_pv_cost
-	multiply = te_pa_pz_pv_share
-}
-te_pa_pz_pv_fv = {
-	value = 0
+te_pa_pz_pv_gift = {
+	value = te_pa_pz_fv_market_gift
 	if = {
 		limit = { var:te_pa_pz_tier ?= 2 }
-		value = te_pa_pz_pv_k
-		multiply = te_pa_pz_pv_cost
-		multiply = te_pa_pz_fv_disc_gift
+		value = te_pa_pz_fv_disc_gift
 	}
 	else_if = {
 		limit = { var:te_pa_pz_tier ?= 3 }
-		value = te_pa_pz_pv_k
-		multiply = te_pa_pz_pv_cost
-		multiply = te_pa_pz_fv_grant_gift
+		value = te_pa_pz_fv_grant_gift
 	}
-	var:te_pa_pz_sel ?= {
-		var:te_pa_pz_firm ?= {
-			divide = te_pa_pz_fv_base
-		}
-	}
-	multiply = te_pa_pz_fv_per_cap
-	max = te_pa_favor_max
-	round = yes
 }
 te_pa_pz_pv_to_t = {
 	value = te_pa_pz_pv_pay
@@ -217,8 +182,68 @@ te_pa_pz_pv_to_p = {
 	value = te_pa_pz_pv_pay
 	subtract = te_pa_pz_pv_to_t
 }
-# What the chosen firm can spend: its Funds above a year's upkeep.
+# What the firm can spend: its Funds above a year's upkeep (every line is the same firm's).
 te_pa_pz_pv_room = {
 	value = 0
 	var:te_pa_pz_sel ?= { add = te_pa_pz_room }
+}
+# The plan's want in its first pass: more than any list holds, so the pass finds the most.
+te_pa_pz_pl_big = 100000
+# Country scope, the plan's second pass: the levels chosen, or the most.
+te_pa_pz_pl_want = {
+	value = te_pa_pz_pv_max
+	if = {
+		limit = { has_variable = te_pa_pz_amt }
+		value = var:te_pa_pz_amt
+		max = te_pa_pz_pv_max
+	}
+	min = 0
+}
+# A picked line's scope in the plan (scope:te_pa_pz_pl_c the country): its levels, the government's (no more than
+# te_pa_pz_k_max), no more than the levels still wanted, and on a sale no more than the Funds left buy.
+te_pa_pz_pl_line_k = {
+	value = te_pa_pz_k_grant
+	max = scope:te_pa_pz_pl_c.var:te_pa_pz_pl_left
+	if = {
+		limit = { scope:te_pa_pz_pl_c.te_pa_pz_pv_share > 0 }
+		max = {
+			value = scope:te_pa_pz_pl_c.var:te_pa_pz_pl_room
+			divide = {
+				value = var:te_pa_pz_cost
+				multiply = scope:te_pa_pz_pl_c.te_pa_pz_pv_share
+				min = 1
+			}
+			floor = yes
+		}
+	}
+	min = 0
+}
+# The line's price for those levels, and its Favor, as te_pa_pz_do reckons them.
+te_pa_pz_pl_line_pay = {
+	value = var:te_pa_pz_pl_k
+	multiply = var:te_pa_pz_cost
+	multiply = scope:te_pa_pz_pl_c.te_pa_pz_pv_share
+}
+te_pa_pz_pl_line_fv = {
+	value = var:te_pa_pz_pl_k
+	multiply = var:te_pa_pz_cost
+	multiply = scope:te_pa_pz_pl_c.te_pa_pz_pv_gift
+	var:te_pa_pz_firm ?= {
+		divide = te_pa_pz_fv_base
+	}
+	multiply = te_pa_pz_fv_per_cap
+	max = te_pa_favor_max
+	round = yes
+}
+# Country scope. Lines in the list that can be offered and are not picked (the All button reads it: none left, it drops them all).
+te_pa_pz_n_off = {
+	value = 0
+	every_in_list = {
+		variable = te_pa_pz_rows
+		limit = {
+			NOT = { has_variable = te_pa_pz_on }
+			NOT = { has_variable = te_pa_pz_why }
+		}
+		add = 1
+	}
 }

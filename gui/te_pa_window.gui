@@ -3082,6 +3082,19 @@ types te_pa_window_types
 					default_format = "#weak"
 					text = "te_pa_pz_none"
 				}
+				### All: every building picked, or none where every one is (the owner, 2026-12-15).
+				te_pa_pz_tier_button = {
+					visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_pa_pz_rows') ) )]"
+					datacontext = "[GetScriptedGui('te_pa_pz_all_sgui')]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "te_pa_pz_all_btn_tt"
+					blockoverride "tier_on" {
+						visible = no
+					}
+					blockoverride "tier_text" {
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_n_off'), '(CFixedPoint)0' ), 'te_pa_pz_all_btn', 'te_pa_pz_clear_btn' )]"
+					}
+				}
 				flowcontainer = {
 					datamodel = "[GetPlayer.MakeScope.GetList('te_pa_pz_rows')]"
 					direction = vertical
@@ -3194,12 +3207,15 @@ types te_pa_window_types
 
 	### A government building in the popup's list (its container the datacontext,
 	### the list's item): the building type's icon, the building and state, and
-	### the government's levels of the whole; lit while it is the one picked
-	### (te_pa_pz_on on the line), and a click picks it.
+	### the government's levels of the whole and, once picked, the levels
+	### Confirm hands over there; lit while picked (te_pa_pz_on on the line),
+	### and a click picks it or drops it. A site that can't be offered
+	### (te_pa_pz_why) is grayed, its reason on the row and in the tooltip.
 	type te_pa_pz_site = button {
 		datacontext = "[Scope.GetScriptContainer]"
 		using = clean_button
 		size = { 560 56 }
+		enabled = "[GetScriptedGui('te_pa_pz_pick_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
 		onclick = "[GetScriptedGui('te_pa_pz_pick_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
 		tooltip = "te_pa_pz_line_tt"
 

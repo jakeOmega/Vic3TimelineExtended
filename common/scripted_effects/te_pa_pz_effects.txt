@@ -35,6 +35,22 @@ te_pa_pz_line_new = {
 		set_variable = { name = te_pa_pz_g value = scope:te_pa_pz_b.te_pa_pz_g_value }
 		set_variable = { name = te_pa_pz_pts value = bt:$B$.required_construction }
 		set_variable = { name = te_pa_pz_cost value = { value = bt:$B$.required_construction min = define:NEconomy|MIN_FAKE_CONSTRUCTION_COST multiply = define:NEconomy|PRIVATIZATION_PER_LEVEL_COST } }
+		# Why the site can't be offered, where te_pa_pz_site_ok refuses it: 1 levels queued, 2 the government owns more
+		# than te_pa_pz_g_max, 3 private owners hold te_pa_pz_f_max or more (te_pa_pz_priv their levels). The row is
+		# grayed with the reason and can't be picked.
+		if = {
+			limit = { scope:te_pa_pz_b = { te_pa_pz_no_queue = no } }
+			set_variable = { name = te_pa_pz_why value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_pz_b = { te_pa_pz_g_value > te_pa_pz_g_max } }
+			set_variable = { name = te_pa_pz_why value = 2 }
+		}
+		else_if = {
+			limit = { scope:te_pa_pz_b = { te_pa_pz_dom_private_value >= te_pa_pz_f_max } }
+			set_variable = { name = te_pa_pz_why value = 3 }
+			set_variable = { name = te_pa_pz_priv value = scope:te_pa_pz_b.te_pa_pz_dom_private_value }
+		}
 		root = { add_to_variable_list = { name = te_pa_pz_rows target = scope:te_pa_pz_new } }
 	}
 	clear_saved_scope = te_pa_pz_new
@@ -155,7 +171,6 @@ te_pa_pz_list_open = {
 		limit = { has_variable = te_pa_pz_click }
 		remove_variable = te_pa_pz_click
 		te_pa_pz_list_clear = yes
-		set_variable = { name = te_pa_pz_tier value = 1 }
 		save_scope_as = te_pa_home
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
 		if = {
@@ -187,6 +202,10 @@ te_pa_pz_list_clear = {
 	te_pa_drop = { VAR = te_pa_pz_open_firm }
 	te_pa_drop = { VAR = te_pa_pz_sel }
 	te_pa_drop = { VAR = te_pa_pz_amt }
+	te_pa_drop = { VAR = te_pa_pz_pl_max }
+	te_pa_drop = { VAR = te_pa_pz_pl_k }
+	te_pa_drop = { VAR = te_pa_pz_pl_pay }
+	te_pa_drop = { VAR = te_pa_pz_pl_fv }
 }
 
 # Country scope (the player): the price paid, te_pa_pz_pay, comes in. The treasury takes what fits below its gold
@@ -279,7 +298,11 @@ te_pa_pz_do = {
 				}
 				te_pa_row_sync = yes
 			}
-			te_pa_pz_list_open = yes
+			# A batch (te_pa_pz_confirm) makes the list again once, after its last transfer.
+			if = {
+				limit = { NOT = { has_variable = te_pa_pz_batch } }
+				te_pa_pz_list_open = yes
+			}
 		}
 		te_pa_drop = { VAR = te_pa_pz_bt_n }
 		te_pa_drop = { VAR = te_pa_pz_k_want }
@@ -300,32 +323,154 @@ te_pa_pz_do = {
 	}
 }
 
-# Country scope (the player). The privatize pop-up's choices (gui/te_pa_window.gui, te_pa_pz_popup): the line chosen
-# (te_pa_pz_sel), the terms (te_pa_pz_tier: 1 Sell, 2 Discount, 3 Grant) and the levels (te_pa_pz_amt; none means
-# as many as the terms allow, te_pa_pz_pv_max). Confirm runs the chosen tier's transfer on the chosen line, no more
-# than the levels chosen (te_pa_pz_k_cap, read by te_pa_pz_do).
+# Country scope (the player). The privatize pop-up's choices (gui/te_pa_window.gui, te_pa_pz_popup): the lines picked
+# (te_pa_pz_on on each; te_pa_pz_sel names one of them, set while any is), the terms (te_pa_pz_tier: 1 Sell,
+# 2 Discount, 3 Grant; te_pa_pz_tier_pref the player's last choice, kept between openings) and the levels in all
+# (te_pa_pz_amt; none means as many as the terms allow). Confirm runs the plan (te_pa_pz_plan): each picked line's
+# transfer on the chosen terms, no more than its planned levels (te_pa_pz_k_cap, read by te_pa_pz_do), in the list's
+# order, the list made again once at the end (te_pa_pz_batch).
 te_pa_pz_confirm = {
-	clear_saved_scope = te_pa_pz_line
-	var:te_pa_pz_sel ?= { save_scope_as = te_pa_pz_line }
-	set_variable = { name = te_pa_pz_k_cap value = te_pa_pz_pv_k }
-	if = {
-		limit = { exists = scope:te_pa_pz_line }
-		if = {
-			limit = { var:te_pa_pz_tier ?= 2 }
-			te_pa_pz_do = { TIER = disc VERB = 261 }
+	save_scope_as = te_pa_pz_pl_c
+	set_variable = te_pa_pz_batch
+	every_in_list = {
+		variable = te_pa_pz_rows
+		limit = {
+			has_variable = te_pa_pz_on
+			has_variable = te_pa_pz_pl_k
+			var:te_pa_pz_pl_k >= 1
 		}
-		else_if = {
-			limit = { var:te_pa_pz_tier ?= 3 }
-			te_pa_pz_do = { TIER = grant VERB = 262 }
-		}
-		else = {
-			te_pa_pz_do = { TIER = market VERB = 260 }
+		add_to_temporary_list = te_pa_pz_go
+	}
+	every_in_list = {
+		list = te_pa_pz_go
+		save_scope_as = te_pa_pz_line
+		scope:te_pa_pz_pl_c = {
+			set_variable = { name = te_pa_pz_k_cap value = scope:te_pa_pz_line.var:te_pa_pz_pl_k }
+			if = {
+				limit = { var:te_pa_pz_tier ?= 2 }
+				te_pa_pz_do = { TIER = disc VERB = 261 }
+			}
+			else_if = {
+				limit = { var:te_pa_pz_tier ?= 3 }
+				te_pa_pz_do = { TIER = grant VERB = 262 }
+			}
+			else = {
+				te_pa_pz_do = { TIER = market VERB = 260 }
+			}
 		}
 	}
+	remove_variable = te_pa_pz_batch
 	te_pa_drop = { VAR = te_pa_pz_k_cap }
 	te_pa_drop = { VAR = te_pa_pz_sel }
 	te_pa_drop = { VAR = te_pa_pz_amt }
 	clear_saved_scope = te_pa_pz_line
+	if = {
+		limit = { exists = scope:te_pa_act_firm }
+		te_pa_pz_list_open = yes
+	}
+	clear_saved_scope = te_pa_pz_pl_c
+}
+
+# Country scope (the player). After the lines picked change: te_pa_pz_sel names a picked line (the first), or none;
+# the terms are the player's last choice where the picked lines can take a level on them, or else the first that can
+# (round 1's critique: never open on Sell at 0); then the plan.
+te_pa_pz_pick_settle = {
+	save_scope_as = te_pa_pz_pl_c
+	te_pa_drop = { VAR = te_pa_pz_sel }
+	every_in_list = {
+		variable = te_pa_pz_rows
+		limit = { has_variable = te_pa_pz_on }
+		save_scope_as = te_pa_pz_pl_line
+		scope:te_pa_pz_pl_c = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_pz_sel } }
+				set_variable = { name = te_pa_pz_sel value = scope:te_pa_pz_pl_line }
+			}
+		}
+	}
+	clear_saved_scope = te_pa_pz_pl_line
+	clear_saved_scope = te_pa_pz_pl_c
+	if = {
+		limit = { has_variable = te_pa_pz_sel }
+		if = {
+			limit = {
+				var:te_pa_pz_tier_pref ?= 1
+				te_pa_pz_tier_open = { T = market }
+			}
+			set_variable = { name = te_pa_pz_tier value = 1 }
+		}
+		else_if = {
+			limit = {
+				var:te_pa_pz_tier_pref ?= 2
+				te_pa_pz_tier_open = { T = disc }
+			}
+			set_variable = { name = te_pa_pz_tier value = 2 }
+		}
+		else_if = {
+			limit = { var:te_pa_pz_tier_pref ?= 3 }
+			set_variable = { name = te_pa_pz_tier value = 3 }
+		}
+		else_if = {
+			limit = { te_pa_pz_tier_open = { T = market } }
+			set_variable = { name = te_pa_pz_tier value = 1 }
+		}
+		else_if = {
+			limit = { te_pa_pz_tier_open = { T = disc } }
+			set_variable = { name = te_pa_pz_tier value = 2 }
+		}
+		else = {
+			set_variable = { name = te_pa_pz_tier value = 3 }
+		}
+	}
+	te_pa_pz_plan = yes
+}
+
+# Country scope (the player). What Confirm will do (te_pa_pz_values.txt § The selection): the first pass finds the most
+# the terms allow, the second fills the levels chosen.
+te_pa_pz_plan = {
+	# Behind a click-only marker: a button's tooltip walk writes nothing, so it would read the passes' sums unset.
+	set_variable = te_pa_pz_click3
+	if = {
+		limit = { has_variable = te_pa_pz_click3 }
+		remove_variable = te_pa_pz_click3
+		te_pa_pz_plan_pass = { WANT = te_pa_pz_pl_big }
+		set_variable = { name = te_pa_pz_pl_max value = var:te_pa_pz_pl_k }
+		te_pa_pz_plan_pass = { WANT = te_pa_pz_pl_want }
+	}
+}
+# Country scope. One pass: the picked lines in the list's order, each taking what te_pa_pz_pl_line_k allows of the
+# levels still wanted (te_pa_pz_pl_left) and the Funds still free (te_pa_pz_pl_room), the totals on the country.
+te_pa_pz_plan_pass = {
+	save_scope_as = te_pa_pz_pl_c
+	set_variable = { name = te_pa_pz_pl_left value = $WANT$ }
+	set_variable = { name = te_pa_pz_pl_room value = te_pa_pz_pv_room }
+	set_variable = { name = te_pa_pz_pl_k value = 0 }
+	set_variable = { name = te_pa_pz_pl_pay value = 0 }
+	set_variable = { name = te_pa_pz_pl_fv value = 0 }
+	every_in_list = {
+		variable = te_pa_pz_rows
+		te_pa_drop = { VAR = te_pa_pz_pl_k }
+		if = {
+			limit = { has_variable = te_pa_pz_on }
+			set_variable = { name = te_pa_pz_pl_k value = te_pa_pz_pl_line_k }
+			save_scope_as = te_pa_pz_pl_line
+			scope:te_pa_pz_pl_c = {
+				change_variable = { name = te_pa_pz_pl_k add = scope:te_pa_pz_pl_line.var:te_pa_pz_pl_k }
+				change_variable = { name = te_pa_pz_pl_left subtract = scope:te_pa_pz_pl_line.var:te_pa_pz_pl_k }
+				change_variable = { name = te_pa_pz_pl_pay add = scope:te_pa_pz_pl_line.te_pa_pz_pl_line_pay }
+				change_variable = { name = te_pa_pz_pl_room subtract = scope:te_pa_pz_pl_line.te_pa_pz_pl_line_pay }
+				change_variable = { name = te_pa_pz_pl_fv add = scope:te_pa_pz_pl_line.te_pa_pz_pl_line_fv }
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_pz_pl_fv > te_pa_favor_max }
+		set_variable = { name = te_pa_pz_pl_fv value = te_pa_favor_max }
+	}
+	te_pa_drop = { VAR = te_pa_pz_pl_left }
+	te_pa_drop = { VAR = te_pa_pz_pl_room }
+	clear_saved_scope = te_pa_pz_pl_line
+	clear_saved_scope = te_pa_pz_pl_c
 }
 
 # Country scope (the player), the amount's - and + (te_pa_pz_step_sgui, scope:pick): 1 one fewer, 2 five fewer, 3 the fewest
