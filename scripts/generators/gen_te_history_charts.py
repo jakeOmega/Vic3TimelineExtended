@@ -234,7 +234,7 @@ RANGES = {
     "ch_model_hist_range": Range("ch_model_hist_range", ("5", "20", "100"), (5, 20, 100),
                                  ("ch_model_hist_range_5", "ch_model_hist_range_20", "ch_model_hist_range_100"), 96,
                                  "100"),
-    "gw_hist_range": Range("gw_hist_range", ("5", "20", "100"), (5, 20, 100),
+    "te_yhist_range": Range("te_yhist_range", ("5", "20", "100"), (5, 20, 100),
                            ("te_hist_range_5y", "te_hist_range_20y", "te_demog_hist_range_100y"), 96, "100"),
 }
 
@@ -274,8 +274,8 @@ STORES = {
     # (te_history_cultural_hegemony_effects.txt): 100 at most
     "ch_model_hist": Store("GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')",
                            "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_y"),
-    # Global warming's yearly store (te_history_global_warming_effects.txt): 100 at most
-    "te_gw_hist": Store("Country.MakeScope.GetList('te_gw_hist')",
+    # the slow series' shared yearly store (te_history_yearly_effects.txt): 100 at most
+    "te_yhist": Store("Country.MakeScope.GetList('te_yhist')",
                         "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_i"),
 }
 
@@ -341,6 +341,12 @@ def _monthly(system: str, entry: str, gate: str, ids: list[str], shown: dict[str
     return [Chart(i, system, "monthly", i, entry, gate, "te_hist_range", shown=(shown or {}).get(i)) for i in ids]
 
 
+def _yearly(system: str, entry: str, gate: str, ids: list[str]) -> list[Chart]:
+    """Charts of the shared yearly store (te_yhist): a year a bar in the monthly
+    charts' frame, 5 / 20 / 100 years."""
+    return [Chart(i, system, "annual_flat", i, entry, gate, "te_yhist_range", store="te_yhist") for i in ids]
+
+
 # Banking's charts drawn only for some countries: one policy-rate chart a
 # currency (a digital one's axis reaches below 0), and no inflation or exchange
 # rate under banking_system_simplified (te_monetary_sguis.txt).
@@ -364,10 +370,9 @@ CHARTS: list[Chart] = (
                  "demog_causes", "demog_gini", "demog_wc"]]
     + [Chart("ch_models", "cultural_hegemony", "annual", "ch_models", "je_cultural_hegemony",
              "te_society_ch_tab_sgui", "ch_model_hist_range", store="ch_model_hist")]
-    + _monthly("nuclear_weapons", "je_nuclear_program", "te_military_nuclear_tab_sgui", ["nd_taboo", "nd_taboo_tgt"])
-    + _monthly("united_nations", "je_united_nations", "te_diplomacy_un_tab_sgui", ["un_auth", "un_target"])
-    + [Chart(i, "global_warming", "annual_flat", i, "je_global_warming", "te_market_global_warming_tab_sgui",
-             "gw_hist_range", store="te_gw_hist") for i in ["gw_temp", "gw_share"]]
+    + _yearly("nuclear_weapons", "je_nuclear_program", "te_military_nuclear_tab_sgui", ["nd_taboo", "nd_taboo_tgt"])
+    + _yearly("united_nations", "je_united_nations", "te_diplomacy_un_tab_sgui", ["un_auth", "un_target"])
+    + _yearly("global_warming", "je_global_warming", "te_market_global_warming_tab_sgui", ["gw_temp", "gw_share"])
     + _monthly("colonial_empire", "je_colonial_empire", "te_window_colonial_empire_tab_sgui",
                ["ce_stability", "ce_drift"])
 )

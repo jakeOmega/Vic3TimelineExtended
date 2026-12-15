@@ -4,8 +4,8 @@
 # The three history stores are variable lists of script containers parented to
 # the recording country: te_hist, the monthly samples most system charts draw
 # (te_history_effects.txt), te_dg_hist, the census's yearly samples
-# (te_demog_history_effects.txt), and te_gw_hist, global warming's yearly
-# samples (te_history_global_warming_effects.txt). A revolution's winner inherits the loser's
+# (te_demog_history_effects.txt), and te_yhist, the slow series' yearly
+# samples (global warming, UN authority, the nuclear taboo: te_history_yearly_effects.txt). A revolution's winner inherits the loser's
 # variables but no variable list (scripting_best_practices.md § "What a Civil
 # War's Winner Inherits"), and the containers die with the loser once the
 # engine deletes it, so every rebel win reset the nation's charts: Revolutionary
@@ -77,16 +77,16 @@ te_history_repair_after_civil_war = {
 			te_demog_history_axes = yes
 		}
 		te_history_cw_take_store = {
-			KEY = gw
-			LIST = te_gw_hist
-			TMP = te_gw_hist_tmp
-			TAG = te_gw_hist_sample
+			KEY = yh
+			LIST = te_yhist
+			TMP = te_yhist_tmp
+			TAG = te_yhist_sample
 			CAP = 100
 			OVER = 101
 		}
 		if = {
-			limit = { has_variable_list = te_gw_hist }
-			te_history_gw_refresh_since = yes
+			limit = { has_variable_list = te_yhist }
+			te_history_yearly_refresh_since = yes
 		}
 		# history_after_civil_war, once a game, at the repair. Judged only for a loser
 		# that kept a monthly store (te_hist_since_y, a plain variable, which the dead
@@ -141,9 +141,9 @@ te_history_repair_after_civil_war = {
 		remove_variable = te_hcw_dg_before
 		remove_variable = te_hcw_dg_loser
 		remove_variable = te_hcw_dg_moved
-		remove_variable = te_hcw_gw_before
-		remove_variable = te_hcw_gw_loser
-		remove_variable = te_hcw_gw_moved
+		remove_variable = te_hcw_yh_before
+		remove_variable = te_hcw_yh_loser
+		remove_variable = te_hcw_yh_moved
 	}
 }
 

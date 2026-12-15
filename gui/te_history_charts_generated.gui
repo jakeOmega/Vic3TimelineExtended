@@ -8122,7 +8122,7 @@ types te_history_charts_generated_types
 		}
 	}
 
-	### nd_taboo: nuclear_weapons, monthly
+	### nd_taboo: nuclear_weapons, annual_flat
 	type te_hist_nd_taboo = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -8136,7 +8136,7 @@ types te_history_charts_generated_types
 			blockoverride "chart_legend" {
 				text = "nd_taboo_hist_legend"
 			}
-			# The store's marker pips belong to other systems.
+			# This series records no markers.
 			blockoverride "marker_pips" {}
 			blockoverride "bar_tooltip" {
 				tooltip = "nd_taboo_hist_tt"
@@ -8161,60 +8161,63 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 40 84 }
+						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 40 84 }
+						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 8 84 }
+						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 8 84 }
+						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 2 84 }
+						size = { 4 84 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -8274,60 +8277,63 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 140 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 140 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 28 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 28 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 7 336 }
+						size = { 16 336 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -8344,7 +8350,7 @@ types te_history_charts_generated_types
 		}
 	}
 
-	### nd_taboo_tgt: nuclear_weapons, monthly
+	### nd_taboo_tgt: nuclear_weapons, annual_flat
 	type te_hist_nd_taboo_tgt = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -8358,7 +8364,7 @@ types te_history_charts_generated_types
 			blockoverride "chart_legend" {
 				text = "nd_taboo_hist_target_legend"
 			}
-			# The store's marker pips belong to other systems.
+			# This series records no markers.
 			blockoverride "marker_pips" {}
 			blockoverride "bar_tooltip" {
 				tooltip = "nd_taboo_hist_target_tt"
@@ -8383,60 +8389,63 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 40 84 }
+						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 40 84 }
+						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 8 84 }
+						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 8 84 }
+						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 2 84 }
+						size = { 4 84 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -8496,60 +8505,63 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 140 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 140 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 28 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 28 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 7 336 }
+						size = { 16 336 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -8566,7 +8578,7 @@ types te_history_charts_generated_types
 		}
 	}
 
-	### un_auth: united_nations, monthly
+	### un_auth: united_nations, annual_flat
 	type te_hist_un_auth = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -8580,8 +8592,7 @@ types te_history_charts_generated_types
 			blockoverride "chart_legend" {
 				text = "un_hist_chart_auth_legend"
 			}
-			# The store's marker pips belong to the banking system; the UN
-			# series has none of its own.
+			# This series records no markers.
 			blockoverride "marker_pips" {}
 			blockoverride "bar_tooltip" {
 				tooltip = "un_hist_tt_auth"
@@ -8606,60 +8617,63 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 40 84 }
+						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 40 84 }
+						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 8 84 }
+						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 8 84 }
+						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 2 84 }
+						size = { 4 84 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -8719,60 +8733,63 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 140 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 140 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 28 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 28 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 7 336 }
+						size = { 16 336 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -8789,7 +8806,7 @@ types te_history_charts_generated_types
 		}
 	}
 
-	### un_target: united_nations, monthly
+	### un_target: united_nations, annual_flat
 	type te_hist_un_target = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -8803,8 +8820,7 @@ types te_history_charts_generated_types
 			blockoverride "chart_legend" {
 				text = "un_hist_chart_target_legend"
 			}
-			# The store's marker pips belong to the banking system; the UN
-			# series has none of its own.
+			# This series records no markers.
 			blockoverride "marker_pips" {}
 			blockoverride "bar_tooltip" {
 				tooltip = "un_hist_tt_target"
@@ -8829,60 +8845,63 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 40 84 }
+						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 40 84 }
+						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 8 84 }
+						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 8 84 }
+						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 2 84 }
+						size = { 4 84 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -8942,60 +8961,63 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 140 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)12' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'te_hist_range', '1' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)12' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
-						size = { 140 336 }
+						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)12' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 28 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_hist'), '(int32)60' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( Not( Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) ) ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_hist') ), '(int32)60' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
-						size = { 28 336 }
+						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
-						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_month_index' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)60' )]"
+						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[GetVariableSystem.HasValue( 'te_hist_range', '20' )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
-						size = { 7 336 }
+						size = { 16 336 }
+					}
+					blockoverride "plot_margin" {
+						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -9026,7 +9048,7 @@ types te_history_charts_generated_types
 			blockoverride "chart_legend" {
 				text = "gw_hist_chart_temp_legend"
 			}
-			# This series records no markers (its yearly store, te_gw_hist, holds none).
+			# This series records no markers (its yearly store, te_yhist, holds none).
 			blockoverride "marker_pips" {}
 			blockoverride "bar_tooltip" {
 				tooltip = "gw_hist_tt_temp"
@@ -9051,55 +9073,55 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)5' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
 						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_gw_hist'), '(int32)5' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)5' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
 						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)20' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
 						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_gw_hist'), '(int32)20' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)20' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
 						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[Not( Or( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GetVariableSystem.HasValue( 'gw_hist_range', '20' ) ) )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
 						size = { 4 84 }
 					}
@@ -9107,7 +9129,7 @@ types te_history_charts_generated_types
 						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -9167,55 +9189,55 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)5' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
 						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_gw_hist'), '(int32)5' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)5' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
 						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)20' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
 						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_gw_hist'), '(int32)20' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)20' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
 						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[Not( Or( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GetVariableSystem.HasValue( 'gw_hist_range', '20' ) ) )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
 						size = { 16 336 }
 					}
@@ -9223,7 +9245,7 @@ types te_history_charts_generated_types
 						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -9254,7 +9276,7 @@ types te_history_charts_generated_types
 			blockoverride "chart_legend" {
 				text = "gw_hist_chart_share_legend"
 			}
-			# This series records no markers (its yearly store, te_gw_hist, holds none).
+			# This series records no markers (its yearly store, te_yhist, holds none).
 			blockoverride "marker_pips" {}
 			blockoverride "bar_tooltip" {
 				tooltip = "gw_hist_tt_share"
@@ -9279,55 +9301,55 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)5' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
 						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_gw_hist'), '(int32)5' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)5' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
 						size = { 96 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)20' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
 						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_gw_hist'), '(int32)20' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)20' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
 						size = { 24 84 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[Not( Or( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GetVariableSystem.HasValue( 'gw_hist_range', '20' ) ) )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
 						size = { 4 84 }
 					}
@@ -9335,7 +9357,7 @@ types te_history_charts_generated_types
 						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -9395,55 +9417,55 @@ types te_history_charts_generated_types
 			}
 			blockoverride "plot_layouts" {
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)5' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
 						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_gw_hist'), '(int32)5' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)5' )]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)5' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)5' ) )]"
 					blockoverride "bar_size" {
 						size = { 336 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)5' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)20' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
 						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_gw_hist'), '(int32)20' )]"
+						datamodel = "[DataModelLast( Country.MakeScope.GetList('te_yhist'), '(int32)20' )]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[And( GetVariableSystem.HasValue( 'gw_hist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_gw_hist') ), '(int32)20' ) )]"
+					visible = "[And( GetVariableSystem.HasValue( 'te_yhist_range', '20' ), LessThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_yhist') ), '(int32)20' ) )]"
 					blockoverride "bar_size" {
 						size = { 84 336 }
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 					blockoverride "sample_visible" {
 						visible = "[LessThan_CFixedPoint( Subtract_CFixedPoint( Country.MakeScope.ScriptValue( 'te_history_current_year' ), ScriptContainer.GetVariableValue( 'te_hist_i' ) ), '(CFixedPoint)20' )]"
 					}
 				}
 				te_history_plot = {
-					visible = "[Not( Or( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GetVariableSystem.HasValue( 'gw_hist_range', '20' ) ) )]"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) ) )]"
 					blockoverride "bar_size" {
 						size = { 16 336 }
 					}
@@ -9451,7 +9473,7 @@ types te_history_charts_generated_types
 						margin_right = 48
 					}
 					blockoverride "sample_datamodel" {
-						datamodel = "[Country.MakeScope.GetList('te_gw_hist')]"
+						datamodel = "[Country.MakeScope.GetList('te_yhist')]"
 					}
 				}
 			}
@@ -10091,7 +10113,7 @@ types te_history_charts_generated_types
 		}
 	}
 
-	type te_chart_range_row_gw_hist_range = flowcontainer {
+	type te_chart_range_row_te_yhist_range = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
 		parentanchor = hcenter
@@ -10104,10 +10126,10 @@ types te_history_charts_generated_types
 				text = "te_hist_range_5y"
 			}
 			blockoverride "range_enabled" {
-				enabled = "[Not( GetVariableSystem.HasValue( 'gw_hist_range', '5' ) )]"
+				enabled = "[Not( GetVariableSystem.HasValue( 'te_yhist_range', '5' ) )]"
 			}
 			blockoverride "range_onclick" {
-				onclick = "[GetVariableSystem.Set( 'gw_hist_range', '5' )]"
+				onclick = "[GetVariableSystem.Set( 'te_yhist_range', '5' )]"
 			}
 		}
 
@@ -10117,10 +10139,10 @@ types te_history_charts_generated_types
 				text = "te_hist_range_20y"
 			}
 			blockoverride "range_enabled" {
-				enabled = "[Not( GetVariableSystem.HasValue( 'gw_hist_range', '20' ) )]"
+				enabled = "[Not( GetVariableSystem.HasValue( 'te_yhist_range', '20' ) )]"
 			}
 			blockoverride "range_onclick" {
-				onclick = "[GetVariableSystem.Set( 'gw_hist_range', '20' )]"
+				onclick = "[GetVariableSystem.Set( 'te_yhist_range', '20' )]"
 			}
 		}
 
@@ -10130,10 +10152,10 @@ types te_history_charts_generated_types
 				text = "te_demog_hist_range_100y"
 			}
 			blockoverride "range_enabled" {
-				enabled = "[Or( GetVariableSystem.HasValue( 'gw_hist_range', '5' ), GetVariableSystem.HasValue( 'gw_hist_range', '20' ) )]"
+				enabled = "[Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) )]"
 			}
 			blockoverride "range_onclick" {
-				onclick = "[GetVariableSystem.Set( 'gw_hist_range', '100' )]"
+				onclick = "[GetVariableSystem.Set( 'te_yhist_range', '100' )]"
 			}
 		}
 	}
@@ -11190,7 +11212,7 @@ types te_history_charts_generated_types
 					ignoreinvisible = yes
 					spacing = 4
 
-					te_chart_range_row_te_hist_range = {}
+					te_chart_range_row_te_yhist_range = {}
 					te_hist_nd_taboo_large = {}
 				}
 			}
@@ -11231,7 +11253,7 @@ types te_history_charts_generated_types
 					ignoreinvisible = yes
 					spacing = 4
 
-					te_chart_range_row_te_hist_range = {}
+					te_chart_range_row_te_yhist_range = {}
 					te_hist_nd_taboo_tgt_large = {}
 				}
 			}
@@ -11272,7 +11294,7 @@ types te_history_charts_generated_types
 					ignoreinvisible = yes
 					spacing = 4
 
-					te_chart_range_row_te_hist_range = {}
+					te_chart_range_row_te_yhist_range = {}
 					te_hist_un_auth_large = {}
 				}
 			}
@@ -11313,7 +11335,7 @@ types te_history_charts_generated_types
 					ignoreinvisible = yes
 					spacing = 4
 
-					te_chart_range_row_te_hist_range = {}
+					te_chart_range_row_te_yhist_range = {}
 					te_hist_un_target_large = {}
 				}
 			}
@@ -11354,7 +11376,7 @@ types te_history_charts_generated_types
 					ignoreinvisible = yes
 					spacing = 4
 
-					te_chart_range_row_gw_hist_range = {}
+					te_chart_range_row_te_yhist_range = {}
 					te_hist_gw_temp_large = {}
 				}
 			}
@@ -11395,7 +11417,7 @@ types te_history_charts_generated_types
 					ignoreinvisible = yes
 					spacing = 4
 
-					te_chart_range_row_gw_hist_range = {}
+					te_chart_range_row_te_yhist_range = {}
 					te_hist_gw_share_large = {}
 				}
 			}
@@ -12221,7 +12243,7 @@ types te_history_charts_generated_types
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_chart_range_row_te_hist_range = {}
+				te_chart_range_row_te_yhist_range = {}
 				te_hist_nd_taboo_large = {}
 			}
 		}
@@ -12246,7 +12268,7 @@ types te_history_charts_generated_types
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_chart_range_row_te_hist_range = {}
+				te_chart_range_row_te_yhist_range = {}
 				te_hist_nd_taboo_tgt_large = {}
 			}
 		}
@@ -12271,7 +12293,7 @@ types te_history_charts_generated_types
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_chart_range_row_te_hist_range = {}
+				te_chart_range_row_te_yhist_range = {}
 				te_hist_un_auth_large = {}
 			}
 		}
@@ -12296,7 +12318,7 @@ types te_history_charts_generated_types
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_chart_range_row_te_hist_range = {}
+				te_chart_range_row_te_yhist_range = {}
 				te_hist_un_target_large = {}
 			}
 		}
@@ -12321,7 +12343,7 @@ types te_history_charts_generated_types
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_chart_range_row_gw_hist_range = {}
+				te_chart_range_row_te_yhist_range = {}
 				te_hist_gw_temp_large = {}
 			}
 		}
@@ -12346,7 +12368,7 @@ types te_history_charts_generated_types
 				ignoreinvisible = yes
 				spacing = 4
 
-				te_chart_range_row_gw_hist_range = {}
+				te_chart_range_row_te_yhist_range = {}
 				te_hist_gw_share_large = {}
 			}
 		}

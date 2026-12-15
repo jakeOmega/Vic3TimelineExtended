@@ -719,19 +719,19 @@ nd_taboo_country_monthly = {
 			remove_variable = nd_tb_retire_points
 		}
 		nd_taboo_refresh_held = yes
-		# Two monthly series for the panel's chart, stored per tracked country for the
-		# reason the UN authority and global-warming series are (te_history_chart
-		# reads the country's own list; te_history_global_warming_effects.txt). No
-		# markers: the store's pips are shared with other systems and would go
-		# unexplained. te_history_record_sample gates on te_history_country_is_tracked
-		# itself. Scope: country (nd_taboo_country_monthly).
+		# Two series for the panel's charts, in the shared yearly store (one bar a
+		# year, up to 100 years: te_history_yearly_effects.txt), stored per tracked
+		# country as the UN authority and global-warming series are. The taboo keeps
+		# the year's LOWEST month, so a use that knocks it down shows in its year;
+		# the target keeps the year's last. No markers. The helpers gate on
+		# te_history_country_is_tracked themselves. Scope: country (nd_taboo_country_monthly).
 		if = {
 			limit = {
 				has_global_variable = nd_taboo
 				has_global_variable = nd_taboo_target
 			}
-			te_history_record_sample = { METRIC = nd_taboo VALUE = global_var:nd_taboo }
-			te_history_record_sample = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }
+			te_history_record_yearly_min = { METRIC = nd_taboo VALUE = global_var:nd_taboo }
+			te_history_record_yearly = { METRIC = nd_taboo_tgt VALUE = global_var:nd_taboo_target }
 		}
 	}
 	# ---- a run as the taboo-breaker that has lapsed: its stamps go

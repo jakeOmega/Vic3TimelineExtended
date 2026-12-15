@@ -358,7 +358,7 @@
 	on_monthly_pulse = {
 		effect = {
 			# History for the widget's two charts: one sample a year, up to 100
-			# (te_history_global_warming_effects.txt), refilled each month so a
+			# (te_history_yearly_effects.txt), refilled each month so a
 			# year's bar ends at its last reading. Gated on the game rule here and
 			# on te_history_country_is_tracked inside the helper, and wrapped in
 			# hidden_effect there, so this costs nothing for an untracked country

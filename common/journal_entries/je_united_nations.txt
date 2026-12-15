@@ -1203,19 +1203,19 @@
 				}
 
 				# ---- Authority history (the chart in the authority widget) ----
-				# Two monthly series for the journal entry's chart: authority itself and the
-				# target it is moving toward. Global numbers, stored per tracked country for
-				# the same reason the global-warming temperature is (te_history_chart reads the
-				# country's list; see te_history_global_warming_effects.txt).
-				# te_history_record_sample gates on te_history_country_is_tracked itself.
+				# Two series for the journal entry's charts: authority itself and the target
+				# it is moving toward, in the shared yearly store (one bar a year, the year's
+				# last reading, up to 100 years: te_history_yearly_effects.txt). Global
+				# numbers, stored per tracked country as the global-warming temperature is.
+				# te_history_record_yearly gates on te_history_country_is_tracked itself.
 				# Scope: country (je_united_nations' monthly pulse)
 				if = {
 					limit = {
 						has_global_variable = un_founded
 						has_global_variable = un_authority_target
 					}
-					te_history_record_sample = { METRIC = un_auth VALUE = global_var:un_authority }
-					te_history_record_sample = { METRIC = un_target VALUE = global_var:un_authority_target }
+					te_history_record_yearly = { METRIC = un_auth VALUE = global_var:un_authority }
+					te_history_record_yearly = { METRIC = un_target VALUE = global_var:un_authority_target }
 				}
 
 				# ---- The convention regimes (redesign phase 5) ----

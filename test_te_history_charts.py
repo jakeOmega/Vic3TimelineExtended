@@ -416,9 +416,9 @@ class RegistryTest(unittest.TestCase):
         margins = re.findall(r'blockoverride "plot_margin" \{\s*margin_right = (\d+)\s*\}', generated)
         self.assertTrue(margins)
         self.assertEqual(set(margins), {"48"})
-        # the 100-year range's one plot: the eight Demographics charts and the model one in the viewer, and Global
-        # Warming's two (annual_flat: 100 years in the monthly charts' 480 px, 4 px a bar) at both sizes
-        self.assertEqual(len(margins), 9 + 2 * 2)
+        # the 100-year range's one plot: the eight Demographics charts and the model one in the viewer, and the
+        # yearly store's six (annual_flat: 100 years in the monthly charts' 480 px, 4 px a bar) at both sizes
+        self.assertEqual(len(margins), 9 + 6 * 2)
         for dims, rng in ((gen.SMALL["annual"], gen.RANGES["te_demog_hist_range"]),
                           (gen.SMALL["monthly"], gen.RANGES["te_hist_range"])):
             self.assertEqual(set(gen.pads(dims, rng).values()), {0})
@@ -1089,7 +1089,7 @@ class PlotTest(unittest.TestCase):
         (DataModelLast takes the newest from the end)."""
         effects = {"te_hist": "te_history_effects.txt", "te_dg_hist": "te_demog_history_effects.txt",
                    "ch_model_hist": "te_history_cultural_hegemony_effects.txt",
-                   "te_gw_hist": "te_history_global_warming_effects.txt"}
+                   "te_yhist": "te_history_yearly_effects.txt"}
         self.assertEqual(set(effects), set(gen.STORES))
         self.assertEqual({c.store for c in gen.CHARTS}, set(gen.STORES))
         for name, path in effects.items():

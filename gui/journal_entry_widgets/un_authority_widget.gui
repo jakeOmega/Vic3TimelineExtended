@@ -852,48 +852,51 @@ types un_authority_widget_types
 				margin = { 4 4 }
 
 				te_history_range_button = {
-					blockoverride "range_text" {
-						text = "te_hist_range_1y"
-					}
-					blockoverride "range_enabled" {
-						enabled = "[Not(GetVariableSystem.HasValue( 'te_hist_range', '1' ))]"
-					}
-					blockoverride "range_onclick" {
-						onclick = "[GetVariableSystem.Set( 'te_hist_range', '1' )]"
-					}
-				}
-				te_history_range_button = {
+					size = { 96 26 }
 					blockoverride "range_text" {
 						text = "te_hist_range_5y"
 					}
 					blockoverride "range_enabled" {
-						enabled = "[Or( GetVariableSystem.HasValue( 'te_hist_range', '1' ), GetVariableSystem.HasValue( 'te_hist_range', '20' ) )]"
+						enabled = "[Not( GetVariableSystem.HasValue( 'te_yhist_range', '5' ) )]"
 					}
 					blockoverride "range_onclick" {
-						onclick = "[GetVariableSystem.Set( 'te_hist_range', '5' )]"
+						onclick = "[GetVariableSystem.Set( 'te_yhist_range', '5' )]"
 					}
 				}
 				te_history_range_button = {
+					size = { 96 26 }
 					blockoverride "range_text" {
 						text = "te_hist_range_20y"
 					}
 					blockoverride "range_enabled" {
-						enabled = "[Not(GetVariableSystem.HasValue( 'te_hist_range', '20' ))]"
+						enabled = "[Not( GetVariableSystem.HasValue( 'te_yhist_range', '20' ) )]"
 					}
 					blockoverride "range_onclick" {
-						onclick = "[GetVariableSystem.Set( 'te_hist_range', '20' )]"
+						onclick = "[GetVariableSystem.Set( 'te_yhist_range', '20' )]"
+					}
+				}
+				te_history_range_button = {
+					size = { 96 26 }
+					blockoverride "range_text" {
+						text = "te_demog_hist_range_100y"
+					}
+					blockoverride "range_enabled" {
+						enabled = "[Or( GetVariableSystem.HasValue( 'te_yhist_range', '5' ), GetVariableSystem.HasValue( 'te_yhist_range', '20' ) )]"
+					}
+					blockoverride "range_onclick" {
+						onclick = "[GetVariableSystem.Set( 'te_yhist_range', '100' )]"
 					}
 				}
 			}
 
 			textbox = {
-				visible = "[Not( IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('te_hist') ) )]"
+				visible = "[Not( IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('te_yhist') ) )]"
 				parentanchor = hcenter
 				autoresize = yes
 				multiline = yes
 				max_width = 480
 				align = hcenter|nobaseline
-				text = "te_hist_since"
+				text = "te_yhist_since"
 			}
 
 			### Nothing stored yet, or a country that keeps no history: said once, here,
@@ -901,14 +904,14 @@ types un_authority_widget_types
 			### line above reads it.
 			te_history_section_empty = {
 				blockoverride "empty_note_visible" {
-					visible = "[IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('te_hist') )]"
+					visible = "[IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('te_yhist') )]"
 				}
 			}
 
 			### The two charts, once the store holds a sample: until then each drew its own
 			### frame around the same sentence.
 			flowcontainer = {
-				visible = "[Not( IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('te_hist') ) )]"
+				visible = "[Not( IsDataModelEmpty( JournalEntry.GetCountry.MakeScope.GetList('te_yhist') ) )]"
 				direction = vertical
 				parentanchor = hcenter
 				ignoreinvisible = yes
