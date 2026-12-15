@@ -12,8 +12,7 @@ te_history_chart = {
 	blockoverride "chart_legend" {
 		text = "gw_hist_chart_temp_legend"
 	}
-	# This series records no markers; the store's pips belong to
-	# other systems (banking, cultural hegemony) and would go unexplained.
+	# This series records no markers (its yearly store, te_yhist, holds none).
 	blockoverride "marker_pips" {}
 	blockoverride "bar_tooltip" {
 		tooltip = "gw_hist_tt_temp"
@@ -46,8 +45,7 @@ te_history_chart = {
 	blockoverride "chart_legend" {
 		text = "gw_hist_chart_share_legend"
 	}
-	# This series records no markers; the store's pips belong to
-	# other systems (banking, cultural hegemony) and would go unexplained.
+	# This series records no markers (its yearly store, te_yhist, holds none).
 	blockoverride "marker_pips" {}
 	blockoverride "bar_tooltip" {
 		tooltip = "gw_hist_tt_share"

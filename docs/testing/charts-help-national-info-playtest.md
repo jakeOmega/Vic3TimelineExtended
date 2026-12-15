@@ -463,3 +463,23 @@ side. The panels' own charts are unchanged. None of it has been seen in game.
 | **6. Legend and empty state.** A chart with a long legend, and one for a country that keeps no history. | The legend wraps at about the frame's width; the empty-state line is centered in the frame. | |
 | **7. The panels.** The same charts in their panels, side panel and full screen. | As before: 480 and 400 px plots, the open button, no padding. | A change: `plot_margin`'s default is 8, as the plot's own margin was. |
 | **8. Fits the screen.** The tallest viewer (Cultural Hegemony's, with its key) at 1920 × 1080. | Inside the screen, with no scrollbar. | |
+
+## The slow series' 100-year charts (2026-12-15)
+
+The owner, 2026-12-15: "Can we have the global warming have 100 year graphs like the demographics, rather than the 20
+year max now?", then yes to UN Authority and the Nuclear Taboo too. Six charts (Global Warming's temperature and emission
+share, UN Authority and its target, the Nuclear Taboo and its target) moved from the shared monthly store (240 months) to
+a shared yearly store, `te_yhist`, one container a year, at most 100 (`te_history_yearly_effects.txt`), with 5 / 20 /
+100 Years buttons (`te_yhist_range`, default 100, one variable for all three sections). The taboo keeps the year's
+lowest month; every other series the year's last. The panel keeps the monthly charts' 496 × 96 frame (kind
+`annual_flat`): 96 / 24 / 4 px bars, the 100 years' 400 px padded 40 px to either side. An old save builds the yearly
+store from its monthly samples once. None of it has been seen in game.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **1. A new game.** Play past the Global Warming entry's activation, the UN's founding and the first warhead (or use the console). | Each History section's buttons read 5 / 20 / 100 Years, 100 greyed; one bar a year at the right, this year's at the edge; a hover's title is the year alone. | No bars: the series' monthly call (`te_history_record_yearly`) or its gate. Bars of a month: the chart still reads `te_hist`. |
+| **2. An old save.** Load a save from before this change with some years of history in each. | Each chart shows a bar for each past year the old chart held, plus this year's, from the next monthly tick. | Only this year's bar: `te_history_yearly_take_monthly` found no samples; check `te_hist_y` on the old samples. |
+| **3. The taboo's dip.** Use a nuclear weapon (console) and let a few months pass. | That year's taboo bar sits at the month's low, not the year's end; its hover ends "the year's lowest". | The bar follows the latest month: `te_history_record_yearly_min`'s comparison. |
+| **4. The ranges.** Press 5, 20 and 100 Years in a panel and in a full-screen viewer; the other two sections follow. | Bars of 96, 24 and 4 px in the panel (336, 84 and 16 in the viewer), the 100-year bars centered with blank at both sides. | The bars flush right with 80 px blank at the left: the plot's `plot_margin`. |
+| **5. National Info.** Open the Nuclear tab of another tracked country. | The taboo's charts as the player's. | Empty: that country's store; it is per country. |
+| **6. Speed.** With a section open on 100 Years and 80 or more years stored, watch the frame rate. | No worse than Demographics' History on 100 Years (eight charts of 100 bars; each of these sections is two). | A slow tab: default `te_yhist_range` to 20 (`RANGES` in the generator, and the sections' buttons). |

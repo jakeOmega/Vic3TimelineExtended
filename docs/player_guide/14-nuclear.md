@@ -63,7 +63,7 @@ strikes is a switch of its own.
 | Forces | You hold warheads | Survivability with its target and floor, first-strike survivors against your main rival, launch credit, your reach, command reliability, crew strain and the chance of a halt; safeguards and hardening under Investment; under Arsenal Size, warheads held beside the world's estimate, your arsenal ceiling and dismantling |
 | At Home | You hold warheads | A small table for each interest group with a view of your posture |
 | Reputation | You have a record | How your last crisis ended and your non-use pledges (your credibility is in the overview) |
-| The Nuclear Taboo | From the world's first warhead | The score, where it is heading and its band, what nuclear acts cost now, your arsenal's burden, and The Taboo Over Time, its history in two charts |
+| The Nuclear Taboo | From the world's first warhead | The score, where it is heading and its band, what nuclear acts cost now, your arsenal's burden, and The Taboo Over Time, its history in two charts, one bar a year (the taboo's lowest month), up to 100 years |
 | Delivery and Defense | Always | Your delivery capability, home defense and counterforce ratio |
 | Nuclear Powers | From the world's first warhead | The ten largest arsenals as the world estimates them, each with its country's flag, public doctrine, launch authority and delivery legs; your own row is tinted |
 

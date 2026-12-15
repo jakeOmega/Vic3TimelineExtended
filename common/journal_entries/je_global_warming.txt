@@ -357,19 +357,19 @@
 
 	on_monthly_pulse = {
 		effect = {
-			# History samples for the widget's two charts. Gated on the game rule
-			# and on te_history_country_is_tracked inside the helper, and wrapped
-			# in hidden_effect there, so this costs nothing for an untracked
-			# country and never writes state during a tooltip render.
-			# One sample per metric per month, taken from je_global_warming's monthly pulse.
+			# History for the widget's two charts: one sample a year, up to 100
+			# (te_history_yearly_effects.txt), refilled each month so a
+			# year's bar ends at its last reading. Gated on the game rule here and
+			# on te_history_country_is_tracked inside the helper, and wrapped in
+			# hidden_effect there, so this costs nothing for an untracked country
+			# and never writes state during a tooltip render.
 			# Scope: country
 			if = {
 				limit = {
 					has_game_rule = global_warming_enabled
 					has_journal_entry = je_global_warming
 				}
-				te_history_record_sample = { METRIC = gw_temp  VALUE = temperature_anomaly_display }
-				te_history_record_sample = { METRIC = gw_share VALUE = gw_share_pct_display }
+				te_history_record_global_warming = yes
 			}
 
 			# The panel's Top Emitters rows (global_warming_effects.txt):

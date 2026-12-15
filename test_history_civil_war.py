@@ -41,6 +41,7 @@ SHARED = ("common", "on_actions", "te_civil_war_on_actions.txt")
 ON_ACTIONS = ("common", "on_actions", "te_history_civil_war_on_actions.txt")
 HISTORY = ("common", "scripted_effects", "te_history_effects.txt")
 DEMOG = ("common", "scripted_effects", "te_demog_history_effects.txt")
+YH = ("common", "scripted_effects", "te_history_yearly_effects.txt")
 
 # KEY -> what the call must pass, read off the store's own helpers.
 STORES = {
@@ -48,6 +49,8 @@ STORES = {
              "PRUNE": "te_history_touch_month", "SOURCE": HISTORY},
     "dg": {"LIST": "te_dg_hist", "TMP": "te_dg_hist_tmp", "TAG": "te_dg_hist_sample",
            "PRUNE": "te_demog_history_record", "SOURCE": DEMOG},
+    "yh": {"LIST": "te_yhist", "TMP": "te_yhist_tmp", "TAG": "te_yhist_sample",
+           "PRUNE": "te_history_touch_year", "SOURCE": YH},
 }
 
 
@@ -87,7 +90,9 @@ class StoreTests(unittest.TestCase):
         sample_cap = re.search(r"^te_history_sample_cap\s*=\s*(\d+)", _read("common", "script_values", "te_history_values.txt"), re.M)
         caps = {"hist": int(sample_cap.group(1)),
                 "dg": int(re.search(r"count\s*>=\s*(\d+)\s+has_tag\s*=\s*te_dg_hist_sample",
-                                    _block(_read(*DEMOG), "te_demog_history_record")).group(1)) - 1}
+                                    _block(_read(*DEMOG), "te_demog_history_record")).group(1)) - 1,
+                "yh": int(re.search(r"count\s*>=\s*(\d+)\s+has_tag\s*=\s*te_yhist_sample",
+                                    _block(_read(*YH), "te_history_touch_year")).group(1)) - 1}
         for key, want in STORES.items():
             got = calls[key]
             with self.subTest(store=key):

@@ -90,7 +90,7 @@ GUI_OUT = ROOT / "gui" / "te_history_charts_generated.gui"
 FRAGMENTS = Path(__file__).resolve().parent / "te_history_charts"
 BOM = b"\xef\xbb\xbf"   # exactly one, as every .gui carries
 
-KINDS = ("monthly", "annual", "annual_pips")
+KINDS = ("monthly", "annual", "annual_pips", "annual_flat")
 
 
 # --- the sizes ------------------------------------------------------------------
@@ -161,6 +161,9 @@ SMALL = Size("small", "", {
     "annual": Dims(plot=400, left=48, frame=(456, 180), bar_h=168, text_w=484, title_w=456, empty_w=420),
     "annual_pips": Dims(plot=400, left=48, frame=(456, 132), bar_h=84, text_w=484, title_w=456, empty_w=420,
                         box_h=96),
+    # A year a bar in a monthly chart's frame (Global Warming's, 2026-12-15): 5 / 20 / 100
+    # years at 96 / 24 / 4 px, the 100 years' 400 px padded 40 to either side (bars, pads).
+    "annual_flat": Dims(plot=480, left=8, frame=(496, 96), bar_h=84, text_w=484, title_w=456, empty_w=420),
 })
 
 # The viewer's: one plot width for every chart, 1680, the bars 336 tall (the
@@ -178,6 +181,7 @@ LARGE = Size("large", "_large", {
     "annual": Dims(plot=1680, left=48, frame=(1736, 348), bar_h=336, text_w=1724, title_w=484, empty_w=1000),
     "annual_pips": Dims(plot=1680, left=48, frame=(1736, 384), bar_h=336, text_w=1724, title_w=484, empty_w=1000,
                         box_h=348),
+    "annual_flat": Dims(plot=1680, left=8, frame=(1696, 348), bar_h=336, text_w=1684, title_w=484, empty_w=1000),
 })
 
 SIZES = (SMALL, LARGE)
@@ -230,6 +234,8 @@ RANGES = {
     "ch_model_hist_range": Range("ch_model_hist_range", ("5", "20", "100"), (5, 20, 100),
                                  ("ch_model_hist_range_5", "ch_model_hist_range_20", "ch_model_hist_range_100"), 96,
                                  "100"),
+    "te_yhist_range": Range("te_yhist_range", ("5", "20", "100"), (5, 20, 100),
+                           ("te_hist_range_5y", "te_hist_range_20y", "te_demog_hist_range_100y"), 96, "100"),
 }
 
 
@@ -268,6 +274,9 @@ STORES = {
     # (te_history_cultural_hegemony_effects.txt): 100 at most
     "ch_model_hist": Store("GetGlobalVariable('ch_model_hist_store').GetList('ch_model_hist')",
                            "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_y"),
+    # the slow series' shared yearly store (te_history_yearly_effects.txt): 100 at most
+    "te_yhist": Store("Country.MakeScope.GetList('te_yhist')",
+                        "Country.MakeScope.ScriptValue( 'te_history_current_year' )", "te_hist_i"),
 }
 
 
@@ -301,7 +310,8 @@ class Chart:
 
     id        te_hist_<id> and te_hist_<id>_large; the viewer's popup key (C2)
     system    its tab (gen_te_systems_window.TABS' key) and its fragment file
-    kind      monthly, annual or annual_pips (annual with a pip lane over the bars)
+    kind      monthly, annual, annual_pips (annual with a pip lane over the bars) or
+              annual_flat (a year a bar in a monthly chart's frame)
     fragment  its name in the system's fragment file
     entry     the journal entry the viewer reads through GetPlayerJournalEntry
               (None: Demographics, which reads Country)
@@ -331,6 +341,12 @@ def _monthly(system: str, entry: str, gate: str, ids: list[str], shown: dict[str
     return [Chart(i, system, "monthly", i, entry, gate, "te_hist_range", shown=(shown or {}).get(i)) for i in ids]
 
 
+def _yearly(system: str, entry: str, gate: str, ids: list[str]) -> list[Chart]:
+    """Charts of the shared yearly store (te_yhist): a year a bar in the monthly
+    charts' frame, 5 / 20 / 100 years."""
+    return [Chart(i, system, "annual_flat", i, entry, gate, "te_yhist_range", store="te_yhist") for i in ids]
+
+
 # Banking's charts drawn only for some countries: one policy-rate chart a
 # currency (a digital one's axis reaches below 0), and no inflation or exchange
 # rate under banking_system_simplified (te_monetary_sguis.txt).
@@ -354,9 +370,9 @@ CHARTS: list[Chart] = (
                  "demog_causes", "demog_gini", "demog_wc"]]
     + [Chart("ch_models", "cultural_hegemony", "annual", "ch_models", "je_cultural_hegemony",
              "te_society_ch_tab_sgui", "ch_model_hist_range", store="ch_model_hist")]
-    + _monthly("nuclear_weapons", "je_nuclear_program", "te_military_nuclear_tab_sgui", ["nd_taboo", "nd_taboo_tgt"])
-    + _monthly("united_nations", "je_united_nations", "te_diplomacy_un_tab_sgui", ["un_auth", "un_target"])
-    + _monthly("global_warming", "je_global_warming", "te_market_global_warming_tab_sgui", ["gw_temp", "gw_share"])
+    + _yearly("nuclear_weapons", "je_nuclear_program", "te_military_nuclear_tab_sgui", ["nd_taboo", "nd_taboo_tgt"])
+    + _yearly("united_nations", "je_united_nations", "te_diplomacy_un_tab_sgui", ["un_auth", "un_target"])
+    + _yearly("global_warming", "je_global_warming", "te_market_global_warming_tab_sgui", ["gw_temp", "gw_share"])
     + _monthly("colonial_empire", "je_colonial_empire", "te_window_colonial_empire_tab_sgui",
                ["ce_stability", "ce_drift"])
 )

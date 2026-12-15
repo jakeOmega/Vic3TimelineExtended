@@ -381,7 +381,7 @@ class RegistryTest(unittest.TestCase):
                     for value, n in zip(rng.values, rng.samples):
                         self.assertEqual(widths[value] * n + pad[value], dims.plot)
                         self.assertLess(pad[value], n)        # as wide a bar as the plot allows
-                        if size is gen.SMALL:
+                        if size is gen.SMALL and chart.kind != "annual_flat":
                             self.assertEqual(pad[value], 0)   # the panel's plots divide, as they always did
                     self.assertEqual(dims.frame[0], dims.left + dims.plot + 8)
                     box = dims.box_h if dims.box_h is not None else dims.frame[1]
@@ -416,7 +416,9 @@ class RegistryTest(unittest.TestCase):
         margins = re.findall(r'blockoverride "plot_margin" \{\s*margin_right = (\d+)\s*\}', generated)
         self.assertTrue(margins)
         self.assertEqual(set(margins), {"48"})
-        self.assertEqual(len(margins), 9)        # the 100-year range's one plot: the eight Demographics charts and the model one
+        # the 100-year range's one plot: the eight Demographics charts and the model one in the viewer, and the
+        # yearly store's six (annual_flat: 100 years in the monthly charts' 480 px, 4 px a bar) at both sizes
+        self.assertEqual(len(margins), 9 + 6 * 2)
         for dims, rng in ((gen.SMALL["annual"], gen.RANGES["te_demog_hist_range"]),
                           (gen.SMALL["monthly"], gen.RANGES["te_hist_range"])):
             self.assertEqual(set(gen.pads(dims, rng).values()), {0})
@@ -741,7 +743,7 @@ class ViewerTest(unittest.TestCase):
                 self.assertLessEqual((width, height), gen.SCREEN)
                 self.assertLessEqual(height, gen.SCREEN[1])
             sizes.setdefault(chart.kind, set()).add(width)
-        self.assertEqual(sizes, {"monthly": {1800}, "annual": {1840}, "annual_pips": {1840}})
+        self.assertEqual(sizes, {"monthly": {1800}, "annual": {1840}, "annual_pips": {1840}, "annual_flat": {1800}})
         self.assertEqual(gen.SCREEN, (1920, 1080))
 
     def test_the_range_rows_are_the_sections_buttons(self):
@@ -925,9 +927,9 @@ class ChartWidthTest(unittest.TestCase):
         self.assertEqual(_fixed_width(blocks[0]), gen.SMALL["monthly"].width)
         self.assertEqual(gen.SMALL["monthly"].width, 496)
         self.assertEqual({k: gen.SMALL[k].width for k in gen.KINDS},
-                         {"monthly": 496, "annual": 488, "annual_pips": 488})
+                         {"monthly": 496, "annual": 488, "annual_pips": 488, "annual_flat": 496})
         self.assertEqual({k: gen.LARGE[k].width for k in gen.KINDS},
-                         {"monthly": 1696, "annual": 1736, "annual_pips": 1736})
+                         {"monthly": 1696, "annual": 1736, "annual_pips": 1736, "annual_flat": 1696})
 
     def test_a_sections_charts_share_one_width(self):
         """Centered at one width, a section's charts share one left edge."""
@@ -1086,7 +1088,8 @@ class PlotTest(unittest.TestCase):
         """Each store's list and index are what its pruner keeps oldest first
         (DataModelLast takes the newest from the end)."""
         effects = {"te_hist": "te_history_effects.txt", "te_dg_hist": "te_demog_history_effects.txt",
-                   "ch_model_hist": "te_history_cultural_hegemony_effects.txt"}
+                   "ch_model_hist": "te_history_cultural_hegemony_effects.txt",
+                   "te_yhist": "te_history_yearly_effects.txt"}
         self.assertEqual(set(effects), set(gen.STORES))
         self.assertEqual({c.store for c in gen.CHARTS}, set(gen.STORES))
         for name, path in effects.items():
