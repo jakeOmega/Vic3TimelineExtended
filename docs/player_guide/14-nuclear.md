@@ -739,9 +739,11 @@ Broken Nuclear Pledge).
 
 ### Guarantors called in
 
-When a country you guarantee or cover is warned or struck, you get "A Promise
-Called In" (not as the guest of a Nuclear Basing article, which covers the host
-in its crises but is not called in):
+When a country you guarantee or cover is under a nuclear threat or is struck by a
+nuclear weapon, you get "A Promise Called In". A conventional war or play
+against it never calls you in: threatening its attacker then is your choice,
+and staying out costs nothing. The guest of a Nuclear Basing article covers the
+host in its crises but is not called in. The choices:
 
 | Choice | Effect |
 |---|---|
