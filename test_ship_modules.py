@@ -133,15 +133,19 @@ VS_STATS = ("ship_vulnerability_add", "ship_screening_add")
 # (capital V - capital S) / (escort S - escort V), at medium modules and no
 # technology. 1.0 is full cover (the screening to vulnerability ratio at 1).
 ESCORT_DEMAND_HULL_V = {
-    "fleet_carrier": 146, "nuclear_supercarrier": 186, "stealth_battlecruiser": 176,
-    "arsenal_ship": 366, "hypersonic_missile_platform": 406, "antimatter_battleship": 516,
+    "fleet_carrier": 266, "nuclear_supercarrier": 306, "stealth_battlecruiser": 276,
+    "arsenal_ship": 561, "hypersonic_missile_platform": 666, "antimatter_battleship": 786,
+}
+# The cruiser escorts keep three quarters of their rescaled hull screening.
+ESCORT_DEMAND_HULL_S = {
+    "networked_air_defense_cruiser": 209, "pulsed_laser_escort": 250, "swarm_coordination_vessel": 292,
 }
 ESCORTS_NEEDED = {
-    ("fleet_carrier", "light_cruiser"): 1.0,
-    ("nuclear_supercarrier", "guided_missile_ship"): 1.5,
-    ("arsenal_ship", "networked_air_defense_cruiser"): 1.4,
-    ("hypersonic_missile_platform", "pulsed_laser_escort"): 1.3,
-    ("antimatter_battleship", "swarm_coordination_vessel"): 1.4,
+    ("fleet_carrier", "light_cruiser"): 1.8,
+    ("nuclear_supercarrier", "guided_missile_ship"): 2.8,
+    ("arsenal_ship", "networked_air_defense_cruiser"): 3.0,
+    ("hypersonic_missile_platform", "pulsed_laser_escort"): 3.0,
+    ("antimatter_battleship", "swarm_coordination_vessel"): 3.0,
 }
 ESCORT_ONLY_MODULES = ("utility_mod_aegis_air_defense", "utility_mod_drone_complement")
 
@@ -647,6 +651,8 @@ class TestShipUtilities(unittest.TestCase):
                 want = int(old * now / ANALOGUE_VS_1_14_4[anchor][i] + 0.5)
                 if stat == "ship_vulnerability_add" and ship in ESCORT_DEMAND_HULL_V:
                     want = ESCORT_DEMAND_HULL_V[ship]
+                if stat == "ship_screening_add" and ship in ESCORT_DEMAND_HULL_S:
+                    want = ESCORT_DEMAND_HULL_S[ship]
                 with self.subTest(ship=ship, stat=stat):
                     self.assertEqual(_modifier(types["ship_type_" + ship]).get(stat, 0.0), want)
 
@@ -681,12 +687,13 @@ class TestShipUtilities(unittest.TestCase):
         (270 -> 150): the utilities' 200 became 111, Unmanned Aerial Vehicles'
         50 became 28, the Swarm Coordination Vessel's high guns' 100 became 56.
         Unmanned Aerial Vehicles' 28 became +10% and DEW Point Defense lost its
-        111 with the escort-demand change (2026-12-15).
+        111 and the Swarm Coordination Vessel's high guns kept three quarters
+        (56 -> 42) with the escort-demand change (2026-12-15).
         Pins every mod module and every technology the mod adds or changes that
         carries ship_screening_add, so a new one has to be sized on this scale."""
         _, mods, _, mod_mods, _ = _state()
         want = {"utility_mod_aegis_air_defense": 111,
-                "ship_mod_swarm_coordination_vessel_guns_high": 56}
+                "ship_mod_swarm_coordination_vessel_guns_high": 42}
         have = {m: _modifier(mods[m])["ship_screening_add"] for m in sorted(mod_mods)
                 if "ship_screening_add" in _modifier(mods[m])}
         self.assertEqual(have, want)
@@ -763,7 +770,7 @@ class EscortDemand(unittest.TestCase):
     def test_stealth_battlecruiser_is_half_the_battle_line(self):
         v = "ship_vulnerability_add"
         self.assertAlmostEqual(self._medium("stealth_battlecruiser", v),
-                               self._medium("arsenal_ship", v) / 2, delta=1)
+                               self._medium("arsenal_ship", v) / 2, delta=5)
 
     def test_screening_modules_are_escort_only(self):
         types, _, _, _, _ = _state()

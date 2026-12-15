@@ -92,18 +92,23 @@
 # it until the values are re-derived.
 #
 # Escort demand (owner, 2026-12-15). The rescale above left every mod capital
-# at the super dreadnought's 111 while the mod's escorts carry 2-2.6x the light
-# cruiser's screening, so one late escort covered three to seven capitals. The
-# capitals and carriers now carry more vulnerability, sized so that each needs
-# about 1.5 of its era's escorts (the carriers about one cruiser) with medium
-# modules and no screening technology; with every screening technology, about
-# one. Medium totals (hull + 14 from modules): Fleet Carrier 160, Nuclear
-# Supercarrier 200, Arsenal Ship 380, Stealth Battlecruiser 190 (half the
-# others, for stealth), Hypersonic Missile Platform 420, Antimatter Battleship
-# 530. The flat screening modules (Aegis Air Defense, Drone Complement) are
-# escort-only, so a capital can't screen itself. test_ship_modules.py
-# (EscortDemand) checks the ratios. Vulnerability is also the most extra
-# damage, in percent, a wholly unscreened ship takes.
+# at the super dreadnought's 111 while the mod's cruiser escorts carried 2-2.6x
+# the light cruiser's screening, so one late escort covered three to seven
+# capitals. The owner asked for 2-4 escorts per late capital, carriers counted
+# as capitals, and chose to get there half by vulnerability and half by
+# screening: the three cruiser escorts keep three quarters of their screening
+# (Networked Air Defense Cruiser 278 -> 209, Pulsed Laser Escort 333 -> 250,
+# Swarm Coordination Vessel 389 -> 292), and the capitals and carriers carry
+# enough vulnerability that each needs about three of its era's escorts (the
+# carriers about two cruisers) with medium modules and no screening technology;
+# with every screening technology, about two. Medium totals (hull + 14 from
+# modules): Fleet Carrier 280, Nuclear Supercarrier 320, Arsenal Ship 575,
+# Stealth Battlecruiser 290 (half the others, for stealth), Hypersonic Missile
+# Platform 680, Antimatter Battleship 800. The flat screening modules (Aegis Air
+# Defense, Drone Complement) are escort-only, so a capital can't screen itself.
+# test_ship_modules.py (EscortDemand) checks the ratios. Vulnerability is also
+# the most extra damage, in percent, a wholly unscreened ship takes (up to 8x
+# on the Antimatter Battleship).
 #
 # Troop capacity (1.15.3, owner 2026-12-01). Vanilla raised its troopship's
 # ship_carrying_capacity_add from 1.25 to 2 and gave it a +0.25
@@ -432,7 +437,7 @@ ship_type_nuclear_supercarrier = {
 		ship_armor_add = 135
 		ship_critical_hit_chance_add = 0.15
 		ship_critical_hit_multiplier_add = 0.5
-		ship_vulnerability_add = 186
+		ship_vulnerability_add = 306
 		ship_screening_add = 15
 		ship_readiness_gain_add = 12
 		ship_accuracy_add = 20
@@ -532,7 +537,7 @@ ship_type_arsenal_ship = {
 		ship_armor_add = 265
 		ship_critical_hit_chance_add = 0.05
 		ship_critical_hit_multiplier_add = 0.25
-		ship_vulnerability_add = 366
+		ship_vulnerability_add = 561
 		ship_screening_add = 5
 		ship_readiness_gain_add = 13
 		ship_accuracy_add = 6
@@ -820,7 +825,7 @@ ship_type_hypersonic_missile_platform = {
 		ship_armor_add = 500
 		ship_critical_hit_chance_add = 0.05
 		ship_critical_hit_multiplier_add = 0.25
-		ship_vulnerability_add = 406
+		ship_vulnerability_add = 666
 		ship_screening_add = 5
 		ship_readiness_gain_add = 12
 		ship_accuracy_add = 7
@@ -923,7 +928,7 @@ ship_type_pulsed_laser_escort = {
 		ship_critical_hit_chance_add = 0.1
 		ship_critical_hit_multiplier_add = 0.25
 		ship_vulnerability_add = 30
-		ship_screening_add = 333
+		ship_screening_add = 250
 		ship_readiness_gain_add = 14
 		ship_accuracy_add = 7
 		ship_visibility_add = 60
@@ -1014,7 +1019,7 @@ ship_type_swarm_coordination_vessel = {
 		ship_critical_hit_chance_add = 0.1
 		ship_critical_hit_multiplier_add = 0.25
 		ship_vulnerability_add = 40
-		ship_screening_add = 389
+		ship_screening_add = 292
 		ship_readiness_gain_add = 14
 		ship_accuracy_add = 6
 		ship_visibility_add = 80
@@ -1118,7 +1123,7 @@ ship_type_fleet_carrier = {
 		ship_armor_add = 110
 		ship_critical_hit_chance_add = 0.15
 		ship_critical_hit_multiplier_add = 0.5
-		ship_vulnerability_add = 146
+		ship_vulnerability_add = 266
 		ship_screening_add = 13
 		ship_readiness_gain_add = 11
 		ship_accuracy_add = 18
@@ -1402,7 +1407,7 @@ ship_type_stealth_battlecruiser = {
 		ship_armor_add = 380
 		ship_critical_hit_chance_add = 0.05
 		ship_critical_hit_multiplier_add = 0.25
-		ship_vulnerability_add = 176
+		ship_vulnerability_add = 276
 		ship_screening_add = 15
 		ship_readiness_gain_add = 13
 		ship_accuracy_add = 6
@@ -1513,7 +1518,7 @@ ship_type_networked_air_defense_cruiser = {
 		ship_critical_hit_chance_add = 0.1
 		ship_critical_hit_multiplier_add = 0.25
 		ship_vulnerability_add = 24
-		ship_screening_add = 278
+		ship_screening_add = 209
 		ship_readiness_gain_add = 13
 		ship_accuracy_add = 6
 		ship_visibility_add = 30
@@ -1777,7 +1782,7 @@ ship_type_antimatter_battleship = {
 		ship_armor_add = 850
 		ship_critical_hit_chance_add = 0.05
 		ship_critical_hit_multiplier_add = 0.25
-		ship_vulnerability_add = 516
+		ship_vulnerability_add = 786
 		ship_screening_add = 15
 		ship_readiness_gain_add = 14
 		ship_accuracy_add = 8
