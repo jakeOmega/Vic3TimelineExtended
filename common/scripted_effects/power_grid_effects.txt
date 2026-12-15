@@ -76,7 +76,12 @@
 #                    denominator: 0, and the ratio 0, on a grid nothing uses
 #                    power on), for the building panel's Supply row
 #   te_grid_price_target  the Electricity price, over its base, the flow set
-#                    brings the state to (0 when it moves nothing)
+#                    brings the state to (0 when it moves nothing), its
+#                    markup included
+#   te_grid_price_markup  the engine's Electricity price in the state over the
+#                    formula's at its orders, read at each run
+#                    (te_grid_read_markup_effect; a monopoly raises it), which
+#                    the balancing aims each member's formula price under
 #   te_grid_ratio_in  briefly, the sell/buy ratio te_grid_price_at_ratio_value
 #                    prices
 #   te_grid_market_net  on a grid that spans markets, the flow the state's
@@ -102,10 +107,11 @@
 # Global lists during a run: te_grid_pending_states (online stations not yet
 # in a grid), te_grid_region (the grid being built and balanced) and
 # te_grid_frontier (members whose links are still to be followed), and
-# during a walk across the sea te_grid_sea_reach. Global variables te_grid_ratio, te_grid_region_active,
-# te_grid_price and te_grid_send_ratio hold the grid being balanced's supply
-# against its demand, whether it has demand, its sending price and the
-# sell/buy ratio senders end at, and te_grid_cable_range_max the
+# during a walk across the sea te_grid_sea_reach. Global variables te_grid_ratio, te_grid_region_active
+# and te_grid_price hold the grid being balanced's supply against its demand,
+# whether it has demand and its sending price (te_grid_send_ratio, the
+# sell/buy ratio senders ended at, went when each sender's came to depend on
+# its markup, 2026-12-15; the run still clears it from older saves), and te_grid_cable_range_max the
 # longest Undersea Cable Range of any station this run. Country variable
 # lists, refreshed each run: te_grid_partners, each station owner's grid
 # partners (its agreement partners and its bloc partners, rebuilt from empty
@@ -501,6 +507,11 @@ te_grid_store_tab_flows_effect = {
 	set_variable = { name = te_grid_tab_senders value = te_grid_tab_senders_live }
 	set_variable = { name = te_grid_tab_received value = te_grid_tab_received_live }
 	set_variable = { name = te_grid_tab_receivers value = te_grid_tab_receivers_live }
+	# What the stations cost or made last week (2026-12-15).
+	set_variable = { name = te_grid_tab_cost value = te_grid_tab_cost_live }
+	set_variable = { name = te_grid_tab_costly value = te_grid_tab_costly_live }
+	set_variable = { name = te_grid_tab_profit value = te_grid_tab_profit_live }
+	set_variable = { name = te_grid_tab_profitable value = te_grid_tab_profitable_live }
 }
 
 # Country scope, a country of the last run's record (te_grid_record_clear_effect):
@@ -522,6 +533,22 @@ te_grid_clear_tab_flows_effect = {
 	if = {
 		limit = { has_variable = te_grid_tab_receivers }
 		remove_variable = te_grid_tab_receivers
+	}
+	if = {
+		limit = { has_variable = te_grid_tab_cost }
+		remove_variable = te_grid_tab_cost
+	}
+	if = {
+		limit = { has_variable = te_grid_tab_costly }
+		remove_variable = te_grid_tab_costly
+	}
+	if = {
+		limit = { has_variable = te_grid_tab_profit }
+		remove_variable = te_grid_tab_profit
+	}
+	if = {
+		limit = { has_variable = te_grid_tab_profitable }
+		remove_variable = te_grid_tab_profitable
 	}
 }
 
@@ -596,6 +623,10 @@ te_grid_clear_record_effect = {
 	if = {
 		limit = { has_variable = te_grid_rec_delivered }
 		remove_variable = te_grid_rec_delivered
+	}
+	if = {
+		limit = { has_variable = te_grid_rec_balance }
+		remove_variable = te_grid_rec_balance
 	}
 	if = {
 		limit = { has_variable = te_grid_rec_countries }
@@ -1247,6 +1278,7 @@ te_grid_balance_region_effect = {
 	set_local_variable = { name = te_grid_members value = 0 }
 	every_in_global_list = {
 		variable = te_grid_region
+		te_grid_read_markup_effect = yes
 		te_grid_read_throughput_effect = yes
 		te_grid_staffing_selfcheck_effect = yes
 		te_grid_power_rate_selfcheck_effect = yes
@@ -1289,7 +1321,6 @@ te_grid_balance_region_effect = {
 	set_global_variable = { name = te_grid_region_active value = 0 }
 	set_global_variable = { name = te_grid_ratio value = 0 }
 	set_global_variable = { name = te_grid_price value = 1 }
-	set_global_variable = { name = te_grid_send_ratio value = 1 }
 	if = {
 		limit = { local_var:te_grid_sum_consumption > 0 }
 		set_global_variable = { name = te_grid_region_active value = 1 }
@@ -1374,6 +1405,9 @@ te_grid_balance_region_effect = {
 			set_variable = { name = te_grid_ratio_in value = te_grid_flow_ratio_value }
 			set_variable = { name = te_grid_price_target value = te_grid_price_at_ratio_value }
 			remove_variable = te_grid_ratio_in
+			# The price the engine charges: the formula's times the state's markup.
+			change_variable = { name = te_grid_price_target multiply = te_grid_markup_value }
+			clamp_variable = { name = te_grid_price_target min = 0 max = te_grid_price_ceiling }
 		}
 		set_variable = { name = te_grid_region_size value = local_var:te_grid_members }
 		set_variable = { name = te_grid_region_ratio value = global_var:te_grid_ratio }
@@ -1466,6 +1500,7 @@ te_grid_map_color_effect = {
 te_grid_record_effect = {
 	set_local_variable = { name = te_grid_rec_sent value = 0 }
 	set_local_variable = { name = te_grid_rec_delivered value = 0 }
+	set_local_variable = { name = te_grid_rec_balance value = 0 }
 	set_local_variable = { name = te_grid_rec_countries value = 0 }
 	set_local_variable = { name = te_grid_rec_mix_coal value = 0 }
 	set_local_variable = { name = te_grid_rec_mix_oil value = 0 }
@@ -1481,6 +1516,7 @@ te_grid_record_effect = {
 	every_in_global_list = {
 		variable = te_grid_region
 		te_grid_mix_add_member_effect = yes
+		change_local_variable = { name = te_grid_rec_balance add = te_grid_station_balance_disp }
 		if = {
 			limit = { var:te_grid_flow > 0 }
 			change_local_variable = { name = te_grid_rec_sent add = te_grid_electricity_moved_disp }
@@ -1526,6 +1562,7 @@ te_grid_record_effect = {
 		set_variable = { name = te_grid_rec_price value = global_var:te_grid_price }
 		set_variable = { name = te_grid_rec_sent value = local_var:te_grid_rec_sent }
 		set_variable = { name = te_grid_rec_delivered value = local_var:te_grid_rec_delivered }
+		set_variable = { name = te_grid_rec_balance value = local_var:te_grid_rec_balance }
 		set_variable = { name = te_grid_rec_countries value = local_var:te_grid_rec_countries }
 		set_variable = { name = te_grid_rec_markets value = local_var:te_grid_rec_markets }
 		set_variable = { name = te_grid_rec_mix_coal value = local_var:te_grid_rec_mix_coal }
@@ -1540,13 +1577,50 @@ te_grid_record_effect = {
 }
 
 # Any scope, from te_grid_balance_region_effect: the sending price at the
-# middle of the bisection's bracket (local te_grid_price_lo and _hi), and the
-# sell/buy ratio senders end at there.
+# middle of the bisection's bracket (local te_grid_price_lo and _hi). Each
+# sender's sell/buy ratio there depends on its markup, so te_grid_surplus_value
+# reads it member by member (te_grid_send_ratio_value).
 te_grid_set_price_midpoint_effect = {
 	set_global_variable = { name = te_grid_price value = local_var:te_grid_price_lo }
 	change_global_variable = { name = te_grid_price add = local_var:te_grid_price_hi }
 	change_global_variable = { name = te_grid_price multiply = 0.5 }
-	set_global_variable = { name = te_grid_send_ratio value = te_grid_send_ratio_value }
+}
+
+# State scope, a member of the grid being balanced, first in its loop (before
+# its station's flows are set again): its markup, the engine's Electricity
+# price now (te_grid_chk_price_now_value) over the formula's at its sell/buy
+# ratio now (te_grid_chk_now_ratio_value, its station's orders included), as
+# te_grid_price_markup. The engine applies a monopoly's markup after its
+# formula (1 + MONOPOLY_PRICE_IMPACT x the monopolist's share of the supply),
+# and the price the stations paid in the owner's 1992 save matched the formula
+# times that to 0.01 in every sending state (2026-12-15). The read is skipped,
+# keeping the last one (1 before the first), where either price is near an end
+# of the engine's range, where a ratio can't be told from the price: the
+# formula below 0.05 or above 1.95, the price below 0.01 or above 1.95, or no
+# Electricity made or used. Clamped to 0.5 to 2.5: a monopoly gives at most
+# 1.9, and a read outside that range would be something else.
+te_grid_read_markup_effect = {
+	if = {
+		limit = {
+			te_grid_electricity_production >= 1
+			te_grid_electricity_consumption >= 1
+		}
+		set_variable = { name = te_grid_ratio_in value = te_grid_chk_now_ratio_value }
+		set_local_variable = { name = te_grid_markup_formula value = te_grid_price_at_ratio_value }
+		remove_variable = te_grid_ratio_in
+		set_local_variable = { name = te_grid_markup_now value = te_grid_chk_price_now_value }
+		if = {
+			limit = {
+				local_var:te_grid_markup_formula >= 0.05
+				local_var:te_grid_markup_formula <= 1.95
+				local_var:te_grid_markup_now >= 0.01
+				local_var:te_grid_markup_now <= 1.95
+			}
+			set_variable = { name = te_grid_price_markup value = local_var:te_grid_markup_now }
+			change_variable = { name = te_grid_price_markup divide = local_var:te_grid_markup_formula }
+			clamp_variable = { name = te_grid_price_markup min = 0.5 max = 2.5 }
+		}
+	}
 }
 
 # ---- Between markets -------------------------------------------------------------
@@ -2047,6 +2121,10 @@ te_grid_clear_state_effect = {
 	if = {
 		limit = { has_variable = te_grid_flow }
 		remove_variable = te_grid_flow
+	}
+	if = {
+		limit = { has_variable = te_grid_price_markup }
+		remove_variable = te_grid_price_markup
 	}
 	if = {
 		limit = { has_variable = te_grid_command }
@@ -3029,6 +3107,10 @@ te_grid_chk_record_price_effect = {
 	set_variable = { name = te_grid_ratio_in value = te_grid_chk_now_ratio_value }
 	set_global_variable = { name = te_grid_chk_elec_model value = te_grid_price_at_ratio_value }
 	remove_variable = te_grid_ratio_in
+	# Times the state's markup from the last run (this run's is read later), so
+	# the check holds the markup steady from one month to the next as well.
+	change_global_variable = { name = te_grid_chk_elec_model multiply = te_grid_markup_value }
+	clamp_global_variable = { name = te_grid_chk_elec_model min = 0 max = te_grid_price_ceiling }
 	set_global_variable = { name = te_grid_chk_elec_now value = te_grid_chk_price_now_value }
 	set_global_variable = { name = te_grid_chk_elec_share value = te_grid_chk_station_share_value }
 	set_global_variable = { name = te_grid_chk_elec_gap value = te_grid_chk_elec_gap_value }
