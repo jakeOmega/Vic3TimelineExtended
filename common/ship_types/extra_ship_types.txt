@@ -91,6 +91,20 @@
 # the mapping against the vanilla snapshot, so a future vanilla rescale fails
 # it until the values are re-derived.
 #
+# Escort demand (owner, 2026-12-15). The rescale above left every mod capital
+# at the super dreadnought's 111 while the mod's escorts carry 2-2.6x the light
+# cruiser's screening, so one late escort covered three to seven capitals. The
+# capitals and carriers now carry more vulnerability, sized so that each needs
+# about 1.5 of its era's escorts (the carriers about one cruiser) with medium
+# modules and no screening technology; with every screening technology, about
+# one. Medium totals (hull + 14 from modules): Fleet Carrier 160, Nuclear
+# Supercarrier 200, Arsenal Ship 380, Stealth Battlecruiser 190 (half the
+# others, for stealth), Hypersonic Missile Platform 420, Antimatter Battleship
+# 530. The flat screening modules (Aegis Air Defense, Drone Complement) are
+# escort-only, so a capital can't screen itself. test_ship_modules.py
+# (EscortDemand) checks the ratios. Vulnerability is also the most extra
+# damage, in percent, a wholly unscreened ship takes.
+#
 # Troop capacity (1.15.3, owner 2026-12-01). Vanilla raised its troopship's
 # ship_carrying_capacity_add from 1.25 to 2 and gave it a +0.25
 # ship_naval_invasion_efficiency_mult. The five troop ships follow: carrying
@@ -418,7 +432,7 @@ ship_type_nuclear_supercarrier = {
 		ship_armor_add = 135
 		ship_critical_hit_chance_add = 0.15
 		ship_critical_hit_multiplier_add = 0.5
-		ship_vulnerability_add = 56
+		ship_vulnerability_add = 186
 		ship_screening_add = 15
 		ship_readiness_gain_add = 12
 		ship_accuracy_add = 20
@@ -484,7 +498,6 @@ ship_type_nuclear_supercarrier = {
 			utility_mod_dew_point_defense
 		}
 		ship_mod_slot_utility_2 = {
-			utility_mod_drone_complement
 			utility_mod_underway_replenishment
 		}
 	}
@@ -519,7 +532,7 @@ ship_type_arsenal_ship = {
 		ship_armor_add = 265
 		ship_critical_hit_chance_add = 0.05
 		ship_critical_hit_multiplier_add = 0.25
-		ship_vulnerability_add = 111
+		ship_vulnerability_add = 366
 		ship_screening_add = 5
 		ship_readiness_gain_add = 13
 		ship_accuracy_add = 6
@@ -595,9 +608,7 @@ ship_type_arsenal_ship = {
 			utility_mod_precision_warheads
 			utility_mod_ballistic_missile_bay
 			utility_mod_range_finder
-			utility_mod_drone_complement
 			utility_mod_fire_control_system
-			utility_mod_aegis_air_defense
 			utility_mod_underway_replenishment
 		}
 	}
@@ -809,7 +820,7 @@ ship_type_hypersonic_missile_platform = {
 		ship_armor_add = 500
 		ship_critical_hit_chance_add = 0.05
 		ship_critical_hit_multiplier_add = 0.25
-		ship_vulnerability_add = 111
+		ship_vulnerability_add = 406
 		ship_screening_add = 5
 		ship_readiness_gain_add = 12
 		ship_accuracy_add = 7
@@ -885,9 +896,7 @@ ship_type_hypersonic_missile_platform = {
 			utility_mod_precision_warheads
 			utility_mod_ballistic_missile_bay
 			utility_mod_range_finder
-			utility_mod_drone_complement
 			utility_mod_fire_control_system
-			utility_mod_aegis_air_defense
 		}
 	}
 }
@@ -1109,7 +1118,7 @@ ship_type_fleet_carrier = {
 		ship_armor_add = 110
 		ship_critical_hit_chance_add = 0.15
 		ship_critical_hit_multiplier_add = 0.5
-		ship_vulnerability_add = 56
+		ship_vulnerability_add = 146
 		ship_screening_add = 13
 		ship_readiness_gain_add = 11
 		ship_accuracy_add = 18
@@ -1393,7 +1402,7 @@ ship_type_stealth_battlecruiser = {
 		ship_armor_add = 380
 		ship_critical_hit_chance_add = 0.05
 		ship_critical_hit_multiplier_add = 0.25
-		ship_vulnerability_add = 56
+		ship_vulnerability_add = 176
 		ship_screening_add = 15
 		ship_readiness_gain_add = 13
 		ship_accuracy_add = 6
@@ -1469,9 +1478,7 @@ ship_type_stealth_battlecruiser = {
 			utility_mod_advanced_explosives
 			utility_mod_precision_warheads
 			utility_mod_range_finder
-			utility_mod_drone_complement
 			utility_mod_fire_control_system
-			utility_mod_aegis_air_defense
 			utility_mod_underway_replenishment
 		}
 	}
@@ -1770,7 +1777,7 @@ ship_type_antimatter_battleship = {
 		ship_armor_add = 850
 		ship_critical_hit_chance_add = 0.05
 		ship_critical_hit_multiplier_add = 0.25
-		ship_vulnerability_add = 111
+		ship_vulnerability_add = 516
 		ship_screening_add = 15
 		ship_readiness_gain_add = 14
 		ship_accuracy_add = 8
@@ -1846,9 +1853,7 @@ ship_type_antimatter_battleship = {
 			utility_mod_precision_warheads
 			utility_mod_ballistic_missile_bay
 			utility_mod_range_finder
-			utility_mod_drone_complement
 			utility_mod_fire_control_system
-			utility_mod_aegis_air_defense
 		}
 	}
 }
