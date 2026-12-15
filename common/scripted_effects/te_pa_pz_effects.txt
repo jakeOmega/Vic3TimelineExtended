@@ -42,12 +42,19 @@ te_pa_pz_line_new = {
 }
 
 # State scope (the line's state; ROOT and scope:te_pa_home the government, scope:te_pa_act_firm the firm), from
-# te_pa_gen_pz_give: firm type TYPE, building type B. The site is read again (te_pa_pz_site_ok). Then the firm's count C
-# and the government's G are read in two calls each (the brief's Addendum; the probe in docs/testing/probes/pa_two_call/
-# passed on 2026-12-14): the firm's block set to 1 moves the level by 1 - C, so C = L0 - L1 + 1, and the government's
+# te_pa_gen_pz_give: firm type TYPE, building type B. The site is read again (te_pa_pz_site_ok). Then the government's
+# count G and the firm's C are read in two calls each (the brief's Addendum; the probe in docs/testing/probes/pa_two_call/
+# passed on 2026-12-14): the government's block set to 1 moves the level by 1 - G, so G = L0 - L1 + 1, and the firm's
 # the same. The firm takes k, root's te_pa_pz_k_want or fewer (no more than G, nor than te_pa_pz_f_max - C), and the two
-# blocks are written as C + k and G - k; with k 0 they are written back as C and G. The building keeps its level, staff,
-# methods and cash through the four calls (read in game). Sets root's te_pa_pz_moved to k, 0 when none moved.
+# blocks are written as C + k and G - k. The building keeps its level, staff, methods and cash through the four calls
+# (read in game). Sets root's te_pa_pz_moved to k, 0 when none moved.
+#
+# Never write 0 to a block the read made. The government is read first: where it reads 0, our government had no block
+# there and the read made one of a level; the effect stops before the firm's block is touched and leaves that level
+# be, logging TE_PA_PZ_NO_BLOCK. (The owner's 1978 game, 2026-12-15: a Grant on a building whose levels another
+# government held read G 0, wrote both new blocks back at 0, and the game crashed at the next daily tick.) Past that
+# check k is at least 1, or the firm already holds te_pa_pz_f_max, so the firm's block never ends at 0; the
+# government's ends at 0 only where it stood before, the in-place transfer read in game (scripting_best_practices.md).
 #
 # Self-check pa_privatize_transfer (once a game, the first transfer): read in the same effect, the building's level is
 # the one before and the government's levels are G - k. BROKEN names the counts; fallback: list only buildings the
@@ -62,33 +69,50 @@ te_pa_pz_move = {
 		b:$B$ = { save_scope_as = te_pa_pz_b }
 		root = {
 			set_variable = { name = te_pa_pz_l0 value = scope:te_pa_pz_b.level }
-			set_variable = { name = te_pa_pz_fc value = 1 }
-		}
-		te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
-		b:$B$ = { save_scope_as = te_pa_pz_b }
-		root = {
-			set_variable = { name = te_pa_pz_l1 value = scope:te_pa_pz_b.level }
-			set_variable = { name = te_pa_pz_c value = { value = var:te_pa_pz_l0 subtract = var:te_pa_pz_l1 add = 1 } }
 			set_variable = { name = te_pa_pz_gc value = 1 }
 		}
 		te_pa_pz_gov_to = { B = $B$ }
 		b:$B$ = { save_scope_as = te_pa_pz_b }
 		root = {
-			set_variable = { name = te_pa_pz_l2 value = scope:te_pa_pz_b.level }
-			set_variable = { name = te_pa_pz_g0 value = { value = var:te_pa_pz_l1 subtract = var:te_pa_pz_l2 add = 1 } }
-			set_variable = { name = te_pa_pz_k value = { value = te_pa_pz_f_max subtract = var:te_pa_pz_c } }
-			set_variable = { name = te_pa_pz_k value = { value = var:te_pa_pz_k_want max = var:te_pa_pz_g0 max = var:te_pa_pz_k min = 0 } }
-			set_variable = { name = te_pa_pz_fc value = { value = var:te_pa_pz_c add = var:te_pa_pz_k } }
-			set_variable = { name = te_pa_pz_gc value = { value = var:te_pa_pz_g0 subtract = var:te_pa_pz_k } }
-		}
-		te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
-		te_pa_pz_gov_to = { B = $B$ }
-		if = {
-			limit = { root.var:te_pa_pz_k >= 1 }
-			root = { set_variable = { name = te_pa_pz_moved value = var:te_pa_pz_k } }
+			set_variable = { name = te_pa_pz_l1 value = scope:te_pa_pz_b.level }
+			set_variable = { name = te_pa_pz_g0 value = { value = var:te_pa_pz_l0 subtract = var:te_pa_pz_l1 add = 1 } }
 		}
 		if = {
-			limit = { NOT = { has_global_variable = te_pa_sc_pz_done } }
+			limit = { root.var:te_pa_pz_g0 >= 1 }
+			root = { set_variable = { name = te_pa_pz_fc value = 1 } }
+			te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+			b:$B$ = { save_scope_as = te_pa_pz_b }
+			root = {
+				set_variable = { name = te_pa_pz_l2 value = scope:te_pa_pz_b.level }
+				set_variable = { name = te_pa_pz_c value = { value = var:te_pa_pz_l1 subtract = var:te_pa_pz_l2 add = 1 } }
+				set_variable = { name = te_pa_pz_k value = { value = te_pa_pz_f_max subtract = var:te_pa_pz_c } }
+				set_variable = { name = te_pa_pz_k value = { value = var:te_pa_pz_k_want max = var:te_pa_pz_g0 max = var:te_pa_pz_k min = 0 } }
+				set_variable = { name = te_pa_pz_fc value = { value = var:te_pa_pz_c add = var:te_pa_pz_k } }
+				set_variable = { name = te_pa_pz_gc value = { value = var:te_pa_pz_g0 subtract = var:te_pa_pz_k } }
+			}
+			te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+			te_pa_pz_gov_to = { B = $B$ }
+			if = {
+				limit = { root.var:te_pa_pz_k >= 1 }
+				root = { set_variable = { name = te_pa_pz_moved value = var:te_pa_pz_k } }
+			}
+		}
+		else = {
+			root = {
+				set_variable = { name = te_pa_pz_c value = 0 }
+				set_variable = { name = te_pa_pz_k value = 0 }
+				set_variable = { name = te_pa_pz_gc value = 1 }
+			}
+			root = {
+				debug_log = "TE_PA_PZ_NO_BLOCK level=[GetVariable('te_pa_pz_l0').GetValue|0]->[GetVariable('te_pa_pz_l1').GetValue|0] (our government had no block in this building: the read made one of a level, left as it is; nothing moved) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		# the self-check reads a transfer, not a read that found no block of ours
+		if = {
+			limit = {
+				root.var:te_pa_pz_g0 >= 1
+				NOT = { has_global_variable = te_pa_sc_pz_done }
+			}
 			set_global_variable = { name = te_pa_sc_pz_done value = 1 }
 			set_global_variable = { name = te_pa_sc_pz_l0 value = root.var:te_pa_pz_l0 }
 			set_global_variable = { name = te_pa_sc_pz_gl value = root.var:te_pa_pz_gc }

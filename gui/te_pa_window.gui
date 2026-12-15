@@ -3164,7 +3164,7 @@ types te_pa_window_types
 							text = "te_pa_pz_pv_treasury_l"
 						}
 						blockoverride "pv_value" {
-							text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_p'), '(CFixedPoint)0' ), 'te_pa_pz_pv_treasury_full_v', 'te_pa_pz_pv_treasury_v' )]"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_t'), '(CFixedPoint)0' ), SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_p'), '(CFixedPoint)0' ), 'te_pa_pz_pv_treasury_full_v', 'te_pa_pz_pv_treasury_v' ), 'te_pa_pz_pv_treasury_none_v' )]"
 						}
 					}
 					te_pa_pz_pv_row = {

@@ -140,7 +140,11 @@ te_pa_wk_refund_pool_value = {
 
 # Container scope, a firm's row (te_pa_page_privatize): the months its works have left.
 te_pa_r_wk_left = {
-	value = var:te_pa_r_wk_end
-	subtract = te_history_month_index
-	min = 0
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_wk_end }
+		value = var:te_pa_r_wk_end
+		subtract = te_history_month_index
+		min = 0
+	}
 }
