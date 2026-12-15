@@ -7112,6 +7112,12 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       Grant levels worth a firm's whole Funds cap (its page's Funds hover): the preview and the Favor earned are about 30;
       Discount on the same levels earns half. Two grants of 6 levels earn what one of 12 does. A large firm late in the
       game earns little a level; a small early one much more.
+1382. **Several buildings, All, and the terms kept** (the owner, 2026-12-15). Click two rows: both light, each shows
+      ", handing over N"; click one again and it drops. Choose All lights every row and becomes Clear All. On Sell with
+      Funds for only some levels, the levels fill the rows in list order and stop where the Funds do; the preview's
+      total matches the rows'. Confirm: each building's ledger line, the Funds and treasury moved by the preview's sums,
+      and the list made again once. Pick Grant, close, open the popup again and pick a building: Grant is still chosen
+      (or the first terms the firm can afford, if Grant is not open).
 
 ### Build Works (items 1373 to 1379; 2026-12-14)
 

@@ -32,3 +32,13 @@ te_pa_pz_site_ok = {
 		te_pa_pz_dom_private_value < te_pa_pz_f_max
 	}
 }
+
+# Country scope (the player). The lines picked in the privatize pop-up can take a level on terms T (market, disc,
+# grant: te_pa_pz_k_<T>, the firm's Funds read now): at least one picked line can.
+te_pa_pz_tier_open = {
+	any_in_list = {
+		variable = te_pa_pz_rows
+		has_variable = te_pa_pz_on
+		te_pa_pz_k_$T$ >= 1
+	}
+}

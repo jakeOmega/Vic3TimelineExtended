@@ -1450,10 +1450,12 @@ mild company town in its state with the most turmoil.
 
 On one of your firms' pages, Privatize, under the requests, opens a window
 listing each building of the firm's types where your government owns levels,
-with how many. Pick one, choose the terms and how many levels to hand over (at
-most 50 at a time, and no more than the firm can pay for), and the window shows
-what the firm pays, what reaches your treasury and the Favor it earns before you
-confirm:
+with how many. Pick one or more (click again to leave one out, or Choose All),
+choose the terms and how many levels to hand over in all (at most 50 a building,
+and no more than the firm can pay for), and the window shows what the firm pays,
+what reaches your treasury and the Favor it earns before you confirm. The levels
+fill the chosen buildings in list order, and each row shows its share. The
+window remembers your last terms:
 
 | Terms | The firm pays | Favor |
 |---|---|---|
