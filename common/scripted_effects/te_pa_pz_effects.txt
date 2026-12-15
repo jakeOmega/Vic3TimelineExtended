@@ -251,9 +251,10 @@ te_pa_pz_do = {
 		if = {
 			limit = { var:te_pa_pz_moved >= 1 }
 			set_variable = { name = te_pa_pz_pay value = { value = var:te_pa_pz_unit_pay multiply = var:te_pa_pz_moved } }
-			# Favor: the levels' construction points at the tier's rate, times the firm's size factor, held to what the
-			# firm's 5-year window has left (te_pa_pz_fv_window_cap). The preview, te_pa_pz_pv_fv, reads the same.
-			set_variable = { name = te_pa_pz_fv value = { value = var:te_pa_pz_moved multiply = scope:te_pa_pz_line.var:te_pa_pz_pts divide = te_pa_pz_unit_pts multiply = te_pa_pz_fv_$TIER$_per multiply = scope:te_pa_act_firm.te_pa_pz_fv_size max = scope:te_pa_act_firm.te_pa_pz_fv_room round = yes } }
+			# Favor: the sum forgone against a full sale over the firm's Funds cap, times te_pa_pz_fv_per_cap
+			# (divided before it is multiplied, so a small ratio keeps its digits). The preview, te_pa_pz_pv_fv, reads
+			# the same.
+			set_variable = { name = te_pa_pz_fv value = { value = var:te_pa_pz_moved multiply = scope:te_pa_pz_line.var:te_pa_pz_cost multiply = te_pa_pz_fv_$TIER$_gift divide = scope:te_pa_act_firm.te_pa_pz_fv_base multiply = te_pa_pz_fv_per_cap max = te_pa_favor_max round = yes } }
 			scope:te_pa_act_firm = {
 				if = {
 					limit = { root.var:te_pa_pz_pay > 0 }
@@ -266,13 +267,6 @@ te_pa_pz_do = {
 				if = {
 					limit = { root.var:te_pa_pz_fv > 0 }
 					te_pa_favor_set = { BY = root.var:te_pa_pz_fv WHY = earned }
-					# The window: opened (5 years, te_pa_pz_fv_window_cap's) at the first Favor since the last closed.
-					if = {
-						limit = { NOT = { has_variable = te_pa_pz_fv_win } }
-						set_variable = { name = te_pa_pz_fv_win years = 5 }
-						set_variable = { name = te_pa_pz_fv_got value = 0 }
-					}
-					change_variable = { name = te_pa_pz_fv_got add = root.var:te_pa_pz_fv }
 				}
 				save_scope_as = te_pa_l_actor
 				save_scope_value_as = { name = te_pa_l_size value = root.var:te_pa_pz_moved }

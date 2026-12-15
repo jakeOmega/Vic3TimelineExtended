@@ -7107,11 +7107,11 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       262 line, the list drops the building, and the game runs on. Where another government owns levels in one of our
       states, those levels are not offered; a `TE_PA_PZ_NO_BLOCK` line in `debug.log` means a list offered levels our
       government had no block for (nothing moved, one level left to the government): note the building.
-1381. **Price, buttons and the Favor window** (the owner, 2026-12-15). The popup's footer reads Cancel, then Confirm on the
-      right. A Power Plants level (400 construction points) is priced at £100K (250 a point), in any year. Grant 6 levels
-      to a small firm (under 1% of the country's levels): the base 30 doubles to 60 and the preview shows 30 (
-      the window's cap); a second grant the same year previews +0 and earns nothing. A firm with 4% or more earns half.
-      Five years after its first such Favor the window opens again.
+1381. **Price, buttons and Favor against the Funds cap** (the owner, 2026-12-15). The popup's footer reads Cancel, then
+      Confirm on the right. A Power Plants level (400 construction points) is priced at £100K (250 a point), in any year.
+      Grant levels worth a firm's whole Funds cap (its page's Funds hover): the preview and the Favor earned are about 30;
+      Discount on the same levels earns half. Two grants of 6 levels earn what one of 12 does. A large firm late in the
+      game earns little a level; a small early one much more.
 
 ### Build Works (items 1373 to 1379; 2026-12-14)
 
