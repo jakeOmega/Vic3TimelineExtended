@@ -191,11 +191,11 @@ class AccountingTest(unittest.TestCase):
         confirm = block(text(EFFECTS), "te_pa_pz_confirm")
         for tier, verb in tiers.items():
             self.assertIn(f"te_pa_pz_do = {{ TIER = {tier} VERB = {verb} }}", confirm)
-            for v in (f"te_pa_pz_k_{tier}", f"te_pa_pz_pay_{tier}", f"te_pa_pz_fv_{tier}_per",
-                      f"te_pa_pz_fv_{tier}_cap"):
+            for v in (f"te_pa_pz_k_{tier}", f"te_pa_pz_pay_{tier}", f"te_pa_pz_fv_{tier}_gift"):
                 self.assertIn(v, values)
         self.assertEqual(values["te_pa_pz_pay_grant"][1], "0")
-        self.assertEqual(values["te_pa_pz_fv_market_per"][1], "0")
+        self.assertEqual(values["te_pa_pz_fv_market_gift"][1], "0")
+        self.assertEqual(values["te_pa_pz_fv_grant_gift"][1], "1")
         loc = text(LOC)
         custom = text("common/customizable_localization/te_pa_custom_loc.txt")
         for verb in tiers.values():
@@ -207,7 +207,11 @@ class AccountingTest(unittest.TestCase):
         is the moved levels' construction points at the tier's rate and cap, in both."""
         do = block(text(EFFECTS), "te_pa_pz_do")
         self.assertIn("var:te_pa_pz_k_want > var:te_pa_pz_k_cap", do)
-        self.assertIn("multiply = te_pa_pz_fv_$TIER$_per max = te_pa_pz_fv_$TIER$_cap", do)
+        self.assertIn("multiply = scope:te_pa_pz_line.var:te_pa_pz_cost multiply = te_pa_pz_fv_$TIER$_gift "
+                      "divide = scope:te_pa_act_firm.te_pa_pz_fv_base multiply = te_pa_pz_fv_per_cap", do)
+        pv = parse(VALUES)["te_pa_pz_pv_fv"]
+        for v in ("te_pa_pz_pv_cost", "te_pa_pz_fv_base", "te_pa_pz_fv_per_cap"):
+            self.assertIn(v, str(pv))
         self.assertIn("set_variable = { name = te_pa_pz_k_cap value = te_pa_pz_pv_k }",
                       block(text(EFFECTS), "te_pa_pz_confirm"))
         values = parse(VALUES)
@@ -268,5 +272,26 @@ class GovernmentCountTest(unittest.TestCase):
         self.assertIn("te_pa_pz_g_ours_floor", values)
 
 
+class PricingAndFavorTest(unittest.TestCase):
+    def test_sell_uses_vanilla_privatization_price(self):
+        """The owner, 2026-12-15: Sell matches what the investment pool pays to privatize in vanilla, a level's
+        construction points (at least MIN_FAKE_CONSTRUCTION_COST) times PRIVATIZATION_PER_LEVEL_COST, read as defines."""
+        line = block(text(EFFECTS), "te_pa_pz_line_new")
+        self.assertIn("min = define:NEconomy|MIN_FAKE_CONSTRUCTION_COST "
+                      "multiply = define:NEconomy|PRIVATIZATION_PER_LEVEL_COST", line)
+        self.assertNotIn("te_pa_pz_point_price", line)
+
+    def test_favor_is_the_gift_against_the_firms_funds_cap(self):
+        """The owner, 2026-12-15: no cap (a cap a transfer was beaten by batches), and Favor scaled by what the gift
+        means to the firm, the money forgone over its Funds cap, so it doesn't get cheaper as the economy grows."""
+        do = block(text(EFFECTS), "te_pa_pz_do")
+        self.assertNotIn("te_pa_pz_fv_win", do)
+        values = parse(VALUES)
+        self.assertIn("te_pa_funds_cap", str(values["te_pa_pz_fv_base"]))
+        for v in ("te_pa_pz_fv_window_cap", "te_pa_pz_fv_grant_cap", "te_pa_pz_fv_grant_per"):
+            self.assertNotIn(v, values)
+
+
 if __name__ == "__main__":
     unittest.main()
+

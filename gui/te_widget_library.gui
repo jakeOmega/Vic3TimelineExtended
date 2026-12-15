@@ -54,7 +54,8 @@
 ### te_ui_confirm_popup  a select-and-confirm popup (the owner, 2026-12-15:
 ###              "I would actually like us to make more use of these sorts of
 ###              select/confirm popups in general"): te_ui_popup with a footer
-###              of Confirm and Cancel. The instance fills popup_list with the
+###              of Cancel and Confirm (Cancel on the left, Confirm on the
+###              right: the owner, 2026-12-15). The instance fills popup_list with the
 ###              choices and a preview of what Confirm will do, and gives
 ###              popup_visible, popup_title, popup_size and popup_close (which
 ###              Cancel also runs) as for te_ui_popup, plus:
@@ -186,8 +187,8 @@ types te_widget_library_types
 		}
 	}
 
-	### A select-and-confirm popup (see the header): Confirm and Cancel under
-	### the scrolled choices, 220 wide each, centred.
+	### A select-and-confirm popup (see the header): Cancel and Confirm under
+	### the scrolled choices, Confirm on the right, 220 wide each, centred.
 	type te_ui_confirm_popup = te_ui_popup {
 		blockoverride "popup_footer" {
 			widget = {
@@ -199,22 +200,6 @@ types te_widget_library_types
 					direction = horizontal
 					spacing = 16
 
-					button = {
-						using = default_button_action
-						size = { 220 34 }
-						block "confirm" {}
-
-						textbox = {
-							parentanchor = center
-							align = center|nobaseline
-							autoresize = yes
-							max_width = 210
-							fontsize = 17
-							block "confirm_text" {
-								text = "te_ui_confirm"
-							}
-						}
-					}
 					button = {
 						using = default_button
 						size = { 220 34 }
@@ -229,6 +214,22 @@ types te_widget_library_types
 							max_width = 210
 							fontsize = 17
 							text = "te_ui_cancel"
+						}
+					}
+					button = {
+						using = default_button_action
+						size = { 220 34 }
+						block "confirm" {}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 210
+							fontsize = 17
+							block "confirm_text" {
+								text = "te_ui_confirm"
+							}
 						}
 					}
 				}

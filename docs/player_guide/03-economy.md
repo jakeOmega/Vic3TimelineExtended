@@ -1457,9 +1457,14 @@ confirm:
 
 | Terms | The firm pays | Favor |
 |---|---|---|
-| Sell | a level's construction cost at the market price, into your treasury (past its gold reserve limit, into your investment pool) | none |
-| Discount | half of it | 2 for each 400 construction points moved, at most 15 |
-| Grant | nothing | 5 for each 400 construction points moved, at most 30 |
+| Sell | vanilla's privatization price, £250 for each construction point of a level, into your treasury (past its gold reserve limit, into your investment pool) | none |
+| Discount | half of it | for the half it doesn't pay |
+| Grant | nothing | for the whole price |
+
+Favor measures the gift against the firm's Funds cap: a gift worth the whole cap
+earns 30 Favor. The price stays the same all game while firms' earnings grow, so
+a level buys less Favor from a large firm than a small one, and less late in the
+game. There is no cap beyond Favor's own maximum.
 
 The firm pays from its Funds above a year's upkeep, so a firm short of Funds
 takes fewer levels. The building

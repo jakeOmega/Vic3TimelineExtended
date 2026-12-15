@@ -1,18 +1,30 @@
 ﻿# Private Actors: Directed Privatization's numbers (docs/systems/mod_systems/private_actors.md § Directed
 # Privatization). Every figure is a first guess (the owner's brief of 2026-12-14 leaves the tuning to the builder).
 
-# A discounted sale's share of the market cost.
+# A discounted sale's share of the full price (a level's construction points × NEconomy PRIVATIZATION_PER_LEVEL_COST,
+# vanilla's privatization price: te_pa_pz_line_new).
 te_pa_pz_disc_share = 0.5
-# Favor a level earns, a level being te_pa_pz_unit_pts construction points (a medium building's), and the most one
-# transfer earns: none at the market rate, some at a discount, more as a grant. Earned Favor, so it restarts the fade's
-# grace (te_pa_fv_why_restarts_earned).
-te_pa_pz_unit_pts = 400
-te_pa_pz_fv_disc_per = 2
-te_pa_pz_fv_disc_cap = 15
-te_pa_pz_fv_grant_per = 5
-te_pa_pz_fv_grant_cap = 30
-te_pa_pz_fv_market_per = 0
-te_pa_pz_fv_market_cap = 0
+# Favor (the owner, 2026-12-15): the money the government forgoes against a full sale, measured against what that sum
+# means to the firm, its Funds cap (te_pa_funds_cap: five years of its retained earnings at today's rate). A gift worth
+# the firm's whole Funds cap earns te_pa_pz_fv_per_cap. The vanilla price is the same in pounds all game while firms'
+# earnings grow with the economy, so a level buys less Favor late in the game, and less from a large firm than a small
+# one. No cap on a transfer or a period: Favor's own most (te_pa_favor_max) is the only limit, so splitting a grant
+# into batches earns nothing extra (it replaced a cap of 30 a transfer, which batches of 6 levels got around). Earned
+# Favor, so it restarts the fade's grace (te_pa_fv_why_restarts_earned).
+te_pa_pz_fv_per_cap = 30
+# The share of the full price each tier forgoes.
+te_pa_pz_fv_market_gift = 0
+te_pa_pz_fv_disc_gift = {
+	value = 1
+	subtract = te_pa_pz_disc_share
+}
+te_pa_pz_fv_grant_gift = 1
+# Company scope (the firm). The sum a gift is measured against: its Funds cap, at least 1 (a firm with no accrual,
+# under a law that ends private investment, has none).
+te_pa_pz_fv_base = {
+	value = te_pa_funds_cap
+	min = 1
+}
 
 # Country scope. A construction point's price: the construction good's (te_construction_market_price: its market price,
 # scaled as construction costs are), or under direct construction, which has no market for it, its base price scaled the
@@ -62,7 +74,7 @@ te_pa_pz_dom_private_value = {
 
 # A line's scope (te_pa_pz_effects.txt: var:te_pa_pz_firm, _state, _bt, _lv, _g, _pts, _cost, stored at the list's
 # click). What the firm can spend (its Funds above its reserve, te_pa_st_reserve_value), and the levels each tier moves:
-# all the government's (no more than te_pa_pz_k_max) as a grant, and as many as its Funds buy at the market rate or at
+# all the government's (no more than te_pa_pz_k_max) as a grant, and as many as its Funds buy at the full price or at
 # the discount.
 te_pa_pz_room = {
 	value = var:te_pa_pz_firm.te_pa_v_funds
@@ -164,14 +176,10 @@ te_pa_pz_pv_share = {
 		value = 0
 	}
 }
-# A level's market cost and construction points, the chosen line's.
+# A level's price, the chosen line's.
 te_pa_pz_pv_cost = {
 	value = 0
 	var:te_pa_pz_sel ?= { add = var:te_pa_pz_cost }
-}
-te_pa_pz_pv_pts = {
-	value = 0
-	var:te_pa_pz_sel ?= { add = var:te_pa_pz_pts }
 }
 te_pa_pz_pv_pay = {
 	value = te_pa_pz_pv_k
@@ -183,21 +191,23 @@ te_pa_pz_pv_fv = {
 	if = {
 		limit = { var:te_pa_pz_tier ?= 2 }
 		value = te_pa_pz_pv_k
-		multiply = te_pa_pz_pv_pts
-		divide = te_pa_pz_unit_pts
-		multiply = te_pa_pz_fv_disc_per
-		max = te_pa_pz_fv_disc_cap
-		round = yes
+		multiply = te_pa_pz_pv_cost
+		multiply = te_pa_pz_fv_disc_gift
 	}
 	else_if = {
 		limit = { var:te_pa_pz_tier ?= 3 }
 		value = te_pa_pz_pv_k
-		multiply = te_pa_pz_pv_pts
-		divide = te_pa_pz_unit_pts
-		multiply = te_pa_pz_fv_grant_per
-		max = te_pa_pz_fv_grant_cap
-		round = yes
+		multiply = te_pa_pz_pv_cost
+		multiply = te_pa_pz_fv_grant_gift
 	}
+	var:te_pa_pz_sel ?= {
+		var:te_pa_pz_firm ?= {
+			divide = te_pa_pz_fv_base
+		}
+	}
+	multiply = te_pa_pz_fv_per_cap
+	max = te_pa_favor_max
+	round = yes
 }
 te_pa_pz_pv_to_t = {
 	value = te_pa_pz_pv_pay

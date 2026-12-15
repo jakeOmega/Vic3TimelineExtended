@@ -1,6 +1,6 @@
 ﻿# Private Actors: Directed Privatization (docs/systems/mod_systems/private_actors.md § Directed Privatization; the
 # owner's brief of 2026-12-14, Feature 1). On a firm's page the player lists the buildings of the firm's types whose
-# government levels may be handed to it (te_pa_pz_list_open), and hands one to it at the market rate, at a discount or
+# government levels may be handed to it (te_pa_pz_list_open), and hands one to it at the full price, at a discount or
 # as a grant (te_pa_pz_do). The move is the generated te_pa_gen_pz_give (scripts/generators/gen_pa_privatize.py): two
 # create_building calls that set the firm's count to k and the government's to G - k, with the building's level,
 # staff, methods and cash kept (read in game, 2026-12-14, PR #2634).
@@ -9,9 +9,10 @@
 # A line is a script container (tag te_pa_pz, parent its state) on the player's list te_pa_pz_rows: te_pa_pz_firm,
 # te_pa_pz_state, te_pa_pz_bt (the building type's number, te_pa_pz_bt_name), te_pa_pz_btype (the type itself, for its
 # icon), te_pa_pz_lv (its level), te_pa_pz_g (the
-# government's levels), te_pa_pz_pts (its construction points a level) and te_pa_pz_cost (a level's market cost),
+# government's levels), te_pa_pz_pts (its construction points a level) and te_pa_pz_cost (a level's price,
+# vanilla's: its construction points, at least NEconomy MIN_FAKE_CONSTRUCTION_COST, × PRIVATIZATION_PER_LEVEL_COST),
 # stored at the click: the figures describe the site as it was then, and the transfer reads it again. The country's
-# te_pa_pz_open_firm names the firm listed. Ledger lines 260 (sold at the market rate), 261 (at a discount), 262
+# te_pa_pz_open_firm names the firm listed. Ledger lines 260 (sold at the full price), 261 (at a discount), 262
 # (granted); the Funds spent count as works (te_pa_out_works).
 
 # State scope (ROOT and scope:te_pa_home the government, scope:te_pa_act_firm the firm), from te_pa_gen_pz_scan: a
@@ -33,7 +34,7 @@ te_pa_pz_line_new = {
 		set_variable = { name = te_pa_pz_lv value = scope:te_pa_pz_b.level }
 		set_variable = { name = te_pa_pz_g value = scope:te_pa_pz_b.te_pa_pz_g_value }
 		set_variable = { name = te_pa_pz_pts value = bt:$B$.required_construction }
-		set_variable = { name = te_pa_pz_cost value = { value = bt:$B$.required_construction multiply = root.te_pa_pz_point_price } }
+		set_variable = { name = te_pa_pz_cost value = { value = bt:$B$.required_construction min = define:NEconomy|MIN_FAKE_CONSTRUCTION_COST multiply = define:NEconomy|PRIVATIZATION_PER_LEVEL_COST } }
 		root = { add_to_variable_list = { name = te_pa_pz_rows target = scope:te_pa_pz_new } }
 	}
 	clear_saved_scope = te_pa_pz_new
@@ -250,7 +251,10 @@ te_pa_pz_do = {
 		if = {
 			limit = { var:te_pa_pz_moved >= 1 }
 			set_variable = { name = te_pa_pz_pay value = { value = var:te_pa_pz_unit_pay multiply = var:te_pa_pz_moved } }
-			set_variable = { name = te_pa_pz_fv value = { value = var:te_pa_pz_moved multiply = scope:te_pa_pz_line.var:te_pa_pz_pts divide = te_pa_pz_unit_pts multiply = te_pa_pz_fv_$TIER$_per max = te_pa_pz_fv_$TIER$_cap round = yes } }
+			# Favor: the sum forgone against a full sale over the firm's Funds cap, times te_pa_pz_fv_per_cap
+			# (divided before it is multiplied, so a small ratio keeps its digits). The preview, te_pa_pz_pv_fv, reads
+			# the same.
+			set_variable = { name = te_pa_pz_fv value = { value = var:te_pa_pz_moved multiply = scope:te_pa_pz_line.var:te_pa_pz_cost multiply = te_pa_pz_fv_$TIER$_gift divide = scope:te_pa_act_firm.te_pa_pz_fv_base multiply = te_pa_pz_fv_per_cap max = te_pa_favor_max round = yes } }
 			scope:te_pa_act_firm = {
 				if = {
 					limit = { root.var:te_pa_pz_pay > 0 }
