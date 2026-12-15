@@ -450,7 +450,9 @@ own Colonial Empire entry, you can offer it Support Colonial Empire from its
 diplomatic actions, for 50 influence, and the subject must accept. While the
 pact lasts, the subject's colonial stability rises by up to 0.5 a month,
 reached over six months: a great power gives the full 0.5, a major power three
-quarters of it and any other overlord half. You pay for it:
+quarters of it and any other overlord half. The subject's liberty desire also
+falls by 0.1 a week, from any overlord, as under vanilla's Support Regime. You
+pay for it:
 
 | Cost | For each empire you support |
 |---|---|
