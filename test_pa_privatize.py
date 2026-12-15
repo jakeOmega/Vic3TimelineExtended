@@ -158,33 +158,56 @@ class AccountingTest(unittest.TestCase):
         self.assertLess(src.index("has_variable = te_pa_pz_click2"), src.index("te_pa_gen_pz_give = yes"))
 
     def test_tiers(self):
-        sguis = parse(SGUIS)
         values = parse(VALUES)
         tiers = {"market": 260, "disc": 261, "grant": 262}
+        confirm = block(text(EFFECTS), "te_pa_pz_confirm")
         for tier, verb in tiers.items():
-            body = text(SGUIS)
-            self.assertIn(f"te_pa_pz_do = {{ TIER = {tier} VERB = {verb} }}", body)
-            self.assertIn(f"te_pa_pz_can_line = {{ TIER = {tier} }}", body)
-            self.assertIn(f"te_pa_pz_{tier}_sgui", sguis)
-            for v in (f"te_pa_pz_k_{tier}", f"te_pa_pz_pay_{tier}", f"te_pa_pz_fv_{tier}"):
+            self.assertIn(f"te_pa_pz_do = {{ TIER = {tier} VERB = {verb} }}", confirm)
+            for v in (f"te_pa_pz_k_{tier}", f"te_pa_pz_pay_{tier}", f"te_pa_pz_fv_{tier}_per",
+                      f"te_pa_pz_fv_{tier}_cap"):
                 self.assertIn(v, values)
         self.assertEqual(values["te_pa_pz_pay_grant"][1], "0")
-        self.assertEqual(values["te_pa_pz_fv_market"][1], "0")
+        self.assertEqual(values["te_pa_pz_fv_market_per"][1], "0")
         loc = text(LOC)
         custom = text("common/customizable_localization/te_pa_custom_loc.txt")
         for verb in tiers.values():
             self.assertIn(f" te_pa_ledger_verb_{verb}:0 ", loc)
             self.assertIn(f"var:te_pa_l_verb ?= {verb} }}", custom)
 
+    def test_the_popup_previews_what_confirm_does(self):
+        """The preview and the transfer read the same figures: the levels chosen cap the transfer, and the Favor
+        is the moved levels' construction points at the tier's rate and cap, in both."""
+        do = block(text(EFFECTS), "te_pa_pz_do")
+        self.assertIn("var:te_pa_pz_k_want > var:te_pa_pz_k_cap", do)
+        self.assertIn("multiply = te_pa_pz_fv_$TIER$_per max = te_pa_pz_fv_$TIER$_cap", do)
+        self.assertIn("set_variable = { name = te_pa_pz_k_cap value = te_pa_pz_pv_k }",
+                      block(text(EFFECTS), "te_pa_pz_confirm"))
+        values = parse(VALUES)
+        for v in ("te_pa_pz_pv_max", "te_pa_pz_pv_k", "te_pa_pz_pv_pay", "te_pa_pz_pv_fv", "te_pa_pz_pv_to_t",
+                  "te_pa_pz_pv_to_p", "te_pa_pz_treasury_room"):
+            self.assertIn(v, values)
+        sguis = text(SGUIS)
+        for g in ("te_pa_pz_pick_sgui", "te_pa_pz_tier_sgui", "te_pa_pz_step_sgui", "te_pa_pz_confirm_sgui"):
+            self.assertIn(f"{g} = {{", sguis)
+            self.assertIn("ai_is_valid = { always = no }", block(sguis, g))
+        self.assertIn("te_pa_pz_law_open = yes", block(sguis, "te_pa_pz_confirm_sgui"))
+        gui = text("gui/te_pa_window.gui")
+        popup = gui[gui.index("type te_pa_pz_popup"):gui.index("type te_pa_pz_site")]
+        # Confirm runs the transfer and closes the popup
+        self.assertIn("GetScriptedGui('te_pa_pz_confirm_sgui')", popup)
+        self.assertIn("onclick = \"[GetVariableSystem.Clear('te_pa_pv_pick')]\"", popup)
+        self.assertIn("te_pa_pz_popup = {}", text("gui/te_popups.gui"))
+        # the grant picker's shell stays shut while the key holds the privatize popup
+        self.assertIn("Not( GetVariableSystem.HasValue('te_pa_pv_pick', 'privatize') )", text("gui/te_pa_grants.gui"))
+
     def test_gated(self):
         trig = block(text(TRIGGERS), "te_pa_pz_law_open")
         self.assertIn("te_pa_on = yes", trig)
         self.assertIn("law_cooperative_ownership", trig)
         self.assertNotIn("law_command_economy", trig)
-        self.assertIn("te_pa_pz_law_open = yes", block(text(TRIGGERS), "te_pa_pz_can_line"))
         self.assertIn("te_pa_pz_law_open = yes", block(text(SGUIS), "te_pa_pz_list_sgui"))
         gui = text("gui/te_pa_window.gui")
-        section = gui[gui.index("type te_pa_page_privatize"):gui.index("type te_pa_pz_line")]
+        section = gui[gui.index("type te_pa_page_privatize"):gui.index("type te_pa_pz_popup")]
         self.assertIn("using = te_own_country_only", section)
         self.assertIn("te_pa_page_privatize = {}", gui)
         self.assertIn("te_pa_pz_list_clear = yes", block(text("common/scripted_effects/te_pa_core_effects.txt"),
@@ -200,7 +223,7 @@ class AccountingTest(unittest.TestCase):
         # A list row's datacontext is the scope, not the container: without the binding no line drew in game
         # (the privatization probe, 2026-12-14).
         gui = text("gui/te_pa_window.gui")
-        line = gui[gui.index("type te_pa_pz_line"):]
+        line = gui[gui.index("type te_pa_pz_site"):]
         line = line[:line.index("\n\t}\n")]
         self.assertIn('datacontext = "[Scope.GetScriptContainer]"', line)
 

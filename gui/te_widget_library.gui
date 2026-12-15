@@ -51,6 +51,19 @@
 ###              the layer over the journal panel and the Timeline Extended
 ###              window, Escape, and the panel behind still scrolling.
 ###
+### te_ui_confirm_popup  a select-and-confirm popup (the owner, 2026-12-15:
+###              "I would actually like us to make more use of these sorts of
+###              select/confirm popups in general"): te_ui_popup with a footer
+###              of Confirm and Cancel. The instance fills popup_list with the
+###              choices and a preview of what Confirm will do, and gives
+###              popup_visible, popup_title, popup_size and popup_close (which
+###              Cancel also runs) as for te_ui_popup, plus:
+###                confirm        Confirm's enabled, onclick and tooltip; its
+###                               onclick should close the popup as well
+###                confirm_text   Confirm's text ("te_ui_confirm" by default)
+###              First use: the privatize popup (te_pa_pz_popup,
+###              gui/te_pa_window.gui).
+###
 ### --- Help pages (charts-help-national-info plan, PR H1) -----------------
 ### te_ui_help_popup  a system's Help page (spec 2026-11-02-charts-help-
 ###              national-info § 5.2): te_ui_popup at 640 × 820, the sections'
@@ -169,6 +182,56 @@ types te_widget_library_types
 				}
 
 				block "popup_footer" {}
+			}
+		}
+	}
+
+	### A select-and-confirm popup (see the header): Confirm and Cancel under
+	### the scrolled choices, 220 wide each, centred.
+	type te_ui_confirm_popup = te_ui_popup {
+		blockoverride "popup_footer" {
+			widget = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 50 }
+
+				flowcontainer = {
+					parentanchor = center
+					direction = horizontal
+					spacing = 16
+
+					button = {
+						using = default_button_action
+						size = { 220 34 }
+						block "confirm" {}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 210
+							fontsize = 17
+							block "confirm_text" {
+								text = "te_ui_confirm"
+							}
+						}
+					}
+					button = {
+						using = default_button
+						size = { 220 34 }
+						block "popup_close" {
+							onclick = "[GetVariableSystem.Clear('te_popup')]"
+						}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 210
+							fontsize = 17
+							text = "te_ui_cancel"
+						}
+					}
+				}
 			}
 		}
 	}

@@ -7084,21 +7084,24 @@ pledge", and § Politics at Home, "The pledge's journal entry").
 
 ### Directed Privatization (items 1367 to 1372; 2026-12-14)
 
-1367. **The list.** On a domestic firm's page, click Find Government Buildings: one line for each building of the
-      firm's types where the government owns levels, naming the state, the building and the government's levels; none
-      with a level queued, none under Cooperative Ownership. Close clears it; reopening the page on another firm shows
-      only that firm's lines.
-1368. **Sell.** On a firm with Funds above its year's upkeep, click Sell: the government's count falls by k, the firm's
-      rises by k, the level, staff and production method stay; the treasury rises and the firm's Funds fall by the
-      same sum, which its page shows under Buildings; ledger line 260 names the building, the state and k.
+1367. **The popup.** On a domestic firm's page, click Privatize: a popup over the window lists each building of the
+      firm's types where the government owns levels, with its icon, the state and the government's levels; none with a
+      level queued, none under Cooperative Ownership. Picking a row lights it and shows the terms, the levels and the
+      preview; Cancel, Escape and a click outside close it, and the window's own close buttons hide meanwhile.
+1368. **Sell.** On a firm with Funds above its year's upkeep, pick a site, Sell, a number of levels, and Confirm: the
+      popup closes, the government's count falls by that number and the firm's rises by it, the level, staff and
+      production method stay; the treasury and the firm's Funds move by the preview's sum, which its page shows under
+      Buildings; ledger line 260 names the building, the state and the levels.
 1369. **Discount and Grant.** The same at half the price (line 261) and at no price (line 262); Favor rises by the
-      figure the tooltip gave, and Grant's at most 30.
-1370. **Short of Funds.** With Funds below a level's price above the reserve, Sell and Discount gray with the reason;
-      Grant still works.
+      preview's figure, and Grant's by at most 30. The - and + change the levels (shift five, ctrl to an end) and the
+      preview follows.
+1370. **Short of Funds.** With Funds below a level's price above the reserve, Sell and Discount allow 0 levels and
+      Confirm grays with the reason; Grant still works.
 1371. **A shared building.** Privatize part of a building the government shares with another owner: the other owner's
       levels are untouched, and `TE_SELF_CHECK OK pa_privatize_transfer` comes with the first transfer.
-1372. **The cap.** A building with 100 or more levels in domestic private hands is not offered; the list re-reads
-      after each transfer.
+1372. **The cap and the treasury's limit.** A building with 100 or more levels in domestic private hands is not
+      offered. With the treasury at its gold reserve limit, the preview shows the investment pool's part, and the pool
+      rises by it after Confirm.
 
 ### Build Works (items 1373 to 1379; 2026-12-14)
 

@@ -2988,13 +2988,11 @@ types te_pa_window_types
 		}
 	}
 
-	### Directed Privatization (te_pa_pz_effects.txt; private_actors.md §
-	### Directed Privatization): our own firm only, not to an observer. Find
-	### Government Buildings lists, at the click, each building of the firm's
-	### types where the government owns levels (script containers on the
-	### player's te_pa_pz_rows, shown while their firm is the page's); each
-	### line its building, state and levels, then Sell, Discount and Grant,
-	### 154 + 9 + 154 + 9 + 154 = 480. Close takes the list away.
+	### Privatize to This Firm (docs/systems/mod_systems/private_actors.md §
+	### Directed Privatization): the firm's works under way (Build Works), then
+	### Privatize, which makes the list of government buildings the firm could
+	### take (te_pa_pz_list_sgui) and opens the privatize popup over the window
+	### (te_pa_pz_popup, on the grant picker's key te_pa_pv_pick = privatize).
 	type te_pa_page_privatize = flowcontainer {
 		using = te_own_country_only
 		direction = vertical
@@ -3010,10 +3008,7 @@ types te_pa_window_types
 			te_pa_heading = {
 				blockoverride "heading_text" {
 					text = "te_pa_pz_heading"
-				}
-				blockoverride "heading_right" {
 					tooltip = "te_pa_pz_heading_tt"
-					text = "te_pa_pz_heading_right"
 				}
 			}
 			te_pa_line = {
@@ -3021,96 +3016,276 @@ types te_pa_window_types
 				tooltip = "te_pa_wk_line_tt"
 				text = "te_pa_wk_line"
 			}
-			flowcontainer = {
-				direction = horizontal
-				ignoreinvisible = yes
-				spacing = 8
-
-				te_pa_action_button = {
-					datacontext = "[GetScriptedGui('te_pa_pz_list_sgui')]"
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-					tooltip = "te_pa_pz_list_btn_tt"
-					blockoverride "action_text" {
-						text = "te_pa_pz_list_btn"
-					}
-				}
-				te_pa_action_button = {
-					visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', GetPlayer.MakeScope.Var('te_pa_pz_open_firm').GetCompany.GetNameNoFormatting )]"
-					datacontext = "[GetScriptedGui('te_pa_pz_unlist_sgui')]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					tooltip = "te_pa_pz_close_btn_tt"
-					blockoverride "action_text" {
-						text = "te_pa_pz_close_btn"
-					}
-				}
-			}
-			te_pa_line = {
-				visible = "[And( GetVariableSystem.HasValue( 'te_pa_actor_focus', GetPlayer.MakeScope.Var('te_pa_pz_open_firm').GetCompany.GetNameNoFormatting ), IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_pa_pz_rows') ) )]"
-				default_format = "#weak"
-				text = "te_pa_pz_none"
-			}
-			flowcontainer = {
-				datamodel = "[GetPlayer.MakeScope.GetList('te_pa_pz_rows')]"
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 4
-
-				item = {
-					te_pa_pz_line = {}
+			te_pa_action_button = {
+				datacontext = "[GetScriptedGui('te_pa_pz_list_sgui')]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+				onclick = "[GetVariableSystem.Set( 'te_pa_pv_pick', 'privatize' )]"
+				tooltip = "te_pa_pz_list_btn_tt"
+				blockoverride "action_text" {
+					text = "te_pa_pz_list_btn"
 				}
 			}
 		}
 	}
 
-	### One line of the list, its container the datacontext: the building,
-	### state and levels, then the three terms.
-	type te_pa_pz_line = flowcontainer {
-		datacontext = "[Scope.GetScriptContainer]"
-		visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_pz_firm').GetCompany.GetNameNoFormatting )]"
-		direction = vertical
-		ignoreinvisible = yes
-		spacing = 2
-
-		te_pa_line = {
-			tooltip = "te_pa_pz_line_tt"
-			text = "te_pa_pz_line"
+	### The privatize popup (te_popups.gui, after the grant picker): the
+	### government buildings the firm could take (the player's te_pa_pz_rows,
+	### made by Privatize), one to pick; then the terms (Sell, Discount,
+	### Grant), the levels (- and +: shift five, ctrl the fewest or the most)
+	### and what the transfer will do; Confirm runs it and closes the popup
+	### (te_pa_pz_sguis.txt). On the grant picker's key with the value
+	### privatize, so the window's close buttons hide meanwhile and whatever
+	### switches the window's page closes it.
+	type te_pa_pz_popup = te_ui_confirm_popup {
+		blockoverride "popup_visible" {
+			visible = "[And( GetVariableSystem.HasValue('te_popup', 'pa_actor'), GetVariableSystem.HasValue('te_pa_pv_pick', 'privatize') )]"
 		}
-		flowcontainer = {
-			direction = horizontal
-			ignoreinvisible = yes
-			spacing = 9
+		blockoverride "popup_title" {
+			text = "te_pa_pz_pop_title"
+		}
+		blockoverride "popup_size" {
+			size = { 640 800 }
+		}
+		blockoverride "popup_close" {
+			onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+		}
+		blockoverride "confirm" {
+			datacontext = "[GetScriptedGui('te_pa_pz_confirm_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+			tooltip = "te_pa_pz_confirm_btn_tt"
+		}
+		blockoverride "confirm_text" {
+			text = "te_pa_pz_confirm_btn"
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				datacontext = "[GetPlayer]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
 
-			te_pa_action_button = {
-				size = { 154 28 }
-				datacontext = "[GetScriptedGui('te_pa_pz_market_sgui')]"
-				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
-				tooltip = "te_pa_pz_market_btn_tt"
-				blockoverride "action_text" {
-					text = "te_pa_pz_market_btn"
+				te_pa_note = {
+					text = "te_pa_pz_pop_intro"
+				}
+				te_pa_subheader = {
+					blockoverride "subheader_text" {
+						text = "te_pa_pz_pop_sites"
+					}
+				}
+				te_pa_line = {
+					visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_pa_pz_rows') )]"
+					default_format = "#weak"
+					text = "te_pa_pz_none"
+				}
+				flowcontainer = {
+					datamodel = "[GetPlayer.MakeScope.GetList('te_pa_pz_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+
+					item = {
+						te_pa_pz_site = {}
+					}
+				}
+				te_pa_note = {
+					visible = "[And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_pa_pz_rows') ) ), Not( GetPlayer.MakeScope.Var('te_pa_pz_sel').IsSet ) )]"
+					text = "te_pa_pz_pop_pick_hint"
+				}
+				flowcontainer = {
+					visible = "[GetPlayer.MakeScope.Var('te_pa_pz_sel').IsSet]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+
+					te_pa_subheader = {
+						blockoverride "subheader_text" {
+							text = "te_pa_pz_pop_terms"
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						ignoreinvisible = yes
+						spacing = 8
+
+						te_pa_pz_tier_button = {
+							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "te_pa_pz_tier_1_tt"
+							blockoverride "tier_on" {
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)1' )]"
+							}
+							blockoverride "tier_text" {
+								text = "te_pa_pz_market_btn"
+							}
+						}
+						te_pa_pz_tier_button = {
+							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "te_pa_pz_tier_2_tt"
+							blockoverride "tier_on" {
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)2' )]"
+							}
+							blockoverride "tier_text" {
+								text = "te_pa_pz_disc_btn"
+							}
+						}
+						te_pa_pz_tier_button = {
+							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "te_pa_pz_tier_3_tt"
+							blockoverride "tier_on" {
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)3' )]"
+							}
+							blockoverride "tier_text" {
+								text = "te_pa_pz_grant_btn"
+							}
+						}
+					}
+					te_pa_pz_amount = {}
+					te_pa_line = {
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay'), '(CFixedPoint)0' ), 'te_pa_pz_pv_pays', 'te_pa_pz_pv_free' )]"
+						tooltip = "te_pa_pz_pv_pays_tt"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay'), '(CFixedPoint)0' )]"
+						text = "te_pa_pz_pv_treasury"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_p'), '(CFixedPoint)0' )]"
+						text = "te_pa_pz_pv_pool"
+						tooltip = "te_pa_pz_pv_pool_tt"
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv'), '(CFixedPoint)0' )]"
+						text = "te_pa_pz_pv_favor"
+					}
 				}
 			}
-			te_pa_action_button = {
-				size = { 154 28 }
-				datacontext = "[GetScriptedGui('te_pa_pz_disc_sgui')]"
-				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
-				tooltip = "te_pa_pz_disc_btn_tt"
-				blockoverride "action_text" {
-					text = "te_pa_pz_disc_btn"
+		}
+	}
+
+	### A government building in the popup's list (its container the datacontext,
+	### the list's item): the building type's icon, the building and state, and
+	### the government's levels of the whole; lit while it is the one picked
+	### (te_pa_pz_on on the line), and a click picks it.
+	type te_pa_pz_site = button {
+		datacontext = "[Scope.GetScriptContainer]"
+		using = clean_button
+		size = { 560 56 }
+		onclick = "[GetScriptedGui('te_pa_pz_pick_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
+		tooltip = "te_pa_pz_line_tt"
+
+		icon = {
+			size = { 100% 100% }
+			using = highlighted_square_selection
+			visible = "[ScriptContainer.HasVariable('te_pa_pz_on')]"
+		}
+		icon = {
+			size = { 44 44 }
+			position = { 8 0 }
+			parentanchor = left|vcenter
+			texture = "[ScriptContainer.MakeScope.Var('te_pa_pz_btype').GetBuildingType.GetIcon]"
+		}
+		textbox = {
+			position = { 62 7 }
+			size = { 490 22 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			elide = right
+			text = "te_pa_pz_site_name"
+		}
+		textbox = {
+			position = { 62 29 }
+			size = { 490 20 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#weak"
+			elide = right
+			text = "te_pa_pz_site_levels"
+		}
+	}
+
+	### One of the popup's three terms (Sell, Discount, Grant): lit while
+	### chosen ("tier_on"); the instance gives the click and the hover.
+	type te_pa_pz_tier_button = button {
+		using = default_button
+		size = { 176 32 }
+
+		icon = {
+			size = { 100% 100% }
+			using = highlighted_square_selection
+			block "tier_on" {}
+		}
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 168
+			using = te_pa_fontsize_row
+			block "tier_text" {}
+		}
+	}
+
+	### The popup's amount: "Levels", - and + (shift five, ctrl the fewest or
+	### the most, as the Space Race's Marines popup), the levels chosen and the
+	### most the terms allow.
+	type te_pa_pz_amount = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 4
+
+		textbox = {
+			size = { 120 28 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			text = "te_pa_pz_amt_label"
+			tooltip = "te_pa_pz_amt_tt"
+		}
+		widget = {
+			size = { 30 28 }
+
+			button_icon_minus_action = {
+				size = { 26 26 }
+				parentanchor = center
+				datacontext = "[GetScriptedGui('te_pa_pz_step_sgui')]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				tooltip = "te_pa_pz_less_btn_tt"
+				click_modifiers = {
+					ondefault = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+					onshift = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+					onctrl = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 				}
 			}
-			te_pa_action_button = {
-				size = { 154 28 }
-				datacontext = "[GetScriptedGui('te_pa_pz_grant_sgui')]"
-				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
-				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
-				tooltip = "te_pa_pz_grant_btn_tt"
-				blockoverride "action_text" {
-					text = "te_pa_pz_grant_btn"
+		}
+		textbox = {
+			size = { 60 28 }
+			align = center|nobaseline
+			using = te_pa_fontsize_row
+			text = "te_pa_pz_amt_value"
+		}
+		widget = {
+			size = { 30 28 }
+
+			button_icon_plus_action = {
+				size = { 26 26 }
+				parentanchor = center
+				datacontext = "[GetScriptedGui('te_pa_pz_step_sgui')]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				tooltip = "te_pa_pz_more_btn_tt"
+				click_modifiers = {
+					ondefault = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+					onshift = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+					onctrl = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
 				}
 			}
+		}
+		textbox = {
+			size = { 220 28 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#weak"
+			text = "te_pa_pz_amt_of"
 		}
 	}
 
