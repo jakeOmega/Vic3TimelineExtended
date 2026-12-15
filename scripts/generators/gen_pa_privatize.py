@@ -57,11 +57,12 @@ CUSTOM_LOC_OUT = Path("common/customizable_localization/te_pa_gen_pz_custom_loc.
 
 # The firm's block's literal counts (the firm holds at most this many levels of the building after a transfer, so a
 # site where its country's private investors hold F_MAX or more can't be offered) and the government's (a site where the
-# government holds more can't be offered: what it keeps could not be written). Raised from 100 and 200 on 2026-12-15
-# (the owner: a late game's electronics industries were never offered to Nvidia); a block is one else_if a count, read
-# only at a transfer.
-F_MAX = 1000
-G_MAX = 1000
+# government holds more can't be offered: what it keeps could not be written). Raised from 100 and 200 to 10,000 on
+# 2026-12-15 (the owner: levels above 1,000 are not unheard of). create_building's add_ownership sets an owner's count
+# rather than adding to it, so a count can't be built from smaller steps: each count is one literal else_if, read only
+# at a transfer (a click), about 1.4 MB of script for both blocks.
+F_MAX = 10000
+G_MAX = 10000
 
 # Building types a firm's sector lists that are never privatized, and why.
 EXCLUDED = {
