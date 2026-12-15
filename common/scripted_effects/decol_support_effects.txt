@@ -17,7 +17,10 @@
 #   empire, at most decol_support_infamy_decay_cap_pct), or not at all when
 #   none is supported;
 # - decol_support_given_count, which the overlord's own bar term reads, is the
-#   month's count.
+#   month's count;
+# - each supported subject carries decol_support_loyalty_modifier (lower
+#   liberty desire) for the next 45 days, and one whose support stopped
+#   counting loses it.
 # It counts only support that counts (decol_support_received), so a pact the
 # engine keeps in its forced months after its purpose has gone costs nothing
 # here. It reads no game rule at its gate, so the costs come off the month
@@ -39,6 +42,24 @@ decol_support_refresh = {
 		}
 		change_variable = { name = decol_support_months add = 1 }
 		clamp_variable = { name = decol_support_months min = 0 max = decol_support_ramp_months }
+		# The subject's lower liberty desire, for 45 days: the next pass
+		# renews it, and a subject the pass no longer reaches (freed, or
+		# under another overlord) loses it when it runs out.
+		remove_modifier_if_exists_effect = { MODIFIER = decol_support_loyalty_modifier }
+		add_modifier = {
+			name = decol_support_loyalty_modifier
+			multiplier = decol_support_liberty_desire_multiplier
+			days = 45
+		}
+	}
+	# A subject whose support no longer counts loses its lower liberty desire
+	# at once.
+	every_direct_subject = {
+		limit = {
+			has_modifier = decol_support_loyalty_modifier
+			decol_support_received = no
+		}
+		remove_modifier = decol_support_loyalty_modifier
 	}
 	# A pact that is gone takes its ramp with it. One the engine keeps in its
 	# forced months while the support does not count keeps its ramp, paused.

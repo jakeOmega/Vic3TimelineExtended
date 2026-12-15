@@ -161,6 +161,16 @@
  # goal on Tahiti read "British modifiers: Force Privatization" (2026-11-08). Play-test: docs/testing/treaty-war-goal-playtest.md.
  ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE:0 "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!"
  ARTICLE_DRAFT_WAR_GOAL_TARGET_MODIFIERS_TITLE:0 "#title [WarGoal.GetHolder.GetAdjective] modifiers:#!"
+ # VANILLA FIX: vanilla_known_bugs.md § "Vanilla bugs the mod fixes". Vanilla names its treaty-article play
+ # (dp_default_treaty_article) $war_goal_treaty_article_type_name$, a key it never defines, so a play pressing an article
+ # read "France started a war_goal_treaty_article_type_name Diplomatic Play" (Corporate Concessions, 2026-12-15).
+ # Remove once vanilla defines the key (test_vanilla_treaty_article_play_name.py).
+ war_goal_treaty_article_type_name:0 "Treaty Enforcement"
+ # An enforce war goal's tooltip names the holder and the target but not the article's inputs, so a goal for one company
+ # (Corporate Concessions, Seize Company, Disband Company, vanilla's Company Monopoly) didn't say which (2026-12-15). The
+ # company line is added under vanilla's subheader, only for a goal holding an article with a company input.
+ WARGOAL_SUBHEADER_HOLDER_AND_TARGET:0 "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]"
+ WAR_GOAL_DRAFT_SUBHEADER_HOLDER_AND_TARGET:0 "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
  # The base game's Base Construction Capacity rule, cut to one setting that keeps the name of
  # vanilla's default (common/game_rules/00_a_te_free_construction.txt, #1768).
  setting_free_construction_scaled_player_exemption:0 "No Effect"
