@@ -5950,7 +5950,7 @@ te_fix_inconsistent_laws = {
 		}
 		else_if = {
 			limit = {
-				has_technology_researched = machine_learning
+				has_technology_researched = universal_translation
 			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_ubiquitous_translation
@@ -5985,7 +5985,7 @@ te_fix_inconsistent_laws = {
 		}
 		if = {
 			limit = {
-				has_technology_researched = machine_learning
+				has_technology_researched = universal_translation
 			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_ubiquitous_translation
