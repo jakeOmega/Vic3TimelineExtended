@@ -29928,7 +29928,7 @@ te_pa_gen_research_now = {
 	else_if = { limit = { is_researching_technology = wireless_internet NOT = { has_technology_researched = wireless_internet } has_technology_researched = world_wide_web has_technology_researched = personal_computers } value = 367 }
 	else_if = { limit = { is_researching_technology = world_wide_web NOT = { has_technology_researched = world_wide_web } has_technology_researched = fiber_optics has_technology_researched = computer_networks } value = 368 }
 	else_if = { limit = { is_researching_technology = zeppelins NOT = { has_technology_researched = zeppelins } has_technology_researched = steel_frame_buildings } value = 369 }
-	else_if = { limit = { is_researching_technology = universal_translation NOT = { has_technology_researched = universal_translation } has_technology_researched = generative_ai } value = 370 }
+	else_if = { limit = { is_researching_technology = universal_translation NOT = { has_technology_researched = universal_translation } has_technology_researched = globalization has_technology_researched = social_media } value = 370 }
 }
 
 # Standing's resting level (second pass § 6.7; the owner's four sources, 2026-11-29). The terms are hand-written
