@@ -118,18 +118,15 @@ te_pa_pz_tier_now = {
 te_pa_pz_pv_max = {
 	value = 0
 	if = {
-		limit = { has_variable = te_pa_pz_sel }
-		if = {
-			limit = { var:te_pa_pz_tier ?= 2 }
-			value = var:te_pa_pz_sel.te_pa_pz_k_disc
-		}
-		else_if = {
-			limit = { var:te_pa_pz_tier ?= 3 }
-			value = var:te_pa_pz_sel.te_pa_pz_k_grant
-		}
-		else = {
-			value = var:te_pa_pz_sel.te_pa_pz_k_market
-		}
+		limit = { var:te_pa_pz_tier ?= 2 }
+		var:te_pa_pz_sel ?= { add = te_pa_pz_k_disc }
+	}
+	else_if = {
+		limit = { var:te_pa_pz_tier ?= 3 }
+		var:te_pa_pz_sel ?= { add = te_pa_pz_k_grant }
+	}
+	else = {
+		var:te_pa_pz_sel ?= { add = te_pa_pz_k_market }
 	}
 }
 te_pa_pz_pv_k = {
@@ -152,36 +149,35 @@ te_pa_pz_pv_share = {
 		value = 0
 	}
 }
-te_pa_pz_pv_pay = {
+# A level's market cost and construction points, the chosen line's.
+te_pa_pz_pv_cost = {
 	value = 0
-	if = {
-		limit = { has_variable = te_pa_pz_sel }
-		value = te_pa_pz_pv_k
-		multiply = var:te_pa_pz_sel.var:te_pa_pz_cost
-		multiply = te_pa_pz_pv_share
-	}
+	var:te_pa_pz_sel ?= { add = var:te_pa_pz_cost }
+}
+te_pa_pz_pv_pts = {
+	value = 0
+	var:te_pa_pz_sel ?= { add = var:te_pa_pz_pts }
+}
+te_pa_pz_pv_pay = {
+	value = te_pa_pz_pv_k
+	multiply = te_pa_pz_pv_cost
+	multiply = te_pa_pz_pv_share
 }
 te_pa_pz_pv_fv = {
 	value = 0
 	if = {
-		limit = {
-			has_variable = te_pa_pz_sel
-			var:te_pa_pz_tier ?= 2
-		}
+		limit = { var:te_pa_pz_tier ?= 2 }
 		value = te_pa_pz_pv_k
-		multiply = var:te_pa_pz_sel.var:te_pa_pz_pts
+		multiply = te_pa_pz_pv_pts
 		divide = te_pa_pz_unit_pts
 		multiply = te_pa_pz_fv_disc_per
 		max = te_pa_pz_fv_disc_cap
 		round = yes
 	}
 	else_if = {
-		limit = {
-			has_variable = te_pa_pz_sel
-			var:te_pa_pz_tier ?= 3
-		}
+		limit = { var:te_pa_pz_tier ?= 3 }
 		value = te_pa_pz_pv_k
-		multiply = var:te_pa_pz_sel.var:te_pa_pz_pts
+		multiply = te_pa_pz_pv_pts
 		divide = te_pa_pz_unit_pts
 		multiply = te_pa_pz_fv_grant_per
 		max = te_pa_pz_fv_grant_cap
@@ -199,8 +195,5 @@ te_pa_pz_pv_to_p = {
 # What the chosen firm can spend: its Funds above a year's upkeep.
 te_pa_pz_pv_room = {
 	value = 0
-	if = {
-		limit = { has_variable = te_pa_pz_sel }
-		value = var:te_pa_pz_sel.te_pa_pz_room
-	}
+	var:te_pa_pz_sel ?= { add = te_pa_pz_room }
 }

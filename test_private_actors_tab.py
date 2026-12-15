@@ -539,7 +539,7 @@ class StructureTest(unittest.TestCase):
         # box's reader, te_pa_campaign_values.txt
         # (organizations A1b: the row's chips and the page's actions, te_pa_osa_values.txt)
         # (the tab redesign's PR 4: the overview's movement and container lines, te_pa_ov_*, beside the rows' values)
-        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa", "ma", "ca"):
+        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa", "ma", "ca", "pz"):
             path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
             values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)
@@ -556,7 +556,10 @@ class StructureTest(unittest.TestCase):
                                             # holding requests step 5: the page's Locals rows (the state card's kind-9
                                             # lines, te_pa_k_lc_mv) and their fields
                                             "te_pa_lc_rows", "te_pa_k_mv", "te_pa_k_lc_st", "te_pa_k_ceil",
-                                            "te_pa_k_price", "te_pa_k_upk"}
+                                            "te_pa_k_price", "te_pa_k_upk",
+                                            # the privatize popup's line and choices (te_pa_pz_sguis.txt): a scope
+                                            # name and variables
+                                            "te_pa_pz_line", "te_pa_pz_btype", "te_pa_pz_on", "te_pa_pz_sel"}
                 if not k.startswith(("te_pa_pv_", "te_pa_ab_state", "te_pa_ab_firm", "te_pa_ab_home", "te_pa_ab_host",
                                      "te_pa_ab_prot", "te_pa_ab_str", "te_pa_ab_trouble", "te_pa_ab_kind",
                                      "te_pa_ab_rival", "te_pa_ab_force", "te_pa_ab_expel", "te_pa_ab_n",
