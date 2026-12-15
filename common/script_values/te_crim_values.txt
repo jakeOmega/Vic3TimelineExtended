@@ -9,10 +9,12 @@
 # Weights
 # ---------------------------------------------------------------------------
 
-# Forming and ending: Opportunity less Enforcement (the net) at te_crim_form_at or more for te_crim_form_checks
-# refreshes running forms a network; under te_crim_end_at for te_crim_end_checks refreshes running ends it. The gap
-# between the two lines is the hysteresis: a network neither flickers in and out nor outlives its causes for long.
-te_crim_form_at = 12
+# Forming and ending (rebalanced 2026-12-15: in a 1982 save Enforcement's terms, then twice these, outweighed
+# Opportunity in every developed country, so only micro-states held a network): Opportunity less Enforcement (the
+# net) at te_crim_form_at or more for te_crim_form_checks refreshes running forms a network; under te_crim_end_at for
+# te_crim_end_checks refreshes running ends it. The gap between the two lines is the hysteresis: a network neither
+# flickers in and out nor outlives its causes for long.
+te_crim_form_at = 8
 te_crim_form_checks = 2
 te_crim_end_at = 0
 te_crim_end_checks = 3
@@ -191,19 +193,19 @@ te_crim_e_police_now = {
 	value = 0
 	if = {
 		limit = { has_law = law_type:law_militarized_police }
-		value = 30
+		value = 15
 	}
 	else_if = {
 		limit = { has_law = law_type:law_dedicated_police }
-		value = 25
+		value = 12
 	}
 	else_if = {
 		limit = { has_law = law_type:law_local_police }
-		value = 10
+		value = 5
 	}
 	else_if = {
 		limit = { has_law = law_type:law_private_policing }
-		value = 8
+		value = 4
 	}
 }
 
@@ -213,31 +215,31 @@ te_crim_e_security_now = {
 	value = 0
 	if = {
 		limit = { te_crim_secret_police = yes }
-		value = 12
+		value = 6
 	}
 	else_if = {
 		limit = { has_law = law_type:law_national_guard }
-		value = 8
+		value = 4
 	}
 	else_if = {
 		limit = { has_law = law_type:law_guaranteed_liberties }
-		value = 4
+		value = 2
 	}
 }
 
-# The courts: Judicial Independence (0 to 100, te_jud_display), at most 15.
+# The courts: Judicial Independence (0 to 100, te_jud_display), at most 7.5.
 te_crim_e_courts_now = {
 	value = te_jud_display
-	multiply = 0.15
-	max = 15
+	multiply = 0.075
+	max = 7.5
 	min = 0
 }
 
-# The police institution's investment level, 3 a level.
+# The police institution's investment level, 1.5 a level.
 te_crim_e_institution_now = {
 	value = "institution_investment_level(institution_police)"
-	multiply = 3
-	max = 15
+	multiply = 1.5
+	max = 7.5
 	min = 0
 }
 

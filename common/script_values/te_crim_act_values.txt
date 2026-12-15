@@ -246,7 +246,7 @@ te_crim_pros_share = {
 		limit = { parent ?= { has_variable = te_crim_e_courts } }
 		multiply = {
 			value = parent.var:te_crim_e_courts
-			divide = 30
+			divide = 15	# full at the courts' most (7.5 since 2026-12-15)
 			add = 0.5
 			max = 1
 		}

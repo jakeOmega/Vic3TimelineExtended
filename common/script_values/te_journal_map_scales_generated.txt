@@ -17209,10 +17209,10 @@ te_jmap_lc_factor = {
 	max = 1
 }
 
-# Illicit Activity's paleness: the state's rackets, pale at none and full at 50.
-# Fixed. Knots: 0 -> 0, 50 -> 1.
+# Illicit Activity's paleness: the state's rackets, pale at none and full at 25.
+# Fixed. Knots: 0 -> 0, 25 -> 1.
 te_jmap_crim_factor = {
-	value = te_jmap_crim_rackets divide = 50
+	value = te_jmap_crim_rackets divide = 25
 	min = 0
 	max = 1
 }
