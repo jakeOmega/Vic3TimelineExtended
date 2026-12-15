@@ -2253,7 +2253,7 @@ ban, the UN's narcotics convention, cities, unemployment, coastal states and
 states defying you under a regional bloc's Non-Compliance; bans and tariffs
 count for less where there are few cities to sell in. Enforcement comes from
 your Policing and Internal Security laws, Judicial Independence and how much
-you fund the police. A network forms after Opportunity has led by 12 or more
+you fund the police. A network forms after Opportunity has led by 8 or more
 for two years running, and dissolves after Enforcement has led for three.
 
 A network operates in up to five of your states, those with the most people,
