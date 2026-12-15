@@ -131,6 +131,9 @@ widget = {
 	### picker draws over it.
 	te_pa_actor_popup = {}
 	te_pa_pv_popup = {}
+	### The privatize popup (te_pa_window.gui), on the same key (te_pa_pv_pick =
+	### privatize), over the window.
+	te_pa_pz_popup = {}
 	### Organizations Abroad (te_pa_movement.gui): from another country's
 	### organization or a foreign-backing operation's row.
 	te_pa_fb_act_popup = {}

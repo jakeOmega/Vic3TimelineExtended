@@ -3572,6 +3572,8 @@
  te_tt_blank:0 ""
  te_tt_break:0 "\n\n"
  te_tt_newline:0 "\n"
+ te_ui_cancel:0 "Cancel"
+ te_ui_confirm:0 "Confirm"
  tech_metals:0 "Tech-Critical Metals"
  terror_crackdown_modifier:0 "Security Crackdown"
  terror_crackdown_modifier_desc:0 "In response to a devastating attack, the government has expanded police powers and tightened security across the nation."

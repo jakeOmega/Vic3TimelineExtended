@@ -424,11 +424,12 @@ types te_pa_grant_types
 	### shows, read from that actor's row as the window's page reads it. Up
 	### while the window is and the key exists; its close buttons, Escape and
 	### a click outside clear the key alone, and the window's own close
-	### buttons hide meanwhile (as the Fleets window's under a picker). Cancel
+	### buttons hide meanwhile (as the Fleets window's under a picker). The
+	### key's value privatize is the privatize popup's (te_pa_pz_popup). Cancel
 	### clears it too, and so does each of its buttons once it has acted.
 	type te_pa_pv_popup = te_ui_popup {
 		blockoverride "popup_visible" {
-			visible = "[And( GetVariableSystem.HasValue('te_popup', 'pa_actor'), GetVariableSystem.Exists('te_pa_pv_pick') )]"
+			visible = "[And( And( GetVariableSystem.HasValue('te_popup', 'pa_actor'), GetVariableSystem.Exists('te_pa_pv_pick') ), Not( GetVariableSystem.HasValue('te_pa_pv_pick', 'privatize') ) )]"
 		}
 		blockoverride "popup_title" {
 			text = "te_pa_pvg_title"

@@ -11,6 +11,8 @@ te_pa_pz_fv_disc_per = 2
 te_pa_pz_fv_disc_cap = 15
 te_pa_pz_fv_grant_per = 5
 te_pa_pz_fv_grant_cap = 30
+te_pa_pz_fv_market_per = 0
+te_pa_pz_fv_market_cap = 0
 
 # Country scope. A construction point's price: the construction good's (te_construction_market_price: its market price,
 # scaled as construction costs are), or under direct construction, which has no market for it, its base price scaled the
@@ -78,7 +80,7 @@ te_pa_pz_k_disc = {
 	floor = yes
 	max = te_pa_pz_k_grant
 }
-# What each tier costs the firm, and the Favor it earns.
+# What each tier costs the firm for all the levels it can take.
 te_pa_pz_pay_market = {
 	value = te_pa_pz_k_market
 	multiply = var:te_pa_pz_cost
@@ -89,29 +91,6 @@ te_pa_pz_pay_disc = {
 	multiply = te_pa_pz_disc_share
 }
 te_pa_pz_pay_grant = 0
-te_pa_pz_fv_market = 0
-te_pa_pz_fv_disc = {
-	value = te_pa_pz_k_disc
-	multiply = var:te_pa_pz_pts
-	divide = te_pa_pz_unit_pts
-	multiply = te_pa_pz_fv_disc_per
-	max = te_pa_pz_fv_disc_cap
-	round = yes
-}
-te_pa_pz_fv_grant = {
-	value = te_pa_pz_k_grant
-	multiply = var:te_pa_pz_pts
-	divide = te_pa_pz_unit_pts
-	multiply = te_pa_pz_fv_grant_per
-	max = te_pa_pz_fv_grant_cap
-	round = yes
-}
-# A level's market cost at the discount, for the hover of a tier the Funds cannot reach.
-te_pa_pz_cost_disc = {
-	value = var:te_pa_pz_cost
-	multiply = te_pa_pz_disc_share
-}
-
 # Company scope (the firm, root the country), a transfer's payment: the sum te_pa_pz_do staged on the country.
 te_pa_pz_pay_value = {
 	value = root.var:te_pa_pz_pay
@@ -123,4 +102,98 @@ te_pa_pz_treasury_room = {
 	value = gold_reserves_limit
 	subtract = gold_reserves
 	min = 0
+}
+
+# Country scope (the player): the privatize pop-up's preview of the line chosen (var:te_pa_pz_sel) on the terms chosen
+# (var:te_pa_pz_tier, 1 Sell, 2 Discount, 3 Grant), for the levels chosen (var:te_pa_pz_amt, or the most). What the
+# transfer will do, read as te_pa_pz_do will do it: the levels, the price, the Favor, and where the price goes.
+# The terms chosen, 1 (Sell) when none.
+te_pa_pz_tier_now = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pa_pz_tier }
+		value = var:te_pa_pz_tier
+	}
+}
+te_pa_pz_pv_max = {
+	value = 0
+	if = {
+		limit = { var:te_pa_pz_tier ?= 2 }
+		var:te_pa_pz_sel ?= { add = te_pa_pz_k_disc }
+	}
+	else_if = {
+		limit = { var:te_pa_pz_tier ?= 3 }
+		var:te_pa_pz_sel ?= { add = te_pa_pz_k_grant }
+	}
+	else = {
+		var:te_pa_pz_sel ?= { add = te_pa_pz_k_market }
+	}
+}
+te_pa_pz_pv_k = {
+	value = te_pa_pz_pv_max
+	if = {
+		limit = { has_variable = te_pa_pz_amt }
+		value = var:te_pa_pz_amt
+		max = te_pa_pz_pv_max
+	}
+	min = 0
+}
+te_pa_pz_pv_share = {
+	value = 1
+	if = {
+		limit = { var:te_pa_pz_tier ?= 2 }
+		value = te_pa_pz_disc_share
+	}
+	else_if = {
+		limit = { var:te_pa_pz_tier ?= 3 }
+		value = 0
+	}
+}
+# A level's market cost and construction points, the chosen line's.
+te_pa_pz_pv_cost = {
+	value = 0
+	var:te_pa_pz_sel ?= { add = var:te_pa_pz_cost }
+}
+te_pa_pz_pv_pts = {
+	value = 0
+	var:te_pa_pz_sel ?= { add = var:te_pa_pz_pts }
+}
+te_pa_pz_pv_pay = {
+	value = te_pa_pz_pv_k
+	multiply = te_pa_pz_pv_cost
+	multiply = te_pa_pz_pv_share
+}
+te_pa_pz_pv_fv = {
+	value = 0
+	if = {
+		limit = { var:te_pa_pz_tier ?= 2 }
+		value = te_pa_pz_pv_k
+		multiply = te_pa_pz_pv_pts
+		divide = te_pa_pz_unit_pts
+		multiply = te_pa_pz_fv_disc_per
+		max = te_pa_pz_fv_disc_cap
+		round = yes
+	}
+	else_if = {
+		limit = { var:te_pa_pz_tier ?= 3 }
+		value = te_pa_pz_pv_k
+		multiply = te_pa_pz_pv_pts
+		divide = te_pa_pz_unit_pts
+		multiply = te_pa_pz_fv_grant_per
+		max = te_pa_pz_fv_grant_cap
+		round = yes
+	}
+}
+te_pa_pz_pv_to_t = {
+	value = te_pa_pz_pv_pay
+	max = te_pa_pz_treasury_room
+}
+te_pa_pz_pv_to_p = {
+	value = te_pa_pz_pv_pay
+	subtract = te_pa_pz_pv_to_t
+}
+# What the chosen firm can spend: its Funds above a year's upkeep.
+te_pa_pz_pv_room = {
+	value = 0
+	var:te_pa_pz_sel ?= { add = te_pa_pz_room }
 }

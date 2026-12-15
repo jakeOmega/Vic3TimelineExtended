@@ -1448,19 +1448,21 @@ mild company town in its state with the most turmoil.
 
 ### Privatizing to a firm
 
-On one of your firms' pages, Find Government Buildings, under the requests,
-lists each building of the firm's types where your government owns levels,
-with how many. Each line has three buttons, and each moves as many of the
-government's levels to the firm as it can pay for, at most 50 at a time:
+On one of your firms' pages, Privatize, under the requests, opens a window
+listing each building of the firm's types where your government owns levels,
+with how many. Pick one, choose the terms and how many levels to hand over (at
+most 50 at a time, and no more than the firm can pay for), and the window shows
+what the firm pays, what reaches your treasury and the Favor it earns before you
+confirm:
 
-| Button | The firm pays | Favor |
+| Terms | The firm pays | Favor |
 |---|---|---|
 | Sell | a level's construction cost at the market price, into your treasury (past its gold reserve limit, into your investment pool) | none |
 | Discount | half of it | 2 for each 400 construction points moved, at most 15 |
 | Grant | nothing | 5 for each 400 construction points moved, at most 30 |
 
 The firm pays from its Funds above a year's upkeep, so a firm short of Funds
-takes fewer levels, and the buttons gray when it can afford none. The building
+takes fewer levels. The building
 keeps its workers, production methods and cash reserves, and any levels the
 firm or other owners already held. A building with levels queued for
 construction is not listed, since a queued level would be finished as the

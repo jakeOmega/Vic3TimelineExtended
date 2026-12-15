@@ -1,8 +1,9 @@
 ﻿# Private Actors: Directed Privatization's buttons, on a firm's page (te_pa_page_privatize, gui/te_pa_window.gui;
 # docs/systems/mod_systems/private_actors.md § Directed Privatization). The list is made at the click
-# (te_pa_pz_list_open), each line with its three buttons, the line its saved scope. None is the AI's.
+# (te_pa_pz_list_open) and shown in the privatize pop-up (te_pa_pz_popup), where the player picks a line, the terms
+# and the levels, sees what the transfer will do, and confirms. None is the AI's.
 
-# "Find Government Buildings" (scope:te_pa_row the firm's row): the firm's lines, made now.
+# "Privatize" (scope:te_pa_row the firm's row): the firm's lines, made now; the button opens the pop-up too.
 te_pa_pz_list_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }
@@ -18,43 +19,90 @@ te_pa_pz_list_sgui = {
 	}
 }
 
-# "Close": the list goes.
-te_pa_pz_unlist_sgui = {
+# The pop-up's choices (te_pa_pz_popup, gui/te_pa_window.gui). A line chosen (scope:te_pa_pz_line): the amount goes
+# back to the most its terms allow.
+te_pa_pz_pick_sgui = {
 	scope = country
+	saved_scopes = { te_pa_pz_line }
 	is_shown = { te_pa_on = yes }
 	ai_is_valid = { always = no }
 	effect = {
-		set_variable = te_pa_pz_click
-		if = {
-			limit = { has_variable = te_pa_pz_click }
-			remove_variable = te_pa_pz_click
-			te_pa_pz_list_clear = yes
+		custom_tooltip = te_pa_pz_pick_does_tt
+		hidden_effect = {
+			var:te_pa_pz_sel ?= { te_pa_drop = { VAR = te_pa_pz_on } }
+			set_variable = { name = te_pa_pz_sel value = scope:te_pa_pz_line }
+			scope:te_pa_pz_line = { set_variable = te_pa_pz_on }
+			te_pa_drop = { VAR = te_pa_pz_amt }
 		}
 	}
 }
 
-# A line's Sell (the market rate), Discount and Grant (scope:te_pa_pz_line the line).
-te_pa_pz_market_sgui = {
+# The terms (scope:pick: 1 Sell, 2 Discount, 3 Grant): the amount goes back to the most they allow.
+te_pa_pz_tier_sgui = {
 	scope = country
-	saved_scopes = { te_pa_pz_line }
+	saved_scopes = { pick }
 	is_shown = { te_pa_on = yes }
 	ai_is_valid = { always = no }
-	is_valid = { te_pa_pz_can_line = { TIER = market } }
-	effect = { te_pa_pz_do = { TIER = market VERB = 260 } }
+	effect = {
+		custom_tooltip = te_pa_pz_tier_does_tt
+		hidden_effect = {
+			set_variable = { name = te_pa_pz_tier value = scope:pick }
+			te_pa_drop = { VAR = te_pa_pz_amt }
+		}
+	}
 }
-te_pa_pz_disc_sgui = {
+
+# The amount's - and + (scope:pick: 1 to 3 fewer, 4 to 6 more; te_pa_pz_step).
+te_pa_pz_step_sgui = {
 	scope = country
-	saved_scopes = { te_pa_pz_line }
+	saved_scopes = { pick }
 	is_shown = { te_pa_on = yes }
 	ai_is_valid = { always = no }
-	is_valid = { te_pa_pz_can_line = { TIER = disc } }
-	effect = { te_pa_pz_do = { TIER = disc VERB = 261 } }
+	is_valid = {
+		trigger_if = {
+			limit = { scope:pick < 4 }
+			custom_tooltip = {
+				text = te_pa_pz_fewer_tt
+				te_pa_pz_pv_k > 1
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = te_pa_pz_more_tt
+				te_pa_pz_pv_k < te_pa_pz_pv_max
+			}
+		}
+	}
+	effect = {
+		hidden_effect = { te_pa_pz_step = yes }
+	}
 }
-te_pa_pz_grant_sgui = {
+
+# Confirm: the chosen line, terms and levels (te_pa_pz_confirm). The line still stands and the firm can take a level.
+te_pa_pz_confirm_sgui = {
 	scope = country
-	saved_scopes = { te_pa_pz_line }
 	is_shown = { te_pa_on = yes }
 	ai_is_valid = { always = no }
-	is_valid = { te_pa_pz_can_line = { TIER = grant } }
-	effect = { te_pa_pz_do = { TIER = grant VERB = 262 } }
+	is_valid = {
+		te_pa_pz_law_open = yes
+		custom_tooltip = {
+			text = te_pa_pz_pick_tt
+			has_variable = te_pa_pz_sel
+		}
+		custom_tooltip = {
+			text = te_pa_pz_gone_tt
+			var:te_pa_pz_sel ?= {
+				var:te_pa_pz_firm ?= { has_variable = te_pa_init }
+				var:te_pa_pz_state ?= { owner ?= root }
+			}
+		}
+		custom_tooltip = {
+			text = te_pa_pz_afford_tt
+			te_pa_pz_pv_k >= 1
+		}
+	}
+	effect = {
+		custom_tooltip = te_pa_pz_confirm_does_tt
+		hidden_effect = { te_pa_pz_confirm = yes }
+	}
 }
