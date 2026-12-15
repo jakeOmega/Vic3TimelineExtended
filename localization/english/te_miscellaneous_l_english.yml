@@ -3076,6 +3076,7 @@
  decol_support_colonial_empire_action_notification_break_name:0 "Colonial support ended"
  decol_support_colonial_empire_action_propose_name:0 "$decol_support_colonial_empire$"
  decol_support_cooldown_tt:0 "No $decol_support_colonial_empire$ pact with [SCOPE.sCountry('target_country').GetName] has been broken in the last year"
+ decol_support_loyalty_modifier:0 "Colonial Support from Overlord"
  decol_support_reputation_modifier:0 "Backing Colonial Rule"
  decol_support_requires_entry_tt:0 "[SCOPE.sCountry('target_country').GetName] runs its $je_colonial_empire$ [concept_journal_entry]"
  decol_support_requires_rule_tt:0 "The $rule_decolonization_rule$ game rule is on"
