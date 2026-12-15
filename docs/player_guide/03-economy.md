@@ -248,8 +248,10 @@ debt has paused their construction.
 When you pick one of these buildings to construct, the list of states it opens
 has a "Build in every state" row under its filters: National Park, Network
 Infrastructure, State Youth Centers, Airport, Highway, Railway, Port,
-Government Administration, University, Public Housing and Grid Transfer
-Station.
+Government Administration, University, Public Housing, Grid Transfer Station,
+every kind of power plant (Power Plant, Hydro, Nuclear, Renewable Energy and
+Fusion), Trade Center and Power Bloc Statue. A state takes only one statue, so
+its two buttons reach the same states.
 
 - **Where Missing** queues one level in each of your states that can take one
   and has none, built or already queued.

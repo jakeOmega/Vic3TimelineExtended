@@ -9,7 +9,9 @@
 # can_construct_building is the engine's own test for one more level (the
 # building's potential, possible and can_build_government, its level cap and
 # the state's resource potential), in the state-scope form vanilla's
-# india_values.txt and british_dictates.txt use.
+# india_values.txt and british_dictates.txt use. The bar also saves the player
+# as scope:investor_country, the constructing country that vanilla's
+# trade_center_construction_allowed (the Trade Center's can_build_*) reads.
 te_bulk_build_site = {
 	can_construct_building = $BUILDING$
 	trigger_if = {

@@ -87,6 +87,18 @@ BUILDINGS = (
     Building("building_university", "university"),
     Building("building_public_housing", "public_housing"),
     Building("building_grid_transfer_station", "grid_transfer_station"),
+    # Jake, 2026-12-15: every kind of power plant, the Power Bloc Statue and the
+    # Trade Center. The plants are vanilla's and the mod's own
+    # (06_zz_te_clean_power.txt), not the companies' power stations, which only
+    # their company builds. The statue can't be expanded past its one level, so
+    # its Everywhere reaches the same states as Where Missing.
+    Building("building_power_plant", "power_plant"),
+    Building("building_hydro_plant", "hydro_plant"),
+    Building("building_nuclear_plant", "nuclear_plant"),
+    Building("building_renewable_energy_plant", "renewable_energy_plant"),
+    Building("building_fusion_plant", "fusion_plant"),
+    Building("building_trade_center", "trade_center"),
+    Building("building_power_bloc_statue", "power_bloc_statue"),
 )
 
 
@@ -99,7 +111,12 @@ def value_name(b):
 
 
 def scope(mode, root="GetPlayer.MakeScope"):
-    return f"GuiScope.SetRoot( {root} ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint){mode}' ) )"
+    # investor_country: the country constructing, which the engine saves during a
+    # construction check and vanilla's trade_center_construction_allowed (the
+    # Trade Center's can_build_*) reads; script that tests the building itself
+    # has it unset, so the bar passes the player.
+    return (f"GuiScope.SetRoot( {root} ).AddScope( 'te_bulk_build_mode', MakeScopeValue( '(CFixedPoint){mode}' ) )"
+            f".AddScope( 'investor_country', {root} )")
 
 
 # --- script -------------------------------------------------------------------
@@ -116,7 +133,7 @@ def sguis():
         out += [
             f"{sgui_name(b)} = {{",
             "\tscope = country",
-            "\tsaved_scopes = { te_bulk_build_mode }",
+            "\tsaved_scopes = { te_bulk_build_mode investor_country }",
             "",
             "\tis_shown = {",
             "\t\talways = yes",
