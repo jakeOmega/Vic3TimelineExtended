@@ -146,6 +146,35 @@ class ScriptTest(unittest.TestCase):
         self.assertIn("floor = yes", cap)
         self.assertIn("max = sr_emig_people_batches", batches)
 
+    def test_each_due_multiplies_before_it_divides(self):
+        # Values keep five decimals, cut toward 0: a share of the month's people
+        # over ours read 0 for any month under 1/100,000 of them (4,000 of 600
+        # million), so no state owed anything and nobody left (the Ottoman
+        # Caliphate, 1992). The due takes the people x the month's batches first.
+        self.assertNotIn("sr_emig_share = {", self.values)
+        due = _inner(_inner(self.month, "every_scope_state = {"), "value = {")
+        lines = [ln.strip() for ln in due.splitlines() if ln.strip()]
+        self.assertEqual(lines[:4], [
+            "value = state_population",
+            "multiply = local_var:sr_emig_month_n",
+            "divide = local_var:sr_emig_people_now",
+            "multiply = sr_emig_batch_people",
+        ])
+        self.assertIn("set_local_variable = { name = sr_emig_month_n value = sr_emig_month_batches }", self.month)
+        self.assertIn("set_local_variable = { name = sr_emig_people_now value = total_population }", self.month)
+
+        def cut(x):
+            return int(x * 100000) / 100000
+
+        people, states, batches = 600_000_000, [40_000_000, 3_000_000, 250_000], 8
+        old = [cut(p * cut(batches * D.BATCH / people)) for p in states]
+        new = [cut(cut(cut(p * batches) / people) * D.BATCH) for p in states]
+        self.assertEqual(old, [0, 0, 0])
+        for p, due in zip(states, new):
+            self.assertAlmostEqual(due, p * batches * D.BATCH / people, delta=0.01)
+        # The top step's product stays under the ceiling (about 9.2e13).
+        self.assertLess(300_000_000 * 32768, 9.2e13)
+
     def test_two_passes_over_the_states(self):
         due = _inner(self.month, "every_scope_state = {")
         self.assertIn("name = sr_emig_due", due)

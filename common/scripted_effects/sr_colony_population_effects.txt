@@ -22,7 +22,8 @@
 # scripts/analysis/sr_settler_draw.py, and test_sr_settler_draw.py holds both to
 # one rule. In batches of sr_emig_batch_people (half middle strata, half lower;
 # kill_population_in_state takes a constant):
-#   1. each state's due is the share x its people + its carry (sr_emig_carry,
+#   1. each state's due is its people x the month's settlers / our people,
+#      multiplied first (a share keeps five decimals), + its carry (sr_emig_carry,
 #      what it owed and didn't give before), one pass reading only
 #      state_population, so no count of its pops;
 #   2. the floors, largest due first: each state gives its whole batches while
@@ -88,7 +89,14 @@ sr_emig_month = {
 			NOT = { sr_launches_barred = yes }
 		}
 		set_local_variable = { name = sr_emig_left value = sr_emig_month_batches }
-		set_local_variable = { name = sr_emig_share value = sr_emig_share }
+		# The month's batches and our people, not their quotient: a share is kept
+		# to five decimals, cut toward 0, so 4,000 of 500 million read 0.00000 and no
+		# state owed anything (the Ottoman Caliphate, 1992: months with the programme
+		# on and nobody sent). Each state's due multiplies first and divides last, in
+		# batches so the product stays under the ceiling (3e8 people x 32,768
+		# batches, the top step, is 1e13; in people it would pass 9.2e13).
+		set_local_variable = { name = sr_emig_month_n value = sr_emig_month_batches }
+		set_local_variable = { name = sr_emig_people_now value = total_population }
 		set_local_variable = { name = sr_emig_sent value = 0 }
 		set_local_variable = { name = sr_emig_fell_before value = 0 }
 		set_local_variable = { name = sr_emig_fell_after value = 0 }
@@ -98,7 +106,9 @@ sr_emig_month = {
 				name = sr_emig_due
 				value = {
 					value = state_population
-					multiply = local_var:sr_emig_share
+					multiply = local_var:sr_emig_month_n
+					divide = local_var:sr_emig_people_now
+					multiply = sr_emig_batch_people
 					if = { limit = { has_variable = sr_emig_carry } add = var:sr_emig_carry }
 				}
 			}
