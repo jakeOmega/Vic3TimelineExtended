@@ -149,8 +149,6 @@ spaced-hyphen	amendment_langreform_revived_pali_desc
 spaced-hyphen	climate_adaptation_modifier_desc
 spaced-hyphen	gw_cond_share_tt_ours
 spaced-hyphen	gw_cond_share_tt_theirs
-spaced-hyphen	gw_hist_chart_share_legend
-spaced-hyphen	gw_hist_chart_temp_legend
 spaced-hyphen	je_colonial_empire_reason
 spaced-hyphen	je_global_warming_reason_climate
 spaced-hyphen	langreform_revived_pali_desc

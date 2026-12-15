@@ -1,4 +1,4 @@
-"""Verify that a save's history stores (`te_hist`, `te_dg_hist`) are in chronological order.
+"""Verify that a save's history stores (`te_hist`, `te_dg_hist`, `te_gw_hist`) are in chronological order.
 
 The history charts (gui/journal_entry_widgets/te_history_chart.gui) draw one bar
 per stored month in raw `GetList` order, so the store's own order IS the x axis.
@@ -17,7 +17,9 @@ DEMOGRAPHICS' STORE TOO. `te_dg_hist` (common/scripted_effects/te_demog_history_
 is one sample a census year, at most 100, kept the same way and sorted after
 every eviction by `te_demog_history_sort`. Its containers carry the year in the
 same `te_hist_i` variable, so it is read by the same patterns, with its own
-clock: the newest year in any `te_dg_hist` store.
+clock: the newest year in any `te_dg_hist` store. Global warming's `te_gw_hist`
+(common/scripted_effects/te_history_global_warming_effects.txt, since 2026-12-15)
+is kept and read the same way.
 
 A STORE OUT OF ORDER FAILS, FROZEN OR NOT. `te_history_sort_samples` only runs
 on an eviction, and a country that has stopped recording (dropped below
@@ -70,7 +72,7 @@ LIST_ENTRY = b"\x52\x03"
 FIXED_POINT = 100000.0
 # The variable lists checked, each with how its te_hist_i reads: a month index
 # (year * 12 + month - 1) or a year.
-STORES = (("te_hist", "month"), ("te_dg_hist", "year"))
+STORES = (("te_hist", "month"), ("te_dg_hist", "year"), ("te_gw_hist", "year"))
 
 
 def _list_name(name):

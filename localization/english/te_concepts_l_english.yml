@@ -1832,6 +1832,7 @@
  gw_climate_dislocation:0 "Climate Dislocation"
  gw_climate_dislocation_desc:0 "The climate is changing faster than this country's farms, towns and trades can adjust: crops sown for the old seasons fail, and roads, harbors and workshops built for them need rework. It scales with the gap between the [concept_temperature_anomaly] and the climate the country is adapted to, which closes by a share every year, twice as fast under $climate_adaptation_modifier$. A sudden cooling dislocates as much as a sudden warming."
  gw_emis_pending:0 "The first yearly emissions figures arrive in January."
+ gw_hist_since:0 "#lore History available since [JournalEntry.GetCountry.MakeScope.Var('te_gw_hist_since_y').GetValue|0].#!"
  gw_how_header:0 "How Global Warming Works"
  gw_how_penalty:0 "Every month each country carries the Climate Warming modifier, with every value multiplied by the anomaly: at 2 °C each line is twice its 1 °C value. It changes the weather. Hover Warming Penalty in the overview for every line and the multiplier in force."
  gw_pol_treaty:0 "Bound by an [Concept('concept_emissions_reduction_treaty','Emissions Reduction treaty')]: national mitigation policies can't be repealed."

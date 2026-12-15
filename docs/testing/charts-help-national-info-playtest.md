@@ -463,3 +463,19 @@ side. The panels' own charts are unchanged. None of it has been seen in game.
 | **6. Legend and empty state.** A chart with a long legend, and one for a country that keeps no history. | The legend wraps at about the frame's width; the empty-state line is centered in the frame. | |
 | **7. The panels.** The same charts in their panels, side panel and full screen. | As before: 480 and 400 px plots, the open button, no padding. | A change: `plot_margin`'s default is 8, as the plot's own margin was. |
 | **8. Fits the screen.** The tallest viewer (Cultural Hegemony's, with its key) at 1920 × 1080. | Inside the screen, with no scrollbar. | |
+
+## Global Warming's 100-year charts (2026-12-15)
+
+The owner, 2026-12-15: "Can we have the global warming have 100 year graphs like the demographics, rather than the 20
+year max now?" Global Warming's two charts (temperature, our share of world emissions) moved from the shared monthly
+store (240 months) to a yearly store of their own, `te_gw_hist`, one container a year, at most 100
+(`te_history_global_warming_effects.txt`), with 5 / 20 / 100 Years buttons (`gw_hist_range`, default 100). The panel
+keeps the monthly charts' 496 × 96 frame (kind `annual_flat`): 96 / 24 / 4 px bars, the 100 years' 400 px padded 40 px
+to either side. An old save copies its Decembers from the monthly store once. None of it has been seen in game.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **1. A new game.** Start a game with the Global Warming rule on, play to the entry's activation and a few years past. | The History section's buttons read 5 / 20 / 100 Years, 100 greyed; one bar a year at the right, this year's at the edge; the hover's title is the year alone. | No bars: the monthly pulse's `te_history_record_global_warming` (gate on the rule and the entry). Bars of a month: the charts still read `te_hist`. |
+| **2. An old save.** Load a save from before this change with some years of Global Warming history. | The charts show one bar for each past year the old charts held, plus this year's, at once on the next monthly tick. | Only this year's bar: the December copy (`te_history_gw_take_monthly`) found none; check `te_hist_mo` on the old samples. |
+| **3. The ranges.** Press 5, 20 and 100 Years in the panel and in the full-screen viewer. | Bars of 96, 24 and 4 px in the panel (336, 84 and 16 in the viewer), the 100-year bars centered with blank at both sides. | The bars flush right with 80 px blank at the left: the plot's `plot_margin`. |
+| **4. Speed.** With the section open on 100 Years and 80 or more years stored, watch the frame rate on the Climate tab. | No worse than Demographics' History on 100 Years (eight charts of 100 bars; this is two). | A slow tab: default `gw_hist_range` to 20 (`RANGES` in the generator, and the section's buttons). |
