@@ -3045,7 +3045,7 @@ types te_pa_window_types
 			text = "te_pa_pz_pop_title"
 		}
 		blockoverride "popup_size" {
-			size = { 640 800 }
+			size = { 640 680 }
 		}
 		blockoverride "popup_close" {
 			onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
@@ -3074,6 +3074,7 @@ types te_pa_window_types
 				te_pa_subheader = {
 					blockoverride "subheader_text" {
 						text = "te_pa_pz_pop_sites"
+						tooltip = "te_pa_pz_pop_sites_tt"
 					}
 				}
 				te_pa_line = {
@@ -3112,6 +3113,7 @@ types te_pa_window_types
 						spacing = 8
 
 						te_pa_pz_tier_button = {
+							enabled = "[GetScriptedGui('te_pa_pz_tier_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 							tooltip = "te_pa_pz_tier_1_tt"
 							blockoverride "tier_on" {
@@ -3122,6 +3124,7 @@ types te_pa_window_types
 							}
 						}
 						te_pa_pz_tier_button = {
+							enabled = "[GetScriptedGui('te_pa_pz_tier_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 							tooltip = "te_pa_pz_tier_2_tt"
 							blockoverride "tier_on" {
@@ -3132,6 +3135,7 @@ types te_pa_window_types
 							}
 						}
 						te_pa_pz_tier_button = {
+							enabled = "[GetScriptedGui('te_pa_pz_tier_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 							tooltip = "te_pa_pz_tier_3_tt"
 							blockoverride "tier_on" {
@@ -3143,22 +3147,45 @@ types te_pa_window_types
 						}
 					}
 					te_pa_pz_amount = {}
-					te_pa_line = {
-						text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay'), '(CFixedPoint)0' ), 'te_pa_pz_pv_pays', 'te_pa_pz_pv_free' )]"
+					### The preview, a label and a figure a row (round 1's critique: a ledger, not sentences).
+					te_pa_pz_pv_row = {
 						tooltip = "te_pa_pz_pv_pays_tt"
+						blockoverride "pv_label" {
+							text = "te_pa_pz_pv_pays_l"
+						}
+						blockoverride "pv_value" {
+							text = "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)3' ), 'te_pa_pz_pv_free_v', 'te_pa_pz_pv_pays_v' )]"
+						}
 					}
-					te_pa_line = {
+					te_pa_pz_pv_row = {
 						visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay'), '(CFixedPoint)0' )]"
-						text = "te_pa_pz_pv_treasury"
+						tooltip = "te_pa_pz_pv_treasury_tt"
+						blockoverride "pv_label" {
+							text = "te_pa_pz_pv_treasury_l"
+						}
+						blockoverride "pv_value" {
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_p'), '(CFixedPoint)0' ), 'te_pa_pz_pv_treasury_full_v', 'te_pa_pz_pv_treasury_v' )]"
+						}
 					}
-					te_pa_line = {
+					te_pa_pz_pv_row = {
 						visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_p'), '(CFixedPoint)0' )]"
-						text = "te_pa_pz_pv_pool"
 						tooltip = "te_pa_pz_pv_pool_tt"
+						blockoverride "pv_label" {
+							text = "te_pa_pz_pv_pool_l"
+						}
+						blockoverride "pv_value" {
+							text = "te_pa_pz_pv_pool_v"
+						}
 					}
-					te_pa_line = {
+					te_pa_pz_pv_row = {
 						visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv'), '(CFixedPoint)0' )]"
-						text = "te_pa_pz_pv_favor"
+						tooltip = "te_pa_pz_pv_favor_tt"
+						blockoverride "pv_label" {
+							text = "te_pa_pz_pv_favor_l"
+						}
+						blockoverride "pv_value" {
+							text = "te_pa_pz_pv_favor_v"
+						}
 					}
 				}
 			}
@@ -3189,11 +3216,21 @@ types te_pa_window_types
 		}
 		textbox = {
 			position = { 62 7 }
-			size = { 490 22 }
+			size = { 340 22 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			elide = right
 			text = "te_pa_pz_site_name"
+		}
+		textbox = {
+			position = { -10 7 }
+			parentanchor = right
+			size = { 150 22 }
+			align = right|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#weak"
+			elide = right
+			text = "te_pa_pz_site_price"
 		}
 		textbox = {
 			position = { 62 29 }
@@ -3203,6 +3240,29 @@ types te_pa_window_types
 			default_format = "#weak"
 			elide = right
 			text = "te_pa_pz_site_levels"
+		}
+	}
+
+	### A row of the popup's preview: a label at the left, its figure at the
+	### right, across the row's 480.
+	type te_pa_pz_pv_row = widget {
+		size = { 480 26 }
+
+		textbox = {
+			parentanchor = left|vcenter
+			size = { 280 26 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			elide = right
+			block "pv_label" {}
+		}
+		textbox = {
+			parentanchor = right|vcenter
+			size = { 200 26 }
+			align = right|nobaseline
+			using = te_pa_fontsize_row
+			elide = right
+			block "pv_value" {}
 		}
 	}
 

@@ -2,7 +2,7 @@
 
 This is the same session setup as `README.md` in this folder: deploy `main` once the popup PR has merged; use the fresh 1836 BEL fixture with `--switch-rule te_private_actors_rule=te_private_actors_enabled`; give `--setup pzp_prep=/tmp/pzp_prep.txt --setup pzp_read=/tmp/pzp_read.txt` and start with `--capture`, so the see-through console doesn't cover the firm list. Then run `enter-game`, `advance 35`, and `run-setup pzp_prep` (check that it logs `init=1`).
 
-Shots are full-resolution crops of the popup (`crop`, or `profiler-roots --as-shown --box`), with the cursor parked except where a hover is wanted. Name them as below and push them to an orphan branch, `qa/pzp-popup-<round>`, folder `popup/`.
+Shots are full-resolution crops of the popup (`crop`, or `profiler-roots --as-shown --box`), with the cursor parked except where a hover is wanted. Name them as below and push them to an orphan branch, `qa/pzp-popup-<round>` (round 2 also: P1, P3 and P9 again, and hover each term), folder `popup/`.
 
 1. **P0_page**: on John Cockerill's page in the Private Actors window, the "Privatize to This Firm" section with its one Privatize button.
 2. **P1_open**: click Privatize. The popup opens over the window, showing the intro, "Government Buildings" with two rows (each with a building icon, "Steel Mills in Wallonia" or "Tooling Workshops in Flanders", and the government's levels), and the hint to choose one.
