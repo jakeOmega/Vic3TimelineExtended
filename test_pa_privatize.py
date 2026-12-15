@@ -329,6 +329,27 @@ class SelectionTest(unittest.TestCase):
         self.assertIn("var:te_pa_pz_tier_pref ?= 1", block(effects, "te_pa_pz_pick_settle"))
 
 
+class BlockedSiteTest(unittest.TestCase):
+    """The owner, 2026-12-15: a site the transfer can't take is listed grayed with its reason, not left out."""
+
+    def test_the_scan_lists_every_site_and_marks_the_refused(self):
+        gen = text("common/scripted_effects/te_pa_gen_pz_effects.txt")
+        scan = block(gen, "te_pa_gen_pz_scan")
+        self.assertIn("te_pa_pz_site_seen", scan)
+        self.assertNotIn("te_pa_pz_site_ok", scan)
+        line = block(text(EFFECTS), "te_pa_pz_line_new")
+        for why in ("value = 1", "value = 2", "value = 3"):
+            self.assertIn(f"name = te_pa_pz_why {why}", line)
+
+    def test_a_refused_site_cant_be_picked_and_says_why(self):
+        sguis = text(SGUIS)
+        pick = block(sguis, "te_pa_pz_pick_sgui")
+        for n in (1, 2, 3):
+            self.assertIn(f"text = te_pa_pz_why_{n}_tt", pick)
+        self.assertIn("NOT = { has_variable = te_pa_pz_why }", block(sguis, "te_pa_pz_all_sgui"))
+        self.assertIn("GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip", text(LOC))
+
+
 if __name__ == "__main__":
     unittest.main()
 

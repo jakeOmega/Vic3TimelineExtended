@@ -1456,7 +1456,10 @@ with how many. Pick one or more (click again to leave one out, or Choose All),
 choose the terms and how many levels to hand over in all (at most 50 a building,
 and no more than the firm can pay for), and the window shows what the firm pays,
 what reaches your treasury and the Favor it earns before you confirm. The levels
-fill the chosen buildings in list order, and each row shows its share. The
+fill the chosen buildings in list order, and each row shows its share. A
+building is grayed, with the reason on hover, while it has levels queued for
+construction, or when the government or private owners hold more than 1,000 of
+its levels. The
 window remembers your last terms:
 
 | Terms | The firm pays | Favor |
@@ -1473,9 +1476,8 @@ game. There is no cap beyond Favor's own maximum.
 The firm pays from its Funds above a year's upkeep, so a firm short of Funds
 takes fewer levels. The building
 keeps its workers, production methods and cash reserves, and any levels the
-firm or other owners already held. A building with levels queued for
-construction is not listed, since a queued level would be finished as the
-government's. Under Cooperative Ownership nothing can be privatized. Each
+firm or other owners already held. Queued levels block a building because they
+would be finished as the government's. Under Cooperative Ownership nothing can be privatized. Each
 transfer goes in the ledger, and the firm's spending on it shows as Buildings
 on its page.
 

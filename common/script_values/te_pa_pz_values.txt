@@ -235,12 +235,15 @@ te_pa_pz_pl_line_fv = {
 	max = te_pa_favor_max
 	round = yes
 }
-# Country scope. Lines in the list not picked (the All button reads it: none left, it drops them all).
+# Country scope. Lines in the list that can be offered and are not picked (the All button reads it: none left, it drops them all).
 te_pa_pz_n_off = {
 	value = 0
 	every_in_list = {
 		variable = te_pa_pz_rows
-		limit = { NOT = { has_variable = te_pa_pz_on } }
+		limit = {
+			NOT = { has_variable = te_pa_pz_on }
+			NOT = { has_variable = te_pa_pz_why }
+		}
 		add = 1
 	}
 }

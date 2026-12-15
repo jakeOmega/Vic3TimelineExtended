@@ -56,10 +56,12 @@ VALUES_OUT = Path("common/script_values/te_pa_gen_pz_values.txt")
 CUSTOM_LOC_OUT = Path("common/customizable_localization/te_pa_gen_pz_custom_loc.txt")
 
 # The firm's block's literal counts (the firm holds at most this many levels of the building after a transfer, so a
-# site where its country's private investors hold F_MAX or more is not listed) and the government's (a site where the
-# government holds more is not listed: what it keeps could not be written).
-F_MAX = 100
-G_MAX = 200
+# site where its country's private investors hold F_MAX or more can't be offered) and the government's (a site where the
+# government holds more can't be offered: what it keeps could not be written). Raised from 100 and 200 on 2026-12-15
+# (the owner: a late game's electronics industries were never offered to Nvidia); a block is one else_if a count, read
+# only at a transfer.
+F_MAX = 1000
+G_MAX = 1000
 
 # Building types a firm's sector lists that are never privatized, and why.
 EXCLUDED = {
@@ -104,14 +106,16 @@ def render_effects(firms, buildings, rural=frozenset()) -> str:
     lines = [HEADER]
     lines += gpa._comment(
         "Country scope (ROOT and scope:te_pa_home the government), scope:te_pa_act_firm the firm: for each of its "
-        "building types, a line (te_pa_pz_line_new) for every state of the country where te_pa_pz_site_ok holds.")
+        "building types, a line (te_pa_pz_line_new) for every state of the country where te_pa_pz_site_seen holds "
+        "(the government owns a level there); te_pa_pz_line_new marks one te_pa_pz_site_ok refuses, shown grayed "
+        "with the reason.")
     lines += ["te_pa_gen_pz_scan = {"]
     for n, (company, types) in enumerate(firms):
         word = "if" if n == 0 else "else_if"
         lines += [f"\t{word} = {{", f"\t\tlimit = {{ scope:te_pa_act_firm = {{ is_company_type = company_type:{company} }} }}"]
         for b in types:
             lines += ["\t\tevery_scope_state = {",
-                      f"\t\t\tlimit = {{ te_pa_pz_site_ok = {{ B = {b} }} }}",
+                      f"\t\t\tlimit = {{ te_pa_pz_site_seen = {{ B = {b} }} }}",
                       f"\t\t\tte_pa_pz_line_new = {{ B = {b} N = {index[b]} }}",
                       "\t\t}"]
         lines += ["\t}"]

@@ -7118,6 +7118,9 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       total matches the rows'. Confirm: each building's ledger line, the Funds and treasury moved by the preview's sums,
       and the list made again once. Pick Grant, close, open the popup again and pick a building: Grant is still chosen
       (or the first terms the firm can afford, if Grant is not open).
+1383. **Blocked buildings shown** (the owner, 2026-12-15). A building of the firm's types with a level queued for
+      construction is listed grayed, its row ending "can't be offered", and its hover names the queued levels; it
+      can't be picked and Choose All skips it. When the queue empties and the list is opened again, it can be picked.
 
 ### Build Works (items 1373 to 1379; 2026-12-14)
 
