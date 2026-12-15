@@ -7102,6 +7102,11 @@ pledge", and § Politics at Home, "The pledge's journal entry").
 1372. **The cap and the treasury's limit.** A building with 100 or more levels in domestic private hands is not
       offered. With the treasury at its gold reserve limit, the preview shows the investment pool's part, and the pool
       rises by it after Confirm.
+1380. **A Grant, and the days after** (the owner's crash of 2026-12-15). Grant every government level of a building
+      the firm holds none of, then a second building, and unpause for a week: Favor rises at once, the ledger gains a
+      262 line, the list drops the building, and the game runs on. Where another government owns levels in one of our
+      states, those levels are not offered; a `TE_PA_PZ_NO_BLOCK` line in `debug.log` means a list offered levels our
+      government had no block for (nothing moved, one level left to the government): note the building.
 
 ### Build Works (items 1373 to 1379; 2026-12-14)
 

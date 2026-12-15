@@ -91,14 +91,16 @@ class Building:
 
 
 def move(b: Building, k_want: int, f_max=gen.F_MAX):
-    """te_pa_pz_move's arithmetic, step for step."""
+    """te_pa_pz_move's arithmetic, step for step: the government read first, and nothing more where it reads 0."""
     l0 = b.level
-    b.block("firm", 1)
-    l1 = b.level
-    c = l0 - l1 + 1
     b.block("gov", 1)
+    l1 = b.level
+    g0 = l0 - l1 + 1
+    if g0 < 1:
+        return 0, 0, 0
+    b.block("firm", 1)
     l2 = b.level
-    g0 = l1 - l2 + 1
+    c = l1 - l2 + 1
     k = max(0, min(k_want, g0, f_max - c))
     b.block("firm", c + k)
     b.block("gov", g0 - k)
@@ -119,6 +121,29 @@ class ReadAndSetTest(unittest.TestCase):
                         self.assertEqual(b.level, level)
                         self.assertEqual(b.owners, {"firm": firm + k, "gov": gov - k, "other": other})
 
+    def test_no_block_of_ours_moves_nothing_and_zeroes_nothing(self):
+        """The owner's 1978 game (2026-12-15): another government's levels, none of ours. The read makes a block of a
+        level for us; it is left, the firm's block is never made, and no block made by the read is written to 0."""
+        for firm in (0, 2):
+            b = Building(other_gov=2, other=3, **({"firm": firm} if firm else {}))
+            had = set(b.owners)
+            self.assertEqual(move(b, 2), (0, 0, 0))
+            self.assertEqual(b.owners.get("firm", 0), firm)
+            for owner, n in b.owners.items():
+                if owner not in had:
+                    self.assertGreater(n, 0, owner)
+
+    def test_a_block_the_read_makes_never_ends_at_zero(self):
+        for firm in (0, 1, 3):
+            for gov in (1, 2, 5):
+                for want in (1, 3, 50):
+                    b = Building(gov=gov, other=2, **({"firm": firm} if firm else {}))
+                    had = set(b.owners)
+                    move(b, want)
+                    for owner, n in b.owners.items():
+                        if owner not in had:
+                            self.assertGreater(n, 0, (owner, firm, gov, want))
+
     def test_the_firms_block_is_never_overrun(self):
         b = Building(firm=gen.F_MAX - 2, gov=10)
         c, g, k = move(b, 10)
@@ -128,17 +153,20 @@ class ReadAndSetTest(unittest.TestCase):
     def test_the_script_follows_the_model(self):
         src = block(text(EFFECTS), "te_pa_pz_move")
         for needle in ("name = te_pa_pz_fc value = 1 }",
-                       "name = te_pa_pz_c value = { value = var:te_pa_pz_l0 subtract = var:te_pa_pz_l1 add = 1 }",
+                       "name = te_pa_pz_c value = { value = var:te_pa_pz_l1 subtract = var:te_pa_pz_l2 add = 1 }",
                        "name = te_pa_pz_gc value = 1 }",
-                       "name = te_pa_pz_g0 value = { value = var:te_pa_pz_l1 subtract = var:te_pa_pz_l2 add = 1 }",
+                       "name = te_pa_pz_g0 value = { value = var:te_pa_pz_l0 subtract = var:te_pa_pz_l1 add = 1 }",
                        "value = var:te_pa_pz_k_want max = var:te_pa_pz_g0 max = var:te_pa_pz_k min = 0",
                        "name = te_pa_pz_fc value = { value = var:te_pa_pz_c add = var:te_pa_pz_k }",
                        "name = te_pa_pz_gc value = { value = var:te_pa_pz_g0 subtract = var:te_pa_pz_k }"):
             self.assertIn(needle, src)
         # the reads come after the calls they read, in order
-        order = [src.index(s) for s in ("te_pa_pz_l0 value", "te_pa_pz_firm_to", "te_pa_pz_l1 value",
-                                          "te_pa_pz_gov_to", "te_pa_pz_l2 value")]
+        order = [src.index(s) for s in ("te_pa_pz_l0 value", "te_pa_pz_gov_to", "te_pa_pz_l1 value",
+                                          "root.var:te_pa_pz_g0 >= 1", "te_pa_pz_firm_to", "te_pa_pz_l2 value")]
         self.assertEqual(order, sorted(order))
+        # where the government reads no block of ours, the firm's block is never touched and nothing is written back
+        rest = src[src.index("\t\telse = {", src.index("root.var:te_pa_pz_g0 >= 1")):src.index("TE_PA_PZ_NO_BLOCK")]
+        self.assertNotIn("_to = {", rest)
         self.assertIn("te_pa_pz_site_ok = { B = $B$ }", src)
 
 
@@ -230,3 +258,16 @@ class AccountingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GovernmentCountTest(unittest.TestCase):
+    def test_another_governments_levels_are_not_offered(self):
+        """country_ownership_fraction counts every government's levels; the list holds it to the levels our
+        government must own (the owner's 1978 game, 2026-12-15)."""
+        values = parse(VALUES)
+        g = block(text(VALUES), "te_pa_pz_g_value")
+        self.assertIn("max = te_pa_pz_g_ours_floor", g)
+        floor = block(text(VALUES), "te_pa_pz_g_ours_floor")
+        self.assertIn('value = "levels_owned_by_country(scope:te_pa_home)"', floor)
+        self.assertIn("value = private_ownership_fraction", floor)
+        self.assertIn("te_pa_pz_g_ours_floor", values)
