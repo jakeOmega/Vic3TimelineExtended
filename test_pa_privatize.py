@@ -148,7 +148,10 @@ class AccountingTest(unittest.TestCase):
         self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pz_pay_value USE = works }", src)
         # the treasury takes only what was spent
         spent = src.index("var:te_pa_spent ?= 1")
-        self.assertGreater(src.index("add_treasury = var:te_pa_pz_pay"), spent)
+        self.assertGreater(src.index("root = { te_pa_pz_pay_in = yes }"), spent)
+        pay_in = block(text(EFFECTS), "te_pa_pz_pay_in")
+        self.assertIn("add_treasury = var:te_pa_pz_to_t", pay_in)
+        self.assertIn("add_investment_pool = var:te_pa_pz_to_p", pay_in)
         self.assertIn("te_pa_favor_set = { BY = root.var:te_pa_pz_fv WHY = earned }", src)
         self.assertIn("te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }", src)
         # the move behind a click-only marker
