@@ -6927,6 +6927,48 @@ audit needs as a unit (`pa_identity_audit`, `pa_actor_reach`, `hidden_modifier_a
 would show) or whose caller the simulator cannot run. The 2026-12-13 cut took the mod from 6,166 effects to 5,130;
 `--check` prints a WARNING past `WARN_LINE` (5,250), which preflight shows as a note and never fails.
 
+## A Hang on Load Under the Effect Line: Corporate Colonies (1.15.3, 2026-12-16, Not Solved)
+
+Corporate colonies (#2658) hung a player's load the same way as § "The Game Hangs on Load Once Vanilla and Its Mods
+Define About 8,190 Scripted Effects" (the logs stop at the game-rules line `Duplicated key free_construction ...
+00_game_rules.txt:42`, a few cores busy, memory flat, nothing more logged), with vanilla and the mod at 8,004 effects,
+well under that line. It was reverted (#2662). The branch `claude/corporate-colonies-reland` keeps it re-applied on
+`main` with the two fixes tried below; neither loads.
+
+**A debug-mode launch does not reproduce it.** The QA harness's `start` always passes `-debug_mode`, and under it the
+build loaded, on a fresh game and on a copy of the owner's save. The owner's launches (the launcher, no debug mode) hung,
+and so did a harness part-1 launch without it: `snapshot`, then `launch <id> --permission "..." --playset current --
+-gdpr-compliant`, with `watch <id>` kept running in the same shell (a gap before `watch` starts holds the snapshot for
+good). A load that hangs reaches no `Flag '...' is set but is never used` line; one that loads reaches the main menu
+and reads the save list. Quit a loaded one from its menu: its window starts minimized, and `stop` cannot end it.
+
+**What the bisect found.** Each trial overlaid files from #2658 on the commit before it (#2657) and was launched
+without debug mode:
+
+| Overlaid on #2657 | Launch |
+|---|---|
+| all of #2658; its `common/` only; its seven `scripted_effects` files | hung |
+| the four `te_pa_*` effect files | loaded |
+| `sr_sites_generated.txt` and `sr_site_effects.txt` | loaded |
+| `sr_colony_sponsor_effects.txt` alone (four effects, none of them called from anywhere) | hung |
+| that file with only `te_pa_spc_check_at`; only `sr_site_sponsor_clear_at`; only `sr_site_sponsor_set_at` | loaded |
+| that file with only `sr_site_sponsor_end_at` and `sr_site_sponsor_clear_at` (end_at calls clear_at) | loaded |
+| that file with only set_at and clear_at, clear_at without its block that writes the firm's ledger line | loaded |
+| the whole file reordered (clear_at first); its `debug_log` reworded; both ledger lines moved into two effects without parameters; that and `sr_site_index_$KEY$` read as 0 | hung |
+| all of #2658 with set_at no longer calling clear_at (the pick button ends the old sponsor first) | hung |
+
+And on `main` (`fffc514a7`): as it stands, loaded; with one unused effect writing two `te_pa_ledger_add` lines,
+loaded; with two unused parameterized effects writing one each, loaded.
+
+So pieces of one 133-line file that load apart hang together, with or without a call between them, and the effect
+count, parameter expansion (`te_pa_ledger_add`'s callers and argument sets) and call cycles show nothing offline. The
+cause is not known. The next step, not taken, was to stub halves of each effect's body in turn.
+
+**Until it is known.** A build that adds scripted effects, above all a file of new parameterized effects, is checked
+by a launch without `-debug_mode` (the part-1 launch above) before it merges, since CI, the audits and a harness
+`start` all pass a build that hangs here. When the owner's load hangs, revert the last merge first, then bisect by
+overlaying its files on the commit before it.
+
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 
 `=` and `?=` between two scopes of different types (a political movement and a company, a country and a lobby) are not
