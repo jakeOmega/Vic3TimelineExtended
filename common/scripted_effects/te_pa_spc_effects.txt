@@ -1,0 +1,126 @@
+﻿# ---------------------------------------------------------------------------
+# Private Actors: Sponsored Colonies (corporate colonies, slice 1)
+# ---------------------------------------------------------------------------
+# docs/systems/mod_systems/private_actors.md § Sponsored Colonies. A firm sponsors some of its country's colonies
+# (sr_colony_sponsor_effects.txt holds the record). Each quarter it pays their upkeep into the treasury from its
+# Funds: their module levels, each colony's first counted too, at the colonies' upkeep in Launch Capacity a week, for
+# a quarter, at Launch Capacity's price at home (te_pa_spc_bill_value). In return it holds Off-World Contracts, the
+# throughput of its type's building types country-wide (te_pa_sponsor_<type>, generated), and its industry's perk
+# (te_pa_gen_sp_kind_value: a Laboratory or cartel ceiling, Connections or Standing), each for at most
+# te_pa_spc_units_max colonies. A firm that can't pay misses the quarter (ledger 268); at the second running, every
+# colony it sponsors ends, a line each (269).
+#
+# The firm's variables:
+#   te_pa_spc_n       the colonies it sponsors (te_pa_spc_n_value, generated)
+#   te_pa_spc_units   te_pa_spc_n at most te_pa_spc_units_max: the modifier's multiplier, the perks' units
+#   te_pa_spc_kind    its perk (te_pa_gen_sp_kind_value)
+#   te_pa_spc_lc      1 while its contracts cut Launch Capacity input, 0 while they raise throughput (te_pa_gen_sp_lc_value)
+#   te_pa_spc_bill    the last quarter's bill, pounds
+#   te_pa_spc_unpaid  quarters running it could not pay
+# Its row copies them (te_pa_r_sp_*) with the colonies' names (te_pa_spc_row_copy, generated).
+
+# Company scope. Its count and perk now, and its row's copy: the quarter, and a sponsorship begun or ended.
+te_pa_spc_firm_refresh = {
+	set_variable = { name = te_pa_spc_n value = te_pa_spc_n_value }
+	set_variable = { name = te_pa_spc_units value = te_pa_spc_units_value }
+	if = {
+		limit = { var:te_pa_spc_n > 0 }
+		set_variable = { name = te_pa_spc_kind value = te_pa_gen_sp_kind_value }
+		set_variable = { name = te_pa_spc_lc value = te_pa_gen_sp_lc_value }
+		set_variable = { name = te_pa_spc_bill value = te_pa_spc_bill_value }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_spc_kind }
+		te_pa_drop = { VAR = te_pa_spc_lc }
+		te_pa_drop = { VAR = te_pa_spc_bill }
+		te_pa_drop = { VAR = te_pa_spc_unpaid }
+	}
+	save_scope_as = te_pa_sync_firm
+	var:te_pa_row ?= { te_pa_spc_row_fields = yes }
+}
+
+# Container scope, the firm's row (scope:te_pa_sync_firm the firm): its Sponsored Colonies fields, from
+# te_pa_spc_firm_refresh and te_pa_row_sync.
+te_pa_spc_row_fields = {
+	te_pa_spc_row_copy = yes
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_n TO = te_pa_r_sp_n }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_units TO = te_pa_r_sp_units }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_kind TO = te_pa_r_sp_kind }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_lc TO = te_pa_r_sp_lc }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_bill TO = te_pa_r_sp_bill }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_unpaid TO = te_pa_r_sp_unpaid }
+}
+
+# Company scope, the quarter's firm walk (te_pa_quarter; scope:te_pa_home its country, ROOT too), before the points:
+# the bill paid, or missed, and its Off-World Contracts re-applied (te_pa_quarter took every type's off first,
+# te_pa_spc_country_quarter).
+te_pa_spc_firm_quarter = {
+	te_pa_spc_firm_refresh = yes
+	if = {
+		limit = { var:te_pa_spc_n ?= 0 }
+		te_pa_gen_sp_remove = yes
+	}
+	else = {
+		te_pa_spend_funds = { AMOUNT = te_pa_spc_bill_value USE = upkeep }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			te_pa_drop = { VAR = te_pa_spc_unpaid }
+			save_scope_as = te_pa_spc_payer
+			owner = {
+				set_variable = { name = te_pa_pz_pay value = scope:te_pa_spc_payer.var:te_pa_spend_amt }
+				te_pa_pz_pay_in = yes
+				te_pa_drop = { VAR = te_pa_pz_pay }
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_spc_unpaid } }
+				set_variable = { name = te_pa_spc_unpaid value = 0 }
+			}
+			change_variable = { name = te_pa_spc_unpaid add = 1 }
+			# The second quarter running: each colony ends with its line (269).
+			if = {
+				limit = { var:te_pa_spc_unpaid >= te_pa_spc_unpaid_limit }
+				te_pa_spc_end_firm_all = { VERB = 269 }
+				te_pa_drop = { VAR = te_pa_spc_unpaid }
+			}
+			else = {
+				save_scope_as = te_pa_l_actor
+				save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spc_bill }
+				scope:te_pa_home = { te_pa_ledger_add = { VERB = 268 KNOWN = 1 } }
+			}
+		}
+		te_pa_spc_firm_refresh = yes
+		set_variable = { name = te_pa_spc_units value = te_pa_spc_units_value }
+		if = {
+			limit = { var:te_pa_spc_units > 0 }
+			owner = { set_variable = { name = te_pa_spc_any value = 1 } }
+			te_pa_gen_sp_apply = yes
+		}
+		else = {
+			te_pa_gen_sp_remove = yes
+		}
+	}
+}
+
+# Country scope, the quarter (te_pa_quarter), before the firms: every type's Off-World Contracts off, which each
+# sponsoring firm's quarter puts back, so a firm gone since the last quarter leaves none behind.
+te_pa_spc_country_quarter = {
+	if = {
+		limit = { has_variable = te_pa_spc_any }
+		te_pa_gen_sp_remove_all = yes
+		remove_variable = te_pa_spc_any
+	}
+}
+
+# Company scope. Its record is cleared (te_pa_firm_clear): every colony it sponsors ends with its line.
+te_pa_spc_firm_clear = {
+	te_pa_spc_end_firm_all = { VERB = 267 }
+	te_pa_gen_sp_remove = yes
+	te_pa_drop = { VAR = te_pa_spc_n }
+	te_pa_drop = { VAR = te_pa_spc_units }
+	te_pa_drop = { VAR = te_pa_spc_kind }
+	te_pa_drop = { VAR = te_pa_spc_lc }
+	te_pa_drop = { VAR = te_pa_spc_bill }
+	te_pa_drop = { VAR = te_pa_spc_unpaid }
+}

@@ -2482,12 +2482,39 @@ class FreeColoniesTest(unittest.TestCase):
                 self.assertIn(f"remove_global_variable = sr_site_garrison_{site.key}",
                               gss.effect_body(self.effects, gss.transfer_call(site, "treaty")))
 
+    def test_the_sponsor_ledger_lines_take_no_parameters(self):
+        """#2658 hung a player's load (not a -debug_mode one; reverted in #2662):
+        sr_site_sponsor_set_at called sr_site_sponsor_clear_at, and each wrote a
+        te_pa_ledger_add line with its own arguments. Each effect alone loaded, and
+        the pair loaded without clear_at's line. The lines live in two effects with
+        no parameters, which the parameterized ones call."""
+        sponsor = _strip(_raw("common", "scripted_effects", "sr_colony_sponsor_effects.txt"))
+
+        def define(name):  # the definition, not a call: the name at the start of a line
+            return _block(sponsor[re.search(rf"(?m)^{re.escape(name)} = \{{", sponsor).start():], name)
+        for name in ("sr_site_sponsor_set_at", "sr_site_sponsor_end_at",
+                     "sr_site_sponsor_clear_at", "te_pa_spc_check_at"):
+            with self.subTest(effect=name):
+                self.assertNotIn("te_pa_ledger_add", define(name))
+        self.assertIn("te_pa_spc_line_set = yes", define("sr_site_sponsor_set_at"))
+        self.assertIn("te_pa_spc_line_end = yes", define("sr_site_sponsor_clear_at"))
+        for name, verbs in (("te_pa_spc_line_set", ("266",)), ("te_pa_spc_line_end", ("267", "269"))):
+            body = define(name)
+            with self.subTest(effect=name):
+                self.assertNotIn("$", body)
+                for verb in verbs:
+                    self.assertIn(f"te_pa_ledger_add = {{ VERB = {verb} KNOWN = 1 }}", body)
+                self.assertIn("te_pa_spc_firm_refresh = yes", body)
+
     def test_every_dispatched_helper_exists_and_names_its_key(self):
         # The fleets' console actions (slice 6) live with the fleets.
         fleets = _strip(_raw("common", "scripted_effects", "sr_fleet_effects.txt"))
         for action in gss.SITE_ACTIONS:
             with self.subTest(action=action):
-                home = fleets if action in ("debug_integrity", "debug_occupy") else self.shared
+                # Corporate colonies' two live with the sponsor record.
+                sponsor = _strip(_raw("common", "scripted_effects", "sr_colony_sponsor_effects.txt"))
+                home = (fleets if action in ("debug_integrity", "debug_occupy")
+                        else sponsor if action.startswith("sponsor_") else self.shared)
                 body = _block(home, f"sr_site_{action}_at")
                 self.assertIn("$KEY$", body)
         for dispatcher in ("sr_site_by_index", "sr_site_by_scope"):

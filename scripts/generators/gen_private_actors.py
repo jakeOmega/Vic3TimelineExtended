@@ -260,6 +260,44 @@ RELIEF_MULT_PREFIX = "te_pa_rm_"
 RELIEF_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 RELIEF_LIFT_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
 RELIEF_BUDGET_MIRROR = "country_te_budget_expense_energy_industry_add"
+# Corporate colonies (docs/systems/mod_systems/private_actors.md § Sponsored Colonies): a firm that sponsors its
+# country's colonies holds Off-World Contracts, one country modifier a firm type (the throughput of each of its type's
+# building types, country-wide), at the colonies it sponsors as its multiplier (at most SPONSOR_UNITS_MAX), which a
+# country variable a type holds (te_pa_spm_<type>), as the relief line's does. organize_loc files their names by the
+# prefix. Each type's perk follows its main building type (SPONSOR_PERKS, sponsor_perk).
+SPONSOR_PREFIX = "te_pa_sponsor_"
+LC_INPUT = "goods_input_launch_capacity_add"
+LC_CUT_TYPE = "goods_input_launch_capacity_mult"
+SPONSOR_MULT_PREFIX = "te_pa_spm_"
+SPONSOR_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+# A firm type's perk while it sponsors colonies, by its main building type (the owner, 2026-12-16: "I'd try and match
+# it to the industry a bit"): 1 a higher Laboratory ceiling, 2 a higher cartel ceiling, 3 more Connections a year,
+# 4 (anything else) a higher resting Standing. Matched by key, a prefix where it ends with an underscore.
+SPONSOR_PERKS = (
+    (1, ("building_software_industry", "building_electronic_components_and_semiconductor_industry",
+         "building_electrics_industry", "building_robotics_industry", "building_nanofabrication_center",
+         "building_advanced_material_fabricator", "building_chemical_plant", "building_synthetics_plant",
+         "building_network_infrastructure")),
+    (2, ("building_steel_mill", "building_oil_rig", "building_logging_camp", "building_glassworks",
+         "building_tooling_workshop", "building_power_plant", "building_paper_mill", "_mine")),
+    (3, ("building_aerospace_industry", "building_arms_industry", "building_artillery_foundry",
+         "building_munition_plant", "building_shipyard", "building_railway", "building_port", "building_highway",
+         "building_space_elevator", "building_construction_sector", "building_motor_industry",
+         "building_automotive_industry")),
+)
+SPONSOR_PERK_DEFAULT = 4
+
+
+def sponsor_perk(main: str | None) -> int:
+    """A firm type's sponsorship perk from its main building type (SPONSOR_PERKS): a key matches an entry that is it,
+    that it starts with followed by an underscore (building_electrics_industry_radio), or, for an entry that starts
+    with an underscore, that it ends with (_mine)."""
+    for kind, entries in SPONSOR_PERKS:
+        for entry in entries:
+            if main and (main == entry or main.startswith(entry + "_")
+                         or (entry.startswith("_") and main.endswith(entry))):
+                return kind
+    return SPONSOR_PERK_DEFAULT
 # Concessions abroad (Task 9): the concession in another country, one state modifier a firm type (since the second
 # pass's Concessions track, C4, the draw of investment: the construction efficiency of the building groups its type works
 # in, DRAW_TYPE, in that state), and the trading post on the frontier, one a firm type (a colony's growth in the same
@@ -968,6 +1006,9 @@ class Plan:
     # imperial side, those whose own ideologies or whose leaders' (character_support_trigger) approve a colonial law
     # (CE_IMPERIAL_LAWS), read off the parsed ideologies (_ce_imperial_types)
     ce_imperial: tuple = ()
+    # Corporate colonies: the sector building types some production method of which buys Launch Capacity, by key;
+    # a firm type with one cuts that input on its buildings (te_pa_sponsor_<type>), any other gets throughput
+    lc_buyers: frozenset = frozenset()
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -1217,6 +1258,17 @@ def movement_order(present) -> tuple:
     return tuple(known + sorted(m for m in present if m not in cfg.MOVEMENT_NUMBER_ORDER))
 
 
+def _buys_launch_capacity(data: "Data", building: str) -> bool:
+    """Whether some production method of the building type buys Launch Capacity (goods_input_launch_capacity_add)."""
+    return any(LC_INPUT in repr(_body(data.pms, pm))
+               for group in data.method_groups(building) for pm in data.methods(group))
+
+
+def sponsor_lc_types(plan: "Plan", s) -> list[str]:
+    """Corporate colonies: the firm type's building types that buy Launch Capacity, whose input its contracts cut."""
+    return [b for b in s.buildings if b in (plan.lc_buyers or frozenset())]
+
+
 def build_plan(mod_state, root: Path = ROOT) -> Plan:
     data = Data.from_state(mod_state)
     mains: dict = {}
@@ -1267,6 +1319,7 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                            if key in data.laws},
                 mains={b: mains[b] for s in sectors for b in s.candidates},
                 ce_imperial=_ce_imperial_types(data),
+                lc_buyers=frozenset(b for b in buildings if _buys_launch_capacity(data, b)),
                 **_od_best_data(data))
 
 
@@ -4940,6 +4993,16 @@ RELIEF_MODIFIERS_PREAMBLE = """\
 """
 
 
+SPONSOR_MODIFIERS_PREAMBLE = """\
+# Corporate colonies (private_actors.md § Sponsored Colonies), one a firm type. te_pa_sponsor_<type>, "<company>
+# Off-World Contracts", applied while the firm sponsors any of its colonies, at te_pa_spc_units (at most
+# te_pa_spc_units_max colonies) from the firm's quarter only (te_pa_gen_sp_apply). A firm type with a building type
+# some method of which buys Launch Capacity (Plan.lc_buyers) cuts that input by sponsor_lc_cut a colony: a building
+# modifier on each of its home country's buildings of those types. Any other raises the throughput of each of its
+# building types, country-wide, by sponsor_throughput a colony: a country modifier.
+"""
+
+
 CONCESSION_MODIFIERS_PREAMBLE = """\
 # Concessions abroad (Task 9, spec § 7.1), a pair a firm type, state modifiers at strength 100 from the state pulse
 # only. te_pa_concession_<type> sits in the state of another country the concession is in, while it stands under a
@@ -5016,6 +5079,13 @@ def render_static_modifiers(plan: Plan) -> str:
         parts.append(_block([f"{RELIEF_LIFT_PREFIX}{s.company} = {{", f"\ticon = {RELIEF_LIFT_ICON}",
                              *(f"\t{b}_throughput_add = {lift}" for b in s.buildings if cfg.NUMBERS["relief_lift"]),
                              "}"]))
+    parts.append(SPONSOR_MODIFIERS_PREAMBLE)
+    for s in plan.sectors:
+        tp = _modifier_value(cfg.NUMBERS["sponsor_throughput"])
+        cut = _modifier_value(-cfg.NUMBERS["sponsor_lc_cut"])
+        fields = ([f"\t{LC_CUT_TYPE} = {cut}"] if sponsor_lc_types(plan, s)
+                  else [f"\t{b}_throughput_add = {tp}" for b in s.buildings if cfg.NUMBERS["sponsor_throughput"]])
+        parts.append(_block([f"{SPONSOR_PREFIX}{s.company} = {{", f"\ticon = {SPONSOR_ICON}", *fields, "}"]))
     parts.append(CONCESSION_MODIFIERS_PREAMBLE)
     for s in plan.sectors:
         draw = _modifier_value(cfg.NUMBERS["concession_draw"])
@@ -5134,6 +5204,8 @@ def loc_entries(plan: Plan) -> dict[str, str]:
         entries[f"{CONCESSION_PREFIX}{s.company}_desc"] = '0 "$te_pa_concession_desc$"'
         entries[f"{POST_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_post_word$", False)
         entries[f"{POST_PREFIX}{s.company}_desc"] = '0 "$te_pa_post_desc$"'
+        entries[f"{SPONSOR_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_sponsor_word$", False)
+        entries[f"{SPONSOR_PREFIX}{s.company}_desc"] = '0 "$te_pa_sponsor_desc$"'
     for name in plan.missing_throughput_types():
         if _named_elsewhere(plan, name):
             continue
@@ -5761,6 +5833,102 @@ def render_lab_effects(plan: Plan) -> str:
     return "\n".join(_block(part + ["}"]) for part in (apply, remove, remove_all))
 
 
+SPONSOR_PREAMBLE = """\
+# Corporate colonies (private_actors.md § Sponsored Colonies). A firm type's Off-World Contracts
+# (te_pa_gen_modifiers.txt): te_pa_sponsor_<type>, the throughput of its type's building types, country-wide.
+#
+# Scope: a company that sponsors colonies, from the quarter (te_pa_spc_firm_quarter), with its owner as ROOT (an
+# add_modifier's multiplier resolves against ROOT). Replaces the firm's modifier at te_pa_spc_units (the colonies it
+# sponsors, at most te_pa_spc_units_max), which a country variable a type holds (te_pa_spm_<type>), as the relief
+# line's does. te_pa_gen_sp_kind_value is its perk by its main building type (gen_private_actors.SPONSOR_PERKS):
+# 1 Laboratory ceiling, 2 cartel ceiling, 3 Connections, 4 Standing.
+"""
+
+
+def render_sponsor_effects(plan: Plan) -> str:
+    apply = ["te_pa_gen_sp_apply = {", "\tsave_scope_as = te_pa_gen_sp_firm"]
+    remove = [
+        "# Scope: a company. Takes its Off-World Contracts off its owner (it sponsors none now, or is cleared).",
+        "te_pa_gen_sp_remove = {",
+    ]
+    remove_all = [
+        "# Scope: a country. Takes every firm type's Off-World Contracts off it: the quarter before its firms re-apply",
+        "# theirs, and the teardown (the rule switched off), which also reach a modifier whose firm has gone. The building",
+        "# modifiers (a Launch Capacity cut) only while te_pa_spc_lc_on says one was applied, so a country with none walks",
+        "# no building.",
+        "te_pa_gen_sp_remove_all = {",
+    ]
+    lc_sectors = [s for s in plan.sectors if sponsor_lc_types(plan, s)]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        name, var = f"{SPONSOR_PREFIX}{s.company}", f"{SPONSOR_MULT_PREFIX}{s.company}"
+        lc = sponsor_lc_types(plan, s)
+        head = [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}", "\t\towner = {"]
+        if lc:
+            types = ["\t\t\t\tlimit = {", "\t\t\t\t\tOR = {",
+                     *(f"\t\t\t\t\t\tis_building_type = {b}" for b in lc), "\t\t\t\t\t}", "\t\t\t\t}"]
+            apply += head + [
+                f"\t\t\tset_variable = {{ name = {var} value = scope:te_pa_gen_sp_firm.var:te_pa_spc_units }}",
+                f"\t\t\tset_local_variable = {{ name = te_pa_spc_lc value = var:{var} }}",
+                "\t\t\tevery_scope_building = {", *types,
+                f"\t\t\t\tif = {{ limit = {{ has_modifier = {name} }} remove_modifier = {name} }}",
+                "\t\t\t\tif = {",
+                "\t\t\t\t\tlimit = { local_var:te_pa_spc_lc > 0 }",
+                f"\t\t\t\t\tadd_modifier = {{ name = {name} multiplier = local_var:te_pa_spc_lc }}",
+                "\t\t\t\t}",
+                "\t\t\t}",
+                "\t\t\tif = {",
+                f"\t\t\t\tlimit = {{ var:{var} > 0 }}",
+                "\t\t\t\tset_variable = te_pa_spc_lc_on",
+                "\t\t\t}",
+                "\t\t}", "\t}"]
+            remove += head + ["\t\t\tevery_scope_building = {", *types,
+                              f"\t\t\t\tif = {{ limit = {{ has_modifier = {name} }} remove_modifier = {name} }}", "\t\t\t}",
+                              f"\t\t\tset_variable = {{ name = {var} value = 0 }}", "\t\t}", "\t}"]
+        else:
+            apply += head + [
+                f"\t\t\tremove_modifier = {name}",
+                f"\t\t\tset_variable = {{ name = {var} value = scope:te_pa_gen_sp_firm.var:te_pa_spc_units }}",
+                "\t\t\tif = {",
+                f"\t\t\t\tlimit = {{ var:{var} > 0 }}",
+                f"\t\t\t\tadd_modifier = {{ name = {name} multiplier = var:{var} }}",
+                "\t\t\t}",
+                "\t\t}", "\t}"]
+            remove += head + [f"\t\t\tremove_modifier = {name}", f"\t\t\tset_variable = {{ name = {var} value = 0 }}",
+                              "\t\t}", "\t}"]
+            remove_all.append(f"\tremove_modifier = {name}")
+    lc_types = sorted({b for s in lc_sectors for b in sponsor_lc_types(plan, s)})
+    remove_all += ["\tif = {", "\t\tlimit = { has_variable = te_pa_spc_lc_on }", "\t\tevery_scope_building = {",
+                   "\t\t\tlimit = {", "\t\t\t\tOR = {", *(f"\t\t\t\t\tis_building_type = {b}" for b in lc_types),
+                   "\t\t\t\t}", "\t\t\t}",
+                   *(f"\t\t\tif = {{ limit = {{ has_modifier = {SPONSOR_PREFIX}{s.company} }} "
+                     f"remove_modifier = {SPONSOR_PREFIX}{s.company} }}"
+                     for s in lc_sectors),
+                   "\t\t}", "\t\tremove_variable = te_pa_spc_lc_on", "\t}"]
+    return "\n".join(_block(part + ["}"]) for part in (apply, remove, remove_all))
+
+
+def render_sponsor_values(plan: Plan) -> str:
+    """te_pa_gen_sp_kind_value (company scope): its type's perk, SPONSOR_PERK_DEFAULT for a type this file doesn't
+    know."""
+    lines = ["# Company scope. Its type's perk while it sponsors colonies (SPONSOR_PERKS): 1 Laboratory ceiling, 2 cartel",
+             "# ceiling, 3 Connections, 4 Standing.", "te_pa_gen_sp_kind_value = {", f"\tvalue = {SPONSOR_PERK_DEFAULT}"]
+    for kind in sorted({k for k, _ in SPONSOR_PERKS}):
+        types = [s.company for s in plan.sectors if sponsor_perk(s.main) == kind]
+        if not types:
+            continue
+        lines += ["\tif = {", "\t\tlimit = {", "\t\t\tOR = {",
+                  *(f"\t\t\t\tis_company_type = company_type:{c}" for c in types),
+                  "\t\t\t}", "\t\t}", f"\t\tvalue = {kind}", "\t}"]
+    lc = [s.company for s in plan.sectors if sponsor_lc_types(plan, s)]
+    lc_lines = ["# Company scope. 1 while its Off-World Contracts cut its buildings' Launch Capacity input (sponsor_lc_types),",
+                "# 0 while they raise its building types' throughput.", "te_pa_gen_sp_lc_value = {", "\tvalue = 0",
+                "\tif = {", "\t\tlimit = {", "\t\t\tOR = {",
+                *(f"\t\t\t\tis_company_type = company_type:{c}" for c in lc),
+                "\t\t\t}", "\t\t}", "\t\tvalue = 1", "\t}", "}"]
+    return _block(lines + ["}"]) + "\n" + _block(lc_lines)
+
+
 RELIEF_PREAMBLE = """\
 # Relief (Task 8, spec § 11.2). A firm type's relief line (te_pa_gen_modifiers.txt): te_pa_relief_<type>, "<company>
 # Relief Line", country_expenses_add = 1 with the Budget breakdown's mirror.
@@ -6194,6 +6362,7 @@ def render_effects(plan: Plan) -> str:
         LAB_PREAMBLE + render_lab_effects(plan),
         RELIEF_PREAMBLE + render_relief_effects(plan),
         LIFT_PREAMBLE + render_lift_effects(plan),
+        SPONSOR_PREAMBLE + render_sponsor_effects(plan),
         CONCESSION_PREFIX_DOC + render_concession_effects(plan),
         render_wage_walk(plan),
         render_favor(plan)[1],
@@ -6424,6 +6593,7 @@ def render_values(plan: Plan) -> str:
     parts.append(_block(worst))
 
     parts.append(render_pick_chance_values(plan))
+    parts.append(render_sponsor_values(plan))
     parts.append(_block([
         "# Scope: a company, inside te_pa_gen_law_pick. The chance, in percent, that the law just found tied at the best",
         "# score takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one",

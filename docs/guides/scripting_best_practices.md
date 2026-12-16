@@ -6927,6 +6927,22 @@ audit needs as a unit (`pa_identity_audit`, `pa_actor_reach`, `hidden_modifier_a
 would show) or whose caller the simulator cannot run. The 2026-12-13 cut took the mod from 6,166 effects to 5,130;
 `--check` prints a WARNING past `WARN_LINE` (5,250), which preflight shows as a note and never fails.
 
+## A Parameterized Effect That Reaches `te_pa_ledger_add` Through Another Can Hang the Load (1.15.3, 2026-12-16)
+
+Corporate colonies (#2658) hung a player's load the same way as § "The Game Hangs on Load Once Vanilla and Its Mods
+Define About 8,190 Scripted Effects" (the log stops at the game-rules line, a few cores busy, memory flat), at 8,004
+effects, well under that line. It was reverted (#2662) and bisected with launches without `-debug_mode` (the harness's
+`start` always passes it, and under it the build loaded, fresh and from a save). The cause was one pair in
+`sr_colony_sponsor_effects.txt`: `sr_site_sponsor_set_at` wrote a `te_pa_ledger_add` line and called
+`sr_site_sponsor_clear_at`, which wrote another with the `VERB` it was given. Each of the two loaded alone, the pair
+loaded with clear_at's line removed, and moving clear_at above its callers did not help. Why the engine stops there is
+not known.
+
+**Writing script.** Write a ledger line from an effect that takes no parameters: the caller leaves what the line needs
+on the scope (`te_pa_spc_line_site`, `te_pa_spc_line_verb`) and calls it (`te_pa_spc_line_set`, `te_pa_spc_line_end`,
+held by `test_solar_sites.py`). A build that adds effects is checked by a launch without `-debug_mode`: the game-qa
+harness's part-1 `launch <id> --permission ... -- -gdpr-compliant`, since a debug-mode load proves nothing here.
+
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 
 `=` and `?=` between two scopes of different types (a political movement and a company, a country and a lobby) are not

@@ -875,3 +875,82 @@ sr_ebase_assign_sgui = {
 		}
 	}
 }
+
+# Corporate colonies (private_actors.md § Sponsored Colonies): one of our firms,
+# picked from the colony page's list, sponsors the colony
+# (sr_colony_sponsor_effects.txt); a sponsor already there ends. The AI never
+# sponsors.
+sr_sponsor_pick_sgui = {
+	scope = country
+	saved_scopes = { site te_pa_row }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_contested_enabled = yes
+		te_pa_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sr_cf_req_held_tt
+			sr_cf_scope_site_held = yes
+		}
+		custom_tooltip = {
+			text = sr_sponsor_req_our_firm_tt
+			scope:te_pa_row.var:te_pa_r_firm ?= {
+				has_variable = te_pa_init
+				owner ?= root
+			}
+		}
+		custom_tooltip = {
+			text = sr_sponsor_req_not_already_tt
+			NOT = { sr_sp_scope_site_sponsor_is_row = yes }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = sr_sponsor_pick_does_tt
+			scope:te_pa_row.var:te_pa_r_firm ?= { save_scope_as = te_pa_sp_firm }
+			sr_site_by_scope = { DO = sponsor_set }
+		}
+	}
+}
+
+# ... and its sponsorship ends, from the colony page.
+sr_sponsor_end_sgui = {
+	scope = country
+	saved_scopes = { site }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_contested_enabled = yes
+		te_pa_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sr_cf_req_held_tt
+			sr_cf_scope_site_held = yes
+		}
+		custom_tooltip = {
+			text = sr_sponsor_req_has_tt
+			sr_sp_scope_site_sponsored = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = sr_sponsor_end_does_tt
+			sr_site_by_scope = { DO = sponsor_end }
+		}
+	}
+}
