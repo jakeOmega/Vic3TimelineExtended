@@ -1690,6 +1690,12 @@ innovation at today's rate. Your Intellectual Property law shapes the edge:
 | Creative Commons, Open Source Innovation | No throughput edge; research counts a quarter more |
 | State Intellectual Property | Research always goes to your current research; A Technical Lead weighed at half |
 
+Studios and publishers care about copyright rather than patents. Art
+academies and media headquarters produce 10% more under Strict IP Protection
+and 5% more under Traditional IP Protection, and 10% less under No IP
+Protection. A firm that owns either, such as Disney or Universal, backs Strict
+IP Protection and opposes the open laws whether or not it has a laboratory.
+
 A firm with a bold executive steals instead when another country holds a
 technology on its list that you lack and has a firm of the same kind there. The
 theft costs a fifth of a year's Funds and gives 2.5% of the technology's cost.

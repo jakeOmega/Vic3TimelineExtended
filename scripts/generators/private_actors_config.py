@@ -1348,6 +1348,15 @@ FEATURES = {
         ),
         groups=("bg_plantations",),
     ),
+    "creative": Feature(
+        why=(
+            "Art academies and media headquarters: the studios, publishers and broadcasters whose income is a "
+            "catalogue of copyrighted works (Disney, Universal, Netflix, Ricordi and every other company "
+            "that lists either). The Intellectual Property laws set their throughput (the owner, "
+            "2026-12-16: creative firms lobbied for stricter copyright, as Disney did)."
+        ),
+        buildings=("building_art_academy", "building_generic_media_hq"),
+    ),
     "infrastructure": Feature(
         why="bg_infrastructure and below (ports, railways, highways, airports, networks, trade centers, canals).",
         groups=("bg_infrastructure",),
@@ -1946,31 +1955,39 @@ LAW_TABLE = {
     },
     "lawgroup_intellectual_property": {
         "law_no_ip_protection": row(
-            when("lab", -1), when("behind_no_lab", 1),
+            when("lab", -1), when("behind_no_lab", 1), feature("creative", -2),
             why=(
                 "Innovation +5%, economic covert defense -10: what a firm invents, its neighbors copy (§ 10.3). "
-                "The firm with a laboratory loses its edge; the firm behind with none copies freely."
+                "The firm with a laboratory loses its edge; the firm behind with none copies freely. Art academies "
+                "and media headquarters -10% throughput: a creative firm's catalogue is pirated."
             ),
         ),
         "law_creative_commons": row(
-            when("lab", -1), when("behind_no_lab", 1),
+            when("lab", -1), when("behind_no_lab", 1), feature("creative", -1),
             why="Research counts a quarter more, no throughput edge (§ 10.3); art academies +10%.",
         ),
         "law_traditional_ip_protection": row(
-            when("lab", 1),
-            why="Innovation -10%, tech spread -10%, capitalists' investment contribution +5%: inventions are kept.",
+            when("lab", 1), feature("creative", 1),
+            why=(
+                "Innovation -10%, tech spread -10%, capitalists' investment contribution +5%: inventions are kept. "
+                "Art academies and media headquarters +5% throughput: copyright pays a creative firm."
+            ),
         ),
         "law_strict_ip_protection": row(
-            when("lab", 1), when("patent_pool", 1), when("behind_no_lab", -1),
+            when("lab", 1), when("patent_pool", 1), when("behind_no_lab", -1), feature("creative", 2),
             why=(
                 "Tech spread -10%, economic covert defense +10, capitalists' contribution +10%; the throughput edge "
                 "doubles and a laboratory at 80 may form a patent pool (§ 10.3). The firm behind with no "
-                "laboratory is locked out."
+                "laboratory is locked out. Art academies and media headquarters +10% throughput: long copyright "
+                "terms are a creative firm's licensing rents."
             ),
         ),
         "law_open_source_innovation": row(
-            when("lab", -1), when("behind_no_lab", 1),
-            why="Innovation and tech spread +10%, worker dividends +5%: no throughput edge (§ 10.3).",
+            when("lab", -1), when("behind_no_lab", 1), feature("creative", -1),
+            why=(
+                "Innovation and tech spread +10%, worker dividends +5%: no throughput edge (§ 10.3). A creative "
+                "firm earns no licensing rents (no throughput line for art academies and media headquarters)."
+            ),
         ),
         "law_state_intellectual_property": row(
             every(-1), when("lab", -1),
