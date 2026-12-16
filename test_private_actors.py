@@ -462,13 +462,6 @@ class RowsTest(unittest.TestCase):
         ce_text = (ROOT / "common/scripted_effects/te_pa_ce_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + ce_text + "}"))[0]["te_pa_ce_row_copy"][1])
-        # Sponsored Colonies: te_pa_spc_row_fields, called at the firm's sync, and the per-world lines it calls
-        # (te_pa_spc_row_copy, generated into sr_sites_generated.txt)
-        for name, rel in (("te_pa_spc_row_fields", "common/scripted_effects/te_pa_spc_effects.txt"),
-                          ("te_pa_spc_row_copy", "common/scripted_effects/sr_sites_generated.txt")):
-            text = (ROOT / rel).read_text(encoding="utf-8-sig")
-            p = ParadoxFileParser()
-            bodies.append(p.parse_object(p.tokenize("{" + text + "}"))[0][name][1])
         for body in bodies:
             for key, value in walk(body):
                 if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag", "te_crim_row_term"):

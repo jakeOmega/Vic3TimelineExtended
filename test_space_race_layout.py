@@ -328,10 +328,9 @@ class FlagTest(unittest.TestCase):
         # Powers and Orbit; and under Full Colonies Space Command, Space Fleets
         # and Locations (slice 6); and the colony target popup's "show all"
         # (UI pass design § 5); and the colonies another country holds
-        # (National Info, te_sr_sec_colonies_brief); and a colony page's firm
-        # picker (corporate colonies). How the Space Race Works
+        # (National Info, te_sr_sec_colonies_brief). How the Space Race Works
         # and How Solar Colonization Works have none: they are the Help page.
-        self.assertEqual(len(flags), 2 * len(CONTROLLED) + 12)
+        self.assertEqual(len(flags), 2 * len(CONTROLLED) + 11)
         for f in flags:
             self.assertRegex(f, r"^sr_panel_\w+_(open|closed)$", f"section flag {f} does not say its default")
             negated = len(re.findall(rf"Not\(\s*GetVariableSystem\.Exists\('{f}'\)\s*\)", self.text))
@@ -1378,9 +1377,7 @@ PAGE_KEPT = {f"gfx/interface/icons/{p}" for p in (
     "generic_icons/trend_nochange.dds", "building_icons/building_government_administration.dds",
     "building_icons/building_space_mine.dds", "building_icons/building_space_command.dds",
     "building_icons/building_tourism_industry.dds", "covert_icons/operation_slot.dds",
-    "building_icons/building_advanced_material_fabricator.dds",
-    # the Operating Firm tile (corporate colonies), the base game's company-owned filter
-    "building_icons/building_browser_filter_icons/filter_icons_has_companies_owners.dds")}
+    "building_icons/building_advanced_material_fabricator.dds")}
 # In page order: the caption or module name that follows each icon, its file in
 # SR_ICONS, and the placeholder it replaced. The Defenses icon is on the module
 # row and the Defenses tile.

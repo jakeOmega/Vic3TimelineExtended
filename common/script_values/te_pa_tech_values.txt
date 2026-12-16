@@ -240,7 +240,6 @@ te_pa_ct_lab_raw = {
 	add = te_pa_ct_lab_strict_value
 	add = te_pa_ct_lab_noedge_value
 	add = te_pa_ct_lab_pv_value
-	add = te_pa_ct_lab_sp_value
 }
 te_pa_lab_ceiling_bare = {
 	value = te_pa_ct_lab_raw
