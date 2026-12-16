@@ -124,6 +124,15 @@ NUMBERS = {
     # modifier from the state pulse). The one piece of the relief line the owner has not ruled on (§ 18 open 2): set
     # it to 0 and the generator writes the family empty, or drop it in te_pa_relief_state_monthly.
     "relief_lift": 0.1,
+    # Corporate colonies (private_actors.md § Sponsored Colonies; the owner, 2026-12-16: "maybe a boost to their relevant
+    # space-related PMs"): a firm's Off-World Contracts, the throughput of each of its type's building types,
+    # country-wide, this much a colony it sponsors, at most te_pa_spc_units_max colonies (te_pa_sponsor_<type>), for a
+    # firm type none of whose building types buys Launch Capacity. A first guess, on the play-test list.
+    "sponsor_throughput": 0.03,
+    # Corporate colonies: a firm type whose building types buy Launch Capacity cuts that input on its home country's
+    # buildings of those types by this much a colony it sponsors (the owner's suggestion, 2026-12-16), a building
+    # modifier re-applied each quarter. A first guess, on the play-test list.
+    "sponsor_lc_cut": 0.1,
     # Concessions abroad (Task 9, § 7.1; the second pass's § 6.5, "What the host gets", and its Concessions track's
     # C4): a concession at strength 100 under a legal basis draws investment to its state, the construction
     # efficiency of each building group its firm type works in raised by concession_draw there

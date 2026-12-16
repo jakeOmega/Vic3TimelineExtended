@@ -55,7 +55,7 @@ VALUE_FILES = (OSA_VALUES, ORG_VALUES, "common/script_values/te_pa_actions_value
                # slice B1: the year of public anger's end (te_pa_orgv_v_anger), which a case and a Sweep read
                "common/script_values/te_pa_orgv_b_values.txt",
                # the privileges spec (§ 5.2): Entrenchment's price term (te_pa_pv_entr_against)
-               "common/script_values/te_pa_pv_values.txt")
+               "common/script_values/te_pa_pv_values.txt", "common/script_values/te_pa_spc_values.txt")
 
 _CACHE: dict = {}
 

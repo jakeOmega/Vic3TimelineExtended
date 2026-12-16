@@ -833,6 +833,15 @@ te_pa_conn_inflow_year = {
 	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_conn_ig_gov_per_year }
 	if = { limit = { var:te_pa_posture ?= 1 } multiply = te_pa_conn_favored_mult }
 	else_if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_conn_restrained_mult }
+	# Sponsored Colonies: an aerospace, arms, transport or construction firm's perk (te_pa_spc_values.txt); a firm's
+	# alone, so a movement or container actor never reads the firm's te_pa_spc_kind.
+	if = {
+		limit = {
+			te_pa_is_ma = no
+			te_pa_is_ca = no
+		}
+		add = te_pa_spc_conn_year_value
+	}
 	add = te_pa_pv_conn_year_value
 	# A Public-Office Ban (2026-12-09): its people kept from office, its Connections grow far slower.
 	if = { limit = { has_variable = te_pa_pv_pob } multiply = te_pa_pv_pob_conn_mult }
@@ -923,6 +932,7 @@ te_pa_stand_neutral_now = {
 		add = te_pa_v_sn_employ
 		add = te_pa_v_sn_wage
 		add = te_pa_v_sn_price
+		add = te_pa_v_sn_sp
 	}
 	min = 0
 	max = 100
@@ -933,6 +943,7 @@ te_pa_v_sn_climate = { value = 0 if = { limit = { has_variable = te_pa_sn_climat
 te_pa_v_sn_employ = { value = 0 if = { limit = { has_variable = te_pa_sn_employ } value = var:te_pa_sn_employ } }
 te_pa_v_sn_wage = { value = 0 if = { limit = { has_variable = te_pa_sn_wage } value = var:te_pa_sn_wage } }
 te_pa_v_sn_price = { value = 0 if = { limit = { has_variable = te_pa_sn_price } value = var:te_pa_sn_price } }
+te_pa_v_sn_sp = { value = 0 if = { limit = { has_variable = te_pa_sn_sp } value = var:te_pa_sn_sp } }
 
 # The terms (company scope, the quarter), each in points, signed, and held to its size.
 # The cartel: less a fifth of its strength (pa7: a cartel is always known, proven or not, so the public pays its

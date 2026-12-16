@@ -1885,7 +1885,7 @@ my_dangerous_sgui = {
 
 ## This Mod's GUI Files
 
-Currently 70 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 41 additive files (marked below):
+Currently 71 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 42 additive files (marked below):
 
 | File | Vanilla Panel | Purpose of Override |
 |---|---|---|
@@ -1943,6 +1943,7 @@ Currently 70 GUI files at the top of `gui/`: 29 full-file replacements of vanill
 | `te_pa_grants.gui` | (additive, type library) | The Private Actors grant picker's shapes (`te_pa_pv_*`): a grant's tile, the popup's head, rows, columns and buttons, and the popup itself (`te_pa_pv_popup`, which `te_popups.gui` instances); `te_pa_grants_generated.gui` instances them a grant |
 | `te_pa_grants_generated.gui` | (additive, generated type library) | The Private Actors grant picker (spec 2026-12-08-pa-grant-picker-design.md), written by `gen_private_actors.py` from `PV_GRANTS` and `PV_PICKER`: each kind's grid of grant tiles (`te_pa_pv_grid_firm`, `te_pa_pv_grid_org`) for its Privileges and Liabilities card, and each kind's sections of the popup a tile opens (`te_pa_pv_popup_firm`, `te_pa_pv_popup_org`), one a grant, on the client-side key `te_pa_pv_pick`. The shapes and the popup itself (`te_pa_pv_tile`, `te_pa_pv_row`, `te_pa_pv_column`, `te_pa_pv_popup`) are in `te_pa_grants.gui`. |
 | `te_pa_movement.gui` | (additive, type library) | The Private Actors movement actors (`te_pa_ma_*`): the tab's Movements section, the window's list of them, a movement actor's page section by section and its ledger line |
+| `te_pa_spc_generated.gui` | (additive, generated type library) | Corporate colonies' Sponsored Colonies lines on a firm's page (`te_pa_spc_colony_lines`, one textbox a world), written by `gen_solar_sites.py` from `SITES`; `te_pa_window.gui` instances it (`private_actors.md` § Sponsored Colonies). |
 | `te_pa_tab.gui` | (additive, type library) | The Private Actors tab's panels: the overview, the petition box, Standing Orders, the roster (a datamodel of the country's `te_pa_rows`, a row a firm on one line with an arrow to its page, or a card a firm), Politics, Abroad, What Our Firms Want, the ledger (of `te_pa_ledger_view`), the Help page's body (How Private Actors Work) and `te_pa_tab_body`, the window's Private Actors tab. Its header is the library's contract |
 | `te_pa_widgets.gui` | (additive, type library) | The Private Actors GUI library's shared templates (`te_pa_fontsize_*`) and the small types more than one of its files draws (the panel, headings, lines, cells, the cross-link arrows, the action buttons, a page's figure cells, meters, bars and marks, the drop-down); its header maps the library's seven files |
 | `te_pa_window.gui` | (additive, type library) | The Private Actors window (`te_pa_actor_popup`, which `te_popups.gui` instances: the firms at the left, a firm's page at the right) and a firm's page section by section (`te_pa_page_*`) |
