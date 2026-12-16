@@ -181,6 +181,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/scripted_effects/te_pa_gen_pz_effects.txt",
     "common/script_values/te_pa_gen_pz_values.txt",
     "common/customizable_localization/te_pa_gen_pz_custom_loc.txt",
+    "common/scripted_triggers/te_pa_gen_pz_triggers.txt",
     "scripts/generators/culture_merge_primary_reads.json",
     "common/amendments/te_tax_amendments_generated.txt",
     "common/script_values/te_tax_generated_values.txt",
