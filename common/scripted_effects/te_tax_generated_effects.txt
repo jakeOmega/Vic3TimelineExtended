@@ -1782,6 +1782,7 @@ te_tax_gen_sync_goods = {
 	# Goods no pop buys: never on the enacted list, so never natively taxed.
 	if = { limit = { has_consumption_tax = g:advanced_materials } remove_taxed_goods = g:advanced_materials }
 	if = { limit = { has_consumption_tax = g:ammunition } remove_taxed_goods = g:ammunition }
+	if = { limit = { has_consumption_tax = g:antimatter } remove_taxed_goods = g:antimatter }
 	if = { limit = { has_consumption_tax = g:artillery } remove_taxed_goods = g:artillery }
 	if = { limit = { has_consumption_tax = g:construction } remove_taxed_goods = g:construction }
 	if = { limit = { has_consumption_tax = g:copper } remove_taxed_goods = g:copper }
@@ -1856,6 +1857,7 @@ te_tax_gen_count_goods_drift = {
 	if = { limit = { OR = { AND = { var:te_tax_en_g_wood = 1 NOT = { has_consumption_tax = g:wood } } AND = { NOT = { var:te_tax_en_g_wood = 1 } has_consumption_tax = g:wood } } } change_variable = { name = te_tax_drift_goods add = 1 } }
 	if = { limit = { has_consumption_tax = g:advanced_materials } change_variable = { name = te_tax_drift_goods add = 1 } }
 	if = { limit = { has_consumption_tax = g:ammunition } change_variable = { name = te_tax_drift_goods add = 1 } }
+	if = { limit = { has_consumption_tax = g:antimatter } change_variable = { name = te_tax_drift_goods add = 1 } }
 	if = { limit = { has_consumption_tax = g:artillery } change_variable = { name = te_tax_drift_goods add = 1 } }
 	if = { limit = { has_consumption_tax = g:construction } change_variable = { name = te_tax_drift_goods add = 1 } }
 	if = { limit = { has_consumption_tax = g:copper } change_variable = { name = te_tax_drift_goods add = 1 } }
@@ -1958,6 +1960,12 @@ te_tax_gen_migrate_customs = {
 	if = { limit = { has_variable = te_tax_cretry_exp_ammunition } remove_variable = te_tax_cretry_exp_ammunition }
 	if = { limit = { has_variable = te_tax_cblock_imp_ammunition } remove_variable = te_tax_cblock_imp_ammunition }
 	if = { limit = { has_variable = te_tax_cblock_exp_ammunition } remove_variable = te_tax_cblock_exp_ammunition }
+	te_tax_gen_customs_read_native_imp = { GOOD = antimatter }
+	te_tax_gen_customs_read_native_exp = { GOOD = antimatter }
+	if = { limit = { has_variable = te_tax_cretry_imp_antimatter } remove_variable = te_tax_cretry_imp_antimatter }
+	if = { limit = { has_variable = te_tax_cretry_exp_antimatter } remove_variable = te_tax_cretry_exp_antimatter }
+	if = { limit = { has_variable = te_tax_cblock_imp_antimatter } remove_variable = te_tax_cblock_imp_antimatter }
+	if = { limit = { has_variable = te_tax_cblock_exp_antimatter } remove_variable = te_tax_cblock_exp_antimatter }
 	te_tax_gen_customs_read_native_imp = { GOOD = artillery }
 	te_tax_gen_customs_read_native_exp = { GOOD = artillery }
 	if = { limit = { has_variable = te_tax_cretry_imp_artillery } remove_variable = te_tax_cretry_imp_artillery }
@@ -2434,6 +2442,44 @@ te_tax_gen_sync_customs = {
 		}
 	}
 	else_if = { limit = { has_variable = te_tax_cretry_exp_ammunition } remove_variable = te_tax_cretry_exp_ammunition if = { limit = { has_variable = te_tax_cblock_exp_ammunition } remove_variable = te_tax_cblock_exp_ammunition } }
+	if = {
+		limit = { has_variable = te_tax_en_imp_antimatter NOT = { te_tax_gen_customs_matches_imp = { GOOD = antimatter } } }
+		if = {
+			limit = { local_var:te_tax_cu_counts = 1 has_variable = te_tax_cretry_imp_antimatter var:te_tax_cretry_imp_antimatter >= te_tax_customs_adopt_after }
+			te_tax_gen_customs_read_native_imp = { GOOD = antimatter }
+			remove_variable = te_tax_cretry_imp_antimatter
+			set_variable = { name = te_tax_cblock_imp_antimatter value = 1 }
+			change_local_variable = { name = te_tax_cu_adopted add = 1 }
+		}
+		else = {
+			te_tax_gen_customs_set_native_imp = { GOOD = antimatter }
+			if = {
+				limit = { local_var:te_tax_cu_counts = 1 }
+				if = { limit = { has_variable = te_tax_cretry_imp_antimatter } change_variable = { name = te_tax_cretry_imp_antimatter add = 1 } }
+				else = { set_variable = { name = te_tax_cretry_imp_antimatter value = 1 } }
+			}
+		}
+	}
+	else_if = { limit = { has_variable = te_tax_cretry_imp_antimatter } remove_variable = te_tax_cretry_imp_antimatter if = { limit = { has_variable = te_tax_cblock_imp_antimatter } remove_variable = te_tax_cblock_imp_antimatter } }
+	if = {
+		limit = { has_variable = te_tax_en_exp_antimatter NOT = { te_tax_gen_customs_matches_exp = { GOOD = antimatter } } }
+		if = {
+			limit = { local_var:te_tax_cu_counts = 1 has_variable = te_tax_cretry_exp_antimatter var:te_tax_cretry_exp_antimatter >= te_tax_customs_adopt_after }
+			te_tax_gen_customs_read_native_exp = { GOOD = antimatter }
+			remove_variable = te_tax_cretry_exp_antimatter
+			set_variable = { name = te_tax_cblock_exp_antimatter value = 1 }
+			change_local_variable = { name = te_tax_cu_adopted add = 1 }
+		}
+		else = {
+			te_tax_gen_customs_set_native_exp = { GOOD = antimatter }
+			if = {
+				limit = { local_var:te_tax_cu_counts = 1 }
+				if = { limit = { has_variable = te_tax_cretry_exp_antimatter } change_variable = { name = te_tax_cretry_exp_antimatter add = 1 } }
+				else = { set_variable = { name = te_tax_cretry_exp_antimatter value = 1 } }
+			}
+		}
+	}
+	else_if = { limit = { has_variable = te_tax_cretry_exp_antimatter } remove_variable = te_tax_cretry_exp_antimatter if = { limit = { has_variable = te_tax_cblock_exp_antimatter } remove_variable = te_tax_cblock_exp_antimatter } }
 	if = {
 		limit = { has_variable = te_tax_en_imp_artillery NOT = { te_tax_gen_customs_matches_imp = { GOOD = artillery } } }
 		if = {
@@ -4650,6 +4696,8 @@ te_tax_gen_count_customs_drift = {
 	if = { limit = { has_variable = te_tax_en_exp_aeroplanes NOT = { te_tax_gen_customs_matches_exp = { GOOD = aeroplanes } } } change_variable = { name = te_tax_drift_customs add = 1 } }
 	if = { limit = { has_variable = te_tax_en_imp_ammunition NOT = { te_tax_gen_customs_matches_imp = { GOOD = ammunition } } } change_variable = { name = te_tax_drift_customs add = 1 } }
 	if = { limit = { has_variable = te_tax_en_exp_ammunition NOT = { te_tax_gen_customs_matches_exp = { GOOD = ammunition } } } change_variable = { name = te_tax_drift_customs add = 1 } }
+	if = { limit = { has_variable = te_tax_en_imp_antimatter NOT = { te_tax_gen_customs_matches_imp = { GOOD = antimatter } } } change_variable = { name = te_tax_drift_customs add = 1 } }
+	if = { limit = { has_variable = te_tax_en_exp_antimatter NOT = { te_tax_gen_customs_matches_exp = { GOOD = antimatter } } } change_variable = { name = te_tax_drift_customs add = 1 } }
 	if = { limit = { has_variable = te_tax_en_imp_artillery NOT = { te_tax_gen_customs_matches_imp = { GOOD = artillery } } } change_variable = { name = te_tax_drift_customs add = 1 } }
 	if = { limit = { has_variable = te_tax_en_exp_artillery NOT = { te_tax_gen_customs_matches_exp = { GOOD = artillery } } } change_variable = { name = te_tax_drift_customs add = 1 } }
 	if = { limit = { has_variable = te_tax_en_imp_automobiles NOT = { te_tax_gen_customs_matches_imp = { GOOD = automobiles } } } change_variable = { name = te_tax_drift_customs add = 1 } }
@@ -4784,6 +4832,10 @@ te_tax_gen_customs_clear_retries = {
 	if = { limit = { has_variable = te_tax_cretry_exp_ammunition } remove_variable = te_tax_cretry_exp_ammunition }
 	if = { limit = { has_variable = te_tax_cblock_imp_ammunition } remove_variable = te_tax_cblock_imp_ammunition }
 	if = { limit = { has_variable = te_tax_cblock_exp_ammunition } remove_variable = te_tax_cblock_exp_ammunition }
+	if = { limit = { has_variable = te_tax_cretry_imp_antimatter } remove_variable = te_tax_cretry_imp_antimatter }
+	if = { limit = { has_variable = te_tax_cretry_exp_antimatter } remove_variable = te_tax_cretry_exp_antimatter }
+	if = { limit = { has_variable = te_tax_cblock_imp_antimatter } remove_variable = te_tax_cblock_imp_antimatter }
+	if = { limit = { has_variable = te_tax_cblock_exp_antimatter } remove_variable = te_tax_cblock_exp_antimatter }
 	if = { limit = { has_variable = te_tax_cretry_imp_artillery } remove_variable = te_tax_cretry_imp_artillery }
 	if = { limit = { has_variable = te_tax_cretry_exp_artillery } remove_variable = te_tax_cretry_exp_artillery }
 	if = { limit = { has_variable = te_tax_cblock_imp_artillery } remove_variable = te_tax_cblock_imp_artillery }
@@ -5281,6 +5333,8 @@ te_tax_gen_apply_a = {
 		if = { limit = { var:te_tax_pa_exp_aeroplanes >= -3 } set_variable = { name = te_tax_en_exp_aeroplanes value = var:te_tax_pa_exp_aeroplanes } if = { limit = { has_variable = te_tax_cretry_exp_aeroplanes } remove_variable = te_tax_cretry_exp_aeroplanes } if = { limit = { has_variable = te_tax_cblock_exp_aeroplanes } remove_variable = te_tax_cblock_exp_aeroplanes } }
 		if = { limit = { var:te_tax_pa_imp_ammunition >= -3 } set_variable = { name = te_tax_en_imp_ammunition value = var:te_tax_pa_imp_ammunition } if = { limit = { has_variable = te_tax_cretry_imp_ammunition } remove_variable = te_tax_cretry_imp_ammunition } if = { limit = { has_variable = te_tax_cblock_imp_ammunition } remove_variable = te_tax_cblock_imp_ammunition } }
 		if = { limit = { var:te_tax_pa_exp_ammunition >= -3 } set_variable = { name = te_tax_en_exp_ammunition value = var:te_tax_pa_exp_ammunition } if = { limit = { has_variable = te_tax_cretry_exp_ammunition } remove_variable = te_tax_cretry_exp_ammunition } if = { limit = { has_variable = te_tax_cblock_exp_ammunition } remove_variable = te_tax_cblock_exp_ammunition } }
+		if = { limit = { var:te_tax_pa_imp_antimatter >= -3 } set_variable = { name = te_tax_en_imp_antimatter value = var:te_tax_pa_imp_antimatter } if = { limit = { has_variable = te_tax_cretry_imp_antimatter } remove_variable = te_tax_cretry_imp_antimatter } if = { limit = { has_variable = te_tax_cblock_imp_antimatter } remove_variable = te_tax_cblock_imp_antimatter } }
+		if = { limit = { var:te_tax_pa_exp_antimatter >= -3 } set_variable = { name = te_tax_en_exp_antimatter value = var:te_tax_pa_exp_antimatter } if = { limit = { has_variable = te_tax_cretry_exp_antimatter } remove_variable = te_tax_cretry_exp_antimatter } if = { limit = { has_variable = te_tax_cblock_exp_antimatter } remove_variable = te_tax_cblock_exp_antimatter } }
 		if = { limit = { var:te_tax_pa_imp_artillery >= -3 } set_variable = { name = te_tax_en_imp_artillery value = var:te_tax_pa_imp_artillery } if = { limit = { has_variable = te_tax_cretry_imp_artillery } remove_variable = te_tax_cretry_imp_artillery } if = { limit = { has_variable = te_tax_cblock_imp_artillery } remove_variable = te_tax_cblock_imp_artillery } }
 		if = { limit = { var:te_tax_pa_exp_artillery >= -3 } set_variable = { name = te_tax_en_exp_artillery value = var:te_tax_pa_exp_artillery } if = { limit = { has_variable = te_tax_cretry_exp_artillery } remove_variable = te_tax_cretry_exp_artillery } if = { limit = { has_variable = te_tax_cblock_exp_artillery } remove_variable = te_tax_cblock_exp_artillery } }
 		if = { limit = { var:te_tax_pa_imp_automobiles >= -3 } set_variable = { name = te_tax_en_imp_automobiles value = var:te_tax_pa_imp_automobiles } if = { limit = { has_variable = te_tax_cretry_imp_automobiles } remove_variable = te_tax_cretry_imp_automobiles } if = { limit = { has_variable = te_tax_cblock_imp_automobiles } remove_variable = te_tax_cblock_imp_automobiles } }
@@ -5726,6 +5780,8 @@ te_tax_gen_store_a = {
 		set_variable = { name = te_tax_pa_exp_aeroplanes value = var:te_tax_bl_exp_aeroplanes }
 		set_variable = { name = te_tax_pa_imp_ammunition value = var:te_tax_bl_imp_ammunition }
 		set_variable = { name = te_tax_pa_exp_ammunition value = var:te_tax_bl_exp_ammunition }
+		set_variable = { name = te_tax_pa_imp_antimatter value = var:te_tax_bl_imp_antimatter }
+		set_variable = { name = te_tax_pa_exp_antimatter value = var:te_tax_bl_exp_antimatter }
 		set_variable = { name = te_tax_pa_imp_artillery value = var:te_tax_bl_imp_artillery }
 		set_variable = { name = te_tax_pa_exp_artillery value = var:te_tax_bl_exp_artillery }
 		set_variable = { name = te_tax_pa_imp_automobiles value = var:te_tax_bl_imp_automobiles }
@@ -6077,6 +6133,8 @@ te_tax_gen_apply_b = {
 		if = { limit = { var:te_tax_pb_exp_aeroplanes >= -3 } set_variable = { name = te_tax_en_exp_aeroplanes value = var:te_tax_pb_exp_aeroplanes } if = { limit = { has_variable = te_tax_cretry_exp_aeroplanes } remove_variable = te_tax_cretry_exp_aeroplanes } if = { limit = { has_variable = te_tax_cblock_exp_aeroplanes } remove_variable = te_tax_cblock_exp_aeroplanes } }
 		if = { limit = { var:te_tax_pb_imp_ammunition >= -3 } set_variable = { name = te_tax_en_imp_ammunition value = var:te_tax_pb_imp_ammunition } if = { limit = { has_variable = te_tax_cretry_imp_ammunition } remove_variable = te_tax_cretry_imp_ammunition } if = { limit = { has_variable = te_tax_cblock_imp_ammunition } remove_variable = te_tax_cblock_imp_ammunition } }
 		if = { limit = { var:te_tax_pb_exp_ammunition >= -3 } set_variable = { name = te_tax_en_exp_ammunition value = var:te_tax_pb_exp_ammunition } if = { limit = { has_variable = te_tax_cretry_exp_ammunition } remove_variable = te_tax_cretry_exp_ammunition } if = { limit = { has_variable = te_tax_cblock_exp_ammunition } remove_variable = te_tax_cblock_exp_ammunition } }
+		if = { limit = { var:te_tax_pb_imp_antimatter >= -3 } set_variable = { name = te_tax_en_imp_antimatter value = var:te_tax_pb_imp_antimatter } if = { limit = { has_variable = te_tax_cretry_imp_antimatter } remove_variable = te_tax_cretry_imp_antimatter } if = { limit = { has_variable = te_tax_cblock_imp_antimatter } remove_variable = te_tax_cblock_imp_antimatter } }
+		if = { limit = { var:te_tax_pb_exp_antimatter >= -3 } set_variable = { name = te_tax_en_exp_antimatter value = var:te_tax_pb_exp_antimatter } if = { limit = { has_variable = te_tax_cretry_exp_antimatter } remove_variable = te_tax_cretry_exp_antimatter } if = { limit = { has_variable = te_tax_cblock_exp_antimatter } remove_variable = te_tax_cblock_exp_antimatter } }
 		if = { limit = { var:te_tax_pb_imp_artillery >= -3 } set_variable = { name = te_tax_en_imp_artillery value = var:te_tax_pb_imp_artillery } if = { limit = { has_variable = te_tax_cretry_imp_artillery } remove_variable = te_tax_cretry_imp_artillery } if = { limit = { has_variable = te_tax_cblock_imp_artillery } remove_variable = te_tax_cblock_imp_artillery } }
 		if = { limit = { var:te_tax_pb_exp_artillery >= -3 } set_variable = { name = te_tax_en_exp_artillery value = var:te_tax_pb_exp_artillery } if = { limit = { has_variable = te_tax_cretry_exp_artillery } remove_variable = te_tax_cretry_exp_artillery } if = { limit = { has_variable = te_tax_cblock_exp_artillery } remove_variable = te_tax_cblock_exp_artillery } }
 		if = { limit = { var:te_tax_pb_imp_automobiles >= -3 } set_variable = { name = te_tax_en_imp_automobiles value = var:te_tax_pb_imp_automobiles } if = { limit = { has_variable = te_tax_cretry_imp_automobiles } remove_variable = te_tax_cretry_imp_automobiles } if = { limit = { has_variable = te_tax_cblock_imp_automobiles } remove_variable = te_tax_cblock_imp_automobiles } }
@@ -6522,6 +6580,8 @@ te_tax_gen_store_b = {
 		set_variable = { name = te_tax_pb_exp_aeroplanes value = var:te_tax_bl_exp_aeroplanes }
 		set_variable = { name = te_tax_pb_imp_ammunition value = var:te_tax_bl_imp_ammunition }
 		set_variable = { name = te_tax_pb_exp_ammunition value = var:te_tax_bl_exp_ammunition }
+		set_variable = { name = te_tax_pb_imp_antimatter value = var:te_tax_bl_imp_antimatter }
+		set_variable = { name = te_tax_pb_exp_antimatter value = var:te_tax_bl_exp_antimatter }
 		set_variable = { name = te_tax_pb_imp_artillery value = var:te_tax_bl_imp_artillery }
 		set_variable = { name = te_tax_pb_exp_artillery value = var:te_tax_bl_exp_artillery }
 		set_variable = { name = te_tax_pb_imp_automobiles value = var:te_tax_bl_imp_automobiles }
@@ -7426,6 +7486,8 @@ te_tax_gen_copy_code = {
 	te_tax_copy_token = { NAME = te_tax_en_exp_aeroplanes }
 	te_tax_copy_token = { NAME = te_tax_en_imp_ammunition }
 	te_tax_copy_token = { NAME = te_tax_en_exp_ammunition }
+	te_tax_copy_token = { NAME = te_tax_en_imp_antimatter }
+	te_tax_copy_token = { NAME = te_tax_en_exp_antimatter }
 	te_tax_copy_token = { NAME = te_tax_en_imp_artillery }
 	te_tax_copy_token = { NAME = te_tax_en_exp_artillery }
 	te_tax_copy_token = { NAME = te_tax_en_imp_automobiles }
@@ -7746,6 +7808,8 @@ te_tax_gen_copy_slot_a = {
 	te_tax_copy_token = { NAME = te_tax_pa_exp_aeroplanes }
 	te_tax_copy_token = { NAME = te_tax_pa_imp_ammunition }
 	te_tax_copy_token = { NAME = te_tax_pa_exp_ammunition }
+	te_tax_copy_token = { NAME = te_tax_pa_imp_antimatter }
+	te_tax_copy_token = { NAME = te_tax_pa_exp_antimatter }
 	te_tax_copy_token = { NAME = te_tax_pa_imp_artillery }
 	te_tax_copy_token = { NAME = te_tax_pa_exp_artillery }
 	te_tax_copy_token = { NAME = te_tax_pa_imp_automobiles }
@@ -7962,6 +8026,8 @@ te_tax_gen_copy_slot_b = {
 	te_tax_copy_token = { NAME = te_tax_pb_exp_aeroplanes }
 	te_tax_copy_token = { NAME = te_tax_pb_imp_ammunition }
 	te_tax_copy_token = { NAME = te_tax_pb_exp_ammunition }
+	te_tax_copy_token = { NAME = te_tax_pb_imp_antimatter }
+	te_tax_copy_token = { NAME = te_tax_pb_exp_antimatter }
 	te_tax_copy_token = { NAME = te_tax_pb_imp_artillery }
 	te_tax_copy_token = { NAME = te_tax_pb_exp_artillery }
 	te_tax_copy_token = { NAME = te_tax_pb_imp_automobiles }

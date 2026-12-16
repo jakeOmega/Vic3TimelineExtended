@@ -17,6 +17,10 @@ te_crim_banned_n = {
 		add = 1
 	}
 	if = {
+		limit = { is_banning_goods = g:antimatter }
+		add = 1
+	}
+	if = {
 		limit = { is_banning_goods = g:artillery }
 		add = 1
 	}

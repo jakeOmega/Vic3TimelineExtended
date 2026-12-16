@@ -2293,6 +2293,7 @@ COMPATIBLE_VERSIONS = {
     77877: 53,  # laws 54 to 56 (Free Trade, Protectionism, Mercantilism) appended on 2026-11-29; 1 to 53 unchanged
     44548: 56,  # laws 57 to 62 (the Colonization group, LAW_GROUPS_AFTER_TRADE) appended on 2026-12-11; 1 to 56 unchanged
     74687: 62,  # Universal Translation appended to the researchable technologies on 2026-12-14 (RESEARCH_APPENDED)
+    90111: 62,  # Antimatter appended to the goods on 2026-12-16 (GOODS_APPENDED)
 }
 
 # Goods left out of the numbered goods list, so adding them renumbers nothing a save holds (the generator's version
@@ -2302,6 +2303,25 @@ GOODS_NOT_NUMBERED = frozenset({
     "works_investment",
 })
 
+# The goods added after the alphabetical numbering was first saved, numbered after every other in this order, so a
+# new good moves no number a save holds (as RESEARCH_APPENDED for technologies). A new one goes at the end, and the
+# version before it gets a COMPATIBLE_VERSIONS entry.
+GOODS_APPENDED = (
+    "antimatter",  # 2026-12-16, the antimatter good (era 13); firms' Fusion Plants and Aerospace Industries buy it
+)
+
+# How many of GOODS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
+COMPATIBLE_GOODS_APPENDED: dict[int, int] = {}
+
+# The sector technologies (the technologies that unlock a sector's buildings' methods) added after the alphabetical
+# numbering was first saved, numbered after every other in this order, as GOODS_APPENDED.
+SECTOR_TECHS_APPENDED = (
+    "antimatter_production",  # 2026-12-16: Antimatter-Catalyzed Fusion and Antimatter Upper Stages need it
+)
+
+# How many of SECTOR_TECHS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
+COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {}
+
 # The researchable technologies added after the alphabetical numbering was first saved, numbered after every other
 # in this order (research_catalog), so a new technology moves no number a save holds. A new one goes at the end, and
 # the version before it gets a COMPATIBLE_VERSIONS entry.
@@ -2310,7 +2330,7 @@ RESEARCH_APPENDED = (
 )
 
 # How many of RESEARCH_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {}
+COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1}
 
 # ---------------------------------------------------------------------------
 # Temperament (§ 5.3): what the executive's personality traits and ideology say about the firm

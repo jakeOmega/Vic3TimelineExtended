@@ -890,7 +890,8 @@ class TransitTest(unittest.TestCase):
         self.assertIn("sr_launch_has_antimatter = yes", fusion)
         self.assertIn("modifier:country_sr_drive_torch_bool = yes", fusion)
         self.assertIn("modifier:country_sr_drive_antimatter_bool = yes", antimatter)
-        self.assertIn("building_antimatter_facility", antimatter)
+        # The drive runs on Antimatter Yards, which buy the good (2026-12), not on a built Facility.
+        self.assertIn("has_active_production_method = pm_sr_space_command_antimatter_yards", antimatter)
         for body in (fusion, antimatter):
             self.assertNotIn("has_technology_researched", body)
 

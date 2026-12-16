@@ -984,21 +984,33 @@ class Plan:
 
     def compatible_versions(self) -> list[int]:
         """The earlier versions the present numbering strictly extends (cfg.COMPATIBLE_VERSIONS: each with the count
-        of laws it numbered; cfg.COMPATIBLE_RESEARCH_APPENDED: how many of cfg.RESEARCH_APPENDED it numbered, none
-        when unlisted), each checked: the present lists with the laws and the appended technologies cut to those
-        counts hash to it, so every other list is unchanged and laws and technologies were only appended to. An entry
+        of laws it numbered; cfg.COMPATIBLE_RESEARCH_APPENDED, cfg.COMPATIBLE_GOODS_APPENDED and
+        cfg.COMPATIBLE_SECTOR_TECHS_APPENDED: how many of each appended list it numbered, none when unlisted), each
+        checked: the present lists with the laws and each appended list cut to those counts hash to it, so every other list is unchanged and laws and technologies were only appended to. An entry
         that is not is left out, so a save stamped with it is treated as any other old version (the safe side);
         test_gen_private_actors.py fails on such an entry in the mod's own tree, so it is dropped from the config too."""
         current = self.version()
         appended = sum(1 for t in self.research if t.key in cfg.RESEARCH_APPENDED)
+        appended_goods = sum(1 for g in self.goods if g in cfg.GOODS_APPENDED)
 
         def research(version):
             later = appended - cfg.COMPATIBLE_RESEARCH_APPENDED.get(version, 0)
             return self.research[:len(self.research) - later] if later > 0 else self.research
 
+        def goods(version):
+            later = appended_goods - cfg.COMPATIBLE_GOODS_APPENDED.get(version, 0)
+            return self.goods[:len(self.goods) - later] if later > 0 else self.goods
+
+        appended_techs = sum(1 for t in self.techs if t in cfg.SECTOR_TECHS_APPENDED)
+
+        def techs(version):
+            later = appended_techs - cfg.COMPATIBLE_SECTOR_TECHS_APPENDED.get(version, 0)
+            return self.techs[:len(self.techs) - later] if later > 0 else self.techs
+
         return sorted(version for version, count in cfg.COMPATIBLE_VERSIONS.items()
                       if 0 < count <= len(self.laws) and version != current
-                      and dataclasses.replace(self, laws=self.laws[:count], research=research(version)).version()
+                      and dataclasses.replace(self, laws=self.laws[:count], research=research(version),
+                                              goods=goods(version), techs=techs(version)).version()
                       == version)
 
     def input_maker(self, building: str) -> str:
@@ -1220,7 +1232,8 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
         if not movement.startswith("movement_"):
             raise ValueError(f"{movement}: organize_loc files the movement money's names by "
                              f"{MOVEMENT_MONEY_PREFIX}movement_")
-    techs = sorted({t for s in sectors for t in s.techs})
+    techs = sorted({t for s in sectors for t in s.techs} - set(cfg.SECTOR_TECHS_APPENDED))
+    techs += [t for t in cfg.SECTOR_TECHS_APPENDED if any(t in s.techs for s in sectors)]
     research = research_catalog(data)
     known = {t.key for t in research}
     for s in sectors:
@@ -1234,7 +1247,9 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
     for ig in cfg.IG_BUSINESS:
         if ig not in igs:
             raise ValueError(f"IG_BUSINESS names {ig}, which is no interest group type")
-    return Plan(sectors, sorted(g for g in data.goods if g not in cfg.GOODS_NOT_NUMBERED), techs, law_catalog(data),
+    goods = sorted(g for g in data.goods if g not in cfg.GOODS_NOT_NUMBERED and g not in cfg.GOODS_APPENDED)
+    goods += [g for g in cfg.GOODS_APPENDED if g in data.goods and g not in cfg.GOODS_NOT_NUMBERED]
+    return Plan(sectors, goods, techs, law_catalog(data),
                 tuple(data.personality_traits()), tuple(data.character_ideologies()), registered_types(root),
                 entity_loc(root), igs, research, era_costs, buildings,
                 untradeable=frozenset(g for g in data.goods if _unwrap(_body(data.goods, g).get("tradeable")) == "no"),

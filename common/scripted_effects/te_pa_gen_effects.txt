@@ -179,7 +179,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 22 }
+		set_variable = { name = te_pa_g_tech_count value = 23 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = conveyors N = 45 R = 90 }
@@ -201,6 +201,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = fusion_batteries N = 67 R = 140 }
 	}
 	else_if = {
@@ -1262,7 +1263,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 20 }
+		set_variable = { name = te_pa_g_tech_count value = 21 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
 		te_pa_gen_tech_check = { TECH = advanced_military_aircraft N = 5 R = 12 }
 		te_pa_gen_tech_check = { TECH = guided_missiles N = 73 R = 150 }
@@ -1281,6 +1282,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
 		te_pa_gen_tech_check = { TECH = space_colonization N = 142 R = 321 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = space_elevator N = 143 R = 322 }
 		te_pa_gen_tech_check = { TECH = von_neumann_machines N = 165 R = 362 }
 	}
@@ -1469,7 +1471,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 33 }
+		set_variable = { name = te_pa_g_tech_count value = 34 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = rifling N = 132 R = 296 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
@@ -1502,6 +1504,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = programmable_matter N = 121 R = 275 }
 	}
 	else_if = {
@@ -1625,7 +1628,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 13 }
+		set_variable = { name = te_pa_g_tech_count value = 14 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
 		te_pa_gen_tech_check = { TECH = advanced_military_aircraft N = 5 R = 12 }
 		te_pa_gen_tech_check = { TECH = guided_missiles N = 73 R = 150 }
@@ -1639,6 +1642,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_agriculture_1 }
@@ -4403,7 +4407,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 22 }
+		set_variable = { name = te_pa_g_tech_count value = 23 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = conveyors N = 45 R = 90 }
@@ -4425,6 +4429,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = fusion_batteries N = 67 R = 140 }
 	}
 	else_if = {
@@ -5791,7 +5796,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 30 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = rifling N = 132 R = 296 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
@@ -5820,6 +5825,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = programmable_matter N = 121 R = 275 }
 	}
 	else_if = {
@@ -11930,7 +11936,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 30 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = rifling N = 132 R = 296 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
@@ -11959,6 +11965,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = programmable_matter N = 121 R = 275 }
 	}
 	else_if = {
@@ -12852,7 +12859,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 18 }
+		set_variable = { name = te_pa_g_tech_count value = 19 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
 		te_pa_gen_tech_check = { TECH = advanced_military_aircraft N = 5 R = 12 }
 		te_pa_gen_tech_check = { TECH = guided_missiles N = 73 R = 150 }
@@ -12869,6 +12876,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
 		te_pa_gen_tech_check = { TECH = orbital_manufacturing N = 111 R = 247 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = molecular_assemblers N = 103 R = 225 }
 		te_pa_gen_tech_check = { TECH = programmable_matter N = 121 R = 275 }
 	}
@@ -16455,7 +16463,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 28 }
+		set_variable = { name = te_pa_g_tech_count value = 29 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = conveyors N = 45 R = 90 }
@@ -16483,6 +16491,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = swarm_technology N = 153 R = 338 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = fusion_batteries N = 67 R = 140 }
 	}
 	else_if = {
@@ -16635,7 +16644,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 13 }
+		set_variable = { name = te_pa_g_tech_count value = 14 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
 		te_pa_gen_tech_check = { TECH = advanced_military_aircraft N = 5 R = 12 }
 		te_pa_gen_tech_check = { TECH = guided_missiles N = 73 R = 150 }
@@ -16649,6 +16658,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_rosen_association }
@@ -18419,7 +18429,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 17 }
+		set_variable = { name = te_pa_g_tech_count value = 18 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
 		te_pa_gen_tech_check = { TECH = advanced_military_aircraft N = 5 R = 12 }
 		te_pa_gen_tech_check = { TECH = guided_missiles N = 73 R = 150 }
@@ -18435,6 +18445,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
 		te_pa_gen_tech_check = { TECH = space_colonization N = 142 R = 321 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = space_elevator N = 143 R = 322 }
 		te_pa_gen_tech_check = { TECH = von_neumann_machines N = 165 R = 362 }
 	}
@@ -19665,7 +19676,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 18 }
+		set_variable = { name = te_pa_g_tech_count value = 19 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
 		te_pa_gen_tech_check = { TECH = advanced_military_aircraft N = 5 R = 12 }
 		te_pa_gen_tech_check = { TECH = guided_missiles N = 73 R = 150 }
@@ -19682,6 +19693,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
 		te_pa_gen_tech_check = { TECH = orbital_manufacturing N = 111 R = 247 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 		te_pa_gen_tech_check = { TECH = molecular_assemblers N = 103 R = 225 }
 		te_pa_gen_tech_check = { TECH = programmable_matter N = 121 R = 275 }
 	}
@@ -21061,7 +21073,7 @@ te_pa_gen_assess = {
 		if = {
 			limit = { var:te_pa_g_in_main ?= 16 }  # building_antimatter_engine
 			te_pa_gen_read_good = { SLOT = in1 GOOD = advanced_materials IDX = 1 }
-			te_pa_gen_read_good = { SLOT = in2 GOOD = electronic_components IDX = 17 }
+			te_pa_gen_read_good = { SLOT = in2 GOOD = antimatter IDX = 68 }
 		}
 		else = {  # building_aerospace_industry
 			te_pa_gen_read_good = { SLOT = in1 GOOD = engines IDX = 18 }
@@ -21077,7 +21089,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 13 }
+		set_variable = { name = te_pa_g_tech_count value = 14 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
 		te_pa_gen_tech_check = { TECH = advanced_military_aircraft N = 5 R = 12 }
 		te_pa_gen_tech_check = { TECH = guided_missiles N = 73 R = 150 }
@@ -21091,6 +21103,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = compact_fusion_reactors N = 39 R = 80 }
+		te_pa_gen_tech_check = { TECH = antimatter_production N = 170 R = 29 }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_zastava }
@@ -21443,6 +21456,7 @@ te_pa_gen_tech_cache = {
 	te_pa_gen_tech_cache_one = { TECH = watertube_boiler N = 167 }
 	te_pa_gen_tech_cache_one = { TECH = wireless_internet N = 168 }
 	te_pa_gen_tech_cache_one = { TECH = world_wide_web N = 169 }
+	te_pa_gen_tech_cache_one = { TECH = antimatter_production N = 170 }
 }
 
 # Scope: a company. Its stances on the covered laws (te_pa_gen_stance_<law>), with the index of the law each
@@ -112043,6 +112057,7 @@ te_pa_gen_tariff_set = {
 	if = { limit = { var:$VAR$ ?= 1 } te_pa_tariff_set_good = { GOOD = advanced_materials LEVEL = $LEVEL$ } }
 	else_if = { limit = { var:$VAR$ ?= 2 } te_pa_tariff_set_good = { GOOD = aeroplanes LEVEL = $LEVEL$ } }
 	else_if = { limit = { var:$VAR$ ?= 3 } te_pa_tariff_set_good = { GOOD = ammunition LEVEL = $LEVEL$ } }
+	else_if = { limit = { var:$VAR$ ?= 68 } te_pa_tariff_set_good = { GOOD = antimatter LEVEL = $LEVEL$ } }
 	else_if = { limit = { var:$VAR$ ?= 4 } te_pa_tariff_set_good = { GOOD = artillery LEVEL = $LEVEL$ } }
 	else_if = { limit = { var:$VAR$ ?= 5 } te_pa_tariff_set_good = { GOOD = automobiles LEVEL = $LEVEL$ } }
 	else_if = { limit = { var:$VAR$ ?= 6 } te_pa_tariff_set_good = { GOOD = clippers LEVEL = $LEVEL$ } }
@@ -116139,6 +116154,10 @@ te_pa_gen_steal_find = {
 		limit = { var:te_pa_sp_cand ?= 368 }
 		te_pa_steal_find = { TECH = world_wide_web }
 	}
+	else_if = {
+		limit = { var:te_pa_sp_cand ?= 29 }
+		te_pa_steal_find = { TECH = antimatter_production }
+	}
 }
 
 # Scope: a company, its turn (te_pa_do_steal), with te_pa_sp_tech the technology found: the theft's literal
@@ -116988,6 +117007,11 @@ te_pa_gen_steal_grant = {
 		limit = { var:te_pa_sp_tech ?= 368 }
 		owner = { add_technology_progress = { technology = world_wide_web progress = 5250 } }
 		set_variable = { name = te_pa_sp_amt value = 5250 }
+	}
+	else_if = {
+		limit = { var:te_pa_sp_tech ?= 29 }
+		owner = { add_technology_progress = { technology = antimatter_production progress = 75000 } }
+		set_variable = { name = te_pa_sp_amt value = 75000 }
 	}
 }
 

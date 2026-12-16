@@ -80,6 +80,8 @@ te_tax_gen_draft_init = {
 		set_variable = { name = te_tax_dr_exp_aeroplanes value = -99 }
 		set_variable = { name = te_tax_dr_imp_ammunition value = -99 }
 		set_variable = { name = te_tax_dr_exp_ammunition value = -99 }
+		set_variable = { name = te_tax_dr_imp_antimatter value = -99 }
+		set_variable = { name = te_tax_dr_exp_antimatter value = -99 }
 		set_variable = { name = te_tax_dr_imp_artillery value = -99 }
 		set_variable = { name = te_tax_dr_exp_artillery value = -99 }
 		set_variable = { name = te_tax_dr_imp_automobiles value = -99 }
@@ -283,6 +285,8 @@ te_tax_gen_draft_from_bill = {
 		set_variable = { name = te_tax_dr_exp_aeroplanes value = var:te_tax_bl_exp_aeroplanes }
 		set_variable = { name = te_tax_dr_imp_ammunition value = var:te_tax_bl_imp_ammunition }
 		set_variable = { name = te_tax_dr_exp_ammunition value = var:te_tax_bl_exp_ammunition }
+		set_variable = { name = te_tax_dr_imp_antimatter value = var:te_tax_bl_imp_antimatter }
+		set_variable = { name = te_tax_dr_exp_antimatter value = var:te_tax_bl_exp_antimatter }
 		set_variable = { name = te_tax_dr_imp_artillery value = var:te_tax_bl_imp_artillery }
 		set_variable = { name = te_tax_dr_exp_artillery value = var:te_tax_bl_exp_artillery }
 		set_variable = { name = te_tax_dr_imp_automobiles value = var:te_tax_bl_imp_automobiles }
@@ -410,6 +414,8 @@ te_tax_gen_draft_from_bill = {
 		set_variable = { name = te_tax_dr_exp_aeroplanes value = -99 }
 		set_variable = { name = te_tax_dr_imp_ammunition value = -99 }
 		set_variable = { name = te_tax_dr_exp_ammunition value = -99 }
+		set_variable = { name = te_tax_dr_imp_antimatter value = -99 }
+		set_variable = { name = te_tax_dr_exp_antimatter value = -99 }
 		set_variable = { name = te_tax_dr_imp_artillery value = -99 }
 		set_variable = { name = te_tax_dr_exp_artillery value = -99 }
 		set_variable = { name = te_tax_dr_imp_automobiles value = -99 }
@@ -604,6 +610,8 @@ te_tax_gen_draft_clear = {
 		remove_variable = te_tax_dr_exp_aeroplanes
 		remove_variable = te_tax_dr_imp_ammunition
 		remove_variable = te_tax_dr_exp_ammunition
+		remove_variable = te_tax_dr_imp_antimatter
+		remove_variable = te_tax_dr_exp_antimatter
 		remove_variable = te_tax_dr_imp_artillery
 		remove_variable = te_tax_dr_exp_artillery
 		remove_variable = te_tax_dr_imp_automobiles
@@ -815,6 +823,8 @@ te_tax_gen_bill_from_draft = {
 		set_variable = { name = te_tax_bl_exp_aeroplanes value = var:te_tax_dr_exp_aeroplanes }
 		set_variable = { name = te_tax_bl_imp_ammunition value = var:te_tax_dr_imp_ammunition }
 		set_variable = { name = te_tax_bl_exp_ammunition value = var:te_tax_dr_exp_ammunition }
+		set_variable = { name = te_tax_bl_imp_antimatter value = var:te_tax_dr_imp_antimatter }
+		set_variable = { name = te_tax_bl_exp_antimatter value = var:te_tax_dr_exp_antimatter }
 		set_variable = { name = te_tax_bl_imp_artillery value = var:te_tax_dr_imp_artillery }
 		set_variable = { name = te_tax_bl_exp_artillery value = var:te_tax_dr_exp_artillery }
 		set_variable = { name = te_tax_bl_imp_automobiles value = var:te_tax_dr_imp_automobiles }
@@ -1090,6 +1100,8 @@ te_tax_gen_bill_clear = {
 		remove_variable = te_tax_bl_exp_aeroplanes
 		remove_variable = te_tax_bl_imp_ammunition
 		remove_variable = te_tax_bl_exp_ammunition
+		remove_variable = te_tax_bl_imp_antimatter
+		remove_variable = te_tax_bl_exp_antimatter
 		remove_variable = te_tax_bl_imp_artillery
 		remove_variable = te_tax_bl_exp_artillery
 		remove_variable = te_tax_bl_imp_automobiles
@@ -1222,6 +1234,8 @@ te_tax_gen_customs_drop_draft = {
 	set_variable = { name = te_tax_dr_exp_aeroplanes value = -99 }
 	set_variable = { name = te_tax_dr_imp_ammunition value = -99 }
 	set_variable = { name = te_tax_dr_exp_ammunition value = -99 }
+	set_variable = { name = te_tax_dr_imp_antimatter value = -99 }
+	set_variable = { name = te_tax_dr_exp_antimatter value = -99 }
 	set_variable = { name = te_tax_dr_imp_artillery value = -99 }
 	set_variable = { name = te_tax_dr_exp_artillery value = -99 }
 	set_variable = { name = te_tax_dr_imp_automobiles value = -99 }
@@ -1349,6 +1363,8 @@ te_tax_gen_customs_drop_bill = {
 	set_variable = { name = te_tax_bl_exp_aeroplanes value = -99 }
 	set_variable = { name = te_tax_bl_imp_ammunition value = -99 }
 	set_variable = { name = te_tax_bl_exp_ammunition value = -99 }
+	set_variable = { name = te_tax_bl_imp_antimatter value = -99 }
+	set_variable = { name = te_tax_bl_exp_antimatter value = -99 }
 	set_variable = { name = te_tax_bl_imp_artillery value = -99 }
 	set_variable = { name = te_tax_bl_exp_artillery value = -99 }
 	set_variable = { name = te_tax_bl_imp_automobiles value = -99 }
@@ -1588,6 +1604,8 @@ te_tax_gen_supersede_a = {
 				if = { limit = { var:te_tax_bl_exp_aeroplanes >= -3 var:te_tax_pa_exp_aeroplanes >= -3 } set_variable = { name = te_tax_pa_exp_aeroplanes value = -99 } }
 				if = { limit = { var:te_tax_bl_imp_ammunition >= -3 var:te_tax_pa_imp_ammunition >= -3 } set_variable = { name = te_tax_pa_imp_ammunition value = -99 } }
 				if = { limit = { var:te_tax_bl_exp_ammunition >= -3 var:te_tax_pa_exp_ammunition >= -3 } set_variable = { name = te_tax_pa_exp_ammunition value = -99 } }
+				if = { limit = { var:te_tax_bl_imp_antimatter >= -3 var:te_tax_pa_imp_antimatter >= -3 } set_variable = { name = te_tax_pa_imp_antimatter value = -99 } }
+				if = { limit = { var:te_tax_bl_exp_antimatter >= -3 var:te_tax_pa_exp_antimatter >= -3 } set_variable = { name = te_tax_pa_exp_antimatter value = -99 } }
 				if = { limit = { var:te_tax_bl_imp_artillery >= -3 var:te_tax_pa_imp_artillery >= -3 } set_variable = { name = te_tax_pa_imp_artillery value = -99 } }
 				if = { limit = { var:te_tax_bl_exp_artillery >= -3 var:te_tax_pa_exp_artillery >= -3 } set_variable = { name = te_tax_pa_exp_artillery value = -99 } }
 				if = { limit = { var:te_tax_bl_imp_automobiles >= -3 var:te_tax_pa_imp_automobiles >= -3 } set_variable = { name = te_tax_pa_imp_automobiles value = -99 } }
@@ -1841,6 +1859,8 @@ te_tax_gen_supersede_b = {
 				if = { limit = { var:te_tax_bl_exp_aeroplanes >= -3 var:te_tax_pb_exp_aeroplanes >= -3 } set_variable = { name = te_tax_pb_exp_aeroplanes value = -99 } }
 				if = { limit = { var:te_tax_bl_imp_ammunition >= -3 var:te_tax_pb_imp_ammunition >= -3 } set_variable = { name = te_tax_pb_imp_ammunition value = -99 } }
 				if = { limit = { var:te_tax_bl_exp_ammunition >= -3 var:te_tax_pb_exp_ammunition >= -3 } set_variable = { name = te_tax_pb_exp_ammunition value = -99 } }
+				if = { limit = { var:te_tax_bl_imp_antimatter >= -3 var:te_tax_pb_imp_antimatter >= -3 } set_variable = { name = te_tax_pb_imp_antimatter value = -99 } }
+				if = { limit = { var:te_tax_bl_exp_antimatter >= -3 var:te_tax_pb_exp_antimatter >= -3 } set_variable = { name = te_tax_pb_exp_antimatter value = -99 } }
 				if = { limit = { var:te_tax_bl_imp_artillery >= -3 var:te_tax_pb_imp_artillery >= -3 } set_variable = { name = te_tax_pb_imp_artillery value = -99 } }
 				if = { limit = { var:te_tax_bl_exp_artillery >= -3 var:te_tax_pb_exp_artillery >= -3 } set_variable = { name = te_tax_pb_exp_artillery value = -99 } }
 				if = { limit = { var:te_tax_bl_imp_automobiles >= -3 var:te_tax_pb_imp_automobiles >= -3 } set_variable = { name = te_tax_pb_imp_automobiles value = -99 } }
