@@ -3396,7 +3396,7 @@ types te_pa_movement_types
 			text = "te_pa_pv_card_eb"
 		}
 		te_pa_line = {
-			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ent'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 			tooltip = "te_pa_pv_card_om_org_tt"
 			text = "te_pa_pv_card_om"
 		}
