@@ -7164,4 +7164,4 @@ Colonies).
       the holder's page shows None. A firm that closes ends its colonies (267) with its record.
 1386. **Balance.** Is the bill (100 Launch Capacity a week a module level, the first level of each colony counted too)
       affordable for a firm of the industries that would want it, and is +3% a colony worth it? All first guesses
-      (`te_pa_sp_values.txt`, `private_actors_config.NUMBERS["sponsor_throughput"]`).
+      (`te_pa_spc_values.txt`, `private_actors_config.NUMBERS["sponsor_throughput"]`).

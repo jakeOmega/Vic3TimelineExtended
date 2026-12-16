@@ -2836,10 +2836,10 @@ types te_pa_window_types
 	}
 
 	### Corporate colonies (private_actors.md § Sponsored Colonies): the
-	### colonies the firm sponsors, from its row (te_pa_sp_firm_refresh): their
+	### colonies the firm sponsors, from its row (te_pa_spc_firm_refresh): their
 	### count and the quarter's bill, a missed payment, its Off-World Contracts
-	### and its perk, then each colony's name (te_pa_sp_colony_lines,
-	### te_pa_sp_generated.gui). Shown while it sponsors any.
+	### and its perk, then each colony's name (te_pa_spc_colony_lines,
+	### te_pa_spc_generated.gui). Shown while it sponsors any.
 	type te_pa_page_sponsored = flowcontainer {
 		visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_n'), '(CFixedPoint)0' )]"
 		direction = vertical
@@ -2851,39 +2851,39 @@ types te_pa_window_types
 				text = "te_pa_det_sponsored_sub"
 			}
 			blockoverride "heading_right" {
-				tooltip = "te_pa_sp_count_tt"
-				text = "te_pa_sp_count"
+				tooltip = "te_pa_spc_count_tt"
+				text = "te_pa_spc_count"
 			}
 		}
 		te_pa_line = {
-			tooltip = "te_pa_sp_bill_tt"
-			text = "te_pa_sp_bill_line"
+			tooltip = "te_pa_spc_bill_tt"
+			text = "te_pa_spc_bill_line"
 		}
 		te_pa_line = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_unpaid'), '(CFixedPoint)0' )]"
-			text = "te_pa_sp_unpaid_line"
+			text = "te_pa_spc_unpaid_line"
 		}
 		te_pa_line = {
-			tooltip = "te_pa_sp_contracts_tt"
-			text = "te_pa_sp_contracts_line"
+			tooltip = "te_pa_spc_contracts_tt"
+			text = "te_pa_spc_contracts_line"
 		}
 		te_pa_line = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_kind'), '(CFixedPoint)1' )]"
-			text = "te_pa_sp_perk_lab_line"
+			text = "te_pa_spc_perk_lab_line"
 		}
 		te_pa_line = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_kind'), '(CFixedPoint)2' )]"
-			text = "te_pa_sp_perk_cartel_line"
+			text = "te_pa_spc_perk_cartel_line"
 		}
 		te_pa_line = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_kind'), '(CFixedPoint)3' )]"
-			text = "te_pa_sp_perk_conn_line"
+			text = "te_pa_spc_perk_conn_line"
 		}
 		te_pa_line = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_kind'), '(CFixedPoint)4' )]"
-			text = "te_pa_sp_perk_stand_line"
+			text = "te_pa_spc_perk_stand_line"
 		}
-		te_pa_sp_colony_lines = {}
+		te_pa_spc_colony_lines = {}
 	}
 
 	### The third pass's Favor (te_pa_favor_effects.txt, F3 and F5): calling in

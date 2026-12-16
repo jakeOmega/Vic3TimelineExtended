@@ -83,8 +83,8 @@ DISPLAY_OUT = Path("common/script_values/sr_sites_display_generated.txt")
 BUILDINGS_OUT = Path("common/buildings/sr_site_buildings_generated.txt")
 CUSTOM_LOC_OUT = Path("common/customizable_localization/sr_sites_generated_custom_loc.txt")
 GUI_OUT = Path("gui/journal_entry_widgets/sr_sites_generated_rows.gui")
-# Corporate colonies: a firm page's Sponsored Colonies lines (te_pa_sp_colony_lines).
-SPONSOR_GUI_OUT = Path("gui/te_pa_sp_generated.gui")
+# Corporate colonies: a firm page's Sponsored Colonies lines (te_pa_spc_colony_lines).
+SPONSOR_GUI_OUT = Path("gui/te_pa_spc_generated.gui")
 # Each colony's banner on its page, colony_banner_<key>.dds: cut from its founding event's picture
 # by scripts/image_pipeline/gen_colony_banners.py, which writes them here.
 COLONY_BANNER_DIR = "gfx/interface/illustrations/space_race"
@@ -6185,10 +6185,10 @@ def render_custom_loc() -> str:
              ("sr_rising_site_name", "sr_rising_site"),
              # The top-bar alerts on colony autonomy (te_space_race_alerts.txt).
              *[(f"sr_aut_alert_{kind}_name", f"sr_aut_alert_{kind}_site") for kind, _l, _c in AUTONOMY_ALERTS],
-             # Corporate colonies: a firm's ledger line's world (a container, te_pa_sp_site).
-             ("te_pa_sp_site_name", "te_pa_sp_site")]
+             # Corporate colonies: a firm's ledger line's world (a container, te_pa_spc_site).
+             ("te_pa_spc_site_name", "te_pa_spc_site")]
     for name, var in names:
-        kind = "container" if name == "te_pa_sp_site_name" else "country"
+        kind = "container" if name == "te_pa_spc_site_name" else "country"
         out += [f"{name} = {{", f"\ttype = {kind}", "\trandom_valid = no", ""]
         for site in SITES:
             out += ["\ttext = {",
@@ -7161,24 +7161,24 @@ def plan_outputs(root: Path = ROOT) -> dict[Path, str]:
 # ---------------------------------------------------------------------------
 # A firm of the holder's sponsors one of its colonies: the global sr_site_sponsor_<key> names the firm and
 # sr_site_sponsor_by_<key> the holder it was set under, with a mirror on that holder (sr_sp_firm_<key>) for the page.
-# The hand-written helpers are sr_colony_sponsor_effects.txt and te_pa_sp_effects.txt.
+# The hand-written helpers are sr_colony_sponsor_effects.txt and te_pa_spc_effects.txt.
 
 def render_sponsor_effects() -> list[str]:
     out = ["# ===== Corporate colonies: the month's check, a firm's colonies ended, its row's lines =====",
-           "# Any scope, the month (sr_sites_global_monthly): each world's sponsorship checked (te_pa_sp_check_at).",
-           "te_pa_sp_check_all = {"]
-    out += [f"\tte_pa_sp_check_at = {{ KEY = {s.key} }}" for s in SITES]
+           "# Any scope, the month (sr_sites_global_monthly): each world's sponsorship checked (te_pa_spc_check_at).",
+           "te_pa_spc_check_all = {"]
+    out += [f"\tte_pa_spc_check_at = {{ KEY = {s.key} }}" for s in SITES]
     out += ["}", "",
-            "# Company scope: every colony this firm sponsors ends (te_pa_sp_firm_quarter, it could not pay twice;",
-            "# te_pa_sp_firm_clear, its record cleared). REASON: the ledger line's verb (267 ended, 269 unpaid).",
-            "te_pa_sp_end_firm_all = {"]
+            "# Company scope: every colony this firm sponsors ends (te_pa_spc_firm_quarter, it could not pay twice;",
+            "# te_pa_spc_firm_clear, its record cleared). REASON: the ledger line's verb (267 ended, 269 unpaid).",
+            "te_pa_spc_end_firm_all = {"]
     for s in SITES:
         out += [f"\tif = {{ limit = {{ global_var:sr_site_sponsor_{s.key} ?= this }} "
                 f"sr_site_sponsor_clear_at = {{ KEY = {s.key} VERB = $VERB$ }} }}"]
     out += ["}", "",
             "# Container scope, a firm's row (scope:te_pa_sync_firm the firm): which colonies it sponsors, one",
-            "# te_pa_r_sp_<key> each (1, or unset), for its page's Sponsored Colonies lines (te_pa_sp_colony_lines).",
-            "te_pa_sp_row_copy = {"]
+            "# te_pa_r_sp_<key> each (1, or unset), for its page's Sponsored Colonies lines (te_pa_spc_colony_lines).",
+            "te_pa_spc_row_copy = {"]
     for s in SITES:
         k = s.key
         out += ["\tif = {",
@@ -7207,11 +7207,11 @@ def render_sponsor_triggers() -> list[str]:
 def render_sponsor_values() -> list[str]:
     out = ["# ===== Corporate colonies =====",
            "# Company scope. The colonies this firm sponsors.",
-           "te_pa_sp_n_value = {", "\tvalue = 0"]
+           "te_pa_spc_n_value = {", "\tvalue = 0"]
     out += [f"\tif = {{ limit = {{ global_var:sr_site_sponsor_{s.key} ?= this }} add = 1 }}" for s in SITES]
     out += ["}",
-            "# Company scope. Their module levels, each colony's first counted too (te_pa_sp_bill_value).",
-            "te_pa_sp_levels_value = {", "\tvalue = 0"]
+            "# Company scope. Their module levels, each colony's first counted too (te_pa_spc_bill_value).",
+            "te_pa_spc_levels_value = {", "\tvalue = 0"]
     out += [f"\tif = {{ limit = {{ global_var:sr_site_sponsor_{s.key} ?= this }} "
             f"add = {{ value = sr_site_extra_levels_{s.key} add = 1 }} }}" for s in SITES]
     out += ["}",
@@ -7227,10 +7227,10 @@ def render_sponsor_values() -> list[str]:
 def render_sponsor_gui() -> str:
     out = [HEADER.rstrip("\n"),
            "### Corporate colonies: a firm page's Sponsored Colonies lines (te_pa_page_holdings, te_pa_window.gui),",
-           "### one a world, shown while its row's te_pa_r_sp_<key> is set (te_pa_sp_row_copy). The datacontext is the",
+           "### one a world, shown while its row's te_pa_r_sp_<key> is set (te_pa_spc_row_copy). The datacontext is the",
            "### firm's row (ScriptContainer).",
-           "types te_pa_sp_generated {",
-           "\ttype te_pa_sp_colony_lines = flowcontainer {",
+           "types te_pa_spc_generated {",
+           "\ttype te_pa_spc_colony_lines = flowcontainer {",
            "\t\tdirection = vertical",
            "\t\tignoreinvisible = yes",
            ""]

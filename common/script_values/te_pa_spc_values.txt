@@ -1,0 +1,98 @@
+﻿# ---------------------------------------------------------------------------
+# Private Actors: Sponsored Colonies (te_pa_spc_effects.txt; private_actors.md § Sponsored Colonies)
+# ---------------------------------------------------------------------------
+
+# The colonies a firm's Off-World Contracts and perk count, at most (the doc's "min(count, 3)").
+te_pa_spc_units_max = 3
+# Quarters running a firm can miss the bill before its colonies end.
+te_pa_spc_unpaid_limit = 2
+# The share of its colonies' specializations a sponsored colony keeps working for its holder (the rest is the
+# firm's; sr_site_charter_factor_<key>). A charter's cut, where there is one, is taken instead, never both.
+sr_sponsor_share = { value = 0.8 }
+# The share of the colonies' upkeep the firm pays (1: all of it).
+te_pa_spc_bill_share = 1
+# The perks a unit (a colony, at most te_pa_spc_units_max): the Laboratory or the cartel ceiling, Connections a year,
+# resting Standing. First guesses, on the play-test list.
+te_pa_spc_perk_lab = 5
+te_pa_spc_perk_cartel = 5
+te_pa_spc_perk_conn_year = 3
+te_pa_spc_perk_stand = 3
+
+# Company scope.
+te_pa_spc_units_value = {
+	value = te_pa_spc_n_value
+	max = te_pa_spc_units_max
+}
+
+# Company scope. A quarter's bill, pounds: the colonies' module levels (each colony's first counted too,
+# te_pa_spc_levels_value), at the colonies' upkeep in Launch Capacity a week a level (sr_ccost_upkeep_lc), for 13
+# weeks, at Launch Capacity's price in its home market (sr_launch_capacity_unit_price), times te_pa_spc_bill_share.
+te_pa_spc_bill_value = {
+	value = te_pa_spc_levels_value
+	multiply = sr_ccost_upkeep_lc
+	multiply = 13
+	owner = { multiply = sr_launch_capacity_unit_price }
+	multiply = te_pa_spc_bill_share
+}
+
+# Company scope. Its perk's units: te_pa_spc_units while its perk is KIND, else 0. The perk and the units are the
+# quarter's (te_pa_spc_firm_refresh).
+te_pa_spc_perk_units_lab = {
+	value = 0
+	if = {
+		limit = { var:te_pa_spc_kind ?= 1 }
+		value = var:te_pa_spc_units
+	}
+}
+te_pa_spc_perk_units_cartel = {
+	value = 0
+	if = {
+		limit = { var:te_pa_spc_kind ?= 2 }
+		value = var:te_pa_spc_units
+	}
+}
+te_pa_spc_perk_units_conn = {
+	value = 0
+	if = {
+		limit = { var:te_pa_spc_kind ?= 3 }
+		value = var:te_pa_spc_units
+	}
+}
+te_pa_spc_perk_units_stand = {
+	value = 0
+	if = {
+		limit = { var:te_pa_spc_kind ?= 4 }
+		value = var:te_pa_spc_units
+	}
+}
+
+# The ceilings' terms (te_pa_ct_terms_lab, te_pa_ct_terms_cartel), Connections' inflow (te_pa_conn_inflow_year) and
+# Standing's resting term (te_pa_sn_sp).
+te_pa_ct_lab_sp_value = {
+	value = te_pa_spc_perk_units_lab
+	multiply = te_pa_spc_perk_lab
+}
+te_pa_ct_cartel_sp_value = {
+	value = te_pa_spc_perk_units_cartel
+	multiply = te_pa_spc_perk_cartel
+}
+te_pa_spc_conn_year_value = {
+	value = te_pa_spc_perk_units_conn
+	multiply = te_pa_spc_perk_conn_year
+}
+te_pa_sn_sp_value = {
+	value = te_pa_spc_perk_units_stand
+	multiply = te_pa_spc_perk_stand
+}
+
+# Country scope, the colony page: 1 while the Sponsor section shows (Private Actors on, simple or full colonies).
+sr_disp_sponsor_shown = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_on = yes
+			sr_colonies_contested_enabled = yes
+		}
+		value = 1
+	}
+}

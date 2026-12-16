@@ -646,7 +646,7 @@ PA_LEDGER = {
     263: ("routine", "begins works on a level it will own"),
     264: ("outcome", "completes a level it owns"),
     265: ("outcome", "stops its works, the unspent money refunded"),
-    # Sponsored Colonies (te_pa_sp_effects.txt, sr_colony_sponsor_effects.txt; 266-269): the state hands a firm a colony
+    # Sponsored Colonies (te_pa_spc_effects.txt, sr_colony_sponsor_effects.txt; 266-269): the state hands a firm a colony
     # to operate or takes it back; the firm misses its upkeep, or gives its colonies up for it.
     266: ("state", "takes on the operation of a colony"),
     267: ("state", "no longer operates a colony"),

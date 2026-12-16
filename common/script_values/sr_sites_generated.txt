@@ -24755,7 +24755,7 @@ sr_window_reach_sedna = {
 
 # ===== Corporate colonies =====
 # Company scope. The colonies this firm sponsors.
-te_pa_sp_n_value = {
+te_pa_spc_n_value = {
 	value = 0
 	if = { limit = { global_var:sr_site_sponsor_valles_marineris ?= this } add = 1 }
 	if = { limit = { global_var:sr_site_sponsor_olympus_mons ?= this } add = 1 }
@@ -24798,8 +24798,8 @@ te_pa_sp_n_value = {
 	if = { limit = { global_var:sr_site_sponsor_daedalus ?= this } add = 1 }
 	if = { limit = { global_var:sr_site_sponsor_imbrium ?= this } add = 1 }
 }
-# Company scope. Their module levels, each colony's first counted too (te_pa_sp_bill_value).
-te_pa_sp_levels_value = {
+# Company scope. Their module levels, each colony's first counted too (te_pa_spc_bill_value).
+te_pa_spc_levels_value = {
 	value = 0
 	if = { limit = { global_var:sr_site_sponsor_valles_marineris ?= this } add = { value = sr_site_extra_levels_valles_marineris add = 1 } }
 	if = { limit = { global_var:sr_site_sponsor_olympus_mons ?= this } add = { value = sr_site_extra_levels_olympus_mons add = 1 } }

@@ -13299,287 +13299,287 @@ sr_aut_alert_break_name = {
 	}
 }
 
-te_pa_sp_site_name = {
+te_pa_spc_site_name = {
 	type = container
 	random_valid = no
 
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 1
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 1
 		}
 		localization_key = sr_site_name_valles_marineris
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 2
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 2
 		}
 		localization_key = sr_site_name_olympus_mons
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 3
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 3
 		}
 		localization_key = sr_site_name_hellas_planitia
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 4
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 4
 		}
 		localization_key = sr_site_name_utopia_planitia
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 5
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 5
 		}
 		localization_key = sr_site_name_arcadia_planitia
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 6
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 6
 		}
 		localization_key = sr_site_name_ceres
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 7
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 7
 		}
 		localization_key = sr_site_name_vesta
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 8
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 8
 		}
 		localization_key = sr_site_name_psyche
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 9
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 9
 		}
 		localization_key = sr_site_name_pallas
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 10
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 10
 		}
 		localization_key = sr_site_name_hygiea
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 11
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 11
 		}
 		localization_key = sr_site_name_io
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 12
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 12
 		}
 		localization_key = sr_site_name_europa
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 13
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 13
 		}
 		localization_key = sr_site_name_ganymede
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 14
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 14
 		}
 		localization_key = sr_site_name_callisto
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 15
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 15
 		}
 		localization_key = sr_site_name_himalia
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 16
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 16
 		}
 		localization_key = sr_site_name_amalthea
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 17
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 17
 		}
 		localization_key = sr_site_name_venus
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 18
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 18
 		}
 		localization_key = sr_site_name_mercury
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 19
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 19
 		}
 		localization_key = sr_site_name_titan
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 20
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 20
 		}
 		localization_key = sr_site_name_enceladus
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 21
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 21
 		}
 		localization_key = sr_site_name_rhea
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 22
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 22
 		}
 		localization_key = sr_site_name_mimas
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 23
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 23
 		}
 		localization_key = sr_site_name_iapetus
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 24
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 24
 		}
 		localization_key = sr_site_name_titania
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 25
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 25
 		}
 		localization_key = sr_site_name_oberon
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 26
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 26
 		}
 		localization_key = sr_site_name_miranda
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 27
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 27
 		}
 		localization_key = sr_site_name_ariel
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 28
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 28
 		}
 		localization_key = sr_site_name_triton
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 29
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 29
 		}
 		localization_key = sr_site_name_proteus
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 30
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 30
 		}
 		localization_key = sr_site_name_pluto
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 31
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 31
 		}
 		localization_key = sr_site_name_eris
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 32
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 32
 		}
 		localization_key = sr_site_name_makemake
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 33
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 33
 		}
 		localization_key = sr_site_name_haumea
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 34
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 34
 		}
 		localization_key = sr_site_name_sedna
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 35
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 35
 		}
 		localization_key = sr_site_name_shackleton
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 36
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 36
 		}
 		localization_key = sr_site_name_peary
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 37
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 37
 		}
 		localization_key = sr_site_name_tranquility
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 38
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 38
 		}
 		localization_key = sr_site_name_marius_hills
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 39
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 39
 		}
 		localization_key = sr_site_name_daedalus
 	}
 	text = {
 		trigger = {
-			has_variable = te_pa_sp_site
-			var:te_pa_sp_site = 40
+			has_variable = te_pa_spc_site
+			var:te_pa_spc_site = 40
 		}
 		localization_key = sr_site_name_imbrium
 	}

@@ -16763,8 +16763,8 @@ te_pa_relief_lift_company_zastava = {
 
 # Corporate colonies (private_actors.md § Sponsored Colonies), one a firm type. te_pa_sponsor_<type>, "<company>
 # Off-World Contracts", is on the firm's home country while the firm sponsors any of its colonies: the throughput of
-# each of its type's building types, country-wide, sponsor_throughput a colony, at most te_pa_sp_units_max colonies
-# (te_pa_gen_sp_apply, from the firm's quarter only, at te_pa_sp_units).
+# each of its type's building types, country-wide, sponsor_throughput a colony, at most te_pa_spc_units_max colonies
+# (te_pa_gen_sp_apply, from the firm's quarter only, at te_pa_spc_units).
 
 te_pa_sponsor_company_a_markwald_and_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds

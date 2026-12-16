@@ -4964,8 +4964,8 @@ RELIEF_MODIFIERS_PREAMBLE = """\
 SPONSOR_MODIFIERS_PREAMBLE = """\
 # Corporate colonies (private_actors.md § Sponsored Colonies), one a firm type. te_pa_sponsor_<type>, "<company>
 # Off-World Contracts", is on the firm's home country while the firm sponsors any of its colonies: the throughput of
-# each of its type's building types, country-wide, sponsor_throughput a colony, at most te_pa_sp_units_max colonies
-# (te_pa_gen_sp_apply, from the firm's quarter only, at te_pa_sp_units).
+# each of its type's building types, country-wide, sponsor_throughput a colony, at most te_pa_spc_units_max colonies
+# (te_pa_gen_sp_apply, from the firm's quarter only, at te_pa_spc_units).
 """
 
 
@@ -5802,9 +5802,9 @@ SPONSOR_PREAMBLE = """\
 # Corporate colonies (private_actors.md § Sponsored Colonies). A firm type's Off-World Contracts
 # (te_pa_gen_modifiers.txt): te_pa_sponsor_<type>, the throughput of its type's building types, country-wide.
 #
-# Scope: a company that sponsors colonies, from the quarter (te_pa_sp_firm_quarter), with its owner as ROOT (an
-# add_modifier's multiplier resolves against ROOT). Replaces the firm's modifier at te_pa_sp_units (the colonies it
-# sponsors, at most te_pa_sp_units_max), which a country variable a type holds (te_pa_spm_<type>), as the relief
+# Scope: a company that sponsors colonies, from the quarter (te_pa_spc_firm_quarter), with its owner as ROOT (an
+# add_modifier's multiplier resolves against ROOT). Replaces the firm's modifier at te_pa_spc_units (the colonies it
+# sponsors, at most te_pa_spc_units_max), which a country variable a type holds (te_pa_spm_<type>), as the relief
 # line's does. te_pa_gen_sp_kind_value is its perk by its main building type (gen_private_actors.SPONSOR_PERKS):
 # 1 Laboratory ceiling, 2 cartel ceiling, 3 Connections, 4 Standing.
 """
@@ -5829,7 +5829,7 @@ def render_sponsor_effects(plan: Plan) -> str:
             f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
             "\t\towner = {",
             f"\t\t\tremove_modifier = {name}",
-            f"\t\t\tset_variable = {{ name = {var} value = scope:te_pa_gen_sp_firm.var:te_pa_sp_units }}",
+            f"\t\t\tset_variable = {{ name = {var} value = scope:te_pa_gen_sp_firm.var:te_pa_spc_units }}",
             "\t\t\tif = {",
             f"\t\t\t\tlimit = {{ var:{var} > 0 }}",
             f"\t\t\t\tadd_modifier = {{ name = {name} multiplier = var:{var} }}",

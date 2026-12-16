@@ -1708,8 +1708,8 @@ te_pa_notices = {
 te_pa_quarter = {
 	# Build Works: the pool's spending through the firms' works over the year rolls (te_pa_wk_effects.txt).
 	te_pa_wk_quarter = yes
-	# Sponsored Colonies: every type's Off-World Contracts off, which each sponsoring firm puts back (te_pa_sp_effects.txt).
-	te_pa_sp_country_quarter = yes
+	# Sponsored Colonies: every type's Off-World Contracts off, which each sponsoring firm puts back (te_pa_spc_effects.txt).
+	te_pa_spc_country_quarter = yes
 	# Country scope, the quarter (scope:te_pa_home): te_pa_cartels again from the firms, as a list a revolution's winner
 	# doesn't inherit and nothing else repairs.
 	if = {
@@ -1953,8 +1953,8 @@ te_pa_quarter = {
 		}
 		# Step 2 of the holding requests: the town's quarter runs once a record (te_pa_rec_effects.txt).
 		te_pa_rec_quarter = { H = town }
-		# Sponsored Colonies: their upkeep paid into the treasury, its Off-World Contracts again (te_pa_sp_effects.txt).
-		te_pa_sp_firm_quarter = yes
+		# Sponsored Colonies: their upkeep paid into the treasury, its Off-World Contracts again (te_pa_spc_effects.txt).
+		te_pa_spc_firm_quarter = yes
 		# Second pass § 6.3: once every holding at home has paid its upkeep, the points, the goal's holding first.
 		te_pa_strength_buy_quarter = yes
 		# Task 9: its concessions abroad, their step and points (from what is left), rivals, Trouble and Involvement
@@ -2181,7 +2181,7 @@ te_pa_accrue = {
 	set_variable = { name = te_pa_sn_employ value = te_pa_sn_employ_value }
 	set_variable = { name = te_pa_sn_wage value = te_pa_sn_wage_value }
 	set_variable = { name = te_pa_sn_price value = te_pa_sn_price_value }
-	# Sponsored Colonies: a firm whose perk is Standing (te_pa_sp_values.txt).
+	# Sponsored Colonies: a firm whose perk is Standing (te_pa_spc_values.txt).
 	set_variable = { name = te_pa_sn_sp value = te_pa_sn_sp_value }
 	set_variable = { name = te_pa_sn_found value = te_pa_sn_found_value }
 	set_variable = { name = te_pa_stand_anchor_now value = te_pa_stand_anchor }
@@ -2588,8 +2588,8 @@ te_pa_row_sync = {
 			# The policy-stance table's Policies line (te_pa_gen_ps_row_copy, generated from POLICY_STANCES).
 			te_pa_gen_ps_row_copy = yes
 			te_pa_ce_row_copy = yes
-			# Sponsored Colonies: its colonies, the bill and the perk (te_pa_sp_effects.txt).
-			te_pa_sp_row_fields = yes
+			# Sponsored Colonies: its colonies, the bill and the perk (te_pa_spc_effects.txt).
+			te_pa_spc_row_fields = yes
 			# Task 8: the relief line and retrenchment, for the detail's lines and the End the Relief Line button.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_left TO = te_pa_r_rl_left }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_weekly_shown TO = te_pa_r_rl_weekly }
@@ -3806,7 +3806,7 @@ te_pa_teardown = {
 	te_pa_gen_cartel_remove_all = yes
 	te_pa_gen_cut_clear = yes
 	# Sponsored Colonies: every type's Off-World Contracts off; the month's check ends the sponsorships themselves.
-	te_pa_sp_country_quarter = yes
+	te_pa_spc_country_quarter = yes
 	if = {
 		limit = { has_variable_list = te_pa_cartels }
 		clear_variable_list = te_pa_cartels
@@ -4373,8 +4373,8 @@ te_pa_month_shift_slot = {
 te_pa_clear_firm = {
 	# Build Works: a works under way stops, its unspent money back to the pool (te_pa_wk_effects.txt).
 	te_pa_wk_end_now = yes
-	# Sponsored Colonies: each colony it sponsors ends, a line each, and its Off-World Contracts go (te_pa_sp_effects.txt).
-	te_pa_sp_firm_clear = yes
+	# Sponsored Colonies: each colony it sponsors ends, a line each, and its Off-World Contracts go (te_pa_spc_effects.txt).
+	te_pa_spc_firm_clear = yes
 	if = {
 		limit = { te_pa_on = yes }
 		te_pa_ledger_firm = { VERB = 13 }

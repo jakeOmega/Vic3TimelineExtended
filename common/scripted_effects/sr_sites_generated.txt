@@ -24619,53 +24619,53 @@ sr_terra_worlds_migrate_once = {
 }
 
 # ===== Corporate colonies: the month's check, a firm's colonies ended, its row's lines =====
-# Any scope, the month (sr_sites_global_monthly): each world's sponsorship checked (te_pa_sp_check_at).
-te_pa_sp_check_all = {
-	te_pa_sp_check_at = { KEY = valles_marineris }
-	te_pa_sp_check_at = { KEY = olympus_mons }
-	te_pa_sp_check_at = { KEY = hellas_planitia }
-	te_pa_sp_check_at = { KEY = utopia_planitia }
-	te_pa_sp_check_at = { KEY = arcadia_planitia }
-	te_pa_sp_check_at = { KEY = ceres }
-	te_pa_sp_check_at = { KEY = vesta }
-	te_pa_sp_check_at = { KEY = psyche }
-	te_pa_sp_check_at = { KEY = pallas }
-	te_pa_sp_check_at = { KEY = hygiea }
-	te_pa_sp_check_at = { KEY = io }
-	te_pa_sp_check_at = { KEY = europa }
-	te_pa_sp_check_at = { KEY = ganymede }
-	te_pa_sp_check_at = { KEY = callisto }
-	te_pa_sp_check_at = { KEY = himalia }
-	te_pa_sp_check_at = { KEY = amalthea }
-	te_pa_sp_check_at = { KEY = venus }
-	te_pa_sp_check_at = { KEY = mercury }
-	te_pa_sp_check_at = { KEY = titan }
-	te_pa_sp_check_at = { KEY = enceladus }
-	te_pa_sp_check_at = { KEY = rhea }
-	te_pa_sp_check_at = { KEY = mimas }
-	te_pa_sp_check_at = { KEY = iapetus }
-	te_pa_sp_check_at = { KEY = titania }
-	te_pa_sp_check_at = { KEY = oberon }
-	te_pa_sp_check_at = { KEY = miranda }
-	te_pa_sp_check_at = { KEY = ariel }
-	te_pa_sp_check_at = { KEY = triton }
-	te_pa_sp_check_at = { KEY = proteus }
-	te_pa_sp_check_at = { KEY = pluto }
-	te_pa_sp_check_at = { KEY = eris }
-	te_pa_sp_check_at = { KEY = makemake }
-	te_pa_sp_check_at = { KEY = haumea }
-	te_pa_sp_check_at = { KEY = sedna }
-	te_pa_sp_check_at = { KEY = shackleton }
-	te_pa_sp_check_at = { KEY = peary }
-	te_pa_sp_check_at = { KEY = tranquility }
-	te_pa_sp_check_at = { KEY = marius_hills }
-	te_pa_sp_check_at = { KEY = daedalus }
-	te_pa_sp_check_at = { KEY = imbrium }
+# Any scope, the month (sr_sites_global_monthly): each world's sponsorship checked (te_pa_spc_check_at).
+te_pa_spc_check_all = {
+	te_pa_spc_check_at = { KEY = valles_marineris }
+	te_pa_spc_check_at = { KEY = olympus_mons }
+	te_pa_spc_check_at = { KEY = hellas_planitia }
+	te_pa_spc_check_at = { KEY = utopia_planitia }
+	te_pa_spc_check_at = { KEY = arcadia_planitia }
+	te_pa_spc_check_at = { KEY = ceres }
+	te_pa_spc_check_at = { KEY = vesta }
+	te_pa_spc_check_at = { KEY = psyche }
+	te_pa_spc_check_at = { KEY = pallas }
+	te_pa_spc_check_at = { KEY = hygiea }
+	te_pa_spc_check_at = { KEY = io }
+	te_pa_spc_check_at = { KEY = europa }
+	te_pa_spc_check_at = { KEY = ganymede }
+	te_pa_spc_check_at = { KEY = callisto }
+	te_pa_spc_check_at = { KEY = himalia }
+	te_pa_spc_check_at = { KEY = amalthea }
+	te_pa_spc_check_at = { KEY = venus }
+	te_pa_spc_check_at = { KEY = mercury }
+	te_pa_spc_check_at = { KEY = titan }
+	te_pa_spc_check_at = { KEY = enceladus }
+	te_pa_spc_check_at = { KEY = rhea }
+	te_pa_spc_check_at = { KEY = mimas }
+	te_pa_spc_check_at = { KEY = iapetus }
+	te_pa_spc_check_at = { KEY = titania }
+	te_pa_spc_check_at = { KEY = oberon }
+	te_pa_spc_check_at = { KEY = miranda }
+	te_pa_spc_check_at = { KEY = ariel }
+	te_pa_spc_check_at = { KEY = triton }
+	te_pa_spc_check_at = { KEY = proteus }
+	te_pa_spc_check_at = { KEY = pluto }
+	te_pa_spc_check_at = { KEY = eris }
+	te_pa_spc_check_at = { KEY = makemake }
+	te_pa_spc_check_at = { KEY = haumea }
+	te_pa_spc_check_at = { KEY = sedna }
+	te_pa_spc_check_at = { KEY = shackleton }
+	te_pa_spc_check_at = { KEY = peary }
+	te_pa_spc_check_at = { KEY = tranquility }
+	te_pa_spc_check_at = { KEY = marius_hills }
+	te_pa_spc_check_at = { KEY = daedalus }
+	te_pa_spc_check_at = { KEY = imbrium }
 }
 
-# Company scope: every colony this firm sponsors ends (te_pa_sp_firm_quarter, it could not pay twice;
-# te_pa_sp_firm_clear, its record cleared). REASON: the ledger line's verb (267 ended, 269 unpaid).
-te_pa_sp_end_firm_all = {
+# Company scope: every colony this firm sponsors ends (te_pa_spc_firm_quarter, it could not pay twice;
+# te_pa_spc_firm_clear, its record cleared). REASON: the ledger line's verb (267 ended, 269 unpaid).
+te_pa_spc_end_firm_all = {
 	if = { limit = { global_var:sr_site_sponsor_valles_marineris ?= this } sr_site_sponsor_clear_at = { KEY = valles_marineris VERB = $VERB$ } }
 	if = { limit = { global_var:sr_site_sponsor_olympus_mons ?= this } sr_site_sponsor_clear_at = { KEY = olympus_mons VERB = $VERB$ } }
 	if = { limit = { global_var:sr_site_sponsor_hellas_planitia ?= this } sr_site_sponsor_clear_at = { KEY = hellas_planitia VERB = $VERB$ } }
@@ -24709,8 +24709,8 @@ te_pa_sp_end_firm_all = {
 }
 
 # Container scope, a firm's row (scope:te_pa_sync_firm the firm): which colonies it sponsors, one
-# te_pa_r_sp_<key> each (1, or unset), for its page's Sponsored Colonies lines (te_pa_sp_colony_lines).
-te_pa_sp_row_copy = {
+# te_pa_r_sp_<key> each (1, or unset), for its page's Sponsored Colonies lines (te_pa_spc_colony_lines).
+te_pa_spc_row_copy = {
 	if = {
 		limit = { global_var:sr_site_sponsor_valles_marineris ?= scope:te_pa_sync_firm }
 		set_variable = { name = te_pa_r_sp_valles_marineris value = 1 }

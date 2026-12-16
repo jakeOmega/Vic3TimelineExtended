@@ -126,7 +126,7 @@ NUMBERS = {
     "relief_lift": 0.1,
     # Corporate colonies (private_actors.md § Sponsored Colonies; the owner, 2026-12-16: "maybe a boost to their relevant
     # space-related PMs"): a firm's Off-World Contracts, the throughput of each of its type's building types,
-    # country-wide, this much a colony it sponsors, at most te_pa_sp_units_max colonies (te_pa_sponsor_<type>). A first
+    # country-wide, this much a colony it sponsors, at most te_pa_spc_units_max colonies (te_pa_sponsor_<type>). A first
     # guess, on the play-test list. The engine has no modifier that cuts one building type's Launch Capacity input, so
     # the cut the owner suggested is this throughput for now.
     "sponsor_throughput": 0.03,

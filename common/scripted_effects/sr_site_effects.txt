@@ -231,7 +231,7 @@ sr_sites_global_monthly = {
 	}
 	# Corporate colonies: each sponsorship checked, ended where its rule, holder or firm is gone
 	# (sr_colony_sponsor_effects.txt). Runs with either rule off too, so the records end.
-	te_pa_sp_check_all = yes
+	te_pa_spc_check_all = yes
 	sr_sites_refresh_players = yes
 }
 
