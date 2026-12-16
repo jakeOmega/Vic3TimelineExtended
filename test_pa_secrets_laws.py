@@ -153,7 +153,9 @@ class CarrierTest(unittest.TestCase):
 
     def test_the_weak_ip_laws_are_the_laboratorys_set(self):
         no_edge = set(re.findall(r"law_type:(\w+)", block(TECH_TRIGGERS, "te_pa_ip_no_edge")))
-        self.assertEqual(no_edge, set(CARRIERS[CEILING]))
+        # Creative Commons opens copyright and leaves patents alone (the owner, 2026-12-16): a laboratory keeps its
+        # edge there, but the law still weakens cartels ("Less strict IP laws should weaken cartels", 2026-12-04).
+        self.assertEqual(no_edge, set(CARRIERS[CEILING]) - {"law_creative_commons"})
         # the size is the laboratory's under the same laws
         lab = float(re.search(r"^te_pa_ceiling_lab_ip = (\d+)", text("common/script_values/te_pa_tech_values.txt"),
                               re.M).group(1))

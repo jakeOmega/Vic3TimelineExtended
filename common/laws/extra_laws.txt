@@ -1236,7 +1236,8 @@ law_creative_commons = {
 		interest_group_ig_intelligentsia_pol_str_mult = 0.1
 		country_bureaucracy_mult = 0.05
 		# Private Actors (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"), a first guess: a
-		# cartel's ceiling (te_pa_ct_cartel_ip_value)
+		# cartel's ceiling (te_pa_ct_cartel_ip_value). Unlike the other two open laws it leaves a laboratory its
+		# edge, since patents stand here (te_pa_ip_no_edge).
 		country_cartel_ceiling_add = -20
 	}
 	ai_enact_weight_modifier = {
