@@ -1,0 +1,13 @@
+# Antimatter as a good: play-test list (2026-12)
+
+What only the game can show about the antimatter good (phase 1). In-game checks don't gate the merge (CLAUDE.md, "In-game checks"). Use a late save, or the QA harness with a country given `antimatter_production`, `aneutronic_fusion`, `space_elevator` and `compact_fusion_reactors`.
+
+| # | Check | Expect | If it fails |
+|---|---|---|---|
+| 1 | Warship module goods (probe) | A country with no other antimatter buyer queues one Antimatter Battleship on the default design and one on a design with high guns and propulsion. `c:TAG.market.mg:antimatter.market_goods_buy_orders`, read weekly, is higher for the second: the engine pays for the modules' `construction_goods`. | Same for both: only the hull's 20 is bought (as supply ships, `scripting_best_practices.md` § supply ships). Move the module antimatter onto the hull and record the lesson. |
+| 2 | Facility income | A Facility level sells its Antimatter and its owner (the country, `ownership_type = self`) is credited: the building's cash reserves and the budget's income from it are not 0. | 0: the owner is not credited; check the building group, as the Nanofabrication Center's. |
+| 3 | Facility levels | A second level from the construction site rebuilds the Facility one level up (`REBUILD = yes`), not two or none. | Wrong level: `test_megastructure_level_up.py`'s rule is wrong for this building. |
+| 4 | Catalyzed fusion | A Fusion Plant with Antimatter on the market switches to Antimatter-Catalyzed Fusion when it pays, and its grid output reads 20,000 a level. | Never picked: the AI ignores it; note the price. |
+| 5 | Antimatter drive | With Space Command on Antimatter Yards, the drive concept and Fleet Destination show antimatter times; on another yards method they don't. | Unchanged: `sr_launch_has_antimatter` reads something else. |
+| 6 | Antimatter Tugs | An Extraplanetary Mine on Antimatter Tugs and Tethered Launch buys 10% of its base Launch Capacity, plus 2 Antimatter a level. | -0.9 read per level: the cut is summed per level; see the logistics self-check. |
+| 7 | Icons | The good, its text icon and the six new methods show their icons, no magenta. | A missing `.dds`. |
