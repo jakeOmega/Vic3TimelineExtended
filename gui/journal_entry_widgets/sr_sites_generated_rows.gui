@@ -26475,24 +26475,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_shackleton'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_shackleton').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_shackleton'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_shackleton'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_shackleton')|0]#!"
 			}
@@ -27258,24 +27240,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_peary'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_peary').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_peary'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_peary'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_peary')|0]#!"
@@ -28043,24 +28007,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_tranquility'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_tranquility').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_tranquility'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_tranquility'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_tranquility')|0]#!"
 			}
@@ -28826,24 +28772,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_marius_hills'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_marius_hills').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_marius_hills'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_marius_hills'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_marius_hills')|0]#!"
@@ -29611,24 +29539,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_daedalus'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_daedalus').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_daedalus'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_daedalus'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_daedalus')|0]#!"
 			}
@@ -30394,24 +30304,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_imbrium'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_imbrium').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_imbrium'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_imbrium'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_imbrium')|0]#!"
@@ -31210,24 +31102,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_venus'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_venus').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_venus'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_venus'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_venus')|0]#!"
 			}
@@ -32010,24 +31884,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_mercury'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_mercury').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_mercury'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_mercury'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_mercury')|0]#!"
 			}
@@ -32793,24 +32649,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_valles_marineris'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_valles_marineris').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_valles_marineris'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_valles_marineris'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_valles_marineris')|0]#!"
@@ -33609,24 +33447,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_olympus_mons'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_olympus_mons').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_olympus_mons'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_olympus_mons'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_olympus_mons')|0]#!"
 			}
@@ -34423,24 +34243,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_hellas_planitia'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_hellas_planitia').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_hellas_planitia'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_hellas_planitia'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_hellas_planitia')|0]#!"
@@ -35239,24 +35041,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_utopia_planitia'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_utopia_planitia').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_utopia_planitia'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_utopia_planitia'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_utopia_planitia')|0]#!"
 			}
@@ -36054,24 +35838,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_arcadia_planitia'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_arcadia_planitia').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_arcadia_planitia'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_arcadia_planitia'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_arcadia_planitia')|0]#!"
 			}
@@ -36820,24 +36586,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ceres'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_ceres').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ceres'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ceres'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_ceres')|0]#!"
 			}
@@ -37570,24 +37318,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_vesta'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_vesta').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_vesta'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_vesta'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_vesta')|0]#!"
@@ -38322,24 +38052,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_psyche'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_psyche').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_psyche'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_psyche'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_psyche')|0]#!"
 			}
@@ -39073,24 +38785,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_pallas'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_pallas').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_pallas'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_pallas'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_pallas')|0]#!"
 			}
@@ -39807,24 +39501,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_hygiea'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_hygiea').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_hygiea'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_hygiea'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_hygiea')|0]#!"
@@ -40558,24 +40234,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_io'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_io').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_io'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_io'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_io')|0]#!"
@@ -41372,24 +41030,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_europa'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_europa').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_europa'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_europa'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_europa')|0]#!"
 			}
@@ -42171,24 +41811,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ganymede'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_ganymede').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ganymede'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ganymede'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_ganymede')|0]#!"
@@ -42972,24 +42594,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_callisto'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_callisto').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_callisto'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_callisto'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_callisto')|0]#!"
 			}
@@ -43707,24 +43311,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_himalia'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_himalia').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_himalia'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_himalia'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_himalia')|0]#!"
 			}
@@ -44441,24 +44027,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_amalthea'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_amalthea').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_amalthea'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_amalthea'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_amalthea')|0]#!"
@@ -45242,24 +44810,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_titan'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_titan').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_titan'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_titan'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_titan')|0]#!"
 			}
@@ -45993,24 +45543,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_enceladus'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_enceladus').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_enceladus'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_enceladus'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_enceladus')|0]#!"
 			}
@@ -46727,24 +46259,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_rhea'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_rhea').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_rhea'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_rhea'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_rhea')|0]#!"
@@ -47463,24 +46977,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_mimas'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_mimas').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_mimas'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_mimas'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_mimas')|0]#!"
 			}
@@ -48197,24 +47693,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_iapetus'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_iapetus').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_iapetus'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_iapetus'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_iapetus')|0]#!"
@@ -48949,24 +48427,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_titania'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_titania').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_titania'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_titania'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_titania')|0]#!"
 			}
@@ -49683,24 +49143,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_oberon'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_oberon').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_oberon'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_oberon'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_oberon')|0]#!"
@@ -50419,24 +49861,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_miranda'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_miranda').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_miranda'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_miranda'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_miranda')|0]#!"
 			}
@@ -51153,24 +50577,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ariel'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_ariel').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ariel'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_ariel'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_ariel')|0]#!"
@@ -51905,24 +51311,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_triton'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_triton').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_triton'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_triton'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_triton')|0]#!"
 			}
@@ -52639,24 +52027,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_proteus'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_proteus').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_proteus'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_proteus'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_proteus')|0]#!"
@@ -53391,24 +52761,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_pluto'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_pluto').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_pluto'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_pluto'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_pluto')|0]#!"
 			}
@@ -54125,24 +53477,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_eris'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_eris').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_eris'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_eris'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_eris')|0]#!"
@@ -54861,24 +54195,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_makemake'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_makemake').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_makemake'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_makemake'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_makemake')|0]#!"
 			}
@@ -55596,24 +54912,6 @@ types sr_sites_generated_rows_types
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End ) ) )]"
 			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_haumea'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_haumea').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_haumea'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_haumea'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
-			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_haumea')|0]#!"
 			}
@@ -56330,24 +55628,6 @@ types sr_sites_generated_rows_types
 				enabled = "[GetScriptedGui('sr_colony_abandon_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_colony_abandon_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_colony_abandon_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_abandon_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End ) ) )]"
-			}
-			blockoverride "sp_firm" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_sedna'), '(CFixedPoint)1' )]"
-				raw_text = "[JournalEntry.GetCountry.MakeScope.Var('sr_sp_firm_sedna').GetCompany.GetName]"
-			}
-			blockoverride "sp_none_visible" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_sedna'), '(CFixedPoint)0' )]"
-			}
-			blockoverride "sp_end_button" {
-				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_sponsored_sedna'), '(CFixedPoint)1' )]"
-				enabled = "[GetScriptedGui('sr_sponsor_end_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_end_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_end_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_end_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End ) ) )]"
-			}
-			blockoverride "sp_pick_button" {
-				enabled = "[GetScriptedGui('sr_sponsor_pick_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				onclick = "[GetScriptedGui('sr_sponsor_pick_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-				tooltip = "[Concatenate( GetScriptedGui('sr_sponsor_pick_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_sponsor_pick_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) ) )]"
 			}
 			blockoverride "def_level" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_def_value_sedna')|0]#!"

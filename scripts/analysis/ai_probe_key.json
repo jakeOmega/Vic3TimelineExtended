@@ -4058,22 +4058,6 @@
    "outcome",
    "stops its works, the unspent money refunded"
   ],
-  "266": [
-   "state",
-   "takes on the operation of a colony"
-  ],
-  "267": [
-   "state",
-   "no longer operates a colony"
-  ],
-  "268": [
-   "outcome",
-   "misses its colonies' upkeep"
-  ],
-  "269": [
-   "outcome",
-   "gives up a colony, unable to pay its upkeep"
-  ],
   "340": [
    "chassis",
    "is organized, and collects dues from its supporters"

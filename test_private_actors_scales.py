@@ -152,7 +152,7 @@ class BoldnessTermsTest(unittest.TestCase):
             self.assertNotIn("te_pa_v_share", values[f"te_pa_bd_{t}_value"], t)
 
 
-SN_TERMS = ("cartel", "town", "climate", "employ", "wage", "price", "sp")
+SN_TERMS = ("cartel", "town", "climate", "employ", "wage", "price")
 
 
 class StandingAnchorTest(unittest.TestCase):

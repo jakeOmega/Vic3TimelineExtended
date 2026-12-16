@@ -782,22 +782,6 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 265 }
 		localization_key = te_pa_ledger_verb_265
 	}
-	text = {
-		trigger = { var:te_pa_l_verb ?= 266 }
-		localization_key = te_pa_ledger_verb_266
-	}
-	text = {
-		trigger = { var:te_pa_l_verb ?= 267 }
-		localization_key = te_pa_ledger_verb_267
-	}
-	text = {
-		trigger = { var:te_pa_l_verb ?= 268 }
-		localization_key = te_pa_ledger_verb_268
-	}
-	text = {
-		trigger = { var:te_pa_l_verb ?= 269 }
-		localization_key = te_pa_ledger_verb_269
-	}
 	# A movement actor's own lines (the chassis design § 7.6; te_pa_ledger_effects.txt lists them), written after the
 	# movement's name: 340-342 its host's (S4's attach and suspend), 343 and 344 its turn's (te_pa_ma_turn).
 	text = {
