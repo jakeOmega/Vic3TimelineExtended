@@ -9660,8 +9660,8 @@
   "de": "Heimatländer können sich ändern"
  },
  "country_longevity_care_banned_bool": {
-  "en": "Longevity Care Banned[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "de": "Langlebigkeitsmedizin verboten[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Banned[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Langlebigkeitsmedizin verboten[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_nd_automatic_answer_bool": {
   "en": "A Strike on Our Cities Is Answered Automatically",
@@ -31764,8 +31764,8 @@
   "de": "\\n\\nDie Spielregel Demografie ist ausgeschaltet: Es läuft keine Volkszählung, daher bewirkt dies nichts."
  },
  "te_demog_census_off_tag": {
-  "en": " #grey (Demographics off)#!",
-  "de": " #grey (Demografie aus)#!"
+  "en": " (Demographics off)#!",
+  "de": " (Demografie aus)#!"
  },
  "te_demog_census_wealth_down": {
   "en": "Census: Deaths by Wealth",
@@ -35751,9 +35751,9 @@
   "en": "#lore The national wealth figures arrive within a year, at the country's yearly update.#!",
   "de": "#lore Die nationalen Vermögenszahlen kommen innerhalb eines Jahres, bei der jährlichen Aktualisierung des Landes.#!"
  },
- "te_demog_wf_replaced_tag": {
-  "en": " #grey (replaced by the census)#!",
-  "de": " #grey (durch die Volkszählung ersetzt)#!"
+ "te_demog_wf_replaced_full": {
+  "en": "#grey $state_working_adult_ratio_add$ (replaced by the census)#!",
+  "de": "#grey $state_working_adult_ratio_add$ (durch die Volkszählung ersetzt)#!"
  },
  "te_demog_wf_womens_desc_full": {
   "en": "How far women's rights and the technologies that free women's time bring women into paid work. The demographic census counts it toward the share of a state's women of working age who work, which reaches the men's share at #v [GetPlayer.MakeScope.ScriptValue('te_demog_k_womens_work_full')|+%0]#! in all. Until the census first counts a state, it applies there as plain $state_working_adult_ratio_add$.",

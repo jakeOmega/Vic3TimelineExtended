@@ -613,6 +613,7 @@ class TestCensusOffNames(unittest.TestCase):
 
     NAME = "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
     DESC = "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+    OPEN = "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]"
 
     @classmethod
     def setUpClass(cls):
@@ -632,11 +633,15 @@ class TestCensusOffNames(unittest.TestCase):
             if name in self.READ_BEYOND_THE_CENSUS:
                 continue
             self.assertTrue(self.loc.get(name, "").endswith(self.NAME), name)
+            # the whole name greys, not just the tag (owner, 2026-12-16)
+            self.assertTrue(self.loc[name].startswith(self.OPEN), name)
             self.assertTrue(self.loc.get(name + "_desc", "").endswith(self.DESC), name + "_desc")
 
     def test_no_other_modifier_carries_the_tag(self):
         """An engine line or a Wealth Concentration term works with the census off, so its name has no tag."""
         tagged = {k for k, v in self.loc.items() if self.NAME in v or self.DESC in v}
+        opened = {k for k, v in self.loc.items() if self.OPEN in v}
+        self.assertEqual(opened, {k for k, v in self.loc.items() if self.NAME in v})
         census_only = set(self.types) - set(self.READ_BEYOND_THE_CENSUS)
         self.assertEqual(tagged, census_only | {t + "_desc" for t in census_only})
 
@@ -649,6 +654,7 @@ class TestCensusOffNames(unittest.TestCase):
 
     def test_the_tag_shows_only_while_the_census_doesnt_run(self):
         for entry, key in (("te_demog_census_off_name", "te_demog_census_off_tag"),
+                           ("te_demog_census_off_open", "te_demog_census_off_open"),
                            ("te_demog_census_off_desc", "te_demog_census_off_note")):
             block = re.search(rf"(?ms)^{entry} = \{{(.*?)^\}}", self.custom)
             self.assertIsNotNone(block, entry)
@@ -657,6 +663,10 @@ class TestCensusOffNames(unittest.TestCase):
                                      ("always = yes", key)], entry)
             self.assertTrue(self.loc[key], key)
         self.assertEqual(self.loc["te_demog_census_off_none"], "")
+        # the opener's #grey is closed by the tag, under the same trigger
+        self.assertEqual(self.loc["te_demog_census_off_open"], "#grey ")
+        self.assertTrue(self.loc["te_demog_census_off_tag"].endswith("#!"))
+        self.assertNotIn("#grey", self.loc["te_demog_census_off_tag"])
 
 
 class TestWorkforceLineNames(unittest.TestCase):
@@ -679,16 +689,24 @@ class TestWorkforceLineNames(unittest.TestCase):
         self.assertEqual(set(re.findall(r"(?m)^(\w+)\s*=\s*\{", moved)),
                          {"state_demog_replaced_ratio_add", "state_demog_womens_work_ratio_add"})
 
-    def test_the_replaced_family_ends_in_its_tag_only_under_full(self):
+    def test_the_replaced_family_greys_whole_only_under_full(self):
         self.assertEqual(self.loc["state_demog_replaced_ratio_add"],
-                         "$state_working_adult_ratio_add$"
-                         "[SelectLocalization(GetPlayer.IsValid,'te_demog_wf_replaced_name_ingame','te_demog_census_off_none')]")
+                         "[SelectLocalization(GetPlayer.IsValid,'te_demog_wf_replaced_name_ingame','te_demog_wf_plain')]")
         self.assertEqual(self._texts("te_demog_wf_replaced_name"),
-                         [("te_demog_effects_run = yes", "te_demog_wf_replaced_tag"),
-                          ("always = yes", "te_demog_census_off_none")])
+                         [("te_demog_effects_run = yes", "te_demog_wf_replaced_full"),
+                          ("always = yes", "te_demog_wf_plain")])
+        # the whole name greys, not just the note (owner, 2026-12-16)
+        self.assertEqual(self.loc["te_demog_wf_replaced_full"],
+                         "#grey $state_working_adult_ratio_add$ (replaced by the census)#!")
         # the rendered name is pasted into a quoted tooltip argument (loc_render_audit): no straight apostrophe
-        tag = self.loc["te_demog_wf_replaced_tag"]
-        self.assertTrue(tag and "'" not in tag)
+        self.assertNotIn("'", self.loc["te_demog_wf_replaced_full"])
+
+    def test_the_replaced_familys_value_is_neutral(self):
+        """Under Full, the default, the line does nothing, so its value isn't green (owner, 2026-12-16)."""
+        moved = (ROOT / "common/modifier_type_definitions/demographics_workforce_line_types.txt").read_text(
+            encoding="utf-8-sig")
+        block = re.search(r"(?ms)^state_demog_replaced_ratio_add = \{(.*?)^\}", moved)
+        self.assertIn("color = neutral", block.group(1))
 
     def test_the_womens_work_family_reads_womens_work_first_under_full(self):
         self.assertEqual(self.loc["state_demog_womens_work_ratio_add"],
@@ -770,6 +788,7 @@ class TestModifierNamesRenderWithNoPlayer(unittest.TestCase):
                 guarded[entry] = plain
                 self.assertIn(plain, self.loc, key)
         self.assertEqual(set(guarded), {"te_demog_census_off_name", "te_demog_census_off_desc", "te_demog_line_name",
+                                        "te_demog_census_off_open",
                                         "te_demog_wf_replaced_name", "te_demog_wf_womens_name",
                                         "te_demog_wf_womens_desc"})
         for entry in guarded:
