@@ -650,7 +650,7 @@ Propulsion technology loosens the windows step by step:
 | Asteroid Mining, or Shackleton's Propellant Depot | In a window as before; outside one, at a premium of extra progress, when your approach judges it worth it. |
 | Nuclear Thermal Propulsion | Outside a window at a smaller premium, once Asteroid Mining or Shackleton's Propellant Depot lets you launch there at all. |
 | Compact Fusion Reactors | Any month, with no premium. |
-| Antimatter Production, with an Antimatter Containment Facility built | Any month, with no premium. |
+| Antimatter Production, with Space Command on Antimatter Yards | Any month, with no premium. |
 
 The premium is the extra propellant an off-window transfer needs, so it climbs
 fast away from the window: on Mars, about +40% the month after a window closes
@@ -714,7 +714,7 @@ reach its site, and claims it only when it lands. Your drive sets how long:
 | Chemical | (from the start) | In a launch window | 9 months | 33 months | 16 years | 51 years |
 | Fusion | Fusion Power | In a launch window | 2 to 3 months | 7 to 9 months | about 3 years | 11 to 25 years |
 | Fusion torch | Compact Fusion Reactors | Any month | 1 month | 2 months | 6 months | 1 year |
-| Antimatter | Antimatter Production, with an Antimatter Containment Facility built | Any month | 1 month | 1 month | 2 months | 4 months |
+| Antimatter | Antimatter Production, with Space Command on Antimatter Yards | Any month | 1 month | 1 month | 2 months | 4 months |
 
 Fusion's times are for a departure in the window; a fusion fleet that leaves
 outside one, at the premium, takes longer, much longer to the outer planets.
@@ -1544,7 +1544,9 @@ first. Each level builds fleet strength every month, by its production method:
 | Torch Yards | Compact Fusion Reactors | 1.5 |
 | Antimatter Yards | Antimatter Production | 2 |
 
-The figure is scaled by staffing, and the method's tooltip shows it as Fleet
+Antimatter Yards buy 10 Antimatter a level a week where the others buy Advanced
+Materials, and a fleet flies on the antimatter drive only while Space Command
+runs them. The figure is scaled by staffing, and the method's tooltip shows it as Fleet
 Strength Built a Month. A Space Command in a state you don't control builds
 nothing. What a month builds is set in Space Command's Construction table,
 which has a row for each of five roles: your fleets' strength in it, what waits
