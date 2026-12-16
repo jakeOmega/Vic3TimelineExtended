@@ -2641,6 +2641,7 @@
  je_space_race_widget_sponsor_choose_tt:0 "Show or hide our firms, to pick one to operate this colony"
  je_space_race_widget_sponsor_end:0 "End"
  je_space_race_widget_sponsor_figure_tt:0 "#b Operating Firm#!\nOne of our firms can operate this colony for us. We still hold it. The firm pays its upkeep into the treasury each quarter, takes 20% of its specializations' output (not on top of a charter's), and gains Off-World Contracts at home and a perk by its industry."
+ je_space_race_widget_sponsor_hide:0 "Hide"
  je_space_race_widget_sponsor_none:0 "None"
  je_space_race_widget_sponsor_pick:0 "Sponsor"
  je_space_race_widget_ss_all:0 "All [GetPlayer.MakeScope.ScriptValue('sr_sites_world_count')|0] sites shown"

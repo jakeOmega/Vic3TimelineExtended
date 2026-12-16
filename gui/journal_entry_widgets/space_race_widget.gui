@@ -3019,7 +3019,7 @@ types space_race_widget_types
 
 				### Corporate colonies (private_actors.md § Sponsored Colonies): the
 				### firm that sponsors the colony, or None; Choose opens the list of
-				### our firms beneath (the client's sr_sp_pick), each with Sponsor
+				### our firms beneath (the client's sr_panel_sponsor_pick_open), each with Sponsor
 				### (sr_sponsor_pick_sgui); End ends it (sr_sponsor_end_sgui).
 				te_sr_page_heading = {
 					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_sponsor_shown'), '(CFixedPoint)1' )]"
@@ -3032,9 +3032,10 @@ types space_race_widget_types
 							size = { 80 24 }
 							parentanchor = vcenter
 							tooltip = "je_space_race_widget_sponsor_choose_tt"
-							onclick = "[GetVariableSystem.Toggle('sr_sp_pick')]"
+							onclick = "[GetVariableSystem.Toggle('sr_panel_sponsor_pick_open')]"
 
 							textbox = {
+								visible = "[Not( GetVariableSystem.Exists('sr_panel_sponsor_pick_open') )]"
 								parentanchor = center
 								autoresize = yes
 								max_width = 74
@@ -3042,6 +3043,16 @@ types space_race_widget_types
 								using = te_sr_fontsize_row
 								elide = right
 								text = "je_space_race_widget_sponsor_choose"
+							}
+							textbox = {
+								visible = "[GetVariableSystem.Exists('sr_panel_sponsor_pick_open')]"
+								parentanchor = center
+								autoresize = yes
+								max_width = 74
+								align = center|nobaseline
+								using = te_sr_fontsize_row
+								elide = right
+								text = "je_space_race_widget_sponsor_hide"
 							}
 						}
 						button = {
@@ -3096,7 +3107,7 @@ types space_race_widget_types
 					}
 					### The list of our firms, while Choose is open.
 					flowcontainer = {
-						visible = "[GetVariableSystem.Exists('sr_sp_pick')]"
+						visible = "[GetVariableSystem.Exists('sr_panel_sponsor_pick_open')]"
 						datamodel = "[JournalEntry.GetCountry.MakeScope.GetList('te_pa_rows')]"
 						direction = vertical
 						spacing = 2
@@ -3119,7 +3130,7 @@ types space_race_widget_types
 									using = default_button_action
 									size = { 80 24 }
 									block "sp_pick_button" {}
-									onclick = "[GetVariableSystem.Clear('sr_sp_pick')]"
+									onclick = "[GetVariableSystem.Clear('sr_panel_sponsor_pick_open')]"
 
 									textbox = {
 										parentanchor = center

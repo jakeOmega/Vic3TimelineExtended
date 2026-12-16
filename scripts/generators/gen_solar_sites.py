@@ -6018,6 +6018,7 @@ def render_display() -> str:
     out += _ebase_view().render_view_display()
     for b in ROOM_BUILDINGS:
         out += ["", *render_room_display(b)]
+    out += ["", *render_sponsor_display()]
     return "\n".join(out) + "\n"
 
 
@@ -7214,9 +7215,14 @@ def render_sponsor_values() -> list[str]:
             "te_pa_spc_levels_value = {", "\tvalue = 0"]
     out += [f"\tif = {{ limit = {{ global_var:sr_site_sponsor_{s.key} ?= this }} "
             f"add = {{ value = sr_site_extra_levels_{s.key} add = 1 }} }}" for s in SITES]
-    out += ["}",
-            "# Country scope, the colony page: 1 while a firm of THIS country sponsors the world.",
-            ]
+    out += ["}"]
+    return out
+
+
+def render_sponsor_display() -> list[str]:
+    """The colony page's Sponsor section: whether a firm of the viewer's sponsors each world."""
+    out = ["# Corporate colonies (private_actors.md § Sponsored Colonies). Country scope, the colony page:",
+           "# 1 while a firm of THIS country sponsors the world."]
     for s in SITES:
         k = s.key
         out.append(f"sr_disp_site_sponsored_{k} = {{ value = 0 if = {{ limit = {{ has_variable = sr_sp_firm_{k} "

@@ -84,15 +84,3 @@ te_pa_sn_sp_value = {
 	value = te_pa_spc_perk_units_stand
 	multiply = te_pa_spc_perk_stand
 }
-
-# Country scope, the colony page: 1 while the Sponsor section shows (Private Actors on, simple or full colonies).
-sr_disp_sponsor_shown = {
-	value = 0
-	if = {
-		limit = {
-			te_pa_on = yes
-			sr_colonies_contested_enabled = yes
-		}
-		value = 1
-	}
-}

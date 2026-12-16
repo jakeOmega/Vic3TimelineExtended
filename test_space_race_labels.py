@@ -566,7 +566,7 @@ CELLS = {
     # Sponsored Colonies: the operating firm's buttons on a colony's page.
     **{f"the sponsor's {word} button (te_sr_colony_page)": (
         ("te_sr_colony_page", f'text = "je_space_race_widget_sponsor_{word}"'), f"je_space_race_widget_sponsor_{word}")
-       for word in ("choose", "end", "pick")},
+       for word in ("choose", "hide", "end", "pick")},
     "the Target button (te_sr_site_row)": (
         ("te_sr_site_row", 'text = "je_space_race_widget_ss_target_button"'),
         r"je_space_race_widget_ss_target_button"),
