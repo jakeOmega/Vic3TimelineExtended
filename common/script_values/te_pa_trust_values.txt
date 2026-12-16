@@ -40,10 +40,6 @@ te_pa_cartel_share_ip = 0.4
 te_pa_cartel_end_margin = 0.05
 # Strength at formation (second pass § 6.3: then bought with Funds, up to its ceiling, Market Power x 100).
 te_pa_cartel_start = 5
-# Under Regulated Utilities, outside infrastructure and utilities, it is capped here; a captured regulator raises the
-# cap toward te_pa_cartel_ru_cap_max with its strength.
-te_pa_cartel_ru_cap = 40
-te_pa_cartel_ru_cap_max = 80
 # Rents: at strength 100 the firm's funds accrue this much faster (§ 6.1 stage 4: up to double).
 te_pa_cartel_funds_extra = 1
 # The strengths the ledger marks (§ 6.5's charter needs 80).
@@ -72,47 +68,27 @@ te_pa_cartel_end_value = {
 	subtract = te_pa_cartel_end_margin
 }
 
-# Company scope. Regulated Utilities' cap, raised by the captured regulator: 40 at none, 80 at strength 100.
-te_pa_cartel_ru_cap_now = {
-	value = te_pa_cartel_ru_cap_max
-	subtract = te_pa_cartel_ru_cap
-	multiply = te_pa_v_reg
-	divide = 100
-	add = te_pa_cartel_ru_cap
-}
-
 # Company scope. Its ceiling (second pass § 6.3): its Market Power x 100 (te_pa_v_power, its share until its first turn
-# on that build), under Regulated Utilities outside infrastructure and utilities no more than the cap the regulator
-# raises, then the Intellectual Property law's term (te_pa_ct_cartel_ip_value), 0 to 100 (te_pa_cartel_ceiling_bare);
+# on that build), then the Intellectual Property law's term (te_pa_ct_cartel_ip_value), 0 to 100 (te_pa_cartel_ceiling_bare);
 # less pressure from rivals (issue #2160, te_pa_rv_cut_cartel: never below te_pa_rv_floor).
 # U3: the bare ceiling is the sum of its terms (te_pa_ct_cartel_raw), held to 0-100; each term is a value of its own,
 # which the strength step writes and the ceiling's hover lists (te_pa_strength_values.txt § Ceiling terms; the list is
-# te_pa_ct_terms_cartel). Market Power; Regulated Utilities' cap, what it takes off (0 or less); the IP law's term.
+# te_pa_ct_terms_cartel). Market Power; the IP law's term. (Regulated Utilities' cap, 40 outside infrastructure and
+# power, went on 2026-12-16, when the law made every cartel illegal.)
 te_pa_ct_cartel_power_value = {
 	value = te_pa_v_power
 	multiply = 100
 }
-te_pa_ct_cartel_ru_value = {
-	value = 0
-	if = {
-		limit = { te_pa_cartel_ru_capped = yes }
-		value = te_pa_cartel_ru_cap_now
-		subtract = te_pa_ct_cartel_power_value
-		max = 0
-	}
-}
 # The Intellectual Property law's term (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"): its
 # country's country_cartel_ceiling_add, which No IP Protection, Creative Commons and Open Source Innovation carry at -20
-# (te_pa_secrets_modifier_types.txt; a first guess, on the laws). Outside Regulated Utilities' cap: the cap term is
-# figured from Market Power alone, so under the cap this still takes its 20 off, and a weak IP law lowers whatever the
-# ceiling would be. 0 under the other IP laws.
+# (te_pa_secrets_modifier_types.txt; a first guess, on the laws): a weak IP law lowers whatever the ceiling would be.
+# 0 under the other IP laws.
 te_pa_ct_cartel_ip_value = {
 	value = 0
 	owner = { add = modifier:country_cartel_ceiling_add }
 }
 te_pa_ct_cartel_raw = {
 	value = te_pa_ct_cartel_power_value
-	add = te_pa_ct_cartel_ru_value
 	add = te_pa_ct_cartel_ip_value
 	add = te_pa_ct_cartel_pv_value
 	add = te_pa_ct_cartel_sp_value

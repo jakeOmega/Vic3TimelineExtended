@@ -1889,10 +1889,10 @@ LAW_TABLE = {
             ),
         ),
         "law_regulated_utilities": row(
-            when("big", -1), when(("big", "utility"), -1), when("small", 1),
+            when("big", -2), when("small", 1),
             why=(
-                "A cartel illegal in infrastructure and utilities and capped at 40 elsewhere (§ 6.2); company "
-                "throughput +10%, government dividends +10%."
+                "A cartel illegal in every sector (the owner, 2026-12-16; until then legal outside infrastructure "
+                "and power, capped at 40); company throughput +10%, government dividends +10%."
             ),
         ),
         "law_dirigisme": row(
@@ -2089,7 +2089,6 @@ LAW_GROUPS_AFTER_TRADE: tuple = ("lawgroup_colonization",)
 #              lawful under every law but the bans (te_pa_cartel_lawful's charter clause; te_pa_cartel_quarter never
 #              ends a chartered cartel), so a chartered cartel is never this kind's: its threat is the charter's own,
 #              the monopoly kind below;
-#   utility    the same, only in infrastructure and utilities (te_pa_cartel_utility);
 #   unchampioned  the same, only for a firm that is not a National Champion (te_pa_pv_champ: the privileges spec
 #              § 4.5, which moved the lawful cartel under Dirigiste Policy from the Favored posture to the grant);
 #   monopoly   a law that forbids monopolies (country_forbid_monopoly_bool, MONOPOLY_FORBIDDING) takes a chartered
@@ -2104,7 +2103,7 @@ CARTEL_OUTLAWING = {
     "law_command_economy": "any",
     "law_cooperative_ownership": "any",
     "law_trust_busting": "lawful",
-    "law_regulated_utilities": "utility",
+    "law_regulated_utilities": "lawful",
     "law_dirigisme": "unchampioned",
 }
 # The laws whose modifier carries country_forbid_monopoly_bool: the mod's Antitrust Enforcement (common/laws/
@@ -2114,7 +2113,6 @@ MONOPOLY_FORBIDDING = ("law_trust_busting", "law_laissez_faire")
 CARTEL_OUTLAWING_TESTS = {
     "any": (),
     "lawful": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }"),
-    "utility": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }", "te_pa_cartel_utility = yes"),
     "unchampioned": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
                      "NOT = { has_variable = te_pa_pv_champ }"),
     "monopoly": ("has_variable = te_pa_charter",),

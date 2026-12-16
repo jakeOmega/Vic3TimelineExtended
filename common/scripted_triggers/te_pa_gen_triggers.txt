@@ -4878,13 +4878,12 @@ te_pa_gen_outlaws_cartel_law_trust_busting = {
 	}
 }
 
-# law_regulated_utilities: utility
+# law_regulated_utilities: lawful
 te_pa_gen_outlaws_cartel_law_regulated_utilities = {
 	has_variable = te_pa_cartel
 	var:te_pa_cartel > 0
 	te_pa_cartel_lawful = yes
 	NOT = { has_variable = te_pa_charter }
-	te_pa_cartel_utility = yes
 }
 
 # law_dirigisme: unchampioned
