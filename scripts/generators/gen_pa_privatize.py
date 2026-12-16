@@ -33,6 +33,9 @@ What it writes:
 * ``common/script_values/te_pa_gen_pz_values.txt``: ``te_pa_pz_f_max``, ``te_pa_pz_g_max``.
 * ``common/customizable_localization/te_pa_gen_pz_custom_loc.txt``: ``te_pa_pz_bt_name``, a building type's name from
   its number (``var:te_pa_pz_bt`` on a line or a ledger entry).
+* ``common/scripted_triggers/te_pa_gen_pz_triggers.txt``: ``te_pa_gen_bt_tech_<type>`` (country scope: every
+  technology the type's ``unlocking_technologies`` names is researched), Build Works' technology gate on the firm's
+  home (``te_pa_wk_cap_ok``).
 
 Which building types: each firm type's types that are not a company flagship (``Sector.plain``), less ``EXCLUDED``
 (megastructures, the construction sector, and what Batched Private Investment leaves out). A building type in a
@@ -57,6 +60,7 @@ import gen_private_actors as gpa  # noqa: E402
 EFFECTS_OUT = Path("common/scripted_effects/te_pa_gen_pz_effects.txt")
 VALUES_OUT = Path("common/script_values/te_pa_gen_pz_values.txt")
 CUSTOM_LOC_OUT = Path("common/customizable_localization/te_pa_gen_pz_custom_loc.txt")
+TRIGGERS_OUT = Path("common/scripted_triggers/te_pa_gen_pz_triggers.txt")
 
 # The firm's block's literal counts (the firm holds at most this many levels of the building after a transfer, so a
 # site where its country's private investors hold F_MAX or more can't be offered) and the government's (a site where the
@@ -258,12 +262,32 @@ def render_custom_loc(buildings) -> str:
     return "\n".join(lines) + "\n"
 
 
+def unlocking_techs(state, buildings) -> dict[str, list[str]]:
+    """Each building type's unlocking_technologies, as its definition lists them (an empty list for none)."""
+    data = gpa.Data.from_state(state)
+    return {b: gpa._names(gpa._body(data.buildings, b).get("unlocking_technologies")) for b in buildings}
+
+
+def render_triggers(techs: dict[str, list[str]]) -> str:
+    lines = [HEADER.rstrip("\n")]
+    lines += gpa._comment(
+        "Country scope: the country has researched every technology the building type's unlocking_technologies "
+        "names, te_pa_gen_bt_tech_<type>. Build Works asks it of the firm's home in te_pa_wk_cap_ok, at the site "
+        "search and again when the level is placed: can_construct_building let a firm start a level its home had "
+        "not unlocked (the owner, 2026-12-16).")
+    for b, ts in techs.items():
+        body = " ".join(f"has_technology_researched = {t}" for t in ts) or "always = yes"
+        lines += [f"te_pa_gen_bt_tech_{b} = {{ {body} }}"]
+    return "\n".join(lines) + "\n"
+
+
 def plan_outputs(state) -> dict[Path, str]:
     firms, buildings, rural = sectors_and_buildings(state)
     return {
         EFFECTS_OUT: render_effects(firms, buildings, rural),
         VALUES_OUT: render_values(),
         CUSTOM_LOC_OUT: render_custom_loc(buildings),
+        TRIGGERS_OUT: render_triggers(unlocking_techs(state, buildings)),
     }
 
 

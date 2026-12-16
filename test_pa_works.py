@@ -63,6 +63,19 @@ class VerbTest(unittest.TestCase):
         # read again before the level is placed
         self.assertIn("te_pa_wk_cap_ok = { B = $B$ }", block(text(EFFECTS), "te_pa_wk_place_at"))
 
+    def test_the_home_has_the_technology(self):
+        # A firm started a level of Advanced Material Fabricator its home had not unlocked (the owner, 2026-12-16):
+        # the cap guard asks the home for each unlocking technology, by a generated trigger a building type.
+        cap = block(text(TRIGGERS), "te_pa_wk_cap_ok")
+        self.assertIn("scope:te_pa_home ?= { te_pa_gen_bt_tech_$B$ = yes }", cap)
+        gen_trig = text(str(gen.TRIGGERS_OUT))
+        self.assertIn("te_pa_gen_bt_tech_building_advanced_material_fabricator = "
+                      "{ has_technology_researched = modern_material_science }", gen_trig)
+        named = set(re.findall(r"^te_pa_gen_bt_tech_(\w+) = ", gen_trig, re.M))
+        placed = set(re.findall(r"te_pa_wk_place_at = \{ B = (\w+) ", text(GEN_EFFECTS)))
+        self.assertTrue(placed)
+        self.assertLessEqual(placed, named)
+
 
 class MoneyTest(unittest.TestCase):
     def test_shares(self):
