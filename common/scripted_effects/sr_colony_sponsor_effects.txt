@@ -21,7 +21,11 @@
 
 # Country scope, the holder (sr_sponsor_pick_sgui, through sr_site_by_scope):
 # scope:te_pa_sp_firm, one of its firms, sponsors the world. A sponsor already
-# there ends first, with its line.
+# there has been ended first, with its line, by the button's own
+# sr_site_sponsor_end_at: this effect must not call sr_site_sponsor_clear_at.
+# With that call in it, a launch without -debug_mode never finished loading
+# (#2658, reverted in #2662); each of the two effects alone loaded, and so did
+# sr_site_sponsor_end_at's call of it.
 sr_site_sponsor_set_at = {
 	if = {
 		limit = {
@@ -29,17 +33,15 @@ sr_site_sponsor_set_at = {
 			exists = scope:te_pa_sp_firm
 			NOT = { global_var:sr_site_sponsor_$KEY$ ?= scope:te_pa_sp_firm }
 		}
-		if = {
-			limit = { has_global_variable = sr_site_sponsor_$KEY$ }
-			sr_site_sponsor_clear_at = { KEY = $KEY$ VERB = 267 }
-		}
 		set_global_variable = { name = sr_site_sponsor_$KEY$ value = scope:te_pa_sp_firm }
 		set_global_variable = { name = sr_site_sponsor_by_$KEY$ value = this }
 		set_variable = { name = sr_sp_firm_$KEY$ value = scope:te_pa_sp_firm }
 		save_scope_as = te_pa_spc_home
 		scope:te_pa_sp_firm = {
-			set_variable = { name = te_pa_spc_line_site value = sr_site_index_$KEY$ }
-			te_pa_spc_line_set = yes
+			save_scope_as = te_pa_l_actor
+			scope:te_pa_spc_home = { te_pa_ledger_add = { VERB = 266 KNOWN = 1 } }
+			scope:te_pa_l_new ?= { set_variable = { name = te_pa_spc_site value = sr_site_index_$KEY$ } }
+			te_pa_spc_firm_refresh = yes
 		}
 		debug_log = "TE_PA_SPONSOR $KEY$: sponsored"
 	}
@@ -79,9 +81,10 @@ sr_site_sponsor_clear_at = {
 			scope:te_pa_spc_was = { has_variable = te_pa_init }
 		}
 		scope:te_pa_spc_was = {
-			set_variable = { name = te_pa_spc_line_site value = sr_site_index_$KEY$ }
-			set_variable = { name = te_pa_spc_line_verb value = $VERB$ }
-			te_pa_spc_line_end = yes
+			save_scope_as = te_pa_l_actor
+			owner = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+			scope:te_pa_l_new ?= { set_variable = { name = te_pa_spc_site value = sr_site_index_$KEY$ } }
+			te_pa_spc_firm_refresh = yes
 		}
 	}
 	clear_saved_scope = te_pa_spc_was
@@ -127,41 +130,4 @@ te_pa_spc_check_at = {
 			sr_site_sponsor_clear_at = { KEY = $KEY$ VERB = 267 }
 		}
 	}
-}
-
-# The ledger lines, kept out of the parametrized effects above. A parametrized
-# effect that reaches te_pa_ledger_add through another parametrized effect
-# (sr_site_sponsor_set_at -> sr_site_sponsor_clear_at -> te_pa_ledger_add) hung
-# the game's load in a normal launch (not under -debug_mode): #2658, reverted in
-# #2662. These two take no parameters; the caller leaves the world's index (and
-# the verb) on the firm.
-
-# Company scope, the firm: its ledger line "sponsored" (266), then its figures.
-te_pa_spc_line_set = {
-	save_scope_as = te_pa_l_actor
-	save_scope_as = te_pa_spc_line_firm
-	scope:te_pa_spc_home = { te_pa_ledger_add = { VERB = 266 KNOWN = 1 } }
-	scope:te_pa_l_new ?= { set_variable = { name = te_pa_spc_site value = scope:te_pa_spc_line_firm.var:te_pa_spc_line_site } } # REVIEWED 2026-12-16 (tooltip_walk): in a walk te_pa_ledger_add creates no container, so scope:te_pa_l_new is unset and this read is never reached
-	remove_variable = te_pa_spc_line_site
-	clear_saved_scope = te_pa_spc_line_firm
-	te_pa_spc_firm_refresh = yes
-}
-
-# Company scope, the firm whose sponsorship ended: its ledger line, 269 (dropped
-# unpaid) or else 267 (ended), then its figures.
-te_pa_spc_line_end = {
-	save_scope_as = te_pa_l_actor
-	save_scope_as = te_pa_spc_line_firm
-	if = {
-		limit = { has_variable = te_pa_spc_line_verb var:te_pa_spc_line_verb = 269 }
-		owner = { te_pa_ledger_add = { VERB = 269 KNOWN = 1 } }
-	}
-	else = {
-		owner = { te_pa_ledger_add = { VERB = 267 KNOWN = 1 } }
-	}
-	scope:te_pa_l_new ?= { set_variable = { name = te_pa_spc_site value = scope:te_pa_spc_line_firm.var:te_pa_spc_line_site } } # REVIEWED 2026-12-16 (tooltip_walk): in a walk te_pa_ledger_add creates no container, so scope:te_pa_l_new is unset and this read is never reached
-	remove_variable = te_pa_spc_line_site
-	remove_variable = te_pa_spc_line_verb
-	clear_saved_scope = te_pa_spc_line_firm
-	te_pa_spc_firm_refresh = yes
 }

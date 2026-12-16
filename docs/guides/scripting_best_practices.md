@@ -6927,21 +6927,29 @@ audit needs as a unit (`pa_identity_audit`, `pa_actor_reach`, `hidden_modifier_a
 would show) or whose caller the simulator cannot run. The 2026-12-13 cut took the mod from 6,166 effects to 5,130;
 `--check` prints a WARNING past `WARN_LINE` (5,250), which preflight shows as a note and never fails.
 
-## A Parameterized Effect That Reaches `te_pa_ledger_add` Through Another Can Hang the Load (1.15.3, 2026-12-16)
+## A Pair of Parameterized Effects Can Hang the Load Where Each Alone Loads (1.15.3, 2026-12-16)
 
 Corporate colonies (#2658) hung a player's load the same way as § "The Game Hangs on Load Once Vanilla and Its Mods
 Define About 8,190 Scripted Effects" (the log stops at the game-rules line, a few cores busy, memory flat), at 8,004
-effects, well under that line. It was reverted (#2662) and bisected with launches without `-debug_mode` (the harness's
-`start` always passes it, and under it the build loaded, fresh and from a save). The cause was one pair in
-`sr_colony_sponsor_effects.txt`: `sr_site_sponsor_set_at` wrote a `te_pa_ledger_add` line and called
-`sr_site_sponsor_clear_at`, which wrote another with the `VERB` it was given. Each of the two loaded alone, the pair
-loaded with clear_at's line removed, and moving clear_at above its callers did not help. Why the engine stops there is
-not known.
+effects, well under that line. It was reverted (#2662) and bisected with launches without `-debug_mode`, one file of
+`common/scripted_effects/` overlaid on the commit before it (the harness's `start` always passes `-debug_mode`, and under
+it the build loaded, fresh and from a save). The hang came from one file, `sr_colony_sponsor_effects.txt`, and needed
+`sr_site_sponsor_set_at` to call `sr_site_sponsor_clear_at`, none of either being called by anything else:
 
-**Writing script.** Write a ledger line from an effect that takes no parameters: the caller leaves what the line needs
-on the scope (`te_pa_spc_line_site`, `te_pa_spc_line_verb`) and calls it (`te_pa_spc_line_set`, `te_pa_spc_line_end`,
-held by `test_solar_sites.py`). A build that adds effects is checked by a launch without `-debug_mode`: the game-qa
-harness's part-1 `launch <id> --permission ... -- -gdpr-compliant`, since a debug-mode load proves nothing here.
+| In the file | Launch |
+|---|---|
+| all four effects | hung |
+| `te_pa_spc_check_at` alone; `sr_site_sponsor_clear_at` alone; `sr_site_sponsor_set_at` alone | loaded |
+| `sr_site_sponsor_end_at` and `sr_site_sponsor_clear_at` (end_at calls clear_at) | loaded |
+| set_at and clear_at, clear_at without its block that writes the firm's ledger line | loaded |
+| all four, clear_at moved above its callers; all four, the ledger lines moved into two effects without parameters; that and `sr_site_index_$KEY$` read as 0 | hung |
+| `main` with two unused effects writing ledger lines, without parameters or with | loaded |
+
+Why the engine stops there is not known, and nothing offline finds it (the effect count, parameter expansion and call
+cycles were all unchanged). The re-land keeps set_at from calling clear_at: the pick button runs `sponsor_end` and
+then `sponsor_set` (`test_solar_sites.py`). A build that adds scripted effects is checked by a launch without
+`-debug_mode`: the game-qa harness's part-1 `launch <id> --permission ... -- -gdpr-compliant`, since a debug-mode
+load proves nothing here.
 
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 

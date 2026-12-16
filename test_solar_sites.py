@@ -2482,29 +2482,18 @@ class FreeColoniesTest(unittest.TestCase):
                 self.assertIn(f"remove_global_variable = sr_site_garrison_{site.key}",
                               gss.effect_body(self.effects, gss.transfer_call(site, "treaty")))
 
-    def test_the_sponsor_ledger_lines_take_no_parameters(self):
-        """#2658 hung a player's load (not a -debug_mode one; reverted in #2662):
-        sr_site_sponsor_set_at called sr_site_sponsor_clear_at, and each wrote a
-        te_pa_ledger_add line with its own arguments. Each effect alone loaded, and
-        the pair loaded without clear_at's line. The lines live in two effects with
-        no parameters, which the parameterized ones call."""
+    def test_setting_a_sponsor_does_not_call_the_clear(self):
+        """#2658 hung a player's load (not a -debug_mode one; reverted in #2662) with
+        sr_site_sponsor_set_at calling sr_site_sponsor_clear_at: each alone loaded, and
+        so did sr_site_sponsor_end_at's call of it. The pick button ends the sponsor
+        there first, through sponsor_end, and set_at only sets."""
         sponsor = _strip(_raw("common", "scripted_effects", "sr_colony_sponsor_effects.txt"))
-
-        def define(name):  # the definition, not a call: the name at the start of a line
-            return _block(sponsor[re.search(rf"(?m)^{re.escape(name)} = \{{", sponsor).start():], name)
-        for name in ("sr_site_sponsor_set_at", "sr_site_sponsor_end_at",
-                     "sr_site_sponsor_clear_at", "te_pa_spc_check_at"):
-            with self.subTest(effect=name):
-                self.assertNotIn("te_pa_ledger_add", define(name))
-        self.assertIn("te_pa_spc_line_set = yes", define("sr_site_sponsor_set_at"))
-        self.assertIn("te_pa_spc_line_end = yes", define("sr_site_sponsor_clear_at"))
-        for name, verbs in (("te_pa_spc_line_set", ("266",)), ("te_pa_spc_line_end", ("267", "269"))):
-            body = define(name)
-            with self.subTest(effect=name):
-                self.assertNotIn("$", body)
-                for verb in verbs:
-                    self.assertIn(f"te_pa_ledger_add = {{ VERB = {verb} KNOWN = 1 }}", body)
-                self.assertIn("te_pa_spc_firm_refresh = yes", body)
+        set_at = re.search(r"(?m)^sr_site_sponsor_set_at = \{", sponsor)
+        self.assertNotIn("sr_site_sponsor_clear_at", _block(sponsor[set_at.start():], "sr_site_sponsor_set_at"))
+        pick = _block(_strip(_raw("common", "scripted_guis", "sr_colony_sguis.txt")), "sr_sponsor_pick_sgui")
+        end, set_ = pick.find("DO = sponsor_end"), pick.find("DO = sponsor_set")
+        self.assertGreaterEqual(end, 0)
+        self.assertLess(end, set_)
 
     def test_every_dispatched_helper_exists_and_names_its_key(self):
         # The fleets' console actions (slice 6) live with the fleets.

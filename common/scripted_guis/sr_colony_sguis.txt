@@ -916,6 +916,7 @@ sr_sponsor_pick_sgui = {
 		custom_tooltip = {
 			text = sr_sponsor_pick_does_tt
 			scope:te_pa_row.var:te_pa_r_firm ?= { save_scope_as = te_pa_sp_firm }
+			sr_site_by_scope = { DO = sponsor_end }
 			sr_site_by_scope = { DO = sponsor_set }
 		}
 	}
