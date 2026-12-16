@@ -106,12 +106,143 @@ te_construction_market_private_use_target = {
 	# government ends up spending past te_construction_market_public_target.
 	# Worse, an unspendable pool keeps growing, which inflates this target.
 	# Last clamp on purpose — it must override the `min = 1000` floor above.
-	max = {
-		value = construction_queue_num_queued_private_levels
-		max = 1000
-		multiply = modifier:country_max_weekly_construction_progress_add
+	#
+	# A level takes points, not progress: the per-project cap
+	# (country_max_weekly_construction_progress_add) is on progress, which the
+	# state's construction efficiency multiplies, so a level at the cap uses
+	# the cap over its efficiency. In a 1994 save a full queue of 1,000 private
+	# levels at the cap of 204 took 117,000 points, not 204,000; the 87,000
+	# points sized for it went to the government queue and the treasury paid
+	# £511M a week for a purchase of 1,000 points (2026-12-16). So the cap
+	# reads te_construction_market_private_level_points, which the weekly
+	# pulse learns from the bill (te_construction_market_calibrate_private_cap).
+	max = te_construction_market_private_queue_cap
+}
+
+# What the private queue can take in a week, in points: its queued levels (the
+# engine queues at most 1,000) times the points a level takes.
+te_construction_market_private_queue_cap = {
+	value = te_construction_market_private_queue_levels
+	multiply = te_construction_market_private_level_points
+}
+
+te_construction_market_private_queue_levels = {
+	value = construction_queue_num_queued_private_levels
+	max = 1000
+}
+
+# The points one private level takes in a week: the per-project cap, or less
+# where the weekly pulse has seen the private queue fill below it
+# (var:te_cm_private_level_points, te_construction_market_calibrate_private_cap).
+te_construction_market_private_level_points = {
+	value = modifier:country_max_weekly_construction_progress_add
+	if = {
+		limit = { has_variable = te_cm_private_level_points }
+		max = var:te_cm_private_level_points
 	}
 }
+
+# THE TREASURY'S CONSTRUCTION BILL. The engine bills all construction to the
+# treasury as a temporary expense and the investment pool repays the private
+# queue's part as temporary income (docs/guides/scripting_best_practices.md,
+# "An AI Spending Rule Reads net_fixed_income"). The budget panel's
+# Construction Goods line is the difference: what the government pays.
+te_construction_market_bill_total = {
+	value = total_expenses
+	subtract = fixed_expenses
+	min = 0
+}
+
+te_construction_market_bill_pool = {
+	value = income
+	subtract = fixed_income
+	min = 0
+	max = te_construction_market_bill_total
+}
+
+te_construction_market_bill_government = {
+	value = te_construction_market_bill_total
+	subtract = te_construction_market_bill_pool
+}
+
+# The points the government queue used, read off the bill: the construction
+# delivered (modifier:country_construction_add) times the government's share
+# of what was billed for it. The price cancels, so it needs no price paid.
+te_construction_market_government_points_used = {
+	value = 0
+	if = {
+		limit = { te_construction_market_bill_total > 0 }
+		value = modifier:country_construction_add
+		multiply = te_construction_market_bill_government
+		divide = te_construction_market_bill_total
+	}
+}
+
+# The points the private queue used, the rest of the delivery.
+te_construction_market_private_points_used = {
+	value = modifier:country_construction_add
+	subtract = te_construction_market_government_points_used
+	min = 0
+}
+
+# Points the government queue used past its purchase at the last weekly
+# sizing (var:te_cm_cal_public), less a tolerance of a twentieth of the
+# purchase and at least a point. Above 0, construction sized for the private
+# queue went to the government's and the treasury paid for it: the private
+# queue was full.
+te_construction_market_private_spill = {
+	value = te_construction_market_government_points_used
+	if = {
+		limit = { has_variable = te_cm_cal_public }
+		subtract = {
+			value = var:te_cm_cal_public
+			multiply = 1.05
+			add = 1
+		}
+	}
+	else = {
+		value = 0
+	}
+}
+
+# What a private level took when the queue was full: the private points used
+# over the levels queued at the last weekly sizing, a hundredth under it so the
+# probe (below) starts from below, and never under a tenth of the per-project
+# cap or over it.
+te_construction_market_private_level_points_measured = {
+	value = te_construction_market_private_points_used
+	if = {
+		limit = { has_variable = te_cm_cal_private_levels }
+		divide = {
+			value = var:te_cm_cal_private_levels
+			min = 1
+		}
+	}
+	multiply = TE_CONSTRUCTION_MARKET_PRIVATE_CAP_BACKOFF
+	min = {
+		value = modifier:country_max_weekly_construction_progress_add
+		multiply = 0.1
+	}
+	max = modifier:country_max_weekly_construction_progress_add
+}
+
+# How far the learned figure is under the per-project cap (0 with none learned).
+te_construction_market_private_level_points_gap = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_private_level_points }
+		value = modifier:country_max_weekly_construction_progress_add
+		subtract = var:te_cm_private_level_points
+	}
+}
+
+# A week with no spill raises the learned figure by this factor, so the cap
+# finds its way back up when the private queue can take more (new levels in
+# more efficient states, a construction-efficiency technology). With the
+# back-off it costs a spill of about a hundredth of the private queue's points
+# every third week or so while the queue stays full.
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE = 1.01
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_BACKOFF = 0.99
 
 
 # What the country's construction sites together deliver this week.

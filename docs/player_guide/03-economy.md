@@ -46,7 +46,11 @@ capital's site stands idle while other sites are at work and the capital builds
 nothing.
 
 Each purchase is capped at what its queue can use that week: at most one week's
-maximum progress for each level in the queue. The share of points that goes to
+maximum progress for each level in the queue. Construction efficiency makes a
+level progress faster than the points it uses, so a full private queue takes
+fewer points than that. What the private queue can't use goes to the
+government queue, and the treasury pays for it; the market notices on the bill
+and buys that much less for investors from the next week. The share of points that goes to
 private projects is recalculated every week from the two purchases, and your
 economic-system law no longer sets it.
 
@@ -140,6 +144,7 @@ National Queue tab.
 | Government buys | Points bought this week and the approximate treasury cost. A red "Capped" appears when your setting is higher than the queue can take (the Queue Cap). |
 | Budget buys | Fixed Budget only: how many points a week your budget buys at today's price, which is where the government purchase is heading. |
 | Still closing | Fixed Budget only, and only while the purchase has not yet reached what your budget buys: the share of the remaining gap that closes this week. Its tooltip explains why the purchase moves in steps. |
+| Treasury pays | What the treasury paid for construction this week, the Construction Goods line of your budget. It can be more than the purchase above, when the government queue takes construction the private queue couldn't use. |
 | Private buys | Points investors bought this week and the share of construction going to private projects. |
 | Price | What one construction point costs now: the market price, raised by Construction Cost Scaling in rich countries with few idle workers. |
 | On sale / wanted | Construction on sale (including imports) against construction wanted (every buyer, including maintenance and exports). A red "Shortage" marks demand above supply: the price rises, but you still get all the construction you buy. |

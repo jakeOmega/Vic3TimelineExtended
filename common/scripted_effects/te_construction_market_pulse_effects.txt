@@ -65,7 +65,13 @@ te_construction_market_on_weekly_pulse = {
 				value = te_construction_market_budget_quantity_next_value
 			}
 		}
+		# Before the sizing, which reads the private cap it learns.
+		te_construction_market_calibrate_private_cap = yes
 		te_construction_market_country_update_data = yes
+		# What next week's calibration compares its bill with: the purchase
+		# and the private levels the sites were just sized for.
+		set_variable = { name = te_cm_cal_public value = te_construction_market_public_use_target }
+		set_variable = { name = te_cm_cal_private_levels value = te_construction_market_private_queue_levels }
 		if = {
 			limit = {
 				is_ai = yes
