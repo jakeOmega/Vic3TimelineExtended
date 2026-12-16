@@ -152,7 +152,8 @@ class TestCauseTags(unittest.TestCase):
     def test_the_tags_have_loc(self):
         loc = (ROOT / "localization" / "english" / "te_modifiers_l_english.yml").read_text(encoding="utf-8-sig")
         for t in TAG_TYPES:
-            self.assertRegex(loc, rf'(?m)^ {t}:0 "Counted in Causes of Death under ')
+            # the name may open with the census-off grey call (te_demog_census_off_open) first
+            self.assertRegex(loc, rf'(?m)^ {t}:0 "(\[[^\]]*\])?Counted in Causes of Death under ')
             self.assertRegex(loc, rf"(?m)^ {t}_desc:0 ")
 
     def test_the_self_check_reads_the_tags_against_the_lines_on_top(self):
