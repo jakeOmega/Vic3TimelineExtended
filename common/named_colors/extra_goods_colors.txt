@@ -12,4 +12,5 @@
 	motor_ships = hsv360 { 100 50 55 }
 	magnetic_drive_ships = hsv360 { 165 60 65 }
 	grid_power = hsv360 { 50 75 95 }
+	antimatter = hsv360 { 285 70 90 }
 }

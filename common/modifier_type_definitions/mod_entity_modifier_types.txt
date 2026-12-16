@@ -928,6 +928,34 @@ goods_output_magnetic_drive_ships_mult = {
 }
 
 
+# Antimatter (the antimatter design, 2026-12-16): the Facility's output, its
+# buyers' inputs, and the mults a static modifier or a method may put on them.
+goods_input_antimatter_add = {
+	decimals = 1
+	color = bad
+	game_data = { ai_value = 0 }
+}
+
+goods_output_antimatter_add = {
+	decimals = 1
+	color = good
+	game_data = { ai_value = 0 }
+}
+
+goods_input_antimatter_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+	game_data = { ai_value = -250 }
+}
+
+goods_output_antimatter_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = { ai_value = 0 }
+}
+
 # === Buildings (throughput, max-level for mod buildings) ===
 
 building_space_program_throughput_add = {

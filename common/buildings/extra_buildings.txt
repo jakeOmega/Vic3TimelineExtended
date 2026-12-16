@@ -1156,8 +1156,12 @@ REPLACE_OR_CREATE:building_antimatter_facility_construction_site = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 
+# Sells the antimatter good (the antimatter design, 2026-12-16), so it is owned
+# as the Nanofabrication Center is: the engine credits a no-owner government
+# building's sales to nobody. Its levels still come only from its construction
+# site (generic_wonder_construction_base), so investors don't build it.
 REPLACE_OR_CREATE:building_antimatter_facility = {
-	building_group = bg_government
+	building_group = bg_private_infrastructure
 	icon = "gfx/interface/icons/building_icons/building_antimatter_facility.dds"
 	city_type = city
 	levels_per_mesh = -1
@@ -1175,7 +1179,7 @@ REPLACE_OR_CREATE:building_antimatter_facility = {
 	potential = {
 		has_building = building_antimatter_facility
 	}
-	ownership_type = no_ownership
+	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 
@@ -1195,35 +1199,10 @@ REPLACE_OR_CREATE:building_antimatter_engine = {
 
 	required_construction = construction_cost_medium
 
-	# The Solar Power Receiver's gate (see there): a slot no built Engine or
-	# Warhead Plant takes in possible, one modifier read; the exact count, which
-	# walks the owner's states, in can_build_government (#1964).
-	possible = {
-		custom_tooltip = {
-			text = building_antimatter_sub_any_slot_tt
-			owner = { modifier:country_antimatter_facility_max_level_add > 0 }
-		}
-	}
-
-	# Every level takes a slot, an existing building's next level too (#1965:
-	# until 2026-11-23 a has_building branch let a state that had one expand it
-	# past the cap). At 0 the second branch lets a level already under
-	# construction finish.
-	can_build_government = {
-		custom_tooltip = {
-			text = building_antimatter_sub_slots_tt
-			OR = {
-				owner = { antimatter_sub_building_slots_remaining > 0 }
-				AND = {
-					b:building_antimatter_engine ?= { is_under_construction = yes }
-					owner = { antimatter_sub_building_slots_remaining >= 0 }
-				}
-			}
-		}
-	}
-
+	# No slot cap since the antimatter good (2026-12-16): the antimatter it buys
+	# limits it.
 	can_build_private ={
-		always = no # can privatize but not build new ones; investors never read the gate above
+		always = no # can privatize but not build new ones
 	}
 
 	ownership_type = self
@@ -1247,29 +1226,6 @@ REPLACE_OR_CREATE:building_antimatter_warhead_plant = {
 	required_construction = construction_cost_medium
 	# The engine's base, and nothing for a country in default (te_ai_coverage_values.txt, #1822).
 	ai_value = { value = te_megaproject_ai_value }
-
-	# The Antimatter Engine's gate (see there). Its group is government funded,
-	# so the engine reads its possible far less often than the Engine's, but
-	# the walk would be the same.
-	possible = {
-		custom_tooltip = {
-			text = building_antimatter_sub_any_slot_tt
-			owner = { modifier:country_antimatter_facility_max_level_add > 0 }
-		}
-	}
-
-	can_build_government = {
-		custom_tooltip = {
-			text = building_antimatter_sub_slots_tt
-			OR = {
-				owner = { antimatter_sub_building_slots_remaining > 0 }
-				AND = {
-					b:building_antimatter_warhead_plant ?= { is_under_construction = yes }
-					owner = { antimatter_sub_building_slots_remaining >= 0 }
-				}
-			}
-		}
-	}
 
 	ownership_type = no_ownership
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"

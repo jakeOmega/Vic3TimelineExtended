@@ -3674,7 +3674,7 @@ antimatter_facility_on_action = {
 			limit = {
 				has_building = building_antimatter_facility_construction_site
 			}
-			generic_wonder_construction_base = { WONDER = antimatter_facility MAX_LEVEL = 10 REBUILD = no }
+			generic_wonder_construction_base = { WONDER = antimatter_facility MAX_LEVEL = 10 REBUILD = yes }
 			every_scope_building = {
 				limit = {
 					is_building_type = building_antimatter_facility_construction_site
@@ -3739,66 +3739,6 @@ overbuild_protection_on_action = {
 		}
 		else = {
 			remove_variable = overbuild_solar_receiver_months
-		}
-
-		# --- Antimatter sub-buildings ---
-		if = {
-			limit = { modifier:country_antimatter_facility_max_level_add < 0 }
-			# Increment grace counter
-			if = {
-				limit = { NOT = { has_variable = overbuild_antimatter_months } }
-				set_variable = { name = overbuild_antimatter_months value = 1 }
-			}
-			else = {
-				change_variable = { name = overbuild_antimatter_months add = 1 }
-			}
-			# After 6 months, start removing 1 excess level per month
-			if = {
-				limit = { var:overbuild_antimatter_months >= 6 }
-				random_scope_state = {
-					limit = { has_building = building_antimatter_engine }
-					set_variable = {
-						name = lvl_tmp
-						value = b:building_antimatter_engine.level
-					}
-					change_variable = {
-						name = lvl_tmp
-						add = -1
-					}
-					remove_building = building_antimatter_engine
-					if = {
-						limit = { var:lvl_tmp > 0 }
-						te_construction_market_add_specified_level = {
-							ADD_LEVEL = var:lvl_tmp
-							SPEC_TYPE = building_antimatter_engine
-						}
-					}
-					remove_variable = lvl_tmp
-				}
-				random_scope_state = {
-					limit = { has_building = building_antimatter_warhead_plant }
-					set_variable = {
-						name = lvl_tmp
-						value = b:building_antimatter_warhead_plant.level
-					}
-					change_variable = {
-						name = lvl_tmp
-						add = -1
-					}
-					remove_building = building_antimatter_warhead_plant
-					if = {
-						limit = { var:lvl_tmp > 0 }
-						te_construction_market_add_specified_level = {
-							ADD_LEVEL = var:lvl_tmp
-							SPEC_TYPE = building_antimatter_warhead_plant
-						}
-					}
-					remove_variable = lvl_tmp
-				}
-			}
-		}
-		else = {
-			remove_variable = overbuild_antimatter_months
 		}
 	}
 }

@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """The megaproject sub-building slot gates (#1964, #1965).
 
-The Orbital Solar Collector opens slots for Solar Power Receivers, and the
-Antimatter Containment Facility for Antimatter Engines and Warhead Plants
-(`docs/systems/mod_systems/wonder_buildings.md`, "Slot gates"). These tests
-hold:
+The Orbital Solar Collector opens slots for Solar Power Receivers
+(`docs/systems/mod_systems/wonder_buildings.md`, "Slot gates"). The
+Antimatter Containment Facility had slots too until antimatter became a
+traded good (2026-12): its Engines and Warhead Plants now buy it. These
+tests hold:
 
 - `possible` reads only the slot modifier: the weekly private investment pass
   reads a private type's `possible` in every state, so the exact count, which
@@ -36,28 +37,14 @@ GATES = {
         "building_solar_receiver_any_slot_tt",
         "building_solar_receiver_slots_tt",
     ),
-    "building_antimatter_engine": (
-        "country_antimatter_facility_max_level_add",
-        "antimatter_sub_building_slots_remaining",
-        "building_antimatter_sub_any_slot_tt",
-        "building_antimatter_sub_slots_tt",
-    ),
-    "building_antimatter_warhead_plant": (
-        "country_antimatter_facility_max_level_add",
-        "antimatter_sub_building_slots_remaining",
-        "building_antimatter_sub_any_slot_tt",
-        "building_antimatter_sub_slots_tt",
-    ),
 }
 
-# The privately built ones; the warhead plant's group is government funded.
-PRIVATE = ("building_solar_receiver", "building_antimatter_engine")
+# The privately built ones.
+PRIVATE = ("building_solar_receiver",)
 
 # consumer PM: the slot modifier it takes one of a level
 CONSUMER_PMS = {
     "pm_solar_receiver": "country_solar_receiver_max_level_add",
-    "pm_antimatter_engine": "country_antimatter_facility_max_level_add",
-    "pm_antimatter_warhead_plant": "country_antimatter_facility_max_level_add",
 }
 
 ITERATOR_RE = re.compile(r"\b(?:any|every|ordered|random)_\w+\s*=")

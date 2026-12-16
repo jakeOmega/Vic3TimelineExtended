@@ -118,6 +118,16 @@ texticon = {
 	}
 }
 
+texticon = {
+	icon = antimatter
+	iconsize = {
+		texture = "gfx/interface/icons/goods_icons/antimatter.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
 # Combat unit groups added by the mod (combat_unit_group_tanks / _aircraft).
 # Vanilla convention: 00_combat_unit_groups.txt requires a matching texticon entry.
 # Pattern mirrors vanilla gui/texticons.gui combat_unit_group entries (offset/fontsize differ from goods).
