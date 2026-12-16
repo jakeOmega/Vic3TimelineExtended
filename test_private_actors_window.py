@@ -1902,12 +1902,12 @@ class WindowWidthTest(unittest.TestCase):
         for name in ("te_pa_page_bar_row", "te_pa_page_signed_row"):
             body = _type_body(self.gui, name)
             with self.subTest(row=name):
-                self.assertIn("maximumsize = { 150 22 }", body)
-                self.assertIn("size = { 260 22 }", body)
+                self.assertIn("maximumsize = { 190 22 }", body)
+                self.assertIn("size = { 220 22 }", body)
                 self.assertIn("58", body)
-        self.assertEqual(150 + 6 + 260 + 6 + 58, 480)
+        self.assertEqual(190 + 6 + 220 + 6 + 58, 480)
         for key in self.cells("bar_label"):
-            self.fits(key, 150)
+            self.fits(key, 190)
         # a percentage and the largest part's flag, 18, share the figure's 58
         self.assertLessEqual(len("100%") * self.units["row"] * 1.1 + 18, 58)
         self.assertLessEqual(len("+40") * self.units["row"] * 1.1, 58)

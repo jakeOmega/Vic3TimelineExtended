@@ -2251,7 +2251,7 @@ types te_pa_window_types
 			}
 			blockoverride "bar_marks" {
 				te_pa_page_mark = {
-					size = { 260 22 }
+					size = { 220 22 }
 					value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line') )]"
 					max = 100
 					blockoverride "mark_tooltip" {
@@ -2259,7 +2259,7 @@ types te_pa_window_types
 					}
 				}
 				te_pa_page_mark = {
-					size = { 260 22 }
+					size = { 220 22 }
 					value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line') )]"
 					max = 100
 					blockoverride "mark_tooltip" {
@@ -2267,7 +2267,7 @@ types te_pa_window_types
 					}
 				}
 				te_pa_page_mark = {
-					size = { 260 22 }
+					size = { 220 22 }
 					value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line') )]"
 					max = 100
 					blockoverride "mark_tooltip" {

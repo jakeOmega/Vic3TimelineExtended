@@ -657,7 +657,7 @@ types te_pa_widget_types
 	}
 
 	### A part as a bar (style guide, "the parts of a total are bars"): its
-	### label 150, 6, the bar 260 (8 tall in a 22 cell, with room for marks on
+	### label 190, 6, the bar 220 (8 tall in a 22 cell, with room for marks on
 	### it: "bar_marks"), 6, its figure 58 (a percentage at most "100%", 38,
 	### which leaves room for an 18 flag at the cell's left: "bar_flag"). The
 	### instance gives the hover and the blocks.
@@ -668,17 +668,17 @@ types te_pa_widget_types
 
 		textbox = {
 			autoresize = yes
-			minimumsize = { 150 22 }
-			maximumsize = { 150 22 }
+			minimumsize = { 190 22 }
+			maximumsize = { 190 22 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			block "bar_label" {}
 		}
 		widget = {
-			size = { 260 22 }
+			size = { 220 22 }
 
 			gold_progressbar_horizontal = {
-				size = { 260 8 }
+				size = { 220 8 }
 				parentanchor = vcenter
 				blockoverride "values" {
 					min = 0
@@ -707,8 +707,8 @@ types te_pa_widget_types
 	### -40 to +40 points shared by every term (Boldness's base fills its half;
 	### a larger figure runs past the end and the figure carries it). Neither
 	### side is good or bad for the player, so both take one neutral fill; the
-	### left half is the reverse hack (te_demog_mt_bar_row). Label 150, 6, bar
-	### 260, 6, figure 58. Blocks: "bar_label", "bar_left" (the term, at 0 or
+	### left half is the reverse hack (te_demog_mt_bar_row). Label 190, 6, bar
+	### 220, 6, figure 58. Blocks: "bar_label", "bar_left" (the term, at 0 or
 	### below), "bar_right" (0 or above), "bar_value".
 	type te_pa_page_signed_row = flowcontainer {
 		direction = horizontal
@@ -717,27 +717,27 @@ types te_pa_widget_types
 
 		textbox = {
 			autoresize = yes
-			minimumsize = { 150 22 }
-			maximumsize = { 150 22 }
+			minimumsize = { 190 22 }
+			maximumsize = { 190 22 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			block "bar_label" {}
 		}
 		widget = {
-			size = { 260 22 }
+			size = { 220 22 }
 
 			icon = {
-				size = { 260 12 }
+				size = { 220 12 }
 				parentanchor = vcenter
 				texture = "gfx/interface/backgrounds/white.dds"
 				color = { 0.50 0.50 0.50 0.20 }
 			}
 			widget = {
-				size = { 130 12 }
+				size = { 110 12 }
 				parentanchor = left|vcenter
 
 				progressbar = {
-					size = { 130 12 }
+					size = { 110 12 }
 					direction = horizontal
 					progresstexture = "gfx/interface/icons/generic_icons/transparent.dds"
 					noprogresstexture = "gfx/interface/backgrounds/white.dds"
@@ -751,11 +751,11 @@ types te_pa_widget_types
 				}
 			}
 			widget = {
-				size = { 130 12 }
+				size = { 110 12 }
 				parentanchor = right|vcenter
 
 				progressbar = {
-					size = { 130 12 }
+					size = { 110 12 }
 					direction = horizontal
 					progresstexture = "gfx/interface/backgrounds/white.dds"
 					noprogresstexture = "gfx/interface/icons/generic_icons/transparent.dds"
