@@ -134,10 +134,12 @@ class RefreshGoneTests(unittest.TestCase):
 
     def test_funding_refresh_is_a_shell_that_still_syncs(self):
         # covert_apply_priority_change and the steppers still call it
-        # (test_covert_priority.py); what is left is the detection re-stage.
+        # (test_covert_priority.py); what is left is the detection re-stage and
+        # the Domestic Investigations' re-stage, whose figures read the funding level.
         block = _top_level_block(_text(EFFECTS), "covert_refresh_funding_state = {")
-        body = [line.strip() for line in block.splitlines()[1:-1] if line.strip()]
-        self.assertEqual(body, ["covert_ops_sync_all = yes"])
+        body = [line.strip() for line in block.splitlines()[1:-1]
+                if line.strip() and not line.strip().startswith("#")]
+        self.assertEqual(body, ["covert_ops_sync_all = yes", "te_pa_di_refresh = yes"])
 
     def test_steppers_keep_their_cost_preview(self):
         # The old add sat in hidden_effect, so a stepper's preview was always its
