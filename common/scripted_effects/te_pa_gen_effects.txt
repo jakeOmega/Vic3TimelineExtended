@@ -151447,6 +151447,8 @@ te_pa_gen_pv_row_copy = {
 	scope:te_pa_sync_firm = {
 		save_scope_value_as = { name = te_pa_r_pv_e_now value = te_pa_gen_pv_entr_value }
 		save_scope_value_as = { name = te_pa_r_pv_b_now value = te_pa_gen_pv_burden_value }
+		save_scope_value_as = { name = te_pa_r_pv_ent_now value = te_pa_pv_entitle_value }
+		save_scope_value_as = { name = te_pa_r_pv_sz_now value = te_pa_pv_size_factor_value }
 		save_scope_value_as = { name = te_pa_r_pv_n_now value = te_pa_gen_pv_held_n }
 		save_scope_value_as = { name = te_pa_r_pv_priv_n_now value = te_pa_gen_pv_priv_n }
 		save_scope_value_as = { name = te_pa_r_fv_rest_now value = te_pa_fv_rest_value }
@@ -152107,6 +152109,8 @@ te_pa_gen_pv_row_copy = {
 	}
 	set_variable = { name = te_pa_r_pv_e value = scope:te_pa_r_pv_e_now }
 	set_variable = { name = te_pa_r_pv_b value = scope:te_pa_r_pv_b_now }
+	set_variable = { name = te_pa_r_pv_ent value = scope:te_pa_r_pv_ent_now }
+	set_variable = { name = te_pa_r_pv_sz value = scope:te_pa_r_pv_sz_now }
 	set_variable = { name = te_pa_r_pv_n value = scope:te_pa_r_pv_n_now }
 	set_variable = { name = te_pa_r_pv_priv_n value = scope:te_pa_r_pv_priv_n_now }
 	set_variable = { name = te_pa_r_fv_rest value = scope:te_pa_r_fv_rest_now }

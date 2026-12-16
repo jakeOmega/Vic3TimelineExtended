@@ -46077,8 +46077,10 @@ te_pa_gen_pv_up_legit_value = {
 
 te_pa_gen_pvp_e_p1 = { value = te_pa_gen_pv_entr_value add = 1 }
 te_pa_gen_pvp_b_p1 = { value = te_pa_gen_pv_burden_value add = 1 }
+te_pa_gen_pvp_ent_p1 = { value = te_pa_gen_pvp_e_p1 multiply = te_pa_pv_size_factor_value }
 te_pa_gen_pvp_e_p2 = { value = te_pa_gen_pv_entr_value add = 2 }
 te_pa_gen_pvp_b_p2 = { value = te_pa_gen_pv_burden_value add = 2 }
+te_pa_gen_pvp_ent_p2 = { value = te_pa_gen_pvp_e_p2 multiply = te_pa_pv_size_factor_value }
 # te_pa_bd_entr_value (common/script_values/te_pa_pv_values.txt) at te_pa_gen_pvp_e_p1.
 te_pa_gen_pvp_bd_entr_p1 = {
 	value = te_pa_gen_pvp_e_p1
@@ -46472,6 +46474,8 @@ te_pa_gen_pvr_e_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_e_p1 
 te_pa_gen_pvr_e_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_e_p2 } }
 te_pa_gen_pvr_b_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_b_p1 } }
 te_pa_gen_pvr_b_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_b_p2 } }
+te_pa_gen_pvr_ent_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_ent_p1 } }
+te_pa_gen_pvr_ent_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_ent_p2 } }
 te_pa_gen_pvr_bd_entr_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bd_entr_p1 } }
 te_pa_gen_pvr_bd_entr_p2 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_bd_entr_p2 } }
 te_pa_gen_pvr_rest_p1 = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rest_p1 } }

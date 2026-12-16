@@ -430,9 +430,14 @@ class ReadersTest(unittest.TestCase):
         tf_most = 1 + float(re.search(r"te_pa_pv_tf_entr_rise = ([\d.]+)", no_comments(text(PV_VALUES))).group(1))
         self.assertEqual(tf_most, 1.25)
         self.assertLess(most * tf_most, nums["te_pa_pv_line"])
+        # and over the actor's size, so Entitlement (Entrenchment x size) stays under the line too, never above 3
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_ai_most_w_here")),
+                         "value = te_pa_pv_ai_most_w divide = te_pa_pv_size_factor_value max = te_pa_pv_ai_most_w")
+        for size in (nums["te_pa_pv_size_min"], 1, 1.5, nums["te_pa_pv_size_max"]):
+            self.assertLess(min(most, most / size) * tf_most * size, nums["te_pa_pv_line"], size)
         for w in (1, 2):
             self.assertEqual(flat(block(PV_VALUES, f"te_pa_pv_ai_room_{w}")),
-                             f"value = te_pa_pv_ai_most_w subtract = {w}")
+                             f"value = te_pa_pv_ai_most_w_here subtract = {w}")
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_ai_room")), "te_pa_gen_pv_priv_w <= te_pa_pv_ai_room_$W$")
         # the summed weight is each held privilege's table weight, by kind
         gen = text(GEN_VALUES)
@@ -1493,11 +1498,17 @@ class PackageFiveTest(unittest.TestCase):
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
     def test_the_line(self):
-        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_overmighty")), "te_pa_gen_pv_entr_value >= te_pa_pv_line")
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_overmighty")), "te_pa_pv_entitle_value >= te_pa_pv_line")
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_om_firm")), "te_pa_is_ma = no te_pa_pv_overmighty = yes")
-        # both cards show it at the line, each with its kind's effects
+        # Entitlement is Entrenchment times the actor's size (the owner, 2026-12-16): a dominant firm reaches the line
+        # sooner, a small one later, and no privileges is no Entitlement at any size
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_entitle_value")),
+                         "value = te_pa_gen_pv_entr_value multiply = te_pa_pv_size_factor_value")
+        # the row copies it, and both cards show it at the line, each with its kind's effects
+        self.assertIn("save_scope_value_as = { name = te_pa_r_pv_ent_now value = te_pa_pv_entitle_value }",
+                      text("common/scripted_effects/te_pa_gen_effects.txt"))
         gui = pa_gui(ROOT)
-        shown = ("GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), "
+        shown = ("GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ent'), "
                  "GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )")
         self.assertEqual(gui.count(shown), 2)
         for tt in ("te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt"):
@@ -1512,8 +1523,13 @@ class PackageFiveTest(unittest.TestCase):
         prose place that has to give a number, the player guide, is held to it here."""
         line = numbers(PV_VALUES)["te_pa_pv_line"]
         self.assertEqual(line, int(line), "the guide and the cards print it as a whole number")
-        # no card compares Entrenchment with a number of its own
-        self.assertNotRegex(pa_gui(ROOT), r"GetVariableValue\('te_pa_r_pv_e'\)\s*,\s*'\(CFixedPoint\)")
+        # no card compares Entrenchment or Entitlement with a number of its own, nor the grant picker its figure
+        # with the grant (it read a stale 3 until 2026-12-16)
+        self.assertNotRegex(pa_gui(ROOT), r"GetVariableValue\('te_pa_r_pv_ent?'\)\s*,\s*'\(CFixedPoint\)")
+        picker = text("gui/te_pa_grants_generated.gui")
+        self.assertNotRegex(picker, r"ScriptValue\('te_pa_gen_pvr_(e|ent)_p\d'\)\s*,\s*'\(CFixedPoint\)")
+        self.assertIn("ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )",
+                      picker)
         # the text prints the script value, never a figure
         concepts = text("localization/english/te_concepts_l_english.yml")
         misc = text(self.MISC_LOC)
@@ -1525,7 +1541,7 @@ class PackageFiveTest(unittest.TestCase):
                 self.assertIn(reads, body)
         # the guide has to name the figure: it follows the script value
         guide = " ".join(text(GUIDE).split())
-        self.assertIn(f"At Entrenchment {int(line)} an actor is **Entitled**", guide)
+        self.assertIn(f"An actor is **Entitled** once its Entrenchment times its size reaches {int(line)}", guide)
 
     def test_the_guide_says_whether_organizations_can_reach_the_line(self):
         """An organization holds at most its three privileges, so a line above their top leaves none Entitled. The

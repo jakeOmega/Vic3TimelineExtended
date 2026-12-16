@@ -1000,7 +1000,11 @@ hold.
 
 An organization's Entrenchment is also its **clout**: each point raises its
 open body's ceiling, and its locals', by 3, and its Connections grow 2 a year
-faster. At Entrenchment 4 an actor is **Entitled**, and its card says so. An
+faster. An actor is **Entitled** once its Entrenchment times its size reaches 4,
+and its card says so. A firm's size is 1 when it holds 2% of your building
+levels, and an organization's is 1 at 10% support; either is held between half
+and double. A firm that dominates your economy is Entitled at Entrenchment 2,
+a single heavy privilege, while a small firm almost never is. An
 Entitled firm petitions for the law it wants even when a movement would rise
 against it, its pressure for the law counts 50% more, and it takes a refused
 petition or a revoked privilege harder: its Grievance rises by half its
@@ -1008,8 +1012,8 @@ Entrenchment more. An Entitled organization stops moderating its Demand and
 pushes the movements that oppose it toward revolt (see [Petitions from an
 organization](07-social-movements.md#petitions-from-an-organization)).
 Exclusive Representation, Auxiliary Deputization, Delegated Administration and
-Guaranteed Representation weigh 2 each, so two of them bring an organization to
-the line.
+Guaranteed Representation weigh 2 each, so two of them bring an organization of
+middling size to the line.
 
 Liabilities you impose against an actor's will add up to its **Burden**. Each
 year a firm's Grievance rises with it, faster the heavier it is, and an
@@ -1027,7 +1031,8 @@ what you mean to do: let the agreement lapse, at no cost, or enforce it, at the
 price of imposing it.
 
 An AI government never lets an actor's privileges weigh more than 3 in all,
-so none of its actors becomes Entitled. It never revokes a privilege by
+less for a large actor (3 divided by its size), so none of its actors becomes
+Entitled. It never revokes a privilege by
 choice, and makes one grant a quarter: up to two National Champions, its
 largest Favored firms with a cartel and no charter; failing that, a council
 seat for a Favored firm whose group governs, a contract for a Favored arms or
