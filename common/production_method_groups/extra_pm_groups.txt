@@ -1019,6 +1019,7 @@ REPLACE_OR_CREATE:pmg_base_building_fusion_power = {
 		pm_base_building_inertial_fusion_power
 		pm_base_building_compact_modular_fusion_power
 		pm_base_building_aneutronic_fusion_power
+		pm_base_building_antimatter_catalyzed_fusion_power
 	}
 }
 REPLACE_OR_CREATE:pmg_base_building_renewable_power = {
@@ -1109,6 +1110,7 @@ REPLACE_OR_CREATE:pmg_base_building_aerospace_industry = {
 		pm_reusable_rockets
 		pm_ablative_rockets
 		pm_fusion_ssto_craft
+		pm_antimatter_upper_stages
 	}
 }
 REPLACE_OR_CREATE:pmg_automation_building_aerospace_industry = {
@@ -1817,6 +1819,7 @@ REPLACE_OR_CREATE:pmg_base_building_orbital_battlestation = {
 	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
 	production_methods = {
 		pm_orbital_battlestation
+		pm_orbital_battlestation_antimatter_lance
 	}
 }
 
@@ -1858,6 +1861,7 @@ pmg_base_building_antimatter_facility = {
 	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
 	production_methods = {
 		pm_antimatter_facility
+		pm_antimatter_facility_synthesis_rings
 	}
 }
 

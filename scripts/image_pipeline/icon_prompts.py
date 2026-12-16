@@ -2052,6 +2052,12 @@ ICONS: dict[str, dict[str, dict]] = {
         # transformer (a box). s3 is the lattice-pylon version of this one.
         "grid_power": {"subject": "a chunky grey steel transmission pylon with thick legs and fat blue glass insulators on its arms, a big bright blue zigzag lightning bolt in front of it", "seed": 1,
                        "now": f"{_GI}/goods_icons/electricity.dds"},
+        # Antimatter (the antimatter good, 2026-12): a new good, no icon before. A trap, not a
+        # glow alone: a bright speck in a ring reads at 25 px where a cloud of light doesn't.
+        # Round 1 (a glowing sphere of light in the trap): the cut-out took the glow, leaving
+        # an empty ring on three seeds and lettering on the fourth. Now a solid sphere on spokes.
+        "antimatter": {"subject": "a solid glossy violet glass sphere held by three short steel spokes at the centre of a chunky polished steel ring with thick copper coil windings, seen at an angle from slightly above", "seed": 2,
+                       "now": f"{_GI}/goods_icons/antimatter.dds"},
     },
     # Batch 5: the two renamed prestige goods of the goods above, each a finer
     # version of its good's idea (bulk carboy -> small reagent vials).
@@ -3162,6 +3168,13 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_antimatter_engine": {"subject": "a spacecraft engine with a ring-shaped magnetic nozzle and a glowing core", "seed": 0},
         "pm_antimatter_warhead_plant": {"subject": "a sleek missile warhead held in a ring-shaped magnetic containment cradle", "seed": 1},
         "pm_sr_space_command_antimatter_yards": {"subject": "a spacecraft with a glowing ring-shaped engine, in an orbital dock frame", "seed": 1},
+        # The antimatter good (2026-12): the Facility's two methods and its new buyers.
+        "pm_antimatter_facility": {"subject": "a big ring-shaped particle accelerator lying flat seen from above, one bright beam running round it", "seed": 3},
+        "pm_antimatter_facility_synthesis_rings": {"subject": "a big flat ring-shaped particle accelerator floating in orbit above a curved planet edge, a thin tether rising to it from below", "seed": 3},
+        "pm_base_building_antimatter_catalyzed_fusion_power": {"subject": "a fat ring-shaped donut reactor lying flat on a low square base, one small bright star glowing in its hole", "seed": 3},
+        "pm_antimatter_tugs_building_space_mine": {"subject": "a small boxy spacecraft with a ring-shaped glowing engine at its back pulling a big round cargo pod on a thick cable", "seed": 2},
+        "pm_antimatter_upper_stages": {"subject": "a rocket in flight with a ring-shaped glowing engine on its top stage, a long thick exhaust trail below it", "seed": 3},
+        "pm_orbital_battlestation_antimatter_lance": {"subject": "a chunky wheel-shaped space station firing one thick straight beam down from its hub", "seed": 1},
         "pm_chemical_launch_building_space_mine": {"subject": "a chemical rocket carrying a cargo pod lifting off from a cratered surface", "seed": 3, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_tethered_launch_building_space_mine": {"subject": "a cargo pod climbing a long straight cable rising from the ground into space", "seed": 2},
         "pm_interstellar_mission": {"subject": "a long slender starship with a huge glowing engine flying toward a bright star", "seed": 2},

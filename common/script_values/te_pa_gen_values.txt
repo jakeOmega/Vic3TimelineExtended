@@ -49,7 +49,7 @@ te_pa_gen_un_lean_scale = 20
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
 # te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends
 # (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.
-te_pa_gen_version = 90111
+te_pa_gen_version = 35226
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is
@@ -70,6 +70,11 @@ te_pa_gen_price_up_ammunition = { value = 0 market ?= { mg:ammunition ?= { add =
 te_pa_gen_price_down_ammunition = { value = 0 market ?= { mg:ammunition ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_ammunition = { value = te_pa_gen_price_up_ammunition subtract = te_pa_gen_price_down_ammunition }
 te_pa_gen_firm_price_ammunition = { value = 0 owner = { add = te_pa_gen_price_ammunition } }
+
+te_pa_gen_price_up_antimatter = { value = 0 market ?= { mg:antimatter ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_antimatter = { value = 0 market ?= { mg:antimatter ?= { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_antimatter = { value = te_pa_gen_price_up_antimatter subtract = te_pa_gen_price_down_antimatter }
+te_pa_gen_firm_price_antimatter = { value = 0 owner = { add = te_pa_gen_price_antimatter } }
 
 te_pa_gen_price_up_artillery = { value = 0 market ?= { mg:artillery ?= { add = market_goods_pricier } } min = 0 }
 te_pa_gen_price_down_artillery = { value = 0 market ?= { mg:artillery ?= { add = market_goods_cheaper } } min = 0 }
@@ -28327,6 +28332,17 @@ te_pa_gen_tariff_ammunition = {
 }
 te_pa_gen_firm_tariff_ammunition = { value = 0 owner = { add = te_pa_gen_tariff_ammunition } }
 
+te_pa_gen_tariff_antimatter = {
+	value = 0
+	if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = max_tariffs } } } value = 3 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = high_tariffs } } } value = 2 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = low_tariffs } } } value = 1 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = low_subventions } } } value = -1 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = high_subventions } } } value = -2 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = max_subventions } } } value = -3 }
+}
+te_pa_gen_firm_tariff_antimatter = { value = 0 owner = { add = te_pa_gen_tariff_antimatter } }
+
 te_pa_gen_tariff_artillery = {
 	value = 0
 	if = { limit = { capital ?= { sg:artillery ?= { import_tariff_level = max_tariffs } } } value = 3 }
@@ -28854,6 +28870,7 @@ te_pa_gen_tariff_n = {
 	if = { limit = { var:te_pa_tf_good ?= 1 } value = te_pa_gen_tariff_advanced_materials }
 	else_if = { limit = { var:te_pa_tf_good ?= 2 } value = te_pa_gen_tariff_aeroplanes }
 	else_if = { limit = { var:te_pa_tf_good ?= 3 } value = te_pa_gen_tariff_ammunition }
+	else_if = { limit = { var:te_pa_tf_good ?= 68 } value = te_pa_gen_tariff_antimatter }
 	else_if = { limit = { var:te_pa_tf_good ?= 4 } value = te_pa_gen_tariff_artillery }
 	else_if = { limit = { var:te_pa_tf_good ?= 5 } value = te_pa_gen_tariff_automobiles }
 	else_if = { limit = { var:te_pa_tf_good ?= 6 } value = te_pa_gen_tariff_clippers }
@@ -28911,6 +28928,7 @@ te_pa_gen_tariff_pt = {
 	if = { limit = { var:te_pa_pt_good ?= 1 } value = te_pa_gen_tariff_advanced_materials }
 	else_if = { limit = { var:te_pa_pt_good ?= 2 } value = te_pa_gen_tariff_aeroplanes }
 	else_if = { limit = { var:te_pa_pt_good ?= 3 } value = te_pa_gen_tariff_ammunition }
+	else_if = { limit = { var:te_pa_pt_good ?= 68 } value = te_pa_gen_tariff_antimatter }
 	else_if = { limit = { var:te_pa_pt_good ?= 4 } value = te_pa_gen_tariff_artillery }
 	else_if = { limit = { var:te_pa_pt_good ?= 5 } value = te_pa_gen_tariff_automobiles }
 	else_if = { limit = { var:te_pa_pt_good ?= 6 } value = te_pa_gen_tariff_clippers }
@@ -31127,6 +31145,7 @@ te_pa_gen_fv_mk_goods_n = {
 	if = { limit = { input_goods = g:transportation } add = 1 }
 	if = { limit = { input_goods = g:wine } add = 1 }
 	if = { limit = { input_goods = g:wood } add = 1 }
+	if = { limit = { input_goods = g:antimatter } add = 1 }
 }
 
 # The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call

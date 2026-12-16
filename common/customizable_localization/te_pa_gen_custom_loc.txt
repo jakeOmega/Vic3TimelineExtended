@@ -282,6 +282,10 @@ te_pa_row_reason_good = {
 		localization_key = wood
 	}
 	text = {
+		trigger = { var:te_pa_r_reason_good ?= 68 }
+		localization_key = antimatter
+	}
+	text = {
 		localization_key = te_pa_good_unknown
 	}
 }
@@ -1071,6 +1075,10 @@ te_pa_ledger_good = {
 	text = {
 		trigger = { var:te_pa_l_good ?= 67 }
 		localization_key = wood
+	}
+	text = {
+		trigger = { var:te_pa_l_good ?= 68 }
+		localization_key = antimatter
 	}
 	text = {
 		localization_key = te_pa_good_unknown
@@ -3056,6 +3064,10 @@ te_pa_row_move_good = {
 		localization_key = wood
 	}
 	text = {
+		trigger = { var:te_pa_r_move_good ?= 68 }
+		localization_key = antimatter
+	}
+	text = {
 		localization_key = te_pa_good_unknown
 	}
 }
@@ -3590,6 +3602,10 @@ te_pa_pt_good_name = {
 		localization_key = wood
 	}
 	text = {
+		trigger = { var:te_pa_pt_good ?= 68 }
+		localization_key = antimatter
+	}
+	text = {
 		localization_key = te_pa_good_unknown
 	}
 }
@@ -4122,6 +4138,10 @@ te_pa_row_pl_good = {
 	text = {
 		trigger = { var:te_pa_r_pl_good ?= 67 }
 		localization_key = wood
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_good ?= 68 }
+		localization_key = antimatter
 	}
 	text = {
 		localization_key = te_pa_good_unknown
@@ -8722,6 +8742,10 @@ te_pa_fw_good_name = {
 		localization_key = wood
 	}
 	text = {
+		trigger = { var:te_pa_r_fw_good ?= 68 }
+		localization_key = antimatter
+	}
+	text = {
 		localization_key = te_pa_good_unknown
 	}
 }
@@ -10863,6 +10887,10 @@ te_pa_row_main_good = {
 	text = {
 		trigger = { var:te_pa_r_main_good ?= 67 }
 		localization_key = wood
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 68 }
+		localization_key = antimatter
 	}
 	text = {
 		localization_key = te_pa_good_unknown

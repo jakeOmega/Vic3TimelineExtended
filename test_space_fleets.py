@@ -584,7 +584,7 @@ class PauseTest(unittest.TestCase):
     2026-11-25 Paused is one of the yards' three modes (sr_sc_mode_sgui), with
     Full and Orders Only, which idles the yards by the same pause."""
 
-    INPUTS = ("launch_capacity", "advanced_materials", "electricity")
+    INPUTS = ("launch_capacity", "advanced_materials", "electricity", "antimatter")
 
     @classmethod
     def setUpClass(cls):
@@ -757,7 +757,7 @@ class PauseTest(unittest.TestCase):
         body = _block(_strip(_raw(STATIC)), "sr_space_command_paused")
         self.assertEqual(re.findall(r"(\w+) = (\S+)", body)[1:],
                          [(f"goods_input_{g}_mult", "-1") for g in self.INPUTS])
-        # The three are every workforce-scaled input of every yard method, and
+        # The four are every workforce-scaled input of every yard method, and
         # none is the maintenance line's (the upkeep stays).
         text = _strip(_raw(METHODS))
         for m in re.finditer(r"(?m)^(pm_sr_space_command_\w+) = \{", text):

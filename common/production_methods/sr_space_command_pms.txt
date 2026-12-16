@@ -12,7 +12,8 @@
 #   Orbital Shipyards   space_militarization              0.5                500             10            -
 #   Fusion Yards        fusion_power                      1.0                600             15            -
 #   Torch Yards         compact_fusion_reactors           1.5                600             15            200
-#   Antimatter Yards    antimatter_production             2.0                700             20            400
+#   Antimatter Yards    antimatter_production             2.0                700             -             400
+#     (and 10 Antimatter a week in place of Advanced Materials: the antimatter good, 2026-12)
 #
 # Every method also carries one identical maintenance line, unscaled (so not
 # multiplied by levels), of six goods no method otherwise uses: 20 Electronic
@@ -25,9 +26,10 @@
 #
 # Antimatter Yards needs only its technology: a method can't require another
 # building (unlocking_production_methods reads the same building's other
-# groups), so the Antimatter Containment Facility gates the drive
-# (sr_launch_has_antimatter), not the yards. Every level employs 500 officers,
-# 2,000 engineers and 2,500 machinists.
+# groups). It buys Antimatter on the market, so a country with no Facility can
+# import it, and the yards running gate the fleets' antimatter drive
+# (sr_launch_has_antimatter). Every level employs 500 officers, 2,000 engineers
+# and 2,500 machinists.
 # ============================================================================
 
 pm_sr_space_command_orbital_shipyards = {
@@ -149,7 +151,7 @@ pm_sr_space_command_antimatter_yards = {
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_launch_capacity_add = 700
-			goods_input_advanced_materials_add = 20
+			goods_input_antimatter_add = 10
 			goods_input_electricity_add = 400
 		}
 

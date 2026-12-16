@@ -3650,6 +3650,8 @@ te_tax_view_pa_customs_changed = {
 		if = { limit = { has_variable = te_tax_pa_exp_aeroplanes var:te_tax_pa_exp_aeroplanes >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pa_imp_ammunition var:te_tax_pa_imp_ammunition >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pa_exp_ammunition var:te_tax_pa_exp_ammunition >= -3 } add = 1 }
+		if = { limit = { has_variable = te_tax_pa_imp_antimatter var:te_tax_pa_imp_antimatter >= -3 } add = 1 }
+		if = { limit = { has_variable = te_tax_pa_exp_antimatter var:te_tax_pa_exp_antimatter >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pa_imp_artillery var:te_tax_pa_imp_artillery >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pa_exp_artillery var:te_tax_pa_exp_artillery >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pa_imp_automobiles var:te_tax_pa_imp_automobiles >= -3 } add = 1 }
@@ -4517,6 +4519,8 @@ te_tax_view_pb_customs_changed = {
 		if = { limit = { has_variable = te_tax_pb_exp_aeroplanes var:te_tax_pb_exp_aeroplanes >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pb_imp_ammunition var:te_tax_pb_imp_ammunition >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pb_exp_ammunition var:te_tax_pb_exp_ammunition >= -3 } add = 1 }
+		if = { limit = { has_variable = te_tax_pb_imp_antimatter var:te_tax_pb_imp_antimatter >= -3 } add = 1 }
+		if = { limit = { has_variable = te_tax_pb_exp_antimatter var:te_tax_pb_exp_antimatter >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pb_imp_artillery var:te_tax_pb_imp_artillery >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pb_exp_artillery var:te_tax_pb_exp_artillery >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_pb_imp_automobiles var:te_tax_pb_imp_automobiles >= -3 } add = 1 }
@@ -4701,6 +4705,26 @@ te_tax_cu_native_exp_ammunition = {
 	else_if = { limit = { capital ?= { sg:ammunition ?= { export_tariff_level = low_tariffs } } } value = 1 }
 	else_if = { limit = { capital ?= { sg:ammunition ?= { export_tariff_level = high_tariffs } } } value = 2 }
 	else_if = { limit = { capital ?= { sg:ammunition ?= { export_tariff_level = max_tariffs } } } value = 3 }
+}
+te_tax_cu_native_imp_antimatter = {
+	value = 1
+	if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = max_subventions } } } value = -3 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = high_subventions } } } value = -2 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = low_subventions } } } value = -1 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = no_tariffs_or_subventions } } } value = 0 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = low_tariffs } } } value = 1 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = high_tariffs } } } value = 2 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { import_tariff_level = max_tariffs } } } value = 3 }
+}
+te_tax_cu_native_exp_antimatter = {
+	value = 1
+	if = { limit = { capital ?= { sg:antimatter ?= { export_tariff_level = max_subventions } } } value = -3 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { export_tariff_level = high_subventions } } } value = -2 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { export_tariff_level = low_subventions } } } value = -1 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { export_tariff_level = no_tariffs_or_subventions } } } value = 0 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { export_tariff_level = low_tariffs } } } value = 1 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { export_tariff_level = high_tariffs } } } value = 2 }
+	else_if = { limit = { capital ?= { sg:antimatter ?= { export_tariff_level = max_tariffs } } } value = 3 }
 }
 te_tax_cu_native_imp_artillery = {
 	value = 1
@@ -6015,6 +6039,58 @@ te_tax_view_cu_exp_ammunition_blocked = {
 	value = 0
 	if = {
 		limit = { te_tax_customs_authority = yes has_variable = te_tax_cblock_exp_ammunition var:te_tax_cblock_exp_ammunition = 1 }
+		value = 1
+	}
+}
+te_tax_view_cu_imp_antimatter = {
+	value = 0
+	if = { limit = { te_tax_customs_authority = yes has_variable = te_tax_dr_on var:te_tax_dr_on = 1 has_variable = te_tax_dr_due } value = te_tax_dr_eff_imp_antimatter }
+	else_if = { limit = { te_tax_customs_on = yes } value = te_tax_cu_native_imp_antimatter }
+}
+te_tax_view_cu_imp_antimatter_on = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tax_dr_on var:te_tax_dr_on = 1 has_variable = te_tax_dr_due has_variable = te_tax_dr_imp_antimatter var:te_tax_dr_imp_antimatter >= -3 }
+		value = 1
+	}
+}
+te_tax_view_cu_imp_antimatter_base = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tax_dr_on var:te_tax_dr_on = 1 has_variable = te_tax_dr_due }
+		value = te_tax_base_dr_imp_antimatter
+	}
+}
+te_tax_view_cu_imp_antimatter_blocked = {
+	value = 0
+	if = {
+		limit = { te_tax_customs_authority = yes has_variable = te_tax_cblock_imp_antimatter var:te_tax_cblock_imp_antimatter = 1 }
+		value = 1
+	}
+}
+te_tax_view_cu_exp_antimatter = {
+	value = 0
+	if = { limit = { te_tax_customs_authority = yes has_variable = te_tax_dr_on var:te_tax_dr_on = 1 has_variable = te_tax_dr_due } value = te_tax_dr_eff_exp_antimatter }
+	else_if = { limit = { te_tax_customs_on = yes } value = te_tax_cu_native_exp_antimatter }
+}
+te_tax_view_cu_exp_antimatter_on = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tax_dr_on var:te_tax_dr_on = 1 has_variable = te_tax_dr_due has_variable = te_tax_dr_exp_antimatter var:te_tax_dr_exp_antimatter >= -3 }
+		value = 1
+	}
+}
+te_tax_view_cu_exp_antimatter_base = {
+	value = 0
+	if = {
+		limit = { has_variable = te_tax_dr_on var:te_tax_dr_on = 1 has_variable = te_tax_dr_due }
+		value = te_tax_base_dr_exp_antimatter
+	}
+}
+te_tax_view_cu_exp_antimatter_blocked = {
+	value = 0
+	if = {
+		limit = { te_tax_customs_authority = yes has_variable = te_tax_cblock_exp_antimatter var:te_tax_cblock_exp_antimatter = 1 }
 		value = 1
 	}
 }
@@ -9047,6 +9123,8 @@ te_tax_view_dr_customs_changed = {
 		if = { limit = { has_variable = te_tax_dr_exp_aeroplanes var:te_tax_dr_exp_aeroplanes >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_dr_imp_ammunition var:te_tax_dr_imp_ammunition >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_dr_exp_ammunition var:te_tax_dr_exp_ammunition >= -3 } add = 1 }
+		if = { limit = { has_variable = te_tax_dr_imp_antimatter var:te_tax_dr_imp_antimatter >= -3 } add = 1 }
+		if = { limit = { has_variable = te_tax_dr_exp_antimatter var:te_tax_dr_exp_antimatter >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_dr_imp_artillery var:te_tax_dr_imp_artillery >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_dr_exp_artillery var:te_tax_dr_exp_artillery >= -3 } add = 1 }
 		if = { limit = { has_variable = te_tax_dr_imp_automobiles var:te_tax_dr_imp_automobiles >= -3 } add = 1 }

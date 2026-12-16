@@ -580,9 +580,9 @@ value_combat_unit_market_cost_orbital_precision_antimatter_strikes = {
 		multiply = 10800 # base_price(200) × quantity(54)
 	}
 	add = {
-		value = this.market.mg:advanced_materials.market_goods_pricier
+		value = this.market.mg:antimatter.market_goods_pricier
 		add = 1
-		multiply = 16000 # base_price(4000) × quantity(4)
+		multiply = 16000 # base_price(8000) × quantity(2)
 	}
 }
 

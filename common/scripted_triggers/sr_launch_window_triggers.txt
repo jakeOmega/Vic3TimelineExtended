@@ -35,13 +35,15 @@ sr_launch_has_fusion = {
 	}
 }
 
-# The antimatter drive: Antimatter Production's marker and an Antimatter
-# Containment Facility to fill its tanks (scope § 5.3). The fastest of the four
-# (sr_drive_level 3).
+# The antimatter drive: Antimatter Production's marker and Space Command on
+# Antimatter Yards, which buy the Antimatter that fills its tanks (the antimatter
+# good, 2026-12; until then a built Antimatter Containment Facility). The
+# fastest of the four (sr_drive_level 3).
 sr_launch_has_antimatter = {
 	modifier:country_sr_drive_antimatter_bool = yes
 	any_scope_building = {
-		is_building_type = building_antimatter_facility
+		is_building_type = building_space_command
+		has_active_production_method = pm_sr_space_command_antimatter_yards
 	}
 }
 

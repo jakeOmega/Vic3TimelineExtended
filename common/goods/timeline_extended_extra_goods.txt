@@ -68,6 +68,22 @@ advanced_materials = {
 	traded_quantity = 0.1
 }
 
+# The most expensive good (the antimatter design, 2026-12-16): the Antimatter
+# Containment Facility makes it, mostly from Electricity; Antimatter Engines,
+# Warhead Plants, Antimatter Yards, the antimatter strike battalions, the
+# Antimatter Battleship, Antimatter-Catalyzed Fusion and the era-13 space
+# methods buy it. Twice Advanced Materials' cost, and half its traded quantity,
+# so a trade unit is worth the same 400.
+antimatter = {
+	texture = "gfx/interface/icons/goods_icons/antimatter.dds"
+	cost = 8000
+	category = industrial
+
+	obsession_chance = 0.0
+	prestige_factor = 25
+	traded_quantity = 0.05
+}
+
 REPLACE:transportation = {
 	texture = "gfx/interface/icons/goods_icons/transportation.dds"
 	cost = 30

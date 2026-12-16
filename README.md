@@ -204,7 +204,7 @@ Plus:
 
 The `gui/` folder contains overrides for vanilla panels (treaty draft, market panel, military formation panel, power-bloc panel, states panel, production methods, building details, building browser, …), plus mod-specific additions:
 
-- **States panel** — extra status widgets (Homeland Dynamics, Arable Land, Migration Crowding, Solar Collector slots, Antimatter Facility slots), plus a tourism breakdown.
+- **States panel** — extra status widgets (Homeland Dynamics, Arable Land, Migration Crowding, Solar Collector slots), plus a tourism breakdown.
 - **Treaty draft / right-click menu** — entity-selection plumbing for treaty articles that target companies / states / goods / laws.
 - **Power bloc formation / panel** — formation flow extensions and principle selection window.
 - **Strategic Reserve widget** — `gui/journal_entry_widgets/strategic_reserve_widget.gui`.

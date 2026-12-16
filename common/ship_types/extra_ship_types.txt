@@ -1763,6 +1763,8 @@ ship_type_autonomous_swarm_submarine = {
 
 ### ANTIMATTER BATTLESHIP — era 13, antimatter_production
 ### Capital, terminal. Mass-driver / antimatter-armed late-game flagship.
+### Its hull and its guns and propulsion modules take Antimatter to build
+### (the antimatter good, 2026-12): 20 for the hull, 10/20/30 a module tier.
 ship_type_antimatter_battleship = {
 	ship_group = ship_group_capital_ships
 	ai_ship_category = ai_ship_category_battle_line
@@ -1801,6 +1803,7 @@ ship_type_antimatter_battleship = {
 	}
 
 	construction_goods = {
+		goods_input_antimatter_add = 20
 		goods_input_steel_add = 15410
 		goods_input_iron_add = 7010
 		goods_input_engines_add = 4900

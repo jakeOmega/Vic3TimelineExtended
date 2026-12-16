@@ -2754,45 +2754,6 @@ types te_state_panel_widget_types
 				}
 			}
 
-			### ANTIMATTER FACILITY POINTS: the country's Antimatter Facility slots,
-			### shown only in a state that holds the Facility, an Antimatter Engine or
-			### a Warhead Plant (te_state_antimatter_tile_shown), as the solar tile.
-			te_state_tile = {
-				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_state_antimatter_tile_shown'), '(CFixedPoint)0')]"
-				tooltip = "TE_STATE_ANTIMATTER_TT"
-
-				blockoverride "texture" {
-					texture = "gfx/interface/icons/building_icons/power_plant.dds"
-				}
-
-				blockoverride "name" {
-					text = "TE_STATE_ANTIMATTER_STATUS"
-				}
-
-				blockoverride "rows" {
-					te_state_tile_row = {
-						blockoverride "row_label" {
-							text = "TE_STATE_POINTS_ROW_AVAILABLE"
-						}
-						### TIMELINE EXTENDED: a figure by its sign (TE_STATE_ANTIMATTER_AVAILABLE). The slots
-						### are a sum of fractions (a part-staffed level gives part of its
-						### slots), and "|0" printed a remainder of -0.2 as a green "-0".
-						blockoverride "row_value" {
-							text = "TE_STATE_ANTIMATTER_AVAILABLE"
-						}
-					}
-
-					te_state_tile_row = {
-						blockoverride "row_label" {
-							text = "TE_STATE_POINTS_ROW_GENERATED"
-						}
-						blockoverride "row_value" {
-							raw_text = "#v [State.GetOwner.MakeScope.ScriptValue('antimatter_total_generated_points')|0]#!"
-						}
-					}
-				}
-			}
-
 			### UN MISSION (UN redesign phase 6; phase 7 added the electoral
 			### kind and the Standing UN Force's line in the tooltip)
 			### One tile while an active UN mission works in this state: its

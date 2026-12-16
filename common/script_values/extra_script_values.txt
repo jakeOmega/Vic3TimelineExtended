@@ -3371,23 +3371,6 @@ solar_receiver_slots_remaining = {
 	}
 }
 
-# Antimatter sub-buildings: slots from Antimatter Facility levels (5 per
-# staffed level), consumed by both Antimatter Engines and Warhead Plants (-1
-# per level each, staffed or not, as the receivers': #1965)
-antimatter_sub_building_slots_remaining = {
-	value = modifier:country_antimatter_facility_max_level_add
-	every_scope_state = {
-		limit = { exists = b:building_antimatter_engine }
-		subtract = b:building_antimatter_engine.level_after_queued_constructions
-		add = b:building_antimatter_engine.level
-	}
-	every_scope_state = {
-		limit = { exists = b:building_antimatter_warhead_plant }
-		subtract = b:building_antimatter_warhead_plant.level_after_queued_constructions
-		add = b:building_antimatter_warhead_plant.level
-	}
-}
-
 # The fewest people a Population Transfer must move before the AI demands it,
 # in a proposal (proposal_weight) or as an enforce war goal
 # (wargoal_score_multiplier). Compared against population_transfer_number.
@@ -3817,12 +3800,12 @@ state_collapse_weeks_left = {
 #==================================================
 # All evaluated in COUNTRY scope. Used by state panel GUI via State.GetOwner.MakeScope.ScriptValue().
 #
-# The two tiles' gates below are STATE scope: the state view shows a tile only
+# The tile's gate below is STATE scope: the state view shows a tile only
 # in a state that holds a building of its chain, so the country-wide slot
 # figures (which walk every state's buildings) are read there and not in every
-# state of the country (GUI audit VAN-7, 2026-10-27). A receiver or engine can
-# go in any state; its build tooltip gives the free slots
-# (building_solar_receiver_slots_tt, building_antimatter_sub_slots_tt).
+# state of the country (GUI audit VAN-7, 2026-10-27). A receiver can go in any
+# state; its build tooltip gives the free slots (building_solar_receiver_slots_tt).
+# Antimatter has no slots: it is a traded good (antimatter-good scoping, 2026-12).
 te_state_solar_tile_shown = {
 	value = 0
 	if = {
@@ -3835,20 +3818,6 @@ te_state_solar_tile_shown = {
 		value = 1
 	}
 }
-te_state_antimatter_tile_shown = {
-	value = 0
-	if = {
-		limit = {
-			OR = {
-				has_building = building_antimatter_facility
-				has_building = building_antimatter_engine
-				has_building = building_antimatter_warhead_plant
-			}
-		}
-		value = 1
-	}
-}
-
 # Solar Collectors: total capacity generated (before consumer deductions)
 solar_total_generated_points = {
 	value = modifier:country_solar_receiver_max_level_add
@@ -3878,55 +3847,6 @@ solar_points_reserved = {
 	every_scope_state = {
 		every_scope_building = {
 			limit = { is_building_type = building_solar_receiver }
-			add = level_after_queued_constructions
-		}
-	}
-}
-
-# Antimatter Facility: total capacity generated (before consumer deductions)
-antimatter_total_generated_points = {
-	value = modifier:country_antimatter_facility_max_level_add
-	# modifier already subtracts built sub-building levels, so add them back
-	every_scope_state = {
-		every_scope_building = {
-			limit = {
-				OR = {
-					is_building_type = building_antimatter_engine
-					is_building_type = building_antimatter_warhead_plant
-				}
-			}
-			add = level
-		}
-	}
-}
-
-# Antimatter Facility: points consumed by active (built) sub-buildings
-antimatter_points_consumed = {
-	value = 0
-	every_scope_state = {
-		every_scope_building = {
-			limit = {
-				OR = {
-					is_building_type = building_antimatter_engine
-					is_building_type = building_antimatter_warhead_plant
-				}
-			}
-			add = level
-		}
-	}
-}
-
-# Antimatter Facility: total points reserved (built + under construction)
-antimatter_points_reserved = {
-	value = 0
-	every_scope_state = {
-		every_scope_building = {
-			limit = {
-				OR = {
-					is_building_type = building_antimatter_engine
-					is_building_type = building_antimatter_warhead_plant
-				}
-			}
 			add = level_after_queued_constructions
 		}
 	}

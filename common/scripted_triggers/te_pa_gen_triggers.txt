@@ -12,6 +12,7 @@ te_pa_gen_ver_compatible = {
 		var:$VAR$ ?= 44548  # 56 laws numbered
 		var:$VAR$ ?= 74687  # 62 laws numbered
 		var:$VAR$ ?= 77877  # 53 laws numbered
+		var:$VAR$ ?= 90111  # 62 laws numbered
 	}
 }
 
@@ -9716,6 +9717,7 @@ te_pa_gen_tariff_barred_n = {
 		AND = { var:$VAR$ ?= 1 te_bulk_tariff_barred = { GOOD = advanced_materials ARTICLE = no_tariffs } }
 		AND = { var:$VAR$ ?= 2 te_bulk_tariff_barred = { GOOD = aeroplanes ARTICLE = no_tariffs } }
 		AND = { var:$VAR$ ?= 3 te_bulk_tariff_barred = { GOOD = ammunition ARTICLE = no_tariffs } }
+		AND = { var:$VAR$ ?= 68 te_bulk_tariff_barred = { GOOD = antimatter ARTICLE = no_tariffs } }
 		AND = { var:$VAR$ ?= 4 te_bulk_tariff_barred = { GOOD = artillery ARTICLE = no_tariffs } }
 		AND = { var:$VAR$ ?= 5 te_bulk_tariff_barred = { GOOD = automobiles ARTICLE = no_tariffs } }
 		AND = { var:$VAR$ ?= 6 te_bulk_tariff_barred = { GOOD = clippers ARTICLE = no_tariffs } }
@@ -10995,6 +10997,7 @@ te_pa_gen_fv_tech_held = {
 		AND = { var:te_pa_fv_tw ?= 22 owner = { has_technology_researched = aneutronic_fusion } }
 		AND = { var:te_pa_fv_tw ?= 27 owner = { has_technology_researched = antibiotic_mass_production } }
 		AND = { var:te_pa_fv_tw ?= 28 owner = { has_technology_researched = antibiotics } }
+		AND = { var:te_pa_fv_tw ?= 29 owner = { has_technology_researched = antimatter_production } }
 		AND = { var:te_pa_fv_tw ?= 30 owner = { has_technology_researched = arc_welding } }
 		AND = { var:te_pa_fv_tw ?= 32 owner = { has_technology_researched = art_deco_architecture } }
 		AND = { var:te_pa_fv_tw ?= 34 owner = { has_technology_researched = artificial_intelligence } }
