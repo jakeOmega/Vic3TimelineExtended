@@ -354,6 +354,9 @@ Stealth, so two services funded at the same level leave each other's risk at
 the base. Where your funding is higher than the operator's, your lead counts
 at half. The table gives the most your funding adds, against an operator at
 your level or higher. Against an operator at 0 or 1, it adds half as much.
+Funding also strengthens your [Domestic
+Investigations](03-economy.md#domestic-investigation), a tenth for each level
+above 1, and at 0 they work at half strength.
 
 | Level | Name | Funding Stealth | Against operations on you, at most | Counterintelligence |
 |---|---|---|---|---|
