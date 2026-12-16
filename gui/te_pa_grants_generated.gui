@@ -321,7 +321,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -471,7 +471,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -631,7 +631,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -786,7 +786,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -942,7 +942,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -1099,7 +1099,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -1262,7 +1262,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -1417,7 +1417,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_bold_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -3302,7 +3302,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -3463,7 +3463,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -3629,7 +3629,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -3793,7 +3793,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -3951,7 +3951,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -4105,7 +4105,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -4266,7 +4266,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -4426,7 +4426,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_pa_pv_card_om_org_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -6166,7 +6166,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -6313,7 +6313,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -6455,7 +6455,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -6602,7 +6602,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -6750,7 +6750,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -7467,7 +7467,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -7624,7 +7624,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -7782,7 +7782,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_rb_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -8757,7 +8757,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -8901,7 +8901,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -9045,7 +9045,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -9189,7 +9189,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w2_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p2'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -9337,7 +9337,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -9488,7 +9488,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -9639,7 +9639,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }
@@ -9786,7 +9786,7 @@ types te_pa_grants_generated
 					blockoverride "row_value" { text = "te_pa_pvgen_w1_entr_v" }
 				}
 				te_pa_pv_row = {
-					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_e_p1'), '(CFixedPoint)3' )]"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_ent_p1'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 					blockoverride "row_tip" { tooltip = "te_crim_pv_card_om_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_over" }
 					blockoverride "row_value" { text = "te_pa_pvg_over_v" }

@@ -7140,3 +7140,18 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       is what it was.
 1379. **Direct construction.** With Free Market Construction off, the works run with no headquarters modifiers and place the
       level at the end.
+
+### Entitlement counts size (items 1384 to 1386; 2026-12-16)
+
+The owner, 2026-12-16: a weak firm and one that dominates the economy should not act equally entitled. The Entitled line
+now reads Entitlement, Entrenchment times the actor's size (`te_pa_pv_entitle_value`; size `te_pa_pv_size_factor_value`,
+a firm's share of the country's building levels over 2%, an organization's support over 10%, held to 0.5-2).
+
+1384. **A dominant firm.** Take the firm with the largest share of a country's buildings (4% or more: size 2) and give it a
+      single weight-2 privilege (a Charter or a National Champion naming). Its card reads Entrenchment 2 and, below it,
+      Entitled in red; the Entrenchment hover prints its size as 2.00. Before the grant, the picker's popup for that
+      privilege shows the Entitled row.
+1385. **A small firm.** A firm under 1% of the buildings (size 0.5) holding two weight-2 privileges reads Entrenchment 4
+      and no Entitled line, and the picker shows no Entitled row for a third grant.
+1386. **The AI.** In an AI country after a few decades, no firm or organization shows the Entitled line, and its largest
+      firms hold at most one weight-1 privilege each (the AI's cap is 3 divided by size).
