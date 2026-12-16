@@ -89,7 +89,7 @@ law_private_ai_labs = {
 		# cap, where a major power's research sits (owner, 2026-11-04).
 		country_production_tech_research_speed_mult = 0.1
 		# A company guards its weights only as well as a company can
-		# (No IP Protection's figure).
+		# (Minimal IP Protection's figure).
 		country_covert_defense_economic_add = -10
 		interest_group_ig_industrialists_pol_str_mult = 0.1
 	}

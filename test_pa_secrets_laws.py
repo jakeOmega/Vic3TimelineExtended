@@ -421,7 +421,7 @@ class DisplayTest(unittest.TestCase):
 
     def test_the_guides_figures_are_the_carriers(self):
         guide = " ".join(text(GUIDE).split())
-        self.assertIn("20 lower under No IP Protection, Creative Commons or Open Source Innovation", guide)
+        self.assertIn("20 lower under Minimal IP Protection, Creative Commons or Open Source Innovation", guide)
         self.assertEqual(set(CARRIERS[CEILING].values()), {-20})
         self.assertIn("more often under Freedom of Information (5 points) and Open Government (10), less often under "
                       "State Secrets (10)", guide)

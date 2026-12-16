@@ -12558,7 +12558,7 @@
  te_pa_ct_lab_base:0 "$te_pa_ct_n_base$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_base')|0]#!"
  te_pa_ct_lab_held:0 "\n$te_pa_ct_n_held$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_held')|+0]#!"
  te_pa_ct_lab_mos:0 "\n$institution_ministry_of_science$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_mos')|+0]#!"
- te_pa_ct_lab_noedge:0 "\n$law_no_ip_protection$, $law_creative_commons$ or $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!"
+ te_pa_ct_lab_noedge:0 "\n$law_no_ip_protection$ or $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!"
  te_pa_ct_lab_posture:0 "\n[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ct_lab_posture'), '(CFixedPoint)0' ), 'te_pa_posture_favored', 'te_pa_posture_restrained' )]: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_posture')|+0]#!"
  te_pa_ct_lab_pv:0 "\n[GetPlayer.GetCustom('te_pa_gen_pv_name_ip')]: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_pv')|+0]#!"
  te_pa_ct_lab_rivals:0 "\n$te_pa_ct_n_rivals$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_rivals')|+0]#!"

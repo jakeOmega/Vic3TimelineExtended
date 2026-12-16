@@ -637,8 +637,8 @@ Privatization therefore lists any building where the government owns a level and
     "builds its laboratory to full strength". Its next grants are larger (read `te_pa_rs_steps` on the firm: 8 at
     strength 0, 16 at 100).
 76. **The laboratory's modifier.** From the quarter after it is founded, the country's modifiers show "<company>
-    Laboratory", raising each of its building types' throughput (+5% at 100, in proportion). Under No IP Protection,
-    Creative Commons and Open Source Innovation it shows nothing (the edge is 0); under Strict IP Protection twice the
+    Laboratory", raising each of its building types' throughput (+5% at 100, in proportion). Under Minimal IP Protection
+    and Open Source Innovation it shows nothing (the edge is 0); under Strict IP Protection twice the
     figure. Say whether the throughput moves the buildings' output as the cartel's cut does (`cartel_rents` reads the
     same kind of modifier).
 77. **The patent pool.** Under Strict IP Protection a firm seeking Dominance or A Protected Market whose laboratory has
@@ -652,7 +652,7 @@ Privatization therefore lists any building where the government owns a level and
     are caught: both ledgers name the firm ("is exposed stealing research on …", "<firm> of <country> is exposed …"),
     the thief loses 15 Standing (its press discredited, its foundation tainted), the two countries' relations fall by
     5, and the victim's firm of that sector with a laboratory logs "has its laboratory robbed of 10 strength". Strict IP
-    Protection on the victim's side makes it likelier, No IP Protection less likely. A laboratory of 10 or less robbed
+    Protection on the victim's side makes it likelier, Minimal IP Protection less likely. A laboratory of 10 or less robbed
     so logs "no longer keeps a laboratory" straight after, its "<company> Laboratory" modifier goes at once, and its
     firm founds no new one for five years.
 80. **The gate.** A firm with no gap (every technology of its sector held) and no laboratory never takes A Technical
@@ -4058,7 +4058,7 @@ open, and a firm holding a cartel. Every figure is a first guess.
      Firms’ Secrets" at +2 a level of investment, and the country's modifier breakdown shows it at 2 times the level
      (the same engine fact as the self-check `court_cartel_ministry`: an institution's script-only line reaches the
      country's sum scaled by its level; until that check reads OK, read this one by hand).
-601. **The cartel's ceiling.** Enact No IP Protection with a firm holding a cartel: at the firm's next quarter its
+601. **The cartel's ceiling.** Enact Minimal IP Protection with a firm holding a cartel: at the firm's next quarter its
      cartel card's ceiling is 20 lower than its Market Power. The ceiling's breakdown (item 593) lists "Intellectual
      Property law: −20" after the Regulated Utilities cap's line, and the lines add up to the ceiling. Under Regulated
      Utilities the cap's line and this one both show: the law takes its 20 off the capped figure. Under Traditional or
@@ -5214,7 +5214,7 @@ organization (Throttling covert under the speech and assembly laws). Every figur
 
 862. **Licensing by agreement.** Under Traditional or Strict IP Protection, with 8 Favor or more held with a firm that
      owns a laboratory, Licensing by Agreement is open; the card's line reads "by agreement" with 8 Favor a year, and
-     the Industrialists' approval is unchanged. A firm without a laboratory, or under No IP Protection, has the
+     the Industrialists' approval is unchanged. A firm without a laboratory, or under Minimal IP Protection, has the
      three buttons grayed with the reason named.
 863. **Compelled licensing.** Compel Licensing on a firm: Grievance +1, Favor's hostile action and its executive's group's
      approval lost; the button's hover shows 75 authority (56 at war, 94 under Strict IP Protection with Laissez-Faire,
@@ -5224,7 +5224,7 @@ organization (Throttling covert under the speech and assembly laws). Every figur
      and its quarter's grant reads a quarter more than before; its laboratory's edge over rivals is half what it was.
 865. **Its ceilings.** The laboratory's and the cartel's ceiling hovers each show the licensing's −10 on a line of their
      own; a Technical Lead goal weighs three-quarters of what it did.
-866. **What ends it.** Enact No IP Protection, or let the firm lose its last laboratory: the licensing ends at the month
+866. **What ends it.** Enact Minimal IP Protection, or let the firm lose its last laboratory: the licensing ends at the month
      (ledger 525). A negotiated one short of its charge brings te_pa.480 naming Compulsory IP Licensing; Let It Lapse
      (524) and Enforce It (523) as for oversight.
 867. **Media Access.** With Mass Communication researched, Grant Media Access to an organization: its movement shows the
@@ -7140,3 +7140,15 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       is what it was.
 1379. **Direct construction.** With Free Market Construction off, the works run with no headquarters modifiers and place the
       level at the end.
+
+### Creative firms and the Intellectual Property laws (items 1380 to 1383; 2026-12-16)
+
+1380. **The creative sector.** In a country with Disney, Universal or a generic entertainment company, enact Minimal IP
+      Protection: the firm's law at stake becomes an Intellectual Property law (its stance on Minimal −2), and its
+      page's Politics section names Strict IP Protection as the law it wants once that law is open.
+1381. **The throughput lines.** Under Strict IP Protection an art academy's and a media headquarters' throughput
+      breakdown shows the law at +10%; Traditional +5%, Creative Commons −5%, Minimal IP Protection −10%.
+1382. **Creative Commons.** Its tooltip lists cultural pull +10% and education access +5%, no art academy bonus; Cultural
+      Hegemony's breakdown shows the pull multiplier. A firm with a laboratory keeps its laboratory modifier under it.
+1383. **Open Source Innovation.** A laboratory's modifier shows nothing, and a creative firm without a laboratory holds
+      no stance on it.

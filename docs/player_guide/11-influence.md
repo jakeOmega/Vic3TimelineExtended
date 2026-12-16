@@ -689,7 +689,7 @@ levels](#covert-funding-levels)). You also have three covert defenses, economic,
 ideological, each added to your capacity against operations of its kind. Strict
 IP Protection, Central Bank Independence and State Monopoly (Frontier AI
 Control) raise economic defense and Publicly Funded Elections ideological
-defense, by 10 each; No IP Protection, Unregulated Banking, Private Labs, Open
+defense, by 10 each; Minimal IP Protection, Unregulated Banking, Private Labs, Open
 Weights and No Campaign Finance Laws lower them. A friend's Counterintelligence
 Support raises all three at once, by 8 each at base strength and up to 32 fully
 operational at priority 3. Against an agency of about 100 capacity, 10 points

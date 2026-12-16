@@ -227,7 +227,7 @@ def sample(rng: random.Random):
     for name in ("te_pa_reg_fast", "te_pa_town_capped_law"):
         if rng.random() < 0.5:
             triggers.add(name)
-    if ip in ("law_no_ip_protection", "law_creative_commons", "law_open_source_innovation"):
+    if ip in ("law_no_ip_protection", "law_open_source_innovation"):
         triggers.add("te_pa_ip_no_edge")
     variables = {f"te_pa_rv_{h}" for h in ("cartel", "press", "town", "lab", "org", "cell") if rng.random() < 0.7}
     if rng.random() < 0.5:

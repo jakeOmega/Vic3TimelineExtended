@@ -714,12 +714,11 @@ te_pa_gen_stance_law_no_ip_protection = {
 	max = 2
 }
 
-# 38. law_creative_commons (lawgroup_intellectual_property): Research counts a quarter more, no throughput
-# edge (§ 10.3); art academies +10%.
+# 38. law_creative_commons (lawgroup_intellectual_property): Open copyright, patents as usual (the owner,
+# 2026-12-16): a laboratory keeps its edge and its research counts as under Traditional IP Protection, so no
+# laboratory term. Art academies and media headquarters -5% throughput: works reach the public domain sooner.
 te_pa_gen_stance_law_creative_commons = {
 	value = 0
-	if = { limit = { has_variable = te_pa_lab var:te_pa_lab > 0 } add = -1 }
-	if = { limit = { has_variable = te_pa_g_tech_gap var:te_pa_g_tech_gap > 0 trigger_if = { limit = { has_variable = te_pa_lab } var:te_pa_lab <= 0 } } add = 1 }
 	if = { limit = { var:te_pa_g_f_creative ?= 1 } add = -1 }
 	min = -2
 	max = 2
@@ -750,14 +749,13 @@ te_pa_gen_stance_law_strict_ip_protection = {
 	max = 2
 }
 
-# 41. law_open_source_innovation (lawgroup_intellectual_property): Innovation and tech spread +10%, worker
-# dividends +5%: no throughput edge (§ 10.3). A creative firm earns no licensing rents (no throughput line for
-# art academies and media headquarters).
+# 41. law_open_source_innovation (lawgroup_intellectual_property): Open patents, copyright as usual (the
+# owner, 2026-12-16). Innovation and tech spread +10%, worker dividends +5%: research counts a quarter more
+# and no throughput edge (§ 10.3). A creative firm's copyright is untouched, so no creative term.
 te_pa_gen_stance_law_open_source_innovation = {
 	value = 0
 	if = { limit = { has_variable = te_pa_lab var:te_pa_lab > 0 } add = -1 }
 	if = { limit = { has_variable = te_pa_g_tech_gap var:te_pa_g_tech_gap > 0 trigger_if = { limit = { has_variable = te_pa_lab } var:te_pa_lab <= 0 } } add = 1 }
-	if = { limit = { var:te_pa_g_f_creative ?= 1 } add = -1 }
 	min = -2
 	max = 2
 }

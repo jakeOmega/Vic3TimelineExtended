@@ -83,7 +83,7 @@ NUMBERS = {
     "patronage_cap": 0.2,
     # Technology (Task 7, § 10.2): a firm's research adds at most research_share of a technology's cost a year (its
     # era's cost, common/technology/eras/00_eras.txt), at strength 100 its laboratory makes it count
-    # research_lab_extra more (double, in proportion below), and Creative Commons and Open-Source Innovation
+    # research_lab_extra more (double, in proportion below), and Open-Source Innovation
     # research_open_ip_extra more (§ 10.3). add_technology_progress takes a literal, so the grant is a ladder of
     # literal rungs, each research_steps-th of the base grant: the firm's multipliers are rounded down to a rung,
     # never up past the cap (te_pa_rs_steps_value, te_pa_tech_values.txt).
@@ -1963,8 +1963,12 @@ LAW_TABLE = {
             ),
         ),
         "law_creative_commons": row(
-            when("lab", -1), when("behind_no_lab", 1), feature("creative", -1),
-            why="Research counts a quarter more, no throughput edge (§ 10.3); art academies +10%.",
+            feature("creative", -1),
+            why=(
+                "Open copyright, patents as usual (the owner, 2026-12-16): a laboratory keeps its edge and its "
+                "research counts as under Traditional IP Protection, so no laboratory term. Art academies and "
+                "media headquarters -5% throughput: works reach the public domain sooner."
+            ),
         ),
         "law_traditional_ip_protection": row(
             when("lab", 1), feature("creative", 1),
@@ -1983,10 +1987,11 @@ LAW_TABLE = {
             ),
         ),
         "law_open_source_innovation": row(
-            when("lab", -1), when("behind_no_lab", 1), feature("creative", -1),
+            when("lab", -1), when("behind_no_lab", 1),
             why=(
-                "Innovation and tech spread +10%, worker dividends +5%: no throughput edge (§ 10.3). A creative "
-                "firm earns no licensing rents (no throughput line for art academies and media headquarters)."
+                "Open patents, copyright as usual (the owner, 2026-12-16). Innovation and tech spread +10%, worker "
+                "dividends +5%: research counts a quarter more and no throughput edge (§ 10.3). A creative firm's "
+                "copyright is untouched, so no creative term."
             ),
         ),
         "law_state_intellectual_property": row(
