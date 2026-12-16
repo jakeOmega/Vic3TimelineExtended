@@ -7151,8 +7151,11 @@ Colonies).
       the colony (not "unknown").
 1381. **The quarter.** At the firm's next quarter its Funds fall by the bill on its page (Sponsored Colonies: upkeep a
       quarter, Off-World Contracts, its perk, the colony's name) and the treasury rises by as much (or the pool, at the
-      gold reserve limit). The country's modifiers list "<firm> Off-World Contracts" with +3% throughput on its building
-      types for each colony, up to 3.
+      gold reserve limit). For a firm whose types use Launch Capacity (an electronics or steel firm, SpaceX): each of the
+      country's buildings of those types lists "<firm> Off-World Contracts", -10% Launch Capacity input a colony, up to
+      3, and a building on a method that buys Launch Capacity buys that much less (its input line in the building's
+      hover). For another (Boeing, a food firm): the country's modifiers list it with +3% throughput on its building types
+      a colony. A level built since the quarter has the cut from the next.
 1382. **Perks.** A software or electronics firm: the Laboratory ceiling's hover has "The colonies it sponsors"; a steel or
       mining firm: the cartel's; an aerospace firm: Connections rise faster; another: the Standing terms show
       "Sponsored Colonies".
@@ -7163,5 +7166,6 @@ Colonies).
 1385. **Ends.** Cede the colony, let it go free or switch either rule off: the sponsorship ends within a month (267), and
       the holder's page shows None. A firm that closes ends its colonies (267) with its record.
 1386. **Balance.** Is the bill (100 Launch Capacity a week a module level, the first level of each colony counted too)
-      affordable for a firm of the industries that would want it, and is +3% a colony worth it? All first guesses
-      (`te_pa_spc_values.txt`, `private_actors_config.NUMBERS["sponsor_throughput"]`).
+      affordable for a firm of the industries that would want it, and are -10% Launch Capacity or +3% throughput a colony
+      worth it? All first guesses (`te_pa_spc_values.txt`, `private_actors_config.NUMBERS["sponsor_lc_cut"]` and
+      `["sponsor_throughput"]`).

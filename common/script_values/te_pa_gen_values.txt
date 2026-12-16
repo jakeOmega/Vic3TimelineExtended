@@ -31,6 +31,7 @@ te_pa_gen_lc_support = 0.2
 te_pa_gen_labor_held_years = 5
 te_pa_gen_relief_lift = 0.1
 te_pa_gen_sponsor_throughput = 0.03
+te_pa_gen_sponsor_lc_cut = 0.1
 te_pa_gen_concession_draw = 0.2
 te_pa_gen_post_colony_growth = 0.25
 te_pa_gen_concession_pull = 2000
@@ -1517,6 +1518,74 @@ te_pa_gen_sp_kind_value = {
 			}
 		}
 		value = 3
+	}
+}
+
+# Company scope. 1 while its Off-World Contracts cut its buildings' Launch Capacity input (sponsor_lc_types),
+# 0 while they raise its building types' throughput.
+te_pa_gen_sp_lc_value = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				is_company_type = company_type:company_ajinomoto
+				is_company_type = company_type:company_altos_hornos_de_vizcaya
+				is_company_type = company_type:company_ansaldo
+				is_company_type = company_type:company_apple
+				is_company_type = company_type:company_asml
+				is_company_type = company_type:company_axiom_space
+				is_company_type = company_type:company_basic_advanced_materials
+				is_company_type = company_type:company_basic_electrics
+				is_company_type = company_type:company_basic_electronics
+				is_company_type = company_type:company_basic_entertainment
+				is_company_type = company_type:company_basic_steel
+				is_company_type = company_type:company_bolckow_vaughan
+				is_company_type = company_type:company_catl
+				is_company_type = company_type:company_disney
+				is_company_type = company_type:company_duro_y_compania
+				is_company_type = company_type:company_ferranti_ltd
+				is_company_type = company_type:company_fundicao_ipanema
+				is_company_type = company_type:company_fundidora_monterrey
+				is_company_type = company_type:company_general_electric
+				is_company_type = company_type:company_hanka_precision
+				is_company_type = company_type:company_hp
+				is_company_type = company_type:company_ilva
+				is_company_type = company_type:company_infrastructure
+				is_company_type = company_type:company_ingen
+				is_company_type = company_type:company_intel
+				is_company_type = company_type:company_john_brown
+				is_company_type = company_type:company_john_cockerill
+				is_company_type = company_type:company_john_hughes
+				is_company_type = company_type:company_jsw_steel
+				is_company_type = company_type:company_krupp
+				is_company_type = company_type:company_la_rosada
+				is_company_type = company_type:company_lilpop
+				is_company_type = company_type:company_malaxa
+				is_company_type = company_type:company_manfred_weiss
+				is_company_type = company_type:company_megastructure_consortium
+				is_company_type = company_type:company_neurovault
+				is_company_type = company_type:company_nvidia
+				is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft
+				is_company_type = company_type:company_philips
+				is_company_type = company_type:company_resita_works
+				is_company_type = company_type:company_rosatom
+				is_company_type = company_type:company_samsung
+				is_company_type = company_type:company_schneider_creusot
+				is_company_type = company_type:company_secn
+				is_company_type = company_type:company_skoda
+				is_company_type = company_type:company_sony
+				is_company_type = company_type:company_spacex
+				is_company_type = company_type:company_sumitomo
+				is_company_type = company_type:company_tata
+				is_company_type = company_type:company_thyssen
+				is_company_type = company_type:company_tsmc
+				is_company_type = company_type:company_tycho_manufacturing
+				is_company_type = company_type:company_us_steel
+				is_company_type = company_type:company_vale
+				is_company_type = company_type:company_william_sandford
+			}
+		}
+		value = 1
 	}
 }
 

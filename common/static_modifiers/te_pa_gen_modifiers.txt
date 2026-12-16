@@ -16762,9 +16762,11 @@ te_pa_relief_lift_company_zastava = {
 }
 
 # Corporate colonies (private_actors.md § Sponsored Colonies), one a firm type. te_pa_sponsor_<type>, "<company>
-# Off-World Contracts", is on the firm's home country while the firm sponsors any of its colonies: the throughput of
-# each of its type's building types, country-wide, sponsor_throughput a colony, at most te_pa_spc_units_max colonies
-# (te_pa_gen_sp_apply, from the firm's quarter only, at te_pa_spc_units).
+# Off-World Contracts", applied while the firm sponsors any of its colonies, at te_pa_spc_units (at most
+# te_pa_spc_units_max colonies) from the firm's quarter only (te_pa_gen_sp_apply). A firm type with a building type
+# some method of which buys Launch Capacity (Plan.lc_buyers) cuts that input by sponsor_lc_cut a colony: a building
+# modifier on each of its home country's buildings of those types. Any other raises the throughput of each of its
+# building types, country-wide, by sponsor_throughput a colony: a country modifier.
 
 te_pa_sponsor_company_a_markwald_and_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
@@ -16782,11 +16784,7 @@ te_pa_sponsor_company_airbus = {
 
 te_pa_sponsor_company_ajinomoto = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_food_industry_throughput_add = 0.03
-	building_synthetics_plant_sugar_throughput_add = 0.03
-	building_synthetics_plant_drinks_throughput_add = 0.03
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_ajinomoto_kawasaki_plant_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_aker_mek = {
@@ -16812,9 +16810,7 @@ te_pa_sponsor_company_allatini_mills = {
 
 te_pa_sponsor_company_altos_hornos_de_vizcaya = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_altos_hornos_baracaldo_furnaces_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_amazon = {
@@ -16838,10 +16834,7 @@ te_pa_sponsor_company_anglo_sicilian_sulphur_company = {
 
 te_pa_sponsor_company_ansaldo = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_artillery_foundry_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_tooling_workshop_throughput_add = 0.03
-	building_ansaldo_sestri_ponente_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_ap_moller = {
@@ -16852,10 +16845,7 @@ te_pa_sponsor_company_ap_moller = {
 
 te_pa_sponsor_company_apple = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electrics_industry_appliances_throughput_add = 0.03
-	building_software_industry_throughput_add = 0.03
-	building_electrics_industry_radio_throughput_add = 0.03
-	building_apple_park_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_argentinian_wine = {
@@ -16874,9 +16864,7 @@ te_pa_sponsor_company_armstrong_whitworth = {
 
 te_pa_sponsor_company_asml = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_tooling_workshop_throughput_add = 0.03
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_asml_veldhoven_campus_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_assam_company = {
@@ -16887,11 +16875,7 @@ te_pa_sponsor_company_assam_company = {
 
 te_pa_sponsor_company_axiom_space = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_aerospace_industry_throughput_add = 0.03
-	building_tourism_industry_throughput_add = 0.03
-	building_space_mine_throughput_add = 0.03
-	building_space_resort_throughput_add = 0.03
-	building_axiom_space_hq_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_b_grimm = {
@@ -16925,8 +16909,7 @@ te_pa_sponsor_company_basf = {
 
 te_pa_sponsor_company_basic_advanced_materials = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_advanced_material_fabricator_throughput_add = 0.03
-	building_generic_materials_lab_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_basic_aerospace = {
@@ -16992,23 +16975,17 @@ te_pa_sponsor_company_basic_colonial_plantations_2 = {
 
 te_pa_sponsor_company_basic_electrics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electrics_industry_throughput_add = 0.03
-	building_electrics_industry_radio_throughput_add = 0.03
-	building_electrics_industry_appliances_throughput_add = 0.03
-	building_generic_electronics_lab_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_basic_electronics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_generic_robotics_institute_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_basic_entertainment = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_art_academy_throughput_add = 0.03
-	building_tourism_industry_throughput_add = 0.03
-	building_generic_media_hq_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_basic_fabrics = {
@@ -17141,8 +17118,7 @@ te_pa_sponsor_company_basic_software = {
 
 te_pa_sponsor_company_basic_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_generic_foundry_complex_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_basic_synthetics = {
@@ -17246,10 +17222,7 @@ te_pa_sponsor_company_boeing = {
 
 te_pa_sponsor_company_bolckow_vaughan = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_coal_mine_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_bolckow_eston_ironworks_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_bombay_burmah_trading_corporation = {
@@ -17320,9 +17293,7 @@ te_pa_sponsor_company_caribbean_petroleum = {
 
 te_pa_sponsor_company_catl = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_advanced_material_fabricator_throughput_add = 0.03
-	building_chemical_plant_throughput_add = 0.03
-	building_catl_gigafactory_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_ccci = {
@@ -17420,9 +17391,7 @@ te_pa_sponsor_company_de_beers = {
 
 te_pa_sponsor_company_disney = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_art_academy_throughput_add = 0.03
-	building_tourism_industry_throughput_add = 0.03
-	building_disney_world_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_dmc = {
@@ -17454,10 +17423,7 @@ te_pa_sponsor_company_dupont = {
 
 te_pa_sponsor_company_duro_y_compania = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_coal_mine_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_duro_la_felguera_steelworks_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_east_india_company = {
@@ -17565,10 +17531,7 @@ te_pa_sponsor_company_fcm = {
 
 te_pa_sponsor_company_ferranti_ltd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_power_plant_throughput_add = 0.03
-	building_electrics_industry_throughput_add = 0.03
-	building_electrics_industry_radio_throughput_add = 0.03
-	building_ferranti_hollinwood_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_ferrari = {
@@ -17615,16 +17578,12 @@ te_pa_sponsor_company_franco_belge = {
 
 te_pa_sponsor_company_fundicao_ipanema = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_fundicao_ipanema_sorocaba_foundry_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_fundidora_monterrey = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_coal_mine_throughput_add = 0.03
-	building_fundidora_monterrey_blast_furnace_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_galician_carpathian_oil = {
@@ -17656,11 +17615,7 @@ te_pa_sponsor_company_genentech = {
 
 te_pa_sponsor_company_general_electric = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electrics_industry_throughput_add = 0.03
-	building_power_plant_throughput_add = 0.03
-	building_electrics_industry_radio_throughput_add = 0.03
-	building_electrics_industry_appliances_throughput_add = 0.03
-	building_ge_schenectady_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_getzner_mutter = {
@@ -17725,10 +17680,7 @@ te_pa_sponsor_company_gwr = {
 
 te_pa_sponsor_company_hanka_precision = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_software_industry_throughput_add = 0.03
-	building_nanofabrication_center_throughput_add = 0.03
-	building_hanka_precision_hq_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_hanseong_jeongi_hoesa = {
@@ -17761,9 +17713,7 @@ te_pa_sponsor_company_hispano_suiza = {
 
 te_pa_sponsor_company_hp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electrics_industry_appliances_throughput_add = 0.03
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_hp_labs_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_huawei = {
@@ -17798,9 +17748,7 @@ te_pa_sponsor_company_ikea = {
 
 te_pa_sponsor_company_ilva = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_ilva_bagnoli_steelworks_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_imperial_arsenal = {
@@ -17830,18 +17778,12 @@ te_pa_sponsor_company_infosys = {
 
 te_pa_sponsor_company_infrastructure = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_highway_throughput_add = 0.03
-	building_airport_throughput_add = 0.03
-	building_railway_throughput_add = 0.03
-	building_port_throughput_add = 0.03
-	building_generic_logistics_hub_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_ingen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_tourism_industry_throughput_add = 0.03
-	building_livestock_ranch_throughput_add = 0.03
-	building_ingen_biological_preserve_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_ingolstadt_electrical_company = {
@@ -17852,8 +17794,7 @@ te_pa_sponsor_company_ingolstadt_electrical_company = {
 
 te_pa_sponsor_company_intel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_intel_ronler_acres_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_iranian_state_railway = {
@@ -17904,17 +17845,12 @@ te_pa_sponsor_company_jingdezhen = {
 
 te_pa_sponsor_company_john_brown = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_shipyard_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_john_brown_clydebank_yard_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_john_cockerill = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_tooling_workshop_throughput_add = 0.03
-	building_motor_industry_throughput_add = 0.03
-	building_cockerill_seraing_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_john_holt = {
@@ -17927,10 +17863,7 @@ te_pa_sponsor_company_john_holt = {
 
 te_pa_sponsor_company_john_hughes = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_coal_mine_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_hughes_yuzovka_steelworks_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_jsr = {
@@ -17942,8 +17875,7 @@ te_pa_sponsor_company_jsr = {
 
 te_pa_sponsor_company_jsw_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_jsw_vijayanagar_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_kablin = {
@@ -18006,18 +17938,12 @@ te_pa_sponsor_company_kreenholmi_manufaktuur = {
 
 te_pa_sponsor_company_krupp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_munition_plant_throughput_add = 0.03
-	building_artillery_foundry_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_krupp_essen_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_la_rosada = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_arms_industry_throughput_add = 0.03
-	building_artillery_foundry_throughput_add = 0.03
-	building_la_rosada_buenos_aires_arsenal_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_lanfang_kongsi = {
@@ -18037,10 +17963,7 @@ te_pa_sponsor_company_lee_wilson = {
 
 te_pa_sponsor_company_lilpop = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_tooling_workshop_throughput_add = 0.03
-	building_lilpop_warsaw_metalworks_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_lkab = {
@@ -18077,16 +18000,12 @@ te_pa_sponsor_company_maison_worth = {
 
 te_pa_sponsor_company_malaxa = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_motor_industry_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_manfred_weiss = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_munition_plant_throughput_add = 0.03
-	building_automotive_industry_throughput_add = 0.03
-	building_manfred_weiss_csepel_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_mantero_seta = {
@@ -18145,9 +18064,7 @@ te_pa_sponsor_company_mav = {
 
 te_pa_sponsor_company_megastructure_consortium = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_aerospace_industry_throughput_add = 0.03
-	building_advanced_material_fabricator_throughput_add = 0.03
-	building_megastructure_consortium_hq_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_michelin = {
@@ -18244,10 +18161,7 @@ te_pa_sponsor_company_netflix = {
 
 te_pa_sponsor_company_neurovault = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_software_industry_throughput_add = 0.03
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_mind_upload_nexus_throughput_add = 0.03
-	building_neurovault_hq_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_nhm = {
@@ -18304,16 +18218,12 @@ te_pa_sponsor_company_novo_nordisk = {
 
 te_pa_sponsor_company_nvidia = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_software_industry_throughput_add = 0.03
-	building_nvidia_endeavor_campus_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_oesterreichisch_alpine_montangesellschaft = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_alpine_donawitz_steelworks_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_oevg = {
@@ -18442,10 +18352,7 @@ te_pa_sponsor_company_pfizer = {
 
 te_pa_sponsor_company_philips = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electrics_industry_throughput_add = 0.03
-	building_electrics_industry_radio_throughput_add = 0.03
-	building_electrics_industry_appliances_throughput_add = 0.03
-	building_philips_eindhoven_natlab_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_pirelli = {
@@ -18520,9 +18427,7 @@ te_pa_sponsor_company_renault = {
 
 te_pa_sponsor_company_resita_works = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_iron_mine_throughput_add = 0.03
-	building_tooling_workshop_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_rheinmetall = {
@@ -18568,10 +18473,7 @@ te_pa_sponsor_company_romanian_star = {
 
 te_pa_sponsor_company_rosatom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_nuclear_plant_throughput_add = 0.03
-	building_power_plant_throughput_add = 0.03
-	building_advanced_material_fabricator_throughput_add = 0.03
-	building_rosatom_mayak_association_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_roscosmos = {
@@ -18619,10 +18521,7 @@ te_pa_sponsor_company_saint_etienne = {
 
 te_pa_sponsor_company_samsung = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electrics_industry_appliances_throughput_add = 0.03
-	building_electrics_industry_radio_throughput_add = 0.03
-	building_shipyard_throughput_add = 0.03
-	building_samsung_digital_city_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_san_miguel = {
@@ -18665,17 +18564,12 @@ te_pa_sponsor_company_schichau = {
 
 te_pa_sponsor_company_schneider_creusot = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_artillery_foundry_throughput_add = 0.03
-	building_motor_industry_throughput_add = 0.03
-	building_schneider_le_creusot_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_secn = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_shipyard_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_secn_ferrol_shipyard_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_shell = {
@@ -18729,10 +18623,7 @@ te_pa_sponsor_company_siemens_and_halske = {
 
 te_pa_sponsor_company_skoda = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_motor_industry_throughput_add = 0.03
-	building_artillery_foundry_throughput_add = 0.03
-	building_skoda_pilsen_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_societe_francaise_charbonnages_du_tonkin = {
@@ -18757,17 +18648,12 @@ te_pa_sponsor_company_softbank = {
 
 te_pa_sponsor_company_sony = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electrics_industry_appliances_throughput_add = 0.03
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_art_academy_throughput_add = 0.03
-	building_sony_pictures_studios_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_spacex = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_aerospace_industry_throughput_add = 0.03
-	building_space_mine_throughput_add = 0.03
-	building_spacex_starbase_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_stabilimento_tecnico_di_fiume = {
@@ -18813,10 +18699,7 @@ te_pa_sponsor_company_suez_company = {
 
 te_pa_sponsor_company_sumitomo = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_copper_mine_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_chemical_plant_throughput_add = 0.03
-	building_sumitomo_besshi_mine_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_sunhwaguk = {
@@ -18834,9 +18717,7 @@ te_pa_sponsor_company_tashkent_railroad = {
 
 te_pa_sponsor_company_tata = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_textile_mill_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_tata_jamshedpur_works_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_tencent = {
@@ -18857,9 +18738,7 @@ te_pa_sponsor_company_tessier_ashpool = {
 
 te_pa_sponsor_company_thyssen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_thyssen_steelworks_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_tokyo_electric_light_company = {
@@ -18884,9 +18763,7 @@ te_pa_sponsor_company_trubia = {
 
 te_pa_sponsor_company_tsmc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_electronic_components_and_semiconductor_industry_throughput_add = 0.03
-	building_advanced_material_fabricator_throughput_add = 0.03
-	building_tsmc_fab_18_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_turkish_petroleum = {
@@ -18897,10 +18774,7 @@ te_pa_sponsor_company_turkish_petroleum = {
 
 te_pa_sponsor_company_tycho_manufacturing = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_aerospace_industry_throughput_add = 0.03
-	building_space_elevator_throughput_add = 0.03
-	building_advanced_material_fabricator_throughput_add = 0.03
-	building_tycho_manufacturing_hq_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_uniao_fabril = {
@@ -18938,23 +18812,12 @@ te_pa_sponsor_company_ursus = {
 
 te_pa_sponsor_company_us_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_iron_mine_throughput_add = 0.03
-	building_coal_mine_throughput_add = 0.03
-	building_carnegie_homestead_mill_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_vale = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_iron_mine_throughput_add = 0.03
-	building_nickel_cobalt_mine_throughput_add = 0.03
-	building_manganese_mine_throughput_add = 0.03
-	building_bauxite_mine_throughput_add = 0.03
-	building_copper_mine_throughput_add = 0.03
-	building_potash_mine_throughput_add = 0.03
-	building_ocean_mine_throughput_add = 0.03
-	building_steel_mill_throughput_add = 0.03
-	building_vale_carajas_mine_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_van_vlissingen_en_dudok_van_heel = {
@@ -19015,8 +18878,7 @@ te_pa_sponsor_company_william_cramp = {
 
 te_pa_sponsor_company_william_sandford = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_steel_mill_throughput_add = 0.03
-	building_sandford_newcastle_natal_ironworks_throughput_add = 0.03
+	goods_input_launch_capacity_mult = -0.1
 }
 
 te_pa_sponsor_company_witkowitzer_bergbau_und_huttengewerkschaft = {

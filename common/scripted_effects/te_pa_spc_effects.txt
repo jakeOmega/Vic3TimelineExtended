@@ -14,6 +14,7 @@
 #   te_pa_spc_n       the colonies it sponsors (te_pa_spc_n_value, generated)
 #   te_pa_spc_units   te_pa_spc_n at most te_pa_spc_units_max: the modifier's multiplier, the perks' units
 #   te_pa_spc_kind    its perk (te_pa_gen_sp_kind_value)
+#   te_pa_spc_lc      1 while its contracts cut Launch Capacity input, 0 while they raise throughput (te_pa_gen_sp_lc_value)
 #   te_pa_spc_bill    the last quarter's bill, pounds
 #   te_pa_spc_unpaid  quarters running it could not pay
 # Its row copies them (te_pa_r_sp_*) with the colonies' names (te_pa_spc_row_copy, generated).
@@ -25,10 +26,12 @@ te_pa_spc_firm_refresh = {
 	if = {
 		limit = { var:te_pa_spc_n > 0 }
 		set_variable = { name = te_pa_spc_kind value = te_pa_gen_sp_kind_value }
+		set_variable = { name = te_pa_spc_lc value = te_pa_gen_sp_lc_value }
 		set_variable = { name = te_pa_spc_bill value = te_pa_spc_bill_value }
 	}
 	else = {
 		te_pa_drop = { VAR = te_pa_spc_kind }
+		te_pa_drop = { VAR = te_pa_spc_lc }
 		te_pa_drop = { VAR = te_pa_spc_bill }
 		te_pa_drop = { VAR = te_pa_spc_unpaid }
 	}
@@ -43,6 +46,7 @@ te_pa_spc_row_fields = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_n TO = te_pa_r_sp_n }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_units TO = te_pa_r_sp_units }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_kind TO = te_pa_r_sp_kind }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_lc TO = te_pa_r_sp_lc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_bill TO = te_pa_r_sp_bill }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_spc_unpaid TO = te_pa_r_sp_unpaid }
 }
@@ -116,6 +120,7 @@ te_pa_spc_firm_clear = {
 	te_pa_drop = { VAR = te_pa_spc_n }
 	te_pa_drop = { VAR = te_pa_spc_units }
 	te_pa_drop = { VAR = te_pa_spc_kind }
+	te_pa_drop = { VAR = te_pa_spc_lc }
 	te_pa_drop = { VAR = te_pa_spc_bill }
 	te_pa_drop = { VAR = te_pa_spc_unpaid }
 }

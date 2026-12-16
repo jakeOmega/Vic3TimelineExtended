@@ -2864,6 +2864,12 @@ types te_pa_window_types
 			text = "te_pa_spc_unpaid_line"
 		}
 		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_lc'), '(CFixedPoint)1' )]"
+			tooltip = "te_pa_spc_contracts_lc_tt"
+			text = "te_pa_spc_contracts_lc_line"
+		}
+		te_pa_line = {
+			visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_lc'), '(CFixedPoint)1' ) )]"
 			tooltip = "te_pa_spc_contracts_tt"
 			text = "te_pa_spc_contracts_line"
 		}

@@ -1476,7 +1476,7 @@ operator at a time, and the AI never hands one over.
 |---|---|
 | What it pays | Each quarter, from its Funds into your treasury: 100 Launch Capacity a week for each module level, the colony's first level counted too, at the price of Launch Capacity at home |
 | What it takes | A fifth of the colony's specializations' output, as a charter does (a chartered colony gives up its fifth once, not twice) |
-| Off-World Contracts | The throughput of each of the firm's building types rises 3% across your country for each colony it operates, up to 3 |
+| Off-World Contracts | For each colony it operates, up to 3: your buildings of the firm's types use 10% less Launch Capacity, where one of its types has a method that uses it; otherwise the throughput of each of its building types rises 3% across your country |
 | Its industry's gain | By its main industry: +5 Laboratory ceiling (software, electronics, chemicals and other research industries), +5 cartel ceiling (steel, oil, mines, logging, glass, tools, power, paper), +3 Connections a year (aerospace, arms, ships, transport, construction, motors) or +3 resting Standing (the rest), each for every colony up to 3 |
 
 A firm that can't pay misses the quarter; a second quarter running and it
