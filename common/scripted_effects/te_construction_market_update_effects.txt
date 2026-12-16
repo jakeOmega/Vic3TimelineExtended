@@ -90,8 +90,9 @@ te_construction_market_country_update_data = {
 # (te_construction_market_private_spill above 0), the private queue was full,
 # and what it used over its levels is what a level takes. Otherwise the figure
 # rises a hundredth a week until it is back at the per-project cap, where it
-# is dropped. A government queue with no room uses none of the spill and is
-# billed none, so then nothing is learned and nothing is lost.
+# is dropped. Points neither queue used are delivered but not billed, so the
+# split then reads the private queue's share high: the figure learned is too
+# loose, never too tight, and the points it lets through are not billed.
 te_construction_market_calibrate_private_cap = {
 	if = {
 		limit = {
