@@ -131,7 +131,7 @@ te_pa_rs_lab_factor = {
 	multiply = te_pa_gen_research_lab_extra
 	add = 1
 }
-# Under Creative Commons and Open-Source Innovation research counts a quarter more (§ 10.3).
+# Under Open-Source Innovation research counts a quarter more (§ 10.3; Creative Commons too until 2026-12-16).
 te_pa_rs_open_factor = {
 	value = 1
 	add = te_pa_gen_research_open_ip_extra
@@ -190,7 +190,7 @@ te_pa_ceiling_lab_ip = 20
 te_pa_lab_full = 100
 # A firm whose laboratory ended waits this long before it founds another.
 te_pa_lab_again_months = 60
-# The throughput edge: none under No IP Protection, Creative Commons and Open-Source Innovation, doubled under Strict
+# The throughput edge: none under Minimal IP Protection and Open-Source Innovation, doubled under Strict
 # IP Protection (§ 10.3).
 te_pa_lab_strict_factor = 2
 # What a rival's theft, once exposed, takes from the robbed firm's laboratory (§ 10.2).
@@ -207,7 +207,7 @@ te_pa_lab_spare_value = {
 	add = te_pa_lab_cost_value
 }
 # Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, +20 under the Ministry of Science, +20 Strict IP
-# Protection / -20 No IP Protection, Creative Commons or Open-Source Innovation, 0 to 100 (te_pa_lab_ceiling_bare);
+# Protection / -20 Minimal IP Protection or Open-Source Innovation, 0 to 100 (te_pa_lab_ceiling_bare);
 # less pressure from rivals (issue #2160, te_pa_rv_cut_lab: never below te_pa_rv_floor).
 te_pa_lab_ceiling_value = {
 	value = te_pa_lab_ceiling_bare
@@ -352,7 +352,7 @@ te_pa_spy_cost_floor = 150
 te_pa_spy_bold_min = 0.25
 # The chance in percent the target exposes it: te_pa_spy_expose_base, and te_pa_spy_expose_per_point a point of the
 # target's intelligence capacity (Covert Warfare's intelligence_capacity_total, which counts whether it runs an
-# agency or not) plus its economic covert defense (country_covert_defense_economic_add: No IP Protection -10, Strict
+# agency or not) plus its economic covert defense (country_covert_defense_economic_add: Minimal IP Protection -10, Strict
 # +10), between te_pa_spy_expose_min and _max. A great power of about 100 capacity reads about 25%.
 te_pa_spy_expose_base = 5
 te_pa_spy_expose_per_point = 0.2
@@ -378,7 +378,7 @@ te_pa_spy_expose_value = {
 }
 
 # ---------------------------------------------------------------------------
-# § 10.3's weight on A Technical Lead: half under No IP Protection (what a firm invents, its neighbors copy) and State
+# § 10.3's weight on A Technical Lead: half under Minimal IP Protection (what a firm invents, its neighbors copy) and State
 # Intellectual Property (its research goes to the state's choice); te_pa_w_tech_value (te_pa_goals_values.txt) reads it
 # ---------------------------------------------------------------------------
 

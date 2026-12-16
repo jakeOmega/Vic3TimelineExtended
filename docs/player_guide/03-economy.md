@@ -705,7 +705,7 @@ from what the firm faces:
 | A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it and that someone in your government backs, or your tariffs: none on its output while your market imports it, or one on an input it buys |
 | Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; while it holds a cartel, less as the cartel nears its ceiling, and nothing at the ceiling, so a firm whose cartel is full turns to its other goals; nothing under Command Economy or Cooperative Ownership; weighed up where your antitrust law allows its cartel, and down where the law forbids one, more so the lower its Boldness |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
-| A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
+| A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under Minimal IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
 
 A firm's goods are those of its main building type: the type on its company's
@@ -1062,11 +1062,11 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 
 | Holding | Its ceiling |
 |---|---|
-| Cartel | Its Market Power, whatever your posture; 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
+| Cartel | Its Market Power, whatever your posture; 20 lower under Minimal IP Protection, Creative Commons or Open Source Innovation |
 | Captured Regulator | 20 higher under Contracted Administration or the Spoils System, and higher with the firm's Connections |
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
-| Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
+| Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under Minimal IP Protection or Open Source Innovation |
 | Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
 
@@ -1686,18 +1686,27 @@ innovation at today's rate. Your Intellectual Property law shapes the edge:
 
 | Intellectual Property law | For firms |
 |---|---|
-| No IP Protection | No throughput edge; A Technical Lead weighed at half |
+| Minimal IP Protection | No throughput edge; A Technical Lead weighed at half |
 | Traditional IP Protection | As above |
 | Strict IP Protection | The throughput edge is doubled, and a firm with a laboratory at 80 may form a cartel at Market Power 40, not 50 |
-| Creative Commons, Open Source Innovation | No throughput edge; research counts a quarter more |
+| Creative Commons | As above: it opens copyright and leaves patents alone |
+| Open Source Innovation | No throughput edge; research counts a quarter more |
 | State Intellectual Property | Research always goes to your current research; A Technical Lead weighed at half |
+
+Studios and publishers care about copyright rather than patents. Art
+academies and media headquarters produce 10% more under Strict IP Protection
+and 5% more under Traditional IP Protection, 5% less under Creative Commons
+and 10% less under Minimal IP Protection. A firm that owns either, such as
+Disney or Universal, backs Strict IP Protection and opposes Creative Commons
+and Minimal IP Protection whether or not it has a laboratory. Open Source
+Innovation leaves copyright alone, so it is neutral there.
 
 A firm with a bold executive steals instead when another country holds a
 technology on its list that you lack and has a firm of the same kind there. The
 theft costs a fifth of a year's Funds and gives 2.5% of the technology's cost.
 The victim's counterintelligence catches it at a chance of 5% to 60%: higher the
 greater its intelligence capacity, and higher still under Strict IP Protection,
-lower under No IP Protection. A theft that isn't caught shows in both
+lower under Minimal IP Protection. A theft that isn't caught shows in both
 countries' ledgers with the author unknown. A caught one names the firm in
 both, costs it 15 Standing, lowers relations between the two countries by 5,
 and takes 10 strength from the victim's laboratory in that sector. Your own

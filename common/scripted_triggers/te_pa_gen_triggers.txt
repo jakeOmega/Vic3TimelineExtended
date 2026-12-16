@@ -56,6 +56,12 @@ te_pa_gen_is_agriculture = { var:te_pa_g_f_agriculture ?= 1 }
 # rubber plantation sits under bg_extraction in vanilla and counts as extraction.
 te_pa_gen_is_plantation = { var:te_pa_g_f_plantation ?= 1 }
 
+# creative: Art academies and media headquarters: the studios, publishers and broadcasters whose income is a
+# catalogue of copyrighted works (Disney, Universal, Netflix, Ricordi and every other company that lists
+# either). The Intellectual Property laws set their throughput (the owner, 2026-12-16: creative firms lobbied
+# for stricter copyright, as Disney did).
+te_pa_gen_is_creative = { var:te_pa_g_f_creative ?= 1 }
+
 # infrastructure: bg_infrastructure and below (ports, railways, highways, airports, networks, trade centers,
 # canals).
 te_pa_gen_is_infrastructure = { var:te_pa_g_f_infrastructure ?= 1 }

@@ -19,22 +19,20 @@ te_pa_tech_worth = {
 # The Intellectual Property laws (§ 10.3), country scope
 # ---------------------------------------------------------------------------
 
-# A laboratory gives no throughput edge: No IP Protection (what a firm invents, its neighbors copy), Creative Commons
-# and Open-Source Innovation.
+# A laboratory gives no throughput edge: Minimal IP Protection (law_no_ip_protection: what a firm invents, its
+# neighbors copy) and Open-Source Innovation (open patents). Creative Commons opens copyright and leaves patents
+# alone, so a laboratory keeps its edge there (the owner, 2026-12-16).
 te_pa_ip_no_edge = {
 	OR = {
 		has_law = law_type:law_no_ip_protection
-		has_law = law_type:law_creative_commons
 		has_law = law_type:law_open_source_innovation
 	}
 }
 
-# Research counts a quarter more.
+# Research counts a quarter more: Open-Source Innovation, the open-patent law, alone (the owner, 2026-12-16; until
+# then Creative Commons too).
 te_pa_ip_open = {
-	OR = {
-		has_law = law_type:law_creative_commons
-		has_law = law_type:law_open_source_innovation
-	}
+	has_law = law_type:law_open_source_innovation
 }
 
 # A Technical Lead is weighted at half (te_pa_w_tech_value).
