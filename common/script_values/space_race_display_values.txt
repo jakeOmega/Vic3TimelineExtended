@@ -1524,15 +1524,3 @@ sr_disp_cf_landing_site = {
 		value = 1
 	}
 }
-
-# Country scope, the colony page: 1 while the Sponsor section shows (Private Actors on, simple or full colonies).
-sr_disp_sponsor_shown = {
-	value = 0
-	if = {
-		limit = {
-			te_pa_on = yes
-			sr_colonies_contested_enabled = yes
-		}
-		value = 1
-	}
-}

@@ -1071,7 +1071,7 @@ CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
 # and what it holds; what passes between it and the state, and where it stands; its privileges and liabilities. The
 # middle in the owner's order of 2026-12-09: the actions, then political ties and patronage, then Goals, then
 # Boldness, then Market Power.
-COLUMNS = [["te_pa_page_header", "te_pa_page_currencies", "te_pa_page_holdings", "te_pa_page_sponsored"],
+COLUMNS = [["te_pa_page_header", "te_pa_page_currencies", "te_pa_page_holdings"],
            ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_privatize", "te_pa_page_firm", "te_pa_page_ties", "te_pa_page_goals",
             "te_pa_page_boldness", "te_pa_page_power"],
            ["te_pa_page_grants", "te_pa_page_property", "te_pa_page_recent"]]
@@ -1405,7 +1405,7 @@ class WindowTest(unittest.TestCase):
 
 # Standing's resting level on the page (second pass § 6.7, the owner's four sources of 2026-11-29): the six terms in
 # the page's order, each a field of the row (te_pa_r_sn_<term>), and the foundation's floor after them.
-SN_TERMS = ("climate", "employ", "wage", "price", "sp", "cartel", "town")
+SN_TERMS = ("climate", "employ", "wage", "price", "cartel", "town")
 
 
 class StandingBreakdownTest(unittest.TestCase):
@@ -1439,7 +1439,7 @@ class StandingBreakdownTest(unittest.TestCase):
         keys = re.findall(r'text = "te_pa_aw_l_(sn_\w+|drift|events)"', self.stand)
         self.assertEqual(keys, ["sn_base"] + [f"sn_{t}" for t in SN_TERMS] + ["sn_found", "drift", "events"])
         terms = re.findall(r"te_pa_page_term = \{", self.stand)
-        self.assertEqual(len(terms), 9)
+        self.assertEqual(len(terms), 8)
         for t in ("base",) + SN_TERMS + ("found",):
             with self.subTest(term=t):
                 self.assertIn(f'tooltip = "te_pa_aw_sn_{t}_tt"', self.stand)
@@ -1496,7 +1496,7 @@ class StandingBreakdownTest(unittest.TestCase):
         self.assertIn('text = "te_pa_aw_not_read"', self.stand[note:note + 300])
         at = self.stand.index(f'visible = "[GreaterThan_CFixedPoint( {gate}]"')
         terms = _block_from(self.stand, self.stand.rindex("{", 0, at))
-        self.assertEqual(terms.count("te_pa_page_term = {"), 9)
+        self.assertEqual(terms.count("te_pa_page_term = {"), 8)
         self.assertNotIn("te_pa_aw_l_drift", terms)
         # both sit inside the Standing section's own gate, shown while its drop-down is open (the owner, 2026-12-08),
         # with the anchor's row after them
@@ -1932,11 +1932,11 @@ class WindowWidthTest(unittest.TestCase):
         self.assertIn("max_width = 60", body)
         self.assertEqual(176 + 60, 236)
         labels = sorted(set(re.findall(r'blockoverride "term_label" \{\s*text = "(\w+)"', self.gui)))
-        self.assertEqual(len(labels), 9)
+        self.assertEqual(len(labels), 8)
         for key in labels:
             self.fits(key, 176)
         raws = sorted(set(re.findall(r'blockoverride "term_value" \{\s*raw_text = "([^"]+)"', pa_gui())))
-        self.assertEqual(len(raws), 9)
+        self.assertEqual(len(raws), 8)
         for raw in raws:
             self.raw_fits(raw, 60)
 

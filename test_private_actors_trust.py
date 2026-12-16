@@ -126,8 +126,6 @@ class GeneratedModifiersTest(unittest.TestCase):
         expected |= {gen.MOVEMENT_MONEY_PREFIX + m for m in plan().fundable_movements()}
         # holding requests step 4: organizations' locals, one a movement type that holds them (test_pa_locals.py)
         expected |= {gen.LC_PREFIX + m for m in gen.lc_keys(plan())}
-        # corporate colonies: Off-World Contracts, one a firm type (private_actors.md § Sponsored Colonies)
-        expected |= {gen.SPONSOR_PREFIX + s.company for s in self.sectors}
         self.assertEqual(set(self.modifiers), expected, "a generated modifier for no sector")
 
     def test_the_cut_is_a_building_types_and_the_rents_a_firm_types(self):

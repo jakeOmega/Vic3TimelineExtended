@@ -2487,10 +2487,7 @@ class FreeColoniesTest(unittest.TestCase):
         fleets = _strip(_raw("common", "scripted_effects", "sr_fleet_effects.txt"))
         for action in gss.SITE_ACTIONS:
             with self.subTest(action=action):
-                # Corporate colonies' two live with the sponsor record.
-                sponsor = _strip(_raw("common", "scripted_effects", "sr_colony_sponsor_effects.txt"))
-                home = (fleets if action in ("debug_integrity", "debug_occupy")
-                        else sponsor if action.startswith("sponsor_") else self.shared)
+                home = fleets if action in ("debug_integrity", "debug_occupy") else self.shared
                 body = _block(home, f"sr_site_{action}_at")
                 self.assertIn("$KEY$", body)
         for dispatcher in ("sr_site_by_index", "sr_site_by_scope"):

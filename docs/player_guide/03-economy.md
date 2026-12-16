@@ -1512,10 +1512,6 @@ Reduction line on the tab's overview gives, on hover, what your pool spent
 through them over the last year. A firm builds again after two years, or one for
 a firm with room for three or more concessions.
 
-A firm can also operate one of your space colonies for you, paying its upkeep
-for a share of its output and a gain at home; see "Firms operating colonies" in
-the space chapter.
-
 ### Politics at home
 
 Firms take sides on the laws their sectors weigh. A firm with a cartel you know

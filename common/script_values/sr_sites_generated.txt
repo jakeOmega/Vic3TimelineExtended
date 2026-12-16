@@ -16908,7 +16908,6 @@ sr_site_self_rate_valles_marineris = {
 sr_site_charter_factor_valles_marineris = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_valles_marineris } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_valles_marineris } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_valles_marineris = {
 	value = 0
@@ -16986,7 +16985,6 @@ sr_site_self_rate_olympus_mons = {
 sr_site_charter_factor_olympus_mons = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_olympus_mons } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_olympus_mons } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_olympus_mons = {
 	value = 0
@@ -17064,7 +17062,6 @@ sr_site_self_rate_hellas_planitia = {
 sr_site_charter_factor_hellas_planitia = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_hellas_planitia } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_hellas_planitia } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_hellas_planitia = {
 	value = 0
@@ -17142,7 +17139,6 @@ sr_site_self_rate_utopia_planitia = {
 sr_site_charter_factor_utopia_planitia = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_utopia_planitia } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_utopia_planitia } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_utopia_planitia = {
 	value = 0
@@ -17220,7 +17216,6 @@ sr_site_self_rate_arcadia_planitia = {
 sr_site_charter_factor_arcadia_planitia = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_arcadia_planitia } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_arcadia_planitia } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_arcadia_planitia = {
 	value = 0
@@ -17298,7 +17293,6 @@ sr_site_self_rate_ceres = {
 sr_site_charter_factor_ceres = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_ceres } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_ceres } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_ceres = {
 	value = 0
@@ -17376,7 +17370,6 @@ sr_site_self_rate_vesta = {
 sr_site_charter_factor_vesta = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_vesta } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_vesta } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_vesta = {
 	value = 0
@@ -17454,7 +17447,6 @@ sr_site_self_rate_psyche = {
 sr_site_charter_factor_psyche = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_psyche } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_psyche } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_psyche = {
 	value = 0
@@ -17532,7 +17524,6 @@ sr_site_self_rate_pallas = {
 sr_site_charter_factor_pallas = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_pallas } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_pallas } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_pallas = {
 	value = 0
@@ -17610,7 +17601,6 @@ sr_site_self_rate_hygiea = {
 sr_site_charter_factor_hygiea = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_hygiea } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_hygiea } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_hygiea = {
 	value = 0
@@ -17688,7 +17678,6 @@ sr_site_self_rate_io = {
 sr_site_charter_factor_io = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_io } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_io } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_io = {
 	value = 0
@@ -17766,7 +17755,6 @@ sr_site_self_rate_europa = {
 sr_site_charter_factor_europa = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_europa } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_europa } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_europa = {
 	value = 0
@@ -17844,7 +17832,6 @@ sr_site_self_rate_ganymede = {
 sr_site_charter_factor_ganymede = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_ganymede } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_ganymede } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_ganymede = {
 	value = 0
@@ -17922,7 +17909,6 @@ sr_site_self_rate_callisto = {
 sr_site_charter_factor_callisto = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_callisto } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_callisto } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_callisto = {
 	value = 0
@@ -18000,7 +17986,6 @@ sr_site_self_rate_himalia = {
 sr_site_charter_factor_himalia = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_himalia } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_himalia } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_himalia = {
 	value = 0
@@ -18078,7 +18063,6 @@ sr_site_self_rate_amalthea = {
 sr_site_charter_factor_amalthea = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_amalthea } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_amalthea } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_amalthea = {
 	value = 0
@@ -18156,7 +18140,6 @@ sr_site_self_rate_venus = {
 sr_site_charter_factor_venus = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_venus } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_venus } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_venus = {
 	value = 0
@@ -18234,7 +18217,6 @@ sr_site_self_rate_mercury = {
 sr_site_charter_factor_mercury = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_mercury } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_mercury } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_mercury = {
 	value = 0
@@ -18312,7 +18294,6 @@ sr_site_self_rate_titan = {
 sr_site_charter_factor_titan = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_titan } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_titan } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_titan = {
 	value = 0
@@ -18390,7 +18371,6 @@ sr_site_self_rate_enceladus = {
 sr_site_charter_factor_enceladus = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_enceladus } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_enceladus } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_enceladus = {
 	value = 0
@@ -18468,7 +18448,6 @@ sr_site_self_rate_rhea = {
 sr_site_charter_factor_rhea = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_rhea } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_rhea } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_rhea = {
 	value = 0
@@ -18546,7 +18525,6 @@ sr_site_self_rate_mimas = {
 sr_site_charter_factor_mimas = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_mimas } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_mimas } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_mimas = {
 	value = 0
@@ -18624,7 +18602,6 @@ sr_site_self_rate_iapetus = {
 sr_site_charter_factor_iapetus = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_iapetus } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_iapetus } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_iapetus = {
 	value = 0
@@ -18702,7 +18679,6 @@ sr_site_self_rate_titania = {
 sr_site_charter_factor_titania = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_titania } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_titania } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_titania = {
 	value = 0
@@ -18780,7 +18756,6 @@ sr_site_self_rate_oberon = {
 sr_site_charter_factor_oberon = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_oberon } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_oberon } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_oberon = {
 	value = 0
@@ -18858,7 +18833,6 @@ sr_site_self_rate_miranda = {
 sr_site_charter_factor_miranda = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_miranda } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_miranda } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_miranda = {
 	value = 0
@@ -18936,7 +18910,6 @@ sr_site_self_rate_ariel = {
 sr_site_charter_factor_ariel = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_ariel } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_ariel } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_ariel = {
 	value = 0
@@ -19014,7 +18987,6 @@ sr_site_self_rate_triton = {
 sr_site_charter_factor_triton = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_triton } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_triton } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_triton = {
 	value = 0
@@ -19092,7 +19064,6 @@ sr_site_self_rate_proteus = {
 sr_site_charter_factor_proteus = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_proteus } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_proteus } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_proteus = {
 	value = 0
@@ -19170,7 +19141,6 @@ sr_site_self_rate_pluto = {
 sr_site_charter_factor_pluto = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_pluto } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_pluto } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_pluto = {
 	value = 0
@@ -19248,7 +19218,6 @@ sr_site_self_rate_eris = {
 sr_site_charter_factor_eris = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_eris } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_eris } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_eris = {
 	value = 0
@@ -19326,7 +19295,6 @@ sr_site_self_rate_makemake = {
 sr_site_charter_factor_makemake = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_makemake } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_makemake } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_makemake = {
 	value = 0
@@ -19404,7 +19372,6 @@ sr_site_self_rate_haumea = {
 sr_site_charter_factor_haumea = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_haumea } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_haumea } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_haumea = {
 	value = 0
@@ -19482,7 +19449,6 @@ sr_site_self_rate_sedna = {
 sr_site_charter_factor_sedna = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_sedna } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_sedna } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_sedna = {
 	value = 0
@@ -19560,7 +19526,6 @@ sr_site_self_rate_shackleton = {
 sr_site_charter_factor_shackleton = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_shackleton } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_shackleton } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_shackleton = {
 	value = 0
@@ -19638,7 +19603,6 @@ sr_site_self_rate_peary = {
 sr_site_charter_factor_peary = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_peary } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_peary } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_peary = {
 	value = 0
@@ -19716,7 +19680,6 @@ sr_site_self_rate_tranquility = {
 sr_site_charter_factor_tranquility = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_tranquility } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_tranquility } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_tranquility = {
 	value = 0
@@ -19794,7 +19757,6 @@ sr_site_self_rate_marius_hills = {
 sr_site_charter_factor_marius_hills = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_marius_hills } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_marius_hills } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_marius_hills = {
 	value = 0
@@ -19872,7 +19834,6 @@ sr_site_self_rate_daedalus = {
 sr_site_charter_factor_daedalus = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_daedalus } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_daedalus } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_daedalus = {
 	value = 0
@@ -19950,7 +19911,6 @@ sr_site_self_rate_imbrium = {
 sr_site_charter_factor_imbrium = {
 	value = 1
 	if = { limit = { has_global_variable = sr_site_charter_imbrium } value = sr_aut_charter_share }
-	else_if = { limit = { has_global_variable = sr_site_sponsor_imbrium } value = sr_sponsor_share }
 }
 sr_site_suppliers_value_imbrium = {
 	value = 0
@@ -24751,94 +24711,4 @@ sr_window_reach_sedna = {
 		value = 2
 		if = { limit = { sr_transit_months_sedna <= sr_route_limit_months } value = 1 }
 	}
-}
-
-# ===== Corporate colonies =====
-# Company scope. The colonies this firm sponsors.
-te_pa_spc_n_value = {
-	value = 0
-	if = { limit = { global_var:sr_site_sponsor_valles_marineris ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_olympus_mons ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_hellas_planitia ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_utopia_planitia ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_arcadia_planitia ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_ceres ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_vesta ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_psyche ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_pallas ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_hygiea ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_io ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_europa ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_ganymede ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_callisto ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_himalia ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_amalthea ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_venus ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_mercury ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_titan ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_enceladus ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_rhea ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_mimas ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_iapetus ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_titania ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_oberon ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_miranda ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_ariel ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_triton ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_proteus ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_pluto ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_eris ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_makemake ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_haumea ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_sedna ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_shackleton ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_peary ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_tranquility ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_marius_hills ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_daedalus ?= this } add = 1 }
-	if = { limit = { global_var:sr_site_sponsor_imbrium ?= this } add = 1 }
-}
-# Company scope. Their module levels, each colony's first counted too (te_pa_spc_bill_value).
-te_pa_spc_levels_value = {
-	value = 0
-	if = { limit = { global_var:sr_site_sponsor_valles_marineris ?= this } add = { value = sr_site_extra_levels_valles_marineris add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_olympus_mons ?= this } add = { value = sr_site_extra_levels_olympus_mons add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_hellas_planitia ?= this } add = { value = sr_site_extra_levels_hellas_planitia add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_utopia_planitia ?= this } add = { value = sr_site_extra_levels_utopia_planitia add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_arcadia_planitia ?= this } add = { value = sr_site_extra_levels_arcadia_planitia add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_ceres ?= this } add = { value = sr_site_extra_levels_ceres add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_vesta ?= this } add = { value = sr_site_extra_levels_vesta add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_psyche ?= this } add = { value = sr_site_extra_levels_psyche add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_pallas ?= this } add = { value = sr_site_extra_levels_pallas add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_hygiea ?= this } add = { value = sr_site_extra_levels_hygiea add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_io ?= this } add = { value = sr_site_extra_levels_io add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_europa ?= this } add = { value = sr_site_extra_levels_europa add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_ganymede ?= this } add = { value = sr_site_extra_levels_ganymede add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_callisto ?= this } add = { value = sr_site_extra_levels_callisto add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_himalia ?= this } add = { value = sr_site_extra_levels_himalia add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_amalthea ?= this } add = { value = sr_site_extra_levels_amalthea add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_venus ?= this } add = { value = sr_site_extra_levels_venus add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_mercury ?= this } add = { value = sr_site_extra_levels_mercury add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_titan ?= this } add = { value = sr_site_extra_levels_titan add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_enceladus ?= this } add = { value = sr_site_extra_levels_enceladus add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_rhea ?= this } add = { value = sr_site_extra_levels_rhea add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_mimas ?= this } add = { value = sr_site_extra_levels_mimas add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_iapetus ?= this } add = { value = sr_site_extra_levels_iapetus add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_titania ?= this } add = { value = sr_site_extra_levels_titania add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_oberon ?= this } add = { value = sr_site_extra_levels_oberon add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_miranda ?= this } add = { value = sr_site_extra_levels_miranda add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_ariel ?= this } add = { value = sr_site_extra_levels_ariel add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_triton ?= this } add = { value = sr_site_extra_levels_triton add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_proteus ?= this } add = { value = sr_site_extra_levels_proteus add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_pluto ?= this } add = { value = sr_site_extra_levels_pluto add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_eris ?= this } add = { value = sr_site_extra_levels_eris add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_makemake ?= this } add = { value = sr_site_extra_levels_makemake add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_haumea ?= this } add = { value = sr_site_extra_levels_haumea add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_sedna ?= this } add = { value = sr_site_extra_levels_sedna add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_shackleton ?= this } add = { value = sr_site_extra_levels_shackleton add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_peary ?= this } add = { value = sr_site_extra_levels_peary add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_tranquility ?= this } add = { value = sr_site_extra_levels_tranquility add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_marius_hills ?= this } add = { value = sr_site_extra_levels_marius_hills add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_daedalus ?= this } add = { value = sr_site_extra_levels_daedalus add = 1 } }
-	if = { limit = { global_var:sr_site_sponsor_imbrium ?= this } add = { value = sr_site_extra_levels_imbrium add = 1 } }
 }
