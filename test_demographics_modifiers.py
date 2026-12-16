@@ -603,7 +603,7 @@ def _rule_loc():
     """Every English loc value by key, and te_demog_custom_loc.txt's text."""
     loc = {}
     for path in (ROOT / "localization/english").glob("*.yml"):
-        for m in re.finditer(r'(?m)^ ([\w.\-]+):\d* "(.*)"\s*$', path.read_text(encoding="utf-8-sig")):
+        for m in re.finditer(r'(?m)^ ([\w.\-]+):\d* "(.*)"\s*(?:#[^"\n]*)?$', path.read_text(encoding="utf-8-sig")):
             loc[m.group(1)] = m.group(2)
     return loc, (ROOT / "common/customizable_localization/te_demog_custom_loc.txt").read_text(encoding="utf-8-sig")
 
