@@ -1498,7 +1498,7 @@ on its page.
 
 A firm seeking Dominance, Cheaper Inputs or Security Abroad, or a large firm
 with its holdings built up, may build a level of one of its own building types
-that it will own. Dominance looks at home and in its concessions' states, the
+that it will own, one your country has the technology for. Dominance looks at home and in its concessions' states, the
 other two only where it holds a concession, and a large firm at both. It pays
 10% of the cost from its Funds above a year's upkeep (15% while Restrained) and
 takes the rest from your investment pool, never more than half of the pool. The
