@@ -603,12 +603,12 @@ te_pa_gen_stance_law_trust_busting = {
 	max = 2
 }
 
-# 27. law_regulated_utilities (lawgroup_antitrust): A cartel illegal in infrastructure and utilities and
-# capped at 40 elsewhere (§ 6.2); company throughput +10%, government dividends +10%.
+# 27. law_regulated_utilities (lawgroup_antitrust): A cartel illegal in every sector (the owner, 2026-12-16;
+# until then legal outside infrastructure and power, capped at 40); company throughput +10%, government
+# dividends +10%.
 te_pa_gen_stance_law_regulated_utilities = {
 	value = 0
-	if = { limit = { te_pa_v_power >= te_pa_gen_big_share } add = -1 }
-	if = { limit = { te_pa_v_power >= te_pa_gen_big_share OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 } } add = -1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share } add = -2 }
 	if = { limit = { te_pa_v_power < te_pa_gen_big_share } add = 1 }
 	min = -2
 	max = 2

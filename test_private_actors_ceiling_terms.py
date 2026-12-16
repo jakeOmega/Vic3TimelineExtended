@@ -224,7 +224,7 @@ def sample(rng: random.Random):
     if rng.random() < 0.5:
         laws.add("law_ministry_of_science")
     triggers = set()
-    for name in ("te_pa_reg_fast", "te_pa_cartel_ru_capped", "te_pa_town_capped_law"):
+    for name in ("te_pa_reg_fast", "te_pa_town_capped_law"):
         if rng.random() < 0.5:
             triggers.add(name)
     if ip in ("law_no_ip_protection", "law_creative_commons", "law_open_source_innovation"):
@@ -271,9 +271,7 @@ def old_ceiling(h, f: Facts, e: dict) -> float:
     rv = e.get(f"te_pa_rv_{h}", 0) if f"te_pa_rv_{h}" in f.vars else 0
     if h == "cartel":
         bare = e["te_pa_v_power"] * 100
-        if "te_pa_cartel_ru_capped" in f.triggers:
-            bare = min(bare, 40 + 40 * e["te_pa_v_reg"] / 100)
-        # the weak IP laws' 20 off, after the cap (the owner, 2026-12-04: "Less strict IP laws should weaken cartels")
+        # the weak IP laws' 20 off (the owner, 2026-12-04: "Less strict IP laws should weaken cartels")
         bare = clamp(bare + e["modifier:country_cartel_ceiling_add"], 0, 100)
         return bare - cut(rv, bare)
     if h == "reg":

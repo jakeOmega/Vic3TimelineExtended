@@ -113,8 +113,6 @@ def regime(antitrust: str, economy: str, utility: bool, champ: bool, charter: bo
         return "banned"
     if charter or antitrust in ("law_guilds_chartered_monopolies", "law_freedom_of_contract"):
         return "lawful"
-    if antitrust == "law_regulated_utilities":
-        return "unlawful" if utility else "lawful"
     if antitrust == "law_dirigisme":
         return "lawful" if champ else "unlawful"
     return "unlawful"
