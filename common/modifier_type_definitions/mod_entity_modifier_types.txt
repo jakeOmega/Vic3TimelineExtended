@@ -1165,6 +1165,12 @@ building_solar_collector_throughput_add = {
 	decimals = 0
 }
 
+building_antimatter_facility_throughput_add = {
+	color = good
+	percent = yes
+	decimals = 0
+}
+
 building_fusion_plant_throughput_add = {
 	color = good
 	percent = yes

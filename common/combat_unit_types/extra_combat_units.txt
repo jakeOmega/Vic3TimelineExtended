@@ -467,7 +467,7 @@ combat_unit_type_orbital_precision_antimatter_strikes = {
 		goods_input_ammunition_add = 26                       # Price:   50, Total cost:  1300.0 (3.36%)
 		goods_input_electronic_components_add = 66            # Price:   80, Total cost:  5280.0 (13.64%)
 		goods_input_launch_capacity_add = 54                  # Price:  200, Total cost: 10800.0 (27.91%)
-		goods_input_antimatter_add = 2
+		goods_input_antimatter_add = 2                        # Price: 8000, Total cost: 16000.0 (41.34%)
 		# Total cost: 38700.0
 	}
 

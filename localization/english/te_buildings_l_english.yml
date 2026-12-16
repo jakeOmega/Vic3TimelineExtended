@@ -42,6 +42,8 @@
  building_antimatter_engine:0 "Antimatter Engine"
  building_antimatter_facility:0 "Antimatter Containment Facility"
  building_antimatter_facility_construction_site:0 "Antimatter Facility Construction Site"
+ building_antimatter_facility_throughput_add:0 "Antimatter Containment Facility [concept_throughput]"
+ building_antimatter_facility_throughput_add_desc:0 "A bonus or penalty to both input and output of Antimatter Containment Facility buildings"
  building_antimatter_warhead_plant:0 "Antimatter Warhead Plant"
  building_anzin_colliery:0 "Mines d'Anzin Colliery"
  building_ap_moller_copenhagen_wharf:0 "A.P. Møller Copenhagen Wharf"

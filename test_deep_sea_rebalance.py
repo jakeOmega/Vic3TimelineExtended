@@ -58,6 +58,9 @@ LOGISTICS = {
     "pmg_transport_in_space_building_space_mine": "compact_fusion_reactors",
 }
 LOGISTICS_MODIFIER = "goods_input_launch_capacity_mult"
+# Era 13's third transport method, which buys Antimatter for twice Fusion Tugs' cut (the
+# antimatter good, 2026-12). The tests of the era-12 pair leave it out; its own test is below.
+ANTIMATTER_TUGS = "pm_antimatter_tugs_building_space_mine"
 # The goods an Asteroid Mine level makes more of than a Deep-Sea Mine level: the one the
 # asteroids lead in, and the one the seabed can't make (ground types design § 7).
 ASTEROIDS_LEAD = "tech_metals"
@@ -227,11 +230,11 @@ class _Data:
         return float(m[1]) if m else VANILLA_AI_DEFINES[key]
 
     def logistics_upgrades(self):
-        """{group: its upgrade method}: the group's one method with an unlocking technology."""
+        """{group: its upgrade method}: the group's one method on its era-12 technology."""
         upgrades = {}
-        for group in LOGISTICS:
+        for group, tech in LOGISTICS.items():
             gated = [pm for pm in self.group_methods(group)
-                     if _list(self.pms[pm].get("unlocking_technologies"))]
+                     if [str(t) for t in _list(self.pms[pm].get("unlocking_technologies"))] == [tech]]
             upgrades[group] = gated[0] if len(gated) == 1 else None
         return upgrades
 
@@ -458,7 +461,7 @@ class ExtraplanetaryBaseLogistics(unittest.TestCase):
         upgrades = self.d.logistics_upgrades()
         for group, tech in LOGISTICS.items():
             with self.subTest(group=group):
-                methods = self.d.group_methods(group)
+                methods = [pm for pm in self.d.group_methods(group) if pm != ANTIMATTER_TUGS]
                 self.assertEqual(len(methods), 2)
                 upgrade = upgrades[group]
                 self.assertIsNotNone(upgrade)
@@ -481,6 +484,16 @@ class ExtraplanetaryBaseLogistics(unittest.TestCase):
                 texture = str(_unwrap(self.d.pms[pm].get("texture"))).strip('"')
                 with self.subTest(method=pm):
                     _assert_tracked_texture(self, texture)
+
+    def test_antimatter_tugs_doubles_the_cut_for_antimatter(self):
+        self.assertIn(ANTIMATTER_TUGS, self.d.group_methods("pmg_transport_in_space_building_space_mine"))
+        body = self.d.pms[ANTIMATTER_TUGS]
+        self.assertEqual([str(t) for t in _list(body.get("unlocking_technologies"))], ["antimatter_production"])
+        modifiers = _block(body, "building_modifiers")
+        self.assertEqual({k: float(_unwrap(v)) for k, v in _block(modifiers, "unscaled").items()},
+                         {LOGISTICS_MODIFIER: 2 * LOGISTICS_CUT})
+        self.assertEqual({k: float(_unwrap(v)) for k, v in _block(modifiers, "workforce_scaled").items()},
+                         {"goods_input_antimatter_add": 2.0})
 
     def test_modifier_is_registered_as_a_percentage(self):
         definition = self.d.modifier_types.get(LOGISTICS_MODIFIER)

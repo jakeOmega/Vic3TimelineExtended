@@ -23,6 +23,7 @@ sr_eb_count_methods = {
 			set_local_variable = { name = sr_ebc_f_launch_capacity value = 1 }
 			if = { limit = { has_active_production_method = pm_tethered_launch_building_space_mine } change_local_variable = { name = sr_ebc_f_launch_capacity add = -0.3 } }
 			if = { limit = { has_active_production_method = pm_fusion_tugs_building_space_mine } change_local_variable = { name = sr_ebc_f_launch_capacity add = -0.3 } }
+			if = { limit = { has_active_production_method = pm_antimatter_tugs_building_space_mine } change_local_variable = { name = sr_ebc_f_launch_capacity add = -0.6 } }
 			if = { limit = { has_active_production_method = pm_regolith_processing } change_local_variable = { name = sr_ebc_pm_regolith_processing add = level } change_local_variable = { name = sr_ebc_pm_regolith_processing_in_launch_capacity add = { value = level multiply = local_var:sr_ebc_f_launch_capacity } } }
 			else_if = { limit = { has_active_production_method = pm_space_mine } change_local_variable = { name = sr_ebc_pm_space_mine add = level } change_local_variable = { name = sr_ebc_pm_space_mine_in_launch_capacity add = { value = level multiply = local_var:sr_ebc_f_launch_capacity } } }
 			else_if = { limit = { has_active_production_method = pm_space_colony_mining } change_local_variable = { name = sr_ebc_pm_space_colony_mining add = level } change_local_variable = { name = sr_ebc_pm_space_colony_mining_in_launch_capacity add = { value = level multiply = local_var:sr_ebc_f_launch_capacity } } }

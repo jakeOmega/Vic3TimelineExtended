@@ -945,6 +945,7 @@ sr_colony_venus_extraction = {
 sr_colony_mercury_solar = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	building_solar_collector_throughput_add = 0.15
+	building_antimatter_facility_throughput_add = 0.15	# sunlight for the accelerators (the antimatter good, 2026-12)
 	goods_output_launch_capacity_mult = 0.02
 }
 sr_colony_mercury_ice = {
