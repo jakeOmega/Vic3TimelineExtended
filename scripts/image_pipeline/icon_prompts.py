@@ -2054,7 +2054,9 @@ ICONS: dict[str, dict[str, dict]] = {
                        "now": f"{_GI}/goods_icons/electricity.dds"},
         # Antimatter (the antimatter good, 2026-12): a new good, no icon before. A trap, not a
         # glow alone: a bright speck in a ring reads at 25 px where a cloud of light doesn't.
-        "antimatter": {"subject": "a small glowing violet-white sphere of light floating inside a chunky polished steel ring-shaped magnetic trap with thick copper coils, seen at an angle from slightly above", "seed": None,
+        # Round 1 (a glowing sphere of light in the trap): the cut-out took the glow, leaving
+        # an empty ring on three seeds and lettering on the fourth. Now a solid sphere on spokes.
+        "antimatter": {"subject": "a solid glossy violet glass sphere held by three short steel spokes at the centre of a chunky polished steel ring with thick copper coil windings, seen at an angle from slightly above", "seed": 2,
                        "now": f"{_GI}/goods_icons/antimatter.dds"},
     },
     # Batch 5: the two renamed prestige goods of the goods above, each a finer
@@ -3167,12 +3169,12 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_antimatter_warhead_plant": {"subject": "a sleek missile warhead held in a ring-shaped magnetic containment cradle", "seed": 1},
         "pm_sr_space_command_antimatter_yards": {"subject": "a spacecraft with a glowing ring-shaped engine, in an orbital dock frame", "seed": 1},
         # The antimatter good (2026-12): the Facility's two methods and its new buyers.
-        "pm_antimatter_facility": {"subject": "a big ring-shaped particle accelerator lying flat seen from above, one bright beam running round it", "seed": None},
-        "pm_antimatter_facility_synthesis_rings": {"subject": "a big flat ring-shaped particle accelerator floating in orbit above a curved planet edge, a thin tether rising to it from below", "seed": None},
-        "pm_base_building_antimatter_catalyzed_fusion_power": {"subject": "a fat ring-shaped donut reactor lying flat on a low square base, one small bright star glowing in its hole", "seed": None},
-        "pm_antimatter_tugs_building_space_mine": {"subject": "a small boxy spacecraft with a ring-shaped glowing engine at its back pulling a big round cargo pod on a thick cable", "seed": None},
-        "pm_antimatter_upper_stages": {"subject": "a rocket in flight with a ring-shaped glowing engine on its top stage, a long thick exhaust trail below it", "seed": None},
-        "pm_orbital_battlestation_antimatter_lance": {"subject": "a chunky wheel-shaped space station firing one thick straight beam down from its hub", "seed": None},
+        "pm_antimatter_facility": {"subject": "a big ring-shaped particle accelerator lying flat seen from above, one bright beam running round it", "seed": 3},
+        "pm_antimatter_facility_synthesis_rings": {"subject": "a big flat ring-shaped particle accelerator floating in orbit above a curved planet edge, a thin tether rising to it from below", "seed": 3},
+        "pm_base_building_antimatter_catalyzed_fusion_power": {"subject": "a fat ring-shaped donut reactor lying flat on a low square base, one small bright star glowing in its hole", "seed": 3},
+        "pm_antimatter_tugs_building_space_mine": {"subject": "a small boxy spacecraft with a ring-shaped glowing engine at its back pulling a big round cargo pod on a thick cable", "seed": 2},
+        "pm_antimatter_upper_stages": {"subject": "a rocket in flight with a ring-shaped glowing engine on its top stage, a long thick exhaust trail below it", "seed": 3},
+        "pm_orbital_battlestation_antimatter_lance": {"subject": "a chunky wheel-shaped space station firing one thick straight beam down from its hub", "seed": 1},
         "pm_chemical_launch_building_space_mine": {"subject": "a chemical rocket carrying a cargo pod lifting off from a cratered surface", "seed": 3, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_tethered_launch_building_space_mine": {"subject": "a cargo pod climbing a long straight cable rising from the ground into space", "seed": 2},
         "pm_interstellar_mission": {"subject": "a long slender starship with a huge glowing engine flying toward a bright star", "seed": 2},
