@@ -1465,6 +1465,26 @@ costs 500 Launch Capacity a week for three years, and the repairs 1,000 a week
 for a year; either lowers the colony's autonomy, and leaving the colonists to it
 raises it.
 
+### Firms operating colonies
+
+With Private Actors on, one of your firms can operate a colony for you. You
+still hold it. On the colony's page, under Sponsor, Choose lists your firms;
+Sponsor hands the colony to one, and End takes it back. A colony has one
+operator at a time, and the AI never hands one over.
+
+| A firm operating a colony | |
+|---|---|
+| What it pays | Each quarter, from its Funds into your treasury: 100 Launch Capacity a week for each module level, the colony's first level counted too, at the price of Launch Capacity at home |
+| What it takes | A fifth of the colony's specializations' output, as a charter does (a chartered colony gives up its fifth once, not twice) |
+| Off-World Contracts | The throughput of each of the firm's building types rises 3% across your country for each colony it operates, up to 3 |
+| Its industry's gain | By its main industry: +5 Laboratory ceiling (software, electronics, chemicals and other research industries), +5 cartel ceiling (steel, oil, mines, logging, glass, tools, power, paper), +3 Connections a year (aerospace, arms, ships, transport, construction, motors) or +3 resting Standing (the rest), each for every colony up to 3 |
+
+A firm that can't pay misses the quarter; a second quarter running and it
+gives up every colony it operates. The arrangement also ends when the colony
+changes hands or the firm leaves your country or closes. The firm's page lists
+its colonies under Sponsored Colonies, and each start and end goes in the
+ledger.
+
 ### Rare colony discoveries
 
 New colonies can also produce rare discoveries after their founding event.

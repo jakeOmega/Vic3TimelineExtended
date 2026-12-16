@@ -20691,7 +20691,7 @@ sr_site_declare_on_moon = {
 }
 
 # A world's helper by its index (local_var:sr_site_idx): sr_site_<DO>_at = { KEY = <key> },
-# DO one of aut_add, charter, revoke, garrison, let_go, abandon_home, abandon_free, rejoin, decline, breach, toggle_supply, debug_aut, debug_integrity, debug_occupy (sr_colony_autonomy_effects.txt).
+# DO one of aut_add, charter, revoke, garrison, let_go, abandon_home, abandon_free, rejoin, decline, breach, toggle_supply, debug_aut, debug_integrity, debug_occupy, sponsor_set, sponsor_end (sr_colony_autonomy_effects.txt; sponsor_set and sponsor_end: sr_colony_sponsor_effects.txt).
 sr_site_by_index = {
 	if = {
 		limit = { local_var:sr_site_idx = 1 }
@@ -24616,4 +24616,299 @@ sr_terra_worlds_migrate_once = {
 		}
 		if = { limit = { has_global_variable = sr_site_terra_done_titan } remove_global_variable = sr_site_terra_done_titan }
 	}
+}
+
+# ===== Corporate colonies: the month's check, a firm's colonies ended, its row's lines =====
+# Any scope, the month (sr_sites_global_monthly): each world's sponsorship checked (te_pa_sp_check_at).
+te_pa_sp_check_all = {
+	te_pa_sp_check_at = { KEY = valles_marineris }
+	te_pa_sp_check_at = { KEY = olympus_mons }
+	te_pa_sp_check_at = { KEY = hellas_planitia }
+	te_pa_sp_check_at = { KEY = utopia_planitia }
+	te_pa_sp_check_at = { KEY = arcadia_planitia }
+	te_pa_sp_check_at = { KEY = ceres }
+	te_pa_sp_check_at = { KEY = vesta }
+	te_pa_sp_check_at = { KEY = psyche }
+	te_pa_sp_check_at = { KEY = pallas }
+	te_pa_sp_check_at = { KEY = hygiea }
+	te_pa_sp_check_at = { KEY = io }
+	te_pa_sp_check_at = { KEY = europa }
+	te_pa_sp_check_at = { KEY = ganymede }
+	te_pa_sp_check_at = { KEY = callisto }
+	te_pa_sp_check_at = { KEY = himalia }
+	te_pa_sp_check_at = { KEY = amalthea }
+	te_pa_sp_check_at = { KEY = venus }
+	te_pa_sp_check_at = { KEY = mercury }
+	te_pa_sp_check_at = { KEY = titan }
+	te_pa_sp_check_at = { KEY = enceladus }
+	te_pa_sp_check_at = { KEY = rhea }
+	te_pa_sp_check_at = { KEY = mimas }
+	te_pa_sp_check_at = { KEY = iapetus }
+	te_pa_sp_check_at = { KEY = titania }
+	te_pa_sp_check_at = { KEY = oberon }
+	te_pa_sp_check_at = { KEY = miranda }
+	te_pa_sp_check_at = { KEY = ariel }
+	te_pa_sp_check_at = { KEY = triton }
+	te_pa_sp_check_at = { KEY = proteus }
+	te_pa_sp_check_at = { KEY = pluto }
+	te_pa_sp_check_at = { KEY = eris }
+	te_pa_sp_check_at = { KEY = makemake }
+	te_pa_sp_check_at = { KEY = haumea }
+	te_pa_sp_check_at = { KEY = sedna }
+	te_pa_sp_check_at = { KEY = shackleton }
+	te_pa_sp_check_at = { KEY = peary }
+	te_pa_sp_check_at = { KEY = tranquility }
+	te_pa_sp_check_at = { KEY = marius_hills }
+	te_pa_sp_check_at = { KEY = daedalus }
+	te_pa_sp_check_at = { KEY = imbrium }
+}
+
+# Company scope: every colony this firm sponsors ends (te_pa_sp_firm_quarter, it could not pay twice;
+# te_pa_sp_firm_clear, its record cleared). REASON: the ledger line's verb (267 ended, 269 unpaid).
+te_pa_sp_end_firm_all = {
+	if = { limit = { global_var:sr_site_sponsor_valles_marineris ?= this } sr_site_sponsor_clear_at = { KEY = valles_marineris VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_olympus_mons ?= this } sr_site_sponsor_clear_at = { KEY = olympus_mons VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_hellas_planitia ?= this } sr_site_sponsor_clear_at = { KEY = hellas_planitia VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_utopia_planitia ?= this } sr_site_sponsor_clear_at = { KEY = utopia_planitia VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_arcadia_planitia ?= this } sr_site_sponsor_clear_at = { KEY = arcadia_planitia VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_ceres ?= this } sr_site_sponsor_clear_at = { KEY = ceres VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_vesta ?= this } sr_site_sponsor_clear_at = { KEY = vesta VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_psyche ?= this } sr_site_sponsor_clear_at = { KEY = psyche VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_pallas ?= this } sr_site_sponsor_clear_at = { KEY = pallas VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_hygiea ?= this } sr_site_sponsor_clear_at = { KEY = hygiea VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_io ?= this } sr_site_sponsor_clear_at = { KEY = io VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_europa ?= this } sr_site_sponsor_clear_at = { KEY = europa VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_ganymede ?= this } sr_site_sponsor_clear_at = { KEY = ganymede VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_callisto ?= this } sr_site_sponsor_clear_at = { KEY = callisto VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_himalia ?= this } sr_site_sponsor_clear_at = { KEY = himalia VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_amalthea ?= this } sr_site_sponsor_clear_at = { KEY = amalthea VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_venus ?= this } sr_site_sponsor_clear_at = { KEY = venus VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_mercury ?= this } sr_site_sponsor_clear_at = { KEY = mercury VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_titan ?= this } sr_site_sponsor_clear_at = { KEY = titan VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_enceladus ?= this } sr_site_sponsor_clear_at = { KEY = enceladus VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_rhea ?= this } sr_site_sponsor_clear_at = { KEY = rhea VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_mimas ?= this } sr_site_sponsor_clear_at = { KEY = mimas VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_iapetus ?= this } sr_site_sponsor_clear_at = { KEY = iapetus VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_titania ?= this } sr_site_sponsor_clear_at = { KEY = titania VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_oberon ?= this } sr_site_sponsor_clear_at = { KEY = oberon VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_miranda ?= this } sr_site_sponsor_clear_at = { KEY = miranda VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_ariel ?= this } sr_site_sponsor_clear_at = { KEY = ariel VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_triton ?= this } sr_site_sponsor_clear_at = { KEY = triton VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_proteus ?= this } sr_site_sponsor_clear_at = { KEY = proteus VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_pluto ?= this } sr_site_sponsor_clear_at = { KEY = pluto VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_eris ?= this } sr_site_sponsor_clear_at = { KEY = eris VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_makemake ?= this } sr_site_sponsor_clear_at = { KEY = makemake VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_haumea ?= this } sr_site_sponsor_clear_at = { KEY = haumea VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_sedna ?= this } sr_site_sponsor_clear_at = { KEY = sedna VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_shackleton ?= this } sr_site_sponsor_clear_at = { KEY = shackleton VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_peary ?= this } sr_site_sponsor_clear_at = { KEY = peary VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_tranquility ?= this } sr_site_sponsor_clear_at = { KEY = tranquility VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_marius_hills ?= this } sr_site_sponsor_clear_at = { KEY = marius_hills VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_daedalus ?= this } sr_site_sponsor_clear_at = { KEY = daedalus VERB = $VERB$ } }
+	if = { limit = { global_var:sr_site_sponsor_imbrium ?= this } sr_site_sponsor_clear_at = { KEY = imbrium VERB = $VERB$ } }
+}
+
+# Container scope, a firm's row (scope:te_pa_sync_firm the firm): which colonies it sponsors, one
+# te_pa_r_sp_<key> each (1, or unset), for its page's Sponsored Colonies lines (te_pa_sp_colony_lines).
+te_pa_sp_row_copy = {
+	if = {
+		limit = { global_var:sr_site_sponsor_valles_marineris ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_valles_marineris value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_valles_marineris } remove_variable = te_pa_r_sp_valles_marineris }
+	if = {
+		limit = { global_var:sr_site_sponsor_olympus_mons ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_olympus_mons value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_olympus_mons } remove_variable = te_pa_r_sp_olympus_mons }
+	if = {
+		limit = { global_var:sr_site_sponsor_hellas_planitia ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_hellas_planitia value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_hellas_planitia } remove_variable = te_pa_r_sp_hellas_planitia }
+	if = {
+		limit = { global_var:sr_site_sponsor_utopia_planitia ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_utopia_planitia value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_utopia_planitia } remove_variable = te_pa_r_sp_utopia_planitia }
+	if = {
+		limit = { global_var:sr_site_sponsor_arcadia_planitia ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_arcadia_planitia value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_arcadia_planitia } remove_variable = te_pa_r_sp_arcadia_planitia }
+	if = {
+		limit = { global_var:sr_site_sponsor_ceres ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_ceres value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_ceres } remove_variable = te_pa_r_sp_ceres }
+	if = {
+		limit = { global_var:sr_site_sponsor_vesta ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_vesta value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_vesta } remove_variable = te_pa_r_sp_vesta }
+	if = {
+		limit = { global_var:sr_site_sponsor_psyche ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_psyche value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_psyche } remove_variable = te_pa_r_sp_psyche }
+	if = {
+		limit = { global_var:sr_site_sponsor_pallas ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_pallas value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_pallas } remove_variable = te_pa_r_sp_pallas }
+	if = {
+		limit = { global_var:sr_site_sponsor_hygiea ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_hygiea value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_hygiea } remove_variable = te_pa_r_sp_hygiea }
+	if = {
+		limit = { global_var:sr_site_sponsor_io ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_io value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_io } remove_variable = te_pa_r_sp_io }
+	if = {
+		limit = { global_var:sr_site_sponsor_europa ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_europa value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_europa } remove_variable = te_pa_r_sp_europa }
+	if = {
+		limit = { global_var:sr_site_sponsor_ganymede ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_ganymede value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_ganymede } remove_variable = te_pa_r_sp_ganymede }
+	if = {
+		limit = { global_var:sr_site_sponsor_callisto ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_callisto value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_callisto } remove_variable = te_pa_r_sp_callisto }
+	if = {
+		limit = { global_var:sr_site_sponsor_himalia ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_himalia value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_himalia } remove_variable = te_pa_r_sp_himalia }
+	if = {
+		limit = { global_var:sr_site_sponsor_amalthea ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_amalthea value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_amalthea } remove_variable = te_pa_r_sp_amalthea }
+	if = {
+		limit = { global_var:sr_site_sponsor_venus ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_venus value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_venus } remove_variable = te_pa_r_sp_venus }
+	if = {
+		limit = { global_var:sr_site_sponsor_mercury ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_mercury value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_mercury } remove_variable = te_pa_r_sp_mercury }
+	if = {
+		limit = { global_var:sr_site_sponsor_titan ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_titan value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_titan } remove_variable = te_pa_r_sp_titan }
+	if = {
+		limit = { global_var:sr_site_sponsor_enceladus ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_enceladus value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_enceladus } remove_variable = te_pa_r_sp_enceladus }
+	if = {
+		limit = { global_var:sr_site_sponsor_rhea ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_rhea value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_rhea } remove_variable = te_pa_r_sp_rhea }
+	if = {
+		limit = { global_var:sr_site_sponsor_mimas ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_mimas value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_mimas } remove_variable = te_pa_r_sp_mimas }
+	if = {
+		limit = { global_var:sr_site_sponsor_iapetus ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_iapetus value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_iapetus } remove_variable = te_pa_r_sp_iapetus }
+	if = {
+		limit = { global_var:sr_site_sponsor_titania ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_titania value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_titania } remove_variable = te_pa_r_sp_titania }
+	if = {
+		limit = { global_var:sr_site_sponsor_oberon ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_oberon value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_oberon } remove_variable = te_pa_r_sp_oberon }
+	if = {
+		limit = { global_var:sr_site_sponsor_miranda ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_miranda value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_miranda } remove_variable = te_pa_r_sp_miranda }
+	if = {
+		limit = { global_var:sr_site_sponsor_ariel ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_ariel value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_ariel } remove_variable = te_pa_r_sp_ariel }
+	if = {
+		limit = { global_var:sr_site_sponsor_triton ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_triton value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_triton } remove_variable = te_pa_r_sp_triton }
+	if = {
+		limit = { global_var:sr_site_sponsor_proteus ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_proteus value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_proteus } remove_variable = te_pa_r_sp_proteus }
+	if = {
+		limit = { global_var:sr_site_sponsor_pluto ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_pluto value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_pluto } remove_variable = te_pa_r_sp_pluto }
+	if = {
+		limit = { global_var:sr_site_sponsor_eris ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_eris value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_eris } remove_variable = te_pa_r_sp_eris }
+	if = {
+		limit = { global_var:sr_site_sponsor_makemake ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_makemake value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_makemake } remove_variable = te_pa_r_sp_makemake }
+	if = {
+		limit = { global_var:sr_site_sponsor_haumea ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_haumea value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_haumea } remove_variable = te_pa_r_sp_haumea }
+	if = {
+		limit = { global_var:sr_site_sponsor_sedna ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_sedna value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_sedna } remove_variable = te_pa_r_sp_sedna }
+	if = {
+		limit = { global_var:sr_site_sponsor_shackleton ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_shackleton value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_shackleton } remove_variable = te_pa_r_sp_shackleton }
+	if = {
+		limit = { global_var:sr_site_sponsor_peary ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_peary value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_peary } remove_variable = te_pa_r_sp_peary }
+	if = {
+		limit = { global_var:sr_site_sponsor_tranquility ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_tranquility value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_tranquility } remove_variable = te_pa_r_sp_tranquility }
+	if = {
+		limit = { global_var:sr_site_sponsor_marius_hills ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_marius_hills value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_marius_hills } remove_variable = te_pa_r_sp_marius_hills }
+	if = {
+		limit = { global_var:sr_site_sponsor_daedalus ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_daedalus value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_daedalus } remove_variable = te_pa_r_sp_daedalus }
+	if = {
+		limit = { global_var:sr_site_sponsor_imbrium ?= scope:te_pa_sync_firm }
+		set_variable = { name = te_pa_r_sp_imbrium value = 1 }
+	}
+	else_if = { limit = { has_variable = te_pa_r_sp_imbrium } remove_variable = te_pa_r_sp_imbrium }
 }

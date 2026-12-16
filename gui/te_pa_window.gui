@@ -463,6 +463,7 @@ types te_pa_window_types
 			te_pa_page_header = {}
 			te_pa_page_currencies = {}
 			te_pa_page_holdings = {}
+			te_pa_page_sponsored = {}
 		}
 		flowcontainer = {
 			direction = vertical
@@ -1627,6 +1628,18 @@ types te_pa_window_types
 					}
 					blockoverride "term_value" {
 						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_price')|+=1]"
+					}
+				}
+				te_pa_page_term = {
+					visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sn_sp'), '(CFixedPoint)0' ) )]"
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_sp_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_sp"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_sp')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2820,6 +2833,57 @@ types te_pa_window_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_holding_pos_cn'), '(CFixedPoint)7' )]"
 			}
 		}
+	}
+
+	### Corporate colonies (private_actors.md § Sponsored Colonies): the
+	### colonies the firm sponsors, from its row (te_pa_sp_firm_refresh): their
+	### count and the quarter's bill, a missed payment, its Off-World Contracts
+	### and its perk, then each colony's name (te_pa_sp_colony_lines,
+	### te_pa_sp_generated.gui). Shown while it sponsors any.
+	type te_pa_page_sponsored = flowcontainer {
+		visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_n'), '(CFixedPoint)0' )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_det_sponsored_sub"
+			}
+			blockoverride "heading_right" {
+				tooltip = "te_pa_sp_count_tt"
+				text = "te_pa_sp_count"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_sp_bill_tt"
+			text = "te_pa_sp_bill_line"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_unpaid'), '(CFixedPoint)0' )]"
+			text = "te_pa_sp_unpaid_line"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_sp_contracts_tt"
+			text = "te_pa_sp_contracts_line"
+		}
+		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_kind'), '(CFixedPoint)1' )]"
+			text = "te_pa_sp_perk_lab_line"
+		}
+		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_kind'), '(CFixedPoint)2' )]"
+			text = "te_pa_sp_perk_cartel_line"
+		}
+		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_kind'), '(CFixedPoint)3' )]"
+			text = "te_pa_sp_perk_conn_line"
+		}
+		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_kind'), '(CFixedPoint)4' )]"
+			text = "te_pa_sp_perk_stand_line"
+		}
+		te_pa_sp_colony_lines = {}
 	}
 
 	### The third pass's Favor (te_pa_favor_effects.txt, F3 and F5): calling in

@@ -7140,3 +7140,28 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       is what it was.
 1379. **Direct construction.** With Free Market Construction off, the works run with no headquarters modifiers and place the
       level at the end.
+
+### Sponsored Colonies (corporate colonies, slice 1)
+
+Simple or full colonies and Private Actors on, a country with a colony and a few firms (`private_actors.md` § Sponsored
+Colonies).
+
+1380. **The page.** A colony's page shows Sponsor with Operating Firm "None". Choose lists our firms, each with Sponsor;
+      the list hides again on a pick. The firm's name shows; End shows and works; the ledger has lines 266 and 267 naming
+      the colony (not "unknown").
+1381. **The quarter.** At the firm's next quarter its Funds fall by the bill on its page (Sponsored Colonies: upkeep a
+      quarter, Off-World Contracts, its perk, the colony's name) and the treasury rises by as much (or the pool, at the
+      gold reserve limit). The country's modifiers list "<firm> Off-World Contracts" with +3% throughput on its building
+      types for each colony, up to 3.
+1382. **Perks.** A software or electronics firm: the Laboratory ceiling's hover has "The colonies it sponsors"; a steel or
+      mining firm: the cartel's; an aerospace firm: Connections rise faster; another: the Standing terms show
+      "Sponsored Colonies".
+1383. **Specializations.** The colony's specializations' output falls to 80% (to the charter's 80%, not 64%, when it has
+      a charter too).
+1384. **Unpaid.** A firm with too little Funds misses a quarter (268, the page's warning), then gives its colonies up the
+      next (269, one line each); the contracts go at the quarter after.
+1385. **Ends.** Cede the colony, let it go free or switch either rule off: the sponsorship ends within a month (267), and
+      the holder's page shows None. A firm that closes ends its colonies (267) with its record.
+1386. **Balance.** Is the bill (100 Launch Capacity a week a module level, the first level of each colony counted too)
+      affordable for a firm of the industries that would want it, and is +3% a colony worth it? All first guesses
+      (`te_pa_sp_values.txt`, `private_actors_config.NUMBERS["sponsor_throughput"]`).

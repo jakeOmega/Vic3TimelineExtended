@@ -710,6 +710,8 @@ PA_GENERATED_PREFIXES = ("te_pa_cut_building_", "te_pa_cartel_rents_company_", "
                          "te_pa_town_mild_company_", "te_pa_town_harsh_company_",
                          # Task 9: the concession and the trading post
                          "te_pa_concession_company_", "te_pa_post_company_",
+                         # corporate colonies: a firm type's Off-World Contracts
+                         "te_pa_sponsor_company_",
                          # the Concessions track's C7: the draw's building groups by name, one key a set
                          "te_pa_cn_groups_",
                          # the third pass's laws track: the movement money, one a movement type (every type's key

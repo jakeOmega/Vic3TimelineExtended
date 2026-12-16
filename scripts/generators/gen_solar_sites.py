@@ -83,6 +83,8 @@ DISPLAY_OUT = Path("common/script_values/sr_sites_display_generated.txt")
 BUILDINGS_OUT = Path("common/buildings/sr_site_buildings_generated.txt")
 CUSTOM_LOC_OUT = Path("common/customizable_localization/sr_sites_generated_custom_loc.txt")
 GUI_OUT = Path("gui/journal_entry_widgets/sr_sites_generated_rows.gui")
+# Corporate colonies: a firm page's Sponsored Colonies lines (te_pa_sp_colony_lines).
+SPONSOR_GUI_OUT = Path("gui/te_pa_sp_generated.gui")
 # Each colony's banner on its page, colony_banner_<key>.dds: cut from its founding event's picture
 # by scripts/image_pipeline/gen_colony_banners.py, which writes them here.
 COLONY_BANNER_DIR = "gfx/interface/illustrations/space_race"
@@ -2476,7 +2478,7 @@ def render_effects() -> str:
               *render_repoint(), "", *render_snapshot(), "", *render_cede_apply(), "", *render_debug(),
               "", *render_fleet_effects(), "", *render_population_effects(), "", *render_module_effects(),
               "", *render_dismantle_effects(), "", *render_autonomy_effects(), "", *render_overview_effects(),
-              "", *render_autonomy_alert_effects(), "", *render_terra_migration()]
+              "", *render_autonomy_alert_effects(), "", *render_terra_migration(), "", *render_sponsor_effects()]
     return "\n".join(parts) + "\n"
 
 
@@ -2608,7 +2610,7 @@ def render_triggers() -> str:
     out += [f"\t\tNOT = {{ has_global_variable = sr_colony_{s.key} }}" for s in SITES]
     out += ["\t}", "}", ""]
     out += (render_fleet_triggers() + [""] + render_module_triggers() + [""] + render_dismantle_triggers()
-            + [""] + render_autonomy_triggers())
+            + [""] + render_autonomy_triggers() + [""] + render_sponsor_triggers())
     out += ["", "# ===== The room buildings' build gates (#1951; ROOM_BUILDINGS) ====="]
     for b in ROOM_BUILDINGS:
         out += ["", *render_room_gates(b)]
@@ -2904,7 +2906,8 @@ def render_values() -> str:
             for s in SITES]
     out += [""]
     out += (render_fleet_values() + [""] + render_population_values() + [""] + render_module_values()
-            + [""] + render_terra_values() + [""] + render_dismantle_values() + [""] + render_autonomy_values() + [""] + render_slice6_values() + [""] + render_window_values())
+            + [""] + render_terra_values() + [""] + render_dismantle_values() + [""] + render_autonomy_values() + [""] + render_slice6_values() + [""] + render_window_values()
+            + [""] + render_sponsor_values())
     return "\n".join(out) + "\n"
 
 
@@ -4632,7 +4635,7 @@ def render_dismantle_display() -> list[str]:
 # $KEY$, so every one takes the dispatcher's one argument (script_argument_audit).
 SITE_ACTIONS = ("aut_add", "charter", "revoke", "garrison", "let_go", "abandon_home", "abandon_free",
                 "rejoin", "decline", "breach", "toggle_supply", "debug_aut",
-                "debug_integrity", "debug_occupy")
+                "debug_integrity", "debug_occupy", "sponsor_set", "sponsor_end")
 
 
 def slice5_vars(site: Site, k: str | None = None) -> list[str]:
@@ -4642,6 +4645,8 @@ def slice5_vars(site: Site, k: str | None = None) -> list[str]:
     return [f"sr_site_free_{k}", f"sr_site_autonomy_{k}", f"sr_site_charter_{k}", f"sr_site_garrison_{k}",
             f"sr_site_aut_asked_{k}", f"sr_site_contact_{k}", f"sr_site_suppliers_{k}", f"sr_site_born_{k}",
             f"sr_site_petition_{k}", f"sr_site_self_{k}", f"sr_site_resisting_{k}"]
+
+
 
 
 def slice6_vars(site: Site, k: str | None = None) -> list[str]:
@@ -5034,7 +5039,7 @@ def render_autonomy_effects() -> list[str]:
     out += SET_FREE.render() + REJOIN.render() + AUT_STEP.render() + HOLD.render() + DECLARE.render()
     out += ["",
             "# A world's helper by its index (local_var:sr_site_idx): sr_site_<DO>_at = { KEY = <key> },",
-            f"# DO one of {', '.join(SITE_ACTIONS)} (sr_colony_autonomy_effects.txt)."]
+            f"# DO one of {', '.join(SITE_ACTIONS)} (sr_colony_autonomy_effects.txt; sponsor_set and sponsor_end: sr_colony_sponsor_effects.txt)."]
     out += _by_index("sr_site_by_index", "local_var:sr_site_idx", "sr_site_$DO$_at = {{ KEY = {k} }}")
     out += ["", "# ... by the scripted GUIs' world (scope:site)."]
     out += _by_index("sr_site_by_scope", "scope:site", "sr_site_$DO$_at = {{ KEY = {k} }}")
@@ -5281,6 +5286,8 @@ def render_autonomy_values() -> list[str]:
                 f"sr_site_charter_factor_{k} = {{",
                 "\tvalue = 1",
                 f"\tif = {{ limit = {{ has_global_variable = sr_site_charter_{k} }} value = sr_aut_charter_share }}",
+                # Corporate colonies: a sponsor takes its cut too, never on top of a charter's.
+                f"\telse_if = {{ limit = {{ has_global_variable = sr_site_sponsor_{k} }} value = sr_sponsor_share }}",
                 "}"]
         out += _opt_var(f"sr_site_suppliers_value_{k}", f"sr_site_suppliers_{k}")
         out += _opt_var(f"sr_free_ties_value_{k}", f"sr_free_ties_{k}", global_=False)
@@ -6177,9 +6184,12 @@ def render_custom_loc() -> str:
              # A colony held at the break level by force (space_race_events.114).
              ("sr_rising_site_name", "sr_rising_site"),
              # The top-bar alerts on colony autonomy (te_space_race_alerts.txt).
-             *[(f"sr_aut_alert_{kind}_name", f"sr_aut_alert_{kind}_site") for kind, _l, _c in AUTONOMY_ALERTS]]
+             *[(f"sr_aut_alert_{kind}_name", f"sr_aut_alert_{kind}_site") for kind, _l, _c in AUTONOMY_ALERTS],
+             # Corporate colonies: a firm's ledger line's world (a container, te_pa_sp_site).
+             ("te_pa_sp_site_name", "te_pa_sp_site")]
     for name, var in names:
-        out += [f"{name} = {{", "\ttype = country", "\trandom_valid = no", ""]
+        kind = "container" if name == "te_pa_sp_site_name" else "country"
+        out += [f"{name} = {{", f"\ttype = {kind}", "\trandom_valid = no", ""]
         for site in SITES:
             out += ["\ttext = {",
                     "\t\ttrigger = {",
@@ -6472,6 +6482,7 @@ def _switch_row(site: Site) -> list[str]:
 # specializations' full names are the page's; the crews cell in its three colors
 # is the list's.
 _PAGE_ONLY = re.compile(r"mod_\w+_dismantl\w+|mod_\w+_boons|aut_revoke_button|module_(?:draw|resorts|resorts_tooltip)|page_name_[ab]"
+                        r"|sp_(?:end_button|firm|none_visible|pick_button)"
                         r"|aut_held_(?:steady|months)_visible|world_people(?:_visible|_tt|_caption)?")
 _ROW_ONLY = re.compile(r"settler_crews(?:_exact|_short)?|aut_held_visible|def_need_visible")
 
@@ -6658,6 +6669,24 @@ def _colony_blocks(site: Site) -> list[str]:
                      f'enabled = "{_sgui_call("sr_colony_abandon_sgui", "IsValid", site)}"',
                      f'onclick = "{_sgui_call("sr_colony_abandon_sgui", "Execute", site)}"',
                      f'tooltip = "{_reasoned("sr_colony_abandon_sgui", _site_scope(site))}"')
+    # Corporate colonies: the sponsor, End, and each firm's Sponsor in the list (the row's scope is the
+    # datamodel item's, ScriptContainer).
+    sponsored = f"sr_disp_site_sponsored_{k}"
+    out += _override("sp_firm", f'visible = "[{_eq(sponsored, 1)}]"',
+                     f'raw_text = "[JournalEntry.GetCountry.MakeScope.Var(\'sr_sp_firm_{k}\').GetCompany.GetName]"')
+    out += _override("sp_none_visible", f'visible = "[{_eq(sponsored, 0)}]"')
+    out += _override("sp_end_button",
+                     f'visible = "[{_eq(sponsored, 1)}]"',
+                     f'enabled = "{_sgui_call("sr_sponsor_end_sgui", "IsValid", site)}"',
+                     f'onclick = "{_sgui_call("sr_sponsor_end_sgui", "Execute", site)}"',
+                     f'tooltip = "{_reasoned("sr_sponsor_end_sgui", _site_scope(site))}"')
+    row_scope = (f"GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope )"
+                 f".AddScope( 'site', MakeScopeValue( '(CFixedPoint){site.index}' ) )"
+                 f".AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End")
+    out += _override("sp_pick_button",
+                     f'enabled = "[GetScriptedGui(\'sr_sponsor_pick_sgui\').IsValid( {row_scope} )]"',
+                     f'onclick = "[GetScriptedGui(\'sr_sponsor_pick_sgui\').Execute( {row_scope} )]"',
+                     f'tooltip = "{_reasoned("sr_sponsor_pick_sgui", row_scope)}"')
     # Defenses (gen_space_fleets' sr_disp_def_* values)
     out += _override("def_level", f'raw_text = "#v [{_sv(f"sr_site_def_value_{k}")}|0]#!"')
     out += _override("def_integrity", f'raw_text = "#v [{_sv(f"sr_disp_def_integrity_{k}")}|0]%#!"')
@@ -7122,8 +7151,100 @@ def plan_outputs(root: Path = ROOT) -> dict[Path, str]:
         BUILDINGS_OUT: render_buildings(),
         CUSTOM_LOC_OUT: render_custom_loc(),
         GUI_OUT: render_gui(),
+        SPONSOR_GUI_OUT: render_sponsor_gui(),
     }
 
+
+
+# ---------------------------------------------------------------------------
+# Corporate colonies (docs/systems/mod_systems/private_actors.md § Sponsored Colonies)
+# ---------------------------------------------------------------------------
+# A firm of the holder's sponsors one of its colonies: the global sr_site_sponsor_<key> names the firm and
+# sr_site_sponsor_by_<key> the holder it was set under, with a mirror on that holder (sr_sp_firm_<key>) for the page.
+# The hand-written helpers are sr_colony_sponsor_effects.txt and te_pa_sp_effects.txt.
+
+def render_sponsor_effects() -> list[str]:
+    out = ["# ===== Corporate colonies: the month's check, a firm's colonies ended, its row's lines =====",
+           "# Any scope, the month (sr_sites_global_monthly): each world's sponsorship checked (te_pa_sp_check_at).",
+           "te_pa_sp_check_all = {"]
+    out += [f"\tte_pa_sp_check_at = {{ KEY = {s.key} }}" for s in SITES]
+    out += ["}", "",
+            "# Company scope: every colony this firm sponsors ends (te_pa_sp_firm_quarter, it could not pay twice;",
+            "# te_pa_sp_firm_clear, its record cleared). REASON: the ledger line's verb (267 ended, 269 unpaid).",
+            "te_pa_sp_end_firm_all = {"]
+    for s in SITES:
+        out += [f"\tif = {{ limit = {{ global_var:sr_site_sponsor_{s.key} ?= this }} "
+                f"sr_site_sponsor_clear_at = {{ KEY = {s.key} VERB = $VERB$ }} }}"]
+    out += ["}", "",
+            "# Container scope, a firm's row (scope:te_pa_sync_firm the firm): which colonies it sponsors, one",
+            "# te_pa_r_sp_<key> each (1, or unset), for its page's Sponsored Colonies lines (te_pa_sp_colony_lines).",
+            "te_pa_sp_row_copy = {"]
+    for s in SITES:
+        k = s.key
+        out += ["\tif = {",
+                f"\t\tlimit = {{ global_var:sr_site_sponsor_{k} ?= scope:te_pa_sync_firm }}",
+                f"\t\tset_variable = {{ name = te_pa_r_sp_{k} value = 1 }}",
+                "\t}",
+                f"\telse_if = {{ limit = {{ has_variable = te_pa_r_sp_{k} }} remove_variable = te_pa_r_sp_{k} }}"]
+    out += ["}"]
+    return out
+
+
+def render_sponsor_triggers() -> list[str]:
+    out = ["# ===== Corporate colonies =====",
+           "# The scripted GUIs' world (scope:site) has a sponsor (sr_sponsor_end_sgui).",
+           "sr_sp_scope_site_sponsored = {", "\tOR = {"]
+    out += [f"\t\tAND = {{ scope:site = {s.index} has_global_variable = sr_site_sponsor_{s.key} }}" for s in SITES]
+    out += ["\t}", "}",
+            "# ... and it is the firm of the row picked (scope:te_pa_row; sr_sponsor_pick_sgui).",
+            "sr_sp_scope_site_sponsor_is_row = {", "\tOR = {"]
+    out += [f"\t\tAND = {{ scope:site = {s.index} has_global_variable = sr_site_sponsor_{s.key} "
+            f"global_var:sr_site_sponsor_{s.key} = scope:te_pa_row.var:te_pa_r_firm }}"
+            for s in SITES]
+    out += ["\t}", "}"]
+    return out
+
+def render_sponsor_values() -> list[str]:
+    out = ["# ===== Corporate colonies =====",
+           "# Company scope. The colonies this firm sponsors.",
+           "te_pa_sp_n_value = {", "\tvalue = 0"]
+    out += [f"\tif = {{ limit = {{ global_var:sr_site_sponsor_{s.key} ?= this }} add = 1 }}" for s in SITES]
+    out += ["}",
+            "# Company scope. Their module levels, each colony's first counted too (te_pa_sp_bill_value).",
+            "te_pa_sp_levels_value = {", "\tvalue = 0"]
+    out += [f"\tif = {{ limit = {{ global_var:sr_site_sponsor_{s.key} ?= this }} "
+            f"add = {{ value = sr_site_extra_levels_{s.key} add = 1 }} }}" for s in SITES]
+    out += ["}",
+            "# Country scope, the colony page: 1 while a firm of THIS country sponsors the world.",
+            ]
+    for s in SITES:
+        k = s.key
+        out.append(f"sr_disp_site_sponsored_{k} = {{ value = 0 if = {{ limit = {{ has_variable = sr_sp_firm_{k} "
+                   f"global_var:sr_site_sponsor_by_{k} ?= this has_global_variable = sr_site_sponsor_{k} }} value = 1 }} }}")
+    return out
+
+
+def render_sponsor_gui() -> str:
+    out = [HEADER.rstrip("\n"),
+           "### Corporate colonies: a firm page's Sponsored Colonies lines (te_pa_page_holdings, te_pa_window.gui),",
+           "### one a world, shown while its row's te_pa_r_sp_<key> is set (te_pa_sp_row_copy). The datacontext is the",
+           "### firm's row (ScriptContainer).",
+           "types te_pa_sp_generated {",
+           "\ttype te_pa_sp_colony_lines = flowcontainer {",
+           "\t\tdirection = vertical",
+           "\t\tignoreinvisible = yes",
+           ""]
+    for s in SITES:
+        out += ["\t\ttextbox = {",
+                f"\t\t\tvisible = \"[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sp_{s.key}'), "
+                "'(CFixedPoint)0' )]\"",
+                "\t\t\tautoresize = yes",
+                "\t\t\talign = left|nobaseline",
+                "\t\t\tusing = te_pa_fontsize_row",
+                f"\t\t\ttext = \"sr_site_name_{s.key}\"",
+                "\t\t}"]
+    out += ["\t}", "}"]
+    return "\n".join(out) + "\n"
 
 def regenerate(mod_state=None, *, root: Path = ROOT, dry_run: bool = False) -> dict:
     """Post-load entry point (mod_state_server.POST_LOAD_REGENERATORS) and CLI body.

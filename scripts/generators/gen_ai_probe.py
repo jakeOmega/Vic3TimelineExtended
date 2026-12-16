@@ -646,6 +646,12 @@ PA_LEDGER = {
     263: ("routine", "begins works on a level it will own"),
     264: ("outcome", "completes a level it owns"),
     265: ("outcome", "stops its works, the unspent money refunded"),
+    # Sponsored Colonies (te_pa_sp_effects.txt, sr_colony_sponsor_effects.txt; 266-269): the state hands a firm a colony
+    # to operate or takes it back; the firm misses its upkeep, or gives its colonies up for it.
+    266: ("state", "takes on the operation of a colony"),
+    267: ("state", "no longer operates a colony"),
+    268: ("outcome", "misses its colonies' upkeep"),
+    269: ("outcome", "gives up a colony, unable to pay its upkeep"),
     # The actor chassis S3, a movement actor's own lines (te_pa_ma_effects.txt; 340-359 the chassis's): its record
     # attached, re-formed and suspended (S4's), and a new voice, the record's own events; its condition weakening, a
     # threshold crossed. Its goals' (301-339, S5) are added when they land; the organizations' (360 and up) below.
