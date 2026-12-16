@@ -414,8 +414,7 @@ TERMS = {
     "armed_wing": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
                           "te_pa_ceiling_arm_base", "te_pa_ceiling_arm_mil_div", "te_pa_ceiling_police_step",
                           "te_pa_org_convict_hold_months")),
-    "regulator": ("te_pa_holding_reg", ("te_pa_reg_capture_conn", "te_pa_cartel_ru_cap", "te_pa_cartel_ru_cap_max",
-                                        "te_pa_ceiling_reg_conn_div", "te_pa_ceiling_reg_admin")),
+    "regulator": ("te_pa_holding_reg", ("te_pa_reg_capture_conn", "te_pa_ceiling_reg_conn_div", "te_pa_ceiling_reg_admin")),
     "press": ("te_pa_holding_press", ("te_pa_press_own_cut", "te_pa_press_push", "te_pa_press_cm_extra",
                                       "te_pa_press_stand_cut", "te_pa_press_discredit")),
     "foundation": ("te_pa_holding_found", ("te_pa_found_stand_below", "te_pa_gen_found_education",
@@ -427,7 +426,7 @@ TERMS = {
                                          "te_pa_lab_robbed")),
     # the window's holding cards (the owner, 2026-12-08: "We should ensure every type of holding has a concept
     # associated"): the cartel, the company town, the concessions and an organization's locals
-    "cartel": ("te_pa_holding_cartel", ("te_pa_cartel_power_points", "te_pa_cartel_funds_extra", "te_pa_cartel_ru_cap")),
+    "cartel": ("te_pa_holding_cartel", ("te_pa_cartel_power_points", "te_pa_cartel_funds_extra")),
     "town": ("te_pa_holding_town", ("te_pa_gen_town_sol", "te_pa_gen_town_migration", "te_pa_gen_town_throughput",
                                     "te_pa_town_conn_year", "te_pa_town_to_mild")),
     "concession": ("te_pa_holding_concession", ("te_pa_cn_trouble_wear_line",)),

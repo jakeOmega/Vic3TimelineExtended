@@ -497,8 +497,10 @@ class PriceTest(unittest.TestCase):
                          "value = te_pa_v_cartel divide = te_pa_fv_ease_strength_div add = te_pa_fv_ease_base")
         # the antitrust laws under which the cartel is lawful (te_pa_cartel_lawful; a charter makes any cartel lawful)
         lawful = flat(block(TRUST_TRIGGERS, "te_pa_cartel_lawful"))
-        for law in ("law_guilds_chartered_monopolies", "law_freedom_of_contract", "law_regulated_utilities"):
+        for law in ("law_guilds_chartered_monopolies", "law_freedom_of_contract"):
             self.assertIn(f"has_law = law_type:{law}", lawful)
+        # Regulated Utilities makes every cartel illegal since 2026-12-16
+        self.assertNotIn("law_regulated_utilities", lawful)
         self.assertIn("has_variable = te_pa_charter", lawful)
         base = lambda strength: n["te_pa_fv_ease_base"] + strength / n["te_pa_fv_ease_strength_div"]
         self.assertEqual((base(0), base(100)), (20, 60))

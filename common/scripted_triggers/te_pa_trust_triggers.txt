@@ -11,7 +11,7 @@ te_pa_cartel_banned = {
 	owner = { te_pa_dominance_illegal = yes }
 }
 
-# Its sector is infrastructure or a utility (§ 6.2's Regulated Utilities row: Task 1's features).
+# Its sector is infrastructure or a utility (Task 1's features): what a Public Utility Designation works on.
 te_pa_cartel_utility = {
 	OR = {
 		var:te_pa_g_f_infrastructure ?= 1
@@ -20,11 +20,10 @@ te_pa_cartel_utility = {
 }
 
 # The antitrust law in force lets the firm hold a cartel lawfully: Guilds and Chartered Monopolies, Freedom of
-# Contract, Regulated Utilities outside infrastructure and utilities, or Dirigiste Policy for a National Champion (the
-# privileges spec § 4.5: the grant, te_pa_pv_champ, which the Favored posture was until then); or it holds a monopoly
-# charter (Task 4b, § 6.5). Under
-# any other (Antitrust Enforcement, Regulated Utilities in its own sectors, Dirigiste Policy for a firm not a champion)
-# a cartel is illegal and forms unproven: the state sees it, and lacks the evidence a suit needs (te_pa_cartel_proven).
+# Contract, or Dirigiste Policy for a National Champion (the privileges spec § 4.5: the grant, te_pa_pv_champ, which
+# the Favored posture was until then); or it holds a monopoly charter (Task 4b, § 6.5). Under any other (Antitrust
+# Enforcement, Regulated Utilities in every sector since 2026-12-16, Dirigiste Policy for a firm not a champion) a
+# cartel is illegal and forms unproven: the state sees it, and lacks the evidence a suit needs (te_pa_cartel_proven).
 # Holding H (cartel, reg, press, found, town, lab) is one the state doesn't know (second pass; § 4.6): a captured
 # regulator not known (te_pa_reg_known unset or 0). Only it can be secret, and only its trigger reads the mark: one
 # shared read of te_pa_$H$_known had the game note at every launch that te_pa_press_known, te_pa_found_known,
@@ -50,10 +49,6 @@ te_pa_cartel_lawful = {
 		owner = { has_law = law_type:law_guilds_chartered_monopolies }
 		owner = { has_law = law_type:law_freedom_of_contract }
 		AND = {
-			owner = { has_law = law_type:law_regulated_utilities }
-			te_pa_cartel_utility = no
-		}
-		AND = {
 			owner = { has_law = law_type:law_dirigisme }
 			has_variable = te_pa_pv_champ
 		}
@@ -67,12 +62,6 @@ te_pa_cartel_lawful = {
 # 2026-12-02), went with the posture's legal effects.
 te_pa_cartel_proven_by_grant = {
 	te_pa_cartel_lawful = yes
-}
-
-# Regulated Utilities caps the cartel at te_pa_cartel_ru_cap outside infrastructure and utilities.
-te_pa_cartel_ru_capped = {
-	owner = { has_law = law_type:law_regulated_utilities }
-	te_pa_cartel_utility = no
 }
 
 # Country scope. The antitrust law has a regulator to capture (§ 6.2's column).

@@ -173,7 +173,6 @@ FACTS = {
     "te_pa_cartel_lawful = yes": lambda f: f["lawful"],
     "NOT = { has_variable = te_pa_charter }": lambda f: not f["charter"],
     "has_variable = te_pa_charter": lambda f: f["charter"],
-    "te_pa_cartel_utility = yes": lambda f: f["utility"],
     # the privileges spec (§ 4.5): Dirigiste Policy keeps a National Champion's cartel lawful, not a Favored firm's
     "NOT = { has_variable = te_pa_pv_champ }": lambda f: not f["champ"],
 }
@@ -212,8 +211,9 @@ class ChartedCartelTest(unittest.TestCase):
 
     def test_what_threatens_an_unchartered_lawful_cartel(self):
         self.assertTrue(threatened("law_trust_busting", charter=False, lawful=True))
+        # Regulated Utilities outlaws every unchartered cartel since 2026-12-16, a utility's or not
         self.assertTrue(threatened("law_regulated_utilities", charter=False, lawful=True, utility=True))
-        self.assertFalse(threatened("law_regulated_utilities", charter=False, lawful=True, utility=False))
+        self.assertTrue(threatened("law_regulated_utilities", charter=False, lawful=True, utility=False))
         self.assertTrue(threatened("law_dirigisme", charter=False, lawful=True))
         self.assertFalse(threatened("law_dirigisme", charter=False, lawful=True, champ=True))
         self.assertFalse(threatened("law_laissez_faire", charter=False, lawful=True))

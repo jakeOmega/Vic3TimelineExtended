@@ -1062,7 +1062,7 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 
 | Holding | Its ceiling |
 |---|---|
-| Cartel | Its Market Power, whatever your posture; under Regulated Utilities no more than 40 outside infrastructure and power, lifted toward 80 by a captured regulator; 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
+| Cartel | Its Market Power, whatever your posture; 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
 | Captured Regulator | 20 higher under Contracted Administration or the Spoils System, and higher with the firm's Connections |
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
@@ -1173,7 +1173,7 @@ is proof. The antitrust law decides:
 | Guilds and Chartered Monopolies | Legal |
 | Freedom of Contract | Legal |
 | Antitrust Enforcement | Illegal, and formed unproven |
-| Regulated Utilities | Illegal and unproven for an infrastructure or power firm; legal for the rest, but held to strength 40, which a captured regulator lifts toward 80 |
+| Regulated Utilities | Illegal, and formed unproven |
 | Dirigiste Policy | Legal and proven for a National Champion, illegal and unproven for the rest |
 | Command/Cooperative Economy | None; Command Economy and Cooperative Ownership end them too |
 

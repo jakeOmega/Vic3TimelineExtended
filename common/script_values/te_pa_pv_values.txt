@@ -927,7 +927,6 @@ te_pa_pv_util_press_mult = 0.5
 te_pa_pv_util_cartel_cut_value = {
 	value = te_pa_pv_util_cartel_cap
 	subtract = te_pa_ct_cartel_power_value
-	subtract = te_pa_ct_cartel_ru_value
 	subtract = te_pa_ct_cartel_ip_value
 	if = {
 		limit = { has_variable = te_pa_pv_ip }
