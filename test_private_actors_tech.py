@@ -17,7 +17,7 @@ What is pinned here:
   is recorded, cleared, copied to the row and shown on the laboratory's card, the page's research hover and the
   overview's total;
 - secrecy (§ 4.6): an unexposed theft's lines carry KNOWN 0 and nothing of a theft is copied to the row;
-- § 10.3: A Technical Lead's weight halves under No IP Protection and State Intellectual Property, still clamped;
+- § 10.3: A Technical Lead's weight halves under Minimal IP Protection and State Intellectual Property, still clamped;
   Task 4a's patent pool reads the laboratory this task writes;
 - the ledger codes sit in Task 7's block, 80-99; the self-check has its play-test row; the generator's --check passes.
 
@@ -103,7 +103,7 @@ def cap(era: int, *, lab: bool, open_ip: bool) -> Decimal:
 
 class ResearchLadderTest(unittest.TestCase):
     """add_technology_progress takes a literal: the generated ladders (§ 10.2: at most 5% of a technology's cost a year,
-    double with a laboratory, a quarter more under Creative Commons and Open-Source Innovation)."""
+    double with a laboratory, a quarter more under Open-Source Innovation)."""
 
     @classmethod
     def setUpClass(cls):

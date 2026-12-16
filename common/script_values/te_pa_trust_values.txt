@@ -80,7 +80,7 @@ te_pa_ct_cartel_power_value = {
 	multiply = 100
 }
 # The Intellectual Property law's term (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"): its
-# country's country_cartel_ceiling_add, which No IP Protection, Creative Commons and Open Source Innovation carry at -20
+# country's country_cartel_ceiling_add, which Minimal IP Protection, Creative Commons and Open Source Innovation carry at -20
 # (te_pa_secrets_modifier_types.txt; a first guess, on the laws): a weak IP law lowers whatever the ceiling would be.
 # 0 under the other IP laws.
 te_pa_ct_cartel_ip_value = {

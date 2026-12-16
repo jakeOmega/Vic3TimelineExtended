@@ -703,48 +703,55 @@ te_pa_gen_stance_law_automation_dividend = {
 
 # 37. law_no_ip_protection (lawgroup_intellectual_property): Innovation +5%, economic covert defense -10: what
 # a firm invents, its neighbors copy (§ 10.3). The firm with a laboratory loses its edge; the firm behind with
-# none copies freely.
+# none copies freely. Art academies and media headquarters -10% throughput: a creative firm's catalogue is
+# pirated.
 te_pa_gen_stance_law_no_ip_protection = {
 	value = 0
 	if = { limit = { has_variable = te_pa_lab var:te_pa_lab > 0 } add = -1 }
 	if = { limit = { has_variable = te_pa_g_tech_gap var:te_pa_g_tech_gap > 0 trigger_if = { limit = { has_variable = te_pa_lab } var:te_pa_lab <= 0 } } add = 1 }
+	if = { limit = { var:te_pa_g_f_creative ?= 1 } add = -2 }
 	min = -2
 	max = 2
 }
 
-# 38. law_creative_commons (lawgroup_intellectual_property): Research counts a quarter more, no throughput
-# edge (§ 10.3); art academies +10%.
+# 38. law_creative_commons (lawgroup_intellectual_property): Open copyright, patents as usual (the owner,
+# 2026-12-16): a laboratory keeps its edge and its research counts as under Traditional IP Protection, so no
+# laboratory term. Art academies and media headquarters -5% throughput: works reach the public domain sooner.
 te_pa_gen_stance_law_creative_commons = {
 	value = 0
-	if = { limit = { has_variable = te_pa_lab var:te_pa_lab > 0 } add = -1 }
-	if = { limit = { has_variable = te_pa_g_tech_gap var:te_pa_g_tech_gap > 0 trigger_if = { limit = { has_variable = te_pa_lab } var:te_pa_lab <= 0 } } add = 1 }
+	if = { limit = { var:te_pa_g_f_creative ?= 1 } add = -1 }
 	min = -2
 	max = 2
 }
 
 # 39. law_traditional_ip_protection (lawgroup_intellectual_property): Innovation -10%, tech spread -10%,
-# capitalists' investment contribution +5%: inventions are kept.
+# capitalists' investment contribution +5%: inventions are kept. Art academies and media headquarters +5%
+# throughput: copyright pays a creative firm.
 te_pa_gen_stance_law_traditional_ip_protection = {
 	value = 0
 	if = { limit = { has_variable = te_pa_lab var:te_pa_lab > 0 } add = 1 }
+	if = { limit = { var:te_pa_g_f_creative ?= 1 } add = 1 }
 	min = -2
 	max = 2
 }
 
 # 40. law_strict_ip_protection (lawgroup_intellectual_property): Tech spread -10%, economic covert defense
 # +10, capitalists' contribution +10%; the throughput edge doubles and a laboratory at 80 may form a patent
-# pool (§ 10.3). The firm behind with no laboratory is locked out.
+# pool (§ 10.3). The firm behind with no laboratory is locked out. Art academies and media headquarters +10%
+# throughput: long copyright terms are a creative firm's licensing rents.
 te_pa_gen_stance_law_strict_ip_protection = {
 	value = 0
 	if = { limit = { has_variable = te_pa_lab var:te_pa_lab > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_lab var:te_pa_lab >= te_pa_gen_patent_pool_lab } add = 1 }
 	if = { limit = { has_variable = te_pa_g_tech_gap var:te_pa_g_tech_gap > 0 trigger_if = { limit = { has_variable = te_pa_lab } var:te_pa_lab <= 0 } } add = -1 }
+	if = { limit = { var:te_pa_g_f_creative ?= 1 } add = 2 }
 	min = -2
 	max = 2
 }
 
-# 41. law_open_source_innovation (lawgroup_intellectual_property): Innovation and tech spread +10%, worker
-# dividends +5%: no throughput edge (§ 10.3).
+# 41. law_open_source_innovation (lawgroup_intellectual_property): Open patents, copyright as usual (the
+# owner, 2026-12-16). Innovation and tech spread +10%, worker dividends +5%: research counts a quarter more
+# and no throughput edge (§ 10.3). A creative firm's copyright is untouched, so no creative term.
 te_pa_gen_stance_law_open_source_innovation = {
 	value = 0
 	if = { limit = { has_variable = te_pa_lab var:te_pa_lab > 0 } add = -1 }

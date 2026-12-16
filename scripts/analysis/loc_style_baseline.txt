@@ -87,7 +87,6 @@ ai-word	law_humanitarian_regulations_desc
 ai-word	law_minimal_privacy_protection_desc
 ai-word	law_ministry_of_culture_desc
 ai-word	law_moderate_data_privacy_desc
-ai-word	law_open_source_innovation_desc
 ai-word	law_punishment_focused_criminal_justice_desc
 ai-word	law_rehabilitation_focused_criminal_justice_desc
 ai-word	law_state_sponsored_family_planning_desc

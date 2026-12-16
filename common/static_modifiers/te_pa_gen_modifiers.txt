@@ -5962,7 +5962,7 @@ te_pa_found_company_zastava = {
 
 # Technology (Task 7, spec § 10.2): the laboratory, one country modifier a firm type, at strength 100: the throughput
 # of each of its building types in the home country (it knows how to run what it invented). Applied with its strength
-# over 100 times the Intellectual Property law's factor (none under No IP Protection, Creative Commons and Open-Source
+# over 100 times the Intellectual Property law's factor (none under Minimal IP Protection and Open-Source
 # Innovation, double under Strict IP Protection, § 10.3), from the quarter only (te_pa_gen_lab_apply).
 
 te_pa_lab_company_a_markwald_and_company = {
