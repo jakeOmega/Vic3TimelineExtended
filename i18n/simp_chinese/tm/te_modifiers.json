@@ -416,16 +416,16 @@
   "zh": "提高或降低该国环保运动的激进程度。现行的国家气候政策会降低它。"
  },
  "country_family_limitation_literacy_mult": {
-  "en": "Family Limitation Among the Literate[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "识字人群的计划生育[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Limitation Among the Literate[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]识字人群的计划生育[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_family_limitation_literacy_mult_desc": {
   "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it. A secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "几乎人人识字的人群接受计划生育的积极程度，即用比任何现代手段都古老的方法，将家庭规模控制在自己想要的水平。国教会减缓它，世俗国家则会加快它。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_family_policy_upkeep_mult": {
-  "en": "Family Policy Upkeep[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "家庭政策维持费[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Policy Upkeep[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]家庭政策维持费[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_family_policy_upkeep_mult_desc": {
   "en": "The money upkeep of the Family Policy measures that cost money: $te_demog_ms_child_allowance$, $te_demog_ms_family_housing$, $te_demog_ms_parental_leave$ and $te_demog_ms_free_contraception$. A running measure's upkeep follows a change at the country's next yearly count. Used by the Family Policy section of the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -1044,8 +1044,8 @@
   "zh": "[concept_power_bloc_leader]邀请一个国家加入其[concept_power_bloc]所需的[concept_power_bloc_leverage]门槛的变化。"
  },
  "country_longevity_care_price_fall_mult": {
-  "en": "Longevity Care Price Fall[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "长寿医疗价格下降[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Price Fall[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]长寿医疗价格下降[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_longevity_care_price_fall_mult_desc": {
   "en": "How much faster the market price of longevity care falls each year, bringing it within reach of poorer people sooner. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -3000,8 +3000,8 @@
   "zh": "$te_rc_technology_embargo$会将其目标的[concept_technology_spread]削减集团占世界每周[concept_innovation]的份额乘以该数值（以百分比计）。削减幅度最高为50%。在数值为100时，占世界创新力33%的集团会将扩散削减33%。"
  },
  "state_ageing_rate_add": {
-  "en": "Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "长寿医疗中的衰老[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]长寿医疗中的衰老[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_ageing_rate_add_desc": {
   "en": "How much more slowly the bodies of people in longevity care age: at -10% a body ages nine-tenths of a year each year, at -100% it stops aging. Who is in care depends on the health laws, the augmentation laws and wealth. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -3024,24 +3024,24 @@
   "zh": "该地点通过纯清除方法（如碳转化工厂的直接空气捕集）从大气中移除的碳。它就是市场面板气候标签页上的已捕集碳数字，并在政策减排之后从市场总量中扣除。"
  },
  "state_backup_external_mortality_mult": {
-  "en": "Deaths from Violence and Accidents in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "长寿医疗中因暴力和事故造成的死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Violence and Accidents in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]长寿医疗中因暴力和事故造成的死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_backup_external_mortality_mult_desc": {
   "en": "Deaths from violence and accidents among people in longevity care, whose minds are backed up and restored to a new body. The census takes it times the state's share of people in care. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "接受长寿医疗者因暴力和事故造成的死亡，他们的意识已被备份，并可恢复到新的身体中。普查将其乘以该地区接受医疗者的占比。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_backup_work_mortality_mult": {
-  "en": "Deaths at Work in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "长寿医疗中的工作死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths at Work in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]长寿医疗中的工作死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_backup_work_mortality_mult_desc": {
   "en": "Deaths at work among people in longevity care, whose minds are backed up and restored to a new body. The census takes it times the state's share of people in care. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "接受长寿医疗者在工作中的死亡，他们的意识已被备份，并可恢复到新的身体中。普查将其乘以该地区接受医疗者的占比。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_birth_limit_relief_add": {
-  "en": "Rural Exemption from the Birth Limit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "生育限制的农村豁免[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rural Exemption from the Birth Limit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]生育限制的农村豁免[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_birth_limit_relief_add_desc": {
   "en": "How much of the Birth Limit farm families are spared, by the state's share of $peasants$ and $farmers$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5724,24 +5724,24 @@
   "zh": "提高[GetBuildingType('building_zastava_kragujevac_arsenal').GetName]在该地区可扩建到的最高等级"
  },
  "state_child_labor_participation_add": {
-  "en": "Census: Children at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "普查：童工[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Children at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]普查：童工[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_child_labor_participation_add_desc": {
   "en": "The share of children aged 10 to 14 who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "10至14岁儿童中参加工作者的占比。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_mortality_mult": {
-  "en": "Deaths from Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "慢性病死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]慢性病死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_mortality_mult_desc": {
   "en": "Deaths from the diseases of age, which poverty in old age makes more common. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "死于老年疾病的人数，老年贫困会使其更为常见。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_treatment_add": {
-  "en": "Treatment of Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "慢性病治疗[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment of Chronic Disease[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]慢性病治疗[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_chronic_treatment_add_desc": {
   "en": "The share of deaths from the diseases of age that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5796,8 +5796,8 @@
   "zh": "供暖、保温和保暖衣物在多大程度上弥合了地区冬季与温和冬季之间的差距。该数值是地区冬季在[concept_local_climate]中的代价或增益向温和冬季的增益靠拢的比例。"
  },
  "state_contraception_add": {
-  "en": "Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "避孕[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]避孕[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_contraception_add_desc": {
   "en": "The methods families have to space or limit births, beyond the traditional ones everyone has. How much of it people use depends on how many can read. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5860,40 +5860,40 @@
   "zh": "对信奉该自定义宗教的人群的[concept_sol]的加成或惩罚"
  },
  "state_death_cause_chr_mult": {
-  "en": "Counted in Causes of Death under Chronic Illness[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "在死因中计入慢性病[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Chronic Illness[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]在死因中计入慢性病[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_chr_mult_desc": {
   "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "旁边的死亡率一行所增加的死亡，在人口统计标签页死因部分中计入慢性病。旁边那一行才会改变死亡人数，普查只读取这一行。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult": {
-  "en": "Counted in Causes of Death under Accidents and Violence[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "在死因中计入事故与暴力[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Accidents and Violence[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]在死因中计入事故与暴力[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult_desc": {
   "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "旁边的死亡率一行所增加的死亡，在人口统计标签页死因部分中计入事故与暴力。旁边那一行才会改变死亡人数，普查只读取这一行。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult": {
-  "en": "Counted in Causes of Death under Infection and Hunger[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "在死因中计入感染与饥饿[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Infection and Hunger[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]在死因中计入感染与饥饿[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult_desc": {
   "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "旁边的死亡率一行所增加的死亡，在人口统计标签页死因部分中计入感染与饥饿。旁边那一行才会改变死亡人数，普查只读取这一行。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult": {
-  "en": "Counted in Causes of Death under War and Devastation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "在死因中计入战争与荒废[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under War and Devastation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]在死因中计入战争与荒废[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult_desc": {
   "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "旁边的死亡率一行所增加的死亡，在人口统计标签页死因部分中计入战争与荒废。旁边那一行才会改变死亡人数，普查只读取这一行。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult": {
-  "en": "Counted in Causes of Death under Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "在死因中计入工作[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Counted in Causes of Death under Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]在死因中计入工作[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult_desc": {
   "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -5940,40 +5940,40 @@
   "zh": "$state_working_adult_ratio_add_desc$。当人口普查设定地区的劳动力时，此效果改以其自身的方式承载：通过年龄结构（谁已年老、何时退休、有多少儿童）或通过谁在工作。"
  },
  "state_desired_fertility_mult": {
-  "en": "Desired Family Size[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "理想家庭规模[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Desired Family Size[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]理想家庭规模[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_desired_fertility_mult_desc": {
   "en": "How many children families want, before the means to plan a family decide how many they have. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "在计划生育手段决定实际生育数量之前，家庭想要多少孩子。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_external_mortality_mult": {
-  "en": "Deaths from Violence and Accidents[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "暴力和事故死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths from Violence and Accidents[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]暴力和事故死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_external_mortality_mult_desc": {
   "en": "Deaths from violence, traffic and everyday accidents, mostly of young men. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "死于暴力、交通和日常事故的人数，多为年轻男性。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_external_safety_add": {
-  "en": "Safer Streets and Homes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "更安全的街道和住宅[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Safer Streets and Homes[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]更安全的街道和住宅[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_external_safety_add_desc": {
   "en": "The share of deaths from violence, traffic and everyday accidents that safer roads, buildings, cars and quicker help prevent: all of it at 100%, though never more than 95%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "更安全的道路、建筑、汽车和更迅速的救援可以避免的暴力、交通和日常事故死亡所占的比例：在100%时全部避免，但绝不超过95%。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_family_migration_add": {
-  "en": "Families Among Migrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "移民中的家庭[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Families Among Migrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]移民中的家庭[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_family_migration_add_desc": {
   "en": "How far cheaper, faster travel lets migrants bring their families, so more of the people moving to or from a state go as whole families rather than as young workers alone. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "更便宜、更快捷的旅行在多大程度上让移民带上家人，使迁入或迁出某地区的人中，有更多是举家迁移，而不是年轻劳动者独自前往。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_fertility_means_add": {
-  "en": "Fertility Control[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "生育控制[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Fertility Control[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]生育控制[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_fertility_means_add_desc": {
   "en": "How much more of the gap between the children families want and the children they would have without trying they can close, whatever they can read: programs, clinics and custom. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6064,8 +6064,8 @@
   "zh": "增加或减少[GetHarvestConditionType('torrential_rains').GetName]的影响。"
  },
  "state_health_care_access_add": {
-  "en": "Health Care Access[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "医疗可及性[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Health Care Access[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]医疗可及性[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_health_care_access_add_desc": {
   "en": "How many people can reach a doctor, a nurse or a hospital. Medicine saves lives only as far as it reaches. Markets and charity give some access everywhere, a health law adds more with each level of its institution, and a [concept_power_bloc]'s Healthcare principle a little more with each level. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6104,8 +6104,8 @@
   "zh": "地区人口占比低于该百分比时，非主流文化的[concept_homeland]会被移除。数值越高，越容易失去本土。按地区受[Concept('concept_decree', '法令')]和建筑修正。"
  },
  "state_infection_treatment_add": {
-  "en": "Treatment of Infection[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "感染治疗[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment of Infection[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]感染治疗[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_infection_treatment_add_desc": {
   "en": "The share of deaths from infection and hunger that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6128,40 +6128,40 @@
   "zh": "居住在该[concept_state]的[Concept('concept_pop', '$concept_pops|q$')]每消费一单位[GetGoods('transportation').GetName]，该地区增加的[concept_infrastructure]数量"
  },
  "state_labor_participation_add": {
-  "en": "Census: People at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "普查：就业人口[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: People at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]普查：就业人口[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_labor_participation_add_desc": {
   "en": "The share of working-age women and men who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "适龄劳动的女性和男性中参加工作者的占比。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_late_marriage_farms_add": {
-  "en": "Late Marriage on the Farms[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "农村晚婚[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Late Marriage on the Farms[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]农村晚婚[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_late_marriage_farms_add_desc": {
   "en": "How much more common late marriage becomes, times the state's share of $peasants$ and $farmers$: where one heir takes the farm whole, the brothers and sisters who don't inherit wait to marry, or never do. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "晚婚变得多常见，乘以该地区$peasants$和$farmers$的占比：当一名继承人整体继承农场时，没有继承权的兄弟姐妹要等待结婚，或者终身不婚。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_cover_add": {
-  "en": "Longevity Care Through the Health System[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "通过卫生系统获得长寿医疗[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Through the Health System[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]通过卫生系统获得长寿医疗[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_cover_add_desc": {
   "en": "The share of the people the health system reaches who are within reach of longevity care through it, at most 100%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "卫生系统所触及的人群中，能通过它获得长寿医疗的比例，最高100%。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_floor_add": {
-  "en": "Minimum Longevity Care Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "长寿医疗最低覆盖范围[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Minimum Longevity Care Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]长寿医疗最低覆盖范围[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_floor_add_desc": {
   "en": "At least this share of the people are within reach of longevity care through the health system, however few it reaches. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "无论卫生系统触及的人有多少，至少这一比例的人能通过它获得长寿医疗。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_market_reach_add": {
-  "en": "Longevity Care Market Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "长寿医疗市场覆盖范围[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Market Reach[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]长寿医疗市场覆盖范围[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_longevity_care_market_reach_add_desc": {
   "en": "How many levels of wealth further down the market brings longevity care: people that much poorer can buy it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6176,56 +6176,56 @@
   "zh": "疟疾对当地居民造成的伤亡在多大程度上得到控制。在有疟疾的地区，感染死亡会按一个比例上升，而此项会将其抵消：在100%时全部抵消。供人口统计标签页的普查使用。无论人口统计规则如何，它也会减轻地区[concept_local_climate]代价中的疟疾部分。"
  },
  "state_male_labor_participation_add": {
-  "en": "Census: Men at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "普查：就业男性[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Men at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]普查：就业男性[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_male_labor_participation_add_desc": {
   "en": "The share of working-age men who work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "适龄劳动的男性中参加工作者的占比。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_mortality_mult": {
-  "en": "Maternal Deaths[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "孕产妇死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Maternal Deaths[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]孕产妇死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_mortality_mult_desc": {
   "en": "Deaths of women in pregnancy and childbirth, unsafe abortions among them. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "妇女死于怀孕和分娩的人数，其中包括不安全的堕胎。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_treatment_add": {
-  "en": "Treatment in Childbirth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "分娩救治[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Treatment in Childbirth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]分娩救治[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_maternal_treatment_add_desc": {
   "en": "The share of mothers' deaths in childbirth that medicine can prevent where people can reach it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "在人们能够获得医疗的地方，医学可以避免的产妇分娩死亡所占的比例。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_means_literacy_add": {
-  "en": "Family Planning Knowledge[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "计划生育知识[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Planning Knowledge[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]计划生育知识[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_means_literacy_add_desc": {
   "en": "Knowledge of how to plan a family, spread beyond those who can read: people use the means to plan a family as if [concept_literacy] were this much higher. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "计划生育的知识传播到了不识字的人群之外：人们使用计划生育手段时，就好像[concept_literacy]高出了这么多。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medical_diffusion_add": {
-  "en": "Spread of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "医学传播[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Spread of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]医学传播[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_medical_diffusion_add_desc": {
   "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. The base is 10% everywhere. Communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "新医学传播到各地区的速度：在每年的年度统计中，地区的[concept_health_care_access]与治疗水平同其发展方向之间的差距缩小的比例。各地基础值为10%。通信、医学培训、世界卫生组织以及[concept_power_bloc]的医疗保健原则会增加更多。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add": {
-  "en": "Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "医疗覆盖范围[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]医疗覆盖范围[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add_desc": {
   "en": "How much of the medicine for infection reaches the people the health system doesn't: vaccination campaigns, nurses and pharmacies. It counts as far as people read, since those who can read seek medicine out and take it up. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "感染类药物有多少能触及卫生系统之外的人群：疫苗接种运动、护士和药房。它的作用随识字程度而定，因为识字的人会主动寻求并接受药物。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_metro_share_add": {
-  "en": "Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "大都市占比目标[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Metropolitan Share Target[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]大都市占比目标[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_metro_share_add_desc": {
   "en": "Points on the target of the share of a state's urban people who live in its largest city: green belts and new towns spread them over more places. Used by the census on a state's Demographics subtab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6256,8 +6256,8 @@
   "zh": "每月转变为[Concept('concept_loyalist','$concept_loyalists|q$')]的人口占比，仅限已整合的[Concept('concept_state','$concept_states|q$')]。"
  },
  "state_natural_fertility_mult": {
-  "en": "Natural Fertility[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "自然生育力[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Natural Fertility[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]自然生育力[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_natural_fertility_mult_desc": {
   "en": "How many children women have before any family planning, through their standing inside marriage. Women's legal standing and their work move it: where women work the fields, own property, hold jobs or vote, they have more say over how many children they have. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6336,16 +6336,16 @@
   "zh": "被$movement_transhumanist_name$吸引的[Concept('concept_pop', '人群')]比例的增减。"
  },
  "state_public_health_add": {
-  "en": "Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "公共卫生[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Public Health[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]公共卫生[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_public_health_add_desc": {
   "en": "The share of infection deaths that sewers, clean water and safe milk prevent, at most 50%. It builds up over decades, and a state gets all of it only where its urban share, the people who don't work the land or the mines, is 60% or more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "下水道、清洁用水和安全牛奶所能预防的感染死亡比例，至多50%。它需要数十年才能累积起来，且只有城市占比（不从事农耕或采矿的人口）达到60%或更高的地区才能获得全部效果。供人口统计页面的人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_rejuvenation_add": {
-  "en": "Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "返老还童[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rejuvenation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]返老还童[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_rejuvenation_add_desc": {
   "en": "Each year the bodies of people in longevity care who are biologically older than 35 close this share of the gap to 35. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6376,8 +6376,8 @@
   "zh": "当能找到足够多符合条件的人时，该地区的安置管理局每月为其招募的人数。死在途中的人永远无法抵达。"
  },
  "state_sex_ratio_at_birth_add": {
-  "en": "Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "出生时每百名女孩对应的男孩数[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]出生时每百名女孩对应的男孩数[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_sex_ratio_at_birth_add_desc": {
   "en": "How far a preference for sons raises the boys born per 100 girls above the natural 105. It counts only once prenatal sexing exists, with $microprocessor$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6400,8 +6400,8 @@
   "zh": "该地区的$building_space_forces_base$所培训的人员，用于为所有者的舰队配备船员、充当海军陆战队作战，以及为其殖民地的人员模块配备人手：每点舰队实力需要#v 100#!，每个陆战营或每个模块等级需要#v 1,000#!。即使地区被占领，他们也照常计入，因为他们已经在轨道上了。"
  },
  "state_urban_fertility_relief_add": {
-  "en": "Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "城市家庭住房[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]城市家庭住房[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_urban_fertility_relief_add_desc": {
   "en": "How much of city life's pull toward smaller families is offset, as homes with room for children are built. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
@@ -6424,24 +6424,24 @@
   "zh": "按各地区$peasants$和$farmers$的占比，调整各地区的[concept_inheritance_concentration]目标：大地产使土地集中到少数人手中，小农户则使其分散。"
  },
  "state_work_capacity_mult": {
-  "en": "Census: Fitness for Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "人口普查：劳动能力[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Fitness for Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]人口普查：劳动能力[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_capacity_mult_desc": {
   "en": "How fit people are to work at each age, most of all past 60. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "各年龄段的人适合劳动的程度，60岁以后尤其如此。供人口统计页面的人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_work_mortality_mult": {
-  "en": "Deaths at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "工伤死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Deaths at Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]工伤死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_mortality_mult_desc": {
   "en": "Deaths in mines, mills and workshops, shared between women and men by their part of the workforce. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "矿山、工厂和作坊中的死亡人数，按女性和男性在劳动力中所占的份额分摊。供人口统计页面的人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_work_safety_add": {
-  "en": "Safer Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "更安全的工作[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Safer Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]更安全的工作[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_work_safety_add_desc": {
   "en": "The share of deaths at work that safer machines and safer kinds of work prevent, whatever the labor laws: all of it at 100%, though never more than 95%. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",

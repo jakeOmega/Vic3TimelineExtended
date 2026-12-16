@@ -9544,8 +9544,8 @@
   "zh": "本土可以变更"
  },
  "country_longevity_care_banned_bool": {
-  "en": "Longevity Care Banned[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "zh": "长寿医疗被禁止[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Longevity Care Banned[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]长寿医疗被禁止[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_nd_automatic_answer_bool": {
   "en": "A Strike on Our Cities Is Answered Automatically",
@@ -31460,8 +31460,8 @@
   "zh": "\\n\\n人口统计游戏规则已关闭，因此不进行普查，此项不起作用。"
  },
  "te_demog_census_off_tag": {
-  "en": " #grey (Demographics off)#!",
-  "zh": " #grey （人口统计已关闭）#!"
+  "en": " (Demographics off)#!",
+  "zh": "（人口统计已关闭）#!"
  },
  "te_demog_census_wealth_down": {
   "en": "Census: Deaths by Wealth",
@@ -35443,9 +35443,9 @@
   "en": "#lore The national wealth figures arrive within a year, at the country's yearly update.#!",
   "zh": "#lore 全国财富数据将在一年内、在该国的年度更新时到来。#!"
  },
- "te_demog_wf_replaced_tag": {
-  "en": " #grey (replaced by the census)#!",
-  "zh": " #grey （由人口普查取代）#!"
+ "te_demog_wf_replaced_full": {
+  "en": "#grey $state_working_adult_ratio_add$ (replaced by the census)#!",
+  "zh": "#grey $state_working_adult_ratio_add$（由人口普查取代）#!"
  },
  "te_demog_wf_womens_desc_full": {
   "en": "How far women's rights and the technologies that free women's time bring women into paid work. The demographic census counts it toward the share of a state's women of working age who work, which reaches the men's share at #v [GetPlayer.MakeScope.ScriptValue('te_demog_k_womens_work_full')|+%0]#! in all. Until the census first counts a state, it applies there as plain $state_working_adult_ratio_add$.",

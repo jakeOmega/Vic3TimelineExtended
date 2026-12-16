@@ -1448,7 +1448,10 @@ does; no modifier name in vanilla or the mod has used it before.
 
 1. **Disabled.** A new game with the rule on Disabled: Vulcanization's tooltip reads "Contraception (Demographics
    off)", the tag grey and one space after the name, and the line's hover ends in "The Demographics game
-   rule is off, so no census runs and this does nothing." The Medical Outreach decree (Spread of Medicine) and Public
+   rule is off, so no census runs and this does nothing." Since 2026-12-16 the whole name is grey, "Contraception"
+   as well as the tag (`te_demog_census_off_open` opens `#grey` in one data call, the tag closes it in another); if
+   only the tag is grey, or the name shows a stray `#grey` or `#!`, the engine parses each call's text on its own:
+   fall back to the tag's own `#grey … #!` and leave the name plain. The Medical Outreach decree (Spread of Medicine) and Public
    Health Insurance (Health Care Access) read the same. Longevity Care Banned, a boolean, shows the tag after its name.
 2. **Full and Display only.** The same tooltips with no tag and no note, and no trailing space before a colon on the
    Nation tab's census rows (Rural Exemption from the Birth Limit).
@@ -1468,7 +1471,8 @@ Under Full, the two moved Workforce Ratio families name what the census does wit
 the same `GetPlayer.GetCustom` call as the section above. The women's-work family's name is the call alone, so it reads
 women's work first (owner, 2026-10-25).
 
-1. **Full.** Old Age Pension's institution effects read "Workforce Ratio (replaced by the census)", the tag grey;
+1. **Full.** Old Age Pension's institution effects read "Workforce Ratio (replaced by the census)", all of it grey,
+   with the value plain white rather than green (2026-12-16);
    Women's Suffrage reads "Women’s Work" (no parenthesis since 2026-10-25), and the line's description, where the
    game shows one (the Nation tab row's tooltip), starts "How far women's rights" and names +35%, not a raw
    `ScriptValue` call. The Nation tab's women's-work row reads "Women’s Work: …".

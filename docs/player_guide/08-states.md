@@ -825,7 +825,7 @@ Full by default: choose Display only or Disabled when you start a new game. A sa
 an earlier version keeps the setting it was started with: off, unless you
 chose otherwise. With it off, some laws, technologies and
 decrees still list lines only the census reads, such as Contraception or Health
-Care Access; their names end in (Demographics off), since they do nothing. The
+Care Access; their names are grayed out and end in (Demographics off), since they do nothing. The
 rest of this section describes the census with the rule on.
 
 With it on, every state keeps a census of its people by single year of age and
@@ -865,7 +865,7 @@ enough to close about half the gap in a year (at most 20% either way). A new
 pension age or women's rights law shows in the workforce within a few years,
 more slowly where few children are born. Under Full, the laws' and technologies' Workforce Ratio lines say
 what the census does with them: the ones it counts toward how many women work
-read Women's Work, and the rest read Workforce Ratio (replaced by the census).
+read Women's Work, and the rest read Workforce Ratio (replaced by the census), grayed out.
 
 With Old Age Pension, you choose the pension age with five buttons on the
 Demographics tab. A setting holds for five years once chosen, and the AI picks
