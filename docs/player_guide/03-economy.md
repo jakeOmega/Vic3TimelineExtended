@@ -1269,8 +1269,10 @@ an actor's page, or Add an Investigation in the Covert tab, which lists every
 actor of yours not yet under one. While one runs, that actor's chance of
 exposure is higher (for a criminal network, its Exposure): 10 points at
 priority 1, times 1.65 at priority 2 and 2 at priority 3, scaled by your
-Intelligence Capacity (half to one and a half times) and by your agency's
-Tradecraft (a tenth more for each tier). An investigation adds to an
+Intelligence Capacity (half to one and a half times), by your agency's
+Tradecraft (a tenth more for each tier), by its funding (a tenth more for each
+level above Operational, half at Dormant) and by half your Covert Operation
+Efficiency. An investigation adds to an
 Inquiry's and lasts until you call it off. It needs the Covert Warfare journal
 entry, where every investigation shows under your operations, and like an
 operation it fills one of your covert operation slots for each level of its

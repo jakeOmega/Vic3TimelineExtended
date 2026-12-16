@@ -3003,6 +3003,8 @@ covert_op_election_confidence_effect = {
 # preview the new weekly cost.
 covert_refresh_funding_state = {
 	covert_ops_sync_all = yes
+	# The Domestic Investigations' figures read the funding level (te_pa_di_fund_factor): re-stage them on the click.
+	te_pa_di_refresh = yes
 }
 
 # ---- The funding hold (covert_funding_hold_days, covert_warfare_script_values.txt) ----

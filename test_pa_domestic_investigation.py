@@ -181,17 +181,36 @@ class WiringTest(unittest.TestCase):
 
 
 class FigureTest(unittest.TestCase):
-    def figure(self, ic: float, tier: int, pri: int, n: int = 1) -> int:
+    def figure(self, ic: float, tier: int, pri: int, n: int = 1, fund: int = 1, eff: float = 0.0) -> int:
         mult = {1: 1.0, 2: constant("te_pa_di_pri_mult_2"), 3: constant("te_pa_di_pri_mult_3")}[pri]
         cap = min(max(ic / constant("te_pa_di_ic_div") + constant("te_pa_di_ic_min"), constant("te_pa_di_ic_min")),
                   constant("te_pa_di_ic_max"))
         spread = 1 / (1 + constant("te_pa_di_spread") * max(n - 1, 0))
-        return round(constant("te_pa_di_base") * cap * (1 + constant("te_pa_di_tc_per_tier") * tier) * spread * mult)
+        funding = (constant("te_pa_di_fund_dormant") if fund < 1
+                   else 1 + constant("te_pa_di_fund_per_level") * (fund - 1))
+        efficiency = max(1 + constant("te_pa_di_eff_share") * eff, constant("te_pa_di_eff_min"))
+        return round(constant("te_pa_di_base") * cap * (1 + constant("te_pa_di_tc_per_tier") * tier) * spread * mult
+                     * funding * efficiency)
 
     def test_range(self):
         self.assertEqual(self.figure(10, 0, 1), 6)
         self.assertEqual(self.figure(500, 4, 3), 42)
-        self.assertLessEqual(self.figure(500, 4, 3), 50)
+        # an 1836 service at Dormant funding
+        self.assertEqual(self.figure(10, 0, 1, fund=0), 3)
+        # a Veteran agency at Deep State with era 9 efficiency (0.3) at priority 3
+        self.assertEqual(self.figure(500, 4, 3, fund=5, eff=0.3), 68)
+
+    def test_core_value_reads_funding_and_efficiency(self):
+        core = body(VALUES, "te_pa_di_core_value")
+        self.assertIn("multiply = te_pa_di_fund_factor", core)
+        self.assertIn("multiply = te_pa_di_eff_factor", core)
+        self.assertIn("covert_funding_charged_level", body(VALUES, "te_pa_di_fund_factor"))
+        self.assertIn("modifier:country_covert_operation_efficiency_mult", body(VALUES, "te_pa_di_eff_factor"))
+
+    def test_funding_click_restages(self):
+        effects = read("common/scripted_effects/covert_warfare_effects.txt")
+        refresh = re.search(r"(?ms)^covert_refresh_funding_state = \{.*?^\}", effects).group(0)
+        self.assertIn("te_pa_di_refresh = yes", refresh)
 
     def test_no_spread_for_now(self):
         # 1 + 0 x the others: each figure is a lone one's however many run

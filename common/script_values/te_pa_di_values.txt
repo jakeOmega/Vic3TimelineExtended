@@ -9,7 +9,8 @@
 # 1 + te_pa_di_spread for each other one, but te_pa_di_spread is 0 for now (Jake, 2026-12-13: keep the plumbing, drop
 # the divisor; the slots are the cap). The figure at each priority is staged on the country
 # (te_pa_di_pw1 to te_pa_di_pw3) by te_pa_di_refresh, its one writer, at the month and on each click, and the actors'
-# exposure values read it there.
+# exposure values read it there. Its factors: the service's capacity, Tradecraft, the agency's funding and covert
+# operation efficiency (Jake, 2026-12-16: funding and efficiency carry over from covert warfare, the defence axes don't).
 
 # The figure at priority 1 for a middling service, in points of the chance.
 te_pa_di_base = 10
@@ -23,6 +24,16 @@ te_pa_di_ic_min = 0.5
 te_pa_di_ic_max = 1.5
 # Tradecraft: each tier (Fledgling to Veteran, covert_tradecraft_tier) adds a tenth.
 te_pa_di_tc_per_tier = 0.1
+# The agency's funding (Jake, 2026-12-16): the level charged (covert_funding_charged_level, so a raise counts for as
+# long as it is paid for and a toggle buys nothing) adds a tenth a level above Operational, x1 at 1 to x1.4 at Deep
+# State; Dormant halves the figure.
+te_pa_di_fund_per_level = 0.1
+te_pa_di_fund_dormant = 0.5
+# Covert operation efficiency (technologies, the surveillance and secrecy laws, the Ministry of Intelligence; Jake,
+# 2026-12-16): half of it counts, so 1 + half the country's country_covert_operation_efficiency_mult, never below
+# te_pa_di_eff_min. About x1.2 by era 9 and x1.9 at the very end.
+te_pa_di_eff_share = 0.5
+te_pa_di_eff_min = 0.5
 # The highest priority.
 te_pa_di_pri_max = 3
 # Spreading the service: each investigation beyond the first would divide every one's figure by a further
@@ -88,6 +99,26 @@ te_pa_di_tc_factor = {
 	add = 1
 }
 
+# Country scope. The agency's funding factor: 1 + te_pa_di_fund_per_level a level above 1, te_pa_di_fund_dormant at 0.
+te_pa_di_fund_factor = {
+	value = covert_funding_charged_level
+	subtract = 1
+	multiply = te_pa_di_fund_per_level
+	add = 1
+	if = {
+		limit = { covert_funding_charged_level < 1 }
+		value = te_pa_di_fund_dormant
+	}
+}
+
+# Country scope. Covert operation efficiency's factor: 1 + te_pa_di_eff_share x the modifier, at least te_pa_di_eff_min.
+te_pa_di_eff_factor = {
+	value = modifier:country_covert_operation_efficiency_mult
+	multiply = te_pa_di_eff_share
+	add = 1
+	min = te_pa_di_eff_min
+}
+
 # Country scope. What spreading the service across its investigations leaves each: 1 / (1 + te_pa_di_spread x (n - 1)),
 # 1 with one or none.
 te_pa_di_spread_div = {
@@ -113,11 +144,14 @@ te_pa_di_spread_next_factor = {
 	divide = te_pa_di_spread_next_div
 }
 
-# Country scope. An investigation's figure before priority: base x capacity x Tradecraft x the spread.
+# Country scope. An investigation's figure before priority: base x capacity x Tradecraft x funding x efficiency x the
+# spread.
 te_pa_di_core_value = {
 	value = te_pa_di_base
 	multiply = te_pa_di_ic_factor
 	multiply = te_pa_di_tc_factor
+	multiply = te_pa_di_fund_factor
+	multiply = te_pa_di_eff_factor
 	multiply = te_pa_di_spread_factor
 }
 
