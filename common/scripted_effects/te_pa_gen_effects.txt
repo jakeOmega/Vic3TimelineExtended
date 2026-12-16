@@ -64,6 +64,7 @@ te_pa_gen_assess = {
 	set_variable = { name = te_pa_g_f_extraction value = 0 }
 	set_variable = { name = te_pa_g_f_agriculture value = 0 }
 	set_variable = { name = te_pa_g_f_plantation value = 0 }
+	set_variable = { name = te_pa_g_f_creative value = 0 }
 	set_variable = { name = te_pa_g_f_infrastructure value = 0 }
 	set_variable = { name = te_pa_g_f_power value = 0 }
 	set_variable = { name = te_pa_g_f_consumer_good value = 0 }
@@ -2223,7 +2224,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_basic_entertainment }
-		# art_academy, tourism_industry, generic_media_hq | in fine_art | out tourism | consumer_good, collectivizable
+		# art_academy, tourism_industry, generic_media_hq | in fine_art | out tourism | creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 34 }
 		set_variable = {
@@ -2262,6 +2263,7 @@ te_pa_gen_assess = {
 		else = {  # building_tourism_industry
 			te_pa_gen_read_good = { SLOT = out GOOD = tourism IDX = 64 }
 		}
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 14 }
@@ -4905,7 +4907,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_bytedance }
-		# art_academy, software_industry, bytedance_data_fortress | in paper | out fine_art | automatable, manufacturing, consumer_good, collectivizable
+		# art_academy, software_industry, bytedance_data_fortress | in paper | out fine_art | automatable, manufacturing, creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 74 }
 		set_variable = {
@@ -4947,6 +4949,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 18 }
@@ -5919,7 +5922,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_disney }
-		# art_academy, tourism_industry, disney_world | in fine_art | out tourism | consumer_good, collectivizable
+		# art_academy, tourism_industry, disney_world | in fine_art | out tourism | creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 92 }
 		set_variable = {
@@ -5958,6 +5961,7 @@ te_pa_gen_assess = {
 		else = {  # building_tourism_industry
 			te_pa_gen_read_good = { SLOT = out GOOD = tourism IDX = 64 }
 		}
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 14 }
@@ -13612,7 +13616,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_netflix }
-		# art_academy, network_infrastructure, netflix_animation_studios | in paper | out fine_art | automatable, infrastructure, consumer_good, collectivizable
+		# art_academy, network_infrastructure, netflix_animation_studios | in paper | out fine_art | automatable, creative, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 210 }
 		set_variable = {
@@ -13655,6 +13659,7 @@ te_pa_gen_assess = {
 			te_pa_gen_read_good = { SLOT = out GOOD = fine_art IDX = 22 }
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -13856,7 +13861,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_nintendo }
-		# art_academy, electrics_industry_appliances, software_industry, nintendo_development_center | in paper | out fine_art | automatable, manufacturing, consumer_good, collectivizable
+		# art_academy, electrics_industry_appliances, software_industry, nintendo_development_center | in paper | out fine_art | automatable, manufacturing, creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 214 }
 		set_variable = {
@@ -13913,6 +13918,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 24 }
@@ -14949,7 +14955,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_paradox }
-		# art_academy, electrics_industry, paradox_kvarnholmen_studio | in paper | out fine_art | automatable, manufacturing, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
+		# art_academy, electrics_industry, paradox_kvarnholmen_studio | in paper | out fine_art | automatable, manufacturing, creative, consumer_good, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 232 }
 		set_variable = {
@@ -14991,6 +14997,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
@@ -16263,7 +16270,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_ricordi }
-		# art_academy, ricordi_galleria_vittorio_emanuele | in paper | out fine_art | consumer_good, collectivizable
+		# art_academy, ricordi_galleria_vittorio_emanuele | in paper | out fine_art | creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 253 }
 		set_variable = {
@@ -16282,6 +16289,7 @@ te_pa_gen_assess = {
 		te_pa_gen_main_slots = yes
 		te_pa_gen_read_good = { SLOT = in1 GOOD = paper IDX = 46 }
 		te_pa_gen_read_good = { SLOT = out GOOD = fine_art IDX = 22 }
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 11 }
@@ -18300,7 +18308,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_sony }
-		# electrics_industry_appliances, electronic_components_and_semiconductor_industry, art_academy, sony_pictures_studios | in paper | out fine_art | automatable, manufacturing, consumer_good, collectivizable
+		# electrics_industry_appliances, electronic_components_and_semiconductor_industry, art_academy, sony_pictures_studios | in paper | out fine_art | automatable, manufacturing, creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 285 }
 		set_variable = {
@@ -18357,6 +18365,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 22 }
@@ -19082,7 +19091,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_tencent }
-		# software_industry, art_academy, network_infrastructure, tencent_seafront_towers | in paper | out fine_art | automatable, manufacturing, infrastructure, consumer_good, collectivizable
+		# software_industry, art_academy, network_infrastructure, tencent_seafront_towers | in paper | out fine_art | automatable, manufacturing, creative, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 297 }
 		set_variable = {
@@ -19141,6 +19150,7 @@ te_pa_gen_assess = {
 		}
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -19874,7 +19884,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_universal }
-		# art_academy, universal_studios_hollywood | in paper | out fine_art | consumer_good, collectivizable
+		# art_academy, universal_studios_hollywood | in paper | out fine_art | creative, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 309 }
 		set_variable = {
@@ -19893,6 +19903,7 @@ te_pa_gen_assess = {
 		te_pa_gen_main_slots = yes
 		te_pa_gen_read_good = { SLOT = in1 GOOD = paper IDX = 46 }
 		te_pa_gen_read_good = { SLOT = out GOOD = fine_art IDX = 22 }
+		set_variable = { name = te_pa_g_f_creative value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_tech_count value = 11 }
