@@ -304,6 +304,17 @@ class BuildingScopeTests(unittest.TestCase):
         )
         self.assertEqual([f.check for f in flags], ["building_scope"])
 
+    def test_a_regional_hq_walk_is_a_building_scope(self):
+        # #2271: the engine's dump targets every_scope_regional_hqs at building.
+        flags = _scan(
+            "se = {\n"
+            "\tevery_scope_regional_hqs = {\n"
+            "\t\tadd_modifier = { name = m multiplier = var:x }\n"
+            "\t}\n"
+            "}\n"
+        )
+        self.assertEqual([f.scope_block for f in flags], ["every_scope_regional_hqs"])
+
     def test_b_link_opens_a_building_scope(self):
         flags = _scan(
             "se = {\n"
