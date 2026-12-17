@@ -9986,7 +9986,7 @@
  te_demog_st_gini_tt:0 "#b Gini Coefficient#!\nHow unequally income is spread over the state's own people, from 0, everyone alike, towards 1."
  te_demog_st_gini_value:0 "#v [State.MakeScope.Var('te_dg_gini').GetValue|2]#!"
  te_demog_st_inf_adult:0 "[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_infection_adult'), '(CFixedPoint)1' ), 'te_tt_blank', 'te_demog_st_inf_adult_line' )]"
- te_demog_st_inf_adult_line:0 "\nAged 15–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed adults, so it cuts their deaths twice over"
+ te_demog_st_inf_adult_line:0 "\nAged 5–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed schoolchildren and adults, so it cuts their deaths twice over"
  te_demog_st_lead_pending_tt:0 "#b Leading Cause of Death#!\nThe cause behind the most of last year's deaths in the state, from the census's next count."
  te_demog_st_lead_third:0 "#v [State.MakeScope.ScriptValue('te_demog_dc_lead_share')|%0]#! of deaths"
  te_demog_st_lead_tt:0 "#b Leading Cause of Death#!\nThe cause behind the most of last year's deaths in the state: #b $te_demog_st_lead_value$#!, #v [State.MakeScope.ScriptValue('te_demog_dc_lead_share')|%0]#! of #v $te_demog_st_dc_total_fig$#! deaths. Causes of Death, below, shows them all."

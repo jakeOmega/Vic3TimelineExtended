@@ -115,7 +115,14 @@ counts the people outside the census's working ages (te_demog_dependency_store, 
 the bands under 15 and 65 and over. The farm cases hold no pension and allow child labor, so nobody is past the working
 ages and the 10-14s are in them: 0.78168 to 0.39345 and 0.78391 to 0.3961. rich_full's Old Age Pension at 65 with the
 children kept out ends the working ages where the bands did, so its 0.76255 moves in the fifth place only (0.76258).
-Those three numbers alone were rewritten; the model's cases hold no dependency ratio."""
+Those three numbers alone were rewritten; the model's cases hold no dependency ratio.
+
+The young adults' causes (#2281, 2026-12-17) change all five census and model cases on purpose: the base schedules at
+5-44 move deaths from chronic illness and from accidents and violence to infection, and medicine's second reach starts
+at 5 (YOUNG_ADULTS_DIGESTS). The farm cases, with no medicine, take the few more deaths the Britain 1836 fit leaves
+there (model_farm's life expectancy 32.63 to 32.52, its births after sixty years -1.7%); the rich ones lose young
+deaths (model_rich 69.90 to 71.43). Infant deaths per 1,000 stay as they were. The five were re-recorded on this tree
+(TE_RECORD_GOLDEN_CASES); the lines' two cases are as they were."""
 
 import functools
 import hashlib
@@ -394,6 +401,10 @@ MORTALITY_2234_DIGESTS = {
     ("generated_values", "te_demog_f_infection_medicine_target"):
         "35b7ea6c83125aaea520a0e18a1f5f7f04abaa689518343fe9595db29c97aceb",
 }
+# The young adults' causes (#2281; the docstring): the life table's second medicine factor starts at 5
+YOUNG_ADULTS_DIGESTS = {
+    ("generated_effects", "te_demog_enter_group"): "d444aba74d6917b499acd2e209ec628a936388ee61bf659fb004374a37f791cd",
+}
 PUBLIC_HEALTH_VARS = {"te_dg_ph"}
 REACH_VARS = {"te_dg_in_reach"}
 
@@ -608,6 +619,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 want = CLASS_PAIR_DIGESTS.get((key, name), want)
                 want = SPACERS_DIGESTS.get((key, name), want)
                 want = MORTALITY_2234_DIGESTS.get((key, name), want)
+                want = YOUNG_ADULTS_DIGESTS.get((key, name), want)
                 self.assertEqual(self.now["blocks"][key][name], want, f"{key}: {name} changed")
 
     def test_the_walk_changes_only_by_its_three_calls(self):
