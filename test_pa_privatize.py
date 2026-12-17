@@ -113,8 +113,27 @@ class GeneratedTest(unittest.TestCase):
         values = parse(str(gen.VALUES_OUT))
         self.assertEqual(values["te_pa_pz_f_max"][1], str(gen.F_MAX))
         self.assertEqual(values["te_pa_pz_g_max"][1], str(gen.G_MAX))
-        # a transfer's most fits the firm's block with room for one level it already holds
-        self.assertLess(int(parse(VALUES)["te_pa_pz_k_max"][1]), gen.F_MAX)
+
+    def test_no_cap_a_transfer_but_the_firms_block(self):
+        # the owner, 2026-12-17: more than 50 levels a building; te_pa_pz_fit keeps the preview to what the block writes
+        values = text(VALUES)
+        self.assertNotIn("te_pa_pz_k_max", values)
+        grant = block(values, "te_pa_pz_k_grant")
+        self.assertIn("value = var:te_pa_pz_g", grant)
+        self.assertIn("max = var:te_pa_pz_fit", grant)
+        self.assertIn("name = te_pa_pz_fit value = { value = te_pa_pz_f_max subtract = "
+                      "scope:te_pa_pz_b.te_pa_pz_dom_private_value min = 0 }", block(text(EFFECTS), "te_pa_pz_line_new"))
+        big = int(parse(VALUES)["te_pa_pz_pl_big"][1])
+        self.assertGreater(big, gen.G_MAX * 1000)  # a thousand full sites in one list
+
+    def test_amount_steps(self):
+        step = block(text(EFFECTS), "te_pa_pz_step")
+        for pick, add in ((1, -1), (2, -10), (4, 1), (5, 10), (7, -100), (8, 100)):
+            self.assertRegex(step, rf"scope:pick = {pick} \}}\s*set_variable = \{{ name = te_pa_pz_amt value = "
+                                   rf"\{{ value = te_pa_pz_pv_k add = {add} max = te_pa_pz_pv_max min = 1")
+        gui = text("gui/te_pa_window.gui")
+        gui = gui[gui.index("type te_pa_pz_amount = "):gui.index("te_pa_pz_amt_of")]
+        self.assertEqual([int(n) for n in re.findall(r"onalt = .*?CFixedPoint\)(\d+)'", gui)], [7, 8])
 
 
 class Building:

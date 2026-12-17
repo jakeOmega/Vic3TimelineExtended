@@ -74,20 +74,26 @@ te_pa_pz_dom_private_value = {
 
 # A line's scope (te_pa_pz_effects.txt: var:te_pa_pz_firm, _state, _bt, _lv, _g, _pts, _cost, stored at the list's
 # click). What the firm can spend (its Funds above its reserve, te_pa_st_reserve_value), and the levels each tier moves:
-# all the government's (no more than te_pa_pz_k_max) as a grant, and as many as its Funds buy at the full price or at
+# all the government's (no more than the firm's block has room for, te_pa_pz_fit) as a grant, and as many as its Funds
+# buy at the full price or at
 # the discount.
 te_pa_pz_room = {
 	value = var:te_pa_pz_firm.te_pa_v_funds
 	subtract = var:te_pa_pz_firm.te_pa_st_reserve_value
 	min = 0
 }
+# No cap a transfer (50 until 2026-12-17, from when the blocks wrote 100 and 200 levels at most; the owner asked for
+# more): the firm's block can write te_pa_pz_f_max, its own count included, and te_pa_pz_fit is that less every domestic
+# private level, the firm's own among them, so te_pa_pz_move takes all the preview shows. A line listed before
+# te_pa_pz_fit was stored has none.
 te_pa_pz_k_grant = {
 	value = var:te_pa_pz_g
-	max = te_pa_pz_k_max
+	if = {
+		limit = { has_variable = te_pa_pz_fit }
+		max = var:te_pa_pz_fit
+	}
+	min = 0
 }
-# The most levels one transfer moves (the firm's block can write no more than te_pa_pz_f_max, its own count included:
-# te_pa_pz_move takes fewer where the firm already holds many).
-te_pa_pz_k_max = 50
 te_pa_pz_k_market = {
 	value = te_pa_pz_room
 	divide = {
@@ -188,7 +194,7 @@ te_pa_pz_pv_room = {
 	var:te_pa_pz_sel ?= { add = te_pa_pz_room }
 }
 # The plan's want in its first pass: more than any list holds, so the pass finds the most.
-te_pa_pz_pl_big = 100000
+te_pa_pz_pl_big = 10000000
 # Country scope, the plan's second pass: the levels chosen, or the most.
 te_pa_pz_pl_want = {
 	value = te_pa_pz_pv_max
@@ -199,8 +205,8 @@ te_pa_pz_pl_want = {
 	}
 	min = 0
 }
-# A picked line's scope in the plan (scope:te_pa_pz_pl_c the country): its levels, the government's (no more than
-# te_pa_pz_k_max), no more than the levels still wanted, and on a sale no more than the Funds left buy.
+# A picked line's scope in the plan (scope:te_pa_pz_pl_c the country): its levels, the government's (te_pa_pz_k_grant),
+# no more than the levels still wanted, and on a sale no more than the Funds left buy.
 te_pa_pz_pl_line_k = {
 	value = te_pa_pz_k_grant
 	max = scope:te_pa_pz_pl_c.var:te_pa_pz_pl_left
