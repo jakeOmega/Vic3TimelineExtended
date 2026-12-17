@@ -9,6 +9,7 @@
 # te_pa_gen_ver_state, te_pa_gen_ver_old). False when VAR is unset or holds any other version.
 te_pa_gen_ver_compatible = {
 	OR = {
+		var:$VAR$ ?= 35226  # 62 laws numbered
 		var:$VAR$ ?= 44548  # 56 laws numbered
 		var:$VAR$ ?= 74687  # 62 laws numbered
 		var:$VAR$ ?= 77877  # 53 laws numbered
@@ -4827,6 +4828,7 @@ te_pa_gen_can_expand = {
 					OR = {
 						is_building_type = building_antimatter_engine
 						is_building_type = building_aerospace_industry
+						is_building_type = building_antimatter_facility
 						is_building_type = building_yoyodyne_propulsion_hq
 					}
 					can_queue_building_levels = 1
@@ -7601,7 +7603,11 @@ te_pa_gen_charter_held = {
 			company_has_building_type_monopoly = bt:building_port
 		}
 		AND = {
-			is_company_type = company_type:company_yoyodyne_propulsion NOT = { var:te_pa_ch_bt ?= 16 }
+			is_company_type = company_type:company_yoyodyne_propulsion NOT = { var:te_pa_ch_bt ?= 2 } NOT = { var:te_pa_ch_bt ?= 16 }
+			company_has_building_type_monopoly = bt:building_antimatter_facility
+		}
+		AND = {
+			is_company_type = company_type:company_yoyodyne_propulsion var:te_pa_ch_bt ?= 2
 			company_has_building_type_monopoly = bt:building_aerospace_industry
 		}
 		AND = {
@@ -8932,7 +8938,7 @@ te_pa_gen_town_main_has = {
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 325
-			has_building = building_aerospace_industry
+			has_building = building_antimatter_facility
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 326
@@ -9634,7 +9640,8 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 324 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 108 } NOT = { var:te_pa_g_in_main ?= 284 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 108 } NOT = { var:te_pa_g_main ?= 284 } } } } te_pa_cn_site_has = { MAIN = building_sugar_plantation IN = building_sugar_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 324 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 108 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 108 } } } te_pa_cn_site_has = { MAIN = building_food_industry IN = building_rice_farm } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 324 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 284 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 284 } } } te_pa_cn_site_has = { MAIN = building_port IN = building_port } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 16 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 16 } } } } te_pa_cn_site_has = { MAIN = building_aerospace_industry IN = building_motor_industry } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 2 } NOT = { var:te_pa_g_in_main ?= 16 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 2 } NOT = { var:te_pa_g_main ?= 16 } } } } te_pa_cn_site_has = { MAIN = building_antimatter_facility IN = building_nanofabrication_center } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 2 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 2 } } } te_pa_cn_site_has = { MAIN = building_aerospace_industry IN = building_motor_industry } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 325 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 16 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 16 } } } te_pa_cn_site_has = { MAIN = building_antimatter_engine IN = building_nanofabrication_center } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 326 OR = { AND = { var:te_pa_goal ?= 1 NOT = { var:te_pa_g_in_main ?= 240 } } AND = { NOT = { var:te_pa_goal ?= 1 } NOT = { var:te_pa_g_main ?= 240 } } } } te_pa_cn_site_has = { MAIN = building_arms_industry IN = building_steel_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 326 OR = { AND = { var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= 240 } AND = { NOT = { var:te_pa_goal ?= 1 } var:te_pa_g_main ?= 240 } } } te_pa_cn_site_has = { MAIN = building_munition_plant IN = building_explosives_factory } }
@@ -10641,7 +10648,7 @@ te_pa_gen_fv_inv_could = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 322 } OR = { can_construct_building = building_coal_mine can_construct_building = building_iron_mine } }  # company_witkowitzer_bergbau_und_huttengewerkschaft
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 323 } OR = { can_construct_building = building_sulfur_mine can_construct_building = building_railway can_construct_building = building_port } }  # company_yasuda
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 324 } OR = { can_construct_building = building_food_industry can_construct_building = building_port can_construct_building = building_sugar_plantation } }  # company_ynchausti_y_compania
-		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 325 } OR = { can_construct_building = building_aerospace_industry can_construct_building = building_antimatter_engine } }  # company_yoyodyne_propulsion
+		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 325 } OR = { can_construct_building = building_aerospace_industry can_construct_building = building_antimatter_engine can_construct_building = building_antimatter_facility } }  # company_yoyodyne_propulsion
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 326 } OR = { can_construct_building = building_arms_industry can_construct_building = building_munition_plant } }  # company_zastava
 	}
 }
@@ -10972,7 +10979,7 @@ te_pa_gen_fv_inv_holds = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 322 } OR = { has_building = building_coal_mine has_building = building_iron_mine has_potential_resource = building_coal_mine has_potential_resource = building_iron_mine } }  # company_witkowitzer_bergbau_und_huttengewerkschaft
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 323 } OR = { has_building = building_sulfur_mine has_building = building_railway has_building = building_port has_potential_resource = building_sulfur_mine } }  # company_yasuda
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 324 } OR = { has_building = building_food_industry has_building = building_port has_building = building_sugar_plantation has_potential_resource = building_sugar_plantation } }  # company_ynchausti_y_compania
-		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 325 } OR = { has_building = building_aerospace_industry has_building = building_antimatter_engine } }  # company_yoyodyne_propulsion
+		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 325 } OR = { has_building = building_aerospace_industry has_building = building_antimatter_engine has_building = building_antimatter_facility } }  # company_yoyodyne_propulsion
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 326 } OR = { has_building = building_arms_industry has_building = building_munition_plant } }  # company_zastava
 	}
 }
@@ -11169,6 +11176,7 @@ te_pa_gen_fv_mk_buys = {
 		AND = { var:te_pa_g_out_good ?= 1 scope:te_pa_fv_mk_p = { market ?= { mg:advanced_materials ?= { market_goods_imports > 0 } } } }
 		AND = { var:te_pa_g_out_good ?= 2 scope:te_pa_fv_mk_p = { market ?= { mg:aeroplanes ?= { market_goods_imports > 0 } } } }
 		AND = { var:te_pa_g_out_good ?= 3 scope:te_pa_fv_mk_p = { market ?= { mg:ammunition ?= { market_goods_imports > 0 } } } }
+		AND = { var:te_pa_g_out_good ?= 68 scope:te_pa_fv_mk_p = { market ?= { mg:antimatter ?= { market_goods_imports > 0 } } } }
 		AND = { var:te_pa_g_out_good ?= 4 scope:te_pa_fv_mk_p = { market ?= { mg:artillery ?= { market_goods_imports > 0 } } } }
 		AND = { var:te_pa_g_out_good ?= 5 scope:te_pa_fv_mk_p = { market ?= { mg:automobiles ?= { market_goods_imports > 0 } } } }
 		AND = { var:te_pa_g_out_good ?= 6 scope:te_pa_fv_mk_p = { market ?= { mg:clippers ?= { market_goods_imports > 0 } } } }
@@ -11224,6 +11232,7 @@ te_pa_gen_fv_mk_good = {
 		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 1 } input_goods = g:advanced_materials }
 		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 2 } input_goods = g:aeroplanes }
 		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 3 } input_goods = g:ammunition }
+		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 68 } input_goods = g:antimatter }
 		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 4 } input_goods = g:artillery }
 		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 5 } input_goods = g:automobiles }
 		AND = { scope:te_pa_fv_mk_firm = { var:te_pa_g_out_good ?= 6 } input_goods = g:clippers }

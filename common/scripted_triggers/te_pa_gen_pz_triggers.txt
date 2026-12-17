@@ -89,3 +89,4 @@ te_pa_gen_bt_tech_building_tourism_industry = { has_technology_researched = roma
 te_pa_gen_bt_tech_building_vineyard = { has_technology_researched = enclosure }
 te_pa_gen_bt_tech_building_whaling_station = { has_technology_researched = navigation }
 te_pa_gen_bt_tech_building_wheat_farm = { has_technology_researched = enclosure }
+te_pa_gen_bt_tech_building_antimatter_facility = { always = yes }

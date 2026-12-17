@@ -145,6 +145,9 @@ class PlacingTest(unittest.TestCase):
         for company, types in firms:
             for b in types:
                 r = "yes" if b in rural else "no"
+                if b in gen.WORKS_EXCLUDED:  # handed over, never built (the Antimatter Containment Facility)
+                    self.assertNotIn(f"te_pa_wk_try = {{ B = {b} ", pick)
+                    continue
                 self.assertIn(f"te_pa_wk_try = {{ B = {b} N = {index[b]} R = {r} }}", pick)
                 self.assertIn(f"te_pa_wk_place_at = {{ B = {b} P = {pair[company, b]} }}", place)
         self.assertIn("building_iron_mine", rural)

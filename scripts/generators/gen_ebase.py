@@ -72,7 +72,7 @@ SITES = {s.key: s for s in gss.SITES}
 GOOD_NAMES = {
     "iron": "Structural Metals", "tech_metals": "Tech-Critical Metals", "gold": "Gold",
     "copper": "Conductive Metals", "lead": "Base Metals", "sulfur": "Chemical and Industrial Minerals",
-    "glass": "Glass and Plastics",
+    "glass": "Glass and Plastics", "antimatter": "Antimatter",
 }
 
 # The month's counts (§ 8.1), a family of locals: `<fam>_at_<k>` the levels at each
@@ -266,7 +266,7 @@ def render_control_values() -> list[str]:
            "# on Mixed ground, our mining methods weighted by their levels (ebase_ground.output_a_level).",
            "# sr_eb_totals multiplies it by each place's levels x (100 + grade) x (1 + mix) / 100."]
     methods = eg.mining_methods()
-    for g in eg.GOODS:
+    for g in eg.MIX_GOODS:
         out += [f"sr_eb_out_{g} = {{", "\tvalue = 0"]
         out += [f"\tadd = {{ value = sr_eb_levels_{pm} multiply = {num(m.outputs[g], 5)} }}"
                 for pm, m in methods.items() if m.outputs.get(g)]
@@ -1010,8 +1010,14 @@ def render_count_methods() -> list[str]:
 
 def mix_factor(k: str, good: str) -> float:
     """A level's output of `good` at place `k` against the method's at grade 0, × 100:
-    (100 + G)(1 + mix)."""
-    return (100 + grade_pct(k)) * (1 + eg.mix(eg.GROUND[k])[good])
+    (100 + G)(1 + mix), the place's mix for a place good (ebase_ground.place_mix)."""
+    return (100 + grade_pct(k)) * (1 + eg.place_mix(k, good))
+
+
+def over_factor(good: str) -> float:
+    """A level past the room's output of `good` x 100: OVER_FACTOR, x (1 + over_mix), so
+    none of a place good."""
+    return OVER_FACTOR * (1 + eg.over_mix(good))
 
 
 OVER_FACTOR = 100 + gss.OVERFLOW_GRADE  # a level past the room: (100 - 75) x Mixed
@@ -1048,12 +1054,12 @@ def render_compute_mix(effect: str = "sr_eb_compute_mix", fam: str = MONTH) -> l
             f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {OVER_FACTOR}"]
     out += [f"\t\t\tadd = {{ value = local_var:{at(fam, k)} multiply = {100 + grade_pct(k)} }}" for _, k in places()]
     out += ["\t\t}", "\t}"]
-    for g in eg.GOODS:
+    for g in eg.MIX_GOODS:
         out += [f"\t# {GOOD_NAMES[g]}",
                 "\tset_local_variable = {", "\t\tname = sr_ebx_made", "\t\tvalue = {",
-                f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {OVER_FACTOR}"]
+                f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {num(over_factor(g), 5)}"]
         out += [f"\t\t\tadd = {{ value = local_var:{at(fam, k)} multiply = {num(mix_factor(k, g), 5)} }}"
-                for _, k in places()]
+                for _, k in places() if g in eg.GOODS or mix_factor(k, g)]
         out += ["\t\t}", "\t}",
                 f"\tset_variable = {{ name = sr_ebase_mix_{g} value = 0 }}",
                 "\tif = {",
@@ -1071,6 +1077,15 @@ def render_compute_mix(effect: str = "sr_eb_compute_mix", fam: str = MONTH) -> l
     return out
 
 
+def mix_sides(good: str) -> tuple[str, ...]:
+    """The mix modifiers a good has: a bonus and a penalty for a basket good; only the
+    penalty for a place good, whose mix is never above 0 anywhere, so D(g) never is."""
+    if good in eg.PLACE_GOODS:
+        assert max(eg.PLACE_GOODS[good].values()) <= 0, f"{good}: a place good's mix above 0 needs a bonus modifier"
+        return ("penalty",)
+    return ("bonus", "penalty")
+
+
 def render_mix_modifiers() -> list[str]:
     out = ["# The base's mix on every Extraplanetary Base building we own (§ 5.3): buildings",
            "# hold no variables, so the figures are the country's (root.var:). sr_eb_strip_mix",
@@ -1082,8 +1097,8 @@ def render_mix_modifiers() -> list[str]:
            "\tevery_scope_state = {",
            "\t\tevery_scope_building = {",
            f"\t\t\tlimit = {{ is_building_type = {BUILDING} }}"]
-    for g in eg.GOODS:
-        for side in ("bonus", "penalty"):
+    for g in eg.MIX_GOODS:
+        for side in mix_sides(g):
             m = f"sr_ebase_mix_{g}_{side}"
             out.append(f"\t\t\tif = {{ limit = {{ has_modifier = {m} }} remove_modifier = {m} }}")
     out += ["\t\t}", "\t}", "}",
@@ -1091,7 +1106,13 @@ def render_mix_modifiers() -> list[str]:
             "\tevery_scope_state = {",
             "\t\tevery_scope_building = {",
             f"\t\t\tlimit = {{ is_building_type = {BUILDING} }}"]
-    for g in eg.GOODS:
+    for g in eg.MIX_GOODS:
+        if "bonus" not in mix_sides(g):
+            out += ["\t\t\tif = {",
+                    f"\t\t\t\tlimit = {{ root.var:sr_ebase_mix_{g} < 0 }}",
+                    f"\t\t\t\tadd_modifier = {{ name = sr_ebase_mix_{g}_penalty multiplier = root.var:sr_ebase_mix_{g}_units }}",
+                    "\t\t\t}"]
+            continue
         out += ["\t\t\tif = {",
                 f"\t\t\t\tlimit = {{ root.var:sr_ebase_mix_{g} > 0 }}",
                 f"\t\t\t\tadd_modifier = {{ name = sr_ebase_mix_{g}_bonus multiplier = root.var:sr_ebase_mix_{g}_units }}",
@@ -1154,11 +1175,11 @@ def render_totals(effect: str = "sr_eb_totals") -> list[str]:
            f"{effect} = {{"]
     for fam, row in ((MONTH, "now"), (FORECAST, "end")):
         over = lv(f"{fam}_over")
-        for g in eg.GOODS:
+        for g in eg.MIX_GOODS:
             out += ["\tset_local_variable = {", f"\t\tname = {total}", "\t\tvalue = {",
-                    f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {OVER_FACTOR}"]
+                    f"\t\t\tvalue = {over}", f"\t\t\tmultiply = {num(over_factor(g), 5)}"]
             out += [f"\t\t\tadd = {{ value = {lv(at(fam, k))} multiply = {num(mix_factor(k, g), 5)} }}"
-                    for _, k in places()]
+                    for _, k in places() if g in eg.GOODS or mix_factor(k, g)]
             out += ["\t\t}", "\t}",
                     f"\tset_variable = {{ name = sr_eb_{row}_{g} value = {{ value = {lv(total)} multiply = sr_eb_out_{g} "
                     "divide = 100 } }"]
@@ -1597,7 +1618,8 @@ def method_scale(pm: str) -> float:
     value at base prices (§ 7: the four share the basket's proportions, so a method's
     goods are the basket times this)."""
     m = eg.mining_methods()[pm]
-    value = sum(q * eg.good_base_price(g) for g, q in m.outputs.items())
+    # the basket's goods only: a place good (Io's antimatter) is no part of the basket
+    value = sum(q * eg.good_base_price(g) for g, q in m.outputs.items() if g in eg.GOODS)
     return value / sum(q * eg.good_base_price(g) for g, q in eg.BASKET.items())
 
 
@@ -1744,7 +1766,7 @@ def render_view_display() -> list[str]:
     out += [f"\tadd = sr_disp_eb_at_{k}" for _, k in places()]
     out += [f"\tdivide = {eg.PACE_MONTHS}", "\tceiling = yes", "\tmin = 1", "}"]
     for row in ("now", "end"):
-        for g in (*eg.GOODS, "profit"):
+        for g in (*eg.MIX_GOODS, "profit"):
             out += _guarded(f"sr_disp_eb_{row}_{g}", f"sr_eb_{row}_{g}")
     out += ["# Each place: its levels, its assignment and its levels away (§ 8.1); a level's profit a",
             "# week at the refresh's prices; 1 while its levels move toward an assignment that differs",

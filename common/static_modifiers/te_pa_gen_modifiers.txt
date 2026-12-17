@@ -93,6 +93,11 @@ te_pa_cut_building_antimatter_engine = {
 	building_antimatter_engine_throughput_add = -0.01
 }
 
+te_pa_cut_building_antimatter_facility = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_antimatter_facility_throughput_add = -0.01
+}
+
 te_pa_cut_building_anzin_colliery = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_anzin_colliery_throughput_add = -0.01
@@ -8245,6 +8250,7 @@ te_pa_lab_company_yoyodyne_propulsion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	building_aerospace_industry_throughput_add = 0.05
 	building_antimatter_engine_throughput_add = 0.05
+	building_antimatter_facility_throughput_add = 0.05
 	building_yoyodyne_propulsion_hq_throughput_add = 0.05
 }
 
@@ -12491,6 +12497,7 @@ te_pa_town_harsh_company_yoyodyne_propulsion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_aerospace_industry_throughput_add = 0.1
 	building_antimatter_engine_throughput_add = 0.1
+	building_antimatter_facility_throughput_add = 0.1
 	building_yoyodyne_propulsion_hq_throughput_add = 0.1
 }
 
@@ -16745,6 +16752,7 @@ te_pa_relief_lift_company_yoyodyne_propulsion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_aerospace_industry_throughput_add = 0.1
 	building_antimatter_engine_throughput_add = 0.1
+	building_antimatter_facility_throughput_add = 0.1
 	building_yoyodyne_propulsion_hq_throughput_add = 0.1
 }
 
@@ -20155,6 +20163,7 @@ te_pa_post_company_ynchausti_y_compania = {
 te_pa_concession_company_yoyodyne_propulsion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_high_tech_construction_efficiency_add = 0.2
+	building_group_bg_infrastructure_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_yoyodyne_propulsion = {

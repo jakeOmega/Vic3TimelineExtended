@@ -543,6 +543,12 @@ sr_ebase_mix_glass_penalty = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
 	goods_output_glass_mult = -0.01
 }
+# Antimatter, a place good (ebase_ground.PLACE_GOODS): only Io keeps it, so its mix is
+# never above 0 and it has no bonus.
+sr_ebase_mix_antimatter_penalty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	goods_output_antimatter_mult = -0.01
+}
 
 # ======= Space Race - After the race: Commercial Space Industry
 # Once a country has nothing left to race for (sr_space_race_concluded), the

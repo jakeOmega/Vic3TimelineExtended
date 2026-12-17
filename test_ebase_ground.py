@@ -95,13 +95,14 @@ class Basket(unittest.TestCase):
 
     def test_mining_methods_are_those_within_the_seven_goods(self):
         self.assertEqual(list(self.mining), [pm for pm, m in self.methods.items()
-                                             if set(m.outputs) <= set(eg.GOODS)])
+                                             if set(m.outputs) <= set(eg.MIX_GOODS)])
 
     def test_method_goods_are_the_seven_and_the_mining_inputs(self):
         goods = eg.method_goods()
         self.assertEqual(goods[:len(eg.GOODS)], eg.GOODS)
         inputs = {g for m in self.mining.values() for g in m.inputs}
-        self.assertEqual(set(goods), set(eg.GOODS) | inputs)
+        place_goods = {g for m in self.mining.values() for g in m.outputs if g in eg.PLACE_GOODS}
+        self.assertEqual(set(goods), set(eg.GOODS) | inputs | place_goods)
         for g in goods:
             with self.subTest(good=g):
                 self.assertGreater(eg.good_base_price(g), 0)
@@ -125,7 +126,8 @@ class Basket(unittest.TestCase):
     def test_mining_methods_share_the_basket(self):
         basket = eg.shares(eg.BASKET)
         for pm, m in self.mining.items():
-            shares = eg.shares(m.outputs)
+            # the basket's goods: a place good (eg.PLACE_GOODS) is outside it
+            shares = eg.shares({g: q for g, q in m.outputs.items() if g in eg.GOODS})
             self.assertEqual(set(shares), set(eg.GOODS), pm)
             for g in eg.GOODS:
                 with self.subTest(pm=pm, good=g):
@@ -133,11 +135,13 @@ class Basket(unittest.TestCase):
 
     def test_every_type_earns_base_profit_at_base_prices(self):
         for pm, m in self.mining.items():
-            base = self._value(m.outputs) - self._value(m.inputs)
+            # a place good (eg.PLACE_GOODS) is outside the zero-sum, so left out
+            outputs = {g: q for g, q in m.outputs.items() if g in eg.GOODS}
+            base = self._value(outputs) - self._value(m.inputs)
             for t in eg.TYPES:
                 with self.subTest(pm=pm, type=t):
                     typed = sum(qty * eg.good_base_price(g) * (1 + eg.mix(t)[g])
-                                for g, qty in m.outputs.items()) - self._value(m.inputs)
+                                for g, qty in outputs.items()) - self._value(m.inputs)
                     self.assertLessEqual(abs(typed - base), 0.001 * abs(base))
 
     def test_regolith_output_value_is_unchanged(self):
@@ -486,7 +490,7 @@ class Month(unittest.TestCase):
                 self.assertAlmostEqual(d[g], eg.mix("rocky")[g], delta=1e-12)
 
     def test_no_levels_no_mix(self):
-        self.assertEqual(eg.mix_now(eg.BaseState()), (0.0, {g: 0.0 for g in eg.GOODS}))
+        self.assertEqual(eg.mix_now(eg.BaseState()), (0.0, {g: 0.0 for g in eg.MIX_GOODS}))
 
     def test_switching_off_keeps_where_the_levels_are(self):
         """Each target is what the place will hold once every blockade has returned (the

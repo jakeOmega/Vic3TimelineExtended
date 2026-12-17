@@ -984,8 +984,8 @@ class Plan:
 
     def compatible_versions(self) -> list[int]:
         """The earlier versions the present numbering strictly extends (cfg.COMPATIBLE_VERSIONS: each with the count
-        of laws it numbered; cfg.COMPATIBLE_RESEARCH_APPENDED, cfg.COMPATIBLE_GOODS_APPENDED and
-        cfg.COMPATIBLE_SECTOR_TECHS_APPENDED: how many of each appended list it numbered, none when unlisted), each
+        of laws it numbered; cfg.COMPATIBLE_RESEARCH_APPENDED, cfg.COMPATIBLE_GOODS_APPENDED,
+        cfg.COMPATIBLE_SECTOR_TECHS_APPENDED and cfg.COMPATIBLE_BUILDINGS_APPENDED: how many of each appended list it numbered, none when unlisted), each
         checked: the present lists with the laws and each appended list cut to those counts hash to it, so every other list is unchanged and laws and technologies were only appended to. An entry
         that is not is left out, so a save stamped with it is treated as any other old version (the safe side);
         test_gen_private_actors.py fails on such an entry in the mod's own tree, so it is dropped from the config too."""
@@ -1007,10 +1007,17 @@ class Plan:
             later = appended_techs - cfg.COMPATIBLE_SECTOR_TECHS_APPENDED.get(version, 0)
             return self.techs[:len(self.techs) - later] if later > 0 else self.techs
 
+        appended_buildings = sum(1 for b in self.buildings if b in cfg.BUILDINGS_APPENDED)
+
+        def buildings(version):
+            later = appended_buildings - cfg.COMPATIBLE_BUILDINGS_APPENDED.get(version, 0)
+            return self.buildings[:len(self.buildings) - later] if later > 0 else self.buildings
+
         return sorted(version for version, count in cfg.COMPATIBLE_VERSIONS.items()
                       if 0 < count <= len(self.laws) and version != current
                       and dataclasses.replace(self, laws=self.laws[:count], research=research(version),
-                                              goods=goods(version), techs=techs(version)).version()
+                                              goods=goods(version), techs=techs(version),
+                                              buildings=buildings(version)).version()
                       == version)
 
     def input_maker(self, building: str) -> str:
@@ -1243,7 +1250,9 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
     missing = {t.era for t in research} - set(era_costs)
     if missing:
         raise ValueError(f"eras with no technology_cost in {ERAS_FILE}: {sorted(missing)}")
-    buildings = tuple(sorted({b for s in sectors for b in s.buildings}))
+    listed = {b for s in sectors for b in s.buildings}
+    buildings = tuple(sorted(listed - set(cfg.BUILDINGS_APPENDED))
+                      + [b for b in cfg.BUILDINGS_APPENDED if b in listed])
     for ig in cfg.IG_BUSINESS:
         if ig not in igs:
             raise ValueError(f"IG_BUSINESS names {ig}, which is no interest group type")
