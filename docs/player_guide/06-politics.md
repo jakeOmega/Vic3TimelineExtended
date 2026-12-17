@@ -599,8 +599,9 @@ Division under Forced Heirship (one answer attaches Undivided Farm Succession)
 The Founder's Will under Freedom of Testation, The Hidden Estates under State
 as Universal Heir and The Empty Holding under Possession by Use. The Great
 Estates for Sale comes after 15 years of an estate duty, and The First Cohort
-once, five years after you attach the Birthright Endowment. Their answers move
-the score, a pop group or a modifier for up to ten years.
+once, five years after you attach the Birthright Endowment. At most one of
+them comes in a year. Their answers move the score, a pop group or a modifier
+for up to ten years.
 
 With Biological Immortality, Posthumous Title asks whether a
 person can outlive their estate. Recognizing continuity of title freezes
