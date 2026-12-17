@@ -184,12 +184,12 @@
   "zh": "殖民支持已拒绝"
  },
  "decol_support_colonial_empire_proposal_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month. [INITIATOR_COUNTRY.GetName] bears the cost.",
-  "zh": "[INITIATOR_COUNTRY.GetName]提出支持我们的殖民帝国。在支持持续期间，我们的[concept_colonial_stability]每月都会上升。成本由[INITIATOR_COUNTRY.GetName]承担。"
+  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls. [INITIATOR_COUNTRY.GetName] bears the cost.",
+  "zh": "[INITIATOR_COUNTRY.GetName]提出支持我们的殖民帝国。在支持持续期间，我们的[concept_colonial_stability]每月都会上升，我们的[concept_liberty_desire]下降。成本由[INITIATOR_COUNTRY.GetName]承担。"
  },
  "decol_support_colonial_empire_proposal_notification_effects_desc": {
-  "en": "If we accept, our [concept_colonial_stability] rises each month while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
-  "zh": "若我们接受，在支持持续期间，我们的[concept_colonial_stability]每月上升。[INITIATOR_COUNTRY.GetName]以金钱和更慢的[concept_infamy]衰减来支付这项支持。"
+  "en": "If we accept, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
+  "zh": "若我们接受，在支持持续期间，我们的[concept_colonial_stability]每月上升，我们的[concept_liberty_desire]下降。[INITIATOR_COUNTRY.GetName]以金钱和更慢的[concept_infamy]衰减来支付这项支持。"
  },
  "decol_support_colonial_empire_proposal_notification_name": {
   "en": "Offer of Colonial Support",
@@ -200,8 +200,8 @@
   "zh": "[SCOPE.sCountry('target_country').GetName]是我们的直接[concept_subject]国"
  },
  "decol_support_terms_subject_tt": {
-  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it.",
-  "zh": "[SCOPE.sCountry('target_country').GetName]的[concept_colonial_stability]每月最多提高#P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#!。支持力度在#V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#!个月内逐步增长至该数值。[concept_great_power]给出完整的#P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!。主要政权给出其中的#V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#!。其他任何宗主国给出其中的#V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#!。"
+  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it. The [concept_liberty_desire] of [SCOPE.sCountry('target_country').GetName] falls by #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! a week from the first month, whatever the overlord's rank.",
+  "zh": "[SCOPE.sCountry('target_country').GetName]的[concept_colonial_stability]每月最多提高#P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#!。支持力度在#V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#!个月内逐步增长至该数值。[concept_great_power]给出完整的#P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!。主要政权给出其中的#V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#!。其他任何宗主国给出其中的#V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#!。[SCOPE.sCountry('target_country').GetName]的[concept_liberty_desire]自第一个月起每周下降#P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#!，无论宗主国的国际地位如何。"
  },
  "decolonize_diplo_action": {
   "en": "Decolonize",

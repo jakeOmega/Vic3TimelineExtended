@@ -25876,12 +25876,12 @@
   "zh": "批准。这一行业在事实上已归他们所有，只差法律。"
  },
  "te_pa.1.b": {
-  "en": "We will neither grant it nor forbid what they do now.",
-  "zh": "我们既不批准，也不禁止他们现在的做法。"
+  "en": "Not now. The cartel goes on as it is.",
+  "zh": "现在不行。卡特尔维持现状。"
  },
  "te_pa.1.c": {
-  "en": "Refuse. No company holds a trade by right.",
-  "zh": "拒绝。没有哪家公司对某个行业享有当然之权。"
+  "en": "No. No company holds a trade by right.",
+  "zh": "不行。没有哪家公司对某个行业享有当然之权。"
  },
  "te_pa.1.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government for a monopoly charter. Its cartel already holds back supply in its trade and sets the price. A charter would make the cartel lawful and permanent, and give the company alone the right to build in its main line of business. Shopkeepers and small manufacturers, who pay the cartel's prices, have written to oppose it.",
@@ -25904,8 +25904,8 @@
   "zh": "我们会帮这家公司渡过难关。"
  },
  "te_pa.100.b": {
-  "en": "We will neither rescue it nor stand in its way.",
-  "zh": "我们既不救助，也不阻拦。"
+  "en": "Not now. We will neither rescue it nor stand in its way.",
+  "zh": "现在不行。我们既不救助，也不阻拦。"
  },
  "te_pa.100.c": {
   "en": "Let it fail. Its debts are not the public's.",
@@ -26176,12 +26176,12 @@
   "zh": "接下。我们会为这家公司争取权利。"
  },
  "te_pa.160.b": {
-  "en": "We will promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] for now.",
-  "zh": "目前我们不就[SCOPE.sState('te_pa_mv_target').GetOwner.GetName]作任何承诺。"
+  "en": "Not now. We promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] yet.",
+  "zh": "现在不行。我们暂不就[SCOPE.sState('te_pa_mv_target').GetOwner.GetName]作任何承诺。"
  },
  "te_pa.160.c": {
-  "en": "Refuse. We do not bargain abroad for one company's sake.",
-  "zh": "拒绝。我们不会为一家公司的缘故在国外讨价还价。"
+  "en": "No. We do not bargain abroad for one company's sake.",
+  "zh": "不行。我们不会为一家公司的缘故在国外讨价还价。"
  },
  "te_pa.160.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. When it asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], no $corporate_concessions$ article naming the company, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] was not our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
@@ -26240,12 +26240,12 @@
   "zh": "接下。法院将审理此案。"
  },
  "te_pa.2.b": {
-  "en": "We will not act on it for now.",
-  "zh": "目前我们不采取行动。"
+  "en": "Not now. We will not act on it yet.",
+  "zh": "现在不行。我们暂不采取行动。"
  },
  "te_pa.2.c": {
-  "en": "Refuse. The courts are not for settling quarrels over prices.",
-  "zh": "拒绝。法院不是解决价格纠纷的地方。"
+  "en": "No. The courts are not for settling quarrels over prices.",
+  "zh": "不行。法院不是解决价格纠纷的地方。"
  },
  "te_pa.2.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to sue [SCOPE.sCompany('te_pa_mv_target').GetName], whose cartel makes one of the goods [SCOPE.sCompany('te_pa_mv_firm').GetName] uses most and keeps its price high. The petitioners' directors say the cartel breaks the antitrust law, and want a court to break it. If we take the petition up, the suit is brought at once, and it costs us no approval with the cartel's backers.",
@@ -26292,12 +26292,12 @@
   "zh": "接下。公司已陈述了理由。"
  },
  "te_pa.4.b": {
-  "en": "We will promise nothing for now.",
-  "zh": "目前我们不作承诺。"
+  "en": "Not now. We promise nothing yet.",
+  "zh": "现在不行。我们暂不作承诺。"
  },
  "te_pa.4.c": {
-  "en": "Refuse. We will not do this for one company.",
-  "zh": "拒绝。我们不会为一家公司这样做。"
+  "en": "No. We will not do this for one company.",
+  "zh": "不行。我们不会为一家公司这样做。"
  },
  "te_pa.4.d_antitrust": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge that the law will be in force within five years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
@@ -26776,12 +26776,12 @@
   "zh": "答应他们的要求。"
  },
  "te_pa_org.5.b": {
-  "en": "We will neither grant it nor refuse it.",
-  "zh": "我们既不答应，也不拒绝。"
+  "en": "Not now. We will neither grant it nor refuse it yet.",
+  "zh": "现在不行。我们暂时既不答应，也不拒绝。"
  },
  "te_pa_org.5.c": {
-  "en": "Refuse the petition.",
-  "zh": "驳回请愿。"
+  "en": "No. The petition is refused.",
+  "zh": "不行。驳回这项请愿。"
  },
  "te_pa_org.5.d_demand": {
   "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within five years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",

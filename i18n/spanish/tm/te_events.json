@@ -25876,12 +25876,12 @@
   "es": "Concederla. El negocio ya es suyo en todo menos en la ley."
  },
  "te_pa.1.b": {
-  "en": "We will neither grant it nor forbid what they do now.",
-  "es": "No la concederemos ni prohibiremos lo que hacen ahora."
+  "en": "Not now. The cartel goes on as it is.",
+  "es": "Ahora no. El cártel sigue como está."
  },
  "te_pa.1.c": {
-  "en": "Refuse. No company holds a trade by right.",
-  "es": "Rechazarla. Ninguna compañía posee un negocio por derecho."
+  "en": "No. No company holds a trade by right.",
+  "es": "No. Ninguna compañía posee un negocio por derecho."
  },
  "te_pa.1.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government for a monopoly charter. Its cartel already holds back supply in its trade and sets the price. A charter would make the cartel lawful and permanent, and give the company alone the right to build in its main line of business. Shopkeepers and small manufacturers, who pay the cartel's prices, have written to oppose it.",
@@ -25904,8 +25904,8 @@
   "es": "Veremos a la compañía superar esta situación."
  },
  "te_pa.100.b": {
-  "en": "We will neither rescue it nor stand in its way.",
-  "es": "No la rescataremos ni nos interpondremos en su camino."
+  "en": "Not now. We will neither rescue it nor stand in its way.",
+  "es": "Ahora no. No la rescataremos ni nos interpondremos en su camino."
  },
  "te_pa.100.c": {
   "en": "Let it fail. Its debts are not the public's.",
@@ -26176,12 +26176,12 @@
   "es": "Atenderla. Conseguiremos los derechos para la compañía."
  },
  "te_pa.160.b": {
-  "en": "We will promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] for now.",
-  "es": "Por ahora no prometeremos nada sobre [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]."
+  "en": "Not now. We promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] yet.",
+  "es": "Ahora no. Aún no prometemos nada sobre [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]."
  },
  "te_pa.160.c": {
-  "en": "Refuse. We do not bargain abroad for one company's sake.",
-  "es": "Rechazarla. No negociamos en el exterior por una sola compañía."
+  "en": "No. We do not bargain abroad for one company's sake.",
+  "es": "No. No negociamos en el exterior por una sola compañía."
  },
  "te_pa.160.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. When it asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], no $corporate_concessions$ article naming the company, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] was not our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
@@ -26240,12 +26240,12 @@
   "es": "Atenderla. El tribunal verá el caso."
  },
  "te_pa.2.b": {
-  "en": "We will not act on it for now.",
-  "es": "Por ahora no actuaremos."
+  "en": "Not now. We will not act on it yet.",
+  "es": "Ahora no. Aún no actuaremos."
  },
  "te_pa.2.c": {
-  "en": "Refuse. The courts are not for settling quarrels over prices.",
-  "es": "Rechazarla. Los tribunales no están para zanjar disputas de precios."
+  "en": "No. The courts are not for settling quarrels over prices.",
+  "es": "No. Los tribunales no están para zanjar disputas de precios."
  },
  "te_pa.2.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to sue [SCOPE.sCompany('te_pa_mv_target').GetName], whose cartel makes one of the goods [SCOPE.sCompany('te_pa_mv_firm').GetName] uses most and keeps its price high. The petitioners' directors say the cartel breaks the antitrust law, and want a court to break it. If we take the petition up, the suit is brought at once, and it costs us no approval with the cartel's backers.",
@@ -26292,12 +26292,12 @@
   "es": "Atenderla. La compañía ha expuesto bien su caso."
  },
  "te_pa.4.b": {
-  "en": "We will promise nothing for now.",
-  "es": "Por ahora no prometeremos nada."
+  "en": "Not now. We promise nothing yet.",
+  "es": "Ahora no. Aún no prometemos nada."
  },
  "te_pa.4.c": {
-  "en": "Refuse. We will not do this for one company.",
-  "es": "Rechazarla. No haremos esto por una sola compañía."
+  "en": "No. We will not do this for one company.",
+  "es": "No. No haremos esto por una sola compañía."
  },
  "te_pa.4.d_antitrust": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge that the law will be in force within five years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
@@ -26776,12 +26776,12 @@
   "es": "Conceder lo que piden."
  },
  "te_pa_org.5.b": {
-  "en": "We will neither grant it nor refuse it.",
-  "es": "No lo concederemos ni lo rechazaremos."
+  "en": "Not now. We will neither grant it nor refuse it yet.",
+  "es": "Ahora no. Aún no lo concederemos ni lo rechazaremos."
  },
  "te_pa_org.5.c": {
-  "en": "Refuse the petition.",
-  "es": "Rechazar la petición."
+  "en": "No. The petition is refused.",
+  "es": "No. Se rechaza la petición."
  },
  "te_pa_org.5.d_demand": {
   "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within five years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",

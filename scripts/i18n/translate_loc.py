@@ -69,7 +69,7 @@ DEV_ONLY_FILES = {"te_debug_tax_l_english.yml"}
 COUNTRY_FORMS = {"german": ("NOM", "GEN", "DAT", "AKK", "VON", "IN", "NACH")}
 
 # The translation-memory field holding each language's text.
-TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru", "simp_chinese": "zh"}
+TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru", "simp_chinese": "zh", "japanese": "ja"}
 
 
 def country_forms(language: str) -> tuple[str, ...]:
@@ -390,8 +390,10 @@ def markup_profile(value: str) -> dict[str, Counter]:
 
 # The range of translated/English length (in characters) that passes without a
 # warning. Chinese writes a word in one or two characters, so its text runs
-# about a third the length of the English.
-LENGTH_RATIO = {"simp_chinese": (0.12, 1.0)}
+# about a third the length of the English. Japanese, with its kana endings,
+# runs a little longer: vanilla's Japanese is 0.16 to 1.1 times its English
+# for 99% of lines.
+LENGTH_RATIO = {"simp_chinese": (0.12, 1.0), "japanese": (0.15, 1.2)}
 
 
 def check_translation(en: str, translated: str, language: str = "german") -> tuple[list[str], list[str]]:
@@ -440,7 +442,7 @@ THOUSANDS_SEPARATOR = {
     "french": " ", "spanish": " ", "polish": " ", "russian": " ",
 }
 # Languages whose official loc mostly writes 10%, not 10 %.
-CLOSED_PERCENT = {"german", "spanish", "russian", "simp_chinese"}
+CLOSED_PERCENT = {"german", "spanish", "russian", "simp_chinese", "japanese"}
 _MARKUP = re.compile(r"\[[^\[\]]*\]|\$[^$]*\$|#[a-zA-Z_]+(?::\S*)?|@\w+!")
 _EN_DECIMAL = re.compile(r"(?<![\w.,])\d+\.\d+(?![.,]?\d)")
 _EN_THOUSANDS = re.compile(r"(?<![\w.,])\d{1,3}(?:,\d{3})+(?![.,]?\d)")
@@ -492,13 +494,14 @@ def localize_numbers(en: str, translated: str, language: str) -> str:
 # (outer open, outer close, inner open, inner close) as the official
 # translation writes them.
 QUOTES = {"german": ("„", "“", "‚", "‘"), "spanish": ("«", "»", "“", "”"), "russian": ("«", "»", "„", "“"),
-          "simp_chinese": ("“", "”", "‘", "’")}
+          "simp_chinese": ("“", "”", "‘", "’"), "japanese": ("「", "」", "『", "』")}
 # The marks a translator may type to open and to close a quotation. German's
 # “ closes („…“) where Spanish's opens (“…”); Spanish leaves out ‘’, since
 # its ’ is an apostrophe. Russian nests „…“ inside «…», so its “ closes too.
-# Chinese writes “…” with ‘…’ inside, as the base game does.
+# Chinese writes “…” with ‘…’ inside, as the base game does; Japanese writes
+# 「…」 with 『…』 inside, as its base game does.
 QUOTE_MARKS = {"german": ("„‚", "“”‘"), "spanish": ("«“", "»”"), "russian": ("«„", "»“”"),
-               "simp_chinese": ("“‘", "”’")}
+               "simp_chinese": ("“‘", "”’"), "japanese": ("「『", "」』")}
 
 
 def localize_quotes(value: str, language: str) -> str:
@@ -1203,9 +1206,9 @@ def cmd_prompt(args) -> int:
 # Russian inflects a short noun in its last letter (силы, сил; игра, игру), so
 # a four-letter stem would miss the other cases.
 MIN_STEM = {"ru": 3}
-# Chinese doesn't inflect, and \w+ reads a whole Chinese clause as one word:
-# its renderings must appear as written.
-UNINFLECTED = {"zh"}
+# Chinese and Japanese don't inflect nouns, and \w+ reads a whole clause as
+# one word: their renderings must appear as written.
+UNINFLECTED = {"zh", "ja"}
 
 
 def load_accepted(language: str) -> dict[str, dict[str, str]]:

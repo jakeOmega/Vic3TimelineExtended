@@ -260,8 +260,8 @@
   "zh": "反物质发动机"
  },
  "pm_antimatter_facility": {
-  "en": "Antimatter Containment Facility",
-  "zh": "反物质约束设施"
+  "en": "Accelerator Synthesis",
+  "zh": "加速器合成"
  },
  "pm_antimatter_facility_construction_fast": {
   "en": "[concept_antimatter_facility] Construction (1 year)",
@@ -278,6 +278,34 @@
  "pm_antimatter_facility_construction_slow": {
   "en": "[concept_antimatter_facility] Construction (4 years)",
   "zh": "[concept_antimatter_facility]建造（4年）"
+ },
+ "pm_antimatter_facility_desc": {
+  "en": "Particle accelerators smash protons into targets, and magnetic traps catch the few antiprotons that come out. Nearly all the Electricity goes into the beam.",
+  "zh": "粒子加速器将质子撞向靶材，磁阱捕获其中产生的少量反质子。几乎所有电力都用在粒子束上。"
+ },
+ "pm_antimatter_facility_synthesis_rings": {
+  "en": "Orbital Synthesis Rings",
+  "zh": "轨道合成环"
+ },
+ "pm_antimatter_facility_synthesis_rings_desc": {
+  "en": "Accelerator rings in orbit, lifted by the Space Elevator, run longer and hotter than any on the ground. A level makes 180 Antimatter a week, for more Electricity and some Launch Capacity.",
+  "zh": "轨道上的加速器环由太空电梯送上去，比任何地面设施运行得更久、温度更高。每个等级每周生产180单位反物质，消耗更多电力，并占用一些发射能力。"
+ },
+ "pm_antimatter_tugs_building_space_mine": {
+  "en": "Antimatter Tugs",
+  "zh": "反物质拖船"
+ },
+ "pm_antimatter_tugs_building_space_mine_desc": {
+  "en": "Antimatter-driven tugs make the same transfers on a sliver of the propellant, so even less of it has to be launched from Earth.",
+  "zh": "反物质驱动的拖船只需极少的推进剂就能完成同样的转运，因此需要从地球发射的推进剂更少。"
+ },
+ "pm_antimatter_upper_stages": {
+  "en": "Antimatter Upper Stages",
+  "zh": "反物质上面级"
+ },
+ "pm_antimatter_upper_stages_desc": {
+  "en": "Fusion craft fitted with an antimatter upper stage carry far more to orbit on each flight, burning a milligram of Antimatter apiece.",
+  "zh": "装有反物质上面级的聚变飞行器，每次飞行能向轨道运送多得多的货物，每次燃烧一毫克反物质。"
  },
  "pm_antimatter_warhead_plant": {
   "en": "Antimatter Warhead Plant",
@@ -430,6 +458,14 @@
  "pm_base_building_aneutronic_fusion_power_desc": {
   "en": "Proton-boron reactors release charged particles instead of neutrons, and their current is drawn straight from the plasma. With no turbines to drive and almost nothing to shield, they need few engines, little lead and a smaller crew, and they leave no radioactive waste.",
   "zh": "质子-硼反应堆释放的是带电粒子而非中子，其电流直接从等离子体中引出。由于无需驱动涡轮，几乎也无需屏蔽，它们只需很少的发动机、很少的铅和较小的人手，而且不产生放射性废料。"
+ },
+ "pm_base_building_antimatter_catalyzed_fusion_power": {
+  "en": "Antimatter-Catalyzed Fusion",
+  "zh": "反物质催化聚变"
+ },
+ "pm_base_building_antimatter_catalyzed_fusion_power_desc": {
+  "en": "A few micrograms of antiprotons set off each pulse, so the aneutronic reactors burn hotter and denser. A level makes 20,000 Electricity a week for 4 Antimatter.",
+  "zh": "几微克反质子引发每一次脉冲，使无中子聚变反应堆燃烧得更热、更致密。一个等级每周产出20,000电力，消耗4单位反物质。"
  },
  "pm_base_building_compact_modular_fusion_power": {
   "en": "Compact Fusion Power",
@@ -7634,6 +7670,14 @@
  "pm_orbital_battlestation": {
   "en": "Orbital Battlestation",
   "zh": "轨道战斗空间站"
+ },
+ "pm_orbital_battlestation_antimatter_lance": {
+  "en": "Antimatter Lance",
+  "zh": "反物质长矛"
+ },
+ "pm_orbital_battlestation_antimatter_lance_desc": {
+  "en": "A beam of antiprotons fired from orbit. The Battlestation strikes harder and stops more warheads, and it burns Antimatter to do it.",
+  "zh": "从轨道发射的反质子束。战斗空间站打击更猛，拦截的弹头更多，而代价是消耗反物质。"
  },
  "pm_orbital_battlestation_construction_fast": {
   "en": "Orbital Battlestation Construction (1 year)",

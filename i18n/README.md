@@ -7,7 +7,7 @@ The mod is written in English. `localization/english/` is the only loc the repo 
 
 None of the generated `.yml` is committed. The translation memory is.
 
-Four languages have one: German (`german/`), Spanish (`spanish/`), Russian (`russian/`) and Simplified Chinese (`simp_chinese/`), all machine-translated.
+Five languages have one: German (`german/`), Spanish (`spanish/`), Russian (`russian/`), Simplified Chinese (`simp_chinese/`) and Japanese (`japanese/`), all machine-translated.
 
 ## What's here
 
@@ -22,14 +22,14 @@ Four languages have one: German (`german/`), Spanish (`spanish/`), Russian (`rus
 
 `scripts/i18n/translate_loc.py` keeps what differs between languages in four tables, each taken from what the base game's own loc does in that language (issue #566 has the survey):
 
-| Table | German | Spanish | Russian | Simplified Chinese |
-|---|---|---|---|---|
-| `TM_FIELDS`: the TM field, and `--field`'s default | `de` | `es` | `ru` | `zh` |
-| `COUNTRY_FORMS`: declined country names, reached through `GetAltName('<FORM>')` | seven forms per name (`NOM` … `NACH`), translated in the glossary chunk | none: names stay `GetName`, and merge rejects a `GetAltName` | none for now, as for Spanish: vanilla declines (`RU_CL_RP` …, issue #566), but the first run had no game files to read its forms from, so the brief phrases around the name («страна X») | none: Chinese doesn't decline |
-| `QUOTES`, `QUOTE_MARKS`: the marks merge rewrites the English's `\"…\"` and a stray `"` into | „…“ with ‚…‘ inside | «…» with “…” inside | «…» with „…“ inside | “…” with ‘…’ inside, as vanilla |
-| `THOUSANDS_SEPARATOR`, `CLOSED_PERCENT`: what merge writes for 1,000, and whether 10 % closes up | 1.000, 10% | 1 000 with a no-break space, 10% | 1 000 with a no-break space, 10% | no entry: merge leaves 2.5 and 1,000 as written, as Chinese reads them; the brief asks for 10% |
+| Table | German | Spanish | Russian | Simplified Chinese | Japanese |
+|---|---|---|---|---|---|
+| `TM_FIELDS`: the TM field, and `--field`'s default | `de` | `es` | `ru` | `zh` | `ja` |
+| `COUNTRY_FORMS`: declined country names, reached through `GetAltName('<FORM>')` | seven forms per name (`NOM` … `NACH`), translated in the glossary chunk | none: names stay `GetName`, and merge rejects a `GetAltName` | none for now, as for Spanish: vanilla declines (`RU_CL_RP` …, issue #566), but the first run had no game files to read its forms from, so the brief phrases around the name («страна X») | none: Chinese doesn't decline | none: Japanese marks case with particles after the name (の, を, に) |
+| `QUOTES`, `QUOTE_MARKS`: the marks merge rewrites the English's `\"…\"` and a stray `"` into | „…“ with ‚…‘ inside | «…» with “…” inside | «…» with „…“ inside | “…” with ‘…’ inside, as vanilla | 「…」 with 『…』 inside, as vanilla |
+| `THOUSANDS_SEPARATOR`, `CLOSED_PERCENT`: what merge writes for 1,000, and whether 10 % closes up | 1.000, 10% | 1 000 with a no-break space, 10% | 1 000 with a no-break space, 10% | no entry: merge leaves 2.5 and 1,000 as written, as Chinese reads them; the brief asks for 10% | 10% closes up; 1,000 and 2.5 left as written |
 
-Chinese also has a row in two smaller tables: `LENGTH_RATIO` (a translation may run from 0.12 to 1.0 times the English's length, against 0.6 to 2.2 for the others) and `UNINFLECTED` (`check-terms` looks for a rendering whole, with no stems). A new language needs a row in each table it differs in, a `BRIEF.md` (copy the nearest one and rewrite its grammar, number, quote and voice sections against the base game's loc in that language), and an empty `terms.json`. Pass `--language <folder>` to every command below; the default is German.
+Chinese and Japanese also have a row in two smaller tables: `LENGTH_RATIO` (a translation may run from 0.12 to 1.0 times the English's length in Chinese and 0.15 to 1.2 in Japanese, against 0.6 to 2.2 for the others) and `UNINFLECTED` (`check-terms` looks for a rendering whole, with no stems). A new language needs a row in each table it differs in, a `BRIEF.md` (copy the nearest one and rewrite its grammar, number, quote and voice sections against the base game's loc in that language), and an empty `terms.json`. Pass `--language <folder>` to every command below; the default is German.
 
 ## When the English changes
 
@@ -174,6 +174,15 @@ The Simplified Chinese run (December 2026, before the release) translated the wh
 - **The display-text scan must allow a space after the comma.** `Concept('id', 'text')` and `Concept('id','text')` both occur; a regex for only the second found 9 English display texts, one for both found 40 more.
 - **A review of `check-terms`' flags afterwards (2026-12-14) corrected 75 lines.** Extraplanetary Mine Room, room as capacity, was 外星矿井舱室, a mine-shaft cabin, in the glossary and ten lines; it is now 外星矿场空间. Module was 模块 in 123 lines and 舱段 in 35, the concept's name included; it is 模块 throughout (Colony Module 殖民模块). Covert operations asked for 老练 tradecraft, the Veteran tier's name, where the English means Seasoned (训练有素). Fifteen lines spelled out GDP, which vanilla and 173 of the mod's lines keep. The rest were single slips: Rate Target, Launch Capacity, Peasants, Relief Works, General Assembly, International Standing. Every fix was a word swap, so a script wrote the correction part (`prepare-fixes --key-note`, then `merge`).
 - **Not checked without the game:** the regional bloc names, assembled from parts in English order, which Chinese reads in the same order; and whether the game's Chinese font draws every character the agents used.
+
+The Japanese run (2026-12-17) followed the Chinese one, in the same kind of container with the base game's Japanese loc (`VIC3_BASE_GAME=/home/user/vic3`), and in the same pass the four other languages were brought to 0 missing and 0 stale (Chinese had 10,761 culture-merge copies missing, expanded from 153 examples). Japanese came to 60,014 keys, about 945,000 English words. `terms.json` was seeded from vanilla's Japanese (POP, 利益集団, 勢力ブロック, 列強, 州, 権力, 正当性, 施設, 方式 …), then given the multi-word mod terms the Chinese and Russian lists share, translated by one agent. The names (5,800 names and labels) went out as nine chunks; `prepare --templates te_ timeline_extended` cut 71 content chunks, whose 2,083 examples stood for 24,688 copies. Sonnet agents went eight at a time with a list of settled terms appended to each prompt. Merge rejected about 60 lines, fixed by hand. `expand` left 2 copies out, written by hand. What the run adds:
+
+- **Japanese needs its own row in the four tables.** 「」 quotes with 『』 inside, 10% closed up, `LENGTH_RATIO` 0.15 to 1.2 (vanilla's Japanese runs 0.16 to 1.1 of its English for 99% of lines), and `UNINFLECTED`.
+- **The agents wrote `$te_pa_system_name$` for "Private Actors"** inside lines that already had it, or where the English has the words; merge rejects the extra reference. The brief now says to write 民間勢力. They also repeated a `$key$` or `[..GetName]` where Japanese reads a second mention; the fixes say 同国, 同社 or the plain word.
+- **Template examples carry English concept display texts into every copy.** 135 copies had `Concept('id', 'English')`; a scan after `expand` replaced each with the concept's Japanese name.
+- **A late glossary addition finds splits fast.** Adding the Private Actors and covert labels (姿勢, 責任, 受給資格あり, トラブル, 関与度, 捜査圧力, 露見度, 既得権化 …) to `terms.json` raised `check-terms` to 146 lines; one correction agent fixed 127 and left 15 that use the word in its ordinary sense (the climate's heat, "Trouble in" a place, military entrenchment), which `check-terms` still lists.
+- **Reference-only generated names in Japanese order** use の: `$company_X$の$te_pa_holding_town$`, `$building_X$の$te_pa_cut_word$`, `$building_X$の[concept_throughput]`, and `$movement_X_short$$te_pa_mv_word$` with no particle.
+- **Not checked without the game:** whether the game's Japanese font draws every kanji used (気閘 was swapped for エアロック for that reason), and whether panels sized for English look sparse.
 
 `merge` also drops every TM entry, in every file, whose key the English no longer has. In a feature branch that translates only its own files (`prepare --files te_tax`), revert the other TM files it pruned (`git checkout -- i18n/<language>/tm/<file>.json`) so the pruning lands with a translation pass instead.
 

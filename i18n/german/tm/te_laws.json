@@ -176,8 +176,8 @@
   "de": "Creative Commons"
  },
  "law_creative_commons_desc": {
-  "en": "Intellectual property protection is based on a Creative Commons philosophy, which encourages sharing and collaboration. Creators can choose from various licenses to determine how their works may be used, adapted, or redistributed by others.",
-  "de": "Der Schutz geistigen Eigentums beruht auf der Philosophie von Creative Commons, die Teilen und Zusammenarbeit fördert. Urheber können aus verschiedenen Lizenzen wählen, um festzulegen, wie ihre Werke von anderen genutzt, bearbeitet oder weiterverbreitet werden dürfen."
+  "en": "Copyright is short and full of exceptions, and the works the state pays for, from textbooks to broadcasts, are released for anyone to share and adapt. Patents are granted and enforced as usual.",
+  "de": "Das Urheberrecht ist kurz und voller Ausnahmen, und die vom Staat bezahlten Werke, von Schulbüchern bis zu Sendungen, werden zum Teilen und Bearbeiten für alle freigegeben. Patente werden wie üblich erteilt und durchgesetzt."
  },
  "law_decentralized_cryptocurrency": {
   "en": "Decentralized Cryptocurrency",
@@ -768,12 +768,12 @@
   "de": "Der Staat hat keine Politik zur Steuerung globaler digitaler Netzwerke."
  },
  "law_no_ip_protection": {
-  "en": "No IP Protection",
-  "de": "Kein Schutz geistigen Eigentums"
+  "en": "Minimal IP Protection",
+  "de": "Minimaler Schutz geistigen Eigentums"
  },
  "law_no_ip_protection_desc": {
-  "en": "Intellectual property is not recognized or protected, allowing for open creation, distribution, and use of inventions, artistic works, and other forms of intellectual property without legal consequences or restrictions.",
-  "de": "Geistiges Eigentum wird weder anerkannt noch geschützt, sodass Erfindungen, künstlerische Werke und andere Formen geistigen Eigentums frei geschaffen, verbreitet und genutzt werden können, ohne rechtliche Folgen oder Beschränkungen."
+  "en": "Patents, copyrights and trademarks are weak or absent. Terms are short, registration is costly and the courts seldom act on infringement, so what one firm invents or publishes, its rivals copy freely.",
+  "de": "Patente, Urheberrechte und Marken sind schwach oder fehlen. Die Fristen sind kurz, die Anmeldung ist teuer, und die Gerichte gehen selten gegen Verstöße vor, sodass Rivalen frei kopieren, was ein Unternehmen erfindet oder veröffentlicht."
  },
  "law_no_ministry_of_commerce": {
   "en": "No Ministry of Commerce",
@@ -932,8 +932,8 @@
   "de": "Open-Source-Innovation"
  },
  "law_open_source_innovation_desc": {
-  "en": "Intellectual property protection is geared towards fostering innovation and collaboration, with a focus on open-source [Concept('concept_power_bloc_principle', 'principles')]. Creators are encouraged to share their work, while still retaining certain rights and receiving recognition for their contributions.",
-  "de": "Der Schutz geistigen Eigentums ist darauf ausgerichtet, Innovation und Zusammenarbeit zu fördern, mit Schwerpunkt auf Open-Source-[Concept('concept_power_bloc_principle', 'Prinzipien')]. Urheber werden ermutigt, ihre Arbeit zu teilen, behalten dabei aber bestimmte Rechte und erhalten Anerkennung für ihre Beiträge."
+  "en": "Patents are narrow and easily licensed. The state can compel a holder to license a medicine or a machine, software cannot be patented, and the research it funds is published openly. Copyright is protected as usual.",
+  "de": "Patente sind eng gefasst und leicht lizenzierbar. Der Staat kann einen Inhaber zwingen, ein Medikament oder eine Maschine zu lizenzieren, Software kann nicht patentiert werden, und die von ihm finanzierte Forschung wird offen veröffentlicht. Das Urheberrecht wird wie üblich geschützt."
  },
  "law_open_weights": {
   "en": "Open Weights",
