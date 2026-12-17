@@ -412,7 +412,7 @@ def daily_left_out(tests, diff):
 SHARD_WEIGHTS: dict[str, float] = {
     # 2026-12-15: the 25 slowest files of the 2026-12-14 daily run's Python 3.12 job (its "slowest 40 files"; 815
     # files, 6,962 s in all). The suite's other 790 files averaged about 4.6 s there.
-    "test_nation_tab.py": 411.0,
+    "test_nation_tab.py": 60.0,         # 411 s before #2364 read the tree once; scaled by the local 263 s -> 38 s
     "test_pa_actor_reach.py": 306.0,
     "test_econ_growth_sim.py": 176.0,
     "test_launch_windows.py": 164.0,
@@ -425,7 +425,7 @@ SHARD_WEIGHTS: dict[str, float] = {
     "test_space_fleets.py": 108.0,
     "test_private_actors_giants.py": 105.0,
     "test_journal_map_scales.py": 105.0,
-    "test_journal_map_modes.py": 104.0,
+    "test_journal_map_modes.py": 26.0,  # 104 s before #2364; scaled by the local 68 s -> 17 s
     "test_culture_merge_entries.py": 98.0,
     "test_gen_non_english_loc.py": 96.0,
     "test_demographics_fixed_point.py": 88.0,
