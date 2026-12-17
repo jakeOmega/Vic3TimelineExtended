@@ -18852,7 +18852,7 @@ pm_space_colony_vacation = {
 # of antimatter a level (antimatter phase 2, 2026-12-17) is Io's antiproton harvest: only
 # levels working at Io keep it, every other place loses it to
 # sr_ebase_mix_antimatter_penalty (ebase_ground.PLACE_GOODS), so the figures above leave
-# it out.
+# it out; Io's profit a level counts it (ebase_ground.place_terms).
 pm_self_replicating_miners = {
 	texture = "gfx/interface/icons/production_method_icons/pm_self_replicating_miners.dds"
 

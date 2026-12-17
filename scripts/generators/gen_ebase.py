@@ -156,6 +156,19 @@ def at(fam: str, k: str) -> str:
     return f"{fam}_at_{k}"
 
 
+def place_good_places() -> list[tuple[int, str]]:
+    """The places (places()) that keep a place good (ebase_ground.place_terms)."""
+    return [(i, k) for i, k in places() if eg.place_terms(k)]
+
+
+def _own_goods(k: str) -> str:
+    """A place's profit a level's own-goods term, (1 + grade) x sr_eb_place_margin_<k>,
+    or nothing for a place that keeps no place good."""
+    if not eg.place_terms(k):
+        return ""
+    return f" add = {{ value = sr_eb_place_margin_{k} multiply = {100 + grade_pct(k)} divide = 100 }}"
+
+
 def _cut_inputs(pm: str) -> tuple[str, ...]:
     """The inputs of mining method `pm` that the building's other method groups cut."""
     return tuple(g for g in eg.cut_goods() if g in eg.mining_methods()[pm].inputs)
@@ -236,10 +249,20 @@ def render_values() -> str:
                            f"multiply = {levels} }}")
         out += ["\tdivide = sr_eb_mining_divisor", "}"]
     out += ["",
-            "# ---- Each place's profit a level a week (§ 8.3): (1 + grade) x its type's margin ----"]
+            "# ---- A place's own goods (ebase_ground.place_terms): a level's value a week at grade 0",
+            "# of the place goods it keeps (Io's antimatter), at our market's price, terms as above ----"]
+    for _, k in place_good_places():
+        out += [f"sr_eb_place_margin_{k} = {{", "\tvalue = 0"]
+        for pm, row in eg.place_terms(k).items():
+            out += [f"\tadd = {{ value = sr_eb_price_rel_{g} add = 1 multiply = {num(v)} multiply = sr_eb_levels_{pm} }}"
+                    for g, v in row.items()]
+        out += ["\tdivide = sr_eb_mining_divisor", "}"]
+    out += ["",
+            "# ---- Each place's profit a level a week (§ 8.3): (1 + grade) x its type's margin, plus",
+            "# (1 + grade) x its own goods for a place that keeps any ----"]
     for _, k in places():
         out.append(f"sr_eb_profit_{k} = {{ value = sr_eb_margin_{eg.GROUND[k]} "
-                   f"multiply = {100 + grade_pct(k)} divide = 100 }}")
+                   f"multiply = {100 + grade_pct(k)} divide = 100{_own_goods(k)} }}")
     out += ["",
             "# The yardstick (§ 8.3): our methods' profit a level at grade 0 and base prices,",
             "# weighted by their levels, the input cuts counted as in the margins. A move must gain",
@@ -431,7 +454,7 @@ def render_stored_profits() -> list[str]:
 
 def render_read_profits() -> list[str]:
     out = ["# The seven margins once (sr_eb_margin_<type>), then each place's profit a level,",
-           f"# (1 + grade) x its type's margin ({INPUTS}_p_<k>, as sr_eb_profit_<k> reads it); the",
+           f"# (1 + grade) x its type's margin, plus its own goods ({INPUTS}_p_<k>, as sr_eb_profit_<k> reads it); the",
            f"# yardstick ({INPUTS}_yard) and the move's margin, {num(eg.MARGIN)} of it ({INPUTS}_margin); a",
            f"# level's profit past all of the room ({OVER_PROFIT}).",
            "sr_eb_read_profits = {"]
@@ -440,7 +463,8 @@ def render_read_profits() -> list[str]:
     margin = f"{{ value = {lv(yard)} multiply = {num(eg.MARGIN)} }}"
     out += [f"\t{_setl(yard, 'sr_eb_yardstick')}", f"\t{_setl(f'{INPUTS}_margin', margin)}"]
     for _, k in places():
-        profit = f"{{ value = {lv(f'{INPUTS}_m_{eg.GROUND[k]}')} multiply = {100 + grade_pct(k)} divide = 100 }}"
+        profit = (f"{{ value = {lv(f'{INPUTS}_m_{eg.GROUND[k]}')} multiply = {100 + grade_pct(k)} "
+                  f"divide = 100{_own_goods(k)} }}")
         out.append(f"\t{_setl(_inputs(k)[3], profit)}")
     # A level past all of the room: Mixed ground at the overflow grade (the totals and the
     # Base Room cell, § 9.1, § 9.3).
