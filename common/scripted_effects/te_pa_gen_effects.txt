@@ -112202,6 +112202,1022 @@ te_pa_gen_tariff_set = {
 	else_if = { limit = { var:$VAR$ ?= 67 } te_pa_tariff_set_good = { GOOD = wood LEVEL = $LEVEL$ } }
 }
 
+# Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds the
+# law table's number (a firm's petition, te_pa_pt_law). No to the law: barred for every actor, the put-offs
+# forgotten, the petitioner's extra Grievance, each other backer's Grievance and each opponent's Favor
+# (te_pa_moves_effects.txt).
+te_pa_gen_law_n_no = {
+	if = { limit = { var:$VAR$ ?= 1 } te_pa_no_law = { LAW = law_traditionalism } te_pa_no_firms = { LAW = law_traditionalism } te_pa_no_orgs = { LAW = law_traditionalism } }
+	else_if = { limit = { var:$VAR$ ?= 2 } te_pa_no_law = { LAW = law_interventionism } te_pa_no_firms = { LAW = law_interventionism } te_pa_no_orgs = { LAW = law_interventionism } }
+	else_if = { limit = { var:$VAR$ ?= 3 } te_pa_no_law = { LAW = law_agrarianism } te_pa_no_firms = { LAW = law_agrarianism } te_pa_no_orgs = { LAW = law_agrarianism } }
+	else_if = { limit = { var:$VAR$ ?= 4 } te_pa_no_law = { LAW = law_industry_banned } te_pa_no_firms = { LAW = law_industry_banned } te_pa_no_orgs = { LAW = law_industry_banned } }
+	else_if = { limit = { var:$VAR$ ?= 5 } te_pa_no_law = { LAW = law_extraction_economy } te_pa_no_firms = { LAW = law_extraction_economy } te_pa_no_orgs = { LAW = law_extraction_economy } }
+	else_if = { limit = { var:$VAR$ ?= 6 } te_pa_no_law = { LAW = law_laissez_faire } te_pa_no_firms = { LAW = law_laissez_faire } te_pa_no_orgs = { LAW = law_laissez_faire } }
+	else_if = { limit = { var:$VAR$ ?= 7 } te_pa_no_law = { LAW = law_cooperative_ownership } te_pa_no_firms = { LAW = law_cooperative_ownership } te_pa_no_orgs = { LAW = law_cooperative_ownership } }
+	else_if = { limit = { var:$VAR$ ?= 8 } te_pa_no_law = { LAW = law_command_economy } te_pa_no_firms = { LAW = law_command_economy } te_pa_no_orgs = { LAW = law_command_economy } }
+	else_if = { limit = { var:$VAR$ ?= 9 } te_pa_no_law = { LAW = law_no_workers_rights } te_pa_no_firms = { LAW = law_no_workers_rights } te_pa_no_orgs = { LAW = law_no_workers_rights } }
+	else_if = { limit = { var:$VAR$ ?= 10 } te_pa_no_law = { LAW = law_regulatory_bodies } te_pa_no_firms = { LAW = law_regulatory_bodies } te_pa_no_orgs = { LAW = law_regulatory_bodies } }
+	else_if = { limit = { var:$VAR$ ?= 11 } te_pa_no_law = { LAW = law_worker_protections } te_pa_no_firms = { LAW = law_worker_protections } te_pa_no_orgs = { LAW = law_worker_protections } }
+	else_if = { limit = { var:$VAR$ ?= 12 } te_pa_no_law = { LAW = law_child_labor_allowed } te_pa_no_firms = { LAW = law_child_labor_allowed } te_pa_no_orgs = { LAW = law_child_labor_allowed } }
+	else_if = { limit = { var:$VAR$ ?= 13 } te_pa_no_law = { LAW = law_restricted_child_labor } te_pa_no_firms = { LAW = law_restricted_child_labor } te_pa_no_orgs = { LAW = law_restricted_child_labor } }
+	else_if = { limit = { var:$VAR$ ?= 14 } te_pa_no_law = { LAW = law_compulsory_primary_school } te_pa_no_firms = { LAW = law_compulsory_primary_school } te_pa_no_orgs = { LAW = law_compulsory_primary_school } }
+	else_if = { limit = { var:$VAR$ ?= 15 } te_pa_no_law = { LAW = law_guild_system } te_pa_no_firms = { LAW = law_guild_system } te_pa_no_orgs = { LAW = law_guild_system } }
+	else_if = { limit = { var:$VAR$ ?= 16 } te_pa_no_law = { LAW = law_combination_acts } te_pa_no_firms = { LAW = law_combination_acts } te_pa_no_orgs = { LAW = law_combination_acts } }
+	else_if = { limit = { var:$VAR$ ?= 17 } te_pa_no_law = { LAW = law_anti_strike_laws } te_pa_no_firms = { LAW = law_anti_strike_laws } te_pa_no_orgs = { LAW = law_anti_strike_laws } }
+	else_if = { limit = { var:$VAR$ ?= 18 } te_pa_no_law = { LAW = law_right_to_associate } te_pa_no_firms = { LAW = law_right_to_associate } te_pa_no_orgs = { LAW = law_right_to_associate } }
+	else_if = { limit = { var:$VAR$ ?= 19 } te_pa_no_law = { LAW = law_corporatized_unions } te_pa_no_firms = { LAW = law_corporatized_unions } te_pa_no_orgs = { LAW = law_corporatized_unions } }
+	else_if = { limit = { var:$VAR$ ?= 20 } te_pa_no_law = { LAW = law_factory_councils } te_pa_no_firms = { LAW = law_factory_councils } te_pa_no_orgs = { LAW = law_factory_councils } }
+	else_if = { limit = { var:$VAR$ ?= 21 } te_pa_no_law = { LAW = law_no_ministry_of_labor } te_pa_no_firms = { LAW = law_no_ministry_of_labor } te_pa_no_orgs = { LAW = law_no_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 22 } te_pa_no_law = { LAW = law_pro_labor_ministry_of_labor } te_pa_no_firms = { LAW = law_pro_labor_ministry_of_labor } te_pa_no_orgs = { LAW = law_pro_labor_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 23 } te_pa_no_law = { LAW = law_pro_capital_ministry_of_labor } te_pa_no_firms = { LAW = law_pro_capital_ministry_of_labor } te_pa_no_orgs = { LAW = law_pro_capital_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 24 } te_pa_no_law = { LAW = law_guilds_chartered_monopolies } te_pa_no_firms = { LAW = law_guilds_chartered_monopolies } te_pa_no_orgs = { LAW = law_guilds_chartered_monopolies } }
+	else_if = { limit = { var:$VAR$ ?= 25 } te_pa_no_law = { LAW = law_freedom_of_contract } te_pa_no_firms = { LAW = law_freedom_of_contract } te_pa_no_orgs = { LAW = law_freedom_of_contract } }
+	else_if = { limit = { var:$VAR$ ?= 26 } te_pa_no_law = { LAW = law_trust_busting } te_pa_no_firms = { LAW = law_trust_busting } te_pa_no_orgs = { LAW = law_trust_busting } }
+	else_if = { limit = { var:$VAR$ ?= 27 } te_pa_no_law = { LAW = law_regulated_utilities } te_pa_no_firms = { LAW = law_regulated_utilities } te_pa_no_orgs = { LAW = law_regulated_utilities } }
+	else_if = { limit = { var:$VAR$ ?= 28 } te_pa_no_law = { LAW = law_dirigisme } te_pa_no_firms = { LAW = law_dirigisme } te_pa_no_orgs = { LAW = law_dirigisme } }
+	else_if = { limit = { var:$VAR$ ?= 29 } te_pa_no_law = { LAW = law_command_cooperative_economy } te_pa_no_firms = { LAW = law_command_cooperative_economy } te_pa_no_orgs = { LAW = law_command_cooperative_economy } }
+	else_if = { limit = { var:$VAR$ ?= 30 } te_pa_no_law = { LAW = law_unrestricted_extraction } te_pa_no_firms = { LAW = law_unrestricted_extraction } te_pa_no_orgs = { LAW = law_unrestricted_extraction } }
+	else_if = { limit = { var:$VAR$ ?= 31 } te_pa_no_law = { LAW = law_fossil_expansion_moratorium } te_pa_no_firms = { LAW = law_fossil_expansion_moratorium } te_pa_no_orgs = { LAW = law_fossil_expansion_moratorium } }
+	else_if = { limit = { var:$VAR$ ?= 32 } te_pa_no_law = { LAW = law_managed_fossil_phaseout } te_pa_no_firms = { LAW = law_managed_fossil_phaseout } te_pa_no_orgs = { LAW = law_managed_fossil_phaseout } }
+	else_if = { limit = { var:$VAR$ ?= 33 } te_pa_no_law = { LAW = law_unrestricted_automation } te_pa_no_firms = { LAW = law_unrestricted_automation } te_pa_no_orgs = { LAW = law_unrestricted_automation } }
+	else_if = { limit = { var:$VAR$ ?= 34 } te_pa_no_law = { LAW = law_robot_tax } te_pa_no_firms = { LAW = law_robot_tax } te_pa_no_orgs = { LAW = law_robot_tax } }
+	else_if = { limit = { var:$VAR$ ?= 35 } te_pa_no_law = { LAW = law_human_labor_quotas } te_pa_no_firms = { LAW = law_human_labor_quotas } te_pa_no_orgs = { LAW = law_human_labor_quotas } }
+	else_if = { limit = { var:$VAR$ ?= 36 } te_pa_no_law = { LAW = law_automation_dividend } te_pa_no_firms = { LAW = law_automation_dividend } te_pa_no_orgs = { LAW = law_automation_dividend } }
+	else_if = { limit = { var:$VAR$ ?= 37 } te_pa_no_law = { LAW = law_no_ip_protection } te_pa_no_firms = { LAW = law_no_ip_protection } te_pa_no_orgs = { LAW = law_no_ip_protection } }
+	else_if = { limit = { var:$VAR$ ?= 38 } te_pa_no_law = { LAW = law_creative_commons } te_pa_no_firms = { LAW = law_creative_commons } te_pa_no_orgs = { LAW = law_creative_commons } }
+	else_if = { limit = { var:$VAR$ ?= 39 } te_pa_no_law = { LAW = law_traditional_ip_protection } te_pa_no_firms = { LAW = law_traditional_ip_protection } te_pa_no_orgs = { LAW = law_traditional_ip_protection } }
+	else_if = { limit = { var:$VAR$ ?= 40 } te_pa_no_law = { LAW = law_strict_ip_protection } te_pa_no_firms = { LAW = law_strict_ip_protection } te_pa_no_orgs = { LAW = law_strict_ip_protection } }
+	else_if = { limit = { var:$VAR$ ?= 41 } te_pa_no_law = { LAW = law_open_source_innovation } te_pa_no_firms = { LAW = law_open_source_innovation } te_pa_no_orgs = { LAW = law_open_source_innovation } }
+	else_if = { limit = { var:$VAR$ ?= 42 } te_pa_no_law = { LAW = law_state_intellectual_property } te_pa_no_firms = { LAW = law_state_intellectual_property } te_pa_no_orgs = { LAW = law_state_intellectual_property } }
+	else_if = { limit = { var:$VAR$ ?= 43 } te_pa_no_law = { LAW = law_unregulated_banking } te_pa_no_firms = { LAW = law_unregulated_banking } te_pa_no_orgs = { LAW = law_unregulated_banking } }
+	else_if = { limit = { var:$VAR$ ?= 44 } te_pa_no_law = { LAW = law_free_mutual_banking } te_pa_no_firms = { LAW = law_free_mutual_banking } te_pa_no_orgs = { LAW = law_free_mutual_banking } }
+	else_if = { limit = { var:$VAR$ ?= 45 } te_pa_no_law = { LAW = law_universal_banking_light_prudence } te_pa_no_firms = { LAW = law_universal_banking_light_prudence } te_pa_no_orgs = { LAW = law_universal_banking_light_prudence } }
+	else_if = { limit = { var:$VAR$ ?= 46 } te_pa_no_law = { LAW = law_prudential_narrow_banking } te_pa_no_firms = { LAW = law_prudential_narrow_banking } te_pa_no_orgs = { LAW = law_prudential_narrow_banking } }
+	else_if = { limit = { var:$VAR$ ?= 47 } te_pa_no_law = { LAW = law_directed_credit_development_banks } te_pa_no_firms = { LAW = law_directed_credit_development_banks } te_pa_no_orgs = { LAW = law_directed_credit_development_banks } }
+	else_if = { limit = { var:$VAR$ ?= 48 } te_pa_no_law = { LAW = law_state_owned_banking } te_pa_no_firms = { LAW = law_state_owned_banking } te_pa_no_orgs = { LAW = law_state_owned_banking } }
+	else_if = { limit = { var:$VAR$ ?= 49 } te_pa_no_law = { LAW = law_central_bank_independence } te_pa_no_firms = { LAW = law_central_bank_independence } te_pa_no_orgs = { LAW = law_central_bank_independence } }
+	else_if = { limit = { var:$VAR$ ?= 50 } te_pa_no_law = { LAW = law_no_campaign_finance_laws } te_pa_no_firms = { LAW = law_no_campaign_finance_laws } te_pa_no_orgs = { LAW = law_no_campaign_finance_laws } }
+	else_if = { limit = { var:$VAR$ ?= 51 } te_pa_no_law = { LAW = law_unregulated_donations } te_pa_no_firms = { LAW = law_unregulated_donations } te_pa_no_orgs = { LAW = law_unregulated_donations } }
+	else_if = { limit = { var:$VAR$ ?= 52 } te_pa_no_law = { LAW = law_donation_limits } te_pa_no_firms = { LAW = law_donation_limits } te_pa_no_orgs = { LAW = law_donation_limits } }
+	else_if = { limit = { var:$VAR$ ?= 53 } te_pa_no_law = { LAW = law_publicly_funded_elections } te_pa_no_firms = { LAW = law_publicly_funded_elections } te_pa_no_orgs = { LAW = law_publicly_funded_elections } }
+	else_if = { limit = { var:$VAR$ ?= 54 } te_pa_no_law = { LAW = law_free_trade } te_pa_no_firms = { LAW = law_free_trade } te_pa_no_orgs = { LAW = law_free_trade } }
+	else_if = { limit = { var:$VAR$ ?= 55 } te_pa_no_law = { LAW = law_protectionism } te_pa_no_firms = { LAW = law_protectionism } te_pa_no_orgs = { LAW = law_protectionism } }
+	else_if = { limit = { var:$VAR$ ?= 56 } te_pa_no_law = { LAW = law_mercantilism } te_pa_no_firms = { LAW = law_mercantilism } te_pa_no_orgs = { LAW = law_mercantilism } }
+	else_if = { limit = { var:$VAR$ ?= 57 } te_pa_no_law = { LAW = law_no_colonial_affairs } te_pa_no_firms = { LAW = law_no_colonial_affairs } te_pa_no_orgs = { LAW = law_no_colonial_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 58 } te_pa_no_law = { LAW = law_internal_colonization } te_pa_no_firms = { LAW = law_internal_colonization } te_pa_no_orgs = { LAW = law_internal_colonization } }
+	else_if = { limit = { var:$VAR$ ?= 59 } te_pa_no_law = { LAW = law_frontier_colonization } te_pa_no_firms = { LAW = law_frontier_colonization } te_pa_no_orgs = { LAW = law_frontier_colonization } }
+	else_if = { limit = { var:$VAR$ ?= 60 } te_pa_no_law = { LAW = law_colonial_resettlement } te_pa_no_firms = { LAW = law_colonial_resettlement } te_pa_no_orgs = { LAW = law_colonial_resettlement } }
+	else_if = { limit = { var:$VAR$ ?= 61 } te_pa_no_law = { LAW = law_colonial_exploitation } te_pa_no_firms = { LAW = law_colonial_exploitation } te_pa_no_orgs = { LAW = law_colonial_exploitation } }
+	else_if = { limit = { var:$VAR$ ?= 62 } te_pa_no_law = { LAW = law_neocolonialism } te_pa_no_firms = { LAW = law_neocolonialism } te_pa_no_orgs = { LAW = law_neocolonialism } }
+}
+
+# Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds the
+# law table's number (a firm's petition, te_pa_pt_law). Not Now to the law: the petitioner's cost after the
+# first put-off, the backers' after the second, then the count (te_pa_moves_effects.txt).
+te_pa_gen_law_n_not_now = {
+	if = { limit = { var:$VAR$ ?= 1 } te_pa_nn_law_asker = { LAW = law_traditionalism } te_pa_nn_firms = { LAW = law_traditionalism } te_pa_nn_orgs = { LAW = law_traditionalism } te_pa_nn_law_step = { LAW = law_traditionalism } }
+	else_if = { limit = { var:$VAR$ ?= 2 } te_pa_nn_law_asker = { LAW = law_interventionism } te_pa_nn_firms = { LAW = law_interventionism } te_pa_nn_orgs = { LAW = law_interventionism } te_pa_nn_law_step = { LAW = law_interventionism } }
+	else_if = { limit = { var:$VAR$ ?= 3 } te_pa_nn_law_asker = { LAW = law_agrarianism } te_pa_nn_firms = { LAW = law_agrarianism } te_pa_nn_orgs = { LAW = law_agrarianism } te_pa_nn_law_step = { LAW = law_agrarianism } }
+	else_if = { limit = { var:$VAR$ ?= 4 } te_pa_nn_law_asker = { LAW = law_industry_banned } te_pa_nn_firms = { LAW = law_industry_banned } te_pa_nn_orgs = { LAW = law_industry_banned } te_pa_nn_law_step = { LAW = law_industry_banned } }
+	else_if = { limit = { var:$VAR$ ?= 5 } te_pa_nn_law_asker = { LAW = law_extraction_economy } te_pa_nn_firms = { LAW = law_extraction_economy } te_pa_nn_orgs = { LAW = law_extraction_economy } te_pa_nn_law_step = { LAW = law_extraction_economy } }
+	else_if = { limit = { var:$VAR$ ?= 6 } te_pa_nn_law_asker = { LAW = law_laissez_faire } te_pa_nn_firms = { LAW = law_laissez_faire } te_pa_nn_orgs = { LAW = law_laissez_faire } te_pa_nn_law_step = { LAW = law_laissez_faire } }
+	else_if = { limit = { var:$VAR$ ?= 7 } te_pa_nn_law_asker = { LAW = law_cooperative_ownership } te_pa_nn_firms = { LAW = law_cooperative_ownership } te_pa_nn_orgs = { LAW = law_cooperative_ownership } te_pa_nn_law_step = { LAW = law_cooperative_ownership } }
+	else_if = { limit = { var:$VAR$ ?= 8 } te_pa_nn_law_asker = { LAW = law_command_economy } te_pa_nn_firms = { LAW = law_command_economy } te_pa_nn_orgs = { LAW = law_command_economy } te_pa_nn_law_step = { LAW = law_command_economy } }
+	else_if = { limit = { var:$VAR$ ?= 9 } te_pa_nn_law_asker = { LAW = law_no_workers_rights } te_pa_nn_firms = { LAW = law_no_workers_rights } te_pa_nn_orgs = { LAW = law_no_workers_rights } te_pa_nn_law_step = { LAW = law_no_workers_rights } }
+	else_if = { limit = { var:$VAR$ ?= 10 } te_pa_nn_law_asker = { LAW = law_regulatory_bodies } te_pa_nn_firms = { LAW = law_regulatory_bodies } te_pa_nn_orgs = { LAW = law_regulatory_bodies } te_pa_nn_law_step = { LAW = law_regulatory_bodies } }
+	else_if = { limit = { var:$VAR$ ?= 11 } te_pa_nn_law_asker = { LAW = law_worker_protections } te_pa_nn_firms = { LAW = law_worker_protections } te_pa_nn_orgs = { LAW = law_worker_protections } te_pa_nn_law_step = { LAW = law_worker_protections } }
+	else_if = { limit = { var:$VAR$ ?= 12 } te_pa_nn_law_asker = { LAW = law_child_labor_allowed } te_pa_nn_firms = { LAW = law_child_labor_allowed } te_pa_nn_orgs = { LAW = law_child_labor_allowed } te_pa_nn_law_step = { LAW = law_child_labor_allowed } }
+	else_if = { limit = { var:$VAR$ ?= 13 } te_pa_nn_law_asker = { LAW = law_restricted_child_labor } te_pa_nn_firms = { LAW = law_restricted_child_labor } te_pa_nn_orgs = { LAW = law_restricted_child_labor } te_pa_nn_law_step = { LAW = law_restricted_child_labor } }
+	else_if = { limit = { var:$VAR$ ?= 14 } te_pa_nn_law_asker = { LAW = law_compulsory_primary_school } te_pa_nn_firms = { LAW = law_compulsory_primary_school } te_pa_nn_orgs = { LAW = law_compulsory_primary_school } te_pa_nn_law_step = { LAW = law_compulsory_primary_school } }
+	else_if = { limit = { var:$VAR$ ?= 15 } te_pa_nn_law_asker = { LAW = law_guild_system } te_pa_nn_firms = { LAW = law_guild_system } te_pa_nn_orgs = { LAW = law_guild_system } te_pa_nn_law_step = { LAW = law_guild_system } }
+	else_if = { limit = { var:$VAR$ ?= 16 } te_pa_nn_law_asker = { LAW = law_combination_acts } te_pa_nn_firms = { LAW = law_combination_acts } te_pa_nn_orgs = { LAW = law_combination_acts } te_pa_nn_law_step = { LAW = law_combination_acts } }
+	else_if = { limit = { var:$VAR$ ?= 17 } te_pa_nn_law_asker = { LAW = law_anti_strike_laws } te_pa_nn_firms = { LAW = law_anti_strike_laws } te_pa_nn_orgs = { LAW = law_anti_strike_laws } te_pa_nn_law_step = { LAW = law_anti_strike_laws } }
+	else_if = { limit = { var:$VAR$ ?= 18 } te_pa_nn_law_asker = { LAW = law_right_to_associate } te_pa_nn_firms = { LAW = law_right_to_associate } te_pa_nn_orgs = { LAW = law_right_to_associate } te_pa_nn_law_step = { LAW = law_right_to_associate } }
+	else_if = { limit = { var:$VAR$ ?= 19 } te_pa_nn_law_asker = { LAW = law_corporatized_unions } te_pa_nn_firms = { LAW = law_corporatized_unions } te_pa_nn_orgs = { LAW = law_corporatized_unions } te_pa_nn_law_step = { LAW = law_corporatized_unions } }
+	else_if = { limit = { var:$VAR$ ?= 20 } te_pa_nn_law_asker = { LAW = law_factory_councils } te_pa_nn_firms = { LAW = law_factory_councils } te_pa_nn_orgs = { LAW = law_factory_councils } te_pa_nn_law_step = { LAW = law_factory_councils } }
+	else_if = { limit = { var:$VAR$ ?= 21 } te_pa_nn_law_asker = { LAW = law_no_ministry_of_labor } te_pa_nn_firms = { LAW = law_no_ministry_of_labor } te_pa_nn_orgs = { LAW = law_no_ministry_of_labor } te_pa_nn_law_step = { LAW = law_no_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 22 } te_pa_nn_law_asker = { LAW = law_pro_labor_ministry_of_labor } te_pa_nn_firms = { LAW = law_pro_labor_ministry_of_labor } te_pa_nn_orgs = { LAW = law_pro_labor_ministry_of_labor } te_pa_nn_law_step = { LAW = law_pro_labor_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 23 } te_pa_nn_law_asker = { LAW = law_pro_capital_ministry_of_labor } te_pa_nn_firms = { LAW = law_pro_capital_ministry_of_labor } te_pa_nn_orgs = { LAW = law_pro_capital_ministry_of_labor } te_pa_nn_law_step = { LAW = law_pro_capital_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 24 } te_pa_nn_law_asker = { LAW = law_guilds_chartered_monopolies } te_pa_nn_firms = { LAW = law_guilds_chartered_monopolies } te_pa_nn_orgs = { LAW = law_guilds_chartered_monopolies } te_pa_nn_law_step = { LAW = law_guilds_chartered_monopolies } }
+	else_if = { limit = { var:$VAR$ ?= 25 } te_pa_nn_law_asker = { LAW = law_freedom_of_contract } te_pa_nn_firms = { LAW = law_freedom_of_contract } te_pa_nn_orgs = { LAW = law_freedom_of_contract } te_pa_nn_law_step = { LAW = law_freedom_of_contract } }
+	else_if = { limit = { var:$VAR$ ?= 26 } te_pa_nn_law_asker = { LAW = law_trust_busting } te_pa_nn_firms = { LAW = law_trust_busting } te_pa_nn_orgs = { LAW = law_trust_busting } te_pa_nn_law_step = { LAW = law_trust_busting } }
+	else_if = { limit = { var:$VAR$ ?= 27 } te_pa_nn_law_asker = { LAW = law_regulated_utilities } te_pa_nn_firms = { LAW = law_regulated_utilities } te_pa_nn_orgs = { LAW = law_regulated_utilities } te_pa_nn_law_step = { LAW = law_regulated_utilities } }
+	else_if = { limit = { var:$VAR$ ?= 28 } te_pa_nn_law_asker = { LAW = law_dirigisme } te_pa_nn_firms = { LAW = law_dirigisme } te_pa_nn_orgs = { LAW = law_dirigisme } te_pa_nn_law_step = { LAW = law_dirigisme } }
+	else_if = { limit = { var:$VAR$ ?= 29 } te_pa_nn_law_asker = { LAW = law_command_cooperative_economy } te_pa_nn_firms = { LAW = law_command_cooperative_economy } te_pa_nn_orgs = { LAW = law_command_cooperative_economy } te_pa_nn_law_step = { LAW = law_command_cooperative_economy } }
+	else_if = { limit = { var:$VAR$ ?= 30 } te_pa_nn_law_asker = { LAW = law_unrestricted_extraction } te_pa_nn_firms = { LAW = law_unrestricted_extraction } te_pa_nn_orgs = { LAW = law_unrestricted_extraction } te_pa_nn_law_step = { LAW = law_unrestricted_extraction } }
+	else_if = { limit = { var:$VAR$ ?= 31 } te_pa_nn_law_asker = { LAW = law_fossil_expansion_moratorium } te_pa_nn_firms = { LAW = law_fossil_expansion_moratorium } te_pa_nn_orgs = { LAW = law_fossil_expansion_moratorium } te_pa_nn_law_step = { LAW = law_fossil_expansion_moratorium } }
+	else_if = { limit = { var:$VAR$ ?= 32 } te_pa_nn_law_asker = { LAW = law_managed_fossil_phaseout } te_pa_nn_firms = { LAW = law_managed_fossil_phaseout } te_pa_nn_orgs = { LAW = law_managed_fossil_phaseout } te_pa_nn_law_step = { LAW = law_managed_fossil_phaseout } }
+	else_if = { limit = { var:$VAR$ ?= 33 } te_pa_nn_law_asker = { LAW = law_unrestricted_automation } te_pa_nn_firms = { LAW = law_unrestricted_automation } te_pa_nn_orgs = { LAW = law_unrestricted_automation } te_pa_nn_law_step = { LAW = law_unrestricted_automation } }
+	else_if = { limit = { var:$VAR$ ?= 34 } te_pa_nn_law_asker = { LAW = law_robot_tax } te_pa_nn_firms = { LAW = law_robot_tax } te_pa_nn_orgs = { LAW = law_robot_tax } te_pa_nn_law_step = { LAW = law_robot_tax } }
+	else_if = { limit = { var:$VAR$ ?= 35 } te_pa_nn_law_asker = { LAW = law_human_labor_quotas } te_pa_nn_firms = { LAW = law_human_labor_quotas } te_pa_nn_orgs = { LAW = law_human_labor_quotas } te_pa_nn_law_step = { LAW = law_human_labor_quotas } }
+	else_if = { limit = { var:$VAR$ ?= 36 } te_pa_nn_law_asker = { LAW = law_automation_dividend } te_pa_nn_firms = { LAW = law_automation_dividend } te_pa_nn_orgs = { LAW = law_automation_dividend } te_pa_nn_law_step = { LAW = law_automation_dividend } }
+	else_if = { limit = { var:$VAR$ ?= 37 } te_pa_nn_law_asker = { LAW = law_no_ip_protection } te_pa_nn_firms = { LAW = law_no_ip_protection } te_pa_nn_orgs = { LAW = law_no_ip_protection } te_pa_nn_law_step = { LAW = law_no_ip_protection } }
+	else_if = { limit = { var:$VAR$ ?= 38 } te_pa_nn_law_asker = { LAW = law_creative_commons } te_pa_nn_firms = { LAW = law_creative_commons } te_pa_nn_orgs = { LAW = law_creative_commons } te_pa_nn_law_step = { LAW = law_creative_commons } }
+	else_if = { limit = { var:$VAR$ ?= 39 } te_pa_nn_law_asker = { LAW = law_traditional_ip_protection } te_pa_nn_firms = { LAW = law_traditional_ip_protection } te_pa_nn_orgs = { LAW = law_traditional_ip_protection } te_pa_nn_law_step = { LAW = law_traditional_ip_protection } }
+	else_if = { limit = { var:$VAR$ ?= 40 } te_pa_nn_law_asker = { LAW = law_strict_ip_protection } te_pa_nn_firms = { LAW = law_strict_ip_protection } te_pa_nn_orgs = { LAW = law_strict_ip_protection } te_pa_nn_law_step = { LAW = law_strict_ip_protection } }
+	else_if = { limit = { var:$VAR$ ?= 41 } te_pa_nn_law_asker = { LAW = law_open_source_innovation } te_pa_nn_firms = { LAW = law_open_source_innovation } te_pa_nn_orgs = { LAW = law_open_source_innovation } te_pa_nn_law_step = { LAW = law_open_source_innovation } }
+	else_if = { limit = { var:$VAR$ ?= 42 } te_pa_nn_law_asker = { LAW = law_state_intellectual_property } te_pa_nn_firms = { LAW = law_state_intellectual_property } te_pa_nn_orgs = { LAW = law_state_intellectual_property } te_pa_nn_law_step = { LAW = law_state_intellectual_property } }
+	else_if = { limit = { var:$VAR$ ?= 43 } te_pa_nn_law_asker = { LAW = law_unregulated_banking } te_pa_nn_firms = { LAW = law_unregulated_banking } te_pa_nn_orgs = { LAW = law_unregulated_banking } te_pa_nn_law_step = { LAW = law_unregulated_banking } }
+	else_if = { limit = { var:$VAR$ ?= 44 } te_pa_nn_law_asker = { LAW = law_free_mutual_banking } te_pa_nn_firms = { LAW = law_free_mutual_banking } te_pa_nn_orgs = { LAW = law_free_mutual_banking } te_pa_nn_law_step = { LAW = law_free_mutual_banking } }
+	else_if = { limit = { var:$VAR$ ?= 45 } te_pa_nn_law_asker = { LAW = law_universal_banking_light_prudence } te_pa_nn_firms = { LAW = law_universal_banking_light_prudence } te_pa_nn_orgs = { LAW = law_universal_banking_light_prudence } te_pa_nn_law_step = { LAW = law_universal_banking_light_prudence } }
+	else_if = { limit = { var:$VAR$ ?= 46 } te_pa_nn_law_asker = { LAW = law_prudential_narrow_banking } te_pa_nn_firms = { LAW = law_prudential_narrow_banking } te_pa_nn_orgs = { LAW = law_prudential_narrow_banking } te_pa_nn_law_step = { LAW = law_prudential_narrow_banking } }
+	else_if = { limit = { var:$VAR$ ?= 47 } te_pa_nn_law_asker = { LAW = law_directed_credit_development_banks } te_pa_nn_firms = { LAW = law_directed_credit_development_banks } te_pa_nn_orgs = { LAW = law_directed_credit_development_banks } te_pa_nn_law_step = { LAW = law_directed_credit_development_banks } }
+	else_if = { limit = { var:$VAR$ ?= 48 } te_pa_nn_law_asker = { LAW = law_state_owned_banking } te_pa_nn_firms = { LAW = law_state_owned_banking } te_pa_nn_orgs = { LAW = law_state_owned_banking } te_pa_nn_law_step = { LAW = law_state_owned_banking } }
+	else_if = { limit = { var:$VAR$ ?= 49 } te_pa_nn_law_asker = { LAW = law_central_bank_independence } te_pa_nn_firms = { LAW = law_central_bank_independence } te_pa_nn_orgs = { LAW = law_central_bank_independence } te_pa_nn_law_step = { LAW = law_central_bank_independence } }
+	else_if = { limit = { var:$VAR$ ?= 50 } te_pa_nn_law_asker = { LAW = law_no_campaign_finance_laws } te_pa_nn_firms = { LAW = law_no_campaign_finance_laws } te_pa_nn_orgs = { LAW = law_no_campaign_finance_laws } te_pa_nn_law_step = { LAW = law_no_campaign_finance_laws } }
+	else_if = { limit = { var:$VAR$ ?= 51 } te_pa_nn_law_asker = { LAW = law_unregulated_donations } te_pa_nn_firms = { LAW = law_unregulated_donations } te_pa_nn_orgs = { LAW = law_unregulated_donations } te_pa_nn_law_step = { LAW = law_unregulated_donations } }
+	else_if = { limit = { var:$VAR$ ?= 52 } te_pa_nn_law_asker = { LAW = law_donation_limits } te_pa_nn_firms = { LAW = law_donation_limits } te_pa_nn_orgs = { LAW = law_donation_limits } te_pa_nn_law_step = { LAW = law_donation_limits } }
+	else_if = { limit = { var:$VAR$ ?= 53 } te_pa_nn_law_asker = { LAW = law_publicly_funded_elections } te_pa_nn_firms = { LAW = law_publicly_funded_elections } te_pa_nn_orgs = { LAW = law_publicly_funded_elections } te_pa_nn_law_step = { LAW = law_publicly_funded_elections } }
+	else_if = { limit = { var:$VAR$ ?= 54 } te_pa_nn_law_asker = { LAW = law_free_trade } te_pa_nn_firms = { LAW = law_free_trade } te_pa_nn_orgs = { LAW = law_free_trade } te_pa_nn_law_step = { LAW = law_free_trade } }
+	else_if = { limit = { var:$VAR$ ?= 55 } te_pa_nn_law_asker = { LAW = law_protectionism } te_pa_nn_firms = { LAW = law_protectionism } te_pa_nn_orgs = { LAW = law_protectionism } te_pa_nn_law_step = { LAW = law_protectionism } }
+	else_if = { limit = { var:$VAR$ ?= 56 } te_pa_nn_law_asker = { LAW = law_mercantilism } te_pa_nn_firms = { LAW = law_mercantilism } te_pa_nn_orgs = { LAW = law_mercantilism } te_pa_nn_law_step = { LAW = law_mercantilism } }
+	else_if = { limit = { var:$VAR$ ?= 57 } te_pa_nn_law_asker = { LAW = law_no_colonial_affairs } te_pa_nn_firms = { LAW = law_no_colonial_affairs } te_pa_nn_orgs = { LAW = law_no_colonial_affairs } te_pa_nn_law_step = { LAW = law_no_colonial_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 58 } te_pa_nn_law_asker = { LAW = law_internal_colonization } te_pa_nn_firms = { LAW = law_internal_colonization } te_pa_nn_orgs = { LAW = law_internal_colonization } te_pa_nn_law_step = { LAW = law_internal_colonization } }
+	else_if = { limit = { var:$VAR$ ?= 59 } te_pa_nn_law_asker = { LAW = law_frontier_colonization } te_pa_nn_firms = { LAW = law_frontier_colonization } te_pa_nn_orgs = { LAW = law_frontier_colonization } te_pa_nn_law_step = { LAW = law_frontier_colonization } }
+	else_if = { limit = { var:$VAR$ ?= 60 } te_pa_nn_law_asker = { LAW = law_colonial_resettlement } te_pa_nn_firms = { LAW = law_colonial_resettlement } te_pa_nn_orgs = { LAW = law_colonial_resettlement } te_pa_nn_law_step = { LAW = law_colonial_resettlement } }
+	else_if = { limit = { var:$VAR$ ?= 61 } te_pa_nn_law_asker = { LAW = law_colonial_exploitation } te_pa_nn_firms = { LAW = law_colonial_exploitation } te_pa_nn_orgs = { LAW = law_colonial_exploitation } te_pa_nn_law_step = { LAW = law_colonial_exploitation } }
+	else_if = { limit = { var:$VAR$ ?= 62 } te_pa_nn_law_asker = { LAW = law_neocolonialism } te_pa_nn_firms = { LAW = law_neocolonialism } te_pa_nn_orgs = { LAW = law_neocolonialism } te_pa_nn_law_step = { LAW = law_neocolonialism } }
+}
+
+# Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds a
+# Demand's number in ORG_DEMAND_LAWS (staged as te_pa_no_od). No to the law: barred for every actor, the put-
+# offs forgotten, the petitioner's extra Grievance, each other backer's Grievance and each opponent's Favor
+# (te_pa_moves_effects.txt).
+te_pa_gen_od_no = {
+	if = { limit = { var:$VAR$ ?= 1 } te_pa_no_law = { LAW = law_worker_protections } te_pa_no_firms = { LAW = law_worker_protections } te_pa_no_orgs = { LAW = law_worker_protections } }
+	else_if = { limit = { var:$VAR$ ?= 2 } te_pa_no_law = { LAW = law_compulsory_primary_school } te_pa_no_firms = { LAW = law_compulsory_primary_school } te_pa_no_orgs = { LAW = law_compulsory_primary_school } }
+	else_if = { limit = { var:$VAR$ ?= 3 } te_pa_no_law = { LAW = law_right_to_associate } te_pa_no_firms = { LAW = law_right_to_associate } te_pa_no_orgs = { LAW = law_right_to_associate } }
+	else_if = { limit = { var:$VAR$ ?= 4 } te_pa_no_law = { LAW = law_factory_councils } te_pa_no_firms = { LAW = law_factory_councils } te_pa_no_orgs = { LAW = law_factory_councils } }
+	else_if = { limit = { var:$VAR$ ?= 5 } te_pa_no_law = { LAW = law_pro_labor_ministry_of_labor } te_pa_no_firms = { LAW = law_pro_labor_ministry_of_labor } te_pa_no_orgs = { LAW = law_pro_labor_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 6 } te_pa_no_law = { LAW = law_automation_dividend } te_pa_no_firms = { LAW = law_automation_dividend } te_pa_no_orgs = { LAW = law_automation_dividend } }
+	else_if = { limit = { var:$VAR$ ?= 7 } te_pa_no_law = { LAW = law_statutory_courts } te_pa_no_orgs = { LAW = law_statutory_courts } }
+	else_if = { limit = { var:$VAR$ ?= 8 } te_pa_no_law = { LAW = law_command_cooperative_economy } te_pa_no_firms = { LAW = law_command_cooperative_economy } te_pa_no_orgs = { LAW = law_command_cooperative_economy } }
+	else_if = { limit = { var:$VAR$ ?= 9 } te_pa_no_law = { LAW = law_publicly_funded_elections } te_pa_no_firms = { LAW = law_publicly_funded_elections } te_pa_no_orgs = { LAW = law_publicly_funded_elections } }
+	else_if = { limit = { var:$VAR$ ?= 10 } te_pa_no_law = { LAW = law_revolutionary_guard } te_pa_no_orgs = { LAW = law_revolutionary_guard } }
+	else_if = { limit = { var:$VAR$ ?= 11 } te_pa_no_law = { LAW = law_national_ai_licensing } te_pa_no_orgs = { LAW = law_national_ai_licensing } }
+	else_if = { limit = { var:$VAR$ ?= 12 } te_pa_no_law = { LAW = law_state_ai_monopoly } te_pa_no_orgs = { LAW = law_state_ai_monopoly } }
+	else_if = { limit = { var:$VAR$ ?= 13 } te_pa_no_law = { LAW = law_international_ai_oversight } te_pa_no_orgs = { LAW = law_international_ai_oversight } }
+	else_if = { limit = { var:$VAR$ ?= 14 } te_pa_no_law = { LAW = law_open_weights } te_pa_no_orgs = { LAW = law_open_weights } }
+	else_if = { limit = { var:$VAR$ ?= 15 } te_pa_no_law = { LAW = law_robot_tax } te_pa_no_firms = { LAW = law_robot_tax } te_pa_no_orgs = { LAW = law_robot_tax } }
+	else_if = { limit = { var:$VAR$ ?= 16 } te_pa_no_law = { LAW = law_human_labor_quotas } te_pa_no_firms = { LAW = law_human_labor_quotas } te_pa_no_orgs = { LAW = law_human_labor_quotas } }
+	else_if = { limit = { var:$VAR$ ?= 17 } te_pa_no_law = { LAW = law_local_police } te_pa_no_orgs = { LAW = law_local_police } }
+	else_if = { limit = { var:$VAR$ ?= 18 } te_pa_no_law = { LAW = law_elected_bureaucrats } te_pa_no_orgs = { LAW = law_elected_bureaucrats } }
+	else_if = { limit = { var:$VAR$ ?= 19 } te_pa_no_law = { LAW = law_communal_administration } te_pa_no_orgs = { LAW = law_communal_administration } }
+	else_if = { limit = { var:$VAR$ ?= 20 } te_pa_no_law = { LAW = law_regulated_utilities } te_pa_no_firms = { LAW = law_regulated_utilities } te_pa_no_orgs = { LAW = law_regulated_utilities } }
+	else_if = { limit = { var:$VAR$ ?= 21 } te_pa_no_law = { LAW = law_state_sponsored_family_planning } te_pa_no_orgs = { LAW = law_state_sponsored_family_planning } }
+	else_if = { limit = { var:$VAR$ ?= 22 } te_pa_no_law = { LAW = law_donation_limits } te_pa_no_firms = { LAW = law_donation_limits } te_pa_no_orgs = { LAW = law_donation_limits } }
+	else_if = { limit = { var:$VAR$ ?= 23 } te_pa_no_law = { LAW = law_equal_inheritance } te_pa_no_orgs = { LAW = law_equal_inheritance } }
+	else_if = { limit = { var:$VAR$ ?= 24 } te_pa_no_law = { LAW = law_state_universal_heir } te_pa_no_orgs = { LAW = law_state_universal_heir } }
+	else_if = { limit = { var:$VAR$ ?= 25 } te_pa_no_law = { LAW = law_council_republic } te_pa_no_orgs = { LAW = law_council_republic } }
+	else_if = { limit = { var:$VAR$ ?= 26 } te_pa_no_law = { LAW = law_liquid_democracy } te_pa_no_orgs = { LAW = law_liquid_democracy } }
+	else_if = { limit = { var:$VAR$ ?= 27 } te_pa_no_law = { LAW = law_universal_suffrage } te_pa_no_orgs = { LAW = law_universal_suffrage } }
+	else_if = { limit = { var:$VAR$ ?= 28 } te_pa_no_law = { LAW = law_national_militia } te_pa_no_orgs = { LAW = law_national_militia } }
+	else_if = { limit = { var:$VAR$ ?= 29 } te_pa_no_law = { LAW = law_command_economy } te_pa_no_firms = { LAW = law_command_economy } te_pa_no_orgs = { LAW = law_command_economy } }
+	else_if = { limit = { var:$VAR$ ?= 30 } te_pa_no_law = { LAW = law_cooperative_ownership } te_pa_no_firms = { LAW = law_cooperative_ownership } te_pa_no_orgs = { LAW = law_cooperative_ownership } }
+	else_if = { limit = { var:$VAR$ ?= 31 } te_pa_no_law = { LAW = law_graduated_taxation } te_pa_no_orgs = { LAW = law_graduated_taxation } }
+	else_if = { limit = { var:$VAR$ ?= 32 } te_pa_no_law = { LAW = law_executive_tribunals } te_pa_no_orgs = { LAW = law_executive_tribunals } }
+	else_if = { limit = { var:$VAR$ ?= 33 } te_pa_no_law = { LAW = law_communal_child_rearing } te_pa_no_orgs = { LAW = law_communal_child_rearing } }
+	else_if = { limit = { var:$VAR$ ?= 34 } te_pa_no_law = { LAW = law_open_source_innovation } te_pa_no_firms = { LAW = law_open_source_innovation } te_pa_no_orgs = { LAW = law_open_source_innovation } }
+	else_if = { limit = { var:$VAR$ ?= 35 } te_pa_no_law = { LAW = law_algorithmic_jurisprudence } te_pa_no_orgs = { LAW = law_algorithmic_jurisprudence } }
+	else_if = { limit = { var:$VAR$ ?= 36 } te_pa_no_law = { LAW = law_no_ip_protection } te_pa_no_firms = { LAW = law_no_ip_protection } te_pa_no_orgs = { LAW = law_no_ip_protection } }
+	else_if = { limit = { var:$VAR$ ?= 37 } te_pa_no_law = { LAW = law_state_intellectual_property } te_pa_no_firms = { LAW = law_state_intellectual_property } te_pa_no_orgs = { LAW = law_state_intellectual_property } }
+	else_if = { limit = { var:$VAR$ ?= 38 } te_pa_no_law = { LAW = law_labour_suffrage } te_pa_no_orgs = { LAW = law_labour_suffrage } }
+	else_if = { limit = { var:$VAR$ ?= 39 } te_pa_no_law = { LAW = law_rehabilitation_focused_criminal_justice } te_pa_no_orgs = { LAW = law_rehabilitation_focused_criminal_justice } }
+	else_if = { limit = { var:$VAR$ ?= 40 } te_pa_no_law = { LAW = law_direct_democracy } te_pa_no_orgs = { LAW = law_direct_democracy } }
+	else_if = { limit = { var:$VAR$ ?= 41 } te_pa_no_law = { LAW = law_anarchy } te_pa_no_orgs = { LAW = law_anarchy } }
+	else_if = { limit = { var:$VAR$ ?= 42 } te_pa_no_law = { LAW = law_protected_speech } te_pa_no_orgs = { LAW = law_protected_speech } }
+	else_if = { limit = { var:$VAR$ ?= 43 } te_pa_no_law = { LAW = law_restorative_justice } te_pa_no_orgs = { LAW = law_restorative_justice } }
+	else_if = { limit = { var:$VAR$ ?= 44 } te_pa_no_law = { LAW = law_no_ministry_of_thought_control } te_pa_no_orgs = { LAW = law_no_ministry_of_thought_control } }
+	else_if = { limit = { var:$VAR$ ?= 45 } te_pa_no_law = { LAW = law_no_ministry_of_propaganda } te_pa_no_orgs = { LAW = law_no_ministry_of_propaganda } }
+	else_if = { limit = { var:$VAR$ ?= 46 } te_pa_no_law = { LAW = law_no_police } te_pa_no_orgs = { LAW = law_no_police } }
+	else_if = { limit = { var:$VAR$ ?= 47 } te_pa_no_law = { LAW = law_right_of_assembly } te_pa_no_orgs = { LAW = law_right_of_assembly } }
+	else_if = { limit = { var:$VAR$ ?= 48 } te_pa_no_law = { LAW = law_no_ministry_of_religion } te_pa_no_orgs = { LAW = law_no_ministry_of_religion } }
+	else_if = { limit = { var:$VAR$ ?= 49 } te_pa_no_law = { LAW = law_penal_labor_camps } te_pa_no_orgs = { LAW = law_penal_labor_camps } }
+	else_if = { limit = { var:$VAR$ ?= 50 } te_pa_no_law = { LAW = law_pro_natalist_subsidies } te_pa_no_orgs = { LAW = law_pro_natalist_subsidies } }
+	else_if = { limit = { var:$VAR$ ?= 51 } te_pa_no_law = { LAW = law_population_control_measures } te_pa_no_orgs = { LAW = law_population_control_measures } }
+	else_if = { limit = { var:$VAR$ ?= 52 } te_pa_no_law = { LAW = law_state_controlled_internet } te_pa_no_orgs = { LAW = law_state_controlled_internet } }
+	else_if = { limit = { var:$VAR$ ?= 53 } te_pa_no_law = { LAW = law_directed_credit_development_banks } te_pa_no_firms = { LAW = law_directed_credit_development_banks } te_pa_no_orgs = { LAW = law_directed_credit_development_banks } }
+	else_if = { limit = { var:$VAR$ ?= 54 } te_pa_no_law = { LAW = law_ministry_of_propaganda } te_pa_no_orgs = { LAW = law_ministry_of_propaganda } }
+	else_if = { limit = { var:$VAR$ ?= 55 } te_pa_no_law = { LAW = law_corporate_state } te_pa_no_orgs = { LAW = law_corporate_state } }
+	else_if = { limit = { var:$VAR$ ?= 56 } te_pa_no_law = { LAW = law_single_party_state } te_pa_no_orgs = { LAW = law_single_party_state } }
+	else_if = { limit = { var:$VAR$ ?= 57 } te_pa_no_law = { LAW = law_mass_conscription } te_pa_no_orgs = { LAW = law_mass_conscription } }
+	else_if = { limit = { var:$VAR$ ?= 58 } te_pa_no_law = { LAW = law_militarized_police } te_pa_no_orgs = { LAW = law_militarized_police } }
+	else_if = { limit = { var:$VAR$ ?= 59 } te_pa_no_law = { LAW = law_outlawed_dissent } te_pa_no_orgs = { LAW = law_outlawed_dissent } }
+	else_if = { limit = { var:$VAR$ ?= 60 } te_pa_no_law = { LAW = law_punishment_focused_criminal_justice } te_pa_no_orgs = { LAW = law_punishment_focused_criminal_justice } }
+	else_if = { limit = { var:$VAR$ ?= 61 } te_pa_no_law = { LAW = law_dirigisme } te_pa_no_firms = { LAW = law_dirigisme } te_pa_no_orgs = { LAW = law_dirigisme } }
+	else_if = { limit = { var:$VAR$ ?= 62 } te_pa_no_law = { LAW = law_traditional_family_structure } te_pa_no_orgs = { LAW = law_traditional_family_structure } }
+	else_if = { limit = { var:$VAR$ ?= 63 } te_pa_no_law = { LAW = law_universal_banking_light_prudence } te_pa_no_firms = { LAW = law_universal_banking_light_prudence } te_pa_no_orgs = { LAW = law_universal_banking_light_prudence } }
+	else_if = { limit = { var:$VAR$ ?= 64 } te_pa_no_law = { LAW = law_state_owned_banking } te_pa_no_firms = { LAW = law_state_owned_banking } te_pa_no_orgs = { LAW = law_state_owned_banking } }
+	else_if = { limit = { var:$VAR$ ?= 65 } te_pa_no_law = { LAW = law_unregulated_donations } te_pa_no_firms = { LAW = law_unregulated_donations } te_pa_no_orgs = { LAW = law_unregulated_donations } }
+	else_if = { limit = { var:$VAR$ ?= 66 } te_pa_no_law = { LAW = law_social_monarchy } te_pa_no_orgs = { LAW = law_social_monarchy } }
+	else_if = { limit = { var:$VAR$ ?= 67 } te_pa_no_law = { LAW = law_autocracy } te_pa_no_orgs = { LAW = law_autocracy } }
+	else_if = { limit = { var:$VAR$ ?= 68 } te_pa_no_law = { LAW = law_professional_army } te_pa_no_orgs = { LAW = law_professional_army } }
+	else_if = { limit = { var:$VAR$ ?= 69 } te_pa_no_law = { LAW = law_dedicated_police } te_pa_no_orgs = { LAW = law_dedicated_police } }
+	else_if = { limit = { var:$VAR$ ?= 70 } te_pa_no_law = { LAW = law_oligarchy } te_pa_no_orgs = { LAW = law_oligarchy } }
+	else_if = { limit = { var:$VAR$ ?= 71 } te_pa_no_law = { LAW = law_presidential_republic } te_pa_no_orgs = { LAW = law_presidential_republic } }
+	else_if = { limit = { var:$VAR$ ?= 72 } te_pa_no_law = { LAW = law_parliamentary_republic } te_pa_no_orgs = { LAW = law_parliamentary_republic } }
+	else_if = { limit = { var:$VAR$ ?= 73 } te_pa_no_law = { LAW = law_census_voting } te_pa_no_orgs = { LAW = law_census_voting } }
+	else_if = { limit = { var:$VAR$ ?= 74 } te_pa_no_law = { LAW = law_contracted_administration } te_pa_no_orgs = { LAW = law_contracted_administration } }
+	else_if = { limit = { var:$VAR$ ?= 75 } te_pa_no_law = { LAW = law_no_home_affairs } te_pa_no_orgs = { LAW = law_no_home_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 76 } te_pa_no_law = { LAW = law_interventionism } te_pa_no_firms = { LAW = law_interventionism } te_pa_no_orgs = { LAW = law_interventionism } }
+	else_if = { limit = { var:$VAR$ ?= 77 } te_pa_no_law = { LAW = law_anti_strike_laws } te_pa_no_firms = { LAW = law_anti_strike_laws } te_pa_no_orgs = { LAW = law_anti_strike_laws } }
+	else_if = { limit = { var:$VAR$ ?= 78 } te_pa_no_law = { LAW = law_ministry_of_intelligence_and_security } te_pa_no_orgs = { LAW = law_ministry_of_intelligence_and_security } }
+	else_if = { limit = { var:$VAR$ ?= 79 } te_pa_no_law = { LAW = law_migration_controls } te_pa_no_orgs = { LAW = law_migration_controls } }
+	else_if = { limit = { var:$VAR$ ?= 80 } te_pa_no_law = { LAW = law_no_ministry_of_refugee_affairs } te_pa_no_orgs = { LAW = law_no_ministry_of_refugee_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 81 } te_pa_no_law = { LAW = law_pro_capital_ministry_of_labor } te_pa_no_firms = { LAW = law_pro_capital_ministry_of_labor } te_pa_no_orgs = { LAW = law_pro_capital_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 82 } te_pa_no_law = { LAW = law_ministry_of_culture } te_pa_no_orgs = { LAW = law_ministry_of_culture } }
+	else_if = { limit = { var:$VAR$ ?= 83 } te_pa_no_law = { LAW = law_unrestricted_extraction } te_pa_no_firms = { LAW = law_unrestricted_extraction } te_pa_no_orgs = { LAW = law_unrestricted_extraction } }
+	else_if = { limit = { var:$VAR$ ?= 84 } te_pa_no_law = { LAW = law_no_ministry_of_the_environment } te_pa_no_orgs = { LAW = law_no_ministry_of_the_environment } }
+	else_if = { limit = { var:$VAR$ ?= 85 } te_pa_no_law = { LAW = law_state_secrets } te_pa_no_orgs = { LAW = law_state_secrets } }
+	else_if = { limit = { var:$VAR$ ?= 86 } te_pa_no_law = { LAW = law_monarchy } te_pa_no_orgs = { LAW = law_monarchy } }
+	else_if = { limit = { var:$VAR$ ?= 87 } te_pa_no_law = { LAW = law_theocracy } te_pa_no_orgs = { LAW = law_theocracy } }
+	else_if = { limit = { var:$VAR$ ?= 88 } te_pa_no_law = { LAW = law_closed_borders } te_pa_no_orgs = { LAW = law_closed_borders } }
+	else_if = { limit = { var:$VAR$ ?= 89 } te_pa_no_law = { LAW = law_private_policing } te_pa_no_orgs = { LAW = law_private_policing } }
+	else_if = { limit = { var:$VAR$ ?= 90 } te_pa_no_law = { LAW = law_landed_voting } te_pa_no_orgs = { LAW = law_landed_voting } }
+	else_if = { limit = { var:$VAR$ ?= 91 } te_pa_no_law = { LAW = law_hereditary_bureaucrats } te_pa_no_orgs = { LAW = law_hereditary_bureaucrats } }
+	else_if = { limit = { var:$VAR$ ?= 92 } te_pa_no_law = { LAW = law_military_bureaucrats } te_pa_no_orgs = { LAW = law_military_bureaucrats } }
+	else_if = { limit = { var:$VAR$ ?= 93 } te_pa_no_law = { LAW = law_appointed_bureaucrats } te_pa_no_orgs = { LAW = law_appointed_bureaucrats } }
+	else_if = { limit = { var:$VAR$ ?= 94 } te_pa_no_law = { LAW = law_traditionalism } te_pa_no_firms = { LAW = law_traditionalism } te_pa_no_orgs = { LAW = law_traditionalism } }
+	else_if = { limit = { var:$VAR$ ?= 95 } te_pa_no_law = { LAW = law_primogeniture } te_pa_no_orgs = { LAW = law_primogeniture } }
+	else_if = { limit = { var:$VAR$ ?= 96 } te_pa_no_law = { LAW = law_censorship } te_pa_no_orgs = { LAW = law_censorship } }
+	else_if = { limit = { var:$VAR$ ?= 97 } te_pa_no_law = { LAW = law_guild_system } te_pa_no_firms = { LAW = law_guild_system } te_pa_no_orgs = { LAW = law_guild_system } }
+	else_if = { limit = { var:$VAR$ ?= 98 } te_pa_no_law = { LAW = law_laissez_faire } te_pa_no_firms = { LAW = law_laissez_faire } te_pa_no_orgs = { LAW = law_laissez_faire } }
+	else_if = { limit = { var:$VAR$ ?= 99 } te_pa_no_law = { LAW = law_free_trade } te_pa_no_firms = { LAW = law_free_trade } te_pa_no_orgs = { LAW = law_free_trade } }
+	else_if = { limit = { var:$VAR$ ?= 100 } te_pa_no_law = { LAW = law_partible } te_pa_no_orgs = { LAW = law_partible } }
+	else_if = { limit = { var:$VAR$ ?= 101 } te_pa_no_law = { LAW = law_wealth_voting } te_pa_no_orgs = { LAW = law_wealth_voting } }
+	else_if = { limit = { var:$VAR$ ?= 102 } te_pa_no_law = { LAW = law_combination_acts } te_pa_no_firms = { LAW = law_combination_acts } te_pa_no_orgs = { LAW = law_combination_acts } }
+	else_if = { limit = { var:$VAR$ ?= 103 } te_pa_no_law = { LAW = law_auxiliary_fleet } te_pa_no_orgs = { LAW = law_auxiliary_fleet } }
+	else_if = { limit = { var:$VAR$ ?= 104 } te_pa_no_law = { LAW = law_professional_navy } te_pa_no_orgs = { LAW = law_professional_navy } }
+	else_if = { limit = { var:$VAR$ ?= 105 } te_pa_no_law = { LAW = law_diplomatic_navy } te_pa_no_orgs = { LAW = law_diplomatic_navy } }
+	else_if = { limit = { var:$VAR$ ?= 106 } te_pa_no_law = { LAW = law_corporatized_unions } te_pa_no_firms = { LAW = law_corporatized_unions } te_pa_no_orgs = { LAW = law_corporatized_unions } }
+	else_if = { limit = { var:$VAR$ ?= 107 } te_pa_no_law = { LAW = law_agrarianism } te_pa_no_firms = { LAW = law_agrarianism } te_pa_no_orgs = { LAW = law_agrarianism } }
+	else_if = { limit = { var:$VAR$ ?= 108 } te_pa_no_law = { LAW = law_peasant_levies } te_pa_no_orgs = { LAW = law_peasant_levies } }
+	else_if = { limit = { var:$VAR$ ?= 109 } te_pa_no_law = { LAW = law_littoral_defense } te_pa_no_orgs = { LAW = law_littoral_defense } }
+	else_if = { limit = { var:$VAR$ ?= 110 } te_pa_no_law = { LAW = law_merchant_navy } te_pa_no_orgs = { LAW = law_merchant_navy } }
+	else_if = { limit = { var:$VAR$ ?= 111 } te_pa_no_law = { LAW = law_secret_police } te_pa_no_orgs = { LAW = law_secret_police } }
+	else_if = { limit = { var:$VAR$ ?= 112 } te_pa_no_law = { LAW = law_jeune_ecole } te_pa_no_orgs = { LAW = law_jeune_ecole } }
+	else_if = { limit = { var:$VAR$ ?= 113 } te_pa_no_law = { LAW = law_isolationism } te_pa_no_orgs = { LAW = law_isolationism } }
+	else_if = { limit = { var:$VAR$ ?= 114 } te_pa_no_law = { LAW = law_peasant_proprietorship } te_pa_no_orgs = { LAW = law_peasant_proprietorship } }
+	else_if = { limit = { var:$VAR$ ?= 115 } te_pa_no_law = { LAW = law_collectivized_agriculture } te_pa_no_orgs = { LAW = law_collectivized_agriculture } }
+	else_if = { limit = { var:$VAR$ ?= 116 } te_pa_no_law = { LAW = law_ministry_of_religion } te_pa_no_orgs = { LAW = law_ministry_of_religion } }
+	else_if = { limit = { var:$VAR$ ?= 117 } te_pa_no_law = { LAW = law_free_testation } te_pa_no_orgs = { LAW = law_free_testation } }
+	else_if = { limit = { var:$VAR$ ?= 118 } te_pa_no_law = { LAW = law_national_guard } te_pa_no_orgs = { LAW = law_national_guard } }
+	else_if = { limit = { var:$VAR$ ?= 119 } te_pa_no_law = { LAW = law_guaranteed_liberties } te_pa_no_orgs = { LAW = law_guaranteed_liberties } }
+	else_if = { limit = { var:$VAR$ ?= 120 } te_pa_no_law = { LAW = law_public_schools } te_pa_no_orgs = { LAW = law_public_schools } }
+	else_if = { limit = { var:$VAR$ ?= 121 } te_pa_no_law = { LAW = law_state_led_language_reform } te_pa_no_orgs = { LAW = law_state_led_language_reform } }
+	else_if = { limit = { var:$VAR$ ?= 122 } te_pa_no_law = { LAW = law_civic_monolingualism } te_pa_no_orgs = { LAW = law_civic_monolingualism } }
+	else_if = { limit = { var:$VAR$ ?= 123 } te_pa_no_law = { LAW = law_multilingual_federalism } te_pa_no_orgs = { LAW = law_multilingual_federalism } }
+	else_if = { limit = { var:$VAR$ ?= 124 } te_pa_no_law = { LAW = law_ubiquitous_translation } te_pa_no_orgs = { LAW = law_ubiquitous_translation } }
+	else_if = { limit = { var:$VAR$ ?= 125 } te_pa_no_law = { LAW = law_minority_rights_affirmative_action } te_pa_no_orgs = { LAW = law_minority_rights_affirmative_action } }
+	else_if = { limit = { var:$VAR$ ?= 126 } te_pa_no_law = { LAW = law_open_source_genetics } te_pa_no_orgs = { LAW = law_open_source_genetics } }
+	else_if = { limit = { var:$VAR$ ?= 127 } te_pa_no_law = { LAW = law_state_eugenics_program } te_pa_no_orgs = { LAW = law_state_eugenics_program } }
+	else_if = { limit = { var:$VAR$ ?= 128 } te_pa_no_law = { LAW = law_minority_rights_protection } te_pa_no_orgs = { LAW = law_minority_rights_protection } }
+	else_if = { limit = { var:$VAR$ ?= 129 } te_pa_no_law = { LAW = law_state_atheism } te_pa_no_orgs = { LAW = law_state_atheism } }
+	else_if = { limit = { var:$VAR$ ?= 130 } te_pa_no_law = { LAW = law_morphological_freedom } te_pa_no_orgs = { LAW = law_morphological_freedom } }
+	else_if = { limit = { var:$VAR$ ?= 131 } te_pa_no_law = { LAW = law_clade_citizenship } te_pa_no_orgs = { LAW = law_clade_citizenship } }
+	else_if = { limit = { var:$VAR$ ?= 132 } te_pa_no_law = { LAW = law_multicultural } te_pa_no_orgs = { LAW = law_multicultural } }
+	else_if = { limit = { var:$VAR$ ?= 133 } te_pa_no_law = { LAW = law_cultural_exclusion } te_pa_no_orgs = { LAW = law_cultural_exclusion } }
+	else_if = { limit = { var:$VAR$ ?= 134 } te_pa_no_law = { LAW = law_prescribed_form } te_pa_no_orgs = { LAW = law_prescribed_form } }
+	else_if = { limit = { var:$VAR$ ?= 135 } te_pa_no_law = { LAW = law_linguistic_purity } te_pa_no_orgs = { LAW = law_linguistic_purity } }
+	else_if = { limit = { var:$VAR$ ?= 136 } te_pa_no_law = { LAW = law_unitary_state } te_pa_no_orgs = { LAW = law_unitary_state } }
+	else_if = { limit = { var:$VAR$ ?= 137 } te_pa_no_law = { LAW = law_minority_rights_violent_hostility } te_pa_no_orgs = { LAW = law_minority_rights_violent_hostility } }
+	else_if = { limit = { var:$VAR$ ?= 138 } te_pa_no_law = { LAW = law_ethnostate } te_pa_no_orgs = { LAW = law_ethnostate } }
+	else_if = { limit = { var:$VAR$ ?= 139 } te_pa_no_law = { LAW = law_minority_rights_ghettoization } te_pa_no_orgs = { LAW = law_minority_rights_ghettoization } }
+	else_if = { limit = { var:$VAR$ ?= 140 } te_pa_no_law = { LAW = law_national_supremacy } te_pa_no_orgs = { LAW = law_national_supremacy } }
+	else_if = { limit = { var:$VAR$ ?= 141 } te_pa_no_law = { LAW = law_racial_segregation } te_pa_no_orgs = { LAW = law_racial_segregation } }
+	else_if = { limit = { var:$VAR$ ?= 142 } te_pa_no_law = { LAW = law_state_religion } te_pa_no_orgs = { LAW = law_state_religion } }
+	else_if = { limit = { var:$VAR$ ?= 143 } te_pa_no_law = { LAW = law_subjecthood } te_pa_no_orgs = { LAW = law_subjecthood } }
+	else_if = { limit = { var:$VAR$ ?= 144 } te_pa_no_law = { LAW = law_minority_rights_discrimination } te_pa_no_orgs = { LAW = law_minority_rights_discrimination } }
+	else_if = { limit = { var:$VAR$ ?= 145 } te_pa_no_law = { LAW = law_active_persecution } te_pa_no_orgs = { LAW = law_active_persecution } }
+	else_if = { limit = { var:$VAR$ ?= 146 } te_pa_no_law = { LAW = law_minority_rights_cultural_assimilation } te_pa_no_orgs = { LAW = law_minority_rights_cultural_assimilation } }
+	else_if = { limit = { var:$VAR$ ?= 147 } te_pa_no_law = { LAW = law_legal_limbo } te_pa_no_orgs = { LAW = law_legal_limbo } }
+	else_if = { limit = { var:$VAR$ ?= 148 } te_pa_no_law = { LAW = law_slave_trade } te_pa_no_orgs = { LAW = law_slave_trade } }
+	else_if = { limit = { var:$VAR$ ?= 149 } te_pa_no_law = { LAW = law_debt_slavery } te_pa_no_orgs = { LAW = law_debt_slavery } }
+	else_if = { limit = { var:$VAR$ ?= 150 } te_pa_no_law = { LAW = law_legacy_slavery } te_pa_no_orgs = { LAW = law_legacy_slavery } }
+	else_if = { limit = { var:$VAR$ ?= 151 } te_pa_no_law = { LAW = law_colonial_exploitation } te_pa_no_firms = { LAW = law_colonial_exploitation } te_pa_no_orgs = { LAW = law_colonial_exploitation } }
+	else_if = { limit = { var:$VAR$ ?= 152 } te_pa_no_law = { LAW = law_colonial_slavery } te_pa_no_orgs = { LAW = law_colonial_slavery } }
+	else_if = { limit = { var:$VAR$ ?= 153 } te_pa_no_law = { LAW = law_strict_edo_system } te_pa_no_orgs = { LAW = law_strict_edo_system } }
+	else_if = { limit = { var:$VAR$ ?= 154 } te_pa_no_law = { LAW = law_lax_edo_system } te_pa_no_orgs = { LAW = law_lax_edo_system } }
+	else_if = { limit = { var:$VAR$ ?= 155 } te_pa_no_law = { LAW = law_minority_rights_indifference } te_pa_no_orgs = { LAW = law_minority_rights_indifference } }
+	else_if = { limit = { var:$VAR$ ?= 156 } te_pa_no_law = { LAW = law_slavery_banned } te_pa_no_orgs = { LAW = law_slavery_banned } }
+	else_if = { limit = { var:$VAR$ ?= 157 } te_pa_no_law = { LAW = law_devolution } te_pa_no_orgs = { LAW = law_devolution } }
+	else_if = { limit = { var:$VAR$ ?= 158 } te_pa_no_law = { LAW = law_hindu_caste_enforced } te_pa_no_orgs = { LAW = law_hindu_caste_enforced } }
+	else_if = { limit = { var:$VAR$ ?= 159 } te_pa_no_law = { LAW = law_feudal_contracts } te_pa_no_orgs = { LAW = law_feudal_contracts } }
+	else_if = { limit = { var:$VAR$ ?= 160 } te_pa_no_law = { LAW = law_hindu_caste_codified } te_pa_no_orgs = { LAW = law_hindu_caste_codified } }
+	else_if = { limit = { var:$VAR$ ?= 161 } te_pa_no_law = { LAW = law_total_separation } te_pa_no_orgs = { LAW = law_total_separation } }
+	else_if = { limit = { var:$VAR$ ?= 162 } te_pa_no_law = { LAW = law_no_womens_rights } te_pa_no_orgs = { LAW = law_no_womens_rights } }
+	else_if = { limit = { var:$VAR$ ?= 163 } te_pa_no_law = { LAW = law_internal_colonization } te_pa_no_firms = { LAW = law_internal_colonization } te_pa_no_orgs = { LAW = law_internal_colonization } }
+	else_if = { limit = { var:$VAR$ ?= 164 } te_pa_no_law = { LAW = law_post-scarcity } te_pa_no_orgs = { LAW = law_post-scarcity } }
+	else_if = { limit = { var:$VAR$ ?= 165 } te_pa_no_law = { LAW = law_old_age_pension } te_pa_no_orgs = { LAW = law_old_age_pension } }
+	else_if = { limit = { var:$VAR$ ?= 166 } te_pa_no_law = { LAW = law_proportional_taxation } te_pa_no_orgs = { LAW = law_proportional_taxation } }
+	else_if = { limit = { var:$VAR$ ?= 167 } te_pa_no_law = { LAW = law_public_health_insurance } te_pa_no_orgs = { LAW = law_public_health_insurance } }
+	else_if = { limit = { var:$VAR$ ?= 168 } te_pa_no_law = { LAW = law_regulatory_bodies } te_pa_no_firms = { LAW = law_regulatory_bodies } te_pa_no_orgs = { LAW = law_regulatory_bodies } }
+	else_if = { limit = { var:$VAR$ ?= 169 } te_pa_no_law = { LAW = law_universal_basic_income } te_pa_no_orgs = { LAW = law_universal_basic_income } }
+	else_if = { limit = { var:$VAR$ ?= 170 } te_pa_no_law = { LAW = law_wage_subsidies } te_pa_no_orgs = { LAW = law_wage_subsidies } }
+	else_if = { limit = { var:$VAR$ ?= 171 } te_pa_no_law = { LAW = law_ministry_of_refugee_affairs } te_pa_no_orgs = { LAW = law_ministry_of_refugee_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 172 } te_pa_no_law = { LAW = law_official_nationality } te_pa_no_orgs = { LAW = law_official_nationality } }
+	else_if = { limit = { var:$VAR$ ?= 173 } te_pa_no_law = { LAW = law_constitutional_review } te_pa_no_orgs = { LAW = law_constitutional_review } }
+	else_if = { limit = { var:$VAR$ ?= 174 } te_pa_no_law = { LAW = law_central_bank_independence } te_pa_no_firms = { LAW = law_central_bank_independence } te_pa_no_orgs = { LAW = law_central_bank_independence } }
+	else_if = { limit = { var:$VAR$ ?= 175 } te_pa_no_law = { LAW = law_trust_busting } te_pa_no_firms = { LAW = law_trust_busting } te_pa_no_orgs = { LAW = law_trust_busting } }
+	else_if = { limit = { var:$VAR$ ?= 176 } te_pa_no_law = { LAW = law_prudential_narrow_banking } te_pa_no_firms = { LAW = law_prudential_narrow_banking } te_pa_no_orgs = { LAW = law_prudential_narrow_banking } }
+	else_if = { limit = { var:$VAR$ ?= 177 } te_pa_no_law = { LAW = law_commercialized_agriculture } te_pa_no_orgs = { LAW = law_commercialized_agriculture } }
+	else_if = { limit = { var:$VAR$ ?= 178 } te_pa_no_law = { LAW = law_no_ministry_of_intelligence_and_security } te_pa_no_orgs = { LAW = law_no_ministry_of_intelligence_and_security } }
+	else_if = { limit = { var:$VAR$ ?= 179 } te_pa_no_law = { LAW = law_algorithmic_governance } te_pa_no_orgs = { LAW = law_algorithmic_governance } }
+	else_if = { limit = { var:$VAR$ ?= 180 } te_pa_no_law = { LAW = law_technocracy } te_pa_no_orgs = { LAW = law_technocracy } }
+	else_if = { limit = { var:$VAR$ ?= 181 } te_pa_no_law = { LAW = law_automated_bureaucracy } te_pa_no_orgs = { LAW = law_automated_bureaucracy } }
+	else_if = { limit = { var:$VAR$ ?= 182 } te_pa_no_law = { LAW = law_ministry_of_science } te_pa_no_orgs = { LAW = law_ministry_of_science } }
+	else_if = { limit = { var:$VAR$ ?= 183 } te_pa_no_law = { LAW = law_protected_class } te_pa_no_orgs = { LAW = law_protected_class } }
+	else_if = { limit = { var:$VAR$ ?= 184 } te_pa_no_law = { LAW = law_womens_suffrage } te_pa_no_orgs = { LAW = law_womens_suffrage } }
+	else_if = { limit = { var:$VAR$ ?= 185 } te_pa_no_law = { LAW = law_women_in_the_workplace } te_pa_no_orgs = { LAW = law_women_in_the_workplace } }
+	else_if = { limit = { var:$VAR$ ?= 186 } te_pa_no_law = { LAW = law_full_equality_and_protection } te_pa_no_orgs = { LAW = law_full_equality_and_protection } }
+	else_if = { limit = { var:$VAR$ ?= 187 } te_pa_no_law = { LAW = law_licensed_modification } te_pa_no_orgs = { LAW = law_licensed_modification } }
+	else_if = { limit = { var:$VAR$ ?= 188 } te_pa_no_law = { LAW = law_comprehensive_rights } te_pa_no_orgs = { LAW = law_comprehensive_rights } }
+	else_if = { limit = { var:$VAR$ ?= 189 } te_pa_no_law = { LAW = law_national_bank } te_pa_no_orgs = { LAW = law_national_bank } }
+	else_if = { limit = { var:$VAR$ ?= 190 } te_pa_no_law = { LAW = law_per_capita_based_taxation } te_pa_no_orgs = { LAW = law_per_capita_based_taxation } }
+	else_if = { limit = { var:$VAR$ ?= 191 } te_pa_no_law = { LAW = law_ministry_of_the_environment } te_pa_no_orgs = { LAW = law_ministry_of_the_environment } }
+	else_if = { limit = { var:$VAR$ ?= 192 } te_pa_no_law = { LAW = law_managed_fossil_phaseout } te_pa_no_firms = { LAW = law_managed_fossil_phaseout } te_pa_no_orgs = { LAW = law_managed_fossil_phaseout } }
+	else_if = { limit = { var:$VAR$ ?= 193 } te_pa_no_law = { LAW = law_fossil_expansion_moratorium } te_pa_no_firms = { LAW = law_fossil_expansion_moratorium } te_pa_no_orgs = { LAW = law_fossil_expansion_moratorium } }
+	else_if = { limit = { var:$VAR$ ?= 194 } te_pa_no_law = { LAW = law_ban_on_genetic_modification } te_pa_no_orgs = { LAW = law_ban_on_genetic_modification } }
+	else_if = { limit = { var:$VAR$ ?= 195 } te_pa_no_law = { LAW = law_judicial_supremacy } te_pa_no_orgs = { LAW = law_judicial_supremacy } }
+	else_if = { limit = { var:$VAR$ ?= 196 } te_pa_no_law = { LAW = law_limited_war } te_pa_no_orgs = { LAW = law_limited_war } }
+	else_if = { limit = { var:$VAR$ ?= 197 } te_pa_no_law = { LAW = law_ministry_of_international_aid } te_pa_no_orgs = { LAW = law_ministry_of_international_aid } }
+	else_if = { limit = { var:$VAR$ ?= 198 } te_pa_no_law = { LAW = law_humanitarian_regulations } te_pa_no_orgs = { LAW = law_humanitarian_regulations } }
+	else_if = { limit = { var:$VAR$ ?= 199 } te_pa_no_law = { LAW = law_no_ministry_of_war } te_pa_no_orgs = { LAW = law_no_ministry_of_war } }
+	else_if = { limit = { var:$VAR$ ?= 200 } te_pa_no_law = { LAW = law_no_colonial_affairs } te_pa_no_firms = { LAW = law_no_colonial_affairs } te_pa_no_orgs = { LAW = law_no_colonial_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 201 } te_pa_no_law = { LAW = law_unrestricted_augmentation } te_pa_no_orgs = { LAW = law_unrestricted_augmentation } }
+	else_if = { limit = { var:$VAR$ ?= 202 } te_pa_no_law = { LAW = law_regulated_augmentation_market } te_pa_no_orgs = { LAW = law_regulated_augmentation_market } }
+	else_if = { limit = { var:$VAR$ ?= 203 } te_pa_no_law = { LAW = law_creative_commons } te_pa_no_firms = { LAW = law_creative_commons } te_pa_no_orgs = { LAW = law_creative_commons } }
+	else_if = { limit = { var:$VAR$ ?= 204 } te_pa_no_law = { LAW = law_corporate_genetic_licensing } te_pa_no_orgs = { LAW = law_corporate_genetic_licensing } }
+	else_if = { limit = { var:$VAR$ ?= 205 } te_pa_no_law = { LAW = law_unrestricted_automation } te_pa_no_firms = { LAW = law_unrestricted_automation } te_pa_no_orgs = { LAW = law_unrestricted_automation } }
+	else_if = { limit = { var:$VAR$ ?= 206 } te_pa_no_law = { LAW = law_religious_schools } te_pa_no_orgs = { LAW = law_religious_schools } }
+}
+
+# Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds a
+# Demand's number in ORG_DEMAND_LAWS (staged as te_pa_no_od). Not Now to the law: the petitioner's cost after
+# the first put-off, the backers' after the second, then the count (te_pa_moves_effects.txt).
+te_pa_gen_od_not_now = {
+	if = { limit = { var:$VAR$ ?= 1 } te_pa_nn_law_asker = { LAW = law_worker_protections } te_pa_nn_firms = { LAW = law_worker_protections } te_pa_nn_orgs = { LAW = law_worker_protections } te_pa_nn_law_step = { LAW = law_worker_protections } }
+	else_if = { limit = { var:$VAR$ ?= 2 } te_pa_nn_law_asker = { LAW = law_compulsory_primary_school } te_pa_nn_firms = { LAW = law_compulsory_primary_school } te_pa_nn_orgs = { LAW = law_compulsory_primary_school } te_pa_nn_law_step = { LAW = law_compulsory_primary_school } }
+	else_if = { limit = { var:$VAR$ ?= 3 } te_pa_nn_law_asker = { LAW = law_right_to_associate } te_pa_nn_firms = { LAW = law_right_to_associate } te_pa_nn_orgs = { LAW = law_right_to_associate } te_pa_nn_law_step = { LAW = law_right_to_associate } }
+	else_if = { limit = { var:$VAR$ ?= 4 } te_pa_nn_law_asker = { LAW = law_factory_councils } te_pa_nn_firms = { LAW = law_factory_councils } te_pa_nn_orgs = { LAW = law_factory_councils } te_pa_nn_law_step = { LAW = law_factory_councils } }
+	else_if = { limit = { var:$VAR$ ?= 5 } te_pa_nn_law_asker = { LAW = law_pro_labor_ministry_of_labor } te_pa_nn_firms = { LAW = law_pro_labor_ministry_of_labor } te_pa_nn_orgs = { LAW = law_pro_labor_ministry_of_labor } te_pa_nn_law_step = { LAW = law_pro_labor_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 6 } te_pa_nn_law_asker = { LAW = law_automation_dividend } te_pa_nn_firms = { LAW = law_automation_dividend } te_pa_nn_orgs = { LAW = law_automation_dividend } te_pa_nn_law_step = { LAW = law_automation_dividend } }
+	else_if = { limit = { var:$VAR$ ?= 7 } te_pa_nn_law_asker = { LAW = law_statutory_courts } te_pa_nn_orgs = { LAW = law_statutory_courts } te_pa_nn_law_step = { LAW = law_statutory_courts } }
+	else_if = { limit = { var:$VAR$ ?= 8 } te_pa_nn_law_asker = { LAW = law_command_cooperative_economy } te_pa_nn_firms = { LAW = law_command_cooperative_economy } te_pa_nn_orgs = { LAW = law_command_cooperative_economy } te_pa_nn_law_step = { LAW = law_command_cooperative_economy } }
+	else_if = { limit = { var:$VAR$ ?= 9 } te_pa_nn_law_asker = { LAW = law_publicly_funded_elections } te_pa_nn_firms = { LAW = law_publicly_funded_elections } te_pa_nn_orgs = { LAW = law_publicly_funded_elections } te_pa_nn_law_step = { LAW = law_publicly_funded_elections } }
+	else_if = { limit = { var:$VAR$ ?= 10 } te_pa_nn_law_asker = { LAW = law_revolutionary_guard } te_pa_nn_orgs = { LAW = law_revolutionary_guard } te_pa_nn_law_step = { LAW = law_revolutionary_guard } }
+	else_if = { limit = { var:$VAR$ ?= 11 } te_pa_nn_law_asker = { LAW = law_national_ai_licensing } te_pa_nn_orgs = { LAW = law_national_ai_licensing } te_pa_nn_law_step = { LAW = law_national_ai_licensing } }
+	else_if = { limit = { var:$VAR$ ?= 12 } te_pa_nn_law_asker = { LAW = law_state_ai_monopoly } te_pa_nn_orgs = { LAW = law_state_ai_monopoly } te_pa_nn_law_step = { LAW = law_state_ai_monopoly } }
+	else_if = { limit = { var:$VAR$ ?= 13 } te_pa_nn_law_asker = { LAW = law_international_ai_oversight } te_pa_nn_orgs = { LAW = law_international_ai_oversight } te_pa_nn_law_step = { LAW = law_international_ai_oversight } }
+	else_if = { limit = { var:$VAR$ ?= 14 } te_pa_nn_law_asker = { LAW = law_open_weights } te_pa_nn_orgs = { LAW = law_open_weights } te_pa_nn_law_step = { LAW = law_open_weights } }
+	else_if = { limit = { var:$VAR$ ?= 15 } te_pa_nn_law_asker = { LAW = law_robot_tax } te_pa_nn_firms = { LAW = law_robot_tax } te_pa_nn_orgs = { LAW = law_robot_tax } te_pa_nn_law_step = { LAW = law_robot_tax } }
+	else_if = { limit = { var:$VAR$ ?= 16 } te_pa_nn_law_asker = { LAW = law_human_labor_quotas } te_pa_nn_firms = { LAW = law_human_labor_quotas } te_pa_nn_orgs = { LAW = law_human_labor_quotas } te_pa_nn_law_step = { LAW = law_human_labor_quotas } }
+	else_if = { limit = { var:$VAR$ ?= 17 } te_pa_nn_law_asker = { LAW = law_local_police } te_pa_nn_orgs = { LAW = law_local_police } te_pa_nn_law_step = { LAW = law_local_police } }
+	else_if = { limit = { var:$VAR$ ?= 18 } te_pa_nn_law_asker = { LAW = law_elected_bureaucrats } te_pa_nn_orgs = { LAW = law_elected_bureaucrats } te_pa_nn_law_step = { LAW = law_elected_bureaucrats } }
+	else_if = { limit = { var:$VAR$ ?= 19 } te_pa_nn_law_asker = { LAW = law_communal_administration } te_pa_nn_orgs = { LAW = law_communal_administration } te_pa_nn_law_step = { LAW = law_communal_administration } }
+	else_if = { limit = { var:$VAR$ ?= 20 } te_pa_nn_law_asker = { LAW = law_regulated_utilities } te_pa_nn_firms = { LAW = law_regulated_utilities } te_pa_nn_orgs = { LAW = law_regulated_utilities } te_pa_nn_law_step = { LAW = law_regulated_utilities } }
+	else_if = { limit = { var:$VAR$ ?= 21 } te_pa_nn_law_asker = { LAW = law_state_sponsored_family_planning } te_pa_nn_orgs = { LAW = law_state_sponsored_family_planning } te_pa_nn_law_step = { LAW = law_state_sponsored_family_planning } }
+	else_if = { limit = { var:$VAR$ ?= 22 } te_pa_nn_law_asker = { LAW = law_donation_limits } te_pa_nn_firms = { LAW = law_donation_limits } te_pa_nn_orgs = { LAW = law_donation_limits } te_pa_nn_law_step = { LAW = law_donation_limits } }
+	else_if = { limit = { var:$VAR$ ?= 23 } te_pa_nn_law_asker = { LAW = law_equal_inheritance } te_pa_nn_orgs = { LAW = law_equal_inheritance } te_pa_nn_law_step = { LAW = law_equal_inheritance } }
+	else_if = { limit = { var:$VAR$ ?= 24 } te_pa_nn_law_asker = { LAW = law_state_universal_heir } te_pa_nn_orgs = { LAW = law_state_universal_heir } te_pa_nn_law_step = { LAW = law_state_universal_heir } }
+	else_if = { limit = { var:$VAR$ ?= 25 } te_pa_nn_law_asker = { LAW = law_council_republic } te_pa_nn_orgs = { LAW = law_council_republic } te_pa_nn_law_step = { LAW = law_council_republic } }
+	else_if = { limit = { var:$VAR$ ?= 26 } te_pa_nn_law_asker = { LAW = law_liquid_democracy } te_pa_nn_orgs = { LAW = law_liquid_democracy } te_pa_nn_law_step = { LAW = law_liquid_democracy } }
+	else_if = { limit = { var:$VAR$ ?= 27 } te_pa_nn_law_asker = { LAW = law_universal_suffrage } te_pa_nn_orgs = { LAW = law_universal_suffrage } te_pa_nn_law_step = { LAW = law_universal_suffrage } }
+	else_if = { limit = { var:$VAR$ ?= 28 } te_pa_nn_law_asker = { LAW = law_national_militia } te_pa_nn_orgs = { LAW = law_national_militia } te_pa_nn_law_step = { LAW = law_national_militia } }
+	else_if = { limit = { var:$VAR$ ?= 29 } te_pa_nn_law_asker = { LAW = law_command_economy } te_pa_nn_firms = { LAW = law_command_economy } te_pa_nn_orgs = { LAW = law_command_economy } te_pa_nn_law_step = { LAW = law_command_economy } }
+	else_if = { limit = { var:$VAR$ ?= 30 } te_pa_nn_law_asker = { LAW = law_cooperative_ownership } te_pa_nn_firms = { LAW = law_cooperative_ownership } te_pa_nn_orgs = { LAW = law_cooperative_ownership } te_pa_nn_law_step = { LAW = law_cooperative_ownership } }
+	else_if = { limit = { var:$VAR$ ?= 31 } te_pa_nn_law_asker = { LAW = law_graduated_taxation } te_pa_nn_orgs = { LAW = law_graduated_taxation } te_pa_nn_law_step = { LAW = law_graduated_taxation } }
+	else_if = { limit = { var:$VAR$ ?= 32 } te_pa_nn_law_asker = { LAW = law_executive_tribunals } te_pa_nn_orgs = { LAW = law_executive_tribunals } te_pa_nn_law_step = { LAW = law_executive_tribunals } }
+	else_if = { limit = { var:$VAR$ ?= 33 } te_pa_nn_law_asker = { LAW = law_communal_child_rearing } te_pa_nn_orgs = { LAW = law_communal_child_rearing } te_pa_nn_law_step = { LAW = law_communal_child_rearing } }
+	else_if = { limit = { var:$VAR$ ?= 34 } te_pa_nn_law_asker = { LAW = law_open_source_innovation } te_pa_nn_firms = { LAW = law_open_source_innovation } te_pa_nn_orgs = { LAW = law_open_source_innovation } te_pa_nn_law_step = { LAW = law_open_source_innovation } }
+	else_if = { limit = { var:$VAR$ ?= 35 } te_pa_nn_law_asker = { LAW = law_algorithmic_jurisprudence } te_pa_nn_orgs = { LAW = law_algorithmic_jurisprudence } te_pa_nn_law_step = { LAW = law_algorithmic_jurisprudence } }
+	else_if = { limit = { var:$VAR$ ?= 36 } te_pa_nn_law_asker = { LAW = law_no_ip_protection } te_pa_nn_firms = { LAW = law_no_ip_protection } te_pa_nn_orgs = { LAW = law_no_ip_protection } te_pa_nn_law_step = { LAW = law_no_ip_protection } }
+	else_if = { limit = { var:$VAR$ ?= 37 } te_pa_nn_law_asker = { LAW = law_state_intellectual_property } te_pa_nn_firms = { LAW = law_state_intellectual_property } te_pa_nn_orgs = { LAW = law_state_intellectual_property } te_pa_nn_law_step = { LAW = law_state_intellectual_property } }
+	else_if = { limit = { var:$VAR$ ?= 38 } te_pa_nn_law_asker = { LAW = law_labour_suffrage } te_pa_nn_orgs = { LAW = law_labour_suffrage } te_pa_nn_law_step = { LAW = law_labour_suffrage } }
+	else_if = { limit = { var:$VAR$ ?= 39 } te_pa_nn_law_asker = { LAW = law_rehabilitation_focused_criminal_justice } te_pa_nn_orgs = { LAW = law_rehabilitation_focused_criminal_justice } te_pa_nn_law_step = { LAW = law_rehabilitation_focused_criminal_justice } }
+	else_if = { limit = { var:$VAR$ ?= 40 } te_pa_nn_law_asker = { LAW = law_direct_democracy } te_pa_nn_orgs = { LAW = law_direct_democracy } te_pa_nn_law_step = { LAW = law_direct_democracy } }
+	else_if = { limit = { var:$VAR$ ?= 41 } te_pa_nn_law_asker = { LAW = law_anarchy } te_pa_nn_orgs = { LAW = law_anarchy } te_pa_nn_law_step = { LAW = law_anarchy } }
+	else_if = { limit = { var:$VAR$ ?= 42 } te_pa_nn_law_asker = { LAW = law_protected_speech } te_pa_nn_orgs = { LAW = law_protected_speech } te_pa_nn_law_step = { LAW = law_protected_speech } }
+	else_if = { limit = { var:$VAR$ ?= 43 } te_pa_nn_law_asker = { LAW = law_restorative_justice } te_pa_nn_orgs = { LAW = law_restorative_justice } te_pa_nn_law_step = { LAW = law_restorative_justice } }
+	else_if = { limit = { var:$VAR$ ?= 44 } te_pa_nn_law_asker = { LAW = law_no_ministry_of_thought_control } te_pa_nn_orgs = { LAW = law_no_ministry_of_thought_control } te_pa_nn_law_step = { LAW = law_no_ministry_of_thought_control } }
+	else_if = { limit = { var:$VAR$ ?= 45 } te_pa_nn_law_asker = { LAW = law_no_ministry_of_propaganda } te_pa_nn_orgs = { LAW = law_no_ministry_of_propaganda } te_pa_nn_law_step = { LAW = law_no_ministry_of_propaganda } }
+	else_if = { limit = { var:$VAR$ ?= 46 } te_pa_nn_law_asker = { LAW = law_no_police } te_pa_nn_orgs = { LAW = law_no_police } te_pa_nn_law_step = { LAW = law_no_police } }
+	else_if = { limit = { var:$VAR$ ?= 47 } te_pa_nn_law_asker = { LAW = law_right_of_assembly } te_pa_nn_orgs = { LAW = law_right_of_assembly } te_pa_nn_law_step = { LAW = law_right_of_assembly } }
+	else_if = { limit = { var:$VAR$ ?= 48 } te_pa_nn_law_asker = { LAW = law_no_ministry_of_religion } te_pa_nn_orgs = { LAW = law_no_ministry_of_religion } te_pa_nn_law_step = { LAW = law_no_ministry_of_religion } }
+	else_if = { limit = { var:$VAR$ ?= 49 } te_pa_nn_law_asker = { LAW = law_penal_labor_camps } te_pa_nn_orgs = { LAW = law_penal_labor_camps } te_pa_nn_law_step = { LAW = law_penal_labor_camps } }
+	else_if = { limit = { var:$VAR$ ?= 50 } te_pa_nn_law_asker = { LAW = law_pro_natalist_subsidies } te_pa_nn_orgs = { LAW = law_pro_natalist_subsidies } te_pa_nn_law_step = { LAW = law_pro_natalist_subsidies } }
+	else_if = { limit = { var:$VAR$ ?= 51 } te_pa_nn_law_asker = { LAW = law_population_control_measures } te_pa_nn_orgs = { LAW = law_population_control_measures } te_pa_nn_law_step = { LAW = law_population_control_measures } }
+	else_if = { limit = { var:$VAR$ ?= 52 } te_pa_nn_law_asker = { LAW = law_state_controlled_internet } te_pa_nn_orgs = { LAW = law_state_controlled_internet } te_pa_nn_law_step = { LAW = law_state_controlled_internet } }
+	else_if = { limit = { var:$VAR$ ?= 53 } te_pa_nn_law_asker = { LAW = law_directed_credit_development_banks } te_pa_nn_firms = { LAW = law_directed_credit_development_banks } te_pa_nn_orgs = { LAW = law_directed_credit_development_banks } te_pa_nn_law_step = { LAW = law_directed_credit_development_banks } }
+	else_if = { limit = { var:$VAR$ ?= 54 } te_pa_nn_law_asker = { LAW = law_ministry_of_propaganda } te_pa_nn_orgs = { LAW = law_ministry_of_propaganda } te_pa_nn_law_step = { LAW = law_ministry_of_propaganda } }
+	else_if = { limit = { var:$VAR$ ?= 55 } te_pa_nn_law_asker = { LAW = law_corporate_state } te_pa_nn_orgs = { LAW = law_corporate_state } te_pa_nn_law_step = { LAW = law_corporate_state } }
+	else_if = { limit = { var:$VAR$ ?= 56 } te_pa_nn_law_asker = { LAW = law_single_party_state } te_pa_nn_orgs = { LAW = law_single_party_state } te_pa_nn_law_step = { LAW = law_single_party_state } }
+	else_if = { limit = { var:$VAR$ ?= 57 } te_pa_nn_law_asker = { LAW = law_mass_conscription } te_pa_nn_orgs = { LAW = law_mass_conscription } te_pa_nn_law_step = { LAW = law_mass_conscription } }
+	else_if = { limit = { var:$VAR$ ?= 58 } te_pa_nn_law_asker = { LAW = law_militarized_police } te_pa_nn_orgs = { LAW = law_militarized_police } te_pa_nn_law_step = { LAW = law_militarized_police } }
+	else_if = { limit = { var:$VAR$ ?= 59 } te_pa_nn_law_asker = { LAW = law_outlawed_dissent } te_pa_nn_orgs = { LAW = law_outlawed_dissent } te_pa_nn_law_step = { LAW = law_outlawed_dissent } }
+	else_if = { limit = { var:$VAR$ ?= 60 } te_pa_nn_law_asker = { LAW = law_punishment_focused_criminal_justice } te_pa_nn_orgs = { LAW = law_punishment_focused_criminal_justice } te_pa_nn_law_step = { LAW = law_punishment_focused_criminal_justice } }
+	else_if = { limit = { var:$VAR$ ?= 61 } te_pa_nn_law_asker = { LAW = law_dirigisme } te_pa_nn_firms = { LAW = law_dirigisme } te_pa_nn_orgs = { LAW = law_dirigisme } te_pa_nn_law_step = { LAW = law_dirigisme } }
+	else_if = { limit = { var:$VAR$ ?= 62 } te_pa_nn_law_asker = { LAW = law_traditional_family_structure } te_pa_nn_orgs = { LAW = law_traditional_family_structure } te_pa_nn_law_step = { LAW = law_traditional_family_structure } }
+	else_if = { limit = { var:$VAR$ ?= 63 } te_pa_nn_law_asker = { LAW = law_universal_banking_light_prudence } te_pa_nn_firms = { LAW = law_universal_banking_light_prudence } te_pa_nn_orgs = { LAW = law_universal_banking_light_prudence } te_pa_nn_law_step = { LAW = law_universal_banking_light_prudence } }
+	else_if = { limit = { var:$VAR$ ?= 64 } te_pa_nn_law_asker = { LAW = law_state_owned_banking } te_pa_nn_firms = { LAW = law_state_owned_banking } te_pa_nn_orgs = { LAW = law_state_owned_banking } te_pa_nn_law_step = { LAW = law_state_owned_banking } }
+	else_if = { limit = { var:$VAR$ ?= 65 } te_pa_nn_law_asker = { LAW = law_unregulated_donations } te_pa_nn_firms = { LAW = law_unregulated_donations } te_pa_nn_orgs = { LAW = law_unregulated_donations } te_pa_nn_law_step = { LAW = law_unregulated_donations } }
+	else_if = { limit = { var:$VAR$ ?= 66 } te_pa_nn_law_asker = { LAW = law_social_monarchy } te_pa_nn_orgs = { LAW = law_social_monarchy } te_pa_nn_law_step = { LAW = law_social_monarchy } }
+	else_if = { limit = { var:$VAR$ ?= 67 } te_pa_nn_law_asker = { LAW = law_autocracy } te_pa_nn_orgs = { LAW = law_autocracy } te_pa_nn_law_step = { LAW = law_autocracy } }
+	else_if = { limit = { var:$VAR$ ?= 68 } te_pa_nn_law_asker = { LAW = law_professional_army } te_pa_nn_orgs = { LAW = law_professional_army } te_pa_nn_law_step = { LAW = law_professional_army } }
+	else_if = { limit = { var:$VAR$ ?= 69 } te_pa_nn_law_asker = { LAW = law_dedicated_police } te_pa_nn_orgs = { LAW = law_dedicated_police } te_pa_nn_law_step = { LAW = law_dedicated_police } }
+	else_if = { limit = { var:$VAR$ ?= 70 } te_pa_nn_law_asker = { LAW = law_oligarchy } te_pa_nn_orgs = { LAW = law_oligarchy } te_pa_nn_law_step = { LAW = law_oligarchy } }
+	else_if = { limit = { var:$VAR$ ?= 71 } te_pa_nn_law_asker = { LAW = law_presidential_republic } te_pa_nn_orgs = { LAW = law_presidential_republic } te_pa_nn_law_step = { LAW = law_presidential_republic } }
+	else_if = { limit = { var:$VAR$ ?= 72 } te_pa_nn_law_asker = { LAW = law_parliamentary_republic } te_pa_nn_orgs = { LAW = law_parliamentary_republic } te_pa_nn_law_step = { LAW = law_parliamentary_republic } }
+	else_if = { limit = { var:$VAR$ ?= 73 } te_pa_nn_law_asker = { LAW = law_census_voting } te_pa_nn_orgs = { LAW = law_census_voting } te_pa_nn_law_step = { LAW = law_census_voting } }
+	else_if = { limit = { var:$VAR$ ?= 74 } te_pa_nn_law_asker = { LAW = law_contracted_administration } te_pa_nn_orgs = { LAW = law_contracted_administration } te_pa_nn_law_step = { LAW = law_contracted_administration } }
+	else_if = { limit = { var:$VAR$ ?= 75 } te_pa_nn_law_asker = { LAW = law_no_home_affairs } te_pa_nn_orgs = { LAW = law_no_home_affairs } te_pa_nn_law_step = { LAW = law_no_home_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 76 } te_pa_nn_law_asker = { LAW = law_interventionism } te_pa_nn_firms = { LAW = law_interventionism } te_pa_nn_orgs = { LAW = law_interventionism } te_pa_nn_law_step = { LAW = law_interventionism } }
+	else_if = { limit = { var:$VAR$ ?= 77 } te_pa_nn_law_asker = { LAW = law_anti_strike_laws } te_pa_nn_firms = { LAW = law_anti_strike_laws } te_pa_nn_orgs = { LAW = law_anti_strike_laws } te_pa_nn_law_step = { LAW = law_anti_strike_laws } }
+	else_if = { limit = { var:$VAR$ ?= 78 } te_pa_nn_law_asker = { LAW = law_ministry_of_intelligence_and_security } te_pa_nn_orgs = { LAW = law_ministry_of_intelligence_and_security } te_pa_nn_law_step = { LAW = law_ministry_of_intelligence_and_security } }
+	else_if = { limit = { var:$VAR$ ?= 79 } te_pa_nn_law_asker = { LAW = law_migration_controls } te_pa_nn_orgs = { LAW = law_migration_controls } te_pa_nn_law_step = { LAW = law_migration_controls } }
+	else_if = { limit = { var:$VAR$ ?= 80 } te_pa_nn_law_asker = { LAW = law_no_ministry_of_refugee_affairs } te_pa_nn_orgs = { LAW = law_no_ministry_of_refugee_affairs } te_pa_nn_law_step = { LAW = law_no_ministry_of_refugee_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 81 } te_pa_nn_law_asker = { LAW = law_pro_capital_ministry_of_labor } te_pa_nn_firms = { LAW = law_pro_capital_ministry_of_labor } te_pa_nn_orgs = { LAW = law_pro_capital_ministry_of_labor } te_pa_nn_law_step = { LAW = law_pro_capital_ministry_of_labor } }
+	else_if = { limit = { var:$VAR$ ?= 82 } te_pa_nn_law_asker = { LAW = law_ministry_of_culture } te_pa_nn_orgs = { LAW = law_ministry_of_culture } te_pa_nn_law_step = { LAW = law_ministry_of_culture } }
+	else_if = { limit = { var:$VAR$ ?= 83 } te_pa_nn_law_asker = { LAW = law_unrestricted_extraction } te_pa_nn_firms = { LAW = law_unrestricted_extraction } te_pa_nn_orgs = { LAW = law_unrestricted_extraction } te_pa_nn_law_step = { LAW = law_unrestricted_extraction } }
+	else_if = { limit = { var:$VAR$ ?= 84 } te_pa_nn_law_asker = { LAW = law_no_ministry_of_the_environment } te_pa_nn_orgs = { LAW = law_no_ministry_of_the_environment } te_pa_nn_law_step = { LAW = law_no_ministry_of_the_environment } }
+	else_if = { limit = { var:$VAR$ ?= 85 } te_pa_nn_law_asker = { LAW = law_state_secrets } te_pa_nn_orgs = { LAW = law_state_secrets } te_pa_nn_law_step = { LAW = law_state_secrets } }
+	else_if = { limit = { var:$VAR$ ?= 86 } te_pa_nn_law_asker = { LAW = law_monarchy } te_pa_nn_orgs = { LAW = law_monarchy } te_pa_nn_law_step = { LAW = law_monarchy } }
+	else_if = { limit = { var:$VAR$ ?= 87 } te_pa_nn_law_asker = { LAW = law_theocracy } te_pa_nn_orgs = { LAW = law_theocracy } te_pa_nn_law_step = { LAW = law_theocracy } }
+	else_if = { limit = { var:$VAR$ ?= 88 } te_pa_nn_law_asker = { LAW = law_closed_borders } te_pa_nn_orgs = { LAW = law_closed_borders } te_pa_nn_law_step = { LAW = law_closed_borders } }
+	else_if = { limit = { var:$VAR$ ?= 89 } te_pa_nn_law_asker = { LAW = law_private_policing } te_pa_nn_orgs = { LAW = law_private_policing } te_pa_nn_law_step = { LAW = law_private_policing } }
+	else_if = { limit = { var:$VAR$ ?= 90 } te_pa_nn_law_asker = { LAW = law_landed_voting } te_pa_nn_orgs = { LAW = law_landed_voting } te_pa_nn_law_step = { LAW = law_landed_voting } }
+	else_if = { limit = { var:$VAR$ ?= 91 } te_pa_nn_law_asker = { LAW = law_hereditary_bureaucrats } te_pa_nn_orgs = { LAW = law_hereditary_bureaucrats } te_pa_nn_law_step = { LAW = law_hereditary_bureaucrats } }
+	else_if = { limit = { var:$VAR$ ?= 92 } te_pa_nn_law_asker = { LAW = law_military_bureaucrats } te_pa_nn_orgs = { LAW = law_military_bureaucrats } te_pa_nn_law_step = { LAW = law_military_bureaucrats } }
+	else_if = { limit = { var:$VAR$ ?= 93 } te_pa_nn_law_asker = { LAW = law_appointed_bureaucrats } te_pa_nn_orgs = { LAW = law_appointed_bureaucrats } te_pa_nn_law_step = { LAW = law_appointed_bureaucrats } }
+	else_if = { limit = { var:$VAR$ ?= 94 } te_pa_nn_law_asker = { LAW = law_traditionalism } te_pa_nn_firms = { LAW = law_traditionalism } te_pa_nn_orgs = { LAW = law_traditionalism } te_pa_nn_law_step = { LAW = law_traditionalism } }
+	else_if = { limit = { var:$VAR$ ?= 95 } te_pa_nn_law_asker = { LAW = law_primogeniture } te_pa_nn_orgs = { LAW = law_primogeniture } te_pa_nn_law_step = { LAW = law_primogeniture } }
+	else_if = { limit = { var:$VAR$ ?= 96 } te_pa_nn_law_asker = { LAW = law_censorship } te_pa_nn_orgs = { LAW = law_censorship } te_pa_nn_law_step = { LAW = law_censorship } }
+	else_if = { limit = { var:$VAR$ ?= 97 } te_pa_nn_law_asker = { LAW = law_guild_system } te_pa_nn_firms = { LAW = law_guild_system } te_pa_nn_orgs = { LAW = law_guild_system } te_pa_nn_law_step = { LAW = law_guild_system } }
+	else_if = { limit = { var:$VAR$ ?= 98 } te_pa_nn_law_asker = { LAW = law_laissez_faire } te_pa_nn_firms = { LAW = law_laissez_faire } te_pa_nn_orgs = { LAW = law_laissez_faire } te_pa_nn_law_step = { LAW = law_laissez_faire } }
+	else_if = { limit = { var:$VAR$ ?= 99 } te_pa_nn_law_asker = { LAW = law_free_trade } te_pa_nn_firms = { LAW = law_free_trade } te_pa_nn_orgs = { LAW = law_free_trade } te_pa_nn_law_step = { LAW = law_free_trade } }
+	else_if = { limit = { var:$VAR$ ?= 100 } te_pa_nn_law_asker = { LAW = law_partible } te_pa_nn_orgs = { LAW = law_partible } te_pa_nn_law_step = { LAW = law_partible } }
+	else_if = { limit = { var:$VAR$ ?= 101 } te_pa_nn_law_asker = { LAW = law_wealth_voting } te_pa_nn_orgs = { LAW = law_wealth_voting } te_pa_nn_law_step = { LAW = law_wealth_voting } }
+	else_if = { limit = { var:$VAR$ ?= 102 } te_pa_nn_law_asker = { LAW = law_combination_acts } te_pa_nn_firms = { LAW = law_combination_acts } te_pa_nn_orgs = { LAW = law_combination_acts } te_pa_nn_law_step = { LAW = law_combination_acts } }
+	else_if = { limit = { var:$VAR$ ?= 103 } te_pa_nn_law_asker = { LAW = law_auxiliary_fleet } te_pa_nn_orgs = { LAW = law_auxiliary_fleet } te_pa_nn_law_step = { LAW = law_auxiliary_fleet } }
+	else_if = { limit = { var:$VAR$ ?= 104 } te_pa_nn_law_asker = { LAW = law_professional_navy } te_pa_nn_orgs = { LAW = law_professional_navy } te_pa_nn_law_step = { LAW = law_professional_navy } }
+	else_if = { limit = { var:$VAR$ ?= 105 } te_pa_nn_law_asker = { LAW = law_diplomatic_navy } te_pa_nn_orgs = { LAW = law_diplomatic_navy } te_pa_nn_law_step = { LAW = law_diplomatic_navy } }
+	else_if = { limit = { var:$VAR$ ?= 106 } te_pa_nn_law_asker = { LAW = law_corporatized_unions } te_pa_nn_firms = { LAW = law_corporatized_unions } te_pa_nn_orgs = { LAW = law_corporatized_unions } te_pa_nn_law_step = { LAW = law_corporatized_unions } }
+	else_if = { limit = { var:$VAR$ ?= 107 } te_pa_nn_law_asker = { LAW = law_agrarianism } te_pa_nn_firms = { LAW = law_agrarianism } te_pa_nn_orgs = { LAW = law_agrarianism } te_pa_nn_law_step = { LAW = law_agrarianism } }
+	else_if = { limit = { var:$VAR$ ?= 108 } te_pa_nn_law_asker = { LAW = law_peasant_levies } te_pa_nn_orgs = { LAW = law_peasant_levies } te_pa_nn_law_step = { LAW = law_peasant_levies } }
+	else_if = { limit = { var:$VAR$ ?= 109 } te_pa_nn_law_asker = { LAW = law_littoral_defense } te_pa_nn_orgs = { LAW = law_littoral_defense } te_pa_nn_law_step = { LAW = law_littoral_defense } }
+	else_if = { limit = { var:$VAR$ ?= 110 } te_pa_nn_law_asker = { LAW = law_merchant_navy } te_pa_nn_orgs = { LAW = law_merchant_navy } te_pa_nn_law_step = { LAW = law_merchant_navy } }
+	else_if = { limit = { var:$VAR$ ?= 111 } te_pa_nn_law_asker = { LAW = law_secret_police } te_pa_nn_orgs = { LAW = law_secret_police } te_pa_nn_law_step = { LAW = law_secret_police } }
+	else_if = { limit = { var:$VAR$ ?= 112 } te_pa_nn_law_asker = { LAW = law_jeune_ecole } te_pa_nn_orgs = { LAW = law_jeune_ecole } te_pa_nn_law_step = { LAW = law_jeune_ecole } }
+	else_if = { limit = { var:$VAR$ ?= 113 } te_pa_nn_law_asker = { LAW = law_isolationism } te_pa_nn_orgs = { LAW = law_isolationism } te_pa_nn_law_step = { LAW = law_isolationism } }
+	else_if = { limit = { var:$VAR$ ?= 114 } te_pa_nn_law_asker = { LAW = law_peasant_proprietorship } te_pa_nn_orgs = { LAW = law_peasant_proprietorship } te_pa_nn_law_step = { LAW = law_peasant_proprietorship } }
+	else_if = { limit = { var:$VAR$ ?= 115 } te_pa_nn_law_asker = { LAW = law_collectivized_agriculture } te_pa_nn_orgs = { LAW = law_collectivized_agriculture } te_pa_nn_law_step = { LAW = law_collectivized_agriculture } }
+	else_if = { limit = { var:$VAR$ ?= 116 } te_pa_nn_law_asker = { LAW = law_ministry_of_religion } te_pa_nn_orgs = { LAW = law_ministry_of_religion } te_pa_nn_law_step = { LAW = law_ministry_of_religion } }
+	else_if = { limit = { var:$VAR$ ?= 117 } te_pa_nn_law_asker = { LAW = law_free_testation } te_pa_nn_orgs = { LAW = law_free_testation } te_pa_nn_law_step = { LAW = law_free_testation } }
+	else_if = { limit = { var:$VAR$ ?= 118 } te_pa_nn_law_asker = { LAW = law_national_guard } te_pa_nn_orgs = { LAW = law_national_guard } te_pa_nn_law_step = { LAW = law_national_guard } }
+	else_if = { limit = { var:$VAR$ ?= 119 } te_pa_nn_law_asker = { LAW = law_guaranteed_liberties } te_pa_nn_orgs = { LAW = law_guaranteed_liberties } te_pa_nn_law_step = { LAW = law_guaranteed_liberties } }
+	else_if = { limit = { var:$VAR$ ?= 120 } te_pa_nn_law_asker = { LAW = law_public_schools } te_pa_nn_orgs = { LAW = law_public_schools } te_pa_nn_law_step = { LAW = law_public_schools } }
+	else_if = { limit = { var:$VAR$ ?= 121 } te_pa_nn_law_asker = { LAW = law_state_led_language_reform } te_pa_nn_orgs = { LAW = law_state_led_language_reform } te_pa_nn_law_step = { LAW = law_state_led_language_reform } }
+	else_if = { limit = { var:$VAR$ ?= 122 } te_pa_nn_law_asker = { LAW = law_civic_monolingualism } te_pa_nn_orgs = { LAW = law_civic_monolingualism } te_pa_nn_law_step = { LAW = law_civic_monolingualism } }
+	else_if = { limit = { var:$VAR$ ?= 123 } te_pa_nn_law_asker = { LAW = law_multilingual_federalism } te_pa_nn_orgs = { LAW = law_multilingual_federalism } te_pa_nn_law_step = { LAW = law_multilingual_federalism } }
+	else_if = { limit = { var:$VAR$ ?= 124 } te_pa_nn_law_asker = { LAW = law_ubiquitous_translation } te_pa_nn_orgs = { LAW = law_ubiquitous_translation } te_pa_nn_law_step = { LAW = law_ubiquitous_translation } }
+	else_if = { limit = { var:$VAR$ ?= 125 } te_pa_nn_law_asker = { LAW = law_minority_rights_affirmative_action } te_pa_nn_orgs = { LAW = law_minority_rights_affirmative_action } te_pa_nn_law_step = { LAW = law_minority_rights_affirmative_action } }
+	else_if = { limit = { var:$VAR$ ?= 126 } te_pa_nn_law_asker = { LAW = law_open_source_genetics } te_pa_nn_orgs = { LAW = law_open_source_genetics } te_pa_nn_law_step = { LAW = law_open_source_genetics } }
+	else_if = { limit = { var:$VAR$ ?= 127 } te_pa_nn_law_asker = { LAW = law_state_eugenics_program } te_pa_nn_orgs = { LAW = law_state_eugenics_program } te_pa_nn_law_step = { LAW = law_state_eugenics_program } }
+	else_if = { limit = { var:$VAR$ ?= 128 } te_pa_nn_law_asker = { LAW = law_minority_rights_protection } te_pa_nn_orgs = { LAW = law_minority_rights_protection } te_pa_nn_law_step = { LAW = law_minority_rights_protection } }
+	else_if = { limit = { var:$VAR$ ?= 129 } te_pa_nn_law_asker = { LAW = law_state_atheism } te_pa_nn_orgs = { LAW = law_state_atheism } te_pa_nn_law_step = { LAW = law_state_atheism } }
+	else_if = { limit = { var:$VAR$ ?= 130 } te_pa_nn_law_asker = { LAW = law_morphological_freedom } te_pa_nn_orgs = { LAW = law_morphological_freedom } te_pa_nn_law_step = { LAW = law_morphological_freedom } }
+	else_if = { limit = { var:$VAR$ ?= 131 } te_pa_nn_law_asker = { LAW = law_clade_citizenship } te_pa_nn_orgs = { LAW = law_clade_citizenship } te_pa_nn_law_step = { LAW = law_clade_citizenship } }
+	else_if = { limit = { var:$VAR$ ?= 132 } te_pa_nn_law_asker = { LAW = law_multicultural } te_pa_nn_orgs = { LAW = law_multicultural } te_pa_nn_law_step = { LAW = law_multicultural } }
+	else_if = { limit = { var:$VAR$ ?= 133 } te_pa_nn_law_asker = { LAW = law_cultural_exclusion } te_pa_nn_orgs = { LAW = law_cultural_exclusion } te_pa_nn_law_step = { LAW = law_cultural_exclusion } }
+	else_if = { limit = { var:$VAR$ ?= 134 } te_pa_nn_law_asker = { LAW = law_prescribed_form } te_pa_nn_orgs = { LAW = law_prescribed_form } te_pa_nn_law_step = { LAW = law_prescribed_form } }
+	else_if = { limit = { var:$VAR$ ?= 135 } te_pa_nn_law_asker = { LAW = law_linguistic_purity } te_pa_nn_orgs = { LAW = law_linguistic_purity } te_pa_nn_law_step = { LAW = law_linguistic_purity } }
+	else_if = { limit = { var:$VAR$ ?= 136 } te_pa_nn_law_asker = { LAW = law_unitary_state } te_pa_nn_orgs = { LAW = law_unitary_state } te_pa_nn_law_step = { LAW = law_unitary_state } }
+	else_if = { limit = { var:$VAR$ ?= 137 } te_pa_nn_law_asker = { LAW = law_minority_rights_violent_hostility } te_pa_nn_orgs = { LAW = law_minority_rights_violent_hostility } te_pa_nn_law_step = { LAW = law_minority_rights_violent_hostility } }
+	else_if = { limit = { var:$VAR$ ?= 138 } te_pa_nn_law_asker = { LAW = law_ethnostate } te_pa_nn_orgs = { LAW = law_ethnostate } te_pa_nn_law_step = { LAW = law_ethnostate } }
+	else_if = { limit = { var:$VAR$ ?= 139 } te_pa_nn_law_asker = { LAW = law_minority_rights_ghettoization } te_pa_nn_orgs = { LAW = law_minority_rights_ghettoization } te_pa_nn_law_step = { LAW = law_minority_rights_ghettoization } }
+	else_if = { limit = { var:$VAR$ ?= 140 } te_pa_nn_law_asker = { LAW = law_national_supremacy } te_pa_nn_orgs = { LAW = law_national_supremacy } te_pa_nn_law_step = { LAW = law_national_supremacy } }
+	else_if = { limit = { var:$VAR$ ?= 141 } te_pa_nn_law_asker = { LAW = law_racial_segregation } te_pa_nn_orgs = { LAW = law_racial_segregation } te_pa_nn_law_step = { LAW = law_racial_segregation } }
+	else_if = { limit = { var:$VAR$ ?= 142 } te_pa_nn_law_asker = { LAW = law_state_religion } te_pa_nn_orgs = { LAW = law_state_religion } te_pa_nn_law_step = { LAW = law_state_religion } }
+	else_if = { limit = { var:$VAR$ ?= 143 } te_pa_nn_law_asker = { LAW = law_subjecthood } te_pa_nn_orgs = { LAW = law_subjecthood } te_pa_nn_law_step = { LAW = law_subjecthood } }
+	else_if = { limit = { var:$VAR$ ?= 144 } te_pa_nn_law_asker = { LAW = law_minority_rights_discrimination } te_pa_nn_orgs = { LAW = law_minority_rights_discrimination } te_pa_nn_law_step = { LAW = law_minority_rights_discrimination } }
+	else_if = { limit = { var:$VAR$ ?= 145 } te_pa_nn_law_asker = { LAW = law_active_persecution } te_pa_nn_orgs = { LAW = law_active_persecution } te_pa_nn_law_step = { LAW = law_active_persecution } }
+	else_if = { limit = { var:$VAR$ ?= 146 } te_pa_nn_law_asker = { LAW = law_minority_rights_cultural_assimilation } te_pa_nn_orgs = { LAW = law_minority_rights_cultural_assimilation } te_pa_nn_law_step = { LAW = law_minority_rights_cultural_assimilation } }
+	else_if = { limit = { var:$VAR$ ?= 147 } te_pa_nn_law_asker = { LAW = law_legal_limbo } te_pa_nn_orgs = { LAW = law_legal_limbo } te_pa_nn_law_step = { LAW = law_legal_limbo } }
+	else_if = { limit = { var:$VAR$ ?= 148 } te_pa_nn_law_asker = { LAW = law_slave_trade } te_pa_nn_orgs = { LAW = law_slave_trade } te_pa_nn_law_step = { LAW = law_slave_trade } }
+	else_if = { limit = { var:$VAR$ ?= 149 } te_pa_nn_law_asker = { LAW = law_debt_slavery } te_pa_nn_orgs = { LAW = law_debt_slavery } te_pa_nn_law_step = { LAW = law_debt_slavery } }
+	else_if = { limit = { var:$VAR$ ?= 150 } te_pa_nn_law_asker = { LAW = law_legacy_slavery } te_pa_nn_orgs = { LAW = law_legacy_slavery } te_pa_nn_law_step = { LAW = law_legacy_slavery } }
+	else_if = { limit = { var:$VAR$ ?= 151 } te_pa_nn_law_asker = { LAW = law_colonial_exploitation } te_pa_nn_firms = { LAW = law_colonial_exploitation } te_pa_nn_orgs = { LAW = law_colonial_exploitation } te_pa_nn_law_step = { LAW = law_colonial_exploitation } }
+	else_if = { limit = { var:$VAR$ ?= 152 } te_pa_nn_law_asker = { LAW = law_colonial_slavery } te_pa_nn_orgs = { LAW = law_colonial_slavery } te_pa_nn_law_step = { LAW = law_colonial_slavery } }
+	else_if = { limit = { var:$VAR$ ?= 153 } te_pa_nn_law_asker = { LAW = law_strict_edo_system } te_pa_nn_orgs = { LAW = law_strict_edo_system } te_pa_nn_law_step = { LAW = law_strict_edo_system } }
+	else_if = { limit = { var:$VAR$ ?= 154 } te_pa_nn_law_asker = { LAW = law_lax_edo_system } te_pa_nn_orgs = { LAW = law_lax_edo_system } te_pa_nn_law_step = { LAW = law_lax_edo_system } }
+	else_if = { limit = { var:$VAR$ ?= 155 } te_pa_nn_law_asker = { LAW = law_minority_rights_indifference } te_pa_nn_orgs = { LAW = law_minority_rights_indifference } te_pa_nn_law_step = { LAW = law_minority_rights_indifference } }
+	else_if = { limit = { var:$VAR$ ?= 156 } te_pa_nn_law_asker = { LAW = law_slavery_banned } te_pa_nn_orgs = { LAW = law_slavery_banned } te_pa_nn_law_step = { LAW = law_slavery_banned } }
+	else_if = { limit = { var:$VAR$ ?= 157 } te_pa_nn_law_asker = { LAW = law_devolution } te_pa_nn_orgs = { LAW = law_devolution } te_pa_nn_law_step = { LAW = law_devolution } }
+	else_if = { limit = { var:$VAR$ ?= 158 } te_pa_nn_law_asker = { LAW = law_hindu_caste_enforced } te_pa_nn_orgs = { LAW = law_hindu_caste_enforced } te_pa_nn_law_step = { LAW = law_hindu_caste_enforced } }
+	else_if = { limit = { var:$VAR$ ?= 159 } te_pa_nn_law_asker = { LAW = law_feudal_contracts } te_pa_nn_orgs = { LAW = law_feudal_contracts } te_pa_nn_law_step = { LAW = law_feudal_contracts } }
+	else_if = { limit = { var:$VAR$ ?= 160 } te_pa_nn_law_asker = { LAW = law_hindu_caste_codified } te_pa_nn_orgs = { LAW = law_hindu_caste_codified } te_pa_nn_law_step = { LAW = law_hindu_caste_codified } }
+	else_if = { limit = { var:$VAR$ ?= 161 } te_pa_nn_law_asker = { LAW = law_total_separation } te_pa_nn_orgs = { LAW = law_total_separation } te_pa_nn_law_step = { LAW = law_total_separation } }
+	else_if = { limit = { var:$VAR$ ?= 162 } te_pa_nn_law_asker = { LAW = law_no_womens_rights } te_pa_nn_orgs = { LAW = law_no_womens_rights } te_pa_nn_law_step = { LAW = law_no_womens_rights } }
+	else_if = { limit = { var:$VAR$ ?= 163 } te_pa_nn_law_asker = { LAW = law_internal_colonization } te_pa_nn_firms = { LAW = law_internal_colonization } te_pa_nn_orgs = { LAW = law_internal_colonization } te_pa_nn_law_step = { LAW = law_internal_colonization } }
+	else_if = { limit = { var:$VAR$ ?= 164 } te_pa_nn_law_asker = { LAW = law_post-scarcity } te_pa_nn_orgs = { LAW = law_post-scarcity } te_pa_nn_law_step = { LAW = law_post-scarcity } }
+	else_if = { limit = { var:$VAR$ ?= 165 } te_pa_nn_law_asker = { LAW = law_old_age_pension } te_pa_nn_orgs = { LAW = law_old_age_pension } te_pa_nn_law_step = { LAW = law_old_age_pension } }
+	else_if = { limit = { var:$VAR$ ?= 166 } te_pa_nn_law_asker = { LAW = law_proportional_taxation } te_pa_nn_orgs = { LAW = law_proportional_taxation } te_pa_nn_law_step = { LAW = law_proportional_taxation } }
+	else_if = { limit = { var:$VAR$ ?= 167 } te_pa_nn_law_asker = { LAW = law_public_health_insurance } te_pa_nn_orgs = { LAW = law_public_health_insurance } te_pa_nn_law_step = { LAW = law_public_health_insurance } }
+	else_if = { limit = { var:$VAR$ ?= 168 } te_pa_nn_law_asker = { LAW = law_regulatory_bodies } te_pa_nn_firms = { LAW = law_regulatory_bodies } te_pa_nn_orgs = { LAW = law_regulatory_bodies } te_pa_nn_law_step = { LAW = law_regulatory_bodies } }
+	else_if = { limit = { var:$VAR$ ?= 169 } te_pa_nn_law_asker = { LAW = law_universal_basic_income } te_pa_nn_orgs = { LAW = law_universal_basic_income } te_pa_nn_law_step = { LAW = law_universal_basic_income } }
+	else_if = { limit = { var:$VAR$ ?= 170 } te_pa_nn_law_asker = { LAW = law_wage_subsidies } te_pa_nn_orgs = { LAW = law_wage_subsidies } te_pa_nn_law_step = { LAW = law_wage_subsidies } }
+	else_if = { limit = { var:$VAR$ ?= 171 } te_pa_nn_law_asker = { LAW = law_ministry_of_refugee_affairs } te_pa_nn_orgs = { LAW = law_ministry_of_refugee_affairs } te_pa_nn_law_step = { LAW = law_ministry_of_refugee_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 172 } te_pa_nn_law_asker = { LAW = law_official_nationality } te_pa_nn_orgs = { LAW = law_official_nationality } te_pa_nn_law_step = { LAW = law_official_nationality } }
+	else_if = { limit = { var:$VAR$ ?= 173 } te_pa_nn_law_asker = { LAW = law_constitutional_review } te_pa_nn_orgs = { LAW = law_constitutional_review } te_pa_nn_law_step = { LAW = law_constitutional_review } }
+	else_if = { limit = { var:$VAR$ ?= 174 } te_pa_nn_law_asker = { LAW = law_central_bank_independence } te_pa_nn_firms = { LAW = law_central_bank_independence } te_pa_nn_orgs = { LAW = law_central_bank_independence } te_pa_nn_law_step = { LAW = law_central_bank_independence } }
+	else_if = { limit = { var:$VAR$ ?= 175 } te_pa_nn_law_asker = { LAW = law_trust_busting } te_pa_nn_firms = { LAW = law_trust_busting } te_pa_nn_orgs = { LAW = law_trust_busting } te_pa_nn_law_step = { LAW = law_trust_busting } }
+	else_if = { limit = { var:$VAR$ ?= 176 } te_pa_nn_law_asker = { LAW = law_prudential_narrow_banking } te_pa_nn_firms = { LAW = law_prudential_narrow_banking } te_pa_nn_orgs = { LAW = law_prudential_narrow_banking } te_pa_nn_law_step = { LAW = law_prudential_narrow_banking } }
+	else_if = { limit = { var:$VAR$ ?= 177 } te_pa_nn_law_asker = { LAW = law_commercialized_agriculture } te_pa_nn_orgs = { LAW = law_commercialized_agriculture } te_pa_nn_law_step = { LAW = law_commercialized_agriculture } }
+	else_if = { limit = { var:$VAR$ ?= 178 } te_pa_nn_law_asker = { LAW = law_no_ministry_of_intelligence_and_security } te_pa_nn_orgs = { LAW = law_no_ministry_of_intelligence_and_security } te_pa_nn_law_step = { LAW = law_no_ministry_of_intelligence_and_security } }
+	else_if = { limit = { var:$VAR$ ?= 179 } te_pa_nn_law_asker = { LAW = law_algorithmic_governance } te_pa_nn_orgs = { LAW = law_algorithmic_governance } te_pa_nn_law_step = { LAW = law_algorithmic_governance } }
+	else_if = { limit = { var:$VAR$ ?= 180 } te_pa_nn_law_asker = { LAW = law_technocracy } te_pa_nn_orgs = { LAW = law_technocracy } te_pa_nn_law_step = { LAW = law_technocracy } }
+	else_if = { limit = { var:$VAR$ ?= 181 } te_pa_nn_law_asker = { LAW = law_automated_bureaucracy } te_pa_nn_orgs = { LAW = law_automated_bureaucracy } te_pa_nn_law_step = { LAW = law_automated_bureaucracy } }
+	else_if = { limit = { var:$VAR$ ?= 182 } te_pa_nn_law_asker = { LAW = law_ministry_of_science } te_pa_nn_orgs = { LAW = law_ministry_of_science } te_pa_nn_law_step = { LAW = law_ministry_of_science } }
+	else_if = { limit = { var:$VAR$ ?= 183 } te_pa_nn_law_asker = { LAW = law_protected_class } te_pa_nn_orgs = { LAW = law_protected_class } te_pa_nn_law_step = { LAW = law_protected_class } }
+	else_if = { limit = { var:$VAR$ ?= 184 } te_pa_nn_law_asker = { LAW = law_womens_suffrage } te_pa_nn_orgs = { LAW = law_womens_suffrage } te_pa_nn_law_step = { LAW = law_womens_suffrage } }
+	else_if = { limit = { var:$VAR$ ?= 185 } te_pa_nn_law_asker = { LAW = law_women_in_the_workplace } te_pa_nn_orgs = { LAW = law_women_in_the_workplace } te_pa_nn_law_step = { LAW = law_women_in_the_workplace } }
+	else_if = { limit = { var:$VAR$ ?= 186 } te_pa_nn_law_asker = { LAW = law_full_equality_and_protection } te_pa_nn_orgs = { LAW = law_full_equality_and_protection } te_pa_nn_law_step = { LAW = law_full_equality_and_protection } }
+	else_if = { limit = { var:$VAR$ ?= 187 } te_pa_nn_law_asker = { LAW = law_licensed_modification } te_pa_nn_orgs = { LAW = law_licensed_modification } te_pa_nn_law_step = { LAW = law_licensed_modification } }
+	else_if = { limit = { var:$VAR$ ?= 188 } te_pa_nn_law_asker = { LAW = law_comprehensive_rights } te_pa_nn_orgs = { LAW = law_comprehensive_rights } te_pa_nn_law_step = { LAW = law_comprehensive_rights } }
+	else_if = { limit = { var:$VAR$ ?= 189 } te_pa_nn_law_asker = { LAW = law_national_bank } te_pa_nn_orgs = { LAW = law_national_bank } te_pa_nn_law_step = { LAW = law_national_bank } }
+	else_if = { limit = { var:$VAR$ ?= 190 } te_pa_nn_law_asker = { LAW = law_per_capita_based_taxation } te_pa_nn_orgs = { LAW = law_per_capita_based_taxation } te_pa_nn_law_step = { LAW = law_per_capita_based_taxation } }
+	else_if = { limit = { var:$VAR$ ?= 191 } te_pa_nn_law_asker = { LAW = law_ministry_of_the_environment } te_pa_nn_orgs = { LAW = law_ministry_of_the_environment } te_pa_nn_law_step = { LAW = law_ministry_of_the_environment } }
+	else_if = { limit = { var:$VAR$ ?= 192 } te_pa_nn_law_asker = { LAW = law_managed_fossil_phaseout } te_pa_nn_firms = { LAW = law_managed_fossil_phaseout } te_pa_nn_orgs = { LAW = law_managed_fossil_phaseout } te_pa_nn_law_step = { LAW = law_managed_fossil_phaseout } }
+	else_if = { limit = { var:$VAR$ ?= 193 } te_pa_nn_law_asker = { LAW = law_fossil_expansion_moratorium } te_pa_nn_firms = { LAW = law_fossil_expansion_moratorium } te_pa_nn_orgs = { LAW = law_fossil_expansion_moratorium } te_pa_nn_law_step = { LAW = law_fossil_expansion_moratorium } }
+	else_if = { limit = { var:$VAR$ ?= 194 } te_pa_nn_law_asker = { LAW = law_ban_on_genetic_modification } te_pa_nn_orgs = { LAW = law_ban_on_genetic_modification } te_pa_nn_law_step = { LAW = law_ban_on_genetic_modification } }
+	else_if = { limit = { var:$VAR$ ?= 195 } te_pa_nn_law_asker = { LAW = law_judicial_supremacy } te_pa_nn_orgs = { LAW = law_judicial_supremacy } te_pa_nn_law_step = { LAW = law_judicial_supremacy } }
+	else_if = { limit = { var:$VAR$ ?= 196 } te_pa_nn_law_asker = { LAW = law_limited_war } te_pa_nn_orgs = { LAW = law_limited_war } te_pa_nn_law_step = { LAW = law_limited_war } }
+	else_if = { limit = { var:$VAR$ ?= 197 } te_pa_nn_law_asker = { LAW = law_ministry_of_international_aid } te_pa_nn_orgs = { LAW = law_ministry_of_international_aid } te_pa_nn_law_step = { LAW = law_ministry_of_international_aid } }
+	else_if = { limit = { var:$VAR$ ?= 198 } te_pa_nn_law_asker = { LAW = law_humanitarian_regulations } te_pa_nn_orgs = { LAW = law_humanitarian_regulations } te_pa_nn_law_step = { LAW = law_humanitarian_regulations } }
+	else_if = { limit = { var:$VAR$ ?= 199 } te_pa_nn_law_asker = { LAW = law_no_ministry_of_war } te_pa_nn_orgs = { LAW = law_no_ministry_of_war } te_pa_nn_law_step = { LAW = law_no_ministry_of_war } }
+	else_if = { limit = { var:$VAR$ ?= 200 } te_pa_nn_law_asker = { LAW = law_no_colonial_affairs } te_pa_nn_firms = { LAW = law_no_colonial_affairs } te_pa_nn_orgs = { LAW = law_no_colonial_affairs } te_pa_nn_law_step = { LAW = law_no_colonial_affairs } }
+	else_if = { limit = { var:$VAR$ ?= 201 } te_pa_nn_law_asker = { LAW = law_unrestricted_augmentation } te_pa_nn_orgs = { LAW = law_unrestricted_augmentation } te_pa_nn_law_step = { LAW = law_unrestricted_augmentation } }
+	else_if = { limit = { var:$VAR$ ?= 202 } te_pa_nn_law_asker = { LAW = law_regulated_augmentation_market } te_pa_nn_orgs = { LAW = law_regulated_augmentation_market } te_pa_nn_law_step = { LAW = law_regulated_augmentation_market } }
+	else_if = { limit = { var:$VAR$ ?= 203 } te_pa_nn_law_asker = { LAW = law_creative_commons } te_pa_nn_firms = { LAW = law_creative_commons } te_pa_nn_orgs = { LAW = law_creative_commons } te_pa_nn_law_step = { LAW = law_creative_commons } }
+	else_if = { limit = { var:$VAR$ ?= 204 } te_pa_nn_law_asker = { LAW = law_corporate_genetic_licensing } te_pa_nn_orgs = { LAW = law_corporate_genetic_licensing } te_pa_nn_law_step = { LAW = law_corporate_genetic_licensing } }
+	else_if = { limit = { var:$VAR$ ?= 205 } te_pa_nn_law_asker = { LAW = law_unrestricted_automation } te_pa_nn_firms = { LAW = law_unrestricted_automation } te_pa_nn_orgs = { LAW = law_unrestricted_automation } te_pa_nn_law_step = { LAW = law_unrestricted_automation } }
+	else_if = { limit = { var:$VAR$ ?= 206 } te_pa_nn_law_asker = { LAW = law_religious_schools } te_pa_nn_orgs = { LAW = law_religious_schools } te_pa_nn_law_step = { LAW = law_religious_schools } }
+}
+
+# Scope: a country, te_pa_actions_resume (the rule on again; scope:te_pa_home saved, te_pa_off_gap the months
+# it was off). Each law's No bar (te_pa_lawbar_<law>) and the month its put-offs are forgotten
+# (te_pa_putoff_until_<law>) move on by the gap, so a bar pauses while the rule is off (issue #2168).
+te_pa_gen_no_resume = {
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_traditionalism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_traditionalism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_interventionism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_interventionism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_agrarianism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_agrarianism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_industry_banned }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_industry_banned }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_extraction_economy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_extraction_economy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_laissez_faire }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_laissez_faire }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_cooperative_ownership }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_cooperative_ownership }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_command_economy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_command_economy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_workers_rights }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_workers_rights }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_regulatory_bodies }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_regulatory_bodies }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_worker_protections }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_worker_protections }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_child_labor_allowed }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_child_labor_allowed }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_restricted_child_labor }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_restricted_child_labor }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_compulsory_primary_school }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_compulsory_primary_school }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_guild_system }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_guild_system }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_combination_acts }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_combination_acts }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_anti_strike_laws }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_anti_strike_laws }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_right_to_associate }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_right_to_associate }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_corporatized_unions }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_corporatized_unions }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_factory_councils }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_factory_councils }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ministry_of_labor }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ministry_of_labor }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_pro_labor_ministry_of_labor }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_pro_labor_ministry_of_labor }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_pro_capital_ministry_of_labor }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_pro_capital_ministry_of_labor }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_guilds_chartered_monopolies }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_guilds_chartered_monopolies }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_freedom_of_contract }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_freedom_of_contract }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_trust_busting }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_trust_busting }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_regulated_utilities }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_regulated_utilities }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_dirigisme }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_dirigisme }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_command_cooperative_economy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_command_cooperative_economy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_unrestricted_extraction }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_unrestricted_extraction }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_fossil_expansion_moratorium }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_fossil_expansion_moratorium }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_managed_fossil_phaseout }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_managed_fossil_phaseout }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_unrestricted_automation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_unrestricted_automation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_robot_tax }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_robot_tax }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_human_labor_quotas }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_human_labor_quotas }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_automation_dividend }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_automation_dividend }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ip_protection }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ip_protection }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_creative_commons }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_creative_commons }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_traditional_ip_protection }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_traditional_ip_protection }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_strict_ip_protection }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_strict_ip_protection }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_open_source_innovation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_open_source_innovation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_intellectual_property }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_intellectual_property }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_unregulated_banking }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_unregulated_banking }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_free_mutual_banking }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_free_mutual_banking }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_universal_banking_light_prudence }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_universal_banking_light_prudence }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_prudential_narrow_banking }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_prudential_narrow_banking }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_directed_credit_development_banks }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_directed_credit_development_banks }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_owned_banking }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_owned_banking }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_central_bank_independence }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_central_bank_independence }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_campaign_finance_laws }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_campaign_finance_laws }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_unregulated_donations }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_unregulated_donations }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_donation_limits }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_donation_limits }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_publicly_funded_elections }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_publicly_funded_elections }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_free_trade }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_free_trade }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_protectionism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_protectionism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_mercantilism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_mercantilism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_colonial_affairs }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_colonial_affairs }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_internal_colonization }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_internal_colonization }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_frontier_colonization }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_frontier_colonization }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_colonial_resettlement }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_colonial_resettlement }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_colonial_exploitation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_colonial_exploitation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_neocolonialism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_neocolonialism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_statutory_courts }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_statutory_courts }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_revolutionary_guard }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_revolutionary_guard }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_national_ai_licensing }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_national_ai_licensing }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_ai_monopoly }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_ai_monopoly }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_international_ai_oversight }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_international_ai_oversight }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_open_weights }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_open_weights }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_local_police }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_local_police }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_elected_bureaucrats }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_elected_bureaucrats }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_communal_administration }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_communal_administration }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_sponsored_family_planning }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_sponsored_family_planning }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_equal_inheritance }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_equal_inheritance }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_universal_heir }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_universal_heir }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_council_republic }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_council_republic }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_liquid_democracy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_liquid_democracy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_universal_suffrage }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_universal_suffrage }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_national_militia }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_national_militia }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_graduated_taxation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_graduated_taxation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_executive_tribunals }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_executive_tribunals }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_communal_child_rearing }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_communal_child_rearing }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_algorithmic_jurisprudence }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_algorithmic_jurisprudence }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_labour_suffrage }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_labour_suffrage }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_rehabilitation_focused_criminal_justice }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_rehabilitation_focused_criminal_justice }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_direct_democracy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_direct_democracy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_anarchy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_anarchy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_protected_speech }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_protected_speech }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_restorative_justice }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_restorative_justice }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ministry_of_thought_control }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ministry_of_thought_control }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ministry_of_propaganda }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ministry_of_propaganda }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_police }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_police }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_right_of_assembly }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_right_of_assembly }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ministry_of_religion }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ministry_of_religion }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_penal_labor_camps }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_penal_labor_camps }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_pro_natalist_subsidies }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_pro_natalist_subsidies }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_population_control_measures }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_population_control_measures }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_controlled_internet }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_controlled_internet }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ministry_of_propaganda }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ministry_of_propaganda }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_corporate_state }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_corporate_state }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_single_party_state }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_single_party_state }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_mass_conscription }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_mass_conscription }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_militarized_police }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_militarized_police }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_outlawed_dissent }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_outlawed_dissent }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_punishment_focused_criminal_justice }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_punishment_focused_criminal_justice }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_traditional_family_structure }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_traditional_family_structure }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_social_monarchy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_social_monarchy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_autocracy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_autocracy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_professional_army }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_professional_army }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_dedicated_police }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_dedicated_police }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_oligarchy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_oligarchy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_presidential_republic }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_presidential_republic }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_parliamentary_republic }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_parliamentary_republic }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_census_voting }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_census_voting }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_contracted_administration }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_contracted_administration }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_home_affairs }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_home_affairs }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ministry_of_intelligence_and_security }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ministry_of_intelligence_and_security }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_migration_controls }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_migration_controls }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ministry_of_refugee_affairs }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ministry_of_refugee_affairs }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ministry_of_culture }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ministry_of_culture }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ministry_of_the_environment }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ministry_of_the_environment }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_secrets }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_secrets }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_monarchy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_monarchy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_theocracy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_theocracy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_closed_borders }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_closed_borders }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_private_policing }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_private_policing }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_landed_voting }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_landed_voting }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_hereditary_bureaucrats }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_hereditary_bureaucrats }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_military_bureaucrats }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_military_bureaucrats }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_appointed_bureaucrats }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_appointed_bureaucrats }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_primogeniture }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_primogeniture }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_censorship }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_censorship }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_partible }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_partible }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_wealth_voting }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_wealth_voting }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_auxiliary_fleet }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_auxiliary_fleet }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_professional_navy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_professional_navy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_diplomatic_navy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_diplomatic_navy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_peasant_levies }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_peasant_levies }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_littoral_defense }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_littoral_defense }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_merchant_navy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_merchant_navy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_secret_police }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_secret_police }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_jeune_ecole }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_jeune_ecole }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_isolationism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_isolationism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_peasant_proprietorship }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_peasant_proprietorship }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_collectivized_agriculture }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_collectivized_agriculture }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ministry_of_religion }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ministry_of_religion }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_free_testation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_free_testation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_national_guard }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_national_guard }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_guaranteed_liberties }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_guaranteed_liberties }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_public_schools }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_public_schools }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_led_language_reform }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_led_language_reform }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_civic_monolingualism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_civic_monolingualism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_multilingual_federalism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_multilingual_federalism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ubiquitous_translation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ubiquitous_translation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_minority_rights_affirmative_action }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_minority_rights_affirmative_action }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_open_source_genetics }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_open_source_genetics }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_eugenics_program }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_eugenics_program }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_minority_rights_protection }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_minority_rights_protection }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_atheism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_atheism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_morphological_freedom }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_morphological_freedom }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_clade_citizenship }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_clade_citizenship }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_multicultural }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_multicultural }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_cultural_exclusion }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_cultural_exclusion }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_prescribed_form }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_prescribed_form }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_linguistic_purity }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_linguistic_purity }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_unitary_state }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_unitary_state }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_minority_rights_violent_hostility }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_minority_rights_violent_hostility }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ethnostate }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ethnostate }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_minority_rights_ghettoization }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_minority_rights_ghettoization }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_national_supremacy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_national_supremacy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_racial_segregation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_racial_segregation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_state_religion }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_state_religion }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_subjecthood }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_subjecthood }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_minority_rights_discrimination }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_minority_rights_discrimination }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_active_persecution }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_active_persecution }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_minority_rights_cultural_assimilation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_minority_rights_cultural_assimilation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_legal_limbo }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_legal_limbo }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_slave_trade }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_slave_trade }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_debt_slavery }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_debt_slavery }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_legacy_slavery }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_legacy_slavery }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_colonial_slavery }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_colonial_slavery }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_strict_edo_system }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_strict_edo_system }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_lax_edo_system }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_lax_edo_system }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_minority_rights_indifference }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_minority_rights_indifference }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_slavery_banned }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_slavery_banned }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_devolution }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_devolution }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_hindu_caste_enforced }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_hindu_caste_enforced }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_feudal_contracts }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_feudal_contracts }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_hindu_caste_codified }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_hindu_caste_codified }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_total_separation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_total_separation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_womens_rights }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_womens_rights }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_post-scarcity }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_post-scarcity }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_old_age_pension }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_old_age_pension }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_proportional_taxation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_proportional_taxation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_public_health_insurance }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_public_health_insurance }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_universal_basic_income }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_universal_basic_income }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_wage_subsidies }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_wage_subsidies }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ministry_of_refugee_affairs }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ministry_of_refugee_affairs }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_official_nationality }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_official_nationality }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_constitutional_review }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_constitutional_review }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_commercialized_agriculture }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_commercialized_agriculture }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ministry_of_intelligence_and_security }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ministry_of_intelligence_and_security }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_algorithmic_governance }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_algorithmic_governance }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_technocracy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_technocracy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_automated_bureaucracy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_automated_bureaucracy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ministry_of_science }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ministry_of_science }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_protected_class }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_protected_class }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_womens_suffrage }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_womens_suffrage }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_women_in_the_workplace }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_women_in_the_workplace }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_full_equality_and_protection }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_full_equality_and_protection }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_licensed_modification }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_licensed_modification }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_comprehensive_rights }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_comprehensive_rights }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_national_bank }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_national_bank }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_per_capita_based_taxation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_per_capita_based_taxation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ministry_of_the_environment }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ministry_of_the_environment }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ban_on_genetic_modification }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ban_on_genetic_modification }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_judicial_supremacy }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_judicial_supremacy }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_limited_war }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_limited_war }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_ministry_of_international_aid }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_ministry_of_international_aid }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_humanitarian_regulations }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_humanitarian_regulations }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_no_ministry_of_war }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_no_ministry_of_war }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_unrestricted_augmentation }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_unrestricted_augmentation }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_regulated_augmentation_market }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_regulated_augmentation_market }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_corporate_genetic_licensing }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_corporate_genetic_licensing }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_religious_schools }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_religious_schools }
+}
+
 # Technology (Task 7, spec §§ 10.1-10.3; te_pa_tech_effects.txt calls these). add_technology_progress takes a literal
 # amount and script has no technology iterator, so each technology has its line here, by its number among every
 # researchable technology (by key from 1; te_pa_ledger_tech names it), on covert tech theft's pattern
@@ -148673,12 +149689,20 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_org_assn_month_$MV$ } remove_variable = te_pa_mam_org_assn_month_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_gov_month } } set_variable = { name = te_pa_mam_org_gov_month_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_gov_month } }
 		else_if = { limit = { has_variable = te_pa_mam_org_gov_month_$MV$ } remove_variable = te_pa_mam_org_gov_month_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_putoff_until_org_recog } } set_variable = { name = te_pa_mam_putoff_until_org_recog_$MV$ value = scope:te_pa_mam_actor.var:te_pa_putoff_until_org_recog } }
+		else_if = { limit = { has_variable = te_pa_mam_putoff_until_org_recog_$MV$ } remove_variable = te_pa_mam_putoff_until_org_recog_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_putoff_until_org_terms } } set_variable = { name = te_pa_mam_putoff_until_org_terms_$MV$ value = scope:te_pa_mam_actor.var:te_pa_putoff_until_org_terms } }
+		else_if = { limit = { has_variable = te_pa_mam_putoff_until_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_until_org_terms_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_pt_ask } } set_variable = { name = te_pa_mam_org_pt_ask_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_pt_ask } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pt_ask_$MV$ } remove_variable = te_pa_mam_org_pt_ask_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_pt_law } } set_variable = { name = te_pa_mam_org_pt_law_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_pt_law } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pt_law_$MV$ } remove_variable = te_pa_mam_org_pt_law_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_pl_law } } set_variable = { name = te_pa_mam_org_pl_law_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_pl_law } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pl_law_$MV$ } remove_variable = te_pa_mam_org_pl_law_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_putoff_org_recog } } set_variable = { name = te_pa_mam_putoff_org_recog_$MV$ value = scope:te_pa_mam_actor.var:te_pa_putoff_org_recog } }
+		else_if = { limit = { has_variable = te_pa_mam_putoff_org_recog_$MV$ } remove_variable = te_pa_mam_putoff_org_recog_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_putoff_org_terms } } set_variable = { name = te_pa_mam_putoff_org_terms_$MV$ value = scope:te_pa_mam_actor.var:te_pa_putoff_org_terms } }
+		else_if = { limit = { has_variable = te_pa_mam_putoff_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_org_terms_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_pl_ext } } set_variable = { name = te_pa_mam_org_pl_ext_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_pl_ext } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pl_ext_$MV$ } remove_variable = te_pa_mam_org_pl_ext_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_talks_round } } set_variable = { name = te_pa_mam_org_talks_round_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_talks_round } }
@@ -149125,12 +150149,20 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_org_assn_month } remove_variable = te_pa_org_assn_month }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_gov_month_$MV$ } } set_variable = { name = te_pa_org_gov_month value = scope:te_pa_home.var:te_pa_mam_org_gov_month_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_gov_month } remove_variable = te_pa_org_gov_month }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_putoff_until_org_recog_$MV$ } } set_variable = { name = te_pa_putoff_until_org_recog value = scope:te_pa_home.var:te_pa_mam_putoff_until_org_recog_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_putoff_until_org_recog } remove_variable = te_pa_putoff_until_org_recog }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_putoff_until_org_terms_$MV$ } } set_variable = { name = te_pa_putoff_until_org_terms value = scope:te_pa_home.var:te_pa_mam_putoff_until_org_terms_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_putoff_until_org_terms } remove_variable = te_pa_putoff_until_org_terms }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_pt_ask_$MV$ } } set_variable = { name = te_pa_org_pt_ask value = scope:te_pa_home.var:te_pa_mam_org_pt_ask_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_pt_ask } remove_variable = te_pa_org_pt_ask }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_pt_law_$MV$ } } set_variable = { name = te_pa_org_pt_law value = scope:te_pa_home.var:te_pa_mam_org_pt_law_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_pt_law } remove_variable = te_pa_org_pt_law }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_pl_law_$MV$ } } set_variable = { name = te_pa_org_pl_law value = scope:te_pa_home.var:te_pa_mam_org_pl_law_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_pl_law } remove_variable = te_pa_org_pl_law }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_putoff_org_recog_$MV$ } } set_variable = { name = te_pa_putoff_org_recog value = scope:te_pa_home.var:te_pa_mam_putoff_org_recog_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_putoff_org_recog } remove_variable = te_pa_putoff_org_recog }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_putoff_org_terms_$MV$ } } set_variable = { name = te_pa_putoff_org_terms value = scope:te_pa_home.var:te_pa_mam_putoff_org_terms_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_putoff_org_terms } remove_variable = te_pa_putoff_org_terms }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_pl_ext_$MV$ } } set_variable = { name = te_pa_org_pl_ext value = scope:te_pa_home.var:te_pa_mam_org_pl_ext_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_pl_ext } remove_variable = te_pa_org_pl_ext }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_talks_round_$MV$ } } set_variable = { name = te_pa_org_talks_round value = scope:te_pa_home.var:te_pa_mam_org_talks_round_$MV$ } }
@@ -149402,9 +150434,13 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_org_calloff_month_$MV$ } remove_variable = te_pa_mam_org_calloff_month_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_assn_month_$MV$ } remove_variable = te_pa_mam_org_assn_month_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_gov_month_$MV$ } remove_variable = te_pa_mam_org_gov_month_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_putoff_until_org_recog_$MV$ } remove_variable = te_pa_mam_putoff_until_org_recog_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_putoff_until_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_until_org_terms_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_pt_ask_$MV$ } remove_variable = te_pa_mam_org_pt_ask_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_pt_law_$MV$ } remove_variable = te_pa_mam_org_pt_law_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_pl_law_$MV$ } remove_variable = te_pa_mam_org_pl_law_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_putoff_org_recog_$MV$ } remove_variable = te_pa_mam_putoff_org_recog_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_putoff_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_org_terms_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_pl_ext_$MV$ } remove_variable = te_pa_mam_org_pl_ext_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_talks_round_$MV$ } remove_variable = te_pa_mam_org_talks_round_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_talks_a1_$MV$ } remove_variable = te_pa_mam_org_talks_a1_$MV$ }
@@ -149833,12 +150869,20 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_org_assn_month_$MV$ } remove_variable = te_pa_mam_org_assn_month_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_gov_month_$MV$ } } set_variable = { name = te_pa_mam_org_gov_month_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_gov_month_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_gov_month_$MV$ } remove_variable = te_pa_mam_org_gov_month_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_putoff_until_org_recog_$MV$ } } set_variable = { name = te_pa_mam_putoff_until_org_recog_$MV$ value = scope:te_cw_loser.var:te_pa_mam_putoff_until_org_recog_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_putoff_until_org_recog_$MV$ } remove_variable = te_pa_mam_putoff_until_org_recog_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_putoff_until_org_terms_$MV$ } } set_variable = { name = te_pa_mam_putoff_until_org_terms_$MV$ value = scope:te_cw_loser.var:te_pa_mam_putoff_until_org_terms_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_putoff_until_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_until_org_terms_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_pt_ask_$MV$ } } set_variable = { name = te_pa_mam_org_pt_ask_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_pt_ask_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pt_ask_$MV$ } remove_variable = te_pa_mam_org_pt_ask_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_pt_law_$MV$ } } set_variable = { name = te_pa_mam_org_pt_law_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_pt_law_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pt_law_$MV$ } remove_variable = te_pa_mam_org_pt_law_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_pl_law_$MV$ } } set_variable = { name = te_pa_mam_org_pl_law_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_pl_law_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pl_law_$MV$ } remove_variable = te_pa_mam_org_pl_law_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_putoff_org_recog_$MV$ } } set_variable = { name = te_pa_mam_putoff_org_recog_$MV$ value = scope:te_cw_loser.var:te_pa_mam_putoff_org_recog_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_putoff_org_recog_$MV$ } remove_variable = te_pa_mam_putoff_org_recog_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_putoff_org_terms_$MV$ } } set_variable = { name = te_pa_mam_putoff_org_terms_$MV$ value = scope:te_cw_loser.var:te_pa_mam_putoff_org_terms_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_putoff_org_terms_$MV$ } remove_variable = te_pa_mam_putoff_org_terms_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_pl_ext_$MV$ } } set_variable = { name = te_pa_mam_org_pl_ext_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_pl_ext_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_pl_ext_$MV$ } remove_variable = te_pa_mam_org_pl_ext_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_talks_round_$MV$ } } set_variable = { name = te_pa_mam_org_talks_round_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_talks_round_$MV$ } }
@@ -150505,6 +151549,20 @@ te_pa_gen_ma_stamps_shift = {
 			scope:te_pa_home = { has_variable = te_pa_ma_gap }
 		}
 		change_variable = { name = te_pa_org_gov_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_putoff_until_org_recog
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_putoff_until_org_recog add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_putoff_until_org_terms
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_putoff_until_org_terms add = scope:te_pa_home.var:te_pa_ma_gap }
 	}
 	if = {
 		limit = {

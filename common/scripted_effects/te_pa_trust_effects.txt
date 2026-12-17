@@ -1502,24 +1502,25 @@ te_pa_answer_charter_grant = {
 	}
 }
 
-# Stood aside: nothing changes, and the firm waits five years before it asks again.
+# Not Now: nothing changes, and the firm may ask again in two years; putting it off again costs Grievance.
 te_pa_answer_charter_stand = {
+	te_pa_nn_actor = { KIND = charter }
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_charter_again value = te_pa_move_again_until }
+		text = te_pa_answer_not_now_tt
+		set_variable = { name = te_pa_charter_again value = te_pa_move_not_now_until }
 	}
 }
 
 # Refused: the Connections every refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1), so Refuse is more
-# than Stand aside (the owner, 2026-11-29), and the same five years' wait.
+# than Stand aside (the owner, 2026-11-29); No settles it for twenty years (2026-12-17).
 te_pa_answer_charter_refuse = {
 	custom_tooltip = {
 		text = te_pa_move_refuse_conn_tt
 		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
 	}
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_charter_again value = te_pa_move_again_until }
+		text = te_pa_answer_no_tt
+		set_variable = { name = te_pa_charter_again value = te_pa_move_no_until }
 	}
 }
 
@@ -1547,21 +1548,22 @@ te_pa_answer_suit_grant = {
 }
 
 te_pa_answer_suit_stand = {
+	te_pa_nn_actor = { KIND = suit }
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_suit_again value = te_pa_move_again_until }
+		text = te_pa_answer_not_now_tt
+		set_variable = { name = te_pa_suit_again value = te_pa_move_not_now_until }
 	}
 }
 
-# Refused: as a charter's refusal, the Connections every refusal costs and the five years' wait.
+# No: as a charter's, the Connections every refusal costs and twenty years' wait.
 te_pa_answer_suit_refuse = {
 	custom_tooltip = {
 		text = te_pa_move_refuse_conn_tt
 		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
 	}
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_suit_again value = te_pa_move_again_until }
+		text = te_pa_answer_no_tt
+		set_variable = { name = te_pa_suit_again value = te_pa_move_no_until }
 	}
 }
 

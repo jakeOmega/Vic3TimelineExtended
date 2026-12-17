@@ -469,7 +469,8 @@ class DemandLawsTest(unittest.TestCase):
         write = turn.index("set_variable = { name = te_pa_org_demand value = te_pa_gen_od_law_n }")
         gate = turn.index("limit = { has_variable = te_pa_org_demand OR = { NOT = { te_pa_gen_od_open = { VAR = "
                           "te_pa_org_demand } } te_pa_gen_od_barred = { VAR = te_pa_org_demand } "
-                          "te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } } } "
+                          "te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand }"
+                          " te_pa_gen_od_said_no = { VAR = te_pa_org_demand } } } "
                           "te_pa_drop = { VAR = te_pa_org_demand }")
         self.assertLess(write, gate)
         self.assertLess(gate, turn.index("te_pa_orgv_choose_goal = yes"))
@@ -597,10 +598,13 @@ class KindTest(unittest.TestCase):
         now = block(PT_EFFECTS, "te_pa_org_pt_answer_now")
         self.assertLess(now.index("te_pa_move_clear = yes"), now.index("te_pa_org_pt_$SHAPE$ = yes"))
 
-    def test_a_wait_of_five_years(self):
-        self.assertEqual(fig("te_pa_org_pt_wait_months"), 60)
-        for shape in ("stand", "refuse"):
-            self.assertIn("te_pa_org_pt_again", one_line(PT_EFFECTS, f"te_pa_org_pt_{shape}"))
+    def test_not_now_waits_less_than_no(self):
+        # Not Now and No (the owner, 2026-12-17): Not Now leaves the petition open for a short wait, No settles it
+        # for the firms' long one.
+        self.assertIn("te_pa_org_pt_not_now_end", one_line(PT_EFFECTS, "te_pa_org_pt_stand"))
+        self.assertIn("te_pa_org_pt_no_end", one_line(PT_EFFECTS, "te_pa_org_pt_refuse"))
+        self.assertIn("te_pa_not_now_years", one_line(PT_VALUES, "te_pa_org_pt_not_now_end"))
+        self.assertIn("te_pa_no_years", one_line(PT_VALUES, "te_pa_org_pt_no_end"))
 
 
 # ---------------------------------------------------------------------------

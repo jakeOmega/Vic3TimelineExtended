@@ -156,9 +156,10 @@ class CivilRightsTest(unittest.TestCase):
 
     def test_the_turn_the_choice_and_the_far_end_leave_them_out(self):
         turn = flat(ORGV_EFFECTS, "te_pa_orgv_turn")
-        self.assertIn("te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } } } te_pa_drop = { VAR = "
-                      "te_pa_org_demand }", turn)
-        self.assertIn("if = { limit = { te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } } set_variable = { "
+        self.assertIn("te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } te_pa_gen_od_said_no = { VAR = "
+                      "te_pa_org_demand } } } te_pa_drop = { VAR = te_pa_org_demand }", turn)
+        self.assertIn("if = { limit = { OR = { te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } "
+                      "te_pa_gen_od_said_no = { VAR = te_pa_org_demand } } } set_variable = { "
                       "name = te_pa_org_demand value = local_var:te_pa_orgv_od_near } }", turn)
         # in the generated choice (te_pa_gen_odb_*), each candidate for one of the three laws carries the bar, and no
         # other candidate; the far end's values (te_pa_gen_odf_*) carry none, since the turn puts back the rung it had

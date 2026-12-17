@@ -2226,11 +2226,22 @@ te_pa_answer_law_grant = {
 	}
 }
 
-# Stood aside: nothing changes, and the firm waits five years before it asks again.
+# Not Now (the owner, 2026-12-17): nothing is settled, and the firm may ask again in two years. A law put off again
+# costs more each time, the same law whoever asks (te_pa_gen_law_n_not_now); a tariff put off again costs the firm
+# (te_pa_nn_actor).
 te_pa_answer_law_stand = {
+	if = {
+		limit = { scope:te_pa_home = { te_pa_pt_asks_law = yes } }
+		te_pa_no_mark_asker = yes
+		scope:te_pa_home = { te_pa_gen_law_n_not_now = { VAR = te_pa_pt_law } }
+		hidden_effect = { te_pa_no_unmark_asker = yes }
+	}
+	else = {
+		te_pa_nn_actor = { KIND = law }
+	}
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_law_again value = te_pa_move_again_until }
+		text = te_pa_answer_not_now_tt
+		set_variable = { name = te_pa_law_again value = te_pa_move_not_now_until }
 	}
 	hidden_effect = {
 		scope:te_pa_home = {
@@ -2240,9 +2251,17 @@ te_pa_answer_law_stand = {
 	}
 }
 
-# Refused (§ 8.4): Connections -10, as every kind's refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1),
-# and each firm on the other side gains 5: the state took its part. The firm waits five years before it asks again.
+# No (§ 8.4; the owner, 2026-12-17): Connections -10, as every kind's refusal costs (te_pa_move_refuse_conn; the frame
+# adds Grievance +1), and each firm on the other side gains 5: the state took its part. A law asked for is off the table
+# for twenty years for every actor, and its other backers and opponents feel it (te_pa_gen_law_n_no). The firm waits
+# twenty years before it asks again.
 te_pa_answer_law_refuse = {
+	if = {
+		limit = { scope:te_pa_home = { te_pa_pt_asks_law = yes } }
+		te_pa_no_mark_asker = yes
+		scope:te_pa_home = { te_pa_gen_law_n_no = { VAR = te_pa_pt_law } }
+		hidden_effect = { te_pa_no_unmark_asker = yes }
+	}
 	custom_tooltip = {
 		text = te_pa_move_refuse_conn_tt
 		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
@@ -2260,8 +2279,8 @@ te_pa_answer_law_refuse = {
 		}
 	}
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_law_again value = te_pa_move_again_until }
+		text = te_pa_answer_no_tt
+		set_variable = { name = te_pa_law_again value = te_pa_move_no_until }
 	}
 	hidden_effect = {
 		scope:te_pa_home = {

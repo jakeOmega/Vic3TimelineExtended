@@ -371,9 +371,14 @@ ORG_RECORD_A2B_STAMPS: tuple = (
     "te_pa_org_calloff_month", "te_pa_org_assn_month",
     # Back the Groups in Government's year (te_pa_ofv_gov)
     "te_pa_org_gov_month",
+    # Not Now and No (the owner, 2026-12-17): how long its put-offs of recognition and of terms are remembered
+    # (te_pa_nn_actor)
+    "te_pa_putoff_until_org_recog", "te_pa_putoff_until_org_terms",
 )
 ORG_RECORD_A2B: tuple = (
     *ORG_RECORD_A2B_STAMPS, "te_pa_org_pt_ask", "te_pa_org_pt_law", "te_pa_org_pl_law",
+    # Not Now and No: the put-offs' counts (te_pa_nn_actor)
+    "te_pa_putoff_org_recog", "te_pa_putoff_org_terms",
     # the law pledge extended once by its journal entry (te_pa_pledge_je_effects.txt; its keeping pays half)
     "te_pa_org_pl_ext",
     "te_pa_org_talks_round", "te_pa_org_talks_a1", "te_pa_org_talks_a2", "te_pa_org_talks_a3",

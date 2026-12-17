@@ -701,7 +701,17 @@ te_pa_actions_resume = {
 		te_pa_month_shift = { VAR = te_pa_law_again }
 		te_pa_month_shift = { VAR = te_pa_ch_until }
 		te_pa_month_shift = { VAR = te_pa_ch_fv_month }
+		# Not Now and No (2026-12-17): how long each kind's put-offs are remembered (te_pa_nn_actor)
+		te_pa_month_shift = { VAR = te_pa_putoff_until_charter }
+		te_pa_month_shift = { VAR = te_pa_putoff_until_suit }
+		te_pa_month_shift = { VAR = te_pa_putoff_until_law }
+		te_pa_month_shift = { VAR = te_pa_putoff_until_relief }
+		te_pa_month_shift = { VAR = te_pa_putoff_until_protection }
+		te_pa_month_shift = { VAR = te_pa_putoff_until_rights }
 	}
+	# Not Now and No: each law's No bar and how long its put-offs are remembered (generated, every law either numbering
+	# names).
+	te_pa_gen_no_resume = yes
 }
 
 # Company scope, the firm being cleared (te_pa_trust_clear; scope:te_pa_home its country): its marks go, and a move it

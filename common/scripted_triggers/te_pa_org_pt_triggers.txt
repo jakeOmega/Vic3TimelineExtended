@@ -409,3 +409,23 @@ te_pa_ofv_affordable_gov = {
 	te_pa_ofv_affordable = { REQ = gov }
 }
 
+
+# Political movement scope, an organization, an AI government's answer to its petition: what it asks has been put off
+# te_pa_nn_backers_after times already (the owner, 2026-12-17), so a No costs less than another Not Now. Its Demand
+# counts the law's put-offs, whoever asked (te_pa_gen_od_nn_at_least); recognition and terms, its own.
+te_pa_org_pt_ai_tired = {
+	OR = {
+		AND = {
+			var:te_pa_org_pt_ask ?= 1
+			te_pa_gen_od_nn_at_least = { VAR = te_pa_org_pt_law N = te_pa_nn_backers_after }
+		}
+		AND = {
+			var:te_pa_org_pt_ask ?= 2
+			te_pa_nn_k_at_least = { KIND = org_recog N = te_pa_nn_backers_after }
+		}
+		AND = {
+			var:te_pa_org_pt_ask ?= 3
+			te_pa_nn_k_at_least = { KIND = org_terms N = te_pa_nn_backers_after }
+		}
+	}
+}

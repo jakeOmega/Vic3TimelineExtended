@@ -27,11 +27,18 @@ te_pa_ofv_v_back_law = { value = 0 if = { limit = { has_variable = te_pa_org_bac
 # test_pa_org_pt.py holds this one to its pieces.
 te_pa_move_code_org = 7
 
-# Five years before it petitions again after a petition refused or left unanswered (the firms' te_pa_law_again).
-te_pa_org_pt_wait_months = 60
-te_pa_org_pt_again_end = {
-	value = te_pa_org_pt_wait_months
+# Before it petitions again: after a Not Now, te_pa_not_now_years; after a No, te_pa_no_years (the firms' waits,
+# te_pa_moves_values.txt; the owner, 2026-12-17).
+te_pa_org_pt_not_now_end = {
+	value = te_pa_not_now_years
+	multiply = te_pa_months_a_year
 	# Guaranteed Representation (2026-12-09): its seats bring its Demand back sooner.
+	if = { limit = { has_variable = te_pa_pv_rsv } multiply = te_pa_pv_rsv_wait_mult }
+	add = te_history_month_index
+}
+te_pa_org_pt_no_end = {
+	value = te_pa_no_years
+	multiply = te_pa_months_a_year
 	if = { limit = { has_variable = te_pa_pv_rsv } multiply = te_pa_pv_rsv_wait_mult }
 	add = te_history_month_index
 }

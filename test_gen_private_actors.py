@@ -1776,6 +1776,10 @@ class AuditsTest(unittest.TestCase):
     vanilla_parsed/)."""
 
     CALLED = ("common/scripted_triggers/te_creditors_consortium_triggers.txt",
+              # Not Now and No (2026-12-17): the law pieces the generated dispatches call (te_pa_gen_law_n_no and the
+              # rest) and the triggers they read
+              "common/scripted_effects/te_pa_moves_effects.txt",
+              "common/scripted_triggers/te_pa_moves_triggers.txt",
               "common/scripted_triggers/resource_transition_triggers.txt",
               "common/scripted_effects/te_pa_politics_effects.txt",
               # Task 5b: the treaty test the tariff petition's generated trigger calls
