@@ -25876,12 +25876,12 @@
   "de": "Gewähren. Das Geschäft gehört ihnen schon, nur dem Gesetz nach nicht."
  },
  "te_pa.1.b": {
-  "en": "We will neither grant it nor forbid what they do now.",
-  "de": "Wir werden es weder gewähren noch verbieten, was sie jetzt tun."
+  "en": "Not now. The cartel goes on as it is.",
+  "de": "Nicht jetzt. Das Kartell macht weiter wie bisher."
  },
  "te_pa.1.c": {
-  "en": "Refuse. No company holds a trade by right.",
-  "de": "Ablehnen. Kein Unternehmen hält ein Geschäft von Rechts wegen."
+  "en": "No. No company holds a trade by right.",
+  "de": "Nein. Kein Unternehmen hat ein Geschäft von Rechts wegen inne."
  },
  "te_pa.1.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government for a monopoly charter. Its cartel already holds back supply in its trade and sets the price. A charter would make the cartel lawful and permanent, and give the company alone the right to build in its main line of business. Shopkeepers and small manufacturers, who pay the cartel's prices, have written to oppose it.",
@@ -25904,8 +25904,8 @@
   "de": "Wir bringen das Unternehmen durch diese Zeit."
  },
  "te_pa.100.b": {
-  "en": "We will neither rescue it nor stand in its way.",
-  "de": "Wir werden es weder retten noch ihm im Weg stehen."
+  "en": "Not now. We will neither rescue it nor stand in its way.",
+  "de": "Nicht jetzt. Wir werden es weder retten noch ihm im Weg stehen."
  },
  "te_pa.100.c": {
   "en": "Let it fail. Its debts are not the public's.",
@@ -26176,12 +26176,12 @@
   "de": "Aufgreifen. Wir verschaffen dem Unternehmen seine Rechte."
  },
  "te_pa.160.b": {
-  "en": "We will promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] for now.",
-  "de": "Wir versprechen vorerst nichts gegenüber [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('DAT')]."
+  "en": "Not now. We promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] yet.",
+  "de": "Nicht jetzt. Wir versprechen vorerst nichts gegenüber [SCOPE.sState('te_pa_mv_target').GetOwner.GetAltName('DAT')]."
  },
  "te_pa.160.c": {
-  "en": "Refuse. We do not bargain abroad for one company's sake.",
-  "de": "Ablehnen. Wir verhandeln im Ausland nicht für ein einzelnes Unternehmen."
+  "en": "No. We do not bargain abroad for one company's sake.",
+  "de": "Nein. Wir verhandeln im Ausland nicht für ein einzelnes Unternehmen."
  },
  "te_pa.160.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. When it asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], no $corporate_concessions$ article naming the company, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] was not our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
@@ -26240,12 +26240,12 @@
   "de": "Aufgreifen. Das Gericht wird den Fall hören."
  },
  "te_pa.2.b": {
-  "en": "We will not act on it for now.",
-  "de": "Wir handeln vorerst nicht danach."
+  "en": "Not now. We will not act on it yet.",
+  "de": "Nicht jetzt. Wir handeln vorerst nicht danach."
  },
  "te_pa.2.c": {
-  "en": "Refuse. The courts are not for settling quarrels over prices.",
-  "de": "Ablehnen. Gerichte sind nicht dazu da, Streit um Preise zu schlichten."
+  "en": "No. The courts are not for settling quarrels over prices.",
+  "de": "Nein. Gerichte sind nicht dazu da, Streit um Preise zu schlichten."
  },
  "te_pa.2.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to sue [SCOPE.sCompany('te_pa_mv_target').GetName], whose cartel makes one of the goods [SCOPE.sCompany('te_pa_mv_firm').GetName] uses most and keeps its price high. The petitioners' directors say the cartel breaks the antitrust law, and want a court to break it. If we take the petition up, the suit is brought at once, and it costs us no approval with the cartel's backers.",
@@ -26292,12 +26292,12 @@
   "de": "Aufgreifen. Das Unternehmen hat seinen Fall dargelegt."
  },
  "te_pa.4.b": {
-  "en": "We will promise nothing for now.",
-  "de": "Wir versprechen vorerst nichts."
+  "en": "Not now. We promise nothing yet.",
+  "de": "Nicht jetzt. Wir versprechen vorerst nichts."
  },
  "te_pa.4.c": {
-  "en": "Refuse. We will not do this for one company.",
-  "de": "Ablehnen. Das tun wir nicht für ein einzelnes Unternehmen."
+  "en": "No. We will not do this for one company.",
+  "de": "Nein. Das tun wir nicht für ein einzelnes Unternehmen."
  },
  "te_pa.4.d_antitrust": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge that the law will be in force within five years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
@@ -26776,12 +26776,12 @@
   "de": "Gewähren, was sie verlangen."
  },
  "te_pa_org.5.b": {
-  "en": "We will neither grant it nor refuse it.",
-  "de": "Wir werden es weder gewähren noch ablehnen."
+  "en": "Not now. We will neither grant it nor refuse it yet.",
+  "de": "Nicht jetzt. Wir werden es vorerst weder gewähren noch ablehnen."
  },
  "te_pa_org.5.c": {
-  "en": "Refuse the petition.",
-  "de": "Die Petition ablehnen."
+  "en": "No. The petition is refused.",
+  "de": "Nein. Die Petition wird abgelehnt."
  },
  "te_pa_org.5.d_demand": {
   "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within five years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",

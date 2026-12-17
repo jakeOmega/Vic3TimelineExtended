@@ -3303,8 +3303,8 @@ types te_pa_window_types
 		}
 	}
 
-	### The popup's amount: "Levels", - and + (shift five, ctrl the fewest or
-	### the most, as the Space Race's Marines popup), the levels chosen and the
+	### The popup's amount: "Levels", - and + (shift ten, alt a hundred, ctrl
+	### the fewest or the most), the levels chosen and the
 	### most the terms allow.
 	type te_pa_pz_amount = flowcontainer {
 		direction = horizontal
@@ -3331,6 +3331,7 @@ types te_pa_window_types
 					ondefault = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 					onshift = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 					onctrl = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+					onalt = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
 				}
 			}
 		}
@@ -3353,6 +3354,7 @@ types te_pa_window_types
 					ondefault = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 					onshift = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
 					onctrl = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+					onalt = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
 				}
 			}
 		}

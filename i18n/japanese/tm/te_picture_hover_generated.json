@@ -1,0 +1,74 @@
+{
+ "te_sp_tt_era_advanced_structural_engineering": {
+  "en": "$te_sp_tt_e_2030s$: [State.GetOwner.GetName] has researched $advanced_structural_engineering$.",
+  "ja": "$te_sp_tt_e_2030s$：[State.GetOwner.GetName]は$advanced_structural_engineering$を研究済み。"
+ },
+ "te_sp_tt_era_art_deco_architecture": {
+  "en": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName] has researched $art_deco_architecture$.",
+  "ja": "$te_sp_tt_e_1930s$：[State.GetOwner.GetName]は$art_deco_architecture$を研究済み。"
+ },
+ "te_sp_tt_era_autonomous_vehicles": {
+  "en": "$te_sp_tt_e_2040s$: [State.GetOwner.GetName] has researched $autonomous_vehicles$.",
+  "ja": "$te_sp_tt_e_2040s$：[State.GetOwner.GetName]は$autonomous_vehicles$を研究済み。"
+ },
+ "te_sp_tt_era_computer_aided_design": {
+  "en": "$te_sp_tt_e_1990s$: [State.GetOwner.GetName] has researched $computer_aided_design$.",
+  "ja": "$te_sp_tt_e_1990s$：[State.GetOwner.GetName]は$computer_aided_design$を研究済み。"
+ },
+ "te_sp_tt_era_containerization": {
+  "en": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName] has researched $containerization$.",
+  "ja": "$te_sp_tt_e_1980s$：[State.GetOwner.GetName]は$containerization$を研究済み。"
+ },
+ "te_sp_tt_era_green_revolution": {
+  "en": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName] has researched $green_revolution$.",
+  "ja": "$te_sp_tt_e_1960s$：[State.GetOwner.GetName]は$green_revolution$を研究済み。"
+ },
+ "te_sp_tt_era_hydraulic_fracturing": {
+  "en": "$te_sp_tt_e_2000s$: [State.GetOwner.GetName] has researched $hydraulic_fracturing$.",
+  "ja": "$te_sp_tt_e_2000s$：[State.GetOwner.GetName]は$hydraulic_fracturing$を研究済み。"
+ },
+ "te_sp_tt_era_integrated_circuits": {
+  "en": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName] has researched $integrated_circuits$.",
+  "ja": "$te_sp_tt_e_1960s$：[State.GetOwner.GetName]は$integrated_circuits$を研究済み。"
+ },
+ "te_sp_tt_era_internet_of_things": {
+  "en": "$te_sp_tt_e_2020s$: [State.GetOwner.GetName] has researched $internet_of_things$.",
+  "ja": "$te_sp_tt_e_2020s$：[State.GetOwner.GetName]は$internet_of_things$を研究済み。"
+ },
+ "te_sp_tt_era_microprocessor": {
+  "en": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName] has researched $microprocessor$.",
+  "ja": "$te_sp_tt_e_1980s$：[State.GetOwner.GetName]は$microprocessor$を研究済み。"
+ },
+ "te_sp_tt_era_modern_chemical_processes": {
+  "en": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName] has researched $modern_chemical_processes$.",
+  "ja": "$te_sp_tt_e_1930s$：[State.GetOwner.GetName]は$modern_chemical_processes$を研究済み。"
+ },
+ "te_sp_tt_era_modern_tools": {
+  "en": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName] has researched $modern_tools$.",
+  "ja": "$te_sp_tt_e_1930s$：[State.GetOwner.GetName]は$modern_tools$を研究済み。"
+ },
+ "te_sp_tt_era_modern_urban_planning": {
+  "en": "$te_sp_tt_e_1960s$: [State.GetOwner.GetName] has researched $modern_urban_planning$.",
+  "ja": "$te_sp_tt_e_1960s$：[State.GetOwner.GetName]は$modern_urban_planning$を研究済み。"
+ },
+ "te_sp_tt_era_robotics": {
+  "en": "$te_sp_tt_e_1980s$: [State.GetOwner.GetName] has researched $robotics$.",
+  "ja": "$te_sp_tt_e_1980s$：[State.GetOwner.GetName]は$robotics$を研究済み。"
+ },
+ "te_sp_tt_era_rural_electrification": {
+  "en": "$te_sp_tt_e_1930s$: [State.GetOwner.GetName] has researched $rural_electrification$.",
+  "ja": "$te_sp_tt_e_1930s$：[State.GetOwner.GetName]は$rural_electrification$を研究済み。"
+ },
+ "te_sp_tt_era_supply_chain_management": {
+  "en": "$te_sp_tt_e_2000s$: [State.GetOwner.GetName] has researched $supply_chain_management$.",
+  "ja": "$te_sp_tt_e_2000s$：[State.GetOwner.GetName]は$supply_chain_management$を研究済み。"
+ },
+ "te_sp_tt_era_synthetic_biology": {
+  "en": "$te_sp_tt_e_2040s$: [State.GetOwner.GetName] has researched $synthetic_biology$.",
+  "ja": "$te_sp_tt_e_2040s$：[State.GetOwner.GetName]は$synthetic_biology$を研究済み。"
+ },
+ "te_sp_tt_era_vactrains": {
+  "en": "$te_sp_tt_e_2080s$: [State.GetOwner.GetName] has researched $vactrains$.",
+  "ja": "$te_sp_tt_e_2080s$：[State.GetOwner.GetName]は$vactrains$を研究済み。"
+ }
+}

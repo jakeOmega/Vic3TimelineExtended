@@ -5335,6 +5335,10 @@
   "en": "working elsewhere until freed",
   "zh": "在别处工作，直至被释放"
  },
+ "je_space_race_widget_eb_end_antimatter": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_antimatter')|1] a week",
+  "zh": "每周[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_antimatter')|1]"
+ },
  "je_space_race_widget_eb_end_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_profit')|K+=] a week",
   "zh": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_profit')|K+=]每周"
@@ -5354,6 +5358,14 @@
  "je_space_race_widget_eb_if_prices_hold_tt": {
   "en": "What the mine would make and earn once the checkbox had moved our levels as far as it would at today's prices, without waiting for the pace. Prices respond as the levels move, so the real moves may stop sooner or go further.",
   "zh": "若不等调动速度，复选框把我们的等级按当前价格尽量调动到位，矿场届时的产出和收益。价格会随等级调动而变化，因此实际的调动可能提前停止，也可能走得更远。"
+ },
+ "je_space_race_widget_eb_io_antimatter": {
+  "en": "$antimatter$ from Io",
+  "zh": "来自木卫一的$antimatter$"
+ },
+ "je_space_race_widget_eb_io_antimatter_tt": {
+  "en": "Io sits in Jupiter's radiation belts, where antiprotons are trapped. $pm_self_replicating_miners$ levels working there harvest half a unit of $antimatter$ a week each; levels anywhere else make none.",
+  "zh": "木卫一位于木星的辐射带中，反质子被困在那里。在那里运作的$pm_self_replicating_miners$等级每个每周采集半个单位的$antimatter$；在其他任何地方的等级不产出。"
  },
  "je_space_race_widget_eb_last": {
   "en": "Last move: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_last_began_year')|0]#! to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_last_ended_year')|0]#!",
@@ -5402,6 +5414,10 @@
  "je_space_race_widget_eb_now": {
   "en": "Now",
   "zh": "当前"
+ },
+ "je_space_race_widget_eb_now_antimatter": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_antimatter')|1] a week",
+  "zh": "每周[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_antimatter')|1]"
  },
  "je_space_race_widget_eb_now_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_profit')|K+=] a week",
@@ -5536,8 +5552,8 @@
   "zh": "#header 限时#!\\n每项持续一段固定时间，时长显示在旁边，例如挫折之后的安全审查。"
  },
  "je_space_race_widget_emig_bill_label": {
-  "en": "Launch Capacity a week",
-  "zh": "每周发射能力"
+  "en": "Settlers' Launch Capacity a week",
+  "zh": "每周移民发射能力"
  },
  "je_space_race_widget_emig_label": {
   "en": "Emigration",
@@ -5548,8 +5564,8 @@
   "zh": "关闭"
  },
  "je_space_race_widget_emig_month_tt": {
-  "en": "#header Emigration#!\\nEach step doubles the settlers we send a month, from 500, half middle strata and half lower, taken from every state in proportion to its people. A month sends no more than our open colonies' free room, or 1% of our people. Each colony's share is its priority times its free room.\\nEach settler takes 3 Launch Capacity, which our Space Program buys: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! a week for last month's #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#!.",
-  "zh": "#header 移民#!\\n每升一档，我们每月派出的移民翻一番，起点为500人，中等阶层和下等阶层各占一半，按各地区的人口比例从每个地区抽取。每月派出的人数不超过我们已开放殖民地的空闲空间，也不超过我国人口的1%。每处殖民地分得的份额等于其优先级乘以其空闲空间。\\n每名移民占用3点发射能力，由我们的太空计划购买：按上月派出的 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#! 人计，每周 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#!。"
+  "en": "#header Emigration#!\\nEach step doubles the settlers we send a month, from 500, half middle strata and half lower, taken from every state in proportion to its people. A month sends no more than our open colonies' free room, or 1% of our people. Each colony's share is its priority times its free room. Settlers leave once a month, so a new setting shows nothing sent until the first month after it.\\nEach settler takes 3 Launch Capacity, which our Space Program buys: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! a week for last month's #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#!.",
+  "zh": "#header 移民#!\\n每升一档，我们每月派出的移民翻一番，起点为500人，中等阶层和下等阶层各占一半，按各地区的人口比例从每个地区抽取。每月派出的人数不超过我们已开放殖民地的空闲空间，也不超过我国人口的1%。每处殖民地分得的份额等于其优先级乘以其空闲空间。移民每月出发一次，因此新设置要到之后的第一个月才会显示有人派出。\\n每名移民占用3点发射能力，由我们的太空计划购买：按上月派出的 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#! 人计，每周 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#!。"
  },
  "je_space_race_widget_emig_prio_0": {
   "en": "Closed",

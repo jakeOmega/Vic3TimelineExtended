@@ -23,14 +23,6 @@
   "en": "A multiplier applied to the matching #V _add#! amount of weekly [concept_escalation] for plays this country initiated.",
   "es": "Multiplicador que se aplica a la cantidad semanal de [concept_escalation|l] del #V _add#! correspondiente en las jugadas iniciadas por este país."
  },
- "country_antimatter_facility_max_level_add": {
-  "en": "[concept_antimatter_facility] Slots",
-  "es": "Cupos de [concept_antimatter_facility|l]"
- },
- "country_antimatter_facility_max_level_add_desc": {
-  "en": "Available capacity for antimatter-powered sub-buildings. Each Antimatter Containment Facility level provides 5 slots. Each Antimatter Engine or Warhead Plant level consumes 1 slot.",
-  "es": "Capacidad disponible para edificios secundarios impulsados por antimateria. Cada nivel de Instalación de contención de antimateria proporciona 5 cupos. Cada nivel de Motor de antimateria o de Planta de ojivas consume 1 cupo."
- },
  "country_authority_if_unelected_add": {
   "en": "[concept_authority], without an Elected Government",
   "es": "[concept_authority], sin gobierno electo"
@@ -1635,6 +1627,22 @@
   "en": "Fraction of the ammunition stockpile lost to degradation per year.",
   "es": "Fracción de las existencias de munición que se pierde cada año por degradación."
  },
+ "country_st_res_antimatter_capacity_add": {
+  "en": "$antimatter$ Reserve Capacity",
+  "es": "Capacidad de reserva de $antimatter$"
+ },
+ "country_st_res_antimatter_capacity_add_desc": {
+  "en": "Maximum antimatter that can be held in the national strategic reserve.",
+  "es": "Antimateria máxima que se puede almacenar en la reserva estratégica nacional."
+ },
+ "country_st_res_antimatter_decay_add": {
+  "en": "$antimatter$ Reserve Decay",
+  "es": "Deterioro de la reserva de $antimatter$"
+ },
+ "country_st_res_antimatter_decay_add_desc": {
+  "en": "Fraction of the antimatter stockpile lost per year. Magnetic traps leak, and whatever touches the walls annihilates.",
+  "es": "Fracción de la reserva de antimateria que se pierde por año. Las trampas magnéticas tienen fugas, y lo que toca las paredes se aniquila."
+ },
  "country_st_res_artillery_capacity_add": {
   "en": "$artillery$ Reserve Capacity",
   "es": "Capacidad de reserva de $artillery$"
@@ -2115,6 +2123,22 @@
   "en": "The amount of @aeroplanes! $aeroplanes$ consumed by buildings",
   "es": "Cantidad de $aeroplanes$ @aeroplanes! que consumen los edificios"
  },
+ "goods_input_antimatter_add": {
+  "en": "@antimatter! $antimatter$ Input",
+  "es": "Insumo de @antimatter! $antimatter$"
+ },
+ "goods_input_antimatter_add_desc": {
+  "en": "The amount of @antimatter! $antimatter$ consumed by buildings",
+  "es": "La cantidad de @antimatter! $antimatter$ consumida por los edificios"
+ },
+ "goods_input_antimatter_mult": {
+  "en": "@antimatter! $antimatter$ Input",
+  "es": "Insumo de @antimatter! $antimatter$"
+ },
+ "goods_input_antimatter_mult_desc": {
+  "en": "The amount of @antimatter! $antimatter$ consumed by buildings",
+  "es": "La cantidad de @antimatter! $antimatter$ consumida por los edificios"
+ },
  "goods_input_coal_mult": {
   "en": "@coal! $coal$ Input",
   "es": "Insumo de $coal$ @coal!"
@@ -2394,6 +2418,22 @@
  "goods_output_advanced_materials_mult_desc": {
   "en": "The amount of @advanced_materials! $advanced_materials$ produced by buildings",
   "es": "Cantidad de $advanced_materials$ @advanced_materials! que producen los edificios"
+ },
+ "goods_output_antimatter_add": {
+  "en": "@antimatter! $antimatter$ Output",
+  "es": "Producción de @antimatter! $antimatter$"
+ },
+ "goods_output_antimatter_add_desc": {
+  "en": "The amount of @antimatter! $antimatter$ produced by buildings",
+  "es": "La cantidad de @antimatter! $antimatter$ producida por los edificios"
+ },
+ "goods_output_antimatter_mult": {
+  "en": "Building @antimatter! $antimatter$ output",
+  "es": "Producción de @antimatter! $antimatter$ de los edificios"
+ },
+ "goods_output_antimatter_mult_desc": {
+  "en": "A bonus or penalty to the amount of @antimatter! $antimatter$ produced by buildings",
+  "es": "Una bonificación o penalización a la cantidad de @antimatter! $antimatter$ producida por los edificios"
  },
  "goods_output_clothes_mult": {
   "en": "Building @clothes! $clothes$ output",
@@ -2822,6 +2862,14 @@
  "goods_output_wood_mult_desc": {
   "en": "A bonus or penalty to the amount of @wood! $wood$ produced by buildings",
   "es": "Bonificación o penalización a la cantidad de $wood$ @wood! que producen los edificios"
+ },
+ "goods_output_works_investment_add": {
+  "en": "$works_investment$ Output",
+  "es": "Producción de $works_investment$"
+ },
+ "goods_output_works_investment_add_desc": {
+  "en": "The amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works buy",
+  "es": "La cantidad de $works_investment$ que produce una sede para devolver la construcción que compran las obras de construcción de su empresa"
  },
  "goods_trade_advantage_aeroplanes_mult": {
   "en": "[concept_trade_advantage] for [GetGoods('aeroplanes').GetName]",

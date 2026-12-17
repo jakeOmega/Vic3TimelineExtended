@@ -908,8 +908,8 @@
   "de": "DEW-Nahbereichsverteidigung"
  },
  "utility_mod_dew_point_defense_desc": {
-  "en": "Directed-energy turrets burn down incoming missiles, aircraft and drones at the speed of light. Far fewer shots aimed at the ship land, its [concept_vulnerability] falls further than with a Close-In Weapon System, and it adds to fleet [concept_screening].",
-  "de": "Türme mit gerichteter Energie verbrennen anfliegende Raketen, Flugzeuge und Drohnen mit Lichtgeschwindigkeit. Weit weniger auf das Schiff gerichtete Schüsse treffen, seine [concept_vulnerability] sinkt stärker als mit einem Nahbereichsverteidigungssystem, und es trägt zur [concept_screening] der Flotte bei."
+  "en": "Directed-energy turrets burn down incoming missiles, aircraft and drones at the speed of light. Far fewer shots aimed at the ship land, its [concept_vulnerability] falls further than with a Close-In Weapon System. It protects only the ship that carries it and adds nothing to fleet [concept_screening].",
+  "de": "Türme mit gerichteter Energie verbrennen anfliegende Raketen, Flugzeuge und Drohnen mit Lichtgeschwindigkeit. Weit weniger auf das Schiff gerichtete Schüsse treffen, seine [concept_vulnerability] sinkt stärker als mit einem Nahbereichsverteidigungssystem. Es schützt nur das Schiff, das es trägt, und trägt nichts zur [concept_screening] der Flotte bei."
  },
  "utility_mod_drone_complement": {
   "en": "Drone Complement",

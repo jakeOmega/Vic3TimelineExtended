@@ -176,8 +176,8 @@
   "zh": "知识共享"
  },
  "law_creative_commons_desc": {
-  "en": "Intellectual property protection is based on a Creative Commons philosophy, which encourages sharing and collaboration. Creators can choose from various licenses to determine how their works may be used, adapted, or redistributed by others.",
-  "zh": "知识产权保护建立在知识共享理念之上，鼓励分享与协作。创作者可以从多种许可中选择，以决定他人如何使用、改编或再分发其作品。"
+  "en": "Copyright is short and full of exceptions, and the works the state pays for, from textbooks to broadcasts, are released for anyone to share and adapt. Patents are granted and enforced as usual.",
+  "zh": "版权期限短且例外众多，国家出资的作品，从教科书到广播节目，均开放供任何人分享和改编。专利照常授予和执行。"
  },
  "law_decentralized_cryptocurrency": {
   "en": "Decentralized Cryptocurrency",
@@ -768,12 +768,12 @@
   "zh": "国家对全球数字网络的治理没有任何政策。"
  },
  "law_no_ip_protection": {
-  "en": "No IP Protection",
-  "zh": "无知识产权保护"
+  "en": "Minimal IP Protection",
+  "zh": "最低限度知识产权保护"
  },
  "law_no_ip_protection_desc": {
-  "en": "Intellectual property is not recognized or protected, allowing for open creation, distribution, and use of inventions, artistic works, and other forms of intellectual property without legal consequences or restrictions.",
-  "zh": "知识产权不被承认或保护，发明、艺术作品和其他形式的知识产权可以自由创作、分发和使用，没有法律后果或限制。"
+  "en": "Patents, copyrights and trademarks are weak or absent. Terms are short, registration is costly and the courts seldom act on infringement, so what one firm invents or publishes, its rivals copy freely.",
+  "zh": "专利、版权和商标薄弱或根本不存在。保护期短，注册费用高昂，法院很少受理侵权案件，因此一家企业发明或出版的东西，竞争对手可以随意复制。"
  },
  "law_no_ministry_of_commerce": {
   "en": "No Ministry of Commerce",
@@ -932,8 +932,8 @@
   "zh": "开源创新"
  },
  "law_open_source_innovation_desc": {
-  "en": "Intellectual property protection is geared towards fostering innovation and collaboration, with a focus on open-source [Concept('concept_power_bloc_principle', 'principles')]. Creators are encouraged to share their work, while still retaining certain rights and receiving recognition for their contributions.",
-  "zh": "知识产权保护旨在促进创新与协作，侧重于开源[Concept('concept_power_bloc_principle', '原则')]。鼓励创作者分享作品，同时仍保留某些权利并因其贡献获得认可。"
+  "en": "Patents are narrow and easily licensed. The state can compel a holder to license a medicine or a machine, software cannot be patented, and the research it funds is published openly. Copyright is protected as usual.",
+  "zh": "专利范围狭窄，容易获得许可。国家可以强制持有人授权一种药品或一台机器，软件不能获得专利，国家资助的研究会公开发表。版权照常受到保护。"
  },
  "law_open_weights": {
   "en": "Open Weights",

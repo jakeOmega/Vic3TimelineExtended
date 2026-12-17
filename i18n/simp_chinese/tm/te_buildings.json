@@ -139,13 +139,13 @@
   "en": "Antimatter Facility Construction Site",
   "zh": "反物质设施工地"
  },
- "building_antimatter_sub_any_slot_tt": {
-  "en": "An [concept_antimatter_facility] slot that no built Antimatter Engine or Antimatter Warhead Plant takes: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! free across the country once levels [concept_under_construction] count as taken",
-  "zh": "未被任何已建成的反物质发动机或反物质弹头工厂占用的[concept_antimatter_facility]栏位：计入[concept_under_construction]的等级后，全国共有#v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#!个空闲"
+ "building_antimatter_facility_throughput_add": {
+  "en": "Antimatter Containment Facility [concept_throughput]",
+  "zh": "反物质约束设施[concept_throughput]"
  },
- "building_antimatter_sub_slots_tt": {
-  "en": "A free [concept_antimatter_facility] slot: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! free across the country (levels [concept_under_construction] count as taken)",
-  "zh": "空闲的[concept_antimatter_facility]栏位：全国共有#v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#!个空闲（[concept_under_construction]的等级视为已占用）"
+ "building_antimatter_facility_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Antimatter Containment Facility buildings",
+  "zh": "反物质约束设施建筑输入和输出的加成或减益"
  },
  "building_antimatter_warhead_plant": {
   "en": "Antimatter Warhead Plant",
