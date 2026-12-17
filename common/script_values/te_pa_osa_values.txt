@@ -252,7 +252,9 @@ te_pa_osa_ban_fv = {
 # fifteen years, x (1 + E / 4) of its other privileges), read while the recognition stands, so a fresh revocation costs
 # what it did.
 te_pa_fv_by_orevoke = { value = te_pa_osa_revoke_fv multiply = -1 multiply = te_pa_gen_pv_rv_mult_recog }
-te_pa_osa_revoke_griev_now = { value = te_pa_osa_revoke_griev multiply = te_pa_gen_pv_rv_mult_recog }
+# Recognition's revocation adds its Favor shortfall as the privileges' do (te_pa_pv_rv_short_griev).
+te_pa_osa_revoke_short = { value = te_pa_fv_by_orevoke multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_osa_revoke_griev_now = { value = te_pa_osa_revoke_griev multiply = te_pa_gen_pv_rv_mult_recog add = te_pa_osa_revoke_short }
 te_pa_fv_by_oban = {
 	value = te_pa_osa_ban_fv
 	multiply = -1
