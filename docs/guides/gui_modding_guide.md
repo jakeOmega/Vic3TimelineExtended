@@ -1885,7 +1885,7 @@ my_dangerous_sgui = {
 
 ## This Mod's GUI Files
 
-Currently 70 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 41 additive files (marked below):
+Currently 71 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 42 additive files (marked below):
 
 | File | Vanilla Panel | Purpose of Override |
 |---|---|---|
@@ -1959,6 +1959,7 @@ Currently 70 GUI files at the top of `gui/`: 29 full-file replacements of vanill
 | `treaty_draft_panel.gui` | Treaty drafting | Vanilla 1.15.1 plus the quantity, company and building-type article inputs (marked TE) |
 | `treaty_panel.gui` | Treaty view | Vanilla 1.15.1 plus the same three inputs shown on a signed treaty (`quantity_generic_article`, `company_generic_article`, `building_type_generic_article`) |
 | `zzz_extra_goods_texticons.gui` | (additive) | Custom goods text icons |
+| `zzz_te_pa_texticons.gui` | (additive) | Private Actors' holdings as text icons (`@te_pa_open!` …), for the grant popup's ceiling rows |
 
 Scripted GUIs (`common/scripted_guis/`): `te_construction_market_scripted_gui.txt` — public/private construction ratio slider with +/- buttons and shift/ctrl/alt click modifiers. `st_res_scripted_gui.txt` — one `op`-parameterized handler per Strategic Reserve good, plus the panel's two reserve-wide buttons. `banking_dashboard_scripted_gui.txt` — the banking policy dashboard's handlers. `un_chamber_sguis.txt` — the UN chamber's tooltip builders (called only through `ExecuteTooltip`) plus its vote/propose handlers. `te_history_scripted_gui.txt` — the history charts' marker tooltip. `te_demog_sguis.txt` — the Demographics tab's read-only gates, each asking whether a family of census figures exists yet (no GUI scope can); four are country scope (called with `GuiScope.SetRoot( GetPlayer.MakeScope ).End`) and three are state scope, for the state panel's subtab (`GuiScope.SetRoot( State.MakeScope ).End`). One handler file per journal-entry widget added in the second widget wave, each holding that widget's `op`-parameterized action handlers plus its read-only yes/no and tooltip-builder handlers: `cultural_hegemony_sguis.txt`, `space_race_sguis.txt`, `colonial_empire_sguis.txt`, `global_warming_sguis.txt`, `covert_warfare_sguis.txt`, `nuclear_program_sguis.txt`. In all of them a control's `visible` never depends on a saved scope reaching `is_shown` (gotcha #22): action visibility comes from scope-free handlers, and display-only handlers that branch on `op` fail open.
 
