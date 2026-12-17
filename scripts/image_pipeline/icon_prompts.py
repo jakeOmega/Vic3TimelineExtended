@@ -5060,6 +5060,10 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
                   category, a missing `now` placeholder; a malformed mark, or a
                   derived entry whose source is not a rendered entry
       missing_dds an accepted seed whose DDS is not committed (or on disk)
+      byte_copy   an accepted seed whose DDS is byte for byte another registry
+                  entry's, one with another prompt or seed: a placeholder
+                  copied in, never a render picked (#2590). `write` trusts an existing DDS, so nothing would
+                  ever paint it. Set the seed to None and remove the copy.
       bad_backdrop a category's shared `backdrop` with no prompt, a seed that is
                   not None or an int, or no seed while an icon over it is
                   accepted (its DDS could not be written); a drawn one missing
@@ -5082,7 +5086,9 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
         out = subprocess.run(["git", "-C", mod_root, "ls-files", "--", "gfx/interface"],
                              capture_output=True, text=True, check=True).stdout
         on_disk = set(out.splitlines())
-    report: dict = {"unknown": [], "bad_entry": [], "missing_dds": [], "bad_backdrop": [], "states": {}}
+    report: dict = {"unknown": [], "bad_entry": [], "missing_dds": [], "byte_copy": [], "bad_backdrop": [],
+                    "states": {}}
+    accepted: list[tuple[str, str]] = []
     # An entity's icon line belongs to one category: a building in both
     # `building` and `production_building` would be written twice.
     owners: dict[tuple, str] = {}
@@ -5146,6 +5152,8 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
                 states["kept"] += 1
             else:
                 states["accepted"] += 1
+                if not spec.get("part"):
+                    accepted.append((cat, key))
                 if not spec.get("part") and (icon_path(cat, key) not in on_disk
                                              or ("small" in spec and small_path(cat, key) not in on_disk)):
                     report["missing_dds"].append((cat, key))
@@ -5161,7 +5169,41 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
             picked = isinstance(seed, int) and not isinstance(seed, bool) and seed >= 0
             if not bd.get("prompt") or not (seed is None or picked) or (seed is None and states["accepted"]):
                 report["bad_backdrop"].append((cat, "_backdrop"))
+    report["byte_copy"] = _byte_copies(accepted, mod_root, on_disk)
     return report
+
+
+def _byte_copies(accepted: list[tuple[str, str]], mod_root: str, on_disk: set[str]) -> list[tuple[str, str]]:
+    """The accepted entries whose DDS has the same bytes as another registry entry's (#2590).
+
+    Entries of one category with the same prompt and seed render the same
+    picture (the five seabed lease articles share one key on nodules), so
+    they may match; a match with any other entry is a copy."""
+    import hashlib
+    import os
+
+    def render(cat: str, key: str) -> tuple:
+        return cat, repr(sorted(ICONS[cat][key].items()))
+
+    by_hash: dict[str, set[tuple]] = {}
+    digest_of: dict[str, str] = {}
+    for cat, entries in ICONS.items():
+        if CATEGORIES[cat].get("part"):
+            continue
+        for key, entry in entries.items():
+            path = icon_path(cat, key)
+            if "use" in entry or path not in on_disk:
+                continue
+            if path not in digest_of:
+                try:
+                    with open(os.path.join(mod_root, path), "rb") as fh:
+                        digest_of[path] = hashlib.sha256(fh.read()).hexdigest()
+                except OSError:
+                    continue
+            by_hash.setdefault(digest_of[path], set()).add(render(cat, key))
+    return [(cat, key) for cat, key in accepted
+            if icon_path(cat, key) in digest_of
+            and by_hash[digest_of[icon_path(cat, key)]] - {render(cat, key)}]
 
 
 TINTS = ("grey", "faint", "moss", "gold", "silver", "iron")
@@ -5355,14 +5397,14 @@ def _derived_ok(spec: dict, entry: dict) -> bool:
 
 def validate() -> bool:
     r = check()
-    for title in ("unknown", "bad_entry", "missing_dds", "bad_backdrop"):
+    for title in ("unknown", "bad_entry", "missing_dds", "byte_copy", "bad_backdrop"):
         if r[title]:
             print(f"{title.upper()} ({len(r[title])}):")
             for cat, key in r[title]:
                 print(f"  {cat}/{key}")
     for cat, states in r["states"].items():
         print(f"{cat}: " + ", ".join(f"{n} {s}" for s, n in states.items()))
-    errors = sum(len(r[t]) for t in ("unknown", "bad_entry", "missing_dds", "bad_backdrop"))
+    errors = sum(len(r[t]) for t in ("unknown", "bad_entry", "missing_dds", "byte_copy", "bad_backdrop"))
     print(f"Errors: {errors}")
     return errors == 0
 

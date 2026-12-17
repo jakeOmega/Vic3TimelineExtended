@@ -180,8 +180,8 @@ types te_pa_grant_types
 		}
 	}
 
-	### A part's heading in the popup ("On Granting", "Each Year While It
-	### Holds", "As It Ages"), at 20 over a 660 rule.
+	### A part's heading in the popup ("On Grant", "While in Force", "Over
+	### Time"), at 20 over a 660 rule.
 	type te_pa_pv_part_head = flowcontainer {
 		direction = vertical
 		spacing = 1
@@ -401,20 +401,44 @@ types te_pa_grant_types
 		}
 	}
 
-	### A privilege's button (Grant or Revoke) or a liability's Lift, centred
-	### in a 660 slot.
+	### A privilege's button (Grant or Revoke) or a liability's Lift, with
+	### Cancel to its left as in vanilla's confirmation popups, centred in a
+	### 660 slot: two 296 buttons and their 12 fit it. Cancel stands outside
+	### the guards, so the popup keeps it on another country's actor or for
+	### an observer, where the grant's own button is hidden.
 	type te_pa_pv_buttons = widget {
-		size = { 660 40 }
+		size = { 660 48 }
 
 		flowcontainer = {
 			parentanchor = center
-			visible = "[Not( GetMetaPlayer.IsObserver )]"
+			direction = horizontal
+			spacing = 12
+			ignoreinvisible = yes
 
+			button = {
+				using = default_button
+				size = { 296 30 }
+				onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
+
+				textbox = {
+					parentanchor = center
+					size = { 284 28 }
+					align = center|nobaseline
+					using = te_pa_fontsize_row
+					fontsize_min = 12
+					elide = right
+					text = "te_pa_pvg_cancel"
+				}
+			}
 			flowcontainer = {
-				direction = horizontal
-				spacing = 12
-				using = te_own_country_only
-				block "buttons" {}
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 12
+					using = te_own_country_only
+					block "buttons" {}
+				}
 			}
 		}
 	}
@@ -425,8 +449,9 @@ types te_pa_grant_types
 	### while the window is and the key exists; its close buttons, Escape and
 	### a click outside clear the key alone, and the window's own close
 	### buttons hide meanwhile (as the Fleets window's under a picker). The
-	### key's value privatize is the privatize popup's (te_pa_pz_popup). Cancel
-	### clears it too, and so does each of its buttons once it has acted.
+	### key's value privatize is the privatize popup's (te_pa_pz_popup). Cancel,
+	### beside each grant's own button (te_pa_pv_buttons), clears it too, and so
+	### does each of its buttons once it has acted.
 	type te_pa_pv_popup = te_ui_popup {
 		blockoverride "popup_visible" {
 			visible = "[And( And( GetVariableSystem.HasValue('te_popup', 'pa_actor'), GetVariableSystem.Exists('te_pa_pv_pick') ), Not( GetVariableSystem.HasValue('te_pa_pv_pick', 'privatize') ) )]"
@@ -511,20 +536,6 @@ types te_pa_grant_types
 
 							te_pa_pv_popup_crim = {}
 						}
-					}
-				}
-			}
-		}
-		blockoverride "popup_footer" {
-			widget = {
-				layoutpolicy_horizontal = expanding
-				size = { 0 44 }
-
-				te_pa_action_button = {
-					parentanchor = center
-					onclick = "[GetVariableSystem.Clear('te_pa_pv_pick')]"
-					blockoverride "action_text" {
-						text = "te_pa_pvg_cancel"
 					}
 				}
 			}

@@ -125,6 +125,9 @@ class Check:
 
 # --------------------------------------------------------------------------- helpers
 
+FAULTHANDLER_TIMEOUT = 900     # seconds one test may run before its traceback is dumped (#2227)
+
+
 def sh(ctx: Ctx, argv, **kwargs) -> Result:
     """Run a command. In CI its output streams into the log as it comes; locally
     it is captured and shown only if the check fails."""
@@ -343,6 +346,12 @@ DAILY_TESTS: tuple[Daily, ...] = (
           "those can break the tool, never the game, and the daily run reports it. Over 200 s timed locally beside "
           "other runs; TestCli alone 40 to 51 s in CI.",
           ("scripts/analysis/econ_*", "common/defines/extra_defines.txt")),
+    Daily("test_econ_sim_data.py::TestNumbers::test_load_is_fast",
+          "A CPU-time bound on the growth sim's data load (about 6 s alone): a busy machine stretches CPU time too, "
+          "and it failed a full preflight at 30.4 s against its 30 s limit with the load average at 15, on a branch "
+          "that never touched it (#2432). A pull request that changes the loader or the parsers under it still "
+          "runs it.",
+          ("scripts/analysis/econ_*", "mod_state.py", "paradox_file_parser.py", "vanilla_parsed.py")),
     Daily("test_script_argument_audit.py::LiveTreeTests",
           "script_argument_audit over the whole mod: the same check the audits run on every pull request "
           "(--strict). 32 to 51 s in CI.",
@@ -507,6 +516,10 @@ def check_tests(ctx: Ctx) -> Result:
     # under loadscope a file's classes are split and tearDownModule runs early.
     workers = str(ctx.jobs) if ctx.jobs else "auto"
     argv = [PY, "-m", "pytest", "-n", workers, "--dist", "loadfile", "-p", "no:cacheprovider", "-q", "-rfE"]
+    # A test still running after this long has stalled (the slowest take a few minutes): pytest's faulthandler then
+    # prints every thread's traceback while the job is alive, and an xdist worker's reaches the log. Twice a CI job hit
+    # its 45-minute limit and was cancelled with no log at all, so nothing showed which test hung (#2227).
+    argv += ["-o", f"faulthandler_timeout={FAULTHANDLER_TIMEOUT}"]
     argv += [f"--deselect={node}" for node in left_nodes]
     if ctx.ci:
         argv += ["--durations=25", "--file-durations=40"]

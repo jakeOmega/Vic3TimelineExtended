@@ -51,6 +51,8 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(report["bad_entry"], [], "empty subject, or seed not None/int/'keep'")
         self.assertEqual(report["missing_dds"], [],
                          "accepted icons whose DDS is not committed: run generate_icons.py --stage write")
+        self.assertEqual(report["byte_copy"], [],
+                         "accepted icons whose DDS is a copy of another entry's: set the seed to None, remove it")
 
     def test_every_generated_category_names_its_entities(self):
         for cat in ip.ICONS:
@@ -139,6 +141,34 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(r["missing_dds"], [("technology", "accepted")])
         self.assertEqual(r["states"]["technology"],
                          {"unreviewed": 2, "accepted": 1, "kept": 1, "reused": 1, "derived": 0})
+
+    def test_check_finds_an_accepted_seed_on_a_copied_dds(self):
+        # #2590: Fund Organization's DDS was Financial Subversion's, byte for byte, under an accepted seed
+        saved = ip.ICONS
+        try:
+            ip.ICONS = {"technology": {
+                "picked": {"subject": "a lamp", "seed": 1},
+                "copy": {"subject": "a quill", "seed": 2},
+                "twin_a": {"subject": "a key", "seed": 3},
+                "twin_b": {"subject": "a key", "seed": 3},
+                "unreviewed": {"subject": "a bell", "seed": None},
+                "reuses": {"use": "gfx/interface/icons/x.dds"},
+            }}
+            d = tempfile.mkdtemp()
+            on_disk = set()
+            for key, data in (("picked", b"A"), ("copy", b"A"), ("twin_a", b"K"), ("twin_b", b"K"),
+                              ("unreviewed", b"K")):
+                path = ip.icon_path("technology", key)
+                Path(d, path).parent.mkdir(parents=True, exist_ok=True)
+                Path(d, path).write_bytes(data)
+                on_disk.add(path)
+            r = ip.check(d, on_disk=on_disk)
+        finally:
+            ip.ICONS = saved
+        # Both sides of a copy are named: the registry cannot say which was rendered. Same prompt and seed may
+        # match (one picture for five seabed basins); a match with an unreviewed entry's file still counts.
+        self.assertEqual(sorted(r["byte_copy"]), [("technology", "copy"), ("technology", "picked"),
+                                                  ("technology", "twin_a"), ("technology", "twin_b")])
 
     def test_check_knows_replace_or_create_definitions(self):
         saved = ip.ICONS

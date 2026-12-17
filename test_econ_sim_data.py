@@ -65,6 +65,8 @@ class TestNumbers(unittest.TestCase):
         # load_mod_data runs in this process, on this thread, so process_time counts all of it (#1693).
         # About 6 s of CPU on the dev machine alone (2026-11-27); under `pytest -n auto` with the game running it
         # took 15.6 s, past the old 15 s limit (#1785). 30 s still catches a blow-up.
+        # CPU time stretches under contention too (30.4 s at a load average of 15, #2432), so this one is in
+        # preflight's daily tier: a pull request runs it only when it touches the loader or the parsers under it.
         start = time.process_time()
         D.load_mod_data()
         self.assertLess(time.process_time() - start, 30.0)

@@ -7167,3 +7167,17 @@ a firm's share of the country's building levels over 2%, an organization's suppo
       and no Entitled line, and the picker shows no Entitled row for a third grant.
 1386. **The AI.** In an AI country after a few decades, no firm or organization shows the Entitled line, and its largest
       firms hold at most one weight-1 privilege each (the AI's cap is 3 divided by size).
+
+### The grant popup restyled (items 1387 to 1390; 2026-12-17)
+
+The owner, 2026-12-17: the Privileges and Liabilities popup should read more like vanilla's confirmation popups.
+
+1387. **Headers.** Open any privilege's popup: its parts read On Grant, While in Force and Over Time (a held one's, On Revoke;
+      a liability's, On Lift and In Either Case). No raw key.
+1388. **Signed figures.** Legal Recognition, not held: Militancy reads a green -15, Open body ceiling a green +10 and
+      Target Standing a green +15, with no "higher" or "lower" left. Limited Liability's Boldness reads a red +20.
+1389. **Revoke cost.** On an organization whose interest group would lose no approval, the Revoke cost row reads its
+      Grievance in red, its Favor in red and "0 approval" uncolored.
+1390. **Buttons.** Cancel sits to the left of the Grant (Revoke, Lift) button, plain beside the gold-framed one, and
+      closes the popup; nothing is left at the foot of the popup. On another country's actor, or as an observer, Cancel
+      shows alone, centred.
