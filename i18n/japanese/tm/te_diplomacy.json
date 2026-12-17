@@ -1,0 +1,658 @@
+{
+ "annex_subject_peaceful": {
+  "en": "Peaceful Integration",
+  "ja": "平和的統合"
+ },
+ "annex_subject_peaceful_action_name": {
+  "en": "Peaceful Integration",
+  "ja": "平和的統合"
+ },
+ "annex_subject_peaceful_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has peacefully integrated [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は[TARGET_COUNTRY.GetName]を平和的に統合しました。"
+ },
+ "annex_subject_peaceful_action_notification_name": {
+  "en": "Peaceful Integration",
+  "ja": "平和的統合"
+ },
+ "annex_subject_peaceful_action_propose_name": {
+  "en": "Propose Peaceful Integration",
+  "ja": "平和的統合を提案"
+ },
+ "annex_subject_peaceful_desc": {
+  "en": "Peaceful Integration is a [concept_diplomatic_action] that allows a country to peacefully annex a subject country.",
+  "ja": "平和的統合は、従属国を平和的に併合できる[concept_diplomatic_action]です。"
+ },
+ "annex_subject_peaceful_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepted our proposal for Peaceful Integration.",
+  "ja": "[TARGET_COUNTRY.GetName]は平和的統合の提案を受け入れました。"
+ },
+ "annex_subject_peaceful_proposal_accepted_name": {
+  "en": "Peaceful Integration Accepted",
+  "ja": "平和的統合が受け入れられた"
+ },
+ "annex_subject_peaceful_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] declined our proposal for Peaceful Integration.",
+  "ja": "[TARGET_COUNTRY.GetName]は平和的統合の提案を断りました。"
+ },
+ "annex_subject_peaceful_proposal_declined_name": {
+  "en": "Peaceful Integration Declined",
+  "ja": "平和的統合が断られた"
+ },
+ "annex_subject_peaceful_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] wishes to peacefully integrate with us.",
+  "ja": "[INITIATOR_COUNTRY.GetName]は我が国との平和的な統合を望んでいます。"
+ },
+ "annex_subject_peaceful_proposal_notification_name": {
+  "en": "Proposal for Peaceful Integration",
+  "ja": "平和的統合の提案"
+ },
+ "colonial_collapse_subject_unrest_modifier": {
+  "en": "Imperial Collapse Aftershock",
+  "ja": "帝国崩壊の余波"
+ },
+ "colonial_collapse_subject_unrest_modifier_desc": {
+  "en": "The colonial empire this country belonged to has collapsed: its [concept_colonial_stability] ran out.",
+  "ja": "この国が属していた植民地帝国は崩壊しました。[concept_colonial_stability]が尽きたためです。"
+ },
+ "colonial_overlord_collapsing_subject_ld_modifier": {
+  "en": "Subject on the Brink",
+  "ja": "崖っぷちの従属国"
+ },
+ "colonial_overlord_collapsing_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Collapsing: its [concept_colonial_stability] is below 20. This lasts while it stays there.",
+  "ja": "この国が属する植民地帝国は崩壊寸前です。[concept_colonial_stability]が20未満になっています。この状態が続く間、効果が続きます。"
+ },
+ "colonial_overlord_crumbling_subject_ld_modifier": {
+  "en": "Defiant Colonial Subject",
+  "ja": "反抗的な植民地従属国"
+ },
+ "colonial_overlord_crumbling_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Crumbling: its [concept_colonial_stability] is below 40. This lasts while it stays there.",
+  "ja": "この国が属する植民地帝国は瓦解しつつあります。[concept_colonial_stability]が40未満になっています。この状態が続く間、効果が続きます。"
+ },
+ "colonial_overlord_strained_subject_ld_modifier": {
+  "en": "Restless Colonial Subject",
+  "ja": "不穏な植民地従属国"
+ },
+ "colonial_overlord_strained_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Strained: its [concept_colonial_stability] is below 65. This lasts while it stays there.",
+  "ja": "この国が属する植民地帝国は緊張状態にあります。[concept_colonial_stability]が65未満になっています。この状態が続く間、効果が続きます。"
+ },
+ "concept_colonial_subject_desc": {
+  "en": "A [concept_subject] of ours, or of one of our subjects, that counts as colonial: every colony and chartered company, and a protectorate separated from its overlord's capital by sea whose people share no [concept_heritage_trait] with ours. Each one keeps the Colonial Empire [concept_journal_entry] running. A colony raised to a dominion no longer counts.",
+  "ja": "我が国または我が国の従属国の[concept_subject]のうち、植民地として扱われるもの。すべての植民地と特許会社、および宗主国の首都と海で隔てられ、住民が我が国と[concept_heritage_trait]を共有しない保護国が該当します。1つにつき、植民地帝国の[concept_journal_entry]が進行し続けます。自治領に引き上げられた植民地は対象外になります。"
+ },
+ "covert_comms_disruption_action_pact_desc": {
+  "en": "We are disrupting military communications of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], degrading their combat effectiveness.",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の軍の通信を妨害し、戦闘力を低下させています。"
+ },
+ "covert_counterintel_support_action_pact_desc": {
+  "en": "We are supporting the counterintelligence services of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の防諜機関を支援しています。"
+ },
+ "covert_cultivate_assets_action_pact_desc": {
+  "en": "We are cultivating intelligence assets in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]で情報協力者を育成しています。"
+ },
+ "covert_destabilization_action_pact_desc": {
+  "en": "We are conducting a destabilization campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], fueling political unrest and separatism.",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対する不安定化工作を行い、政情不安と分離主義をあおっています。"
+ },
+ "covert_election_interference_action_pact_desc": {
+  "en": "We are running a covert election interference campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], undermining their political [concept_legitimacy].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対して秘密裏に選挙干渉を行い、その政治的[concept_legitimacy]を損なっています。"
+ },
+ "covert_financial_subversion_action_pact_desc": {
+  "en": "We are conducting covert financial subversion against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], destabilizing their financial markets.",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対して秘密裏に金融破壊工作を行い、その金融市場を不安定化させています。"
+ },
+ "covert_fund_org_action_pact_desc": {
+  "en": "We are paying an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]にある組織に資金を提供しています。"
+ },
+ "covert_ideological_subversion_action_pact_desc": {
+  "en": "We are covertly promoting our ideology within [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], supporting sympathetic [Concept('concept_political_movement', 'political movements')].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の内部で自国のイデオロギーを秘密裏に広め、共感を寄せる[Concept('concept_political_movement', '政治運動')]を支援しています。"
+ },
+ "covert_incite_autonomy_action_pact_desc": {
+  "en": "We are inciting autonomy in the colonies of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の植民地で自治要求をあおっています。"
+ },
+ "covert_industrial_espionage_action_pact_desc": {
+  "en": "We are conducting industrial espionage against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], stealing their production secrets.",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対して産業スパイを行い、その生産上の機密を盗んでいます。"
+ },
+ "covert_influence_campaign_action_pact_desc": {
+  "en": "We are conducting an influence campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], weakening their resistance to our [concept_power_bloc] pressure.",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対して影響力工作を行い、我が[concept_power_bloc]の圧力に対する抵抗力を弱めています。"
+ },
+ "covert_infrastructure_sabotage_action_pact_desc": {
+  "en": "We are conducting covert sabotage operations against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], disrupting their [concept_infrastructure].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対して秘密裏に破壊工作を行い、その[concept_infrastructure]を混乱させています。"
+ },
+ "covert_military_espionage_action_pact_desc": {
+  "en": "We are conducting military espionage against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], gathering intelligence on their armed forces.",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対して軍事スパイを行い、その軍部の情報を収集しています。"
+ },
+ "covert_nuclear_sabotage_action_pact_desc": {
+  "en": "We are sabotaging the nuclear weapons program of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の核兵器計画を妨害しています。"
+ },
+ "covert_regime_change_action_pact_desc": {
+  "en": "We are bankrolling a change of government in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]での政権交代に資金を出しています。"
+ },
+ "covert_sabotage_colony_action_pact_desc": {
+  "en": "We are sabotaging the most populous colony of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]で最も人口の多い植民地に破壊工作を行っています。"
+ },
+ "covert_secure_material_action_pact_desc": {
+  "en": "We are searching for loose nuclear material in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]で流出した核物質を捜索しています。"
+ },
+ "covert_space_espionage_action_pact_desc": {
+  "en": "We are stealing space program designs from [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]から宇宙計画の設計を盗んでいます。"
+ },
+ "covert_survey_defences_action_pact_desc": {
+  "en": "We are surveying the colony defenses of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の植民地の防衛態勢を調査しています。"
+ },
+ "covert_undermine_org_action_pact_desc": {
+  "en": "We are working against an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "我々は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]にある組織に対抗しています。"
+ },
+ "decol_support_colonial_empire_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] supports the colonial empire of [SCOPE.sCountry('target_country').GetName].",
+  "ja": "[SCOPE.sCountry('country').GetName]は[SCOPE.sCountry('target_country').GetName]の植民地帝国を支援しています。"
+ },
+ "decol_support_colonial_empire_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepted our offer to support its colonial empire.",
+  "ja": "[TARGET_COUNTRY.GetName]は、その植民地帝国を支援するという我が国の申し出を受け入れました。"
+ },
+ "decol_support_colonial_empire_proposal_accepted_name": {
+  "en": "Colonial support accepted",
+  "ja": "植民地支援が受け入れられた"
+ },
+ "decol_support_colonial_empire_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] declined our offer to support its colonial empire.",
+  "ja": "[TARGET_COUNTRY.GetName]は、その植民地帝国を支援するという我が国の申し出を断りました。"
+ },
+ "decol_support_colonial_empire_proposal_declined_name": {
+  "en": "Colonial support declined",
+  "ja": "植民地支援が断られた"
+ },
+ "decol_support_colonial_empire_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls. [INITIATOR_COUNTRY.GetName] bears the cost.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が我が国の植民地帝国の支援を申し出ています。支援が続く間、我が国の[concept_colonial_stability]は毎月上昇し、[concept_liberty_desire]は低下します。費用は[INITIATOR_COUNTRY.GetName]が負担します。"
+ },
+ "decol_support_colonial_empire_proposal_notification_effects_desc": {
+  "en": "If we accept, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
+  "ja": "受け入れた場合、支援が続く間、我が国の[concept_colonial_stability]は毎月上昇し、[concept_liberty_desire]は低下します。[INITIATOR_COUNTRY.GetName]は資金と、[concept_infamy]の減衰が遅くなることでこの支援の代価を払います。"
+ },
+ "decol_support_colonial_empire_proposal_notification_name": {
+  "en": "Offer of Colonial Support",
+  "ja": "植民地支援の申し出"
+ },
+ "decol_support_requires_subject_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] is our direct [concept_subject]",
+  "ja": "[SCOPE.sCountry('target_country').GetName]が我が国の直接の[concept_subject]であること"
+ },
+ "decol_support_terms_subject_tt": {
+  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it. The [concept_liberty_desire] of [SCOPE.sCountry('target_country').GetName] falls by #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! a week from the first month, whatever the overlord's rank.",
+  "ja": "[SCOPE.sCountry('target_country').GetName]の[concept_colonial_stability]が毎月最大#P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#!上昇します。支援はこの値まで#V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#!か月かけて増していきます。[concept_great_power]なら満額の#P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!です。大国ならその#V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#!、それ以外の宗主国ならその#V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#!になります。[SCOPE.sCountry('target_country').GetName]の[concept_liberty_desire]は、宗主国のランクにかかわらず、最初の1か月目から毎週#P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#!低下します。"
+ },
+ "decolonize_diplo_action": {
+  "en": "Decolonize",
+  "ja": "脱植民地化"
+ },
+ "decolonize_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has initiated [concept_decolonization_system] of [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は[TARGET_COUNTRY.GetName]の[concept_decolonization_system]を開始しました。"
+ },
+ "decolonize_diplo_action_action_notification_name": {
+  "en": "Decolonization",
+  "ja": "脱植民地化"
+ },
+ "decolonize_diplo_action_desc": {
+  "en": "Release a colonial territory as an independent nation.",
+  "ja": "植民地領を独立国として解放します。"
+ },
+ "diplomatic_alignment": {
+  "en": "Diplomatic Alignment",
+  "ja": "外交的連携"
+ },
+ "diplomatic_alignment_action_break_name": {
+  "en": "End Diplomatic Alignment",
+  "ja": "外交的連携を終了"
+ },
+ "diplomatic_alignment_action_name": {
+  "en": "Diplomatic Alignment",
+  "ja": "外交的連携"
+ },
+ "diplomatic_alignment_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has ended their alignment of [TARGET_COUNTRY.GetName]'s foreign policy with their own.",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]の外交政策を自国のものに合わせる連携を終了しました。"
+ },
+ "diplomatic_alignment_action_notification_break_name": {
+  "en": "Diplomatic Alignment Ended",
+  "ja": "外交的連携が終了した"
+ },
+ "diplomatic_alignment_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has aligned [TARGET_COUNTRY.GetName]'s foreign policy with their own.",
+  "ja": "[INITIATOR_COUNTRY.GetName]は[TARGET_COUNTRY.GetName]の外交政策を自国のものに合わせました。"
+ },
+ "diplomatic_alignment_action_notification_name": {
+  "en": "Diplomatic Alignment",
+  "ja": "外交的連携"
+ },
+ "diplomatic_alignment_action_propose_name": {
+  "en": "Diplomatic Alignment",
+  "ja": "外交的連携"
+ },
+ "diplomatic_alignment_desc": {
+  "en": "Diplomatic Alignment is a [concept_diplomatic_action] that allows a country to influence the foreign policy of another country.",
+  "ja": "外交的連携は、他国の外交政策に影響を及ぼせる[concept_diplomatic_action]です。"
+ },
+ "diplomatic_alignment_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is aligning its foreign policy with [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName].",
+  "ja": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]は外交政策を[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]に合わせています。"
+ },
+ "diplomatic_overture_modifier": {
+  "en": "Diplomatic Overture",
+  "ja": "外交的働きかけ"
+ },
+ "diplomatic_overture_modifier_desc": {
+  "en": "Our diplomats are pursuing negotiations and diplomatic engagement to resolve international tensions.",
+  "ja": "我が国の外交官が、国際的な緊張を解消するための交渉と外交的関与を進めています。"
+ },
+ "diplomatic_overture_rebuffed_modifier": {
+  "en": "Diplomatic Overture Rebuffed",
+  "ja": "外交的働きかけの拒絶"
+ },
+ "diplomatic_overture_rebuffed_modifier_desc": {
+  "en": "Our diplomatic overture was rejected, resulting in a humiliating loss of face on the international stage.",
+  "ja": "我が国の外交的働きかけは拒絶され、国際舞台で屈辱的な面目の喪失を招きました。"
+ },
+ "foreign_terror_diplomacy_modifier": {
+  "en": "Intelligence Cooperation",
+  "ja": "情報協力"
+ },
+ "foreign_terror_diplomacy_modifier_desc": {
+  "en": "Quiet intelligence-sharing agreements help prevent future attacks while maintaining diplomatic channels.",
+  "ja": "水面下の情報共有協定が、外交ルートを保ちつつ将来のテロ攻撃の防止に役立っています。"
+ },
+ "humanitarian_aid_pact_desc": {
+  "en": "Gives money to the poor in another country, increasing influence and relations.",
+  "ja": "他国の貧困層に資金を提供し、影響力と関係を高めます。"
+ },
+ "identity_diplomatic": {
+  "en": "Diplomatic Framework",
+  "ja": "外交の枠組み"
+ },
+ "identity_diplomatic_desc": {
+  "en": "This Identity is founded on [Concept('concept_power_bloc_principle', 'principles')] of collective security, shared prosperity, and respect for international law.",
+  "ja": "このアイデンティティは、集団安全保障、共有された繁栄、国際法の尊重という[Concept('concept_power_bloc_principle', '原則')]に基づいています。"
+ },
+ "intelligence_sharing_pact": {
+  "en": "Intelligence Sharing Pact",
+  "ja": "情報共有協定"
+ },
+ "intelligence_sharing_pact_article_short_desc": {
+  "en": "Both countries will share intelligence",
+  "ja": "両国が情報を共有する"
+ },
+ "intelligence_sharing_pact_desc": {
+  "en": "An agreement between two countries to share intelligence information.",
+  "ja": "情報を共有するための二国間の協定です。"
+ },
+ "intelligence_sharing_pact_effects_desc": {
+  "en": "• +5% intelligence [concept_institution] effectiveness for both countries.\\n• +3 [concept_intelligence_capacity] for both.\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +10% intelligence institution costs for both.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (max +60).",
+  "ja": "• 両国の情報[concept_institution]の効果+5%。\\n• 両国の[concept_intelligence_capacity]+3。\\n• 年に1回、防諜が弱い側の国は、強い側の国の情報活動によって保護され、両者の差に応じて経済・軍事・イデオロギーの防諜が上昇する。\\n• 両国の情報制度のコスト+10%。\\n• 両国の[concept_treaty]影響力の蓄積+300。\\n• 両国とも署名時に[concept_infamy]を1獲得する。\\n• 時間とともに関係が改善する（最大+60）。"
+ },
+ "iw_target_not_our_subject_tt": {
+  "en": "Cannot target our own subjects",
+  "ja": "自国の従属国は対象にできません"
+ },
+ "ministry_fa_diplomacy_advance": {
+  "en": "Foreign Affairs Ministry: Diplomacy Advance",
+  "ja": "外務省：外交の前進"
+ },
+ "ministry_fa_diplomacy_advance_desc": {
+  "en": "A strong positive boost to ministry law enactment progress from a recent event.",
+  "ja": "最近の出来事による、省庁法の制定進行への大きな好影響です。"
+ },
+ "ministry_fa_diplomacy_cautious": {
+  "en": "Foreign Affairs Ministry: Diplomacy Cautious Advance",
+  "ja": "外務省：外交の慎重な前進"
+ },
+ "ministry_fa_diplomacy_cautious_desc": {
+  "en": "A smaller positive boost to ministry law enactment progress from a recent event.",
+  "ja": "最近の出来事による、省庁法の制定進行へのやや小さな好影響です。"
+ },
+ "ministry_fa_diplomacy_stall": {
+  "en": "Foreign Affairs Ministry: Diplomacy Stall",
+  "ja": "外務省：外交の停滞"
+ },
+ "mutual_assistance_pact": {
+  "en": "Mutual Assistance Pact",
+  "ja": "相互援助条約"
+ },
+ "nd_withdraw_umbrella_action_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has withdrawn its nuclear umbrella from [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ja": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]への核の傘を撤回しました。"
+ },
+ "nuke_diplo_action": {
+  "en": "Nuclear Weapon Industrial Strike",
+  "ja": "核兵器による産業攻撃"
+ },
+ "nuke_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has launched a Nuclear Weapon Industrial Strike.",
+  "ja": "[INITIATOR_COUNTRY.GetName]は核兵器による産業攻撃を行いました。"
+ },
+ "nuke_diplo_action_action_notification_name": {
+  "en": "Nuclear Weapon Industrial Strike Launched",
+  "ja": "核兵器による産業攻撃が行われた"
+ },
+ "nuke_diplo_action_desc": {
+  "en": "Launch a [concept_nuclear_strike] on an industrial center.",
+  "ja": "工業地帯に[concept_nuclear_strike]を行います。"
+ },
+ "pacific_rim_pact": {
+  "en": "Pacific Rim Pact",
+  "ja": "環太平洋協定"
+ },
+ "peace_rally_diplomatic_leverage_modifier": {
+  "en": "Peace Rally Diplomatic Leverage",
+  "ja": "平和集会による外交的影響力"
+ },
+ "peace_rally_diplomatic_leverage_modifier_desc": {
+  "en": "The massive peace rally has been leveraged as evidence of popular mandate for diplomacy, boosting our international influence.",
+  "ja": "大規模な平和集会が外交に対する民意の信任の証として利用され、我が国の国際的な影響力を高めています。"
+ },
+ "power_bloc_can_use_diplomatic_alignment_bool": {
+  "en": "Leader Can Use Diplomatic Alignment [concept_diplomatic_action]",
+  "ja": "リーダーは外交的連携の[concept_diplomatic_action]を使用可能"
+ },
+ "power_bloc_can_use_diplomatic_alignment_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can use the Diplomatic Alignment [concept_diplomatic_action] to align the foreign policy of a [concept_country] with the [concept_power_bloc].",
+  "ja": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]は、外交的連携の[concept_diplomatic_action]を使い、[concept_country]の外交政策を[concept_power_bloc]に合わせることができます。"
+ },
+ "principle_diplomacy_1_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "ja": "[concept_power_bloc]は外交と紛争の平和的解決を奨励します。"
+ },
+ "principle_diplomacy_2_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "ja": "[concept_power_bloc]は外交と紛争の平和的解決を奨励します。"
+ },
+ "principle_diplomacy_3_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "ja": "[concept_power_bloc]は外交と紛争の平和的解決を奨励します。"
+ },
+ "principle_group_diplomacy": {
+  "en": "Foreign Service",
+  "ja": "外務職"
+ },
+ "principle_group_diplomacy_desc": {
+  "en": "The [concept_power_bloc] maintains a professional foreign service, projecting influence through bilateral diplomacy and peaceful resolution of conflicts.",
+  "ja": "[concept_power_bloc]は専門的な外務職を維持し、二国間外交と紛争の平和的解決を通じて影響力を行使します。"
+ },
+ "ruler_average_diplomat": {
+  "en": "Average Diplomat",
+  "ja": "平凡な外交官"
+ },
+ "ruler_average_diplomat_desc": {
+  "en": "A ruler of unremarkable diplomatic skill. They manage foreign affairs competently but without particular distinction.",
+  "ja": "外交の才に際立ったところのない支配者。外交をそつなくこなすが、特筆すべき成果はない。"
+ },
+ "ruler_exceptional_diplomat": {
+  "en": "Master Diplomat",
+  "ja": "名外交官"
+ },
+ "ruler_exceptional_diplomat_desc": {
+  "en": "A diplomat of legendary skill whose charm and cunning elevate the nation's standing on the world stage. Foreign courts hang upon their every word.",
+  "ja": "伝説的な手腕を持つ外交官。その魅力と機知は国の地位を世界の舞台で高め、外国の宮廷は一言一句に耳を傾ける。"
+ },
+ "ruler_poor_diplomat": {
+  "en": "Inept Diplomat",
+  "ja": "外交下手"
+ },
+ "ruler_poor_diplomat_desc": {
+  "en": "A ruler whose social graces and diplomatic instincts leave much to be desired. Foreign envoys are unimpressed, and the nation's voice carries little weight abroad.",
+  "ja": "社交の作法も外交の勘も心もとない支配者。外国の使節は感心せず、国の声は国外でほとんど重みを持たない。"
+ },
+ "ruler_skilled_diplomat": {
+  "en": "Skilled Diplomat",
+  "ja": "優れた外交官"
+ },
+ "ruler_skilled_diplomat_desc": {
+  "en": "A ruler with natural charm and a talent for negotiation. The nation enjoys enhanced [concept_prestige] and a more favorable reputation in foreign courts.",
+  "ja": "生来の魅力と交渉の才を持つ支配者。国の[concept_prestige]は高まり、外国の宮廷での評判も良くなる。"
+ },
+ "ruler_terrible_diplomat": {
+  "en": "Terrible Diplomat",
+  "ja": "最悪の外交官"
+ },
+ "ruler_terrible_diplomat_desc": {
+  "en": "A ruler spectacularly unsuited for diplomacy. Foreign envoys leave insulted, alliances crumble, and the nation's reputation suffers at every turn.",
+  "ja": "外交にこれほど向かない支配者もいない。外国の使節は侮辱されて去り、同盟は崩れ、国の評判はことごとく傷つく。"
+ },
+ "ste_telepathic_diplomacy": {
+  "en": "Telepathic Diplomacy",
+  "ja": "テレパシー外交"
+ },
+ "ste_telepathic_diplomacy_desc": {
+  "en": "A direct mind-to-mind diplomatic channel has opened new possibilities for cooperation.",
+  "ja": "心と心を直接つなぐ外交の経路が開かれ、協力の新たな可能性が生まれました。"
+ },
+ "ste_telepathic_diplomacy_rejected": {
+  "en": "Telepathic Diplomacy Rejected",
+  "ja": "テレパシー外交の拒否"
+ },
+ "ste_telepathic_diplomacy_rejected_desc": {
+  "en": "Telepathic diplomacy was deemed too risky to pursue.",
+  "ja": "テレパシー外交は、危険が大きすぎると判断された。"
+ },
+ "suppress_subject_liberty": {
+  "en": "Reduce Subject Liberty",
+  "ja": "従属国の自由を縮小"
+ },
+ "suppress_subject_liberty_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will accept tighter control from [TARGET_COUNTRY.GetNameNoFormatting]",
+  "ja": "[SOURCE_COUNTRY.GetNameNoFormatting]は[TARGET_COUNTRY.GetNameNoFormatting]からのより厳しい統制を受け入れる"
+ },
+ "suppress_subject_liberty_desc": {
+  "en": "Reduce Subject Liberty that allows a country to decrease the autonomy of a subject nation.",
+  "ja": "従属国の自由を縮小することで、従属国の自治を狭められます。"
+ },
+ "suppress_subject_liberty_effects_desc": {
+  "en": "• Reduces [concept_liberty_desire] in the source (subject) country.",
+  "ja": "• 協定元（従属国）の[concept_liberty_desire]が低下する。"
+ },
+ "tactical_nuke_diplo_action": {
+  "en": "Tactical [concept_nuclear_strike]",
+  "ja": "戦術[concept_nuclear_strike]"
+ },
+ "tactical_nuke_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has launched a Tactical [concept_nuclear_strike].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は戦術[concept_nuclear_strike]を行いました。"
+ },
+ "tactical_nuke_diplo_action_action_notification_name": {
+  "en": "Tactical [concept_nuclear_strike] Launched",
+  "ja": "戦術[concept_nuclear_strike]が行われた"
+ },
+ "tactical_nuke_diplo_action_desc": {
+  "en": "Launch a tactical [concept_nuclear_strike] on a military target.",
+  "ja": "軍事目標に戦術[concept_nuclear_strike]を行います。"
+ },
+ "te_diplomacy_tab_un": {
+  "en": "UN",
+  "ja": "国連"
+ },
+ "te_diplomacy_tab_un_locked_tt": {
+  "en": "#b $te_diplomacy_tab_un$#!\\nNot open yet. It opens once:\\n",
+  "ja": "#b $te_diplomacy_tab_un$#!\\nまだ開放されていません。次の条件を満たすと開放されます：\\n"
+ },
+ "te_diplomacy_tab_un_tt": {
+  "en": "The General Assembly, your standing and the UN's authority, with every action the journal entry offers.",
+  "ja": "総会、あなたの地位、国連の権威、およびジャーナル記事が提供するすべてのアクション。"
+ },
+ "te_diplomacy_un_open_journal_tt": {
+  "en": "Opens $je_united_nations$ in the journal, which shows these same panels.",
+  "ja": "ジャーナルで$je_united_nations$を開きます。同じパネルが表示されます。"
+ },
+ "te_diplomacy_un_tab_status_header": {
+  "en": "Status",
+  "ja": "状況"
+ },
+ "te_diplomatic_relations_boost": {
+  "en": "Diplomatic Goodwill",
+  "ja": "外交的好意"
+ },
+ "te_diplomatic_relations_drain": {
+  "en": "Diplomatic Friction",
+  "ja": "外交的摩擦"
+ },
+ "te_jmap_tt_reach_bombers_subject_next": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
+  "ja": "#b [THIS.GetState.GetName]#!\\nあなたの爆撃機の射程内：従属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!に隣接しています。"
+ },
+ "te_jmap_tt_reach_bombers_subject_region": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
+  "ja": "#b [THIS.GetState.GetName]#!\\nあなたの爆撃機の射程内：従属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!が、同じ戦略的重要地域#v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!に州を持っています。"
+ },
+ "te_rc_technology_embargo_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
+  "ja": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に技術禁輸を課しました。"
+ },
+ "te_seabed_administer_claims_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
+  "ja": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]の海底権益を管理しています"
+ },
+ "te_seabed_administer_subject_claimant_tt": {
+  "en": "The subject has researched $abyssal_plain_mining$ and has a coastal state",
+  "ja": "従属国が$abyssal_plain_mining$を研究済みで、沿岸の州を持っていること"
+ },
+ "te_seabed_administer_subject_tt": {
+  "en": "The country is still our direct subject",
+  "ja": "その国が引き続き我が国の直接の従属国であること"
+ },
+ "trade_diplomacy_modifier": {
+  "en": "Trade Diplomacy",
+  "ja": "貿易外交"
+ },
+ "trade_diplomacy_modifier_desc": {
+  "en": "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival.",
+  "ja": "我が国は制裁ではなく外交を選び、貿易の流れを保ったが、ライバルと対決する意思がないように見えた。"
+ },
+ "treaty_name_education_and_training_pact": {
+  "en": "Education and Training Pact",
+  "ja": "教育訓練協定"
+ },
+ "un_lobby_against_action_pact_desc": {
+  "en": "Our delegation is pressing [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] to vote #R against#! the resolution before the [concept_un_general_assembly].",
+  "ja": "我が国の代表団は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対し、[concept_un_general_assembly]での決議に#R 反対#!票を投じるよう働きかけています。"
+ },
+ "un_lobby_for_action_pact_desc": {
+  "en": "Our delegation is pressing [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] to vote #G in favor#! of the resolution before the [concept_un_general_assembly].",
+  "ja": "我が国の代表団は[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]に対し、[concept_un_general_assembly]での決議に#G 賛成#!票を投じるよう働きかけています。"
+ },
+ "un_refuse_aid_diplomatic_penalty_tt": {
+  "en": "As a #bold [concept_major_power]#! refusing aid with [concept_un_authority] above 40, we will suffer #R diplomatic penalties#! ([concept_prestige] and relations).",
+  "ja": "[concept_un_authority]が40を超える状況で#bold [concept_major_power]#!として援助を拒否すると、#R 外交的ペナルティ#!（[concept_prestige]と関係）を受けます。"
+ },
+ "un_secure_commitment_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has undertaken to vote in favor of the resolution before the [concept_un_general_assembly]. We owe them an [concept_obligation] for it.",
+  "ja": "[TARGET_COUNTRY.GetName]は[concept_un_general_assembly]での決議に賛成票を投じると約束しました。我が国はそのことで[concept_obligation]を負います。"
+ },
+ "un_secure_commitment_action_proposal_accepted_name": {
+  "en": "A vote pledged to us",
+  "ja": "我が国への票の約束"
+ },
+ "un_secure_commitment_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not pledge their vote in favor of the resolution.",
+  "ja": "[TARGET_COUNTRY.GetName]は決議への賛成票を約束しません。"
+ },
+ "un_secure_commitment_action_proposal_declined_name": {
+  "en": "Our approach was refused",
+  "ja": "働きかけが拒否された"
+ },
+ "un_secure_commitment_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote in favor of the resolution before the [concept_un_general_assembly].",
+  "ja": "[INITIATOR_COUNTRY.GetName]が、[concept_un_general_assembly]での決議に賛成票を投じるよう求めています。"
+ },
+ "un_secure_commitment_action_proposal_notification_name": {
+  "en": "A request for our vote at the United Nations",
+  "ja": "国際連合での票の要請"
+ },
+ "un_secure_commitment_against_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has undertaken to vote against the resolution before the [concept_un_general_assembly]. We owe them an [concept_obligation] for it.",
+  "ja": "[TARGET_COUNTRY.GetName]は[concept_un_general_assembly]での決議に反対票を投じると約束しました。我が国はそのことで[concept_obligation]を負います。"
+ },
+ "un_secure_commitment_against_action_proposal_accepted_name": {
+  "en": "A vote pledged against",
+  "ja": "反対票の約束"
+ },
+ "un_secure_commitment_against_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not pledge their vote against the resolution.",
+  "ja": "[TARGET_COUNTRY.GetName]は決議への反対票を約束しません。"
+ },
+ "un_secure_commitment_against_action_proposal_declined_name": {
+  "en": "Our approach was refused",
+  "ja": "働きかけが拒否された"
+ },
+ "un_secure_commitment_against_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote against the resolution before the [concept_un_general_assembly].",
+  "ja": "[INITIATOR_COUNTRY.GetName]が、[concept_un_general_assembly]での決議に反対票を投じるよう求めています。"
+ },
+ "un_secure_commitment_against_action_proposal_notification_name": {
+  "en": "A request for our vote at the United Nations",
+  "ja": "国際連合での票の要請"
+ },
+ "voluntary_union_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our proposal of voluntary union.",
+  "ja": "[TARGET_COUNTRY.GetName]は自発的合同の提案を受け入れました。"
+ },
+ "voluntary_union_proposal_accepted_name": {
+  "en": "Voluntary Union Accepted",
+  "ja": "自発的合同が受け入れられた"
+ },
+ "voluntary_union_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has declined our proposal of voluntary union.",
+  "ja": "[TARGET_COUNTRY.GetName]は自発的合同の提案を断りました。"
+ },
+ "voluntary_union_proposal_declined_name": {
+  "en": "Voluntary Union Declined",
+  "ja": "自発的合同が断られた"
+ },
+ "voluntary_union_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is offering [TARGET_COUNTRY.GetName] a voluntary union.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が[TARGET_COUNTRY.GetName]に自発的合同を申し出ています。"
+ },
+ "voluntary_union_proposal_notification_effects_desc": {
+  "en": "On acceptance, [TARGET_COUNTRY.GetName] will be peacefully annexed by [INITIATOR_COUNTRY.GetName].",
+  "ja": "受け入れると、[TARGET_COUNTRY.GetName]は[INITIATOR_COUNTRY.GetName]に平和的に併合されます。"
+ },
+ "voluntary_union_proposal_notification_name": {
+  "en": "Voluntary Union Proposed",
+  "ja": "自発的合同の提案"
+ },
+ "we_am_diplomacy_arsenal": {
+  "en": "Antimatter Arsenal Prestige",
+  "ja": "反物質兵器庫の威信"
+ },
+ "we_am_diplomacy_arsenal_desc": {
+  "en": "The antimatter arsenal commands deference from rival nations and strengthens sovereign authority.",
+  "ja": "反物質兵器庫はライバル国の敬意を集め、主権の権威を強めます。"
+ },
+ "we_am_diplomacy_olive": {
+  "en": "Antimatter Diplomacy",
+  "ja": "反物質外交"
+ },
+ "we_am_diplomacy_olive_desc": {
+  "en": "Diplomatic outreach balances antimatter capability with international cooperation.",
+  "ja": "外交的な働きかけが、反物質の能力と国際協調の均衡を取っています。"
+ }
+}

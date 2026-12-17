@@ -908,8 +908,8 @@
   "zh": "定向能点防御"
  },
  "utility_mod_dew_point_defense_desc": {
-  "en": "Directed-energy turrets burn down incoming missiles, aircraft and drones at the speed of light. Far fewer shots aimed at the ship land, its [concept_vulnerability] falls further than with a Close-In Weapon System, and it adds to fleet [concept_screening].",
-  "zh": "定向能炮塔以光速烧毁来袭的导弹、飞机和无人机。瞄准该舰的射击少得多能够命中，其[concept_vulnerability]比装备近防武器系统时下降得更多，并且提高舰队的[concept_screening]。"
+  "en": "Directed-energy turrets burn down incoming missiles, aircraft and drones at the speed of light. Far fewer shots aimed at the ship land, its [concept_vulnerability] falls further than with a Close-In Weapon System. It protects only the ship that carries it and adds nothing to fleet [concept_screening].",
+  "zh": "定向能炮塔以光速烧毁来袭的导弹、飞机和无人机。瞄准该舰的射击少得多能够命中，其[concept_vulnerability]比装备近防武器系统时下降得更多。它只保护搭载它的那艘舰船，不会为舰队的[concept_screening]增加任何加成。"
  },
  "utility_mod_drone_complement": {
   "en": "Drone Complement",

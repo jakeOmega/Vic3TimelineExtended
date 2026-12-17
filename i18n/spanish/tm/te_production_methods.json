@@ -300,8 +300,8 @@
   "es": "Motor de antimateria"
  },
  "pm_antimatter_facility": {
-  "en": "Antimatter Containment Facility",
-  "es": "Instalación de contención de antimateria"
+  "en": "Accelerator Synthesis",
+  "es": "Síntesis en acelerador"
  },
  "pm_antimatter_facility_construction_fast": {
   "en": "[concept_antimatter_facility] Construction (1 year)",
@@ -318,6 +318,34 @@
  "pm_antimatter_facility_construction_slow": {
   "en": "[concept_antimatter_facility] Construction (4 years)",
   "es": "[concept_antimatter_facility] en construcción (4 años)"
+ },
+ "pm_antimatter_facility_desc": {
+  "en": "Particle accelerators smash protons into targets, and magnetic traps catch the few antiprotons that come out. Nearly all the Electricity goes into the beam.",
+  "es": "Los aceleradores de partículas estrellan protones contra blancos, y las trampas magnéticas atrapan los pocos antiprotones que salen. Casi toda la Electricidad va al haz."
+ },
+ "pm_antimatter_facility_synthesis_rings": {
+  "en": "Orbital Synthesis Rings",
+  "es": "Anillos de síntesis orbitales"
+ },
+ "pm_antimatter_facility_synthesis_rings_desc": {
+  "en": "Accelerator rings in orbit, lifted by the Space Elevator, run longer and hotter than any on the ground. A level makes 180 Antimatter a week, for more Electricity and some Launch Capacity.",
+  "es": "Anillos aceleradores en órbita, elevados por el Ascensor espacial, funcionan más tiempo y más calientes que cualquiera en tierra. Un nivel produce 180 de Antimateria a la semana, a cambio de más Electricidad y algo de capacidad de lanzamiento."
+ },
+ "pm_antimatter_tugs_building_space_mine": {
+  "en": "Antimatter Tugs",
+  "es": "Remolcadores de antimateria"
+ },
+ "pm_antimatter_tugs_building_space_mine_desc": {
+  "en": "Antimatter-driven tugs make the same transfers on a sliver of the propellant, so even less of it has to be launched from Earth.",
+  "es": "Los remolcadores propulsados por antimateria hacen los mismos traslados con una fracción del propelente, así que hay que lanzar desde la Tierra todavía menos."
+ },
+ "pm_antimatter_upper_stages": {
+  "en": "Antimatter Upper Stages",
+  "es": "Etapas superiores de antimateria"
+ },
+ "pm_antimatter_upper_stages_desc": {
+  "en": "Fusion craft fitted with an antimatter upper stage carry far more to orbit on each flight, burning a milligram of Antimatter apiece.",
+  "es": "Las naves de fusión equipadas con una etapa superior de antimateria llevan mucho más a órbita en cada vuelo, quemando un miligramo de Antimateria cada una."
  },
  "pm_antimatter_warhead_plant": {
   "en": "Antimatter Warhead Plant",
@@ -494,6 +522,14 @@
  "pm_base_building_aneutronic_fusion_power_desc": {
   "en": "Proton-boron reactors release charged particles instead of neutrons, and their current is drawn straight from the plasma. With no turbines to drive and almost nothing to shield, they need few engines, little lead and a smaller crew, and they leave no radioactive waste.",
   "es": "Los reactores de protón-boro liberan partículas cargadas en lugar de neutrones, y su corriente se extrae directamente del plasma. Sin turbinas que mover y con casi nada que blindar, necesitan pocos motores, poco plomo y una plantilla menor, y no dejan residuos radiactivos."
+ },
+ "pm_base_building_antimatter_catalyzed_fusion_power": {
+  "en": "Antimatter-Catalyzed Fusion",
+  "es": "Fusión catalizada por antimateria"
+ },
+ "pm_base_building_antimatter_catalyzed_fusion_power_desc": {
+  "en": "A few micrograms of antiprotons set off each pulse, so the aneutronic reactors burn hotter and denser. A level makes 20,000 Electricity a week for 4 Antimatter.",
+  "es": "Unos pocos microgramos de antiprotones inician cada pulso, así que los reactores aneutrónicos arden más calientes y densos. Un nivel produce 20 000 de Electricidad a la semana con 4 de Antimateria."
  },
  "pm_base_building_compact_modular_fusion_power": {
   "en": "Compact Fusion Power",
@@ -8122,6 +8158,14 @@
  "pm_orbital_battlestation": {
   "en": "Orbital Battlestation",
   "es": "Estación de combate orbital"
+ },
+ "pm_orbital_battlestation_antimatter_lance": {
+  "en": "Antimatter Lance",
+  "es": "Lanza de antimateria"
+ },
+ "pm_orbital_battlestation_antimatter_lance_desc": {
+  "en": "A beam of antiprotons fired from orbit. The Battlestation strikes harder and stops more warheads, and it burns Antimatter to do it.",
+  "es": "Un haz de antiprotones disparado desde la órbita. La Estación de combate orbital golpea con más fuerza y detiene más ojivas, y quema Antimateria para lograrlo."
  },
  "pm_orbital_battlestation_construction_fast": {
   "en": "Orbital Battlestation Construction (1 year)",

@@ -19,6 +19,10 @@
   "en": "Cultural Hegemony",
   "zh": "文化霸权"
  },
+ "rule_culture_merges_cross_family_rule": {
+  "en": "Cross-Family Culture Merges",
+  "zh": "跨语系文化融合"
+ },
  "rule_culture_merges_rule": {
   "en": "Culture Merges",
   "zh": "文化融合"
@@ -190,6 +194,22 @@
  "setting_cultural_hegemony_enabled_desc": {
   "en": "The [concept_cultural_hegemony_system] [concept_journal_entry] opens once any country has $mass_media$. Nations compete for global cultural influence through art, [concept_prestige], living standards, and technology, and the dominant cultural power attracts migrants.",
   "zh": "[concept_cultural_hegemony_system][concept_journal_entry]在任一国家拥有$mass_media$时开启。各国通过艺术、[concept_prestige]、生活水平和科技竞争全球文化影响力，占主导地位的文化强国会吸引移民。"
+ },
+ "setting_culture_merges_cross_family_disabled": {
+  "en": "Cross-Family Culture Merges Disabled",
+  "zh": "跨语系文化融合已禁用"
+ },
+ "setting_culture_merges_cross_family_disabled_desc": {
+  "en": "Only related cultures merge. The merges across language families, such as $flemish$ and $wallonian$ into Belgian, never start. Turned off mid-game, a running one takes in no culture that needs $universal_translation$, and the cultures already joined finish converting.",
+  "zh": "只有相近的文化才会融合。跨越语系的融合，例如$flemish$和$wallonian$融合为比利时人，永远不会开始。若在游戏中途关闭，正在进行的融合不会再纳入需要$universal_translation$的文化，已加入的文化会完成转变。"
+ },
+ "setting_culture_merges_cross_family_enabled": {
+  "en": "Cross-Family Culture Merges Enabled",
+  "zh": "跨语系文化融合已启用"
+ },
+ "setting_culture_merges_cross_family_enabled_desc": {
+  "en": "Once $universal_translation$ is researched, cultures that speak unrelated languages can merge too, such as $flemish$ and $wallonian$ into Belgian. They need everything a merge of related cultures needs, and fifty years held and accepted together. Needs the $rule_culture_merges_rule$ rule on.",
+  "zh": "研究出$universal_translation$后，使用互不相关语言的文化也可以融合，例如$flemish$和$wallonian$融合为比利时人。它们需要相近文化融合所需的一切条件，还要共同被掌握并接纳五十年。需要开启$rule_culture_merges_rule$规则。"
  },
  "setting_culture_merges_disabled": {
   "en": "Culture Merges Disabled",

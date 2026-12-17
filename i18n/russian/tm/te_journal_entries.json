@@ -5343,6 +5343,10 @@
   "en": "working elsewhere until freed",
   "ru": "работают в другом месте, пока не освободятся"
  },
+ "je_space_race_widget_eb_end_antimatter": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_antimatter')|1] a week",
+  "ru": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_antimatter')|1] в неделю"
+ },
  "je_space_race_widget_eb_end_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_profit')|K+=] a week",
   "ru": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_profit')|K+=] в неделю"
@@ -5362,6 +5366,14 @@
  "je_space_race_widget_eb_if_prices_hold_tt": {
   "en": "What the mine would make and earn once the checkbox had moved our levels as far as it would at today's prices, without waiting for the pace. Prices respond as the levels move, so the real moves may stop sooner or go further.",
   "ru": "Что производила бы и приносила шахта, если бы флажок переместил наши уровни так далеко, как позволяют нынешние цены, не дожидаясь темпа. Цены меняются по мере перемещения уровней, поэтому реальные перемещения могут остановиться раньше или зайти дальше."
+ },
+ "je_space_race_widget_eb_io_antimatter": {
+  "en": "$antimatter$ from Io",
+  "ru": "$antimatter$ с Ио"
+ },
+ "je_space_race_widget_eb_io_antimatter_tt": {
+  "en": "Io sits in Jupiter's radiation belts, where antiprotons are trapped. $pm_self_replicating_miners$ levels working there harvest half a unit of $antimatter$ a week each; levels anywhere else make none.",
+  "ru": "Ио находится в радиационных поясах Юпитера, где захвачены антипротоны. Уровни метода «$pm_self_replicating_miners$», работающие там, добывают по половине единицы товара $antimatter$ в неделю каждый; уровни в других местах ничего не добывают."
  },
  "je_space_race_widget_eb_last": {
   "en": "Last move: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_last_began_year')|0]#! to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_last_ended_year')|0]#!",
@@ -5410,6 +5422,10 @@
  "je_space_race_widget_eb_now": {
   "en": "Now",
   "ru": "Сейчас"
+ },
+ "je_space_race_widget_eb_now_antimatter": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_antimatter')|1] a week",
+  "ru": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_antimatter')|1] в неделю"
  },
  "je_space_race_widget_eb_now_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_profit')|K+=] a week",
@@ -5544,8 +5560,8 @@
   "ru": "#header Временные#!\\nКаждый действует заданное время, указанное рядом, например проверка безопасности после неудачи."
  },
  "je_space_race_widget_emig_bill_label": {
-  "en": "Launch Capacity a week",
-  "ru": "Пусковые мощности в неделю"
+  "en": "Settlers' Launch Capacity a week",
+  "ru": "Пусковые мощности для поселенцев в неделю"
  },
  "je_space_race_widget_emig_label": {
   "en": "Emigration",
@@ -5556,8 +5572,8 @@
   "ru": "Выкл."
  },
  "je_space_race_widget_emig_month_tt": {
-  "en": "#header Emigration#!\\nEach step doubles the settlers we send a month, from 500, half middle strata and half lower, taken from every state in proportion to its people. A month sends no more than our open colonies' free room, or 1% of our people. Each colony's share is its priority times its free room.\\nEach settler takes 3 Launch Capacity, which our Space Program buys: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! a week for last month's #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#!.",
-  "ru": "#header Эмиграция#!\\nКаждый шаг удваивает число поселенцев, которых мы отправляем в месяц, начиная с 500, наполовину из средних слоёв и наполовину из низших, из каждой области пропорционально её населению. За месяц отправляется не больше, чем свободное место в наших открытых колониях, или 1% нашего населения. Доля каждой колонии — её приоритет, умноженный на её свободное место.\\nКаждый поселенец занимает 3 единицы пусковых мощностей, которые закупает наша Космическая программа: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! в неделю (отправлено в прошлом месяце: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#!)."
+  "en": "#header Emigration#!\\nEach step doubles the settlers we send a month, from 500, half middle strata and half lower, taken from every state in proportion to its people. A month sends no more than our open colonies' free room, or 1% of our people. Each colony's share is its priority times its free room. Settlers leave once a month, so a new setting shows nothing sent until the first month after it.\\nEach settler takes 3 Launch Capacity, which our Space Program buys: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! a week for last month's #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#!.",
+  "ru": "#header Эмиграция#!\\nКаждый шаг удваивает число поселенцев, которых мы отправляем в месяц, начиная с 500, наполовину из средних слоёв и наполовину из низших, из каждой области пропорционально её населению. За месяц отправляется не больше, чем свободное место в наших открытых колониях, или 1% нашего населения. Доля каждой колонии — её приоритет, умноженный на её свободное место. Поселенцы отправляются раз в месяц, поэтому после новой настройки отправленных не видно до первого месяца после неё.\\nКаждый поселенец занимает 3 единицы пусковых мощностей, которые закупает наша Космическая программа: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! в неделю (отправлено в прошлом месяце: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#!)."
  },
  "je_space_race_widget_emig_prio_0": {
   "en": "Closed",

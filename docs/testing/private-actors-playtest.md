@@ -7197,3 +7197,9 @@ given as `te_pa_row.var:te_pa_r_firm`.
 1393. **A firm's privilege.** Council Seat: the row lists the Trade Unions and any group led by a socialist leader.
 1394. **Funds.** Core Public Funding's Funds row reads a green +50% and, in brackets, the same weekly sum as the
       Payments to it row.
+
+## Privatizing more than 50 levels a building (2026-12-17)
+
+1395. **Over 50 at once.** Pick a building where our government owns more than 50 levels and choose Grant: the amount
+      opens at all of them, Shift-click moves it by 10, Alt-click by 100, Ctrl-click to 1 and back to the most.
+      Confirm: the building keeps its level, the firm holds the levels the preview named, and the ledger line agrees.

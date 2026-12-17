@@ -1,0 +1,154 @@
+{
+ "ship_type_amphibious_assault_ship": {
+  "en": "Amphibious Assault Ship",
+  "ja": "強襲揚陸艦"
+ },
+ "ship_type_amphibious_assault_ship_desc": {
+  "en": "A modern landing helicopter assault platform that can deploy a [concept_battalion] of marines onto a hostile coast in a single wave. Replaces wartime troop transports.",
+  "ja": "敵の海岸に[concept_battalion]規模の海兵隊を一波で上陸させられる、近代的な強襲揚陸ヘリ母艦。戦時の兵員輸送艦に取って代わる。"
+ },
+ "ship_type_antimatter_battleship": {
+  "en": "Antimatter Battleship",
+  "ja": "反物質戦艦"
+ },
+ "ship_type_antimatter_battleship_desc": {
+  "en": "A fusion-driven capital ship armed with antimatter-tipped mass-driver projectiles. The terminal expression of surface naval firepower.",
+  "ja": "核融合で駆動し、反物質を先端に仕込んだ質量投射弾を撃つ主力艦。水上艦砲火力の到達点。"
+ },
+ "ship_type_arsenal_ship": {
+  "en": "Arsenal Ship",
+  "ja": "アーセナルシップ"
+ },
+ "ship_type_arsenal_ship_desc": {
+  "en": "A capital-class missile platform packing hundreds of vertical-launch cells. Slow and lightly defended, but unmatched in sustained firepower.",
+  "ja": "数百の垂直発射セルを詰め込んだ主力艦級のミサイルプラットフォーム。鈍重で防御は薄いが、持続的な火力は比類ない。"
+ },
+ "ship_type_asw_destroyer": {
+  "en": "ASW Destroyer",
+  "ja": "対潜駆逐艦"
+ },
+ "ship_type_asw_destroyer_desc": {
+  "en": "An anti-submarine specialist destroyer equipped with sonar arrays and depth charges. Outclasses earlier destroyers against subsurface threats.",
+  "ja": "ソナーアレイと爆雷を装備した対潜専門の駆逐艦。水中の脅威に対しては旧式の駆逐艦を凌ぐ。"
+ },
+ "ship_type_autonomous_swarm_submarine": {
+  "en": "Autonomous Swarm Submarine",
+  "ja": "自律型群体潜水艦"
+ },
+ "ship_type_autonomous_swarm_submarine_desc": {
+  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals, but vulnerable to dedicated point-defense escorts.",
+  "ja": "艦載AIが統率する、協調して動く無人攻撃ドローンの群狼。主力艦に対して壊滅的だが、専用の近接防御を備えた護衛には弱い。"
+ },
+ "ship_type_expeditionary_fast_transport": {
+  "en": "Expeditionary Fast Transport",
+  "ja": "遠征高速輸送艦"
+ },
+ "ship_type_expeditionary_fast_transport_desc": {
+  "en": "A high-speed catamaran troop transport that keeps pace with carrier strike groups. Trades capacity for speed — the inverse doctrine of the Expeditionary Sea Base.",
+  "ja": "空母打撃群に遅れずついていける高速双胴の兵員輸送艦。速度のために積載量を犠牲にしており、遠征洋上基地とは正反対の思想。"
+ },
+ "ship_type_expeditionary_sea_base": {
+  "en": "Expeditionary Sea Base",
+  "ja": "遠征海上基地"
+ },
+ "ship_type_expeditionary_sea_base_desc": {
+  "en": "A floating staging platform that supports rapid forward deployment of marines and supplies far from any friendly port.",
+  "ja": "友好的な港から遠く離れた場所への海兵隊と物資の迅速な前方展開を支える、浮かぶ集結拠点。"
+ },
+ "ship_type_fleet_carrier": {
+  "en": "Fleet Carrier",
+  "ja": "艦隊型空母"
+ },
+ "ship_type_fleet_carrier_desc": {
+  "en": "A heavy fleet carrier purpose-built around carrier aviation doctrine. Projects air power across a task force at long range while [concept_screening] capital ships from torpedo strikes.",
+  "ja": "艦載航空戦術を軸に設計された大型の艦隊空母。任務部隊の上空に長距離の航空戦力を投射し、主力艦を魚雷攻撃から[concept_screening]する。"
+ },
+ "ship_type_guided_missile_ship": {
+  "en": "Guided Missile Ship",
+  "ja": "ミサイル艦"
+ },
+ "ship_type_guided_missile_ship_desc": {
+  "en": "A destroyer-class warship armed with guided anti-ship missiles. Trades close-in armament for stand-off precision strike capability.",
+  "ja": "誘導式対艦ミサイルを装備した駆逐艦級の軍艦。近接兵装を犠牲にして、スタンドオフの精密打撃能力を得ている。"
+ },
+ "ship_type_hypersonic_missile_platform": {
+  "en": "Hypersonic Missile Platform",
+  "ja": "極超音速ミサイルプラットフォーム"
+ },
+ "ship_type_hypersonic_missile_platform_desc": {
+  "en": "A capital warship optimized as a launch platform for hypersonic anti-ship missiles, capable of striking targets thousands of kilometers away in minutes.",
+  "ja": "極超音速対艦ミサイルの発射プラットフォームに最適化した主力艦。数千キロ先の目標を数分で攻撃できる。"
+ },
+ "ship_type_marine_assault_ship": {
+  "en": "Marine Assault Ship",
+  "ja": "海兵強襲艦"
+ },
+ "ship_type_marine_assault_ship_desc": {
+  "en": "A Cold War-era helicopter-capable amphibious assault ship. Replaces wartime LHAs as the standard troop transport once precision-guided munitions doctrine matures.",
+  "ja": "冷戦期のヘリ運用能力を持つ水陸両用強襲艦。精密誘導兵器の戦術が成熟すると、戦時のLHAに代わる標準の兵員輸送艦となる。"
+ },
+ "ship_type_networked_air_defense_cruiser": {
+  "en": "Networked Air Defense Cruiser",
+  "ja": "ネットワーク防空巡洋艦"
+ },
+ "ship_type_networked_air_defense_cruiser_desc": {
+  "en": "An anti-air and anti-missile escort that pools tracking data with allied ships and aircraft. Excels at swatting incoming guided weapons before they reach the fleet.",
+  "ja": "友軍の艦艇や航空機と追跡データを共有する対空・対ミサイル護衛艦。飛来する誘導兵器が艦隊に届く前に叩き落とすことを得意とする。"
+ },
+ "ship_type_nuclear_submarine": {
+  "en": "Nuclear Submarine",
+  "ja": "原子力潜水艦"
+ },
+ "ship_type_nuclear_submarine_desc": {
+  "en": "A nuclear-powered attack submarine capable of patrolling the deep ocean for months without surfacing. Devastating against capital ships.",
+  "ja": "浮上せずに数か月、深海を哨戒できる原子力攻撃潜水艦。主力艦に対して壊滅的。"
+ },
+ "ship_type_nuclear_supercarrier": {
+  "en": "Nuclear Supercarrier",
+  "ja": "原子力超大型空母"
+ },
+ "ship_type_nuclear_supercarrier_desc": {
+  "en": "A massive nuclear-powered fleet carrier with virtually unlimited endurance, projecting overwhelming air power across the world's oceans.",
+  "ja": "事実上無制限の航続力を持つ巨大な原子力艦隊空母。世界の海に圧倒的な航空戦力を投射する。"
+ },
+ "ship_type_orbital_support_amphibious_mothership": {
+  "en": "Orbital Support Mothership",
+  "ja": "軌道支援母艦"
+ },
+ "ship_type_orbital_support_amphibious_mothership_desc": {
+  "en": "A sea-based mothership that calls in orbital drop pods for marine deployment. Carries a brigade of marines and weeks of independent supply.",
+  "ja": "海兵隊の展開のために軌道降下ポッドを呼び寄せる洋上母艦。海兵隊1個旅団と数週間分の自立補給を積載する。"
+ },
+ "ship_type_pulsed_laser_escort": {
+  "en": "Pulsed Laser Escort",
+  "ja": "パルスレーザー護衛艦"
+ },
+ "ship_type_pulsed_laser_escort_desc": {
+  "en": "A cruiser equipped with directed-energy weapons. Pinpoint accuracy makes it devastating against missiles, aircraft, and small craft.",
+  "ja": "指向性エネルギー兵器を装備した巡洋艦。ピンポイントの精度により、ミサイル、航空機、小型艇に対して壊滅的。"
+ },
+ "ship_type_stealth_attack_submarine": {
+  "en": "Stealth Attack Submarine",
+  "ja": "ステルス攻撃潜水艦"
+ },
+ "ship_type_stealth_attack_submarine_desc": {
+  "en": "An air-independent-propulsion boat with a near-silent acoustic signature. Carries a heavy torpedo and cruise-missile payload designed to gut capital ships.",
+  "ja": "ほぼ無音の音響特性を持つ非大気依存推進の潜水艦。主力艦を仕留めるための重魚雷と巡航ミサイルを搭載する。"
+ },
+ "ship_type_stealth_battlecruiser": {
+  "en": "Stealth Battlecruiser",
+  "ja": "ステルス巡洋戦艦"
+ },
+ "ship_type_stealth_battlecruiser_desc": {
+  "en": "A network-linked capital ship with a radar-absorbent hull. Coordinates with offboard sensors to engage at extreme range while remaining hard to detect.",
+  "ja": "レーダー吸収船体を持つ、ネットワーク接続された主力艦。艦外のセンサーと連携して極長距離で交戦しつつ、探知されにくい。"
+ },
+ "ship_type_swarm_coordination_vessel": {
+  "en": "Swarm Coordination Vessel",
+  "ja": "群体統制艦"
+ },
+ "ship_type_swarm_coordination_vessel_desc": {
+  "en": "Cruiser-sized command ship that coordinates large drone swarms, multiplying the effective firepower of every other ship in its fleet.",
+  "ja": "大規模なドローン群を統制し、艦隊内のあらゆる艦の実効火力を倍増させる、巡洋艦サイズの指揮艦。"
+ }
+}

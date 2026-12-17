@@ -127,7 +127,7 @@ te_pa_pz_tier_sgui = {
 	}
 }
 
-# The amount's - and + (scope:pick: 1 to 3 fewer, 4 to 6 more; te_pa_pz_step).
+# The amount's - and + (scope:pick: 1 to 3 and 7 fewer, 4 to 6 and 8 more; te_pa_pz_step).
 te_pa_pz_step_sgui = {
 	scope = country
 	saved_scopes = { pick }
@@ -135,7 +135,12 @@ te_pa_pz_step_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = {
 		trigger_if = {
-			limit = { scope:pick < 4 }
+			limit = {
+				OR = {
+					scope:pick < 4
+					scope:pick = 7
+				}
+			}
 			custom_tooltip = {
 				text = te_pa_pz_fewer_tt
 				te_pa_pz_pv_k > 1

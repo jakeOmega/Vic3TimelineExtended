@@ -1307,6 +1307,14 @@
   "en": "State-encouraged boycotts of minority businesses are deepening social divisions and breeding resentment.",
   "zh": "国家鼓励的对少数群体商家的抵制，正在加深社会分裂，滋生怨恨。"
  },
+ "antimatter": {
+  "en": "Antimatter",
+  "zh": "反物质"
+ },
+ "antimatter_desc": {
+  "en": "Antiprotons and positrons made in particle accelerators and held in magnetic traps. Making a gram takes more power than a city uses in a year, and it stores that energy rather than making any, but nothing else packs as much into so little mass: it drives ships, catalyzes fusion and arms warheads.",
+  "zh": "在粒子加速器中制造、并由磁阱束缚的反质子和正电子。制造一克所需的电力比一座城市一年的用电量还多，它储存的是能量而非产出能量，但没有什么东西能在如此小的质量中蕴含这么多能量：它可以驱动飞船、催化聚变，也可以装填弹头。"
+ },
  "antimatter_facility_progress": {
   "en": "[concept_antimatter_facility] Progress",
   "zh": "[concept_antimatter_facility]进度"
@@ -2668,8 +2676,8 @@
   "zh": "反物质设施"
  },
  "concept_antimatter_facility_desc": {
-  "en": "A high-energy particle physics complex that produces antimatter for civilian and military use. Each level provides 5 sub-building slots for Antimatter Engines (power generation) and Antimatter Warhead Plants (weapons production).",
-  "zh": "一座生产民用和军用反物质的高能粒子物理综合设施。每个等级提供5个子建筑栏位，用于反物质发动机（发电）和反物质弹头工厂（武器生产）。"
+  "en": "A high-energy particle physics complex that makes [GetGoods('antimatter').GetName], the costliest good there is. Its owner sells it on the market to Antimatter Engines, Antimatter Warhead Plants, Antimatter Yards and the other buyers of the last era.",
+  "zh": "一座生产[GetGoods('antimatter').GetName]的高能粒子物理综合设施，而这是世上最昂贵的商品。其所有者将它在市场上出售给反物质发动机、反物质弹头工厂、反物质船坞以及上一时代的其他买家。"
  },
  "concept_asat_strike": {
   "en": "Anti-Satellite Strike",
@@ -3636,8 +3644,8 @@
   "zh": "推进器"
  },
  "concept_sr_drive_desc": {
-  "en": "The drive is what our colony fleets, module shipments and [concept_sr_space_fleet]s fly on. Our newest drive sets how long a trip takes and how much propellant a fleet carries.\\n• #v Chemical#!: about 9 months to Mars, 33 to Jupiter, 16 years to Uranus and 50 to the Kuiper Belt, leaving in a [concept_sr_launch_window]. Propellant: #v 13#! km/s.\\n• #v Fusion#! (Fusion Power): about 3 months to Mars, 8 to Jupiter and 3 years to Uranus in a window, and slower outside one. Propellant: #v 60#! km/s.\\n• #v Fusion torch#! (Compact Fusion Reactors): any month, about 1 month to Mars and a year to the Kuiper Belt. Propellant: #v 1,000#! km/s.\\n• #v Antimatter#! (Antimatter Production and an Antimatter Containment Facility): any month, 1 to 4 months anywhere. Propellant: #v 5,000#! km/s.\\nA fleet docked at Earth or a Spaceport refits to our newest drive in #v 3#! months.",
-  "zh": "推进器决定了我们的殖民舰队、模块运输和[concept_sr_space_fleet]的飞行方式。我们最新的推进器决定一次航程耗时多久，以及舰队携带多少推进剂。\\n• #v 化学#!：到火星约9个月，到木星33个月，到天王星16年，到柯伊伯带50年，在[concept_sr_launch_window]内出发。推进剂：#v 13#! km/s。\\n• #v 聚变#!（聚变能源）：窗口内到火星约3个月，到木星8个月，到天王星3年，窗口外则更慢。推进剂：#v 60#! km/s。\\n• #v 聚变火炬#!（紧凑型聚变反应堆）：任意月份，到火星约1个月，到柯伊伯带约一年。推进剂：#v 1,000#! km/s。\\n• #v 反物质#!（反物质生产与反物质约束设施）：任意月份，到任何地方1至4个月。推进剂：#v 5,000#! km/s。\\n停靠在地球或航天港的舰队，会在#v 3#!个月内改装为我们最新的推进器。"
+  "en": "The drive is what our colony fleets, module shipments and [concept_sr_space_fleet]s fly on. Our newest drive sets how long a trip takes and how much propellant a fleet carries.\\n• #v Chemical#!: about 9 months to Mars, 33 to Jupiter, 16 years to Uranus and 50 to the Kuiper Belt, leaving in a [concept_sr_launch_window]. Propellant: #v 13#! km/s.\\n• #v Fusion#! (Fusion Power): about 3 months to Mars, 8 to Jupiter and 3 years to Uranus in a window, and slower outside one. Propellant: #v 60#! km/s.\\n• #v Fusion torch#! (Compact Fusion Reactors): any month, about 1 month to Mars and a year to the Kuiper Belt. Propellant: #v 1,000#! km/s.\\n• #v Antimatter#! (Antimatter Production, with [concept_sr_space_command] on Antimatter Yards): any month, 1 to 4 months anywhere. Propellant: #v 5,000#! km/s.\\nA fleet docked at Earth or a Spaceport refits to our newest drive in #v 3#! months.",
+  "zh": "推进器决定了我们的殖民舰队、模块运输和[concept_sr_space_fleet]的飞行方式。我们最新的推进器决定一次航程耗时多久，以及舰队携带多少推进剂。\\n• #v 化学#!：到火星约9个月，到木星33个月，到天王星16年，到柯伊伯带50年，在[concept_sr_launch_window]内出发。推进剂：#v 13#! km/s。\\n• #v 聚变#!（聚变能源）：窗口内到火星约3个月，到木星8个月，到天王星3年，窗口外则更慢。推进剂：#v 60#! km/s。\\n• #v 聚变火炬#!（紧凑型聚变反应堆）：任意月份，到火星约1个月，到柯伊伯带约一年。推进剂：#v 1,000#! km/s。\\n• #v 反物质#!（反物质生产，并由[concept_sr_space_command]管理反物质船坞）：任意月份，到任何地方1至4个月。推进剂：#v 5,000#! km/s。\\n停靠在地球或航天港的舰队，会在#v 3#!个月内改装为我们最新的推进器。"
  },
  "concept_sr_estimate": {
   "en": "Program Estimate",
@@ -3860,8 +3868,8 @@
   "zh": "卡特尔控制是某一建筑类型在一国的级数中被其卡特尔掌握的份额，从0到100%，不会更多。游戏用卡特尔所掌握的该类型级数除以该国该类型的全部级数。\\n\\n卡特尔的计数遵循以下规则：\\n• 每家卡特尔企业的该类型级数，按其卡特尔的强度比例计入。\\n• 企业在其他国家的该类型级数也计入，但不超过本国的该类型级数。\\n• 已缓和的卡特尔不计入。\\n\\n卡特尔使该类型的[concept_throughput]下降，幅度为该国的公司吞吐量增益乘以该类型的卡特尔控制。"
  },
  "concept_te_pa_cartel_desc": {
-  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! while its goal is A Protected Market or Dominance. It ends if that power falls.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power. Under $law_regulated_utilities$, it is at most #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#! outside infrastructure. Where antitrust law forbids it, the state can sue once it has proof.",
-  "zh": "卡特尔是企业对其市场的掌控。当企业的[concept_te_pa_market_power]达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!，且其目标为“受保护的市场”或“主导地位”时形成。若该势力下降则终止。\\n\\n在满强度下，其[concept_te_pa_cartel_control]会压低其建筑类型在全国范围的吞吐量，推高价格。企业的资金增长加快#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#!。\\n\\n其上限随其市场势力变化。在$law_regulated_utilities$下，基础设施之外至多为#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!。反垄断法禁止它的地方，国家一旦掌握证据即可起诉。"
+  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! while its goal is A Protected Market or Dominance. It ends if that power falls.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power. Where antitrust law forbids it, the state can sue once it has proof.",
+  "zh": "卡特尔是企业对其市场的掌控。当企业的[concept_te_pa_market_power]达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!，且其目标为“受保护的市场”或“主导地位”时形成。若该势力下降则终止。\\n\\n在满强度下，其[concept_te_pa_cartel_control]会压低其建筑类型在全国范围的吞吐量，推高价格。企业的资金增长加快#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#!。\\n\\n其上限随其市场势力变化。反垄断法禁止它的地方，国家一旦掌握证据即可起诉。"
  },
  "concept_te_pa_ceiling_desc": {
   "en": "A ceiling is the highest a holding's [Concept('concept_te_pa_strength','strength')] can be kept at. Every ceiling except a cartel's starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!.\\n\\nA ceiling moves in these ways:\\n• While the firm is $te_pa_posture_favored$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• While the firm is $te_pa_posture_restrained$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• Laws and the holding's own conditions also move it. The ceiling's hover on its card names them.\\n• A rival's pressure lowers a holding's ceiling by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#! for a time.\\n\\nA cartel's ceiling is its firm's [concept_te_pa_market_power]. A holding left above its ceiling by a new law or [concept_te_pa_posture] loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! points a year until it is back at the ceiling.",
@@ -3940,8 +3948,8 @@
   "zh": "投资削减是企业所有者本会缴入[concept_investment_pool]、却被企业留作其[concept_te_pa_funds]而不用于投资的资金。\\n\\n企业的数值是其上一季度留存的金额，以年度金额显示。因此该数值可能最多滞后三个月。卡特尔的租金是该数值的一部分。资金已满的企业什么都不留存，所以其投资削减为零。[GetPlayer.GetCustom('te_pa_kb_concept_line')]"
  },
  "concept_te_pa_laboratory_desc": {
-  "en": "A firm's research laboratory. At full strength the research its firm pays for counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more, and its building types' throughput across the country rises #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!, less in proportion below. Under $law_strict_ip_protection$ the throughput is #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#! times that and the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! higher. Under $law_no_ip_protection$, $law_creative_commons$ or $law_open_source_innovation$ there is no throughput and the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! lower. A $institution_ministry_of_science$ raises the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!. A rival's exposed theft takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#! off it.",
-  "zh": "企业的研究实验室。满强度时，其企业所出资的研究多计入#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#!，其建筑类型在全国的吞吐量上升#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!，强度不足时按比例减少。在$law_strict_ip_protection$下，吞吐量为其#v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#!倍，上限高#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#!。在$law_no_ip_protection$、$law_creative_commons$或$law_open_source_innovation$下，没有吞吐量加成，上限低#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#!。$institution_ministry_of_science$使上限提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!。对手被曝光的窃取行为会使其减少#v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#!。"
+  "en": "A firm's research laboratory. At full strength the research its firm pays for counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#! more, and its building types' throughput across the country rises #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!, less in proportion below. Under $law_strict_ip_protection$ the throughput is #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#! times that and the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! higher. Under $law_no_ip_protection$ or $law_open_source_innovation$ there is no throughput and the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#! lower. A $institution_ministry_of_science$ raises the ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!. A rival's exposed theft takes #v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#! off it.",
+  "zh": "企业的研究实验室。满强度时，其企业所出资的研究多计入#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_research_lab_extra')|%0]#!，其建筑类型在全国的吞吐量上升#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lab_throughput')|%0]#!，强度不足时按比例减少。在$law_strict_ip_protection$下，吞吐量为其#v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_strict_factor')|0]#!倍，上限高#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#!。在$law_no_ip_protection$或$law_open_source_innovation$下，没有吞吐量加成，上限低#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_ip')|0]#!。$institution_ministry_of_science$使上限提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_lab_mos')|0]#!。对手被曝光的窃取行为会使其减少#v [GetPlayer.MakeScope.ScriptValue('te_pa_lab_robbed')|0]#!。"
  },
  "concept_te_pa_locals_desc": {
   "en": "Locals are an organization's branches in its country's states. It may hold one local for each #v [GetPlayer.MakeScope.ScriptValue('te_pa_lc_support_step')|%0]#! of its movement's support, plus one, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_lc_max')|0]#! at most.\\n\\nAt full strength, a local makes #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lc_radicals')|%0]#! fewer radicals from political movements in its state. Its movement's support there is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_lc_support')|%0]#! higher. Both are less in proportion below.\\n\\nA local's points and upkeep are half the [concept_te_pa_open_body]'s. Each local after the first makes them all cost more. When the organization goes underground, every local ends.",
@@ -4020,8 +4028,8 @@
   "zh": "组织的阶段指它追求自身事业时的公开程度和强硬程度。温和与激进的组织公开活动，地下的组织隐匿活动，武装的组织则动用武力。\\n\\n每个季度，[concept_te_pa_militancy]都会推动阶段变化：\\n• 连续#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_up_readings')|0]#!次读数达到或高于下一阶段的门槛后，组织升高一个阶段。\\n• 组织在当前阶段已维持#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_hold_months')|0]#!个月后，若连续#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_down_readings')|0]#!次读数低于本阶段门槛减去#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_down_margin')|0]#!的值，组织降低一个阶段。\\n\\n取缔期间，组织至少处于地下阶段。内战失败会使其降至地下阶段。政府也可以要求它公开活动或放下武器。"
  },
  "concept_te_pa_petition_desc": {
-  "en": "A petition is a firm's public request to the government. A firm may ask for a monopoly charter, a suit against a cartel, a law or a tariff, relief, or protection or investment rights abroad.\\n\\nA country hears one petition at a time, #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_gap')|0]#! months apart. The government answers within #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! months with Grant, Stand Aside or Refuse. If the government does not answer, the firm's [concept_te_pa_posture] answers instead.\\n\\nA refusal adds a point of [concept_te_pa_grievance]. For most kinds, a refusal also costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! [concept_te_pa_connections].\\n\\nGranting a law or tariff makes a [concept_te_pa_pledge]. A pledge broken counts as a refusal.",
-  "zh": "请愿是企业向政府提出的公开请求。企业可以请求垄断特许、对卡特尔提起诉讼、请求制定法律或关税、请求纾困，或请求在海外获得保护或投资权。\\n\\n一个国家每次只受理一份请愿，两次间隔#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_gap')|0]#!个月。政府须在#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#!个月内答复，可选择批准、袖手旁观或拒绝。若政府不答复，则由企业的[concept_te_pa_posture]代为决定。\\n\\n拒绝会增加一点[concept_te_pa_grievance]。对大多数类型而言，拒绝还会损失#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!点[concept_te_pa_connections]。\\n\\n批准法律或关税的请愿会形成一项[concept_te_pa_pledge]。违背承诺视同拒绝。"
+  "en": "A petition is a firm's public request to the government, such as for a law or relief. A country hears one petition at a time, #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_gap')|0]#! months apart. The government answers within #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#! months with Grant, Not Now or No. Otherwise the firm's [concept_te_pa_posture] answers.\\n\\nNot Now leaves the matter open for #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! years. Putting the same thing off again raises the petitioner's [concept_te_pa_grievance]. A third put-off of a law raises every backer's.\\n\\nNo settles the matter for #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years. It raises the petitioner's Grievance and costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! [concept_te_pa_connections]. A No to a law bars it for every firm and organization. Its other backers gain Grievance, and its opponents gain Favor.\\n\\nA granted law or tariff is a [concept_te_pa_pledge].",
+  "zh": "请愿是企业向政府提出的公开请求，例如请求制定法律或纾困。一个国家每次只受理一份请愿，两次间隔#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_gap')|0]#!个月。政府须在#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_countdown')|0]#!个月内答复，可选择批准、“现在不行”或“不行”。否则由企业的[concept_te_pa_posture]代为答复。\\n\\n“现在不行”会使此事悬而未决#v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#!年。再次搁置同一件事会提高请愿方的[concept_te_pa_grievance]。一项法律被搁置第三次时，会提高每个支持者的不满。\\n\\n“不行”会使此事了结#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#!年。它会提高请愿方的不满，并使其损失#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!点[concept_te_pa_connections]。对一项法律答复“不行”，会使所有企业和组织都无法再为它请愿。它的其他支持者获得不满，而反对者获得好感。\\n\\n获批的法律或关税会成为一项[concept_te_pa_pledge]。"
  },
  "concept_te_pa_pledge_desc": {
   "en": "A pledge is the promise the government makes when it grants a petition for a law or a tariff.\\n\\nA pledge sets one of these terms:\\n• A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months. A law still being enacted at the deadline waits for the enactment's outcome.\\n• A pledged tariff must stand for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months.\\n\\nA firm speeds a pledged law at no cost to the government, at most once every #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_speed_months')|0]#! months. A kept pledge earns twice the Favor the same law or tariff earns unasked. A broken pledge counts as a refusal. The petitioner gains a point of Grievance, loses Connections and loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#! Favor.",
@@ -4108,12 +4116,12 @@
   "zh": "可否认资产是与犯罪网络达成的交易。其走私者为国家情报机构在海外跑腿办事。其人脉每年增加#v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_dna_conn')|0]#!，暴露度降低#v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_dna_ex')|0]#!。它需要情报部，情报部撤销时即失效。\\n\\n权重为1的特权，授予犯罪网络，总是隐秘的。其维持费用为#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_dna_up_auth')|0]#!权威力。各时代名称依次为：效力的走私者、可否认资产、账外特工。"
  },
  "concept_te_pa_pv_entitled_desc": {
-  "en": "An actor is Entitled once its [concept_te_pa_pv_entr] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!. An Entitled actor treats its privileges as its due.\\n\\nAn Entitled firm petitions for a law even when a movement would rise against it, and its pressure for the law counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! more. Refusing its petition, or revoking one of its privileges, also raises its [concept_te_pa_grievance] by half its Entrenchment.\\n\\nAn Entitled organization moves its Demand to the far end of what its movement wants. In talks, the organization turns down any counter that drops the Demand. Every movement that opposes the Demand grows more radical, and more so as the organization's Entrenchment rises.",
-  "zh": "行为者的[concept_te_pa_pv_entr]达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!后，便成为享有权利者。享有权利的行为者把自己的特权视为理所应当。\\n\\n享有权利的企业即便会引发运动反对，也会请愿争取法律，其对该法律施压的力度提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#!。拒绝它的请愿或撤销它的某项特权，还会使其[concept_te_pa_grievance]增加其稳固地位的一半。\\n\\n享有权利的组织会把诉求推向其运动所求的最远端。谈判中，组织会拒绝任何放弃该诉求的还价。每个反对该诉求的运动都会变得更激进，组织的稳固地位越高，激进程度越甚。"
+  "en": "An actor is Entitled once its [concept_te_pa_pv_entr] times its size reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!. An Entitled actor treats its privileges as its due. Size compares a firm's share of the country's buildings with #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_firm')|%0]#!, or an organization's support with #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_org')|%0]#!, from half to double.\\n\\nAn Entitled firm petitions for a law even when a movement would rise against it, and presses for it #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! harder. Refusing its petition or revoking a privilege also raises its [concept_te_pa_grievance] by half its Entrenchment.\\n\\nAn Entitled organization moves its Demand to the far end of what its movement wants. In talks it refuses any counter that drops the Demand. Every movement opposing the Demand grows more radical, the more so as the organization's Entrenchment rises.",
+  "zh": "势力的[concept_te_pa_pv_entr]乘以其规模达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!后，便会变得骄纵。骄纵的势力把自己的特权视为理所应当。规模是把企业占全国建筑的份额与#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_firm')|%0]#!相比，或把组织的支持度与#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_size_ref_org')|%0]#!相比，取值从一半到两倍。\\n\\n骄纵的企业即便会引发运动反对，也会请愿争取法律，并更用力地推动#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#!。拒绝它的请愿或撤销它的某项特权，还会使其[concept_te_pa_grievance]增加其稳固地位的一半。\\n\\n骄纵的组织会把诉求推向其运动所求的最远端。谈判中，组织会拒绝任何放弃该诉求的还价。每个反对该诉求的运动都会变得更激进，组织的稳固地位越高，激进程度越甚。"
  },
  "concept_te_pa_pv_entr_desc": {
-  "en": "Entrenchment measures how firmly embedded an actor's [concept_te_pa_pv_privilege]s have become. Each privilege adds its weight times its [concept_te_pa_pv_tenure].\\n\\nEntrenchment has these effects:\\n• The Favor the actor settles at rises from #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!, and an actor below it climbs faster.\\n• Each point makes the actor's requests cost #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! more.\\n• Revoking a privilege costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! more for each point from the actor's other privileges.\\n• A firm's [concept_te_pa_boldness] rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!, faster at higher levels.\\n• An organization's [concept_te_pa_open_body] ceiling rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! for each point, and its [concept_te_pa_connections] by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year.\\n\\nAt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more, the actor is [concept_te_pa_pv_entitled].",
-  "zh": "稳固地位衡量行为者的[concept_te_pa_pv_privilege]扎根有多深。每项特权增加的数值为其权重乘以其[concept_te_pa_pv_tenure]。\\n\\n稳固地位有以下效果：\\n• 行为者趋于稳定的好感水平从#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#!起最多提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!，低于该水平的行为者回升更快。\\n• 每一点都使行为者的请求代价提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#!。\\n• 撤销一项特权的代价，因行为者的其他特权而每点提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#!。\\n• 企业的[concept_te_pa_boldness]最多提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!，等级越高增长越快。\\n• 组织的[concept_te_pa_open_body]上限每点提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#!，其[concept_te_pa_connections]每年增加#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#!。\\n\\n达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或以上时，行为者即[concept_te_pa_pv_entitled]。"
+  "en": "Entrenchment measures how firmly embedded an actor's [concept_te_pa_pv_privilege]s have become. Each privilege adds its weight times its [concept_te_pa_pv_tenure].\\n\\nEntrenchment has these effects:\\n• The Favor the actor settles at rises from #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#! by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!, and an actor below it climbs faster.\\n• Each point makes the actor's requests cost #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#! more.\\n• Revoking a privilege costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#! more for each point from the actor's other privileges.\\n• A firm's [concept_te_pa_boldness] rises by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!, faster at higher levels.\\n• An organization's [concept_te_pa_open_body] ceiling rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! for each point, and its [concept_te_pa_connections] by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year.\\n\\nOnce Entrenchment multiplied by the actor's size reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!, the actor is [concept_te_pa_pv_entitled].",
+  "zh": "稳固地位衡量行为者的[concept_te_pa_pv_privilege]扎根有多深。每项特权增加的数值为其权重乘以其[concept_te_pa_pv_tenure]。\\n\\n稳固地位有以下效果：\\n• 行为者趋于稳定的好感水平从#v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_rest')|0]#!起最多提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_fv_rest_most')|0]#!，低于该水平的行为者回升更快。\\n• 每一点都使行为者的请求代价提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_entr_price')|%0]#!。\\n• 撤销一项特权的代价，因行为者的其他特权而每点提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fallout_per_point')|%0]#!。\\n• 企业的[concept_te_pa_boldness]最多提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_entr_most')|0]#!，等级越高增长越快。\\n• 组织的[concept_te_pa_open_body]上限每点提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#!，其[concept_te_pa_connections]每年增加#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#!。\\n\\n稳固地位乘以行为者的规模达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!时，行为者即[concept_te_pa_pv_entitled]。"
  },
  "concept_te_pa_pv_excl_desc": {
   "en": "Exclusive Representation makes one organization the body the state deals with for its interest group. Its [Concept('concept_te_pa_open_body','open body')]'s ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_ceiling')|0]#! higher, its dues #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_dues_mult')|%0]#! of what they were, and its [Concept('concept_te_pa_militancy','militancy')] #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower. The group's other organizations have ceilings #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#! lower and can't be recognized.\\n\\nA [concept_te_pa_pv_privilege] of weight 2, for a recognized organization alone in its group. Its upkeep is authority.",
@@ -4432,8 +4440,8 @@
   "zh": "企业的驻地是其主要的本土地区。当驻地出现[concept_turmoil]和[concept_radical]时，企业想要$te_pa_goal_short_6$。\\n\\n两者的均值乘以150，决定趋向该目标的压力，最高为60（满分100）。例如，均值为20%时为30。企业建筑每级雇用的工人数量会使压力上下浮动，幅度最多25%。\\n\\n在$law_corporatized_unions$下，该目标的压力减半。仲裁生效的两年内压力为0。该地区政局趋稳会缓解压力。"
  },
  "concept_te_pa_regulator_desc": {
-  "en": "The officials who oversee a cartel, captured by its firm under $law_trust_busting$, $law_regulated_utilities$ or $law_dirigisme$. Capture costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_reg_capture_conn')|0]#! [concept_te_pa_connections], which also buy and keep its strength. It cuts the yearly chance of finding proof against the unproven cartel by its strength in percent, and under $law_regulated_utilities$ lifts the cartel's cap from #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#! toward #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!. Its ceiling adds Connections over #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_conn_div')|0]#!, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_admin')|0]#! under $law_contracted_administration$ or the $amendment_spoils_system$. It is secret until exposed.",
-  "zh": "监督卡特尔的官员，在$law_trust_busting$、$law_regulated_utilities$或$law_dirigisme$下被其企业俘获。俘获需要花费#v [GetPlayer.MakeScope.ScriptValue('te_pa_reg_capture_conn')|0]#!点[concept_te_pa_connections]，人脉同时用于购买并维持其强度。它按其强度百分比降低每年发现未证实卡特尔证据的几率，并在$law_regulated_utilities$下将卡特尔的上限从#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!向#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!提高。其上限按每#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_conn_div')|0]#!点人脉计入，在$law_contracted_administration$或$amendment_spoils_system$下为#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_admin')|0]#!。在败露之前它是秘密的。"
+  "en": "The officials who oversee a cartel, captured by its firm under $law_trust_busting$, $law_regulated_utilities$ or $law_dirigisme$. Capture costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_reg_capture_conn')|0]#! [concept_te_pa_connections], which also buy and keep its strength. It cuts the yearly chance of finding proof against the unproven cartel by its strength in percent. Its ceiling adds Connections over #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_conn_div')|0]#!, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_admin')|0]#! under $law_contracted_administration$ or the $amendment_spoils_system$. It is secret until exposed.",
+  "zh": "监督卡特尔的官员，在$law_trust_busting$、$law_regulated_utilities$或$law_dirigisme$下被其企业俘获。俘获需要花费#v [GetPlayer.MakeScope.ScriptValue('te_pa_reg_capture_conn')|0]#!点[concept_te_pa_connections]，人脉同时用于购买并维持其强度。它按其强度百分比降低每年发现未证实卡特尔证据的几率。其上限按每#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_conn_div')|0]#!点人脉计入，在$law_contracted_administration$或$amendment_spoils_system$下为#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_admin')|0]#!。在败露之前它是秘密的。"
  },
  "concept_te_pa_rest_level_desc": {
   "en": "A resting level is the Standing an actor settles at when nothing else acts on its reputation. Each quarter, Standing drifts toward it.\\n\\nA firm's resting level starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]#! and moves with these factors:\\n• The political climate toward business.\\n• How large an employer the firm is where it works.\\n• The firm's wages.\\n• The good's price.\\n• The firm's cartel.\\n• The firm's company town.\\n\\nAn organization's resting level rises with its support, recognition and a voice in government, and falls while it is banned, convicted or Armed. A Regional Bloc's starts at the same base and rises with the [concept_te_pa_pv_min].\\n\\nA foundation holds Standing up to the foundation's strength. Standing between the resting level and that strength stays where it is.",
@@ -6052,8 +6060,8 @@
   "zh": "[INITIATOR_COUNTRY.GetName]已终止与我们的$decol_support_colonial_empire$条约。"
  },
  "decol_support_colonial_empire_desc": {
-  "en": "Back the colonial empire of a [concept_subject] with money, garrisons and officials. While the support lasts, the subject's [concept_colonial_stability] rises each month. We pay for the support each week, and our [concept_infamy] decays more slowly. While our own $je_colonial_empire$ [concept_journal_entry] is active, our own [concept_colonial_stability] also falls. The support stops while the subject's $je_colonial_empire$ [concept_journal_entry] is not active, or while the two countries are at war, even if the pact stays listed.",
-  "zh": "以资金、驻军和官员支持一个[concept_subject]的殖民帝国。支持期间，该附属国的[concept_colonial_stability]每月上升。我们每周为这项支持付费，而我们的[concept_infamy]衰减得更慢。当我们自己的$je_colonial_empire$[concept_journal_entry]处于激活状态时，我们自己的[concept_colonial_stability]也会下降。当该附属国的$je_colonial_empire$[concept_journal_entry]未激活，或两国处于战争状态时，支持会中止，即使条约仍然列出。"
+  "en": "Back the colonial empire of a [concept_subject] with money, garrisons and officials. While the support lasts, the subject's [concept_colonial_stability] rises each month and its [concept_liberty_desire] falls. We pay for the support each week, and our [concept_infamy] decays more slowly. While our own $je_colonial_empire$ [concept_journal_entry] is active, our own [concept_colonial_stability] also falls. The support stops while the subject's $je_colonial_empire$ [concept_journal_entry] is not active, or while the two countries are at war, even if the pact stays listed.",
+  "zh": "以资金、驻军和官员支持一个[concept_subject]的殖民帝国。支持期间，该附属国的[concept_colonial_stability]每月上升，其[concept_liberty_desire]下降。我们每周为这项支持付费，而我们的[concept_infamy]衰减得更慢。当我们自己的$je_colonial_empire$[concept_journal_entry]处于激活状态时，我们自己的[concept_colonial_stability]也会下降。当该附属国的$je_colonial_empire$[concept_journal_entry]未激活，或两国处于战争状态时，支持会中止，即使条约仍然列出。"
  },
  "decol_support_colonial_empire_trigger_desc_global": {
   "en": "Supports the colonial empire of a [concept_subject]",
@@ -6062,6 +6070,10 @@
  "decol_support_colonial_empire_trigger_false_desc_global": {
   "en": "Does #b not#! support the colonial empire of a [concept_subject]",
   "zh": "#b 不#!支持一个[concept_subject]的殖民帝国"
+ },
+ "decol_support_loyalty_modifier_desc": {
+  "en": "Our overlord supports our colonial empire with money, garrisons and officials. Therefore, fewer of us want to break away.",
+  "zh": "我们的宗主国以资金、驻军和官员支持我们的殖民帝国。因此，想要脱离的人变少了。"
  },
  "decol_support_reputation_modifier_desc": {
   "en": "We support the colonial empires of our [Concept('concept_subject', 'subjects')]. Therefore, the world forgets our conquests more slowly.",
@@ -9504,12 +9516,12 @@
   "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]向[TARGET_COUNTRY.GetNameNoFormatting]提供核保证"
  },
  "nuclear_guarantee_desc": {
-  "en": "A promise to answer threats against another country with our own nuclear arsenal — extended deterrence. It is not invulnerability and not an automatic war: when the moment comes, the guarantor must choose.",
-  "zh": "承诺以我们自己的核武库回应针对另一国的威胁，即延伸威慑。这并非万无一失，也不是自动开战：到了关键时刻，保证国必须作出抉择。"
+  "en": "A promise to stand behind another country with our nuclear arsenal: extended deterrence. It covers any threat to that country, conventional or nuclear. Whoever goes to war with it, or leads a diplomatic play against it, must reckon with our warheads, whether or not they have weapons of their own. It is not invulnerability and not an automatic war: when the moment comes, the guarantor must choose.",
+  "zh": "承诺以我们的核武库作为另一国的后盾，即延伸威慑。它涵盖对该国的任何威胁，无论是常规威胁还是核威胁。无论谁与该国开战，或主导针对该国的外交博弈，无论其自身有没有核武器，都必须掂量我们的弹头。这并非万无一失，也不是自动开战：到了关键时刻，保证国必须作出抉择。"
  },
  "nuclear_guarantee_effects_desc": {
-  "en": "• The protected country no longer loses war support for facing a nuclear-armed enemy without weapons of its own.\\n• Countries threatening the protected country must reckon with the guarantor's arsenal. The pressure on the protected country to concede changes by #R -20#! while the guarantor's forces are ready and by #R -10#! while its warheads are in storage. It changes by #R -15#! more once the guarantor has said publicly that it stands by the guarantee.\\n• The guarantor may issue nuclear warnings over attacks on the protected country, and is asked to honor the guarantee when that country is threatened or struck.\\n• Walking away costs the guarantor #R 15#! credibility, #R 30#! relations with the country it abandoned, and prestige and leverage for five years. Every other country it protects hears of it.\\n• Leaving the treaty has no cost of its own beyond what breaking any treaty costs.",
-  "zh": "• 受保护国不再因在没有自有核武器的情况下面对核武装敌人而损失战争支持度。\\n• 威胁受保护国的国家，必须掂量保证国的武库。在保证国的部队处于戒备状态期间，受保护国让步的压力变化#R -20#!，在其弹头处于库存状态期间变化#R -10#!。保证国公开表示支持该保证后，压力再变化#R -15#!。\\n• 保证国可就针对受保护国的攻击发出核警告，且在该国受到威胁或打击时，会被要求兑现保证。\\n• 放弃保证会使保证国损失#R 15#!信誉，与被抛弃国家的关系下降#R 30#!，并在五年内损失威望和筹码。它保护的其他每个国家都会得知此事。\\n• 退出条约本身没有额外成本，仅有撕毁任何条约都要付出的代价。"
+  "en": "• Any country at war with the protected country, or leading a diplomatic play against it, can be threatened by the guarantor with a nuclear warning or ultimatum. The attack itself can be conventional, and the attacker need not hold the bomb. The guarantor does not have to be a party to the war or the play. Making that threat is its own choice: a conventional war or play brings no call to honor the guarantee, and staying out costs nothing.\\n• The protected country no longer loses war support for facing a nuclear-armed enemy without weapons of its own.\\n• When the protected country is itself under a nuclear threat, the guarantor's arsenal counts on its side. The pressure on it to concede changes by #R -20#! while the guarantor's forces are ready and by #R -10#! while its warheads are in storage. It changes by #R -15#! more once the guarantor has said publicly that it stands by the guarantee.\\n• The guarantor is asked to honor the guarantee when the protected country is put under a nuclear threat or struck by a nuclear weapon.\\n• Refusing that call costs the guarantor #R 15#! credibility, #R 30#! relations with the country it abandoned, and prestige and leverage for five years. Every other country it protects hears of it.\\n• Leaving the treaty has no cost of its own beyond what breaking any treaty costs.",
+  "zh": "• 任何与受保护国交战、或主导针对受保护国的外交博弈的国家，保证国都可以对其发出核警告或最后通牒。进攻本身可以是常规进攻，进攻方也不必拥有核弹。保证国不必是该战争或外交博弈的当事方。是否发出这种威胁由它自行选择：常规战争或外交博弈不会引出兑现保证的呼声，置身事外也没有代价。\\n• 受保护国不再因在没有自有核武器的情况下面对核武装敌人而损失战争支持度。\\n• 当受保护国自身面临核威胁时，保证国的武库站在它这一边。在保证国的部队处于戒备状态期间，受保护国让步的压力变化#R -20#!，在其弹头处于库存状态期间变化#R -10#!。保证国公开表示支持该保证后，压力再变化#R -15#!。\\n• 当受保护国受到核威胁或遭到核武器打击时，保证国会被要求兑现保证。\\n• 拒绝该要求会使保证国损失#R 15#!信誉，与被抛弃国家的关系下降#R 30#!，并在五年内损失威望和筹码。它保护的其他每个国家都会得知此事。\\n• 退出条约本身没有额外成本，仅有撕毁任何条约都要付出的代价。"
  },
  "nuclear_mobilization_modifier": {
   "en": "Nuclear Mobilization",
@@ -11539,6 +11551,10 @@
   "en": "Replacement domes, seals and life support for a colony that lost its air, launched from Earth: #v 1,000#! Launch Capacity a week, whatever the Space Program's mission and funding.",
   "zh": "为失去空气的殖民地从地球发射的替换穹顶、密封件和生命维持系统：无论太空计划的任务和经费如何，每周占用#v 1,000#!发射能力。"
  },
+ "sr_ebase_mix_antimatter_penalty_desc": {
+  "en": "Only Io's Extraplanetary Mine levels harvest $antimatter$, from Jupiter's radiation belts, so levels working anywhere else make none.",
+  "zh": "只有木卫一上的外星矿场等级能从木星的辐射带中采集$antimatter$，因此在其他任何地方运作的等级都不产出。"
+ },
  "sr_ebase_mix_copper_bonus_desc": {
   "en": "The sites where our Extraplanetary Mine levels work hold more $copper$ in their ground than the near-Earth asteroids do. This applies on top of $sr_ebase_room_bonus$, which carries the sites' grade.",
   "zh": "我们的外星矿场各级开采的矿址，地下的$copper$含量高于近地小行星。这在$sr_ebase_room_bonus$之上叠加，后者体现矿址的品位。"
@@ -12134,6 +12150,14 @@
  "st_res_ammunition_withdraw_flow_desc": {
   "en": "This hub is releasing ammunition from the strategic reserve.",
   "zh": "该枢纽正在从战略储备中释放弹药。"
+ },
+ "st_res_antimatter_store_flow_desc": {
+  "en": "This hub is purchasing antimatter for the strategic reserve.",
+  "zh": "该枢纽正在为战略储备购入反物质。"
+ },
+ "st_res_antimatter_withdraw_flow_desc": {
+  "en": "This hub is releasing antimatter from the strategic reserve.",
+  "zh": "该枢纽正在从战略储备中释放反物质。"
  },
  "st_res_artillery_store_flow_desc": {
   "en": "This hub is purchasing artillery for the strategic reserve.",
@@ -13216,8 +13240,8 @@
   "zh": "按各地区在最近一次人口普查中的[concept_health_care_access]着色，即医疗能够惠及的人口比例。其卫生法律和卫生系统使之每年提高一步。悬停提示补充了死于分娩的产妇。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_health_lo')|%0]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_health_hi')|%0]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_health_care_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_pick_illicit_activity_desc": {
-  "en": "Color each state where a criminal network under $te_pa_system_name$ works by the strength of its rackets there, plum, pale at none and full at 50. Orange stripes mark a state where a task force has located the network. Officials it has bought are never shown. A state no network works is pale.",
-  "zh": "为各有$te_pa_system_name$下犯罪网络活动的地区，按其勒索的强度着色，为梅红色，无勒索时为淡色，50时为全色。橙色条纹标出特遣队已查明网络所在的地区。网络收买的官员从不显示。没有网络活动的地区为淡色。"
+  "en": "Color each state where a criminal network under $te_pa_system_name$ works by the strength of its rackets there, plum, pale at none and full at 25. Orange stripes mark a state where a task force has located the network. Officials it has bought are never shown. A state no network works is pale.",
+  "zh": "为各有$te_pa_system_name$下犯罪网络活动的地区，按其勒索的强度着色，为梅红色，无勒索时为淡色，25时为全色。橙色条纹标出特遣队已查明网络所在的地区。网络收买的官员从不显示。没有网络活动的地区为淡色。"
  },
  "te_jmap_pick_infant_mortality_desc": {
   "en": "Color each state by how many of every 1,000 babies die in their first year, in the last census.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_imr_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_imr_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_infant_mortality_colors', 'te_jmap_color_in_force' )]",
@@ -13878,6 +13902,18 @@
  "te_spacers_class_edo_desc": {
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "zh": "太空部队基地的人员，他们操作舰队，并作为舰队的陆战队作战。"
+ },
+ "te_ui_cancel": {
+  "en": "Cancel",
+  "zh": "取消"
+ },
+ "te_ui_confirm": {
+  "en": "Confirm",
+  "zh": "确认"
+ },
+ "te_yhist_since": {
+  "en": "#lore History available since [Country.MakeScope.Var('te_yhist_since_y').GetValue|0].#!",
+  "zh": "#lore 自[Country.MakeScope.Var('te_yhist_since_y').GetValue|0]年起有历史记录。#!"
  },
  "tech_metals": {
   "en": "Tech-Critical Metals",
@@ -15110,6 +15146,10 @@
  "workforce_retraining_modifier_desc": {
   "en": "workforce retraining programs help workers adapt to automation.",
   "zh": "劳动力再培训计划帮助工人适应自动化。"
+ },
+ "works_investment": {
+  "en": "Works Investment",
+  "zh": "工程投资"
  },
  "ww_air_raid_relief_modifier_desc": {
   "en": "After enemy bombers struck our cities, we gave the city authorities first call on men and supplies.",
