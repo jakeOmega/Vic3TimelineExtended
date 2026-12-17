@@ -139,13 +139,13 @@
   "en": "Antimatter Facility Construction Site",
   "ru": "Хранилище антиматерии: стройплощадка"
  },
- "building_antimatter_sub_any_slot_tt": {
-  "en": "An [concept_antimatter_facility] slot that no built Antimatter Engine or Antimatter Warhead Plant takes: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! free across the country once levels [concept_under_construction] count as taken",
-  "ru": "Слот [Concept('concept_antimatter_facility','установки по производству антиматерии')], не занятый ни одним построенным «Двигателем на антиматерии» или «Заводом боезарядов на антиматерии»: свободно по стране #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#!, если уровни в статусе [concept_under_construction|l] считать уже занятыми"
+ "building_antimatter_facility_throughput_add": {
+  "en": "Antimatter Containment Facility [concept_throughput]",
+  "ru": "Хранилище антиматерии: [concept_throughput]"
  },
- "building_antimatter_sub_slots_tt": {
-  "en": "A free [concept_antimatter_facility] slot: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! free across the country (levels [concept_under_construction] count as taken)",
-  "ru": "Свободный слот для [Concept('concept_antimatter_facility','установки по производству антиматерии')]: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! свободно по стране (уровни в состоянии «[concept_under_construction|l]» считаются занятыми)"
+ "building_antimatter_facility_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Antimatter Containment Facility buildings",
+  "ru": "Бонус или штраф к входящим и исходящим объёмам зданий «Хранилище антиматерии»"
  },
  "building_antimatter_warhead_plant": {
   "en": "Antimatter Warhead Plant",

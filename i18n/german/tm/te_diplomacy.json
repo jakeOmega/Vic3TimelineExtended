@@ -184,12 +184,12 @@
   "de": "Kolonialunterstützung abgelehnt"
  },
  "decol_support_colonial_empire_proposal_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month. [INITIATOR_COUNTRY.GetName] bears the cost.",
-  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] bietet an, unser Kolonialreich zu unterstützen. Solange die Unterstützung andauert, steigt unsere [concept_colonial_stability] jeden Monat. [INITIATOR_COUNTRY.GetAltName('NOM')|U] trägt die Kosten."
+  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls. [INITIATOR_COUNTRY.GetName] bears the cost.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] bietet an, unser Kolonialreich zu unterstützen. Solange die Unterstützung andauert, steigt unsere [concept_colonial_stability] jeden Monat, und unser [concept_liberty_desire] sinkt. [INITIATOR_COUNTRY.GetAltName('NOM')|U] trägt die Kosten."
  },
  "decol_support_colonial_empire_proposal_notification_effects_desc": {
-  "en": "If we accept, our [concept_colonial_stability] rises each month while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
-  "de": "Wenn wir annehmen, steigt unsere [concept_colonial_stability] jeden Monat, solange die Unterstützung andauert. [INITIATOR_COUNTRY.GetAltName('NOM')|U] bezahlt die Unterstützung mit Geld und mit einem langsameren Abbau der [concept_infamy]."
+  "en": "If we accept, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
+  "de": "Wenn wir annehmen, steigt unsere [concept_colonial_stability] jeden Monat, und unser [concept_liberty_desire] sinkt, solange die Unterstützung andauert. [INITIATOR_COUNTRY.GetAltName('NOM')|U] bezahlt die Unterstützung mit Geld und mit einem langsameren Abbau der [concept_infamy]."
  },
  "decol_support_colonial_empire_proposal_notification_name": {
   "en": "Offer of Colonial Support",
@@ -200,8 +200,8 @@
   "de": "[SCOPE.sCountry('target_country').GetAltName('NOM')|U] ist unser direktes [concept_subject]"
  },
  "decol_support_terms_subject_tt": {
-  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it.",
-  "de": "Die [concept_colonial_stability] [SCOPE.sCountry('target_country').GetAltName('GEN')] steigt um bis zu #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! im Monat. Die Unterstützung wächst über #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! Monate auf diesen Wert an. Eine [concept_great_power] gewährt den vollen Wert von #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. Eine Mittelmacht gewährt #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! davon. Jeder andere Suzerän gewährt #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! davon."
+  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it. The [concept_liberty_desire] of [SCOPE.sCountry('target_country').GetName] falls by #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! a week from the first month, whatever the overlord's rank.",
+  "de": "Die [concept_colonial_stability] [SCOPE.sCountry('target_country').GetAltName('GEN')] steigt um bis zu #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! im Monat. Die Unterstützung wächst über #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! Monate auf diesen Wert an. Eine [concept_great_power] gewährt den vollen Wert von #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. Eine Mittelmacht gewährt #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! davon. Jeder andere Suzerän gewährt #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! davon. Der [Concept('concept_liberty_desire', 'Freiheitsdrang')] [SCOPE.sCountry('target_country').GetAltName('GEN')] sinkt ab dem ersten Monat um #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! pro Woche, unabhängig vom Rang des Suzeräns."
  },
  "decolonize_diplo_action": {
   "en": "Decolonize",

@@ -3716,12 +3716,24 @@
   "zh": "私人购买"
  },
  "TE_CM_STAT_PRIVATE_TT": {
-  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
-  "zh": "#header 私人建造#!\\n投资者用[concept_investment_pool]为私人项目购买建造力：每周动用其24分之一，上限为私人队列所能使用的量，最终稳定在投资池每周收入左右。\\n\\n建造点数中的私人份额每周跟随政府与私人采购而定，而不取决于你的经济体系[concept_law]。"
+  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\nThe private queue can use: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! per week\\n\\nWhat a full private queue can't use goes to the government queue, and the market buys that much less for it the next week.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
+  "zh": "#header 私人建设#!\\n投资者用[concept_investment_pool]为私人项目购买建造力：每周动用其24分之一，上限为私人队列所能使用的量，最终稳定在投资池每周收入左右。\\n私人队列所能使用的量：@construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#!每周\\n\\n私人队列用不完的部分会转给政府队列，市场下周为此少买同样多的量。\\n\\n建造点数中的私人份额每周跟随政府与私人采购而定，而不取决于你的经济体系[concept_law]。"
  },
  "TE_CM_STAT_PRIVATE_VALUE": {
   "en": "$TE_CM_FIG_PRIVATE_USE$ a week (#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_share')|0]%#! of points)",
   "zh": "每周$TE_CM_FIG_PRIVATE_USE$（占点数的#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_share')|0]%#!）"
+ },
+ "TE_CM_STAT_TREASURY": {
+  "en": "Treasury pays",
+  "zh": "国库支付"
+ },
+ "TE_CM_STAT_TREASURY_TT": {
+  "en": "#header The Treasury's Construction Bill#!\\nWhat the treasury pays for construction each week, the Construction Goods line of your budget. The [concept_investment_pool] pays for the private queue.\\nThe government queue used: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_government_points_used')|1]#! per week\\n\\nThis can be more than your purchase. Construction the private queue can't use goes to the government queue, and the treasury pays for it at the price where it is built.",
+  "zh": "#header 国库的建造账单#!\\n国库每周为建造支付的金额，即你预算中的建造商品一项。[concept_investment_pool]为私人队列付费。\\n政府队列已用：@construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_government_points_used')|1]#!每周\\n\\n这可能多于你的采购量。私人队列用不完的建造会转给政府队列，国库按其建成处的价格为其付费。"
+ },
+ "TE_CM_STAT_TREASURY_VALUE": {
+  "en": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#! a week",
+  "zh": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#!每周"
  },
  "TE_DC_HOW_IT_WORKS": {
   "en": "How Construction Works",
@@ -3878,10 +3890,6 @@
  "TE_INFAMY_STRAIT_SHORE_SHARE": {
   "en": "Share of the [concept_state] taken",
   "zh": "所占[concept_state]的份额"
- },
- "TE_STATE_ANTIMATTER_TT": {
-  "en": "#bold [concept_antimatter_facility] Slots#!\\nIn Use: #v [State.GetOwner.MakeScope.ScriptValue('antimatter_points_consumed')|0]#!\\nReserved, queued levels included: #v [State.GetOwner.MakeScope.ScriptValue('antimatter_points_reserved')|0]#!\\nEach [concept_antimatter_facility] level gives the whole country #v 5#! slots for Antimatter Engines and Warhead Plants.",
-  "zh": "#bold [concept_antimatter_facility]栏位#!\\n使用中：#v [State.GetOwner.MakeScope.ScriptValue('antimatter_points_consumed')|0]#!\\n已预留（含排队中的等级）：#v [State.GetOwner.MakeScope.ScriptValue('antimatter_points_reserved')|0]#!\\n每级[concept_antimatter_facility]为全国提供#v 5#!个反物质引擎与弹头工厂栏位。"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -10698,6 +10706,10 @@
  "decol_support_cooldown_tt": {
   "en": "No $decol_support_colonial_empire$ pact with [SCOPE.sCountry('target_country').GetName] has been broken in the last year",
   "zh": "过去一年内，与[SCOPE.sCountry('target_country').GetName]的$decol_support_colonial_empire$条约未被破坏"
+ },
+ "decol_support_loyalty_modifier": {
+  "en": "Colonial Support from Overlord",
+  "zh": "来自宗主国的殖民支持"
  },
  "decol_support_reputation_modifier": {
   "en": "Backing Colonial Rule",
@@ -17920,16 +17932,16 @@
   "zh": "世界已变暖0.1 °C，或你已颁布[GetLawType('law_fossil_expansion_moratorium').GetName]或[GetLawType('law_managed_fossil_phaseout').GetName]"
  },
  "gw_hist_chart_share_legend": {
-  "en": "#lore per cent of world annual emissions - steps each January#!",
-  "zh": "#lore 占世界年排放量的百分比——每年一月更新#!"
+  "en": "#lore per cent of world annual emissions, one bar a year#!",
+  "zh": "#lore 占世界年排放量的百分比，每年一根柱#!"
  },
  "gw_hist_chart_share_title": {
   "en": "Our Share of World Emissions",
   "zh": "我国占世界排放的份额"
  },
  "gw_hist_chart_temp_legend": {
-  "en": "#lore °C above pre-industrial, 0-4 - steps each January#!",
-  "zh": "#lore 高于工业化前的°C，0-4——每年一月更新#!"
+  "en": "#lore °C above pre-industrial, 0-4, one bar a year#!",
+  "zh": "#lore 高于工业化前的°C，0-4，每年一根柱#!"
  },
  "gw_hist_chart_temp_title": {
   "en": "Global Temperature",
@@ -21040,8 +21052,8 @@
   "zh": "\\n\\n拆除：还剩#v [Country.MakeScope.ScriptValue('nd_disp_dismantle_months_left')|0]#!个月，本月拆解了#v [Country.MakeScope.ScriptValue('nd_disp_dismantle_per_month')|0]#!枚弹头。"
  },
  "nd_taboo_hist_legend": {
-  "en": "#lore 0-100, sampled monthly#!",
-  "zh": "#lore 0至100，每月取样#!"
+  "en": "#lore 0-100, the year's lowest month, one bar a year#!",
+  "zh": "#lore 0-100，取当年最低的月份，每年一根柱#!"
  },
  "nd_taboo_hist_target_legend": {
   "en": "#lore where the world's state was pulling it, 0-100#!",
@@ -21054,6 +21066,10 @@
  "nd_taboo_hist_title": {
   "en": "The Nuclear Taboo",
   "zh": "核禁忌"
+ },
+ "nd_taboo_hist_tt_row": {
+  "en": "$nd_taboo_hist_title$: #v [ScriptContainer.GetVariableValue('te_hist_v_nd_taboo')|1]#!, the year's lowest",
+  "zh": "$nd_taboo_hist_title$：#v [ScriptContainer.GetVariableValue('te_hist_v_nd_taboo')|1]#!，当年最低值"
  },
  "nd_taboo_last_use_before": {
   "en": "Nuclear weapons have been used in war.",
@@ -23475,9 +23491,13 @@
   "en": "World Crises",
   "zh": "世界危机"
  },
+ "nd_wc_back_intro": {
+  "en": "#bold Back the threat:#! we add our own arsenal to [SCOPE.sCountry('nd_wc_row_issuer').GetNameNoFlag]'s demand on [SCOPE.sCountry('nd_wc_back_target').GetNameNoFlag].",
+  "zh": "#bold 支持威胁：#!我们将自己的武库加入[SCOPE.sCountry('nd_wc_row_issuer').GetNameNoFlag]对[SCOPE.sCountry('nd_wc_back_target').GetNameNoFlag]的要求。"
+ },
  "nd_wc_btn_back": {
-  "en": "Back",
-  "zh": "返回"
+  "en": "Back threat",
+  "zh": "支持威胁"
  },
  "nd_wc_btn_withdraw": {
   "en": "Withdraw",
@@ -23502,6 +23522,10 @@
  "nd_wc_detail_dispute": {
   "en": "Dispute: #v [THIS.GetCountry.GetCustom('nd_crisis_dispute_word')]#!",
   "zh": "争端：#v [THIS.GetCountry.GetCustom('nd_crisis_dispute_word')]#!"
+ },
+ "nd_wc_detail_guarantee": {
+  "en": "[SCOPE.sCountry('nd_wc_ben').GetName] is at war with [SCOPE.sCountry('nd_wc_target').GetNameNoFlag] or faces it in a diplomatic play. [THIS.GetCountry.GetNameNoFlag] is not a party itself, but it protects [SCOPE.sCountry('nd_wc_ben').GetNameNoFlag] with a $nuclear_guarantee$ or its nuclear umbrella, so it can make the threat on that country's behalf.",
+  "zh": "[SCOPE.sCountry('nd_wc_ben').GetName]正与[SCOPE.sCountry('nd_wc_target').GetNameNoFlag]交战，或在外交博弈中与其对峙。[THIS.GetCountry.GetNameNoFlag]自身并非当事方，但它以$nuclear_guarantee$或其核保护伞保护着[SCOPE.sCountry('nd_wc_ben').GetNameNoFlag]，因此可以代表该国发出威胁。"
  },
  "nd_wc_detail_parties": {
   "en": "#bold [THIS.GetCountry.GetName]#! threatens #bold [SCOPE.sCountry('nd_wc_target').GetName]#!",
@@ -23534,6 +23558,58 @@
  "nd_wc_head_stage": {
   "en": "Stage",
   "zh": "阶段"
+ },
+ "nd_wc_over_1": {
+  "en": "Over a diplomatic play between them",
+  "zh": "就二者之间的外交博弈"
+ },
+ "nd_wc_over_10": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s orbital battlestation",
+  "zh": "就[SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]的轨道战斗空间站"
+ },
+ "nd_wc_over_2": {
+  "en": "Over the war between them",
+  "zh": "就二者之间的战争"
+ },
+ "nd_wc_over_3": {
+  "en": "Defending [SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag], which it guarantees",
+  "zh": "为保卫其所保证的[SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag]"
+ },
+ "nd_wc_over_3_umbrella": {
+  "en": "Defending its subject [SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag]",
+  "zh": "为保卫其附属国[SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag]"
+ },
+ "nd_wc_over_4": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s weapons program",
+  "zh": "就[SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]的武器计划"
+ },
+ "nd_wc_over_5": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s forces on alert",
+  "zh": "就[SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]处于戒备状态的部队"
+ },
+ "nd_wc_over_6": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s nuclear strike on it",
+  "zh": "就[SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]对其发动的核打击"
+ },
+ "nd_wc_over_6_ben": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s nuclear strike on [SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag]",
+  "zh": "就[SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]对[SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag]发动的核打击"
+ },
+ "nd_wc_over_7": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s nuclear forces near its borders",
+  "zh": "就[SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]部署在其边境附近的核力量"
+ },
+ "nd_wc_over_8": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s claims on its land",
+  "zh": "就[SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]对其领土提出的主张"
+ },
+ "nd_wc_over_9": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s covert operations against it",
+  "zh": "就[SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]针对其开展的隐秘行动"
+ },
+ "nd_wc_withdraw_intro": {
+  "en": "#bold Withdraw:#! we stop backing [SCOPE.sCountry('nd_wc_row_issuer').GetNameNoFlag]'s demand on [SCOPE.sCountry('nd_wc_back_target').GetNameNoFlag].",
+  "zh": "#bold 撤回：#!我们不再支持[SCOPE.sCountry('nd_wc_row_issuer').GetNameNoFlag]对[SCOPE.sCountry('nd_wc_back_target').GetNameNoFlag]的要求。"
  },
  "nd_weapons_accident_contamination": {
   "en": "Weapons Accident Contamination",
@@ -24002,6 +24078,10 @@
  "prestige_good_advanced_weaponry": {
   "en": "Cutting-Edge Armaments",
   "zh": "尖端军备"
+ },
+ "prestige_good_containment_grade_antimatter": {
+  "en": "Containment-Grade Antimatter",
+  "zh": "约束级反物质"
  },
  "prestige_good_generic_advanced_materials": {
   "en": "High-Performance Materials",
@@ -26022,6 +26102,10 @@
  "sr_ebase_auto_on_tt": {
   "en": "Assign for the most profit again. Our assignments are dropped. Each month, up to #v [GetPlayer.MakeScope.ScriptValue('sr_eb_pace')|0]#! levels move from the site that earns the least a level to the one that earns the most, while the gain is worth a move.",
   "zh": "重新按最大利润指派。我们的指派将被清除。每月最多有#v [GetPlayer.MakeScope.ScriptValue('sr_eb_pace')|0]#!级从单级收益最低的地点转到收益最高的地点，前提是收益值得这次转移。"
+ },
+ "sr_ebase_mix_antimatter_penalty": {
+  "en": "Extraplanetary Mine Ground",
+  "zh": "外星矿场矿区"
  },
  "sr_ebase_mix_copper_bonus": {
   "en": "Extraplanetary Mine Ground",
@@ -28127,6 +28211,14 @@
   "en": "Strategic Reserve Ammunition Release",
   "zh": "战略储备弹药出库"
  },
+ "st_res_antimatter_store_flow": {
+  "en": "Strategic Reserve $antimatter$ Intake",
+  "zh": "战略储备$antimatter$入库"
+ },
+ "st_res_antimatter_withdraw_flow": {
+  "en": "Strategic Reserve $antimatter$ Release",
+  "zh": "战略储备$antimatter$出库"
+ },
  "st_res_artillery_store_flow": {
   "en": "Strategic Reserve Artillery Intake",
   "zh": "战略储备火炮入库"
@@ -28194,6 +28286,10 @@
  "st_res_hist_tt_ammunition_row": {
   "en": "Filled: #v [ScriptContainer.GetVariableValue('te_hist_v_st_res_ammunition')|0]%#!",
   "zh": "已填充：#v [ScriptContainer.GetVariableValue('te_hist_v_st_res_ammunition')|0]%#!"
+ },
+ "st_res_hist_tt_antimatter_row": {
+  "en": "Filled: #v [ScriptContainer.GetVariableValue('te_hist_v_st_res_antimatter')|0]%#!",
+  "zh": "已填充：#v [ScriptContainer.GetVariableValue('te_hist_v_st_res_antimatter')|0]%#!"
  },
  "st_res_hist_tt_artillery_row": {
   "en": "Filled: #v [ScriptContainer.GetVariableValue('te_hist_v_st_res_artillery')|0]%#!",
@@ -28274,6 +28370,14 @@
  "st_res_ov_held_ammunition_full": {
   "en": "@ammunition! Ammunition: full",
   "zh": "@ammunition! 弹药：已满"
+ },
+ "st_res_ov_held_antimatter_empty": {
+  "en": "@antimatter! $antimatter$: empty, with a release set",
+  "zh": "@antimatter! $antimatter$：已空，已设定释放"
+ },
+ "st_res_ov_held_antimatter_full": {
+  "en": "@antimatter! $antimatter$: full",
+  "zh": "@antimatter! $antimatter$：已满"
  },
  "st_res_ov_held_artillery_empty": {
   "en": "@artillery! Artillery: empty, with a release set",
@@ -28770,6 +28874,54 @@
  "st_res_row_ammunition_stock_tt": {
   "en": "#bold Stored:#! $st_res_row_ammunition_stored_fig$ / $st_res_row_ammunition_capacity_fig$ ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_ammunition_fill_pct')|0]%)\\n$st_res_row_stock_markers_tt$",
   "zh": "#bold 库存：#!$st_res_row_ammunition_stored_fig$ / $st_res_row_ammunition_capacity_fig$（[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_ammunition_fill_pct')|0]%）\\n$st_res_row_stock_markers_tt$"
+ },
+ "st_res_row_antimatter_auto_tooltip": {
+  "en": "#bold [concept_st_res_policy]:#! $st_res_row_antimatter_policy$\\n$st_res_row_antimatter_policy_reason$\\n#italic Click to show or hide its settings.#!",
+  "zh": "#bold [concept_st_res_policy]：#!$st_res_row_antimatter_policy$\\n$st_res_row_antimatter_policy_reason$\\n#italic 单击可显示或隐藏其设置。#!"
+ },
+ "st_res_row_antimatter_decay": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_annual_decay_rate')|%0]/yr ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_weekly_decay')|0]/wk)",
+  "zh": "[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_annual_decay_rate')|%0]/年（[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_weekly_decay')|0]/周）"
+ },
+ "st_res_row_antimatter_decay_tt": {
+  "en": "#bold Decay:#! [JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_st_res_antimatter_decay_add')] of the stockpile a year",
+  "zh": "#bold 损耗：#!每年[JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_st_res_antimatter_decay_add')]的库存"
+ },
+ "st_res_row_antimatter_flow": {
+  "en": "$st_res_row_antimatter_rate_short$/wk",
+  "zh": "$st_res_row_antimatter_rate_short$/周"
+ },
+ "st_res_row_antimatter_last": {
+  "en": "$st_res_row_antimatter_last_fig$/wk",
+  "zh": "$st_res_row_antimatter_last_fig$/周"
+ },
+ "st_res_row_antimatter_name": {
+  "en": "@antimatter! #bold Antimatter#!",
+  "zh": "@antimatter! #bold 反物质#!"
+ },
+ "st_res_row_antimatter_price": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_price_rel')|%0] (averaged [JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_price_signal')|+0]%)",
+  "zh": "[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_price_rel')|%0]（均值[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_price_signal')|+0]%）"
+ },
+ "st_res_row_antimatter_rate_down_tt": {
+  "en": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v [THIS.ScriptValue('st_res_antimatter_rate_after_down')|+0]#! a week",
+  "zh": "[concept_st_res_rate_setting]：每周#v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v [THIS.ScriptValue('st_res_antimatter_rate_after_down')|+0]#!"
+ },
+ "st_res_row_antimatter_rate_stop_tt": {
+  "en": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v 0#! a week",
+  "zh": "[concept_st_res_rate_setting]：每周#v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v 0#!"
+ },
+ "st_res_row_antimatter_rate_tt": {
+  "en": "#bold [concept_st_res_active_rate]:#! #v $st_res_row_antimatter_actual_fig$#! a week",
+  "zh": "#bold [concept_st_res_active_rate]：#!每周#v $st_res_row_antimatter_actual_fig$#!"
+ },
+ "st_res_row_antimatter_rate_up_tt": {
+  "en": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v [THIS.ScriptValue('st_res_antimatter_rate_after_up')|+0]#! a week",
+  "zh": "[concept_st_res_rate_setting]：每周#v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v [THIS.ScriptValue('st_res_antimatter_rate_after_up')|+0]#!"
+ },
+ "st_res_row_antimatter_stock_tt": {
+  "en": "#bold Stored:#! $st_res_row_antimatter_stored_fig$ / $st_res_row_antimatter_capacity_fig$ ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_fill_pct')|0]%)\\n$st_res_row_stock_markers_tt$",
+  "zh": "#bold 库存：#!$st_res_row_antimatter_stored_fig$ / $st_res_row_antimatter_capacity_fig$（[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_fill_pct')|0]%）\\n$st_res_row_stock_markers_tt$"
  },
  "st_res_row_artillery_auto_tooltip": {
   "en": "#bold [concept_st_res_policy]:#! $st_res_row_artillery_policy$\\n$st_res_row_artillery_policy_reason$\\n#italic Click to show or hide its settings.#!",
@@ -29999,6 +30151,10 @@
   "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together.",
   "zh": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\n我们属于该融合的人群转化速度相应加快。附属国或集团成员的人群按其所属国自身的数值转化。$law_public_schools$、$institution_ministry_of_culture$（每级）、$radio$、$film$和$mass_propaganda$可提高该数值。人群的识字率和所在地区的城市化程度同样会加快转化，影响约与以上各项之和相当。"
  },
+ "te_cm_status_cross_rule_off": {
+  "en": "The $rule_culture_merges_cross_family_rule$ game rule is off. No merge across language families can start, and no culture that needs $universal_translation$ joins one, until it is turned back on.",
+  "zh": "$rule_culture_merges_cross_family_rule$游戏规则已关闭。在重新开启之前，不能开始跨语系融合，也没有需要$universal_translation$的文化能加入融合。"
+ },
  "te_cm_status_elsewhere": {
   "en": "Another country has started this merge.",
   "zh": "另一国已启动此文化融合。"
@@ -30034,6 +30190,10 @@
  "te_cm_tt_carries_on": {
   "en": "The merge is complete, and we carry it on: a culture that joined under us is still converting, or one listed below can still join under us.",
   "zh": "文化融合已完成，且由我们延续：在我们治下加入的文化仍在转化，或下列文化仍可加入我们。"
+ },
+ "te_cm_tt_cross_rule_on": {
+  "en": "The $rule_culture_merges_cross_family_rule$ game rule is on.",
+  "zh": "$rule_culture_merges_cross_family_rule$游戏规则已开启。"
  },
  "te_cm_tt_dlc_off_rp1_content": {
   "en": "The $dlc008$ content is off. With it on, the base game's own $je_brazilian_nation_building$ entry merges these cultures instead.",
@@ -30074,6 +30234,10 @@
  "te_cm_tt_tech_3": {
   "en": "$television$ is researched.",
   "zh": "已研究$television$。"
+ },
+ "te_cm_tt_tech_4": {
+  "en": "$universal_translation$ is researched.",
+  "zh": "已研究$universal_translation$。"
  },
  "te_construction_market_bg": {
   "en": "Construction Sites",
@@ -35727,6 +35891,14 @@
   "en": "No station with a cable of its own is in range of this one, or none we may join. Our own stations in this [concept_market_area] are on the grid already and aren't counted.",
   "zh": "没有自带电缆的转换站在其范围内，或没有我们可以连接的转换站。我们在该[concept_market_area]内的转换站已在电网上，不计入此处。"
  },
+ "te_grid_card_balance": {
+  "en": "Stations: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
+  "zh": "转换站：@money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]每周"
+ },
+ "te_grid_card_balance_tt": {
+  "en": "#b Stations' Balance#!\\nWhat the grid's stations made or lost in the week before the last monthly balancing, every owner's: #v @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]#!. Each government pays its own stations' losses as subsidies.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
+  "zh": "#b 转换站收支#!\\n上次每月平衡前一周内电网各转换站（所有所有者合计）的盈亏：#v @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]#!。每个政府自行承担其转换站的亏损，作为补贴。\\n转换站在输出电力的地方买入$electricity$，并以电网价格获得$grid_power$作为报酬，因此大多数收支大致持平。亏损的转换站通常是买电价格高于电网价格，例如某公司的垄断抬高了价格，或是可输送的电力太少，不足以支付员工工资。"
+ },
  "te_grid_card_countries": {
   "en": "Countries:",
   "zh": "国家："
@@ -36067,6 +36239,22 @@
   "en": "#b Bloc Partners#!\\nThe other members of [Country.GetPowerBloc.GetName] that this country has no $grid_interconnection_agreement$ with: #v [Country.MakeScope.ScriptValue('te_grid_tab_bloc_partners_disp')|0]#!.\\nWhile the bloc holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V, its members' stations join where they border. Their undersea cables join where either one's range reaches the other, as if the members had signed. A member at war with this country isn't joined.\\nAn agreement with a member stays in force, and keeps the two joined, if the bloc gives the principle up or either country leaves.",
   "zh": "#b 集团伙伴#!\\n[Country.GetPowerBloc.GetName]中与该国未签有$grid_interconnection_agreement$的其他成员：#v [Country.MakeScope.ScriptValue('te_grid_tab_bloc_partners_disp')|0]#!。\\n当集团持有$principle_group_market_unification$或$principle_group_internal_trade$IV或V时，其成员的转换站在接壤处相连。它们的海底电缆在任一方的范围触及另一方处相连，如同成员已签署协议。与该国交战的成员不在此列。\\n与某个成员签署的协议继续有效，若集团放弃该原则或任一国家离开，仍使两国保持相连。"
  },
+ "te_grid_ov_cost_cap": {
+  "en": "Subsidies",
+  "zh": "补贴"
+ },
+ "te_grid_ov_cost_fig": {
+  "en": "#R @money![Country.MakeScope.ScriptValue('te_grid_tab_cost_disp')|D]#! a week",
+  "zh": "#R @money![Country.MakeScope.ScriptValue('te_grid_tab_cost_disp')|D]#!每周"
+ },
+ "te_grid_ov_cost_tt": {
+  "en": "#b Station Subsidies#!\\nWhat the country's stations lost in the week before the last monthly balancing, paid as subsidies: #R @money![Country.MakeScope.ScriptValue('te_grid_tab_cost_disp')|D]#!, at #v [Country.MakeScope.ScriptValue('te_grid_tab_costly_disp')|0]#! stations. With their profits, the stations come to #v @money![Country.MakeScope.ScriptValue('te_grid_tab_net_disp')|D+=]#! a week.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
+  "zh": "#b 转换站补贴#!\\n上次每月平衡前一周内该国转换站的亏损，以补贴形式支付：#R @money![Country.MakeScope.ScriptValue('te_grid_tab_cost_disp')|D]#!，涉及#v [Country.MakeScope.ScriptValue('te_grid_tab_costly_disp')|0]#!座转换站。计入它们的盈利后，转换站合计为每周#v @money![Country.MakeScope.ScriptValue('te_grid_tab_net_disp')|D+=]#!。\\n转换站在输出电力的地方买入$electricity$，并以电网价格获得$grid_power$作为报酬，因此大多数收支大致持平。亏损的转换站通常是买电价格高于电网价格，例如某公司的垄断抬高了价格，或是可输送的电力太少，不足以支付员工工资。"
+ },
+ "te_grid_ov_cost_word": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_grid_tab_costly_disp')|0]#! losing",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_grid_tab_costly_disp')|0]#!座亏损"
+ },
  "te_grid_ov_efficiency_cap": {
   "en": "Efficiency",
   "zh": "效率"
@@ -36102,6 +36290,22 @@
  "te_grid_ov_grids_word_none": {
   "en": "None",
   "zh": "无"
+ },
+ "te_grid_ov_profit_cap": {
+  "en": "Profits",
+  "zh": "盈利"
+ },
+ "te_grid_ov_profit_fig": {
+  "en": "#G @money![Country.MakeScope.ScriptValue('te_grid_tab_profit_disp')|D]#! a week",
+  "zh": "#G @money![Country.MakeScope.ScriptValue('te_grid_tab_profit_disp')|D]#!每周"
+ },
+ "te_grid_ov_profit_tt": {
+  "en": "#b Station Profits#!\\nWhat the country's profitable stations made in the week before the last monthly balancing, paid to their owners: #G @money![Country.MakeScope.ScriptValue('te_grid_tab_profit_disp')|D]#!, at #v [Country.MakeScope.ScriptValue('te_grid_tab_profitable_disp')|0]#! stations. Where the government owns a station, it gets the profit as dividends.\\nWith their losses, the stations come to #v @money![Country.MakeScope.ScriptValue('te_grid_tab_net_disp')|D+=]#! a week.",
+  "zh": "#b 转换站盈利#!\\n上次每月平衡前一周内该国盈利转换站的所得，支付给其所有者：#G @money![Country.MakeScope.ScriptValue('te_grid_tab_profit_disp')|D]#!，涉及#v [Country.MakeScope.ScriptValue('te_grid_tab_profitable_disp')|0]#!座转换站。政府拥有转换站的，以股息形式获得其盈利。\\n计入它们的亏损后，转换站合计为每周#v @money![Country.MakeScope.ScriptValue('te_grid_tab_net_disp')|D+=]#!。"
+ },
+ "te_grid_ov_profit_word": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_grid_tab_profitable_disp')|0]#! profitable",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_grid_tab_profitable_disp')|0]#!座盈利"
  },
  "te_grid_ov_received_cap": {
   "en": "Received",
@@ -36159,6 +36363,22 @@
   "en": "#v [Country.MakeScope.ScriptValue('te_grid_tab_on_grid_disp')|0]#! on a grid",
   "zh": "#v [Country.MakeScope.ScriptValue('te_grid_tab_on_grid_disp')|0]#!个已接入电网"
  },
+ "te_grid_private_button": {
+  "en": "Renationalize",
+  "zh": "重新国有化"
+ },
+ "te_grid_private_count": {
+  "en": "Stations: [Country.MakeScope.ScriptValue('te_grid_tab_private_disp')|0]",
+  "zh": "转换站：[Country.MakeScope.ScriptValue('te_grid_tab_private_disp')|0]"
+ },
+ "te_grid_private_header": {
+  "en": "Private Stations",
+  "zh": "私有转换站"
+ },
+ "te_grid_private_line": {
+  "en": "Companies or investors own some of our stations. The game won't nationalize them, but we can rebuild them as ours.",
+  "zh": "公司或投资者拥有我们的部分转换站。游戏不会将它们国有化，但我们可以将它们重建为我们自己的。"
+ },
  "te_grid_reach_count": {
   "en": "Countries: #v [Country.MakeScope.ScriptValue('te_grid_tab_reach_disp')|0]#!",
   "zh": "国家：#v [Country.MakeScope.ScriptValue('te_grid_tab_reach_disp')|0]#!"
@@ -36182,6 +36402,26 @@
  "te_grid_reach_tt": {
   "en": "#b [State.GetCountry.GetName]#!\\nIts stations could join our grids: a station of theirs borders one of ours, or their undersea cables and ours reach each other. We have no $grid_interconnection_agreement$ with them, so they don't.",
   "zh": "#b [State.GetCountry.GetName]#!\\n其站点可以接入我们的电网：对方的站点与我方站点相邻，或者双方的海底电缆可以相接。我们与其尚无$grid_interconnection_agreement$，因此尚未接入。"
+ },
+ "te_grid_renationalize_effect_tt": {
+  "en": "Demolishes each privately owned $building_grid_transfer_station$ in our states and builds it again at once, owned by our government. The owners get nothing for it. Each new station starts with no staff and hires again. The grid keeps its orders for this month.",
+  "zh": "拆除我国各地区中每座私有的$building_grid_transfer_station$，并立即重建，由我国政府拥有。原所有者得不到任何补偿。每座新转换站起初没有员工，需重新招聘。电网保留本月的订单。"
+ },
+ "te_grid_renationalize_valid_tt": {
+  "en": "Some of our stations are privately owned",
+  "zh": "我们的部分转换站为私人所有"
+ },
+ "te_grid_st_balance_tt": {
+  "en": "#b Balance#!\\nThis station made #v @money![State.MakeScope.ScriptValue('te_grid_station_balance_disp')|D+=]#! last week. A station is always subsidized, so its owner's government pays any loss.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
+  "zh": "#b 收支#!\\n该转换站上周的收支为#v @money![State.MakeScope.ScriptValue('te_grid_station_balance_disp')|D+=]#!。转换站始终享有补贴，因此其所有者的政府承担任何亏损。\\n转换站在输出电力的地方买入$electricity$，并以电网价格获得$grid_power$作为报酬，因此大多数收支大致持平。亏损的转换站通常是买电价格高于电网价格，例如某公司的垄断抬高了价格，或是可输送的电力太少，不足以支付员工工资。"
+ },
+ "te_grid_st_col_balance": {
+  "en": "Balance",
+  "zh": "收支"
+ },
+ "te_grid_st_col_balance_tt": {
+  "en": "#b Balance#!\\nWhat each station made or lost last week. A station is always subsidized, so its owner's government pays any loss.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
+  "zh": "#b 收支#!\\n各转换站上周的盈亏。转换站始终享有补贴，因此其所有者的政府承担任何亏损。\\n转换站在输出电力的地方买入$electricity$，并以电网价格获得$grid_power$作为报酬，因此大多数收支大致持平。亏损的转换站通常是买电价格高于电网价格，例如某公司的垄断抬高了价格，或是可输送的电力太少，不足以支付员工工资。"
  },
  "te_grid_st_col_flow": {
   "en": "Flow",
@@ -40259,6 +40499,14 @@
   "en": "The firm's cartel has ended, a law now bans cartels outright or forbids monopolies, or the firm already holds a charter. As a result, no charter is granted and nothing is paid for one.",
   "zh": "该企业的卡特尔已经终结，或者现行法律已彻底禁止卡特尔或禁止垄断，或者该企业已持有特许状。因此不会授予特许状，也无需为此支付任何费用。"
  },
+ "te_pa_answer_no_tt": {
+  "en": "The matter is settled. The firm will not ask for this again for #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years.",
+  "zh": "此事已了结。企业在#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#!年内不会再为此提出请求。"
+ },
+ "te_pa_answer_not_now_tt": {
+  "en": "Nothing is settled. The firm may ask again in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! years.",
+  "zh": "此事尚未了结。企业可在#v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#!年后再次提出请求。"
+ },
  "te_pa_answer_suit_grant_tt": {
   "en": "We sue [SCOPE.sCompany('te_pa_mv_target').GetName] over its cartel at once, at no cost in approval. Our chance as things stand: #v [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_chance')|0]%#!\\n Base: #v [GetPlayer.MakeScope.ScriptValue('te_pa_case_base')|0]#!\\n The case's strength: [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_strength')|+0][SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_ministry'), '(CFixedPoint)0' ), 'te_pa_mv_case_ministry_line', 'te_pa_empty' )]\\n Its influence on the court: [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_influence')|+0][SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_court_conn_extra'), '(CFixedPoint)0' ), 'te_pa_mv_case_conn_weight_line', 'te_pa_empty' )]\\n Our pressure: none yet[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_more'), '(CFixedPoint)0' ), 'te_pa_mv_case_more_line', 'te_pa_empty' )]\\nThe higher our [concept_judicial_independence], the less either side can sway the court. At ours, influence and pressure count at #v [GetPlayer.MakeScope.ScriptValue('te_pa_court_sway_value')|%0]#!. A regulator it has captured in secret would lower the real chance.\\nThe case runs #v [GetPlayer.MakeScope.ScriptValue('te_pa_case_months')|0]#! months. Won: the cartel is broken and barred for ten years. Lost: the company cannot be sued again for ten years.",
   "zh": "我们立即就[SCOPE.sCompany('te_pa_mv_target').GetName]的卡特尔提起诉讼，且无需付出任何支持度。我们目前的胜算：#v [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_chance')|0]%#!\\n 基础值：#v [GetPlayer.MakeScope.ScriptValue('te_pa_case_base')|0]#!\\n 案件的强度：[GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_strength')|+0][SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_ministry'), '(CFixedPoint)0' ), 'te_pa_mv_case_ministry_line', 'te_pa_empty' )]\\n 其对法院的影响：[GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_influence')|+0][SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_court_conn_extra'), '(CFixedPoint)0' ), 'te_pa_mv_case_conn_weight_line', 'te_pa_empty' )]\\n 我们的压力：尚无[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_more'), '(CFixedPoint)0' ), 'te_pa_mv_case_more_line', 'te_pa_empty' )]\\n我们的[concept_judicial_independence]越高，双方就越难左右法院。在我们的水平下，影响和压力的权重为#v [GetPlayer.MakeScope.ScriptValue('te_pa_court_sway_value')|%0]#!。若其已秘密俘获监管机构，实际胜算会更低。\\n案件将持续#v [GetPlayer.MakeScope.ScriptValue('te_pa_case_months')|0]#!个月。胜诉：卡特尔被打破，并在十年内禁止重建。败诉：十年内不能再起诉该公司。"
@@ -40840,8 +41088,8 @@
   "zh": "保护"
  },
  "te_pa_aw_l_reach_world": {
-  "en": "World Share",
-  "zh": "世界份额"
+  "en": "Market's World Share",
+  "zh": "市场的世界份额"
  },
  "te_pa_aw_l_reg_cut": {
   "en": "Exposure",
@@ -40910,6 +41158,10 @@
  "te_pa_aw_l_upkeep": {
   "en": "[Concept('concept_te_pa_strength','Upkeep')]",
   "zh": "[Concept('concept_te_pa_strength','维持费')]"
+ },
+ "te_pa_aw_l_works": {
+  "en": "Buildings",
+  "zh": "建筑"
  },
  "te_pa_aw_lab_count": {
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_n')|0]#! of #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_lab')|0]#! held",
@@ -40994,6 +41246,10 @@
  "te_pa_aw_out_upkeep_tt": {
   "en": "#b Upkeep#!\\nWhat it paid over the year, a quarter at a time, to keep its holdings, its concessions among them.",
   "zh": "#b 维持费用#!\\n这一年里，它每个季度为维持其资产（包括其中的特许权）所付的钱。"
+ },
+ "te_pa_aw_out_works_tt": {
+  "en": "#b Buildings#!\\nWhat it paid the government for buildings it bought, and its share of its own Build Works.",
+  "zh": "#b 建筑#!\\n它为所购建筑向政府支付的金额，以及它在自身建设工程中承担的份额。"
  },
  "te_pa_aw_petition_mark_tt": {
   "en": "#b A Petition#!\\nThe firm has petitioned the government, and awaits its answer. Its page has the petition box, which answers it.",
@@ -41080,8 +41336,8 @@
   "zh": "目前：占世界供应量的#v [ScriptContainer.GetVariableValue('te_pa_r_world_share')|%1]#!。"
  },
  "te_pa_aw_reach_world_tt": {
-  "en": "#b World Share#!\\nThe share of the world's supply of its good that the firm's market makes, counted as the square root of the share. A hundredth of the world's supply counts as 10%, a quarter as 50% and all of it as 100%. The more of the world's supply its market makes, the less the world's price binds the firm.\\n[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), 'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]",
-  "zh": "#b 世界份额#!\\n该企业的市场在世界对其商品的供应量中所占的份额，按份额的平方根计算。占世界供应量的百分之一计为10%，四分之一计为50%，全部计为100%。其市场占世界供应量越多，世界价格对该企业的约束就越小。\\n[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), 'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]"
+  "en": "#b Market's World Share#!\\nThe share of the world's supply of its good that the firm's home market makes, counted as the square root of the share. It counts every maker in that market together. The firm's own part shows in Hold. A hundredth of the world's supply counts as 10%, a quarter as 50% and all of it as 100%. The more of the world's supply its market makes, the less the world's price binds the firm.\\n[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), 'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]",
+  "zh": "#b 市场的世界份额#!\\n该企业本国市场在世界对其商品的供应量中所占的份额，按份额的平方根计算。它计入该市场中所有生产者的总和。企业自身的那一部分显示在“持有”中。占世界供应量的百分之一计为10%，四分之一计为50%，全部计为100%。其市场占世界供应量越多，世界价格对该企业的约束就越小。\\n[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), 'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]"
  },
  "te_pa_aw_rec_cap_found_tt": {
   "en": "#b Foundations by Size#!\\nA firm founds foundations on its own up to one for each #v [GetPlayer.MakeScope.ScriptValue('te_pa_rec_max_found_step')|%2]#! of the world's GDP its yearly profit makes up, rounded up, and at least one. This firm's profit is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_size_share')|%2]#! of the world's GDP, so it founds up to #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_found')|0]#! by its own rule. Only our request founds one past that, for more Favor.\\nEach foundation it holds makes all of them cost more: the price of a point and the upkeep each quarter rise by #v [GetPlayer.MakeScope.ScriptValue('te_pa_rec_span')|%0]#! for each one after the first. With #v [ScriptContainer.GetVariableValue('te_pa_r_found_n')|0]#! held, each costs #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_span_found')|2]#! times what one alone would.",
@@ -42676,8 +42932,8 @@
   "zh": "#b $te_pa_holding_press$#!\\n[Concept('concept_te_pa_strength','强度')]：#v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!（满值100）。\\n企业自己的秘密行动每年被曝光的几率降低#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cut')|0]#!。对于在其法律问题上站在对立面的企业，以及向其出售投入品的卡特尔，该几率提高#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_push')|0]#!。企业的竞选资金多计#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cm')|%0]#!，曝光造成的声望损失也更少。"
  },
  "te_pa_chip_reg_tt": {
-  "en": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#! of 100, known to the state since it was exposed.\\nIt cuts the yearly chance that proof is found against its unproven cartel by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!, and under $law_regulated_utilities$ it lifts the cartel's cap from #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#! toward #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!.",
-  "zh": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','强度')]：#v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!（满值100），自被曝光以来已为国家所知。\\n它使针对其未查实卡特尔找到证据的年度几率降低#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!，在$law_regulated_utilities$下，它将卡特尔的上限从#v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!提高到最多#v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!。"
+  "en": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#! of 100, known to the state since it was exposed.\\nIt cuts the yearly chance that proof is found against its unproven cartel by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!.",
+  "zh": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','强度')]：#v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!（满值100），自被曝光以来已为国家所知。\\n它使针对其未查实卡特尔找到证据的年度几率降低#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!。"
  },
  "te_pa_chip_town_many": {
   "en": "\\nThe firm holds #v [ScriptContainer.GetVariableValue('te_pa_r_town_n')|0]#! company towns. The figures here are for the strongest. Its card lists each one.",
@@ -42827,14 +43083,6 @@
   "en": "\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_pv')|+0]#!",
   "zh": "\\n其特权与责任：#v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_pv')|+0]#!"
  },
- "te_pa_ct_cartel_ru": {
-  "en": "\\n$law_regulated_utilities$ cap: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_ru')|+0]#!",
-  "zh": "\\n$law_regulated_utilities$上限：#v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_ru')|+0]#!"
- },
- "te_pa_ct_cartel_ru_note": {
-  "en": "\\nThe cap on a cartel outside the utilities is #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!. A captured regulator raises the cap toward #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!.",
-  "zh": "\\n公用事业之外的卡特尔，上限为#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!。被俘获的监管机构会将上限提高到最多#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!。"
- },
  "te_pa_ct_cell_mil": {
   "en": "\\nIts militancy: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_mil')|+0]#!",
   "zh": "\\n其激进程度：#v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_mil')|+0]#!"
@@ -42872,8 +43120,8 @@
   "zh": "\\n其执行官的家长作风：#v [ScriptContainer.GetVariableValue('te_pa_r_ct_found_patern')|+0]#!"
  },
  "te_pa_ct_lab_noedge": {
-  "en": "\\n$law_no_ip_protection$, $law_creative_commons$ or $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!",
-  "zh": "\\n$law_no_ip_protection$、$law_creative_commons$或$law_open_source_innovation$：#v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!"
+  "en": "\\n$law_no_ip_protection$ or $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!",
+  "zh": "\\n$law_no_ip_protection$或$law_open_source_innovation$：#v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!"
  },
  "te_pa_ct_n_base": {
   "en": "Base",
@@ -42968,12 +43216,12 @@
   "zh": "$te_pa_posture_favored$时，予以批准"
  },
  "te_pa_default_refuse": {
-  "en": "$te_pa_posture_restrained$, it is refused",
-  "zh": "$te_pa_posture_restrained$时，予以拒绝"
+  "en": "$te_pa_posture_restrained$, the government says No",
+  "zh": "$te_pa_posture_restrained$时，政府答复“不行”"
  },
  "te_pa_default_stand": {
-  "en": "$te_pa_posture_tolerated$, the government stands aside",
-  "zh": "$te_pa_posture_tolerated$时，政府袖手旁观"
+  "en": "$te_pa_posture_tolerated$, the government says Not Now",
+  "zh": "$te_pa_posture_tolerated$时，政府答复“现在不行”"
  },
  "te_pa_det_arb": {
   "en": "Under arbitration: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_arb_left')|0]#! months left",
@@ -43228,8 +43476,8 @@
   "zh": "处于我们的国内调查之下，优先级#v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri')|0]#!：其被曝光的几率提高#v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!"
  },
  "te_pa_di_page_on_tt": {
-  "en": "#b Domestic Investigation#!\\nOur service watches this actor until we call it off. Its chance of exposure is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! higher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, times #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! for priority, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! for Intelligence Capacity and #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! for Tradecraft.\\nIt fills one covert operation slot for each level of its priority.",
-  "zh": "#b 国内调查#!\\n我们的部门会监视这个势力，直到我们叫停。其被曝光的几率提高#v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!：基础值#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!，乘以优先级系数#v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#!、情报能力系数#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#!和谍报技巧系数#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#!。\\n其优先级每高一级，就占用一个隐秘行动栏位。"
+  "en": "#b Domestic Investigation#!\\nOur service watches this actor until we call it off. Its chance of exposure is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! higher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, times #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! for priority, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! for Intelligence Capacity, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! for Tradecraft, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_fund_factor')|2]#! for our agency's funding and #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_eff_factor')|2]#! for covert operation efficiency.\\nIt fills one covert operation slot for each level of its priority.",
+  "zh": "#b 国内调查#!\\n我们的部门会监视这个势力，直到我们叫停。其被曝光的几率提高#v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!：基础值#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!，乘以优先级系数#v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#!、情报能力系数#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#!、谍报技巧系数#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#!、我方机构经费系数#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_fund_factor')|2]#!和隐秘行动效率系数#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_eff_factor')|2]#!。\\n其优先级每高一级，就占用一个隐秘行动栏位。"
  },
  "te_pa_di_spread_tt": {
   "en": "We already run #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! investigations, so this one spreads our service thinner: each of them will add #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_next_factor')|%0]#! of what a single investigation adds, the ones running now included.",
@@ -44180,8 +44428,8 @@
   "zh": "持股是企业建立并在付费期间保有的一种地位，力度为0到100。在本土，持股是$te_pa_holding_cartel$、$te_pa_holding_reg$、$te_pa_holding_press$、$te_pa_holding_town$、$te_pa_holding_lab$或$te_pa_holding_found$，在海外则是特许权。持股的力度不会自行增长。每个季度企业支付持股的维持费，力度越强越贵。它还用资金购买点数，每点比上一点更贵，直到由其态度和法律设定的上限。被俘获的监管机构以人脉支付。未付费期间，持股会损失力度，超过上限的部分会衰减到上限。同一国家的对手企业可能对卡特尔、报业、公司镇或实验室施压，使该持股的上限暂时降低。卡片会写明降低多少，以及压力公开时来自谁。市场势力达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!且追求$te_pa_goal_5$或$te_pa_goal_2$的企业，会组建卡特尔。卡特尔削减全国其各建筑类型的吞吐量，使这些商品价格更高。对每种建筑类型，削减幅度为该国公司吞吐量增益乘以该类型的[concept_te_pa_cartel_control]。卡特尔控制是卡特尔企业拥有的该类型等级所占的份额，每家按其卡特尔的力度比例计算。因此，削减幅度至多等于增益。卡特尔企业自己的建筑保留其增益的其余部分，该类型的其他建筑则损失产出。该行业的第二家公司会分走一部分，使每家企业的市场势力、所占削减份额和租金都变少。卡特尔人人可见。在反垄断法禁止卡特尔的地方，国家在拿到证据之前不能起诉卡特尔。自由的报界、警察、内务、$institution_ministry_of_intelligence_and_security$、法院、调查，以及购买该卡特尔商品的企业，都能找到这些证据。$law_moderate_data_privacy$和$law_strong_privacy_rights$使企业的每个秘密更难被发现。卡特尔企业可能收买监管机构，并拖延会使其非法的法律。被俘获的监管机构是秘密的：在被曝光之前，它不会出现在任何企业的行里，其账簿记录写的是“作者不明”。$law_freedom_of_information$和$law_open_government$使被俘获的监管机构更可能被曝光。$law_state_secrets$使其曝光的可能性降低。声望低的企业会捐建基金会，使其所在地区获得受教育机会并降低死亡率。追求$te_pa_goal_7$且有闲置资金的企业，会在其所在地建立实验室。实验室使企业的研究成果最多翻倍，并在知识产权法允许的范围内提高其各建筑类型在全国的吞吐量。追求$te_pa_goal_6$的企业会在其所在地建立公司镇。为其工人支付福利会建成温和的公司镇，它缓和工人生活水平下降的影响并吸引移民。镇压罢工则会建成严苛的公司镇，它提高企业各建筑类型在当地的吞吐量，也激起工人对它的愤怒。企业的持股在其一行上显示为图标，在其页面上显示为卡片，最迫切的排在最前。有争议的持股排在最前：正在法庭审理、租金被征收或已宣布驱逐的。麻烦达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_page_trouble_line')|0]#!或更高的特许权其次，然后是未付费或超过上限的持股，其余的按力度排列。显示三项，“显示所有”列出其余。每张卡片给出其力度的走向：按上一季度的速度计算一年内的变化，直至上限。企业页面还有一个“留意”行，说明它下一回合可能发生的事。它会警告某个目标即将取代当前目标、卡特尔接近其所终止的市场势力下限，或即将到来的纾困请求或保护请求。地区的总览列出企业在该地的持股，每项持股一行并给出其对该地区的影响。秘密持股不会列出。"
  },
  "te_pa_how_moves": {
-  "en": "A petition is a firm's major move: it asks the government for something in the open, six months before the answer is due, and the top bar shows it. Only one petition can be under way against a government at a time, and none comes within a year of the last. When two firms would petition in the same month, the one whose goal scores higher goes first. A petition for relief goes before any other, however, the largest failing firm first. The government grants the petition, stands aside or refuses it. The government can answer at any time before the answer is due, with the buttons of the petition box at the top of the tab or on the firm's page. The buttons settle it at once. Otherwise, the event at the deadline asks. If the petition is left unanswered, the firm's posture decides: $te_pa_posture_favored$ grants it, $te_pa_posture_tolerated$ stands aside, $te_pa_posture_restrained$ refuses it. Standing aside changes nothing. Only a refusal is a ruling against the firm: it raises the firm's Grievance, which makes it bolder and fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year, and costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Connections, its reach into government. Forbidding a concession abroad costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!, and letting a failing firm fail costs it none: its holdings halve instead. A cartel firm may ask for a monopoly charter, under $law_guilds_chartered_monopolies$ once its cartel reaches strength 80, or at any strength while $te_pa_posture_favored$. A firm that buys from a cartel the law forbids may ask the government to sue it. An AI government answers by its posture, moved by the price of the cartel's good, its governing groups' stance on antitrust and the Standing of a firm it would sue, and the ledger says which. A firm whose goal scores #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#! or more and that holds #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#! Connections may ask for a law or a tariff. It may ask for:\\n• the law that would serve it best, a trade policy among them\\n• a freer trade policy where the market exports what the firm makes or imports what it uses, or a more protective one where the market imports what the firm makes\\n• a higher tariff on what it makes, or a lower one on what it buys\\n• $law_trust_busting$ against a lawful cartel that sells to it\\nUntil the answer, the firms that stand to gain or lose spend Connections for or against it, and the Politics section shows who. A petition the government takes up becomes a [concept_te_pa_pledge]. A pledged tariff is set at once and kept for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months. A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months, and the firm speeds it at no cost while it is enacted. A broken pledge counts as a refusal. When a petition is refused, the firms against it gain Connections. A failing firm with #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#! of the country's building levels, or $te_pa_posture_favored$, may ask to be rescued. It asks for a tariff on what it makes, or for a relief line from the treasury for five years. A relief line is a weekly budget line that reaches its Funds and keeps its works at its seat open. A rescue makes every firm bolder for ten years, and letting a firm fail makes them less bold.",
-  "zh": "请求是企业的重大行动：它公开向政府请求某样东西，在答复期限前六个月提出，顶部栏会显示。同一时间只能有一项请求针对一个政府，且距上一项不到一年不会再有。两家企业在同一个月提出请求时，目标得分较高者先行。然而纾困请求先于其他任何请求，经营不善最严重的企业优先。政府可以批准请求、袖手旁观或拒绝。政府可在答复期限前随时答复，使用页签顶部请求框中或企业页面上的按钮。按钮会立即定案。否则，期限到时由事件询问。如果请求无人答复，则由企业的态度决定：$te_pa_posture_favored$则批准，$te_pa_posture_tolerated$则袖手旁观，$te_pa_posture_restrained$则拒绝。袖手旁观不改变任何事。只有拒绝才算对企业作出的裁决：它会提高企业的不满，使其更大胆，并且每年自行消退#v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#!，同时使其损失#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!点人脉，即它对政府的影响力。禁止一项海外特许权使其损失#v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!，而任由经营不善的企业倒闭则不使其损失人脉：其持股减半。卡特尔企业在其卡特尔力度达到80时，可在$law_guilds_chartered_monopolies$下请求垄断特许，在$te_pa_posture_favored$时则任何力度均可。从法律所禁止的卡特尔处购买商品的企业，可请求政府起诉该卡特尔。AI政府按其态度作答，同时考虑该卡特尔商品的价格、其执政集团对反垄断的立场，以及它所要起诉的企业的声望，账簿会写明依据。目标得分达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#!或更高、且持有#v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#!点人脉的企业，可以请求一项法律或关税。它可以请求：\\n• 最有利于它的法律，贸易政策也算在内\\n• 当市场出口该企业所产商品或进口其所用商品时，请求更自由的贸易政策；当市场进口该企业所产商品时，请求更具保护性的贸易政策\\n• 提高其所产商品的关税，或降低其所买商品的关税\\n• 针对向它销售商品的合法卡特尔的$law_trust_busting$\\n在答复之前，可能得益或受损的企业会花费人脉支持或反对，政治部分会显示是谁。政府接受的请求会成为[concept_te_pa_pledge]。承诺的关税立即设定并保持#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#!个月。承诺的法律必须在#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#!个月内生效，在其制定期间，企业会免费为其加速。违背的承诺视为拒绝。请求被拒绝时，反对它的企业获得人脉。占全国建筑等级#v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#!、或处于$te_pa_posture_favored$的经营不善企业，可以请求获救。它请求对其所产商品征收关税，或请求国库提供为期五年的纾困拨款。纾困拨款是一条每周的预算项，进入企业的资金，并维持其所在地的工厂开工。救助会使每家企业的胆量提高十年，任由企业倒闭则使它们的胆量降低。"
+  "en": "A petition is a firm's major move: it asks the government for something in the open, six months before the answer is due, and the top bar shows it. Only one petition can be under way against a government at a time, and none comes within a year of the last. When two firms would petition in the same month, the one whose goal scores higher goes first. A petition for relief goes before any other, however, the largest failing firm first. The government answers with Grant, Not Now or No. The government can answer at any time before the answer is due, with the buttons of the petition box at the top of the tab or on the firm's page. The buttons settle it at once. Otherwise, the event at the deadline asks. If the petition is left unanswered, the firm's posture decides: $te_pa_posture_favored$ grants it, $te_pa_posture_tolerated$ says Not Now, $te_pa_posture_restrained$ says No. Not Now settles nothing: the firm may ask again in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! years. Putting the same thing off again raises the petitioner's Grievance, and a law put off a third time raises every backer's. No settles it: the firm waits #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years, and a law refused is off the table for every firm and organization for as long. Its other backers gain Grievance and its opponents gain Favor. Only a No is a ruling against the firm: it raises the firm's Grievance, which makes it bolder and fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year, and costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Connections, its reach into government. Forbidding a concession abroad costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!, and letting a failing firm fail costs it none: its holdings halve instead. A cartel firm may ask for a monopoly charter, under $law_guilds_chartered_monopolies$ once its cartel reaches strength 80, or at any strength while $te_pa_posture_favored$. A firm that buys from a cartel the law forbids may ask the government to sue it. An AI government answers by its posture, moved by the price of the cartel's good, its governing groups' stance on antitrust and the Standing of a firm it would sue, and the ledger says which. A firm whose goal scores #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#! or more and that holds #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#! Connections may ask for a law or a tariff. It may ask for:\\n• the law that would serve it best, a trade policy among them\\n• a freer trade policy where the market exports what the firm makes or imports what it uses, or a more protective one where the market imports what the firm makes\\n• a higher tariff on what it makes, or a lower one on what it buys\\n• $law_trust_busting$ against a lawful cartel that sells to it\\nUntil the answer, the firms that stand to gain or lose spend Connections for or against it, and the Politics section shows who. A petition the government takes up becomes a [concept_te_pa_pledge]. A pledged tariff is set at once and kept for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months. A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months, and the firm speeds it at no cost while it is enacted. A broken pledge counts as a refusal. When a petition is refused, the firms against it gain Connections. A failing firm with #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#! of the country's building levels, or $te_pa_posture_favored$, may ask to be rescued. It asks for a tariff on what it makes, or for a relief line from the treasury for five years. A relief line is a weekly budget line that reaches its Funds and keeps its works at its seat open. A rescue makes every firm bolder for ten years, and letting a firm fail makes them less bold.",
+  "zh": "请愿是企业的重大行动：它公开向政府请求某样东西，在答复期限前六个月提出，顶部栏会显示。同一时间只能有一项请愿针对一个政府，且距上一项不到一年不会再有。两家企业在同一个月提出请愿时，目标得分较高者先行。然而纾困请愿先于其他任何请愿，经营不善最严重的企业优先。政府的答复为批准、“现在不行”或“不行”。政府可在答复期限前随时答复，使用页签顶部请愿框中或企业页面上的按钮。按钮会立即定案。否则，期限到时由事件询问。如果请愿无人答复，则由企业的态度决定：$te_pa_posture_favored$则批准，$te_pa_posture_tolerated$则答复“现在不行”，$te_pa_posture_restrained$则答复“不行”。“现在不行”并不定案：企业可在#v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#!年后再次提出。再次搁置同一件事会提高请愿方的不满，一项法律被搁置第三次时，会提高每个支持者的不满。“不行”则定案：企业须等待#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#!年，被否决的法律在同样长的时间内对所有企业和组织都不再可行。它的其他支持者获得不满，反对者获得好感。只有“不行”才算对企业作出的裁决：它会提高企业的不满，使其更大胆，并且每年自行消退#v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#!，同时使其损失#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!点人脉，即它对政府的影响力。禁止一项海外特许权使其损失#v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!，而任由经营不善的企业倒闭则不使其损失人脉：其持股减半。卡特尔企业在其卡特尔力度达到80时，可在$law_guilds_chartered_monopolies$下请求垄断特许，在$te_pa_posture_favored$时则任何力度均可。从法律所禁止的卡特尔处购买商品的企业，可请求政府起诉该卡特尔。AI政府按其态度作答，同时考虑该卡特尔商品的价格、其执政集团对反垄断的立场，以及它所要起诉的企业的声望，账簿会写明依据。目标得分达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#!或更高、且持有#v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#!点人脉的企业，可以请求一项法律或关税。它可以请求：\\n• 最有利于它的法律，贸易政策也算在内\\n• 当市场出口该企业所产商品或进口其所用商品时，请求更自由的贸易政策；当市场进口该企业所产商品时，请求更具保护性的贸易政策\\n• 提高其所产商品的关税，或降低其所买商品的关税\\n• 针对向它销售商品的合法卡特尔的$law_trust_busting$\\n在答复之前，可能得益或受损的企业会花费人脉支持或反对，政治部分会显示是谁。政府接受的请愿会成为[concept_te_pa_pledge]。承诺的关税立即设定并保持#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#!个月。承诺的法律必须在#v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#!个月内生效，在其制定期间，企业会免费为其加速。违背的承诺视为拒绝。请愿被拒绝时，反对它的企业获得人脉。占全国建筑等级#v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#!、或处于$te_pa_posture_favored$的经营不善企业，可以请求获救。它请求对其所产商品征收关税，或请求国库提供为期五年的纾困拨款。纾困拨款是一条每周的预算项，进入企业的资金，并维持其所在地的工厂开工。救助会使每家企业的胆量提高十年，任由企业倒闭则使它们的胆量降低。"
  },
  "te_pa_how_politics": {
   "en": "Firms take sides on the laws their sectors weigh, and on the trade policy by what their markets import and export of what they make and buy. While a law is being enacted, a firm whose goal is $te_pa_goal_4$ puts money behind its side each year. Other firms do so only when much is at stake. When the enactment ends, every firm that paid for the winning side gains Connections, and every firm on the losing side loses them. A firm can also spend Connections to set a law it opposes back, or to push one it wants forward, once a year each. Its money is campaign money: in an election campaign it buys momentum for parties, and otherwise patronage for interest groups, which raises a group's political strength up to a cap. It splits the money three ways: between the side that stands best on the law it wants, its owners' group and its executive's own group. Half goes to the law's side while the firm's goal is $te_pa_goal_4$, or to its owners' group otherwise, and a quarter to each of the others. On the Politics section, each group's hover names the firms behind it and why. If the side it backed ends up in government, it gains Connections. The Electoral Finance law decides how much may be given openly: past a cap, or under $law_publicly_funded_elections$, a firm gives in secret, and secret money can be exposed. A firm with a secret to hide or a law at stake may found a press, which shields its own secrets and exposes its rivals'. $law_outlawed_dissent$ closes every press. Under $law_censorship$ we can close one, and a $te_pa_posture_restrained$ firm's at no cost. Under freer speech laws, we can close one only after winning a suit against the firm.",
@@ -44880,48 +45128,48 @@
   "zh": "的请求批准得太迟：它所请求的事项已不复存在，一切没有变化"
  },
  "te_pa_ledger_move_32_1": {
-  "en": "has its petition for a monopoly charter left unanswered",
-  "zh": "对垄断特许的请求无人答复"
+  "en": "has its petition for a monopoly charter put off",
+  "zh": "对垄断特许的请愿被搁置"
  },
  "te_pa_ledger_move_32_2": {
-  "en": "has its petition to sue [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] left unanswered",
-  "zh": "起诉[ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName]的请求无人答复"
+  "en": "has its petition to sue [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] put off",
+  "zh": "起诉[ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName]的请愿被搁置"
  },
  "te_pa_ledger_move_32_3": {
-  "en": "has its petition for a law or a tariff left unanswered",
-  "zh": "对一项法律或关税的请求无人答复"
+  "en": "has its petition for a law or a tariff put off",
+  "zh": "对一项法律或关税的请愿被搁置"
  },
  "te_pa_ledger_move_32_3_antitrust": {
-  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
-  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_law')]的请求无人答复"
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] put off",
+  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_law')]的请愿被搁置"
  },
  "te_pa_ledger_move_32_3_labor": {
-  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
-  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_law')]的请求无人答复"
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] put off",
+  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_law')]的请愿被搁置"
  },
  "te_pa_ledger_move_32_3_law": {
-  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
-  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_law')]的请求无人答复"
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] put off",
+  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_law')]的请愿被搁置"
  },
  "te_pa_ledger_move_32_3_lower": {
-  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] left unanswered",
-  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_good')]进口关税的请求无人答复"
+  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] put off",
+  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_good')]进口关税的请愿被搁置"
  },
  "te_pa_ledger_move_32_3_raise": {
-  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] left unanswered",
-  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_good')]进口关税的请求无人答复"
+  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] put off",
+  "zh": "对[ScriptContainer.GetCustom('te_pa_ledger_good')]进口关税的请愿被搁置"
  },
  "te_pa_ledger_move_32_4": {
-  "en": "has its petition for relief left unanswered",
-  "zh": "对纾困的请求无人答复"
+  "en": "has its petition for relief put off",
+  "zh": "对纾困的请愿被搁置"
  },
  "te_pa_ledger_move_32_5": {
-  "en": "has its petition for protection in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] left unanswered",
-  "zh": "对[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]保护的请求无人答复"
+  "en": "has its petition for protection in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] put off",
+  "zh": "对[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]保护的请愿被搁置"
  },
  "te_pa_ledger_move_32_6": {
-  "en": "has its petition for investment rights for a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] left unanswered",
-  "zh": "为在[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]开设特许权而提出的投资权请求无人答复"
+  "en": "has its petition for investment rights for a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] put off",
+  "zh": "为在[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]开设特许权而提出的投资权请愿被搁置"
  },
  "te_pa_ledger_move_33_1": {
   "en": "is refused a monopoly charter in [ScriptContainer.GetCustom('te_pa_ledger_good')]",
@@ -45551,6 +45799,30 @@
   "en": "stalls [ScriptContainer.GetCustom('te_pa_ledger_law')] with a setback",
   "zh": "以挫折拖延[ScriptContainer.GetCustom('te_pa_ledger_law')]"
  },
+ "te_pa_ledger_verb_260": {
+  "en": "buys [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] at the full price, for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!",
+  "zh": "按全价在[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]购入[ScriptContainer.GetCustom('te_pa_pz_bt_name')]的[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )]，花费@money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!"
+ },
+ "te_pa_ledger_verb_261": {
+  "en": "buys [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] at a discount, for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!",
+  "zh": "折价在[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]购入[ScriptContainer.GetCustom('te_pa_pz_bt_name')]的[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )]，花费@money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!"
+ },
+ "te_pa_ledger_verb_262": {
+  "en": "is granted [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "zh": "获赠[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName][ScriptContainer.GetCustom('te_pa_pz_bt_name')]的[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )]"
+ },
+ "te_pa_ledger_verb_263": {
+  "en": "begins works on a level of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] that it will own, for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#! over #v [ScriptContainer.GetVariableValue('te_pa_wk_months')|0]#! months, 10% from its Funds and the rest from the [concept_investment_pool]",
+  "zh": "开始在[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]建设一个将归其所有的[ScriptContainer.GetCustom('te_pa_pz_bt_name')]等级，历时#v [ScriptContainer.GetVariableValue('te_pa_wk_months')|0]#!个月，花费@money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!，其中10%来自其资金，其余来自[concept_investment_pool]"
+ },
+ "te_pa_ledger_verb_264": {
+  "en": "completes its works: a level of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] now stands, its own, for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!",
+  "zh": "完成其工程：[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]现已落成一个归其所有的[ScriptContainer.GetCustom('te_pa_pz_bt_name')]等级，花费@money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!"
+ },
+ "te_pa_ledger_verb_265": {
+  "en": "stops its works on [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName], and @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#! not yet spent goes back to its Funds and the [concept_investment_pool]",
+  "zh": "停止在[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]的[ScriptContainer.GetCustom('te_pa_pz_bt_name')]工程，尚未花费的@money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!退回其资金和[concept_investment_pool]"
+ },
  "te_pa_ledger_verb_27": {
   "en": "endows a foundation in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
   "zh": "在[ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]捐建一座基金会"
@@ -45768,8 +46040,8 @@
   "zh": "对[ScriptContainer.GetCustom('te_pa_org_ask_c')]的请求被政府批准[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
  },
  "te_pa_ledger_verb_398": {
-  "en": "sees the government stand aside on its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
-  "zh": "看到政府对其[ScriptContainer.GetCustom('te_pa_org_ask_c')]的请求袖手旁观[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
+  "en": "sees the government put off its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
+  "zh": "看到政府搁置其对[ScriptContainer.GetCustom('te_pa_org_ask_c')]的请愿[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
  },
  "te_pa_ledger_verb_399": {
   "en": "has its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')] refused by the government[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
@@ -47488,8 +47760,8 @@
   "zh": "$te_pa_posture_tolerated$：其人脉以通常速度增长。"
  },
  "te_pa_ma_pv_card_eb_tt": {
-  "en": "#b Entrenchment: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nThe total weight of the organization's [concept_te_pa_pv_privilege]s, each scaled by its [concept_te_pa_pv_tenure]. Entrenchment raises the Favor the organization settles at. It also makes the organization's requests and the revocation of a privilege cost more. Each point raises the organization's open body's ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! and its Connections by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year. At #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more, the organization is [concept_te_pa_pv_entitled].\\n\\n#b Burden: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nThe summed weight of the [Concept('concept_te_pa_pv_liability','Liabilities')] imposed on it against its will. It adds to its militancy.",
-  "zh": "#b 稳固地位：#v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\n该组织所有[concept_te_pa_pv_privilege]的权重总和，每项按其[concept_te_pa_pv_tenure]折算。稳固地位会抬高该组织好感最终稳定的水平，也会使该组织的请求和撤销特权的代价更高。每一点使该组织公开团体的上限提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#!，并使其人脉每年增加#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#!。达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或以上时，该组织即为[concept_te_pa_pv_entitled]。\\n\\n#b 负担：#v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\n违背其意愿强加给它的各项[Concept('concept_te_pa_pv_liability','责任')]的权重总和。它会增加其激进程度。"
+  "en": "#b Entrenchment: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nThe total weight of the organization's [concept_te_pa_pv_privilege]s, each scaled by its [concept_te_pa_pv_tenure]. Entrenchment raises the Favor the organization settles at. It also makes the organization's requests and the revocation of a privilege cost more. Each point raises the organization's open body's ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! and its Connections by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year. Once Entrenchment times its size (#v [ScriptContainer.GetVariableValue('te_pa_r_pv_sz')|2]#!) reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!, the organization is [concept_te_pa_pv_entitled].\\n\\n#b Burden: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nThe summed weight of the [Concept('concept_te_pa_pv_liability','Liabilities')] imposed on it against its will. It adds to its militancy.",
+  "zh": "#b 稳固地位：#v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\n该组织所有[concept_te_pa_pv_privilege]的权重总和，每项按其[concept_te_pa_pv_tenure]折算。稳固地位会抬高该组织好感最终稳定的水平，也会使该组织的请求和撤销特权的代价更高。每一点使该组织公开团体的上限提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#!，并使其人脉每年增加#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#!。稳固地位乘以其规模（#v [ScriptContainer.GetVariableValue('te_pa_r_pv_sz')|2]#!）达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!时，该组织即为[concept_te_pa_pv_entitled]。\\n\\n#b 负担：#v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\n违背其意愿强加给它的各项[Concept('concept_te_pa_pv_liability','责任')]的权重总和。它会增加其激进程度。"
  },
  "te_pa_ma_roster_header": {
   "en": "Organizations",
@@ -47556,8 +47828,8 @@
   "zh": "我们的一家企业的请愿正等待我们答复"
  },
  "te_pa_move_default_tt": {
-  "en": "Our posture toward [SCOPE.sCompany('te_pa_mv_firm').GetName] answers: $te_pa_posture_favored$ grants the petition, $te_pa_posture_tolerated$ stands aside, $te_pa_posture_restrained$ refuses it.",
-  "zh": "我们对[SCOPE.sCompany('te_pa_mv_firm').GetName]的态度决定答复：$te_pa_posture_favored$则批准请愿，$te_pa_posture_tolerated$则袖手旁观，$te_pa_posture_restrained$则予以拒绝。"
+  "en": "Our posture toward [SCOPE.sCompany('te_pa_mv_firm').GetName] answers: $te_pa_posture_favored$ grants the petition, $te_pa_posture_tolerated$ says Not Now, $te_pa_posture_restrained$ says No.",
+  "zh": "我们对[SCOPE.sCompany('te_pa_mv_firm').GetName]的态度决定答复：$te_pa_posture_favored$则批准请愿，$te_pa_posture_tolerated$则答复“现在不行”，$te_pa_posture_restrained$则答复“不行”。"
  },
  "te_pa_move_grant_btn": {
   "en": "Grant",
@@ -47668,16 +47940,16 @@
   "zh": "我们现在就答复请愿，其倒计时随即结束。"
  },
  "te_pa_move_refuse_btn": {
-  "en": "Refuse",
-  "zh": "拒绝"
+  "en": "No",
+  "zh": "不行"
  },
  "te_pa_move_refuse_conn_tt": {
   "en": "The firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Connections, its reach into government: with them it speeds or stalls a law, takes a side on another firm's petition and keeps a captured regulator.",
   "zh": "该企业失去#v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#!点人脉，即其深入政府的程度：凭人脉，它可以加快或拖延一项法律，就另一家企业的请愿表明立场，并保住被俘获的监管机构。"
  },
  "te_pa_move_stand_btn": {
-  "en": "Stand Aside",
-  "zh": "袖手旁观"
+  "en": "Not Now",
+  "zh": "现在不行"
  },
  "te_pa_mv_case_conn_weight_line": {
   "en": ", its [concept_te_pa_connections] counted #v [GetPlayer.MakeScope.ScriptValue('te_pa_court_conn_extra')|%0]#! more under our laws",
@@ -47734,6 +48006,46 @@
  "te_pa_nk_use_tt": {
   "en": "Our $movement_anti_war$ organization gains #R Grievance +[SCOPE.ScriptValue('te_pa_nk_use_griev')|0]#! and #R outrage +[SCOPE.ScriptValue('te_pa_nk_use_outrage')|0]#!, half that if we answer their strike on us",
   "zh": "我们的$movement_anti_war$组织获得#R 不满+[SCOPE.ScriptValue('te_pa_nk_use_griev')|0]#!和#R 愤慨+[SCOPE.ScriptValue('te_pa_nk_use_outrage')|0]#!，若我们是对其对我们的打击作出回应，则减半"
+ },
+ "te_pa_nn_asker_griev_tt": {
+  "en": "We have put this off before. The petitioner's [concept_te_pa_grievance] rises by #v 1#!.",
+  "zh": "我们此前已搁置过此事。请愿方的[concept_te_pa_grievance]提高#v 1#!。"
+ },
+ "te_pa_nn_backer_griev_tt": {
+  "en": "We have put this law off twice already. [concept_te_pa_grievance] rises by #v 1#!.",
+  "zh": "我们已两次搁置这项法律。[concept_te_pa_grievance]提高#v 1#!。"
+ },
+ "te_pa_nn_first_tt": {
+  "en": "This is the first time we put this off, so it costs nothing now. If we put it off again, the petitioner's [concept_te_pa_grievance] will rise.",
+  "zh": "这是我们第一次搁置此事，因此现在不会有任何代价。如果再次搁置，请愿方的[concept_te_pa_grievance]将会提高。"
+ },
+ "te_pa_nn_open_tt": {
+  "en": "The law stays open. The petitioner and every other backer can keep pressing for it.",
+  "zh": "这项法律仍然可以争取。请愿方和其他每个支持者都可以继续为它施压。"
+ },
+ "te_pa_no_asker_griev_tt": {
+  "en": "The petitioner's [concept_te_pa_grievance] rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_asker_extra_griev')|0]#! more, because it has no legal path left to this law.",
+  "zh": "请愿方的[concept_te_pa_grievance]额外提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_asker_extra_griev')|0]#!，因为它已没有通向这项法律的合法途径。"
+ },
+ "te_pa_no_backer_griev_tt": {
+  "en": "[concept_te_pa_grievance] rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_backer_griev')|0]#!.",
+  "zh": "[concept_te_pa_grievance]提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_backer_griev')|0]#!。"
+ },
+ "te_pa_no_backer_tt": {
+  "en": "Backs this law",
+  "zh": "支持这项法律"
+ },
+ "te_pa_no_bar_tt": {
+  "en": "This law is off the table for #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years. No firm or organization may petition or campaign for it, unless it comes into force by other means.",
+  "zh": "这项法律在#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#!年内被排除。任何企业或组织都不得为它请愿或发起运动，除非它通过其他途径生效。"
+ },
+ "te_pa_no_opp_fv_tt": {
+  "en": "Favor with us rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_opp_favor')|0]#!.",
+  "zh": "对我们的好感提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_opp_favor')|0]#!。"
+ },
+ "te_pa_no_opp_tt": {
+  "en": "Opposes this law",
+  "zh": "反对这项法律"
  },
  "te_pa_ob_backed_tt": {
   "en": "A foreign cultural power is funding the organization openly",
@@ -48951,10 +49263,6 @@
   "en": "$te_pa_posture_tolerated$, the default: its Connections grow at their usual pace.",
   "zh": "$te_pa_posture_tolerated$，默认态度：其人脉以通常速度增长。"
  },
- "te_pa_org_pt_again_tt": {
-  "en": "It will not petition again for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_wait_months')|0]#! months.",
-  "zh": "其在#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_wait_months')|0]#!个月内不会再次请愿。"
- },
  "te_pa_org_pt_answerable_tt": {
   "en": "A petition from one of our organizations awaits our answer",
   "zh": "我们的一个组织的请愿正等待我们答复"
@@ -48983,6 +49291,10 @@
   "en": "The organization's Grievance rises by #R 1#!: a ruling against it, which raises its militancy.",
   "zh": "该组织的不满上升#R 1#!点：这是对其不利的裁决，会提高其激进程度。"
  },
+ "te_pa_org_pt_no_again_tt": {
+  "en": "The organization will not petition again for #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years.",
+  "zh": "该组织在#v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#!年内不会再次请愿。"
+ },
  "te_pa_org_pt_page_1": {
   "en": "It petitions for a pledge to enact [ScriptContainer.GetCustom('te_pa_od_law_rpt')]",
   "zh": "其请求获得制定[ScriptContainer.GetCustom('te_pa_od_law_rpt')]的承诺"
@@ -49000,12 +49312,12 @@
   "zh": "请愿与谈判"
  },
  "te_pa_org_pt_page_tt": {
-  "en": "#b Its petition#!\\nThe government answers it when the petition comes due: it can grant it, stand aside or refuse. The answer can also be given earlier, from this page.",
-  "zh": "#b 其请愿#!\\n请愿到期时，政府作出答复：可以批准、袖手旁观或拒绝。也可在此页面上提前作答。"
+  "en": "#b Its petition#!\\nThe government answers it when the petition comes due, with Grant, Not Now or No. The answer can also be given earlier, from this page.",
+  "zh": "#b 其请愿#!\\n请愿到期时，政府作出答复：批准、“现在不行”或“不行”。也可在此页面上提前作答。"
  },
  "te_pa_org_pt_stand_tt": {
-  "en": "Nothing changes, and it will not petition again for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_wait_months')|0]#! months.",
-  "zh": "没有任何变化，其在#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_wait_months')|0]#!个月内不会再次请愿。"
+  "en": "Nothing is settled. The organization may petition again in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! years.",
+  "zh": "此事尚未了结。该组织可在#v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#!年后再次请愿。"
  },
  "te_pa_org_pt_terms_refused_tt": {
   "en": "It asked for terms and was refused: its outrage rises by #R [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_outrage_terms')|0]#!, which raises its militancy.",
@@ -49792,8 +50104,8 @@
   "zh": "[concept_te_pa_investment_reduction]：每年@money!#v $te_pa_ov_kb_fig$#!，占[concept_investment_pool]收入的#v [Country.MakeScope.ScriptValue('te_pa_kb_share_value')|%1]#!"
  },
  "te_pa_ov_kb_tt": {
-  "en": "#b Investment Reduction#!\\nWhat the country's firms together keep back of their dividends as [concept_te_pa_funds], at last quarter's rate for a year. It leaves the [concept_investment_pool] (they keep it rather than invest it).[Country.GetCustom('te_pa_ov_kb_rent_part')]\\nA firm's Investment Reduction is zero once its Funds reach capacity, so the total falls as the firms' Funds fill. It is summed at each quarter, so it can be up to three months old.",
-  "zh": "#b 投资削减#!\\n该国各企业合计从股息中留作[concept_te_pa_funds]的部分，按上一季度的速率折算为一年。这笔钱离开了[concept_investment_pool]（企业留存而不是投资）。[Country.GetCustom('te_pa_ov_kb_rent_part')]\\n企业的资金达到容量上限后，其投资削减降为零，因此随着各企业资金充盈，总额会下降。该数值每季度汇总一次，因此最多可能是三个月前的数据。"
+  "en": "#b Investment Reduction#!\\nWhat the country's firms together keep back of their dividends as [concept_te_pa_funds], at last quarter's rate for a year. It leaves the [concept_investment_pool] (they keep it rather than invest it).[Country.GetCustom('te_pa_ov_kb_rent_part')]\\nA firm's Investment Reduction is zero once its Funds reach capacity, so the total falls as the firms' Funds fill. It is summed at each quarter, so it can be up to three months old.[Country.GetCustom('te_pa_wk_concept_line')]",
+  "zh": "#b 投资削减#!\\n该国各企业合计从股息中留作[concept_te_pa_funds]的部分，按上一季度的速率折算为一年。这笔钱离开了[concept_investment_pool]（企业留存而不是投资）。[Country.GetCustom('te_pa_ov_kb_rent_part')]\\n企业的资金达到容量上限后，其投资削减降为零，因此随着各企业资金充盈，总额会下降。该数值每季度汇总一次，因此最多可能是三个月前的数据。[Country.GetCustom('te_pa_wk_concept_line')]"
  },
  "te_pa_ov_none": {
   "en": "No firms.",
@@ -50184,8 +50496,8 @@
   "zh": "约束"
  },
  "te_pa_posture_restrained_does_tt": {
-  "en": "$te_pa_posture_restrained$: the firm's Connections grow at half the pace, and the ceiling of every holding except its cartel is 20 lower. Its Grievance rises by one every five years it stays so, and it opposes $law_dirigisme$. A petition of its left unanswered is refused. Under $law_censorship$ it may found no press, and closing its press costs the government nothing.",
-  "zh": "$te_pa_posture_restrained$：该企业的人脉增长速度减半，且除卡特尔外，其每处份额的上限低20。每持续五年，其不满上升一点，且它反对$law_dirigisme$。它的请愿若未得答复，即视为遭拒。在$law_censorship$之下，它不得创办报刊，政府关闭其报刊也无需付出代价。"
+  "en": "$te_pa_posture_restrained$: the firm's Connections grow at half the pace, and the ceiling of every holding except its cartel is 20 lower. Its Grievance rises by one every five years it stays so, and it opposes $law_dirigisme$. When the government leaves its petition unanswered, the answer is No. Under $law_censorship$ it may found no press, and closing its press costs the government nothing.",
+  "zh": "$te_pa_posture_restrained$：该企业的人脉增长速度减半，且除卡特尔外，其每处份额的上限低20。每持续五年，其不满上升一点，且它反对$law_dirigisme$。政府对其请愿未予答复时，答复为“不行”。在$law_censorship$之下，它不得创办报刊，政府关闭其报刊也无需付出代价。"
  },
  "te_pa_posture_tolerated": {
   "en": "Tolerated",
@@ -50196,8 +50508,8 @@
   "zh": "容忍"
  },
  "te_pa_posture_tolerated_does_tt": {
-  "en": "$te_pa_posture_tolerated$, the default: its Connections grow at their usual pace, and it opposes $law_dirigisme$. Over a petition of its left unanswered, the government stands aside.",
-  "zh": "$te_pa_posture_tolerated$，为默认态度：其人脉按通常速度增长，且它反对$law_dirigisme$。它的请愿若未得答复，政府则袖手旁观。"
+  "en": "$te_pa_posture_tolerated$, the default: its Connections grow at their usual pace, and it opposes $law_dirigisme$. When the government leaves its petition unanswered, the answer is Not Now.",
+  "zh": "$te_pa_posture_tolerated$，为默认态度：其人脉按通常速度增长，且它反对$law_dirigisme$。政府对其请愿未予答复时，答复为“现在不行”。"
  },
  "te_pa_power_expand_tt": {
   "en": "Show or hide its parts: Hold, Reach and what Reach is made of.",
@@ -50224,8 +50536,8 @@
   "zh": "我们曾承诺保护一家企业的海外特许权，却在它丧失时没有行动。"
  },
  "te_pa_pr_default_closed_tt": {
-  "en": "We favor the firm, but its petition cannot be backed in a country until we have researched [concept_technology] $corporate_charters$, so we stand aside.",
-  "zh": "我们支持该企业，但在我们研究出[concept_technology]$corporate_charters$之前，无法在一国支持它的议案，因此我们不介入。"
+  "en": "We favor the firm, but its petition cannot be backed in a country until we have researched [concept_technology] $corporate_charters$, so we say Not Now.",
+  "zh": "我们支持该企业，但在我们研究出[concept_technology]$corporate_charters$之前，无法在一国支持它的请愿，因此我们答复“现在不行”。"
  },
  "te_pa_pr_default_colony_tt": {
   "en": "We favor the firm, so its petition is backed. We stake our claim to the land around its trading post and take colonization rights over it, with a ten-year truce, and our Involvement in the region rises.",
@@ -50460,20 +50772,20 @@
   "zh": "我们对民间势力的授予在管理上所占用的行政力。"
  },
  "te_pa_pv_card_eb_tt": {
-  "en": "#b Entrenchment: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nThe total weight of the actor's [concept_te_pa_pv_privilege]s, each scaled by its [concept_te_pa_pv_tenure]. Entrenchment makes the actor bolder and raises the Favor it settles at. It also makes the actor's requests and the revocation of a privilege cost more. At #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more, the actor is [concept_te_pa_pv_entitled].\\n\\n#b Burden: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nThe summed weight of the [Concept('concept_te_pa_pv_liability','Liabilities')] imposed on it against its will. It adds Grievance to a firm each year, and [Concept('concept_te_pa_militancy','militancy')] to an organization.",
-  "zh": "#b 稳固地位：#v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\n该势力所有[concept_te_pa_pv_privilege]的权重之和，各按其[concept_te_pa_pv_tenure]加权。稳固地位使该势力更大胆，并提高其好感趋向的水平，也使该势力的请求和特权的撤销代价更高。达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或以上时，该势力即为[concept_te_pa_pv_entitled]。\\n\\n#b 负担：#v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\n违背其意愿强加于它的[Concept('concept_te_pa_pv_liability','责任')]的权重之和。它每年为企业增加不满，并为组织增加[Concept('concept_te_pa_militancy','激进程度')]。"
+  "en": "#b Entrenchment: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nThe total weight of the actor's [concept_te_pa_pv_privilege]s, each scaled by its [concept_te_pa_pv_tenure]. Entrenchment makes the actor bolder and raises the Favor it settles at. It also makes the actor's requests and the revocation of a privilege cost more. Once Entrenchment times its size (#v [ScriptContainer.GetVariableValue('te_pa_r_pv_sz')|2]#!) reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!, the actor is [concept_te_pa_pv_entitled].\\n\\n#b Burden: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nThe summed weight of the [Concept('concept_te_pa_pv_liability','Liabilities')] imposed on it against its will. It adds Grievance to a firm each year, and [Concept('concept_te_pa_militancy','militancy')] to an organization.",
+  "zh": "#b 稳固地位：#v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\n该势力所有[concept_te_pa_pv_privilege]的权重之和，各按其[concept_te_pa_pv_tenure]加权。稳固地位使该势力更大胆，并提高其好感趋向的水平，也使该势力的请求和特权的撤销代价更高。稳固地位乘以其规模（#v [ScriptContainer.GetVariableValue('te_pa_r_pv_sz')|2]#!）达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!时，该势力即为[concept_te_pa_pv_entitled]。\\n\\n#b 负担：#v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\n违背其意愿强加于它的[Concept('concept_te_pa_pv_liability','责任')]的权重之和。它每年为企业增加不满，并为组织增加[Concept('concept_te_pa_militancy','激进程度')]。"
  },
  "te_pa_pv_card_om": {
   "en": "#N Entitled#!",
   "zh": "#N 骄纵#!"
  },
  "te_pa_pv_card_om_org_tt": {
-  "en": "#b Entitled#!\\nThe organization's [concept_te_pa_pv_entr] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more. The organization moves its Demand to the far end of what its movement wants, and turns down any counter in talks that drops the Demand. Every movement that stands against the Demand turns toward revolt, the more so as the organization's Entrenchment rises.",
-  "zh": "#b 骄纵#!\\n该组织的[concept_te_pa_pv_entr]达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或以上。该组织将其诉求推向其运动所求范围的最远端，并拒绝谈判中任何放弃该诉求的还价。每个反对该诉求的运动都会倾向于反叛，该组织的稳固地位越高越是如此。"
+  "en": "#b Entitled#!\\nThe organization's [concept_te_pa_pv_entr], multiplied by its size, is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more. The organization moves its Demand to the far end of what its movement wants, and turns down any counter in talks that drops the Demand. Every movement that stands against the Demand turns toward revolt, the more so as the organization's Entrenchment rises.",
+  "zh": "#b 骄纵#!\\n该组织的[concept_te_pa_pv_entr]乘以其规模，达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或以上。该组织将其诉求推向其运动所求范围的最远端，并拒绝谈判中任何放弃该诉求的还价。每个反对该诉求的运动都会倾向于反叛，该组织的稳固地位越高越是如此。"
  },
  "te_pa_pv_card_om_tt": {
-  "en": "#b Entitled#!\\nThe firm's [concept_te_pa_pv_entr] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more. The firm petitions for the law it wants even when a movement would rise against that law, and its pressure for the law counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! more. Refusing one of its petitions or revoking one of its privileges also raises its [concept_te_pa_grievance] by half its Entrenchment.",
-  "zh": "#b 骄纵#!\\n该企业的[concept_te_pa_pv_entr]达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或以上。即便有运动会因某项法律而起事，该企业仍会为它想要的法律请愿，其为该法律施加的压力多计#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#!。拒绝其一项请愿或撤销其一项特权，还会使其[concept_te_pa_grievance]增加其稳固地位的一半。"
+  "en": "#b Entitled#!\\nThe firm's [concept_te_pa_pv_entr], multiplied by its size, is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more. The firm petitions for the law it wants even when a movement would rise against that law, and its pressure for the law counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! more. Refusing one of its petitions or revoking one of its privileges also raises its [concept_te_pa_grievance] by half its Entrenchment.",
+  "zh": "#b 骄纵#!\\n该企业的[concept_te_pa_pv_entr]乘以其规模，达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或以上。即便有运动会因某项法律而起事，该企业仍会为它想要的法律请愿，其为该法律施加的压力多计#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#!。拒绝其一项请愿或撤销其一项特权，还会使其[concept_te_pa_grievance]增加其稳固地位的一半。"
  },
  "te_pa_pv_card_sub": {
   "en": "Privileges and Liabilities",
@@ -53852,8 +54164,8 @@
   "zh": "无"
  },
  "te_pa_pvg_over_v": {
-  "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] or more",
-  "zh": "是，当[concept_te_pa_pv_entr]达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或更高时"
+  "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] times size or more",
+  "zh": "是，当[concept_te_pa_pv_entr]乘以规模达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或更高时"
  },
  "te_pa_pvg_ovo_cells": {
   "en": "[Concept('concept_te_pa_cells','Cells')] ceiling",
@@ -54534,6 +54846,290 @@
  "te_pa_pvg_word_shut": {
   "en": "Unavailable",
   "zh": "不可用"
+ },
+ "te_pa_pz_afford_1_tt": {
+  "en": "Its [concept_te_pa_funds] above a year's upkeep pay for a level at the full price.",
+  "zh": "其超出一年维持费用的[concept_te_pa_funds]，足以按全价购买一个等级。"
+ },
+ "te_pa_pz_afford_2_tt": {
+  "en": "Its [concept_te_pa_funds] above a year's upkeep pay for a level at half price.",
+  "zh": "其超出一年维持费用的[concept_te_pa_funds]，足以按半价购买一个等级。"
+ },
+ "te_pa_pz_afford_3_tt": {
+  "en": "The government still owns a level here.",
+  "zh": "政府在此仍拥有一个等级。"
+ },
+ "te_pa_pz_afford_tt": {
+  "en": "The firm can take at least one level on these terms: on a sale, its [concept_te_pa_funds] above a year's upkeep pay for a level.",
+  "zh": "企业按这些条件至少能接手一个等级：若为出售，则其超出一年维持费用的[concept_te_pa_funds]足以购买一个等级。"
+ },
+ "te_pa_pz_all_btn": {
+  "en": "Choose All",
+  "zh": "全选"
+ },
+ "te_pa_pz_all_btn_tt": {
+  "en": "#b Choose All#!\\nChooses every building on the list, or clears the choice when every one is already chosen. The levels are filled in the list's order, as far as the firm's [concept_te_pa_funds] go on a sale.",
+  "zh": "#b 全选#!\\n选中列表中的每座建筑，若已全部选中，则清除选择。各等级按列表顺序填入，出售时以企业的[concept_te_pa_funds]所能承担的为限。"
+ },
+ "te_pa_pz_all_does_tt": {
+  "en": "Chooses every building on the list, or none.",
+  "zh": "选中列表中的每座建筑，或一座也不选。"
+ },
+ "te_pa_pz_amt_label": {
+  "en": "Levels",
+  "zh": "等级"
+ },
+ "te_pa_pz_amt_of": {
+  "en": "of #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_max')|0]#! the firm can take",
+  "zh": "企业最多可接手#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_max')|0]#!个"
+ },
+ "te_pa_pz_amt_tt": {
+  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by five, Ctrl-click to go to the fewest or the most.",
+  "zh": "#b 等级#!\\n要移交多少等级。按住Shift点击每次改变五个，按住Ctrl点击直接跳到最少或最多。"
+ },
+ "te_pa_pz_cf_disc": {
+  "en": "Sell [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] at a discount for @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!, and the firm earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor].",
+  "zh": "折价出售[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )]，售价@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!，企业获得#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#!点[concept_te_pa_favor]。"
+ },
+ "te_pa_pz_cf_grant": {
+  "en": "Grant [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )], and the firm earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor].",
+  "zh": "给予[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )]，企业获得#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#!点[concept_te_pa_favor]。"
+ },
+ "te_pa_pz_cf_sell": {
+  "en": "Sell [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] for @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!.",
+  "zh": "出售[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )]，售价@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!。"
+ },
+ "te_pa_pz_clear_btn": {
+  "en": "Clear All",
+  "zh": "清除全部"
+ },
+ "te_pa_pz_confirm_btn": {
+  "en": "Confirm",
+  "zh": "确认"
+ },
+ "te_pa_pz_confirm_btn_tt": {
+  "en": "#b Confirm#!\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)3' ), 'te_pa_pz_cf_grant', SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)2' ), 'te_pa_pz_cf_disc', 'te_pa_pz_cf_sell' ) )]\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]",
+  "zh": "#b 确认#!\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)3' ), 'te_pa_pz_cf_grant', SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)2' ), 'te_pa_pz_cf_disc', 'te_pa_pz_cf_sell' ) )]\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ },
+ "te_pa_pz_confirm_does_tt": {
+  "en": "The firm takes the levels on the terms chosen.",
+  "zh": "企业按所选条件接手这些等级。"
+ },
+ "te_pa_pz_disc_btn": {
+  "en": "Discount",
+  "zh": "折价"
+ },
+ "te_pa_pz_does_disc_tt": {
+  "en": "The firm buys the levels at half price. What would take the treasury past its gold reserve limit goes to the [concept_investment_pool] instead.",
+  "zh": "企业按半价购入这些等级。会使国库超出黄金储备上限的部分，将转入[concept_investment_pool]。"
+ },
+ "te_pa_pz_does_grant_tt": {
+  "en": "The firm is given the levels.",
+  "zh": "这些等级无偿交给企业。"
+ },
+ "te_pa_pz_does_market_tt": {
+  "en": "The firm buys the levels at the full price. What would take the treasury past its gold reserve limit goes to the [concept_investment_pool] instead.",
+  "zh": "企业按全价购入这些等级。会使国库超出黄金储备上限的部分，将转入[concept_investment_pool]。"
+ },
+ "te_pa_pz_fewer_tt": {
+  "en": "At least one level is chosen.",
+  "zh": "至少选中一个等级。"
+ },
+ "te_pa_pz_gone_tt": {
+  "en": "The firm and every chosen building's state are still ours.",
+  "zh": "企业以及每座所选建筑所在的地区仍归我们所有。"
+ },
+ "te_pa_pz_grant_btn": {
+  "en": "Grant",
+  "zh": "批准"
+ },
+ "te_pa_pz_heading": {
+  "en": "Privatize to This Firm",
+  "zh": "私有化给该企业"
+ },
+ "te_pa_pz_heading_tt": {
+  "en": "#b Privatize to This Firm#!\\nSell or give this firm levels our government owns in buildings of its types: at the full price, at half, or free for more [concept_te_pa_favor]. The building keeps its workers, production methods and cash reserves.",
+  "zh": "#b 私有化给该企业#!\\n将我国政府在该企业类型建筑中所拥有的等级出售或赠予该企业：按全价、按半价，或无偿赠予以换取更多[concept_te_pa_favor]。建筑保留其工人、生产方式和现金储备。"
+ },
+ "te_pa_pz_l_n_levels": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! government levels",
+  "zh": "#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#!个政府等级"
+ },
+ "te_pa_pz_law_tt": {
+  "en": "Not under $law_cooperative_ownership$, which collectivizes private holdings.",
+  "zh": "$law_cooperative_ownership$下不可进行，该法律会将私人持有的资产集体化。"
+ },
+ "te_pa_pz_less_btn_tt": {
+  "en": "#b Fewer Levels#!\\nShift-click: five fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
+  "zh": "#b 减少等级#!\\n按住Shift点击：减少五个。按住Ctrl点击：减到一个。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+ },
+ "te_pa_pz_line_tt": {
+  "en": "#b [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!\\nOur government owns #v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! of its #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! levels. A level sells for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]#!, what private investors would pay to privatize it.\\n[GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]",
+  "zh": "#b [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!\\n我国政府拥有其#v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#!个等级中的#v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#!个。每个等级售价@money!#v [ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]#!，即私人投资者为将其私有化所愿支付的价格。\\n[GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_pz_list_btn": {
+  "en": "Privatize",
+  "zh": "私有化"
+ },
+ "te_pa_pz_list_btn_tt": {
+  "en": "#b Privatize#!\\nChoose government buildings of this firm's types to sell or give it.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "zh": "#b 私有化#!\\n选择该企业类型的政府建筑，出售或赠予给它。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_pz_list_does_tt": {
+  "en": "Lists the buildings this firm could take over.",
+  "zh": "列出该企业可接手的建筑。"
+ },
+ "te_pa_pz_market_btn": {
+  "en": "Sell",
+  "zh": "出售"
+ },
+ "te_pa_pz_more_btn_tt": {
+  "en": "#b More Levels#!\\nShift-click: five more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
+  "zh": "#b 增加等级#!\\n按住Shift点击：增加五个。按住Ctrl点击：增至企业可接手的最大数量。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+ },
+ "te_pa_pz_more_tt": {
+  "en": "The firm can take another level on these terms.",
+  "zh": "企业可按这些条件再接手一个等级。"
+ },
+ "te_pa_pz_none": {
+  "en": "Our government owns no levels it could hand to this firm: none in buildings of its types, or only where levels are queued for construction.",
+  "zh": "我国政府没有可移交给该企业的等级：其类型的建筑中没有，或仅在有等级正排队建造的地方才有。"
+ },
+ "te_pa_pz_one_gov_level": {
+  "en": "a government level",
+  "zh": "一个政府等级"
+ },
+ "te_pa_pz_one_level": {
+  "en": "a level",
+  "zh": "一个等级"
+ },
+ "te_pa_pz_pick_does_tt": {
+  "en": "Adds this building to the transfer, or takes it out if it is already in.",
+  "zh": "将这座建筑加入转让，若已加入则将其移出。"
+ },
+ "te_pa_pz_pick_tt": {
+  "en": "At least one building is chosen.",
+  "zh": "至少选中一座建筑。"
+ },
+ "te_pa_pz_pop_intro": {
+  "en": "The building keeps its workers, production methods and cash reserves.",
+  "zh": "建筑保留其工人、生产方式和现金储备。"
+ },
+ "te_pa_pz_pop_pick_hint": {
+  "en": "Choose one or more buildings to set the terms. Click a chosen building again to leave it out.",
+  "zh": "选择一座或多座建筑以确定条款。再次点击已选中的建筑可将其排除。"
+ },
+ "te_pa_pz_pop_sites": {
+  "en": "Government Buildings",
+  "zh": "政府建筑"
+ },
+ "te_pa_pz_pop_sites_tt": {
+  "en": "#b Government Buildings#!\\nBuildings of this firm's types in our states where our government owns levels. A building is grayed if it can't be offered: it has levels queued for construction, which would be finished as the government's, our government owns more than #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_g_max')|0]#! of its levels, or private owners at home hold #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_f_max')|0]#! or more.",
+  "zh": "#b 政府建筑#!\\n我国各地区中该企业类型的建筑，且我国政府在其中拥有等级。建筑呈灰色表示无法提供：它有正排队建造的等级（这些等级会作为政府的等级建成）、我国政府拥有其超过#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_g_max')|0]#!个等级，或国内私人所有者持有#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_f_max')|0]#!个或以上。"
+ },
+ "te_pa_pz_pop_terms": {
+  "en": "Terms",
+  "zh": "条款"
+ },
+ "te_pa_pz_pop_title": {
+  "en": "Privatize to [GetPlayer.MakeScope.Var('te_pa_pz_open_firm').GetCompany.GetNameNoFormatting]",
+  "zh": "私有化给[GetPlayer.MakeScope.Var('te_pa_pz_open_firm').GetCompany.GetNameNoFormatting]"
+ },
+ "te_pa_pz_pv_favor_l": {
+  "en": "[concept_te_pa_favor] earned",
+  "zh": "获得的[concept_te_pa_favor]"
+ },
+ "te_pa_pz_pv_favor_tt": {
+  "en": "#b Favor Earned#!\\nThe firm earns [concept_te_pa_favor] for the levels it is given or sold at a discount.",
+  "zh": "#b 获得的好感#!\\n企业因获赠或折价购得的等级而获得[concept_te_pa_favor]。"
+ },
+ "te_pa_pz_pv_free_v": {
+  "en": "#v Nothing#!",
+  "zh": "#v 无#!"
+ },
+ "te_pa_pz_pv_n_levels": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k')|0]#! levels",
+  "zh": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k')|0]#!个等级"
+ },
+ "te_pa_pz_pv_pays_l": {
+  "en": "Firm pays",
+  "zh": "企业支付"
+ },
+ "te_pa_pz_pv_pays_tt": {
+  "en": "#b Firm Pays#!\\nFrom its [concept_te_pa_funds] above a year's upkeep: @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_room')|K]#! it can spend.",
+  "zh": "#b 企业支付#!\\n来自其超出一年维持费用的[concept_te_pa_funds]：它可动用@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_room')|K]#!。"
+ },
+ "te_pa_pz_pv_pool_l": {
+  "en": "To our [concept_investment_pool]",
+  "zh": "转入我国[concept_investment_pool]"
+ },
+ "te_pa_pz_pv_pool_tt": {
+  "en": "Our treasury can hold @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_treasury_room')|K]#! more before it reaches its gold reserve limit, and money over the limit would be lost. What doesn't fit goes to the investment pool instead.",
+  "zh": "我国国库在达到黄金储备上限前还能容纳@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_treasury_room')|K]#!，超出上限的钱会损失。放不下的部分改为转入投资池。"
+ },
+ "te_pa_pz_pv_treasury_full_v": {
+  "en": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_t')|K]#! #weak (full)#!",
+  "zh": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_t')|K]#! #weak （已满）#!"
+ },
+ "te_pa_pz_pv_treasury_l": {
+  "en": "To our treasury",
+  "zh": "转入我国国库"
+ },
+ "te_pa_pz_pv_treasury_none_v": {
+  "en": "#weak Nothing (full)#!",
+  "zh": "#weak 无（已满）#!"
+ },
+ "te_pa_pz_pv_treasury_tt": {
+  "en": "#b To Our Treasury#!\\nOur treasury can hold @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_treasury_room')|K]#! more before it reaches its gold reserve limit.",
+  "zh": "#b 转入我国国库#!\\n我国国库在达到黄金储备上限前还能容纳@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_treasury_room')|K]#!。"
+ },
+ "te_pa_pz_site_blocked": {
+  "en": ", #weak can't be offered (hover for why)#!",
+  "zh": "，#weak 无法提供（悬停查看原因）#!"
+ },
+ "te_pa_pz_site_levels": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! levels[SelectLocalization( ScriptContainer.HasVariable('te_pa_pz_on'), 'te_pa_pz_site_taking', SelectLocalization( ScriptContainer.HasVariable('te_pa_pz_why'), 'te_pa_pz_site_blocked', 'te_pa_empty' ) )]",
+  "zh": "共#v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#!个等级中的#v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#!个[SelectLocalization( ScriptContainer.HasVariable('te_pa_pz_on'), 'te_pa_pz_site_taking', SelectLocalization( ScriptContainer.HasVariable('te_pa_pz_why'), 'te_pa_pz_site_blocked', 'te_pa_empty' ) )]"
+ },
+ "te_pa_pz_site_name": {
+  "en": "[ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_pz_state').GetState.GetName]",
+  "zh": "[ScriptContainer.GetCustom('te_pa_pz_bt_name')]（[ScriptContainer.MakeScope.Var('te_pa_pz_state').GetState.GetName]）"
+ },
+ "te_pa_pz_site_price": {
+  "en": "@money![ScriptContainer.GetVariableValue('te_pa_pz_cost')|K] a level",
+  "zh": "@money![ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]每个等级"
+ },
+ "te_pa_pz_site_taking": {
+  "en": ", handing over #v [ScriptContainer.GetVariableValue('te_pa_pz_pl_k')|0]#!",
+  "zh": "，移交#v [ScriptContainer.GetVariableValue('te_pa_pz_pl_k')|0]#!个"
+ },
+ "te_pa_pz_tier_1_tt": {
+  "en": "#b Sell#!\\nThe firm pays the full price, what private investors would pay to privatize the levels. It earns no [concept_te_pa_favor].\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
+  "zh": "#b 出售#!\\n企业支付全价，即私人投资者为将这些等级私有化所愿支付的价格。它不获得[concept_te_pa_favor]。\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+ },
+ "te_pa_pz_tier_2_tt": {
+  "en": "#b Discount#!\\nThe firm pays half price and earns [concept_te_pa_favor] for what it doesn't pay, measured against its [concept_te_pa_funds] cap: a gift worth the whole cap earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_fv_per_cap')|0]#!. The price is the same all game while firms grow, so a level earns a large firm less Favor than a small one, and less later in the game.\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]",
+  "zh": "#b 折价#!\\n企业支付半价，并因未支付的部分而获得[concept_te_pa_favor]，以其[concept_te_pa_funds]上限为基准：价值等于整个上限的赠予可获得#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_fv_per_cap')|0]#!。游戏中企业成长期间价格保持不变，因此一个等级给大企业带来的好感比给小企业的少，在游戏后期也更少。\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+ },
+ "te_pa_pz_tier_3_tt": {
+  "en": "#b Grant#!\\nThe firm pays nothing and earns [concept_te_pa_favor] for what it doesn't pay, measured against its [concept_te_pa_funds] cap: a gift worth the whole cap earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_fv_per_cap')|0]#!. The price is the same all game while firms grow, so a level earns a large firm less Favor than a small one, and less later in the game.\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]",
+  "zh": "#b 赠予#!\\n企业无需支付，并因未支付的部分而获得[concept_te_pa_favor]，以其[concept_te_pa_funds]上限为基准：价值等于整个上限的赠予可获得#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_fv_per_cap')|0]#!。游戏中企业成长期间价格保持不变，因此一个等级给大企业带来的好感比给小企业的少，在游戏后期也更少。\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+ },
+ "te_pa_pz_tier_does_tt": {
+  "en": "Sets the terms.",
+  "zh": "设定条款。"
+ },
+ "te_pa_pz_why_1_tt": {
+  "en": "No levels of it are queued for construction: they would be finished as the government's.",
+  "zh": "没有该建筑的等级在排队建造：它们会作为政府的等级建成。"
+ },
+ "te_pa_pz_why_2_tt": {
+  "en": "Our government owns no more than #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_g_max')|0]#! of its levels.",
+  "zh": "我国政府拥有其等级不超过#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_g_max')|0]#!个。"
+ },
+ "te_pa_pz_why_3_tt": {
+  "en": "Private owners at home hold fewer than #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_f_max')|0]#! of its levels (they hold #v [ScriptContainer.GetVariableValue('te_pa_pz_priv')|0]#!).",
+  "zh": "国内私人所有者持有其等级不足#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_f_max')|0]#!个（他们持有#v [ScriptContainer.GetVariableValue('te_pa_pz_priv')|0]#!个）。"
  },
  "te_pa_reason_11": {
   "en": "[ScriptContainer.GetCustom('te_pa_row_reason_good')] costs [ScriptContainer.GetVariableValue('te_pa_r_reason_val')|0%] more than its base price",
@@ -55763,6 +56359,10 @@
   "en": " (the state could sign no $corporate_concessions$ treaty there now, and would not press a play for one)",
   "zh": "（本国此时无法在当地签署$corporate_concessions$条约，也不会推动为此发动外交博弈）"
  },
+ "te_pa_why_26": {
+  "en": " (it had put this off twice already)",
+  "zh": "（此前已被搁置两次）"
+ },
  "te_pa_why_3": {
   "en": " (the government's stance on antitrust)",
   "zh": "（政府对反垄断的立场）"
@@ -55806,6 +56406,34 @@
  "te_pa_why_9": {
   "en": " (a government hostile to its owners)",
   "zh": "（敌视其所有者的政府）"
+ },
+ "te_pa_wk_concept_some": {
+  "en": "\\nSpent through firms' works over the last year: @money!#v [Country.MakeScope.Var('te_pa_wk_pool_y').GetValue|K]#!, from the [concept_investment_pool].",
+  "zh": "\\n过去一年通过各企业的工程花费：@money!#v [Country.MakeScope.Var('te_pa_wk_pool_y').GetValue|K]#!，来自[concept_investment_pool]。"
+ },
+ "te_pa_wk_hq_input": {
+  "en": "Works: Construction Bought",
+  "zh": "工程：购入建造力"
+ },
+ "te_pa_wk_hq_input_desc": {
+  "en": "This headquarters buys the construction its firm's Build Works use.",
+  "zh": "该总部购买其企业的建设工程所用的建造力。"
+ },
+ "te_pa_wk_hq_output": {
+  "en": "Works: Investment Returned",
+  "zh": "工程：投资回流"
+ },
+ "te_pa_wk_hq_output_desc": {
+  "en": "This headquarters makes $works_investment$, which pays back the construction it buys for its firm's Build Works.",
+  "zh": "该总部生产$works_investment$，用以偿还其为企业的建设工程购入的建造力。"
+ },
+ "te_pa_wk_line": {
+  "en": "Works under way: a level of #v [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#! in #v [ScriptContainer.MakeScope.Var('te_pa_r_wk_st').GetState.GetName]#!, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_wk_left')|0]#! months left",
+  "zh": "进行中的工程：#v [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!在#v [ScriptContainer.MakeScope.Var('te_pa_r_wk_st').GetState.GetName]#!的一个等级，还剩#v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_wk_left')|0]#!个月"
+ },
+ "te_pa_wk_line_tt": {
+  "en": "#b Build Works#!\\nThe firm is building a level it will own, paid 10% from its [concept_te_pa_funds] (15% while $te_pa_posture_restrained$) and the rest from the [concept_investment_pool]. While the works run, its headquarters buys the construction they use, and its output of $works_investment$ pays that purchase back. The level is placed when the works end, if the state can still take it. If it can't, or the state changes hands, the works stop and the money not yet spent goes back.",
+  "zh": "#b 建设工程#!\\n企业正在建造一个将归其所有的等级，10%来自其[concept_te_pa_funds]（处于$te_pa_posture_restrained$时为15%），其余来自[concept_investment_pool]。工程进行期间，其总部购买工程所用的建造力，其$works_investment$产出用来偿还这笔购买。工程结束时，若该地区仍能容纳，该等级即告落成。若不能，或该地区易主，工程便会停止，尚未花费的钱会退回。"
  },
  "te_pa_word_firm": {
   "en": "firm",
@@ -59696,8 +60324,8 @@
   "zh": "联合国国际秩序"
  },
  "un_hist_chart_auth_legend": {
-  "en": "#lore 0-100, sampled monthly#!",
-  "zh": "#lore 0至100，每月取样#!"
+  "en": "#lore 0-100, one bar a year#!",
+  "zh": "#lore 0-100，每年一根柱#!"
  },
  "un_hist_chart_auth_title": {
   "en": "UN Authority",

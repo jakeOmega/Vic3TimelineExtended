@@ -3716,12 +3716,24 @@
   "de": "Privat kauft"
  },
  "TE_CM_STAT_PRIVATE_TT": {
-  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
-  "de": "#header Privatbau#!\\nInvestoren kaufen Bau für private Projekte aus dem [concept_investment_pool]: jede Woche ein Vierundzwanzigstel davon, bis zu dem, was die private Warteschlange nutzen kann, was sich bei etwa dem wöchentlichen Einkommen des Fonds einpendelt.\\n\\nDer private Anteil der Baupunkte folgt jede Woche den staatlichen und privaten Einkäufen, nicht Ihrem Wirtschaftssystem-[concept_law]."
+  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\nThe private queue can use: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! per week\\n\\nWhat a full private queue can't use goes to the government queue, and the market buys that much less for it the next week.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
+  "de": "#header Privatbau#!\\nInvestoren kaufen Bau für private Projekte aus dem [concept_investment_pool]: jede Woche ein Vierundzwanzigstel davon, bis zu dem, was die private Warteschlange nutzen kann, was sich bei etwa dem wöchentlichen Einkommen des Fonds einpendelt.\\nDie private Warteschlange kann nutzen: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! pro Woche\\n\\nWas eine volle private Warteschlange nicht nutzen kann, geht an die staatliche Warteschlange, und der Markt kauft dafür in der nächsten Woche entsprechend weniger.\\n\\nDer private Anteil der Baupunkte folgt jede Woche den staatlichen und privaten Einkäufen, nicht dem [concept_law] des eigenen Wirtschaftssystems."
  },
  "TE_CM_STAT_PRIVATE_VALUE": {
   "en": "$TE_CM_FIG_PRIVATE_USE$ a week (#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_share')|0]%#! of points)",
   "de": "$TE_CM_FIG_PRIVATE_USE$ pro Woche (#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_share')|0]%#! der Punkte)"
+ },
+ "TE_CM_STAT_TREASURY": {
+  "en": "Treasury pays",
+  "de": "Staatskasse zahlt"
+ },
+ "TE_CM_STAT_TREASURY_TT": {
+  "en": "#header The Treasury's Construction Bill#!\\nWhat the treasury pays for construction each week, the Construction Goods line of your budget. The [concept_investment_pool] pays for the private queue.\\nThe government queue used: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_government_points_used')|1]#! per week\\n\\nThis can be more than your purchase. Construction the private queue can't use goes to the government queue, and the treasury pays for it at the price where it is built.",
+  "de": "#header Die Bauabrechnung der Staatskasse#!\\nWas die Staatskasse jede Woche für Bau bezahlt, die Zeile Bauwaren im eigenen Haushalt. Der [concept_investment_pool] bezahlt die private Warteschlange.\\nGenutzte staatliche Warteschlange: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_government_points_used')|1]#! pro Woche\\n\\nDas kann mehr sein als der eigene Einkauf. Bau, den die private Warteschlange nicht nutzen kann, geht an die staatliche Warteschlange, und die Staatskasse bezahlt ihn zum Preis, zu dem er gebaut wird."
+ },
+ "TE_CM_STAT_TREASURY_VALUE": {
+  "en": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#! a week",
+  "de": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#! pro Woche"
  },
  "TE_DC_HOW_IT_WORKS": {
   "en": "How Construction Works",
@@ -3878,10 +3890,6 @@
  "TE_INFAMY_STRAIT_SHORE_SHARE": {
   "en": "Share of the [concept_state] taken",
   "de": "Anteil des [Concept('concept_state', 'Staates')], der genommen wird"
- },
- "TE_STATE_ANTIMATTER_TT": {
-  "en": "#bold [concept_antimatter_facility] Slots#!\\nIn Use: #v [State.GetOwner.MakeScope.ScriptValue('antimatter_points_consumed')|0]#!\\nReserved, queued levels included: #v [State.GetOwner.MakeScope.ScriptValue('antimatter_points_reserved')|0]#!\\nEach [concept_antimatter_facility] level gives the whole country #v 5#! slots for Antimatter Engines and Warhead Plants.",
-  "de": "#bold [concept_antimatter_facility]-Plätze#!\\nIn Gebrauch: #v [State.GetOwner.MakeScope.ScriptValue('antimatter_points_consumed')|0]#!\\nReserviert, einschließlich Stufen in der Warteschlange: #v [State.GetOwner.MakeScope.ScriptValue('antimatter_points_reserved')|0]#!\\nJede Stufe der [concept_antimatter_facility] gibt dem ganzen Land #v 5#! Plätze für Antimaterie-Triebwerke und Sprengkopfanlagen."
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -10814,6 +10822,10 @@
  "decol_support_cooldown_tt": {
   "en": "No $decol_support_colonial_empire$ pact with [SCOPE.sCountry('target_country').GetName] has been broken in the last year",
   "de": "Im letzten Jahr wurde kein Pakt „$decol_support_colonial_empire$“ mit [SCOPE.sCountry('target_country').GetAltName('DAT')] gebrochen"
+ },
+ "decol_support_loyalty_modifier": {
+  "en": "Colonial Support from Overlord",
+  "de": "Koloniale Unterstützung vom Suzerän"
  },
  "decol_support_reputation_modifier": {
   "en": "Backing Colonial Rule",
@@ -18140,16 +18152,16 @@
   "de": "Die Welt hat sich um 0,1 °C erwärmt, oder bei Ihnen gilt [GetLawType('law_fossil_expansion_moratorium').GetName] oder [GetLawType('law_managed_fossil_phaseout').GetName]"
  },
  "gw_hist_chart_share_legend": {
-  "en": "#lore per cent of world annual emissions - steps each January#!",
-  "de": "#lore Prozent der weltweiten Jahresemissionen – ändert sich jeden Januar#!"
+  "en": "#lore per cent of world annual emissions, one bar a year#!",
+  "de": "#lore Prozent der weltweiten Jahresemissionen, ein Balken pro Jahr#!"
  },
  "gw_hist_chart_share_title": {
   "en": "Our Share of World Emissions",
   "de": "Unser Anteil an den weltweiten Emissionen"
  },
  "gw_hist_chart_temp_legend": {
-  "en": "#lore °C above pre-industrial, 0-4 - steps each January#!",
-  "de": "#lore °C über vorindustriellem Niveau, 0–4 – ändert sich jeden Januar#!"
+  "en": "#lore °C above pre-industrial, 0-4, one bar a year#!",
+  "de": "#lore °C über vorindustriellem Niveau, 0–4, ein Balken pro Jahr#!"
  },
  "gw_hist_chart_temp_title": {
   "en": "Global Temperature",
@@ -21260,8 +21272,8 @@
   "de": "\\n\\nDemontage: noch #v [Country.MakeScope.ScriptValue('nd_disp_dismantle_months_left')|0]#! Monate, in diesem Monat werden #v [Country.MakeScope.ScriptValue('nd_disp_dismantle_per_month')|0]#! Sprengköpfe demontiert."
  },
  "nd_taboo_hist_legend": {
-  "en": "#lore 0-100, sampled monthly#!",
-  "de": "#lore 0–100, monatlich erfasst#!"
+  "en": "#lore 0-100, the year's lowest month, one bar a year#!",
+  "de": "#lore 0–100, der niedrigste Monat des Jahres, ein Balken pro Jahr#!"
  },
  "nd_taboo_hist_target_legend": {
   "en": "#lore where the world's state was pulling it, 0-100#!",
@@ -21274,6 +21286,10 @@
  "nd_taboo_hist_title": {
   "en": "The Nuclear Taboo",
   "de": "Das Nukleare Tabu"
+ },
+ "nd_taboo_hist_tt_row": {
+  "en": "$nd_taboo_hist_title$: #v [ScriptContainer.GetVariableValue('te_hist_v_nd_taboo')|1]#!, the year's lowest",
+  "de": "$nd_taboo_hist_title$: #v [ScriptContainer.GetVariableValue('te_hist_v_nd_taboo')|1]#!, der niedrigste Wert des Jahres"
  },
  "nd_taboo_last_use_before": {
   "en": "Nuclear weapons have been used in war.",
@@ -23703,9 +23719,13 @@
   "en": "World Crises",
   "de": "Weltkrisen"
  },
+ "nd_wc_back_intro": {
+  "en": "#bold Back the threat:#! we add our own arsenal to [SCOPE.sCountry('nd_wc_row_issuer').GetNameNoFlag]'s demand on [SCOPE.sCountry('nd_wc_back_target').GetNameNoFlag].",
+  "de": "#bold Die Drohung unterstützen:#! Wir fügen unser eigenes Arsenal der Forderung [SCOPE.sCountry('nd_wc_row_issuer').GetAltNameNoFlag('GEN')] an [SCOPE.sCountry('nd_wc_back_target').GetAltNameNoFlag('AKK')] hinzu."
+ },
  "nd_wc_btn_back": {
-  "en": "Back",
-  "de": "Zurück"
+  "en": "Back threat",
+  "de": "Drohung unterstützen"
  },
  "nd_wc_btn_withdraw": {
   "en": "Withdraw",
@@ -23730,6 +23750,10 @@
  "nd_wc_detail_dispute": {
   "en": "Dispute: #v [THIS.GetCountry.GetCustom('nd_crisis_dispute_word')]#!",
   "de": "Streitpunkt: #v [THIS.GetCountry.GetCustom('nd_crisis_dispute_word')]#!"
+ },
+ "nd_wc_detail_guarantee": {
+  "en": "[SCOPE.sCountry('nd_wc_ben').GetName] is at war with [SCOPE.sCountry('nd_wc_target').GetNameNoFlag] or faces it in a diplomatic play. [THIS.GetCountry.GetNameNoFlag] is not a party itself, but it protects [SCOPE.sCountry('nd_wc_ben').GetNameNoFlag] with a $nuclear_guarantee$ or its nuclear umbrella, so it can make the threat on that country's behalf.",
+  "de": "[SCOPE.sCountry('nd_wc_ben').GetAltName('NOM')|U] befindet sich im Krieg mit [SCOPE.sCountry('nd_wc_target').GetAltNameNoFlag('DAT')] oder steht ihm in einem Diplomatiespiel gegenüber. [THIS.GetCountry.GetAltNameNoFlag('NOM')|U] ist selbst keine Partei, schützt aber [SCOPE.sCountry('nd_wc_ben').GetAltNameNoFlag('AKK')] mit $nuclear_guarantee$ oder seinem Nuklearschirm, sodass es die Drohung im Namen dieses Landes aussprechen kann."
  },
  "nd_wc_detail_parties": {
   "en": "#bold [THIS.GetCountry.GetName]#! threatens #bold [SCOPE.sCountry('nd_wc_target').GetName]#!",
@@ -23762,6 +23786,58 @@
  "nd_wc_head_stage": {
   "en": "Stage",
   "de": "Stufe"
+ },
+ "nd_wc_over_1": {
+  "en": "Over a diplomatic play between them",
+  "de": "Wegen eines Diplomatiespiels zwischen ihnen"
+ },
+ "nd_wc_over_10": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s orbital battlestation",
+  "de": "Wegen der orbitalen Kampfstation [SCOPE.sCountry('nd_wc_over_target').GetAltNameNoFlag('GEN')]"
+ },
+ "nd_wc_over_2": {
+  "en": "Over the war between them",
+  "de": "Wegen des Krieges zwischen ihnen"
+ },
+ "nd_wc_over_3": {
+  "en": "Defending [SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag], which it guarantees",
+  "de": "Zur Verteidigung [SCOPE.sCountry('nd_wc_over_ben').GetAltNameNoFlag('GEN')] unter seiner Garantie"
+ },
+ "nd_wc_over_3_umbrella": {
+  "en": "Defending its subject [SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag]",
+  "de": "Zur Verteidigung [SCOPE.sCountry('nd_wc_over_ben').GetAltNameNoFlag('GEN')], seines Klientellands"
+ },
+ "nd_wc_over_4": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s weapons program",
+  "de": "Wegen des Waffenprogramms [SCOPE.sCountry('nd_wc_over_target').GetAltNameNoFlag('GEN')]"
+ },
+ "nd_wc_over_5": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s forces on alert",
+  "de": "Wegen der Alarmbereitschaft der Streitkräfte [SCOPE.sCountry('nd_wc_over_target').GetAltNameNoFlag('GEN')]"
+ },
+ "nd_wc_over_6": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s nuclear strike on it",
+  "de": "Wegen des Nuklearschlags [SCOPE.sCountry('nd_wc_over_target').GetAltNameNoFlag('GEN')] gegen es"
+ },
+ "nd_wc_over_6_ben": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s nuclear strike on [SCOPE.sCountry('nd_wc_over_ben').GetNameNoFlag]",
+  "de": "Wegen des Nuklearschlags [SCOPE.sCountry('nd_wc_over_target').GetAltNameNoFlag('GEN')] gegen [SCOPE.sCountry('nd_wc_over_ben').GetAltNameNoFlag('AKK')]"
+ },
+ "nd_wc_over_7": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s nuclear forces near its borders",
+  "de": "Wegen der Nuklearstreitkräfte [SCOPE.sCountry('nd_wc_over_target').GetAltNameNoFlag('GEN')] nahe seiner Grenzen"
+ },
+ "nd_wc_over_8": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s claims on its land",
+  "de": "Wegen der Ansprüche [SCOPE.sCountry('nd_wc_over_target').GetAltNameNoFlag('GEN')] auf sein Land"
+ },
+ "nd_wc_over_9": {
+  "en": "Over [SCOPE.sCountry('nd_wc_over_target').GetNameNoFlag]'s covert operations against it",
+  "de": "Wegen der Verdeckten Operationen [SCOPE.sCountry('nd_wc_over_target').GetAltNameNoFlag('GEN')] gegen es"
+ },
+ "nd_wc_withdraw_intro": {
+  "en": "#bold Withdraw:#! we stop backing [SCOPE.sCountry('nd_wc_row_issuer').GetNameNoFlag]'s demand on [SCOPE.sCountry('nd_wc_back_target').GetNameNoFlag].",
+  "de": "#bold Zurückziehen:#! Wir hören auf, die Forderung [SCOPE.sCountry('nd_wc_row_issuer').GetAltNameNoFlag('GEN')] an [SCOPE.sCountry('nd_wc_back_target').GetAltNameNoFlag('AKK')] zu unterstützen."
  },
  "nd_weapons_accident_contamination": {
   "en": "Weapons Accident Contamination",
@@ -24230,6 +24306,10 @@
  "prestige_good_advanced_weaponry": {
   "en": "Cutting-Edge Armaments",
   "de": "Waffentechnik der Spitzenklasse"
+ },
+ "prestige_good_containment_grade_antimatter": {
+  "en": "Containment-Grade Antimatter",
+  "de": "Antimaterie in Eindämmungsgüte"
  },
  "prestige_good_generic_advanced_materials": {
   "en": "High-Performance Materials",
@@ -26250,6 +26330,10 @@
  "sr_ebase_auto_on_tt": {
   "en": "Assign for the most profit again. Our assignments are dropped. Each month, up to #v [GetPlayer.MakeScope.ScriptValue('sr_eb_pace')|0]#! levels move from the site that earns the least a level to the one that earns the most, while the gain is worth a move.",
   "de": "Wieder für den höchsten Gewinn zuweisen. Unsere Zuweisungen entfallen. Jeden Monat wechseln bis zu #v [GetPlayer.MakeScope.ScriptValue('sr_eb_pace')|0]#! Stufen vom Standort, der je Stufe am wenigsten einbringt, zu dem, der am meisten einbringt, solange sich der Gewinn für einen Wechsel lohnt."
+ },
+ "sr_ebase_mix_antimatter_penalty": {
+  "en": "Extraplanetary Mine Ground",
+  "de": "Boden der Außerplanetaren Mine"
  },
  "sr_ebase_mix_copper_bonus": {
   "en": "Extraplanetary Mine Ground",
@@ -28355,6 +28439,14 @@
   "en": "Strategic Reserve Ammunition Release",
   "de": "Strategische Reserve: Munitionsfreigabe"
  },
+ "st_res_antimatter_store_flow": {
+  "en": "Strategic Reserve $antimatter$ Intake",
+  "de": "Zufluss von $antimatter$ in die Strategische Reserve"
+ },
+ "st_res_antimatter_withdraw_flow": {
+  "en": "Strategic Reserve $antimatter$ Release",
+  "de": "Abgabe von $antimatter$ aus der Strategischen Reserve"
+ },
  "st_res_artillery_store_flow": {
   "en": "Strategic Reserve Artillery Intake",
   "de": "Strategische Reserve: Artilleriezufuhr"
@@ -28422,6 +28514,10 @@
  "st_res_hist_tt_ammunition_row": {
   "en": "Filled: #v [ScriptContainer.GetVariableValue('te_hist_v_st_res_ammunition')|0]%#!",
   "de": "Gefüllt: #v [ScriptContainer.GetVariableValue('te_hist_v_st_res_ammunition')|0]%#!"
+ },
+ "st_res_hist_tt_antimatter_row": {
+  "en": "Filled: #v [ScriptContainer.GetVariableValue('te_hist_v_st_res_antimatter')|0]%#!",
+  "de": "Gefüllt: #v [ScriptContainer.GetVariableValue('te_hist_v_st_res_antimatter')|0]%#!"
  },
  "st_res_hist_tt_artillery_row": {
   "en": "Filled: #v [ScriptContainer.GetVariableValue('te_hist_v_st_res_artillery')|0]%#!",
@@ -28502,6 +28598,14 @@
  "st_res_ov_held_ammunition_full": {
   "en": "@ammunition! Ammunition: full",
   "de": "@ammunition! Munition: voll"
+ },
+ "st_res_ov_held_antimatter_empty": {
+  "en": "@antimatter! $antimatter$: empty, with a release set",
+  "de": "@antimatter! $antimatter$: leer, Freigabe festgelegt"
+ },
+ "st_res_ov_held_antimatter_full": {
+  "en": "@antimatter! $antimatter$: full",
+  "de": "@antimatter! $antimatter$: voll"
  },
  "st_res_ov_held_artillery_empty": {
   "en": "@artillery! Artillery: empty, with a release set",
@@ -29014,6 +29118,54 @@
  "st_res_row_ammunition_stock_tt": {
   "en": "#bold Stored:#! $st_res_row_ammunition_stored_fig$ / $st_res_row_ammunition_capacity_fig$ ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_ammunition_fill_pct')|0]%)\\n$st_res_row_stock_markers_tt$",
   "de": "#bold Gelagert:#! $st_res_row_ammunition_stored_fig$ / $st_res_row_ammunition_capacity_fig$ ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_ammunition_fill_pct')|0]%)\\n$st_res_row_stock_markers_tt$"
+ },
+ "st_res_row_antimatter_auto_tooltip": {
+  "en": "#bold [concept_st_res_policy]:#! $st_res_row_antimatter_policy$\\n$st_res_row_antimatter_policy_reason$\\n#italic Click to show or hide its settings.#!",
+  "de": "#bold [concept_st_res_policy]:#! $st_res_row_antimatter_policy$\\n$st_res_row_antimatter_policy_reason$\\n#italic Klicken, um die Einstellungen ein- oder auszublenden.#!"
+ },
+ "st_res_row_antimatter_decay": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_annual_decay_rate')|%0]/yr ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_weekly_decay')|0]/wk)",
+  "de": "[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_annual_decay_rate')|%0]/Jahr ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_weekly_decay')|0]/Woche)"
+ },
+ "st_res_row_antimatter_decay_tt": {
+  "en": "#bold Decay:#! [JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_st_res_antimatter_decay_add')] of the stockpile a year",
+  "de": "#bold Schwund:#! [JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_st_res_antimatter_decay_add')] des Bestands pro Jahr"
+ },
+ "st_res_row_antimatter_flow": {
+  "en": "$st_res_row_antimatter_rate_short$/wk",
+  "de": "$st_res_row_antimatter_rate_short$/Woche"
+ },
+ "st_res_row_antimatter_last": {
+  "en": "$st_res_row_antimatter_last_fig$/wk",
+  "de": "$st_res_row_antimatter_last_fig$/Woche"
+ },
+ "st_res_row_antimatter_name": {
+  "en": "@antimatter! #bold Antimatter#!",
+  "de": "@antimatter! #bold Antimaterie#!"
+ },
+ "st_res_row_antimatter_price": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_price_rel')|%0] (averaged [JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_price_signal')|+0]%)",
+  "de": "[JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_price_rel')|%0] (gemittelt [JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_price_signal')|+0]%)"
+ },
+ "st_res_row_antimatter_rate_down_tt": {
+  "en": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v [THIS.ScriptValue('st_res_antimatter_rate_after_down')|+0]#! a week",
+  "de": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v [THIS.ScriptValue('st_res_antimatter_rate_after_down')|+0]#! pro Woche"
+ },
+ "st_res_row_antimatter_rate_stop_tt": {
+  "en": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v 0#! a week",
+  "de": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v 0#! pro Woche"
+ },
+ "st_res_row_antimatter_rate_tt": {
+  "en": "#bold [concept_st_res_active_rate]:#! #v $st_res_row_antimatter_actual_fig$#! a week",
+  "de": "#bold [concept_st_res_active_rate]:#! #v $st_res_row_antimatter_actual_fig$#! pro Woche"
+ },
+ "st_res_row_antimatter_rate_up_tt": {
+  "en": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v [THIS.ScriptValue('st_res_antimatter_rate_after_up')|+0]#! a week",
+  "de": "[concept_st_res_rate_setting]: #v [THIS.Var('st_res_antimatter_rate').GetValue|+0]#! → #v [THIS.ScriptValue('st_res_antimatter_rate_after_up')|+0]#! pro Woche"
+ },
+ "st_res_row_antimatter_stock_tt": {
+  "en": "#bold Stored:#! $st_res_row_antimatter_stored_fig$ / $st_res_row_antimatter_capacity_fig$ ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_fill_pct')|0]%)\\n$st_res_row_stock_markers_tt$",
+  "de": "#bold Gelagert:#! $st_res_row_antimatter_stored_fig$ / $st_res_row_antimatter_capacity_fig$ ([JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_fill_pct')|0]%)\\n$st_res_row_stock_markers_tt$"
  },
  "st_res_row_artillery_amount": {
   "en": "#bold Stored:#! [JournalEntry.GetCountry.MakeScope.Var('st_res_artillery_stored').GetValue|0] / [JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_artillery_capacity')|0]",
@@ -36035,6 +36187,14 @@
   "en": "No station with a cable of its own is in range of this one, or none we may join. Our own stations in this [concept_market_area] are on the grid already and aren't counted.",
   "de": "Keine Station mit eigenem Kabel liegt in Reichweite dieser Station, oder keine, an die wir uns anschließen dürfen. Unsere eigenen Stationen in diesem [concept_market_area] sind bereits am Netz und werden nicht mitgezählt."
  },
+ "te_grid_card_balance": {
+  "en": "Stations: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
+  "de": "Stationen: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] pro Woche"
+ },
+ "te_grid_card_balance_tt": {
+  "en": "#b Stations' Balance#!\\nWhat the grid's stations made or lost in the week before the last monthly balancing, every owner's: #v @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]#!. Each government pays its own stations' losses as subsidies.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
+  "de": "#b Bilanz der Stationen#!\\nWas die Stationen des Netzes in der Woche vor dem letzten monatlichen Ausgleich erwirtschaftet oder verloren haben, aller Eigentümer: #v @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]#!. Jede Regierung zahlt die Verluste ihrer eigenen Stationen als Subventionen.\\nEine Station kauft $electricity$ dort ein, wohin sie liefert, und wird in $grid_power$ zum Preis des Netzes bezahlt, sodass die meisten etwa ausgeglichen abschneiden. Eine, die Verlust macht, zahlt meist mehr für ihren Strom als den Netzpreis, zum Beispiel wo das Monopol eines Unternehmens ihn verteuert, oder hat zu wenig zu liefern, um ihr Personal zu bezahlen."
+ },
  "te_grid_card_countries": {
   "en": "Countries:",
   "de": "Länder:"
@@ -36375,6 +36535,22 @@
   "en": "#b Bloc Partners#!\\nThe other members of [Country.GetPowerBloc.GetName] that this country has no $grid_interconnection_agreement$ with: #v [Country.MakeScope.ScriptValue('te_grid_tab_bloc_partners_disp')|0]#!.\\nWhile the bloc holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V, its members' stations join where they border. Their undersea cables join where either one's range reaches the other, as if the members had signed. A member at war with this country isn't joined.\\nAn agreement with a member stays in force, and keeps the two joined, if the bloc gives the principle up or either country leaves.",
   "de": "#b Blockpartner#!\\nDie übrigen Mitglieder von [Country.GetPowerBloc.GetName], mit denen dieses Land kein $grid_interconnection_agreement$ hat: #v [Country.MakeScope.ScriptValue('te_grid_tab_bloc_partners_disp')|0]#!.\\nSolange der Block $principle_group_market_unification$ oder $principle_group_internal_trade$ auf Stufe IV oder V hält, schließen sich die Stationen seiner Mitglieder an der Grenze an. Ihre Seekabel schließen sich dort an, wo die Reichweite des einen die des anderen erreicht, als hätten die Mitglieder unterzeichnet. Ein Mitglied im Krieg mit diesem Land wird nicht angeschlossen.\\nEin Abkommen mit einem Mitglied bleibt in Kraft und hält die beiden verbunden, wenn der Block das Prinzip aufgibt oder eines der Länder austritt."
  },
+ "te_grid_ov_cost_cap": {
+  "en": "Subsidies",
+  "de": "Subventionen"
+ },
+ "te_grid_ov_cost_fig": {
+  "en": "#R @money![Country.MakeScope.ScriptValue('te_grid_tab_cost_disp')|D]#! a week",
+  "de": "#R @money![Country.MakeScope.ScriptValue('te_grid_tab_cost_disp')|D]#! pro Woche"
+ },
+ "te_grid_ov_cost_tt": {
+  "en": "#b Station Subsidies#!\\nWhat the country's stations lost in the week before the last monthly balancing, paid as subsidies: #R @money![Country.MakeScope.ScriptValue('te_grid_tab_cost_disp')|D]#!, at #v [Country.MakeScope.ScriptValue('te_grid_tab_costly_disp')|0]#! stations. With their profits, the stations come to #v @money![Country.MakeScope.ScriptValue('te_grid_tab_net_disp')|D+=]#! a week.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
+  "de": "#b Subventionen für Stationen#!\\nWas die Stationen des Landes in der Woche vor dem letzten monatlichen Ausgleich verloren haben, als Subventionen gezahlt: #R @money![Country.MakeScope.ScriptValue('te_grid_tab_cost_disp')|D]#!, bei #v [Country.MakeScope.ScriptValue('te_grid_tab_costly_disp')|0]#! Stationen. Mit ihren Gewinnen kommen die Stationen auf #v @money![Country.MakeScope.ScriptValue('te_grid_tab_net_disp')|D+=]#! pro Woche.\\nEine Station kauft $electricity$ dort ein, wohin sie liefert, und wird in $grid_power$ zum Preis des Netzes bezahlt, sodass die meisten etwa ausgeglichen abschneiden. Eine, die Verlust macht, zahlt meist mehr für ihren Strom als den Netzpreis, zum Beispiel wo das Monopol eines Unternehmens ihn verteuert, oder hat zu wenig zu liefern, um ihr Personal zu bezahlen."
+ },
+ "te_grid_ov_cost_word": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_grid_tab_costly_disp')|0]#! losing",
+  "de": "#v [Country.MakeScope.ScriptValue('te_grid_tab_costly_disp')|0]#! mit Verlust"
+ },
  "te_grid_ov_efficiency_cap": {
   "en": "Efficiency",
   "de": "Effizienz"
@@ -36410,6 +36586,22 @@
  "te_grid_ov_grids_word_none": {
   "en": "None",
   "de": "Keine"
+ },
+ "te_grid_ov_profit_cap": {
+  "en": "Profits",
+  "de": "Gewinne"
+ },
+ "te_grid_ov_profit_fig": {
+  "en": "#G @money![Country.MakeScope.ScriptValue('te_grid_tab_profit_disp')|D]#! a week",
+  "de": "#G @money![Country.MakeScope.ScriptValue('te_grid_tab_profit_disp')|D]#! pro Woche"
+ },
+ "te_grid_ov_profit_tt": {
+  "en": "#b Station Profits#!\\nWhat the country's profitable stations made in the week before the last monthly balancing, paid to their owners: #G @money![Country.MakeScope.ScriptValue('te_grid_tab_profit_disp')|D]#!, at #v [Country.MakeScope.ScriptValue('te_grid_tab_profitable_disp')|0]#! stations. Where the government owns a station, it gets the profit as dividends.\\nWith their losses, the stations come to #v @money![Country.MakeScope.ScriptValue('te_grid_tab_net_disp')|D+=]#! a week.",
+  "de": "#b Gewinne der Stationen#!\\nWas die profitablen Stationen des Landes in der Woche vor dem letzten monatlichen Ausgleich erwirtschaftet haben, an ihre Eigentümer gezahlt: #G @money![Country.MakeScope.ScriptValue('te_grid_tab_profit_disp')|D]#!, bei #v [Country.MakeScope.ScriptValue('te_grid_tab_profitable_disp')|0]#! Stationen. Besitzt die Regierung eine Station, erhält sie den Gewinn als Dividenden.\\nMit ihren Verlusten kommen die Stationen auf #v @money![Country.MakeScope.ScriptValue('te_grid_tab_net_disp')|D+=]#! pro Woche."
+ },
+ "te_grid_ov_profit_word": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_grid_tab_profitable_disp')|0]#! profitable",
+  "de": "#v [Country.MakeScope.ScriptValue('te_grid_tab_profitable_disp')|0]#! profitabel"
  },
  "te_grid_ov_received_cap": {
   "en": "Received",
@@ -36467,6 +36659,22 @@
   "en": "#v [Country.MakeScope.ScriptValue('te_grid_tab_on_grid_disp')|0]#! on a grid",
   "de": "#v [Country.MakeScope.ScriptValue('te_grid_tab_on_grid_disp')|0]#! an einem Netz"
  },
+ "te_grid_private_button": {
+  "en": "Renationalize",
+  "de": "Rückverstaatlichen"
+ },
+ "te_grid_private_count": {
+  "en": "Stations: [Country.MakeScope.ScriptValue('te_grid_tab_private_disp')|0]",
+  "de": "Stationen: [Country.MakeScope.ScriptValue('te_grid_tab_private_disp')|0]"
+ },
+ "te_grid_private_header": {
+  "en": "Private Stations",
+  "de": "Private Stationen"
+ },
+ "te_grid_private_line": {
+  "en": "Companies or investors own some of our stations. The game won't nationalize them, but we can rebuild them as ours.",
+  "de": "Unternehmen oder Investoren besitzen einige unserer Stationen. Das Spiel verstaatlicht sie nicht, aber wir können sie als unsere neu bauen."
+ },
  "te_grid_reach_count": {
   "en": "Countries: #v [Country.MakeScope.ScriptValue('te_grid_tab_reach_disp')|0]#!",
   "de": "Länder: #v [Country.MakeScope.ScriptValue('te_grid_tab_reach_disp')|0]#!"
@@ -36490,6 +36698,26 @@
  "te_grid_reach_tt": {
   "en": "#b [State.GetCountry.GetName]#!\\nIts stations could join our grids: a station of theirs borders one of ours, or their undersea cables and ours reach each other. We have no $grid_interconnection_agreement$ with them, so they don't.",
   "de": "#b [State.GetCountry.GetAltName('NOM')|U]#!\\nDie Stationen dieses Landes könnten sich unseren Netzen anschließen: Eine Station von ihm grenzt an eine von uns, oder seine Seekabel und unsere erreichen einander. Wir haben kein $grid_interconnection_agreement$ mit ihm, daher sind sie noch nicht angeschlossen."
+ },
+ "te_grid_renationalize_effect_tt": {
+  "en": "Demolishes each privately owned $building_grid_transfer_station$ in our states and builds it again at once, owned by our government. The owners get nothing for it. Each new station starts with no staff and hires again. The grid keeps its orders for this month.",
+  "de": "Reißt jede privat besessene $building_grid_transfer_station$ in unseren Staaten ab und baut sie sofort neu, im Besitz unserer Regierung. Die Eigentümer erhalten dafür nichts. Jede neue Station beginnt ohne Personal und stellt neu ein. Das Netz behält seine Aufträge für diesen Monat."
+ },
+ "te_grid_renationalize_valid_tt": {
+  "en": "Some of our stations are privately owned",
+  "de": "Einige unserer Stationen sind in Privatbesitz"
+ },
+ "te_grid_st_balance_tt": {
+  "en": "#b Balance#!\\nThis station made #v @money![State.MakeScope.ScriptValue('te_grid_station_balance_disp')|D+=]#! last week. A station is always subsidized, so its owner's government pays any loss.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
+  "de": "#b Bilanz#!\\nDiese Station hat letzte Woche #v @money![State.MakeScope.ScriptValue('te_grid_station_balance_disp')|D+=]#! erwirtschaftet. Eine Station wird immer subventioniert, daher zahlt die Regierung ihres Eigentümers jeden Verlust.\\nEine Station kauft $electricity$ dort ein, wohin sie liefert, und wird in $grid_power$ zum Preis des Netzes bezahlt, sodass die meisten etwa ausgeglichen abschneiden. Eine, die Verlust macht, zahlt meist mehr für ihren Strom als den Netzpreis, zum Beispiel wo das Monopol eines Unternehmens ihn verteuert, oder hat zu wenig zu liefern, um ihr Personal zu bezahlen."
+ },
+ "te_grid_st_col_balance": {
+  "en": "Balance",
+  "de": "Bilanz"
+ },
+ "te_grid_st_col_balance_tt": {
+  "en": "#b Balance#!\\nWhat each station made or lost last week. A station is always subsidized, so its owner's government pays any loss.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
+  "de": "#b Bilanz#!\\nWas jede Station letzte Woche erwirtschaftet oder verloren hat. Eine Station wird immer subventioniert, daher zahlt die Regierung ihres Eigentümers jeden Verlust.\\nEine Station kauft $electricity$ dort ein, wohin sie liefert, und wird in $grid_power$ zum Preis des Netzes bezahlt, sodass die meisten etwa ausgeglichen abschneiden. Eine, die Verlust macht, zahlt meist mehr für ihren Strom als den Netzpreis, zum Beispiel wo das Monopol eines Unternehmens ihn verteuert, oder hat zu wenig zu liefern, um ihr Personal zu bezahlen."
  },
  "te_grid_st_col_flow": {
   "en": "Flow",
@@ -40587,6 +40815,14 @@
   "en": "The firm's cartel has ended, a law now bans cartels outright or forbids monopolies, or the firm already holds a charter. As a result, no charter is granted and nothing is paid for one.",
   "de": "Das Kartell des Unternehmens ist beendet, ein Gesetz verbietet Kartelle jetzt ganz oder untersagt Monopole, oder das Unternehmen hat bereits eine Charta. Daher wird keine Charta gewährt und nichts dafür gezahlt."
  },
+ "te_pa_answer_no_tt": {
+  "en": "The matter is settled. The firm will not ask for this again for #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years.",
+  "de": "Die Angelegenheit ist entschieden. Das Unternehmen wird #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! Jahre lang nicht erneut darum bitten."
+ },
+ "te_pa_answer_not_now_tt": {
+  "en": "Nothing is settled. The firm may ask again in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! years.",
+  "de": "Nichts ist entschieden. Das Unternehmen darf in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! Jahren erneut fragen."
+ },
  "te_pa_answer_suit_grant_tt": {
   "en": "We sue [SCOPE.sCompany('te_pa_mv_target').GetName] over its cartel at once, at no cost in approval. Our chance as things stand: #v [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_chance')|0]%#!\\n Base: #v [GetPlayer.MakeScope.ScriptValue('te_pa_case_base')|0]#!\\n The case's strength: [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_strength')|+0][SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_ministry'), '(CFixedPoint)0' ), 'te_pa_mv_case_ministry_line', 'te_pa_empty' )]\\n Its influence on the court: [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_influence')|+0][SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_court_conn_extra'), '(CFixedPoint)0' ), 'te_pa_mv_case_conn_weight_line', 'te_pa_empty' )]\\n Our pressure: none yet[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_more'), '(CFixedPoint)0' ), 'te_pa_mv_case_more_line', 'te_pa_empty' )]\\nThe higher our [concept_judicial_independence], the less either side can sway the court. At ours, influence and pressure count at #v [GetPlayer.MakeScope.ScriptValue('te_pa_court_sway_value')|%0]#!. A regulator it has captured in secret would lower the real chance.\\nThe case runs #v [GetPlayer.MakeScope.ScriptValue('te_pa_case_months')|0]#! months. Won: the cartel is broken and barred for ten years. Lost: the company cannot be sued again for ten years.",
   "de": "Wir verklagen [SCOPE.sCompany('te_pa_mv_target').GetName] sofort wegen seines Kartells, ohne Kosten an Zustimmung. Unsere Chance beim jetzigen Stand: #v [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_chance')|0]%#!\\n Basis: #v [GetPlayer.MakeScope.ScriptValue('te_pa_case_base')|0]#!\\n Die Stärke des Falls: [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_strength')|+0][SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_ministry'), '(CFixedPoint)0' ), 'te_pa_mv_case_ministry_line', 'te_pa_empty' )]\\n Sein Einfluss auf das Gericht: [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_influence')|+0][SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_court_conn_extra'), '(CFixedPoint)0' ), 'te_pa_mv_case_conn_weight_line', 'te_pa_empty' )]\\n Unser Druck: noch keiner[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_more'), '(CFixedPoint)0' ), 'te_pa_mv_case_more_line', 'te_pa_empty' )]\\nJe höher unsere [concept_judicial_independence], desto weniger kann eine Seite das Gericht beeinflussen. Bei unserer zählen Einfluss und Druck mit #v [GetPlayer.MakeScope.ScriptValue('te_pa_court_sway_value')|%0]#!. Eine Aufsicht, die es heimlich vereinnahmt hat, würde die tatsächliche Chance senken.\\nDer Fall dauert #v [GetPlayer.MakeScope.ScriptValue('te_pa_case_months')|0]#! Monate. Gewonnen: Das Kartell wird zerschlagen und für zehn Jahre verboten. Verloren: Das Unternehmen kann zehn Jahre lang nicht erneut verklagt werden."
@@ -41196,8 +41432,8 @@
   "de": "Schutz"
  },
  "te_pa_aw_l_reach_world": {
-  "en": "World Share",
-  "de": "Weltanteil"
+  "en": "Market's World Share",
+  "de": "Weltanteil des Marktes"
  },
  "te_pa_aw_l_reg_cut": {
   "en": "Exposure",
@@ -41266,6 +41502,10 @@
  "te_pa_aw_l_upkeep": {
   "en": "[Concept('concept_te_pa_strength','Upkeep')]",
   "de": "[Concept('concept_te_pa_strength','Unterhalt')]"
+ },
+ "te_pa_aw_l_works": {
+  "en": "Buildings",
+  "de": "Gebäude"
  },
  "te_pa_aw_lab_count": {
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_n')|0]#! of #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_lab')|0]#! held",
@@ -41350,6 +41590,10 @@
  "te_pa_aw_out_upkeep_tt": {
   "en": "#b Upkeep#!\\nWhat it paid over the year, a quarter at a time, to keep its holdings, its concessions among them.",
   "de": "#b Unterhalt#!\\nWas es im Lauf des Jahres, ein Quartal nach dem anderen, zahlte, um seine Beteiligungen zu halten, darunter seine Konzessionen."
+ },
+ "te_pa_aw_out_works_tt": {
+  "en": "#b Buildings#!\\nWhat it paid the government for buildings it bought, and its share of its own Build Works.",
+  "de": "#b Gebäude#!\\nWas es der Regierung für gekaufte Gebäude gezahlt hat, und sein Anteil an den eigenen Bauvorhaben."
  },
  "te_pa_aw_petition_mark_tt": {
   "en": "#b A Petition#!\\nThe firm has petitioned the government, and awaits its answer. Its page has the petition box, which answers it.",
@@ -41436,8 +41680,8 @@
   "de": "Jetzt: #v [ScriptContainer.GetVariableValue('te_pa_r_world_share')|%1]#! des weltweiten Angebots."
  },
  "te_pa_aw_reach_world_tt": {
-  "en": "#b World Share#!\\nThe share of the world's supply of its good that the firm's market makes, counted as the square root of the share. A hundredth of the world's supply counts as 10%, a quarter as 50% and all of it as 100%. The more of the world's supply its market makes, the less the world's price binds the firm.\\n[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), 'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]",
-  "de": "#b Weltanteil#!\\nDer Anteil des Marktes des Unternehmens am weltweiten Angebot seines Guts, gezählt als Quadratwurzel des Anteils. Ein Hundertstel des weltweiten Angebots zählt als 10%, ein Viertel als 50% und alles als 100%. Je mehr vom weltweiten Angebot sein Markt herstellt, desto weniger bindet der Weltpreis das Unternehmen.\\n[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), 'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]"
+  "en": "#b Market's World Share#!\\nThe share of the world's supply of its good that the firm's home market makes, counted as the square root of the share. It counts every maker in that market together. The firm's own part shows in Hold. A hundredth of the world's supply counts as 10%, a quarter as 50% and all of it as 100%. The more of the world's supply its market makes, the less the world's price binds the firm.\\n[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), 'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]",
+  "de": "#b Weltanteil des Marktes#!\\nDer Anteil des Heimatmarktes des Unternehmens am weltweiten Angebot seines Guts, gezählt als Quadratwurzel des Anteils. Er zählt alle Hersteller in diesem Markt zusammen. Der eigene Teil des Unternehmens zeigt sich im „Anteil“. Ein Hundertstel des weltweiten Angebots zählt als 10%, ein Viertel als 50% und alles als 100%. Je mehr vom weltweiten Angebot sein Markt herstellt, desto weniger bindet der Weltpreis das Unternehmen.\\n[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), 'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]"
  },
  "te_pa_aw_rec_cap_found_tt": {
   "en": "#b Foundations by Size#!\\nA firm founds foundations on its own up to one for each #v [GetPlayer.MakeScope.ScriptValue('te_pa_rec_max_found_step')|%2]#! of the world's GDP its yearly profit makes up, rounded up, and at least one. This firm's profit is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_size_share')|%2]#! of the world's GDP, so it founds up to #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_found')|0]#! by its own rule. Only our request founds one past that, for more Favor.\\nEach foundation it holds makes all of them cost more: the price of a point and the upkeep each quarter rise by #v [GetPlayer.MakeScope.ScriptValue('te_pa_rec_span')|%0]#! for each one after the first. With #v [ScriptContainer.GetVariableValue('te_pa_r_found_n')|0]#! held, each costs #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_span_found')|2]#! times what one alone would.",
@@ -43080,8 +43324,8 @@
   "de": "#b $te_pa_holding_press$#!\\n[Concept('concept_te_pa_strength','Stärke')]: #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#! von 100.\\nDie jährliche Wahrscheinlichkeit, dass die geheimen Schachzüge des Unternehmens aufgedeckt werden, ist um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cut')|0]#! niedriger. Für die Unternehmen auf der anderen Seite seines Gesetzes und für ein Kartell, das ihm seine Vorprodukte verkauft, ist sie um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_push')|0]#! höher. Das Wahlkampfgeld des Unternehmens zählt #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cm')|%0]#! mehr, und eine Aufdeckung kostet es weniger Ansehen."
  },
  "te_pa_chip_reg_tt": {
-  "en": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#! of 100, known to the state since it was exposed.\\nIt cuts the yearly chance that proof is found against its unproven cartel by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!, and under $law_regulated_utilities$ it lifts the cartel's cap from #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#! toward #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!.",
-  "de": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','Stärke')]: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#! von 100, dem Staat bekannt, seit sie aufgedeckt wurde.\\nSie senkt die jährliche Wahrscheinlichkeit, dass gegen sein unbewiesenes Kartell Beweise gefunden werden, um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!, und unter $law_regulated_utilities$ hebt sie die Obergrenze des Kartells von #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#! in Richtung #v [ScriptContainer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!."
+  "en": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#! of 100, known to the state since it was exposed.\\nIt cuts the yearly chance that proof is found against its unproven cartel by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!.",
+  "de": "#b $te_pa_holding_reg$#!\\n[Concept('concept_te_pa_strength','Stärke')]: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#! von 100, dem Staat bekannt, seit sie aufgedeckt wurde.\\nSie senkt die jährliche Wahrscheinlichkeit, dass gegen sein unbewiesenes Kartell Beweise gefunden werden, um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!."
  },
  "te_pa_chip_town_many": {
   "en": "\\nThe firm holds #v [ScriptContainer.GetVariableValue('te_pa_r_town_n')|0]#! company towns. The figures here are for the strongest. Its card lists each one.",
@@ -43231,14 +43475,6 @@
   "en": "\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_pv')|+0]#!",
   "de": "\\nIhre Privilegien und Auflagen: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_pv')|+0]#!"
  },
- "te_pa_ct_cartel_ru": {
-  "en": "\\n$law_regulated_utilities$ cap: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_ru')|+0]#!",
-  "de": "\\nObergrenze durch $law_regulated_utilities$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cartel_ru')|+0]#!"
- },
- "te_pa_ct_cartel_ru_note": {
-  "en": "\\nThe cap on a cartel outside the utilities is #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!. A captured regulator raises the cap toward #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!.",
-  "de": "\\nDie Obergrenze für ein Kartell außerhalb der Versorgungsbetriebe beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap')|0]#!. Eine vereinnahmte Aufsicht hebt sie in Richtung #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_ru_cap_max')|0]#!."
- },
  "te_pa_ct_cell_mil": {
   "en": "\\nIts militancy: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_mil')|+0]#!",
   "de": "\\nSeine Militanz: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cell_mil')|+0]#!"
@@ -43276,8 +43512,8 @@
   "de": "\\nPaternalismus seines Geschäftsführers: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_found_patern')|+0]#!"
  },
  "te_pa_ct_lab_noedge": {
-  "en": "\\n$law_no_ip_protection$, $law_creative_commons$ or $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!",
-  "de": "\\n$law_no_ip_protection$, $law_creative_commons$ oder $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!"
+  "en": "\\n$law_no_ip_protection$ or $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!",
+  "de": "\\n$law_no_ip_protection$ oder $law_open_source_innovation$: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_lab_noedge')|+0]#!"
  },
  "te_pa_ct_n_base": {
   "en": "Base",
@@ -43372,12 +43608,12 @@
   "de": "$te_pa_posture_favored$, es wird gewährt"
  },
  "te_pa_default_refuse": {
-  "en": "$te_pa_posture_restrained$, it is refused",
-  "de": "$te_pa_posture_restrained$, es wird abgelehnt"
+  "en": "$te_pa_posture_restrained$, the government says No",
+  "de": "$te_pa_posture_restrained$, die Regierung sagt „Nein“"
  },
  "te_pa_default_stand": {
-  "en": "$te_pa_posture_tolerated$, the government stands aside",
-  "de": "$te_pa_posture_tolerated$, die Regierung hält sich heraus"
+  "en": "$te_pa_posture_tolerated$, the government says Not Now",
+  "de": "$te_pa_posture_tolerated$, die Regierung sagt „Nicht jetzt“"
  },
  "te_pa_det_arb": {
   "en": "Under arbitration: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_arb_left')|0]#! months left",
@@ -43632,8 +43868,8 @@
   "de": "Unter unserer Inlandsermittlung bei Priorität #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri')|0]#!: Seine Enttarnungschance ist um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! höher"
  },
  "te_pa_di_page_on_tt": {
-  "en": "#b Domestic Investigation#!\\nOur service watches this actor until we call it off. Its chance of exposure is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! higher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, times #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! for priority, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! for Intelligence Capacity and #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! for Tradecraft.\\nIt fills one covert operation slot for each level of its priority.",
-  "de": "#b Inlandsermittlung#!\\nUnser Dienst beobachtet diesen Akteur, bis wir sie abbrechen. Seine Enttarnungschance ist um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! höher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, mal #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! für die Priorität, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! für die Geheimdienstkapazität und #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! für das Spionagehandwerk.\\nSie belegt für jede Stufe ihrer Priorität einen Platz für verdeckte Operationen."
+  "en": "#b Domestic Investigation#!\\nOur service watches this actor until we call it off. Its chance of exposure is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! higher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, times #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! for priority, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! for Intelligence Capacity, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! for Tradecraft, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_fund_factor')|2]#! for our agency's funding and #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_eff_factor')|2]#! for covert operation efficiency.\\nIt fills one covert operation slot for each level of its priority.",
+  "de": "#b Inlandsermittlung#!\\nUnser Dienst beobachtet diesen Akteur, bis wir die Beobachtung abbrechen. Seine Enttarnungschance ist um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! höher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, mal #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! für die Priorität, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! für die Geheimdienstkapazität, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! für das Spionagehandwerk, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_fund_factor')|2]#! für die Finanzierung unserer Behörde und #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_eff_factor')|2]#! für die Effizienz verdeckter Operationen.\\nSie belegt für jede Stufe ihrer Priorität einen Platz für verdeckte Operationen."
  },
  "te_pa_di_spread_tt": {
   "en": "We already run #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! investigations, so this one spreads our service thinner: each of them will add #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_next_factor')|%0]#! of what a single investigation adds, the ones running now included.",
@@ -44584,8 +44820,8 @@
   "de": "Eine Beteiligung ist eine Position, die ein Unternehmen aufgebaut hat und hält, solange es dafür zahlt, mit einer Stärke von 0 bis 100. Im Heimatland ist eine Beteiligung ein $te_pa_holding_cartel$, eine $te_pa_holding_reg$, eine $te_pa_holding_press$, eine $te_pa_holding_town$, ein $te_pa_holding_lab$ oder eine $te_pa_holding_found$, im Ausland eine Konzession. Die Stärke einer Beteiligung wächst nicht von selbst. Jedes Quartal zahlt das Unternehmen den Unterhalt einer Beteiligung, umso mehr, je stärker sie ist. Außerdem kauft es mit seinen Mitteln Punkte, jeden teurer als den letzten, bis zu einer Obergrenze, die seine Haltung und die Gesetze setzen. Eine vereinnahmte Aufsicht wird in Beziehungen bezahlt. Solange sie unbezahlt ist, verliert eine Beteiligung Stärke, und über ihrer Obergrenze nutzt sie sich bis zu ihr ab. Ein rivalisierendes Unternehmen desselben Landes kann ein Kartell, eine Presse, eine Werkssiedlung oder ein Labor unter Druck setzen. Das senkt die Obergrenze dieser Beteiligung für eine Zeit. Die Karte sagt, um wie viel, und von wem, wo der Druck offen war. Ein Unternehmen, dessen Marktmacht #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! erreicht und das $te_pa_goal_5$ oder $te_pa_goal_2$ anstrebt, bildet ein Kartell. Das Kartell kürzt den Durchsatz seiner Gebäudetypen im ganzen Land, sodass ihre Waren mehr kosten. Bei jedem Gebäudetyp ist die Kürzung der Durchsatzbonus der Unternehmen dieses Landes mal die [concept_te_pa_cartel_control] des Typs. Die Kartellkontrolle ist der Anteil der Stufen des Typs, den die Kartellunternehmen besitzen, jeweils im Verhältnis zur Stärke ihres Kartells gezählt. Deshalb beträgt die Kürzung höchstens den Bonus. Die eigenen Gebäude der Kartellunternehmen behalten den Rest ihres Bonus, und die anderen Gebäude des Typs verlieren Produktion. Ein zweites Unternehmen im Sektor teilt sie auf, sodass jedes Unternehmen weniger Marktmacht, einen kleineren Anteil an der Kürzung und kleinere Renten hat. Jeder sieht ein Kartell. Wo das Kartellrecht Kartelle verbietet, kann der Staat ein Kartell erst verklagen, wenn er Beweise hat. Eine freie Presse, die Polizei, das Innenministerium, das $institution_ministry_of_intelligence_and_security$, die Gerichte, eine Untersuchung und die Unternehmen, die die Waren des Kartells kaufen, können diese Beweise finden. $law_moderate_data_privacy$ und $law_strong_privacy_rights$ machen jedes Geheimnis eines Unternehmens schwerer auffindbar. Ein Kartellunternehmen kann eine Aufsicht bestechen und ein Gesetz verzögern, das es verbieten würde. Eine vereinnahmte Aufsicht wird geheim gehalten: Bis sie aufgedeckt wird, erscheint sie auf keiner Unternehmenszeile, und ihre Hauptbuchzeilen lauten „Urheber unbekannt“. $law_freedom_of_information$ und $law_open_government$ machen es wahrscheinlicher, dass eine vereinnahmte Aufsicht aufgedeckt wird. $law_state_secrets$ macht es unwahrscheinlicher. Ein Unternehmen mit niedrigem Ansehen gründet eine Stiftung, die seinem Staat Bildungszugang und geringere Sterblichkeit verschafft. Ein Unternehmen, das $te_pa_goal_7$ anstrebt und Mittel übrig hat, gründet an seinem Sitz ein Labor. Das Labor lässt die Forschung des Unternehmens bis zu doppelt zählen und erhöht den Durchsatz seiner Gebäudetypen im ganzen Land, soweit es das Gesetz „Geistiges Eigentum“ zulässt. Ein Unternehmen, das $te_pa_goal_6$ anstrebt, baut an seinem Sitz eine Werkssiedlung. Bezahlt es die Wohlfahrt seiner Arbeiter, entsteht eine milde Siedlung, die die Folgen eines sinkenden Lebensstandards abmildert und Migranten anzieht. Bricht es ihre Streiks, entsteht stattdessen eine harte Siedlung, die den Durchsatz der Gebäudetypen des Unternehmens dort und den Zorn seiner Arbeiter auf es erhöht. Die Beteiligungen eines Unternehmens erscheinen als Symbole auf seiner Zeile und als Karten auf seiner Seite, die dringendste zuerst. Eine umstrittene Beteiligung kommt zuerst: eine vor Gericht, mit abgeschöpften Renten oder erklärter Ausweisung. Konzessionen mit Ärger von #v [GetPlayer.MakeScope.ScriptValue('te_pa_page_trouble_line')|0]#! oder mehr folgen, dann unbezahlte Beteiligungen oder solche über ihrer Obergrenze, dann der Rest nach Stärke. Drei werden angezeigt, „Alle anzeigen“ listet den Rest auf. Jede Karte zeigt, wohin sich ihre Stärke entwickelt: ihre Veränderung über ein Jahr im Tempo des letzten Quartals, bis zu ihrer Obergrenze. Die Seite eines Unternehmens führt außerdem eine Beobachtungszeile für das, was sein nächster Zug bringen kann. Sie warnt vor einem Ziel, das kurz davor ist, den Platz des aktuellen Ziels einzunehmen, vor einem Kartell nahe an der Untergrenze der Marktmacht, unter der es endet, oder vor einer bevorstehenden Petition um Hilfe oder Schutz. Die Übersicht eines Staates listet auf, was die Unternehmen in ihm halten, eine Zeile je Beteiligung mit ihrer Wirkung auf den Staat. Eine geheime Beteiligung wird nicht aufgeführt."
  },
  "te_pa_how_moves": {
-  "en": "A petition is a firm's major move: it asks the government for something in the open, six months before the answer is due, and the top bar shows it. Only one petition can be under way against a government at a time, and none comes within a year of the last. When two firms would petition in the same month, the one whose goal scores higher goes first. A petition for relief goes before any other, however, the largest failing firm first. The government grants the petition, stands aside or refuses it. The government can answer at any time before the answer is due, with the buttons of the petition box at the top of the tab or on the firm's page. The buttons settle it at once. Otherwise, the event at the deadline asks. If the petition is left unanswered, the firm's posture decides: $te_pa_posture_favored$ grants it, $te_pa_posture_tolerated$ stands aside, $te_pa_posture_restrained$ refuses it. Standing aside changes nothing. Only a refusal is a ruling against the firm: it raises the firm's Grievance, which makes it bolder and fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year, and costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Connections, its reach into government. Forbidding a concession abroad costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!, and letting a failing firm fail costs it none: its holdings halve instead. A cartel firm may ask for a monopoly charter, under $law_guilds_chartered_monopolies$ once its cartel reaches strength 80, or at any strength while $te_pa_posture_favored$. A firm that buys from a cartel the law forbids may ask the government to sue it. An AI government answers by its posture, moved by the price of the cartel's good, its governing groups' stance on antitrust and the Standing of a firm it would sue, and the ledger says which. A firm whose goal scores #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#! or more and that holds #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#! Connections may ask for a law or a tariff. It may ask for:\\n• the law that would serve it best, a trade policy among them\\n• a freer trade policy where the market exports what the firm makes or imports what it uses, or a more protective one where the market imports what the firm makes\\n• a higher tariff on what it makes, or a lower one on what it buys\\n• $law_trust_busting$ against a lawful cartel that sells to it\\nUntil the answer, the firms that stand to gain or lose spend Connections for or against it, and the Politics section shows who. A petition the government takes up becomes a [concept_te_pa_pledge]. A pledged tariff is set at once and kept for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months. A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months, and the firm speeds it at no cost while it is enacted. A broken pledge counts as a refusal. When a petition is refused, the firms against it gain Connections. A failing firm with #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#! of the country's building levels, or $te_pa_posture_favored$, may ask to be rescued. It asks for a tariff on what it makes, or for a relief line from the treasury for five years. A relief line is a weekly budget line that reaches its Funds and keeps its works at its seat open. A rescue makes every firm bolder for ten years, and letting a firm fail makes them less bold.",
-  "de": "Eine Petition ist der große Zug eines Unternehmens: Es bittet die Regierung offen um etwas, sechs Monate bevor die Antwort fällig ist, und die obere Leiste zeigt es an. Bei einer Regierung kann jeweils nur eine Petition laufen, und keine kommt innerhalb eines Jahres nach der letzten. Wollen zwei Unternehmen im selben Monat petitionieren, geht das mit dem höher bewerteten Ziel zuerst. Eine Petition um Hilfe kommt jedoch vor jeder anderen, das größte angeschlagene Unternehmen zuerst. Die Regierung gewährt die Petition, hält sich heraus oder lehnt sie ab. Die Regierung kann jederzeit vor Fälligkeit der Antwort antworten, mit den Schaltflächen des Petitionsfelds oben im Reiter oder auf der Seite des Unternehmens. Die Schaltflächen entscheiden sie sofort. Andernfalls fragt das Ereignis zur Frist nach. Bleibt die Petition unbeantwortet, entscheidet die Haltung des Unternehmens: Bei $te_pa_posture_favored$ wird sie gewährt, bei $te_pa_posture_tolerated$ hält sich die Regierung heraus, bei $te_pa_posture_restrained$ wird sie abgelehnt. Sich herauszuhalten ändert nichts. Nur eine Ablehnung ist ein Entscheid gegen das Unternehmen: Sie erhöht den Missstand des Unternehmens, der es kühner macht und pro Jahr um #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! seiner selbst abklingt, und kostet es #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Beziehungen, seinen Zugang zur Regierung. Eine Konzession im Ausland zu verbieten kostet es #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!, und ein angeschlagenes Unternehmen scheitern zu lassen kostet es keine: Stattdessen halbieren sich seine Beteiligungen. Ein Kartellunternehmen kann um eine Monopolcharta bitten, unter $law_guilds_chartered_monopolies$, sobald sein Kartell Stärke 80 erreicht, oder bei jeder Stärke, solange es $te_pa_posture_favored$ ist. Ein Unternehmen, das bei einem vom Gesetz verbotenen Kartell kauft, kann die Regierung bitten, es zu verklagen. Eine KI-Regierung antwortet nach ihrer Haltung, bewegt vom Preis der Ware des Kartells, dem Standpunkt ihrer Regierungsgruppen zum Kartellrecht und dem Ansehen eines Unternehmens, das sie verklagen würde, und das Hauptbuch sagt, was davon. Ein Unternehmen, dessen Ziel #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#! oder mehr erreicht und das #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#! Beziehungen hält, kann um ein Gesetz oder einen Zoll bitten. Es kann verlangen:\\n• das Gesetz, das ihm am besten dient, darunter eine Handelspolitik\\n• eine freiere Handelspolitik, wo der Markt exportiert, was das Unternehmen herstellt, oder importiert, was es verbraucht, oder eine schützendere, wo der Markt importiert, was das Unternehmen herstellt\\n• einen höheren Zoll auf das, was es herstellt, oder einen niedrigeren auf das, was es kauft\\n• $law_trust_busting$ gegen ein rechtmäßiges Kartell, das an es verkauft\\nBis zur Antwort geben die Unternehmen, die dabei gewinnen oder verlieren können, Beziehungen dafür oder dagegen aus, und der Abschnitt „Politik“ zeigt, wer. Eine Petition, die die Regierung aufgreift, wird zu einer [concept_te_pa_pledge]. Ein zugesagter Zoll wird sofort gesetzt und #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! Monate gehalten. Ein zugesagtes Gesetz muss binnen #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! Monaten in Kraft sein, und das Unternehmen beschleunigt es kostenlos, während es verabschiedet wird. Eine gebrochene Zusage zählt als Ablehnung. Wird eine Petition abgelehnt, gewinnen die Unternehmen dagegen Beziehungen. Ein angeschlagenes Unternehmen mit #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#! der Gebäudestufen des Landes oder mit $te_pa_posture_favored$ kann darum bitten, gerettet zu werden. Es bittet um einen Zoll auf das, was es herstellt, oder um ein Hilfsprogramm aus der Staatskasse für fünf Jahre. Ein Hilfsprogramm ist eine wöchentliche Haushaltszeile, die die Mittel des Unternehmens erreicht und seine Werke an seinem Sitz offen hält. Eine Rettung macht jedes Unternehmen zehn Jahre lang kühner, und ein angeschlagenes Unternehmen scheitern zu lassen macht sie weniger kühn."
+  "en": "A petition is a firm's major move: it asks the government for something in the open, six months before the answer is due, and the top bar shows it. Only one petition can be under way against a government at a time, and none comes within a year of the last. When two firms would petition in the same month, the one whose goal scores higher goes first. A petition for relief goes before any other, however, the largest failing firm first. The government answers with Grant, Not Now or No. The government can answer at any time before the answer is due, with the buttons of the petition box at the top of the tab or on the firm's page. The buttons settle it at once. Otherwise, the event at the deadline asks. If the petition is left unanswered, the firm's posture decides: $te_pa_posture_favored$ grants it, $te_pa_posture_tolerated$ says Not Now, $te_pa_posture_restrained$ says No. Not Now settles nothing: the firm may ask again in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! years. Putting the same thing off again raises the petitioner's Grievance, and a law put off a third time raises every backer's. No settles it: the firm waits #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years, and a law refused is off the table for every firm and organization for as long. Its other backers gain Grievance and its opponents gain Favor. Only a No is a ruling against the firm: it raises the firm's Grievance, which makes it bolder and fades by #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year, and costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Connections, its reach into government. Forbidding a concession abroad costs it #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!, and letting a failing firm fail costs it none: its holdings halve instead. A cartel firm may ask for a monopoly charter, under $law_guilds_chartered_monopolies$ once its cartel reaches strength 80, or at any strength while $te_pa_posture_favored$. A firm that buys from a cartel the law forbids may ask the government to sue it. An AI government answers by its posture, moved by the price of the cartel's good, its governing groups' stance on antitrust and the Standing of a firm it would sue, and the ledger says which. A firm whose goal scores #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#! or more and that holds #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#! Connections may ask for a law or a tariff. It may ask for:\\n• the law that would serve it best, a trade policy among them\\n• a freer trade policy where the market exports what the firm makes or imports what it uses, or a more protective one where the market imports what the firm makes\\n• a higher tariff on what it makes, or a lower one on what it buys\\n• $law_trust_busting$ against a lawful cartel that sells to it\\nUntil the answer, the firms that stand to gain or lose spend Connections for or against it, and the Politics section shows who. A petition the government takes up becomes a [concept_te_pa_pledge]. A pledged tariff is set at once and kept for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! months. A pledged law must be in force within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! months, and the firm speeds it at no cost while it is enacted. A broken pledge counts as a refusal. When a petition is refused, the firms against it gain Connections. A failing firm with #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#! of the country's building levels, or $te_pa_posture_favored$, may ask to be rescued. It asks for a tariff on what it makes, or for a relief line from the treasury for five years. A relief line is a weekly budget line that reaches its Funds and keeps its works at its seat open. A rescue makes every firm bolder for ten years, and letting a firm fail makes them less bold.",
+  "de": "Eine Petition ist der große Zug eines Unternehmens: Es bittet die Regierung offen um etwas, sechs Monate bevor die Antwort fällig ist, und die obere Leiste zeigt es an. Bei einer Regierung kann jeweils nur eine Petition laufen, und keine kommt innerhalb eines Jahres nach der letzten. Wollen zwei Unternehmen im selben Monat petitionieren, geht das mit dem höher bewerteten Ziel zuerst. Eine Petition um Hilfe kommt jedoch vor jeder anderen, das größte angeschlagene Unternehmen zuerst. Die Regierung antwortet mit „Gewähren“, „Nicht jetzt“ oder „Nein“. Die Regierung kann jederzeit vor Fälligkeit der Antwort antworten, mit den Schaltflächen des Petitionsfelds oben im Reiter oder auf der Seite des Unternehmens. Die Schaltflächen entscheiden sie sofort. Andernfalls fragt das Ereignis zur Frist nach. Bleibt die Petition unbeantwortet, entscheidet die Haltung des Unternehmens: Bei $te_pa_posture_favored$ wird sie gewährt, bei $te_pa_posture_tolerated$ lautet die Antwort „Nicht jetzt“, bei $te_pa_posture_restrained$ „Nein“. „Nicht jetzt“ entscheidet nichts: Das Unternehmen darf in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! Jahren erneut fragen. Wird dasselbe erneut aufgeschoben, steigt der Missstand des Antragstellers, und ein zum dritten Mal aufgeschobenes Gesetz erhöht ihn bei allen Unterstützern. „Nein“ entscheidet es: Das Unternehmen wartet #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! Jahre, und ein abgelehntes Gesetz ist ebenso lange für jedes Unternehmen und jede Organisation vom Tisch. Seine anderen Unterstützer gewinnen Missstand, und seine Gegner gewinnen Gunst. Nur ein „Nein“ ist ein Entscheid gegen das Unternehmen: Es erhöht den Missstand des Unternehmens, der es wagemutiger macht und pro Jahr um #v [GetPlayer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! seiner selbst abklingt, und kostet es #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Beziehungen, seinen Zugang zur Regierung. Eine Konzession im Ausland zu verbieten kostet es #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_forbid_conn')|0]#!, und ein angeschlagenes Unternehmen untergehen zu lassen kostet es keine: Stattdessen halbieren sich seine Beteiligungen. Ein Kartellunternehmen kann um eine Monopolcharta bitten, unter $law_guilds_chartered_monopolies$, sobald sein Kartell Stärke 80 erreicht, oder bei jeder Stärke, solange es $te_pa_posture_favored$ ist. Ein Unternehmen, das bei einem vom Gesetz verbotenen Kartell kauft, kann die Regierung bitten, es zu verklagen. Eine KI-Regierung antwortet nach ihrer Haltung, bewegt vom Preis der Ware des Kartells, dem Standpunkt ihrer Regierungsgruppen zum Kartellrecht und dem Ansehen eines Unternehmens, das sie verklagen würde, und das Hauptbuch sagt, was davon. Ein Unternehmen, dessen Ziel #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_score')|0]#! oder mehr erreicht und das #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_conn')|0]#! Beziehungen hält, kann um ein Gesetz oder einen Zoll bitten. Es kann verlangen:\\n• das Gesetz, das ihm am besten dient, darunter eine Handelspolitik\\n• eine freiere Handelspolitik, wo der Markt exportiert, was das Unternehmen herstellt, oder importiert, was es verbraucht, oder eine schützendere, wo der Markt importiert, was das Unternehmen herstellt\\n• einen höheren Zoll auf das, was es herstellt, oder einen niedrigeren auf das, was es kauft\\n• $law_trust_busting$ gegen ein rechtmäßiges Kartell, das an es verkauft\\nBis zur Antwort geben die Unternehmen, die dabei gewinnen oder verlieren können, Beziehungen dafür oder dagegen aus, und der Abschnitt „Politik“ zeigt, wer. Eine Petition, die die Regierung aufgreift, wird zu einer [concept_te_pa_pledge]. Ein zugesagter Zoll wird sofort gesetzt und #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_tariff_months')|0]#! Monate gehalten. Ein zugesagtes Gesetz muss binnen #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_law_months')|0]#! Monaten in Kraft sein, und das Unternehmen beschleunigt es kostenlos, während es verabschiedet wird. Eine gebrochene Zusage zählt als Ablehnung. Wird eine Petition abgelehnt, gewinnen die Unternehmen dagegen Beziehungen. Ein angeschlagenes Unternehmen mit #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_large_share')|%0]#! der Gebäudestufen des Landes oder mit $te_pa_posture_favored$ kann darum bitten, gerettet zu werden. Es bittet um einen Zoll auf das, was es herstellt, oder um ein Hilfsprogramm aus der Staatskasse für fünf Jahre. Ein Hilfsprogramm ist eine wöchentliche Haushaltszeile, die die Mittel des Unternehmens erreicht und seine Werke an seinem Sitz offen hält. Eine Rettung macht jedes Unternehmen zehn Jahre lang wagemutiger, und ein angeschlagenes Unternehmen untergehen zu lassen macht sie weniger wagemutig."
  },
  "te_pa_how_politics": {
   "en": "Firms take sides on the laws their sectors weigh, and on the trade policy by what their markets import and export of what they make and buy. While a law is being enacted, a firm whose goal is $te_pa_goal_4$ puts money behind its side each year. Other firms do so only when much is at stake. When the enactment ends, every firm that paid for the winning side gains Connections, and every firm on the losing side loses them. A firm can also spend Connections to set a law it opposes back, or to push one it wants forward, once a year each. Its money is campaign money: in an election campaign it buys momentum for parties, and otherwise patronage for interest groups, which raises a group's political strength up to a cap. It splits the money three ways: between the side that stands best on the law it wants, its owners' group and its executive's own group. Half goes to the law's side while the firm's goal is $te_pa_goal_4$, or to its owners' group otherwise, and a quarter to each of the others. On the Politics section, each group's hover names the firms behind it and why. If the side it backed ends up in government, it gains Connections. The Electoral Finance law decides how much may be given openly: past a cap, or under $law_publicly_funded_elections$, a firm gives in secret, and secret money can be exposed. A firm with a secret to hide or a law at stake may found a press, which shields its own secrets and exposes its rivals'. $law_outlawed_dissent$ closes every press. Under $law_censorship$ we can close one, and a $te_pa_posture_restrained$ firm's at no cost. Under freer speech laws, we can close one only after winning a suit against the firm.",
@@ -45284,48 +45520,48 @@
   "de": "bekommt seine Petition zu spät gewährt: Was es erbat, bestand nicht mehr, und nichts änderte sich"
  },
  "te_pa_ledger_move_32_1": {
-  "en": "has its petition for a monopoly charter left unanswered",
-  "de": "seine Petition um eine Monopolcharta bleibt unbeantwortet"
+  "en": "has its petition for a monopoly charter put off",
+  "de": "seine Petition um eine Monopolcharta wird aufgeschoben"
  },
  "te_pa_ledger_move_32_2": {
-  "en": "has its petition to sue [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] left unanswered",
-  "de": "seine Petition, [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] zu verklagen, bleibt unbeantwortet"
+  "en": "has its petition to sue [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] put off",
+  "de": "seine Petition, [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCompany.GetName] zu verklagen, wird aufgeschoben"
  },
  "te_pa_ledger_move_32_3": {
-  "en": "has its petition for a law or a tariff left unanswered",
-  "de": "seine Petition um ein Gesetz oder einen Zoll bleibt unbeantwortet"
+  "en": "has its petition for a law or a tariff put off",
+  "de": "seine Petition um ein Gesetz oder einen Zoll wird aufgeschoben"
  },
  "te_pa_ledger_move_32_3_antitrust": {
-  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
-  "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] bleibt unbeantwortet"
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] put off",
+  "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] wird aufgeschoben"
  },
  "te_pa_ledger_move_32_3_labor": {
-  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
-  "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] bleibt unbeantwortet"
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] put off",
+  "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] wird aufgeschoben"
  },
  "te_pa_ledger_move_32_3_law": {
-  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] left unanswered",
-  "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] bleibt unbeantwortet"
+  "en": "has its petition for [ScriptContainer.GetCustom('te_pa_ledger_law')] put off",
+  "de": "seine Petition um [ScriptContainer.GetCustom('te_pa_ledger_law')] wird aufgeschoben"
  },
  "te_pa_ledger_move_32_3_lower": {
-  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] left unanswered",
-  "de": "seine Petition zum Importzoll auf [ScriptContainer.GetCustom('te_pa_ledger_good')] bleibt unbeantwortet"
+  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] put off",
+  "de": "seine Petition zum Importzoll auf [ScriptContainer.GetCustom('te_pa_ledger_good')] wird aufgeschoben"
  },
  "te_pa_ledger_move_32_3_raise": {
-  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] left unanswered",
-  "de": "seine Petition zum Importzoll auf [ScriptContainer.GetCustom('te_pa_ledger_good')] bleibt unbeantwortet"
+  "en": "has its petition on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] put off",
+  "de": "seine Petition zum Importzoll auf [ScriptContainer.GetCustom('te_pa_ledger_good')] wird aufgeschoben"
  },
  "te_pa_ledger_move_32_4": {
-  "en": "has its petition for relief left unanswered",
-  "de": "seine Petition um Hilfe bleibt unbeantwortet"
+  "en": "has its petition for relief put off",
+  "de": "seine Petition um Hilfe wird aufgeschoben"
  },
  "te_pa_ledger_move_32_5": {
-  "en": "has its petition for protection in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] left unanswered",
-  "de": "seine Petition um Schutz in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] bleibt unbeantwortet"
+  "en": "has its petition for protection in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] put off",
+  "de": "seine Petition um Schutz in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] wird aufgeschoben"
  },
  "te_pa_ledger_move_32_6": {
-  "en": "has its petition for investment rights for a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] left unanswered",
-  "de": "seine Petition um Investitionsrechte für eine Konzession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] bleibt unbeantwortet"
+  "en": "has its petition for investment rights for a concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] put off",
+  "de": "seine Petition um Investitionsrechte für eine Konzession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] wird aufgeschoben"
  },
  "te_pa_ledger_move_33_1": {
   "en": "is refused a monopoly charter in [ScriptContainer.GetCustom('te_pa_ledger_good')]",
@@ -45955,6 +46191,30 @@
   "en": "stalls [ScriptContainer.GetCustom('te_pa_ledger_law')] with a setback",
   "de": "bremst [ScriptContainer.GetCustom('te_pa_ledger_law')] mit einem Rückschlag aus"
  },
+ "te_pa_ledger_verb_260": {
+  "en": "buys [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] at the full price, for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!",
+  "de": "kauft [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] von [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] zum vollen Preis, für @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!"
+ },
+ "te_pa_ledger_verb_261": {
+  "en": "buys [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] at a discount, for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!",
+  "de": "kauft [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] von [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] mit Rabatt, für @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!"
+ },
+ "te_pa_ledger_verb_262": {
+  "en": "is granted [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "de": "erhält [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_pz_one_gov_level', 'te_pa_pz_l_n_levels' )] von [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] zugesprochen"
+ },
+ "te_pa_ledger_verb_263": {
+  "en": "begins works on a level of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] that it will own, for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#! over #v [ScriptContainer.GetVariableValue('te_pa_wk_months')|0]#! months, 10% from its Funds and the rest from the [concept_investment_pool]",
+  "de": "beginnt Bauarbeiten an einer Stufe von [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName], die ihm gehören wird, für @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#! über #v [ScriptContainer.GetVariableValue('te_pa_wk_months')|0]#! Monate, 10% aus seinen Mitteln und der Rest aus dem [concept_investment_pool]"
+ },
+ "te_pa_ledger_verb_264": {
+  "en": "completes its works: a level of [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] now stands, its own, for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!",
+  "de": "schließt sein Bauvorhaben ab: Eine Stufe von [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] steht nun, in seinem Besitz, für @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!"
+ },
+ "te_pa_ledger_verb_265": {
+  "en": "stops its works on [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName], and @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#! not yet spent goes back to its Funds and the [concept_investment_pool]",
+  "de": "stoppt sein Bauvorhaben an [ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName], und @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_paid')|K]#!, die noch nicht ausgegeben sind, gehen zurück an seine Mittel und den [concept_investment_pool]"
+ },
  "te_pa_ledger_verb_27": {
   "en": "endows a foundation in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
   "de": "gründet eine Stiftung in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
@@ -46172,8 +46432,8 @@
   "de": "sieht ihre Petition für [ScriptContainer.GetCustom('te_pa_org_ask_c')] von der Regierung gewährt[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
  },
  "te_pa_ledger_verb_398": {
-  "en": "sees the government stand aside on its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
-  "de": "sieht die Regierung sich bei ihrer Petition für [ScriptContainer.GetCustom('te_pa_org_ask_c')] heraushalten[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
+  "en": "sees the government put off its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')][ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
+  "de": "sieht die Regierung ihre Petition für [ScriptContainer.GetCustom('te_pa_org_ask_c')] aufschieben[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]"
  },
  "te_pa_ledger_verb_399": {
   "en": "has its petition for [ScriptContainer.GetCustom('te_pa_org_ask_c')] refused by the government[ScriptContainer.GetCustom('te_pa_org_pt_why_c')]",
@@ -47892,8 +48152,8 @@
   "de": "$te_pa_posture_tolerated$: Ihre Beziehungen wachsen im üblichen Tempo."
  },
  "te_pa_ma_pv_card_eb_tt": {
-  "en": "#b Entrenchment: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nThe total weight of the organization's [concept_te_pa_pv_privilege]s, each scaled by its [concept_te_pa_pv_tenure]. Entrenchment raises the Favor the organization settles at. It also makes the organization's requests and the revocation of a privilege cost more. Each point raises the organization's open body's ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! and its Connections by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year. At #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more, the organization is [concept_te_pa_pv_entitled].\\n\\n#b Burden: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nThe summed weight of the [Concept('concept_te_pa_pv_liability','Liabilities')] imposed on it against its will. It adds to its militancy.",
-  "de": "#b Verfestigung: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nDas Gesamtgewicht der [Concept('concept_te_pa_pv_privilege','Privilegien')] der Organisation, jeweils skaliert mit ihrer [concept_te_pa_pv_tenure]. Die Verfestigung erhöht die Gunst, auf die sich die Organisation einpendelt. Sie lässt außerdem die Anfragen der Organisation und den Widerruf eines Privilegs mehr kosten. Jeder Punkt erhöht die Obergrenze ihres offenen Verbands um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! und ihre Beziehungen um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! im Jahr. Ab #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! hat die Organisation eine [concept_te_pa_pv_entitled].\\n\\n#b Last: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nDas summierte Gewicht der [Concept('concept_te_pa_pv_liability','Auflagen')], die ihr gegen ihren Willen auferlegt wurden. Es erhöht ihre Militanz."
+  "en": "#b Entrenchment: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nThe total weight of the organization's [concept_te_pa_pv_privilege]s, each scaled by its [concept_te_pa_pv_tenure]. Entrenchment raises the Favor the organization settles at. It also makes the organization's requests and the revocation of a privilege cost more. Each point raises the organization's open body's ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! and its Connections by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! a year. Once Entrenchment times its size (#v [ScriptContainer.GetVariableValue('te_pa_r_pv_sz')|2]#!) reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!, the organization is [concept_te_pa_pv_entitled].\\n\\n#b Burden: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nThe summed weight of the [Concept('concept_te_pa_pv_liability','Liabilities')] imposed on it against its will. It adds to its militancy.",
+  "de": "#b Verfestigung: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nDas Gesamtgewicht der [Concept('concept_te_pa_pv_privilege','Privilegien')] der Organisation, jeweils skaliert mit ihrer [concept_te_pa_pv_tenure]. Die Verfestigung erhöht die Gunst, auf die sich die Organisation einpendelt. Sie lässt außerdem die Anfragen der Organisation und den Widerruf eines Privilegs mehr kosten. Jeder Punkt erhöht die Obergrenze ihres offenen Verbands um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_ceiling')|0]#! und ihre Beziehungen um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_clout_conn')|0]#! im Jahr. Sobald die Verfestigung multipliziert mit ihrer Größe (#v [ScriptContainer.GetVariableValue('te_pa_r_pv_sz')|2]#!) #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! erreicht, hat die Organisation eine [concept_te_pa_pv_entitled].\\n\\n#b Last: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nDas summierte Gewicht der [Concept('concept_te_pa_pv_liability','Auflagen')], die ihr gegen ihren Willen auferlegt wurden. Es erhöht ihre Militanz."
  },
  "te_pa_ma_roster_header": {
   "en": "Organizations",
@@ -47960,8 +48220,8 @@
   "de": "Eine Petition eines unserer Unternehmen wartet auf unsere Antwort"
  },
  "te_pa_move_default_tt": {
-  "en": "Our posture toward [SCOPE.sCompany('te_pa_mv_firm').GetName] answers: $te_pa_posture_favored$ grants the petition, $te_pa_posture_tolerated$ stands aside, $te_pa_posture_restrained$ refuses it.",
-  "de": "Unsere Haltung gegenüber [SCOPE.sCompany('te_pa_mv_firm').GetName] entscheidet: $te_pa_posture_favored$ gewährt die Petition, $te_pa_posture_tolerated$ hält sich heraus, $te_pa_posture_restrained$ lehnt sie ab."
+  "en": "Our posture toward [SCOPE.sCompany('te_pa_mv_firm').GetName] answers: $te_pa_posture_favored$ grants the petition, $te_pa_posture_tolerated$ says Not Now, $te_pa_posture_restrained$ says No.",
+  "de": "Unsere Haltung gegenüber [SCOPE.sCompany('te_pa_mv_firm').GetName] entscheidet: $te_pa_posture_favored$ gewährt die Petition, $te_pa_posture_tolerated$ sagt „Nicht jetzt“, $te_pa_posture_restrained$ sagt „Nein“."
  },
  "te_pa_move_grant_btn": {
   "en": "Grant",
@@ -48072,16 +48332,16 @@
   "de": "Wir beantworten die Petition jetzt, und ihr Countdown endet."
  },
  "te_pa_move_refuse_btn": {
-  "en": "Refuse",
-  "de": "Ablehnen"
+  "en": "No",
+  "de": "Nein"
  },
  "te_pa_move_refuse_conn_tt": {
   "en": "The firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Connections, its reach into government: with them it speeds or stalls a law, takes a side on another firm's petition and keeps a captured regulator.",
   "de": "Das Unternehmen verliert #v [GetPlayer.MakeScope.ScriptValue('te_pa_move_refuse_conn')|0]#! Beziehungen, seine Reichweite in die Regierung: Mit ihnen bringt es ein Gesetz voran oder bremst es, ergreift Partei bei der Petition eines anderen Unternehmens und hält eine vereinnahmte Aufsicht."
  },
  "te_pa_move_stand_btn": {
-  "en": "Stand Aside",
-  "de": "Sich heraushalten"
+  "en": "Not Now",
+  "de": "Nicht jetzt"
  },
  "te_pa_mv_case_conn_weight_line": {
   "en": ", its [concept_te_pa_connections] counted #v [GetPlayer.MakeScope.ScriptValue('te_pa_court_conn_extra')|%0]#! more under our laws",
@@ -48138,6 +48398,46 @@
  "te_pa_nk_use_tt": {
   "en": "Our $movement_anti_war$ organization gains #R Grievance +[SCOPE.ScriptValue('te_pa_nk_use_griev')|0]#! and #R outrage +[SCOPE.ScriptValue('te_pa_nk_use_outrage')|0]#!, half that if we answer their strike on us",
   "de": "Unsere Organisation der $movement_anti_war$ erhält #R Missstand +[SCOPE.ScriptValue('te_pa_nk_use_griev')|0]#! und #R Empörung +[SCOPE.ScriptValue('te_pa_nk_use_outrage')|0]#!, halb so viel, wenn wir ihren Schlag gegen uns beantworten"
+ },
+ "te_pa_nn_asker_griev_tt": {
+  "en": "We have put this off before. The petitioner's [concept_te_pa_grievance] rises by #v 1#!.",
+  "de": "Wir haben dies schon einmal aufgeschoben. Beim Antragsteller steigt [concept_te_pa_grievance] um #v 1#!."
+ },
+ "te_pa_nn_backer_griev_tt": {
+  "en": "We have put this law off twice already. [concept_te_pa_grievance] rises by #v 1#!.",
+  "de": "Wir haben dieses Gesetz schon zweimal aufgeschoben. [concept_te_pa_grievance] steigt um #v 1#!."
+ },
+ "te_pa_nn_first_tt": {
+  "en": "This is the first time we put this off, so it costs nothing now. If we put it off again, the petitioner's [concept_te_pa_grievance] will rise.",
+  "de": "Dies schieben wir zum ersten Mal auf, daher kostet es jetzt nichts. Schieben wir es erneut auf, steigt beim Antragsteller [concept_te_pa_grievance]."
+ },
+ "te_pa_nn_open_tt": {
+  "en": "The law stays open. The petitioner and every other backer can keep pressing for it.",
+  "de": "Das Gesetz bleibt offen. Der Antragsteller und jeder andere Unterstützer können weiter darauf drängen."
+ },
+ "te_pa_no_asker_griev_tt": {
+  "en": "The petitioner's [concept_te_pa_grievance] rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_asker_extra_griev')|0]#! more, because it has no legal path left to this law.",
+  "de": "Beim Antragsteller steigt [concept_te_pa_grievance] um weitere #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_asker_extra_griev')|0]#!, weil ihm kein legaler Weg zu diesem Gesetz mehr bleibt."
+ },
+ "te_pa_no_backer_griev_tt": {
+  "en": "[concept_te_pa_grievance] rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_backer_griev')|0]#!.",
+  "de": "[concept_te_pa_grievance] steigt um #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_backer_griev')|0]#!."
+ },
+ "te_pa_no_backer_tt": {
+  "en": "Backs this law",
+  "de": "Unterstützt dieses Gesetz"
+ },
+ "te_pa_no_bar_tt": {
+  "en": "This law is off the table for #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years. No firm or organization may petition or campaign for it, unless it comes into force by other means.",
+  "de": "Dieses Gesetz ist für #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! Jahre vom Tisch. Kein Unternehmen und keine Organisation darf dafür eine Petition einreichen oder eine Kampagne führen, es sei denn, es tritt auf anderem Wege in Kraft."
+ },
+ "te_pa_no_opp_fv_tt": {
+  "en": "Favor with us rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_opp_favor')|0]#!.",
+  "de": "Die Gunst bei uns steigt um #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_opp_favor')|0]#!."
+ },
+ "te_pa_no_opp_tt": {
+  "en": "Opposes this law",
+  "de": "Lehnt dieses Gesetz ab"
  },
  "te_pa_ob_backed_tt": {
   "en": "A foreign cultural power is funding the organization openly",
@@ -49359,10 +49659,6 @@
   "en": "$te_pa_posture_tolerated$, the default: its Connections grow at their usual pace.",
   "de": "$te_pa_posture_tolerated$, die Vorgabe: Seine Beziehungen wachsen im üblichen Tempo."
  },
- "te_pa_org_pt_again_tt": {
-  "en": "It will not petition again for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_wait_months')|0]#! months.",
-  "de": "Sie wird #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_wait_months')|0]#! Monate lang keine neue Petition stellen."
- },
  "te_pa_org_pt_answerable_tt": {
   "en": "A petition from one of our organizations awaits our answer",
   "de": "Eine Petition einer unserer Organisationen wartet auf unsere Antwort"
@@ -49391,6 +49687,10 @@
   "en": "The organization's Grievance rises by #R 1#!: a ruling against it, which raises its militancy.",
   "de": "Der Missstand der Organisation steigt um #R 1#!: eine Entscheidung gegen sie, die ihre Militanz erhöht."
  },
+ "te_pa_org_pt_no_again_tt": {
+  "en": "The organization will not petition again for #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! years.",
+  "de": "Die Organisation wird #v [GetPlayer.MakeScope.ScriptValue('te_pa_no_years')|0]#! Jahre lang nicht erneut petitionieren."
+ },
  "te_pa_org_pt_page_1": {
   "en": "It petitions for a pledge to enact [ScriptContainer.GetCustom('te_pa_od_law_rpt')]",
   "de": "Sie stellt eine Petition für eine Zusage, [ScriptContainer.GetCustom('te_pa_od_law_rpt')] zu erlassen"
@@ -49408,12 +49708,12 @@
   "de": "Petitionen und Gespräche"
  },
  "te_pa_org_pt_page_tt": {
-  "en": "#b Its petition#!\\nThe government answers it when the petition comes due: it can grant it, stand aside or refuse. The answer can also be given earlier, from this page.",
-  "de": "#b Ihre Petition#!\\nDie Regierung antwortet darauf, wenn die Petition fällig wird: Sie kann sie gewähren, sich heraushalten oder ablehnen. Die Antwort kann auch früher von dieser Seite aus gegeben werden."
+  "en": "#b Its petition#!\\nThe government answers it when the petition comes due, with Grant, Not Now or No. The answer can also be given earlier, from this page.",
+  "de": "#b Ihre Petition#!\\nDie Regierung antwortet darauf, wenn die Petition fällig wird, mit „Gewähren“, „Nicht jetzt“ oder „Nein“. Die Antwort kann auch früher von dieser Seite aus gegeben werden."
  },
  "te_pa_org_pt_stand_tt": {
-  "en": "Nothing changes, and it will not petition again for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_wait_months')|0]#! months.",
-  "de": "Nichts ändert sich, und sie wird #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_wait_months')|0]#! Monate lang keine neue Petition stellen."
+  "en": "Nothing is settled. The organization may petition again in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! years.",
+  "de": "Nichts ist entschieden. Die Organisation darf in #v [GetPlayer.MakeScope.ScriptValue('te_pa_not_now_years')|0]#! Jahren erneut petitionieren."
  },
  "te_pa_org_pt_terms_refused_tt": {
   "en": "It asked for terms and was refused: its outrage rises by #R [GetPlayer.MakeScope.ScriptValue('te_pa_org_pt_outrage_terms')|0]#!, which raises its militancy.",
@@ -50204,8 +50504,8 @@
   "de": "[concept_te_pa_investment_reduction]: @money!#v $te_pa_ov_kb_fig$#! im Jahr, #v [Country.MakeScope.ScriptValue('te_pa_kb_share_value')|%1]#! der Einnahmen im Bereich [concept_investment_pool]"
  },
  "te_pa_ov_kb_tt": {
-  "en": "#b Investment Reduction#!\\nWhat the country's firms together keep back of their dividends as [concept_te_pa_funds], at last quarter's rate for a year. It leaves the [concept_investment_pool] (they keep it rather than invest it).[Country.GetCustom('te_pa_ov_kb_rent_part')]\\nA firm's Investment Reduction is zero once its Funds reach capacity, so the total falls as the firms' Funds fill. It is summed at each quarter, so it can be up to three months old.",
-  "de": "#b Investitionsminderung#!\\nWas die Unternehmen des Landes zusammen von ihren Dividenden als [concept_te_pa_funds] zurückhalten, zum Satz des letzten Quartals für ein Jahr. Aus dem Bereich [concept_investment_pool] fließt es ab (sie behalten es, statt es zu investieren).[Country.GetCustom('te_pa_ov_kb_rent_part')]\\nDie Investitionsminderung eines Unternehmens ist null, sobald seine Mittel die Kapazität erreichen, daher sinkt die Summe, wenn sich die Mittel der Unternehmen füllen. Sie wird jedes Quartal summiert und kann daher bis zu drei Monate alt sein."
+  "en": "#b Investment Reduction#!\\nWhat the country's firms together keep back of their dividends as [concept_te_pa_funds], at last quarter's rate for a year. It leaves the [concept_investment_pool] (they keep it rather than invest it).[Country.GetCustom('te_pa_ov_kb_rent_part')]\\nA firm's Investment Reduction is zero once its Funds reach capacity, so the total falls as the firms' Funds fill. It is summed at each quarter, so it can be up to three months old.[Country.GetCustom('te_pa_wk_concept_line')]",
+  "de": "#b Investitionsminderung#!\\nWas die Unternehmen des Landes zusammen von ihren Dividenden als [concept_te_pa_funds] zurückhalten, zum Satz des letzten Quartals für ein Jahr. Es fließt aus dem [concept_investment_pool] ab (sie behalten es, statt es zu investieren).[Country.GetCustom('te_pa_ov_kb_rent_part')]\\nDie Investitionsminderung eines Unternehmens ist null, sobald seine Mittel die Kapazität erreichen, daher sinkt die Summe, wenn sich die Mittel der Unternehmen füllen. Sie wird jedes Quartal summiert und kann daher bis zu drei Monate alt sein.[Country.GetCustom('te_pa_wk_concept_line')]"
  },
  "te_pa_ov_none": {
   "en": "No firms.",
@@ -50596,8 +50896,8 @@
   "de": "Einschränken"
  },
  "te_pa_posture_restrained_does_tt": {
-  "en": "$te_pa_posture_restrained$: the firm's Connections grow at half the pace, and the ceiling of every holding except its cartel is 20 lower. Its Grievance rises by one every five years it stays so, and it opposes $law_dirigisme$. A petition of its left unanswered is refused. Under $law_censorship$ it may found no press, and closing its press costs the government nothing.",
-  "de": "$te_pa_posture_restrained$: Die Beziehungen des Unternehmens wachsen mit halbem Tempo, und die Obergrenze jeder Beteiligung außer seinem Kartell ist um 20 niedriger. Sein Missstand steigt um eins für je fünf Jahre, die es in dieser Haltung bleibt, und es lehnt $law_dirigisme$ ab. Eine unbeantwortete Petition von ihm wird abgelehnt. Unter $law_censorship$ darf es keine Presse gründen, und die Schließung seiner Presse kostet die Regierung nichts."
+  "en": "$te_pa_posture_restrained$: the firm's Connections grow at half the pace, and the ceiling of every holding except its cartel is 20 lower. Its Grievance rises by one every five years it stays so, and it opposes $law_dirigisme$. When the government leaves its petition unanswered, the answer is No. Under $law_censorship$ it may found no press, and closing its press costs the government nothing.",
+  "de": "$te_pa_posture_restrained$: Die Beziehungen des Unternehmens wachsen mit halbem Tempo, und die Obergrenze jeder Beteiligung außer seinem Kartell ist um 20 niedriger. Sein Missstand steigt um eins für je fünf Jahre, die es in dieser Haltung bleibt, und es lehnt $law_dirigisme$ ab. Lässt die Regierung seine Petition unbeantwortet, lautet die Antwort „Nein“. Unter $law_censorship$ darf es keine Presse gründen, und die Schließung seiner Presse kostet die Regierung nichts."
  },
  "te_pa_posture_tolerated": {
   "en": "Tolerated",
@@ -50608,8 +50908,8 @@
   "de": "Dulden"
  },
  "te_pa_posture_tolerated_does_tt": {
-  "en": "$te_pa_posture_tolerated$, the default: its Connections grow at their usual pace, and it opposes $law_dirigisme$. Over a petition of its left unanswered, the government stands aside.",
-  "de": "$te_pa_posture_tolerated$, die Vorgabe: Seine Beziehungen wachsen im üblichen Tempo, und es lehnt $law_dirigisme$ ab. Bei einer unbeantworteten Petition von ihm hält sich die Regierung heraus."
+  "en": "$te_pa_posture_tolerated$, the default: its Connections grow at their usual pace, and it opposes $law_dirigisme$. When the government leaves its petition unanswered, the answer is Not Now.",
+  "de": "$te_pa_posture_tolerated$, die Vorgabe: Seine Beziehungen wachsen im üblichen Tempo, und es lehnt $law_dirigisme$ ab. Lässt die Regierung seine Petition unbeantwortet, lautet die Antwort „Nicht jetzt“."
  },
  "te_pa_power_expand_tt": {
   "en": "Show or hide its parts: Hold, Reach and what Reach is made of.",
@@ -50636,8 +50936,8 @@
   "de": "Wir haben zugesagt, die Konzession eines Unternehmens im Ausland zu schützen, und nicht gehandelt, als sie verloren ging."
  },
  "te_pa_pr_default_closed_tt": {
-  "en": "We favor the firm, but its petition cannot be backed in a country until we have researched [concept_technology] $corporate_charters$, so we stand aside.",
-  "de": "Wir begünstigen das Unternehmen, doch seine Petition kann in einem Land erst gestützt werden, wenn wir die [concept_technology] $corporate_charters$ erforscht haben. Daher halten wir uns heraus."
+  "en": "We favor the firm, but its petition cannot be backed in a country until we have researched [concept_technology] $corporate_charters$, so we say Not Now.",
+  "de": "Wir begünstigen das Unternehmen, doch seine Petition kann in einem Land erst gestützt werden, wenn wir die [concept_technology] $corporate_charters$ erforscht haben. Daher sagen wir „Nicht jetzt“."
  },
  "te_pa_pr_default_colony_tt": {
   "en": "We favor the firm, so its petition is backed. We stake our claim to the land around its trading post and take colonization rights over it, with a ten-year truce, and our Involvement in the region rises.",
@@ -50872,20 +51172,20 @@
   "de": "Die Bürokratie, die unsere Verleihungen an Private Akteure in der Verwaltung beanspruchen."
  },
  "te_pa_pv_card_eb_tt": {
-  "en": "#b Entrenchment: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nThe total weight of the actor's [concept_te_pa_pv_privilege]s, each scaled by its [concept_te_pa_pv_tenure]. Entrenchment makes the actor bolder and raises the Favor it settles at. It also makes the actor's requests and the revocation of a privilege cost more. At #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more, the actor is [concept_te_pa_pv_entitled].\\n\\n#b Burden: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nThe summed weight of the [Concept('concept_te_pa_pv_liability','Liabilities')] imposed on it against its will. It adds Grievance to a firm each year, and [Concept('concept_te_pa_militancy','militancy')] to an organization.",
-  "de": "#b Verfestigung: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nDas Gesamtgewicht der [Concept('concept_te_pa_pv_privilege','Privilegien')] des Akteurs, jeweils skaliert mit seiner [concept_te_pa_pv_tenure]. Die Verfestigung macht den Akteur kühner und erhöht die Gunst, auf die er sich einpendelt. Sie lässt außerdem die Anfragen des Akteurs und den Widerruf eines Privilegs mehr kosten. Ab #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! hat der Akteur eine [concept_te_pa_pv_entitled].\\n\\n#b Last: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nDas summierte Gewicht der [Concept('concept_te_pa_pv_liability','Auflagen')], die ihm gegen seinen Willen auferlegt wurden. Es erhöht jedes Jahr den Missstand eines Unternehmens und die [Concept('concept_te_pa_militancy','Militanz')] einer Organisation."
+  "en": "#b Entrenchment: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nThe total weight of the actor's [concept_te_pa_pv_privilege]s, each scaled by its [concept_te_pa_pv_tenure]. Entrenchment makes the actor bolder and raises the Favor it settles at. It also makes the actor's requests and the revocation of a privilege cost more. Once Entrenchment times its size (#v [ScriptContainer.GetVariableValue('te_pa_r_pv_sz')|2]#!) reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!, the actor is [concept_te_pa_pv_entitled].\\n\\n#b Burden: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nThe summed weight of the [Concept('concept_te_pa_pv_liability','Liabilities')] imposed on it against its will. It adds Grievance to a firm each year, and [Concept('concept_te_pa_militancy','militancy')] to an organization.",
+  "de": "#b Verfestigung: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_e')|1]#!#!\\nDas Gesamtgewicht der [Concept('concept_te_pa_pv_privilege','Privilegien')] des Akteurs, jeweils skaliert mit seiner [concept_te_pa_pv_tenure]. Die Verfestigung macht den Akteur wagemutiger und erhöht die Gunst, auf die er sich einpendelt. Sie lässt außerdem die Anfragen des Akteurs und den Widerruf eines Privilegs mehr kosten. Sobald die Verfestigung multipliziert mit seiner Größe (#v [ScriptContainer.GetVariableValue('te_pa_r_pv_sz')|2]#!) #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! erreicht, hat der Akteur eine [concept_te_pa_pv_entitled].\\n\\n#b Last: #v [ScriptContainer.GetVariableValue('te_pa_r_pv_b')|0]#!#!\\nDas summierte Gewicht der [Concept('concept_te_pa_pv_liability','Auflagen')], die ihm gegen seinen Willen auferlegt wurden. Es erhöht jedes Jahr den Missstand eines Unternehmens und die [Concept('concept_te_pa_militancy','Militanz')] einer Organisation."
  },
  "te_pa_pv_card_om": {
   "en": "#N Entitled#!",
   "de": "#N Anspruchshaltung#!"
  },
  "te_pa_pv_card_om_org_tt": {
-  "en": "#b Entitled#!\\nThe organization's [concept_te_pa_pv_entr] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more. The organization moves its Demand to the far end of what its movement wants, and turns down any counter in talks that drops the Demand. Every movement that stands against the Demand turns toward revolt, the more so as the organization's Entrenchment rises.",
-  "de": "#b Anspruchshaltung#!\\nDie [concept_te_pa_pv_entr] der Organisation beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! oder mehr. Die Organisation verlegt ihre Forderung ans äußerste Ende dessen, was ihre Bewegung will, und lehnt in Verhandlungen jedes Gegenangebot ab, das die Forderung fallen lässt. Jede Bewegung, die sich gegen die Forderung stellt, wendet sich dem Aufstand zu, umso mehr, je höher die Verfestigung der Organisation steigt."
+  "en": "#b Entitled#!\\nThe organization's [concept_te_pa_pv_entr], multiplied by its size, is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more. The organization moves its Demand to the far end of what its movement wants, and turns down any counter in talks that drops the Demand. Every movement that stands against the Demand turns toward revolt, the more so as the organization's Entrenchment rises.",
+  "de": "#b Anspruchshaltung#!\\nDie [concept_te_pa_pv_entr] der Organisation, multipliziert mit ihrer Größe, beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! oder mehr. Die Organisation verlegt ihre Forderung ans äußerste Ende dessen, was ihre Bewegung will, und lehnt in Verhandlungen jedes Gegenangebot ab, das die Forderung fallen lässt. Jede Bewegung, die sich gegen die Forderung stellt, wendet sich dem Aufstand zu, umso mehr, je höher die Verfestigung der Organisation steigt."
  },
  "te_pa_pv_card_om_tt": {
-  "en": "#b Entitled#!\\nThe firm's [concept_te_pa_pv_entr] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more. The firm petitions for the law it wants even when a movement would rise against that law, and its pressure for the law counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! more. Refusing one of its petitions or revoking one of its privileges also raises its [concept_te_pa_grievance] by half its Entrenchment.",
-  "de": "#b Anspruchshaltung#!\\nDie [concept_te_pa_pv_entr] des Unternehmens beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! oder mehr. Das Unternehmen petitioniert für das Gesetz, das es will, auch dann, wenn sich eine Bewegung gegen dieses Gesetz erheben würde, und sein Druck für das Gesetz zählt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! mehr. Die Ablehnung einer seiner Petitionen oder der Widerruf eines seiner Privilegien erhöht außerdem sein [concept_te_pa_grievance] um die Hälfte seiner Verfestigung."
+  "en": "#b Entitled#!\\nThe firm's [concept_te_pa_pv_entr], multiplied by its size, is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! or more. The firm petitions for the law it wants even when a movement would rise against that law, and its pressure for the law counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! more. Refusing one of its petitions or revoking one of its privileges also raises its [concept_te_pa_grievance] by half its Entrenchment.",
+  "de": "#b Anspruchshaltung#!\\nDie [concept_te_pa_pv_entr] des Unternehmens, multipliziert mit seiner Größe, beträgt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! oder mehr. Das Unternehmen petitioniert für das Gesetz, das es will, auch dann, wenn sich eine Bewegung gegen dieses Gesetz erheben würde, und sein Druck für das Gesetz zählt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_om_law_extra')|%0]#! mehr. Die Ablehnung einer seiner Petitionen oder der Widerruf eines seiner Privilegien erhöht außerdem dessen [concept_te_pa_grievance] um die Hälfte seiner Verfestigung."
  },
  "te_pa_pv_card_sub": {
   "en": "Privileges and Liabilities",
@@ -54264,8 +54564,8 @@
   "de": "Nichts"
  },
  "te_pa_pvg_over_v": {
-  "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] or more",
-  "de": "Ja, bei #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] oder mehr"
+  "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] times size or more",
+  "de": "Ja, bei #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] mal Größe oder mehr"
  },
  "te_pa_pvg_ovo_cells": {
   "en": "[Concept('concept_te_pa_cells','Cells')] ceiling",
@@ -54946,6 +55246,290 @@
  "te_pa_pvg_word_shut": {
   "en": "Unavailable",
   "de": "Nicht verfügbar"
+ },
+ "te_pa_pz_afford_1_tt": {
+  "en": "Its [concept_te_pa_funds] above a year's upkeep pay for a level at the full price.",
+  "de": "Seine [concept_te_pa_funds] über den Unterhalt eines Jahres hinaus bezahlen eine Stufe zum vollen Preis."
+ },
+ "te_pa_pz_afford_2_tt": {
+  "en": "Its [concept_te_pa_funds] above a year's upkeep pay for a level at half price.",
+  "de": "Seine [concept_te_pa_funds] über den Unterhalt eines Jahres hinaus bezahlen eine Stufe zum halben Preis."
+ },
+ "te_pa_pz_afford_3_tt": {
+  "en": "The government still owns a level here.",
+  "de": "Die Regierung besitzt hier noch eine Stufe."
+ },
+ "te_pa_pz_afford_tt": {
+  "en": "The firm can take at least one level on these terms: on a sale, its [concept_te_pa_funds] above a year's upkeep pay for a level.",
+  "de": "Das Unternehmen kann zu diesen Bedingungen mindestens eine Stufe übernehmen: Bei einem Verkauf bezahlen seine [concept_te_pa_funds] über den Unterhalt eines Jahres hinaus eine Stufe."
+ },
+ "te_pa_pz_all_btn": {
+  "en": "Choose All",
+  "de": "Alle wählen"
+ },
+ "te_pa_pz_all_btn_tt": {
+  "en": "#b Choose All#!\\nChooses every building on the list, or clears the choice when every one is already chosen. The levels are filled in the list's order, as far as the firm's [concept_te_pa_funds] go on a sale.",
+  "de": "#b Alle wählen#!\\nWählt jedes Gebäude der Liste aus oder hebt die Auswahl auf, wenn bereits alle gewählt sind. Die Stufen werden in der Reihenfolge der Liste gefüllt, bei einem Verkauf so weit, wie die [concept_te_pa_funds] des Unternehmens reichen."
+ },
+ "te_pa_pz_all_does_tt": {
+  "en": "Chooses every building on the list, or none.",
+  "de": "Wählt jedes Gebäude der Liste oder keines."
+ },
+ "te_pa_pz_amt_label": {
+  "en": "Levels",
+  "de": "Stufen"
+ },
+ "te_pa_pz_amt_of": {
+  "en": "of #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_max')|0]#! the firm can take",
+  "de": "von #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_max')|0]#!, die das Unternehmen übernehmen kann"
+ },
+ "te_pa_pz_amt_tt": {
+  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by five, Ctrl-click to go to the fewest or the most.",
+  "de": "#b Stufen#!\\nWie viele Stufen übergeben werden. Umschalt-Klick ändert um fünf, Strg-Klick springt zum Mindest- oder Höchstwert."
+ },
+ "te_pa_pz_cf_disc": {
+  "en": "Sell [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] at a discount for @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!, and the firm earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor].",
+  "de": "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] mit Rabatt für @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#! verkaufen, und das Unternehmen erhält #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor]."
+ },
+ "te_pa_pz_cf_grant": {
+  "en": "Grant [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )], and the firm earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor].",
+  "de": "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] gewähren, und das Unternehmen erhält #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor]."
+ },
+ "te_pa_pz_cf_sell": {
+  "en": "Sell [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] for @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!.",
+  "de": "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] für @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#! verkaufen."
+ },
+ "te_pa_pz_clear_btn": {
+  "en": "Clear All",
+  "de": "Alle abwählen"
+ },
+ "te_pa_pz_confirm_btn": {
+  "en": "Confirm",
+  "de": "Bestätigen"
+ },
+ "te_pa_pz_confirm_btn_tt": {
+  "en": "#b Confirm#!\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)3' ), 'te_pa_pz_cf_grant', SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)2' ), 'te_pa_pz_cf_disc', 'te_pa_pz_cf_sell' ) )]\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]",
+  "de": "#b Bestätigen#!\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)3' ), 'te_pa_pz_cf_grant', SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)2' ), 'te_pa_pz_cf_disc', 'te_pa_pz_cf_sell' ) )]\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ },
+ "te_pa_pz_confirm_does_tt": {
+  "en": "The firm takes the levels on the terms chosen.",
+  "de": "Das Unternehmen übernimmt die Stufen zu den gewählten Bedingungen."
+ },
+ "te_pa_pz_disc_btn": {
+  "en": "Discount",
+  "de": "Rabatt"
+ },
+ "te_pa_pz_does_disc_tt": {
+  "en": "The firm buys the levels at half price. What would take the treasury past its gold reserve limit goes to the [concept_investment_pool] instead.",
+  "de": "Das Unternehmen kauft die Stufen zum halben Preis. Was die Staatskasse über ihre Goldreserven-Schwelle hinausbrächte, geht stattdessen an den [concept_investment_pool]."
+ },
+ "te_pa_pz_does_grant_tt": {
+  "en": "The firm is given the levels.",
+  "de": "Dem Unternehmen werden die Stufen geschenkt."
+ },
+ "te_pa_pz_does_market_tt": {
+  "en": "The firm buys the levels at the full price. What would take the treasury past its gold reserve limit goes to the [concept_investment_pool] instead.",
+  "de": "Das Unternehmen kauft die Stufen zum vollen Preis. Was die Staatskasse über ihre Goldreserven-Schwelle hinausbrächte, geht stattdessen an den [concept_investment_pool]."
+ },
+ "te_pa_pz_fewer_tt": {
+  "en": "At least one level is chosen.",
+  "de": "Mindestens eine Stufe ist gewählt."
+ },
+ "te_pa_pz_gone_tt": {
+  "en": "The firm and every chosen building's state are still ours.",
+  "de": "Das Unternehmen und die Staaten aller gewählten Gebäude sind weiterhin unsere."
+ },
+ "te_pa_pz_grant_btn": {
+  "en": "Grant",
+  "de": "Gewähren"
+ },
+ "te_pa_pz_heading": {
+  "en": "Privatize to This Firm",
+  "de": "An dieses Unternehmen privatisieren"
+ },
+ "te_pa_pz_heading_tt": {
+  "en": "#b Privatize to This Firm#!\\nSell or give this firm levels our government owns in buildings of its types: at the full price, at half, or free for more [concept_te_pa_favor]. The building keeps its workers, production methods and cash reserves.",
+  "de": "#b An dieses Unternehmen privatisieren#!\\nDem Unternehmen werden Stufen verkauft oder geschenkt, die unsere Regierung in Gebäuden seiner Typen besitzt: zum vollen Preis, zum halben oder kostenlos für mehr [concept_te_pa_favor]. Das Gebäude behält seine Arbeiter, Produktionsmethoden und Rücklagen."
+ },
+ "te_pa_pz_l_n_levels": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! government levels",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! staatliche Stufen"
+ },
+ "te_pa_pz_law_tt": {
+  "en": "Not under $law_cooperative_ownership$, which collectivizes private holdings.",
+  "de": "Nicht unter $law_cooperative_ownership$, das private Beteiligungen kollektiviert."
+ },
+ "te_pa_pz_less_btn_tt": {
+  "en": "#b Fewer Levels#!\\nShift-click: five fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
+  "de": "#b Weniger Stufen#!\\nUmschalt-Klick: fünf weniger. Strg-Klick: eine.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+ },
+ "te_pa_pz_line_tt": {
+  "en": "#b [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!\\nOur government owns #v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! of its #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! levels. A level sells for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]#!, what private investors would pay to privatize it.\\n[GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]",
+  "de": "#b [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!\\nUnsere Regierung besitzt #v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! von seinen #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! Stufen. Eine Stufe wird für @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]#! verkauft, was private Investoren für ihre Privatisierung zahlen würden.\\n[GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_pz_list_btn": {
+  "en": "Privatize",
+  "de": "Privatisieren"
+ },
+ "te_pa_pz_list_btn_tt": {
+  "en": "#b Privatize#!\\nChoose government buildings of this firm's types to sell or give it.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "de": "#b Privatisieren#!\\nRegierungsgebäude der Typen dieses Unternehmens auswählen, um sie ihm zu verkaufen oder zu schenken.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_pz_list_does_tt": {
+  "en": "Lists the buildings this firm could take over.",
+  "de": "Listet die Gebäude auf, die dieses Unternehmen übernehmen könnte."
+ },
+ "te_pa_pz_market_btn": {
+  "en": "Sell",
+  "de": "Verkaufen"
+ },
+ "te_pa_pz_more_btn_tt": {
+  "en": "#b More Levels#!\\nShift-click: five more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
+  "de": "#b Mehr Stufen#!\\nUmschalt-Klick: fünf mehr. Strg-Klick: so viele, wie das Unternehmen übernehmen kann.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+ },
+ "te_pa_pz_more_tt": {
+  "en": "The firm can take another level on these terms.",
+  "de": "Das Unternehmen kann zu diesen Bedingungen eine weitere Stufe übernehmen."
+ },
+ "te_pa_pz_none": {
+  "en": "Our government owns no levels it could hand to this firm: none in buildings of its types, or only where levels are queued for construction.",
+  "de": "Unsere Regierung besitzt keine Stufen, die sie diesem Unternehmen übergeben könnte: keine in Gebäuden seiner Typen oder nur dort, wo Stufen in Bau sind."
+ },
+ "te_pa_pz_one_gov_level": {
+  "en": "a government level",
+  "de": "eine staatliche Stufe"
+ },
+ "te_pa_pz_one_level": {
+  "en": "a level",
+  "de": "eine Stufe"
+ },
+ "te_pa_pz_pick_does_tt": {
+  "en": "Adds this building to the transfer, or takes it out if it is already in.",
+  "de": "Fügt dieses Gebäude der Übertragung hinzu oder nimmt es heraus, wenn es schon darin ist."
+ },
+ "te_pa_pz_pick_tt": {
+  "en": "At least one building is chosen.",
+  "de": "Mindestens ein Gebäude ist gewählt."
+ },
+ "te_pa_pz_pop_intro": {
+  "en": "The building keeps its workers, production methods and cash reserves.",
+  "de": "Das Gebäude behält seine Arbeiter, Produktionsmethoden und Rücklagen."
+ },
+ "te_pa_pz_pop_pick_hint": {
+  "en": "Choose one or more buildings to set the terms. Click a chosen building again to leave it out.",
+  "de": "Ein oder mehrere Gebäude wählen, um die Bedingungen festzulegen. Ein gewähltes Gebäude erneut anklicken, um es auszulassen."
+ },
+ "te_pa_pz_pop_sites": {
+  "en": "Government Buildings",
+  "de": "Regierungsgebäude"
+ },
+ "te_pa_pz_pop_sites_tt": {
+  "en": "#b Government Buildings#!\\nBuildings of this firm's types in our states where our government owns levels. A building is grayed if it can't be offered: it has levels queued for construction, which would be finished as the government's, our government owns more than #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_g_max')|0]#! of its levels, or private owners at home hold #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_f_max')|0]#! or more.",
+  "de": "#b Regierungsgebäude#!\\nGebäude der Typen dieses Unternehmens in unseren Staaten, in denen unsere Regierung Stufen besitzt. Ein Gebäude ist ausgegraut, wenn es nicht angeboten werden kann: Es hat Stufen in Bau, die als staatliche fertiggestellt würden, unsere Regierung besitzt mehr als #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_g_max')|0]#! seiner Stufen, oder private Eigentümer im Inland halten #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_f_max')|0]#! oder mehr."
+ },
+ "te_pa_pz_pop_terms": {
+  "en": "Terms",
+  "de": "Bedingungen"
+ },
+ "te_pa_pz_pop_title": {
+  "en": "Privatize to [GetPlayer.MakeScope.Var('te_pa_pz_open_firm').GetCompany.GetNameNoFormatting]",
+  "de": "An [GetPlayer.MakeScope.Var('te_pa_pz_open_firm').GetCompany.GetNameNoFormatting] privatisieren"
+ },
+ "te_pa_pz_pv_favor_l": {
+  "en": "[concept_te_pa_favor] earned",
+  "de": "Verdiente [concept_te_pa_favor]"
+ },
+ "te_pa_pz_pv_favor_tt": {
+  "en": "#b Favor Earned#!\\nThe firm earns [concept_te_pa_favor] for the levels it is given or sold at a discount.",
+  "de": "#b Verdiente Gunst#!\\nDas Unternehmen verdient [concept_te_pa_favor] für die Stufen, die ihm geschenkt oder mit Rabatt verkauft werden."
+ },
+ "te_pa_pz_pv_free_v": {
+  "en": "#v Nothing#!",
+  "de": "#v Nichts#!"
+ },
+ "te_pa_pz_pv_n_levels": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k')|0]#! levels",
+  "de": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k')|0]#! Stufen"
+ },
+ "te_pa_pz_pv_pays_l": {
+  "en": "Firm pays",
+  "de": "Unternehmen zahlt"
+ },
+ "te_pa_pz_pv_pays_tt": {
+  "en": "#b Firm Pays#!\\nFrom its [concept_te_pa_funds] above a year's upkeep: @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_room')|K]#! it can spend.",
+  "de": "#b Das Unternehmen zahlt#!\\nAus seinen [concept_te_pa_funds] über den Unterhalt eines Jahres hinaus: @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_room')|K]#! kann es ausgeben."
+ },
+ "te_pa_pz_pv_pool_l": {
+  "en": "To our [concept_investment_pool]",
+  "de": "An unseren [concept_investment_pool]"
+ },
+ "te_pa_pz_pv_pool_tt": {
+  "en": "Our treasury can hold @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_treasury_room')|K]#! more before it reaches its gold reserve limit, and money over the limit would be lost. What doesn't fit goes to the investment pool instead.",
+  "de": "Unsere Staatskasse kann noch @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_treasury_room')|K]#! aufnehmen, bevor sie ihre Goldreserven-Schwelle erreicht, und Geld über der Schwelle ginge verloren. Was nicht hineinpasst, geht stattdessen an den Investitionsfonds."
+ },
+ "te_pa_pz_pv_treasury_full_v": {
+  "en": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_t')|K]#! #weak (full)#!",
+  "de": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_to_t')|K]#! #weak (voll)#!"
+ },
+ "te_pa_pz_pv_treasury_l": {
+  "en": "To our treasury",
+  "de": "An unsere Staatskasse"
+ },
+ "te_pa_pz_pv_treasury_none_v": {
+  "en": "#weak Nothing (full)#!",
+  "de": "#weak Nichts (voll)#!"
+ },
+ "te_pa_pz_pv_treasury_tt": {
+  "en": "#b To Our Treasury#!\\nOur treasury can hold @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_treasury_room')|K]#! more before it reaches its gold reserve limit.",
+  "de": "#b An unsere Staatskasse#!\\nUnsere Staatskasse kann noch @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_treasury_room')|K]#! aufnehmen, bevor sie ihre Goldreserven-Schwelle erreicht."
+ },
+ "te_pa_pz_site_blocked": {
+  "en": ", #weak can't be offered (hover for why)#!",
+  "de": ", #weak kann nicht angeboten werden (für den Grund darüberfahren)#!"
+ },
+ "te_pa_pz_site_levels": {
+  "en": "#v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! levels[SelectLocalization( ScriptContainer.HasVariable('te_pa_pz_on'), 'te_pa_pz_site_taking', SelectLocalization( ScriptContainer.HasVariable('te_pa_pz_why'), 'te_pa_pz_site_blocked', 'te_pa_empty' ) )]",
+  "de": "#v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! von #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! Stufen[SelectLocalization( ScriptContainer.HasVariable('te_pa_pz_on'), 'te_pa_pz_site_taking', SelectLocalization( ScriptContainer.HasVariable('te_pa_pz_why'), 'te_pa_pz_site_blocked', 'te_pa_empty' ) )]"
+ },
+ "te_pa_pz_site_name": {
+  "en": "[ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_pz_state').GetState.GetName]",
+  "de": "[ScriptContainer.GetCustom('te_pa_pz_bt_name')] in [ScriptContainer.MakeScope.Var('te_pa_pz_state').GetState.GetName]"
+ },
+ "te_pa_pz_site_price": {
+  "en": "@money![ScriptContainer.GetVariableValue('te_pa_pz_cost')|K] a level",
+  "de": "@money![ScriptContainer.GetVariableValue('te_pa_pz_cost')|K] pro Stufe"
+ },
+ "te_pa_pz_site_taking": {
+  "en": ", handing over #v [ScriptContainer.GetVariableValue('te_pa_pz_pl_k')|0]#!",
+  "de": ", übergibt #v [ScriptContainer.GetVariableValue('te_pa_pz_pl_k')|0]#!"
+ },
+ "te_pa_pz_tier_1_tt": {
+  "en": "#b Sell#!\\nThe firm pays the full price, what private investors would pay to privatize the levels. It earns no [concept_te_pa_favor].\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
+  "de": "#b Verkaufen#!\\nDas Unternehmen zahlt den vollen Preis, was private Investoren für die Privatisierung der Stufen zahlen würden. Es erhält keine [concept_te_pa_favor].\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+ },
+ "te_pa_pz_tier_2_tt": {
+  "en": "#b Discount#!\\nThe firm pays half price and earns [concept_te_pa_favor] for what it doesn't pay, measured against its [concept_te_pa_funds] cap: a gift worth the whole cap earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_fv_per_cap')|0]#!. The price is the same all game while firms grow, so a level earns a large firm less Favor than a small one, and less later in the game.\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]",
+  "de": "#b Rabatt#!\\nDas Unternehmen zahlt den halben Preis und erhält [concept_te_pa_favor] für das, was es nicht zahlt, gemessen an der Obergrenze seiner [concept_te_pa_funds]: Ein Geschenk im Wert der ganzen Obergrenze bringt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_fv_per_cap')|0]#!. Der Preis bleibt das ganze Spiel über gleich, während Unternehmen wachsen, daher bringt eine Stufe einem großen Unternehmen weniger Gunst als einem kleinen, und später im Spiel weniger.\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+ },
+ "te_pa_pz_tier_3_tt": {
+  "en": "#b Grant#!\\nThe firm pays nothing and earns [concept_te_pa_favor] for what it doesn't pay, measured against its [concept_te_pa_funds] cap: a gift worth the whole cap earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_fv_per_cap')|0]#!. The price is the same all game while firms grow, so a level earns a large firm less Favor than a small one, and less later in the game.\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]",
+  "de": "#b Gewähren#!\\nDas Unternehmen zahlt nichts und erhält [concept_te_pa_favor] für das, was es nicht zahlt, gemessen an der Obergrenze seiner [concept_te_pa_funds]: Ein Geschenk im Wert der ganzen Obergrenze bringt #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_fv_per_cap')|0]#!. Der Preis bleibt das ganze Spiel über gleich, während Unternehmen wachsen, daher bringt eine Stufe einem großen Unternehmen weniger Gunst als einem kleinen, und später im Spiel weniger.\\n[GetScriptedGui('te_pa_pz_tier_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+ },
+ "te_pa_pz_tier_does_tt": {
+  "en": "Sets the terms.",
+  "de": "Legt die Bedingungen fest."
+ },
+ "te_pa_pz_why_1_tt": {
+  "en": "No levels of it are queued for construction: they would be finished as the government's.",
+  "de": "Keine seiner Stufen ist zum Bau vorgemerkt: Sie würden als staatliche fertiggestellt."
+ },
+ "te_pa_pz_why_2_tt": {
+  "en": "Our government owns no more than #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_g_max')|0]#! of its levels.",
+  "de": "Unsere Regierung besitzt nicht mehr als #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_g_max')|0]#! seiner Stufen."
+ },
+ "te_pa_pz_why_3_tt": {
+  "en": "Private owners at home hold fewer than #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_f_max')|0]#! of its levels (they hold #v [ScriptContainer.GetVariableValue('te_pa_pz_priv')|0]#!).",
+  "de": "Private Eigentümer im Inland halten weniger als #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_f_max')|0]#! seiner Stufen (sie halten #v [ScriptContainer.GetVariableValue('te_pa_pz_priv')|0]#!)."
  },
  "te_pa_reason_11": {
   "en": "[ScriptContainer.GetCustom('te_pa_row_reason_good')] costs [ScriptContainer.GetVariableValue('te_pa_r_reason_val')|0%] more than its base price",
@@ -56175,6 +56759,10 @@
   "en": " (the state could sign no $corporate_concessions$ treaty there now, and would not press a play for one)",
   "de": " (der Staat könnte dort derzeit keinen Vertrag über $corporate_concessions$ unterzeichnen und würde kein Diplomatiespiel dafür vorantreiben)"
  },
+ "te_pa_why_26": {
+  "en": " (it had put this off twice already)",
+  "de": " (es hatte dies schon zweimal aufgeschoben)"
+ },
  "te_pa_why_3": {
   "en": " (the government's stance on antitrust)",
   "de": " (die Haltung der Regierung zum Kartellrecht)"
@@ -56218,6 +56806,34 @@
  "te_pa_why_9": {
   "en": " (a government hostile to its owners)",
   "de": " (eine Regierung, die den Eigentümern feindlich gesonnen ist)"
+ },
+ "te_pa_wk_concept_some": {
+  "en": "\\nSpent through firms' works over the last year: @money!#v [Country.MakeScope.Var('te_pa_wk_pool_y').GetValue|K]#!, from the [concept_investment_pool].",
+  "de": "\\nÜber die Bauvorhaben der Unternehmen im letzten Jahr ausgegeben: @money!#v [Country.MakeScope.Var('te_pa_wk_pool_y').GetValue|K]#!, aus dem [concept_investment_pool]."
+ },
+ "te_pa_wk_hq_input": {
+  "en": "Works: Construction Bought",
+  "de": "Bauvorhaben: Bau eingekauft"
+ },
+ "te_pa_wk_hq_input_desc": {
+  "en": "This headquarters buys the construction its firm's Build Works use.",
+  "de": "Dieser Hauptsitz kauft den Bau ein, den die Bauvorhaben seines Unternehmens nutzen."
+ },
+ "te_pa_wk_hq_output": {
+  "en": "Works: Investment Returned",
+  "de": "Bauvorhaben: Investitionsrückfluss"
+ },
+ "te_pa_wk_hq_output_desc": {
+  "en": "This headquarters makes $works_investment$, which pays back the construction it buys for its firm's Build Works.",
+  "de": "Dieser Hauptsitz erzeugt $works_investment$, womit der Bau zurückgezahlt wird, den er für die Bauvorhaben seines Unternehmens einkauft."
+ },
+ "te_pa_wk_line": {
+  "en": "Works under way: a level of #v [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#! in #v [ScriptContainer.MakeScope.Var('te_pa_r_wk_st').GetState.GetName]#!, #v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_wk_left')|0]#! months left",
+  "de": "Bauvorhaben im Gange: eine Stufe von #v [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#! in #v [ScriptContainer.MakeScope.Var('te_pa_r_wk_st').GetState.GetName]#!, noch #v [ScriptContainer.MakeScope.ScriptValue('te_pa_r_wk_left')|0]#! Monate"
+ },
+ "te_pa_wk_line_tt": {
+  "en": "#b Build Works#!\\nThe firm is building a level it will own, paid 10% from its [concept_te_pa_funds] (15% while $te_pa_posture_restrained$) and the rest from the [concept_investment_pool]. While the works run, its headquarters buys the construction they use, and its output of $works_investment$ pays that purchase back. The level is placed when the works end, if the state can still take it. If it can't, or the state changes hands, the works stop and the money not yet spent goes back.",
+  "de": "#b Bauvorhaben#!\\nDas Unternehmen baut eine Stufe, die ihm gehören wird, bezahlt zu 10% aus seinen [concept_te_pa_funds] (15% bei $te_pa_posture_restrained$) und zum Rest aus dem [concept_investment_pool]. Solange das Bauvorhaben läuft, kauft sein Hauptsitz den Bau, den es nutzt, und sein Ausstoß an $works_investment$ zahlt diesen Einkauf zurück. Die Stufe wird gesetzt, wenn das Bauvorhaben endet, sofern der Staat sie noch aufnehmen kann. Wenn nicht oder wenn der Staat den Besitzer wechselt, endet das Bauvorhaben, und das noch nicht ausgegebene Geld geht zurück."
  },
  "te_pa_word_firm": {
   "en": "firm",
@@ -60152,8 +60768,8 @@
   "de": "Internationale UN-Ordnung"
  },
  "un_hist_chart_auth_legend": {
-  "en": "#lore 0-100, sampled monthly#!",
-  "de": "#lore 0-100, monatlich erfasst#!"
+  "en": "#lore 0-100, one bar a year#!",
+  "de": "#lore 0–100, ein Balken pro Jahr#!"
  },
  "un_hist_chart_auth_title": {
   "en": "UN Authority",

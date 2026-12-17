@@ -139,13 +139,13 @@
   "en": "Antimatter Facility Construction Site",
   "es": "Instalación de antimateria en construcción"
  },
- "building_antimatter_sub_any_slot_tt": {
-  "en": "An [concept_antimatter_facility] slot that no built Antimatter Engine or Antimatter Warhead Plant takes: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! free across the country once levels [concept_under_construction] count as taken",
-  "es": "Una plaza de [concept_antimatter_facility|l] que no ocupa ningún Motor de antimateria ni Planta de ojivas de antimateria construidos: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! libres en todo el país una vez que los niveles [concept_under_construction|l] se cuentan como ocupados"
+ "building_antimatter_facility_throughput_add": {
+  "en": "Antimatter Containment Facility [concept_throughput]",
+  "es": "[concept_throughput] de la instalación de contención de antimateria"
  },
- "building_antimatter_sub_slots_tt": {
-  "en": "A free [concept_antimatter_facility] slot: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! free across the country (levels [concept_under_construction] count as taken)",
-  "es": "Un espacio libre de [concept_antimatter_facility|l]: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! libres en todo el país (los niveles [concept_under_construction|l] cuentan como ocupados)"
+ "building_antimatter_facility_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Antimatter Containment Facility buildings",
+  "es": "Una bonificación o penalización tanto a los insumos como a la producción de los edificios Instalación de contención de antimateria"
  },
  "building_antimatter_warhead_plant": {
   "en": "Antimatter Warhead Plant",
