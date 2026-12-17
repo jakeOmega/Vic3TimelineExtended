@@ -490,3 +490,109 @@ gw_aerosol_objects = {
 gw_aerosol_has_room = {
 	gw_aerosol_target < gw_aerosol_ceiling
 }
+
+# ============================================================================
+# CAPTURE STANDARD (common/laws/te_capture_standard_laws.txt)
+# ============================================================================
+# Not a country variable: the standard is a hidden law, since only a law can
+# forbid a production method. Three panel rows, one per tier; the AI's one
+# button pair reads the standard as a whole.
+
+# Any tier in force.
+gw_policy_capture_standard_active = {
+	has_journal_entry = je_global_warming
+	NOT = { has_law = law_type:law_capture_standard_none }
+}
+
+# The AI raises the standard to the highest tier it has the technology for,
+# so it can adopt while that tier is above the one in force.
+gw_possible_capture_standard = {
+	custom_tooltip = {
+		text = gw_cond_warming_mild
+		temperature_anomaly_display >= 0.5
+	}
+	has_technology_researched = clean_energy_technologies
+	OR = {
+		has_law = law_type:law_capture_standard_none
+		AND = {
+			has_law = law_type:law_capture_standard_1
+			has_technology_researched = carbon_capture_and_storage
+		}
+		AND = {
+			has_law = law_type:law_capture_standard_2
+			has_technology_researched = modern_material_science
+		}
+	}
+}
+
+gw_possible_remove_capture_standard = {
+	hidden_trigger = {
+		gw_policy_capture_standard_active = yes
+	}
+}
+
+gw_policy_capture_standard_1_active = {
+	has_journal_entry = je_global_warming
+	has_law = law_type:law_capture_standard_1
+}
+
+gw_possible_capture_standard_1 = {
+	hidden_trigger = {
+		NOT = { gw_policy_capture_standard_1_active = yes }
+	}
+	custom_tooltip = {
+		text = gw_cond_warming_mild
+		temperature_anomaly_display >= 0.5
+	}
+	has_technology_researched = clean_energy_technologies
+}
+
+gw_possible_remove_capture_standard_1 = {
+	hidden_trigger = {
+		gw_policy_capture_standard_1_active = yes
+	}
+}
+
+gw_policy_capture_standard_2_active = {
+	has_journal_entry = je_global_warming
+	has_law = law_type:law_capture_standard_2
+}
+
+gw_possible_capture_standard_2 = {
+	hidden_trigger = {
+		NOT = { gw_policy_capture_standard_2_active = yes }
+	}
+	custom_tooltip = {
+		text = gw_cond_warming_mild
+		temperature_anomaly_display >= 0.5
+	}
+	has_technology_researched = carbon_capture_and_storage
+}
+
+gw_possible_remove_capture_standard_2 = {
+	hidden_trigger = {
+		gw_policy_capture_standard_2_active = yes
+	}
+}
+
+gw_policy_capture_standard_3_active = {
+	has_journal_entry = je_global_warming
+	has_law = law_type:law_capture_standard_3
+}
+
+gw_possible_capture_standard_3 = {
+	hidden_trigger = {
+		NOT = { gw_policy_capture_standard_3_active = yes }
+	}
+	custom_tooltip = {
+		text = gw_cond_warming_mild
+		temperature_anomaly_display >= 0.5
+	}
+	has_technology_researched = modern_material_science
+}
+
+gw_possible_remove_capture_standard_3 = {
+	hidden_trigger = {
+		gw_policy_capture_standard_3_active = yes
+	}
+}

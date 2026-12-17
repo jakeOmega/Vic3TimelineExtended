@@ -108,6 +108,10 @@ def _authority_cost(policy):
     shared `gw_policy_<p>_active` trigger (the button's key and the modifier's
     name differ for reforestation)."""
     trigger = _top_level_block(_text(TRIGGERS), f"gw_policy_{policy}_active")
+    # The Capture Standard is a law, not a variable, and carries no modifier: its
+    # cost is the capture methods' inputs (te_capture_standard_laws.txt).
+    if "law_type:law_capture_standard" in trigger:
+        return 0
     # Tariffs follow the market leader: its own policy is gw_runs_fossil_fuel_tariffs.
     own = re.search(r"\b(gw_runs_\w+) = yes", trigger)
     if own:
@@ -126,9 +130,10 @@ class GwAiPolicyTableTest(unittest.TestCase):
     def setUp(self):
         self.values = _parse(VALUES)
 
-    def test_eleven_policies_each_with_a_repeal_button(self):
+    def test_twelve_policies_each_with_a_repeal_button(self):
+        # Eleven national and market policies and the Capture Standard (2026-12-17).
         policies = _policies()
-        self.assertEqual(len(policies), 11, policies)
+        self.assertEqual(len(policies), 12, policies)
         registered = set(re.findall(r"(?m)^\s*scripted_button = (gw_\w+)", _text(JE)))
         for p in policies:
             self.assertIn(f"gw_remove_{p}_button", registered)

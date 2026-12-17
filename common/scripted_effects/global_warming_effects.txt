@@ -223,6 +223,7 @@ gw_refresh_global_counts_effect = {
 		set_global_variable = { name = gw_g_n_climate_adaptation value = 0 }
 		set_global_variable = { name = gw_g_n_reforestation value = 0 }
 		set_global_variable = { name = gw_g_n_carbon_removal value = 0 }
+		set_global_variable = { name = gw_g_n_capture_standard value = 0 }
 		set_global_variable = { name = gw_g_n_public_transit value = 0 }
 		set_global_variable = { name = gw_g_n_fossil_fuel_divestment value = 0 }
 		set_global_variable = { name = gw_g_n_green_building_codes value = 0 }
@@ -265,6 +266,10 @@ gw_refresh_global_counts_effect = {
 			if = {
 				limit = { gw_policy_carbon_removal_active = yes }
 				change_global_variable = { name = gw_g_n_carbon_removal add = 1 }
+			}
+			if = {
+				limit = { gw_policy_capture_standard_active = yes }
+				change_global_variable = { name = gw_g_n_capture_standard add = 1 }
 			}
 			if = {
 				limit = { gw_policy_public_transit_active = yes }
@@ -755,6 +760,71 @@ gw_world_climate_selfcheck_effect = {
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN gw_world_climate (country=[THIS.GetCountry.GetNameNoFormatting]: its capital reads wildfire_duration=[SCOPE.ScriptValue('gw_wc_chk_reading_g')|2] against expected=[SCOPE.ScriptValue('gw_wc_chk_expected_g')|2], involved=[SCOPE.ScriptValue('gw_wc_chk_involved_g')|0]. A reading near 0 means the contextless entry's declaration doesn't reach involved countries or the entry never activated; involved=0 means is_involved_in_journal_entry misreads it and the recurring climate events have stopped. Fallback: the declaration back on je_global_warming; see docs/testing/vanilla-1-15-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
+		}
+	}
+}
+
+# ============================================================================
+# CAPTURE STANDARD (common/laws/te_capture_standard_laws.txt)
+# ============================================================================
+# The standard is a hidden law; activate_law sets it at once and skips the
+# law's can_enact, which refuses the Laws panel. The tier's technology is the
+# caller's possible (gw_possible_capture_standard_<n>). The engine moves each
+# building off the methods the new tier forbids.
+
+gw_effect_capture_standard_1 = {
+	custom_tooltip = {
+		text = "GW_CAPTURE_STANDARD_1_DESC"
+		hidden_effect = { activate_law = law_type:law_capture_standard_1 }
+	}
+}
+
+gw_effect_capture_standard_2 = {
+	custom_tooltip = {
+		text = "GW_CAPTURE_STANDARD_2_DESC"
+		hidden_effect = { activate_law = law_type:law_capture_standard_2 }
+	}
+}
+
+gw_effect_capture_standard_3 = {
+	custom_tooltip = {
+		text = "GW_CAPTURE_STANDARD_3_DESC"
+		hidden_effect = { activate_law = law_type:law_capture_standard_3 }
+	}
+}
+
+gw_effect_remove_capture_standard = {
+	custom_tooltip = {
+		text = "GW_REMOVE_CAPTURE_STANDARD_DESC"
+		hidden_effect = { activate_law = law_type:law_capture_standard_none }
+	}
+}
+
+# The AI's adopt: the highest tier it has the technology for.
+gw_effect_capture_standard = {
+	if = {
+		limit = { has_technology_researched = modern_material_science }
+		gw_effect_capture_standard_3 = yes
+	}
+	else_if = {
+		limit = { has_technology_researched = carbon_capture_and_storage }
+		gw_effect_capture_standard_2 = yes
+	}
+	else = {
+		gw_effect_capture_standard_1 = yes
+	}
+}
+
+# With the climate rule off the panel is gone and the other policies go inert
+# with their modifiers, so the standard lifts too: a held tier would otherwise
+# lock the capture methods with no way to repeal it. Monthly, from
+# global_warming_events_on_action. Scope: any.
+gw_refresh_capture_standard_effect = {
+	if = {
+		limit = { NOT = { has_game_rule = global_warming_enabled } }
+		every_country = {
+			limit = { NOT = { has_law = law_type:law_capture_standard_none } }
+			activate_law = law_type:law_capture_standard_none
 		}
 	}
 }

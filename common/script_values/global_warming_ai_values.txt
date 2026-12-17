@@ -39,6 +39,7 @@
 #   carbon_tax                         -25             -12        10      10     -20           0      10
 #   fossil_fuel_divestment             -25              -8        10      10     -25           0      10
 #   aerosol_injection                   10               8       -20       5      10           0      10
+#   capture_standard                   -20             -12        10      10      -5           0      10
 #
 # Why each row departs from the plain -20 / -8 / 10 / 10 / -10 of the first
 # version, read off the policy's modifier in extra_modifiers.txt:
@@ -61,6 +62,10 @@
 #   carbon_tax          oil extraction taxed double, -10% fuel output,
 #                       +10% manufacturing tax: exporters and industry pay.
 #   fossil_fuel_divestment  +25% oil extraction tax: aimed at the fuel sector.
+#   capture_standard    every eligible source must run carbon capture: the
+#                       capture methods' engines, steel and power are a cost
+#                       on every factory that burns coal or oil, as emission
+#                       standards are; fuel exporters lose little.
 #   aerosol_injection   the one policy that asks nothing of industry or fuel
 #                       (Geoengineering, 1% of GDP a year): the free-market,
 #                       industrial and exporting camps prefer it to cuts, so
@@ -212,6 +217,7 @@ gw_ai_sig_actors_carbon_removal = { value = 0 if = { limit = { has_variable = te
 gw_ai_sig_actors_renewable_investment = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_renewable_investment } value = var:te_pa_ps_ai_renewable_investment } min = -1 max = 1 }
 gw_ai_sig_actors_public_transit = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_public_transit } value = var:te_pa_ps_ai_public_transit } min = -1 max = 1 }
 gw_ai_sig_actors_green_building_codes = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_green_building_codes } value = var:te_pa_ps_ai_green_building_codes } min = -1 max = 1 }
+gw_ai_sig_actors_capture_standard = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_capture_standard } value = var:te_pa_ps_ai_capture_standard } min = -1 max = 1 }
 gw_ai_sig_actors_emission_standards = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_emission_standards } value = var:te_pa_ps_ai_emission_standards } min = -1 max = 1 }
 gw_ai_sig_actors_fossil_fuel_tariffs = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_fossil_fuel_tariffs } value = var:te_pa_ps_ai_fossil_fuel_tariffs } min = -1 max = 1 }
 gw_ai_sig_actors_carbon_tax = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_carbon_tax } value = var:te_pa_ps_ai_carbon_tax } min = -1 max = 1 }
@@ -836,5 +842,29 @@ gw_ai_adopt_margin_aerosol_injection = {
 gw_ai_repeal_margin_aerosol_injection = {
 	value = 0
 	subtract = gw_ai_adopt_margin_aerosol_injection
+	subtract = gw_ai_repeal_band
+}
+
+# The Capture Standard (common/laws/te_capture_standard_laws.txt). One will for
+# all three tiers: the AI's adopt button raises the standard to the highest tier
+# it has the technology for, and its repeal drops it to None.
+gw_ai_will_capture_standard = {
+	value = gw_ai_will_shared
+	add = { value = gw_ai_sig_laissez_faire multiply = -20 }
+	add = { value = gw_ai_sig_industrialists multiply = -12 }
+	add = { value = gw_ai_sig_movement multiply = 10 }
+	add = { value = gw_ai_sig_wealth multiply = 10 }
+	add = { value = gw_ai_sig_fossil multiply = -5 }
+	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_capture_standard multiply = 10 }
+}
+
+gw_ai_adopt_margin_capture_standard = {
+	value = gw_ai_will_capture_standard
+	subtract = 55
+}
+gw_ai_repeal_margin_capture_standard = {
+	value = 0
+	subtract = gw_ai_adopt_margin_capture_standard
 	subtract = gw_ai_repeal_band
 }

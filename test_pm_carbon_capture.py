@@ -35,13 +35,17 @@ class CaptureGeneratorTest(unittest.TestCase):
                             classes = self.catalog[group][0]
                             self.assertIn(pm, classes[capture.fuel_recipe(self.methods[pm], pm)])
 
-    def choices(self, source, pm, technologies, mandate=False):
-        """Capture controls a building running source method `pm` may select."""
+    def choices(self, source, pm, technologies, mandate=False, law=None):
+        """Capture controls a building running source method `pm` may select
+        (`law`: one more law in force, such as a Capture Standard)."""
         group = capture.PREFIX + source.removeprefix("pmg_")
         valid = []
         for name in body(emissions.unwrap(self.groups[group]), "production_methods"):
             method = emissions.unwrap(self.methods[name])
-            if mandate and capture.MANDATE in emissions.unwrap(method.get("disallowing_laws", [])):
+            forbidden = emissions.unwrap(method.get("disallowing_laws", []))
+            if mandate and capture.MANDATE in forbidden:
+                continue
+            if law and law in forbidden:
                 continue
             gate = body(method, "unlocking_production_methods") if "unlocking_production_methods" in method else []
             needs = body(method, "unlocking_technologies") if "unlocking_technologies" in method else []
@@ -60,6 +64,24 @@ class CaptureGeneratorTest(unittest.TestCase):
                     self.assertEqual(len(valid), 1)
                     self.assertIn("_na_" if pm in exempt else "_2_", valid[0])
             self.assertEqual(set(source_pms), set(exempt) | {p for names in classes.values() for p in names})
+
+    def test_each_capture_standard_leaves_its_own_tier_and_up(self):
+        # Capture Standard n (te_capture_standard_laws.txt) forbids No Carbon
+        # Capture and every tier below n. With the technologies through tier n,
+        # each source method keeps a valid choice: tier n and above, or Not
+        # Applicable where nothing burns.
+        techs = [tier[3] for tier in capture.TIERS]
+        for n, law in enumerate(capture.STANDARDS, start=1):
+            known = set(techs[:n])
+            for source, (classes, exempt, _, _) in self.catalog.items():
+                for pm in body(emissions.unwrap(self.groups[source]), "production_methods"):
+                    valid = self.choices(source, pm, known, law=law)
+                    with self.subTest(law=law, source=source, pm=pm):
+                        if pm in exempt:
+                            self.assertEqual(len(valid), 1)
+                            self.assertIn("_na_", valid[0])
+                        else:
+                            self.assertEqual([v.split("_")[3] for v in valid], [str(n)])
 
     def test_no_capture_and_not_applicable_are_never_offered_together(self):
         # Without the mandate, an exempt source method offers only "Capture Not

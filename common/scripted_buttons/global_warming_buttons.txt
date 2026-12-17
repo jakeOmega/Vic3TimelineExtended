@@ -765,3 +765,58 @@ gw_remove_aerosol_injection_button = {
 
 	effect = { gw_effect_remove_aerosol_injection = yes }
 }
+
+gw_capture_standard_button = {
+	name = "GW_CAPTURE_STANDARD"
+	desc = "GW_CAPTURE_STANDARD_DESC"
+
+	visible = {
+		is_ai = yes
+		gw_possible_capture_standard = yes
+	}
+
+	# Adopt (or raise to the highest tier the technology allows) only at or
+	# above this policy's threshold on the country's climate will
+	# (common/script_values/global_warming_ai_values.txt).
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				gw_ai_adopt_margin_capture_standard >= 0
+			}
+			add = gw_ai_adopt_base_weight
+			add = gw_ai_adopt_margin_capture_standard
+		}
+		max = gw_ai_max_weight
+	}
+
+	possible = { gw_possible_capture_standard = yes }
+
+	effect = { gw_effect_capture_standard = yes }
+}
+
+gw_remove_capture_standard_button = {
+	name = "GW_REMOVE_CAPTURE_STANDARD"
+	desc = "GW_REMOVE_CAPTURE_STANDARD_DESC"
+
+	visible = {
+		is_ai = yes
+		gw_policy_capture_standard_active = yes
+	}
+
+	# Repeal only once the climate will has fallen gw_ai_repeal_band below the
+	# threshold.
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { gw_ai_repeal_margin_capture_standard > 0 }
+			add = gw_ai_adopt_base_weight
+			add = gw_ai_repeal_margin_capture_standard
+		}
+		max = gw_ai_max_weight
+	}
+
+	possible = { gw_possible_remove_capture_standard = yes }
+
+	effect = { gw_effect_remove_capture_standard = yes }
+}

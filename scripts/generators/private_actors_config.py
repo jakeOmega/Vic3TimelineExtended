@@ -3533,6 +3533,12 @@ POLICY_STANCES: tuple = (
                  "GW_CARBON_REMOVAL_ROW", (("org", _ENV, 1),),
                  "Pulling carbon from the air: welcome, though no substitute for cutting it.",
                  splices=("GW_CARBON_REMOVAL_DESC", "GW_REMOVE_CARBON_REMOVAL_DESC")),
+    PolicyStance("capture_standard", "global_warming", "gw_policy_capture_standard_active = yes",
+                 "GW_CAPTURE_STANDARD_ROW", (("org", _ENV, 1), ("firm", "fossil", -1)),
+                 "Mandatory capture on every furnace and boiler: a real cut, but it keeps the fuel burning; a "
+                 "running cost on the firms that burn it.",
+                 splices=("GW_CAPTURE_STANDARD_1_DESC", "GW_CAPTURE_STANDARD_2_DESC", "GW_CAPTURE_STANDARD_3_DESC",
+                          "GW_REMOVE_CAPTURE_STANDARD_DESC")),
     # The tariff is the market leader's to set (gw_runs_fossil_fuel_tariffs), so its stance reads the country's own
     # choice, not a leader's tariff it is subject to.
     PolicyStance("fossil_fuel_tariffs", "global_warming", "gw_runs_fossil_fuel_tariffs = yes",
