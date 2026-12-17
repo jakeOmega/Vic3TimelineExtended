@@ -7337,6 +7337,25 @@ sr_eb_compute_mix = {
 		limit = { var:sr_ebase_mix_glass < 0 }
 		set_variable = { name = sr_ebase_mix_glass_units value = { value = var:sr_ebase_mix_glass multiply = -1 } }
 	}
+	# Antimatter
+	set_local_variable = {
+		name = sr_ebx_made
+		value = {
+			value = local_var:sr_ebm_over
+			multiply = 0
+			add = { value = local_var:sr_ebm_at_io multiply = 95 }
+		}
+	}
+	set_variable = { name = sr_ebase_mix_antimatter value = 0 }
+	if = {
+		limit = { local_var:sr_ebx_weight > 0 }
+		set_variable = { name = sr_ebase_mix_antimatter value = { value = local_var:sr_ebx_made multiply = 100 divide = local_var:sr_ebx_weight subtract = 100 } }
+	}
+	set_variable = { name = sr_ebase_mix_antimatter_units value = var:sr_ebase_mix_antimatter }
+	if = {
+		limit = { var:sr_ebase_mix_antimatter < 0 }
+		set_variable = { name = sr_ebase_mix_antimatter_units value = { value = var:sr_ebase_mix_antimatter multiply = -1 } }
+	}
 }
 
 # The base's mix on every Extraplanetary Base building we own (§ 5.3): buildings
@@ -7363,6 +7382,7 @@ sr_eb_strip_mix = {
 			if = { limit = { has_modifier = sr_ebase_mix_sulfur_penalty } remove_modifier = sr_ebase_mix_sulfur_penalty }
 			if = { limit = { has_modifier = sr_ebase_mix_glass_bonus } remove_modifier = sr_ebase_mix_glass_bonus }
 			if = { limit = { has_modifier = sr_ebase_mix_glass_penalty } remove_modifier = sr_ebase_mix_glass_penalty }
+			if = { limit = { has_modifier = sr_ebase_mix_antimatter_penalty } remove_modifier = sr_ebase_mix_antimatter_penalty }
 		}
 	}
 }
@@ -7425,6 +7445,10 @@ sr_eb_apply_mix = {
 			else_if = {
 				limit = { root.var:sr_ebase_mix_glass < 0 }
 				add_modifier = { name = sr_ebase_mix_glass_penalty multiplier = root.var:sr_ebase_mix_glass_units }
+			}
+			if = {
+				limit = { root.var:sr_ebase_mix_antimatter < 0 }
+				add_modifier = { name = sr_ebase_mix_antimatter_penalty multiplier = root.var:sr_ebase_mix_antimatter_units }
 			}
 		}
 	}
@@ -9931,6 +9955,15 @@ sr_eb_totals = {
 		}
 	}
 	set_variable = { name = sr_eb_now_glass value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_glass divide = 100 } }
+	set_local_variable = {
+		name = sr_ebt_sum
+		value = {
+			value = local_var:sr_ebm_over
+			multiply = 0
+			add = { value = local_var:sr_ebm_at_io multiply = 95 }
+		}
+	}
+	set_variable = { name = sr_eb_now_antimatter value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_antimatter divide = 100 } }
 	set_variable = {
 		name = sr_eb_now_profit
 		value = {
@@ -10322,6 +10355,15 @@ sr_eb_totals = {
 		}
 	}
 	set_variable = { name = sr_eb_end_glass value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_glass divide = 100 } }
+	set_local_variable = {
+		name = sr_ebt_sum
+		value = {
+			value = local_var:sr_ebf_over
+			multiply = 0
+			add = { value = local_var:sr_ebf_at_io multiply = 95 }
+		}
+	}
+	set_variable = { name = sr_eb_end_antimatter value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_antimatter divide = 100 } }
 	set_variable = {
 		name = sr_eb_end_profit
 		value = {

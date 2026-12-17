@@ -386,6 +386,17 @@ sr_eb_price_down_advanced_materials = {
 	min = 0
 }
 sr_eb_price_rel_advanced_materials = { value = sr_eb_price_up_advanced_materials subtract = sr_eb_price_down_advanced_materials }
+sr_eb_price_up_antimatter = {
+	value = 0
+	market = { mg:antimatter = { add = market_goods_pricier } }
+	min = 0
+}
+sr_eb_price_down_antimatter = {
+	value = 0
+	market = { mg:antimatter = { add = market_goods_cheaper } }
+	min = 0
+}
+sr_eb_price_rel_antimatter = { value = sr_eb_price_up_antimatter subtract = sr_eb_price_down_antimatter }
 sr_eb_price_up_robotics = {
 	value = 0
 	market = { mg:robotics = { add = market_goods_pricier } }
@@ -959,6 +970,11 @@ sr_eb_out_glass = {
 	add = { value = sr_eb_levels_pm_space_mine multiply = 70 }
 	add = { value = sr_eb_levels_pm_space_colony_mining multiply = 280 }
 	add = { value = sr_eb_levels_pm_self_replicating_miners multiply = 350 }
+	divide = sr_eb_mining_divisor
+}
+sr_eb_out_antimatter = {
+	value = 0
+	add = { value = sr_eb_levels_pm_self_replicating_miners multiply = 0.5 }
 	divide = sr_eb_mining_divisor
 }
 
