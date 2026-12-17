@@ -1,0 +1,250 @@
+{
+ "battle_condition_fortified_bastion": {
+  "en": "Fortified Bastion",
+  "ja": "要塞化された砦"
+ },
+ "battle_condition_fortified_bastion_desc": {
+  "en": "A purpose-built bastion of hardened positions, interlocking firing arcs, and protected reserves — designed to absorb modern firepower and bleed the assault.",
+  "ja": "強化された陣地、相互に支援し合う射界、防護された予備兵力からなる専用の砦。現代の火力を吸収し、攻撃側の血を流させるように設計されている。"
+ },
+ "battle_condition_fortified_position": {
+  "en": "Fortified Position",
+  "ja": "要塞化された陣地"
+ },
+ "battle_condition_fortified_position_desc": {
+  "en": "The defender holds prepared field fortifications — earthworks, trenches, and forward strongpoints — multiplying defensive depth at the cost of maneuver.",
+  "ja": "守備側は、土塁、塹壕、前進拠点といった構築済みの野戦築城を保持し、機動力を犠牲にして防御の縦深を何倍にも高める。"
+ },
+ "battle_condition_fortified_stronghold": {
+  "en": "Fortified Stronghold",
+  "ja": "要塞化された拠点"
+ },
+ "battle_condition_fortified_stronghold_desc": {
+  "en": "Layered concrete bunkers and pre-sited fields of fire turn the battle space into a regional stronghold. Attackers must grind through every emplacement.",
+  "ja": "幾重にも重なるコンクリート製のトーチカと、あらかじめ設定された射界が、戦場を地域規模の拠点に変える。攻撃側は、すべての陣地を一つずつ攻略しなければならない。"
+ },
+ "battle_condition_impregnable_fortress": {
+  "en": "Impregnable Fortress",
+  "ja": "難攻不落の要塞"
+ },
+ "battle_condition_impregnable_fortress_desc": {
+  "en": "Decades of territorial-defense investment have produced an effectively impregnable fortress complex. The attacker faces overwhelming layered defense at every axis of approach.",
+  "ja": "数十年にわたる国土防衛への投資が、事実上難攻不落の要塞群を生み出した。攻撃側は、あらゆる進撃路で圧倒的な重層防御に直面する。"
+ },
+ "combat_unit_group_aircraft": {
+  "en": "Aircraft",
+  "ja": "航空機"
+ },
+ "combat_unit_group_aircraft_desc": {
+  "en": "Small battalions that strike enemy positions from the air and, in later eras, from orbit.",
+  "ja": "空から、後の時代には軌道上から、敵の陣地を攻撃する小規模な大隊。"
+ },
+ "combat_unit_group_tanks": {
+  "en": "Heavy Tanks",
+  "ja": "「重戦車」"
+ },
+ "combat_unit_group_tanks_desc": {
+  "en": "Armored units that break into enemy positions and hold the ground they take.",
+  "ja": "敵の陣地に突入し、奪った地を保持する装甲部隊。"
+ },
+ "combat_unit_type_DEW_tank": {
+  "en": "DEW Tank",
+  "ja": "DEW戦車"
+ },
+ "combat_unit_type_DEW_tank_desc": {
+  "en": "DEW tanks are equipped with directed-energy weapons, which can fire powerful beams of energy at enemy targets.\\n\\nCost at base prices: #N @money!89100 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_DEW_tank')|0] #!",
+  "ja": "DEW戦車は指向性エネルギー兵器を備え、敵の目標に強力なエネルギービームを発射できる。\\n\\n基本価格でのコスト：#N @money!89100 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_DEW_tank')|0] #!"
+ },
+ "combat_unit_type_armored_infantry": {
+  "en": "Armored Infantry",
+  "ja": "装甲歩兵"
+ },
+ "combat_unit_type_armored_infantry_desc": {
+  "en": "Armored infantry fight mounted in armored vehicles, not just travel in them, providing protection and mobility on the battlefield.\\n\\nCost at base prices: #N @money!1100 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_armored_infantry')|0] #!",
+  "ja": "装甲歩兵は、装甲車両で移動するだけでなく、その中に乗ったまま戦い、戦場での防護と機動力を提供する。\\n\\n基本価格でのコスト：#N @money!1100 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_armored_infantry')|0] #!"
+ },
+ "combat_unit_type_bioenhanced_marines": {
+  "en": "Bioenhanced Marines",
+  "ja": "生体強化海兵隊"
+ },
+ "combat_unit_type_bioenhanced_marines_desc": {
+  "en": "Marines whose biology has been re-engineered for combat: heightened reflexes, fatigue resistance, accelerated wound healing, and pharmacologically-managed cognition. A small bioenhanced detachment can match the combat output of a much larger conventional force.\\n\\nCost at base prices: #N @money!54710 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bioenhanced_marines')|0] #!",
+  "ja": "反射神経の強化、疲労耐性、傷の急速な治癒、薬理的に管理された認知など、生体を戦闘用に再設計された海兵隊。生体強化の小部隊は、はるかに大規模な通常部隊の戦闘力に匹敵しうる。\\n\\n基本価格でのコスト：#N @money!54710 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bioenhanced_marines')|0] #!"
+ },
+ "combat_unit_type_bomber_aircraft": {
+  "en": "Propeller Aircraft",
+  "ja": "プロペラ機"
+ },
+ "combat_unit_type_bomber_aircraft_desc": {
+  "en": "Early aircraft capable of delivering bombs or establishing air superiority.\\n\\nCost at base prices: #N @money!7400 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bomber_aircraft')|0] #!",
+  "ja": "爆弾の投下や制空権の確保が可能な初期の航空機。\\n\\n基本価格でのコスト：#N @money!7400 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_bomber_aircraft')|0] #!"
+ },
+ "combat_unit_type_combined_arms_marines": {
+  "en": "Combined Arms Marines",
+  "ja": "諸兵科連合海兵隊"
+ },
+ "combat_unit_type_combined_arms_marines_desc": {
+  "en": "Marines integrated with mechanized vehicles, attack helicopters, and modern combined-arms doctrine. Capable of seizing a beachhead and pushing inland against entrenched defenders without waiting for follow-on forces.\\n\\nCost at base prices: #N @money!2170 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_combined_arms_marines')|0] #!",
+  "ja": "機械化車両、攻撃ヘリコプター、現代の諸兵科連合ドクトリンと一体化した海兵隊。後続部隊を待たずに橋頭堡を確保し、塹壕に籠もる守備側に対して内陸へ押し進むことができる。\\n\\n基本価格でのコスト：#N @money!2170 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_combined_arms_marines')|0] #!"
+ },
+ "combat_unit_type_grey_goo": {
+  "en": "Utility Fog Phalanx",
+  "ja": "ユーティリティ・フォグ密集隊"
+ },
+ "combat_unit_type_grey_goo_desc": {
+  "en": "Self-organizing clouds of programmable nanomachines that reshape themselves to the battlefield. Utility fog can harden into shields, disperse into reconnaissance dust, or engulf enemies in microscopic disassembly.\\n\\nCost at base prices: #N @money!24150 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_grey_goo')|0] #!",
+  "ja": "戦場に合わせて姿を変える、プログラム可能なナノマシンの自己組織化する雲。ユーティリティ・フォグは、硬化して盾になり、偵察用の粉塵に散らばり、あるいは敵を包み込んで微視的に分解する。\\n\\n基本価格でのコスト：#N @money!24150 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_grey_goo')|0] #!"
+ },
+ "combat_unit_type_guided_artillery_projectiles": {
+  "en": "Guided Artillery Projectiles",
+  "ja": "誘導砲弾"
+ },
+ "combat_unit_type_guided_artillery_projectiles_desc": {
+  "en": "Guided artillery projectiles enable precision artillery strikes previously out of reach.\\n\\nCost at base prices: #N @money!3880 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_guided_artillery_projectiles')|0] #!",
+  "ja": "誘導砲弾によって、これまで手の届かなかった精密な砲撃が可能になる。\\n\\n基本価格でのコスト：#N @money!3880 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_guided_artillery_projectiles')|0] #!"
+ },
+ "combat_unit_type_holographic_ambush_combat_vehicle": {
+  "en": "Holographic Ambush Combat Vehicle",
+  "ja": "ホログラム伏撃戦闘車両"
+ },
+ "combat_unit_type_holographic_ambush_combat_vehicle_desc": {
+  "en": "Holographic ambush combat vehicles are capable of projecting holographic decoys to confuse and distract enemy forces.\\n\\nCost at base prices: #N @money!33600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_holographic_ambush_combat_vehicle')|0] #!",
+  "ja": "ホログラム伏撃戦闘車両は、ホログラムの囮を投影して敵部隊を混乱させ、注意をそらすことができる。\\n\\n基本価格でのコスト：#N @money!33600 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_holographic_ambush_combat_vehicle')|0] #!"
+ },
+ "combat_unit_type_jet_powered_fighters": {
+  "en": "Jet-Powered Aircraft",
+  "ja": "ジェット機"
+ },
+ "combat_unit_type_jet_powered_fighters_desc": {
+  "en": "Jet-powered aircraft are faster and more maneuverable than propeller-driven aircraft, enabling more effective air combat.\\n\\nCost at base prices: #N @money!13800 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_jet_powered_fighters')|0] #!",
+  "ja": "ジェット機はプロペラ機より速く機動性に優れ、より効果的な空中戦を可能にする。\\n\\n基本価格でのコスト：#N @money!13800 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_jet_powered_fighters')|0] #!"
+ },
+ "combat_unit_type_light_scout_tanks": {
+  "en": "Modern Scout Tank",
+  "ja": "現代型偵察戦車"
+ },
+ "combat_unit_type_light_scout_tanks_desc": {
+  "en": "Modern scout tanks are fast and maneuverable, providing reconnaissance and support for ground forces.\\n\\nCost at base prices: #N @money!6630 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_light_scout_tanks')|0] #!",
+  "ja": "現代型偵察戦車は高速で機動性に優れ、地上部隊に偵察と支援を提供する。\\n\\n基本価格でのコスト：#N @money!6630 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_light_scout_tanks')|0] #!"
+ },
+ "combat_unit_type_main_battle_tank": {
+  "en": "Main Battle Tanks",
+  "ja": "主力戦車"
+ },
+ "combat_unit_type_main_battle_tank_desc": {
+  "en": "Main battle tanks are heavily armored and armed with powerful cannons, providing the backbone of ground forces.\\n\\nCost at base prices: #N @money!9500 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_main_battle_tank')|0] #!",
+  "ja": "主力戦車は重装甲で強力な火砲を備え、地上部隊の中核を担う。\\n\\n基本価格でのコスト：#N @money!9500 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_main_battle_tank')|0] #!"
+ },
+ "combat_unit_type_motorized_artillery": {
+  "en": "Motorized Artillery",
+  "ja": "自走砲"
+ },
+ "combat_unit_type_motorized_artillery_desc": {
+  "en": "Motorized artillery combines the power of traditional artillery with the mobility and speed of motor vehicles.\\n\\nCost at base prices: #N @money!1900 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_motorized_artillery')|0] #!",
+  "ja": "自走砲は、従来の砲兵の火力と、自動車の機動力と速度を兼ね備える。\\n\\n基本価格でのコスト：#N @money!1900 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_motorized_artillery')|0] #!"
+ },
+ "combat_unit_type_networked_guided_artillery_projectiles": {
+  "en": "Networked Guided Artillery Projectiles",
+  "ja": "ネットワーク誘導砲弾"
+ },
+ "combat_unit_type_networked_guided_artillery_projectiles_desc": {
+  "en": "Networked guided artillery projectiles enable precisely placed and timed barrages of artillery fire.\\n\\nCost at base prices: #N @money!9600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_guided_artillery_projectiles')|0] #!",
+  "ja": "ネットワーク誘導砲弾によって、位置とタイミングを精密に合わせた砲撃が可能になる。\\n\\n基本価格でのコスト：#N @money!9600 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_guided_artillery_projectiles')|0] #!"
+ },
+ "combat_unit_type_networked_marines": {
+  "en": "Networked Marines",
+  "ja": "ネットワーク化海兵隊"
+ },
+ "combat_unit_type_networked_marines_desc": {
+  "en": "Marine fireteams fighting alongside companion drones, exoskeletons, and joint all-domain command (JADC2) data feeds. Each operator commands a small swarm of robotic combatants, multiplying their effective firepower while reducing personnel exposure.\\n\\nCost at base prices: #N @money!24600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_marines')|0] #!",
+  "ja": "随伴ドローン、外骨格、統合全領域指揮統制（JADC2）のデータフィードとともに戦う海兵隊の小部隊。各隊員が小さなロボット戦闘員の群れを指揮し、実効火力を何倍にも高めつつ、人員の危険を減らす。\\n\\n基本価格でのコスト：#N @money!24600 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_networked_marines')|0] #!"
+ },
+ "combat_unit_type_orbital_bombardment": {
+  "en": "Orbital Bombardment",
+  "ja": "軌道爆撃"
+ },
+ "combat_unit_type_orbital_bombardment_desc": {
+  "en": "Orbital bombardment is the use of space-based weapons platforms to deliver powerful and precise strikes on enemy targets.\\n\\nCost at base prices: #N @money!18900 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_bombardment')|0] #!",
+  "ja": "軌道爆撃とは、宇宙に配備した兵器プラットフォームを使って、敵の目標に強力かつ精密な攻撃を加えることである。\\n\\n基本価格でのコスト：#N @money!18900 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_bombardment')|0] #!"
+ },
+ "combat_unit_type_orbital_precision_antimatter_strikes": {
+  "en": "Orbital Precision Antimatter Strikes",
+  "ja": "軌道精密反物質攻撃"
+ },
+ "combat_unit_type_orbital_precision_antimatter_strikes_desc": {
+  "en": "Orbital precision antimatter strikes are the most powerful and precise weapons in existence, capable of destroying entire armies in a single strike.\\n\\nCost at base prices: #N @money!38700 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_precision_antimatter_strikes')|0] #!",
+  "ja": "軌道精密反物質攻撃は、現存する最も強力かつ精密な兵器であり、一撃で軍勢全体を壊滅させうる。\\n\\n基本価格でのコスト：#N @money!38700 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_precision_antimatter_strikes')|0] #!"
+ },
+ "combat_unit_type_orbital_tactical_vehicles": {
+  "en": "Orbital Tactical Vehicles",
+  "ja": "軌道戦術車両"
+ },
+ "combat_unit_type_orbital_tactical_vehicles_desc": {
+  "en": "Orbital tactical vehicles are capable of deploying from space to the battlefield, providing a powerful and versatile means of transportation.\\n\\nCost at base prices: #N @money!77600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_tactical_vehicles')|0] #!",
+  "ja": "軌道戦術車両は、宇宙から戦場へ展開でき、強力で多用途な輸送手段となる。\\n\\n基本価格でのコスト：#N @money!77600 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_tactical_vehicles')|0] #!"
+ },
+ "combat_unit_type_orbital_weapons_platforms": {
+  "en": "Orbital Weapons Platforms",
+  "ja": "軌道兵器プラットフォーム"
+ },
+ "combat_unit_type_orbital_weapons_platforms_desc": {
+  "en": "Orbital weapons platforms are advanced space-based weapons systems, able to deliver powerful strikes on enemy targets from orbit or deploy to the battlefield.\\n\\nCost at base prices: #N @money!137600 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_weapons_platforms')|0] #!",
+  "ja": "軌道兵器プラットフォームは、軌道上から敵の目標に強力な攻撃を加えたり、戦場に展開したりできる高度な宇宙配備型兵器システムである。\\n\\n基本価格でのコスト：#N @money!137600 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_orbital_weapons_platforms')|0] #!"
+ },
+ "combat_unit_type_railgun_tank": {
+  "en": "Railgun Tank",
+  "ja": "レールガン戦車"
+ },
+ "combat_unit_type_railgun_tank_desc": {
+  "en": "Railgun tanks are equipped with powerful railguns, which can fire projectiles at extremely high velocities.\\n\\nCost at base prices: #N @money!46560 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_railgun_tank')|0] #!",
+  "ja": "レールガン戦車は強力なレールガンを備え、きわめて高速で弾体を発射できる。\\n\\n基本価格でのコスト：#N @money!46560 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_railgun_tank')|0] #!"
+ },
+ "combat_unit_type_reactive_armor_tank": {
+  "en": "Reactive Armor Tank",
+  "ja": "爆発反応装甲戦車"
+ },
+ "combat_unit_type_reactive_armor_tank_desc": {
+  "en": "Reactive armor tanks are equipped with reactive armor, which can reduce the effectiveness of enemy anti-tank weapons.\\n\\nCost at base prices: #N @money!16550 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_reactive_armor_tank')|0] #!",
+  "ja": "爆発反応装甲戦車は反応装甲を備え、敵の対戦車兵器の効果を弱めることができる。\\n\\n基本価格でのコスト：#N @money!16550 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_reactive_armor_tank')|0] #!"
+ },
+ "combat_unit_type_robotic_soldiers": {
+  "en": "Robotic Soldiers",
+  "ja": "ロボット兵"
+ },
+ "combat_unit_type_robotic_soldiers_desc": {
+  "en": "Robotic soldiers are autonomous combat units that can be deployed in place of human soldiers.\\n\\nCost at base prices: #N @money!5950 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_robotic_soldiers')|0] #!",
+  "ja": "ロボット兵は、人間の兵士の代わりに配備できる自律型の戦闘部隊である。\\n\\n基本価格でのコスト：#N @money!5950 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_robotic_soldiers')|0] #!"
+ },
+ "combat_unit_type_stealth_aircraft": {
+  "en": "Stealth Aircraft",
+  "ja": "ステルス機"
+ },
+ "combat_unit_type_stealth_aircraft_desc": {
+  "en": "Stealth aircraft are designed to avoid detection by enemy radar, enabling them to penetrate enemy airspace and strike targets with minimal risk.\\n\\nCost at base prices: #N @money!29000 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_aircraft')|0] #!",
+  "ja": "ステルス機は敵のレーダーに探知されないよう設計されており、敵の領空に侵入し、最小限のリスクで目標を攻撃できる。\\n\\n基本価格でのコスト：#N @money!29000 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_aircraft')|0] #!"
+ },
+ "combat_unit_type_stealth_marines": {
+  "en": "Stealth Marines",
+  "ja": "ステルス海兵隊"
+ },
+ "combat_unit_type_stealth_marines_desc": {
+  "en": "Special-operations marines equipped with stealth gear, encrypted comms, and small-unit tactics. They infiltrate before the main landing, neutralize coastal sensors and command nodes, and devastate static defenses through surgical strikes.\\n\\nCost at base prices: #N @money!7040 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_marines')|0] #!",
+  "ja": "ステルス装備、暗号化通信、小部隊戦術を備えた特殊作戦海兵隊。主力の上陸に先立って潜入し、沿岸のセンサーと指揮拠点を無力化し、外科手術のような攻撃で固定防御を壊滅させる。\\n\\n基本価格でのコスト：#N @money!7040 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_marines')|0] #!"
+ },
+ "combat_unit_type_stealth_reconnaissance_drone_carrier": {
+  "en": "Stealth Reconnaissance Drone Carrier",
+  "ja": "ステルス偵察ドローン母艦"
+ },
+ "combat_unit_type_stealth_reconnaissance_drone_carrier_desc": {
+  "en": "Stealth reconnaissance drone carriers are capable of deploying large numbers of stealth reconnaissance drones to gather intelligence on enemy positions and movements.\\n\\nCost at base prices: #N @money!17400 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_reconnaissance_drone_carrier')|0] #!",
+  "ja": "ステルス偵察ドローン母艦は、多数のステルス偵察ドローンを展開し、敵の陣地と動きに関する情報を収集できる。\\n\\n基本価格でのコスト：#N @money!17400 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_stealth_reconnaissance_drone_carrier')|0] #!"
+ },
+ "combat_unit_type_swarm_bots": {
+  "en": "Swarm Bots",
+  "ja": "スウォームボット"
+ },
+ "combat_unit_type_swarm_bots_desc": {
+  "en": "Swarm bots are small, autonomous robots that can be deployed in large numbers to overwhelm enemy forces.\\n\\nCost at base prices: #N @money!11910 #!\\nCost at current [Concept('concept_market_price', 'market prices')]: #N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_swarm_bots')|0] #!",
+  "ja": "スウォームボットは小型の自律ロボットで、大量に展開して敵部隊を圧倒できる。\\n\\n基本価格でのコスト：#N @money!11910 #!\\n現在の[Concept('concept_market_price', '市場価格')]でのコスト：#N @money![GetPlayer.MakeScope.ScriptValue('value_combat_unit_market_cost_swarm_bots')|0] #!"
+ }
+}

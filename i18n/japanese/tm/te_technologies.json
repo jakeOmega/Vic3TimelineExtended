@@ -3,705 +3,1413 @@
   "en": "Intercontinental Ballistic Missiles",
   "ja": "大陸間弾道ミサイル"
  },
+ "ICBMs_desc": {
+  "en": "What's the point of having the most powerful weapons in the world if you can't use them on anyone you want? By mounting our most devastating creations on top of rockets, no corner of the globe is safe from our righteous fury.",
+  "ja": "最も強力な兵器があっても、好きな相手に使えないのでは意味がない。我々の最も破壊的な創造物をロケットの先端に載せれば、地球上のどこも我々の正義の怒りから逃れられない。"
+ },
  "LGBTQ_rights_movement": {
   "en": "LGBTQ+ Rights Movement",
   "ja": "LGBTQ+の権利運動"
+ },
+ "LGBTQ_rights_movement_desc": {
+  "en": "A social movement advocating for the rights and acceptance of individuals with diverse sexual orientations and gender identities, challenging traditional norms and pushing for legal and social reform.",
+  "ja": "多様な性的指向と性自認を持つ人々の権利と受容を訴え、伝統的な規範に異議を唱えて、法的・社会的な改革を推し進める社会運動。"
  },
  "abyssal_plain_mining": {
   "en": "Abyssal Plain Mining",
   "ja": "深海平原採掘"
  },
+ "abyssal_plain_mining_desc": {
+  "en": "By mining the deep ocean floor, we can access valuable minerals and resources that are otherwise out of reach. This could be a game-changer for industries like electronics and renewable energy.",
+  "ja": "深海底を採掘すれば、他では手の届かない貴重な鉱物や資源を得られる。電子機器や再生可能エネルギーなどの産業に、大きな転機をもたらすかもしれない。"
+ },
  "additive_manufacturing": {
   "en": "Additive Manufacturing",
   "ja": "積層造形"
+ },
+ "additive_manufacturing_desc": {
+  "en": "Also known as 3D printing, this process builds objects layer-by-layer. Now we can create complex and customized items on demand, transforming everything from healthcare to making trinkets for the home.",
+  "ja": "3Dプリンティングとも呼ばれ、物体を一層ずつ積み上げて作る技術だ。複雑でカスタマイズされた品を必要に応じて作れるようになり、医療から家庭向けの小物作りまで、あらゆるものを変えつつある。"
  },
  "advanced_agricultural_statistics": {
   "en": "Advanced Agricultural Statistics",
   "ja": "高度な農業統計"
  },
+ "advanced_agricultural_statistics_desc": {
+  "en": "By applying modern statistical methods to farming, we can make agriculture more efficient. This means bigger harvests and fatter livestock, all thanks to the magic of numbers.",
+  "ja": "現代の統計手法を農業に応用すれば、農業はもっと効率的になる。収穫は増え、家畜は肥え、すべては数字の魔法のおかげだ。"
+ },
  "advanced_assembly_lines": {
   "en": "Advanced Assembly Lines",
   "ja": "高度な組立ライン"
+ },
+ "advanced_assembly_lines_desc": {
+  "en": "Further refining the assembly line with modular components and just-in-time production makes our factories even more efficient. We can now produce a wider variety of goods at lower costs, which is good for the economy, I suppose.",
+  "ja": "モジュール部品とジャスト・イン・タイムの生産で組立ラインをさらに洗練させれば、工場はいっそう効率的になる。より多様な商品をより低いコストで作れる。経済にはありがたいことだろう。"
  },
  "advanced_body_armor": {
   "en": "Advanced Body Armor",
   "ja": "高度な防弾装備"
  },
+ "advanced_body_armor_desc": {
+  "en": "With new materials like lightweight composites and even exoskeletons, our soldiers are better protected and more mobile. This should improve their chances of surviving the unpleasantness of combat.",
+  "ja": "軽量の複合材料や外骨格といった新素材により、兵士はより守られ、より機動力を得る。戦闘という不愉快な事態を生き延びる見込みが高まるはずだ。"
+ },
  "advanced_fission": {
   "en": "Advanced Fission",
   "ja": "高度な核分裂"
+ },
+ "advanced_fission_desc": {
+  "en": "Molten-salt and thorium reactors run hotter, waste less of their fuel and cannot melt down the way the old light-water designs could. Our existing nuclear plants can be rebuilt around them for far more power from every level, if we can find the specialized alloys to keep the salt from eating through the pipes.",
+  "ja": "溶融塩炉やトリウム炉は、より高温で稼働し、燃料の無駄が少なく、旧来の軽水炉のようにメルトダウンを起こすことがない。既存の原子力発電所をこれらに作り替えれば、1レベルあたりの発電量が大きく増える。ただし、塩が配管を腐食させないための特殊合金が見つかればの話だ。"
  },
  "advanced_materials_armor": {
   "en": "Advanced Materials Armor",
   "ja": "先進素材装甲"
  },
+ "advanced_materials_armor_desc": {
+  "en": "The use of advanced materials like Composite and Reactive Armor makes our military vehicles tougher. Hopefully, this will keep them from blowing up so easily.",
+  "ja": "複合装甲や爆発反応装甲といった先端素材を使えば、軍用車両はより頑丈になる。簡単に爆発しなくなることを願いたい。"
+ },
  "advanced_military_aircraft": {
   "en": "Advanced Military Aircraft",
   "ja": "高度な軍用航空機"
+ },
+ "advanced_military_aircraft_desc": {
+  "en": "The latest military aircraft are faster, can fly farther, and carry more firepower. This makes them much better at the business of aerial combat and spying.",
+  "ja": "最新の軍用機は、より速く、より遠くまで飛べ、より多くの火力を搭載する。空中戦や偵察の任務にずっと向いている。"
  },
  "advanced_nanofabrication": {
   "en": "Advanced Nanofabrication",
   "ja": "高度なナノ加工"
  },
+ "advanced_nanofabrication_desc": {
+  "en": "We can now create incredibly small and precise structures. This level of control at the nanoscale is set to revolutionize everything from electronics to medicine.",
+  "ja": "極めて小さく精密な構造を作れるようになった。ナノスケールでのこの制御は、電子機器から医療まであらゆるものに革命をもたらすだろう。"
+ },
  "advanced_structural_engineering": {
   "en": "Advanced Structural Engineering",
   "ja": "高度な構造工学"
+ },
+ "advanced_structural_engineering_desc": {
+  "en": "By combining high-strength composites, new welding techniques, and tougher concrete, we can build things that are lighter, stronger, and last longer. A boon for all industries, really.",
+  "ja": "高強度の複合材料、新しい溶接技術、より強靭なコンクリートを組み合わせれば、より軽く、より強く、より長持ちするものが作れる。実際、あらゆる産業にとって恩恵だ。"
  },
  "advanced_submarine_technology": {
   "en": "Advanced Submarine Technology",
   "ja": "高度な潜水艦技術"
  },
+ "advanced_submarine_technology_desc": {
+  "en": "Thanks to things like nuclear power, our new submarines can go farther, faster, and are much harder to detect. A useful tool for sneaking around underwater.",
+  "ja": "原子力などのおかげで、新型潜水艦はより遠くへ、より速く進み、発見されにくくなった。水中をこっそり動き回るのに便利な道具だ。"
+ },
  "advanced_workflow_optimization": {
   "en": "Advanced Workflow Optimization",
   "ja": "高度な業務フロー最適化"
+ },
+ "advanced_workflow_optimization_desc": {
+  "en": "Using the latest technology and data analysis, we can make our business processes more streamlined and automated. This cuts down on waste and should, in theory, make everyone more productive.",
+  "ja": "最新の技術とデータ分析で、業務プロセスをより合理化し、自動化できる。無駄が減り、理屈の上では誰もが生産的になるはずだ。"
  },
  "ai_agents": {
   "en": "AI Agents",
   "ja": "AIエージェント"
  },
+ "ai_agents_desc": {
+  "en": "Software that doesn't just answer questions but gets things done: it plans the steps, uses the tools, checks its own work and comes back when the job is finished. Whole departments now supervise agents instead of doing the work themselves, and some are finding there is little left to supervise.",
+  "ja": "質問に答えるだけでなく、実際に仕事をこなすソフトウェア。手順を計画し、道具を使い、自分の仕事を確認して、終わったら戻ってくる。いまや部署ごと、自分で働く代わりにエージェントを監督しており、監督すべきことがほとんど残っていない部署も出てきている。"
+ },
  "ai_tutors": {
   "en": "AI Tutors",
   "ja": "AI家庭教師"
+ },
+ "ai_tutors_desc": {
+  "en": "Every child gets a tutor of their own: endlessly patient, awake at midnight before the exam, and able to explain fractions a fourth way when the first three failed. Adults use them too, to learn a new trade in months rather than years. Whoever writes what the tutors teach now has the ear of a whole generation, and not everyone who wants that job is a teacher.",
+  "ja": "どの子どもにも専属の家庭教師がつく。限りなく辛抱強く、試験前夜の真夜中にも起きていて、最初の三つの説明でだめなら四つ目の方法で分数を説明してくれる。大人も、新しい仕事を数年ではなく数か月で身につけるために使う。教師が教える内容を誰が書くかは、いまや世代全体の耳を握ることになるが、その役を望む者がみな教師とは限らない。"
  },
  "aluminum_mass_production": {
   "en": "Aluminum Mass Production",
   "ja": "アルミニウムの大量生産"
  },
+ "aluminum_mass_production_desc": {
+  "en": "We've figured out how to make aluminum on a large scale. This lightweight metal is useful in all sorts of industries, so expect to see it everywhere.",
+  "ja": "アルミニウムを大規模に生産する方法が確立した。この軽量な金属はあらゆる産業で役立つので、至るところで目にすることになるだろう。"
+ },
  "aneutronic_fusion": {
   "en": "Aneutronic Fusion",
   "ja": "無中性子核融合"
+ },
+ "aneutronic_fusion_desc": {
+  "en": "Fusing protons with boron releases its energy as charged particles instead of neutrons, so the current can be drawn straight from the plasma with no boiler and no turbine. The reactors barely irradiate their own walls and leave no radioactive waste behind, though the fuel has to burn at temperatures that make an ordinary fusion plant look lukewarm.",
+  "ja": "陽子とホウ素を融合させると、エネルギーは中性子ではなく荷電粒子として放出されるため、ボイラーもタービンも使わず、プラズマから直接電流を取り出せる。炉壁はほとんど放射化せず、放射性廃棄物も残さない。ただし、燃料は通常の核融合プラントがぬるく見えるほどの高温で燃やさなければならない。"
  },
  "animation": {
   "en": "Animation",
   "ja": "アニメーション"
  },
+ "animation_desc": {
+  "en": "By making drawings appear to move, we've created a new form of entertainment. It's a popular way to tell stories and express artistic ideas, for better or worse.",
+  "ja": "絵が動いて見えるようにすることで、新しい娯楽の形が生まれた。物語を語り、芸術的な着想を表現する人気の手段だ。良くも悪くも。"
+ },
  "anti_sub_warfare": {
   "en": "Anti-Submarine Warfare",
   "ja": "対潜水艦戦"
+ },
+ "anti_sub_warfare_desc": {
+  "en": "With better sonar and torpedoes that can find their own way, we've gotten much better at hunting down enemy submarines. Our waters are now a little safer.",
+  "ja": "性能のよいソナーと自ら進路を探る魚雷により、敵の潜水艦を狩る能力は大きく向上した。我々の海は少しだけ安全になった。"
  },
  "anti_war_movement": {
   "en": "Anti-War Movement",
   "ja": "反戦運動"
  },
+ "anti_war_movement_desc": {
+  "en": "It turns out that not everyone is a fan of war. These movements have a knack for shaping public opinion and can sometimes even force politicians to reconsider their military adventures.",
+  "ja": "誰もが戦争を好むわけではないと判明した。こうした運動は世論を形作る力に長け、時には政治家に軍事的冒険の再考を迫ることさえある。"
+ },
  "antibiotic_mass_production": {
   "en": "Antibiotic Mass Production",
   "ja": "抗生物質の大量生産"
+ },
+ "antibiotic_mass_production_desc": {
+  "en": "Now that we can produce antibiotics in large quantities, bacterial infections are no longer a death sentence. This has done wonders for public health and makes surgery a bit less of a gamble.",
+  "ja": "抗生物質を大量に作れるようになったいま、細菌感染はもはや死の宣告ではない。公衆衛生は大きく改善し、手術も少しは賭けの要素が減った。"
  },
  "antimatter_production": {
   "en": "Antimatter Production",
   "ja": "反物質生産"
  },
+ "antimatter_production_desc": {
+  "en": "We can now create antimatter on a large scale, a fuel source with an incredible energy density. This unlocks unprecedented power for our spacecraft and military hardware, revolutionizing how we operate.",
+  "ja": "反物質を大規模に作れるようになった。驚異的なエネルギー密度を持つ燃料源であり、宇宙船や軍事装備にかつてない力をもたらし、我々の運用のあり方を一変させる。"
+ },
  "art_deco_architecture": {
   "en": "Art Deco Architecture",
   "ja": "アール・デコ建築"
+ },
+ "art_deco_architecture_desc": {
+  "en": "A style defined by bold geometric shapes and lavish details. It's often used to show off wealth and [concept_prestige], making our cities look a bit more glamorous.",
+  "ja": "大胆な幾何学形と豪奢な装飾が特徴の様式。富と[concept_prestige]を誇示するのによく使われ、我々の都市を少し華やかに見せる。"
  },
  "artificial_intelligence": {
   "en": "Artificial General Intelligence",
   "ja": "汎用人工知能"
  },
+ "artificial_intelligence_desc": {
+  "en": "We're creating machines that can think and reason like humans. While this could transform industries from healthcare to finance, it does raise some rather tricky questions about our new creations.",
+  "ja": "人間のように考え、推論できる機械を作りつつある。医療から金融まで産業を変えるかもしれないが、我々の新しい創造物をめぐって、かなり厄介な問いも生じる。"
+ },
  "asteroid_mining": {
   "en": "Asteroid Mining",
   "ja": "小惑星採掘"
+ },
+ "asteroid_mining_desc": {
+  "en": "Why limit ourselves to the resources on Earth? By mining asteroids, we could find valuable metals and minerals, fuel our space missions, and maybe even get rich in the process.",
+  "ja": "地球上の資源にこだわる理由があるだろうか。小惑星を採掘すれば、貴重な金属や鉱物が見つかり、宇宙ミッションの燃料にもなり、ひょっとすると大儲けできるかもしれない。"
  },
  "augmented_reality_warfare": {
   "en": "Augmented Reality Warfare",
   "ja": "拡張現実戦"
  },
+ "augmented_reality_warfare_desc": {
+  "en": "By overlaying digital information onto a soldier's view of the world, we can give them better situational awareness and targeting. It's a whole new way to experience the battlefield.",
+  "ja": "兵士の視界にデジタル情報を重ねることで、状況認識と照準を向上させられる。戦場を体験する、まったく新しい方法だ。"
+ },
  "automated_surveillance": {
   "en": "Automated Surveillance",
   "ja": "自動監視"
+ },
+ "automated_surveillance_desc": {
+  "en": "With ground sensors and aerial drones, we can keep an eye on things without having to send people out. This makes our military operations more effective, if a bit intrusive.",
+  "ja": "地上センサーと空中ドローンがあれば、人を派遣せずに状況を監視できる。やや監視が行き過ぎではあるが、軍事作戦はより効果的になる。"
  },
  "autonomous_vehicles": {
   "en": "Autonomous Vehicles",
   "ja": "自律走行車"
  },
+ "autonomous_vehicles_desc": {
+  "en": "Vehicles that can drive themselves are no longer a fantasy. They could revolutionize transportation, make our roads safer, and perhaps even put an end to traffic jams.",
+  "ja": "自分で運転する車両は、もはや空想ではない。輸送に革命をもたらし、道路を安全にし、ひょっとすると渋滞さえなくすかもしれない。"
+ },
  "autonomous_weapons": {
   "en": "Autonomous Weapons",
   "ja": "自律型兵器"
+ },
+ "autonomous_weapons_desc": {
+  "en": "Machines that find, select and engage their targets without waiting for a human to approve each shot. They react faster than any soldier and never tire, and the debate over who answers for their mistakes has not slowed their spread.",
+  "ja": "人間が一発ごとに承認するのを待たずに、標的を見つけ、選び、攻撃する機械。どの兵士よりも速く反応し、決して疲れない。その誤りの責任を誰が負うのかという議論も、普及を止めてはいない。"
  },
  "barcodes_and_scanners": {
   "en": "Barcodes and Scanners",
   "ja": "バーコードとスキャナー"
  },
+ "barcodes_and_scanners_desc": {
+  "en": "Those little black and white lines have changed the face of retail and logistics. Now we can track products and sales with a simple scan, making everything much more efficient.",
+  "ja": "あの小さな白黒の線が、小売と物流の姿を変えた。簡単なスキャンで商品と売上を追跡できるようになり、あらゆることがずっと効率的になった。"
+ },
  "bergius_process": {
   "en": "Bergius Process",
   "ja": "ベルギウス法"
+ },
+ "bergius_process_desc": {
+  "en": "By hydrogenating coal at high temperatures and pressures, we can create synthetic fuel. A useful trick to have up our sleeve when oil is scarce.",
+  "ja": "石炭を高温高圧で水素化すれば、合成燃料が作れる。石油が乏しいときの切り札として便利だ。"
  },
  "bioenhanced_soldiers": {
   "en": "Bioenhanced Soldiers",
   "ja": "生体強化兵"
  },
+ "bioenhanced_soldiers_desc": {
+  "en": "Through biotechnology and genetic engineering, we can make our soldiers stronger and smarter. This does, however, open up a rather unsettling debate about the limits of human augmentation.",
+  "ja": "バイオテクノロジーと遺伝子工学により、兵士をより強く、より賢くできる。しかし同時に、人間拡張の限界をめぐる、かなり不穏な議論も始まる。"
+ },
  "biohacking_and_human_augmentation": {
   "en": "Human Augmentation",
   "ja": "人間拡張"
+ },
+ "biohacking_and_human_augmentation_desc": {
+  "en": "From gene editing to neuroprosthetics, we're pushing the boundaries of what it means to be human. This raises all sorts of ethical questions about who gets to be augmented and what we're becoming.",
+  "ja": "遺伝子編集から神経義肢まで、人間であることの意味の境界を押し広げている。誰が拡張される資格を持つのか、我々は何になりつつあるのかなど、さまざまな倫理的問いが生じる。"
  },
  "biological_immortality": {
   "en": "Biological Immortality",
   "ja": "生物学的不死"
  },
+ "biological_immortality_desc": {
+  "en": "The idea of living forever is no longer just a dream. Through advancements in medicine and genetic engineering, we might just be able to cheat death itself.",
+  "ja": "永遠に生きるという発想は、もはや夢物語にとどまらない。医学と遺伝子工学の進歩により、死そのものを出し抜けるかもしれない。"
+ },
  "biotechnology": {
   "en": "Biotechnology",
   "ja": "バイオテクノロジー"
+ },
+ "biotechnology_desc": {
+  "en": "With technologies like CRISPR, we can now edit genes with incredible precision. This is leading to breakthroughs in agriculture, medicine, and who knows what else.",
+  "ja": "CRISPRのような技術で、遺伝子を驚くほど精密に編集できるようになった。農業や医学、そして他に何があるかわからない分野で、画期的な成果が生まれつつある。"
  },
  "bombing_aircraft": {
   "en": "Bombing Aircraft",
   "ja": "爆撃機"
  },
+ "bombing_aircraft_desc": {
+  "en": "These aircraft have changed the face of warfare. Now we can drop bombs on enemy targets and [concept_infrastructure] from a great distance, which is a very effective way to make a point.",
+  "ja": "これらの航空機は戦争の姿を変えた。遠く離れた敵の目標や[concept_infrastructure]に爆弾を落とせるようになり、主張を伝えるには非常に効果的な方法だ。"
+ },
  "brain_computer_interfaces": {
   "en": "Brain-Computer Interfaces",
   "ja": "ブレイン・コンピュータ・インターフェース"
+ },
+ "brain_computer_interfaces_desc": {
+  "en": "We can now connect human brains directly to computers. This opens up amazing new possibilities for medicine, communication, and even enhancing our own abilities.",
+  "ja": "人間の脳をコンピューターに直接つなげられるようになった。医療、通信、さらには我々自身の能力の強化に、驚くべき新しい可能性が開ける。"
  },
  "carbon_capture_and_storage": {
   "en": "Carbon Capture and Storage",
   "ja": "炭素回収・貯留"
  },
+ "carbon_capture_and_storage_desc": {
+  "en": "We can now catch the carbon dioxide in the flues of power plants, steelworks and other factories that burn coal and oil, compress it, and pump it into depleted oil fields and deep rock, where it stays. Machines with fans and chemical filters can also draw it straight out of the open air, though every ton taken that way costs far more power than catching it at the chimney.",
+  "ja": "石炭や石油を燃やす発電所、製鉄所、その他の工場の煙道から二酸化炭素を捕らえ、圧縮して、枯渇した油田や深い岩盤に注入し、そこに留めておけるようになった。ファンと化学フィルターを備えた機械は、大気中から直接取り出すこともできるが、その方法で1トン回収するのは、煙突で捕らえるよりはるかに多くの電力を要する。"
+ },
  "cellular_networks": {
   "en": "Cellular Networks",
   "ja": "携帯電話網"
+ },
+ "cellular_networks_desc": {
+  "en": "The rise of cellular networks has meant we can now make phone calls from almost anywhere. This has changed the way we live and do business, for better or worse.",
+  "ja": "携帯電話網の発展により、ほぼどこからでも電話をかけられるようになった。良くも悪くも、我々の暮らしと商売のあり方が変わった。"
  },
  "cislunar_infrastructure": {
   "en": "Cislunar Infrastructure",
   "ja": "地球月間インフラ"
  },
+ "cislunar_infrastructure_desc": {
+  "en": "Relay satellites, orbital stations and landers that fly again and again turn the space between the Earth and the Moon into a working neighborhood. With them, settling other worlds becomes a question of cost rather than of daring.",
+  "ja": "中継衛星、軌道ステーション、何度も飛べる着陸機が、地球と月の間の空間を、実際に使える生活圏に変える。これにより、他の天体への入植は、大胆さの問題ではなく費用の問題になる。"
+ },
  "civil_rights_movement": {
   "en": "Civil Rights Movement",
   "ja": "公民権運動"
+ },
+ "civil_rights_movement_desc": {
+  "en": "A movement aimed at ending racial segregation and [concept_discrimination]. It has fought for equal rights and opportunities for all, shaking the very foundations of society.",
+  "ja": "人種隔離と[concept_discrimination]の終結を目指した運動。すべての人の平等な権利と機会のために闘い、社会の土台を揺るがした。"
  },
  "clean_energy_technologies": {
   "en": "Clean Energy Technologies",
   "ja": "クリーンエネルギー技術"
  },
+ "clean_energy_technologies_desc": {
+  "en": "With solar panels and wind turbines, we can generate electricity without burning fossil fuels. This should help reduce our impact on the environment, assuming we can build enough of them.",
+  "ja": "太陽光パネルと風力タービンにより、化石燃料を燃やさずに発電できる。十分な数を建設できれば、環境への負荷を減らす助けになるはずだ。"
+ },
  "cloud_computing": {
   "en": "Cloud Computing",
   "ja": "クラウドコンピューティング"
+ },
+ "cloud_computing_desc": {
+  "en": "By delivering computing services over the internet, we can now store and process data on a massive scale. It's a flexible and powerful tool for businesses and individuals alike.",
+  "ja": "インターネット経由でコンピューティングサービスを提供することで、膨大な規模でデータを保存・処理できるようになった。企業にも個人にも、柔軟で強力な道具だ。"
  },
  "combined_arms": {
   "en": "Combined Arms",
   "ja": "諸兵科連合"
  },
+ "combined_arms_desc": {
+  "en": "Our infantry, artillery and armor have trained to fight their own battles. Planned as one force, each covers the others' weaknesses: the guns lift their fire just ahead of the advancing infantry, the tanks drive through the gaps the infantry opens, and the infantry follows to hold the ground.",
+  "ja": "歩兵、砲兵、機甲部隊は、それぞれ単独で戦うよう訓練されてきた。一つの部隊として計画すれば、互いの弱点を補い合う。砲は前進する歩兵の直前まで射撃を延ばし、戦車は歩兵が開いた隙間を突き進み、歩兵は後に続いて地を確保する。"
+ },
  "commercial_aviation": {
   "en": "Commercial Aviation",
   "ja": "商業航空"
+ },
+ "commercial_aviation_desc": {
+  "en": "The widespread use of airplanes for travel and cargo has made the world a much smaller place. Now we can get to the other side of the globe in a matter of hours, for a price.",
+  "ja": "旅客と貨物に航空機が広く使われるようになり、世界はずっと小さくなった。いまや地球の反対側へ、料金さえ払えば数時間で行ける。"
  },
  "compact_fusion_reactors": {
   "en": "Compact Fusion Reactors",
   "ja": "小型核融合炉"
  },
+ "compact_fusion_reactors_desc": {
+  "en": "These smaller, more efficient fusion reactors could be a game-changer. They promise to provide clean, cheap energy, if we can ever get them to work properly.",
+  "ja": "これらのより小型で効率的な核融合炉は、状況を一変させるかもしれない。クリーンで安価なエネルギーを約束している。まともに動かせればの話だが。"
+ },
  "computer_aided_design": {
   "en": "Computer-Aided Design",
   "ja": "コンピュータ支援設計"
+ },
+ "computer_aided_design_desc": {
+  "en": "CAD has revolutionized engineering and manufacturing. Now we can create more complex and accurate designs, all with the help of a computer.",
+  "ja": "CADは設計と製造に革命をもたらした。コンピューターの助けで、より複雑で正確な設計が作れるようになった。"
  },
  "computer_networks": {
   "en": "Computer Networks",
   "ja": "コンピュータネットワーク"
  },
+ "computer_networks_desc": {
+  "en": "By connecting computers together, we can share data and resources. This simple idea laid the groundwork for the modern internet and all that comes with it.",
+  "ja": "コンピューターを互いにつなぐことで、データと資源を共有できる。この単純な発想が、現代のインターネットとそれに伴うすべてのものの基礎を築いた。"
+ },
  "computing_machines": {
   "en": "Computing Machines",
   "ja": "計算機"
+ },
+ "computing_machines_desc": {
+  "en": "Early computers and calculating devices have changed the way we process information. They've automated all sorts of tasks and led to huge advancements in many fields.",
+  "ja": "初期のコンピューターと計算機は、情報処理のあり方を変えた。あらゆる作業を自動化し、多くの分野で大きな進歩をもたらした。"
  },
  "consumer_credit": {
   "en": "Consumer Credit",
   "ja": "消費者信用"
  },
+ "consumer_credit_desc": {
+  "en": "A system that lets people buy things they can't afford. It's great for the economy, as long as everyone remembers to pay their bills.",
+  "ja": "買えないものを買えるようにする仕組み。誰もが忘れずに支払う限り、経済には素晴らしい。"
+ },
  "containerization": {
   "en": "Containerization",
   "ja": "コンテナ輸送"
+ },
+ "containerization_desc": {
+  "en": "The simple act of putting goods in standardized containers has revolutionized global trade. Now we can move things around the world much more efficiently and cheaply.",
+  "ja": "商品を規格化されたコンテナに入れるという単純な行為が、世界の貿易に革命をもたらした。いまや世界中で、ずっと効率的かつ安価に物を動かせる。"
  },
  "contraceptive_pill": {
   "en": "Contraceptive Pill",
   "ja": "経口避妊薬"
  },
+ "contraceptive_pill_desc": {
+  "en": "This little pill has had a huge impact on society. By giving women more control over their fertility, it has played a key role in family planning and women's liberation.",
+  "ja": "この小さな錠剤は、社会に大きな影響を与えた。女性が自らの妊娠をより自由に管理できるようにし、家族計画と女性解放に重要な役割を果たした。"
+ },
  "cryptography": {
   "en": "Cryptography",
   "ja": "暗号技術"
+ },
+ "cryptography_desc": {
+  "en": "The art of writing and solving codes. It's a crucial tool for keeping our communications secret and for breaking into the enemy's.",
+  "ja": "暗号を書き、解く技術。自らの通信を秘匿し、敵の通信を破るための不可欠な道具だ。"
  },
  "cyber_warfare": {
   "en": "Cyber Warfare",
   "ja": "サイバー戦"
  },
+ "cyber_warfare_desc": {
+  "en": "As our world becomes more digital, so does warfare. We're now developing the tools to attack and defend in cyberspace, a new and invisible battlefield.",
+  "ja": "世界がデジタル化するにつれ、戦争もデジタル化する。我々はいま、サイバー空間という、新しく目に見えない戦場で攻撃と防御を行うための手段を開発している。"
+ },
  "cybersecurity": {
   "en": "Cybersecurity",
   "ja": "サイバーセキュリティ"
+ },
+ "cybersecurity_desc": {
+  "en": "With our increasing reliance on digital technologies, we need new ways to protect ourselves from new threats. Cybersecurity is all about keeping our information and systems safe.",
+  "ja": "デジタル技術への依存が強まるなか、新たな脅威から身を守る新しい方法が必要だ。サイバーセキュリティとは、情報とシステムを安全に保つことにほかならない。"
  },
  "decline_of_organized_religion": {
   "en": "Decline of Organized Religion",
   "ja": "組織宗教の衰退"
  },
+ "decline_of_organized_religion_desc": {
+  "en": "It seems that fewer people are finding solace in organized religion these days. This trend towards secularism is changing our social norms, values, and even how we see ourselves.",
+  "ja": "近ごろ、組織化された宗教に安らぎを見いだす人は減っているようだ。この世俗化の傾向は、我々の社会規範や価値観、さらには自己認識さえ変えつつある。"
+ },
+ "decolonization_desc": {
+  "en": "The dismantling of colonial empires has led to the birth of new nations and a redrawing of the world map. A messy but necessary process of change.",
+  "ja": "植民地帝国の解体は、新しい国々を生み、世界地図を描き直した。混乱を伴うが、必要な変化の過程だ。"
+ },
  "digital_education": {
   "en": "Digital Education",
   "ja": "デジタル教育"
+ },
+ "digital_education_desc": {
+  "en": "With online learning and multimedia resources, education is going digital. This could make learning more accessible and collaborative, if you have a good internet connection.",
+  "ja": "オンライン学習とマルチメディア教材で、教育はデジタル化している。良好なインターネット接続があれば、学習はより身近で協働的なものになるだろう。"
  },
  "digital_entertainment": {
   "en": "Digital Entertainment",
   "ja": "デジタルエンターテインメント"
  },
+ "digital_entertainment_desc": {
+  "en": "From video games to streaming services, digital entertainment is reshaping how we spend our leisure time. There are now more ways than ever to be entertained, or distracted.",
+  "ja": "ビデオゲームからストリーミングサービスまで、デジタルエンターテインメントは余暇の過ごし方を作り変えている。楽しめる方法も、気が散る方法も、かつてなく増えた。"
+ },
  "digital_telecommunications": {
   "en": "Digital Telecommunications",
   "ja": "デジタル通信"
+ },
+ "digital_telecommunications_desc": {
+  "en": "The switch from analog to digital has made our communication systems much more efficient and versatile. Now we can enjoy clearer calls and faster data, most of the time.",
+  "ja": "アナログからデジタルへの転換により、通信システムはずっと効率的で多用途になった。いまや、たいていの場合、より明瞭な通話と高速なデータを楽しめる。"
  },
  "directed_energy_defenses": {
   "en": "Directed Energy Defenses",
   "ja": "指向性エネルギー防衛"
  },
+ "directed_energy_defenses_desc": {
+  "en": "By using high-energy lasers, we can now shoot down incoming missiles and drones. It's a futuristic way to defend ourselves, and it looks impressive too.",
+  "ja": "高エネルギーレーザーを使えば、飛来するミサイルやドローンを撃ち落とせる。未来的な防御の方法で、見栄えも立派だ。"
+ },
  "directed_energy_weapons": {
   "en": "Directed Energy Weapons",
   "ja": "指向性エネルギー兵器"
+ },
+ "directed_energy_weapons_desc": {
+  "en": "We can now use high-energy lasers and microwaves as weapons. They offer a new level of precision for targeting and neutralizing threats.",
+  "ja": "高エネルギーのレーザーとマイクロ波を兵器として使えるようになった。脅威を狙い、無力化する精度が新たな水準に達する。"
  },
  "e-commerce": {
   "en": "E-Commerce",
   "ja": "電子商取引"
  },
+ "e-commerce_desc": {
+  "en": "Thanks to the internet, we can now buy and sell goods from anywhere in the world. It's a convenient way to shop, and a great way for businesses to reach new customers.",
+  "ja": "インターネットのおかげで、世界のどこからでも商品を売買できる。便利な買い物の方法であり、企業が新しい顧客に届く絶好の手段だ。"
+ },
  "early_nanotechnology": {
   "en": "Early Nanotechnology",
   "ja": "初期ナノテクノロジー"
+ },
+ "early_nanotechnology_desc": {
+  "en": "We're just beginning to manipulate materials at the atomic level. This early work in nanotechnology could lead to some incredible breakthroughs in the future.",
+  "ja": "原子レベルで物質を操作する取り組みが、ようやく始まったばかりだ。ナノテクノロジーのこの初期の成果は、将来驚くべき突破口につながるかもしれない。"
  },
  "electric_vehicles": {
   "en": "Electric Vehicles",
   "ja": "電気自動車"
  },
+ "electric_vehicles_desc": {
+  "en": "Battery-electric powertrains overtake internal combustion for passenger transport. Charging infrastructure, regenerative braking, and rare-earth supply chains reshape automotive manufacturing.",
+  "ja": "バッテリー式の電動パワートレインが、旅客輸送で内燃機関を追い越す。充電インフラ、回生ブレーキ、レアアースのサプライチェーンが、自動車製造を作り変える。"
+ },
  "electronic_warfare": {
   "en": "Electronic Warfare",
   "ja": "電子戦"
+ },
+ "electronic_warfare_desc": {
+  "en": "By disrupting enemy communications and radar, we can gain a significant advantage in battle. Electronic warfare is a new and subtle way to fight.",
+  "ja": "敵の通信とレーダーを妨害すれば、戦闘で大きな優位に立てる。電子戦は、新しく巧妙な戦い方だ。"
  },
  "environmental_movement": {
   "en": "Environmental Movement",
   "ja": "環境運動"
  },
+ "environmental_movement_desc": {
+  "en": "A movement dedicated to protecting our planet. It raises awareness about ecological issues and pushes for more sustainable ways of living.",
+  "ja": "地球を守ることに専心する運動。生態系の問題への関心を高め、より持続可能な暮らし方を求める。"
+ },
  "fiber_optics": {
   "en": "Fiber Optics",
   "ja": "光ファイバー"
+ },
+ "fiber_optics_desc": {
+  "en": "By sending data as pulses of light through thin glass strands, we can have faster and more efficient communication networks. It's the backbone of our modern digital world.",
+  "ja": "細いガラス繊維の中を光のパルスとしてデータを送ることで、より高速で効率的な通信網が実現する。現代のデジタル世界の背骨だ。"
  },
  "fluorescent_lamps": {
   "en": "Fluorescent Lamps",
   "ja": "蛍光灯"
  },
+ "fluorescent_lamps_desc": {
+  "en": "These new lamps are much more efficient than the old arc lamps. They've made electrical lighting more widespread, and our cities a lot brighter.",
+  "ja": "これらの新しいランプは、旧来のアーク灯よりずっと効率的だ。電気照明が広く行き渡り、我々の都市はずっと明るくなった。"
+ },
  "fusion_batteries": {
   "en": "Microfusion Cells",
   "ja": "マイクロ核融合電池"
+ },
+ "fusion_batteries_desc": {
+  "en": "Imagine a battery that never needs recharging, because it isn't a battery at all. Microfusion cells are fusion reactors made small and safe enough to sit where a battery once did, running our vehicles, motors and appliances for years on a sip of fuel.",
+  "ja": "充電の必要がない電池を想像してほしい。それはそもそも電池ではないのだから。マイクロ核融合電池は、かつて電池があった場所に収まるほど小さく安全にした核融合炉で、わずかな燃料で、車両やモーター、家電を何年も動かし続ける。"
  },
  "fusion_power": {
   "en": "Fusion Power",
   "ja": "核融合発電"
  },
+ "fusion_power_desc": {
+  "en": "If we can harness the power of nuclear fusion, we could have a nearly limitless source of clean energy. It's the holy grail of energy production, but it's not quite here yet.",
+  "ja": "核融合の力を利用できれば、ほぼ無限のクリーンエネルギー源を手にできる。エネルギー生産の聖杯だが、まだ実現には至っていない。"
+ },
  "gene_splicing": {
   "en": "Gene Splicing",
   "ja": "遺伝子組み換え"
+ },
+ "gene_splicing_desc": {
+  "en": "By cutting and pasting DNA, we can now manipulate the very building blocks of life. This has opened up new possibilities for medicine and agriculture, as well as a host of ethical dilemmas.",
+  "ja": "DNAを切り貼りすることで、生命の基本的な構成要素そのものを操作できるようになった。医学と農業に新たな可能性が開けたが、数々の倫理的ジレンマも生じた。"
  },
  "generative_ai": {
   "en": "Generative AI",
   "ja": "生成AI"
  },
+ "generative_ai_desc": {
+  "en": "We now have AI that can create original content, from images to music to text. It's a powerful new tool for creativity, and it's getting better all the time.",
+  "ja": "画像から音楽、文章まで、独創的なコンテンツを生み出せるAIが登場した。創造性のための強力な新しい道具であり、日々進歩している。"
+ },
  "genetic_engineering": {
   "en": "Genetic Engineering",
   "ja": "遺伝子工学"
+ },
+ "genetic_engineering_desc": {
+  "en": "By manipulating the genes of organisms, we can develop new medical treatments and improve our crops. It's a powerful technology, but one that we must wield with care.",
+  "ja": "生物の遺伝子を操作することで、新しい医療を開発し、作物を改良できる。強力な技術だが、慎重に扱わなければならない。"
  },
  "geoengineering": {
   "en": "Geoengineering",
   "ja": "ジオエンジニアリング"
  },
+ "geoengineering_desc": {
+  "en": "We have been changing the climate by accident for two centuries. Nothing but our nerve stops us doing it on purpose: aircraft could fly sulfate aerosols into the stratosphere and veil the sun within a year, at a price any large economy could pay. The haze would hide the warming, not remove it, and it would have to be kept up for as long as the carbon stays in the air. Smaller arts come with it: seeding clouds to bring rain in a drought, and to turn hail to rain before it falls.",
+  "ja": "我々は二世紀にわたり、意図せず気候を変えてきた。それを意図的に行うのを止めるのは、我々の度胸だけだ。航空機が硫酸塩エアロゾルを成層圏に撒けば、一年のうちに太陽を覆い隠せる。しかも大経済なら払える費用で。霞は温暖化を隠すだけで、取り除きはしない。炭素が大気中に留まる限り、維持し続けなければならない。小さな技術もついてくる。干ばつのときに雨を降らせる雲の種まきや、雹が降る前に雨に変えることだ。"
+ },
  "globalization": {
   "en": "Globalization",
   "ja": "グローバル化"
+ },
+ "globalization_desc": {
+  "en": "The world is becoming more and more interconnected. This acceleration of trade, communication, and cultural exchange is bringing us closer together, for better or for worse.",
+  "ja": "世界はますます相互につながりを深めている。貿易、通信、文化交流の加速は、良くも悪くも、我々をより近づけている。"
  },
  "green_revolution": {
   "en": "Green Revolution",
   "ja": "緑の革命"
  },
+ "green_revolution_desc": {
+  "en": "A series of technological innovations in agriculture that have led to a huge increase in food production. It has helped to feed a growing world, but not without its own set of problems.",
+  "ja": "食料生産を大幅に増やした、農業における一連の技術革新。増え続ける世界を養う助けとなったが、独自の問題も伴った。"
+ },
  "guided_missiles": {
   "en": "Guided Missiles",
   "ja": "誘導ミサイル"
+ },
+ "guided_missiles_desc": {
+  "en": "Now our missiles can find their own way to the target. This makes them much more accurate and effective, which is bad news for the enemy.",
+  "ja": "いまや我々のミサイルは自ら目標への道を見つけられる。精度も効果もずっと高まり、敵には悪い知らせだ。"
  },
  "humanoid_robotics": {
   "en": "Humanoid Robotics",
   "ja": "ヒューマノイドロボット工学"
  },
+ "humanoid_robotics_desc": {
+  "en": "Robots built in our own shape can work in a world built for people: they climb stairs, open doors, stock shelves and fold laundry. Shops, warehouses and homes fill with tireless helpers, and the question of what the clerk and the porter will do next is no longer theoretical.",
+  "ja": "我々自身の姿に作られたロボットは、人間のために作られた世界で働ける。階段を上り、ドアを開け、棚に商品を並べ、洗濯物をたたむ。店、倉庫、家庭に疲れ知らずの助手があふれ、事務員やポーターが次に何をするのかという問いは、もはや仮定の話ではない。"
+ },
  "hydraulic_fracturing": {
   "en": "Hydraulic Fracturing",
   "ja": "水圧破砕"
+ },
+ "hydraulic_fracturing_desc": {
+  "en": "A controversial but effective way to extract natural gas and oil from underground. It's a boon for the energy industry, but not so much for the environment.",
+  "ja": "地下から天然ガスと石油を採取する、議論を呼ぶが効果的な方法。エネルギー産業には恩恵だが、環境にはそれほどでもない。"
  },
  "hypersonic_weapons": {
   "en": "Hypersonic Weapons",
   "ja": "極超音速兵器"
  },
+ "hypersonic_weapons_desc": {
+  "en": "Weapons that can travel at more than five times the speed of sound. They're incredibly fast and precise, and a real headache for our existing defense systems.",
+  "ja": "音速の5倍を超える速度で飛ぶ兵器。信じられないほど速く精密で、既存の防衛システムにとっては深刻な頭痛の種だ。"
+ },
  "in_situ_resource_utilization": {
   "en": "In-Situ Resource Utilization",
   "ja": "現地資源利用"
+ },
+ "in_situ_resource_utilization_desc": {
+  "en": "Every kilogram lifted from Earth is expensive. By drawing oxygen, metals and glass from the dust and rock where our crews land, we can build and supply bases beyond Earth from materials already there.",
+  "ja": "地球から持ち上げる1キログラムごとに、高い費用がかかる。乗組員が着陸した土地の塵と岩から酸素、金属、ガラスを引き出せば、そこにすでにある材料で、地球外の基地を建設し、補給できる。"
  },
  "inertial_navigation_systems": {
   "en": "Inertial Navigation Systems",
   "ja": "慣性航法装置"
  },
+ "inertial_navigation_systems_desc": {
+  "en": "Using gyroscopes and accelerometers, these systems can guide vehicles with incredible accuracy. They're especially useful for planes and ships, helping them to stay on course.",
+  "ja": "ジャイロスコープと加速度計を使うこれらのシステムは、驚くべき精度で乗り物を誘導できる。とりわけ航空機や船舶が針路を保つのに役立つ。"
+ },
  "infrared_night_vision": {
   "en": "Infrared Night Vision",
   "ja": "赤外線暗視装置"
+ },
+ "infrared_night_vision_desc": {
+  "en": "This technology allows us to see in the dark. It has changed the way we conduct military and security operations, turning night into day.",
+  "ja": "この技術により、暗闇でも見ることができる。軍事・治安作戦のあり方が変わり、夜が昼に変わった。"
  },
  "integrated_circuits": {
   "en": "Integrated Circuits",
   "ja": "集積回路"
  },
+ "integrated_circuits_desc": {
+  "en": "By putting many electronic components onto a single chip, we can make our devices smaller, faster, and more powerful. It's the secret behind our modern electronics.",
+  "ja": "多数の電子部品を1枚のチップに載せることで、機器をより小さく、速く、強力にできる。現代の電子機器の秘密だ。"
+ },
  "intergovernmental_organizations": {
   "en": "Intergovernmental Organizations",
   "ja": "政府間組織"
+ },
+ "intergovernmental_organizations_desc": {
+  "en": "Formal organizations where countries can collaborate on specific issues. They're supposed to promote cooperation and make things more efficient, though that's not always the case.",
+  "ja": "国々が特定の課題で協力できる公式の組織。協力を促進し、物事を効率化するはずのものだが、必ずしもそうなるとは限らない。"
  },
  "internet_of_things": {
   "en": "Internet of Things",
   "ja": "モノのインターネット"
  },
+ "internet_of_things_desc": {
+  "en": "Embedded sensors and connected devices weave a digital layer over physical [concept_infrastructure], generating continuous telemetry on factories, farms, transport, and homes.",
+  "ja": "組み込みセンサーと接続された機器が、物理的な[concept_infrastructure]の上にデジタルの層を織り上げ、工場、農場、輸送、家庭の遠隔測定データを絶え間なく生み出す。"
+ },
  "isoprene": {
   "en": "Isoprene",
   "ja": "イソプレン"
+ },
+ "isoprene_desc": {
+  "en": "A key ingredient in the production of synthetic rubber. It's a versatile material that's used in everything from tires to footwear.",
+  "ja": "合成ゴムの生産に欠かせない原料。タイヤから履物まで、あらゆるものに使われる万能の素材だ。"
  },
  "jadc2": {
   "en": "Joint All-Domain Command and Control (JADC2)",
   "ja": "全領域統合指揮統制（JADC2）"
  },
+ "jadc2_desc": {
+  "en": "A military concept that aims to connect all of our forces across every domain. It's designed to improve our situational awareness and decision-making, making us a more effective fighting force.",
+  "ja": "あらゆる領域にわたってすべての部隊をつなぐことを目指す軍事概念。状況認識と意思決定を改善するよう設計されており、我々をより効果的な戦闘力にする。"
+ },
  "jet_engine_technology": {
   "en": "Jet Engine Technology",
   "ja": "ジェットエンジン技術"
+ },
+ "jet_engine_technology_desc": {
+  "en": "The jet engine has revolutionized aviation. It has allowed us to fly faster, farther, and higher than ever before, changing the face of both military and commercial air travel.",
+  "ja": "ジェットエンジンは航空に革命をもたらした。かつてないほど速く、遠く、高く飛べるようになり、軍用・民間の航空旅行の姿を変えた。"
  },
  "keynesian_economics": {
   "en": "Keynesian Economics",
   "ja": "ケインズ経済学"
  },
+ "keynesian_economics_desc": {
+  "en": "An economic theory that advocates for government intervention to manage the economy. It's all about using public spending to stimulate growth and reduce unemployment, a popular idea in times of crisis.",
+  "ja": "政府が介入して経済を管理することを主張する経済理論。公共支出で成長を刺激し、失業を減らすことを旨とし、危機の時代に人気の考え方だ。"
+ },
  "knowledge_economy": {
   "en": "Knowledge Economy",
   "ja": "知識経済"
+ },
+ "knowledge_economy_desc": {
+  "en": "In this new economy, knowledge is the most valuable commodity. The creation and use of information are now the main drivers of growth, which means we all need to be a bit smarter.",
+  "ja": "この新しい経済では、知識が最も価値ある商品となる。情報の創造と活用がいまや成長の主な原動力であり、我々はみな少し賢くならなければならない。"
  },
  "lab-grown_food": {
   "en": "Lab-Grown Food",
   "ja": "培養食品"
  },
+ "lab-grown_food_desc": {
+  "en": "We can now grow food in a lab, from cultured meat to other synthetic products. It could be a more sustainable and ethical way to feed the world, if people are willing to eat it.",
+  "ja": "培養肉をはじめ、食料を研究室で育てられるようになった。人々が食べる気になれば、世界を養うより持続可能で倫理的な方法になるかもしれない。"
+ },
  "laser_technology": {
   "en": "Laser Technology",
   "ja": "レーザー技術"
+ },
+ "laser_technology_desc": {
+  "en": "The laser has found its way into all sorts of applications, from telecommunications to medicine to manufacturing. It's a precise and powerful tool with a seemingly endless number of uses.",
+  "ja": "レーザーは、通信から医療、製造まで、あらゆる用途に入り込んだ。精密で強力な、ほとんど無限の用途を持つ道具だ。"
  },
  "liquid_democracy": {
   "en": "Liquid Democracy",
   "ja": "リキッド・デモクラシー"
  },
+ "liquid_democracy_desc": {
+  "en": "With a secure digital identity for every citizen, a vote can be counted on any question at any time. Each voter decides an issue directly or lends the vote to someone they trust, and can take it back whenever they like. Trust still pools around a few popular delegates, but none of them keeps it a day longer than people allow.",
+  "ja": "すべての市民に安全なデジタルIDがあれば、どんな問題でもいつでも投票を集計できる。有権者は争点を直接決めるか、信頼する誰かに票を預け、いつでも取り戻せる。信頼は少数の人気のある代理人に集まりがちだが、人々が許す以上に長く、それを保てる者はいない。"
+ },
  "machine_learning": {
   "en": "Machine Learning",
   "ja": "機械学習"
+ },
+ "machine_learning_desc": {
+  "en": "We can now build computers that can learn from data. This has led to a host of new technologies and applications, and it's only going to get more powerful.",
+  "ja": "データから学習するコンピューターを作れるようになった。数々の新技術と応用を生み、これからますます強力になるばかりだ。"
  },
  "mainframe_computers": {
   "en": "Mainframe Computers",
   "ja": "メインフレーム"
  },
+ "mainframe_computers_desc": {
+  "en": "These large, powerful computers are the workhorses of big business and government. They're reliable and can handle massive amounts of data, making them essential for large-scale operations.",
+  "ja": "これらの大型で強力なコンピューターは、大企業と政府の主力だ。信頼性が高く、膨大なデータを扱えるため、大規模な業務に欠かせない。"
+ },
  "marketing_research": {
   "en": "Marketing Research",
   "ja": "マーケティング・リサーチ"
+ },
+ "marketing_research_desc": {
+  "en": "By studying what consumers want, businesses can create more effective advertising and better products. It's all about understanding people's desires, and then selling them back to them.",
+  "ja": "消費者が何を求めているかを研究すれば、企業はより効果的な広告とより良い製品を作れる。人々の欲望を理解し、それを売り返すことが肝心だ。"
  },
  "mass_media": {
   "en": "Mass Media",
   "ja": "マスメディア"
  },
+ "mass_media_desc": {
+  "en": "Through various platforms, we can now spread information, entertainment, and news to a massive audience. This gives the media a powerful influence over public opinion and culture.",
+  "ja": "さまざまな媒体を通じて、膨大な聴衆に情報、娯楽、ニュースを届けられるようになった。メディアは世論と文化に強い影響力を持つ。"
+ },
  "mental_health_awareness": {
   "en": "Mental Health Awareness",
   "ja": "精神衛生への意識"
+ },
+ "mental_health_awareness_desc": {
+  "en": "We're finally starting to understand the importance of mental well-being. This increased awareness is leading to better care, less stigma, and new ways to support those who are struggling.",
+  "ja": "我々はようやく、心の健康の大切さを理解し始めている。この認識の高まりが、より良いケア、偏見の減少、苦しむ人々を支える新しい方法につながっている。"
  },
  "microprocessor": {
   "en": "Microprocessor",
   "ja": "マイクロプロセッサ"
  },
+ "microprocessor_desc": {
+  "en": "This tiny chip is the brain of our modern computers and electronic devices. Its invention has led to an explosion of technological innovation, changing the world in countless ways.",
+  "ja": "この小さなチップは、現代のコンピューターと電子機器の頭脳だ。その発明は技術革新の爆発を招き、世界を数え切れないほど変えた。"
+ },
  "military_grade_cybersecurity": {
   "en": "Military-Grade Cybersecurity",
   "ja": "軍用グレードのサイバーセキュリティ"
+ },
+ "military_grade_cybersecurity_desc": {
+  "en": "We're developing advanced techniques to protect our most sensitive information and systems from cyber threats. In the digital age, a strong defense is more important than ever.",
+  "ja": "最も機密性の高い情報とシステムをサイバー脅威から守る、高度な技術を開発している。デジタル時代には、強固な防御がこれまで以上に重要だ。"
  },
  "mind_backups": {
   "en": "Mind Backups",
   "ja": "精神のバックアップ"
  },
+ "mind_backups_desc": {
+  "en": "The ability to store our memories and consciousness in digital form. It's a path to a kind of immortality, allowing us to live on long after our physical bodies have failed.",
+  "ja": "記憶と意識をデジタル形式で保存する能力。一種の不死への道であり、肉体が衰えた後も長く生き続けられる。"
+ },
  "missile_defense_systems": {
   "en": "Missile Defense Systems",
   "ja": "ミサイル防衛システム"
+ },
+ "missile_defense_systems_desc": {
+  "en": "With anti-ballistic missiles and laser interceptors, we can now defend against incoming missile attacks. This should improve our security and strategic stability, in theory.",
+  "ja": "弾道弾迎撃ミサイルとレーザー迎撃システムにより、飛来するミサイル攻撃を防御できる。理論上は、我々の安全と戦略的安定を高めるはずだ。"
  },
  "modern_automotive_technology": {
   "en": "Advanced Automotive Production Techniques",
   "ja": "先進的な自動車生産技術"
  },
+ "modern_automotive_technology_desc": {
+  "en": "By combining precision machining with modern features like coil spring suspension and electric starters, we're making our cars more comfortable and reliable than ever before.",
+  "ja": "精密機械加工に、コイルスプリング式サスペンションや電動スターターといった現代的な機能を組み合わせることで、我々の自動車をかつてなく快適で信頼できるものにしている。"
+ },
  "modern_chemical_processes": {
   "en": "Modern Chemical Processes",
   "ja": "近代化学プロセス"
+ },
+ "modern_chemical_processes_desc": {
+  "en": "New processes like the Ostwald and Haber methods have revolutionized the chemical industry. We can now produce important chemicals and synthetic materials on a massive scale.",
+  "ja": "オストワルト法やハーバー法のような新しい工程が、化学産業に革命をもたらした。重要な化学物質や合成素材を、大規模に生産できるようになった。"
  },
  "modern_management_techniques": {
   "en": "Modern Management Techniques",
   "ja": "近代経営手法"
  },
+ "modern_management_techniques_desc": {
+  "en": "New ways of organizing and managing our businesses and institutions are leading to greater efficiency and productivity. It's all about working smarter, not harder.",
+  "ja": "企業や機関を組織し管理する新しい方法が、より高い効率と生産性につながっている。要は、懸命にではなく賢く働くことだ。"
+ },
  "modern_material_science": {
   "en": "Modern Material Science",
   "ja": "近代材料科学"
+ },
+ "modern_material_science_desc": {
+  "en": "From graphene to metamaterials, we're creating new substances with unique properties. These advanced materials are set to revolutionize everything from electronics to aerospace.",
+  "ja": "グラフェンからメタマテリアルまで、独自の性質を持つ新物質を作り出している。これらの先端素材は、電子機器から航空宇宙まであらゆるものに革命をもたらす見込みだ。"
  },
  "modern_materials": {
   "en": "Modern Materials",
   "ja": "近代素材"
  },
+ "modern_materials_desc": {
+  "en": "New materials like fiberglass, nylon, and Teflon are stronger, lighter, and more versatile than what we had before. They've changed the way we build and manufacture things.",
+  "ja": "グラスファイバー、ナイロン、テフロンといった新素材は、従来のものより強く、軽く、用途も広い。我々の建設と製造のやり方を変えた。"
+ },
  "modern_pharmaceuticals": {
   "en": "Modern Pharmaceuticals",
   "ja": "近代医薬品"
+ },
+ "modern_pharmaceuticals_desc": {
+  "en": "With new drugs and vaccines, we've made huge strides in public health. People are living longer, healthier lives, all thanks to the miracles of modern medicine.",
+  "ja": "新しい薬とワクチンにより、公衆衛生は大きく前進した。人々はより長く、より健康に生きており、すべては現代医学の奇跡のおかげだ。"
  },
  "modern_skyscrapers": {
   "en": "Modern Skyscrapers",
   "ja": "近代超高層ビル"
  },
+ "modern_skyscrapers_desc": {
+  "en": "Thanks to new architectural designs and materials, we can now build taller and more impressive buildings. These skyscrapers have become symbols of our modern, urban world.",
+  "ja": "新しい建築設計と素材のおかげで、より高く、より印象的な建物を建てられる。これらの超高層ビルは、現代的な都市世界の象徴となった。"
+ },
  "modern_tools": {
   "en": "Modern Tools",
   "ja": "近代工具"
+ },
+ "modern_tools_desc": {
+  "en": "Tools like forklifts have made our workplaces more efficient and safer. They've improved productivity and reduced the number of accidents, which is good for everyone.",
+  "ja": "フォークリフトのような道具が、職場をより効率的で安全にした。生産性が向上し事故が減り、誰にとっても好ましい。"
  },
  "modern_urban_planning": {
   "en": "Modern Urban Planning",
   "ja": "近代都市計画"
  },
+ "modern_urban_planning_desc": {
+  "en": "By planning our cities more systematically, we can create more efficient, sustainable, and pleasant places to live. It's a way to bring some order to the chaos of urban growth.",
+  "ja": "都市をより体系的に計画することで、より効率的で持続可能な、快適に暮らせる場所を作れる。都市の成長の混沌に、いくらかの秩序をもたらす方法だ。"
+ },
  "modern_vaccines": {
   "en": "Modern Vaccines",
   "ja": "近代ワクチン"
+ },
+ "modern_vaccines_desc": {
+  "en": "Vaccines for diseases like diphtheria, tetanus, and tuberculosis have saved countless lives. They're a cornerstone of public health, protecting us from some of the world's most deadly diseases.",
+  "ja": "ジフテリア、破傷風、結核などの病気に対するワクチンは、数え切れない命を救った。公衆衛生の礎であり、世界で最も致命的な病気のいくつかから我々を守っている。"
  },
  "molecular_assemblers": {
   "en": "Molecular Assemblers",
   "ja": "分子アセンブラ"
  },
+ "molecular_assemblers_desc": {
+  "en": "Imagine machines that can build things atom by atom. These molecular assemblers could create highly customized goods with incredible precision, changing the very nature of manufacturing.",
+  "ja": "原子を一つずつ組み上げて物を作れる機械を想像してほしい。これらの分子アセンブラは、きわめてカスタマイズされた商品を驚くべき精度で作り出し、製造の本質そのものを変える。"
+ },
  "morphological_freedom": {
   "en": "Morphological Freedom",
   "ja": "形態の自由"
+ },
+ "morphological_freedom_desc": {
+  "en": "Gene therapy and grown tissue can now change how a body looks as readily as a tailor alters a coat: skin and hair in any color, sex characteristics remade, fur and tails grown from a person's own cells. None of it makes anyone stronger or cleverer. It changes how people present themselves to the world, and that makes it a question for the law.",
+  "ja": "遺伝子治療と培養組織により、仕立屋がコートを直すのと同じくらい手軽に、身体の見た目を変えられるようになった。肌や髪を好きな色に、性的特徴を作り替え、本人の細胞から毛皮や尻尾を生やすこともできる。これで誰かが強くも賢くもなるわけではない。人々が世界に自らをどう見せるかを変えるだけであり、だからこそ法の問題となる。"
  },
  "motorized_artillery": {
   "en": "Motorized Artillery",
   "ja": "自走砲"
  },
+ "motorized_artillery_desc": {
+  "en": "By putting our artillery on wheels, we've made it much more mobile and effective. Now our big guns can keep up with the rest of our ground forces.",
+  "ja": "砲兵を車輪に載せることで、機動力と効果が大きく高まった。我々の大砲は、地上部隊の他の部分についていけるようになった。"
+ },
  "mrna_therapeutics": {
   "en": "mRNA Therapeutics",
   "ja": "mRNA治療薬"
+ },
+ "mrna_therapeutics_desc": {
+  "en": "Lipid-nanoparticle delivery of synthetic mRNA enables rapid-response vaccines and gene therapies. Outbreak response timelines collapse from years to months.",
+  "ja": "脂質ナノ粒子で合成mRNAを送達することで、迅速に対応できるワクチンや遺伝子治療が可能になる。流行への対応に要する期間は、数年から数か月に縮まる。"
  },
  "naval_convoy_defense": {
   "en": "Naval Convoy Defense",
   "ja": "海上護送船団防衛"
  },
+ "naval_convoy_defense_desc": {
+  "en": "New strategies and technologies are making our naval convoys safer. It's all about protecting the ships that carry our vital goods and personnel across the seas.",
+  "ja": "新しい戦略と技術により、我々の護送船団はより安全になっている。海を渡って重要な物資と人員を運ぶ船を守ることが肝心だ。"
+ },
  "naval_fire_control_systems": {
   "en": "Naval Fire Control Systems",
   "ja": "艦載火器管制システム"
+ },
+ "naval_fire_control_systems_desc": {
+  "en": "Advanced systems for targeting and coordinating naval gunfire. They make our ships' weapons more accurate and deadly, which is always a plus in a [concept_naval_battle].",
+  "ja": "艦砲の照準と連携のための先進システム。艦の兵器をより正確で致命的にし、[concept_naval_battle]では常に有利に働く。"
  },
  "network_centric_warfare": {
   "en": "Network Centric Warfare",
   "ja": "ネットワーク中心戦"
  },
+ "network_centric_warfare_desc": {
+  "en": "By connecting all of our forces through advanced communication systems, we can improve our situational awareness and decision-making. It's a new way of fighting that leverages the power of information.",
+  "ja": "高度な通信システムですべての部隊をつなぐことで、状況認識と意思決定を改善できる。情報の力を活かした、新しい戦い方だ。"
+ },
  "neural_lace": {
   "en": "Neural Lace",
   "ja": "ニューラル・レース"
+ },
+ "neural_lace_desc": {
+  "en": "A brain-computer interface that allows for a seamless connection between our minds and digital devices. It could enhance our cognitive abilities and give us direct control over technology.",
+  "ja": "我々の精神とデジタル機器をシームレスにつなぐ、ブレイン・コンピューター・インターフェース。認知能力を高め、技術を直接制御できるようになるかもしれない。"
  },
  "nuclear_energy": {
   "en": "Nuclear Energy",
   "ja": "原子力"
  },
+ "nuclear_energy_desc": {
+  "en": "By harnessing the power of nuclear reactions, we've found a new and powerful source of energy. It has fueled our industries and reduced our reliance on fossil fuels, but it comes with its own set of risks.",
+  "ja": "核反応の力を利用することで、新しく強力なエネルギー源を見いだした。我々の産業を動かし、化石燃料への依存を減らしたが、独自のリスクも伴う。"
+ },
  "nuclear_thermal_propulsion": {
   "en": "Nuclear Thermal Propulsion",
   "ja": "核熱推進"
+ },
+ "nuclear_thermal_propulsion_desc": {
+  "en": "A reactor heats hydrogen to twice the exhaust velocity of the best chemical rockets, so the same burn needs far less propellant. A colony fleet that uses our [concept_sr_propellant_depots] to leave outside its launch window pays a much smaller premium for it.",
+  "ja": "反応炉が水素を加熱して、最良の化学ロケットの2倍の排気速度を得るため、同じ燃焼に必要な推進剤はずっと少なくて済む。[concept_sr_propellant_depots]を使って打ち上げウィンドウの外で出発する植民船団が払う割増料金は、はるかに小さくなる。"
  },
  "nuclear_weapons": {
   "en": "Nuclear Weapons",
   "ja": "核兵器"
  },
+ "nuclear_weapons_desc": {
+  "en": "The atomic bomb has changed the world forever. These incredibly powerful weapons have fundamentally altered the nature of warfare and ushered in a new era of global politics.",
+  "ja": "原子爆弾は世界を永遠に変えた。これらの途方もなく強力な兵器は、戦争の性質を根本から変え、世界政治の新しい時代を開いた。"
+ },
  "orbital_manufacturing": {
   "en": "Orbital Manufacturing",
   "ja": "軌道上製造"
+ },
+ "orbital_manufacturing_desc": {
+  "en": "The unique environment of space allows us to create materials and products that are impossible to make on Earth. Orbital manufacturing could be the key to our future in space.",
+  "ja": "宇宙という特異な環境では、地球上では作れない素材や製品を作れる。軌道上製造は、宇宙における我々の未来の鍵になるかもしれない。"
  },
  "orbital_weapon_platforms": {
   "en": "Orbital Weapon Platforms",
   "ja": "軌道兵器プラットフォーム"
  },
+ "orbital_weapon_platforms_desc": {
+  "en": "By placing weapons in space, we can have a global strike capability and a constant eye on our enemies. It's the ultimate high ground in modern warfare.",
+  "ja": "宇宙に兵器を配置すれば、全世界への攻撃能力と、敵への絶え間ない監視を手にできる。現代戦における究極の高地だ。"
+ },
  "personal_appliances": {
   "en": "Personal Appliances",
   "ja": "家庭用電化製品"
+ },
+ "personal_appliances_desc": {
+  "en": "Refrigerators, washing machines, and air conditioners have made our lives much more comfortable and efficient. They've automated many of our daily chores, giving us more time for other things.",
+  "ja": "冷蔵庫、洗濯機、エアコンが、我々の暮らしをずっと快適で効率的にした。日々の家事の多くが自動化され、他のことに使える時間が増えた。"
  },
  "personal_computers": {
   "en": "Personal Computers",
   "ja": "パーソナルコンピュータ"
  },
+ "personal_computers_desc": {
+  "en": "The personal computer has brought the power of digital technology to the masses. It has changed the way we work, learn, and communicate, opening up a world of new possibilities.",
+  "ja": "パーソナルコンピューターは、デジタル技術の力を大衆にもたらした。働き方、学び方、意思疎通の方法を変え、新しい可能性の世界を開いた。"
+ },
  "personalized_medicine": {
   "en": "Personalized Medicine",
   "ja": "個別化医療"
+ },
+ "personalized_medicine_desc": {
+  "en": "By tailoring medical treatments to individual patients, we can make them more effective. It's a new approach to healthcare that takes into account our unique genetic and lifestyle factors.",
+  "ja": "個々の患者に合わせて治療を調整すれば、より効果的になる。我々固有の遺伝的・生活的要因を考慮した、医療への新しいアプローチだ。"
  },
  "photocopiers": {
   "en": "Photocopiers",
   "ja": "複写機"
  },
+ "photocopiers_desc": {
+  "en": "The ability to quickly and easily make copies of documents has streamlined office work and improved productivity. It's a simple but essential tool in the modern workplace.",
+  "ja": "書類を素早く簡単にコピーできるようになり、事務作業は合理化され、生産性が向上した。単純だが、現代の職場に欠かせない道具だ。"
+ },
  "plastic_mass_production": {
   "en": "Plastic Mass Production",
   "ja": "プラスチックの大量生産"
+ },
+ "plastic_mass_production_desc": {
+  "en": "The mass production of plastic has given us a wide range of new, lightweight, and durable products. It has also given us a massive environmental problem to deal with.",
+  "ja": "プラスチックの大量生産により、軽くて丈夫な新しい製品が数多く生まれた。同時に、対処すべき大きな環境問題も生まれた。"
  },
  "pollution_control": {
   "en": "Pollution Control",
   "ja": "汚染対策"
  },
+ "pollution_control_desc": {
+  "en": "We're finally starting to clean up our act. By managing [concept_pollution_system] from our industries and cars, we can improve our air and water quality and protect public health.",
+  "ja": "我々はようやく、自分たちの行いを正し始めている。産業や自動車が出す[concept_pollution_system]を管理することで、大気と水の質を改善し、公衆衛生を守れる。"
+ },
  "pop_culture": {
   "en": "Pop Culture",
   "ja": "ポップカルチャー"
+ },
+ "pop_culture_desc": {
+  "en": "From music and movies to fashion and fads, pop culture has a powerful influence on our society. It shapes our trends, our values, and even how we see the world.",
+  "ja": "音楽や映画からファッションや流行まで、ポップカルチャーは社会に強い影響力を持つ。流行、価値観、さらには世界の見方さえ形作る。"
  },
  "post-scarcity_economy": {
   "en": "Post-Scarcity Economy",
   "ja": "脱希少性経済"
  },
+ "post-scarcity_economy_desc": {
+  "en": "What if we lived in a world where there was enough for everyone? A post-scarcity economy, made possible by advanced technology, could eliminate material want and redefine the very meaning of work.",
+  "ja": "みんなに十分行き渡る世界で暮らせるとしたらどうだろう。先進技術によって可能になる脱希少性経済は、物質的な欠乏をなくし、労働の意味そのものを再定義するかもしれない。"
+ },
  "post_work_society": {
   "en": "Post-Work Society",
   "ja": "脱労働社会"
+ },
+ "post_work_society_desc": {
+  "en": "Machines now do most of the work that once paid the bills, and a basic income covers the rest. For the first time, most people choose how to spend their days: making art, studying, caring for others or arguing about politics. Not everyone knows what to do with the freedom.",
+  "ja": "かつて生計を支えた仕事の大半を機械がこなし、残りはベーシックインカムが賄う。初めて、大半の人々が一日の過ごし方を自分で選ぶ。芸術に打ち込み、学び、他人の世話をし、政治を論じる。ただし、この自由をどう使えばよいか、誰もが知っているわけではない。"
  },
  "precision_guided_munitions": {
   "en": "Precision Guided Munitions",
   "ja": "精密誘導兵器"
  },
+ "precision_guided_munitions_desc": {
+  "en": "Smart bombs and cruise missiles can now hit their targets with incredible accuracy. This makes our military strikes more effective and reduces collateral damage, at least in theory.",
+  "ja": "スマート爆弾と巡航ミサイルは、驚くべき精度で目標に命中する。軍事攻撃はより効果的になり、少なくとも理論上は、巻き添え被害も減る。"
+ },
  "predictive_logistics": {
   "en": "Predictive Logistics",
   "ja": "予測型物流"
+ },
+ "predictive_logistics_desc": {
+  "en": "By using data to forecast our supply chain needs, we can make our logistics more efficient and less costly. It's a smarter way to get things where they need to go.",
+  "ja": "データでサプライチェーンの需要を予測すれば、物流をより効率的で低コストにできる。必要な場所に物を届けるための、より賢い方法だ。"
  },
  "prefabricated_construction": {
   "en": "Prefabricated Construction",
   "ja": "プレハブ建築"
  },
+ "prefabricated_construction_desc": {
+  "en": "Standardized prefab building components - concrete panels, steel-frame modules, modular bathroom pods - slash construction time for housing, hospitals, and military bases. Postwar reconstruction speed defines the era.",
+  "ja": "コンクリートパネル、鉄骨モジュール、ユニットバスなど、規格化されたプレハブ部材が、住宅、病院、軍事基地の建設期間を大幅に短縮する。戦後復興の速さがこの時代を特徴づける。"
+ },
  "programmable_matter": {
   "en": "Programmable Matter",
   "ja": "プログラマブル・マター"
+ },
+ "programmable_matter_desc": {
+  "en": "Imagine materials that can change their shape, color, or texture on command. Programmable matter could be the next great leap in materials science, with endless possibilities.",
+  "ja": "命令に応じて形、色、質感を変えられる素材を想像してほしい。プログラマブル・マターは、無限の可能性を秘めた、素材科学における次の大きな飛躍となるかもしれない。"
  },
  "public_works_programs": {
   "en": "Public Works Programs",
   "ja": "公共事業計画"
  },
+ "public_works_programs_desc": {
+  "en": "Government-funded projects to build [concept_infrastructure] and improve public utilities. They're a way to stimulate the economy and create jobs, especially in tough times.",
+  "ja": "[concept_infrastructure]を整備し、公共事業を改善する、政府出資のプロジェクト。特に苦しい時期に、経済を刺激し雇用を生み出す手段となる。"
+ },
  "quantum_communications": {
   "en": "Quantum Communications",
   "ja": "量子通信"
+ },
+ "quantum_communications_desc": {
+  "en": "Quantum technology can provide us with unbreakable channels for communication. It's the ultimate in secure messaging, protecting our most sensitive information from prying eyes.",
+  "ja": "量子技術は、破られることのない通信路を提供できる。安全なメッセージ伝達の究極であり、最も機密性の高い情報を詮索の目から守る。"
  },
  "quantum_computing": {
   "en": "Quantum Computing",
   "ja": "量子コンピューティング"
  },
+ "quantum_computing_desc": {
+  "en": "By harnessing the strange principles of quantum mechanics, we can build computers that are far more powerful than anything we have today. They could solve some of the world's most complex problems.",
+  "ja": "量子力学の奇妙な原理を利用して、現在あるどんなものよりはるかに強力なコンピューターを作れる。世界で最も複雑な問題のいくつかを解けるかもしれない。"
+ },
  "quantum_materials": {
   "en": "Quantum Materials",
   "ja": "量子材料"
+ },
+ "quantum_materials_desc": {
+  "en": "Engineered substances with unique quantum properties. These materials could lead to breakthroughs in energy, computing, and telecommunications, changing the world as we know it.",
+  "ja": "独自の量子的性質を持つよう設計された物質。これらの素材は、エネルギー、計算、通信の分野で画期的な成果につながり、我々の知る世界を変えるかもしれない。"
  },
  "radar": {
   "en": "Radar",
   "ja": "レーダー"
  },
+ "radar_desc": {
+  "en": "This technology allows us to detect objects at a great distance, even when we can't see them. It has been a crucial tool in military aviation and many other fields.",
+  "ja": "この技術により、目に見えなくても、遠くの物体を探知できる。軍用航空をはじめ、多くの分野で不可欠な道具となった。"
+ },
  "rapid_deployment_forces": {
   "en": "Rapid Deployment Forces",
   "ja": "緊急展開部隊"
+ },
+ "rapid_deployment_forces_desc": {
+  "en": "Highly trained and specialized units that can be sent anywhere in the world at a moment's notice. They give us a flexible and effective way to respond to crises.",
+  "ja": "高度に訓練された専門部隊で、即座に世界中のどこへでも派遣できる。危機に柔軟かつ効果的に対応する手段となる。"
  },
  "recon_satellites": {
   "en": "Reconnaissance Satellites",
   "ja": "偵察衛星"
  },
+ "recon_satellites_desc": {
+  "en": "With satellites, we can now spy on any part of the world from space. This has revolutionized intelligence gathering, giving us an unprecedented view of our adversaries.",
+  "ja": "衛星により、宇宙から世界のどこでも偵察できる。情報収集に革命をもたらし、敵対勢力のかつてない全体像を与えてくれる。"
+ },
  "rejuvenation_therapies": {
   "en": "Rejuvenation Therapies",
   "ja": "若返り療法"
+ },
+ "rejuvenation_therapies_desc": {
+  "en": "Senolytic drugs clear out worn-out cells, partial reprogramming winds others back, and failing organs are regrown rather than replaced. Those who can afford the treatments now age at half the old pace. It isn't immortality, but it buys a great deal of time.",
+  "ja": "老化細胞除去薬が疲弊した細胞を一掃し、部分的な初期化が他の細胞を若返らせ、衰えた臓器は取り替えではなく再生される。治療を受けられる者は、いまや従来の半分の速さで老いる。不死ではないが、多くの時間を稼げる。"
  },
  "reusable_rocketry": {
   "en": "Reusable Rocketry",
   "ja": "再使用型ロケット"
  },
+ "reusable_rocketry_desc": {
+  "en": "By making our rockets reusable, we can dramatically reduce the cost of space travel. This could open up a new era of exploration and commercial activity in space.",
+  "ja": "ロケットを再利用可能にすれば、宇宙旅行の費用を劇的に減らせる。宇宙での探査と商業活動の新しい時代が開けるかもしれない。"
+ },
  "robotics": {
   "en": "Industrial Robotics",
   "ja": "産業用ロボット工学"
+ },
+ "robotics_desc": {
+  "en": "Industrial robots have transformed our factories. They can perform complex tasks with incredible precision and efficiency, making our production lines safer and more productive.",
+  "ja": "産業用ロボットは、我々の工場を一変させた。複雑な作業を驚くべき精度と効率でこなし、生産ラインをより安全で生産的にする。"
  },
  "rocketry": {
   "en": "Rocketry",
   "ja": "ロケット工学"
  },
+ "rocketry_desc": {
+  "en": "The development of rockets has given us powerful new weapons and the ability to explore space. It has been a key technology of the 20th century, with a profound impact on warfare and science.",
+  "ja": "ロケットの開発は、強力な新兵器と宇宙探査の能力をもたらした。20世紀の重要な技術であり、戦争と科学に深い影響を与えた。"
+ },
  "rural_electrification": {
   "en": "Rural Electrification",
   "ja": "農村電化"
+ },
+ "rural_electrification_desc": {
+  "en": "Bringing electricity to the countryside has improved the quality of life and created new economic opportunities for rural populations. It's a key step in modernizing a nation.",
+  "ja": "田園地帯に電気を通すことで、農村の人々の生活の質が向上し、新たな経済的機会が生まれた。国を近代化するための重要な一歩だ。"
  },
  "satellite_communications": {
   "en": "Satellite Communications",
   "ja": "衛星通信"
  },
+ "satellite_communications_desc": {
+  "en": "Satellites have given us a global communication network. Now we can transmit information instantly across the world, making our planet a much more connected place.",
+  "ja": "衛星は、我々に地球規模の通信網をもたらした。いまや世界中に情報を瞬時に伝えられ、我々の惑星はずっとつながりの強い場所になった。"
+ },
  "second_wave_feminism": {
   "en": "Second Wave Feminism",
   "ja": "第二波フェミニズム"
+ },
+ "second_wave_feminism_desc": {
+  "en": "This wave of feminism has fought for equality and personal rights for women. It has had a significant impact on our society, changing gender roles and legal norms.",
+  "ja": "このフェミニズムの波は、女性の平等と個人の権利のために闘ってきた。社会に大きな影響を与え、性別の役割と法的規範を変えた。"
  },
  "self_directed_evolution": {
   "en": "Self-Directed Evolution",
   "ja": "自己主導進化"
  },
+ "self_directed_evolution_desc": {
+  "en": "Gene editing has gone far past the surface. People grow new senses and run on engineered metabolisms, and parents can now give a child a body made for the deep ocean, the polar cold, low gravity or hard vacuum. In two generations a family could be a different kind of creature, and one it chose to become.",
+  "ja": "遺伝子編集は、表面をはるかに超えた。人々は新たな感覚を育て、設計された代謝で生き、親は子に、深海、極寒、低重力、あるいは過酷な真空に適した身体を与えられる。二世代もすれば、一つの家族が別の種類の生き物になり得る。それも、自ら選んでなったものに。"
+ },
  "self_driving_laboratories": {
   "en": "Self-Driving Laboratories",
   "ja": "自律型実験室"
+ },
+ "self_driving_laboratories_desc": {
+  "en": "Robotic labs run by AI design an experiment, carry it out, read the results and choose the next one, around the clock. A search that once took a team of graduate students a decade can finish over a long weekend, provided someone remembers to restock the reagents.",
+  "ja": "AIが運営するロボット実験室は、実験を設計し、実行し、結果を読み取り、次の実験を選ぶ作業を昼夜を問わず続ける。かつて大学院生のチームが10年かけた探索も、長い週末のうちに終わりかねない。ただし、誰かが試薬の補充を忘れなければの話だが。"
  },
  "semiautomatic_rifle": {
   "en": "Semi-Automatic Rifle",
   "ja": "半自動小銃"
  },
+ "semiautomatic_rifle_desc": {
+  "en": "Semi-automatic rifles like the M1 Garand give our infantry a much higher rate of fire. This improves their firepower and makes them more effective in a firefight.",
+  "ja": "M1ガーランドのような半自動小銃は、我が軍の歩兵の発射速度を大幅に高める。これにより火力が向上し、銃撃戦でより効果的に戦えるようになる。"
+ },
  "sexual_revolution": {
   "en": "Sexual Revolution",
   "ja": "性革命"
+ },
+ "sexual_revolution_desc": {
+  "en": "A social movement that has challenged traditional ideas about sexuality and relationships. It has led to greater acceptance of premarital sex, contraception, and different family structures.",
+  "ja": "性や人間関係をめぐる伝統的な考え方に異議を唱えてきた社会運動。婚前交渉や避妊、さまざまな家族の形がより受け入れられるようになった。"
  },
  "smart_grids": {
   "en": "Smart Grids",
   "ja": "スマートグリッド"
  },
+ "smart_grids_desc": {
+  "en": "By incorporating advanced technology into our electrical grids, we can make them more efficient, reliable, and sustainable. It's a smarter way to manage our power.",
+  "ja": "高度な技術を電力網に組み込むことで、より効率的で信頼性が高く、持続可能なものにできる。電力をより賢く管理する方法である。"
+ },
  "social_justice_movements": {
   "en": "Social Justice Movements",
   "ja": "社会正義運動"
+ },
+ "social_justice_movements_desc": {
+  "en": "Movements that fight for equality, fairness, and human rights. They tackle issues like racial [concept_discrimination] and economic inequality, pushing for social change through activism and advocacy.",
+  "ja": "平等、公正、そして人権のために闘う運動。人種[concept_discrimination]や経済格差といった問題に取り組み、活動と主張を通じて社会の変革を求める。"
  },
  "social_media": {
   "en": "Social Media",
   "ja": "ソーシャルメディア"
  },
+ "social_media_desc": {
+  "en": "Social media platforms have changed the way we communicate and share information. They've given everyone a voice, for better or for worse, and have had a huge impact on our culture and politics.",
+  "ja": "ソーシャルメディアは、私たちが意思疎通し情報を共有する方法を変えた。良くも悪くも誰もが声を持つようになり、我々の文化と政治に大きな影響を及ぼしている。"
+ },
  "sonar": {
   "en": "Sonar",
   "ja": "ソナー"
+ },
+ "sonar_desc": {
+  "en": "By using sound to detect objects underwater, sonar has become an essential tool for naval defense. It helps us to find submarines and other underwater threats.",
+  "ja": "音を使って水中の物体を探知するソナーは、海軍の防衛に欠かせない道具となった。潜水艦などの水中の脅威を見つける助けとなる。"
  },
  "space_based_solar_power": {
   "en": "Space-Based Solar Power",
   "ja": "宇宙太陽光発電"
  },
+ "space_based_solar_power_desc": {
+  "en": "By putting massive solar collectors in orbit, we could have a reliable and abundant source of clean energy. It's an ambitious idea, but one that could solve our energy problems for good.",
+  "ja": "巨大な太陽光集光器を軌道上に置けば、信頼でき豊富なクリーンエネルギー源が手に入る。野心的な構想だが、エネルギー問題を根本から解決できるかもしれない。"
+ },
  "space_colonization": {
   "en": "Space Colonization",
   "ja": "宇宙植民地化"
+ },
+ "space_colonization_desc": {
+  "en": "As our own planet becomes more crowded, we may need to look to the stars for new places to live. Space colonization could be the next great chapter in human history.",
+  "ja": "我々の惑星が混み合うにつれ、新たな居住地を求めて星々に目を向ける必要が出てくるかもしれない。宇宙植民地化は、人類史の次なる偉大な章となりうる。"
  },
  "space_elevator": {
   "en": "Space Elevator",
   "ja": "宇宙エレベーター"
  },
+ "space_elevator_desc": {
+  "en": "A hypothetical structure that would allow us to travel between Earth and space with ease. It would make space travel much cheaper and could accelerate our exploration of the cosmos.",
+  "ja": "地球と宇宙の間を楽に行き来できるようにする、仮説上の構造物。宇宙旅行の費用を大幅に引き下げ、宇宙探査を加速させる可能性がある。"
+ },
  "space_exploration": {
   "en": "Space Exploration",
   "ja": "宇宙探査"
+ },
+ "space_exploration_desc": {
+  "en": "Advancements in rocketry and satellite technology have allowed us to explore space. This has been a new era of scientific discovery and a testament to human ingenuity.",
+  "ja": "ロケットと人工衛星の技術の進歩により、宇宙を探査できるようになった。科学的発見の新たな時代が幕を開け、人間の創意工夫の証となっている。"
  },
  "space_militarization": {
   "en": "Space Militarization",
   "ja": "宇宙の軍事化"
  },
+ "space_militarization_desc": {
+  "en": "As space becomes more important strategically, we're seeing a push to develop and deploy military capabilities there. This raises concerns about the weaponization of space and the need for new rules of engagement.",
+  "ja": "宇宙が戦略上重要性を増すにつれ、そこに軍事力を開発・配備しようとする動きが見られる。宇宙の兵器化への懸念と、新たな交戦規則の必要性が高まっている。"
+ },
  "stainless_steel_mass_production": {
   "en": "Stainless Steel Mass Production",
   "ja": "ステンレス鋼の大量生産"
+ },
+ "stainless_steel_mass_production_desc": {
+  "en": "We can now produce stainless steel in large quantities. This corrosion-resistant and durable material is useful in a wide range of applications.",
+  "ja": "ステンレス鋼を大量に生産できるようになった。この耐食性に優れた丈夫な素材は、幅広い用途で役立つ。"
  },
  "stealth_technology": {
   "en": "Stealth Technology",
   "ja": "ステルス技術"
  },
+ "stealth_technology_desc": {
+  "en": "By using special materials and designs, we can make our military assets nearly invisible to radar and other [concept_detection] systems. It's a powerful advantage in modern warfare.",
+  "ja": "特殊な素材と設計を用いることで、軍事資産をレーダーやその他の[concept_detection]システムからほぼ見えなくできる。現代戦における強力な優位性である。"
+ },
  "supersonic_aircraft": {
   "en": "Supersonic Aircraft",
   "ja": "超音速機"
+ },
+ "supersonic_aircraft_desc": {
+  "en": "Aircraft that can travel faster than the speed of sound. They've made air travel faster and have enhanced our military aviation capabilities.",
+  "ja": "音速を超える速度で飛行できる航空機。空の旅を速くしただけでなく、我々の軍用航空の能力も強化した。"
  },
  "supply_chain_management": {
   "en": "Supply Chain Management",
   "ja": "サプライチェーン管理"
  },
+ "supply_chain_management_desc": {
+  "en": "By using technology and data to optimize our supply chains, we can make them more efficient and less costly. It's all about getting the right things to the right place at the right time.",
+  "ja": "技術とデータを使ってサプライチェーンを最適化すれば、より効率的で低コストにできる。要は、適切なものを適切な場所へ適切な時に届けることである。"
+ },
  "swarm_technology": {
   "en": "Swarm Technology",
   "ja": "群制御技術"
+ },
+ "swarm_technology_desc": {
+  "en": "By coordinating large groups of autonomous systems, we can create powerful new tools for reconnaissance, defense, and attack. The whole is truly greater than the sum of its parts.",
+  "ja": "多数の自律システムを連携させることで、偵察、防衛、攻撃のための強力な新しい手段を生み出せる。全体は、まさに部分の総和を上回る。"
  },
  "synthetic_biology": {
   "en": "Synthetic Biology",
   "ja": "合成生物学"
  },
+ "synthetic_biology_desc": {
+  "en": "By designing and building new biological parts and systems, we can create solutions to some of the world's most pressing problems. It's a field with enormous potential, and some significant risks.",
+  "ja": "新たな生物学的部品やシステムを設計・構築することで、世界で最も差し迫った問題のいくつかに解決策をもたらせる。大きな可能性を秘めた分野だが、重大なリスクも伴う。"
+ },
  "tactical_nuclear_weapons": {
   "en": "Tactical Nuclear Weapons",
   "ja": "戦術核兵器"
+ },
+ "tactical_nuclear_weapons_desc": {
+  "en": "Smaller, more versatile nuclear weapons that can be used on the battlefield. They expand our strategic options, but also make the use of nuclear weapons a more thinkable proposition.",
+  "ja": "戦場で使用できる、より小型で用途の広い核兵器。戦略上の選択肢は広がるが、核兵器の使用がより現実味を帯びた選択肢になってしまう。"
  },
  "telemedicine": {
   "en": "Telemedicine",
   "ja": "遠隔医療"
  },
+ "telemedicine_desc": {
+  "en": "By delivering healthcare services remotely, we can improve access to care for people in underserved areas. It's a more efficient way to use our medical resources, and it's becoming more common all the time.",
+  "ja": "医療サービスを遠隔で提供することで、医療が行き届かない地域の人々も診療を受けやすくなる。医療資源をより効率的に使う方法であり、その普及は日々進んでいる。"
+ },
  "telepathic_communities": {
   "en": "Telepathic Communities",
   "ja": "テレパシー共同体"
+ },
+ "telepathic_communities_desc": {
+  "en": "What if we could communicate directly from mind to mind? Telepathic communities, connected by brain-computer interfaces, could foster a new level of empathy and understanding.",
+  "ja": "心から心へ直接意思を伝え合えたらどうだろう。ブレイン・コンピュータ・インターフェースでつながったテレパシー共同体は、共感と理解を新たな水準へと高めるかもしれない。"
  },
  "television": {
   "en": "Television",
@@ -711,56 +1419,116 @@
   "en": "Television Broadcasting",
   "ja": "テレビ放送"
  },
+ "television_broadcasting_desc": {
+  "en": "The rise of television has changed the way we get our news and entertainment. It has become a powerful force in shaping public opinion, for better or for worse.",
+  "ja": "テレビの台頭は、ニュースや娯楽の入手方法を変えた。良くも悪くも、世論を形作る強力な力となっている。"
+ },
+ "television_desc": {
+  "en": "Television has revolutionized entertainment and communication. It has become a powerful medium for spreading information and shaping public opinion, one flickering screen at a time.",
+  "ja": "テレビは娯楽と通信に革命をもたらした。ちらつく画面ひとつずつを通じて、情報を広め世論を形作る強力な媒体となっている。"
+ },
  "terraforming": {
   "en": "Terraforming",
   "ja": "テラフォーミング"
+ },
+ "terraforming_desc": {
+  "en": "Geoengineering proved that a planet's climate can be changed on purpose. Terraforming turns the same craft on other worlds: mirrors in orbit to warm Mars, factories to thicken its air, a sunshade to cool Venus. The work takes decades and the reward centuries, and the first children to walk under a Martian sky without a helmet have not yet been born.",
+  "ja": "地球工学は、惑星の気候を意図的に変えられることを証明した。テラフォーミングは、同じ技術を他の天体に向けるものだ。火星を温める軌道上の鏡、大気を厚くする工場、金星を冷やす日よけ。作業には数十年、その成果には数世紀を要し、ヘルメットなしで火星の空の下を歩く最初の子供たちは、まだ生まれていない。"
  },
  "terrorism_and_anti_terrorism": {
   "en": "Terrorism and Antiterrorism",
   "ja": "テロリズムと対テロ"
  },
+ "terrorism_and_anti_terrorism_desc": {
+  "en": "The rise of terrorism has forced us to develop new strategies to protect ourselves. This has redefined our national security priorities and led to a new era of global cooperation and conflict.",
+  "ja": "テロリズムの台頭により、我々は身を守るための新たな戦略の策定を迫られた。これは国家安全保障の優先事項を見直させ、世界的な協力と対立の新時代をもたらした。"
+ },
  "transistors": {
   "en": "Transistor Technology",
   "ja": "トランジスタ技術"
+ },
+ "transistors_desc": {
+  "en": "The transistor is the tiny switch that makes all of our modern electronics possible. Its invention has led to a revolution in computing and communication, changing the world in countless ways.",
+  "ja": "トランジスタは、あらゆる現代の電子機器を可能にする小さなスイッチである。その発明はコンピューティングと通信に革命をもたらし、世界を数え切れないほど変えた。"
  },
  "universal_basic_income": {
   "en": "Universal Basic Income",
   "ja": "ベーシックインカム"
  },
+ "universal_basic_income_desc": {
+  "en": "The idea of giving everyone a basic income is gaining traction as a way to address economic inequality and automation. It's a bold idea, but one that could reshape our society for the better.",
+  "ja": "すべての人に基本所得を給付するという考えは、経済格差と自動化に対処する方法として支持を集めつつある。大胆な構想だが、社会をより良い方向に作り変えるかもしれない。"
+ },
  "universal_digital_identity": {
   "en": "Universal Digital Identity",
   "ja": "普遍的デジタルID"
+ },
+ "universal_digital_identity_desc": {
+  "en": "State-issued digital identity becomes the substrate for voting, banking, healthcare, and movement. Privacy collapses into a binary: state-trusted or state-suspect.",
+  "ja": "国が発行するデジタルIDが、投票、銀行取引、医療、移動の基盤となる。プライバシーは二者択一へと崩れ去る。国に信頼されるか、国に疑われるかだ。"
  },
  "universal_translation": {
   "en": "Universal Translation",
   "ja": "普遍的翻訳"
  },
+ "universal_translation_desc": {
+  "en": "Real-time translation in every earpiece and on every screen, cheap enough that the language a person was raised in no longer decides whom they can work, study or argue with. A farmer in Anatolia reads the Basque press, and a nurse from Kerala takes a shift in Tamil Nadu without learning a word of Tamil. Peoples kept apart for centuries by grammar can now meet as neighbors.",
+  "ja": "あらゆるイヤホンと画面でのリアルタイム翻訳は、十分に安価となり、生まれ育った言語が、誰と働き、学び、議論できるかを左右しなくなった。アナトリアの農民がバスク語の新聞を読み、ケーララの看護師がタミル語を一言も学ばずにタミル・ナードゥで勤務に就く。文法によって数世紀も隔てられてきた人々が、いまや隣人として出会える。"
+ },
  "unmanned_aerial_vehicles": {
   "en": "Unmanned Aerial Vehicles",
   "ja": "無人航空機"
+ },
+ "unmanned_aerial_vehicles_desc": {
+  "en": "Drones have changed the face of warfare. They allow us to conduct surveillance and precision strikes without risking the lives of our pilots, giving us a powerful new tool in our military arsenal.",
+  "ja": "ドローンは戦争の様相を変えた。パイロットの命を危険にさらすことなく、監視と精密攻撃を行える。我が軍の兵器庫に加わった強力な新しい手段である。"
  },
  "vactrains": {
   "en": "Vactrains",
   "ja": "真空チューブ列車"
  },
+ "vactrains_desc": {
+  "en": "Pump the air out of a sealed tube and a maglev capsule inside meets almost nothing to slow it down. Superconducting magnets carry it at an airliner's speed for a fraction of the energy, and freight pods share the tubes around the clock. Cities five hundred miles apart are now less than an hour apart.",
+  "ja": "密閉された管から空気を抜けば、中のリニアカプセルはほとんど減速要因に出会わない。超伝導磁石が旅客機並みの速度でカプセルを運び、必要なエネルギーはわずかで済み、貨物ポッドも昼夜を問わず同じ管を共有する。500マイル離れた都市同士が、いまや1時間足らずの距離にある。"
+ },
  "video_games": {
   "en": "Video Games",
   "ja": "ビデオゲーム"
+ },
+ "video_games_desc": {
+  "en": "Video games have become a massive new form of entertainment and art. They've had a huge influence on popular culture, and they're only getting more immersive and complex.",
+  "ja": "ビデオゲームは、娯楽と芸術の巨大な新形態となった。大衆文化に絶大な影響を与えており、没入感も複雑さも増すばかりである。"
  },
  "virtual_reality": {
   "en": "Virtual Reality",
   "ja": "バーチャルリアリティ"
  },
+ "virtual_reality_desc": {
+  "en": "Virtual reality technologies can create incredibly immersive experiences for entertainment, education, and training. It's a new way to interact with the digital world, and it's full of potential.",
+  "ja": "バーチャルリアリティの技術は、娯楽、教育、訓練のために驚くほど没入感の高い体験を生み出せる。デジタル世界と関わる新しい方法であり、可能性に満ちている。"
+ },
  "von_neumann_machines": {
   "en": "Von Neumann Machines",
   "ja": "フォン・ノイマン機械"
+ },
+ "von_neumann_machines_desc": {
+  "en": "John von Neumann asked whether a machine could build a copy of itself. Ours can: a seed factory digs its own ore, makes its own parts and assembles a second factory, and the two make four. Construction crews now mostly decide where the next copy goes. The plants that fabricate our colony modules copy themselves too, and the asteroid belt fills with miners nobody launched.",
+  "ja": "ジョン・フォン・ノイマンは、機械は自分自身の複製を作れるのかと問うた。我々の機械にはそれができる。種となる工場が自ら鉱石を掘り、自ら部品を作り、2つ目の工場を組み立て、その2つが4つを作る。建設班は、次の複製をどこに置くかをほぼ決めるだけになった。植民地モジュールを製造する工場も自己複製し、小惑星帯には誰も打ち上げていない採掘機が増えていく。"
  },
  "wireless_internet": {
   "en": "Wireless Internet (Wi-Fi)",
   "ja": "無線インターネット（Wi-Fi）"
  },
+ "wireless_internet_desc": {
+  "en": "Wi-Fi has made it possible to connect to the internet without cables. It has made our lives more convenient and has revolutionized the way we work, communicate, and entertain ourselves.",
+  "ja": "Wi-Fiにより、ケーブルなしでインターネットに接続できるようになった。生活はより便利になり、働き方、意思疎通、娯楽のあり方に革命をもたらした。"
+ },
  "world_wide_web": {
   "en": "World Wide Web",
   "ja": "ワールド・ワイド・ウェブ"
+ },
+ "world_wide_web_desc": {
+  "en": "The World Wide Web has transformed the way we access and share information. It has created a global platform for collaboration and innovation, connecting us all in a vast network of knowledge.",
+  "ja": "ワールド・ワイド・ウェブは、情報へのアクセスと共有の方法を一変させた。協力と革新のための世界規模の基盤を生み出し、我々すべてを知識の広大なネットワークでつないでいる。"
  }
 }

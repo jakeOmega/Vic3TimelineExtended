@@ -47,6 +47,8 @@ A value that contains nothing to translate (only markup, or a bare `$reference$`
 
 **Keep exactly the concept links the English has.** Don't turn plain English words into a concept link, and don't add a `$reference$`, a country name or an icon the English doesn't have; the checker rejects the line.
 
+In particular, write the words 民間勢力 for "Private Actors" in prose; don't insert `$te_pa_system_name$` unless the English has it. When Japanese wants to mention a country, company or culture a second time, write 同国, 同社 or the plain noun rather than repeating its `[...GetName]` or `$reference$`.
+
 ## Concept links
 
 `[concept_legitimacy]` renders the concept's official Japanese name (正当性), underlined and hoverable. Japanese doesn't inflect nouns, so a plain link fits the sentence with a particle after it: `[concept_legitimacy]を高める`. The case flags `|l` and `|U` mean nothing in Japanese; keep one if the English has it (the base game does), but don't add any.

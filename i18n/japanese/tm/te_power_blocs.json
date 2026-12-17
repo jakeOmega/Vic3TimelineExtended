@@ -1,27 +1,235 @@
 {
+ "power_bloc_banking_union_bool": {
+  "en": "[concept_banking_common_currency] Banking Union",
+  "ja": "[concept_banking_common_currency]銀行同盟"
+ },
+ "power_bloc_banking_union_bool_desc": {
+  "en": "One supervisor and one deposit guarantee for the banks of every country using the currency, under any banking law but $law_unregulated_banking$. A [concept_banking_crash] spreads down the shared currency far less readily, and the leader pays a supervision cost for each adopter.",
+  "ja": "通貨を使用するすべての国の銀行に対し、$law_unregulated_banking$以外のどの銀行法の下でも、単一の監督機関と単一の預金保証を設けます。[concept_banking_crash]が共通通貨を通じて波及しにくくなり、リーダーは採用国ごとに監督費用を負担します。"
+ },
+ "power_bloc_can_enact_decree_cultural_emigration_initiative_bool": {
+  "en": "Can Enact Cultural Emigration Initiative [Concept('concept_decree', 'Decree')]",
+  "ja": "文化的移住推進策の[Concept('concept_decree', '布告')]を制定可能"
+ },
+ "power_bloc_can_enact_decree_cultural_emigration_initiative_bool_desc": {
+  "en": "Can enact the Cultural Emigration Initiative [concept_decree], which encourages emigration of non-[concept_primary_cultures] to other countries.",
+  "ja": "[concept_primary_cultures]以外の人々の他国への移住を促す、文化的移住推進策の[concept_decree]を制定できます。"
+ },
+ "power_bloc_can_enact_greenest_grass_campaign_bool": {
+  "en": "Can Enact Greenest Grass Campaign",
+  "ja": "隣の芝生は青いキャンペーンを制定可能"
+ },
+ "power_bloc_can_enact_greenest_grass_campaign_bool_desc": {
+  "en": "Can enact the Greenest Grass Campaign [concept_decree], an upgraded version of the Greener Grass Campaign decree.",
+  "ja": "隣の芝は青い運動の布告の強化版である、隣の芝生は青いキャンペーンの[concept_decree]を制定できます。"
+ },
+ "power_bloc_can_give_development_aid_bool": {
+  "en": "Members Can Give Development Assistance",
+  "ja": "メンバーが開発援助を提供可能"
+ },
+ "power_bloc_can_give_development_aid_bool_desc": {
+  "en": "Can give development assistance to another country, at the cost of [concept_authority], raising the [concept_sol] of its poorest and increasing its dependence on the donor.",
+  "ja": "[concept_authority]を代償に他国へ開発援助を行い、その国の最貧困層の[concept_sol]を高め、援助国への依存を強めることができます。"
+ },
+ "power_bloc_can_give_education_aid_bool": {
+  "en": "Members Can Give Education Aid",
+  "ja": "メンバーが教育援助を提供可能"
+ },
+ "power_bloc_can_give_education_aid_bool_desc": {
+  "en": "Can give educational assistance to another country, at the cost of [concept_bureaucracy], increasing [concept_education_access] in the target country.",
+  "ja": "[concept_bureaucracy]を代償に他国へ教育援助を行い、対象国の[concept_education_access]を拡大できます。"
+ },
+ "power_bloc_can_give_healthcare_aid_bool": {
+  "en": "Members Can Give Healthcare Aid",
+  "ja": "メンバーが医療援助を提供可能"
+ },
+ "power_bloc_can_give_healthcare_aid_bool_desc": {
+  "en": "Can give healthcare aid to another country, at the cost of [concept_bureaucracy], widening [concept_health_care_access], decreasing mortality and increasing [concept_sol] in the target country.",
+  "ja": "[concept_bureaucracy]を代償に他国へ医療援助を行い、対象国の[concept_health_care_access]を広げ、死亡率を下げ、[concept_sol]を高めることができます。"
+ },
+ "power_bloc_can_give_humanitarian_aid_bool": {
+  "en": "Members Can Give Humanitarian Aid",
+  "ja": "メンバーが人道援助を提供可能"
+ },
+ "power_bloc_can_give_humanitarian_aid_bool_desc": {
+  "en": "Can give humanitarian aid to assist the poor in another country, increasing [concept_influence] and improving relations.",
+  "ja": "他国の貧困層を支援する人道援助を行い、[concept_influence]を高め、関係を改善できます。"
+ },
+ "power_bloc_can_give_science_aid_2_bool": {
+  "en": "Members Can Give Large Science Aid",
+  "ja": "メンバーが大規模な近代化援助を提供可能"
+ },
+ "power_bloc_can_give_science_aid_2_bool_desc": {
+  "en": "Can give science aid to another country, spending [concept_innovation], increasing [concept_technology_spread] in the target country.",
+  "ja": "[concept_innovation]を消費して他国へ近代化援助を行い、対象国の[concept_technology_spread]を高めることができます。"
+ },
+ "power_bloc_can_give_science_aid_bool": {
+  "en": "Members Can Give Science Aid",
+  "ja": "メンバーが近代化援助を提供可能"
+ },
+ "power_bloc_can_give_science_aid_bool_desc": {
+  "en": "Can give science aid to another country, spending [concept_innovation], increasing [concept_technology_spread] in the target country.",
+  "ja": "[concept_innovation]を消費して他国へ近代化援助を行い、対象国の[concept_technology_spread]を高めることができます。"
+ },
+ "power_bloc_can_give_security_aid_bool": {
+  "en": "Members Can Give Security Aid",
+  "ja": "メンバーが治安援助を提供可能"
+ },
+ "power_bloc_can_give_security_aid_bool_desc": {
+  "en": "Can give security aid to another country, at the cost of [concept_bureaucracy], decreasing [concept_turmoil] in the target country.",
+  "ja": "[concept_bureaucracy]を代償に他国へ治安援助を行い、対象国の[concept_turmoil]を低下させることができます。"
+ },
+ "power_bloc_can_use_crisis_resolution_bool": {
+  "en": "Leader Can Use Crisis Resolution [concept_diplomatic_action]",
+  "ja": "リーダーが危機解決の[concept_diplomatic_action]を使用可能"
+ },
+ "power_bloc_can_use_crisis_resolution_bool_desc": {
+  "en": "Leader can use the Crisis Resolution [concept_diplomatic_action] to resolve crises and stabilize [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')], at the cost of [concept_authority].",
+  "ja": "リーダーは[concept_authority]を代償に、危機解決の[concept_diplomatic_action]を使って危機を解決し、[Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]を安定させることができます。"
+ },
+ "power_bloc_can_use_extend_influence_bool": {
+  "en": "Can Use Extend Influence [concept_diplomatic_action]",
+  "ja": "影響力拡大の[concept_diplomatic_action]を使用可能"
+ },
+ "power_bloc_can_use_extend_influence_bool_desc": {
+  "en": "Can use the Extend Influence [concept_diplomatic_action] to increase the leverage of the [concept_power_bloc] in a [concept_country].",
+  "ja": "影響力拡大の[concept_diplomatic_action]を使い、[concept_country]における[concept_power_bloc]のレバレッジを高めることができます。"
+ },
+ "power_bloc_can_use_join_united_nations_bool": {
+  "en": "Leader Can Require UN Membership",
+  "ja": "リーダーが国連加盟を要求可能"
+ },
+ "power_bloc_can_use_join_united_nations_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can add the Require UN Membership article to treaties, binding another country into the United Nations.",
+  "ja": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]は条約に「国連加盟を要求する」条項を加え、他国を国際連合に加盟させることができます。"
+ },
+ "power_bloc_can_use_technology_embargo_bool": {
+  "en": "Leader Can Use Technology Embargo [concept_diplomatic_action]",
+  "ja": "リーダーが技術禁輸の[concept_diplomatic_action]を使用可能"
+ },
+ "power_bloc_can_use_technology_embargo_bool_desc": {
+  "en": "The [concept_power_bloc_leader] can place one [concept_country] outside the [concept_power_bloc] at a time under a $te_rc_technology_embargo$, cutting its [concept_technology_spread].",
+  "ja": "[concept_power_bloc_leader]は、[concept_power_bloc]外の[concept_country]を同時に1か国まで$te_rc_technology_embargo$の対象とし、その[concept_technology_spread]を断つことができます。"
+ },
+ "power_bloc_debt_administration_bool": {
+  "en": "Leader Guarantees Member Debts",
+  "ja": "リーダーがメンバーの債務を保証"
+ },
+ "power_bloc_debt_administration_bool_desc": {
+  "en": "Under the [concept_consortium_guarantee], the leader takes part of each member's debt-load [concept_banking_risk_premium] off it, and is called on when a member defaults.",
+  "ja": "[concept_consortium_guarantee]の下で、リーダーは各メンバーの債務負担の[concept_banking_risk_premium]の一部を肩代わりし、メンバーが債務不履行に陥った場合に責任を問われます。"
+ },
+ "power_bloc_fiscal_backstop_bool": {
+  "en": "Leader Is Lender of Last Resort to Adopters",
+  "ja": "リーダーが採用国の最後の貸し手"
+ },
+ "power_bloc_fiscal_backstop_bool_desc": {
+  "en": "The leader backs every adopter's debts: it takes part of each one's debt-load [concept_banking_risk_premium] off it, and pays for that in premium of its own, scaled by the adopter's GDP beside its own. A default calls the guarantee.",
+  "ja": "リーダーはすべての採用国の債務を支えます。各国の債務負担の[concept_banking_risk_premium]の一部を肩代わりし、その分を自らのプレミアムで負担します。負担は、採用国のGDPと自国のGDPの比で決まります。債務不履行が起これば保証が発動します。"
+ },
+ "power_bloc_grid_interconnection_bool": {
+  "en": "Members’ Power Grids Interconnect",
+  "ja": "メンバーの送電網が相互接続"
+ },
+ "power_bloc_grid_interconnection_bool_desc": {
+  "en": "Members' $building_grid_transfer_station$s join where they border, and their undersea cables where either one's range reaches the other, as under a $grid_interconnection_agreement$.",
+  "ja": "メンバーの$building_grid_transfer_station$は国境が接する場所で接続され、海底ケーブルはどちらかの到達範囲が相手に届く場所で接続されます。$grid_interconnection_agreement$の下と同じです。"
+ },
+ "power_bloc_leader_can_force_cultural_acceptance_bool": {
+  "en": "Leader Can Force Cultural Acceptance",
+  "ja": "リーダーが文化の受容を強制可能"
+ },
+ "power_bloc_leader_can_force_cultural_acceptance_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can force [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')] to add the leader's [concept_primary_cultures] to their primary cultures.",
+  "ja": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]は、[Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]に、リーダーの[concept_primary_cultures]を自国の主要文化に加えさせることができます。"
+ },
+ "power_bloc_leader_can_force_cultural_adoption_bool": {
+  "en": "Leader Can Force Cultural Adoption",
+  "ja": "リーダーが文化の採用を強制可能"
+ },
+ "power_bloc_leader_can_force_cultural_adoption_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can force [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')] to replace their [concept_primary_cultures] with the leader's primary cultures.",
+  "ja": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]は、[Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]に、自国の[concept_primary_cultures]をリーダーの主要文化に置き換えさせることができます。"
+ },
+ "power_bloc_research_pool_bool": {
+  "en": "Members’ Research Goes to the Leader",
+  "ja": "メンバーの研究がリーダーに集まる"
+ },
+ "power_bloc_research_pool_bool_desc": {
+  "en": "Members other than the [concept_power_bloc_leader] research nothing themselves. Each member sends the leader 75% of its weekly [concept_innovation], counted before its multipliers and after what its own programs spend. The leader's innovation cap rises by 10% of what the members send. Every member is given each [concept_technology] another member knows, once a month and whenever one acquires a new one.",
+  "ja": "[concept_power_bloc_leader]以外のメンバーは、自ら何も研究しません。各メンバーは、倍率の適用前で、自国の計画に使われた分を差し引いた後の週間[concept_innovation]の75%をリーダーに送ります。リーダーの革新の上限は、メンバーが送った量の10%分だけ上昇します。毎月、また他のメンバーが新たな[concept_technology]を獲得するたびに、すべてのメンバーは他のメンバーが知るすべての技術を与えられます。"
+ },
+ "power_bloc_reserve_currency_bool": {
+  "en": "[concept_banking_common_currency] Is a Reserve Currency",
+  "ja": "[concept_banking_common_currency]が準備通貨になる"
+ },
+ "power_bloc_reserve_currency_bool_desc": {
+  "en": "Once a member has adopted, every country anchored on the leader's money counts toward its [concept_banking_currency_reach], treaty peggers included, and the most the world's holdings can take off the leader's [concept_banking_credit_standing] is doubled.",
+  "ja": "メンバーが一度採用すると、リーダーの通貨に連動するすべての国が、条約によるペッグ国も含め、その[concept_banking_currency_reach]に数えられ、世界の保有分がリーダーの[concept_banking_credit_standing]から奪える最大量は2倍になります。"
+ },
+ "power_bloc_shared_currency_bool": {
+  "en": "Members May Adopt the [concept_banking_common_currency]",
+  "ja": "メンバーが[concept_banking_common_currency]を採用可能"
+ },
+ "power_bloc_shared_currency_bool_desc": {
+  "en": "Any member may give up its own money for the leader's. How Banking Works, in the Banking tab, lists what adopting requires and what leaving costs.",
+  "ja": "どのメンバーも、自国の通貨を手放してリーダーの通貨に切り替えられます。採用に必要な条件と離脱の代償は、銀行タブの「銀行制度のしくみ」に載っています。"
+ },
+ "power_bloc_technology_controls_bool": {
+  "en": "No $science_aid$ Outside the Bloc",
+  "ja": "ブロック外への$science_aid$を禁止"
+ },
+ "power_bloc_technology_controls_bool_desc": {
+  "en": "Members can't propose $science_aid$ or $science_aid_2$ to a [concept_country] outside the [concept_power_bloc]. Treaties already signed are not affected.",
+  "ja": "メンバーは、[concept_power_bloc]外の[concept_country]に$science_aid$や$science_aid_2$を提案できません。すでに署名された条約は影響を受けません。"
+ },
  "principle_group_artistic_expression": {
   "en": "Artistic Expression",
   "ja": "芸術表現"
+ },
+ "principle_group_artistic_expression_desc": {
+  "en": "The [concept_power_bloc] encourages artistic expression and the development of culture.",
+  "ja": "[concept_power_bloc]は芸術表現と文化の発展を奨励する。"
  },
  "principle_group_conditionality": {
   "en": "Conditionality",
   "ja": "条件付け"
  },
+ "principle_group_conditionality_desc": {
+  "en": "The terms on which the [concept_power_bloc] rescues a member that defaults: how much of its government the leader takes over, and for how long.",
+  "ja": "[concept_power_bloc]が債務不履行に陥ったメンバーを救済する際の条件：リーダーが政府のどこまでを引き継ぎ、それがどれだけの期間続くか。"
+ },
  "principle_group_cultural_plurality": {
   "en": "Cultural Plurality",
   "ja": "文化的多元性"
+ },
+ "principle_group_cultural_plurality_desc": {
+  "en": "The [concept_power_bloc] encourages cultural plurality and understanding throughout its territories.",
+  "ja": "[concept_power_bloc]は、領土全体で文化的多元性と相互理解を奨励する。"
  },
  "principle_group_cultural_unity": {
   "en": "Cultural Unity",
   "ja": "文化的統一"
  },
+ "principle_group_cultural_unity_desc": {
+  "en": "The [concept_power_bloc] enforces cultural unity among its members in the public sphere.",
+  "ja": "[concept_power_bloc]は、公的な場において加盟国間の文化的統一を強制する。"
+ },
  "principle_group_development_lending": {
   "en": "Development Lending",
   "ja": "開発融資"
  },
+ "principle_group_development_lending_desc": {
+  "en": "The [concept_power_bloc]'s richer members lend to its poorer ones: part of their private investment goes to build up the rest of the bloc.",
+  "ja": "[concept_power_bloc]の豊かなメンバーが貧しいメンバーに融資します。民間投資の一部が、ブロックの残りの部分を発展させるために使われます。"
+ },
  "principle_group_education": {
   "en": "Education",
   "ja": "教育"
+ },
+ "principle_group_education_desc": {
+  "en": "The [concept_power_bloc] encourages education and intellectual development.",
+  "ja": "[concept_power_bloc]は教育と知的発展を奨励します。"
  },
  "principle_group_engineering_and_logistics": {
   "en": "Engineering and Logistics",
@@ -35,40 +243,80 @@
   "en": "Environmental Sustainability",
   "ja": "環境の持続可能性"
  },
+ "principle_group_environmental_sustainability_desc": {
+  "en": "The [concept_power_bloc] encourages environmental sustainability and the protection of the environment.",
+  "ja": "[concept_power_bloc]は、環境の持続可能性と環境保護を奨励する。"
+ },
  "principle_group_global_security": {
   "en": "Global Security",
   "ja": "世界の安全保障"
+ },
+ "principle_group_global_security_desc": {
+  "en": "The [concept_power_bloc] encourages global security and views its mandate as a protector of international peace.",
+  "ja": "[concept_power_bloc]は世界の安全保障を奨励し、自らの使命を国際平和の守護者と位置づける。"
  },
  "principle_group_healthcare": {
   "en": "Healthcare",
   "ja": "医療"
  },
+ "principle_group_healthcare_desc": {
+  "en": "The [concept_power_bloc] encourages healthcare and the well-being of its citizens.",
+  "ja": "[concept_power_bloc]は、医療と市民の福祉を奨励する。"
+ },
  "principle_group_military_training": {
   "en": "Military Training",
   "ja": "軍事訓練"
+ },
+ "principle_group_military_training_desc": {
+  "en": "The [concept_power_bloc] encourages military training and the development of military technology.",
+  "ja": "[concept_power_bloc]は、軍事訓練と軍事技術の発展を奨励する。"
  },
  "principle_group_monetary_union": {
   "en": "Monetary Union",
   "ja": "通貨同盟"
  },
+ "principle_group_monetary_union_desc": {
+  "en": "The [concept_power_bloc] binds its members' money together — first their central banks, then their currency, and at last their debts.",
+  "ja": "[concept_power_bloc]はメンバーの通貨を結び付けます。まず中央銀行、次に通貨、そして最後に債務を結び付けます。"
+ },
  "principle_group_multilateral_institutions": {
   "en": "Multilateral Institutions",
   "ja": "多国間機関"
+ },
+ "principle_group_multilateral_institutions_desc": {
+  "en": "The [concept_power_bloc] anchors itself in the international order, building up the United Nations and binding its members through a web of treaties and institutions.",
+  "ja": "[concept_power_bloc]は国際秩序に根を下ろし、国際連合を強化し、条約と制度の網でメンバーを結び付けます。"
  },
  "principle_group_rural": {
   "en": "Rural Development",
   "ja": "農村開発"
  },
+ "principle_group_rural_desc": {
+  "en": "The [concept_power_bloc] encourages rural development and the improvement of rural [concept_infrastructure].",
+  "ja": "[concept_power_bloc]は、農村開発と農村の[concept_infrastructure]の改善を奨励する。"
+ },
  "principle_group_technology_controls": {
   "en": "Technology Controls",
   "ja": "技術管理"
+ },
+ "principle_group_technology_controls_desc": {
+  "en": "The [concept_power_bloc] keeps what its members know among its members: no $science_aid$ leaves the bloc, members guard their research against foreign spies, and from tier III the leader can cut a rival's [concept_technology_spread].",
+  "ja": "[concept_power_bloc]はメンバーの知識をメンバーの内にとどめます。ブロック外へ$science_aid$は出ず、メンバーは研究を外国のスパイから守り、ティアIIIからはリーダーがライバルの[concept_technology_spread]を断つことができます。"
  },
  "principle_group_urban_planning": {
   "en": "Urban Planning",
   "ja": "都市計画"
  },
+ "principle_group_urban_planning_desc": {
+  "en": "The [concept_power_bloc] encourages urban planning and the development of cities.",
+  "ja": "[concept_power_bloc]は、都市計画と都市の発展を奨励する。"
+ },
  "principle_group_welfare": {
   "en": "Welfare",
   "ja": "福祉"
+ },
+ "principle_group_welfare_desc": {
+  "en": "The [concept_power_bloc] encourages welfare and the well-being of its citizens.",
+  "ja": "[concept_power_bloc]は、福祉と市民の福利を奨励する。"
  }
 }

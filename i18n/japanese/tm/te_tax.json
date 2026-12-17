@@ -3,77 +3,1969 @@
   "en": "Tax Code",
   "ja": "税法典"
  },
+ "je_tax_code_invalid_conclusion_desc": {
+  "en": "The $concept_journal_entry$ ended when the $rule_te_tax_code_rule$ game rule was switched to Disabled, and the code with it",
+  "ja": "$concept_journal_entry$は、ゲームルール$rule_te_tax_code_rule$が「無効」に切り替えられたため終了した。税法典もそれとともに失われる"
+ },
+ "je_tax_code_reason_full": {
+  "en": "Every tax is set by law. A rate in the [concept_tax_code] stays until a [concept_tax_bill] changes it or its expiry comes. A reform starts as a draft, is introduced as a bill, passes once enough [Concept('concept_interest_group','$concept_interest_groups|q$')] commit to it, and takes effect on its [concept_tax_commencement].",
+  "ja": "すべての税は法律で定められる。[concept_tax_code]の税率は、[concept_tax_bill]によって変更されるか、期限が来るまで維持される。改革はまず草案として始まり、法案として提出され、十分な数の[Concept('concept_interest_group','$concept_interest_groups|q$')]が賛同を確定すれば可決され、その[concept_tax_commencement]日に発効する。"
+ },
+ "je_tax_code_reason_light": {
+  "en": "Your taxation law sets the range of every tax it levies. Within that range you set each rate in the [concept_tax_code] yourself, and collections follow a change within days. Your tax level follows the heaviest tax, and [Concept('concept_interest_group','$concept_interest_groups|q$')] react to each change.",
+  "ja": "課税法は、課される各税の範囲を定める。その範囲内で、[concept_tax_code]の各税率を自分で設定でき、変更から数日で徴収額に反映される。税水準は最も重い税に連動し、[Concept('concept_interest_group','$concept_interest_groups|q$')]は変更のたびに反応する。"
+ },
+ "je_tax_code_status_inactive": {
+  "en": "The tax code takes over once this country's taxation law has been carried over into it: at the start of the game, or when the country is founded.",
+  "ja": "税法典は、この国の課税法が税法典に引き継がれた時点で効力を持つ。それはゲーム開始時、または国が成立したときである。"
+ },
  "law_te_tax_code": {
   "en": "Legislated Tax Code",
   "ja": "制定された税法典"
+ },
+ "law_te_tax_code_desc": {
+  "en": "This law sets no rates itself. Each tax is set by an amendment to it, and a tax with no amendment is not collected. To change a tax, open the Budget panel's Tax Code tab and draft a reform.",
+  "ja": "この法律自体は税率を定めない。各税はこの法律への修正で定められ、修正のない税は徴収されない。税を変更するには、予算パネルの税法典タブを開き、改革の草案を作成する。"
  },
  "rule_te_tax_code_rule": {
   "en": "Legislated Tax Code",
   "ja": "税法典の法定化"
  },
+ "setting_te_tax_code_disabled": {
+  "en": "Tax Code Disabled",
+  "ja": "税法典：無効"
+ },
+ "setting_te_tax_code_disabled_desc": {
+  "en": "Taxes work as in the base game. The five taxation laws set the rates and the tax level on the Budget panel is yours to move.",
+  "ja": "税は基本ゲームと同じように機能する。5つの課税法が税率を定め、予算パネルの税水準を自由に動かせる。"
+ },
+ "setting_te_tax_code_enabled": {
+  "en": "Tax Code Enabled",
+  "ja": "税法典：有効"
+ },
+ "setting_te_tax_code_enabled_customs": {
+  "en": "Tax Code and Customs Enabled",
+  "ja": "税法典と関税：有効"
+ },
+ "setting_te_tax_code_enabled_customs_desc": {
+  "en": "Experimental. Works as Tax Code Enabled, and tariffs and subsidies are set by legislation as well. A country that owns its market legislates its import and export levels like any tax. AI countries legislate their taxes through the same bills, and their tariffs still follow the base game's trade decisions.",
+  "ja": "実験的。「税法典：有効」と同様に機能し、さらに関税と助成金も立法で定められる。自国の市場を所有する国は、輸入と輸出の水準を他の税と同様に立法で決める。AI国家も同じ法案を通じて税を立法するが、その関税は引き続き基本ゲームの貿易判断に従う。"
+ },
+ "setting_te_tax_code_enabled_desc": {
+  "en": "Experimental. Every country holds the Legislated Tax Code in place of a taxation law. To change a tax, draft a reform on the Budget panel's Tax Code tab and pass it as a bill. Tariffs and subsidies stay as in the base game. AI countries legislate through the same bills.",
+  "ja": "実験的。すべての国が課税法の代わりに制定された税法典を持つ。税を変更するには、予算パネルの税法典タブで改革の草案を作成し、法案として可決させる。関税と助成金は基本ゲームのままである。AI国家も同じ法案を通じて立法する。"
+ },
+ "setting_te_tax_code_light": {
+  "en": "Light Tax Code",
+  "ja": "簡易税法典"
+ },
+ "setting_te_tax_code_light_desc": {
+  "en": "Experimental. The five taxation laws stay, each setting a range for every tax it levies. Within it you set each tax yourself on the Budget panel's Tax Code tab, with no bills, and your tax level follows your heaviest tax. AI countries keep choosing their tax level as in the base game.",
+  "ja": "実験的。5つの課税法は残り、それぞれが課される各税の範囲を定める。その範囲内で、予算パネルの税法典タブから各税を自分で設定でき、法案は不要で、税水準は最も重い税に連動する。AI国家は、基本ゲームと同じように税水準を選び続ける。"
+ },
+ "te_tax_bs_support_value": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_committed_share')|%0]#!, more than [GetPlayer.MakeScope.ScriptValue('te_tax_view_passage_share')|%0] needed",
+  "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_committed_share')|%0]#!、必要な[GetPlayer.MakeScope.ScriptValue('te_tax_view_passage_share')|%0]を上回る"
+ },
+ "te_tax_cu_changed_tt": {
+  "en": "The draft changes this level from existing law in the month it takes effect.",
+  "ja": "この草案は、発効する月に、この水準を現行法から変更する。"
+ },
+ "te_tax_cu_lv_0": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_tax_cu_lv_m1": {
+  "en": "Low subsidy",
+  "ja": "助成金（低）"
+ },
+ "te_tax_cu_lv_m2": {
+  "en": "High subsidy",
+  "ja": "助成金（高）"
+ },
+ "te_tax_cu_lv_m3": {
+  "en": "Max subsidy",
+  "ja": "助成金（最大）"
+ },
+ "te_tax_cu_lv_p1": {
+  "en": "Low tariff",
+  "ja": "関税（低）"
+ },
+ "te_tax_cu_lv_p2": {
+  "en": "High tariff",
+  "ja": "関税（高）"
+ },
+ "te_tax_cu_lv_p3": {
+  "en": "Max tariff",
+  "ja": "関税（最大）"
+ },
+ "te_tax_en_agrel": {
+  "en": "Agricultural Relief",
+  "ja": "農業救済"
+ },
+ "te_tax_en_agrel_tt": {
+  "en": "Halves (or cuts by a quarter) the wage tax for workers in agricultural buildings.",
+  "ja": "農業施設で働く労働者の賃金税を半減（または25%減）する。"
+ },
+ "te_tax_en_goods": {
+  "en": "Taxed Goods",
+  "ja": "課税対象商品"
+ },
+ "te_tax_en_goods_tt": {
+  "en": "The goods on the code's taxed goods list. Pops pay the consumption tax rate above on each of them when they buy it.",
+  "ja": "税法典の課税対象商品リストにある商品。POPはこれらを購入する際、上記の消費税率を支払う。"
+ },
+ "te_tax_en_regrel": {
+  "en": "Regional Relief",
+  "ja": "地域救済"
+ },
+ "te_tax_en_regrel_tt": {
+  "en": "Reduces all taxes collected from pops in the named states, at most three. A named state shows the relief among its modifiers.",
+  "ja": "指定した州（最大3つ）のPOPから徴収するすべての税を軽減する。指定された州では、補正の中にこの救済が表示される。"
+ },
+ "te_tax_en_since_cons": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_cons_since_mo')|0]#!.",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_cons_since_mo')|0]#!から効力。"
+ },
+ "te_tax_en_since_div": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_div_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_div_since_mo')|0]#!.",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_div_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_div_since_mo')|0]#!から効力。"
+ },
+ "te_tax_en_since_head": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_head_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_head_since_mo')|0]#!.",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_head_since_mo')|0]#!から効力。"
+ },
+ "te_tax_en_since_land": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_land_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_land_since_mo')|0]#!.",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_land_since_mo')|0]#!から効力。"
+ },
+ "te_tax_en_since_none": {
+  "en": "In force since the code took over.",
+  "ja": "税法典の引き継ぎ時から効力。"
+ },
+ "te_tax_en_since_wage": {
+  "en": "In force since #v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_wage_since_mo')|0]#!.",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_since_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_wage_since_mo')|0]#!から効力。"
+ },
+ "te_tax_en_sunset_cons": {
+  "en": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_succ_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_cons_exp_mo')|0]#!",
+  "ja": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_succ_rate')|%0]#!（#v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_cons_exp_mo')|0]#!から）"
+ },
+ "te_tax_en_sunset_div": {
+  "en": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_div_succ_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_div_exp_mo')|0]#!",
+  "ja": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_div_succ_rate')|%1]#!（#v [Country.MakeScope.ScriptValue('te_tax_view_en_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_div_exp_mo')|0]#!から）"
+ },
+ "te_tax_en_sunset_head": {
+  "en": "→ @money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_succ_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_head_exp_mo')|0]#!",
+  "ja": "→ @money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_succ_rate')|2]#!（#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_head_exp_mo')|0]#!から）"
+ },
+ "te_tax_en_sunset_land": {
+  "en": "→ @money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_succ_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_land_exp_mo')|0]#!",
+  "ja": "→ @money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_succ_rate')|3]#!（#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_land_exp_mo')|0]#!から）"
+ },
+ "te_tax_en_sunset_tt": {
+  "en": "A temporary rate. On the 1st of that month it expires and the rate beneath it returns.",
+  "ja": "一時的な税率。その月の1日に期限が切れ、その下にあった税率に戻る。"
+ },
+ "te_tax_en_sunset_wage": {
+  "en": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_succ_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_wage_exp_mo')|0]#!",
+  "ja": "→ #v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_succ_rate')|%1]#!（#v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_en_wage_exp_mo')|0]#!から）"
+ },
+ "te_tax_enacted_header": {
+  "en": "Enacted Code",
+  "ja": "制定済みの税法典"
+ },
+ "te_tax_est_agrel": {
+  "en": "Agricultural relief reduces collections from agricultural wages, the wage tax of workers in agricultural buildings. This effect is not estimated.",
+  "ja": "農業救済は、農業賃金（農業施設で働く労働者の賃金税）からの徴収額を減らす。この効果は推計されない。"
+ },
  "te_tax_est_ch_consumption": {
   "en": "Consumption",
   "ja": "消費"
+ },
+ "te_tax_est_ch_consumption_tt": {
+  "en": "The Budget's [concept_budget_consumption_taxes] line, which the consumption tax rate collects on the taxed goods.",
+  "ja": "予算の[concept_budget_consumption_taxes]の項目。課税対象商品に消費税率をかけて徴収する。"
  },
  "te_tax_est_ch_dividends": {
   "en": "Dividends",
   "ja": "配当"
  },
+ "te_tax_est_ch_dividends_tt": {
+  "en": "The Budget's [concept_budget_dividends_taxes] line, which the dividend tax collects.",
+  "ja": "予算の[concept_budget_dividends_taxes]の項目。配当税で徴収する。"
+ },
  "te_tax_est_ch_income": {
   "en": "Income",
   "ja": "所得"
+ },
+ "te_tax_est_ch_income_tt": {
+  "en": "The Budget's [concept_budget_income_taxes] line, which the wage tax collects.",
+  "ja": "予算の[concept_budget_income_taxes]の項目。賃金税で徴収する。"
  },
  "te_tax_est_ch_poll": {
   "en": "Poll",
   "ja": "人頭"
  },
+ "te_tax_est_ch_poll_tt": {
+  "en": "The Budget's [concept_budget_poll_taxes] line, which rural assessment and head tax both collect. While both are collected it is a range: today's receipts do not say how they divide.",
+  "ja": "予算の[concept_budget_poll_taxes]の項目。農村評価額と人頭税の両方で徴収する。両方を徴収している間は幅のある値になり、現在の収入からはその内訳が分からない。"
+ },
+ "te_tax_est_col_bill": {
+  "en": "With Bill",
+  "ja": "法案適用後"
+ },
+ "te_tax_est_col_delta": {
+  "en": "Change",
+  "ja": "変更"
+ },
+ "te_tax_est_col_law": {
+  "en": "Existing Law",
+  "ja": "現行法"
+ },
+ "te_tax_est_col_line": {
+  "en": "Budget Line",
+  "ja": "予算項目"
+ },
+ "te_tax_est_customs": {
+  "en": "Customs: no estimate (tariff revenue depends on trade volumes).",
+  "ja": "関税：推計なし（関税収入は貿易量に左右される）。"
+ },
+ "te_tax_est_goods": {
+  "en": "Taxed goods: the effect depends on how much pops buy of these goods, so it is not estimated.",
+  "ja": "課税対象商品：効果はPOPがこれらの商品をどれだけ購入するかで決まるため、推計されない。"
+ },
+ "te_tax_est_header": {
+  "en": "Revenue Estimate",
+  "ja": "収入推計"
+ },
+ "te_tax_est_header_tt": {
+  "en": "Each line is a [concept_tax_static_estimate]. A tax that was not collected at the snapshot, or any tax before the first snapshot, has no receipts to scale: it shows no current base and no figure.",
+  "ja": "各行は[concept_tax_static_estimate]である。スナップショット時点で徴収されていなかった税や、最初のスナップショット以前のすべての税は、拡大縮小の基になる収入がないため、現在の基準も数値も表示されない。"
+ },
+ "te_tax_est_nobase": {
+  "en": "No current base — estimate unavailable.",
+  "ja": "現在の基準なし：推計は利用できない。"
+ },
+ "te_tax_est_none": {
+  "en": "No economy snapshot yet: the first is taken the day after this country's taxes come under the code. Until then no tax has a current base to estimate from.",
+  "ja": "経済のスナップショットはまだない。最初の1回は、この国の税が税法典の下に入った翌日に取られる。それまでは、どの税にも推計の基になる現在の基準がない。"
+ },
+ "te_tax_est_regrel": {
+  "en": "Regional relief: reduces collections in the named states. Each state above shows its own estimate.",
+  "ja": "地域救済：指定した州での徴収額を減らす。上の各州には、その州自身の推計が表示される。"
+ },
+ "te_tax_est_stale": {
+  "en": "#R Estimate out of date:#! the snapshot of #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#! is from an earlier month, an earlier code or an earlier revision of the bill. It is taken again on the 1st.",
+  "ja": "#R 推計が古くなっています：#!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!のスナップショットは、以前の月、以前の税法典、または法案の以前の改訂版のものである。1日に再び取得される。"
+ },
+ "te_tax_est_static": {
+  "en": "[concept_tax_static_estimate] at today's economy, against the snapshot of #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!.",
+  "ja": "今日の経済での[concept_tax_static_estimate]。比較対象は#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!のスナップショット。"
+ },
+ "te_tax_hist_kind_approved": {
+  "en": "A bill passed.",
+  "ja": "法案が可決された。"
+ },
+ "te_tax_hist_kind_commenced": {
+  "en": "A passed bill took effect.",
+  "ja": "可決された法案が発効した。"
+ },
+ "te_tax_hist_kind_customs_adopted_1": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_1_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "ja": "条約または関税クールダウンにより[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]か月間据え置かれていた#v [Country.MakeScope.ScriptValue('te_tax_view_hist_1_inst')|0]#!件の関税水準が、税法典に採用された。"
+ },
+ "te_tax_hist_kind_customs_adopted_2": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_2_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "ja": "条約または関税クールダウンにより[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]か月間据え置かれていた#v [Country.MakeScope.ScriptValue('te_tax_view_hist_2_inst')|0]#!件の関税水準が、税法典に採用された。"
+ },
+ "te_tax_hist_kind_customs_adopted_3": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_3_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "ja": "条約または関税クールダウンにより[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]か月間据え置かれていた#v [Country.MakeScope.ScriptValue('te_tax_view_hist_3_inst')|0]#!件の関税水準が、税法典に採用された。"
+ },
+ "te_tax_hist_kind_customs_adopted_4": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_4_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "ja": "条約または関税クールダウンにより[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]か月間据え置かれていた#v [Country.MakeScope.ScriptValue('te_tax_view_hist_4_inst')|0]#!件の関税水準が、税法典に採用された。"
+ },
+ "te_tax_hist_kind_customs_adopted_5": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_5_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "ja": "条約または関税クールダウンにより[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]か月間据え置かれていた#v [Country.MakeScope.ScriptValue('te_tax_view_hist_5_inst')|0]#!件の関税水準が、税法典に採用された。"
+ },
+ "te_tax_hist_kind_customs_adopted_6": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_6_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "ja": "条約または関税クールダウンにより[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]か月間据え置かれていた#v [Country.MakeScope.ScriptValue('te_tax_view_hist_6_inst')|0]#!件の関税水準が、税法典に採用された。"
+ },
+ "te_tax_hist_kind_customs_adopted_7": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_7_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "ja": "条約または関税クールダウンにより[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]か月間据え置かれていた#v [Country.MakeScope.ScriptValue('te_tax_view_hist_7_inst')|0]#!件の関税水準が、税法典に採用された。"
+ },
+ "te_tax_hist_kind_customs_adopted_8": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_8_inst')|0]#! tariff levels a treaty or the tariff cooldown kept in place for [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] months were adopted into the tax code.",
+  "ja": "条約または関税クールダウンにより[Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]か月間据え置かれていた#v [Country.MakeScope.ScriptValue('te_tax_view_hist_8_inst')|0]#!件の関税水準が、税法典に採用された。"
+ },
+ "te_tax_hist_kind_customs_dropped": {
+  "en": "Customs changes were dropped from the open draft or the bill under debate, whichever had them. When a bill lost them, it opened a new revision. The country no longer owns its market.",
+  "ja": "関税の変更が、作成中の草案または審議中の法案（変更を含んでいたほう）から取り除かれた。法案から取り除かれた場合は、新たな改訂版が作られた。この国はもう自国の市場を所有していない。"
+ },
+ "te_tax_hist_kind_customs_dropped_withdrawn": {
+  "en": "Customs changes dropped and the bill withdrawn: the country no longer owns its market, and the bill changed nothing else.",
+  "ja": "関税の変更が取り除かれ、法案は撤回された。この国はもう自国の市場を所有しておらず、法案にほかの変更はなかった。"
+ },
+ "te_tax_hist_kind_customs_gained": {
+  "en": "The country now sets its own tariffs: its market's levels were carried over into the tax code.",
+  "ja": "この国は自国の関税を自ら定めるようになった。市場の水準が税法典に引き継がれた。"
+ },
+ "te_tax_hist_kind_customs_lost": {
+  "en": "The country no longer owns its market: its market owner sets its tariffs, and the tax code's customs provisions wait unchanged.",
+  "ja": "この国はもう自国の市場を所有していない。関税は市場所有者が定め、税法典の関税規定は変更されないまま保留される。"
+ },
+ "te_tax_hist_kind_held_conflict": {
+  "en": "A passed bill was held back: a change made outside legislation reached a provision it changes.",
+  "ja": "可決された法案が保留された。立法以外の手段による変更が、法案の変更する規定に及んだため。"
+ },
+ "te_tax_hist_kind_held_missed": {
+  "en": "A passed bill was held back: its month went by before it could take effect.",
+  "ja": "可決された法案が保留された。発効できないまま、その月が過ぎたため。"
+ },
+ "te_tax_hist_kind_migrated": {
+  "en": "The taxation law's rates were carried over into the tax code.",
+  "ja": "課税法の税率が税法典に引き継がれた。"
+ },
+ "te_tax_hist_kind_obl_breached": {
+  "en": "A promise to an interest group was broken.",
+  "ja": "利益集団への約束が破られた。"
+ },
+ "te_tax_hist_kind_obl_fulfilled": {
+  "en": "A promise to an interest group was kept.",
+  "ja": "利益集団への約束が果たされた。"
+ },
+ "te_tax_hist_kind_obl_released": {
+  "en": "Promises lapsed with the bill they were made for.",
+  "ja": "約束が、その根拠となった法案とともに失効した。"
+ },
+ "te_tax_hist_kind_obl_renegotiated": {
+  "en": "A promise to an interest group was renegotiated.",
+  "ja": "利益集団への約束が再交渉された。"
+ },
+ "te_tax_hist_kind_other": {
+  "en": "The tax code changed.",
+  "ja": "税法典が変更された。"
+ },
+ "te_tax_hist_kind_released": {
+  "en": "A held bill was dropped.",
+  "ja": "保留された法案が破棄された。"
+ },
+ "te_tax_hist_kind_repaired": {
+  "en": "The tax code was restored after a civil war.",
+  "ja": "内戦後に税法典が復元された。"
+ },
+ "te_tax_hist_kind_rescheduled": {
+  "en": "A held bill was moved to next month.",
+  "ja": "保留された法案が翌月に繰り延べられた。"
+ },
+ "te_tax_hist_kind_sunset_cons": {
+  "en": "The temporary consumption tax rate expired.",
+  "ja": "一時的な消費税率が期限切れになった。"
+ },
+ "te_tax_hist_kind_sunset_div": {
+  "en": "The temporary dividend tax rate expired.",
+  "ja": "一時的な配当税率が期限切れになった。"
+ },
+ "te_tax_hist_kind_sunset_head": {
+  "en": "The temporary head tax expired.",
+  "ja": "一時的な人頭税が期限切れになった。"
+ },
+ "te_tax_hist_kind_sunset_land": {
+  "en": "The temporary rural assessment expired.",
+  "ja": "一時的な農村評価額が期限切れになった。"
+ },
+ "te_tax_hist_kind_sunset_wage": {
+  "en": "The temporary wage tax rate expired.",
+  "ja": "一時的な賃金税率が期限切れになった。"
+ },
+ "te_tax_hist_kind_superseded": {
+  "en": "Part of a bill passed earlier was replaced by a new one.",
+  "ja": "先に可決された法案の一部が、新しい法案に置き換えられた。"
+ },
+ "te_tax_hist_version_tt": {
+  "en": "The code's version this change made.",
+  "ja": "この変更でできた税法典のバージョン。"
+ },
+ "te_tax_history_empty": {
+  "en": "No change has been recorded yet.",
+  "ja": "記録された変更はまだない。"
+ },
+ "te_tax_history_header": {
+  "en": "History",
+  "ja": "歴史"
+ },
+ "te_tax_how_commencement": {
+  "en": "A passed bill takes effect all at once on the 1st of its month, and collections change then, never before. If the code was already updated once on the 1st, the bill takes effect on the 2nd instead. A bill passed later replaces whatever it has in common with an earlier bill, as long as the later bill takes effect no later than the earlier one. At most two passed bills can wait to take effect at once.",
+  "ja": "可決された法案は、その月の1日に一括で発効し、徴収額はその時点で変わる。それより前に変わることはない。その1日にすでに税法典が一度更新されている場合、法案は代わりに2日に発効する。後から可決された法案は、先の法案と共通する部分を置き換える。ただし、後の法案が先の法案と同じかそれより早く発効する場合に限る。発効を待てる可決済みの法案は、同時に最大2つまで。"
+ },
+ "te_tax_how_commencement_held": {
+  "en": "A passed bill is held back whole and changes nothing if a change made outside legislation reached one of its provisions before the bill took effect. The government can then only drop the bill. A bill whose month goes by is held back too. If that bill is at most #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, the government can move it to next month.",
+  "ja": "可決された法案は、発効前に立法以外の手段による変更がその規定のいずれかに及んだ場合、全体が保留され、何も変更しない。その場合、政府にできるのは法案を破棄することだけ。発効できないまま月が過ぎた法案も保留される。その法案の遅れが#v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#!か月以内で、その変更内容をさらに変える後続の法案がなければ、政府は法案を翌月に繰り延べられる。"
+ },
+ "te_tax_how_commencement_sunset": {
+  "en": "A temporary rate expires on the 1st of its month, and the rate beneath it returns. A later bill that changes the same tax replaces the expiry: a permanent change clears it, and a temporary one keeps the rate that was due to return.",
+  "ja": "一時的な税率は、その月の1日に期限が切れ、その下にあった税率に戻る。同じ税を変更する後続の法案は、この期限切れを置き換える。恒久的な変更は期限切れを消し、一時的な変更は戻るはずだった税率をそのまま保つ。"
+ },
+ "te_tax_how_customs": {
+  "en": "Under this rule the tax code also sets [concept_tariffs] and [concept_subventions]. Each tradeable good has an import and an export level, changed by a bill like any tax. Only the country that owns a market sets its levels: one trading in another's market sees them as set by that market's owner, and its bills cannot change them. A country that comes to own its market takes its levels into the code the next month.",
+  "ja": "このルールでは、税法典が[concept_tariffs]と[concept_subventions]も定める。取引可能な商品にはそれぞれ輸入水準と輸出水準があり、他の税と同様に法案で変更する。水準を定められるのは市場を所有する国だけである。他国の市場で取引する国は、その水準が市場所有者の定めたものとして表示され、自国の法案では変更できない。自国の市場を所有するようになった国は、翌月にその水準を税法典に取り込む。"
+ },
+ "te_tax_how_customs_sync": {
+  "en": "On the 1st of every month the code sets each level back. If a level does not take, because a treaty forbids it or the tariff cooldown refuses it, the code tries again each month. After #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! months in a row, the code takes the market's level instead, and the review marks the good as blocked. When the country loses its market, the code keeps its levels on record. The customs changes of the open draft and bill are dropped, and a passed bill that changes customs is held back.",
+  "ja": "毎月1日に、税法典は各水準を設定し直す。条約が禁じている、または関税クールダウンが拒むなどの理由で水準が反映されない場合、税法典は毎月再試行する。#v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#!か月連続で失敗すると、代わりに税法典が市場の水準を採用し、審査画面にはその商品が阻止されたと表示される。国が市場を失うと、税法典は水準を記録として保持する。作成中の草案と法案の関税の変更は取り除かれ、関税を変更する可決済みの法案は保留される。"
+ },
+ "te_tax_how_drafting": {
+  "en": "A reform starts as a draft, and a draft changes nothing. Each tax moves in fixed steps. The draft names the month it takes effect, from next month to #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months ahead, with #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! months as the default. A change can be permanent, or it can expire after 6, 12, 24, 36 or 60 months. When it expires, the rate beneath it returns. Agricultural and regional relief move in bands of 25%, up to 50%. Regional relief names up to three of the country's incorporated states, each only while it stays the country's own. Choose States lists them. A draft opened while a bill is under debate starts from that bill.",
+  "ja": "改革はまず草案として始まり、草案は何も変更しない。各税は決まった刻みで動く。草案には発効する月を、翌月から#v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#!か月先までの範囲で指定する。初期値は#v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#!か月先。変更は恒久にも、6、12、24、36、60か月後に期限切れにもできる。期限が切れると、その下にあった税率に戻る。農業救済と地域救済は25%刻みで、最大50%まで動く。地域救済では、その国の編入州から最大3つを指定でき、各州は自国の領土である間のみ有効。一覧は「州を選択」に表示される。法案が審議中に開いた草案は、その法案を出発点とする。"
+ },
+ "te_tax_how_drafting_baseline": {
+  "en": "If a passed bill or a change made outside legislation alters a tax after the draft changed it, the draft must accept the new baseline before it can be introduced. It keeps its own value.",
+  "ja": "草案が税を変更した後で、可決された法案や立法以外の変更によってその税が変わった場合、草案は提出前に新しい基準を受け入れなければならない。草案自身の値はそのまま保たれる。"
+ },
+ "te_tax_how_header": {
+  "en": "How Tax Legislation Works",
+  "ja": "税の立法の仕組み"
+ },
+ "te_tax_how_passage": {
+  "en": "Introducing the draft makes it a [concept_tax_bill] and opens debate. Each [concept_interest_group] weighs what the bill costs its members (its taxes, taxed goods and relief). The group also weighs its view of the taxation laws, the state of the budget on the 1st of the month, and whether the group is in government. A group that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! or more commits to the bill's current revision. A group that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below draws a red line.",
+  "ja": "草案を提出すると[concept_tax_bill]になり、審議が始まる。各[concept_interest_group]は、法案が構成員に課す負担（税、課税対象商品、救済）を評価する。そのほか、課税法に対する集団の見解、1日時点の予算の状態、集団が政府内にいるかどうかも評価する。点数が#v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!以上の集団は、法案の現行の改訂版に賛同を確定する。点数が#v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#!以下の集団は、譲れない一線を引く。"
+ },
+ "te_tax_how_passage_force": {
+  "en": "A bill short of a majority can be forced through by [concept_legislative_override_capacity] of at least 2, once committed groups hold #v [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]#! of the clout and every other condition is met. It costs [concept_authority] and [concept_legitimacy], angers the opposition and spends override capacity, as forcing a law through does, and lowers [concept_judicial_independence] by 10.",
+  "ja": "過半数に届かない法案は、[concept_legislative_override_capacity]が2以上で、賛同を確定した集団が影響力の#v [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]#!を握り、ほかのすべての条件も満たしている場合に、押し通すことができる。これには[concept_authority]と[concept_legitimacy]を要し、反対派の怒りを買い、法律の押し通しと同様に覆す力を消費し、さらに[concept_judicial_independence]を10下げる。"
+ },
+ "te_tax_how_passage_offers": {
+  "en": "A group that has not committed may make one offer for each revision. The offer is a promise, a band of agricultural relief, or a change that softens what the bill raises, though never below existing law. Accepting any offer makes a new revision. Therefore, debate starts again and every group reconsiders. A group that is persuadable when we accept commits to the new revision. An opposed group, or one at its red line, only opposes the bill less. It commits only if its new score reaches the threshold. Promises accepted under a bill stay on each new revision until the bill passes, is withdrawn or is revised from the draft. A group never gains the same change twice in one bill. A promise already pending or binding cannot be made again.",
+  "ja": "賛同を確定していない集団は、改訂版ごとに1つ、要求を出すことがある。要求は、約束、農業救済の段階、または法案による増収を和らげる変更だが、現行法を下回るものにはならない。いずれかの要求を受け入れると新しい改訂版ができる。そのため審議は最初からやり直しになり、すべての集団が再検討する。我々が受け入れた時点で説得可能だった集団は、新しい改訂版に賛同を確定する。反対している集団や譲れない一線にいる集団は、法案への反対がやわらぐだけである。新しい点数が閾値に達した場合にのみ賛同を確定する。法案のもとで受け入れた約束は、その法案が可決されるか、撤回されるか、草案から改訂し直されるまで、新しい改訂版にも引き継がれる。集団が同じ変更を1つの法案で二度得ることはない。すでに保留中または拘束力のある約束を、再び結ぶことはできない。"
+ },
+ "te_tax_how_passage_rule": {
+  "en": "The bill can pass once committed groups hold more than #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]#! of the [concept_clout] of every group that is not marginal, [concept_legitimacy] is at least #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!, and it has been debated for #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! days since its last revision. A minor bill, which moves at most two taxes by at most two steps each and no goods or relief, needs #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! days. Revising the bill releases every commitment and starts the debate again. Groups that opposed a bill that passes disapprove of the government, fading over #v [GetPlayer.MakeScope.ScriptValue('te_tax_opposed_approval_days')|0]#! days.",
+  "ja": "法案が可決できるのは、賛同を確定した集団が、影響力が小さくないすべての集団の[concept_clout]の#v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]#!を超えて握り、[concept_legitimacy]が#v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!以上で、前回の改訂から#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!日間審議された場合である。軽微な法案（変更する税が最大2つ、各2段階以内で、商品も救済も含まないもの）は#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#!日で足りる。法案を改訂すると、すべての賛同が解除され、審議が最初からやり直しになる。可決された法案に反対していた集団は、政府を支持しなくなり、その効果は#v [GetPlayer.MakeScope.ScriptValue('te_tax_opposed_approval_days')|0]#!日かけて薄れる。"
+ },
+ "te_tax_how_promises": {
+  "en": "To win an [concept_interest_group]'s commitment, the government can promise the group something besides the bill's own terms. The promise is recorded on the bill under debate. The promise binds only if that revision passes. A new revision or a withdrawn bill releases it. The promise starts when its bill takes effect, and it lapses without penalty if that bill is dropped or replaced before then. A promise does nothing by itself. It records what the government must bring about.",
+  "ja": "[concept_interest_group]の賛同を得るため、政府は法案自体の条件のほかに、その集団へ何かを約束できる。約束は審議中の法案に記録される。約束に拘束力が生じるのは、その改訂版が可決された場合のみである。新しい改訂版や法案の撤回があれば、約束は解除される。約束は法案の発効時に始まり、それ以前に法案が破棄または置き換えられた場合は、ペナルティなしで失効する。約束はそれ自体では何も行わない。政府が実現しなければならないことを記録するだけである。"
+ },
+ "te_tax_how_promises_kinds": {
+  "en": "A promise is one of four kinds:\\n• An institution at a level. We must reach the level within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! months a level from where the institution stands, plus #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#! months, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! months while the country has the institution. The level counted is the one reached, not the one the institution is growing to. A [concept_bureaucracy] deficit never breaks this promise. Instead, each month of deficit moves its deadline a month later, because the institution cannot grow meanwhile.\\n• No bureaucracy deficit. We must have none within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! months, and then keep it that way for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!.\\n• [concept_budget_military_wages] at a level or lower. We must reach the level within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! month, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. Only one such promise can run at a time.\\n• Fixed income above fixed expenses. We must hold it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months running within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!.\\n\\nA promise of something the country already has is a promise to maintain it. The budget and the bureaucracy count as they stood on the 1st of the month.",
+  "ja": "約束は次の4種類のいずれかである。\\n• 一定水準の制度。制度の現在地から1レベルあたり#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#!か月に猶予の#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#!か月を加えた期間内にその水準へ到達し、その後、国がその制度を持つ間は#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!か月間それを維持しなければならない。数えるのは到達したレベルであり、制度が成長中のレベルではない。[concept_bureaucracy]の赤字がこの約束を破ることはない。代わりに、赤字の月ごとに期限が1か月延びる。その間は制度が成長できないためである。\\n• 行政力の赤字なし。#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#!か月以内に赤字をなくし、その後#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!か月間その状態を保たなければならない。\\n• [concept_budget_military_wages]を一定水準以下にする。#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#!か月以内にその水準へ到達し、その後#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!か月間それを維持しなければならない。このような約束は同時に1つしか進行できない。\\n• 固定支出を上回る固定収入。#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!以内に、#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!か月連続でそれを達成し、その後#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!の間それを保たなければならない。\\n\\n国がすでに持っているものの約束は、それを維持する約束となる。予算と行政力は、その月の1日時点の状態で数える。"
+ },
+ "te_tax_how_promises_outcomes": {
+  "en": "A promise kept for its whole term wins the group's approval and raises the group's trust in the government. A promise that only maintained what the group already had does neither. Missing the deadline breaks the promise. During its term, an institution level or a wage level must hold every month. A bureaucracy or budget promise breaks only once it has failed #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! months running. A broken promise costs the group's approval and its trust. Instead of breaking a promise already in force, the government can renegotiate it. Renegotiating costs that group's trust, and less approval than breaking the promise would. Each reaction fades over #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! days. Trust fades a step back toward neutral after #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! months without a kept, broken or renegotiated promise. Trust counts in the group's support for every later bill. Breaking a promise never repeals a tax bill.",
+  "ja": "任期を通して守られた約束は、集団の支持を得て、政府への集団の信頼を高める。集団がすでに持っているものを維持しただけの約束は、どちらも得られない。期限を過ぎると約束は破られる。任期中、制度のレベルや賃金の水準は毎月保たれていなければならない。行政力や予算の約束は、#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#!か月連続で達成できなかった場合にのみ破られる。約束を破ると、集団の支持と信頼を失う。すでに有効な約束を破る代わりに、政府は再交渉することもできる。再交渉はその集団の信頼を損なうが、約束を破るよりも支持の損失は小さい。各反応は#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#!日かけて薄れる。約束が守られも、破られも、再交渉もされないまま#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#!か月が過ぎると、信頼は中立に向かって一段戻る。信頼は、その後のすべての法案に対する集団の支持に影響する。約束を破っても、税法案が廃止されることはない。"
+ },
+ "te_tax_how_replaces": {
+  "en": "The five taxation laws cannot be enacted under the tax code. The country holds the $law_te_tax_code$ instead, and each rate is an amendment to it. The tax level stays at Medium, because the code's rates are the whole tax, and the list of taxed goods is the code's.",
+  "ja": "5つの課税法は、税法典の下では制定できない。国は代わりに$law_te_tax_code$を持ち、各税率はそれへの修正となる。税法典の税率が税のすべてであるため、税水準は「中程度」のままとなり、課税対象商品の一覧も税法典のものとなる。"
+ },
+ "te_tax_how_replaces_monthly": {
+  "en": "On the 1st of every month the code puts its rates, taxed goods and relief back in place, so a change made any other way lasts at most until then. Tariffs and subsidies are not part of these rates.",
+  "ja": "毎月1日に、税法典は税率、課税対象商品、救済を元の状態に戻すため、他の方法で行った変更は、長くてもその時点までしか続かない。関税と助成金は、これらの税率に含まれない。"
+ },
+ "te_tax_how_replaces_monthly_customs": {
+  "en": "On the 1st of every month the code puts its rates, taxed goods and relief back in place. For a country that owns its market, the code also puts its tariffs and subsidies back in place. Therefore, a change made any other way lasts at most until then.",
+  "ja": "毎月1日に、税法典は税率、課税対象商品、救済を元の状態に戻す。自国の市場を所有する国では、関税と助成金も元の状態に戻す。そのため、他の方法で行った変更は、長くてもその時点までしか続かない。"
+ },
+ "te_tax_how_replaces_views": {
+  "en": "No group takes a stance on the tax code law itself. Instead, each group judges the code as the taxation law it comes closest to, taking the first of these that fits:\\n• $law_graduated_taxation$ if the code taxes wages at 10% or more and dividends at least as heavily\\n• $law_proportional_taxation$ if the code taxes wages at 10% or more and dividends at all\\n• $law_per_capita_based_taxation$ if the code levies a wage tax and a head tax\\n• $law_land_based_taxation$ if the code levies a rural assessment\\n• $law_consumption_based_taxation$ otherwise\\n\\nThe group's approval then counts as it would for that law, so the change to the code leaves the approval as it was. The judgment is renewed on the 1st of every month.",
+  "ja": "どの集団も、税法典の法律そのものに立場を取ることはない。代わりに各集団は、次のうち最初に当てはまるものとして、税法典を最も近い課税法に見立てて判断する。\\n• 税法典が賃金に10%以上、配当にそれ以上の重さで課税するなら$law_graduated_taxation$\\n• 税法典が賃金に10%以上課税し、配当にも課税するなら$law_proportional_taxation$\\n• 税法典が賃金税と人頭税を課すなら$law_per_capita_based_taxation$\\n• 税法典が農村評価額を課すなら$law_land_based_taxation$\\n• それ以外なら$law_consumption_based_taxation$\\n\\n集団の支持は、その法律の場合と同様に数えられるため、税法典への切り替えで支持は以前のまま変わらない。この判断は毎月1日に更新される。"
+ },
+ "te_tax_how_sub_commencement": {
+  "en": "Commencement",
+  "ja": "発効"
+ },
+ "te_tax_how_sub_customs": {
+  "en": "Customs",
+  "ja": "関税"
+ },
+ "te_tax_how_sub_drafting": {
+  "en": "Drafting",
+  "ja": "草案作成"
+ },
+ "te_tax_how_sub_passage": {
+  "en": "Passage",
+  "ja": "可決"
+ },
+ "te_tax_how_sub_promises": {
+  "en": "Promises",
+  "ja": "公約"
+ },
+ "te_tax_how_sub_replaces": {
+  "en": "What the Code Replaces",
+  "ja": "税法典が置き換えるもの"
+ },
+ "te_tax_ig_accept": {
+  "en": "Accept",
+  "ja": "受け入れる"
+ },
+ "te_tax_ig_clout_tt": {
+  "en": "The group's [concept_clout]. Only groups that are not marginal count toward passage.",
+  "ja": "集団の[concept_clout]。影響力が小さくない集団だけが、可決に数えられる。"
+ },
  "te_tax_ig_fisc": {
   "en": "State of the Budget",
   "ja": "財政状況"
+ },
+ "te_tax_ig_fisc_tt": {
+  "en": "The budget as it stood on the 1st of the month. In a deficit, a bill that raises revenue gains support and one that cuts it loses support. In surplus it is the other way round, half as strongly.",
+  "ja": "1日時点の予算の状態。赤字の場合は、増収をもたらす法案が支持を集め、減収をもたらす法案は支持を失う。黒字の場合は逆になるが、効果は半分の強さである。"
  },
  "te_tax_ig_gov": {
   "en": "In Government",
   "ja": "政府内"
  },
+ "te_tax_ig_gov_tt": {
+  "en": "Groups in government back the government's bill.",
+  "ja": "政府内の集団は、政府の法案を支持する。"
+ },
  "te_tax_ig_ideo": {
   "en": "Views on Taxation",
   "ja": "課税への見解"
+ },
+ "te_tax_ig_ideo_tt": {
+  "en": "The group's view of progressive taxation, from its stances on the taxation laws, set against whether the bill makes taxes more or less progressive.",
+  "ja": "累進課税に対する集団の見解。課税法に対する立場から算出し、法案が税をより累進的にするか、より累進的でなくするかと照らし合わせる。"
  },
  "te_tax_ig_mat": {
   "en": "Cost to Members",
   "ja": "構成員の負担"
  },
+ "te_tax_ig_mat_tt": {
+  "en": "The score counts what the bill's changes cost the group's members, weighted by how much of each tax they pay. Taxing a good counts as a higher consumption tax. Staples count most and luxuries least. Relief the bill grants counts for the members it relieves: agricultural relief for rural folk and landowners, and regional relief for every group, though less for industrialists and the petty bourgeoisie.",
+  "ja": "点数は、法案の変更が集団の構成員に課す負担を、構成員が各税をどれだけ支払うかで重み付けして数える。商品への課税は、消費税が高くなったものとして数える。生活必需品は最も重く、贅沢品は最も軽く数える。法案が与える救済は、救済を受ける構成員に対して数える。農業救済は農村民と地主、地域救済はすべての集団が対象だが、実業家と小ブルジョワには効果が小さい。"
+ },
+ "te_tax_ig_offer_commits": {
+  "en": "In return it commits to the bill.",
+  "ja": "その代わり、この集団は法案に賛同を確定する。"
+ },
+ "te_tax_ig_offer_est_agrel": {
+  "en": "Revenue: reduces collections from agricultural wages. This is not estimated.",
+  "ja": "収入：農業賃金からの徴収額が減る。これは推計されない。"
+ },
+ "te_tax_ig_offer_est_cons": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.PredictConsumptionTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_cons') )|+K]#! a week against the bill.",
+  "ja": "収入：法案に対して週あたり約@money!#v [Multiply_CFixedPoint( Country.PredictConsumptionTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_cons') )|+K]#!。"
+ },
+ "te_tax_ig_offer_est_div": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.PredictDividendsTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_div') )|+K]#! a week against the bill.",
+  "ja": "収入：法案に対して週あたり約@money!#v [Multiply_CFixedPoint( Country.PredictDividendsTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_div') )|+K]#!。"
+ },
+ "te_tax_ig_offer_est_head": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_head') )|+K]#! a week against the bill.",
+  "ja": "収入：法案に対して週あたり約@money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_head') )|+K]#!。"
+ },
+ "te_tax_ig_offer_est_head_shared": {
+  "en": "Revenue: between @money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_head') )|+K]#! and @money!#v 0#! a week against the bill: rural assessment and head tax share one Budget line, and today's receipts do not say how they divide.",
+  "ja": "収入：法案に対して週あたり@money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_head') )|+K]#!から@money!#v 0#!の間。農村評価額と人頭税は予算の同じ項目を共有しており、現在の収入からはその内訳が分からない。"
+ },
+ "te_tax_ig_offer_est_land": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_land') )|+K]#! a week against the bill.",
+  "ja": "収入：法案に対して週あたり約@money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_land') )|+K]#!。"
+ },
+ "te_tax_ig_offer_est_land_shared": {
+  "en": "Revenue: between @money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_land') )|+K]#! and @money!#v 0#! a week against the bill: rural assessment and head tax share one Budget line, and today's receipts do not say how they divide.",
+  "ja": "収入：法案に対して週あたり@money!#v [Multiply_CFixedPoint( Country.GetPollTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_land') )|+K]#!から@money!#v 0#!の間。農村評価額と人頭税は予算の同じ項目を共有しており、現在の収入からはその内訳が分からない。"
+ },
+ "te_tax_ig_offer_est_nobase": {
+  "en": "Revenue: no current base — estimate unavailable.",
+  "ja": "収入：現在の基準なし。推計は利用できない。"
+ },
+ "te_tax_ig_offer_est_untax": {
+  "en": "Revenue: the effect depends on how much pops buy of this good. This is not estimated.",
+  "ja": "収入：効果はPOPがこの商品をどれだけ購入するかで決まる。これは推計されない。"
+ },
+ "te_tax_ig_offer_est_wage": {
+  "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.GetIncomeTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_wage') )|+K]#! a week against the bill.",
+  "ja": "収入：法案に対して週あたり約@money!#v [Multiply_CFixedPoint( Country.GetIncomeTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_wage') )|+K]#!。"
+ },
+ "te_tax_ig_offer_less": {
+  "en": "In return, the group will oppose the bill less. It commits only if its score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "ja": "その代わり、集団は法案への反対をやわらげる。賛同を確定するのは、点数が#v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!に達した場合のみ。"
+ },
+ "te_tax_ig_offer_lifts": {
+  "en": "In return, the group's score rises. The group commits only if the score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "ja": "その代わり、集団の点数が上がる。賛同を確定するのは、点数が#v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!に達した場合のみ。"
+ },
+ "te_tax_ig_offer_tt": {
+  "en": "What the group asks for its support. Accepting makes a new revision: debate starts again and every group weighs it afresh, so a concession to one group can cost another's commitment. A group makes one offer a revision, never the same change twice in one bill and one promise a bill. A promise binds only if the bill passes.",
+  "ja": "集団が支持の見返りに求めるもの。受け入れると新しい改訂版ができ、審議が最初からやり直しになってすべての集団が改めて評価するため、ある集団への譲歩が別の集団の賛同を失わせることもある。集団は改訂版ごとに1つの要求を出し、同じ変更を1つの法案で二度出すことはなく、約束は法案ごとに1つまで。約束に拘束力が生じるのは、法案が可決された場合のみ。"
+ },
  "te_tax_ig_prom": {
   "en": "Promises",
   "ja": "公約"
+ },
+ "te_tax_ig_prom_tt": {
+  "en": "Promises accepted under this bill. One made to this group counts while it stays on the bill, less if it only keeps what the group already has. Another group's promise of schools or health care counts for or against this group by its view of a country with none.",
+  "ja": "この法案のもとで受け入れた約束。この集団への約束は、法案に残っている間は加点され、集団がすでに持っているものを維持するだけなら加点は小さい。別の集団への学校や医療の約束は、それらを持たない国に対する集団自身の見解に応じて、この集団の点数を増減させる。"
+ },
+ "te_tax_ig_score_tt": {
+  "en": "The group's score for the bill, from −100 to +100: the sum of its reasons.\\n$te_tax_ig_mat$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_mat')|=+0]\\n$te_tax_ig_ideo$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_ideo')|=+0]\\n$te_tax_ig_fisc$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_fisc')|=+0]\\n$te_tax_ig_gov$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_gov')|=+0]\\n$te_tax_ig_trust$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_trust')|=+0]\\n$te_tax_ig_prom$: [InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_prom')|=+0]",
+  "ja": "法案に対する集団の点数。−100から+100までで、理由ごとの合計。\\n$te_tax_ig_mat$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_mat')|=+0]\\n$te_tax_ig_ideo$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_ideo')|=+0]\\n$te_tax_ig_fisc$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_fisc')|=+0]\\n$te_tax_ig_gov$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_gov')|=+0]\\n$te_tax_ig_trust$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_trust')|=+0]\\n$te_tax_ig_prom$：[InterestGroup.MakeScope.ScriptValue('te_tax_disp_ig_prom')|=+0]"
+ },
+ "te_tax_ig_stance_1": {
+  "en": "#G Committed#!",
+  "ja": "#G 賛同確定#!"
+ },
+ "te_tax_ig_stance_2": {
+  "en": "Persuadable",
+  "ja": "説得可能"
+ },
+ "te_tax_ig_stance_3": {
+  "en": "#R Opposed#!",
+  "ja": "#R 反対#!"
+ },
+ "te_tax_ig_stance_4": {
+  "en": "#R Red Line#!",
+  "ja": "#R 譲れない一線#!"
+ },
+ "te_tax_ig_stance_5": {
+  "en": "Marginal",
+  "ja": "影響力小"
+ },
+ "te_tax_ig_stance_tt": {
+  "en": "Committed: counts toward passage for this revision. Persuadable: scores 0 or more, short of the #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! that commits. Opposed: scores below 0. Red line: scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below. Marginal: too little clout to count either way. Scores are weighed again every month. If the bill passes, every group scoring below 0 that has not committed disapproves of the government for a while.",
+  "ja": "賛同確定：この改訂版の可決に数えられる。説得可能：点数が0以上だが、賛同を確定する#v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!には届かない。反対：点数が0未満。譲れない一線：点数が#v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#!以下。影響力小：影響力が小さすぎて、どちらにも数えられない。点数は毎月評価し直される。法案が可決されると、賛同を確定していない点数0未満の集団はすべて、しばらくの間、政府を支持しなくなる。"
  },
  "te_tax_ig_trust": {
   "en": "Trust",
   "ja": "信頼"
  },
+ "te_tax_ig_trust_tt": {
+  "en": "The group's trust in the government's word: each promise kept with it raises this, and each one broken or renegotiated lowers it. A kept promise that only maintained what the group already had does not raise it. After #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! months without either, it fades a step back toward neutral.",
+  "ja": "政府の約束に対する集団の信頼。この集団に対して約束を守るたびに上がり、破ったり再交渉したりするたびに下がる。集団がすでに持っているものを維持しただけの約束を守っても、上がらない。どちらも起きないまま#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#!か月が過ぎると、中立に向かって一段戻る。"
+ },
  "te_tax_inst_cons": {
   "en": "Consumption Tax",
   "ja": "消費税"
+ },
+ "te_tax_inst_cons_tt": {
+  "en": "The [concept_consumption_tax] rate on every good on the taxed goods list, paid when pops buy it.",
+  "ja": "課税対象商品リストにあるすべての商品にかかる[concept_consumption_tax]率。POPが購入する際に支払う。"
  },
  "te_tax_inst_div": {
   "en": "Dividend Tax",
   "ja": "配当税"
  },
+ "te_tax_inst_div_tt": {
+  "en": "Taxes the dividends paid to pops who own private buildings. Collected as [concept_budget_dividends_taxes].",
+  "ja": "民間施設を所有するPOPに支払われる配当に課税する。[concept_budget_dividends_taxes]として徴収される。"
+ },
  "te_tax_inst_head": {
   "en": "Head Tax",
   "ja": "人頭税"
  },
+ "te_tax_inst_head_tt": {
+  "en": "Taxes working adults who pay no rural assessment. Collected as [concept_budget_per_capita_taxes].",
+  "ja": "農村評価額を支払わない社会人に課税する。[concept_budget_per_capita_taxes]として徴収される。"
+ },
  "te_tax_inst_land": {
   "en": "Rural Assessment",
-  "ja": "農村査定"
+  "ja": "農村評価額"
+ },
+ "te_tax_inst_land_tt": {
+  "en": "Taxes peasants and farmers working agricultural buildings, who then pay no head tax. Collected as [concept_budget_land_taxes].",
+  "ja": "農業施設で働く百姓と農家に課税し、対象者は人頭税を支払わなくなる。[concept_budget_land_taxes]として徴収される。"
  },
  "te_tax_inst_wage": {
   "en": "Wage Tax",
   "ja": "賃金税"
  },
+ "te_tax_inst_wage_tt": {
+  "en": "Taxes the wages of employed pops. Collected as [concept_budget_income_taxes].",
+  "ja": "就労中のPOPの賃金に課税する。[concept_budget_income_taxes]として徴収される。"
+ },
+ "te_tax_lt_col_range": {
+  "en": "Range",
+  "ja": "範囲"
+ },
+ "te_tax_lt_col_range_tt": {
+  "en": "From no tax up to the taxation law's rate at a Very High tax level. A dividend tax under a law that levies none goes up to $te_tax_lt_extra_cap_div$.",
+  "ja": "無税から、非常に高い税水準での課税法の税率まで。配当税を課さない法律のもとでの配当税は、$te_tax_lt_extra_cap_div$まで上げられる。"
+ },
+ "te_tax_lt_col_rate": {
+  "en": "Rate",
+  "ja": "税率"
+ },
+ "te_tax_lt_col_step": {
+  "en": "Step",
+  "ja": "段階"
+ },
+ "te_tax_lt_col_step_tt": {
+  "en": "The lowest tax level whose rate under the taxation law is at or above this rate. The highest step among the country's taxes is its tax level.",
+  "ja": "課税法のもとでの税率が、この税率以上になる最も低い税水準。その国の税のうち最も高い段階が、その国の税水準となる。"
+ },
+ "te_tax_lt_header": {
+  "en": "Tax Rates",
+  "ja": "税率"
+ },
+ "te_tax_lt_how_ai": {
+  "en": "AI countries keep choosing their tax level as in the base game, and their taxes follow it: every tax at the law's rate for that level. Under a law that levies no dividend tax they also levy the low one, at $law_proportional_taxation$'s rate for that level up to $te_tax_lt_extra_cap_div$. Their interest groups react to each change as yours do.",
+  "ja": "AI国家は基本ゲームと同様に税水準を選び続け、その税もそれに従う。すべての税が、その水準での法律の税率になる。配当税を課さない法律のもとでは、低率の配当税も課し、その水準での$law_proportional_taxation$の税率を$te_tax_lt_extra_cap_div$まで適用する。AI国家の利益集団も、プレイヤーの場合と同様に、変更のたびに反応する。"
+ },
+ "te_tax_lt_how_groups": {
+  "en": "Each change draws a reaction from every interest group, by how much of the tax its members pay and by its views on taxation. A reaction that pleases a group counts half as much as one that angers it. Reactions add up to at most ±10 approval and fade by about a third each month.",
+  "ja": "変更のたびに、各利益集団が、構成員がその税をどれだけ支払うかと税に対する見解に応じて反応する。集団を喜ばせる反応は、怒らせる反応の半分として数えられる。反応は合計で最大±10の支持にとどまり、毎月約3分の1ずつ薄れる。"
+ },
+ "te_tax_lt_how_header": {
+  "en": "How the Light Tax Code Works",
+  "ja": "簡易税法典の仕組み"
+ },
+ "te_tax_lt_how_law": {
+  "en": "When you enact another taxation law, every rate moves into the new law's range. A tax the new law does not levy stops, a tax you had cut to nothing stays at nothing, and a tax it adds starts at the new law's rate for your current tax level. A low dividend tax stays when the new law levies no dividend tax either, and stops under $law_traditionalism$. No tax ends up above the new law's rate for your current tax level, so a change of law never raises your tax level.",
+  "ja": "別の課税法を制定すると、すべての税率が新しい法律の範囲に収まるよう移される。新しい法律が課さない税は停止し、無税にしていた税は無税のままで、新しい法律が加える税は、現在の税水準での新しい法律の税率から始まる。低率の配当税は、新しい法律も配当税を課さない場合は維持され、$law_traditionalism$のもとでは停止する。どの税も、現在の税水準での新しい法律の税率を超えることはないため、法律を変えても税水準が上がることはない。"
+ },
+ "te_tax_lt_how_level": {
+  "en": "Each rate sits on a step: the lowest tax level whose rate under your law is at or above it. Your tax level is the highest step among your taxes, and its legitimacy, radicalism and expected standard of living effects apply as in the base game. A tax below that step is collected at its own rate, so lowering a tax costs revenue but lowers the tax level only when no other tax shares its step.",
+  "ja": "各税率は、ある段階に位置する。段階とは、法律のもとでの税率がその税率以上になる最も低い税水準である。税水準は税のうち最も高い段階であり、その正当性、急進度、予想される生活水準への影響は基本ゲームと同様に働く。その段階を下回る税は、その税率のまま徴収されるため、税を下げると収入は減るが、税水準が下がるのは、同じ段階を共有する税がほかにない場合のみである。"
+ },
+ "te_tax_lt_how_native": {
+  "en": "The tax level buttons on the Budget panel are grayed, because your rates set the tax level. You still choose which goods carry consumption tax, and tariffs and subsidies work as in the base game.",
+  "ja": "予算パネルの税水準ボタンはグレーアウトされる。税率によって税水準が決まるためである。消費税をかける商品は引き続き選べ、関税と助成金は基本ゲームと同様に機能する。"
+ },
+ "te_tax_lt_how_rates": {
+  "en": "Each tax your taxation law levies has a range, from no tax at all up to the rate the law sets at a Very High tax level. You move each tax in steps within that range, and collections follow a change within days. There are no bills and no debate.\\n\\nA law that levies no dividend tax ($law_consumption_based_taxation$, $law_land_based_taxation$ or $law_per_capita_based_taxation$) still lets you levy a low one, from nothing up to $te_tax_lt_extra_cap_div$, unless $law_traditionalism$ is in force. It starts at nothing, and its steps are $law_proportional_taxation$'s.",
+  "ja": "課税法が課す各税には範囲があり、無税から、非常に高い税水準で法律が定める税率までである。各税はその範囲内で段階的に動かせ、変更から数日で徴収額に反映される。法案も審議もない。\\n\\n配当税を課さない法律（$law_consumption_based_taxation$、$law_land_based_taxation$、$law_per_capita_based_taxation$）でも、$law_traditionalism$が有効でない限り、無税から$te_tax_lt_extra_cap_div$までの低率の配当税を課せる。税は無税から始まり、その段階は$law_proportional_taxation$のものである。"
+ },
+ "te_tax_lt_how_relief": {
+  "en": "Groups also judge whom we spare. A group whose members pay taxes we keep below our tax level approves of the code for as long as we do. The approval is +1 at about one tax level of relief on the taxes the group pays, and +2 at about two. Each group still judges our taxation law itself as in the base game.",
+  "ja": "利益集団は、我々が誰を優遇するかも見ています。構成員が納める税を我々の税水準より低く抑えている集団は、その間ずっと税法典を支持します。支持は、集団が納める税の軽減が約1税水準で+1、約2税水準で+2です。各集団は、我々の課税法そのものを従来どおり評価します。"
+ },
+ "te_tax_lt_how_sub_groups": {
+  "en": "Interest Groups",
+  "ja": "利益集団"
+ },
+ "te_tax_lt_how_sub_level": {
+  "en": "Tax Level",
+  "ja": "税水準"
+ },
+ "te_tax_lt_how_sub_native": {
+  "en": "The Budget Panel and the AI",
+  "ja": "予算パネルとAI"
+ },
+ "te_tax_lt_how_sub_rates": {
+  "en": "Rates",
+  "ja": "税率"
+ },
+ "te_tax_lt_intro": {
+  "en": "Click − or + to move a tax one step, shift-click to set it to zero or to the highest rate it may reach under your taxation law.",
+  "ja": "−または+をクリックすると税を1段階動かせます。Shiftキーを押しながらクリックすると、ゼロか、課税法のもとで到達できる最高税率に設定します。"
+ },
+ "te_tax_lt_law_other": {
+  "en": "Another law",
+  "ja": "その他の法律"
+ },
+ "te_tax_lt_law_short_law_consumption_based_taxation": {
+  "en": "Consumption",
+  "ja": "消費"
+ },
+ "te_tax_lt_law_short_law_graduated_taxation": {
+  "en": "Graduated",
+  "ja": "累進"
+ },
+ "te_tax_lt_law_short_law_land_based_taxation": {
+  "en": "Land-Based",
+  "ja": "土地課税"
+ },
+ "te_tax_lt_law_short_law_per_capita_based_taxation": {
+  "en": "Per-Capita",
+  "ja": "人頭"
+ },
+ "te_tax_lt_law_short_law_proportional_taxation": {
+  "en": "Proportional",
+  "ja": "比例"
+ },
+ "te_tax_lt_level_unset": {
+  "en": "Not set",
+  "ja": "未設定"
+ },
+ "te_tax_lt_not_levied": {
+  "en": "Not levied",
+  "ja": "課税なし"
+ },
+ "te_tax_lt_ov_law": {
+  "en": "Taxation Law",
+  "ja": "課税法"
+ },
+ "te_tax_lt_ov_law_tt": {
+  "en": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nThe taxation law in force. Each tax the law levies may be set anywhere from zero up to the law's rate at a Very High tax level. Collections follow a change within days. A tax the law does not levy stays at zero. The one exception is a low dividend tax of up to $te_tax_lt_extra_cap_div$ under a law that levies no dividend tax, unless $law_traditionalism$ is in force. Enacting another taxation law moves every rate into the new law's range.",
+  "ja": "#b [Country.GetCustom('te_tax_lt_law')]#!\\n現在有効な課税法です。法律が課す各税は、ゼロから、税水準が非常に高い場合の法律の税率までの範囲で自由に設定できます。徴収額は変更から数日で反映されます。法律が課さない税はゼロのままです。唯一の例外は、配当税を課さない法律のもとでの$te_tax_lt_extra_cap_div$までの低率の配当税で、$law_traditionalism$が有効な場合は認められません。別の課税法を制定すると、すべての税率が新しい法律の範囲に移されます。"
+ },
+ "te_tax_lt_ov_level": {
+  "en": "Tax Level",
+  "ja": "税水準"
+ },
+ "te_tax_lt_ov_level_tt": {
+  "en": "The highest step any of the country's taxes sits on. Its legitimacy, radicalism and expected standard of living effects are the base game's. A tax below that step is still collected at its own rate.\\n\\nSet by: [Country.GetCustom('te_tax_lt_setter')], a tax on the tax level's step. Lowering it lowers the tax level, unless another tax sits on the same step.",
+  "ja": "国のどの税も、この段階が最も高い位置を示します。正当性、急進派、期待される生活水準への影響は基本ゲームのとおりです。それより低い段階の税も、それぞれの税率で徴収されます。\\n\\n設定者：[Country.GetCustom('te_tax_lt_setter')]、税水準の段階にある税。これを下げると、同じ段階に別の税がない限り税水準が下がります。"
+ },
+ "te_tax_lt_row_cons_tt": {
+  "en": "$te_tax_inst_cons_tt$ Which goods carry it is chosen on the Budget panel, as in the base game.",
+  "ja": "$te_tax_inst_cons_tt$ どの商品に課すかは、基本ゲームと同じく予算パネルで選びます。"
+ },
+ "te_tax_lt_tt_above_min": {
+  "en": "The tax is above zero.",
+  "ja": "税がゼロを上回っています。"
+ },
+ "te_tax_lt_tt_below_max": {
+  "en": "The tax is below the highest rate it may reach under your taxation law.",
+  "ja": "税が、課税法のもとで到達できる最高税率を下回っています。"
+ },
+ "te_tax_lt_tt_level_falls": {
+  "en": "#P Your tax level falls:#! no other tax sits on this step.",
+  "ja": "#P 税水準が下がります：#! この段階にある税は他にありません。"
+ },
+ "te_tax_lt_tt_level_rises": {
+  "en": "#N Your tax level rises:#! this becomes your heaviest tax.",
+  "ja": "#N 税水準が上がります：#! これが最も重い税になります。"
+ },
+ "te_tax_lt_tt_levied": {
+  "en": "This tax can be levied under your taxation law.",
+  "ja": "この税は、課税法のもとで課すことができます。"
+ },
+ "te_tax_lt_tt_step_down": {
+  "en": "Lowers this tax by one step.",
+  "ja": "この税を1段階下げます。"
+ },
+ "te_tax_lt_tt_step_max": {
+  "en": "Raises this tax to the highest rate it may reach under your taxation law.",
+  "ja": "この税を、課税法のもとで到達できる最高税率にします。"
+ },
+ "te_tax_lt_tt_step_min": {
+  "en": "Lowers this tax to zero.",
+  "ja": "この税をゼロにします。"
+ },
+ "te_tax_lt_tt_step_up": {
+  "en": "Raises this tax by one step.",
+  "ja": "この税を1段階上げます。"
+ },
+ "te_tax_none": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_tax_obl_broken_modifier": {
+  "en": "Broken Tax Promise",
+  "ja": "破られた減税の公約"
+ },
+ "te_tax_obl_broken_modifier_desc": {
+  "en": "The government broke a promise it made this group to pass a tax bill.",
+  "ja": "政府は、税法案を通すためにこの集団に行った約束を破りました。"
+ },
+ "te_tax_obl_header": {
+  "en": "Promises",
+  "ja": "公約"
+ },
+ "te_tax_obl_ig_none": {
+  "en": "An interest group",
+  "ja": "ある利益集団"
+ },
+ "te_tax_obl_ig_tt": {
+  "en": "The [concept_interest_group] the promise was made to. It approves of the government when the promise is kept, and disapproves when it is broken or renegotiated.",
+  "ja": "公約を交わした[concept_interest_group]です。公約が守られれば政府を支持し、破られるか再交渉されれば不支持となります。"
+ },
+ "te_tax_obl_kept_modifier": {
+  "en": "Kept Tax Promise",
+  "ja": "守られた減税の公約"
+ },
+ "te_tax_obl_kept_modifier_desc": {
+  "en": "The government kept a promise it made this group to pass a tax bill.",
+  "ja": "政府は、税法案を通すためにこの集団に行った約束を守りました。"
+ },
+ "te_tax_obl_mode_maintain": {
+  "en": "Maintain:",
+  "ja": "維持："
+ },
+ "te_tax_obl_mode_reach": {
+  "en": "Reach:",
+  "ja": "達成："
+ },
+ "te_tax_obl_renegotiate": {
+  "en": "Renegotiate",
+  "ja": "再交渉"
+ },
+ "te_tax_obl_renegotiated_modifier": {
+  "en": "Renegotiated Tax Promise",
+  "ja": "再交渉された減税の公約"
+ },
+ "te_tax_obl_renegotiated_modifier_desc": {
+  "en": "The government asked to be released from a promise it made this group to pass a tax bill.",
+  "ja": "政府は、税法案を通すためにこの集団に行った約束の解除を求めました。"
+ },
+ "te_tax_obl_st_bound": {
+  "en": "Binds when its bill takes effect",
+  "ja": "法案の発効時に拘束"
+ },
+ "te_tax_obl_st_due_1": {
+  "en": "Deliver by #v [Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_mo')|0]#!までに達成"
+ },
+ "te_tax_obl_st_due_2": {
+  "en": "Deliver by #v [Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_mo')|0]#!までに達成"
+ },
+ "te_tax_obl_st_due_3": {
+  "en": "Deliver by #v [Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_mo')|0]#!までに達成"
+ },
+ "te_tax_obl_st_due_4": {
+  "en": "Deliver by #v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!までに達成"
+ },
+ "te_tax_obl_st_failing_1": {
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
+  "ja": "#R 未達#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#!か月中#v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#!か月。#v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!まで維持"
+ },
+ "te_tax_obl_st_failing_2": {
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
+  "ja": "#R 未達#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#!か月中#v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#!か月。#v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!まで維持"
+ },
+ "te_tax_obl_st_failing_3": {
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!",
+  "ja": "#R 未達#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#!か月中#v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#!か月。#v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!まで維持"
+ },
+ "te_tax_obl_st_failing_4": {
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!",
+  "ja": "#R 未達#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#!か月中#v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#!か月。#v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!まで維持"
+ },
+ "te_tax_obl_st_maint_1": {
+  "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
+  "ja": "達成済み。#v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!まで維持"
+ },
+ "te_tax_obl_st_maint_2": {
+  "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
+  "ja": "達成済み。#v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!まで維持"
+ },
+ "te_tax_obl_st_maint_3": {
+  "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!",
+  "ja": "達成済み。#v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!まで維持"
+ },
+ "te_tax_obl_st_maint_4": {
+  "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!",
+  "ja": "達成済み。#v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!まで維持"
+ },
+ "te_tax_obl_st_pending": {
+  "en": "Pending: binds if the bill passes",
+  "ja": "保留中：法案が通れば拘束"
+ },
+ "te_tax_obl_st_surplus_1": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_o1_streak')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months in surplus, by #v [Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_mo')|0]#!",
+  "ja": "黒字#v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!か月中#v [Country.MakeScope.ScriptValue('te_tax_view_o1_streak')|0]#!か月、期限は#v [Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_deadline_mo')|0]#!"
+ },
+ "te_tax_obl_st_surplus_2": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_o2_streak')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months in surplus, by #v [Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_mo')|0]#!",
+  "ja": "黒字#v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!か月中#v [Country.MakeScope.ScriptValue('te_tax_view_o2_streak')|0]#!か月、期限は#v [Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_deadline_mo')|0]#!"
+ },
+ "te_tax_obl_st_surplus_3": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_o3_streak')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months in surplus, by #v [Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_mo')|0]#!",
+  "ja": "黒字#v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!か月中#v [Country.MakeScope.ScriptValue('te_tax_view_o3_streak')|0]#!か月、期限は#v [Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_deadline_mo')|0]#!"
+ },
+ "te_tax_obl_st_surplus_4": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_o4_streak')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months in surplus, by #v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!",
+  "ja": "黒字#v [Country.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#!か月中#v [Country.MakeScope.ScriptValue('te_tax_view_o4_streak')|0]#!か月、期限は#v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!"
+ },
+ "te_tax_obl_state_tt": {
+  "en": "Pending: binds only if this revision of the bill passes. Bound: starts when its bill takes effect. Then it must be delivered by its deadline and kept for its term, checked on the 1st of every month. Once in force it can be renegotiated. Breaking it never repeals the bill.",
+  "ja": "保留中：この改訂版の法案が通った場合にのみ拘束されます。拘束中：法案の発効とともに開始します。その後は期限までに達成し、期間中は維持しなければならず、毎月1日に確認されます。発効後は再交渉できます。破っても法案が廃止されることはありません。"
+ },
+ "te_tax_obl_what_bureaucracy": {
+  "en": "No [concept_bureaucracy] deficit",
+  "ja": "[concept_bureaucracy]の赤字なし"
+ },
+ "te_tax_obl_what_fiscal": {
+  "en": "Fixed income above fixed expenses",
+  "ja": "固定収入が固定支出を上回る"
+ },
+ "te_tax_obl_what_inst_1": {
+  "en": "[Country.GetCustom('te_tax_obl_inst_1')] at level #v [Country.MakeScope.ScriptValue('te_tax_view_o1_target')|0]#!",
+  "ja": "[Country.GetCustom('te_tax_obl_inst_1')]をレベル#v [Country.MakeScope.ScriptValue('te_tax_view_o1_target')|0]#!に"
+ },
+ "te_tax_obl_what_inst_2": {
+  "en": "[Country.GetCustom('te_tax_obl_inst_2')] at level #v [Country.MakeScope.ScriptValue('te_tax_view_o2_target')|0]#!",
+  "ja": "[Country.GetCustom('te_tax_obl_inst_2')]をレベル#v [Country.MakeScope.ScriptValue('te_tax_view_o2_target')|0]#!に"
+ },
+ "te_tax_obl_what_inst_3": {
+  "en": "[Country.GetCustom('te_tax_obl_inst_3')] at level #v [Country.MakeScope.ScriptValue('te_tax_view_o3_target')|0]#!",
+  "ja": "[Country.GetCustom('te_tax_obl_inst_3')]をレベル#v [Country.MakeScope.ScriptValue('te_tax_view_o3_target')|0]#!に"
+ },
+ "te_tax_obl_what_inst_4": {
+  "en": "[Country.GetCustom('te_tax_obl_inst_4')] at level #v [Country.MakeScope.ScriptValue('te_tax_view_o4_target')|0]#!",
+  "ja": "[Country.GetCustom('te_tax_obl_inst_4')]をレベル#v [Country.MakeScope.ScriptValue('te_tax_view_o4_target')|0]#!に"
+ },
+ "te_tax_obl_what_none": {
+  "en": "A promise",
+  "ja": "公約"
+ },
+ "te_tax_obl_what_tt": {
+  "en": "What was promised. Reach: something the country did not have when the promise was made. Maintain: something it already had, which it promised to keep. Only what has happened counts: an institution's level is the level it has reached, not the one it is growing to.",
+  "ja": "約束された内容です。達成：約束した時点で国が持っていないもの。維持：すでに持っていて、保つと約束したもの。実際に起きたことだけが数えられます。制度のレベルは、成長途上のレベルではなく、到達済みのレベルです。"
+ },
+ "te_tax_obl_what_wages_high": {
+  "en": "[concept_budget_military_wages] at $expense_level_high$ or lower",
+  "ja": "[concept_budget_military_wages]を$expense_level_high$以下に"
+ },
+ "te_tax_obl_what_wages_low": {
+  "en": "[concept_budget_military_wages] at $expense_level_low$ or lower",
+  "ja": "[concept_budget_military_wages]を$expense_level_low$以下に"
+ },
+ "te_tax_obl_what_wages_medium": {
+  "en": "[concept_budget_military_wages] at $expense_level_medium$ or lower",
+  "ja": "[concept_budget_military_wages]を$expense_level_medium$以下に"
+ },
+ "te_tax_obl_what_wages_very_high": {
+  "en": "[concept_budget_military_wages] at $expense_level_very_high$ or lower",
+  "ja": "[concept_budget_military_wages]を$expense_level_very_high$以下に"
+ },
+ "te_tax_obl_what_wages_very_low": {
+  "en": "[concept_budget_military_wages] at $expense_level_very_low$ or lower",
+  "ja": "[concept_budget_military_wages]を$expense_level_very_low$以下に"
+ },
+ "te_tax_offer_agrel": {
+  "en": "Add a band of agricultural relief.",
+  "ja": "農業税の軽減の段階を追加する。"
+ },
+ "te_tax_offer_cut_cons": {
+  "en": "Raise the $te_tax_inst_cons$ one step less.",
+  "ja": "$te_tax_inst_cons$の引き上げ幅を1段階小さくする。"
+ },
+ "te_tax_offer_cut_div": {
+  "en": "Raise the $te_tax_inst_div$ one step less.",
+  "ja": "$te_tax_inst_div$の引き上げ幅を1段階小さくする。"
+ },
+ "te_tax_offer_cut_head": {
+  "en": "Raise the $te_tax_inst_head$ one step less.",
+  "ja": "$te_tax_inst_head$の引き上げ幅を1段階小さくする。"
+ },
+ "te_tax_offer_cut_land": {
+  "en": "Raise the $te_tax_inst_land$ one step less.",
+  "ja": "$te_tax_inst_land$の引き上げ幅を1段階小さくする。"
+ },
+ "te_tax_offer_cut_wage": {
+  "en": "Raise the $te_tax_inst_wage$ one step less.",
+  "ja": "$te_tax_inst_wage$の引き上げ幅を1段階小さくする。"
+ },
+ "te_tax_offer_none": {
+  "en": "No offer.",
+  "ja": "提案なし。"
+ },
+ "te_tax_offer_prom_bureaucracy": {
+  "en": "Promise to end the [concept_bureaucracy] deficit and keep it ended.",
+  "ja": "[concept_bureaucracy]の赤字を解消し、解消した状態を保つと公約する。"
+ },
+ "te_tax_offer_prom_bureaucracy_maint": {
+  "en": "Promise to keep the [concept_bureaucracy] out of deficit.",
+  "ja": "[concept_bureaucracy]を赤字にしないと公約する。"
+ },
+ "te_tax_offer_prom_fiscal": {
+  "en": "Promise to bring fixed income above fixed expenses and keep it there.",
+  "ja": "固定収入を固定支出より多くし、その状態を保つと公約する。"
+ },
+ "te_tax_offer_prom_fiscal_maint": {
+  "en": "Promise to keep fixed income above fixed expenses.",
+  "ja": "固定収入を固定支出より多く保つと公約する。"
+ },
+ "te_tax_offer_prom_health": {
+  "en": "Promise $institution_health_system$ one level higher than it stands.",
+  "ja": "$institution_health_system$を現在より1レベル高めると公約する。"
+ },
+ "te_tax_offer_prom_health_maint": {
+  "en": "Promise to keep $institution_health_system$ at the level it has reached.",
+  "ja": "$institution_health_system$を到達済みのレベルに保つと公約する。"
+ },
+ "te_tax_offer_prom_schools": {
+  "en": "Promise $institution_schools$ one level higher than it stands.",
+  "ja": "$institution_schools$を現在より1レベル高めると公約する。"
+ },
+ "te_tax_offer_prom_schools_maint": {
+  "en": "Promise to keep $institution_schools$ at the level it has reached.",
+  "ja": "$institution_schools$を到達済みのレベルに保つと公約する。"
+ },
+ "te_tax_open_budget": {
+  "en": "Open Budget",
+  "ja": "予算を開く"
+ },
+ "te_tax_open_budget_tt": {
+  "en": "Opens the Budget panel on its Tax Code tab, which shows these panels.",
+  "ja": "予算パネルの税法典タブを開きます。ここに示したパネルが表示されます。"
+ },
+ "te_tax_open_journal_tt": {
+  "en": "Opens $je_tax_code$ in the journal, which shows these same panels.",
+  "ja": "ジャーナルで$je_tax_code$を開きます。同じパネルが表示されます。"
+ },
+ "te_tax_ov_bill_blocked": {
+  "en": "#R Blocked#!",
+  "ja": "#R 阻害#!"
+ },
+ "te_tax_ov_bill_debating": {
+  "en": "Debating",
+  "ja": "審議中"
+ },
+ "te_tax_ov_bill_head_tt": {
+  "en": "Revision #v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!, from #v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!.",
+  "ja": "改訂#v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!版、#v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!から。"
+ },
+ "te_tax_ov_bill_month": {
+  "en": "#R Month has come#!",
+  "ja": "#R 月が到来#!"
+ },
+ "te_tax_ov_bill_none_tt": {
+  "en": "No bill is under debate. Introducing a draft makes it one.",
+  "ja": "審議中の法案はありません。草案を提出すると審議が始まります。"
+ },
+ "te_tax_ov_bill_offers": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_offers_open')|0]#! offers waiting",
+  "ja": "待機中の提案#v [Country.MakeScope.ScriptValue('te_tax_view_offers_open')|0]#!件"
+ },
+ "te_tax_ov_bill_offers_tt": {
+  "en": "Revision #v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!, from #v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!. #v [Country.MakeScope.ScriptValue('te_tax_view_offers_open')|0]#! [Concept('concept_interest_group','$concept_interest_groups|q$')] have an offer waiting on their card.",
+  "ja": "改訂#v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!版、#v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!から。#v [Country.MakeScope.ScriptValue('te_tax_view_offers_open')|0]#!の[Concept('concept_interest_group','$concept_interest_groups|q$')]のカードに、待機中の提案があります。"
+ },
+ "te_tax_ov_bill_ready": {
+  "en": "#G Can pass#!",
+  "ja": "#G 可決可能#!"
+ },
+ "te_tax_ov_bill_ready_tt": {
+  "en": "Revision #v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!, from #v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!. Every condition for passage is met: committed groups hold #v [Country.MakeScope.ScriptValue('te_tax_view_committed_share')|%0]#! of the clout, more than the [Country.MakeScope.ScriptValue('te_tax_view_passage_share')|%0] it needs.",
+  "ja": "改訂#v [Country.MakeScope.ScriptValue('te_tax_view_bl_rev')|0]#!版、#v [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]#!から。可決の条件はすべて満たされています。賛成を表明した集団が影響力の#v [Country.MakeScope.ScriptValue('te_tax_view_committed_share')|%0]#!を握っており、必要な[Country.MakeScope.ScriptValue('te_tax_view_passage_share')|%0]を上回っています。"
+ },
+ "te_tax_ov_bill_short": {
+  "en": "#R Short of support#!",
+  "ja": "#R 支持不足#!"
+ },
+ "te_tax_ov_code_next": {
+  "en": "Next: #v [Country.MakeScope.ScriptValue('te_tax_view_next_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_next_month_mo')|0]#!",
+  "ja": "次回：#v [Country.MakeScope.ScriptValue('te_tax_view_next_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_next_month_mo')|0]#!"
+ },
+ "te_tax_ov_code_next_tt": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_next_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_next_month_mo')|0]#!, when [Country.GetCustom('te_tax_ov_next_what')]",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_next_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_next_month_mo')|0]#!、[Country.GetCustom('te_tax_ov_next_what')]時"
+ },
+ "te_tax_ov_code_quiet": {
+  "en": "No change due",
+  "ja": "予定された変更なし"
+ },
+ "te_tax_ov_code_tt": {
+  "en": "The code's version rises by one at every change to it: a passed bill taking effect, a temporary rate expiring, the carry-over from the taxation law.\\n\\nNext change: [SelectLocalization( GetScriptedGui('te_tax_show_next_change_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_ov_code_next_tt', 'te_tax_ov_next_change_none' )]\\nLast change: [SelectLocalization( GetScriptedGui('te_tax_show_last_change_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_ov_last_change_value', 'te_tax_none' )]\\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_month'), '(CFixedPoint)-1' ), 'te_tax_ov_snapshot_none_tt', 'te_tax_ov_snapshot_value_tt' )]",
+  "ja": "税法典のバージョンは、変更のたびに1上がります。変更とは、可決された法案の発効、臨時税率の失効、課税法からの引き継ぎです。\\n\\n次の変更：[SelectLocalization( GetScriptedGui('te_tax_show_next_change_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_ov_code_next_tt', 'te_tax_ov_next_change_none' )]\\n前回の変更：[SelectLocalization( GetScriptedGui('te_tax_show_last_change_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_tax_ov_last_change_value', 'te_tax_none' )]\\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_month'), '(CFixedPoint)-1' ), 'te_tax_ov_snapshot_none_tt', 'te_tax_ov_snapshot_value_tt' )]"
+ },
+ "te_tax_ov_code_word": {
+  "en": "Version #v [Country.MakeScope.ScriptValue('te_tax_view_code_version')|0]#!",
+  "ja": "バージョン#v [Country.MakeScope.ScriptValue('te_tax_view_code_version')|0]#!"
+ },
+ "te_tax_ov_draft": {
+  "en": "Draft Reform",
+  "ja": "改革案の起草"
+ },
+ "te_tax_ov_draft_accept": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_tax_view_dr_rebase_count')|0] to accept#!",
+  "ja": "#R 承認待ち：[Country.MakeScope.ScriptValue('te_tax_view_dr_rebase_count')|0]件#!"
+ },
+ "te_tax_ov_draft_blocked": {
+  "en": "#R Blocked#!",
+  "ja": "#R 阻害#!"
+ },
+ "te_tax_ov_draft_head_tt": {
+  "en": "The draft takes effect from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!.",
+  "ja": "草案は#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から発効します。"
+ },
+ "te_tax_ov_draft_none_tt": {
+  "en": "No draft is open. Draft a Reform starts one. A draft changes nothing until it is introduced as a [concept_tax_bill], passes and takes effect.",
+  "ja": "開かれている草案はありません。改革を起草すると草案が作られます。草案は、[concept_tax_bill]として提出され、可決されて発効するまで、何も変更しません。"
+ },
+ "te_tax_ov_draft_open": {
+  "en": "Open",
+  "ja": "公然"
+ },
+ "te_tax_ov_draft_ready": {
+  "en": "Ready",
+  "ja": "準備完了"
+ },
+ "te_tax_ov_draft_ready_tt": {
+  "en": "The draft takes effect from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#! and is ready: introduce it as a [concept_tax_bill], or revise the bill under debate with it.",
+  "ja": "草案は#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から発効し、準備が整っています。[concept_tax_bill]として提出するか、審議中の法案をこの草案で改訂してください。"
+ },
+ "te_tax_ov_draft_rebase_tt": {
+  "en": "The draft takes effect from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!. #R Changed since drafted:#! a passed bill or an outside change moved #v [Country.MakeScope.ScriptValue('te_tax_view_dr_rebase_count')|0]#! of its changes. Accept each at the top of Draft Reform.",
+  "ja": "草案は#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から発効します。#R 起草後に変更あり：#! 可決された法案や外部の変更により、草案の変更のうち#v [Country.MakeScope.ScriptValue('te_tax_view_dr_rebase_count')|0]#!件が動きました。改革案の起草の最上部で、それぞれを承認してください。"
+ },
+ "te_tax_ov_draft_soon": {
+  "en": "#R Too soon#!",
+  "ja": "#R 早すぎる#!"
+ },
+ "te_tax_ov_draft_value": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から"
+ },
+ "te_tax_ov_next_change_none": {
+  "en": "None scheduled",
+  "ja": "予定なし"
+ },
+ "te_tax_ov_next_what_bill": {
+  "en": "a passed bill takes effect",
+  "ja": "可決された法案が発効する"
+ },
+ "te_tax_ov_next_what_none": {
+  "en": "a scheduled change takes effect",
+  "ja": "予定された変更が発効する"
+ },
+ "te_tax_ov_next_what_sunset_cons": {
+  "en": "the temporary consumption tax rate expires",
+  "ja": "臨時の消費税率が失効する"
+ },
+ "te_tax_ov_next_what_sunset_div": {
+  "en": "the temporary dividend tax rate expires",
+  "ja": "臨時の配当税率が失効する"
+ },
+ "te_tax_ov_next_what_sunset_head": {
+  "en": "the temporary head tax expires",
+  "ja": "臨時の人頭税が失効する"
+ },
+ "te_tax_ov_next_what_sunset_land": {
+  "en": "the temporary rural assessment expires",
+  "ja": "臨時の農村評価額が失効する"
+ },
+ "te_tax_ov_next_what_sunset_wage": {
+  "en": "the temporary wage tax rate expires",
+  "ja": "臨時の賃金税率が失効する"
+ },
+ "te_tax_ov_none": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_tax_ov_obl_binding": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#! binding",
+  "ja": "拘束中#v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!件"
+ },
+ "te_tax_ov_obl_due": {
+  "en": "Due #v [Country.MakeScope.ScriptValue('te_tax_view_obl_next_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_obl_next_due_mo')|0]#!",
+  "ja": "期限#v [Country.MakeScope.ScriptValue('te_tax_view_obl_next_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_obl_next_due_mo')|0]#!"
+ },
+ "te_tax_ov_obl_failing": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0] failing#!",
+  "ja": "#R 未達[Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]件#!"
+ },
+ "te_tax_ov_obl_ontrack": {
+  "en": "On track",
+  "ja": "順調"
+ },
+ "te_tax_ov_obl_pending": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#! pending",
+  "ja": "保留中#v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!件"
+ },
+ "te_tax_ov_obligations": {
+  "en": "Promises",
+  "ja": "公約"
+ },
+ "te_tax_ov_obligations_tt": {
+  "en": "The government made these promises to [Concept('concept_interest_group','$concept_interest_groups|q$')] to pass its tax bills. A pending promise binds only if its bill passes. A binding promise is checked on the 1st of every month until it is kept or broken.\\n\\nBinding: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pending: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Failing a check: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!.",
+  "ja": "政府は、税法案を通すために、[Concept('concept_interest_group','$concept_interest_groups|q$')]にこれらの公約を交わしました。保留中の公約は、法案が可決された場合にのみ拘束されます。拘束中の公約は、守られるか破られるまで、毎月1日に確認されます。\\n\\n拘束中：#v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!。保留中：#v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!。確認で未達：#v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!。"
+ },
+ "te_tax_ov_package": {
+  "en": "[Concept('concept_tax_bill','Passed Bill')]",
+  "ja": "[Concept('concept_tax_bill','税法案')]"
+ },
+ "te_tax_ov_package_a_awaiting": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, awaiting",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から、発効待ち"
+ },
+ "te_tax_ov_package_a_conflict": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, #R held: conflict#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から、#R 保留：競合#!"
+ },
+ "te_tax_ov_package_a_missed": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, #R held: missed#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から、#R 保留：期限超過#!"
+ },
+ "te_tax_ov_package_awaiting_tt": {
+  "en": "Passed. It takes effect on the 1st of its month, all at once.",
+  "ja": "可決済み。該当月の1日に、すべてが一度に発効します。"
+ },
+ "te_tax_ov_package_b_awaiting": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, awaiting",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から、発効待ち"
+ },
+ "te_tax_ov_package_b_conflict": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, #R held: conflict#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から、#R 保留：競合#!"
+ },
+ "te_tax_ov_package_b_missed": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, #R held: missed#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から、#R 保留：期限超過#!"
+ },
+ "te_tax_ov_package_conflict_tt": {
+  "en": "The passed bill is held back, and none of it applied. Before the bill could take effect, a change made outside legislation reached a provision it changes. The bill can only be dropped. To enact its terms, pass them again as a new bill.",
+  "ja": "可決された法案は保留され、内容はまったく適用されていません。法案が発効する前に、立法以外の変更が、法案の変更する条項に及びました。法案は破棄するしかありません。その内容を制定するには、新しい法案として改めて可決させてください。"
+ },
+ "te_tax_ov_package_missed_tt": {
+  "en": "The passed bill is held back, and none of it applied. Its month went by before the bill could take effect. If the bill is at most #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, it can be moved to next month. Otherwise it can only be dropped.",
+  "ja": "可決された法案は保留され、内容はまったく適用されていません。法案が発効する前に、該当月が過ぎました。法案の遅れが#v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#!か月以内で、変更対象を後から変えた法案がなければ、翌月に繰り延べることができます。そうでなければ破棄するしかありません。"
+ },
+ "te_tax_ov_passed": {
+  "en": "Passed Bills",
+  "ja": "可決済みの法案"
+ },
+ "te_tax_ov_passed_awaiting": {
+  "en": "Awaiting",
+  "ja": "発効待ち"
+ },
+ "te_tax_ov_passed_fig_a": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から"
+ },
+ "te_tax_ov_passed_fig_b": {
+  "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から"
+ },
+ "te_tax_ov_passed_held": {
+  "en": "#R Held#!",
+  "ja": "#R 保留#!"
+ },
+ "te_tax_ov_passed_held_tt": {
+  "en": "A passed bill is held back, and none of it applies. Passed Bills says why: one whose month went by can be moved to next month, one an outside change reached can only be dropped.",
+  "ja": "可決された法案が保留され、内容はまったく適用されていません。可決済みの法案の欄に理由が示されます。該当月が過ぎた法案は翌月に繰り延べられ、外部の変更が及んだ法案は破棄するしかありません。"
+ },
+ "te_tax_ov_passed_none_tt": {
+  "en": "No passed bill is waiting to take effect.",
+  "ja": "発効を待っている可決済みの法案はありません。"
+ },
+ "te_tax_ov_snapshot_none_tt": {
+  "en": "Economy snapshot: none yet. The first is taken the day after this country's taxes come under the code.",
+  "ja": "経済スナップショット：まだありません。この国の税が税法典の下に入った翌日に、最初のものが作られます。"
+ },
+ "te_tax_ov_snapshot_stale": {
+  "en": ", #R out of date#!",
+  "ja": "、#R 古い情報#!"
+ },
+ "te_tax_ov_snapshot_value_tt": {
+  "en": "Economy snapshot: #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#![SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_current'), '(CFixedPoint)1' ), 'te_tax_empty', 'te_tax_ov_snapshot_stale' )], what the [concept_tax_static_estimate] measures against\\nNet fixed income: @money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_net_fixed')|+K]#! a week\\nNet total income: @money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_net_total')|+K]#! a week\\n[concept_gdp]: @money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_gdp')|K]#!",
+  "ja": "経済スナップショット：#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#![SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_current'), '(CFixedPoint)1' ), 'te_tax_empty', 'te_tax_ov_snapshot_stale' )]、[concept_tax_static_estimate]の比較基準\\n純固定収入：週あたり@money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_net_fixed')|+K]#!\\n純総収入：週あたり@money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_net_total')|+K]#!\\n[concept_gdp]：@money!#v [Country.MakeScope.ScriptValue('te_tax_view_snap_gdp')|K]#!"
+ },
+ "te_tax_pk_a_agrel_pct": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_agrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_agrel_pct')|0]%#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から"
+ },
+ "te_tax_pk_a_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から"
+ },
+ "te_tax_pk_a_cons_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_a_cons_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_a_cons_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_cons_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_succ_rate')|%0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_cons_exp_mo')|0]#!まで、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_succ_rate')|%0]#!に戻る"
+ },
+ "te_tax_pk_a_customs": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_customs_changed')|0]#! levels set from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_customs_changed')|0]#!件の水準を、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から設定"
+ },
+ "te_tax_pk_a_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から"
+ },
+ "te_tax_pk_a_div_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_a_div_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_a_div_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_div_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_succ_rate')|%1]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_div_exp_mo')|0]#!まで、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_succ_rate')|%1]#!に戻る"
+ },
+ "te_tax_pk_a_goods": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_goods_changed')|0]#! goods taxed or exempted from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_goods_changed')|0]#!件の商品を、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から課税または免税"
+ },
+ "te_tax_pk_a_head": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から"
+ },
+ "te_tax_pk_a_head_conflict": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_a_head_missed": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_a_head_sun": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_head_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_succ_rate')|2]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_head_exp_mo')|0]#!まで、その後は@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_succ_rate')|2]#!に戻る"
+ },
+ "te_tax_pk_a_land": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から"
+ },
+ "te_tax_pk_a_land_conflict": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_a_land_missed": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_a_land_sun": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_land_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_succ_rate')|3]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_land_exp_mo')|0]#!まで、その後は@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_succ_rate')|3]#!に戻る"
+ },
+ "te_tax_pk_a_regrel_pct": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_regrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_regrel_pct')|0]%#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から"
+ },
+ "te_tax_pk_a_relief_none": {
+  "en": "None from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!からなし"
+ },
+ "te_tax_pk_a_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から"
+ },
+ "te_tax_pk_a_wage_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_a_wage_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_a_wage_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_wage_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_succ_rate')|%1]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_wage_exp_mo')|0]#!まで、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_succ_rate')|%1]#!に戻る"
+ },
+ "te_tax_pk_b_agrel_pct": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_agrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_agrel_pct')|0]%#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から"
+ },
+ "te_tax_pk_b_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から"
+ },
+ "te_tax_pk_b_cons_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_b_cons_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_b_cons_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_cons_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_succ_rate')|%0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_cons_exp_mo')|0]#!まで、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_succ_rate')|%0]#!に戻る"
+ },
+ "te_tax_pk_b_customs": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_customs_changed')|0]#! levels set from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_customs_changed')|0]#!件の水準を、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から設定"
+ },
+ "te_tax_pk_b_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から"
+ },
+ "te_tax_pk_b_div_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_b_div_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_b_div_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_div_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_succ_rate')|%1]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_div_exp_mo')|0]#!まで、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_succ_rate')|%1]#!に戻る"
+ },
+ "te_tax_pk_b_goods": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_goods_changed')|0]#! goods taxed or exempted from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_goods_changed')|0]#!件の商品を、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から課税または免税"
+ },
+ "te_tax_pk_b_head": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から"
+ },
+ "te_tax_pk_b_head_conflict": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_b_head_missed": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_b_head_sun": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_head_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_succ_rate')|2]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_head_exp_mo')|0]#!まで、その後は@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_succ_rate')|2]#!に戻る"
+ },
+ "te_tax_pk_b_land": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から"
+ },
+ "te_tax_pk_b_land_conflict": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_b_land_missed": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_b_land_sun": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_land_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_succ_rate')|3]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_land_exp_mo')|0]#!まで、その後は@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_succ_rate')|3]#!に戻る"
+ },
+ "te_tax_pk_b_regrel_pct": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_regrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_regrel_pct')|0]%#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から"
+ },
+ "te_tax_pk_b_relief_none": {
+  "en": "None from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!からなし"
+ },
+ "te_tax_pk_b_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から"
+ },
+ "te_tax_pk_b_wage_conflict": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：競合のため発効しません。破棄してください#!"
+ },
+ "te_tax_pk_b_wage_missed": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から — #R 保留：期限超過#!"
+ },
+ "te_tax_pk_b_wage_sun": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, until #v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_wage_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_succ_rate')|%1]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!から#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_wage_exp_mo')|0]#!まで、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_succ_rate')|%1]#!に戻る"
+ },
+ "te_tax_pk_goods_exempt": {
+  "en": "Exempts",
+  "ja": "免税"
+ },
+ "te_tax_pk_goods_taxed": {
+  "en": "Taxes",
+  "ja": "税金"
+ },
+ "te_tax_pk_header": {
+  "en": "Passed Bills",
+  "ja": "可決済みの法案"
+ },
+ "te_tax_pk_release": {
+  "en": "Drop",
+  "ja": "破棄"
+ },
+ "te_tax_pk_reschedule": {
+  "en": "Move to Next Month",
+  "ja": "翌月に繰り延べる"
+ },
+ "te_tax_pol_bar_tt": {
+  "en": "The [concept_clout] of interest groups committed to this revision of the bill (solid) and of those still persuadable (pale green), as a share of every group that is not marginal. Pale red is the share opposed or drawing a red line. The line marks the share passage must exceed.",
+  "ja": "この改訂版の法案に賛成を表明した利益集団（濃い部分）と、まだ説得できる集団（薄い緑）の[concept_clout]が、重要でない集団を除くすべての集団に占める割合です。薄い赤は、反対している、または譲れない一線を示している割合です。線は、可決に超えなければならない割合を示します。"
+ },
+ "te_tax_pol_conditions": {
+  "en": "Conditions for Passage",
+  "ja": "可決の条件"
+ },
+ "te_tax_pol_current": {
+  "en": "Outside Changes",
+  "ja": "外部の変更"
+ },
+ "te_tax_pol_current_changed": {
+  "en": "#R Altered since introduced#!",
+  "ja": "#R 提出後に変更あり#!"
+ },
+ "te_tax_pol_current_ok": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_tax_pol_current_tt": {
+  "en": "A change made outside legislation to a tax the bill changes, since the bill was introduced or last revised. Revise the bill to pass it over the new baseline.",
+  "ja": "法案が提出されて以降、または前回改訂されて以降に、法案が変更する税に対して立法以外で行われた変更です。新しい基準の上で可決させるには、法案を改訂してください。"
+ },
+ "te_tax_pol_debate": {
+  "en": "Debate",
+  "ja": "審議"
+ },
+ "te_tax_pol_debate_done": {
+  "en": "Complete",
+  "ja": "完了"
+ },
+ "te_tax_pol_debate_tt": {
+  "en": "A bill is debated for #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! days after its last revision before it can pass, #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! for a minor bill.",
+  "ja": "法案は、最後の改訂から#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!日間審議されなければ可決できません。軽微な法案は#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#!日間です。"
+ },
+ "te_tax_pol_debate_tt_ni": {
+  "en": "A bill is debated for #v [Country.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! days after its last revision before it can pass, #v [Country.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! for a minor bill.",
+  "ja": "法案は、最後の改訂から#v [Country.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!日間審議されなければ可決できません。軽微な法案は#v [Country.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#!日間です。"
+ },
+ "te_tax_pol_debate_value": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_debate_days_left')|0]#! days left",
+  "ja": "残り#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_debate_days_left')|0]#!日"
+ },
+ "te_tax_pol_debate_value_ni": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_debate_days_left')|0]#! days left",
+  "ja": "残り#v [Country.MakeScope.ScriptValue('te_tax_view_debate_days_left')|0]#!日"
+ },
+ "te_tax_pol_due": {
+  "en": "Takes Effect",
+  "ja": "発効"
+ },
+ "te_tax_pol_due_passed": {
+  "en": "#R [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0] has come#!",
+  "ja": "#R [Country.MakeScope.ScriptValue('te_tax_view_bl_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_bl_due_mo')|0]が到来#!"
+ },
+ "te_tax_pol_due_tt": {
+  "en": "A bill can pass only before the month it takes effect. Once that month comes, move it to the next month.",
+  "ja": "法案は、発効月より前にしか可決できません。その月が来たら、法案を翌月に繰り延べてください。"
+ },
+ "te_tax_pol_est_note": {
+  "en": "Revenue figures on offers are a [concept_tax_static_estimate], against the snapshot of #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!.",
+  "ja": "提案に示された収入額は、#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!のスナップショットを基準とした[concept_tax_static_estimate]です。"
+ },
+ "te_tax_pol_est_note_stale": {
+  "en": "#R Estimate out of date:#! revenue figures on offers use the snapshot of #v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!, from an earlier month, an earlier code or an earlier revision of the bill.",
+  "ja": "#R 推計が古くなっています：#! 提案の収入額は#v [Country.MakeScope.ScriptValue('te_tax_view_snap_month_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_snap_month_mo')|0]#!のスナップショットを使っています。これは前の月、前の税法典、または前の改訂版の法案のものです。"
+ },
+ "te_tax_pol_est_tt": {
+  "en": "A [concept_tax_static_estimate] of one step of the tax, against its rate at the economy snapshot. Relief and goods offers are not estimated.",
+  "ja": "経済スナップショット時点の税率を基準にした、この税1段階分の[concept_tax_static_estimate]です。軽減と商品の提案は推計されません。"
+ },
  "te_tax_pol_force": {
   "en": "Force Through",
   "ja": "強行採決"
+ },
+ "te_tax_pol_groups": {
+  "en": "Interest Groups",
+  "ja": "利益集団"
+ },
+ "te_tax_pol_header": {
+  "en": "Bill Under Debate",
+  "ja": "審議中の法案"
+ },
+ "te_tax_pol_legitimacy": {
+  "en": "Legitimacy",
+  "ja": "正当性"
+ },
+ "te_tax_pol_legitimacy_tt": {
+  "en": "The government's [concept_legitimacy] must be at least this to pass a tax bill.",
+  "ja": "税法案を可決するには、政府の[concept_legitimacy]がこの値以上でなければなりません。"
+ },
+ "te_tax_pol_legitimacy_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_legitimacy')|0]#!, at least #v [Country.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#! needed",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_legitimacy')|0]#!、必要値は#v [Country.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!以上"
+ },
+ "te_tax_pol_met": {
+  "en": "#G Met#!",
+  "ja": "#G 達成#!"
+ },
+ "te_tax_pol_pass": {
+  "en": "Pass",
+  "ja": "可決"
+ },
+ "te_tax_pol_reschedule": {
+  "en": "Move to Next Month",
+  "ja": "翌月に繰り延べる"
+ },
+ "te_tax_pol_revise": {
+  "en": "Revise Bill",
+  "ja": "法案を改訂"
+ },
+ "te_tax_pol_slot": {
+  "en": "Waiting Bills",
+  "ja": "待機中の法案"
+ },
+ "te_tax_pol_slot_free": {
+  "en": "Room for this one",
+  "ja": "空きあり"
+ },
+ "te_tax_pol_slot_full": {
+  "en": "#R Two already waiting#!",
+  "ja": "#R すでに2件が待機中#!"
+ },
+ "te_tax_pol_slot_tt": {
+  "en": "At most two passed bills can wait to take effect at once.",
+  "ja": "発効を待てる可決済みの法案は、同時に最大2件です。"
+ },
+ "te_tax_pol_support": {
+  "en": "Committed Clout",
+  "ja": "賛成を表明した影響力"
+ },
+ "te_tax_pol_support_tt": {
+  "en": "Groups committed to this revision must hold more than this share of the [concept_clout] of every group that is not marginal.",
+  "ja": "この改訂版に賛成を表明した集団が、重要でない集団を除くすべての集団の[concept_clout]のうち、この割合を超えて握っていなければなりません。"
+ },
+ "te_tax_pol_threshold_tt": {
+  "en": "Passage needs more than #v [Country.MakeScope.ScriptValue('te_tax_passage_share')|%0]#! of the clout of the groups that are not marginal.",
+  "ja": "可決には、重要でない集団を除いた集団の影響力の#v [Country.MakeScope.ScriptValue('te_tax_passage_share')|%0]#!超が必要です。"
+ },
+ "te_tax_pol_unmet": {
+  "en": "#R Not met#!",
+  "ja": "#R 未達成#!"
+ },
+ "te_tax_pol_withdraw": {
+  "en": "Withdraw",
+  "ja": "撤回"
+ },
+ "te_tax_relief_ag_1": {
+  "en": "Agricultural Tax Relief 25%",
+  "ja": "農業税の軽減25%"
+ },
+ "te_tax_relief_ag_1_desc": {
+  "en": "The tax code lowers the wage tax paid by workers in agricultural buildings by a quarter.",
+  "ja": "税法典により、農業施設で働く労働者が納める賃金税が4分の1軽減されます。"
+ },
+ "te_tax_relief_ag_2": {
+  "en": "Agricultural Tax Relief 50%",
+  "ja": "農業税の軽減50%"
+ },
+ "te_tax_relief_ag_2_desc": {
+  "en": "The tax code halves the wage tax paid by workers in agricultural buildings.",
+  "ja": "税法典により、農業施設で働く労働者が納める賃金税が半減します。"
+ },
+ "te_tax_relief_region_1": {
+  "en": "Regional Tax Relief 25%",
+  "ja": "地域税の軽減25%"
+ },
+ "te_tax_relief_region_1_desc": {
+  "en": "The tax code names this state for regional relief. Every tax collected from its pops is lowered by a quarter.",
+  "ja": "税法典がこの州を地域軽減の対象に指定しています。この州のPOPから徴収するすべての税が4分の1軽減されます。"
+ },
+ "te_tax_relief_region_2": {
+  "en": "Regional Tax Relief 50%",
+  "ja": "地域税の軽減50%"
+ },
+ "te_tax_relief_region_2_desc": {
+  "en": "The tax code names this state for regional relief. Every tax collected from its pops is halved.",
+  "ja": "税法典がこの州を地域軽減の対象に指定しています。この州のPOPから徴収するすべての税が半減します。"
+ },
+ "te_tax_rv_accept": {
+  "en": "Accept",
+  "ja": "受け入れる"
+ },
+ "te_tax_rv_agrel": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_pct')|0]%#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から"
+ },
+ "te_tax_rv_agrel_benefit": {
+  "en": "Workers in agricultural buildings, on their wage tax only.",
+  "ja": "農業施設で働く労働者。対象は賃金税のみ。"
+ },
+ "te_tax_rv_agrel_forgoes": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_pct')|0]%#! of the wage tax those workers would pay, against #v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_base_pct')|0]%#! under existing law.",
+  "ja": "これらの労働者が納める賃金税の#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_pct')|0]%#!（現行法では#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_base_pct')|0]%#!）。"
+ },
+ "te_tax_rv_agrel_law": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_base_pct')|0]%#! in #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_base_pct')|0]%#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!"
+ },
+ "te_tax_rv_bill": {
+  "en": "With This Bill",
+  "ja": "この法案の場合"
+ },
+ "te_tax_rv_bill_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_rate')|%0]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から"
+ },
+ "te_tax_rv_bill_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から"
+ },
+ "te_tax_rv_bill_head": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_rate')|2]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から"
+ },
+ "te_tax_rv_bill_land": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_rate')|3]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から"
+ },
+ "te_tax_rv_bill_sun_cons": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_succ_rate')|%0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_mo')|0]#!に失効し、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_succ_rate')|%0]#!に戻る"
+ },
+ "te_tax_rv_bill_sun_div": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_succ_rate')|%1]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_mo')|0]#!に失効し、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_succ_rate')|%1]#!に戻る"
+ },
+ "te_tax_rv_bill_sun_head": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_succ_rate')|2]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_mo')|0]#!に失効し、その後は@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_succ_rate')|2]#!に戻る"
+ },
+ "te_tax_rv_bill_sun_land": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_mo')|0]#!, then reverts to @money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_succ_rate')|3]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_mo')|0]#!に失効し、その後は@money!#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_succ_rate')|3]#!に戻る"
+ },
+ "te_tax_rv_bill_sun_wage": {
+  "en": "Expires #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!, then reverts to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_succ_rate')|%1]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!に失効し、その後は#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_succ_rate')|%1]#!に戻る"
+ },
+ "te_tax_rv_bill_tt": {
+  "en": "This value is what the bill would make of the tax from the month it takes effect, and until then it changes nothing. A temporary change reverts to the rate beneath it. That rate is the one existing law would then have.",
+  "ja": "この値は、発効月以降に法案がその税をどうするかを示しており、それまでは何も変わりません。臨時の変更は、その下にある税率に戻ります。その税率とは、その時点で現行法が定める税率です。"
+ },
+ "te_tax_rv_bill_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_rate')|%1]#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から"
+ },
+ "te_tax_rv_cu_blocked_exp": {
+  "en": "Exports blocked by a treaty or the tariff cooldown: the level the code set did not take, and the code took the market's instead. The bill may meet the same block.",
+  "ja": "輸出は条約または関税のクールダウンで阻まれています。税法典が設定した水準は適用されず、代わりに市場の水準が採用されました。法案も同じ阻害に遭う可能性があります。"
+ },
+ "te_tax_rv_cu_blocked_imp": {
+  "en": "Imports blocked by a treaty or the tariff cooldown: the level the code set did not take, and the code took the market's instead. The bill may meet the same block.",
+  "ja": "輸入は条約または関税のクールダウンで阻まれています。税法典が設定した水準は適用されず、代わりに市場の水準が採用されました。法案も同じ阻害に遭う可能性があります。"
+ },
+ "te_tax_rv_cu_exp": {
+  "en": "exports",
+  "ja": "輸出"
+ },
+ "te_tax_rv_cu_imp": {
+  "en": "imports",
+  "ja": "輸入"
+ },
+ "te_tax_rv_customs_dropped": {
+  "en": "Customs changes dropped: the country no longer owns its market, so the market's owner sets every tariff level. The draft's other changes stand.",
+  "ja": "関税の変更は破棄されました。この国はもはや自国の市場を所有しておらず、すべての関税水準は市場の所有国が設定します。草案のその他の変更は有効です。"
+ },
+ "te_tax_rv_customs_header": {
+  "en": "Customs",
+  "ja": "関税"
+ },
+ "te_tax_rv_customs_intro": {
+  "en": "Each level the bill changes: existing law's in the month the bill takes effect, then the bill's. The market's levels change from that month, when the code sets them.",
+  "ja": "法案が変更する各水準です。法案の発効月の現行法の水準、続いて法案の水準を示します。市場の水準は、税法典が設定するその月から変わります。"
+ },
+ "te_tax_rv_good_taxed": {
+  "en": "Taxed from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から課税"
+ },
+ "te_tax_rv_good_untaxed": {
+  "en": "Exempt from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から免税"
+ },
+ "te_tax_rv_goods_benefit": {
+  "en": "Pops who buy a good the bill stops taxing pay less for it. Pops who buy a good the bill starts taxing pay more for it. Staples weigh most with the interest groups, and luxuries weigh least.",
+  "ja": "法案が課税をやめる商品を買うPOPは、その商品の支払いが減ります。法案が課税を始める商品を買うPOPは、その商品の支払いが増えます。利益集団にとって最も重いのは必需品で、最も軽いのは贅沢品です。"
+ },
+ "te_tax_rv_goods_bill": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_count')|0]#! goods taxed from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_count')|0]#!件の商品を、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から課税"
+ },
+ "te_tax_rv_goods_forgoes": {
+  "en": "The consumption tax on each good the bill stops taxing, at the consumption tax rate in force.",
+  "ja": "法案が課税をやめる各商品に対する消費税で、現在有効な消費税率によるものです。"
+ },
+ "te_tax_rv_goods_law": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_base_count')|0]#! goods taxed",
+  "ja": "課税対象の商品#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_base_count')|0]#!件"
+ },
+ "te_tax_rv_header": {
+  "en": "Review the Draft",
+  "ja": "草案の確認"
+ },
+ "te_tax_rv_law": {
+  "en": "Existing Law",
+  "ja": "現行法"
+ },
+ "te_tax_rv_law_tt": {
+  "en": "What the tax will be without this bill: its rate now, a temporary rate's expiry, and passed bills waiting to change it.",
+  "ja": "この法案がない場合の税の姿です。現在の税率、臨時の税率の失効、およびその税を変更しようと待機している可決済みの法案を含みます。"
+ },
+ "te_tax_rv_nothing": {
+  "en": "The draft changes nothing yet.",
+  "ja": "草案はまだ何も変更していません。"
+ },
+ "te_tax_rv_now_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_rate')|%0]#! now",
+  "ja": "現在#v [Country.MakeScope.ScriptValue('te_tax_view_en_cons_rate')|%0]#!"
+ },
+ "te_tax_rv_now_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_div_rate')|%1]#! now",
+  "ja": "現在#v [Country.MakeScope.ScriptValue('te_tax_view_en_div_rate')|%1]#!"
+ },
+ "te_tax_rv_now_head": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_rate')|2]#! now",
+  "ja": "現在@money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_head_rate')|2]#!"
+ },
+ "te_tax_rv_now_land": {
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_rate')|3]#! now",
+  "ja": "現在@money!#v [Country.MakeScope.ScriptValue('te_tax_view_en_land_rate')|3]#!"
+ },
+ "te_tax_rv_now_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_rate')|%1]#! now",
+  "ja": "現在#v [Country.MakeScope.ScriptValue('te_tax_view_en_wage_rate')|%1]#!"
+ },
+ "te_tax_rv_passed": {
+  "en": "Passed Bill",
+  "ja": "可決済みの法案"
+ },
+ "te_tax_rv_passed_tt": {
+  "en": "A passed bill. Unless its line says it is held back, it takes effect on the 1st of its month. One that takes effect in this bill's month or later loses its change to this tax to this bill when this bill passes.",
+  "ja": "可決済みの法案です。行に保留と示されていない限り、該当月の1日に発効します。この法案の月、またはそれ以降に発効する法案は、この法案が可決されると、この税に対する変更をこの法案に譲ることになります。"
+ },
+ "te_tax_rv_rebase_cons": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_cons$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "ja": "草案が$te_tax_inst_cons$を変更した後で、可決された法案か立法以外の変更によって、その税が変わりました。草案を提出するには、新しい基準を承認してください。草案は自らの税率を保ちます。"
+ },
+ "te_tax_rv_rebase_customs": {
+  "en": "A passed bill or a market change moved the customs levels this draft changes.",
+  "ja": "可決された法案か市場の変化によって、この草案が変更する関税水準が動きました。"
+ },
+ "te_tax_rv_rebase_div": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_div$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "ja": "草案が$te_tax_inst_div$を変更した後で、可決された法案か立法以外の変更によって、その税が変わりました。草案を提出するには、新しい基準を承認してください。草案は自らの税率を保ちます。"
+ },
+ "te_tax_rv_rebase_goods": {
+  "en": "A passed bill or a change made outside legislation has altered the taxed goods since the draft changed them. Accept the new baseline to introduce the draft. The draft keeps its own goods.",
+  "ja": "草案が課税対象の商品を変更した後で、可決された法案か立法以外の変更によって、課税対象の商品が変わりました。草案を提出するには、新しい基準を承認してください。草案は自らの商品を保ちます。"
+ },
+ "te_tax_rv_rebase_head": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_head$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "ja": "草案が$te_tax_inst_head$を変更した後で、可決された法案か立法以外の変更によって、その税が変わりました。草案を提出するには、新しい基準を承認してください。草案は自らの税率を保ちます。"
+ },
+ "te_tax_rv_rebase_header": {
+  "en": "Changed Since Drafted",
+  "ja": "起草後の変更"
+ },
+ "te_tax_rv_rebase_land": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_land$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "ja": "草案が$te_tax_inst_land$を変更した後で、可決された法案か立法以外の変更によって、その税が変わりました。草案を提出するには、新しい基準を承認してください。草案は自らの税率を保ちます。"
+ },
+ "te_tax_rv_rebase_relief": {
+  "en": "A passed bill or a change made outside legislation has altered relief since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own relief.",
+  "ja": "草案が軽減を変更した後で、可決された法案か立法以外の変更によって、軽減が変わりました。草案を提出するには、新しい基準を承認してください。草案は自らの軽減を保ちます。"
+ },
+ "te_tax_rv_rebase_wage": {
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_wage$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "ja": "草案が$te_tax_inst_wage$を変更した後で、可決された法案か立法以外の変更によって、その税が変わりました。草案を提出するには、新しい基準を承認してください。草案は自らの税率を保ちます。"
+ },
+ "te_tax_rv_regrel": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!から"
+ },
+ "te_tax_rv_regrel_benefit": {
+  "en": "Every pop in the named states, on every tax collected from them.",
+  "ja": "指定された州のすべてのPOP。その州から徴収するすべての税が対象。"
+ },
+ "te_tax_rv_regrel_forgoes": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#! of all taxes collected in the named states, against #v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_base_pct')|0]%#! under existing law. Each state shows what it collects now.",
+  "ja": "指定された州で徴収されるすべての税の#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#!（現行法では#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_base_pct')|0]%#!）。各州の現在の徴収額が示されます。"
+ },
+ "te_tax_rv_regrel_law": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_base_pct')|0]%#! in #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_base_pct')|0]%#!、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!"
+ },
+ "te_tax_rv_regrel_state": {
+  "en": "[State.GetName]: [State.GetPopulationSize|Kv] pops, #variable @money![State.GetTaxationRevenue|K]#! a week in taxes",
+  "ja": "[State.GetName]：[State.GetPopulationSize|Kv]のPOP、税収は週あたり#variable @money![State.GetTaxationRevenue|K]#!"
+ },
+ "te_tax_rv_regrel_state_est": {
+  "en": "[State.GetName]: [State.GetPopulationSize|Kv] pops, #variable @money![State.GetTaxationRevenue|K]#! a week in taxes, @money!#v [Multiply_CFixedPoint( State.GetTaxationRevenue, State.MakeScope.ScriptValue('te_tax_view_est_regrel_state') )|+K]#! with this bill (static estimate)",
+  "ja": "[State.GetName]：[State.GetPopulationSize|Kv]のPOP、税収は週あたり#variable @money![State.GetTaxationRevenue|K]#!、この法案では@money!#v [Multiply_CFixedPoint( State.GetTaxationRevenue, State.MakeScope.ScriptValue('te_tax_view_est_regrel_state') )|+K]#!（静的推計）"
  },
  "te_tax_rv_relief_benefit": {
   "en": "Benefits",
@@ -83,8 +1975,872 @@
   "en": "Forgoes",
   "ja": "放棄"
  },
+ "te_tax_spectrum_auction_desc": {
+  "en": "Selling the airwaves to the highest bidders has cost the government public trust.",
+  "ja": "電波を最高入札者に売ったことで、政府は国民の信頼を損ないました。"
+ },
+ "te_tax_spectrum_auction_proceeds": {
+  "en": "Spectrum Auction Proceeds",
+  "ja": "周波数オークションの収入"
+ },
+ "te_tax_spectrum_auction_proceeds_desc": {
+  "en": "Payments from the carriers that won the spectrum auction.",
+  "ja": "周波数オークションを落札した通信事業者からの支払いです。"
+ },
+ "te_tax_sum_accept": {
+  "en": "Changes to Accept",
+  "ja": "承認すべき変更"
+ },
+ "te_tax_sum_accept_tt": {
+  "en": "A passed bill or a change made outside legislation moved these provisions since the draft changed them. Accept each under Changed Since Drafted, at the top of Draft Reform, before the draft can be introduced. The draft keeps its own values.",
+  "ja": "草案が変更した後で、可決された法案か立法以外の変更により、これらの条項が動きました。草案を提出する前に、改革案の起草の最上部にある「起草後の変更」で、それぞれを承認してください。草案は自らの値を保ちます。"
+ },
+ "te_tax_sum_changes": {
+  "en": "Changes",
+  "ja": "変更"
+ },
+ "te_tax_sum_changes_tt": {
+  "en": "How many taxes, taxed goods and reliefs the draft changes.",
+  "ja": "草案が変更する税、課税対象の商品、軽減の数です。"
+ },
+ "te_tax_sum_changes_value": {
+  "en": "Taxes #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_provisions')|0]#!, goods #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_goods_changed')|0]#!, relief #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_relief_changed')|0]#!",
+  "ja": "税#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_provisions')|0]#!、商品#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_goods_changed')|0]#!、軽減#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_relief_changed')|0]#!"
+ },
+ "te_tax_sum_class": {
+  "en": "Bill Class",
+  "ja": "法案の区分"
+ },
+ "te_tax_sum_class_tt": {
+  "en": "A minor bill changes at most two taxes, each by at most two steps, and no goods or relief. It is debated for #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! days instead of #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!.",
+  "ja": "軽微な法案は、変更する税が最大2つで、それぞれ最大2段階まで、商品や軽減は変更しません。審議期間は#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#!日ではなく#v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#!日です。"
+ },
+ "te_tax_sum_customs": {
+  "en": "Customs Levels",
+  "ja": "関税水準"
+ },
+ "te_tax_sum_customs_tt": {
+  "en": "How many import and export levels the draft changes.",
+  "ja": "草案が変更する輸入・輸出水準の数です。"
+ },
+ "te_tax_sum_discard": {
+  "en": "Discard",
+  "ja": "破棄"
+ },
+ "te_tax_sum_due": {
+  "en": "Takes Effect",
+  "ja": "発効"
+ },
+ "te_tax_sum_due_soon": {
+  "en": "#R A bill introduced today could not pass before this month. Choose a later month, or move the bill to the next month once this one comes.#!",
+  "ja": "#R 今日提出した法案は、この月より前に可決できません。もっと後の月を選ぶか、この月が来てから法案を翌月に繰り延べてください。#!"
+ },
+ "te_tax_sum_due_tt": {
+  "en": "The month the draft takes effect, and the earliest it can have if it is introduced today: a bill can pass only before its month comes, and only once its debate is over.",
+  "ja": "草案が発効する月と、今日提出した場合に最も早く設定できる月です。法案は、その月が来る前で、審議が終わってからでなければ可決できません。"
+ },
+ "te_tax_sum_due_value": {
+  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!, earliest #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_earliest_month_y')|0].[GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_earliest_month_mo')|0]#!",
+  "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!、最短#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_earliest_month_y')|0].[GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_earliest_month_mo')|0]#!"
+ },
+ "te_tax_sum_introduce": {
+  "en": "Introduce",
+  "ja": "提出"
+ },
+ "te_tax_sum_major": {
+  "en": "Major, #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_debate_days')|0]#! days of debate",
+  "ja": "重要、審議#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_debate_days')|0]#!日"
+ },
+ "te_tax_sum_minor": {
+  "en": "Minor, #v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_debate_days')|0]#! days of debate",
+  "ja": "軽微、審議#v [GetPlayer.MakeScope.ScriptValue('te_tax_view_dr_debate_days')|0]#!日"
+ },
+ "te_tax_sum_revenue": {
+  "en": "Revenue",
+  "ja": "収入"
+ },
+ "te_tax_sum_revenue_lines_tt": {
+  "en": "Change a week by Budget line, against existing law:\\n$te_tax_est_ch_income$: @money![Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') )|+=K]\\n$te_tax_est_ch_dividends$: @money![Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') )|+=K]\\n$te_tax_est_ch_poll$: @money![Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') )|+=K][SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_shared'), '(CFixedPoint)1' ), 'te_tax_sum_revenue_poll_hi', 'te_tax_empty' )]\\n$te_tax_est_ch_consumption$: @money![Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') )|+=K]\\nA line with no current base counts as no change.",
+  "ja": "現行法と比べた、予算項目別の週あたりの変化：\\n$te_tax_est_ch_income$：@money![Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') )|+=K]\\n$te_tax_est_ch_dividends$：@money![Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') )|+=K]\\n$te_tax_est_ch_poll$：@money![Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') )|+=K][SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_shared'), '(CFixedPoint)1' ), 'te_tax_sum_revenue_poll_hi', 'te_tax_empty' )]\\n$te_tax_est_ch_consumption$：@money![Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') )|+=K]\\n現在の基準がない項目は、変化なしとして数えます。"
+ },
+ "te_tax_sum_revenue_none": {
+  "en": "Not estimated",
+  "ja": "推計なし"
+ },
+ "te_tax_sum_revenue_partial": {
+  "en": "@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K] a week, in part",
+  "ja": "週あたり@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K]（一部のみ）"
+ },
+ "te_tax_sum_revenue_poll_hi": {
+  "en": " to @money![Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_hi') )|+=K]",
+  "ja": "〜@money![Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_hi') )|+=K]"
+ },
+ "te_tax_sum_revenue_range": {
+  "en": "@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K] to @money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_hi') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K] a week",
+  "ja": "週あたり@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K]〜@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_hi') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K]"
+ },
+ "te_tax_sum_revenue_tt": {
+  "en": "What the draft does to the taxes collected each week: the sum of the review's Revenue Estimate, a [concept_tax_static_estimate] at today's economy.",
+  "ja": "草案が週ごとの税収に与える影響です。確認欄の収入推計の合計で、現在の経済に基づく[concept_tax_static_estimate]です。"
+ },
+ "te_tax_sum_revenue_value": {
+  "en": "@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K] a week",
+  "ja": "週あたり@money![Add_CFixedPoint( Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetIncomeTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_income_delta') ), Multiply_CFixedPoint( GetPlayer.PredictDividendsTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_dividends_delta') ) ), Add_CFixedPoint( Multiply_CFixedPoint( GetPlayer.GetPollTaxIncome, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_poll_delta_lo') ), Multiply_CFixedPoint( GetPlayer.PredictConsumptionTaxes, GetPlayer.MakeScope.ScriptValue('te_tax_view_est_consumption_delta') ) ) )|+=K]"
+ },
+ "te_tax_sum_review": {
+  "en": "Review",
+  "ja": "確認"
+ },
+ "te_tax_sum_review_hide": {
+  "en": "Hide Review",
+  "ja": "確認を隠す"
+ },
+ "te_tax_sum_review_tt": {
+  "en": "Shows each change in the draft against the timeline of existing law.",
+  "ja": "草案の各変更を、現行法の時系列と比べて表示します。"
+ },
+ "te_tax_sum_revise": {
+  "en": "Revise Bill",
+  "ja": "法案を改訂"
+ },
  "te_tax_tab": {
   "en": "Tax Code",
   "ja": "税法典"
+ },
+ "te_tax_tab_full_tt": {
+  "en": "The enacted tax code, the bills that would change it and its history.",
+  "ja": "制定済みの税法典、それを変更する法案、およびその履歴です。"
+ },
+ "te_tax_tab_light_tt": {
+  "en": "The taxes in force and the range your taxation law allows each.",
+  "ja": "現在有効な税と、課税法が各税に認める範囲です。"
+ },
+ "te_tax_tab_locked_tt": {
+  "en": "#b $te_tax_tab$#!\\nNot open yet. It opens once:\\n",
+  "ja": "#b $te_tax_tab$#!\\nまだ開放されていません。次の条件を満たすと開放されます：\\n"
+ },
+ "te_tax_tt_bill_open": {
+  "en": "A tax bill is under debate.",
+  "ja": "税法案が審議中です。"
+ },
+ "te_tax_tt_cmd_accept_offer": {
+  "en": "Accepts the offer. The bill becomes a new revision: debate starts again, every interest group's commitment is released and weighed afresh, and the promises already accepted under this bill stay on it.",
+  "ja": "提案を受け入れます。法案は新しい改訂版となり、審議が最初からやり直されます。各利益集団の賛成表明は解除されて改めて評価され、この法案のもとで既に受け入れた公約は引き続き有効です。"
+ },
+ "te_tax_tt_cmd_draft_customs_down": {
+  "en": "Lowers this level by one step in the draft: a lower tariff, or a larger subsidy.",
+  "ja": "草案でこの水準を1段階下げます。関税の引き下げ、または助成金の増額になります。"
+ },
+ "te_tax_tt_cmd_draft_customs_revert": {
+  "en": "Takes this level out of the draft. A bill made from it would leave the level as it is.",
+  "ja": "この水準を草案から外します。これに基づく法案は、この水準を現状のまま残します。"
+ },
+ "te_tax_tt_cmd_draft_customs_up": {
+  "en": "Raises this level by one step in the draft: a smaller subsidy, or a higher tariff.",
+  "ja": "草案でこの水準を1段階上げます。助成金の減額、または関税の引き上げになります。"
+ },
+ "te_tax_tt_cmd_draft_discard": {
+  "en": "Discards the draft and every change made in it, which cannot be recovered. The tax code and any bill under debate stay as they are.",
+  "ja": "草案と、そこで行ったすべての変更を破棄します。元に戻すことはできません。税法典と審議中の法案は現状のままです。"
+ },
+ "te_tax_tt_cmd_draft_due_earlier": {
+  "en": "Moves the month the draft takes effect one month earlier.",
+  "ja": "草案が発効する月を1か月早めます。"
+ },
+ "te_tax_tt_cmd_draft_due_later": {
+  "en": "Moves the month the draft takes effect one month later.",
+  "ja": "草案が発効する月を1か月遅らせます。"
+ },
+ "te_tax_tt_cmd_draft_good": {
+  "en": "Changes whether the draft taxes this good. Pressed again, the draft leaves the good as it is.",
+  "ja": "草案がこの商品に課税するかどうかを切り替えます。もう一度押すと、草案はこの商品を現状のまま残します。"
+ },
+ "te_tax_tt_cmd_draft_new": {
+  "en": "Opens a draft reform of the tax code, copied from the bill under debate if there is one. No tax changes until a bill passes and takes effect.",
+  "ja": "税法典の改革草案を開きます。審議中の法案があれば、それを写し取ります。法案が可決されて発効するまで、税は何も変わりません。"
+ },
+ "te_tax_tt_cmd_draft_rebase": {
+  "en": "Accepts the change to this part of the code. The draft keeps its own value.",
+  "ja": "税法典のこの部分への変更を承認します。草案は自らの値を保ちます。"
+ },
+ "te_tax_tt_cmd_draft_relief_choose": {
+  "en": "Takes regional relief into the draft as existing law has it, with the states it names, and lists your incorporated states to name from. Pressed again, it updates the list.",
+  "ja": "現行法の地域軽減を、指定されている州とともに草案に取り込み、指定できる編入州の一覧を表示します。もう一度押すと一覧が更新されます。"
+ },
+ "te_tax_tt_cmd_draft_relief_down": {
+  "en": "Lowers this relief by 25% in the draft. At none, regional relief names no state.",
+  "ja": "草案でこの軽減を25%下げます。ゼロになると、地域軽減はどの州も指定しません。"
+ },
+ "te_tax_tt_cmd_draft_relief_max": {
+  "en": "Sets this relief to 50% in the draft.",
+  "ja": "草案でこの軽減を50%にします。"
+ },
+ "te_tax_tt_cmd_draft_relief_none": {
+  "en": "Sets this relief to none in the draft. Regional relief then names no state.",
+  "ja": "草案でこの軽減をなしにします。その場合、地域軽減はどの州も指定しません。"
+ },
+ "te_tax_tt_cmd_draft_relief_revert": {
+  "en": "Takes this relief out of the draft. A bill made from it would leave the relief, and any states it names, as they are.",
+  "ja": "この軽減を草案から外します。これに基づく法案は、軽減と指定された州を現状のまま残します。"
+ },
+ "te_tax_tt_cmd_draft_relief_state": {
+  "en": "Names this state for regional relief in the draft, or drops it if the draft names it already.",
+  "ja": "草案でこの州を地域軽減の対象に指定します。草案がすでに指定している場合は外します。"
+ },
+ "te_tax_tt_cmd_draft_relief_up": {
+  "en": "Raises this relief by 25% in the draft.",
+  "ja": "草案でこの軽減を25%上げます。"
+ },
+ "te_tax_tt_cmd_draft_step_down": {
+  "en": "Lowers this tax by one step in the draft.",
+  "ja": "草案でこの税を1段階下げます。"
+ },
+ "te_tax_tt_cmd_draft_step_max": {
+  "en": "Sets this tax to its highest rate in the draft.",
+  "ja": "草案でこの税を最高税率にします。"
+ },
+ "te_tax_tt_cmd_draft_step_min": {
+  "en": "Sets this tax to zero in the draft.",
+  "ja": "草案でこの税をゼロにします。"
+ },
+ "te_tax_tt_cmd_draft_step_revert": {
+  "en": "Takes this tax out of the draft. A bill made from it would leave the tax as it is.",
+  "ja": "この税を草案から外します。これに基づく法案は、この税を現状のまま残します。"
+ },
+ "te_tax_tt_cmd_draft_step_up": {
+  "en": "Raises this tax by one step in the draft.",
+  "ja": "草案でこの税を1段階上げます。"
+ },
+ "te_tax_tt_cmd_draft_sunset_down": {
+  "en": "Brings this change's expiry forward. Below 6 months it becomes permanent.",
+  "ja": "この変更の失効時期を早めます。6か月を下回ると恒久になります。"
+ },
+ "te_tax_tt_cmd_draft_sunset_up": {
+  "en": "Pushes this change's expiry back. A permanent change gets an expiry 6 months after it takes effect.",
+  "ja": "この変更の失効時期を遅らせます。恒久の変更には、発効から6か月後の失効時期が設定されます。"
+ },
+ "te_tax_tt_cmd_force_through": {
+  "en": "Passes the bill by [concept_legislative_override_capacity], without a committed majority, and lowers [concept_judicial_independence] by 10.",
+  "ja": "賛成を表明した過半数がなくても、[concept_legislative_override_capacity]を使って法案を可決し、[concept_judicial_independence]を10下げます。"
+ },
+ "te_tax_tt_cmd_introduce": {
+  "en": "Introduces the draft as a tax bill. Debate starts, and each interest group decides whether to commit to it. No tax changes until the bill passes and takes effect.",
+  "ja": "草案を税法案として提出します。審議が始まり、各利益集団が賛成するかどうかを決めます。法案が可決されて発効するまで、税は何も変わりません。"
+ },
+ "te_tax_tt_cmd_obl_renegotiate": {
+  "en": "Releases the government from the promise. The group trusts the government a step less. Nothing already done is undone.",
+  "ja": "政府を公約から解放します。集団は政府への信頼を1段階失います。すでに行ったことは元に戻りません。"
+ },
+ "te_tax_tt_cmd_package_release": {
+  "en": "Drops the passed bill, making room for another to wait. Nothing it would have changed takes effect. To enact its terms, pass them again as a new bill.",
+  "ja": "可決済みの法案を破棄し、別の法案が待機できる空きを作ります。法案が変更するはずだったものは何も発効しません。その内容を制定するには、新しい法案として改めて可決させてください。"
+ },
+ "te_tax_tt_cmd_package_reschedule": {
+  "en": "The passed bill takes effect next month instead. Its expiry dates stay as approved.",
+  "ja": "可決済みの法案が、代わりに翌月に発効します。失効日は承認されたとおりです。"
+ },
+ "te_tax_tt_cmd_pass": {
+  "en": "Passes the bill. It takes effect on the 1st of its month ([concept_tax_commencement]) and replaces any change a passed bill had scheduled for the same provisions in or after that month.",
+  "ja": "法案を可決します。該当月の1日（[concept_tax_commencement]）に発効し、その月以降の同じ条項について可決済みの法案が予定していた変更を置き換えます。"
+ },
+ "te_tax_tt_cmd_reschedule": {
+  "en": "Moves the month the bill takes effect to next month. Interest groups keep their commitments.",
+  "ja": "法案の発効月を翌月に移します。利益集団の賛成表明は保たれます。"
+ },
+ "te_tax_tt_cmd_revise": {
+  "en": "Replaces the bill with the draft. Every interest group's commitment is released and debate starts again.",
+  "ja": "法案を草案で置き換えます。すべての利益集団の賛成表明が解除され、審議が最初からやり直されます。"
+ },
+ "te_tax_tt_cmd_withdraw": {
+  "en": "Withdraws the bill. Every interest group's commitment to it and every day of its debate are lost. A bill introduced later starts over. An open draft is kept. The tax code and the bills already passed stay as they are.",
+  "ja": "法案を撤回します。各利益集団の賛成表明と、審議に費やした日数はすべて失われます。後で提出した法案は最初からやり直しです。開いている草案は残ります。税法典と可決済みの法案は現状のままです。"
+ },
+ "te_tax_tt_code_in_force": {
+  "en": "The tax code is in force.",
+  "ja": "税法典が有効です。"
+ },
+ "te_tax_tt_counts_as_graduated": {
+  "en": "The tax code taxes wages at 10% or more and dividends at least as heavily, as #b $law_graduated_taxation$#! does.",
+  "ja": "税法典が、#b $law_graduated_taxation$#!と同様に、賃金に10%以上、配当にそれと同等以上の税を課しています。"
+ },
+ "te_tax_tt_counts_as_per_capita": {
+  "en": "The tax code levies both a wage tax and a head tax, as #b $law_per_capita_based_taxation$#! does.",
+  "ja": "税法典が、#b $law_per_capita_based_taxation$#!と同様に、賃金税と人頭税の両方を課しています。"
+ },
+ "te_tax_tt_counts_as_proportional": {
+  "en": "The tax code taxes wages at 10% or more and taxes dividends, as #b $law_proportional_taxation$#! does.",
+  "ja": "税法典が、#b $law_proportional_taxation$#!と同様に、賃金に10%以上の税を課し、配当にも課税しています。"
+ },
+ "te_tax_tt_customs_authority": {
+  "en": "The tax code sets this country's tariffs: it owns its market, under the customs option of the tax code rule.",
+  "ja": "税法典がこの国の関税を設定しています。税法典ルールの関税オプションのもと、この国は自国の市場を所有しています。"
+ },
+ "te_tax_tt_customs_room_down": {
+  "en": "The draft's level is above the largest subsidy.",
+  "ja": "草案の水準が、最大の助成金を上回っています。"
+ },
+ "te_tax_tt_customs_room_up": {
+  "en": "The draft's level is below the highest tariff.",
+  "ja": "草案の水準が、最高の関税を下回っています。"
+ },
+ "te_tax_tt_customs_touched": {
+  "en": "The draft changes this level.",
+  "ja": "草案がこの水準を変更しています。"
+ },
+ "te_tax_tt_draft_baseline": {
+  "en": "No provision the draft changes has been altered since the draft changed it. Accept each such change under Changed Since Drafted, at the top of Draft Reform, first.",
+  "ja": "草案が変更した後で、草案が変更する条項のどれも動いていません。まず、改革案の起草の最上部にある「起草後の変更」で、そうした変更をそれぞれ承認してください。"
+ },
+ "te_tax_tt_draft_changes": {
+  "en": "The draft changes at least one provision.",
+  "ja": "草案が少なくとも1つの条項を変更しています。"
+ },
+ "te_tax_tt_draft_differs": {
+  "en": "The draft differs from the bill.",
+  "ja": "草案が法案と異なっています。"
+ },
+ "te_tax_tt_draft_due_range": {
+  "en": "The draft takes effect between next month and #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months from now.",
+  "ja": "草案の発効は、来月から今から#v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#!か月後までの間です。"
+ },
+ "te_tax_tt_draft_good_known": {
+  "en": "The tax code can tax this good.",
+  "ja": "税法典がこの商品に課税できます。"
+ },
+ "te_tax_tt_draft_open": {
+  "en": "A draft reform is open.",
+  "ja": "改革草案が開かれています。"
+ },
+ "te_tax_tt_draft_traditionalism": {
+  "en": "Under #b $law_traditionalism$#!, the draft leaves no wage tax and no dividend tax.",
+  "ja": "#b $law_traditionalism$#!のもとでは、草案は賃金税も配当税も残しません。"
+ },
+ "te_tax_tt_due_room_earlier": {
+  "en": "The draft takes effect later than next month.",
+  "ja": "草案の発効が来月より後です。"
+ },
+ "te_tax_tt_due_room_later": {
+  "en": "The draft takes effect sooner than #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months from now.",
+  "ja": "草案の発効が、今から#v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#!か月後より前です。"
+ },
+ "te_tax_tt_force_authority": {
+  "en": "[concept_authority] produced is above the override's cost of [GetPlayer.MakeScope.ScriptValue('forced_law_through_event_authority_cost_medium')|0].",
+  "ja": "生み出される[concept_authority]が、強行の費用[GetPlayer.MakeScope.ScriptValue('forced_law_through_event_authority_cost_medium')|0]を上回っています。"
+ },
+ "te_tax_tt_force_capacity": {
+  "en": "[concept_legislative_override_capacity] is at least 2.",
+  "ja": "[concept_legislative_override_capacity]が2以上です。"
+ },
+ "te_tax_tt_force_share": {
+  "en": "Committed interest groups hold at least [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0] of the clout of all groups that are not marginal (now [GetPlayer.MakeScope.ScriptValue('te_tax_committed_share')|%0]).",
+  "ja": "賛成を表明した利益集団が、重要でない集団を除くすべての集団の影響力の[GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]以上を握っています（現在[GetPlayer.MakeScope.ScriptValue('te_tax_committed_share')|%0]）。"
+ },
+ "te_tax_tt_force_short": {
+  "en": "The bill lacks the committed support to pass on its own.",
+  "ja": "法案が単独で可決できるだけの賛成を得ていません。"
+ },
+ "te_tax_tt_native_locked_goods": {
+  "en": "Set by the [concept_tax_code]. The taxed goods change by a bill on the Tax Code tab.",
+  "ja": "[concept_tax_code]によって設定されています。課税対象の商品は、税法典タブの法案で変更します。"
+ },
+ "te_tax_tt_native_locked_level_full": {
+  "en": "Set by the [concept_tax_code], which holds the tax level at Medium. Its rates change by a bill on the Tax Code tab.",
+  "ja": "[concept_tax_code]によって設定されており、税水準は中に固定されています。税率は、税法典タブの法案で変更します。"
+ },
+ "te_tax_tt_native_locked_level_light": {
+  "en": "Set by your heaviest tax under the light [concept_tax_code]. Change the rates on the Tax Code tab.",
+  "ja": "簡易版の[concept_tax_code]のもと、最も重い税によって設定されています。税率は税法典タブで変更してください。"
+ },
+ "te_tax_tt_native_locked_tariff": {
+  "en": "Set by the [concept_tax_code]. Import and export levels change by a bill on the Tax Code tab.",
+  "ja": "[concept_tax_code]によって設定されています。輸入・輸出の水準は、税法典タブの法案で変更します。"
+ },
+ "te_tax_tt_no_bill": {
+  "en": "No tax bill is under debate.",
+  "ja": "審議中の税法案はありません。"
+ },
+ "te_tax_tt_no_draft": {
+  "en": "No draft reform is open.",
+  "ja": "開かれている改革草案はありません。"
+ },
+ "te_tax_tt_obl_active": {
+  "en": "The promise is in force: its bill has taken effect.",
+  "ja": "公約が有効です。その法案が発効しています。"
+ },
+ "te_tax_tt_obl_inst_cap": {
+  "en": "The promised level is no higher than the institution can reach now.",
+  "ja": "公約されたレベルが、制度が現在到達できるレベルを超えていません。"
+ },
+ "te_tax_tt_obl_inst_reach": {
+  "en": "The promised level can be reached within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_horizon')|0]#! months of the bill taking effect.",
+  "ja": "公約されたレベルに、法案の発効から#v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_horizon')|0]#!か月以内に到達できます。"
+ },
+ "te_tax_tt_obl_not_duplicate": {
+  "en": "No pending or binding promise already covers the same thing.",
+  "ja": "同じ内容をすでにカバーしている保留中または拘束中の公約はありません。"
+ },
+ "te_tax_tt_obl_slot_free": {
+  "en": "Fewer than four promises are pending or binding.",
+  "ja": "保留中または拘束中の公約が4件未満です。"
+ },
+ "te_tax_tt_obl_wages_above": {
+  "en": "Military wages are above the promised level now.",
+  "ja": "軍隊の給金が、公約されたレベルを現在上回っています。"
+ },
+ "te_tax_tt_offer_agrel": {
+  "en": "The bill and the draft add a band of agricultural relief.",
+  "ja": "法案と草案が、農業税の軽減の段階を追加します。"
+ },
+ "te_tax_tt_offer_commits": {
+  "en": "The group is persuadable: it commits to the new revision.",
+  "ja": "集団は説得可能です。新しい改訂版に賛成を表明します。"
+ },
+ "te_tax_tt_offer_cut_cons": {
+  "en": "The bill and the draft raise the $te_tax_inst_cons$ one step less.",
+  "ja": "法案と草案が、$te_tax_inst_cons$の引き上げ幅を1段階小さくします。"
+ },
+ "te_tax_tt_offer_cut_div": {
+  "en": "The bill and the draft raise the $te_tax_inst_div$ one step less.",
+  "ja": "法案と草案が、$te_tax_inst_div$の引き上げ幅を1段階小さくします。"
+ },
+ "te_tax_tt_offer_cut_head": {
+  "en": "The bill and the draft raise the $te_tax_inst_head$ one step less.",
+  "ja": "法案と草案が、$te_tax_inst_head$の引き上げ幅を1段階小さくします。"
+ },
+ "te_tax_tt_offer_cut_land": {
+  "en": "The bill and the draft raise the $te_tax_inst_land$ one step less.",
+  "ja": "法案と草案が、$te_tax_inst_land$の引き上げ幅を1段階小さくします。"
+ },
+ "te_tax_tt_offer_cut_wage": {
+  "en": "The bill and the draft raise the $te_tax_inst_wage$ one step less.",
+  "ja": "法案と草案が、$te_tax_inst_wage$の引き上げ幅を1段階小さくします。"
+ },
+ "te_tax_tt_offer_draft": {
+  "en": "Your draft takes the same value, replacing any change you made there to it.",
+  "ja": "あなたの草案は同じ値を採用し、そこで行った変更は置き換えられます。"
+ },
+ "te_tax_tt_offer_feasible": {
+  "en": "The offer can still be carried out: the tax or relief has room to move, or the promise can still be delivered and no promise already covers the same thing.",
+  "ja": "提案はまだ実行できます。税または軽減に動かせる余地があるか、公約をまだ果たせて、同じ内容をカバーする公約がありません。"
+ },
+ "te_tax_tt_offer_made": {
+  "en": "The group has made an offer for this revision.",
+  "ja": "集団が、この改訂版に対する提案を行いました。"
+ },
+ "te_tax_tt_offer_no_commit": {
+  "en": "The group opposes the bill: it takes the offer and opposes the bill less, and commits only if its new score reaches #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "ja": "集団は法案に反対しています。提案を受け入れると反対が弱まり、新しい評価が#v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!に達した場合にのみ賛成を表明します。"
+ },
+ "te_tax_tt_offer_not_committed": {
+  "en": "The group has not committed to this revision.",
+  "ja": "集団は、この改訂版に賛成を表明していません。"
+ },
+ "te_tax_tt_offer_not_marginal": {
+  "en": "The group is not marginal.",
+  "ja": "集団は重要でない集団ではありません。"
+ },
+ "te_tax_tt_offer_promise": {
+  "en": "The promise is recorded on the bill. It binds only if the bill passes, and a revision from the draft drops it.",
+  "ja": "公約は法案に記録されます。法案が可決された場合にのみ拘束され、草案からの改訂では破棄されます。"
+ },
+ "te_tax_tt_package_delay": {
+  "en": "The delay since the approved month is at most [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0] months. A longer delay needs a new bill.",
+  "ja": "承認された月からの遅れが[GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]か月以内です。それより遅れた場合は、新しい法案が必要です。"
+ },
+ "te_tax_tt_package_held": {
+  "en": "This passed bill is held back from taking effect.",
+  "ja": "この可決済みの法案は、発効を保留されています。"
+ },
+ "te_tax_tt_package_missed": {
+  "en": "This passed bill's month went by without it taking effect.",
+  "ja": "この可決済みの法案は、発効しないまま該当月が過ぎました。"
+ },
+ "te_tax_tt_package_unsuperseded": {
+  "en": "No bill passed since has changed a provision this one changes.",
+  "ja": "その後に可決された法案で、この法案が変更する条項を変更したものはありません。"
+ },
+ "te_tax_tt_pass_changes": {
+  "en": "The bill changes something in existing law.",
+  "ja": "法案が現行法の何かを変更します。"
+ },
+ "te_tax_tt_pass_current": {
+  "en": "Nothing outside legislation has changed a provision the bill changes since the bill was introduced.",
+  "ja": "法案が提出されて以降、法案が変更する条項を立法以外で変更したものはありません。"
+ },
+ "te_tax_tt_pass_debate": {
+  "en": "The bill has been debated for [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_required')|0] days since its last revision ([GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_left')|0] days left).",
+  "ja": "法案は最後の改訂から[GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_required')|0]日間審議されました（残り[GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_left')|0]日）。"
+ },
+ "te_tax_tt_pass_due": {
+  "en": "The bill's month has not yet come. If it has, move the bill to next month.",
+  "ja": "法案の月はまだ来ていません。来ている場合は、法案を翌月に繰り延べてください。"
+ },
+ "te_tax_tt_pass_legitimacy": {
+  "en": "Legitimacy is at least [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0].",
+  "ja": "正当性が[GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]以上です。"
+ },
+ "te_tax_tt_pass_slot": {
+  "en": "Fewer than two passed bills are waiting to take effect.",
+  "ja": "発効を待っている可決済みの法案が2件未満です。"
+ },
+ "te_tax_tt_pass_store": {
+  "en": "The bill meets the scheduler's rules for a passed bill.",
+  "ja": "法案が、可決済みの法案に対するスケジューラの規則を満たしています。"
+ },
+ "te_tax_tt_pass_sunsets": {
+  "en": "Every expiry in the bill falls at least one month after the bill takes effect.",
+  "ja": "法案内のすべての失効が、法案の発効から1か月以上後です。"
+ },
+ "te_tax_tt_pass_support": {
+  "en": "Committed interest groups hold more than [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0] of the clout of all groups that are not marginal (now [GetPlayer.MakeScope.ScriptValue('te_tax_committed_share')|%0]).",
+  "ja": "賛成を表明した利益集団が、重要でない集団を除くすべての集団の影響力の[GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]超を握っています（現在[GetPlayer.MakeScope.ScriptValue('te_tax_committed_share')|%0]）。"
+ },
+ "te_tax_tt_rebase_needed": {
+  "en": "A passed bill or an outside change altered this part of the code after the draft changed it.",
+  "ja": "草案が変更した後で、可決された法案か外部の変更が、税法典のこの部分を変えました。"
+ },
+ "te_tax_tt_relief_depth_set": {
+  "en": "The draft's regional relief is at least 25%.",
+  "ja": "草案の地域軽減が25%以上です。"
+ },
+ "te_tax_tt_relief_not_max": {
+  "en": "The draft does not already set this relief to 50%.",
+  "ja": "草案がこの軽減をすでに50%にしてはいません。"
+ },
+ "te_tax_tt_relief_not_none": {
+  "en": "The draft does not already set this relief to none.",
+  "ja": "草案がこの軽減をすでになしにしてはいません。"
+ },
+ "te_tax_tt_relief_regional_in_draft": {
+  "en": "The draft changes regional relief (Choose States takes it into the draft).",
+  "ja": "草案が地域軽減を変更しています（「州を選択」で草案に取り込まれます）。"
+ },
+ "te_tax_tt_relief_room_down": {
+  "en": "The draft grants this relief.",
+  "ja": "草案がこの軽減を認めています。"
+ },
+ "te_tax_tt_relief_room_up": {
+  "en": "The draft's relief is below 50%.",
+  "ja": "草案の軽減が50%未満です。"
+ },
+ "te_tax_tt_relief_state_eligible": {
+  "en": "The state is incorporated and this country's own.",
+  "ja": "その州は編入されており、この国自身のものです。"
+ },
+ "te_tax_tt_relief_state_given": {
+  "en": "A state is chosen.",
+  "ja": "州が選ばれています。"
+ },
+ "te_tax_tt_relief_states_at_most": {
+  "en": "The draft names at most three states for regional relief.",
+  "ja": "草案が地域軽減に指定している州は最大3つです。"
+ },
+ "te_tax_tt_relief_states_max": {
+  "en": "The draft names fewer than three states for regional relief.",
+  "ja": "草案が地域軽減に指定している州は3つ未満です。"
+ },
+ "te_tax_tt_relief_states_named": {
+  "en": "The draft's regional relief names at least one state.",
+  "ja": "草案の地域軽減が、少なくとも1つの州を指定しています。"
+ },
+ "te_tax_tt_relief_states_own": {
+  "en": "Every state the draft names for regional relief is still this country's own and incorporated.",
+  "ja": "草案が地域軽減に指定しているすべての州が、今もこの国自身のもので、編入されています。"
+ },
+ "te_tax_tt_relief_touched": {
+  "en": "The draft changes this relief.",
+  "ja": "草案がこの軽減を変更しています。"
+ },
+ "te_tax_tt_reschedule_due_passed": {
+  "en": "The bill's month has come or passed.",
+  "ja": "法案の月が来たか、過ぎています。"
+ },
+ "te_tax_tt_step_not_max": {
+  "en": "The draft does not already set this tax to its highest rate.",
+  "ja": "草案がこの税をすでに最高税率にしてはいません。"
+ },
+ "te_tax_tt_step_not_min": {
+  "en": "The draft does not already set this tax to zero.",
+  "ja": "草案がこの税をすでにゼロにしてはいません。"
+ },
+ "te_tax_tt_step_room_down": {
+  "en": "The draft rate is above zero.",
+  "ja": "草案の税率がゼロを上回っています。"
+ },
+ "te_tax_tt_step_room_up": {
+  "en": "The draft rate is below the highest the code allows.",
+  "ja": "草案の税率が、税法典が認める最高税率を下回っています。"
+ },
+ "te_tax_tt_step_touched": {
+  "en": "The draft changes this tax.",
+  "ja": "草案がこの税を変更しています。"
+ },
+ "te_tax_tt_sunset_room_down": {
+  "en": "The change has an expiry.",
+  "ja": "この変更には失効時期があります。"
+ },
+ "te_tax_tt_sunset_room_up": {
+  "en": "The change expires sooner than 60 months after it takes effect.",
+  "ja": "この変更の失効が、発効から60か月後より早い時期です。"
+ },
+ "te_tax_tt_unlock_code": {
+  "en": "Your taxation law has been carried over into a tax code",
+  "ja": "課税法が税法典に引き継がれています"
+ },
+ "te_tax_tt_vanilla_law_replaced": {
+  "en": "Not replaced by the $rule_te_tax_code_rule$ game rule",
+  "ja": "ゲームルール$rule_te_tax_code_rule$によって置き換えられていない"
+ },
+ "te_tax_wb_col_change": {
+  "en": "Change",
+  "ja": "変更"
+ },
+ "te_tax_wb_col_draft": {
+  "en": "Draft",
+  "ja": "草案"
+ },
+ "te_tax_wb_col_law": {
+  "en": "Law",
+  "ja": "現行法"
+ },
+ "te_tax_wb_col_law_tt": {
+  "en": "The rate existing law will have in the month the draft takes effect: today's rate, unless a temporary rate expires or a passed bill takes effect before then. A tax the draft leaves alone keeps it, and the change is measured from it.",
+  "ja": "草案の発効月に現行法が定める税率です。臨時の税率の失効や可決済みの法案の発効がなければ、今日の税率です。草案が手を加えない税はこの税率を保ち、変更はこれを基準に測られます。"
+ },
+ "te_tax_wb_cu_cat_industrial": {
+  "en": "Industrial Goods",
+  "ja": "産業品"
+ },
+ "te_tax_wb_cu_cat_luxury": {
+  "en": "Luxuries",
+  "ja": "贅沢品"
+ },
+ "te_tax_wb_cu_cat_military": {
+  "en": "Military Goods",
+  "ja": "軍需品"
+ },
+ "te_tax_wb_cu_cat_staple": {
+  "en": "Staples",
+  "ja": "必需品"
+ },
+ "te_tax_wb_cu_col_exp": {
+  "en": "Exports",
+  "ja": "輸出"
+ },
+ "te_tax_wb_cu_col_exp_tt": {
+  "en": "The good's export level: [concept_tariffs] above none, [concept_subventions] below.",
+  "ja": "商品の輸出水準です。なしを上回れば[concept_tariffs]、下回れば[concept_subventions]になります。"
+ },
+ "te_tax_wb_cu_col_imp": {
+  "en": "Imports",
+  "ja": "輸入"
+ },
+ "te_tax_wb_cu_col_imp_tt": {
+  "en": "The good's import level: [concept_tariffs] above none, [concept_subventions] below.",
+  "ja": "商品の輸入水準です。なしを上回れば[concept_tariffs]、下回れば[concept_subventions]になります。"
+ },
+ "te_tax_wb_customs_intro": {
+  "en": "Each good has an import and an export level, [concept_subventions] below none and [concept_tariffs] above. Click minus or plus to move a level one step. Right-click either to take the level out of the draft.",
+  "ja": "各商品には輸入水準と輸出水準があり、なしを下回れば[concept_subventions]、上回れば[concept_tariffs]になります。マイナスまたはプラスをクリックすると、水準を1段階動かせます。どちらかを右クリックすると、その水準を草案から外します。"
+ },
+ "te_tax_wb_customs_member": {
+  "en": "Set by [Country.GetMarket.GetOwner.GetName]: this country trades in a market it does not own, and only the market's owner sets its tariffs and subsidies. The levels below are the market's. A bill here cannot change them.",
+  "ja": "設定者は[Country.GetMarket.GetOwner.GetName]です。この国は自国のものでない市場で取引しており、関税と助成金を設定できるのは市場の所有国だけです。以下の水準は市場のものです。ここでの法案はそれを変更できません。"
+ },
+ "te_tax_wb_customs_native": {
+  "en": "Under this rule tariffs and subsidies are set in the Market panel, not by the tax code.",
+  "ja": "このルールのもとでは、関税と助成金は税法典ではなく市場パネルで設定します。"
+ },
+ "te_tax_wb_customs_pending": {
+  "en": "Customs come under the code next month: this country owns its market, and its tariff levels are carried over at the start of the month. Until then they are shown as the market has them.",
+  "ja": "関税は来月から税法典の下に入ります。この国は自国の市場を所有しており、関税水準は月の初めに引き継がれます。それまでは市場の水準がそのまま示されます。"
+ },
+ "te_tax_wb_due": {
+  "en": "Takes Effect",
+  "ja": "発効"
+ },
+ "te_tax_wb_due_tt": {
+  "en": "The month the reform takes effect, on the 1st: its [concept_tax_commencement]. From next month to #v [Country.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months ahead. The bill must pass before that month comes.",
+  "ja": "改革が発効する月で、1日に発効します。これが[concept_tax_commencement]です。来月から#v [Country.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#!か月先までです。法案は、その月が来る前に可決されなければなりません。"
+ },
+ "te_tax_wb_good_tax": {
+  "en": "Tax",
+  "ja": "課税"
+ },
+ "te_tax_wb_good_taxed": {
+  "en": "Taxed",
+  "ja": "課税中"
+ },
+ "te_tax_wb_good_taxed_changed": {
+  "en": "#v Taxed#!",
+  "ja": "#v 課税中#!"
+ },
+ "te_tax_wb_good_undo": {
+  "en": "Undo",
+  "ja": "元に戻す"
+ },
+ "te_tax_wb_good_untax": {
+  "en": "Exempt",
+  "ja": "適用除外"
+ },
+ "te_tax_wb_good_untaxed": {
+  "en": "Exempt",
+  "ja": "適用除外"
+ },
+ "te_tax_wb_good_untaxed_changed": {
+  "en": "#v Exempt#!",
+  "ja": "#v 免税#!"
+ },
+ "te_tax_wb_goods_tt": {
+  "en": "How many goods are on the taxed goods list under existing law in the draft's month, and in the draft. Open the catalog to add or exempt goods.",
+  "ja": "草案の月の現行法と、草案それぞれで、課税対象の商品の一覧にある商品の数です。一覧を開いて、商品を追加または免税にできます。"
+ },
+ "te_tax_wb_header": {
+  "en": "Draft Reform",
+  "ja": "改革案の起草"
+ },
+ "te_tax_wb_intro": {
+  "en": "Click − or + for one step, shift-click for zero or the highest rate, right-click to leave the tax as it is.",
+  "ja": "−または+をクリックすると1段階、Shiftキーを押しながらクリックするとゼロか最高税率になります。右クリックすると、その税は現状のままになります。"
+ },
+ "te_tax_wb_new": {
+  "en": "Draft a Reform",
+  "ja": "改革を起草"
+ },
+ "te_tax_wb_new_revision": {
+  "en": "Draft a Revision",
+  "ja": "改訂を起草"
+ },
+ "te_tax_wb_none": {
+  "en": "No draft is open.",
+  "ja": "開かれている草案はありません。"
+ },
+ "te_tax_wb_none_bill": {
+  "en": "No draft is open. To change the bill under debate, draft a revision of it, edit the draft and revise the bill.",
+  "ja": "開かれている草案はありません。審議中の法案を変更するには、その改訂を起草し、草案を編集して、法案を改訂してください。"
+ },
+ "te_tax_wb_relief_choose": {
+  "en": "Choose States",
+  "ja": "州を選択"
+ },
+ "te_tax_wb_relief_choose_again": {
+  "en": "Update the State List",
+  "ja": "州の一覧を更新"
+ },
+ "te_tax_wb_relief_state_drop": {
+  "en": "Drop",
+  "ja": "破棄"
+ },
+ "te_tax_wb_relief_state_dropped": {
+  "en": "Dropped",
+  "ja": "外した"
+ },
+ "te_tax_wb_relief_state_name_it": {
+  "en": "Name",
+  "ja": "指定"
+ },
+ "te_tax_wb_relief_state_named": {
+  "en": "Named",
+  "ja": "指定済み"
+ },
+ "te_tax_wb_relief_state_pop_tt": {
+  "en": "The state's population: every pop here would pay less of every tax under regional relief.",
+  "ja": "州の人口です。地域軽減のもとでは、ここのすべてのPOPがあらゆる税の負担を減らせます。"
+ },
+ "te_tax_wb_relief_state_tax_tt": {
+  "en": "The taxes collected from the state's pops each week. Regional relief forgoes a quarter or half of them.",
+  "ja": "州のPOPから毎週徴収される税です。地域軽減により、その4分の1か半分が放棄されます。"
+ },
+ "te_tax_wb_relief_states": {
+  "en": "States named for regional relief:",
+  "ja": "地域軽減に指定された州："
+ },
+ "te_tax_wb_row_agrel_tt": {
+  "en": "$te_tax_en_agrel_tt$ One step: 25%, up to 50%.",
+  "ja": "$te_tax_en_agrel_tt$ 1段階は25%で、最大50%です。"
+ },
+ "te_tax_wb_row_cons_tt": {
+  "en": "$te_tax_inst_cons_tt$ One step: #v [Country.MakeScope.ScriptValue('te_tax_pct_step_cons')|0]%#!.",
+  "ja": "$te_tax_inst_cons_tt$ 1段階は#v [Country.MakeScope.ScriptValue('te_tax_pct_step_cons')|0]%#!です。"
+ },
+ "te_tax_wb_row_div_tt": {
+  "en": "$te_tax_inst_div_tt$ One step: #v [Country.MakeScope.ScriptValue('te_tax_pct_step_div')|1]%#!.",
+  "ja": "$te_tax_inst_div_tt$ 1段階は#v [Country.MakeScope.ScriptValue('te_tax_pct_step_div')|1]%#!です。"
+ },
+ "te_tax_wb_row_head_tt": {
+  "en": "$te_tax_inst_head_tt$ One step: @money!#v [Country.MakeScope.ScriptValue('te_tax_step_head')|2]#!.",
+  "ja": "$te_tax_inst_head_tt$ 1段階は@money!#v [Country.MakeScope.ScriptValue('te_tax_step_head')|2]#!です。"
+ },
+ "te_tax_wb_row_land_tt": {
+  "en": "$te_tax_inst_land_tt$ One step: @money!#v [Country.MakeScope.ScriptValue('te_tax_step_land')|3]#!.",
+  "ja": "$te_tax_inst_land_tt$ 1段階は@money!#v [Country.MakeScope.ScriptValue('te_tax_step_land')|3]#!です。"
+ },
+ "te_tax_wb_row_regrel_tt": {
+  "en": "$te_tax_en_regrel_tt$ One step: 25%, up to 50%. Right-click leaves it, and the states it names, as existing law has them.",
+  "ja": "$te_tax_en_regrel_tt$ 1段階は25%で、最大50%です。右クリックすると、軽減と指定された州を現行法のままにします。"
+ },
+ "te_tax_wb_row_wage_tt": {
+  "en": "$te_tax_inst_wage_tt$ One step: #v [Country.MakeScope.ScriptValue('te_tax_pct_step_wage')|1]%#!.",
+  "ja": "$te_tax_inst_wage_tt$ 1段階は#v [Country.MakeScope.ScriptValue('te_tax_pct_step_wage')|1]%#!です。"
+ },
+ "te_tax_wb_sub_cons": {
+  "en": "Consumption",
+  "ja": "消費"
+ },
+ "te_tax_wb_sub_customs": {
+  "en": "Customs",
+  "ja": "関税"
+ },
+ "te_tax_wb_sub_dates": {
+  "en": "Dates",
+  "ja": "日付"
+ },
+ "te_tax_wb_sub_goods": {
+  "en": "Goods Catalog",
+  "ja": "商品一覧"
+ },
+ "te_tax_wb_sub_income": {
+  "en": "Income",
+  "ja": "所得"
+ },
+ "te_tax_wb_sub_land": {
+  "en": "Land and Head",
+  "ja": "土地と人頭"
+ },
+ "te_tax_wb_sub_relief": {
+  "en": "Relief",
+  "ja": "軽減"
+ },
+ "te_tax_wb_sub_relief_states": {
+  "en": "Incorporated States",
+  "ja": "編入州"
+ },
+ "te_tax_wb_sun_cons": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_sun')|0]#!か月、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_cons_exp_mo')|0]#!まで"
+ },
+ "te_tax_wb_sun_div": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_sun')|0]#!か月、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_div_exp_mo')|0]#!まで"
+ },
+ "te_tax_wb_sun_head": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_sun')|0]#!か月、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_head_exp_mo')|0]#!まで"
+ },
+ "te_tax_wb_sun_land": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_sun')|0]#!か月、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_land_exp_mo')|0]#!まで"
+ },
+ "te_tax_wb_sun_permanent": {
+  "en": "Permanent",
+  "ja": "恒久"
+ },
+ "te_tax_wb_sun_wage": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_sun')|0]#! months, to #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_sun')|0]#!か月、#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!まで"
+ },
+ "te_tax_wb_sunset_none": {
+  "en": "Change a tax above to give it an expiry.",
+  "ja": "上の税を変更すると、失効時期を設定できます。"
  }
 }

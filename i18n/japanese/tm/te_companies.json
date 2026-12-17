@@ -35,7 +35,23 @@
   "en": "Advanced Materials",
   "ja": "先端素材"
  },
+ "company_basic_advanced_materials_dynamic_name_tag_plural": {
+  "en": "Advanced Materials",
+  "ja": "先端素材"
+ },
+ "company_basic_advanced_materials_dynamic_name_tag_singular": {
+  "en": "Advanced Materials",
+  "ja": "先端素材"
+ },
  "company_basic_aerospace": {
+  "en": "Aerospace",
+  "ja": "航空宇宙"
+ },
+ "company_basic_aerospace_dynamic_name_tag_plural": {
+  "en": "Aerospace",
+  "ja": "航空宇宙"
+ },
+ "company_basic_aerospace_dynamic_name_tag_singular": {
   "en": "Aerospace",
   "ja": "航空宇宙"
  },
@@ -43,7 +59,23 @@
   "en": "Synthetic Fuels & Rubber",
   "ja": "合成燃料・ゴム"
  },
+ "company_basic_autarky_dynamic_name_tag_plural": {
+  "en": "Synthetic Fuels & Rubber",
+  "ja": "合成燃料・ゴム"
+ },
+ "company_basic_autarky_dynamic_name_tag_singular": {
+  "en": "Synthetic Fuel & Rubber",
+  "ja": "合成燃料・ゴム"
+ },
  "company_basic_biotechnology": {
+  "en": "Biotechnology",
+  "ja": "バイオテクノロジー"
+ },
+ "company_basic_biotechnology_dynamic_name_tag_plural": {
+  "en": "Biotechnology",
+  "ja": "バイオテクノロジー"
+ },
+ "company_basic_biotechnology_dynamic_name_tag_singular": {
   "en": "Biotechnology",
   "ja": "バイオテクノロジー"
  },
@@ -51,7 +83,23 @@
   "en": "Electronics",
   "ja": "電子産業"
  },
+ "company_basic_electronics_dynamic_name_tag_plural": {
+  "en": "Electronics",
+  "ja": "電子産業"
+ },
+ "company_basic_electronics_dynamic_name_tag_singular": {
+  "en": "Electronics",
+  "ja": "電子産業"
+ },
  "company_basic_entertainment": {
+  "en": "Entertainment",
+  "ja": "娯楽産業"
+ },
+ "company_basic_entertainment_dynamic_name_tag_plural": {
+  "en": "Entertainment",
+  "ja": "娯楽産業"
+ },
+ "company_basic_entertainment_dynamic_name_tag_singular": {
   "en": "Entertainment",
   "ja": "娯楽産業"
  },
@@ -59,12 +107,36 @@
   "en": "Power",
   "ja": "電力"
  },
+ "company_basic_power_dynamic_name_tag_plural": {
+  "en": "Power",
+  "ja": "電力"
+ },
+ "company_basic_power_dynamic_name_tag_singular": {
+  "en": "Power",
+  "ja": "電力"
+ },
  "company_basic_software": {
+  "en": "Software",
+  "ja": "ソフトウェア"
+ },
+ "company_basic_software_dynamic_name_tag_plural": {
+  "en": "Software",
+  "ja": "ソフトウェア"
+ },
+ "company_basic_software_dynamic_name_tag_singular": {
   "en": "Software",
   "ja": "ソフトウェア"
  },
  "company_basic_synthetics": {
   "en": "Synthetic Dyes & Fibers",
+  "ja": "合成染料・繊維"
+ },
+ "company_basic_synthetics_dynamic_name_tag_plural": {
+  "en": "Synthetic Dyes & Fibers",
+  "ja": "合成染料・繊維"
+ },
+ "company_basic_synthetics_dynamic_name_tag_singular": {
+  "en": "Synthetic Dye & Fiber",
   "ja": "合成染料・繊維"
  },
  "company_bayer": {
@@ -147,6 +219,10 @@
   "en": "Genentech",
   "ja": "ジェネンテック"
  },
+ "company_gm_name_carrier": {
+  "en": "Unnamed Monument",
+  "ja": "無名の記念碑"
+ },
  "company_google": {
   "en": "Google",
   "ja": "グーグル"
@@ -183,6 +259,14 @@
   "en": "Infrastructure",
   "ja": "インフラ"
  },
+ "company_infrastructure_dynamic_name_tag_plural": {
+  "en": "Infrastructure",
+  "ja": "インフラ"
+ },
+ "company_infrastructure_dynamic_name_tag_singular": {
+  "en": "Infrastructure",
+  "ja": "インフラ"
+ },
  "company_ingen": {
   "en": "InGen",
   "ja": "インジェン"
@@ -208,6 +292,14 @@
   "ja": "ロッキード・マーティン"
  },
  "company_megastructure_consortium": {
+  "en": "Megastructure",
+  "ja": "巨大構造物"
+ },
+ "company_megastructure_consortium_dynamic_name_tag_plural": {
+  "en": "Megastructure",
+  "ja": "巨大構造物"
+ },
+ "company_megastructure_consortium_dynamic_name_tag_singular": {
   "en": "Megastructure",
   "ja": "巨大構造物"
  },

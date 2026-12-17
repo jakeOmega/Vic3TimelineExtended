@@ -1,7 +1,43 @@
 {
+ "ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!",
+  "ja": "#title [WarGoal.GetTarget.GetAdjective]の補正：#!"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_TARGET_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetHolder.GetAdjective] modifiers:#!",
+  "ja": "#title [WarGoal.GetHolder.GetAdjective]の補正：#!"
+ },
+ "CAN_EXPAND_BUILDING_TOOLTIP": {
+  "en": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] in [STATE.GetName]#! (Size: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Predicted [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nAvailable Labor: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$",
+  "ja": "#header [STATE.GetName]の[BUILDING_TYPE.GetName]を$BUILD_OR_EXPAND$#!（規模：[BUILDING.GetExpansionLevelBreakdownDesc]）\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! 予測[SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]／週\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction]（$CONSTRUCTION_COST_CHANGE$）\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\n利用可能な労働力：[State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$"
+ },
+ "CULTURAL_COMMUNITY_DECAYING_ACCEPTANCE_DELTA_DESC": {
+  "en": "$VALUE|0+=$ from Cultural Integration (will increase by [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] per year)",
+  "ja": "$VALUE|0+=$ 文化的統合による（毎年[CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')]ずつ増加していきます）"
+ },
+ "EXPANSION_PROFIT_IMPACT": {
+  "en": "#header Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] of new level#!\\n#v @money!$VAL|K+=$#! Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n(Excluding [Concept('concept_building_wage','$concept_building_wages|q$')])\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$",
+  "ja": "#header 新規レベルの予測[SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]#!\\n#v @money!$VAL|K+=$#! 予測[SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]／週\\n（[Concept('concept_building_wage','$concept_building_wages|q$')]を除く）\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$"
+ },
+ "GOODS_PRICE_DESC_FIXED": {
+  "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
+  "ja": "[GOODS.GetName]の価格は@money![GOODS.GetBasePrice|1v]で固定されており、変動することはありません。"
+ },
  "POP_BROWSER": {
   "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
   "ja": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]国家情報"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_3_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 3#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "ja": "[concept_power_bloc]の[concept_power_bloc_principle]の枠が#v 3#!になると解放されます。最初は#v 2#!枠で、[concept_power_bloc_rank]が#v ##5#!以上かつ[Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')]が#v 5#!以上になると#v 1#!枠、ランク#v ##3#!以上かつメンバーが#v 10#!以上になるとさらに#v 1#!枠増えます。[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_4_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 4#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "ja": "[concept_power_bloc]の[concept_power_bloc_principle]の枠が#v 4#!になると解放されます。最初は#v 2#!枠で、[concept_power_bloc_rank]が#v ##5#!以上かつ[Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')]が#v 5#!以上になると#v 1#!枠、ランク#v ##3#!以上かつメンバーが#v 10#!以上になるとさらに#v 1#!枠増えます。[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_DURING_FORMATION": {
+  "en": "More [concept_power_bloc_principle] slots will become available as your [concept_power_bloc] achieves a higher [concept_power_bloc_rank] and acquires more [Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')].[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "ja": "[concept_power_bloc]がより高い[concept_power_bloc_rank]に達し、[Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')]が増えるにつれて、[concept_power_bloc_principle]の枠が増えていきます。[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
  },
  "WARGOAL_SUBHEADER_HOLDER_AND_TARGET": {
   "en": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]",
@@ -10,6 +46,10 @@
  "WAR_GOAL_DRAFT_SUBHEADER_HOLDER_AND_TARGET": {
   "en": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]",
   "ja": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))]が[WarGoalDraft.GetTarget.GetName]を標的とする[AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
+ },
+ "academics_desc": {
+  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
+  "ja": "研究者、医師、弁護士など、学術機関で研究や教育に携わる人々を中心とした高学歴の専門職。政治的には知識人の最前線に立つ。"
  },
  "building_art_academy": {
   "en": "Creative Industry",
@@ -47,6 +87,10 @@
   "en": "Local Condition",
   "ja": "地域の状況"
  },
+ "concept_harvest_condition_desc": {
+  "en": "A $concept_harvest_condition$ is an occurrence that affects a [Concept('concept_country','$concept_country_possessive|q$')] local economy with a variable [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], duration, and range. It is generally a natural phenomenon and can have either #g positive#! or #r negative#! effects on the [Concept('concept_state','$concept_states|q$')] it affects. $concept_harvest_conditions$ will mostly affect the [concept_throughput] of agricultural [Concept('concept_building','$concept_buildings|q$')], but they can also have an effect on your [Concept('concept_pop','$concept_population|q$')] and $concept_states$ in other ways, such as reducing available [concept_infrastructure].\\n\\n$concept_harvest_conditions$ will often affect $concept_states$ surrounding their #b epicenter#!. In such cases, the [concept_harvest_condition_intensity] will generally decrease as the distance to the #b epicenter#! increases.\\n\\n#title Potential $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!",
+  "ja": "$concept_harvest_condition$とは、[Concept('concept_country','$concept_country_possessive|q$')]の地域経済に影響を及ぼす現象で、[Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')]、持続期間、範囲が変動します。たいていは自然現象で、影響を受ける[Concept('concept_state','$concept_states|q$')]に#g 好影響#!または#r 悪影響#!をもたらします。$concept_harvest_conditions$は主に農業[Concept('concept_building','$concept_buildings|q$')]の[concept_throughput]に影響しますが、利用可能な[concept_infrastructure]の減少など、あなたの[Concept('concept_pop','$concept_population|q$')]や$concept_states$にもさまざまな形で影響を与えることがあります。\\n\\n$concept_harvest_conditions$は、#b 中心地#!の周辺の$concept_states$に及ぶことが多く、その場合、[concept_harvest_condition_intensity]は#b 中心地#!から離れるほど概ね弱まります。\\n\\n#title 発生しうる$concept_harvest_conditions$：#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!"
+ },
  "concept_harvest_condition_intensity": {
   "en": "Intensity",
   "ja": "強度"
@@ -55,6 +99,14 @@
   "en": "Local Conditions",
   "ja": "地域の状況"
  },
+ "concept_migration_target_desc": {
+  "en": "A [concept_state] selected as a suitable target for a [concept_mass_migration]. Surrounding $concept_states$ may also see some degree of $concept_immigration$ from a $concept_mass_migration$.\\n\\nTo be $concept_mass_migration_eligible$ for $concept_mass_migrations$ a state needs to be [Concept('concept_incorporated_state', '$concept_incorporated|q$')] and have at least #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#! [concept_market_access]. Additionally, the $concept_state$ cannot already be the target of a different $concept_mass_migration$ and the $concept_country$'s [GetLawGroup('lawgroup_migration').GetName] and [GetLawGroup('lawgroup_citizenship').GetName] [Concept('concept_law', '$concept_laws|q$')] need to allow $concept_migration$ to happen. A harsh [concept_local_climate] makes a state a less likely target.",
+  "ja": "[concept_mass_migration]の移住先として選ばれた[concept_state]。周辺の$concept_states$にも、$concept_mass_migration$による$concept_immigration$がある程度発生することがあります。\\n\\n$concept_mass_migrations$の対象として$concept_mass_migration_eligible$には、その州が[Concept('concept_incorporated_state', '$concept_incorporated|q$')]であり、[concept_market_access]が少なくとも#b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#!あることが必要です。さらに、その$concept_state$がすでに別の$concept_mass_migration$の移住先になっておらず、$concept_country$の[GetLawGroup('lawgroup_migration').GetName]と[GetLawGroup('lawgroup_citizenship').GetName]の[Concept('concept_law', '$concept_laws|q$')]が$concept_migration$を認めている必要があります。厳しい[concept_local_climate]は、その州が移住先に選ばれる可能性を下げます。"
+ },
+ "concept_power_bloc_principle_group_desc": {
+  "en": "Groups of five tiers of [Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')] that support the same theme.",
+  "ja": "同じテーマを支える、5段階からなる[Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')]のグループ。"
+ },
  "copper": {
   "en": "Conductive Metals",
   "ja": "導電性金属"
@@ -62,6 +114,10 @@
  "country_institution_cost_institution_home_affairs_mult": {
   "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_home_affairs').GetName]",
   "ja": "[GetInstitutionType('institution_home_affairs').GetName]の@bur![Nbsp][concept_bureaucracy]コスト"
+ },
+ "country_institution_cost_institution_home_affairs_mult_desc": {
+  "en": "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_home_affairs').GetName] [concept_institution]",
+  "ja": "[GetInstitutionType('institution_home_affairs').GetName][concept_institution]の@bur![Nbsp][concept_bureaucracy]コストの増加または減少"
  },
  "cultural_erasure": {
   "en": "Latent Hostility",
@@ -83,109 +139,217 @@
   "en": "@coal! $coal$ input",
   "ja": "@coal! $coal$投入"
  },
+ "goods_input_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ consumed by buildings",
+  "ja": "施設が消費する@coal! $coal$の量"
+ },
  "goods_input_copper_add": {
   "en": "@copper! $copper$ input",
   "ja": "@copper! $copper$投入"
+ },
+ "goods_input_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ consumed by buildings",
+  "ja": "施設が消費する@copper! $copper$の量"
  },
  "goods_input_fertilizer_add": {
   "en": "@fertilizer! $fertilizer$ Input",
   "ja": "@fertilizer! $fertilizer$投入"
  },
+ "goods_input_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ consumed by buildings",
+  "ja": "施設が消費する@fertilizer! $fertilizer$の量"
+ },
  "goods_input_glass_add": {
   "en": "@glass! $glass$ input",
   "ja": "@glass! $glass$投入"
+ },
+ "goods_input_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "ja": "施設が消費する@glass! $glass$の量"
  },
  "goods_input_iron_add": {
   "en": "@iron! $iron$ input",
   "ja": "@iron! $iron$投入"
  },
+ "goods_input_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ consumed by buildings",
+  "ja": "施設が消費する@iron! $iron$の量"
+ },
  "goods_input_lead_add": {
   "en": "@lead! $lead$ input",
   "ja": "@lead! $lead$投入"
+ },
+ "goods_input_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "ja": "施設が消費する@lead! $lead$の量"
  },
  "goods_input_opium_add": {
   "en": "@opium! $opium$ input",
   "ja": "@opium! $opium$投入"
  },
+ "goods_input_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ consumed by buildings",
+  "ja": "施設が消費する@opium! $opium$の量"
+ },
  "goods_input_radios_add": {
   "en": "@radios! $radios$ input",
   "ja": "@radios! $radios$投入"
+ },
+ "goods_input_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ consumed by buildings",
+  "ja": "施設が消費する@radios! $radios$の量"
  },
  "goods_input_radios_mult": {
   "en": "@radios![Nbsp]$radios$ input",
   "ja": "@radios![Nbsp]$radios$投入"
  },
+ "goods_input_radios_mult_desc": {
+  "en": "The amount of @radios![Nbsp]$radios$ consumed by buildings",
+  "ja": "施設が消費する@radios![Nbsp]$radios$の量"
+ },
  "goods_input_sulfur_add": {
   "en": "@sulfur! $sulfur$ input",
   "ja": "@sulfur! $sulfur$投入"
+ },
+ "goods_input_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "ja": "施設が消費する@sulfur! $sulfur$の量"
  },
  "goods_input_telephones_add": {
   "en": "@telephones! $telephones$ input",
   "ja": "@telephones! $telephones$投入"
  },
+ "goods_input_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ consumed by buildings",
+  "ja": "施設が消費する@telephones! $telephones$の量"
+ },
  "goods_input_transportation_add": {
   "en": "@transportation! $transportation$ input",
   "ja": "@transportation! $transportation$投入"
+ },
+ "goods_input_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ consumed by buildings",
+  "ja": "施設が消費する@transportation! $transportation$の量"
  },
  "goods_output_coal_add": {
   "en": "@coal! $coal$ output",
   "ja": "@coal! $coal$産出"
  },
+ "goods_output_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ produced by buildings",
+  "ja": "施設が生産する@coal! $coal$の量"
+ },
  "goods_output_copper_add": {
   "en": "@copper! $copper$ output",
   "ja": "@copper! $copper$産出"
+ },
+ "goods_output_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ produced by buildings",
+  "ja": "施設が生産する@copper! $copper$の量"
  },
  "goods_output_fertilizer_add": {
   "en": "@fertilizer! $fertilizer$ Output",
   "ja": "@fertilizer! $fertilizer$産出"
  },
+ "goods_output_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ produced by buildings",
+  "ja": "施設が生産する@fertilizer! $fertilizer$の量"
+ },
  "goods_output_fertilizer_mult": {
   "en": "Building @fertilizer! $fertilizer$ output",
   "ja": "施設の@fertilizer! $fertilizer$産出"
+ },
+ "goods_output_fertilizer_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fertilizer! $fertilizer$ produced by buildings",
+  "ja": "施設が生産する@fertilizer! $fertilizer$の量へのボーナスまたはペナルティ"
  },
  "goods_output_fine_art_add": {
   "en": "@fine_art! $fine_art$ output",
   "ja": "@fine_art! $fine_art$産出"
  },
+ "goods_output_fine_art_add_desc": {
+  "en": "The amount of @fine_art! $fine_art$ produced by buildings",
+  "ja": "施設が生産する@fine_art! $fine_art$の量"
+ },
  "goods_output_fine_art_mult": {
   "en": "Building @fine_art! $fine_art$ output",
   "ja": "施設の@fine_art! $fine_art$産出"
+ },
+ "goods_output_fine_art_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fine_art! $fine_art$ produced by buildings",
+  "ja": "施設が生産する@fine_art! $fine_art$の量へのボーナスまたはペナルティ"
  },
  "goods_output_glass_add": {
   "en": "@glass! $glass$ output",
   "ja": "@glass! $glass$産出"
  },
+ "goods_output_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ produced by buildings",
+  "ja": "施設が生産する@glass! $glass$の量"
+ },
  "goods_output_iron_add": {
   "en": "@iron! $iron$ output",
   "ja": "@iron! $iron$産出"
+ },
+ "goods_output_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ produced by buildings",
+  "ja": "施設が生産する@iron! $iron$の量"
  },
  "goods_output_lead_add": {
   "en": "@lead! $lead$ output",
   "ja": "@lead! $lead$産出"
  },
+ "goods_output_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ produced by buildings",
+  "ja": "施設が生産する@lead! $lead$の量"
+ },
  "goods_output_opium_add": {
   "en": "@opium! $opium$ output",
   "ja": "@opium! $opium$産出"
+ },
+ "goods_output_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ produced by buildings",
+  "ja": "施設が生産する@opium! $opium$の量"
  },
  "goods_output_radios_add": {
   "en": "@radios! $radios$ output",
   "ja": "@radios! $radios$産出"
  },
+ "goods_output_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ produced by buildings",
+  "ja": "施設が生産する@radios! $radios$の量"
+ },
  "goods_output_radios_mult": {
   "en": "Building @radios! $radios$ output",
   "ja": "施設の@radios! $radios$産出"
+ },
+ "goods_output_radios_mult_desc": {
+  "en": "A bonus or penalty to the amount of @radios! $radios$ produced by buildings",
+  "ja": "施設が生産する@radios! $radios$の量へのボーナスまたはペナルティ"
  },
  "goods_output_sulfur_add": {
   "en": "@sulfur! $sulfur$ output",
   "ja": "@sulfur! $sulfur$産出"
  },
+ "goods_output_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ produced by buildings",
+  "ja": "施設が生産する@sulfur! $sulfur$の量"
+ },
  "goods_output_telephones_add": {
   "en": "@telephones! $telephones$ output",
   "ja": "@telephones! $telephones$産出"
  },
+ "goods_output_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ produced by buildings",
+  "ja": "施設が生産する@telephones! $telephones$の量"
+ },
  "goods_output_transportation_add": {
   "en": "@transportation! $transportation$ output",
   "ja": "@transportation! $transportation$産出"
+ },
+ "goods_output_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ produced by buildings",
+  "ja": "施設が生産する@transportation! $transportation$の量"
  },
  "institution_health_system": {
   "en": "Ministry of Health",
@@ -194,6 +358,10 @@
  "institution_police": {
   "en": "Ministry of Public Safety",
   "ja": "公安省"
+ },
+ "institution_police_desc": {
+  "en": "The public agencies that police the country or, under [GetLawType('law_private_policing').GetName], license the private firms that do and back them up.",
+  "ja": "国を取り締まる公的機関。[GetLawType('law_private_policing').GetName]の下では、それを担う民間会社に免許を与え、後ろ盾となる。"
  },
  "institution_schools": {
   "en": "Ministry of Education",
@@ -207,25 +375,69 @@
   "en": "Assimilatory Citizenship",
   "ja": "同化型市民権"
  },
+ "law_cultural_exclusion_desc": {
+  "en": "The state is open to all who are willing to merge into the national identity. Naturalization is a process of cultural adoption, requiring the abandonment of outside traditions.",
+  "ja": "国家は、国民としてのアイデンティティに溶け込む意思のあるすべての人々に開かれている。帰化とは文化を受け入れる過程であり、外部の伝統を捨てることが求められる。"
+ },
+ "law_dedicated_police_desc": {
+  "en": "A national police force of career officers with standardized training and a professional chain of command, paid from the national budget and answerable to the government.",
+  "ja": "標準化された訓練と専門的な指揮系統を持つ職業警察官による全国規模の警察。国家予算で賄われ、政府に責任を負う。"
+ },
  "law_ethnostate": {
   "en": "Ancestral Citizenship",
   "ja": "血統市民権"
+ },
+ "law_ethnostate_desc": {
+  "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
+  "ja": "市民権は、「血統の権利」に由来する不変の特性である。祖先の中核的な血統に属する者だけが、国民の法的な構成員と認められる。"
+ },
+ "law_local_police_desc": {
+  "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
+  "ja": "町や郡が独自に巡査や夜警を雇い、地方税で賄い、治安判事や地元の名士が監督する。組織は公的なものだが、その活動は地元のエリートが決める。"
+ },
+ "law_militarized_police_desc": {
+  "en": "A national police organized along military lines, with military ranks, equipment and training. It answers to the government as an instrument of its will, which it carries out more effectively and more violently.",
+  "ja": "軍の階級、装備、訓練を備え、軍隊式に組織された全国規模の警察。政府の意思の道具として政府に従い、その意思をより効果的に、またより暴力的に遂行する。"
  },
  "law_multicultural": {
   "en": "Universal Citizenship",
   "ja": "普遍的市民権"
  },
+ "law_multicultural_desc": {
+  "en": "Citizenship is a matter of residency and the 'Right of Soil.' Every resident born within the borders is a full member of the nation, regardless of heritage or creed.",
+  "ja": "市民権は居住と「土地の権利」の問題である。国境内で生まれた住民は誰もが、系統や信条にかかわらず、国民の正式な一員となる。"
+ },
  "law_national_supremacy": {
   "en": "Cultural Citizenship",
   "ja": "文化的市民権"
+ },
+ "law_national_supremacy_desc": {
+  "en": "Membership in the nation is determined by adherence to its primary spirit. Citizenship is reserved for those who share the language, traditions, and heritage of the dominant culture.",
+  "ja": "国民の一員であるかどうかは、その主たる精神に従うかどうかで決まる。市民権は、支配的な文化の言語、伝統、系統を共有する者に限られる。"
+ },
+ "law_no_police_desc": {
+  "en": "No structured police force exists. Communities, landlords and, in the last resort, the army keep what order there is.",
+  "ja": "組織だった警察は存在しない。共同体、地主、そして最後の手段として軍が、わずかな秩序を保っている。"
  },
  "law_racial_segregation": {
   "en": "Racialized Citizenship",
   "ja": "人種化市民権"
  },
+ "law_racial_segregation_desc": {
+  "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
+  "ja": "市民権は、人種や祖先との近さと見なされるものに基づいて階層化される。文化や言語への適応にかかわらず、特定の血統が優遇される。"
+ },
  "law_subjecthood": {
   "en": "Sovereign Subjecthood",
   "ja": "主権的臣民性"
+ },
+ "law_subjecthood_desc": {
+  "en": "The state defines its people foremostly as subjects of a sovereign. Legal identity is tied to local tradition and community loyalty rather than a centralized national status.",
+  "ja": "国家は国民をまず君主の臣民と位置づける。法的な身分は、中央集権的な国民資格ではなく、地域の伝統や共同体への忠誠に結びついている。"
+ },
+ "lawgroup_policing_desc": {
+  "en": "Who provides ordinary law enforcement, who pays for it, and to whom it answers.",
+  "ja": "通常の法執行を誰が担い、誰が費用を負担し、誰に責任を負うのか。"
  },
  "lead": {
   "en": "Base Metals",
@@ -291,6 +503,18 @@
   "en": "Precision Wireless Gear",
   "ja": "精密無線機器"
  },
+ "principle_advanced_research_1_desc": {
+  "en": "The bloc cultivates a class of engineers and scientific thinkers, drawing the intelligentsia toward member states.",
+  "ja": "ブロックは技師や科学思想家の層を育成し、知識人をメンバー国へと引き寄せます。"
+ },
+ "principle_advanced_research_2_desc": {
+  "en": "Research output picks up: innovation capacity grows and engineers gain political weight.",
+  "ja": "研究成果が伸び、革新の能力が高まり、技師の政治的影響力が増します。"
+ },
+ "principle_advanced_research_3_desc": {
+  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
+  "ja": "あらゆる技術系統で計画的な研究が加速し、学者の政治的影響力が目に見えて高まります。"
+ },
  "radios": {
   "en": "Wireless Telecommunication Gear",
   "ja": "無線通信機器"
@@ -303,9 +527,21 @@
   "en": "No Effect",
   "ja": "効果なし"
  },
+ "setting_free_construction_scaled_player_exemption_desc": {
+  "en": "Does nothing in Timeline Extended, which removes the base [concept_construction] this rule scales. Base construction comes from the $rule_free_market_construction_rule$ rule instead: a flat 10 a week with it disabled. With it enabled, construction is bought on the market.",
+  "ja": "Timeline Extendedでは何も起こりません。この規則が拡大縮小する基本の[concept_construction]を、Timeline Extendedが取り除くためです。基本の建設力は代わりに$rule_free_market_construction_rule$規則から得られます。無効にしている場合は週10の固定値で、有効にしている場合、建設力は市場で購入します。"
+ },
+ "state_building_construction_sector_max_level_add_desc": {
+  "en": "Each point lets a [concept_state] house #v 1,000#! more people before [concept_migration_crowding] cuts its [concept_migration_pull], however little [concept_arable_land] it has. The state's $state_migration_crowding_density_mult$ multiplies these people as it does its land.",
+  "ja": "1ポイントごとに、[concept_state]が[concept_migration_crowding]によって[concept_migration_pull]を失う前に、#v 1,000#!人多く収容できるようになります。利用できる[concept_arable_land]がどれだけ少なくても同様です。この人数には、土地の場合と同じく、その州の$state_migration_crowding_density_mult$が掛かります。"
+ },
  "stockpile_navy_requirement_coal_add": {
   "en": "Navy @coal! $coal$ Consumption",
   "ja": "海軍の@coal! $coal$消費"
+ },
+ "stockpile_navy_requirement_coal_add_desc": {
+  "en": "Increases how much @coal! $coal$ the navy consumes",
+  "ja": "海軍が消費する@coal! $coal$の量が増加します"
  },
  "sulfur": {
   "en": "Chemical and Industrial Minerals",
