@@ -430,6 +430,17 @@ class AbroadPopupTest(unittest.TestCase):
         self.assertIn("GetScriptedGui('te_pa_fb_view_op_sgui')", widget)
         self.assertIn("GetVariableSystem.Set( 'te_popup', 'pa_fb_act' )", widget)
 
+    def test_the_content_fits_the_window(self):
+        # Its text and rows, the window's margins (2 x 35), the list's (2 x 10) and a scrollbar.
+        # At 660 against 610 of content the Undermine buttons were cut off (Jake, 2026-12-17).
+        gui = read(ACT_GUI)
+        popup = gui.split("type te_pa_fb_act_popup = te_ui_popup {", 1)[1].split("\n\ttype ", 1)[0]
+        row = gui.split("type te_pa_fb_act_row = flowcontainer {", 1)[1].split("\n\ttype ", 1)[0]
+        window = int(re.search(r'blockoverride "popup_size" \{\s*size = \{ (\d+) \d+ \}', popup).group(1))
+        widths = [int(w) for w in re.findall(r"minimumsize = \{ (\d+) -1 \}", popup)]
+        widths.append(int(re.search(r"minimumsize = \{ (\d+) \d+ \}", row).group(1)))
+        self.assertLessEqual(max(widths) + 2 * 35 + 2 * 10 + 16, window)
+
     def test_every_key_exists(self):
         keys = set()
         for path in (ROOT / "localization" / "english").glob("*.yml"):

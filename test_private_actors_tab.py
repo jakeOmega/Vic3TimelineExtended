@@ -471,6 +471,9 @@ class StructureTest(unittest.TestCase):
                                                                   "te_pa_goals_open", "te_pa_power_open",
                                                                   "te_pa_bold_open", "te_pa_ma_aims_open",
                                                                   "te_pa_ma_mil_open",
+                                                                  # a regional bloc's Regional Leverage terms
+                                                                  # (2026-12-17, as Market Power opens)
+                                                                  "te_pa_ca_rb_lev_open",
                                                                   # the roster's view (Compact or Expanded)
                                                                   "te_pa_roster_view",
                                                                   # the QoL pass's cross-links: the foreign page's

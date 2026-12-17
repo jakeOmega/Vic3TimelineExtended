@@ -231,6 +231,64 @@ types te_pa_grant_types
 		}
 	}
 
+	### A row of the popup naming the interest groups that would resent a
+	### grant whose resenters are found live (an organization's Demand's
+	### opponents in government, or the groups hostile to business): the
+	### label (260), then a 392 column of the groups' names, one a line, each
+	### shown on "resent_ig" (a scripted GUI on the group, saved as te_pa_ig),
+	### over the datamodel "resent_igs"; "resent_none" shows the none line
+	### while no group would.
+	type te_pa_pv_resent_row = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 260 -1 }
+			maximumsize = { 260 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#lore"
+			block "row_label" {}
+			block "row_tip" {}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			minimumsize = { 392 -1 }
+
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 392 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_pvg_resent_none"
+				block "resent_none" {}
+				block "row_tip" {}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				block "resent_igs" {}
+
+				item = {
+					textbox = {
+						block "resent_ig" {}
+						autoresize = yes
+						multiline = yes
+						maximumsize = { 392 -1 }
+						align = left|nobaseline
+						using = te_pa_fontsize_row
+						text = "te_pa_pvg_resent_ig"
+						block "row_tip" {}
+					}
+				}
+			}
+		}
+	}
+
 	### A row of one of a liability's two columns, 304: label 140, figure 156.
 	type te_pa_pv_mrow = flowcontainer {
 		direction = horizontal

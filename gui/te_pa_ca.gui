@@ -1597,14 +1597,31 @@ types te_pa_ca_types
 	### A Regional Bloc's Leverage and aim (its row the datacontext; slice c1): Leverage as a
 	### meter, its terms on its hover (te_pa_r_rb_lev_*, so they add up to the figure); its aim
 	### (custom loc te_rb_aim_name) and the pressure behind it; its cooperation (slice b's, with
-	### its Regional Administration).
+	### its Regional Administration). The owner (2026-12-17) asked for Leverage to open like a
+	### firm's Market Power: the drop-down at the heading's left shows its terms under the meter
+	### as Boldness's signed bars (te_pa_page_signed_row, -40 to +40), a row for each term the
+	### last quarter read while it is not 0, each row's hover the whole table. Closed by default,
+	### on a client-side flag (te_pa_ca_rb_lev_open) shared by every bloc's page.
 	type te_pa_ca_page_rb_lev = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 2
 
 		te_pa_heading = {
+			blockoverride "heading_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_ca_rb_lev_open')]"
+					tooltip = "te_pa_terms_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_ca_rb_lev_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_ca_rb_lev_open')]"
+					}
+				}
+			}
 			blockoverride "heading_text" {
+				position = { 28 0 }
 				text = "te_pa_ca_rb_lev_head"
 			}
 		}
@@ -1623,6 +1640,173 @@ types te_pa_ca_types
 			blockoverride "meter_values" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_rb_lev') )]"
 				max = 100
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('te_pa_ca_rb_lev_open')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_griev'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_griev"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_griev'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_griev'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_griev')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_drag'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_drag"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_drag'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_drag'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_drag')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_aim'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_aim"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_aim'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_aim'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_aim')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cau'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_cau"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cau'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cau'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cau')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_law'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_law"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_law'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_law'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_law')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cmp'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_cmp"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cmp'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cmp'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cmp')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_fis'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_fis"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_fis'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_fis'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_fis')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_dir'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_dir"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_dir'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_dir'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_dir')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_pv'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_pv"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_pv'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_pv'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_pv')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_held'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_held"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_held'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_held'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_held')|+=0]"
+				}
 			}
 		}
 		te_pa_line = {

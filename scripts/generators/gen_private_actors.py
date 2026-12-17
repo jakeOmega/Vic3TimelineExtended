@@ -7264,6 +7264,31 @@ def _pv_row(label: str, value: str, tip: str | None = None, visible: str | None 
     return out
 
 
+# Resenters found live rather than named by type (PvGrant.resented_by): the popup lists the player's groups each
+# would charge now, through te_pa_resent_<tag>_ig_sgui / _any_sgui (te_pa_sguis.txt). An organization's Demand's
+# opponents are read in government alone, as te_pa_gen_pv_resent_refresh charges them.
+_PV_RESENT_LIVE = {
+    "demand_hostile": ("dem", "GetPlayer.AccessInterestGroupsInGovernment", True),
+    "te_pa_gen_ig_business_hostile": ("biz", "GetPlayer.AccessAllInterestGroups", False),
+}
+
+
+def _pv_resent_row(g, indent: str) -> list:
+    """The Resented by row naming the groups, for a grant whose resenters are found live (_PV_RESENT_LIVE)."""
+    tag, groups, row = _PV_RESENT_LIVE[g.resented_by]
+    scope = "GuiScope.SetRoot( GetPlayer.MakeScope )" + (".AddScope( 'te_pa_row', ScriptContainer.MakeScope )" if row else "")
+    any_ = f"GetScriptedGui('te_pa_resent_{tag}_any_sgui').IsShown( {scope}.End )"
+    one = f"GetScriptedGui('te_pa_resent_{tag}_ig_sgui').IsShown( {scope}.AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )"
+    i = indent
+    return [f"{i}te_pa_pv_resent_row = {{",
+            f'{i}\tblockoverride "row_tip" {{ tooltip = "te_pa_pvgen_{g.id}_resent_tt" }}',
+            f'{i}\tblockoverride "row_label" {{ text = "te_pa_pvg_l_resent" }}',
+            f'{i}\tblockoverride "resent_none" {{ visible = "[Not( {any_} )]" }}',
+            f'{i}\tblockoverride "resent_igs" {{ datamodel = "[{groups}]" }}',
+            f'{i}\tblockoverride "resent_ig" {{ visible = "[{one}]" }}',
+            f"{i}}}"]
+
+
 def _pv_hand_rows(g, rows, indent: str, kind: str = "te_pa_pv_row") -> list:
     out = []
     for row, has_tip in rows:
@@ -7343,7 +7368,9 @@ def _pv_section(g, pick) -> list:
         if g.pays_favor or pick.favor:
             off += _pv_row("te_pa_pvg_l_favor", f"te_pa_pvgen_{g.id}_favor_v", f"te_pa_pvgen_{g.id}_favor_tt", indent=j)
         off += _pv_hand_rows(g, pick.now_rows, j)
-        if g.resented_by:
+        if g.resented_by in _PV_RESENT_LIVE:
+            off += _pv_resent_row(g, j)
+        elif g.resented_by:
             off += _pv_row("te_pa_pvg_l_resent", f"te_pa_pvgen_{g.id}_resent_v", f"te_pa_pvgen_{g.id}_resent_tt", indent=j)
         off += _pv_part("te_pa_pvg_h_year", j)
         off += _pv_upkeep_rows(g, _pv_axes(g), True, j)
@@ -7677,10 +7704,12 @@ def pv_picker_loc_entries() -> dict:
                     tip.append("$te_pa_pvg_upk_coerced$")
             put(f"te_pa_pvgen_{i}_upk_{axis}_tt", "\\n".join(tip))
         if g.resented_by:
-            who = (f"${g.resented_by}$" if g.resented_by.startswith("ig_") else
-                   "$te_pa_pvg_resent_demand$" if g.resented_by == "demand_hostile" else "$te_pa_pvg_resent_business$")
-            put(f"te_pa_pvgen_{i}_resent_v", who)
-            put(f"te_pa_pvgen_{i}_resent_tt", f"$te_pa_pvg_resent_tt_a$ #v {g.weight}#! $te_pa_pvg_resent_tt_b$")
+            # resenters found live are listed by the row itself (_pv_resent_row); their hover says which rule
+            if g.resented_by.startswith("ig_"):
+                put(f"te_pa_pvgen_{i}_resent_v", f"${g.resented_by}$")
+            rule = ("" if g.resented_by.startswith("ig_") else
+                    "$te_pa_pvg_resent_demand$\\n" if g.resented_by == "demand_hostile" else "$te_pa_pvg_resent_business$\\n")
+            put(f"te_pa_pvgen_{i}_resent_tt", f"{rule}$te_pa_pvg_resent_tt_a$ #v {g.weight}#! $te_pa_pvg_resent_tt_b$")
         if g.side == "privilege":
             if g.pays_favor or p.favor:
                 gfv = f"[{_sv(f'te_pa_gen_pvr_gfv_{i}')}|0]"

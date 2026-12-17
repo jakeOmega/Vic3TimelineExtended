@@ -1292,9 +1292,35 @@ _SCOPE_READERS: dict[str, frozenset[str]] = {
 }
 
 
+# The opposite mistake (#2316): `.MakeScope` on what is already a script scope.
+# The engine has no `MakeScope` on `Scope` and logs `Could not find promote for
+# 'MakeScope'` (scripting_best_practices.md, "`[THIS.MakeScope.ScriptValue(…)]`
+# is rejected"). ROOT, THIS and PREV are Scopes wherever loc renders; SCOPE is
+# not judged, since a GUI may bind that name to an object. After an accessor,
+# only the ones that return a Scope on every type count: `GetTarget` and
+# `GetParent` return an object on some.
+_SCOPE_FIRST_STEPS = frozenset({"ROOT", "THIS", "PREV"})
+_ALWAYS_SCOPE_ACCESSORS = frozenset({
+    "AccessScope", "GetLocalVariable", "GetRootScope", "GetVariable",
+    "GetVariableFromVariableMap", "MakeScope", "Var",
+})
+
+
 def scope_reader_reason(chain: "Chain") -> str | None:
     """Why a scope-only function in `chain` follows an accessor that returns no
-    scope, or None. Only an accessor before it counts, never the first step."""
+    scope, or why `MakeScope` follows one that already returns a scope; or None.
+    For the first, only an accessor before it counts, never the first step."""
+    for index in range(1, len(chain.steps)):
+        if _step_name(chain.steps[index]) != "MakeScope":
+            continue
+        before = _step_name(chain.steps[index - 1])
+        if (index == 1 and before in _SCOPE_FIRST_STEPS) or (index > 1 and before in _ALWAYS_SCOPE_ACCESSORS):
+            after = _step_name(chain.steps[index + 1]) if index + 1 < len(chain.steps) else "…"
+            return (
+                f"'{before}' is already a script scope, and a scope has no "
+                f"'MakeScope': drop it ('{before}.{after}'; the engine finds "
+                "no such promote and draws nothing)"
+            )
     for index in range(2, len(chain.steps)):
         name = _step_name(chain.steps[index])
         allowed = _SCOPE_READERS.get(name)

@@ -7181,3 +7181,19 @@ The owner, 2026-12-17: the Privileges and Liabilities popup should read more lik
 1390. **Buttons.** Cancel sits to the left of the Grant (Revoke, Lift) button, plain beside the gold-framed one, and
       closes the popup; nothing is left at the foot of the popup. On another country's actor, or as an observer, Cancel
       shows alone, centred.
+
+### Who resents a grant, named (items 1391 to 1394; 2026-12-17)
+
+The owner, 2026-12-17: the popup's Resented by row should name the groups, not describe them. Where the resenters are
+found live (an organization's Demand's opponents in government; the groups hostile to business), the row lists each
+group by name through `te_pa_resent_<dem|biz>_<ig|any>_sgui`, read-only scripted GUIs never executed. Not yet seen in
+game: an `IsShown` with an interest group added as a saved scope (`InterestGroup.MakeScope`), and a trigger's `$MV$`
+given as `te_pa_row.var:te_pa_r_firm`.
+
+1391. **An organization's privilege.** Core Public Funding for an organization whose Demand some governing group
+      opposes: Resented by lists each such governing group, one a line, and its hover says the rule. A group out of
+      government that opposes it is not listed.
+1392. **None.** The same with no governing group opposed: the row reads None at present.
+1393. **A firm's privilege.** Council Seat: the row lists the Trade Unions and any group led by a socialist leader.
+1394. **Funds.** Core Public Funding's Funds row reads a green +50% and, in brackets, the same weekly sum as the
+      Payments to it row.

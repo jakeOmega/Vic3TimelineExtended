@@ -546,6 +546,8 @@ Each grant has three names for each kind, chosen by technology (E7) through cust
 and the tooltips all read the name. The proposal's names are kept below. Technology is a name change and a scale of
 effect strength, not a gate, except for grants that belong to an era (Media Access needs Mass Communication).
 
+**Amended 2026-12-17** (the owner): most grants have one name, six have two; three was more confusing than it was worth. The names in force are `private_actors.md` § Privileges and Liabilities, Names.
+
 **Amended 2026-12-08** (the owner: "make era names generic and regime-neutral", Purveyance Charter → Standing State
 Contract → Standing Procurement the example; no crown in a republic, no megaprojects). § 7.2's names below are the
 proposal's; the names in force are `te_pa_pv_name_<id>_<1-3>` and `private_actors.md`'s table: Protected Enterprise →
