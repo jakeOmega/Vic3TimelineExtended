@@ -8,12 +8,14 @@
 #    1       hidden: every country's score set at game start
 #    8       hidden state event: a state's Wealth Concentration modifiers
 #            at game start (ROOT the state, for the multiplier)
-#    2-5     generation events (§5, first wave), rolled yearly from
-#            te_inh_generation_* (te_inheritance_on_actions.txt) once the
-#            law has been held for a generation; 25-year cooldowns
+#    2-5     generation events (§5, first wave), once the law has been
+#            held for a generation; 25-year cooldowns
 #    14-16   generation events (§5, second wave): State as Universal
 #            Heir's and Possession by Use's on the same clock, and the
-#            Birthright Endowment's first stakes, once per tenure
+#            Birthright Endowment's first stakes, once per tenure.
+#            2-5 and 14-16 share one yearly pool,
+#            te_inh_generation_events (te_inheritance_on_actions.txt),
+#            so at most one comes in a year
 #    6-7     Posthumous Title (§6), from Mind Backups or Biological
 #            Immortality, once per country
 #    10-13   amendment debate events (§2), pooled in
