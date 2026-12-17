@@ -1671,5 +1671,38 @@ class TestPublicHealth(unittest.TestCase):
         self.assertEqual(M.cause_factors(M.Inputs())["infection"]["public"], 1.0)
 
 
+class TestContraceptionDrift(unittest.TestCase):
+    """#2272: a new contraceptive method reaches families over decades, not in the year it is researched."""
+
+    INP = M.Inputs(sol=12, literacy=0.6, mods={P.CONTRACEPTION_TYPE: 0.35})
+
+    def test_it_arrives_slowly(self):
+        self.assertAlmostEqual(M.contraception_drift(0.0, self.INP), 0.35 * P.CONTRACEPTION_DRIFT)
+        self.assertEqual(M.contraception_drift(None, self.INP), 0.35)
+        x = 0.0
+        for _ in range(10):
+            x = M.contraception_drift(x, self.INP)
+        self.assertLess(x, 0.35 / 2, "under half the target after ten years")
+        self.assertEqual(M.contraception_drift(0.35 - P.MEDICINE_SNAP / 2, self.INP), 0.35)
+        # a state whose new owner lacks the technologies forgets them slowly
+        self.assertAlmostEqual(M.contraception_drift(0.35, M.Inputs()), 0.35 * (1 - P.CONTRACEPTION_DRIFT))
+
+    def test_the_means_and_the_erosion_read_the_held_figure(self):
+        held = dataclasses.replace(self.INP, contraception=0.0)
+        bare = dataclasses.replace(self.INP, mods={})
+        self.assertAlmostEqual(M.means(held), M.means(bare))
+        self.assertAlmostEqual(M.contraception_beyond(held), 0.0)
+        self.assertGreater(M.means(self.INP), M.means(held), "with none held, the target")
+        self.assertEqual(M.contraception(self.INP), 0.35)
+
+    def test_a_seed_holds_its_target_a_reseed_a_held_figure_and_a_step_drifts(self):
+        self.assertAlmostEqual(M.seed(self.INP, 1880, 1e6).contraception, 0.35)
+        self.assertAlmostEqual(M.seed(dataclasses.replace(self.INP, contraception=0.1), 1880, 1e6).contraception, 0.1)
+        ring = M.seed(dataclasses.replace(self.INP, mods={}), 1880, 1e6)
+        self.assertEqual(ring.contraception, 0.0)
+        M.step(ring, self.INP, 1881)
+        self.assertAlmostEqual(ring.contraception, 0.35 * P.CONTRACEPTION_DRIFT)
+
+
 if __name__ == "__main__":
     unittest.main()

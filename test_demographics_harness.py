@@ -1298,6 +1298,15 @@ class TestFidelity(unittest.TestCase):
         self.assertEqual(H.census_inputs(inp, got).public_health, 0.35)
         self.assertIn("te_dg_ph", H.FIDELITY_VARS)
 
+    def test_census_inputs_read_the_held_contraception(self):
+        """#2272: a step's stored te_dg_contra replaces the target; a census whose step stored none keeps the input's."""
+        inp = M.Inputs(sol=40.0, literacy=1.0, contraception=0.2)
+        got = {v: 0.0 for v in H.CENSUS_INPUT_VARS}
+        self.assertEqual(H.census_inputs(inp, got).contraception, 0.2)
+        got["te_dg_contra"] = 0.3
+        self.assertEqual(H.census_inputs(inp, got).contraception, 0.3)
+        self.assertIn("te_dg_contra", H.FIDELITY_VARS)
+
     def test_reach_comes_from_the_step_where_it_stored_it(self):
         """#2234 stage 3: a step stores reach as the type x its literacy; census_inputs reads the type back, so the
         model's reach is the stored figure. A census whose step stored none keeps the owner's type."""

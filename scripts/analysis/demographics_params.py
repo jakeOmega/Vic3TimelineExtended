@@ -172,6 +172,11 @@ NATURAL_FERTILITY_BY_LAW = {
     "law_women_in_the_workplace": -0.10, "law_womens_suffrage": -0.10, "law_protected_class": -0.15,
 }
 DEMOG_FERTILITY_TYPES = (CONTRACEPTION_TYPE, MEANS_SHIFT_TYPE, NATURAL_FERTILITY_TYPE)
+# Contraception's spread (#2272): the census uses a drifted figure, te_dg_contra, that moves CONTRACEPTION_DRIFT of the
+# gap to the technologies' sum a year (demographics_model.contraception_drift), so Vulcanization's and Feminism's
+# methods reach families over decades rather than in the year they're researched; a seed, a new state and an old save's
+# state start at the target. Fitted on the owner's saves and the fertility anchors (the harness's fertility, anchors).
+CONTRACEPTION_DRIFT = 0.04
 # The spread of medicine (the Causes of Death plan): the share of the gap health-care access and treatments close at a
 # census step, beyond DIFFUSION_BASE (below, with the rest of the drift's numbers).
 DIFFUSION_TYPE = "state_medical_diffusion_add"
