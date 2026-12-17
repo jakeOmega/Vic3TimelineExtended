@@ -786,7 +786,7 @@ ownership and inequality are the state's own; the law, tax and economic terms ar
 
 ## Adults' infection and the late carriers (#1045, 2026-10-18)
 
-Infection at ages 15-64 takes medicine a second time (`te_demog_infection_adult`, the local `te_dg_inf_ad`), so a rich
+Infection at ages 5-64 (15-64 until #2281) takes medicine a second time (`te_demog_infection_adult`, the local `te_dg_inf_ad`), so a rich
 state's adults die of infection at the rich world's rate in eras 9-10, and Personalized Medicine (era 11) and Advanced
 Nanofabrication (era 12) take infection treatment to its new cap, 0.99. `test_demographics_registry` and
 `test_demographics_cause_deaths` hold the life table, the Causes of Death estimate and the late sweep's count to the
@@ -794,7 +794,7 @@ model; `demographics_harness.py lategame` prints the 15-44s' infection deaths by
 script value, as the other factors), so no self-check. What only the game can show:
 
 1. **The hover's line (Display only or Full).** In a state with antibiotics, the subtab's Infection and Hunger hover
-   ends its factors with "Aged 15–64, a further ×0.xx"; a state with no infection treatment (an 1836 colony) shows no
+   ends its factors with "Aged 5–64, a further ×0.xx"; a state with no infection treatment (an 1836 colony) shows no
    such line. A rich state reads about ×0.25; a state whose last count came before the change reads its stored
    medicine, so the line is right at once, while its life expectancy and deaths move only at its next count.
 2. **The pie (a rich country, Display only or Full).** Infection and Hunger's slice is smaller than before: today it
@@ -2107,3 +2107,19 @@ for a destroyed state's entry is unread, and item 1 reads it.
    figures until the month's draw, then leaves the lists.
 4. **A state gained**: a conquered state that had a census under its old owner joins the lists at the month's draw,
    before the next country census.
+
+## The young adults' causes of death (#2281, 2026-12-17)
+
+The 1836 schedules now give people between 5 and 45 more infection and less chronic illness and violence, and medicine's
+second reach starts at 5, so a rich country's young stop dying at several times history's rate. Offline the owner's 1952,
+1969 and 1982 saves' Great Britain moves from 63.8, 66.8 and 70.8 years to 65.8, 68.7 and 72.5. No save needs a
+migration: a state's next count uses the new schedules. What only the game can show:
+
+1. **An old save, before and after (Full).** Note a rich state's Life Expectancy and Causes of Death, load the save on this
+   build and run a year and a month: life expectancy rises by about 1.5 to 2 years, infant deaths stay as they were, and
+   the Chronic Illness and Accidents and Violence slices shrink a little. No jump in the population: the year's growth
+   rises by about 0.1 points at most.
+2. **A poor state in 1836.** Infection and Hunger's slice is a little larger than before, and life expectancy within half
+   a year of it.
+3. **The hover's line.** Infection and Hunger's hover in a state with antibiotics ends "Aged 5–64, a further ×0.xx".
+4. **The Greying of the Nation without a pension law** now waits for 15% past the old-age threshold (14% before).
