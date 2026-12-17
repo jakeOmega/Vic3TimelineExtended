@@ -346,6 +346,12 @@ DAILY_TESTS: tuple[Daily, ...] = (
           "those can break the tool, never the game, and the daily run reports it. Over 200 s timed locally beside "
           "other runs; TestCli alone 40 to 51 s in CI.",
           ("scripts/analysis/econ_*", "common/defines/extra_defines.txt")),
+    Daily("test_econ_sim_data.py::TestNumbers::test_load_is_fast",
+          "A CPU-time bound on the growth sim's data load (about 6 s alone): a busy machine stretches CPU time too, "
+          "and it failed a full preflight at 30.4 s against its 30 s limit with the load average at 15, on a branch "
+          "that never touched it (#2432). A pull request that changes the loader or the parsers under it still "
+          "runs it.",
+          ("scripts/analysis/econ_*", "mod_state.py", "paradox_file_parser.py", "vanilla_parsed.py")),
     Daily("test_script_argument_audit.py::LiveTreeTests",
           "script_argument_audit over the whole mod: the same check the audits run on every pull request "
           "(--strict). 32 to 51 s in CI.",
