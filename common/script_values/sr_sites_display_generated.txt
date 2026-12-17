@@ -12891,6 +12891,10 @@ sr_disp_eb_now_glass = {
 	value = 0
 	if = { limit = { has_variable = sr_eb_now_glass } value = var:sr_eb_now_glass }
 }
+sr_disp_eb_now_antimatter = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_now_antimatter } value = var:sr_eb_now_antimatter }
+}
 sr_disp_eb_now_profit = {
 	value = 0
 	if = { limit = { has_variable = sr_eb_now_profit } value = var:sr_eb_now_profit }
@@ -12922,6 +12926,10 @@ sr_disp_eb_end_sulfur = {
 sr_disp_eb_end_glass = {
 	value = 0
 	if = { limit = { has_variable = sr_eb_end_glass } value = var:sr_eb_end_glass }
+}
+sr_disp_eb_end_antimatter = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_end_antimatter } value = var:sr_eb_end_antimatter }
 }
 sr_disp_eb_end_profit = {
 	value = 0

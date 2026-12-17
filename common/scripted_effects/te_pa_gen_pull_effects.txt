@@ -1635,6 +1635,7 @@ te_pa_gen_cn_pull_add = {
 	else_if = {  # company_yoyodyne_propulsion
 		limit = { var:$T$ ?= 325 }
 		te_pa_gen_cn_pull_to = { G = bg_high_tech V = $V$ }
+		te_pa_gen_cn_pull_to = { G = bg_infrastructure V = $V$ }
 	}
 	else_if = {  # company_zastava
 		limit = { var:$T$ ?= 326 }

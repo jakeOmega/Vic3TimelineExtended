@@ -62,6 +62,10 @@
 	# stock does not decay (owner, 2026-11-05, #1405). The line stays so the
 	# decay modifier has a base like every other good's.
 	country_st_res_copper_decay_add = 0
+	# Antimatter: held in magnetic Penning traps, and every vacuum flaw or
+	# field fluctuation annihilates some of it, so it decays fastest of any
+	# good after grain (phase 2 of the antimatter good).
+	country_st_res_antimatter_decay_add = 0.05
 
 	# ------------------------------------------------------------------------
 	# Monetary Policy — cancel vanilla's flat base interest rate (§16.1)
@@ -7800,6 +7804,10 @@ st_res_copper_store_flow = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	goods_input_copper_mult = 1
 }
+st_res_antimatter_store_flow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	goods_input_antimatter_mult = 1
+}
 
 st_res_fertilizer_withdraw_flow = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
@@ -7809,6 +7817,10 @@ st_res_fertilizer_withdraw_flow = {
 st_res_copper_withdraw_flow = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	goods_output_copper_mult = 1
+}
+st_res_antimatter_withdraw_flow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	goods_output_antimatter_mult = 1
 }
 
 st_res_sell_profit_modifier = {

@@ -5703,6 +5703,18 @@ types space_race_widget_types
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_glass')|K]"
 					}
 				}
+				### Io's antimatter (antimatter phase 2): only Self-Replicating Miners
+				### working at Io make it, so the line shows only while there is some.
+				te_sr_eb_total_row = {
+					visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_antimatter'), '(CFixedPoint)0' )]"
+					tooltip = "je_space_race_widget_eb_io_antimatter_tt"
+					blockoverride "total_label" {
+						text = "je_space_race_widget_eb_io_antimatter"
+					}
+					blockoverride "total_value" {
+						text = "je_space_race_widget_eb_now_antimatter"
+					}
+				}
 				te_sr_eb_total_row = {
 					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_manual'), '(CFixedPoint)0' )]"
 					tooltip = "je_space_race_widget_eb_if_prices_hold_tt"
@@ -5744,6 +5756,18 @@ types space_race_widget_types
 					}
 					blockoverride "g_glass" {
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_glass')|K]"
+					}
+				}
+				### Io's antimatter (antimatter phase 2): only Self-Replicating Miners
+				### working at Io make it, so the line shows only while there is some.
+				te_sr_eb_total_row = {
+					visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_antimatter'), '(CFixedPoint)0' )]"
+					tooltip = "je_space_race_widget_eb_io_antimatter_tt"
+					blockoverride "total_label" {
+						text = "je_space_race_widget_eb_io_antimatter"
+					}
+					blockoverride "total_value" {
+						text = "je_space_race_widget_eb_end_antimatter"
 					}
 				}
 

@@ -1147,6 +1147,14 @@ Self-Replicating Miners widen the margin, the best grade nearly always wins. A
 site's mine room hover in Solar System gives its type's figures, so you can
 weigh a site before you colonize or seize it.
 
+Io also yields Antimatter. Self-Replicating Miners levels working at Io harvest
+half a unit a week each from Jupiter's radiation belts, and levels anywhere
+else make none. A full base at Io makes about 50 a week, under half of one
+Antimatter Containment Facility level. Assign for the most profit counts it:
+Io's profit a level includes its antimatter at your market's price, about £3,800 a
+level more than Europa's at base price with every level on Self-Replicating Miners.
+The Bases view shows the antimatter on a line of its own under the totals.
+
 Levels past all of your room are Past Capacity: they work at −75% and count as Mixed. Before Asteroid
 Mining, a country with no colony has no room at all. One country modifier,
 Extraplanetary Mine Room, carries the average grade over all your levels, so

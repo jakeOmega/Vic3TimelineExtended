@@ -2023,6 +2023,8 @@
  te_pa_cut_building_ansaldo_sestri_ponente_works_desc:0 "$te_pa_cut_desc$"
  te_pa_cut_building_antimatter_engine:0 "$te_pa_cut_word$ $building_antimatter_engine$"
  te_pa_cut_building_antimatter_engine_desc:0 "$te_pa_cut_desc$"
+ te_pa_cut_building_antimatter_facility:0 "$te_pa_cut_word$ $building_antimatter_facility$"
+ te_pa_cut_building_antimatter_facility_desc:0 "$te_pa_cut_desc$"
  te_pa_cut_building_anzin_colliery:0 "$te_pa_cut_word$ Mines d’Anzin Colliery"
  te_pa_cut_building_anzin_colliery_desc:0 "$te_pa_cut_desc$"
  te_pa_cut_building_ap_moller_copenhagen_wharf:0 "$te_pa_cut_word$ $building_ap_moller_copenhagen_wharf$"

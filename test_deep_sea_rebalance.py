@@ -554,6 +554,8 @@ class SelfReplicatingMiners(unittest.TestCase):
 
     def test_less_launch_and_more_of_every_output_than_the_mining_colony(self):
         own, colony = self.d.goods(self.PM, "output"), self.d.goods(self.COLONY, "output")
+        # Io's antiproton harvest (antimatter phase 2) is its own, not the Mining Colony's
+        own.pop("antimatter")
         self.assertEqual(set(own), set(colony))
         for good, qty in colony.items():
             with self.subTest(good=good):
@@ -597,7 +599,9 @@ class ExtraplanetaryBaseMix(unittest.TestCase):
         for pm in (self.ASTEROID, self.COLONY, SelfReplicatingMiners.PM):
             with self.subTest(pm=pm):
                 conductive = self.d.goods(pm, "output")["copper"] * self.d.prices["copper"]
-                self.assertGreaterEqual(conductive / self.d.value(pm, "output"),
+                # of the basket's sales: Io's antimatter (antimatter phase 2) is kept only there
+                sales = self.d.value(pm, "output") - self.d.goods(pm, "output").get("antimatter", 0) * self.d.prices["antimatter"]
+                self.assertGreaterEqual(conductive / sales,
                                         self.MIN_CONDUCTIVE_SHARE)
 
 

@@ -93,6 +93,11 @@ EXCLUDED = {
     **{b: f"Batched Private Investment's: {why}" for b, why in gen_batch_investment.EXCLUDED.items()},
 }
 
+# Building types a firm may be handed (Directed Privatization) but never builds (Build Works), and why.
+WORKS_EXCLUDED = {
+    "building_antimatter_facility": "a megaproject: its levels come only from its construction site",
+}
+
 # Building groups whose types may also be built in an unincorporated home state (Build Works' third tier of sites).
 RURAL_ROOTS = {"bg_extraction", "bg_agriculture", "bg_plantations", "bg_ranching"}
 
@@ -116,7 +121,10 @@ def sectors_and_buildings(state):
             types.append(b)
         if types:
             out.append((s.company, tuple(types)))
-    buildings = sorted({b for _, types in out for b in types})
+    # Numbered as gen_private_actors numbers them: a type appended later goes last, so a works under way keeps its
+    # building's number (te_pa_wk_bt).
+    listed = {b for _, types in out for b in types}
+    buildings = sorted(listed - set(gpa.cfg.BUILDINGS_APPENDED)) + [b for b in gpa.cfg.BUILDINGS_APPENDED if b in listed]
     rural = {b for b in buildings if RURAL_ROOTS & set(data.group_chain(b))}
     return out, buildings, rural
 
@@ -224,6 +232,8 @@ def render_effects(firms, buildings, rural=frozenset()) -> str:
         word = "if" if n == 0 else "else_if"
         lines += [f"\t{word} = {{", f"\t\tlimit = {{ is_company_type = company_type:{company} }}"]
         for b in types:
+            if b in WORKS_EXCLUDED:
+                continue
             r = "yes" if b in rural else "no"
             lines += [f"\t\tte_pa_wk_try = {{ B = {b} N = {index[b]} R = {r} }}"]
         lines += ["\t}"]

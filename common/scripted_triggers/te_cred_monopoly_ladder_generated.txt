@@ -3921,6 +3921,7 @@ te_cred_company_can_take_monopoly_generated = {
 					OR = {
 						is_building_type = building_aerospace_industry
 						is_building_type = building_antimatter_engine
+						is_building_type = building_antimatter_facility
 						is_building_type = building_yoyodyne_propulsion_hq
 					}
 				}

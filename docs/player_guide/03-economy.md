@@ -2436,7 +2436,7 @@ trades nor replaces what decays.
 
 ### Reserve goods and decay
 
-The reserve holds nine goods. Stock decays every week at a yearly rate that
+The reserve holds ten goods. Stock decays every week at a yearly rate that
 technology lowers.
 
 | Good | Available from | Decay per year at first | After all technologies |
@@ -2450,10 +2450,12 @@ technology lowers.
 | Conductive Metals | Electrical Generation | 0% | 0% |
 | Aeroplanes | Military Aviation | 4% | 2% |
 | Tanks | Mobile Armor | 2.5% | 1.4% |
+| Antimatter | Antimatter Production | 5% | 5% |
 
 Aeroplane and tank decay rises for a time with jets, stealth aircraft and
 composite armor before later technologies bring it down. Conductive metals
-don't decay at all. The hub buys each week's decay on top of whatever rate you
+don't decay at all, and antimatter leaks from its magnetic traps at a steady
+5%. The hub buys each week's decay on top of whatever rate you
 set, so a rate of 0 holds a stockpile steady at a small ongoing cost. Hover a
 good's row for its decay rate broken down by source.
 

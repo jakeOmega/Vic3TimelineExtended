@@ -18848,7 +18848,11 @@ pm_space_colony_vacation = {
 # quarter above the Mining Colony's, and half its crew directs the swarm. The logistics
 # upgrades cut a smaller launch bill, so they matter less here. At base prices it earns
 # 104,050 a level with neither upgrade and 142,450 with both, against the Mining Colony's
-# 37,000 and 94,600 (test_deep_sea_rebalance.py, SelfReplicatingMiners).
+# 37,000 and 94,600 (test_deep_sea_rebalance.py, SelfReplicatingMiners). The half unit
+# of antimatter a level (antimatter phase 2, 2026-12-17) is Io's antiproton harvest: only
+# levels working at Io keep it, every other place loses it to
+# sr_ebase_mix_antimatter_penalty (ebase_ground.PLACE_GOODS), so the figures above leave
+# it out; Io's profit a level counts it (ebase_ground.place_terms).
 pm_self_replicating_miners = {
 	texture = "gfx/interface/icons/production_method_icons/pm_self_replicating_miners.dds"
 
@@ -18866,18 +18870,19 @@ pm_self_replicating_miners = {
 			goods_input_robotics_add = 20                        # Price:   80, Total cost:  1600.0 (1.95%)
 			goods_input_launch_capacity_add = 320                # Price:  200, Total cost: 64000.0 (77.86%)
 			# Output goods
-			goods_output_gold_add = 250                          # Price:  100, Total cost: 25000.0 (13.42%)
-			goods_output_iron_add = 1250                         # Price:   40, Total cost: 50000.0 (26.85%)
-			goods_output_copper_add = 475                        # Price:   40, Total cost: 19000.0 (10.20%)
-			goods_output_lead_add = 50                           # Price:   40, Total cost:  2000.0 (1.07%)
-			goods_output_sulfur_add = 125                        # Price:   50, Total cost:  6250.0 (3.36%)
-			goods_output_tech_metals_add = 875                   # Price:   80, Total cost: 70000.0 (37.58%)
-			goods_output_glass_add = 350                         # Price:   40, Total cost: 14000.0 (7.52%)
+			goods_output_gold_add = 250                          # Price:  100, Total cost: 25000.0 (13.14%)
+			goods_output_iron_add = 1250                         # Price:   40, Total cost: 50000.0 (26.28%)
+			goods_output_copper_add = 475                        # Price:   40, Total cost: 19000.0 (9.99%)
+			goods_output_lead_add = 50                           # Price:   40, Total cost:  2000.0 (1.05%)
+			goods_output_sulfur_add = 125                        # Price:   50, Total cost:  6250.0 (3.29%)
+			goods_output_tech_metals_add = 875                   # Price:   80, Total cost: 70000.0 (36.79%)
+			goods_output_glass_add = 350                         # Price:   40, Total cost: 14000.0 (7.36%)
+			goods_output_antimatter_add = 0.5                    # Price: 8000, Total cost:  4000.0 (2.10%)
 			# Total input cost: 82200.0
-			# Total output cost: 186250.0
-			# Profit: 104050.0
-			# Profit margin: 126.58%
-			# Zero profit price multiplier: 0.44
+			# Total output cost: 190250.0
+			# Profit: 108050.0
+			# Profit margin: 131.45%
+			# Zero profit price multiplier: 0.43
 			# Employment: 0
 			# Wage breakeven: 0.00
 		}
