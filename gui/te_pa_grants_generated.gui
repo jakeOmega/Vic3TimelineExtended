@@ -585,10 +585,12 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
 					blockoverride "row_value" { text = "te_pa_pvgen_seat_favor_v" }
 				}
-				te_pa_pv_row = {
+				te_pa_pv_resent_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_seat_resent_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
-					blockoverride "row_value" { text = "te_pa_pvgen_seat_resent_v" }
+					blockoverride "resent_none" { visible = "[Not( GetScriptedGui('te_pa_resent_biz_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" }
+					blockoverride "resent_igs" { datamodel = "[GetPlayer.AccessAllInterestGroups]" }
+					blockoverride "resent_ig" { visible = "[GetScriptedGui('te_pa_resent_biz_ig_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )]" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
@@ -901,10 +903,12 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
 					blockoverride "row_value" { text = "te_pa_pvgen_rsg_favor_v" }
 				}
-				te_pa_pv_row = {
+				te_pa_pv_resent_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsg_resent_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
-					blockoverride "row_value" { text = "te_pa_pvgen_rsg_resent_v" }
+					blockoverride "resent_none" { visible = "[Not( GetScriptedGui('te_pa_resent_biz_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" }
+					blockoverride "resent_igs" { datamodel = "[GetPlayer.AccessAllInterestGroups]" }
+					blockoverride "resent_ig" { visible = "[GetScriptedGui('te_pa_resent_biz_ig_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )]" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
@@ -3412,10 +3416,12 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
 					blockoverride "row_value" { text = "te_pa_pvgen_pat_favor_v" }
 				}
-				te_pa_pv_row = {
+				te_pa_pv_resent_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_pat_resent_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
-					blockoverride "row_value" { text = "te_pa_pvgen_pat_resent_v" }
+					blockoverride "resent_none" { visible = "[Not( GetScriptedGui('te_pa_resent_dem_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) )]" }
+					blockoverride "resent_igs" { datamodel = "[GetPlayer.AccessInterestGroupsInGovernment]" }
+					blockoverride "resent_ig" { visible = "[GetScriptedGui('te_pa_resent_dem_ig_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )]" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
@@ -3748,10 +3754,12 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
 					blockoverride "row_value" { text = "te_pa_pvgen_excl_favor_v" }
 				}
-				te_pa_pv_row = {
+				te_pa_pv_resent_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_excl_resent_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
-					blockoverride "row_value" { text = "te_pa_pvgen_excl_resent_v" }
+					blockoverride "resent_none" { visible = "[Not( GetScriptedGui('te_pa_resent_dem_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) )]" }
+					blockoverride "resent_igs" { datamodel = "[GetPlayer.AccessInterestGroupsInGovernment]" }
+					blockoverride "resent_ig" { visible = "[GetScriptedGui('te_pa_resent_dem_ig_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )]" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
@@ -3915,10 +3923,12 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
 					blockoverride "row_value" { text = "te_pa_pvgen_fund_favor_v" }
 				}
-				te_pa_pv_row = {
+				te_pa_pv_resent_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_fund_resent_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
-					blockoverride "row_value" { text = "te_pa_pvgen_fund_resent_v" }
+					blockoverride "resent_none" { visible = "[Not( GetScriptedGui('te_pa_resent_dem_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) )]" }
+					blockoverride "resent_igs" { datamodel = "[GetPlayer.AccessInterestGroupsInGovernment]" }
+					blockoverride "resent_ig" { visible = "[GetScriptedGui('te_pa_resent_dem_ig_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )]" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
@@ -4064,10 +4074,12 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
 					blockoverride "row_value" { text = "te_pa_pvgen_dep_favor_v" }
 				}
-				te_pa_pv_row = {
+				te_pa_pv_resent_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_dep_resent_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
-					blockoverride "row_value" { text = "te_pa_pvgen_dep_resent_v" }
+					blockoverride "resent_none" { visible = "[Not( GetScriptedGui('te_pa_resent_dem_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) )]" }
+					blockoverride "resent_igs" { datamodel = "[GetPlayer.AccessInterestGroupsInGovernment]" }
+					blockoverride "resent_ig" { visible = "[GetScriptedGui('te_pa_resent_dem_ig_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )]" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
@@ -4223,10 +4235,12 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
 					blockoverride "row_value" { text = "te_pa_pvgen_adm_favor_v" }
 				}
-				te_pa_pv_row = {
+				te_pa_pv_resent_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_adm_resent_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
-					blockoverride "row_value" { text = "te_pa_pvgen_adm_resent_v" }
+					blockoverride "resent_none" { visible = "[Not( GetScriptedGui('te_pa_resent_dem_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) )]" }
+					blockoverride "resent_igs" { datamodel = "[GetPlayer.AccessInterestGroupsInGovernment]" }
+					blockoverride "resent_ig" { visible = "[GetScriptedGui('te_pa_resent_dem_ig_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )]" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
@@ -4386,10 +4400,12 @@ types te_pa_grants_generated
 					blockoverride "row_label" { text = "te_pa_pvg_l_favor" }
 					blockoverride "row_value" { text = "te_pa_pvgen_rsv_favor_v" }
 				}
-				te_pa_pv_row = {
+				te_pa_pv_resent_row = {
 					blockoverride "row_tip" { tooltip = "te_pa_pvgen_rsv_resent_tt" }
 					blockoverride "row_label" { text = "te_pa_pvg_l_resent" }
-					blockoverride "row_value" { text = "te_pa_pvgen_rsv_resent_v" }
+					blockoverride "resent_none" { visible = "[Not( GetScriptedGui('te_pa_resent_dem_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End ) )]" }
+					blockoverride "resent_igs" { datamodel = "[GetPlayer.AccessInterestGroupsInGovernment]" }
+					blockoverride "resent_ig" { visible = "[GetScriptedGui('te_pa_resent_dem_ig_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).AddScope( 'te_pa_ig', InterestGroup.MakeScope ).End )]" }
 				}
 				te_pa_pv_part_head = {
 					blockoverride "part_text" { text = "te_pa_pvg_h_year" }
