@@ -1626,7 +1626,7 @@ te_demog_mult_infection = {
 	multiply = te_demog_f_infection_malaria
 }
 
-# State scope: the adults' infection factor (#1045; demographics_model.infection_adult): infection at ages 15-64
+# State scope: the adults' infection factor (#1045; demographics_model.infection_adult): infection at ages 5-64
 # takes medicine a second time at 0.8, 1 - 0.8 x access x treatment, on top of its multiplier.
 te_demog_infection_adult = {
 	value = te_demog_f_infection_medicine

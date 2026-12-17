@@ -1069,9 +1069,10 @@ from accidents and violence, half once Autonomous Vehicles is researched. One
 law goes further: under Clade Citizenship, people born to bodies built for the
 work raise those to nineteen in twenty deaths at work and thirteen in twenty
 from accidents and violence. Medicine
-cuts adults' deaths from infection by more than children's, since it cures the
-tuberculosis and pneumonia that killed adults in 1836, so in a rich country
-adults die of infection about as rarely as in the rich world today; Personalized
+cuts deaths from infection from age 5 by more than infants' and small
+children's, since it cures the tuberculosis, typhoid and pneumonia that killed
+the young and adults in 1836, so in a rich country they die of infection about
+as rarely as in the rich world today; Personalized
 Medicine and Advanced Nanofabrication cut deaths from infection to about a sixth
 of that. Genetic Engineering and Rejuvenation Therapies let medicine prevent nine
 in ten deaths from chronic disease where it reaches, and Molecular Assemblers and
