@@ -2014,3 +2014,49 @@ te_pa_pv_neu_lift_sgui = {
 		te_pa_pv_lift = { ID = neu VAR = te_pa_pv_neu VERB = 614 }
 	}
 }
+
+# The grant popup's Resented by row (te_pa_pv_resent_row, gui/te_pa_grants.gui), for the grants whose resenters are
+# found live (PvGrant.resented_by): read-only tests, never executed, that name the groups te_pa_gen_pv_resent_refresh
+# would charge. The _ig ones test one group (scope:te_pa_ig) and show its name; the _any ones show the none line while
+# no group would. An organization's (demand_hostile): the governing groups below neutral on its Demand, the row's
+# organization read as te_pa_row.var:te_pa_r_firm. A firm's (business_hostile): te_pa_gen_ig_business_hostile.
+te_pa_resent_dem_ig_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row te_pa_ig }
+	is_shown = {
+		scope:te_pa_ig = {
+			is_in_government = yes
+			te_pa_gen_od_ig_hostile = { MV = te_pa_row.var:te_pa_r_firm }
+		}
+	}
+	ai_is_valid = { always = no }
+}
+
+te_pa_resent_dem_any_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = {
+		any_interest_group = {
+			is_in_government = yes
+			te_pa_gen_od_ig_hostile = { MV = te_pa_row.var:te_pa_r_firm }
+		}
+	}
+	ai_is_valid = { always = no }
+}
+
+te_pa_resent_biz_ig_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ig }
+	is_shown = {
+		scope:te_pa_ig = { te_pa_gen_ig_business_hostile = yes }
+	}
+	ai_is_valid = { always = no }
+}
+
+te_pa_resent_biz_any_sgui = {
+	scope = country
+	is_shown = {
+		any_interest_group = { te_pa_gen_ig_business_hostile = yes }
+	}
+	ai_is_valid = { always = no }
+}

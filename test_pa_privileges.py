@@ -2307,6 +2307,14 @@ class PickerGuiTest(unittest.TestCase):
                 popup = gui[gui.index(f"HasValue( 'te_pa_pv_pick', '{g.id}' )"):]
                 popup = popup[:popup.index("HasValue( 'te_pa_pv_pick'", 10) if "HasValue( 'te_pa_pv_pick'" in popup[10:]
                               else len(popup)]
+                if not g.resented_by.startswith("ig_"):
+                    # resenters found live: the row lists the groups (te_pa_pv_resent_row, 2026-12-17), its hover
+                    # the rule
+                    self.assertEqual(g.side, "privilege")
+                    self.assertEqual(popup.count("te_pa_pv_resent_row = {"), 1)
+                    self.assertIn(f'tooltip = "te_pa_pvgen_{g.id}_resent_tt"', popup)
+                    self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_resent_tt:0 \"\$te_pa_pvg_resent_")
+                    continue
                 rows = popup.count(f'text = "te_pa_pvgen_{g.id}_resent_v"')
                 self.assertEqual(rows, 2 if g.side == "liability" else 1)
                 self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_resent_v:0 ")
