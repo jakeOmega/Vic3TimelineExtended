@@ -25,6 +25,7 @@ number no branch reads all fail silently on the map. So this holds the pieces to
 - Nuclear Reach (selector 90): the viewer's reach by the cheapest leg, its bombers' from the deterrent's own builder
   into the map's list, rebuilt whenever the viewer is noted while it is the pick, and nothing private read.
 """
+import functools
 import os
 import re
 import subprocess
@@ -2191,7 +2192,7 @@ class ColorTest(_RoomBranches, unittest.TestCase):
         """A custom localization's text under `options`, its own splices and custom localizations resolved."""
         self.assertLess(depth, 6)
         custom = code("common/customizable_localization/te_journal_map_custom_loc.txt")
-        values = loc_values()
+        values = _loc_values_once()
         for text in re.finditer(r"text\s*=\s*\{", block(custom, name)):
             entry_body = enclosing(block(custom, name), text.end())
             trigger = block(entry_body, "trigger")
@@ -2201,7 +2202,7 @@ class ColorTest(_RoomBranches, unittest.TestCase):
         self.fail(f"{name}: no text")
 
     def resolve(self, text, options, depth):
-        values = loc_values()
+        values = _loc_values_once()
         text = re.sub(r"\$(te_jmap_\w+)\$", lambda m: self.resolve(values[m.group(1)], options, depth + 1), text)
         return re.sub(r"\[GetPlayer\.GetCustom\('(\w+)'\)\]", lambda m: self.custom_text(m.group(1), options, depth + 1), text)
 
@@ -2553,6 +2554,11 @@ def loc_values():
                 if m:
                     out[m.group(1)] = m.group(2)
     return out
+
+
+# ColorTest.resolve reads the loc at every step of every option set: read once, the file went from about 70 s (locally)
+# to under 20 (#2364). Read-only: a test that changes what it gets calls loc_values().
+_loc_values_once = functools.lru_cache(maxsize=1)(loc_values)
 
 
 class LocTest(unittest.TestCase):

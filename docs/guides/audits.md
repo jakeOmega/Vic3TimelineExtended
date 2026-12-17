@@ -11,7 +11,7 @@ Run them all, in parallel, the way CI does:
 .venv/bin/python scripts/run_audits.py prev_scope  # one or more, by name
 ```
 
-When one fails, the runner prints what the flag means and the comment that suppresses an intended one. A suppression is a dated, reasoned comment in the mod file; the placement differs by audit because each reads a different line. For the tagged forms, a tag that no longer matches a flag fails `--strict`, so a stale comment can't linger.
+When one fails, the runner prints what the flag means and the comment that suppresses an intended one. A suppression is a dated, reasoned comment in the mod file; the placement differs by audit because each reads a different line. For the tagged forms, a tag that no longer matches a flag fails `--strict`, so a stale comment can't linger. A plain comment is shared, so no one audit can judge it: `scripts/analysis/stale_reviewed.py` runs every plain-form audit and lists the plain comments none of them reads (report-only, #1750).
 
 One comment on an event's opening line is read by every audit that reads that line. That is why the event audits added later take a tagged comment inside the event instead.
 
