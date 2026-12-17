@@ -117,6 +117,7 @@
  GM_ARCH_SUBJECT:0 "from being their subject"
  GOVERNMENT_CONSTRUCTION_BOUGHT:0 "@construction! Construction the government buys each week:"
  GW_AEROSOL_INJECTION:0 "Inject Stratospheric Aerosols"
+ GW_CAPTURE_STANDARD:0 "Raise the Capture Standard"
  GW_CARBON_REMOVAL:0 "Support Atmospheric Carbon Removal"
  GW_CARBON_TAX:0 "Implement Carbon Tax"
  GW_CLIMATE_ADAPTATION:0 "Fund Climate Adaptation"

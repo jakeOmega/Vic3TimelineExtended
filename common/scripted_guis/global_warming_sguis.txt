@@ -703,3 +703,141 @@ gw_aerosol_shown_sgui = {
 	is_valid = { always = no }
 	effect = { }
 }
+
+gw_policy_capture_standard_1_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_global_warming
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = { scope:op = 0 }
+			gw_possible_capture_standard_1 = yes
+		}
+		trigger_else_if = {
+			limit = { scope:op = 1 }
+			gw_possible_remove_capture_standard_1 = yes
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op = 0 is_player = yes }
+			gw_effect_capture_standard_1 = yes
+		}
+		else_if = {
+			limit = { scope:op = 1 is_player = yes }
+			gw_effect_remove_capture_standard = yes
+		}
+	}
+}
+
+gw_active_capture_standard_1_sgui = {
+	scope = country
+	is_shown = { gw_policy_capture_standard_1_active = yes }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+gw_policy_capture_standard_2_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_global_warming
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = { scope:op = 0 }
+			gw_possible_capture_standard_2 = yes
+		}
+		trigger_else_if = {
+			limit = { scope:op = 1 }
+			gw_possible_remove_capture_standard_2 = yes
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op = 0 is_player = yes }
+			gw_effect_capture_standard_2 = yes
+		}
+		else_if = {
+			limit = { scope:op = 1 is_player = yes }
+			gw_effect_remove_capture_standard = yes
+		}
+	}
+}
+
+gw_active_capture_standard_2_sgui = {
+	scope = country
+	is_shown = { gw_policy_capture_standard_2_active = yes }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+gw_policy_capture_standard_3_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_global_warming
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = { scope:op = 0 }
+			gw_possible_capture_standard_3 = yes
+		}
+		trigger_else_if = {
+			limit = { scope:op = 1 }
+			gw_possible_remove_capture_standard_3 = yes
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op = 0 is_player = yes }
+			gw_effect_capture_standard_3 = yes
+		}
+		else_if = {
+			limit = { scope:op = 1 is_player = yes }
+			gw_effect_remove_capture_standard = yes
+		}
+	}
+}
+
+gw_active_capture_standard_3_sgui = {
+	scope = country
+	is_shown = { gw_policy_capture_standard_3_active = yes }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}

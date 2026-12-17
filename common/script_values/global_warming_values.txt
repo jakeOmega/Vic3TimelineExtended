@@ -133,8 +133,8 @@ gw_emissions_cut_pct_display = {
 	multiply = 100
 }
 
-# How many of the eleven policies are in force for this country. Live: eleven
-# journal-entry modifier lookups, and it must react to a click immediately.
+# How many of the twelve policies are in force for this country (the Capture
+# Standard counts once, at any tier). Live: twelve lookups, and it must react to a click immediately.
 # Scope: country
 gw_policies_active_count_display = {
 	value = 0
@@ -146,6 +146,7 @@ gw_policies_active_count_display = {
 	if = { limit = { gw_policy_climate_adaptation_active = yes } add = 1 }
 	if = { limit = { gw_policy_reforestation_active = yes } add = 1 }
 	if = { limit = { gw_policy_carbon_removal_active = yes } add = 1 }
+	if = { limit = { gw_policy_capture_standard_active = yes } add = 1 }
 	if = { limit = { gw_policy_public_transit_active = yes } add = 1 }
 	if = { limit = { gw_policy_fossil_fuel_divestment_active = yes } add = 1 }
 	if = { limit = { gw_policy_green_building_codes_active = yes } add = 1 }
@@ -545,6 +546,14 @@ gw_world_n_carbon_removal_display = {
 	if = {
 		limit = { has_global_variable = gw_g_n_carbon_removal }
 		add = global_var:gw_g_n_carbon_removal
+	}
+}
+
+gw_world_n_capture_standard_display = {
+	value = 0
+	if = {
+		limit = { has_global_variable = gw_g_n_capture_standard }
+		add = global_var:gw_g_n_capture_standard
 	}
 }
 

@@ -122,8 +122,10 @@ plant's emissions can make it unprofitable, so subsidies may be needed.
 
 Changing a group's method to one that burns a different amount of coal or oil
 can reset your capture choice. Under Managed Fossil Phaseout,
-eligible sources must use at least the middle tier. Without that law, select
-the tier yourself; the AI generally prefers the cheaper option without capture.
+eligible sources must use at least the middle tier. The Capture Standard
+climate policy ([Climate policies](#climate-policies)) sets a floor of your
+choice for every eligible source in the country. Without either, select the
+tier yourself; the AI generally prefers the cheaper option without capture.
 A method with no eligible fuel use has Capture Not Applicable and stays valid
 under the mandate.
 
@@ -260,11 +262,11 @@ they arrive.
 Two pies close the overview. Our Share is your market's share of world
 emissions. Emissions Cut is how far your country's remaining industrial
 emissions are cut, by its policies, the Ministry of the Environment and every
-other source together; hover it for how many of the eleven policies you run. The cut changes the moment a policy is adopted or repealed.
+other source together; hover it for how many of the twelve policies you run. The cut changes the moment a policy is adopted or repealed.
 
 | Section | Starts | Shows |
 |---|---|---|
-| Mitigation Policies | Open | Eleven policies: market-wide Fossil-Fuel Tariffs first, then ten National policies. Each row has an icon, its name and effect tooltip, an active check, and Adopt or Repeal. Grayed controls explain the warming, authority, technology, treaty, market ownership and customs conditions. Adoption Around the World counts countries using each policy; the tariff row counts market leaders. |
+| Mitigation Policies | Open | Twelve policies: market-wide Fossil-Fuel Tariffs first, then eleven National policies (the Capture Standard's three tiers each have a row). Each row has an icon, its name and effect tooltip, an active check, and Adopt or Repeal. Grayed controls explain the warming, authority, technology, treaty, market ownership and customs conditions. Adoption Around the World counts countries using each policy; the tariff row counts market leaders. |
 | Top Emitters | Open | The five countries emitting most, largest first, including market members. Each row shows its flag, annual emissions, share of world emissions and national cumulative total. A treaty icon marks a bound country; your row says "Our country". Hover for its industrial reduction and market context, or "+N more countries" for the next 25. Show More lengthens the list to the 25 largest. Figures update each January; rankings update monthly. |
 | Fossil Transition | Open | Your Resource Transition law, what is left of your coal mines, oil rigs and power plants with a retirement control for each, and what could replace them. See [The fossil transition](#the-fossil-transition). Shown on your own market only. |
 | History | Open | Charts of global temperature and of your market's share of world emissions, one bar a year, up to 100 years. Both step once a year, when the emissions figures update. |
@@ -283,7 +285,7 @@ independently.
 
 ## Climate policies
 
-There are eleven policies. Ten are national, open to every country. Only
+There are twelve policies. Eleven are national, open to every country. Only
 Fossil-Fuel Tariffs is market-wide and controlled by the market leader. Every
 policy needs 0.5 °C of warming, except Fossil-Fuel Divestment, which needs 1.0 °C,
 and Aerosol Injection, which needs 1.0 °C beneath any aerosol haze.
@@ -297,6 +299,7 @@ technology for it:
 | Emission Standards | Pollution Control, era 7 |
 | Public Transit | Modern Urban Planning, era 7 |
 | Carbon Removal Support | Carbon Capture and Storage, era 10 |
+| Capture Standard I, II, III | Clean Energy Technologies (era 9), Carbon Capture and Storage (era 10), Modern Material Science (era 11) |
 | Aerosol Injection | Geoengineering, era 12 |
 
 Carbon Tax, Climate Adaptation, Reforestation Subsidies, Fossil-Fuel Divestment
@@ -325,6 +328,7 @@ fuels.
 | Climate Adaptation | National | 250 | Climate Dislocation's gap closes 10% a year instead of 5%; droughts, heatwaves and floods 25% less harmful. |
 | Reforestation Subsidies | National | 100 | Farm throughput +5%; droughts and floods 25% weaker and shorter. |
 | Carbon Removal Support | National | 100 | Carbon Conversion Works require subsidies and gain +5% throughput; Environmental Movement radicalism −5 percentage points. |
+| Capture Standard | National | none | Every eligible coal- or oil-burning source must run at least the standard's capture tier: Partial Carbon Capture (I), Carbon Capture and Storage (II) or Advanced Carbon Capture (III). Lower capture methods are unavailable while it holds. |
 | Public Transit | National | 150 | Transportation output +10%; oil input −5%; infrastructure built 10% faster; pops' automobiles add less infrastructure. |
 | Fossil-Fuel Divestment | National | 200 | Taxes on oil extraction +25%; coal and oil input −5%; household emissions −15%. |
 | Green Building Codes | National | 100 | Construction goods input +5%; electricity input −2.5%; household emissions −60%. |
@@ -336,6 +340,13 @@ run Direct Air Capture or Synthetic Coal. Its subsidy requirement covers both
 methods. Repealing it ends the requirement and bonus; you can still subsidize
 the buildings yourself. Direct Air Capture has no sales income, so withdrawing
 its funding stops it as its workers leave.
+
+The Capture Standard has a row for each tier. Adopting a tier replaces the one
+in force, and Repeal lifts the standard. Buildings on a lower capture method
+switch to an allowed one, and their owners pay its engines, steel and power, so
+a standard costs you through your industry rather than in authority. A method
+that burns no eligible fuel keeps Capture Not Applicable. Turning the Global
+Warming rule off lifts the standard.
 
 Carbon Tax, Renewable Investment and Emission Standards cut your own industrial emissions directly. Green
 Building Codes, Renewable Investment and Fossil-Fuel Divestment cut your own household footprint.
@@ -403,12 +414,13 @@ policy costs or helps:
 but counts against Climate Adaptation and Reforestation Subsidies;
 - how far the market is a net exporter of coal and oil, strongly against
 Fossil-Fuel Divestment, the Carbon Tax and Fossil-Fuel Tariffs, and mildly
-against Renewable Investment, Public Transit and Emission Standards;
+against Renewable Investment, Public Transit, Emission Standards and the
+Capture Standard;
 - the gap Climate Dislocation leaves, for Climate Adaptation alone.
 - under the Private Actors rule, your private actors' stances, up to 10 points
 either way on every policy: the Environmental organization pushes for the
 policies it supports, fossil-fuel firms against the Carbon Tax, Divestment,
-Emission Standards and Fossil-Fuel Tariffs, each weighted by its power or
+Emission Standards, the Capture Standard and Fossil-Fuel Tariffs, each weighted by its power or
 strength (see [Favor](03-economy.md#favor), "Policies in force").
 
 Aerosol Injection turns most of them around: laissez-faire, industrialists in
@@ -419,7 +431,13 @@ The AI adopts a policy once the will reaches the threshold, if it has the
 authority and the policy's technology; for Carbon Removal Support it also needs
 a Carbon Conversion Works. It repeals a policy only once the will falls more
 than 15 points below the threshold, or while its authority is negative, and it
-also drops Carbon Removal Support when it has no works. It doesn't start Aerosol
+also drops Carbon Removal Support when it has no works. It climbs the Capture
+Standard one tier at a time: Tier I at a will of 55, II at 70 and III at 85,
+each needing its technology, and steps down a tier when the will falls 15 below
+the tier it holds. Because capture is paid at home and helps everyone, a country
+also weighs its own stake: up to 10 points against for a negligible emitter, up
+to 10 for one making a tenth or more of the world's emissions, and 15 more while
+an emissions treaty binds it. It doesn't start Aerosol
 Injection in default or once the haze is as thick as it can get, and stops it in
 default. Between the two it leaves the policy alone, so an election doesn't flip
 policies back and forth.

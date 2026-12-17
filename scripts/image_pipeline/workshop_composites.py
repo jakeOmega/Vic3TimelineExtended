@@ -112,10 +112,14 @@ def mod_counts(root: Path = MOD_ROOT) -> dict:
         if m:
             by_era[int(m.group(1))] = by_era.get(int(m.group(1)), 0) + 1
     vanilla_groups = _vanilla("law_groups", root)
-    laws = {k: b for k, b in _entries("common/laws/*.txt", root).items() if k not in _vanilla("laws", root)}
+    # A law the player never sees (is_visible = { always = no }: the Capture Standard, set from the
+    # climate panel) is no "new law" to advertise, nor is a group of nothing but such laws.
+    laws = {k: b for k, b in _entries("common/laws/*.txt", root).items() if k not in _vanilla("laws", root)
+            and not re.search(r"\bis_visible\s*=\s*\{\s*always\s*=\s*no\s*\}", b)}
     in_base_groups = sum(1 for b in laws.values()
                          if (m := re.search(r"\bgroup\s*=\s*(\w+)", b)) and m.group(1) in vanilla_groups)
-    law_groups = [k for k in _entries("common/law_groups/*.txt", root) if k not in vanilla_groups]
+    shown_groups = {m.group(1) for b in laws.values() if (m := re.search(r"\bgroup\s*=\s*(\w+)", b))}
+    law_groups = [k for k in _entries("common/law_groups/*.txt", root) if k not in vanilla_groups and k in shown_groups]
     wonders = sum(1 for b in _entries("common/buildings/08_zz_te_wonders.txt", root).values()
                   if re.search(r"\bbuilding_group\s*=\s*bg_monuments\b", b))
     megaprojects = len(re.findall(r"^REPLACE_OR_CREATE:building_\w+_construction_site\s*=", "\n".join(

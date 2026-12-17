@@ -1227,6 +1227,8 @@ global_warming_events_on_action = {
 		# Tariff maintenance also runs with the rule off to restore prior settings.
 		# Emissions and threshold events remain gated on the climate rule.
 		gw_refresh_tariff_policies_effect = yes
+		# Lifts a held Capture Standard with the rule off (global_warming_effects.txt).
+		gw_refresh_capture_standard_effect = yes
 		if = {
 			limit = { has_game_rule = global_warming_enabled }
 			# Re-base the annual world emissions figure each January, as the change in the

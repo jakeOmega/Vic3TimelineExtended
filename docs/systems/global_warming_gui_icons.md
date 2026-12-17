@@ -54,6 +54,9 @@ One drawn thermometer on a drawn disc with a gold rim, one per `gw_disp_tier_cod
 | Climate Adaptation | a grey stone sea wall with a deep blue wave breaking against it | `policy_climate_adaptation.dds` |
 | Reforestation Subsidies | a young sapling planted in a mound of earth | `policy_reforestation.dds` |
 | Carbon Removal Support | a pale grey intake tower with fan vents, a blue hose coiling from it into a mound of earth | `policy_carbon_removal.dds` |
+| Capture Standard I | the Partial Carbon Capture method's own icon, no new art | `gfx/interface/icons/production_method_icons/carbon_capture_partial.dds` |
+| Capture Standard II | the Carbon Capture and Storage method's own icon | `gfx/interface/icons/production_method_icons/carbon_capture_storage.dds` |
+| Capture Standard III | the Advanced Carbon Capture method's own icon | `gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds` |
 | Public Transit | a green electric tram, front view, its pantograph on top | `policy_public_transit.dds` |
 | Fossil-Fuel Divestment | a black oil barrel, a gold coin flying up and away from it (the list's red arrow was left out) | `policy_fossil_fuel_divestment.dds` |
 | Green Building Codes | a small red-brick building front with a bright green leaf on its wall | `policy_green_building_codes.dds` |
