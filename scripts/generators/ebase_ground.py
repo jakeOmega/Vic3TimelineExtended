@@ -106,7 +106,8 @@ _SITE_GRADE: dict[str, float] = {s.key: s.ebase_grade / 100 for s in gss.SITES}
 # mining method makes that only the places listed keep, at the mix given (0, the
 # method's own output); every other place, and the levels past the room, at -1,
 # none. Outside the basket, so the normalization never sees it and no basket good is
-# cut to pay for it, and outside the profit that orders the moves (margin_terms). Io
+# cut to pay for it, and outside the type's margin (margin_terms); a place's profit a
+# level adds it (place_margin), so the moves weigh it. Io
 # sits in Jupiter's radiation belts, where antiprotons really are trapped.
 PLACE_GOODS: dict[str, dict[str, float]] = {
     "antimatter": {"io": 0.0},
@@ -410,7 +411,7 @@ def margin_terms(type_: str, cuts: Cuts = None) -> dict[str, dict[str, float]]:
     for pm, m in mining_methods().items():
         row: dict[str, float] = {}
         for g, qty in m.outputs.items():
-            if g in PLACE_GOODS:  # a place's, not the type's: left out of the profit
+            if g in PLACE_GOODS:  # a place's, not the type's: place_margin counts it
                 continue
             row[g] = row.get(g, 0.0) + qty * good_base_price(g) * (1 + mix_t[g])
         for g, qty in m.inputs.items():
@@ -434,10 +435,35 @@ def margin(type_: str, method_shares: dict[str, float], price_rel: dict[str, flo
                for pm, f in method_shares.items())
 
 
+def place_terms(good: str) -> dict[str, float]:
+    """A place good's term for each mining method that makes it: a level's £ a week of
+    it at base prices, out × price, before the place's mix. With no level of the method,
+    or none of the good, none."""
+    return {pm: m.outputs[good] * good_base_price(good) for pm, m in mining_methods().items()
+            if m.outputs.get(good)}
+
+
+def place_margin(place: str, method_shares: dict[str, float], price_rel: dict[str, float]) -> float:
+    """What a level at `place` earns a week from the place goods it keeps, at grade 0
+    (antimatter phase 2 follow-up, 2026-12-17: Assign for the most profit weighs Io's
+    antimatter): Σ_g (1 + place_mix(place, g)) × Σ_m f(m) × term(m, g) × (1 + price_rel(g)),
+    over the place goods the place keeps any of (none elsewhere: the mix is -1)."""
+    total = 0.0
+    for g in PLACE_GOODS:
+        keep = 1 + place_mix(place, g)
+        if keep <= 0:
+            continue
+        terms = place_terms(g)
+        total += keep * sum(f * terms.get(pm, 0.0) for pm, f in method_shares.items()) * (1 + price_rel.get(g, 0.0))
+    return total
+
+
 def profit_a_level(place: str, method_shares: dict[str, float], price_rel: dict[str, float],
                    cuts: Cuts = None) -> float:
-    """§ 8.3: a level's profit a week at `place`, (1 + G) × its type's margin."""
-    return (1 + grade(place)) * margin(GROUND[place], method_shares, price_rel, cuts)
+    """§ 8.3: a level's profit a week at `place`, (1 + G) × (its type's margin + what it
+    earns from the place goods it keeps, place_margin)."""
+    return (1 + grade(place)) * (margin(GROUND[place], method_shares, price_rel, cuts)
+                                 + place_margin(place, method_shares, price_rel))
 
 
 def profits(method_shares: dict[str, float], price_rel: dict[str, float], cuts: Cuts = None) -> dict[str, float]:

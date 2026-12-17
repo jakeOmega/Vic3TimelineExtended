@@ -236,10 +236,22 @@ def render_values() -> str:
                            f"multiply = {levels} }}")
         out += ["\tdivide = sr_eb_mining_divisor", "}"]
     out += ["",
-            "# ---- Each place's profit a level a week (§ 8.3): (1 + grade) x its type's margin ----"]
+            "# ---- Each place good's margin (ebase_ground.place_margin, antimatter phase 2): a level's ----",
+            "# £ a week of it at grade 0, before the place's mix, at our market's price; only the",
+            "# places that keep it add it to their profit."]
+    for g in eg.PLACE_GOODS:
+        out += [f"sr_eb_place_margin_{g} = {{", "\tvalue = 0"]
+        out += [f"\tadd = {{ value = sr_eb_price_rel_{g} add = 1 multiply = {num(v)} multiply = sr_eb_levels_{pm} }}"
+                for pm, v in eg.place_terms(g).items()]
+        out += ["\tdivide = sr_eb_mining_divisor", "}"]
+    out += ["",
+            "# ---- Each place's profit a level a week (§ 8.3): (1 + grade) x (its type's margin and ----",
+            "# the place goods it keeps) ----"]
     for _, k in places():
         out.append(f"sr_eb_profit_{k} = {{ value = sr_eb_margin_{eg.GROUND[k]} "
-                   f"multiply = {100 + grade_pct(k)} divide = 100 }}")
+                   + "".join(f"add = {{ value = sr_eb_place_margin_{g} multiply = {num(keep, 5)} }} "
+                             for g, keep in place_keeps(k))
+                   + f"multiply = {100 + grade_pct(k)} divide = 100 }}")
     out += ["",
             "# The yardstick (§ 8.3): our methods' profit a level at grade 0 and base prices,",
             "# weighted by their levels, the input cuts counted as in the margins. A move must gain",
@@ -429,6 +441,11 @@ def render_stored_profits() -> list[str]:
     return out
 
 
+def place_keeps(k: str) -> list[tuple[str, float]]:
+    """The place goods place `k` keeps any of, with 1 + its mix (ebase_ground.place_margin)."""
+    return [(g, 1 + eg.place_mix(k, g)) for g in eg.PLACE_GOODS if 1 + eg.place_mix(k, g) > 0]
+
+
 def render_read_profits() -> list[str]:
     out = ["# The seven margins once (sr_eb_margin_<type>), then each place's profit a level,",
            f"# (1 + grade) x its type's margin ({INPUTS}_p_<k>, as sr_eb_profit_<k> reads it); the",
@@ -439,8 +456,12 @@ def render_read_profits() -> list[str]:
     yard = f"{INPUTS}_yard"
     margin = f"{{ value = {lv(yard)} multiply = {num(eg.MARGIN)} }}"
     out += [f"\t{_setl(yard, 'sr_eb_yardstick')}", f"\t{_setl(f'{INPUTS}_margin', margin)}"]
+    out += [f"\t{_setl(f'{INPUTS}_pm_{g}', f'sr_eb_place_margin_{g}')}" for g in eg.PLACE_GOODS]
     for _, k in places():
-        profit = f"{{ value = {lv(f'{INPUTS}_m_{eg.GROUND[k]}')} multiply = {100 + grade_pct(k)} divide = 100 }}"
+        keeps = "".join(f"add = {{ value = {lv(f'{INPUTS}_pm_{g}')} multiply = {num(keep, 5)} }} "
+                        for g, keep in place_keeps(k))
+        profit = (f"{{ value = {lv(f'{INPUTS}_m_{eg.GROUND[k]}')} {keeps}"
+                  f"multiply = {100 + grade_pct(k)} divide = 100 }}")
         out.append(f"\t{_setl(_inputs(k)[3], profit)}")
     # A level past all of the room: Mixed ground at the overflow grade (the totals and the
     # Base Room cell, § 9.1, § 9.3).

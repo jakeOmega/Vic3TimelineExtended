@@ -572,7 +572,9 @@ class ValuesTest(unittest.TestCase):
                 room = _block(VALUES, f"sr_eb_room_{k}")
                 self.assertIn(f"if = {{ limit = {{ {ge.serves(k)} }} value = {ge.room_value(k)} }}", room)
                 self.assertEqual(_block(VALUES, f"sr_eb_grade_{k}").strip(), f"value = {ge.grade_pct(k)}")
-                self.assertIn(f"value = sr_eb_margin_{eg.GROUND[k]} multiply = {100 + ge.grade_pct(k)} divide = 100",
+                keeps = "".join(f"add = {{ value = sr_eb_place_margin_{g} multiply = {ge.num(keep, 5)} }} "
+                                for g, keep in ge.place_keeps(k))  # a place good it keeps (Io's antimatter)
+                self.assertIn(f"value = sr_eb_margin_{eg.GROUND[k]} {keeps}multiply = {100 + ge.grade_pct(k)} divide = 100",
                               _block(VALUES, f"sr_eb_profit_{k}"))
         self.assertEqual(len(ge.places()), 41)
         self.assertEqual(ge.serves("near_earth"), f"has_technology_researched = {gss.NEAR_EARTH_TECH}")
@@ -1357,12 +1359,15 @@ class MonthStructureTest(unittest.TestCase):
         profits = _block(EFFECTS, "sr_eb_read_profits")
         sets = set(re.findall(r"set_local_variable = \{ name = (\w+)", profits))
         want = ({f"sr_ebi_p_{k}" for k in eg.PLACES} | {f"sr_ebi_m_{t}" for t in eg.TYPES}
+                | {f"sr_ebi_pm_{g}" for g in eg.PLACE_GOODS}
                 | {"sr_ebi_yard", "sr_ebi_margin", "sr_ebi_p_over"})
         self.assertEqual(sets, want)
         for k in eg.PLACES:
             with self.subTest(place=k):
+                keeps = "".join(f"add = {{ value = local_var:sr_ebi_pm_{g} multiply = {ge.num(keep, 5)} }} "
+                                for g, keep in ge.place_keeps(k))
                 self.assertIn(f"set_local_variable = {{ name = sr_ebi_p_{k} value = {{ value = "
-                              f"local_var:sr_ebi_m_{eg.GROUND[k]} multiply = {100 + ge.grade_pct(k)} divide = 100 }} }}",
+                              f"local_var:sr_ebi_m_{eg.GROUND[k]} {keeps}multiply = {100 + ge.grade_pct(k)} divide = 100 }} }}",
                               profits)
         # Only the reader reads the margins' locals.
         outside = EFFECTS.replace(profits, "")

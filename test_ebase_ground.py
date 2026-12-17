@@ -251,6 +251,20 @@ class Month(unittest.TestCase):
     """§ 8.2 to § 8.5: the month's steps, the checkbox, the pace, displacement and
     return. The model is the reference the generated script follows."""
 
+    def test_io_s_profit_counts_the_antimatter_it_keeps(self):
+        """Antimatter phase 2 follow-up: a Self-Replicating Miners level at Io earns its
+        half unit of antimatter on top of its type's margin, (1 + grade) x 0.5 x price x
+        (1 + premium); Europa, Io's type but not Io, earns none of it."""
+        srm = {"pm_self_replicating_miners": 1.0}
+        for rel in ({}, {"antimatter": 0.5}, {"antimatter": -0.4}):
+            with self.subTest(rel=rel):
+                extra = 0.5 * eg.good_base_price("antimatter") * (1 + rel.get("antimatter", 0.0))
+                self.assertAlmostEqual(eg.profit_a_level("io", srm, rel),
+                                       (1 + eg.grade("io")) * (eg.margin("sulfurous", srm, rel) + extra), delta=1e-6)
+                self.assertAlmostEqual(eg.profit_a_level("europa", srm, rel),
+                                       (1 + eg.grade("europa")) * eg.margin("sulfurous", srm, rel), delta=1e-6)
+        self.assertEqual(eg.place_margin("io", ASTEROID, {}), 0.0)  # the Asteroid Mine makes none
+
     def test_the_sketch_s_figures_come_from_the_formula(self):
         prices = {"glass": 0.5}
         self.assertEqual(round(eg.profit_a_level("ceres", ASTEROID, prices)), SKETCH["ceres"])

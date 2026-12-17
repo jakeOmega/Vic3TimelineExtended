@@ -553,6 +553,7 @@ sr_eb_read_profits = {
 	set_local_variable = { name = sr_ebi_m_icy value = sr_eb_margin_icy }
 	set_local_variable = { name = sr_ebi_yard value = sr_eb_yardstick }
 	set_local_variable = { name = sr_ebi_margin value = { value = local_var:sr_ebi_yard multiply = 0.05 } }
+	set_local_variable = { name = sr_ebi_pm_antimatter value = sr_eb_place_margin_antimatter }
 	set_local_variable = { name = sr_ebi_p_near_earth value = { value = local_var:sr_ebi_m_mixed multiply = 100 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_valles_marineris value = { value = local_var:sr_ebi_m_rocky multiply = 110 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_olympus_mons value = { value = local_var:sr_ebi_m_rocky multiply = 110 divide = 100 } }
@@ -564,7 +565,7 @@ sr_eb_read_profits = {
 	set_local_variable = { name = sr_ebi_p_psyche value = { value = local_var:sr_ebi_m_metallic multiply = 130 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_pallas value = { value = local_var:sr_ebi_m_carbonaceous multiply = 110 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_hygiea value = { value = local_var:sr_ebi_m_carbonaceous multiply = 105 divide = 100 } }
-	set_local_variable = { name = sr_ebi_p_io value = { value = local_var:sr_ebi_m_sulfurous multiply = 95 divide = 100 } }
+	set_local_variable = { name = sr_ebi_p_io value = { value = local_var:sr_ebi_m_sulfurous add = { value = local_var:sr_ebi_pm_antimatter multiply = 1 } multiply = 95 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_europa value = { value = local_var:sr_ebi_m_sulfurous multiply = 95 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_ganymede value = { value = local_var:sr_ebi_m_icy multiply = 100 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_callisto value = { value = local_var:sr_ebi_m_carbonaceous multiply = 100 divide = 100 } }
