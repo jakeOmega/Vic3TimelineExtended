@@ -3116,8 +3116,8 @@ class PvPick:
     # card's button was, with its hover.
     actions: tuple
     now_rows: tuple = ()    # (row, has hover): the grant's own rows under On Granting (On Imposing)
-    year_rows: tuple = ()   # under Each Year While It Holds, after the upkeep
-    age_rows: tuple = ()    # under As It Ages
+    year_rows: tuple = ()   # under While in Force, after the upkeep
+    age_rows: tuple = ()    # under Over Time
     # The Favor a grant pays when made, where it pays by a rule of its own (the charter's and Recognize's, PvGrant's
     # pays_favor False): (its amount, the actor-scope trigger under which it pays now). None: none, or the frame's.
     favor: tuple = None

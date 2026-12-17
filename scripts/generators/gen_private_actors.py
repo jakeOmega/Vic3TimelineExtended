@@ -7693,17 +7693,19 @@ def pv_picker_loc_entries() -> dict:
                                           f"#v [{_sv(f'te_pa_gen_pvr_part15_{i}')}|2]#! $te_pa_pvg_entr_tt_c$")
             # a container actor has no interest group of its own, so its revocation names no approval (a bloc's)
             no_ig = g.kind in PV_CONTAINER_KINDS
-            rv = lambda s: (f"#R +[{_sv(f'te_pa_gen_pvr_rvg{s}_{i}')}|1]#! $te_pa_pvg_w_griev$"  # noqa: E731
+            # each figure colored by its own sign, not painted red: a zero (no approval lost) draws plain, where a
+            # fixed #R drew a red "0 approval". Grievance is a cost upward (|=-), Favor and approval downward (|+).
+            rv = lambda s: (f"[{_sv(f'te_pa_gen_pvr_rvg{s}_{i}')}|=-1] $te_pa_pvg_w_griev$"  # noqa: E731
                             + (" $te_pa_pvg_w_and$ " if no_ig else ", ")
-                            + f"#R [{_sv(f'te_pa_gen_pvr_rvf{s}_{i}')}|0]#! $te_pa_pvg_w_favor$"
-                            + ("" if no_ig else f", #R [{_sv(f'te_pa_gen_pvr_rva{s}_{i}')}|0]#! $te_pa_pvg_w_appr$"))
+                            + f"[{_sv(f'te_pa_gen_pvr_rvf{s}_{i}')}|+0] $te_pa_pvg_w_favor$"
+                            + ("" if no_ig else f", [{_sv(f'te_pa_gen_pvr_rva{s}_{i}')}|+0] $te_pa_pvg_w_appr$"))
             put(f"te_pa_pvgen_{i}_rv_v", rv(""))
             put(f"te_pa_pvgen_{i}_rv15_v", rv("15"))
             put(f"te_pa_pvgen_{i}_rv_tt", f"$te_pa_pvg_rv_tt$\\n$te_pa_pvg_rv_15_label$ {rv('15')}")
-            put(f"te_pa_pvgen_{i}_rv_held_v", f"#R +[{_rv(f'te_pa_r_pv_{i}_rg')}|1]#! $te_pa_pvg_w_griev$"
+            put(f"te_pa_pvgen_{i}_rv_held_v", f"[{_rv(f'te_pa_r_pv_{i}_rg')}|=-1] $te_pa_pvg_w_griev$"
                                             + (" $te_pa_pvg_w_and$ " if no_ig else ", ")
-                                            + f"#R [{_rv(f'te_pa_r_pv_{i}_rf')}|0]#! $te_pa_pvg_w_favor$"
-                                            + ("" if no_ig else f", #R [{_rv(f'te_pa_r_pv_{i}_ra')}|0]#! $te_pa_pvg_w_appr$"))
+                                            + f"[{_rv(f'te_pa_r_pv_{i}_rf')}|+0] $te_pa_pvg_w_favor$"
+                                            + ("" if no_ig else f", [{_rv(f'te_pa_r_pv_{i}_ra')}|+0] $te_pa_pvg_w_appr$"))
             put(f"te_pa_pvgen_{i}_part_v", f"#v [{_sv(f'te_pa_gen_pvr_part_{i}')}|2]#! → #v [{_sv(f'te_pa_gen_pvr_part15_{i}')}|2]#! "
                                          "$te_pa_pvg_at_15$")
         else:
