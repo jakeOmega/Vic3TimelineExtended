@@ -540,7 +540,7 @@ sr_eb_read_places = {
 }
 
 # The seven margins once (sr_eb_margin_<type>), then each place's profit a level,
-# (1 + grade) x its type's margin (sr_ebi_p_<k>, as sr_eb_profit_<k> reads it); the
+# (1 + grade) x its type's margin, plus its own goods (sr_ebi_p_<k>, as sr_eb_profit_<k> reads it); the
 # yardstick (sr_ebi_yard) and the move's margin, 0.05 of it (sr_ebi_margin); a
 # level's profit past all of the room (sr_ebi_p_over).
 sr_eb_read_profits = {
@@ -564,7 +564,7 @@ sr_eb_read_profits = {
 	set_local_variable = { name = sr_ebi_p_psyche value = { value = local_var:sr_ebi_m_metallic multiply = 130 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_pallas value = { value = local_var:sr_ebi_m_carbonaceous multiply = 110 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_hygiea value = { value = local_var:sr_ebi_m_carbonaceous multiply = 105 divide = 100 } }
-	set_local_variable = { name = sr_ebi_p_io value = { value = local_var:sr_ebi_m_sulfurous multiply = 95 divide = 100 } }
+	set_local_variable = { name = sr_ebi_p_io value = { value = local_var:sr_ebi_m_sulfurous multiply = 95 divide = 100 add = { value = sr_eb_place_margin_io multiply = 95 divide = 100 } } }
 	set_local_variable = { name = sr_ebi_p_europa value = { value = local_var:sr_ebi_m_sulfurous multiply = 95 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_ganymede value = { value = local_var:sr_ebi_m_icy multiply = 100 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_callisto value = { value = local_var:sr_ebi_m_carbonaceous multiply = 100 divide = 100 } }

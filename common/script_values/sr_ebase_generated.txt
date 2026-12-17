@@ -851,7 +851,16 @@ sr_eb_margin_icy = {
 	divide = sr_eb_mining_divisor
 }
 
-# ---- Each place's profit a level a week (§ 8.3): (1 + grade) x its type's margin ----
+# ---- A place's own goods (ebase_ground.place_terms): a level's value a week at grade 0
+# of the place goods it keeps (Io's antimatter), at our market's price, terms as above ----
+sr_eb_place_margin_io = {
+	value = 0
+	add = { value = sr_eb_price_rel_antimatter add = 1 multiply = 4000 multiply = sr_eb_levels_pm_self_replicating_miners }
+	divide = sr_eb_mining_divisor
+}
+
+# ---- Each place's profit a level a week (§ 8.3): (1 + grade) x its type's margin, plus
+# (1 + grade) x its own goods for a place that keeps any ----
 sr_eb_profit_near_earth = { value = sr_eb_margin_mixed multiply = 100 divide = 100 }
 sr_eb_profit_valles_marineris = { value = sr_eb_margin_rocky multiply = 110 divide = 100 }
 sr_eb_profit_olympus_mons = { value = sr_eb_margin_rocky multiply = 110 divide = 100 }
@@ -863,7 +872,7 @@ sr_eb_profit_vesta = { value = sr_eb_margin_rocky multiply = 120 divide = 100 }
 sr_eb_profit_psyche = { value = sr_eb_margin_metallic multiply = 130 divide = 100 }
 sr_eb_profit_pallas = { value = sr_eb_margin_carbonaceous multiply = 110 divide = 100 }
 sr_eb_profit_hygiea = { value = sr_eb_margin_carbonaceous multiply = 105 divide = 100 }
-sr_eb_profit_io = { value = sr_eb_margin_sulfurous multiply = 95 divide = 100 }
+sr_eb_profit_io = { value = sr_eb_margin_sulfurous multiply = 95 divide = 100 add = { value = sr_eb_place_margin_io multiply = 95 divide = 100 } }
 sr_eb_profit_europa = { value = sr_eb_margin_sulfurous multiply = 95 divide = 100 }
 sr_eb_profit_ganymede = { value = sr_eb_margin_icy multiply = 100 divide = 100 }
 sr_eb_profit_callisto = { value = sr_eb_margin_carbonaceous multiply = 100 divide = 100 }

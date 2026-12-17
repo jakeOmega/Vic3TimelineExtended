@@ -258,6 +258,24 @@ class Month(unittest.TestCase):
         self.assertEqual(round(eg.profit_a_level("near_earth", ASTEROID, prices)), 8650)
         self.assertAlmostEqual(eg.yardstick(ASTEROID), YARD, delta=1e-6)
 
+    def test_io_s_profit_counts_its_antimatter(self):
+        """Io keeps Self-Replicating Miners' half unit of antimatter a level (PLACE_GOODS),
+        so its profit a level adds (1 + grade) x its value at our price; Europa, the same
+        type and grade, gets none, and no other method makes any."""
+        srm = {"pm_self_replicating_miners": 1.0}
+        self.assertEqual(eg.place_terms("io"), {"pm_self_replicating_miners": {"antimatter": 4000.0}})
+        self.assertEqual(eg.place_terms("europa"), {})
+        self.assertEqual(eg.grade("io"), eg.grade("europa"))
+        for rel, worth in ((0.0, 4000), (0.5, 6000), (-0.75, 1000)):
+            with self.subTest(rel=rel):
+                gap = (eg.profit_a_level("io", srm, {"antimatter": rel})
+                       - eg.profit_a_level("europa", srm, {"antimatter": rel}))
+                self.assertAlmostEqual(gap, (1 + eg.grade("io")) * worth, delta=1e-6)
+        self.assertEqual(eg.profit_a_level("io", ASTEROID, {}), eg.profit_a_level("europa", ASTEROID, {}))
+        half = {"pm_self_replicating_miners": 0.5, "pm_space_mine": 0.5}
+        self.assertAlmostEqual(eg.profit_a_level("io", half, {}) - eg.profit_a_level("europa", half, {}),
+                               (1 + eg.grade("io")) * 2000, delta=1e-6)
+
     def test_section_6_4_s_table(self):
         """§ 6.4: the best of six sites under one price move at a time, and its profit."""
         six = ("psyche", "vesta", "ceres", "io", "titan", "ganymede")

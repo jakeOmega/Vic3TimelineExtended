@@ -1362,8 +1362,8 @@ class MonthStructureTest(unittest.TestCase):
         for k in eg.PLACES:
             with self.subTest(place=k):
                 self.assertIn(f"set_local_variable = {{ name = sr_ebi_p_{k} value = {{ value = "
-                              f"local_var:sr_ebi_m_{eg.GROUND[k]} multiply = {100 + ge.grade_pct(k)} divide = 100 }} }}",
-                              profits)
+                              f"local_var:sr_ebi_m_{eg.GROUND[k]} multiply = {100 + ge.grade_pct(k)} divide = 100"
+                              f"{ge._own_goods(k)} }} }}", profits)
         # Only the reader reads the margins' locals.
         outside = EFFECTS.replace(profits, "")
         self.assertNotIn("local_var:sr_ebi_m_", outside)

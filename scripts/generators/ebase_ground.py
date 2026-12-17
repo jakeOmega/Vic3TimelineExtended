@@ -106,8 +106,10 @@ _SITE_GRADE: dict[str, float] = {s.key: s.ebase_grade / 100 for s in gss.SITES}
 # mining method makes that only the places listed keep, at the mix given (0, the
 # method's own output); every other place, and the levels past the room, at -1,
 # none. Outside the basket, so the normalization never sees it and no basket good is
-# cut to pay for it, and outside the profit that orders the moves (margin_terms). Io
-# sits in Jupiter's radiation belts, where antiprotons really are trapped.
+# cut to pay for it, and outside the type's margin (margin_terms); a place that keeps
+# one adds its value to its own profit a level instead (place_terms, profit_a_level),
+# so Assign for the most profit counts Io's antimatter. Io sits in Jupiter's radiation
+# belts, where antiprotons really are trapped.
 PLACE_GOODS: dict[str, dict[str, float]] = {
     "antimatter": {"io": 0.0},
 }
@@ -434,10 +436,35 @@ def margin(type_: str, method_shares: dict[str, float], price_rel: dict[str, flo
                for pm, f in method_shares.items())
 
 
+def place_terms(place: str) -> dict[str, dict[str, float]]:
+    """For each mining method that makes a place good `place` keeps (PLACE_GOODS), a
+    level's £ a week of it at grade 0 and base prices: out × price × (1 + place_mix).
+    Empty for a place that keeps none. The generator bakes these into
+    sr_eb_place_margin_<place>."""
+    terms = {}
+    for pm, m in mining_methods().items():
+        row = {g: qty * good_base_price(g) * (1 + place_mix(place, g))
+               for g, qty in m.outputs.items() if g in PLACE_GOODS and place in PLACE_GOODS[g]}
+        if row:
+            terms[pm] = row
+    return terms
+
+
+def place_margin(place: str, method_shares: dict[str, float], price_rel: dict[str, float]) -> float:
+    """A level's value a week at grade 0 of the place goods `place` keeps, at our
+    market's prices: Σ_m f(m) × Σ_g place_term(m, g) × (1 + price_rel(g)). 0 at a place
+    that keeps none."""
+    terms = place_terms(place)
+    return sum(f * sum(v * (1 + price_rel.get(g, 0.0)) for g, v in terms.get(pm, {}).items())
+               for pm, f in method_shares.items())
+
+
 def profit_a_level(place: str, method_shares: dict[str, float], price_rel: dict[str, float],
                    cuts: Cuts = None) -> float:
-    """§ 8.3: a level's profit a week at `place`, (1 + G) × its type's margin."""
-    return (1 + grade(place)) * margin(GROUND[place], method_shares, price_rel, cuts)
+    """§ 8.3: a level's profit a week at `place`, (1 + G) × (its type's margin + the
+    place goods it keeps, place_margin: Io's antimatter)."""
+    return (1 + grade(place)) * (margin(GROUND[place], method_shares, price_rel, cuts)
+                                 + place_margin(place, method_shares, price_rel))
 
 
 def profits(method_shares: dict[str, float], price_rel: dict[str, float], cuts: Cuts = None) -> dict[str, float]:
