@@ -1,0 +1,64 @@
+﻿# The Corporate Empire (vanilla je_zaibatsu, ep2_japan_values.txt): the share of
+# levels the zaibatsu own, measured against the levels a company could own.
+#
+# Vanilla divides the zaibatsu's owned levels by the country's building_levels,
+# every non-subsistence level it has. The mod adds many levels no company can
+# own (government, military, urban, monument, construction and colony
+# buildings, a lot of them built or grown by script), so the 25% the entry asks
+# for was out of reach in a mod game (Workshop report, 2026-12-17). Here the
+# divisor is the levels in the groups private owners hold: farms, plantations,
+# ranches, extraction, industry, power and private infrastructure (railways,
+# ports, flagships) and the private megastructures, less subsistence farms and
+# ranches, Cossack hosts and the construction sectors (bg_construction, which
+# the mod files under bg_heavy_industry). It is the same list as
+# te_demog_building_owned_levels, without bg_service (the urban centers).
+#
+# is_building_group matches a building's ancestors (vanilla tests bg_military
+# and bg_manufacturing, which no building names as its own group). The walk
+# runs only for a country with a zaibatsu, as vanilla's own guard did, so the
+# entry's possible costs other countries nothing.
+#
+# The file is zz_-prefixed so it is read after vanilla's ep2_japan_values.txt;
+# a bare duplicate script value replaces the one read before it
+# (scripting_best_practices.md § "Vanilla Script-Value Overrides ...").
+# The tooltips that print it are in localization/english/replace/.
+
+# Country scope: the levels a company could own.
+te_zaibatsu_ownable_levels = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			OR = {
+				is_building_group = bg_agriculture
+				is_building_group = bg_plantations
+				is_building_group = bg_ranching
+				is_building_group = bg_extraction
+				is_building_group = bg_manufacturing
+				is_building_group = bg_power
+				is_building_group = bg_private_infrastructure
+				is_building_group = bg_megastructure_capped_private
+			}
+			NOR = {
+				is_building_group = bg_subsistence_agriculture
+				is_building_group = bg_subsistence_ranching
+				is_building_group = bg_cossack_host
+				is_building_group = bg_construction
+			}
+		}
+		add = level
+	}
+	min = 1
+}
+
+# Country scope: the zaibatsu's share of those levels, 0 to 1. The walk's
+# floor of 1 keeps the divide safe; owned levels stand in ownable groups, so
+# the divisor is at least the owned count whenever that is above 0.
+fraction_of_country_levels_owned_by_zaibatsu = {
+	value = 0
+	if = {
+		limit = { country_levels_owned_by_zaibatsu > 0 }
+		value = country_levels_owned_by_zaibatsu
+		divide = te_zaibatsu_ownable_levels
+		max = 1
+	}
+}
