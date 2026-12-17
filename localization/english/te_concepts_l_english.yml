@@ -3129,6 +3129,8 @@
  st_res_aeroplanes_withdraw_flow_desc:0 "This hub is releasing aeroplanes from the strategic reserve."
  st_res_ammunition_store_flow_desc:0 "This hub is purchasing ammunition for the strategic reserve."
  st_res_ammunition_withdraw_flow_desc:0 "This hub is releasing ammunition from the strategic reserve."
+ st_res_antimatter_store_flow_desc:0 "This hub is purchasing antimatter for the strategic reserve."
+ st_res_antimatter_withdraw_flow_desc:0 "This hub is releasing antimatter from the strategic reserve."
  st_res_artillery_store_flow_desc:0 "This hub is purchasing artillery for the strategic reserve."
  st_res_artillery_withdraw_flow_desc:0 "This hub is releasing artillery from the strategic reserve."
  st_res_copper_store_flow_desc:0 "This hub is purchasing conductive metals for the strategic reserve."

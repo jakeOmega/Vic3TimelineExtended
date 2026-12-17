@@ -356,7 +356,7 @@ BANKING_SHOWN = {"mon_policy": f"Not( {_DIGITAL} )", "mon_policy_digital": _DIGI
                  "mon_inflation": _MONETARY, "mon_fx": _MONETARY}
 
 
-ST_RES_GOODS = ["grain", "ammunition", "oil", "small_arms", "artillery", "aeroplanes", "tanks", "fertilizer", "copper"]
+ST_RES_GOODS = ["grain", "ammunition", "oil", "small_arms", "artillery", "aeroplanes", "tanks", "fertilizer", "copper", "antimatter"]
 
 CHARTS: list[Chart] = (
     _monthly("banking", "je_banking_cycle", "te_budget_banking_tab_sgui",

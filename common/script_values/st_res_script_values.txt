@@ -962,9 +962,19 @@ st_res_copper_annual_decay_rate = {
 	add = modifier:country_st_res_copper_decay_add
 	min = 0
 }
+st_res_antimatter_annual_decay_rate = {
+	value = 0
+	add = modifier:country_st_res_antimatter_decay_add
+	min = 0
+}
 
 st_res_copper_decay_rate = {
 	value = st_res_copper_annual_decay_rate
+	divide = 52 # convert from per-year to per-week decay
+	max = 1
+}
+st_res_antimatter_decay_rate = {
+	value = st_res_antimatter_annual_decay_rate
 	divide = 52 # convert from per-year to per-week decay
 	max = 1
 }
@@ -975,6 +985,14 @@ st_res_copper_weekly_decay = {
 		limit = { has_variable = st_res_copper_stored }
 		value = var:st_res_copper_stored
 		multiply = st_res_copper_decay_rate
+	}
+}
+st_res_antimatter_weekly_decay = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_stored }
+		value = var:st_res_antimatter_stored
+		multiply = st_res_antimatter_decay_rate
 	}
 }
 
@@ -990,9 +1008,29 @@ st_res_copper_actual_rate = {
 		add = st_res_copper_weekly_decay
 	}
 }
+st_res_antimatter_actual_rate = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = st_res_hub_workforce_cached
+			var:st_res_hub_workforce_cached > 0.99
+			has_variable = st_res_antimatter_rate
+		}
+		add = var:st_res_antimatter_rate
+		add = st_res_antimatter_weekly_decay
+	}
+}
 
 st_res_copper_actual_rate_base_applied = {
 	value = st_res_copper_actual_rate
+	min = {
+		value = 0
+		subtract = st_res_weekly_base_rate_cap
+	}
+	max = st_res_weekly_base_rate_cap
+}
+st_res_antimatter_actual_rate_base_applied = {
+	value = st_res_antimatter_actual_rate
 	min = {
 		value = 0
 		subtract = st_res_weekly_base_rate_cap
@@ -1005,10 +1043,19 @@ st_res_copper_weekly_delta = {
 	add = st_res_copper_actual_rate_base_applied
 	subtract = st_res_copper_weekly_decay
 }
+st_res_antimatter_weekly_delta = {
+	value = 0
+	add = st_res_antimatter_actual_rate_base_applied
+	subtract = st_res_antimatter_weekly_decay
+}
 
 st_res_copper_capacity = {
 	value = 0
 	add = modifier:country_st_res_copper_capacity_add
+}
+st_res_antimatter_capacity = {
+	value = 0
+	add = modifier:country_st_res_antimatter_capacity_add
 }
 
 st_res_copper_good_mult = {
@@ -1027,10 +1074,31 @@ st_res_copper_good_mult = {
 	divide = st_res_throughput_factor
 	subtract = 1  # compensate for PM base 1-unit (see grain block for rationale)
 }
+st_res_antimatter_good_mult = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = st_res_antimatter_stored
+			st_res_antimatter_actual_rate_base_applied > 0
+		}
+		add = st_res_antimatter_actual_rate_base_applied
+	}
+	else_if = {
+		limit = { has_variable = st_res_antimatter_stored }
+		subtract = st_res_antimatter_actual_rate_base_applied
+	}
+	divide = st_res_throughput_factor
+	subtract = 1  # compensate for PM base 1-unit (see grain block for rationale)
+}
 
 st_res_copper_max_withdrawable = {
 	value = 0
 	add = var:st_res_copper_stored
+	multiply = -1
+}
+st_res_antimatter_max_withdrawable = {
+	value = 0
+	add = var:st_res_antimatter_stored
 	multiply = -1
 }
 
@@ -1038,6 +1106,11 @@ st_res_copper_max_storable = {
 	value = 0
 	add = st_res_copper_capacity
 	subtract = var:st_res_copper_stored
+}
+st_res_antimatter_max_storable = {
+	value = 0
+	add = st_res_antimatter_capacity
+	subtract = var:st_res_antimatter_stored
 }
 
 st_res_copper_sale_profit = {
@@ -1054,6 +1127,23 @@ st_res_copper_sale_profit = {
 		multiply = {
 			value = 1
 			add = this.market.mg:copper.market_goods_pricier
+		}
+	}
+}
+st_res_antimatter_sale_profit = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = st_res_antimatter_stored
+			st_res_antimatter_actual_rate_base_applied < 0
+		}
+		subtract = st_res_antimatter_actual_rate_base_applied
+		g:antimatter = {
+			multiply = base_price
+		}
+		multiply = {
+			value = 1
+			add = this.market.mg:antimatter.market_goods_pricier
 		}
 	}
 }
@@ -1183,6 +1273,19 @@ st_res_copper_fill_pct = {
 		max = 100
 	}
 }
+st_res_antimatter_fill_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_stored }
+		value = var:st_res_antimatter_stored
+		divide = {
+			value = st_res_antimatter_capacity
+			min = 1
+		}
+		multiply = 100
+		max = 100
+	}
+}
 
 # --- Widget accessors -------------------------------------------------------
 # Guarded read-only wrappers over the bookkeeping variables the JE inventory
@@ -1264,6 +1367,13 @@ st_res_copper_last_net = {
 	if = {
 		limit = { has_variable = st_res_copper_last_delta }
 		value = var:st_res_copper_last_delta
+	}
+}
+st_res_antimatter_last_net = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_last_delta }
+		value = var:st_res_antimatter_last_delta
 	}
 }
 
@@ -1371,6 +1481,13 @@ st_res_copper_disp_policy = {
 	if = {
 		limit = { has_variable = st_res_copper_policy }
 		value = var:st_res_copper_policy
+	}
+}
+st_res_antimatter_disp_policy = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_policy }
+		value = var:st_res_antimatter_policy
 	}
 }
 
@@ -1634,6 +1751,34 @@ st_res_copper_disp_status = {
 		}
 	}
 }
+st_res_antimatter_disp_status = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_last_status }
+		if = {
+			limit = {
+				OR = {
+					var:st_res_antimatter_last_status = 1
+					var:st_res_antimatter_last_status = 3
+				}
+			}
+			value = 1
+		}
+		else_if = {
+			limit = {
+				OR = {
+					var:st_res_antimatter_last_status = 2
+					var:st_res_antimatter_last_status = 4
+				}
+			}
+			value = 2
+		}
+		else_if = {
+			limit = { var:st_res_antimatter_last_status >= 5 }
+			value = 3
+		}
+	}
+}
 
 # Where the row's fill bar marks the policy's stock band, in percent of
 # capacity (the bar's own scale). The target stockpile applies while the
@@ -1884,6 +2029,21 @@ st_res_copper_disp_target = {
 		value = var:st_res_copper_ceil_pct
 	}
 }
+st_res_antimatter_disp_target = {
+	value = 100
+	if = {
+		limit = {
+			has_variable = st_res_antimatter_policy
+			has_variable = st_res_antimatter_ceil_pct
+			OR = {
+				var:st_res_antimatter_policy = 1
+				var:st_res_antimatter_policy = 3
+				var:st_res_antimatter_policy = 4
+			}
+		}
+		value = var:st_res_antimatter_ceil_pct
+	}
+}
 st_res_fertilizer_disp_floor = {
 	value = 0
 	if = {
@@ -1915,6 +2075,21 @@ st_res_copper_disp_floor = {
 		value = var:st_res_copper_floor_pct
 	}
 }
+st_res_antimatter_disp_floor = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = st_res_antimatter_policy
+			has_variable = st_res_antimatter_floor_pct
+			OR = {
+				var:st_res_antimatter_policy = 2
+				var:st_res_antimatter_policy = 3
+				var:st_res_antimatter_policy = 4
+			}
+		}
+		value = var:st_res_antimatter_floor_pct
+	}
+}
 
 # --- Aggregate weekly sales income across all goods ---
 # Sum of every per-good `_sale_profit` (each is 0 unless that good is being sold,
@@ -1931,6 +2106,7 @@ st_res_total_sale_profit = {
 	add = st_res_tanks_sale_profit
 	add = st_res_fertilizer_sale_profit
 	add = st_res_copper_sale_profit
+	add = st_res_antimatter_sale_profit
 }
 
 
@@ -3110,6 +3286,15 @@ st_res_copper_price_up = {
 	}
 	min = 0
 }
+st_res_antimatter_price_up = {
+	value = 0
+	market = {
+		mg:antimatter = {
+			add = market_goods_pricier
+		}
+	}
+	min = 0
+}
 
 st_res_copper_price_down = {
 	value = 0
@@ -3120,10 +3305,23 @@ st_res_copper_price_down = {
 	}
 	min = 0
 }
+st_res_antimatter_price_down = {
+	value = 0
+	market = {
+		mg:antimatter = {
+			add = market_goods_cheaper
+		}
+	}
+	min = 0
+}
 
 st_res_copper_price_rel = {
 	value = st_res_copper_price_up
 	subtract = st_res_copper_price_down
+}
+st_res_antimatter_price_rel = {
+	value = st_res_antimatter_price_up
+	subtract = st_res_antimatter_price_down
 }
 
 st_res_copper_price_signal = {
@@ -3134,6 +3332,17 @@ st_res_copper_price_signal = {
 	}
 	else = {
 		add = st_res_copper_price_rel
+		multiply = 100
+	}
+}
+st_res_antimatter_price_signal = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_price_avg }
+		add = var:st_res_antimatter_price_avg
+	}
+	else = {
+		add = st_res_antimatter_price_rel
 		multiply = 100
 	}
 }
@@ -3149,12 +3358,32 @@ st_res_copper_unit_price = {
 	}
 	min = 1
 }
+st_res_antimatter_unit_price = {
+	value = 1
+	g:antimatter = {
+		multiply = base_price
+	}
+	multiply = {
+		value = 1
+		add = st_res_antimatter_price_rel
+	}
+	min = 1
+}
 
 st_res_copper_policy_buy_up_limit = {
 	value = 0
 	if = {
 		limit = { has_variable = st_res_copper_sell_thr }
 		add = var:st_res_copper_sell_thr
+	}
+	subtract = st_res_policy_min_gap
+	subtract = st_res_policy_thr_step
+}
+st_res_antimatter_policy_buy_up_limit = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_sell_thr }
+		add = var:st_res_antimatter_sell_thr
 	}
 	subtract = st_res_policy_min_gap
 	subtract = st_res_policy_thr_step
@@ -3169,12 +3398,30 @@ st_res_copper_policy_sell_down_limit = {
 	add = st_res_policy_min_gap
 	add = st_res_policy_thr_step
 }
+st_res_antimatter_policy_sell_down_limit = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_buy_thr }
+		add = var:st_res_antimatter_buy_thr
+	}
+	add = st_res_policy_min_gap
+	add = st_res_policy_thr_step
+}
 
 st_res_copper_policy_floor_up_limit = {
 	value = 0
 	if = {
 		limit = { has_variable = st_res_copper_ceil_pct }
 		add = var:st_res_copper_ceil_pct
+	}
+	subtract = st_res_policy_stock_min_gap
+	subtract = st_res_policy_pct_step
+}
+st_res_antimatter_policy_floor_up_limit = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_ceil_pct }
+		add = var:st_res_antimatter_ceil_pct
 	}
 	subtract = st_res_policy_stock_min_gap
 	subtract = st_res_policy_pct_step
@@ -3189,11 +3436,29 @@ st_res_copper_policy_ceil_down_limit = {
 	add = st_res_policy_stock_min_gap
 	add = st_res_policy_pct_step
 }
+st_res_antimatter_policy_ceil_down_limit = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_floor_pct }
+		add = var:st_res_antimatter_floor_pct
+	}
+	add = st_res_policy_stock_min_gap
+	add = st_res_policy_pct_step
+}
 
 st_res_copper_policy_budget_max = {
 	value = st_res_policy_flow_max
 	add = st_res_copper_weekly_decay
 	multiply = st_res_copper_unit_price
+	divide = st_res_policy_budget_step
+	ceiling = yes
+	multiply = st_res_policy_budget_step
+	min = st_res_policy_budget_max_base
+}
+st_res_antimatter_policy_budget_max = {
+	value = st_res_policy_flow_max
+	add = st_res_antimatter_weekly_decay
+	multiply = st_res_antimatter_unit_price
 	divide = st_res_policy_budget_step
 	ceiling = yes
 	multiply = st_res_policy_budget_step
@@ -3277,6 +3542,13 @@ st_res_disp_full_count = {
 		}
 		add = 1
 	}
+	if = {
+		limit = {
+			has_variable = st_res_antimatter_last_status
+			var:st_res_antimatter_last_status = 5
+		}
+		add = 1
+	}
 }
 
 st_res_disp_empty_count = {
@@ -3341,6 +3613,13 @@ st_res_disp_empty_count = {
 		limit = {
 			has_variable = st_res_copper_last_status
 			var:st_res_copper_last_status = 6
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			has_variable = st_res_antimatter_last_status
+			var:st_res_antimatter_last_status = 6
 		}
 		add = 1
 	}
@@ -3437,6 +3716,14 @@ st_res_copper_purchase_cost = {
 		multiply = st_res_copper_unit_price
 	}
 }
+st_res_antimatter_purchase_cost = {
+	value = 0
+	if = {
+		limit = { st_res_antimatter_actual_rate_base_applied > 0 }
+		add = st_res_antimatter_actual_rate_base_applied
+		multiply = st_res_antimatter_unit_price
+	}
+}
 
 st_res_total_purchase_cost = {
 	value = 0
@@ -3449,6 +3736,7 @@ st_res_total_purchase_cost = {
 	add = st_res_tanks_purchase_cost
 	add = st_res_fertilizer_purchase_cost
 	add = st_res_copper_purchase_cost
+	add = st_res_antimatter_purchase_cost
 }
 
 # The rate a good's decrease and increase buttons would leave, for their
@@ -3662,6 +3950,18 @@ st_res_copper_rate_after_up = {
 	min = st_res_neg_weekly_base_rate_cap
 	min = st_res_copper_max_withdrawable
 }
+st_res_antimatter_rate_after_up = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_rate }
+		add = var:st_res_antimatter_rate
+	}
+	add = st_res_adjust_step_value
+	max = st_res_weekly_base_rate_cap
+	max = st_res_antimatter_max_storable
+	min = st_res_neg_weekly_base_rate_cap
+	min = st_res_antimatter_max_withdrawable
+}
 
 st_res_fertilizer_rate_after_down = {
 	value = 0
@@ -3687,4 +3987,16 @@ st_res_copper_rate_after_down = {
 	max = st_res_copper_max_storable
 	min = st_res_neg_weekly_base_rate_cap
 	min = st_res_copper_max_withdrawable
+}
+st_res_antimatter_rate_after_down = {
+	value = 0
+	if = {
+		limit = { has_variable = st_res_antimatter_rate }
+		add = var:st_res_antimatter_rate
+	}
+	subtract = st_res_adjust_step_value
+	max = st_res_weekly_base_rate_cap
+	max = st_res_antimatter_max_storable
+	min = st_res_neg_weekly_base_rate_cap
+	min = st_res_antimatter_max_withdrawable
 }

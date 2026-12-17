@@ -2413,6 +2413,108 @@ types strategic_reserve_widget_types
 					}
 				}
 			}
+			te_st_res_good_row = {
+				datacontext = "[GetScriptedGui('st_res_adjust_antimatter_sgui')]"
+				visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'dir', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+
+				blockoverride "row_toggle" {
+					onclick = "[GetVariableSystem.Toggle('st_res_row_antimatter_open')]"
+					tooltip = "st_res_row_collapse_tooltip"
+				}
+				blockoverride "row_open" {
+					visible = "[GetVariableSystem.Exists('st_res_row_antimatter_open')]"
+				}
+				blockoverride "row_closed" {
+					visible = "[Not(GetVariableSystem.Exists('st_res_row_antimatter_open'))]"
+				}
+				blockoverride "row_name" { text = "st_res_row_antimatter_name" }
+				blockoverride "row_stock_tooltip" { tooltip = "st_res_row_antimatter_stock_tt" }
+				blockoverride "row_status" { tooltip = "st_res_row_antimatter_status" }
+				blockoverride "row_status_idle" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_status'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "row_status_storing" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_status'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "row_status_withdrawing" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_status'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "row_status_blocked" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_status'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "row_fill" {
+					value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_fill_pct') )]"
+				}
+				blockoverride "row_target_marker" {
+					visible = "[LessThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_target'), '(CFixedPoint)100' )]"
+					value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_target') )]"
+				}
+				blockoverride "row_floor_marker" {
+					visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_floor'), '(CFixedPoint)0' )]"
+					value = "[FixedPointToFloat( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_floor') )]"
+				}
+				blockoverride "row_auto" {
+					visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_antimatter_disp_policy'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "row_auto_tooltip" { tooltip = "st_res_row_antimatter_auto_tooltip" }
+				blockoverride "row_rate_short" { text = "st_res_row_antimatter_rate_short" }
+				blockoverride "row_stored" { text = "st_res_row_antimatter_amount" }
+				blockoverride "row_rate" { text = "st_res_row_antimatter_flow" }
+				blockoverride "row_rate_tooltip" { tooltip = "st_res_row_antimatter_rate_tt" }
+				blockoverride "row_last" { text = "st_res_row_antimatter_last" }
+				blockoverride "row_decay" { text = "st_res_row_antimatter_decay" }
+				blockoverride "row_decay_tooltip" { tooltip = "st_res_row_antimatter_decay_tt" }
+				blockoverride "row_price" { text = "st_res_row_antimatter_price" }
+				blockoverride "row_policy" { text = "st_res_row_antimatter_policy" }
+				blockoverride "row_policy_reason" { text = "st_res_row_antimatter_policy_reason" }
+				blockoverride "row_history" {
+					te_hist_st_res_antimatter = {}
+				}
+				blockoverride "row_settings_toggle" {
+					onclick = "[GetVariableSystem.Toggle('st_res_policy_antimatter_open')]"
+				}
+				blockoverride "row_settings_open" {
+					visible = "[GetVariableSystem.Exists('st_res_policy_antimatter_open')]"
+				}
+				blockoverride "row_settings_closed" {
+					visible = "[Not(GetVariableSystem.Exists('st_res_policy_antimatter_open'))]"
+				}
+				blockoverride "row_settings_shown" {
+					visible = "[Or( GetVariableSystem.Exists('st_res_row_antimatter_open'), GetVariableSystem.Exists('st_res_policy_antimatter_open') )]"
+				}
+				blockoverride "row_policy_panel" {
+					widget_je_st_res_policy_panel = {
+						blockoverride "policy_panel_context" {
+							datacontext = "[GetScriptedGui('st_res_policy_antimatter_sgui')]"
+						}
+						blockoverride "policy_value_policy" { text = "st_res_row_antimatter_policy" }
+						blockoverride "policy_value_buy_thr" {
+							text = "[JournalEntry.GetCountry.MakeScope.Var('st_res_antimatter_buy_thr').GetValue|+0]"
+						}
+						blockoverride "policy_value_sell_thr" {
+							text = "[JournalEntry.GetCountry.MakeScope.Var('st_res_antimatter_sell_thr').GetValue|+0]"
+						}
+						blockoverride "policy_value_max_flow" {
+							text = "[JournalEntry.GetCountry.MakeScope.Var('st_res_antimatter_max_flow').GetValue|D0]"
+						}
+						blockoverride "policy_value_floor_pct" {
+							text = "[JournalEntry.GetCountry.MakeScope.Var('st_res_antimatter_floor_pct').GetValue|0]"
+						}
+						blockoverride "policy_value_ceil_pct" {
+							text = "[JournalEntry.GetCountry.MakeScope.Var('st_res_antimatter_ceil_pct').GetValue|0]"
+						}
+						blockoverride "policy_value_budget" {
+							text = "[JournalEntry.GetCountry.MakeScope.Var('st_res_antimatter_budget').GetValue|D0]"
+						}
+						blockoverride "policy_value_price_memory" {
+							text = "[JournalEntry.GetCountry.MakeScope.Var('st_res_antimatter_price_memory').GetValue|0]"
+						}
+						blockoverride "policy_value_ramp" {
+							text = "[JournalEntry.GetCountry.MakeScope.Var('st_res_antimatter_ramp').GetValue|0]"
+						}
+					}
+				}
+			}
 		}
 	}
 
