@@ -1455,6 +1455,15 @@ supplying it brings it back in about two years; one that broke away starts at
 0. AI powers in the top three with money to spare supply up to two free
 colonies and accept a colony that asks.
 
+**Confederations.** When two or more colonies on the Moon, or on Mars, are free
+at once, they join in a confederation with a name of its own, such as the Lunar
+Compact or the Ares Compact, and every player in the race is told. The Autonomy
+view names it above the free colonies, and the Solar System list's Free hover
+names it for each member. While you supply one member, your ties with each
+member you don't supply rise 1 a month instead of falling, so supplying one
+colony of a confederation brings the others round slowly too. It dissolves when
+fewer than two of that world's colonies are free.
+
 Covert operations reach colonies too: Incite Colonial Autonomy raises the
 autonomy of every colony of 1,000 people or more the target holds, and needs one
 to start, Sabotage Colony kills a share of
@@ -1742,6 +1751,7 @@ one brings you back to the fleet.
 | Transfer | Opens a window to move ships and marines into a new fleet, or into another of your fleets at the same location. Each role and the marines start at half; − and + change an amount by 1, with Shift, Ctrl and Alt by 10, 100 and 1,000, and a right-click sets none or all. The marines stay within what the ships on each side can hold, so moving assault carriers or rapid response can change them too. Ships moved into another fleet give it the slower drive and the lower share of propellant and supply; moving all of a fleet merges the two. Colony ships' row starts at none and moves colony ship strength into any fleet (see [Colony ships by hand](#colony-ships-by-hand)) |
 | Stance | Avoid, Hit and Run, Engage or Fight to the Last: whom the fleet fights and when it breaks off, from the next week (see [Battles in space](#battles-in-space)). On the card one button shows the stance and a click sets the next, while the fleet flies and where its posture buttons show; in the Fleets window a button for each, always. A new fleet engages |
 | Pursue | In the Fleets window only, under the stances: whether the fleet keeps fighting an enemy fleet that breaks off, if it is faster (see [Battles in space](#battles-in-space)). A click turns it on or off, from the next week; a new fleet's is off |
+| Leg Out | In the Fleets window only, under Pursue, for a fleet of rapid response alone: Fast flies its faster trip whenever it carries the propellant, Ordinary always flies the slower trip of other fleets on its drive, to keep propellant for the way home. The destination list follows the setting at once; a fleet in flight keeps its trip. A new fleet's is Fast |
 | Land, Embark | Each opens Marines: your colonies at the fleet's location, with your marines at each and Due where a garrison you ordered waits for them, and an amount, which starts at every marine aboard for Land and at the room aboard for Embark (− and + as in Transfer). Land on a row puts up to that many of the marines aboard at that colony; Embark takes up to that many of yours there back aboard, as many as the fleet has room for. The window stays open, so you can split the marines between colonies. At Earth, your colonies on the Moon | <!-- style: allow ai-vocab -->
 | Found | On a fleet carrying colony ships: opens Found a Colony, the sites at the fleet's location, each with its stage, its holder and the colony ship strength founding it uses, its goal. Found on a row founds that site; the rest stays aboard (see [Colony ships by hand](#colony-ships-by-hand)). It is grayed while an enemy fleet is there or the fleet carries less than the goal |
 | Disband | In the Fleets window only, under Orders: Disband, then Confirm Disband, or Keep to back out. Its hover and the line under the buttons say what it would do. At Earth the fleet's sound ships go back into the ground reserve, counted in whole ships, and its damaged ones are scrapped; anywhere else every ship is scrapped. Any colony ship strength aboard is lost. Its crews and marines stand down at Earth or at your colony with a Spaceport, and die anywhere else. The slot is free at once. The reserve costs the same upkeep as a fleet, so only the ships scrapped cut it, and with Auto-launch on the ships put back launch again the next month. It is grayed while the fleet flies, while an enemy fleet is there and while the fleet closes in on a colony |
@@ -1815,7 +1825,8 @@ takes 5% of its strength in damage a month. When it carries too little propellan
 faster trip, it takes the slower trip of other fleets on its drive. By chemical
 rocket, a fast trip to Jupiter or Saturn leaves enough only for the slower trip
 home (about 33 months from Jupiter). A fast trip to Ceres leaves too little for
-any trip home, unless a Spaceport there refills its tanks. The fusion
+any trip home, unless a Spaceport there refills its tanks. Set the fleet's Leg Out to
+Ordinary to take the slower trip out and keep enough for the way home. The fusion
 torch and antimatter reach anywhere in about a year or less, so a fleet needs
 no tenders for supply. The trip home costs supply too, so a fleet needs supply
 for both legs unless it can refill at a Spaceport of yours at the destination.
@@ -2244,6 +2255,13 @@ relations. A handful tie the race to other systems: the SpaceX company, a
 Tourism Industry, the United Nations, the Extraplanetary Mine and the Space
 Elevator. They are listed in [Space race event
 list](19-appendix-events.md#space-race-event-list).
+
+Holding every colony site of a part of the solar system brings an event, once
+for each part: the Moon, Mars, the Asteroid Belt, the moons of Jupiter, of
+Saturn, of Uranus and of Neptune, the Kuiper Belt, and all forty sites at once.
+Each offers +5% prestige (Colonies Celebrated) or +10% Space Program throughput
+(Colonies Run as One) for ten years, or twenty for the whole system. A second
+such event renews the term rather than adding to it.
 
 ## How the AI races
 
