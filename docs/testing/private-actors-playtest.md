@@ -7203,3 +7203,15 @@ given as `te_pa_row.var:te_pa_r_firm`.
 1395. **Over 50 at once.** Pick a building where our government owns more than 50 levels and choose Grant: the amount
       opens at all of them, Shift-click moves it by 10, Alt-click by 100, Ctrl-click to 1 and back to the most.
       Confirm: the building keeps its level, the firm holds the levels the preview named, and the ledger line agrees.
+
+## Grant window, round two (2026-12-17)
+
+1396. **Upkeep.** Patronage's Upkeep rows: "Upkeep" shows once on the left, each kind on its own line, Authority and
+      Bureaucracy with their icons before the concept, money with the money icon. Hold the privilege and reopen: the
+      label still shows once on the first row shown.
+1397. **Ceilings.** Patronage shows "Ceilings" once, one holding a line, each with its holding icon (an icon box or
+      a blank space means a texticon name in `gui/zzz_te_pa_texticons.gui` is wrong).
+1398. **Blocked.** Neutrality Clause reads a red Blocked for Petitions, not a gray None.
+1399. **Grievance.** Hover Grievance on an organization's, a bloc's and a network's grant window: the concept opens.
+1400. **Numbers.** Reserved Seats shows -50% for the wait after a refused demand; the multiplier rows (Excluded
+      dues, Victory tax and the like) read a signed percent that matches the old multiplier.

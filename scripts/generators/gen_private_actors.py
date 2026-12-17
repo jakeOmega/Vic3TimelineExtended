@@ -7289,11 +7289,27 @@ def _pv_resent_row(g, indent: str) -> list:
             f"{i}}}"]
 
 
+# Rows of one kind stand under one label, named once on the first of a run (the owner, 2026-12-17: "ceilings once on
+# the left and each kind of ceiling on its own row"): a hand row whose name starts with a key here ("ceil",
+# "ceil_cells") takes that key's label, the rest of a run none. Each such row's figure names what it is.
+PV_ROW_GROUPS = {"ceil": "te_pa_pvg_l_ceil", "rceil": "te_pa_pvg_l_rceil", "oceil": "te_pa_pvg_l_oceil",
+                 "goal": "te_pa_pvg_l_goal"}
+
+
+def _pv_row_group(row: str) -> str | None:
+    head = row.split("_")[0]
+    return head if head in PV_ROW_GROUPS else None
+
+
 def _pv_hand_rows(g, rows, indent: str, kind: str = "te_pa_pv_row") -> list:
     out = []
+    prev = None
     for row, has_tip in rows:
         key = f"te_pa_pvg_{g.id}_{row}"
-        out += _pv_row(key, f"{key}_v", f"{key}_tt" if has_tip else None, kind=kind, indent=indent)
+        group = _pv_row_group(row)
+        label = key if group is None else ("te_pa_empty" if group == prev else PV_ROW_GROUPS[group])
+        prev = group
+        out += _pv_row(label, f"{key}_v", f"{key}_tt" if has_tip else None, kind=kind, indent=indent)
     return out
 
 
@@ -7321,6 +7337,7 @@ def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row"
     while a liability is imposed reads 0 under an agreement ("Upkeep 0 authority" beside the bureaucracy, seen in
     game 2026-12-08). The held figures have min = 0, so 0 is "not charged"."""
     out = []
+    shown_before = []  # the upkeep rows above this one, held: the label goes on the first of them that shows
     for axis in axes:
         key = f"te_pa_pvgen_{g.id}_upk_{axis}"
         held = _rv(f"te_pa_r_pv_{g.id}_up_{axis}")
@@ -7328,9 +7345,26 @@ def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row"
         shown = f"LessThan_CFixedPoint( {held}, '(CFixedPoint)0' )" if _pv_refund(g, axis) else _gt0(held)
         # a give-back is labeled for what it does ("Gives 12 bureaucracy"), not as a negative upkeep (the owner,
         # 2026-12-09: "phrase it as giving bureaucracy rather than negative maintenance")
-        label = f"te_pa_pvg_l_gives_{axis}" if _pv_refund(g, axis) else f"te_pa_pvg_l_upk_{axis}"
+        if _pv_refund(g, axis):
+            label = f"te_pa_pvg_l_gives_{axis}"
+        elif not shown_before:
+            label = "te_pa_pvg_l_upk"
+        elif live:
+            label = "te_pa_empty"  # Upkeep is named once, on the first row (the owner, 2026-12-17)
+        else:
+            label = f"te_pa_pvgen_{g.id}_upk_{axis}_lbl"
+        if not _pv_refund(g, axis):
+            shown_before.append(shown)
         out += _pv_row(label, f"{key}_{'v' if live else 'held_v'}", f"{key}_tt", kind=kind,
                        visible=None if live else shown, indent=indent)
+    return out
+
+
+def _pv_any(terms: list) -> str:
+    """Or over the GUI terms, nested two at a time."""
+    out = terms[0]
+    for term in terms[1:]:
+        out = f"Or( {out}, {term} )"
     return out
 
 
@@ -7658,6 +7692,15 @@ def pv_picker_loc_entries() -> dict:
         # upkeep, live and as the row holds it. Pounds read K/M (42M, not 42000000), through a switch that prints a
         # figure under 1,000 whole, since |K prints a small one as 0.00K (scripting_best_practices.md, "`|K`
         # Abbreviates Every Figure, Zero Included"); the three figures take a key each (_pv_money_fig_loc), spliced as $key$.
+        # held, an upkeep row after the first is labeled Upkeep only while no row above it shows (_pv_upkeep_rows)
+        upk_shown = []
+        for axis in _pv_axes(g):
+            if _pv_refund(g, axis):
+                continue
+            if upk_shown:
+                put(f"te_pa_pvgen_{i}_upk_{axis}_lbl",
+                    f"[SelectLocalization( {_pv_any(upk_shown)}, 'te_pa_empty', 'te_pa_pvg_l_upk' )]")
+            upk_shown.append(_gt0(_rv(f"te_pa_r_pv_{i}_up_{axis}")))
         for axis in _pv_axes(g):
             if axis == "exp":
                 live = _pv_money_fig_loc(put, f"te_pa_pvgen_{i}_upk_exp_live_fig", _sv(f"te_pa_gen_pvr_upk_{i}_exp"))
@@ -7671,8 +7714,9 @@ def pv_picker_loc_entries() -> dict:
                 # held at or below 0: shown as what it gives, a positive figure
                 live = f"[Abs_CFixedPoint( {_sv(f'te_pa_gen_pvr_upk_{i}_{axis}')} )|0]"
                 held_fig = f"[Abs_CFixedPoint( {_rv(f'te_pa_r_pv_{i}_up_{axis}')} )|0]"
-            put(f"te_pa_pvgen_{i}_upk_{axis}_v", f"#v {live}#! {word}")
-            put(f"te_pa_pvgen_{i}_upk_{axis}_held_v", f"#v {held_fig}#! {word}")
+            icon = "@money!" if axis == "exp" else ""  # the pound sign before the sum, as vanilla's costs
+            put(f"te_pa_pvgen_{i}_upk_{axis}_v", f"{icon}#v {live}#! {word}")
+            put(f"te_pa_pvgen_{i}_upk_{axis}_held_v", f"{icon}#v {held_fig}#! {word}")
             tip = [f"#b $te_pa_pvg_l_{'gives' if refund else 'upk'}_{axis}$#!"]
             if axis == "legit":
                 tip.append(f"$te_pa_pvg_legit_tt$ [GetPlayer.GetModifier.GetValueWithBreakdownFor('country_pv_{i}_legit_add')]")

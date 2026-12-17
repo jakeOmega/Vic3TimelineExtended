@@ -2320,8 +2320,10 @@ less bureaucracy, and they grow faster under Local Police or Private Policing.
 The State Card lists its rackets in each state as Unlocated.
 
 Its **Heat**, from 0 to 100, is how much violence it uses. Heat rises with
-Enforcers, Militarized Police, punishing criminal justice and turf wars when its
-Standing is low, and it makes turmoil hit harder in its states. A network starts
+Enforcers, Militarized Police, punishing criminal justice, turf wars when its
+Standing is low, and its Grievance: each raid, prosecution and liability you
+put on it leaves a grudge that fades over the years. Heat makes turmoil hit
+harder in its states. A network starts
 as a Loose Ring, grows Organized as its holdings and Standing grow, and arms
 itself only when it is strong and its Heat is high. Each year it picks an aim:
 expanding its market, capturing enforcement, extortion, or lying low when Heat
