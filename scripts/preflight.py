@@ -125,6 +125,9 @@ class Check:
 
 # --------------------------------------------------------------------------- helpers
 
+FAULTHANDLER_TIMEOUT = 900     # seconds one test may run before its traceback is dumped (#2227)
+
+
 def sh(ctx: Ctx, argv, **kwargs) -> Result:
     """Run a command. In CI its output streams into the log as it comes; locally
     it is captured and shown only if the check fails."""
@@ -507,6 +510,10 @@ def check_tests(ctx: Ctx) -> Result:
     # under loadscope a file's classes are split and tearDownModule runs early.
     workers = str(ctx.jobs) if ctx.jobs else "auto"
     argv = [PY, "-m", "pytest", "-n", workers, "--dist", "loadfile", "-p", "no:cacheprovider", "-q", "-rfE"]
+    # A test still running after this long has stalled (the slowest take a few minutes): pytest's faulthandler then
+    # prints every thread's traceback while the job is alive, and an xdist worker's reaches the log. Twice a CI job hit
+    # its 45-minute limit and was cancelled with no log at all, so nothing showed which test hung (#2227).
+    argv += ["-o", f"faulthandler_timeout={FAULTHANDLER_TIMEOUT}"]
     argv += [f"--deselect={node}" for node in left_nodes]
     if ctx.ci:
         argv += ["--durations=25", "--file-durations=40"]

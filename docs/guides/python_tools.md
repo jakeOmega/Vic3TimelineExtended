@@ -376,7 +376,7 @@ has neither `paths.local.json` nor the variables. `unittest` does not read `conf
 
 `timeout 1500 .venv/bin/python -m pytest -n auto test_*.py` runs every test file in parallel (pytest-xdist, one worker per CPU),
 the daily tier included. CI's "Unit tests" step adds `--dist loadfile`, which runs each file whole, in order, on one
-worker, `--durations=25`, which lists the slowest tests in the log, and `--file-durations=40`, the slowest files. Don't use `--dist loadscope` here. It splits a file's classes into batches,
+worker, `--durations=25`, which lists the slowest tests in the log, and `--file-durations=40`, the slowest files. Every preflight run also sets `-o faulthandler_timeout=900`: a test still running after 15 minutes prints every thread's traceback into the log, so a job that stalls names its test before the job limit cancels it (#2227). Each pytest process also keeps `tempfile`'s files in a folder of its own, removed at the end (`conftest.py`, #1803). Don't use `--dist loadscope` here. It splits a file's classes into batches,
 and pytest runs `tearDownModule` after each batch, so `test_econ_save_series` deleted its temporary directory before
 its later classes ran (five files define `setUpModule` or `tearDownModule`). The tests are plain `unittest` classes, so
 `timeout 3600 python3 -m unittest discover -s . -p 'test_*.py'` runs the same tests one at a time. The two totals differ by about 20:
