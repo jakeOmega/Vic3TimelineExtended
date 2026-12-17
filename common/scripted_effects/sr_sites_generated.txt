@@ -24617,3 +24617,267 @@ sr_terra_worlds_migrate_once = {
 		if = { limit = { has_global_variable = sr_site_terra_done_titan } remove_global_variable = sr_site_terra_done_titan }
 	}
 }
+
+# ===== World groups (#2061, colony sets), from sr_sites_global_monthly =====
+# After the worlds' step: each shared world's confederation forms (two or more
+# free colonies there; a notice to the players in the race) or dissolves (fewer),
+# and while it stands its suppliers' ties spill to every member (_confed_spill).
+# Then each country holding every world of a set for the first time gets its
+# flavor event (COLONY_SETS, sr_set_done_<set>).
+sr_world_groups_monthly = {
+	# the Moon
+	if = {
+		limit = { sr_world_free_count_moon >= 2 NOT = { has_global_variable = sr_confed_moon } }
+		random_list = {
+			1 = { set_global_variable = { name = sr_confed_moon value = 1 } }
+			1 = { set_global_variable = { name = sr_confed_moon value = 2 } }
+			1 = { set_global_variable = { name = sr_confed_moon value = 3 } }
+		}
+		every_country = {
+			limit = { is_player = yes has_journal_entry = je_space_race_solar_colonization }
+			trigger_event = { id = space_race_events.160 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { sr_world_free_count_moon < 2 has_global_variable = sr_confed_moon }
+		remove_global_variable = sr_confed_moon
+	}
+	if = {
+		limit = { has_global_variable = sr_confed_moon }
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = sr_free_supply_shackleton
+					has_variable = sr_free_supply_peary
+					has_variable = sr_free_supply_tranquility
+					has_variable = sr_free_supply_marius_hills
+					has_variable = sr_free_supply_daedalus
+					has_variable = sr_free_supply_imbrium
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_shackleton
+					NOT = { has_variable = sr_free_supply_shackleton }
+					sr_confed_supplies_other_shackleton = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_shackleton }
+					set_variable = { name = sr_free_ties_shackleton value = { value = var:sr_free_ties_shackleton add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_shackleton value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_peary
+					NOT = { has_variable = sr_free_supply_peary }
+					sr_confed_supplies_other_peary = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_peary }
+					set_variable = { name = sr_free_ties_peary value = { value = var:sr_free_ties_peary add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_peary value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_tranquility
+					NOT = { has_variable = sr_free_supply_tranquility }
+					sr_confed_supplies_other_tranquility = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_tranquility }
+					set_variable = { name = sr_free_ties_tranquility value = { value = var:sr_free_ties_tranquility add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_tranquility value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_marius_hills
+					NOT = { has_variable = sr_free_supply_marius_hills }
+					sr_confed_supplies_other_marius_hills = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_marius_hills }
+					set_variable = { name = sr_free_ties_marius_hills value = { value = var:sr_free_ties_marius_hills add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_marius_hills value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_daedalus
+					NOT = { has_variable = sr_free_supply_daedalus }
+					sr_confed_supplies_other_daedalus = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_daedalus }
+					set_variable = { name = sr_free_ties_daedalus value = { value = var:sr_free_ties_daedalus add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_daedalus value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_imbrium
+					NOT = { has_variable = sr_free_supply_imbrium }
+					sr_confed_supplies_other_imbrium = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_imbrium }
+					set_variable = { name = sr_free_ties_imbrium value = { value = var:sr_free_ties_imbrium add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_imbrium value = sr_confed_ties_month } }
+			}
+		}
+	}
+	# Mars
+	if = {
+		limit = { sr_world_free_count_mars >= 2 NOT = { has_global_variable = sr_confed_mars } }
+		random_list = {
+			1 = { set_global_variable = { name = sr_confed_mars value = 1 } }
+			1 = { set_global_variable = { name = sr_confed_mars value = 2 } }
+			1 = { set_global_variable = { name = sr_confed_mars value = 3 } }
+		}
+		every_country = {
+			limit = { is_player = yes has_journal_entry = je_space_race_solar_colonization }
+			trigger_event = { id = space_race_events.161 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { sr_world_free_count_mars < 2 has_global_variable = sr_confed_mars }
+		remove_global_variable = sr_confed_mars
+	}
+	if = {
+		limit = { has_global_variable = sr_confed_mars }
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = sr_free_supply_valles_marineris
+					has_variable = sr_free_supply_olympus_mons
+					has_variable = sr_free_supply_hellas_planitia
+					has_variable = sr_free_supply_utopia_planitia
+					has_variable = sr_free_supply_arcadia_planitia
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_valles_marineris
+					NOT = { has_variable = sr_free_supply_valles_marineris }
+					sr_confed_supplies_other_valles_marineris = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_valles_marineris }
+					set_variable = { name = sr_free_ties_valles_marineris value = { value = var:sr_free_ties_valles_marineris add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_valles_marineris value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_olympus_mons
+					NOT = { has_variable = sr_free_supply_olympus_mons }
+					sr_confed_supplies_other_olympus_mons = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_olympus_mons }
+					set_variable = { name = sr_free_ties_olympus_mons value = { value = var:sr_free_ties_olympus_mons add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_olympus_mons value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_hellas_planitia
+					NOT = { has_variable = sr_free_supply_hellas_planitia }
+					sr_confed_supplies_other_hellas_planitia = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_hellas_planitia }
+					set_variable = { name = sr_free_ties_hellas_planitia value = { value = var:sr_free_ties_hellas_planitia add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_hellas_planitia value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_utopia_planitia
+					NOT = { has_variable = sr_free_supply_utopia_planitia }
+					sr_confed_supplies_other_utopia_planitia = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_utopia_planitia }
+					set_variable = { name = sr_free_ties_utopia_planitia value = { value = var:sr_free_ties_utopia_planitia add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_utopia_planitia value = sr_confed_ties_month } }
+			}
+			if = {
+				limit = {
+					has_global_variable = sr_site_free_arcadia_planitia
+					NOT = { has_variable = sr_free_supply_arcadia_planitia }
+					sr_confed_supplies_other_arcadia_planitia = yes
+					sr_free_can_supply = yes
+				}
+				if = {
+					limit = { has_variable = sr_free_ties_arcadia_planitia }
+					set_variable = { name = sr_free_ties_arcadia_planitia value = { value = var:sr_free_ties_arcadia_planitia add = sr_free_ties_decay_month add = sr_confed_ties_month max = sr_free_ties_full } }
+				}
+				else = { set_variable = { name = sr_free_ties_arcadia_planitia value = sr_confed_ties_month } }
+			}
+		}
+	}
+	# Colony sets: a flavor event once a country.
+	every_country = {
+		limit = { sr_has_space_colony = yes }
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_moon } sr_holds_set_moon = yes }
+			set_variable = { name = sr_set_done_moon value = yes }
+			trigger_event = { id = space_race_events.150 popup = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_mars } sr_holds_set_mars = yes }
+			set_variable = { name = sr_set_done_mars value = yes }
+			trigger_event = { id = space_race_events.151 popup = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_belt } sr_holds_set_belt = yes }
+			set_variable = { name = sr_set_done_belt value = yes }
+			trigger_event = { id = space_race_events.152 popup = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_jupiter } sr_holds_set_jupiter = yes }
+			set_variable = { name = sr_set_done_jupiter value = yes }
+			trigger_event = { id = space_race_events.153 popup = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_saturn } sr_holds_set_saturn = yes }
+			set_variable = { name = sr_set_done_saturn value = yes }
+			trigger_event = { id = space_race_events.154 popup = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_uranus } sr_holds_set_uranus = yes }
+			set_variable = { name = sr_set_done_uranus value = yes }
+			trigger_event = { id = space_race_events.155 popup = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_neptune } sr_holds_set_neptune = yes }
+			set_variable = { name = sr_set_done_neptune value = yes }
+			trigger_event = { id = space_race_events.156 popup = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_kuiper } sr_holds_set_kuiper = yes }
+			set_variable = { name = sr_set_done_kuiper value = yes }
+			trigger_event = { id = space_race_events.157 popup = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = sr_set_done_system } sr_holds_set_system = yes }
+			set_variable = { name = sr_set_done_system value = yes }
+			trigger_event = { id = space_race_events.158 popup = yes }
+		}
+	}
+}

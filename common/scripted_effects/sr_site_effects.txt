@@ -225,6 +225,8 @@ sr_sites_global_monthly = {
 	# month, read by the worlds' steps below (sr_colony_autonomy_effects.txt).
 	sr_cov_colony_pushes_refresh = yes
 	sr_sites_monthly = yes
+	# Free colony confederations and the colony sets' events (#2061; generated).
+	sr_world_groups_monthly = yes
 	if = {
 		limit = { sr_colonies_contested_enabled = yes }
 		sr_cf_global_after = yes

@@ -130,9 +130,11 @@ DRIVES = tuple(d.key for d in glw.DRIVES)
 # pace a fleet flies its rapid leg when it carries that leg's delta-v, and its
 # drive's ordinary leg otherwise (the owner, 2026-12-05, on the review's
 # finding that it was worse off than an ordinary fleet with the same
-# propellant: "sure, let's add it"). The leg readers (sr_fl_<n>_leg_<kind>_<loc>)
-# make the same test in the quarters and the delta-v, so both name one transfer,
-# and the order to go reads both before it spends (sr_fl_dispatch).
+# propellant: "sure, let's add it"), or always while its Leg Out order reads
+# Ordinary (sr_fl_<n>_slow, #2419: to keep propellant for the way home). The
+# leg readers (sr_fl_<n>_leg_<kind>_<loc>) make the same test in the quarters
+# and the delta-v, so both name one transfer, and the order to go reads both
+# before it spends (sr_fl_dispatch).
 RAPID_PACE = 0.5
 PACE_LEGS = {level + extra: ("rapid_" if extra else "") + drive
              for level, drive in enumerate(DRIVES) for extra in (0, RAPID_PACE)}
@@ -151,9 +153,10 @@ CF_WEEKS_SHOWN = 8
 
 # Every variable of a slot, cleared together (sr_fl_clear_at). Its Pursue order
 # (sr_fl_<n>_pursue, design § 6) is one: a new fleet, in a cleared slot, starts
-# with it off, as its stance starts at Engage.
+# with it off, as its stance starts at Engage. So is Leg Out (sr_fl_<n>_slow,
+# #2419): a new fleet flies its fast leg.
 SLOT_VARS = ("loc", "dest", "depart", "arrive", "leg_quarters", "dv", "supply", "marines", "drive",
-             "refit_until", "posture", "target", "destroy", "charged", "icpt", "stance", "pursue",
+             "refit_until", "posture", "target", "destroy", "charged", "icpt", "stance", "pursue", "slow",
              *("colony_strength", "colony_site", "cf_wait", "cf_held", "cf_prey"))
 # Colony ships (the colony ships design, docs/superpowers/specs/2026-12-04-colony-ships-design.md
 # § 2, and § 14, colony ship strength): a cargo of a slot, as its marines are.
@@ -203,7 +206,7 @@ SLOT_ACTIONS = ("clear", "month", "arrive", "note", "new_at_earth", "take_marine
                 "cf_draw", "cf_load", "cf_new_store", "cf_unstore", "cf_migrate",
                 "ld_open_land", "ld_open_embark", "ld_step", "migrate_ticks",
                 "bt_setup", "bt_target", "bt_battery", "bt_ready", "bt_ai", "bt_snap", "bt_count", "bt_apply", "bt_left", "bt_end",
-                "retreat", "set_stance", "cycle_stance", "toggle_pursue", "ai_threat", "ai_guard", "fc_slot",
+                "retreat", "set_stance", "cycle_stance", "toggle_pursue", "toggle_slow", "ai_threat", "ai_guard", "fc_slot",
                 "disband")
 # A slot's battle figures (sr_fl_<n>_bt_*, 2026-11-25 design § 2;
 # sr_fleet_combat_effects.txt's sr_battle_at), cleared after each battle: in
@@ -435,7 +438,7 @@ def render_slot_values(n: int) -> list[str]:
             paces = list(PACE_LEGS.items())
             out += [f"{var(n, f'return_{kind}_{b.key}')} = {{", f"\tvalue = sr_leg_{kind}_{paces[0][1]}_{b.key}_earth"]
             for pace, reader in paces[1:]:
-                afford = (f" {var(n, 'dv_value')} >= {{ value = {var(n, f'leg_dv_{b.key}')} "
+                afford = (f" {var(n, 'flies_fast')} = yes {var(n, 'dv_value')} >= {{ value = {var(n, f'leg_dv_{b.key}')} "
                           f"add = sr_leg_dv_{reader}_{b.key}_earth }}" if pace % 1 else "")
                 out.append(f"\tif = {{ limit = {{ {var(n, 'pace')} >= {pace}{afford} }} "
                            f"value = sr_leg_{kind}_{reader}_{b.key}_earth }}")
@@ -455,8 +458,9 @@ def render_slot_values(n: int) -> list[str]:
                 first = True
                 for pace, reader in PACE_LEGS.items():
                     # At a rapid pace, the rapid leg while the fleet carries its
-                    # delta-v, else its drive's (reader without "rapid_").
-                    choices = ([(f" {var(n, 'dv_value')} >= sr_leg_dv_{reader}_{a.key}_{b.key}", reader),
+                    # delta-v and its Leg Out reads Fast, else its drive's
+                    # (reader without "rapid_").
+                    choices = ([(f" {var(n, 'flies_fast')} = yes {var(n, 'dv_value')} >= sr_leg_dv_{reader}_{a.key}_{b.key}", reader),
                                 ("", reader.removeprefix("rapid_"))] if pace % 1 else [("", reader)])
                     for afford, flies in choices:
                         word = "if" if first else "else_if"
@@ -692,6 +696,10 @@ def render_slot_triggers(n: int) -> list[str]:
            *[f"{var(n, f'stance_{c}')} = {{ {var(n, 'stance_value')} = {c} }}" for c in STANCES],
            "# Its Pursue order is on (2026-11-25 design § 6; sr_fleet_pursue_sgui).",
            f"{var(n, 'pursuing')} = {{ has_variable = {var(n, 'pursue')} }}",
+           "# Its Leg Out order reads Fast, a new fleet's (#2419; sr_fleet_slow_sgui): a",
+           "# fleet of rapid response alone flies its rapid leg when it carries the",
+           "# propellant. Ordinary (sr_fl_<n>_slow) flies its drive's ordinary leg.",
+           f"{var(n, 'flies_fast')} = {{ NOT = {{ has_variable = {var(n, 'slow')} }} }}",
            "# The stance buttons' pick (scope:pick, 1 to 4) is the stance it holds.",
            f"{var(n, 'pick_is_stance')} = {{",
            "\tOR = {",
@@ -3199,6 +3207,12 @@ def render_display() -> str:
                 f"sr_disp_fl_{n}_pursue = {{",
                 "\tvalue = 0",
                 f"\tif = {{ limit = {{ {var(n, 'pursuing')} = yes }} value = 1 }}",
+                "}",
+                "# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.",
+                f"sr_disp_fl_{n}_slow = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ {var(n, 'all_rapid')} = yes {var(n, 'flies_fast')} = yes }} value = 1 }}",
+                f"\telse_if = {{ limit = {{ {var(n, 'all_rapid')} = yes }} value = 2 }}",
                 "}"]
         for kind in ("fleets", "defences"):
             out += [f"sr_disp_fl_{n}_fire_{kind} = {{",
@@ -3874,6 +3888,12 @@ def _fleet_page(n: int) -> list[str]:
     out += _button("fp_pursue_button", "sr_fleet_pursue_sgui", n)
     out += _override("fp_pursue_on_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_pursue", 1)}]"')
     out += _override("fp_pursue_off_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_pursue", 0)}]"')
+    # Leg Out (#2419), under Pursue, for a fleet of rapid response alone: one
+    # button reading Fast or Ordinary, a click the other (sr_fleet_slow_sgui).
+    out += _override("fp_slow_visible", f'visible = "[{_ge(f"sr_disp_fl_{n}_slow", 1)}]"')
+    out += _button("fp_slow_button", "sr_fleet_slow_sgui", n)
+    out += _override("fp_slow_fast_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_slow", 1)}]"')
+    out += _override("fp_slow_ordinary_visible", f'visible = "[{_eq(f"sr_disp_fl_{n}_slow", 2)}]"')
     for role in ROLES:
         now, full = var(n, f"{role.key}_value"), var(n, f"{role.key}_full_value")
         out += _override(f"fp_role_{role.key}", f'raw_text = "#v [{_sv(now)}|1]#! / [{_sv(full)}|0]"')

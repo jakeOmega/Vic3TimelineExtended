@@ -1186,3 +1186,17 @@ sr_colony_imbrium_kreep = {
 	building_space_mine_throughput_add = 0.05
 	goods_output_advanced_materials_mult = 0.02
 }
+
+# ======= Colony sets (space_race_events.150 to .158; gen_solar_sites.COLONY_SETS)
+# A country holding every world of a set for the first time picks one: a
+# celebration, or running the set as one network. Ten years (.158, the whole
+# solar system: twenty). Removed before each add, so a second set renews the
+# term rather than stacking.
+sr_set_celebration = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+sr_set_network = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_space_program_throughput_add = 0.1
+}

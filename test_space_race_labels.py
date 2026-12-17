@@ -789,7 +789,10 @@ CELLS = {
         r"je_space_race_widget_fl_stance_\d"),
     "a fleet's Pursue order on its page (te_sr_pursue_toggle, 2026-11-25 design § 6)": (
         ("te_sr_pursue_toggle", 'text = "je_space_race_widget_fw_pursue_on"'),
-        r"je_space_race_widget_fw_pursue_(on|off)"),
+        r"je_space_race_widget_fw_(pursue_(on|off)|slow_(fast|ordinary))"),
+    "a free colony confederation's line above the free rows (te_sr_free_rows, #2061)": (
+        ("te_sr_confed_line", None),
+        r"je_space_race_widget_free_confed_(moon|mars)"),
     "seize or destroy (te_sr_fleet_row)": (
         ("te_sr_fleet_row", 'text = "je_space_race_widget_fl_seize"'),
         r"je_space_race_widget_fl_(seize|destroy)"),
