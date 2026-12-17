@@ -1800,9 +1800,13 @@ te_pa_osa_teardown = {
 				has_modifier = te_pa_org_backlash
 				has_modifier = te_pa_org_march
 				has_modifier = te_pa_org_revulsion
+				has_modifier = te_pa_org_mobilize
+				has_modifier = te_pa_org_restrain
+				has_modifier = te_pa_org_drive
 				has_variable = te_pa_org_ai_supp
 			}
 		}
+		te_pa_org_link_clear = yes
 		remove_modifier = te_pa_org_rally
 		remove_modifier = te_pa_org_backlash
 		remove_modifier = te_pa_org_march
@@ -1857,6 +1861,9 @@ te_pa_org_suspend = {
 	remove_modifier = te_pa_org_revulsion
 	remove_modifier = te_pa_pv_seat_calm
 	te_pa_drop = { VAR = te_pa_org_rally_m }
+	# The movement link (te_pa_org_link_effects.txt): its mobilization and drive come off; the next quarter of a
+	# re-formed movement places them afresh.
+	te_pa_org_link_clear = yes
 	# The privileges spec (package 4): the media pair's modifiers and rung; their stamps wait with the record.
 	te_pa_pv_media_clear = yes
 	# Organizations A2a (§ 21.8): its authorship of a firm's town pressure goes.

@@ -1339,6 +1339,18 @@ types te_pa_movement_types
 				text = "te_pa_ma_page_support"
 			}
 		}
+		### The movement link (2026-12-17): its movement's activism, what the
+		### organization adds or holds back, and its recruitment drive.
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+			tooltip = "te_pa_org_link_act_tt"
+			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_mob'), '(CFixedPoint)0' ), 'te_pa_org_link_act_up', SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_mob'), '(CFixedPoint)0' ), 'te_pa_org_link_act_down', 'te_pa_org_link_act' ) )]"
+		}
+		te_pa_line = {
+			visible = "[And( ScriptContainer.HasVariable('te_pa_r_stage'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_org_link_drive_tt"
+			text = "te_pa_org_link_drive"
+		}
 		te_pa_line = {
 			tooltip = "te_pa_ma_page_griev_tt"
 			text = "te_pa_ma_page_griev"

@@ -7215,3 +7215,20 @@ given as `te_pa_row.var:te_pa_r_firm`.
 1399. **Grievance.** Hover Grievance on an organization's, a bloc's and a network's grant window: the concept opens.
 1400. **Numbers.** Reserved Seats shows -50% for the wait after a refused demand; the multiplier rows (Excluded
       dues, Victory tax and the like) read a signed percent that matches the old multiplier.
+
+## The organization and its movement (items 1401 to 1405; 2026-12-17)
+
+1401. **Mobilization lifts a quiet movement.** A Moderate organization with an open body near 50 whose movement sits under
+      10% activism: after its next quarter its movement panel's activism breakdown lists Organized Mobilization, and over
+      the following months activism climbs to about 15% and settles there, not far past it (the term overshoots for a
+      quarter or two, then shrinks). The organization's page shows the activism with "from its organizing".
+1402. **Restraint holds a hot movement back, but not past cause.** A Moderate organization whose movement is above 45%:
+      Organization's Restraint shows in the breakdown, at most 14 points. Enact a law the movement opposes: activism still
+      rises past the ceiling.
+1403. **Armed pushes toward 80%.** An Armed organization at high militancy: its movement's activism settles near 0.4 +
+      0.4 × militancy / 100 and no restraint shows; at militancy 100 it does not reach a civil war by itself.
+1404. **The recruitment drive.** An organization in the open with Funds above a year's dues: each quarter its Funds fall by
+      a part of a quarter's dues, Recruitment Drive shows in the movement's attraction breakdown, and the page shows the
+      drive's figure; below a year's dues, none.
+1405. **Volunteers.** Compare the open body's next point price (its strength hover) on a movement at 0% and one at 50%
+      activism: 1.25 and 0.75 times the base, all else equal.
