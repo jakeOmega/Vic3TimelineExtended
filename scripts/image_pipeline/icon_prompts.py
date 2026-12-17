@@ -1568,8 +1568,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_primogeniture": {"subject": "one large ornate iron-bound treasure chest with a single big iron key in its lock", "seed": 1},
         # Intellectual Property
         "law_creative_commons": {"subject": "a painter's wooden easel with a blank canvas, a jar of brushes standing beside it", "seed": 1},
-        "law_no_ip_protection": {"from": "law/law_traditional_ip_protection", "base": {"scale": 0.78},
-            "marks": [{"draw": "prohibition", "at": (0.5, 0.5), "scale": 1.0}]},
+        # Minimal IP Protection since #2667 (was No IP Protection): Traditional's scroll, loosened rather than banned.
+        "law_no_ip_protection": {"subject": "a half-unrolled parchment scroll lying loose, its red ribbon untied and its wax seal cracked open, a glass light bulb standing beside it", "seed": 4},
         "law_open_source_innovation": {"subject": "three large interlocking jigsaw puzzle pieces fitted together, a fourth piece sliding into place", "seed": 2},
         "law_state_intellectual_property": {"subject": "a tall steel filing cabinet with its top drawer pulled open, rolled blueprints sticking out", "seed": 1},
         "law_strict_ip_protection": {"subject": "a glass light bulb wrapped tightly in heavy iron chains locked with a big padlock", "seed": 0},
