@@ -938,8 +938,9 @@ actor holds it and marked Available in green or Unavailable in red by whether
 you can act on it now. Click a tile to see what the grant would do under your laws, in
 three parts (on granting, each year while it holds and as it ages), with
 today's figures beside the figures with the grant in force, and the buttons
-that grant, impose, revoke and lift it. Some grants take a new name in a later
-era, and the tile shows your era's name. In game each grant is also a concept
+that grant, impose, revoke and lift it. A tile's name can differ from the
+name below, and six grants take a new name in a later era; the concept's hover
+gives the tile's name. In game each grant is also a concept
 under the name below, linked from the line a button prints for it and from the actor's
 history, so its hover says what it does before you grant it.
 
@@ -954,7 +955,7 @@ history, so its hover says what it does before you grant it.
 | Tax Exemption | A firm, except under Command Economy or Cooperative Ownership | Privilege | Its Funds grow half as fast again, the treasury paying the extra each week and the firm credited each quarter, and the tariffs on its inputs no longer push it toward Cheaper Inputs. The Petty Bourgeoisie resent it |
 | Limited Liability | A firm, except under Command Economy or Cooperative Ownership | Privilege | Its Boldness rises by 20, it looks for a new concession abroad twice as often, and if it is failing it cuts back one thing every half-year rather than every quarter. It takes 25 authority |
 | Special Oversight | A firm | Liability | A state monitor on its books: the chance its secret holdings are exposed rises by up to 20 points over its first year (an Inquiry's 30 counts instead while one is open), its captured regulator's ceiling falls by 15 and the cap on its open campaign money is halved. It takes a whole institution level's bureaucracy, less under the secret police and consumer protection laws, and 50 authority if imposed |
-| Golden Share | A firm, except under Command Economy or Cooperative Ownership | Liability | Each quarter the treasury takes a fifth of what the firm earned outside its cartel's rents, and its Boldness falls by 5. It takes 50% of an institution level's bureaucracy, less under the interventionist laws and more under the free-market ones |
+| State Golden Share | A firm, except under Command Economy or Cooperative Ownership | Liability | Each quarter the treasury takes a fifth of what the firm earned outside its cartel's rents, and its Boldness falls by 5. It takes 50% of an institution level's bureaucracy, less under the interventionist laws and more under the free-market ones |
 | Compulsory IP Licensing | A firm with a laboratory, under Traditional or Strict IP Protection | Liability | Its patents are open to all comers: its laboratory works on the technology you are researching and its research counts a quarter more, but its edge over rivals is halved and its laboratory's and cartel's ceilings fall by 10. It takes 75 authority if imposed, less at war and under some laws, and the Industrialists resent it then. It ends at no cost if the firm loses its last laboratory or you leave both laws |
 | Cartel Rent Levy | A firm with a legal, proven cartel | Liability | Each quarter the treasury takes half of a quarter's cartel rents from the firm's Funds; Grievance +1 when imposed |
 | Investment Screening | A firm | Liability | You vet the money it takes abroad: it opens no new concession and asks no protection for the ones it holds, its concessions' ceilings fall by 15 and Security of Its Assets Abroad presses it half as hard. It takes 50% of an institution level's bureaucracy, and 50 authority if imposed. It can't stand beside an Overseas Charter |
@@ -963,19 +964,19 @@ history, so its hover says what it does before you grant it.
 | Political Activity Bar | A firm | Liability | It gives no campaign money, petitions for no law or tariff and runs no campaign, and A Friendly Law presses it half as hard. Imposed only, for 50 authority. It can't stand beside a Council Seat |
 | Legal Recognition | An organization | Privilege | Lowers its militancy (see [Organizations and militancy](07-social-movements.md#organizations-and-militancy)) |
 | Patronage Appointments | An organization that isn't banned, except under Anarchy | Privilege | Its militancy falls by 15, its Connections grow 5 a year faster, its open body's ceiling rises by 10 and its cells' and armed wing's fall by 10. Its movement is calmer and its group approves of you a little more. It takes a whole institution level's bureaucracy and 50 authority, less under some laws, and 3 legitimacy under each of five laws that open the state to scrutiny, and the governing groups that oppose its Demand resent it |
-| State Media Access | An organization that isn't banned, once Mass Communication is researched | Privilege | Its movement draws people 10% more, 15% after Mass Media and 20% after Social Media, and its Standing rises by 10. It takes 50 authority, less under the censorship laws, and under Protected Speech, Right of Assembly, Open Government or Net Neutrality more, with 2 legitimacy. It can't stand beside Targeted Throttling |
+| State Media Access | An organization that isn't banned, once Mass Communication is researched | Privilege | Its movement draws people 10% more, 15% after Mass Media and 20% after Social Media, and its Standing rises by 10. It takes 50 authority, less under the censorship laws, and under Protected Speech, Right of Assembly, Open Government or Net Neutrality more, with 2 legitimacy. It can't stand beside Media Blackout |
 | Exclusive Representation | A recognized organization, when no other organization backing its interest group is recognized | Privilege | It alone speaks for its group: its open body's ceiling rises by 20, its dues by half and its militancy falls by 5. The group's other organizations have their open bodies' ceilings cut by 15 and can't be recognized while it holds. It takes 75 authority, a quarter less under Corporatized Unions, and the governing groups that oppose its Demand resent it. It ends with its recognition |
 | Public Funding | An organization at Moderate or Militant that isn't banned | Privilege | The treasury pays it half its dues again, each week, credited to its Funds each quarter, and its militancy falls by 5. Its upkeep is those payments, and the governing groups that oppose its Demand resent it. It ends if the organization is banned or goes underground |
 | Auxiliary Deputization | An organization at Moderate or Militant that isn't banned, except under Anarchy | Privilege | Its armed wing becomes a lawful auxiliary: open at any stage and never Unlocated, its ceiling 20 higher, and you can't prosecute its leaders. Every other organization's cells and armed wing have their ceilings cut by 10. It takes 75 authority, and the governing groups that oppose its Demand resent it. It ends if the organization is banned or goes underground |
 | Delegated Administration | A recognized organization | Privilege | It runs public services for its members: its open body's ceiling rises by 15, its Connections grow 5 a year faster, its Standing rises by 10 and its militancy falls by 10. It gives back 75% of an institution level's bureaucracy, and the governing groups that oppose its Demand resent it. It ends with its recognition |
 | Guaranteed Representation | An organization that isn't banned, except under Anarchy | Privilege | Seats of its own: it counts as in government for its militancy and Standing, its interest group's clout rises by 10%, and it waits half as long to press its Demand again after a refusal. It takes 75 authority, and the governing groups that oppose its Demand resent it |
 | Special Oversight | An organization that isn't banned | Liability | Police watch it: the chance its secrets are exposed rises as a firm's does, and its cells' ceiling falls by 10. Under Guaranteed Liberties or Strong Privacy Rights the watch is secret, and each year it may come out: the organization's Grievance jumps by 2 and you lose 5 legitimacy for five years. Its upkeep is a firm's. A ban ends it |
-| Targeted Throttling | An organization that isn't banned, once Mass Communication is researched | Liability | Its movement draws people 10% less, by the same steps as State Media Access, and its open body's ceiling falls by 10. Imposed only, for 50 authority, less under the censorship laws. Under the four laws that make State Media Access cost more it is secret, and may come out as Special Oversight does. A ban ends either |
+| Media Blackout | An organization that isn't banned, once Mass Communication is researched | Liability | Its movement draws people 10% less, by the same steps as State Media Access, and its open body's ceiling falls by 10. Imposed only, for 50 authority, less under the censorship laws. Under the four laws that make State Media Access cost more it is secret, and may come out as Special Oversight does. A ban ends either |
 | Public-Office Ban | An organization that isn't banned | Liability | Its people may hold no office: it counts as out of government for its militancy and Standing even while its interest group governs, and its Connections grow a quarter as fast. Imposed only, for 50 authority. It can't stand beside Patronage Appointments or Guaranteed Representation. A ban ends it |
 | Assembly and Uniform Restrictions | An organization that isn't banned | Liability | It can't hold a Rally, a March or a Street Fight, and its open body's ceiling falls by 10. A paramilitary raises no armed wing before it is Armed, and its wing is Unlocated until exposed, as other organizations' are. Imposed only, for 50 authority, half as much again under Right of Assembly. It can't stand beside Auxiliary Deputization. A ban ends it |
 | Asset Freeze | An organization | Liability | Half its dues are withheld, and its holdings cost 50% more to build. Imposed only, for 50% of an institution level's bureaucracy. It can't stand beside Public Funding. A ban leaves it in force |
 | Direct-Action Injunction | An organization that isn't banned | Liability | It can't Strike, Boycott, take to Disobedience or set up a Parallel Administration, or boycott a concession; a parallel administration already running serves out its term. It takes 50% of an institution level's bureaucracy, and 50 authority if imposed. A ban ends it |
-| Political Neutrality Covenant | An organization that isn't banned | Liability | It petitions for neither its Demand nor its recognition and gives no campaign money: it runs no Campaign, and you can't ask it to back a law or the groups in government. If you impose it, its Standing rests 10 lower; by agreement it keeps its Standing. It takes 50% of an institution level's bureaucracy, and 50 authority if imposed. It can't stand beside Guaranteed Representation. A ban ends it |
+| Political Neutrality Clause | An organization that isn't banned | Liability | It petitions for neither its Demand nor its recognition and gives no campaign money: it runs no Campaign, and you can't ask it to back a law or the groups in government. If you impose it, its Standing rests 10 lower; by agreement it keeps its Standing. It takes 50% of an institution level's bureaucracy, and 50 authority if imposed. It can't stand beside Guaranteed Representation. A ban ends it |
 | Proscription | An organization | Liability | The ban |
 
 The bureaucracy a grant takes grows with your country, as an institution's
@@ -1020,7 +1021,7 @@ year a firm's Grievance rises with it, faster the heavier it is, and an
 organization's militancy rises by 3 to 30 while it lasts. Lifting a liability
 costs nothing.
 
-Special Oversight, Golden Share, Compulsory IP Licensing, Investment Screening, a Public Utility designation, a Labor Consent Decree, a Direct-Action Injunction and a Political Neutrality Covenant can be imposed in two ways, which the grant's
+Special Oversight, State Golden Share, Compulsory IP Licensing, Investment Screening, a Public Utility designation, a Labor Consent Decree, a Direct-Action Injunction and a Political Neutrality Clause can be imposed in two ways, which the grant's
 popup sets side by side. **Imposed**
 against the actor's will, they cost Grievance, Favor and approval at once, as
 the state's actions do, and count toward Burden. The popup names the interest
@@ -1042,7 +1043,7 @@ it puts its most powerful Restrained firm under Special Oversight. It grants
 no Regulatory Autonomy, Overseas Charter, Tax Exemption or Limited Liability, and no
 organization privilege below State Media Access in the table. It imposes none
 of the four firm liabilities below Cartel Rent Levy, and none of the five
-organization liabilities below Targeted Throttling. It agrees no
+organization liabilities below Media Blackout. It agrees no
 liability and lets an agreement lapse when it can't pay. In a game saved before the grants existed, a
 Favored firm whose cartel your law made legal or immune that way becomes a
 National Champion.
@@ -2174,7 +2175,7 @@ pull, Leverage or order it adds.
 its effects on your country now: tax capacity in its states, with each cause on
 the hover (Fiscal Autonomy, a Revenue Clawback, Non-Compliance, a fiscal compact
 and its own cooperation); the bureaucracy it gives back; the upkeep of its
-privileges and liabilities and the cost of Block Grants; the part of the
+privileges and liabilities and the cost of Development Grants; the part of the
 Regional Diversity drag it lifts; its Development Board's migration pull and its
 State Guard's calm in its states; a Special Economic Zone's construction; and,
 while it is Entitled, what its Caucus takes from your law enactment. A line
@@ -2228,12 +2229,12 @@ bloc no longer qualifies. Withdraw it to free the authority.
 | Federal Garrison | 100 | State Guard ceiling −30; turmoil weighs 25% less in its states; a running Non-Compliance costs half the taxes; 0.5 Grievance a year. Only while the bloc has 30 Leverage or more, or defies you |
 
 **A bloc's privileges.** You can grant your own blocs privileges from the grant
-picker, as you would a firm, at an authority cost each month (Block Grants is
+picker, as you would a firm, at an authority cost each month (Development Grants is
 paid in money instead):
 
 - **Fiscal Autonomy** (weight 2): its states collect 10% less tax, and its
   Regional Administration can grow larger.
-- **Block Grants** (weight 1): the treasury pays it 1% of its states' GDP a
+- **Development Grants** (weight 1): the treasury pays it 1% of its states' GDP a
   year, and its Development Board can grow larger.
 - **Regulatory Carve-Out** (weight 1): its Regional Administration can grow
   larger.
@@ -2260,7 +2261,7 @@ You can also impose eight liabilities on any bloc, at 1 Grievance and some Favor
 each, and lift them for free. The bloc's Grievance rises a little each year
 while it bears them:
 
-- **Interstate Commerce Preemption** (weight 1): its Development Board can grow
+- **Internal Market Preemption** (weight 1): its Development Board can grow
   less. It can't stand beside a Regulatory Carve-Out.
 - **Revenue Clawback** (weight 1): its states collect 5% more tax, and its
   Regional Administration can grow less. It can't stand beside Fiscal Autonomy.

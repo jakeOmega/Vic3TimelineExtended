@@ -321,7 +321,7 @@
  country_pv_champ_cost_mult_desc:0 "How much more or less authority each National Champion takes. A champion never costs less than 25% of its base."
  country_pv_excl_cost_mult:0 "Exclusive Representation Upkeep"
  country_pv_excl_cost_mult_desc:0 "How much more or less authority each organization with exclusive representation takes."
- country_pv_gold_cost_mult:0 "Golden Share Upkeep"
+ country_pv_gold_cost_mult:0 "State Golden Share Upkeep"
  country_pv_gold_cost_mult_desc:0 "How much more or less bureaucracy each golden share the state holds in a firm takes."
  country_pv_ip_cost_mult:0 "Compulsory Licensing Upkeep"
  country_pv_ip_cost_mult_desc:0 "How much more or less authority each firm whose patents are licensed by order takes."
