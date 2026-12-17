@@ -79,6 +79,9 @@ te_pa_orgv_turn = {
 					# type (ORG_DEMAND_ENTRY_EXCLUDES: the Civil Rights entry's three for the civil-rights league), which
 					# te_pa_gen_od_best then passes over too.
 					te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand }
+					# Not Now and No (the owner, 2026-12-17): a law the government said No to is off the table for
+					# twenty years (te_pa_said_no), which te_pa_gen_od_best passes over too.
+					te_pa_gen_od_said_no = { VAR = te_pa_org_demand }
 				}
 			}
 			te_pa_drop = { VAR = te_pa_org_demand }
@@ -107,7 +110,12 @@ te_pa_orgv_turn = {
 			set_variable = { name = te_pa_org_demand value = te_pa_gen_od_far }
 			# Slice D: a far end a running journal entry settles for its type is not its Demand; the rung it had stays.
 			if = {
-				limit = { te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } }
+				limit = {
+					OR = {
+						te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand }
+						te_pa_gen_od_said_no = { VAR = te_pa_org_demand }
+					}
+				}
 				set_variable = { name = te_pa_org_demand value = local_var:te_pa_orgv_od_near }
 			}
 		}

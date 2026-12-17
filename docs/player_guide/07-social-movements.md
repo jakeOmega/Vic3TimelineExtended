@@ -705,11 +705,13 @@ or an organization's, runs at a time. It asks for one of three things:
 
 A notification and an alert announce the petition, and a petition mark sits on
 the organization's row in the Movements lists while it runs. A click on the
-alert opens its page, which shows it with Grant, Stand Aside and Refuse, and its
-event comes six months later. Refusing
-costs Grievance, Connections and Favor, and a Union you stood aside on or
-refused waits five years to ask again, half that if it holds Guaranteed
-Representation.
+alert opens its page, which shows it with Grant, Not Now and No, and its
+event comes six months later. Not Now lets it ask again in two years, but each
+put-off after the first raises its Grievance. No costs Grievance, Connections
+and Favor, and the Union waits twenty years to ask again; both waits are halved
+if it holds Guaranteed Representation. A No to a Demand bars that law for
+twenty years to every firm and organization, as in [Petitions and the state's actions](03-economy.md#petitions-and-the-states-actions):
+its other backers gain Grievance and those against it gain Favor.
 
 An organization your privileges have made Entitled (see [Privileges and
 liabilities](03-economy.md#privileges-and-liabilities)) stops moderating. In

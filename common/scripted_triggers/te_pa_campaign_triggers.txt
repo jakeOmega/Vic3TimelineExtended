@@ -57,6 +57,9 @@ te_pa_mv_money_for = {
 # of the labor groups; its other asks stand (a trade policy, the tariffs, Antitrust Enforcement where it could apply). A
 # fuller model of state enterprises and cooperatives is later work (private_actors.md § Later Work).
 te_pa_camp_law_allowed = {
+	# Not Now and No (the owner, 2026-12-17): a law the government said No to is off the table for twenty years, for
+	# every firm's petition and campaign alike (te_pa_said_no).
+	NOT = { te_pa_gen_law_n_said_no = { VAR = $VAR$ } }
 	trigger_if = {
 		limit = { owner = { te_pa_private_ownership_ended = yes } }
 		NOT = { te_pa_gen_law_n_econ_system = { VAR = $VAR$ } }

@@ -916,8 +916,8 @@ ledger.
 | Posture | What it does |
 |---|---|
 | Favored | Its Connections grow 50% faster, it supports Dirigiste Policy, counting on being named a National Champion, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Connections a quarter while it is Favored. A petition you leave unanswered is granted |
-| Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You stand aside from a petition you leave unanswered |
-| Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. A petition you leave unanswered is refused. Under Censorship it may keep no press, and closing its press costs you nothing |
+| Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You say Not Now to a petition you leave unanswered |
+| Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. You say No to a petition you leave unanswered. Under Censorship it may keep no press, and closing its press costs you nothing |
 
 An AI government sets its posture toward each of its firms at the firm's turn:
 Favored while the firm's executive's interest group is in government or the
@@ -1221,19 +1221,30 @@ A firm's largest moves are petitions to you: it asks in the open, a
 notification announces it, its row on the tab carries a mark, and a yellow
 alert sits on the top bar until the petition is answered. The petition box,
 under the tab's overview and on the firm's page, says who asks for what, the
-months left and what the firm's posture will answer if you leave it. You grant
-it, stand aside or refuse it: at any time before its deadline with the box's
-Grant, Stand Aside and Refuse, which settle it at once, or in the event that
+months left and what the firm's posture will answer if you leave it. You answer
+Grant, Not Now or No: at any time before its deadline with the box's
+buttons, which settle it at once, or in the event that
 comes six months after the petition. If you let the event lapse, the firm's
 posture answers for you, and the alert turns red two months before the end
 while the firm still has the posture it started with, since that answer is then
 one you never chose; setting any posture on the firm's page turns it back to
-yellow. Only a refusal raises the firm's Grievance, and every refusal costs the
-firm 10 Connections (forbidding a concession abroad costs 30, and letting a
-failing firm fail costs none). Grievance fades by a twentieth of itself each
-year, so half of it is gone in about fourteen years. One petition runs at a
-time, and none comes within a year of the last; a firm you refused or left
-unanswered waits five years before asking for the same thing again.
+yellow.
+
+Not Now is a delay: the matter stays open, and the firm may ask again in two
+years. The first time you put a thing off costs nothing; each time after that
+raises the petitioner's Grievance by 1, and from the third time you put off the
+same law, every other firm and organization that backs it gains a point too. A
+Grant or a No clears the count. No settles the matter: the firm waits twenty
+years to ask again, its Grievance rises, and it loses 10 Connections
+(forbidding a concession abroad costs 30, and letting a failing firm fail costs
+none). A No to a law takes that law off the table for twenty years for every
+firm and organization, unless it comes into force some other way. The
+petitioner's Grievance rises by 2, every other backer's by 1, and every firm
+and organization against the law gains 5 Favor; the No's tooltip names each of
+them. Other laws, even of the same group, may still be asked for. Grievance
+fades by a twentieth of itself each year, so half of it is gone in about
+fourteen years. One petition runs at a time, and none comes within a year of
+the last.
 
 | Petition | Who asks | Granted |
 |---|---|---|
@@ -1390,8 +1401,8 @@ ten years with the trading post still its own), 24 for investment
 rights when the basis stands; a charter (30) and a suit (10) asked for pay at
 once. Each answer's tooltip says what is at stake. A refusal costs 10, a
 broken pledge 30 and each action against the firm (Bring Suit, Levy on Rents,
-Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
-changes nothing.
+Close the Press, Send Troops, Break the Town) 5, never below 0. Not Now
+changes nothing. A No to a law gives every actor against it 5.
 
 **Policies in force.** Some of your government's choices outside the laws
 matter to private actors: the eleven climate policies (see
@@ -1652,14 +1663,16 @@ pledge earns when kept. The firm's page also shows
 the pledge, and a notification reminds you six months before a law's deadline.
 A pledge broken (the law not in force in time, the tariff
 moved back, or a trade policy under which a raised tariff no longer collects)
-counts as a refusal. Refusing costs the firm 10 Connections and a point of
-Grievance, and every firm on the other side gains 5. Standing aside changes
-nothing. Either way, the firm waits five years before asking again.
+counts as a No. A No costs the firm 10 Connections and a point of
+Grievance, every firm on the other side gains 5 Connections, and the law is
+barred for twenty years as above. Not Now costs nothing the first time, and the
+firm may ask again in two years.
 
 AI governments answer by the firm's posture, moved by their governing groups'
 stance on the law or on free trade and by the Connections each side spent. An
 AI government takes up a law only when its governing groups favor it, and
-stands aside otherwise, whatever the firm's posture. Nor does it take up a law
+says Not Now otherwise, whatever the firm's posture. Once it has put the same
+thing off twice, an AI government says No instead. Nor does it take up a law
 it would never enact as things stand, such as Mercantilism while it holds
 Protectionism or Free Trade. It keeps the pledge only if it chooses to enact
 that law within the two years; nothing makes it.
@@ -1803,7 +1816,7 @@ other, the largest first.
 | Answer | Then |
 |---|---|
 | Rescue | The tariff is set and kept five years, as a granted tariff petition's is, or the relief line runs five years. The firm gains 10 Connections and loses a point of Grievance, and every firm of yours is bolder for ten years: you have shown you pay |
-| Stand aside | Nothing; it goes on cutting, and asks again in five years at the earliest |
+| Not Now | Nothing at first; it goes on cutting, and asks again in two years at the earliest. Putting it off again raises its Grievance |
 | Let it fail | Its holdings, concessions included, lose half their strength at once, radicals rise in its seat as it lays off, its Grievance rises by 1, it may not ask again for ten years, and every firm of yours is less bold for ten years |
 
 A relief line costs you each year a share of GDP a fifth of the firm's share of
@@ -1982,7 +1995,7 @@ notification.
 | Answer | You | The firm |
 |---|---|---|
 | Back | Your Involvement in the region rises by 1,500 at once. In a country, which needs Corporate Charters, you guarantee the concession: its Trouble falls by 30 while your pledge holds, your relations with the host fall by 20, and you pledge the firm a Corporate Concessions treaty within five years (see below). On a frontier, you stake a claim to the state region and take colonization rights over the people who hold it, with a ten-year truce both ways: a colony of yours there grows faster, and neither of you may make war on the other meanwhile | Its Connections rise 15; it may ask again in two years |
-| Stand aside | Nothing | It answers its trouble on its own, at its own risk |
+| Not Now | Nothing | It answers its trouble on its own, at its own risk; it may ask again in two years, and putting it off again raises its Grievance |
 | Forbid | The concession is to close and the Involvement it built comes off you; your relations with the host rise by 10, and the firm's executive's interest group loses 2 approval | Its Connections fall 30 and its Grievance rises; it may not obey |
 
 Backing a firm on a frontier is not a colony by itself: it gives you the

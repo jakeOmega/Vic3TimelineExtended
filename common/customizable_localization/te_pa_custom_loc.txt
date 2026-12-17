@@ -3661,6 +3661,11 @@ te_pa_ledger_why = {
 		trigger = { var:te_pa_l_why ?= 25 }
 		localization_key = te_pa_why_25
 	}
+	# Not Now and No (2026-12-17): an AI government's No to what it has put off twice already (te_pa_move_ai_tired)
+	text = {
+		trigger = { var:te_pa_l_why ?= 26 }
+		localization_key = te_pa_why_26
+	}
 	# The third pass's Favor: an AI government's request (te_pa_fv_ai_quarter, te_pa_fv_why 200 to 203)
 	text = {
 		trigger = { var:te_pa_l_why ?= 200 }

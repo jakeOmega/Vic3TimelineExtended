@@ -1058,7 +1058,7 @@ te_pa_pv_adm_back_value = {
 }
 
 # Guaranteed Representation: the wait before it petitions again after a refusal, by this factor
-# (te_pa_org_pt_again_end). Its group's clout is te_pa_pv_rsv_clout's (te_pa_pv_rsv_refresh); its share of power
+# (te_pa_org_pt_not_now_end, te_pa_org_pt_no_end). Its group's clout is te_pa_pv_rsv_clout's (te_pa_pv_rsv_refresh); its share of power
 # te_pa_org_has_voice's.
 te_pa_pv_rsv_wait_mult = 0.5
 # Its group's clout, for the texts: te_pa_pv_rsv_clout's interest_group_pol_str_mult (test_pa_privileges.py holds the

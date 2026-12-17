@@ -330,11 +330,11 @@ class GrantTest(unittest.TestCase):
                                                          "scope:te_pa_rp_host_now"))])
 
     def test_stand_waits_and_refuse_costs_connections_too(self):
-        for shape in ("stand", "refuse"):
+        for shape, wait in (("stand", "not_now"), ("refuse", "no")):
             with self.subTest(shape=shape):
                 body = block(self.effects, f"te_pa_answer_rights_{shape}")
-                self.assertRegex(body, r"custom_tooltip = \{\s*text = te_pa_answer_wait_tt\s*set_variable = \{ name = "
-                                       r"te_pa_rights_again value = te_pa_move_again_until \}")
+                self.assertRegex(body, rf"custom_tooltip = \{{\s*text = te_pa_answer_{wait}_tt\s*set_variable = \{{ name = "
+                                       rf"te_pa_rights_again value = te_pa_move_{wait}_until \}}")
                 self.assertNotIn("te_pa_griev", body)
                 self.assertNotIn("te_pa_rp_", body.replace("te_pa_rp_stand_tt", "").replace("te_pa_rp_refuse_tt", ""))
         self.assertNotIn("te_pa_conn", block(self.effects, "te_pa_answer_rights_stand"))
@@ -603,7 +603,7 @@ class WithholdTest(unittest.TestCase):
         self.assertNotRegex(text(MOVES_VALUES), r"(?m)^te_pa_ai_withhold_rights = ")
         listing = text(MOVES_VALUES)
         self.assertRegex(listing, r"#\s+22 no investment rights treaty it could sign with the host now")
-        self.assertIn("Later tasks add theirs from 26.", listing)
+        self.assertIn("Later tasks add theirs from 27.", listing)
 
     def test_the_answer_saves_what_the_withholding_reads_first(self):
         answer = block(self.moves, "te_pa_move_ai_answer")

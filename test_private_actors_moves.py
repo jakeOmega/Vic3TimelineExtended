@@ -269,9 +269,12 @@ class RefusalTest(unittest.TestCase):
                 stand, refuse = self.answer(token, "stand"), self.answer(token, "refuse")
                 self.assertNotIn("te_pa_conn", stand)
                 self.assertIn(self.SHARED, refuse)
-                # both wait the same five years; Refuse's Connections are the difference
-                self.assertIn("te_pa_answer_wait_tt", stand)
-                self.assertIn("te_pa_answer_wait_tt", refuse)
+                # Not Now and No (the owner, 2026-12-17): Not Now's short wait leaves it open, and a put-off after
+                # the first costs Grievance; No settles it for the long wait
+                self.assertIn("te_pa_answer_not_now_tt", stand)
+                self.assertIn("te_pa_move_not_now_until", stand)
+                self.assertIn("te_pa_answer_no_tt", refuse)
+                self.assertIn("te_pa_move_no_until", refuse)
         # and the frame adds the Grievance to every refusal alone
         frame = block(MOVES_EFFECTS, "te_pa_move_refuse")
         self.assertRegex(frame, r"custom_tooltip = \{\s*text = te_pa_move_griev_tt\s*"

@@ -309,8 +309,8 @@ exposure; both are less in proportion below full strength.
 | Grant a Demand | Your pledge that the law will be in force within five years. Kept, the Union gains 30 Favor and its years shut out of power restart; broken, it loses 30 Favor and gains a point of Grievance |
 | Grant recognition | As Recognize, below |
 | Grant terms | It gives up its armed wing and returns to Militant (Underground while banned) under a five-year amnesty pledge, with its Demand pledged and recognition given where they can be |
-| Stand Aside | It waits five years to petition again |
-| Refuse | A point of Grievance, 10 Connections and 10 Favor; outrage for a refused ultimatum (a Demand at Militant) or refused terms; and the five years' wait |
+| Not Now | It may petition again in two years. The first put-off is free; each after it raises its Grievance by 1, and from the third put-off of the same law every other backer's too |
+| No | A point of Grievance, 10 Connections and 10 Favor; outrage for a refused ultimatum (a Demand at Militant) or refused terms; and a twenty years' wait. A No to a Demand also bars the law for twenty years to everyone: a further point of Grievance for the Union, one for each other backer, and 5 Favor for each actor against it |
 
 Answering a Demand also starts the five years before any petition for a law, a
 firm's included.

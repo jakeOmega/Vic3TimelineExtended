@@ -4408,6 +4408,77 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
     return ("\n".join([_block(values), _block(stance)]), "\n".join(triggers), "\n".join(custom))
 
 
+def render_say_no(plan: Plan) -> tuple[str, str]:
+    """Not Now and No (the owner, 2026-12-17): the dispatches by number to the hand-written pieces in
+    te_pa_moves_effects.txt and te_pa_moves_triggers.txt, which take a law key. Two numberings reach them: the firms'
+    law table (Law.index, a firm's petition's te_pa_pt_law) and ORG_DEMAND_LAWS (an organization's Demand). The firms'
+    pieces (te_pa_no_firms, te_pa_nn_firms) read te_pa_gen_stance_<law>, which only the firms' table has, so a Demand's
+    law outside it reaches the organizations alone. Returns the effects and the triggers."""
+    firm_keys = {law.key for law in plan.laws}
+    firm = [(law.index, law.key, True) for law in plan.laws]
+    org = [(n, key, key in firm_keys) for n, key, _law in org_demand_laws(plan)]
+    effects = []
+    for prefix, rows, what in (("te_pa_gen_law_n", firm, "the law table's number (a firm's petition, te_pa_pt_law)"),
+                               ("te_pa_gen_od", org, "a Demand's number in ORG_DEMAND_LAWS (staged as te_pa_no_od)")):
+        for name, pieces, doc in (
+            ("no", ("te_pa_no_law", "te_pa_no_firms", "te_pa_no_orgs"),
+             "No to the law: barred for every actor, the put-offs forgotten, the petitioner's extra Grievance, each "
+             "other backer's Grievance and each opponent's Favor"),
+            ("not_now", ("te_pa_nn_law_asker", "te_pa_nn_firms", "te_pa_nn_orgs", "te_pa_nn_law_step"),
+             "Not Now to the law: the petitioner's cost after the first put-off, the backers' after the second, "
+             "then the count"),
+        ):
+            lines = _comment(
+                f"Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR "
+                f"holds {what}. {doc} (te_pa_moves_effects.txt).")
+            lines.append(f"{prefix}_{name} = {{")
+            for i, (n, key, has_firms) in enumerate(rows):
+                calls = " ".join(f"{piece} = {{ LAW = {key} }}" for piece in pieces
+                                 if has_firms or "firms" not in piece)
+                lines.append(f"\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ var:$VAR$ ?= {n} }} {calls} }}")
+            lines.append("}")
+            effects.append(_block(lines))
+    triggers = []
+    for prefix, rows, scope, what in (
+        ("te_pa_gen_law_n", firm, "a company", "the law table's number"),
+        ("te_pa_gen_od", org, "a political movement, an organization", "a Demand's number in ORG_DEMAND_LAWS"),
+    ):
+        lines = _comment(
+            f"Scope: {scope}. Its variable VAR holds {what}, a law its country said No to less than twenty years ago "
+            f"and not in force (te_pa_said_no): no petition or campaign for it.")
+        lines += [f"{prefix}_said_no = {{", "\tOR = {"]
+        lines += [f"\t\tAND = {{ var:$VAR$ ?= {n} owner = {{ te_pa_said_no = {{ LAW = {key} }} }} }}"
+                  for n, key, _f in rows]
+        lines += ["\t}", "}"]
+        triggers.append(_block(lines))
+    for prefix, rows, scope, what, reach in (
+        ("te_pa_gen_law_n", firm, "a country", "the law table's number", ""),
+        ("te_pa_gen_od", org, "a political movement, an organization", "a Demand's number in ORG_DEMAND_LAWS", "owner = "),
+    ):
+        lines = _comment(
+            f"Scope: {scope}. Its variable VAR holds {what}, a law put off at least N times, the last less than "
+            f"twenty years ago (te_pa_nn_at_least): an AI government says No rather than put it off again.")
+        lines += [f"{prefix}_nn_at_least = {{", "\tOR = {"]
+        lines += [f"\t\tAND = {{ var:$VAR$ ?= {n} {reach}{{ te_pa_nn_at_least = {{ LAW = {key} N = $N$ }} }} }}"
+                  if reach else
+                  f"\t\tAND = {{ var:$VAR$ ?= {n} te_pa_nn_at_least = {{ LAW = {key} N = $N$ }} }}"
+                  for n, key, _f in rows]
+        lines += ["\t}", "}"]
+        triggers.append(_block(lines))
+    keys = list(dict.fromkeys([key for _n, key, _f in firm] + [key for _n, key, _f in org]))
+    lines = _comment(
+        "Scope: a country, te_pa_actions_resume (the rule on again; scope:te_pa_home saved, te_pa_off_gap the months it "
+        "was off). Each law's No bar (te_pa_lawbar_<law>) and the month its put-offs are forgotten (te_pa_putoff_until_<law>) "
+        "move on by the gap, so a bar pauses while the rule is off (issue #2168).")
+    lines.append("te_pa_gen_no_resume = {")
+    for key in keys:
+        lines.append(f"\tte_pa_month_shift = {{ VAR = te_pa_lawbar_{key} }}")
+        lines.append(f"\tte_pa_month_shift = {{ VAR = te_pa_putoff_until_{key} }}")
+    lines.append("}")
+    effects.append(_block(lines))
+    return "\n".join(effects), "\n".join(triggers)
+
+
 # The follow-up of 2026-12-04: a stance's rank (an ideology's law stance, -2 to 2), and the level a candidate's number
 # carries in te_pa_gen_odb_* (its rank + 3: 3 neutral, 4 approve, 5 strongly approve), a thousand a level, so the
 # number in ORG_DEMAND_LAWS (below 1,000) is the remainder.
@@ -4540,7 +4611,8 @@ def render_org_demand_best(plan: Plan) -> tuple[str, str]:
         for i, (level, n, key, rules_out) in enumerate(candidates):
             has = " ".join(f"has_law = law_type:{k}" for k in rules_out)
             lines.append(f"\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ owner = {{ "
-                         f"{_od_open_test(key, laws[key])} NOT = {{ OR = {{ {has} }} }} }}{_od_entry_bar(key)} }} "
+                         f"{_od_open_test(key, laws[key])} NOT = {{ OR = {{ {has} }} }} "
+                         f"NOT = {{ te_pa_said_no = {{ LAW = {key} }} }} }}{_od_entry_bar(key)} }} "
                          f"value = {level * _OD_LEVEL_STEP + n} }}")
         lines.append("}")
         values.append(_block(lines))
@@ -4680,7 +4752,8 @@ def _od_far_blocks(plan: Plan, laws: dict) -> list:
                     for i, (n, key, rules_out) in enumerate(cands):
                         has = " ".join(f"has_law = law_type:{k}" for k in rules_out)
                         vl.append(f"\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ owner = {{ "
-                                  f"{_od_open_test(key, laws[key])} NOT = {{ OR = {{ {has} }} }} }} }} value = {n} }}")
+                                  f"{_od_open_test(key, laws[key])} NOT = {{ OR = {{ {has} }} }} "
+                                  f"NOT = {{ te_pa_said_no = {{ LAW = {key} }} }} }} }} value = {n} }}")
                     vl.append("}")
                     blocks.append(_block(vl))
                 tests = " ".join(f"var:te_pa_org_demand ?= {n}" for n in by_group[g])
@@ -6190,6 +6263,7 @@ def render_effects(plan: Plan) -> str:
         POLITICS_PREAMBLE + render_politics_effects(plan),
         render_tip_effects(plan),
         PETITION_PREAMBLE + render_petition_effects(plan),
+        render_say_no(plan)[0],
         TECH_PREAMBLE + render_research(plan),
         LAB_PREAMBLE + render_lab_effects(plan),
         RELIEF_PREAMBLE + render_relief_effects(plan),
@@ -6279,6 +6353,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_site_has_trigger(plan))
     parts.append(render_politics_triggers(plan))
     parts.append(PETITION_PREAMBLE + render_petition_triggers(plan))
+    parts.append(render_say_no(plan)[1])
     parts.append(render_business_triggers(plan))
     parts.append(render_favor(plan)[2])
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_triggers(plan))
