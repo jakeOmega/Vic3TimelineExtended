@@ -402,6 +402,9 @@ NOT_ON_COUNTRY = {
     # Private Actors' organizations (slice A1b): a Rally's and a ban's backlash on the organization's movement, and
     # Emergency Measures' approval on each group hostile to them
     "te_pa_org_rally": "political movements", "te_pa_org_backlash": "political movements",
+    # the movement link (2026-12-17): mobilization, restraint and the recruitment drive on the organization's movement
+    "te_pa_org_mobilize": "political movements", "te_pa_org_restrain": "political movements",
+    "te_pa_org_drive": "political movements",
     "te_pa_osa_em_ig": "interest groups",
     # Private Actors' privileges: a group's resentment of the grants (te_pa_pv_resent_ladder)
     "te_pa_pv_resented": "interest groups",
