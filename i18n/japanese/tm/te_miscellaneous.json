@@ -42420,12 +42420,12 @@
   "ja": "#b 支持する政党#!\\nブロックの州で、その党の利益集団が最も大きな政治力を握っている政党です。合計でその #v [ScriptContainer.GetVariableValue('te_pa_r_rb_party_s')|%0]#! を占めます。これは党の集団による支持であり、得票ではありません。"
  },
  "te_pa_ca_rb_pm_b": {
-  "en": "Recent building: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! of what stands (country: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)",
-  "ja": "最近の建設：既存の #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#!（国全体：#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!）"
+  "en": "Built in last 5 years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! of levels here (country: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)",
+  "ja": "過去5年間の建設：ここのレベルの#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#!（国全体：#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!）"
  },
  "te_pa_ca_rb_pm_b_tt": {
-  "en": "#b Recent Building#!\\nGovernment-funded building and state-owned industry added in its states over about the last five years, against what stands there now. Each year the bloc's new building earns Favor, 1 for each 1% it adds, at most 15. A loss of 5% or more costs Grievance. While the country builds 10% or more, a bloc under half the country's rate feels passed over: Grievance +0.5 a year. Recent building also answers Regional Development, in full at 20%.\\nLast year: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Grievance #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=+1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]",
-  "ja": "#b 最近の建設#!\\nおよそ過去5年間にブロックの州に加わった政府出資の建設と国営産業を、現在そこにあるものに対する割合で示します。ブロックの新規建設は毎年、1%増えるごとに好意1を獲得し、最大15です。5%以上減ると不満が増えます。国全体で10%以上建設している間、国の水準の半分未満のブロックは見捨てられたと感じ、不満が毎年0.5増えます。最近の建設は地域開発にも影響し、20%で満額になります。\\n昨年：好意 #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!、不満 #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=+1]#!。[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]"
+  "en": "#b Recent Building#!\\nOf the government-funded building and state-owned industry now in the bloc's states, the share built over about the last five years. The bracketed figure is the country's. Each year new building earns 1 Favor per 1% added, at most 15. A loss of 5% or more costs Grievance. While the country builds 10% or more, a bloc under half its rate feels passed over: Grievance +0.5 a year. Recent building also answers Regional Development, in full at 20%.\\nLast year: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Grievance #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=-1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]",
+  "ja": "#b 最近の建設#!\\n現在ブロックの州にある政府出資の建設と国営産業のうち、およそ過去5年間に建設された割合を示します。括弧内の数値は国全体のものです。ブロックの新規建設は毎年、1%増えるごとに好意1を獲得し、最大15です。5%以上減ると不満が増えます。国全体で10%以上建設している間、国の水準の半分未満のブロックは見捨てられたと感じ、不満が毎年0.5増えます。最近の建設は地域開発にも影響し、20%で満額になります。\\n昨年：好意#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!、不満#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=-1]#!。[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]"
  },
  "te_pa_ca_rb_pm_c": {
   "en": "Pays in: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%0]#! of national GDP",
@@ -53108,8 +53108,8 @@
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#!低下"
  },
  "te_pa_pvg_adm_stand": {
-  "en": "Standing it settles toward",
-  "ja": "地位が落ち着く先"
+  "en": "Target Standing",
+  "ja": "目標の地位"
  },
  "te_pa_pvg_adm_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_stand')|0]#! higher",
@@ -53644,28 +53644,28 @@
   "ja": "カルテルの超過利潤を除く収益の#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#!"
  },
  "te_pa_pvg_h_age": {
-  "en": "As It Ages",
-  "ja": "年月の経過とともに"
+  "en": "Over Time",
+  "ja": "時間の経過とともに"
  },
  "te_pa_pvg_h_grant": {
-  "en": "On Granting",
+  "en": "On Grant",
   "ja": "付与時"
  },
  "te_pa_pvg_h_lift": {
-  "en": "On Lifting",
+  "en": "On Lift",
   "ja": "解除時"
  },
  "te_pa_pvg_h_revoke": {
-  "en": "On Revoking",
+  "en": "On Revoke",
   "ja": "取り消し時"
  },
  "te_pa_pvg_h_shared": {
-  "en": "Either Way",
+  "en": "In Either Case",
   "ja": "どちらの場合も"
  },
  "te_pa_pvg_h_year": {
-  "en": "Each Year While It Holds",
-  "ja": "効力のある間は毎年"
+  "en": "While in Force",
+  "ja": "効力のある間"
  },
  "te_pa_pvg_hrc_aim": {
   "en": "Jurisdictional Autonomy aim",
@@ -53828,8 +53828,8 @@
   "ja": "既得権化による[concept_te_pa_boldness]"
  },
  "te_pa_pvg_l_favor": {
-  "en": "Favor it earns",
-  "ja": "得られる好意"
+  "en": "Favor",
+  "ja": "好意"
  },
  "te_pa_pvg_l_gives_bur": {
   "en": "Gives",
@@ -53860,20 +53860,20 @@
   "ja": "反発する集団"
  },
  "te_pa_pvg_l_rest": {
-  "en": "Favor it settles at",
-  "ja": "好意が落ち着く水準"
+  "en": "Resting Favor",
+  "ja": "安定時の好意"
  },
  "te_pa_pvg_l_rv_15": {
-  "en": "Revoking it after fifteen years",
-  "ja": "15年後に取り消す場合"
+  "en": "Revoke cost at 15 years",
+  "ja": "15年後に取り消す場合の費用"
  },
  "te_pa_pvg_l_rv_later": {
-  "en": "Revoking it at once",
-  "ja": "直ちに取り消す場合"
+  "en": "Revoke cost",
+  "ja": "取り消し費用"
  },
  "te_pa_pvg_l_rv_now": {
-  "en": "Revoking it now costs",
-  "ja": "今取り消す場合の費用"
+  "en": "Revoke cost",
+  "ja": "取り消し費用"
  },
  "te_pa_pvg_l_upk_auth": {
   "en": "Upkeep",
@@ -54052,8 +54052,8 @@
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#!速くなる"
  },
  "te_pa_pvg_media_stand": {
-  "en": "Standing it settles toward",
-  "ja": "地位が落ち着く先"
+  "en": "Target Standing",
+  "ja": "目標の地位"
  },
  "te_pa_pvg_media_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! higher",
@@ -54124,16 +54124,16 @@
   "ja": "なし"
  },
  "te_pa_pvg_neu_stand": {
-  "en": "Standing it settles toward",
-  "ja": "地位が落ち着く先"
+  "en": "Target Standing",
+  "ja": "目標の地位"
  },
  "te_pa_pvg_neu_stand_tt": {
   "en": "An agreement spares its Standing: only a covenant imposed against its will lowers it.",
   "ja": "合意すれば地位は保たれ、意に反して課された誓約だけがこれを低下させる。"
  },
  "te_pa_pvg_neu_stand_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! lower if imposed",
-  "ja": "課された場合は#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#!低下"
+  "en": "#R -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! if imposed",
+  "ja": "課された場合は#R -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#!"
  },
  "te_pa_pvg_nothing_v": {
   "en": "Nothing",
@@ -54224,8 +54224,8 @@
   "ja": "[Concept('concept_te_pa_open_body','公然組織')]はより大きく成長できる一方、[Concept('concept_te_pa_cells','秘密ネットワーク')]と[Concept('concept_te_pa_armed_wing','武装部門')]は縮小する。"
  },
  "te_pa_pvg_pat_ceil_v": {
-  "en": "Open body #v 10#! higher, cells and armed wing #v 10#! lower",
-  "ja": "公然組織#v 10#!上昇、秘密ネットワークと武装部門#v 10#!低下"
+  "en": "Open body #P +10#!, cells and armed wing #P -10#!",
+  "ja": "公然組織#P +10#!、細胞組織と武装部門#P -10#!"
  },
  "te_pa_pvg_pat_conn": {
   "en": "Connections a year",
@@ -54376,20 +54376,24 @@
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#!低下"
  },
  "te_pa_pvg_recog_stand": {
-  "en": "Standing it settles toward",
-  "ja": "地位が落ち着く先"
+  "en": "Target Standing",
+  "ja": "目標の地位"
  },
  "te_pa_pvg_recog_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_stand_recog')|0]#! higher",
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_stand_recog')|0]#!上昇"
  },
  "te_pa_pvg_resent_business": {
-  "en": "The interest groups hostile to business",
-  "ja": "企業に敵対的な利益集団"
+  "en": "Resented by the interest groups hostile to business: the $ig_trade_unions$, and any group but the $ig_industrialists$ and the $ig_petty_bourgeoisie$ whose leader is an anarchist, communist, state socialist, utopian or vanguardist.",
+  "ja": "企業に敵対的な利益集団の反感を買う：$ig_trade_unions$、および指導者が無政府主義者、共産主義者、国家社会主義者、ユートピア主義者、前衛主義者である、$ig_industrialists$と$ig_petty_bourgeoisie$以外のすべての集団。"
  },
  "te_pa_pvg_resent_demand": {
-  "en": "The governing groups that oppose its demand",
-  "ja": "その要求に反対する与党の集団"
+  "en": "Resented by the governing interest groups that oppose the organization's Demand.",
+  "ja": "政権側の利益集団のうち、組織の要求に反対するものから反感を買う。"
+ },
+ "te_pa_pvg_resent_none": {
+  "en": "None at present",
+  "ja": "現在なし"
  },
  "te_pa_pvg_resent_tt_a": {
   "en": "Each group that resents it approves of the government",

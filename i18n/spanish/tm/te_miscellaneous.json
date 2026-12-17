@@ -42656,12 +42656,12 @@
   "es": "#b El partido que respalda#!\\nEl partido cuyos grupos de interés tienen más fuerza política en los estados del bloque: juntos suman #v [ScriptContainer.GetVariableValue('te_pa_r_rb_party_s')|%0]#! de ella. Es el respaldo de los grupos del partido, no un voto."
  },
  "te_pa_ca_rb_pm_b": {
-  "en": "Recent building: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! of what stands (country: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)",
-  "es": "Construcción reciente: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! de lo existente (país: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)"
+  "en": "Built in last 5 years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! of levels here (country: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)",
+  "es": "Construido en los últimos 5 años: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! de los niveles de aquí (país: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)"
  },
  "te_pa_ca_rb_pm_b_tt": {
-  "en": "#b Recent Building#!\\nGovernment-funded building and state-owned industry added in its states over about the last five years, against what stands there now. Each year the bloc's new building earns Favor, 1 for each 1% it adds, at most 15. A loss of 5% or more costs Grievance. While the country builds 10% or more, a bloc under half the country's rate feels passed over: Grievance +0.5 a year. Recent building also answers Regional Development, in full at 20%.\\nLast year: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Grievance #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=+1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]",
-  "es": "#b Construcción reciente#!\\nConstrucción financiada por el gobierno e industria estatal añadidas en sus estados durante los últimos cinco años aproximadamente, frente a lo que hay ahora allí. Cada año, la nueva construcción del bloque le reporta Favor, 1 por cada 1% que añade, hasta un máximo de 15. Una pérdida del 5% o más cuesta Agravio. Mientras el país construye un 10% o más, un bloque por debajo de la mitad del ritmo del país se siente relegado: Agravio +0,5 al año. La construcción reciente también cuenta para el Desarrollo regional, por completo al 20%.\\nEl año pasado: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Agravio #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=+1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]"
+  "en": "#b Recent Building#!\\nOf the government-funded building and state-owned industry now in the bloc's states, the share built over about the last five years. The bracketed figure is the country's. Each year new building earns 1 Favor per 1% added, at most 15. A loss of 5% or more costs Grievance. While the country builds 10% or more, a bloc under half its rate feels passed over: Grievance +0.5 a year. Recent building also answers Regional Development, in full at 20%.\\nLast year: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Grievance #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=-1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]",
+  "es": "#b Construcción reciente#!\\nDe la construcción financiada por el gobierno y la industria estatal que hay ahora en los estados del bloque, la proporción levantada durante los últimos cinco años aproximadamente. La cifra entre paréntesis es la del país. Cada año, la nueva construcción reporta 1 de Favor por cada 1% añadido, hasta un máximo de 15. Una pérdida del 5% o más cuesta Agravio. Mientras el país construye un 10% o más, un bloque por debajo de la mitad de su ritmo se siente relegado: Agravio +0,5 al año. La construcción reciente también cuenta para el Desarrollo regional, por completo al 20%.\\nEl año pasado: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Agravio #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=-1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]"
  },
  "te_pa_ca_rb_pm_c": {
   "en": "Pays in: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%0]#! of national GDP",
@@ -53352,8 +53352,8 @@
   "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#! inferior"
  },
  "te_pa_pvg_adm_stand": {
-  "en": "Standing it settles toward",
-  "es": "Reputación hacia la que tiende"
+  "en": "Target Standing",
+  "es": "Reputación objetivo"
  },
  "te_pa_pvg_adm_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_stand')|0]#! higher",
@@ -53888,28 +53888,28 @@
   "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#! de sus beneficios ajenos a las rentas del cártel"
  },
  "te_pa_pvg_h_age": {
-  "en": "As It Ages",
+  "en": "Over Time",
   "es": "Con los años"
  },
  "te_pa_pvg_h_grant": {
-  "en": "On Granting",
+  "en": "On Grant",
   "es": "Al conceder"
  },
  "te_pa_pvg_h_lift": {
-  "en": "On Lifting",
+  "en": "On Lift",
   "es": "Al levantar"
  },
  "te_pa_pvg_h_revoke": {
-  "en": "On Revoking",
+  "en": "On Revoke",
   "es": "Al revocar"
  },
  "te_pa_pvg_h_shared": {
-  "en": "Either Way",
+  "en": "In Either Case",
   "es": "En cualquier caso"
  },
  "te_pa_pvg_h_year": {
-  "en": "Each Year While It Holds",
-  "es": "Cada año mientras dure"
+  "en": "While in Force",
+  "es": "Mientras esté en vigor"
  },
  "te_pa_pvg_hrc_aim": {
   "en": "Jurisdictional Autonomy aim",
@@ -54072,8 +54072,8 @@
   "es": "[concept_te_pa_boldness] por Afianzamiento"
  },
  "te_pa_pvg_l_favor": {
-  "en": "Favor it earns",
-  "es": "Favor que gana"
+  "en": "Favor",
+  "es": "Favor"
  },
  "te_pa_pvg_l_gives_bur": {
   "en": "Gives",
@@ -54104,20 +54104,20 @@
   "es": "Mal visto por"
  },
  "te_pa_pvg_l_rest": {
-  "en": "Favor it settles at",
-  "es": "Favor en el que se estabiliza"
+  "en": "Resting Favor",
+  "es": "Favor en reposo"
  },
  "te_pa_pvg_l_rv_15": {
-  "en": "Revoking it after fifteen years",
-  "es": "Revocarlo tras quince años"
+  "en": "Revoke cost at 15 years",
+  "es": "Coste de revocar a los 15 años"
  },
  "te_pa_pvg_l_rv_later": {
-  "en": "Revoking it at once",
-  "es": "Revocarlo de inmediato"
+  "en": "Revoke cost",
+  "es": "Coste de revocar"
  },
  "te_pa_pvg_l_rv_now": {
-  "en": "Revoking it now costs",
-  "es": "Revocarlo ahora cuesta"
+  "en": "Revoke cost",
+  "es": "Coste de revocar"
  },
  "te_pa_pvg_l_upk_auth": {
   "en": "Upkeep",
@@ -54296,8 +54296,8 @@
   "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! más deprisa"
  },
  "te_pa_pvg_media_stand": {
-  "en": "Standing it settles toward",
-  "es": "Reputación hacia la que tiende"
+  "en": "Target Standing",
+  "es": "Reputación objetivo"
  },
  "te_pa_pvg_media_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! higher",
@@ -54368,16 +54368,16 @@
   "es": "Ninguna"
  },
  "te_pa_pvg_neu_stand": {
-  "en": "Standing it settles toward",
-  "es": "Reputación hacia la que tiende"
+  "en": "Target Standing",
+  "es": "Reputación objetivo"
  },
  "te_pa_pvg_neu_stand_tt": {
   "en": "An agreement spares its Standing: only a covenant imposed against its will lowers it.",
   "es": "Un acuerdo preserva su Reputación: solo un pacto impuesto contra su voluntad la reduce."
  },
  "te_pa_pvg_neu_stand_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! lower if imposed",
-  "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! menor si se impone"
+  "en": "#R -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! if imposed",
+  "es": "#R -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! si se impone"
  },
  "te_pa_pvg_nothing_v": {
   "en": "Nothing",
@@ -54468,8 +54468,8 @@
   "es": "Su [Concept('concept_te_pa_open_body','cuerpo abierto')] puede crecer más, mientras que su [Concept('concept_te_pa_cells','red secreta')] y su [Concept('concept_te_pa_armed_wing','brazo armado')] se reducen."
  },
  "te_pa_pvg_pat_ceil_v": {
-  "en": "Open body #v 10#! higher, cells and armed wing #v 10#! lower",
-  "es": "Cuerpo abierto #v 10#! más alto, red secreta y brazo armado #v 10#! más bajos"
+  "en": "Open body #P +10#!, cells and armed wing #P -10#!",
+  "es": "Cuerpo abierto #P +10#!, células secretas y brazo armado #P -10#!"
  },
  "te_pa_pvg_pat_conn": {
   "en": "Connections a year",
@@ -54620,20 +54620,24 @@
   "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#! inferior"
  },
  "te_pa_pvg_recog_stand": {
-  "en": "Standing it settles toward",
-  "es": "Reputación hacia la que tiende"
+  "en": "Target Standing",
+  "es": "Reputación objetivo"
  },
  "te_pa_pvg_recog_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_stand_recog')|0]#! higher",
   "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_stand_recog')|0]#! superior"
  },
  "te_pa_pvg_resent_business": {
-  "en": "The interest groups hostile to business",
-  "es": "Los grupos de interés hostiles a los negocios"
+  "en": "Resented by the interest groups hostile to business: the $ig_trade_unions$, and any group but the $ig_industrialists$ and the $ig_petty_bourgeoisie$ whose leader is an anarchist, communist, state socialist, utopian or vanguardist.",
+  "es": "Provoca resentimiento en los grupos de interés hostiles a los negocios: $ig_trade_unions$ y cualquier grupo salvo $ig_industrialists$ y $ig_petty_bourgeoisie$ cuyo líder sea anarquista, comunista, socialista estatal, utopista o vanguardista."
  },
  "te_pa_pvg_resent_demand": {
-  "en": "The governing groups that oppose its demand",
-  "es": "Los grupos gobernantes que se oponen a su demanda"
+  "en": "Resented by the governing interest groups that oppose the organization's Demand.",
+  "es": "Provoca resentimiento en los grupos de interés gobernantes que se oponen a la demanda de la organización."
+ },
+ "te_pa_pvg_resent_none": {
+  "en": "None at present",
+  "es": "Ninguno por ahora"
  },
  "te_pa_pvg_resent_tt_a": {
   "en": "Each group that resents it approves of the government",

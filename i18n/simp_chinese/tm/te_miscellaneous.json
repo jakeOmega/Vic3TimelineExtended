@@ -42444,12 +42444,12 @@
   "zh": "#b 其支持的党派#!\\n利益集团在集团各地区政治力量最大的党派：共占其中的#v [ScriptContainer.GetVariableValue('te_pa_r_rb_party_s')|%0]#!。这是该党派各利益集团的支持，而非选票。"
  },
  "te_pa_ca_rb_pm_b": {
-  "en": "Recent building: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! of what stands (country: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)",
-  "zh": "近期建设：占现有建设的#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#!（全国：#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!）"
+  "en": "Built in last 5 years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! of levels here (country: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)",
+  "zh": "近5年建成：此处层级的#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#!（全国：#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!）"
  },
  "te_pa_ca_rb_pm_b_tt": {
-  "en": "#b Recent Building#!\\nGovernment-funded building and state-owned industry added in its states over about the last five years, against what stands there now. Each year the bloc's new building earns Favor, 1 for each 1% it adds, at most 15. A loss of 5% or more costs Grievance. While the country builds 10% or more, a bloc under half the country's rate feels passed over: Grievance +0.5 a year. Recent building also answers Regional Development, in full at 20%.\\nLast year: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Grievance #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=+1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]",
-  "zh": "#b 近期建设#!\\n约最近五年内在其地区新增的政府出资建设和国有产业，与当前现有规模相比。每年，集团的新增建设会带来好感，每增加1%获得1点，至多15点。减少5%或更多会增加不满。当全国建设增长达到10%或更多时，建设速度不到全国一半的集团会觉得被冷落：每年不满+0.5。近期建设也会回应地区发展诉求，达到20%时完全满足。\\n去年：好感#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!，不满#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=+1]#!。[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]"
+  "en": "#b Recent Building#!\\nOf the government-funded building and state-owned industry now in the bloc's states, the share built over about the last five years. The bracketed figure is the country's. Each year new building earns 1 Favor per 1% added, at most 15. A loss of 5% or more costs Grievance. While the country builds 10% or more, a bloc under half its rate feels passed over: Grievance +0.5 a year. Recent building also answers Regional Development, in full at 20%.\\nLast year: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Grievance #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=-1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]",
+  "zh": "#b 近期建设#!\\n集团所在地区现有的政府出资建设和国有产业中，约最近五年内建成的比例。括号内的数字为全国数值。每年，新增建设每增加1%带来1点好感，至多15点。减少5%或更多会增加不满。当全国建设增长达到10%或更多时，建设速度不到全国一半的集团会觉得被冷落：每年不满+0.5。近期建设也会回应地区发展诉求，达到20%时完全满足。\\n去年：好感#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!，不满#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=-1]#!。[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]"
  },
  "te_pa_ca_rb_pm_c": {
   "en": "Pays in: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%0]#! of national GDP",
@@ -53132,8 +53132,8 @@
   "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#!"
  },
  "te_pa_pvg_adm_stand": {
-  "en": "Standing it settles toward",
-  "zh": "声望趋向的水平"
+  "en": "Target Standing",
+  "zh": "目标声望"
  },
  "te_pa_pvg_adm_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_stand')|0]#! higher",
@@ -53668,28 +53668,28 @@
   "zh": "卡特尔租金之外收入的#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#!"
  },
  "te_pa_pvg_h_age": {
-  "en": "As It Ages",
+  "en": "Over Time",
   "zh": "随时间推移"
  },
  "te_pa_pvg_h_grant": {
-  "en": "On Granting",
+  "en": "On Grant",
   "zh": "授予时"
  },
  "te_pa_pvg_h_lift": {
-  "en": "On Lifting",
+  "en": "On Lift",
   "zh": "解除时"
  },
  "te_pa_pvg_h_revoke": {
-  "en": "On Revoking",
+  "en": "On Revoke",
   "zh": "撤销时"
  },
  "te_pa_pvg_h_shared": {
-  "en": "Either Way",
+  "en": "In Either Case",
   "zh": "无论哪种方式"
  },
  "te_pa_pvg_h_year": {
-  "en": "Each Year While It Holds",
-  "zh": "生效期间每年"
+  "en": "While in Force",
+  "zh": "生效中"
  },
  "te_pa_pvg_hrc_aim": {
   "en": "Jurisdictional Autonomy aim",
@@ -53852,8 +53852,8 @@
   "zh": "来自稳固地位的[concept_te_pa_boldness]"
  },
  "te_pa_pvg_l_favor": {
-  "en": "Favor it earns",
-  "zh": "其获得的好感"
+  "en": "Favor",
+  "zh": "好感"
  },
  "te_pa_pvg_l_gives_bur": {
   "en": "Gives",
@@ -53884,20 +53884,20 @@
   "zh": "招致怨恨者"
  },
  "te_pa_pvg_l_rest": {
-  "en": "Favor it settles at",
-  "zh": "其趋向的好感"
+  "en": "Resting Favor",
+  "zh": "常态好感"
  },
  "te_pa_pvg_l_rv_15": {
-  "en": "Revoking it after fifteen years",
-  "zh": "十五年后撤销"
+  "en": "Revoke cost at 15 years",
+  "zh": "15年时撤销的代价"
  },
  "te_pa_pvg_l_rv_later": {
-  "en": "Revoking it at once",
-  "zh": "立即撤销"
+  "en": "Revoke cost",
+  "zh": "撤销的代价"
  },
  "te_pa_pvg_l_rv_now": {
-  "en": "Revoking it now costs",
-  "zh": "现在撤销的代价"
+  "en": "Revoke cost",
+  "zh": "撤销的代价"
  },
  "te_pa_pvg_l_upk_auth": {
   "en": "Upkeep",
@@ -54076,8 +54076,8 @@
   "zh": "快#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#!"
  },
  "te_pa_pvg_media_stand": {
-  "en": "Standing it settles toward",
-  "zh": "声望趋向的水平"
+  "en": "Target Standing",
+  "zh": "目标声望"
  },
  "te_pa_pvg_media_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! higher",
@@ -54148,16 +54148,16 @@
   "zh": "无"
  },
  "te_pa_pvg_neu_stand": {
-  "en": "Standing it settles toward",
-  "zh": "声望趋向的水平"
+  "en": "Target Standing",
+  "zh": "目标声望"
  },
  "te_pa_pvg_neu_stand_tt": {
   "en": "An agreement spares its Standing: only a covenant imposed against its will lowers it.",
   "zh": "协商一致不会损害其声望：只有违背其意愿强加的契约才会降低它。"
  },
  "te_pa_pvg_neu_stand_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! lower if imposed",
-  "zh": "若强加则低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#!"
+  "en": "#R -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! if imposed",
+  "zh": "强加时#R -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#!"
  },
  "te_pa_pvg_nothing_v": {
   "en": "Nothing",
@@ -54248,8 +54248,8 @@
   "zh": "其[Concept('concept_te_pa_open_body','公开团体')]可以壮大，而其[Concept('concept_te_pa_cells','秘密网络')]和[Concept('concept_te_pa_armed_wing','武装派别')]会萎缩。"
  },
  "te_pa_pvg_pat_ceil_v": {
-  "en": "Open body #v 10#! higher, cells and armed wing #v 10#! lower",
-  "zh": "公开团体高#v 10#!，秘密网络与武装派别低#v 10#!"
+  "en": "Open body #P +10#!, cells and armed wing #P -10#!",
+  "zh": "公开团体#P +10#!，秘密网络与武装派别#P -10#!"
  },
  "te_pa_pvg_pat_conn": {
   "en": "Connections a year",
@@ -54400,20 +54400,24 @@
   "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#!"
  },
  "te_pa_pvg_recog_stand": {
-  "en": "Standing it settles toward",
-  "zh": "声望趋向的水平"
+  "en": "Target Standing",
+  "zh": "目标声望"
  },
  "te_pa_pvg_recog_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_stand_recog')|0]#! higher",
   "zh": "高#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_stand_recog')|0]#!"
  },
  "te_pa_pvg_resent_business": {
-  "en": "The interest groups hostile to business",
-  "zh": "敌视商业的利益集团"
+  "en": "Resented by the interest groups hostile to business: the $ig_trade_unions$, and any group but the $ig_industrialists$ and the $ig_petty_bourgeoisie$ whose leader is an anarchist, communist, state socialist, utopian or vanguardist.",
+  "zh": "受到敌视商业的利益集团怨恨：$ig_trade_unions$，以及领导人为无政府主义者、共产主义者、国有社会主义者、乌托邦主义者或先锋主义者的、除$ig_industrialists$和$ig_petty_bourgeoisie$之外的任何集团。"
  },
  "te_pa_pvg_resent_demand": {
-  "en": "The governing groups that oppose its demand",
-  "zh": "反对其诉求的执政集团"
+  "en": "Resented by the governing interest groups that oppose the organization's Demand.",
+  "zh": "受到反对该组织诉求的执政利益集团怨恨。"
+ },
+ "te_pa_pvg_resent_none": {
+  "en": "None at present",
+  "zh": "目前无"
  },
  "te_pa_pvg_resent_tt_a": {
   "en": "Each group that resents it approves of the government",

@@ -42608,12 +42608,12 @@
   "ru": "#b Партия, которую он поддерживает#!\\nПартия, чьи группы интересов обладают наибольшей политической силой в областях блока: вместе #v [ScriptContainer.GetVariableValue('te_pa_r_rb_party_s')|%0]#! её. Это поддержка групп партии, а не голоса избирателей."
  },
  "te_pa_ca_rb_pm_b": {
-  "en": "Recent building: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! of what stands (country: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)",
-  "ru": "Недавнее строительство: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! от имеющегося (страна: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)"
+  "en": "Built in last 5 years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! of levels here (country: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)",
+  "ru": "Построено за последние 5 лет: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_b5')|%0]#! от уровней здесь (страна: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_n5')|%0]#!)"
  },
  "te_pa_ca_rb_pm_b_tt": {
-  "en": "#b Recent Building#!\\nGovernment-funded building and state-owned industry added in its states over about the last five years, against what stands there now. Each year the bloc's new building earns Favor, 1 for each 1% it adds, at most 15. A loss of 5% or more costs Grievance. While the country builds 10% or more, a bloc under half the country's rate feels passed over: Grievance +0.5 a year. Recent building also answers Regional Development, in full at 20%.\\nLast year: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Grievance #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=+1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]",
-  "ru": "#b Недавнее строительство#!\\nСтроительство за счёт правительства и государственная промышленность, добавленные в областях блока примерно за последние пять лет, по сравнению с тем, что стоит там сейчас. Каждый год новое строительство блока приносит Расположение: 1 за каждый 1% прироста, не более 15. Потеря 5% или больше стоит Недовольства. Пока страна строит 10% или больше, блок с темпом ниже половины страновых чувствует себя обойдённым: Недовольство +0,5 в год. Недавнее строительство также учитывается в Региональном развитии, полностью при 20%.\\nПрошлый год: Расположение #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Недовольство #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=+1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]"
+  "en": "#b Recent Building#!\\nOf the government-funded building and state-owned industry now in the bloc's states, the share built over about the last five years. The bracketed figure is the country's. Each year new building earns 1 Favor per 1% added, at most 15. A loss of 5% or more costs Grievance. While the country builds 10% or more, a bloc under half its rate feels passed over: Grievance +0.5 a year. Recent building also answers Regional Development, in full at 20%.\\nLast year: Favor #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Grievance #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=-1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]",
+  "ru": "#b Недавнее строительство#!\\nДоля государственного строительства и государственной промышленности, имеющихся сейчас в областях блока, которая возведена примерно за последние пять лет. Показатель в скобках относится к стране. Каждый год новое строительство приносит 1 ед. Расположения за каждый добавленный 1%, не более 15. Потеря 5% или больше повышает Недовольство. Пока страна строит 10% или больше, блок с темпом ниже половины её темпа чувствует себя обойдённым: Недовольство +0,5 в год. Недавнее строительство также учитывается в региональном развитии, полностью при 20%.\\nПрошлый год: Расположение #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_fv_y')|=+0]#!, Недовольство #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_gr_y')|=-1]#!.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_pm_neglect'), '(CFixedPoint)0' ), 'te_pa_ca_rb_pm_neglect_tt', 'te_pa_empty' )]"
  },
  "te_pa_ca_rb_pm_c": {
   "en": "Pays in: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%0]#! of national GDP",
@@ -53304,8 +53304,8 @@
   "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#!"
  },
  "te_pa_pvg_adm_stand": {
-  "en": "Standing it settles toward",
-  "ru": "Репутация, к которой она стремится"
+  "en": "Target Standing",
+  "ru": "Целевая репутация"
  },
  "te_pa_pvg_adm_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_stand')|0]#! higher",
@@ -53840,28 +53840,28 @@
   "ru": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_gold_share')|%0]#! её доходов, не считая картельной ренты"
  },
  "te_pa_pvg_h_age": {
-  "en": "As It Ages",
-  "ru": "С годами"
+  "en": "Over Time",
+  "ru": "Со временем"
  },
  "te_pa_pvg_h_grant": {
-  "en": "On Granting",
+  "en": "On Grant",
   "ru": "При предоставлении"
  },
  "te_pa_pvg_h_lift": {
-  "en": "On Lifting",
+  "en": "On Lift",
   "ru": "При снятии"
  },
  "te_pa_pvg_h_revoke": {
-  "en": "On Revoking",
+  "en": "On Revoke",
   "ru": "При отзыве"
  },
  "te_pa_pvg_h_shared": {
-  "en": "Either Way",
+  "en": "In Either Case",
   "ru": "В любом случае"
  },
  "te_pa_pvg_h_year": {
-  "en": "Each Year While It Holds",
-  "ru": "Каждый год, пока действует"
+  "en": "While in Force",
+  "ru": "Пока действует"
  },
  "te_pa_pvg_hrc_aim": {
   "en": "Jurisdictional Autonomy aim",
@@ -54024,8 +54024,8 @@
   "ru": "[concept_te_pa_boldness] от укоренённости"
  },
  "te_pa_pvg_l_favor": {
-  "en": "Favor it earns",
-  "ru": "Получаемое Расположение"
+  "en": "Favor",
+  "ru": "Расположение"
  },
  "te_pa_pvg_l_gives_bur": {
   "en": "Gives",
@@ -54056,20 +54056,20 @@
   "ru": "Вызывает возмущение у"
  },
  "te_pa_pvg_l_rest": {
-  "en": "Favor it settles at",
-  "ru": "Расположение, к которому она стремится"
+  "en": "Resting Favor",
+  "ru": "Расположение в состоянии покоя"
  },
  "te_pa_pvg_l_rv_15": {
-  "en": "Revoking it after fifteen years",
-  "ru": "Отзыв через пятнадцать лет"
+  "en": "Revoke cost at 15 years",
+  "ru": "Стоимость отзыва через 15 лет"
  },
  "te_pa_pvg_l_rv_later": {
-  "en": "Revoking it at once",
-  "ru": "Немедленный отзыв"
+  "en": "Revoke cost",
+  "ru": "Стоимость отзыва"
  },
  "te_pa_pvg_l_rv_now": {
-  "en": "Revoking it now costs",
-  "ru": "Отзыв сейчас стоит"
+  "en": "Revoke cost",
+  "ru": "Стоимость отзыва"
  },
  "te_pa_pvg_l_upk_auth": {
   "en": "Upkeep",
@@ -54248,8 +54248,8 @@
   "ru": "быстрее на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#!"
  },
  "te_pa_pvg_media_stand": {
-  "en": "Standing it settles toward",
-  "ru": "Репутация, к которой она стремится"
+  "en": "Target Standing",
+  "ru": "Целевая репутация"
  },
  "te_pa_pvg_media_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! higher",
@@ -54320,16 +54320,16 @@
   "ru": "Нет"
  },
  "te_pa_pvg_neu_stand": {
-  "en": "Standing it settles toward",
-  "ru": "Репутация, к которой она стремится"
+  "en": "Target Standing",
+  "ru": "Целевая репутация"
  },
  "te_pa_pvg_neu_stand_tt": {
   "en": "An agreement spares its Standing: only a covenant imposed against its will lowers it.",
   "ru": "Соглашение щадит её Репутацию: понижает её только пакт, навязанный против её воли."
  },
  "te_pa_pvg_neu_stand_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! lower if imposed",
-  "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! при навязывании"
+  "en": "#R -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! if imposed",
+  "ru": "#R -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! при навязывании"
  },
  "te_pa_pvg_nothing_v": {
   "en": "Nothing",
@@ -54420,8 +54420,8 @@
   "ru": "Её [Concept('concept_te_pa_open_body','открытая часть')] может стать больше, а её [Concept('concept_te_pa_cells','ячейки')] и [Concept('concept_te_pa_armed_wing','вооружённое крыло')] сжимаются."
  },
  "te_pa_pvg_pat_ceil_v": {
-  "en": "Open body #v 10#! higher, cells and armed wing #v 10#! lower",
-  "ru": "Открытая часть выше на #v 10#!, ячейки и вооружённое крыло ниже на #v 10#!"
+  "en": "Open body #P +10#!, cells and armed wing #P -10#!",
+  "ru": "Открытая часть #P +10#!, тайные ячейки и вооружённое крыло #P -10#!"
  },
  "te_pa_pvg_pat_conn": {
   "en": "Connections a year",
@@ -54572,20 +54572,24 @@
   "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#!"
  },
  "te_pa_pvg_recog_stand": {
-  "en": "Standing it settles toward",
-  "ru": "Репутация, к которой она стремится"
+  "en": "Target Standing",
+  "ru": "Целевая репутация"
  },
  "te_pa_pvg_recog_stand_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_stand_recog')|0]#! higher",
   "ru": "выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_stand_recog')|0]#!"
  },
  "te_pa_pvg_resent_business": {
-  "en": "The interest groups hostile to business",
-  "ru": "Группы интересов, враждебные бизнесу"
+  "en": "Resented by the interest groups hostile to business: the $ig_trade_unions$, and any group but the $ig_industrialists$ and the $ig_petty_bourgeoisie$ whose leader is an anarchist, communist, state socialist, utopian or vanguardist.",
+  "ru": "Вызывает недовольство у заинтересованных групп, враждебных бизнесу: $ig_trade_unions$ и любая группа, кроме $ig_industrialists$ и $ig_petty_bourgeoisie$, лидер которой — анархист, коммунист, сторонник государственного социализма, утопист или авангардист."
  },
  "te_pa_pvg_resent_demand": {
-  "en": "The governing groups that oppose its demand",
-  "ru": "Правящие группы, выступающие против её требования"
+  "en": "Resented by the governing interest groups that oppose the organization's Demand.",
+  "ru": "Вызывает недовольство у правящих заинтересованных групп, выступающих против требования организации."
+ },
+ "te_pa_pvg_resent_none": {
+  "en": "None at present",
+  "ru": "Сейчас нет"
  },
  "te_pa_pvg_resent_tt_a": {
   "en": "Each group that resents it approves of the government",
