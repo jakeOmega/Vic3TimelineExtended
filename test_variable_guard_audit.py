@@ -378,6 +378,29 @@ class AuditAndReportTests(unittest.TestCase):
                          "y = { NOR = { has_variable = v army_size > { value = var:v } } }\n")
             self.assertEqual([f.line for f in audit(mod_path=td).flags], [2])
 
+    def test_a_random_list_weight_is_not_a_scope_change(self):
+        # #2403: `modifier` is a link whose output is a value or a boolean; as a
+        # block key it is a random_list branch's weight, read on the same
+        # object, so the outer limit still guards the NOR inside it.
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "docs", "engine"))
+            with open(os.path.join(td, "docs", "engine", "event_targets_summary.txt"),
+                      "w", encoding="utf-8") as fh:
+                fh.write("state|owner|country|Scope to the owner\n"
+                         "none|modifier|value,boolean|A modifier\n")
+            self.assertIn("modifier", load_scope_links(td))
+            self.assertNotIn("modifier", load_scope_links(td, objects_only=True))
+            os.makedirs(os.path.join(td, "events"))
+            with open(os.path.join(td, "events", "a.txt"), "w", encoding="utf-8") as fh:
+                fh.write("x = { if = { limit = { has_variable = v } random_list = { 10 = {\n"
+                         "modifier = { NOR = { has_variable = v var:v > 0 } add = 5 }\n"
+                         "} } } }\n"
+                         "y = { if = { limit = { has_variable = v } owner = {\n"
+                         "NOR = { has_variable = v var:v > 0 }\n"
+                         "} } }\n")
+            # Only the owner = { } walk leaves the guarded object.
+            self.assertEqual([f.line for f in audit(mod_path=td).flags], [5])
+
     def test_no_catalog_still_knows_iterators_and_named_scopes(self):
         with tempfile.TemporaryDirectory() as td:
             self.assertEqual(load_scope_links(td), set())
