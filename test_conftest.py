@@ -235,9 +235,6 @@ class FileDurationsTest(unittest.TestCase):
         self.assertNotIn("slowest", out)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 LEAKY = '''
 import os
@@ -279,3 +276,7 @@ class RunTmpTest(unittest.TestCase):
 
     def test_under_xdist_too(self):
         self.check("-n", "2")
+
+
+if __name__ == "__main__":
+    unittest.main()
