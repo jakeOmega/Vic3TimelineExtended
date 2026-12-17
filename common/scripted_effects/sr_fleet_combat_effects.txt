@@ -1340,6 +1340,20 @@ sr_fl_toggle_pursue_at = {
 	}
 }
 
+# Slot N's Leg Out order (#2419): Ordinary (sr_fl_<n>_slow) or Fast, a new
+# fleet's, turned over by the Fleets window's toggle (sr_fleet_slow_sgui). Kept
+# whatever the fleet's hulls, so a fleet that stops being rapid response alone
+# and becomes it again keeps the choice.
+sr_fl_toggle_slow_at = {
+	if = {
+		limit = { has_variable = sr_fl_$N$_slow }
+		remove_variable = sr_fl_$N$_slow
+	}
+	else = {
+		set_variable = { name = sr_fl_$N$_slow value = yes }
+	}
+}
+
 # ---- The battle forecast (2026-11-25 design § 5.4) ---------------------------------------------------
 # A fleet power at Earth: its Orbital Battlestation, while its state is held,
 # into the sums sr_fc_sums_earth builds (generated): theirs (SIDE t, local_var

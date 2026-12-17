@@ -24712,3 +24712,23 @@ sr_window_reach_sedna = {
 		if = { limit = { sr_transit_months_sedna <= sr_route_limit_months } value = 1 }
 	}
 }
+
+# ===== World groups (#2061, colony sets) =====
+# The free colonies on a shared world, any scope.
+sr_world_free_count_moon = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_free_shackleton } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_peary } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_tranquility } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_marius_hills } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_daedalus } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_imbrium } add = 1 }
+}
+sr_world_free_count_mars = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_free_valles_marineris } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_olympus_mons } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_hellas_planitia } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_utopia_planitia } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_arcadia_planitia } add = 1 }
+}

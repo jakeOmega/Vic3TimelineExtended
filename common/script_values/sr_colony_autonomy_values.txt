@@ -133,6 +133,10 @@ sr_free_ties_gain_month = { value = 2 }
 sr_free_ties_decay_month = { value = 1 }
 sr_free_ties_full = { value = 100 }
 sr_free_ties_amicable = { value = 50 }
+# A free colony confederation (#2061): a supplier of one member gains this many
+# ties a month with each other member it does not supply (gen_solar_sites._confed_spill), net
+# of the month's decay there.
+sr_confed_ties_month = { value = 1 }
 
 # Trade (Free Colony Trade on the supplier's entry): a unit a this many of the
 # colony's people, shared among its suppliers, at most sr_free_trade_max_units.

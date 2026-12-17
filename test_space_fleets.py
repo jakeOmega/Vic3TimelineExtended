@@ -238,8 +238,8 @@ class FullColoniesGateTest(unittest.TestCase):
         # sr_fleet_set_stance_sgui, § 5.1); 25 with Pursue (sr_fleet_pursue_sgui, § 6)
         # 28 with colony ships' Dispatch and Found (sr_cf_dispatch_mode_sgui,
         # sr_fleet_found_sgui, sr_fleet_found_on_sgui; colony ships Stage 3); 29 with
-        # Disband (sr_fleet_disband_sgui, #2387)
-        self.assertEqual(len(names), 29)
+        # Disband (sr_fleet_disband_sgui, #2387); 30 with Leg Out (sr_fleet_slow_sgui, #2419)
+        self.assertEqual(len(names), 30)
         for name in names:
             with self.subTest(sgui=name):
                 self.assertIn("sr_colonies_full_enabled = yes", _block(sguis, name))

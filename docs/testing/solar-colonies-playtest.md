@@ -2455,3 +2455,25 @@ no self-check. What only the game shows:
    under it.
 4. **The page.** The columns start under the banner; on a world with Terraforming the last module lines are a scroll
    down (the window kept its 860 height).
+
+## Leg Out, the By Hand windows, confederations and colony sets (#2419, #2390, #2061, 2026-12-17)
+
+No self-checks: each reads variables the mod already reads elsewhere. What only the game shows:
+
+1. **Leg Out (#2419).** Under Full Colonies, build a fleet of rapid response alone on chemical rockets. Its page in the
+   Fleets window shows "Leg Out: Fast" under Pursue; a fleet with any other role shows no such button. The destination
+   popup's Ceres or Vesta row shows the fast leg (about 7 months to Ceres). Click it to "Leg Out: Ordinary": the same
+   row now shows the slower leg and its smaller propellant at once, and Go flies that leg. Back at Fast, the fast leg
+   returns. A fleet in flight keeps its leg after a click.
+2. **Next Windows under By Hand (#2390).** Under Full Colonies with propellant depots (Asteroid Mining), set Colony
+   Fleets' Dispatch to By Hand: Next Windows shows "In N months" for a closed destination, never "+X% now", and so does
+   the colony target popup's window cell. Back at Automatic the premium returns. With the fusion torch, Staged in
+   Orbit's hover reads "Fusion torch or antimatter drive: no launch windows."
+3. **A confederation (#2061).** `te_debug_space_race.2` or the console: free two colonies on the Moon (let them go at
+   their self-government demand). Within a month every player in the race gets "The <name>" (one of three names), the
+   Autonomy view shows the confederation's line above the free rows with its hover, and each member's Free in the Solar
+   System list adds "It belongs to the <name>…" on hover. Supply one member: the ties with the other rise 1 a month.
+   Take one back (its petition): the line and the hover's sentence go.
+4. **Colony sets.** Hold all six lunar sites (Cede Colony from an AI, or found them): within a month "One Flag on the
+   Moon" fires once, its picture draws, and the site names read as names, not keys. Each option's modifier shows ten
+   years. Cede one away and take it back: no second event.
