@@ -431,9 +431,13 @@ The AI adopts a policy once the will reaches the threshold, if it has the
 authority and the policy's technology; for Carbon Removal Support it also needs
 a Carbon Conversion Works. It repeals a policy only once the will falls more
 than 15 points below the threshold, or while its authority is negative, and it
-also drops Carbon Removal Support when it has no works. It sets the Capture
-Standard at the highest tier it has the technology for, and raises it as it
-researches the next. It doesn't start Aerosol
+also drops Carbon Removal Support when it has no works. It climbs the Capture
+Standard one tier at a time: Tier I at a will of 55, II at 70 and III at 85,
+each needing its technology, and steps down a tier when the will falls 15 below
+the tier it holds. Because capture is paid at home and helps everyone, a country
+also weighs its own stake: up to 10 points against for a negligible emitter, up
+to 10 for one making a tenth or more of the world's emissions, and 15 more while
+an emissions treaty binds it. It doesn't start Aerosol
 Injection in default or once the haze is as thick as it can get, and stops it in
 default. Between the two it leaves the policy alone, so an election doesn't flip
 policies back and forth.

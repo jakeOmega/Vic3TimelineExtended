@@ -167,6 +167,8 @@ class GwAiPolicyTableTest(unittest.TestCase):
         wants = set(re.findall(r"(?m)^gw_ai_movement_answer_points_(\w+) = \{", _text(VALUES)))
         self.assertEqual(len(wants), 7, wants)
         for p in _policies():
+            if p == "capture_standard":
+                continue   # a tier ladder: test_capture_standard_climbs_one_threshold
             with self.subTest(policy=p):
                 margin = f"gw_ai_base_margin_{p}" if p in wants else f"gw_ai_adopt_margin_{p}"
                 threshold = _body(self.values[margin])
@@ -184,6 +186,27 @@ class GwAiPolicyTableTest(unittest.TestCase):
                     self.assertEqual(subtracted, [margin, "gw_ai_repeal_band", hold])
                 else:
                     self.assertEqual(subtracted, [margin, "gw_ai_repeal_band"])
+
+    def test_capture_standard_climbs_one_threshold(self):
+        """The Capture Standard's tiers share one threshold, written once in its
+        base margin with the free-rider stake; each tier held asks 15 more, and
+        the repeal steps down from the tier in force, a band below it."""
+        base = _body(self.values["gw_ai_base_margin_capture_standard"])
+        self.assertEqual(base["value"][1], "gw_ai_will_capture_standard")
+        self.assertEqual(int(base["subtract"][1]), 55)
+        self.assertEqual(base["add"][1], "gw_ai_capture_standard_stake")
+        adopt = _body(self.values["gw_ai_adopt_margin_capture_standard"])
+        self.assertEqual(adopt["value"][1], "gw_ai_base_margin_capture_standard")
+        repeal = _body(self.values["gw_ai_repeal_margin_capture_standard"])
+        self.assertEqual(repeal["value"][1], "0")
+        self.assertEqual([s[1] for s in _items(repeal["subtract"])],
+                         ["gw_ai_base_margin_capture_standard", "gw_ai_repeal_band"])
+        text = _text(VALUES)
+        step = r"value = gw_ai_capture_standard_held{} multiply = 15"
+        self.assertRegex(_top_level_block(text, "gw_ai_adopt_margin_capture_standard"),
+                         r"subtract = \{ " + step.format("") + r" \}")
+        self.assertRegex(_top_level_block(text, "gw_ai_repeal_margin_capture_standard"),
+                         r"add = \{ " + step.format(" subtract = 1") + r" \}")
 
     def test_each_will_is_the_shared_core_plus_every_signal(self):
         for p in _policies():

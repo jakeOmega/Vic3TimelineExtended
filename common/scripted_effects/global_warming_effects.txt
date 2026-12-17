@@ -800,18 +800,34 @@ gw_effect_remove_capture_standard = {
 	}
 }
 
-# The AI's adopt: the highest tier it has the technology for.
+# The AI's adopt: one tier up (gw_possible_capture_standard checks its
+# technology), and its repeal one tier down. Each tier asks more of its will
+# (global_warming_ai_values.txt), so it climbs only as far as it is willing.
 gw_effect_capture_standard = {
 	if = {
-		limit = { has_technology_researched = modern_material_science }
-		gw_effect_capture_standard_3 = yes
+		limit = { has_law = law_type:law_capture_standard_none }
+		gw_effect_capture_standard_1 = yes
 	}
 	else_if = {
-		limit = { has_technology_researched = carbon_capture_and_storage }
+		limit = { has_law = law_type:law_capture_standard_1 }
 		gw_effect_capture_standard_2 = yes
 	}
 	else = {
+		gw_effect_capture_standard_3 = yes
+	}
+}
+
+gw_effect_lower_capture_standard = {
+	if = {
+		limit = { has_law = law_type:law_capture_standard_3 }
+		gw_effect_capture_standard_2 = yes
+	}
+	else_if = {
+		limit = { has_law = law_type:law_capture_standard_2 }
 		gw_effect_capture_standard_1 = yes
+	}
+	else = {
+		gw_effect_remove_capture_standard = yes
 	}
 }
 
