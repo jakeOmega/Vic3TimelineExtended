@@ -1,0 +1,91 @@
+﻿### Private Actors' holdings as text icons, for the grant popup's ceiling rows (gen_private_actors.py,
+### PV_ROW_GROUPS): the figure, the holding's icon, then its concept, as vanilla writes @aut! before Authority.
+texticon = {
+	icon = te_pa_open
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
+texticon = {
+	icon = te_pa_cells
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/ohold_cell.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
+texticon = {
+	icon = te_pa_arm
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/ohold_arm.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
+texticon = {
+	icon = te_pa_press
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/hold_press.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
+texticon = {
+	icon = te_pa_found
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/hold_foundation.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
+texticon = {
+	icon = te_pa_lab
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/hold_lab.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
+texticon = {
+	icon = te_pa_reg
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/hold_regulator.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
+texticon = {
+	icon = te_pa_cartel
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/hold_cartel.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}
+
+texticon = {
+	icon = te_pa_cn
+	iconsize = {
+		texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+	}
+}

@@ -531,6 +531,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_justice TO = te_pa_r_crim_ht_justice }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_turf TO = te_pa_r_crim_ht_turf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_armed TO = te_pa_r_crim_ht_armed }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_griev TO = te_pa_r_crim_ht_griev }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_low TO = te_pa_r_crim_ht_low }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_pv TO = te_pa_r_crim_ht_pv }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_aim TO = te_pa_r_crim_aim }
@@ -644,7 +645,7 @@ te_crim_row_term = {
 # Ledger 864 grows Organized, 865 arms itself, 866 falls back to a loose ring, 867 lays down its guns; 868 to 871 its
 # new aim (867 + the aim: 1 Expand the Market, 2 Capture Enforcement, 3 Extort and Infiltrate, 4 Lay Low).
 # Fields (network): te_crim_stage (1-3), te_crim_cap with te_crim_cap_hold and te_crim_cap_stand, te_crim_heat with
-# its target's terms te_crim_ht_cen, _police, _justice, _turf, _armed, _low; te_crim_aim with the scores
+# its target's terms te_crim_ht_cen, _police, _justice, _turf, _armed, _griev, _low, _pv; te_crim_aim with the scores
 # te_crim_as1..4; the holdings te_pa_crk, te_pa_cpl, te_pa_cen, te_pa_cbo with the strength module's figures.
 
 # Container actor scope, a network, te_pa_ca_turn's mark (scope:te_pa_home its country): Heat moves toward its target,
@@ -674,6 +675,7 @@ te_crim_turn = {
 	set_variable = { name = te_crim_ht_justice value = te_crim_ht_justice_value }
 	set_variable = { name = te_crim_ht_turf value = te_crim_ht_turf_value }
 	set_variable = { name = te_crim_ht_armed value = te_crim_ht_armed_value }
+	set_variable = { name = te_crim_ht_griev value = te_crim_ht_griev_value }
 	set_variable = { name = te_crim_ht_low value = te_crim_ht_low_value }
 	set_variable = { name = te_crim_ht_pv value = te_crim_ht_pv_value }
 	set_variable = { name = te_crim_ht_target value = te_crim_heat_target }
