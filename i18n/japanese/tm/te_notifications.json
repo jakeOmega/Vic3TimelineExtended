@@ -1,0 +1,1614 @@
+{
+ "alert_sr_colony_demand_ahead_action": {
+  "en": "$je_space_race_widget_cv_autonomy$ view of $je_space_race_widget_colonies_header$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
+  "ja": "$te_systems_window_title$ウィンドウの$te_window_tab_space_race$タブにある$je_space_race_widget_colonies_header$の$je_space_race_widget_cv_autonomy$ビュー"
+ },
+ "alert_sr_module_queue_empty_action": {
+  "en": "$je_space_race_widget_cv_modules$ view of $je_space_race_widget_colonies_header$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
+  "ja": "$te_systems_window_title$ウィンドウの$te_window_tab_space_race$タブにある$je_space_race_widget_colonies_header$の$je_space_race_widget_cv_modules$ビュー"
+ },
+ "alert_te_pa_move_abroad_action": {
+  "en": "$te_pa_system_name$ tab of the Timeline Extended window",
+  "ja": "Timeline Extendedウィンドウの$te_pa_system_name$タブ"
+ },
+ "alert_te_pa_move_pending_action": {
+  "en": "$te_pa_system_name$ window on the firm's page",
+  "ja": "会社のページにある$te_pa_system_name$ウィンドウ"
+ },
+ "alert_te_pa_org_pt_pending_action": {
+  "en": "$te_pa_system_name$ window on the organization's page",
+  "ja": "組織のページにある$te_pa_system_name$ウィンドウ"
+ },
+ "notification_arms_race_pressure_name": {
+  "en": "Arms Race Pressure",
+  "ja": "軍拡競争の圧力"
+ },
+ "notification_banking_overdraft_lift_notice_name": {
+  "en": "Intervention Budget Overdrawn",
+  "ja": "介入予算の超過"
+ },
+ "notification_colonial_ceasefire_granted_notice_name": {
+  "en": "Ceasefire and Independence",
+  "ja": "停戦と独立"
+ },
+ "notification_colonial_crackdown_begun_notice_name": {
+  "en": "Crackdown Begun",
+  "ja": "弾圧の開始"
+ },
+ "notification_colonial_independence_granted_notice_desc": {
+  "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has granted us independence.",
+  "ja": "[SCOPE.sCountry('decol_colonial_power').GetName]は我が国の独立を認めました。"
+ },
+ "notification_colonial_independence_granted_notice_name": {
+  "en": "Independence Granted",
+  "ja": "独立化"
+ },
+ "notification_colonial_negotiations_started_notice_name": {
+  "en": "Autonomy Talks Opened",
+  "ja": "自治交渉の開始"
+ },
+ "notification_colonial_neocolonial_reforms_notice_name": {
+  "en": "Reforms With Strings Attached",
+  "ja": "条件付きの改革"
+ },
+ "notification_colonial_neocolonial_terms_notice_name": {
+  "en": "Independence With Strings Attached",
+  "ja": "条件付きの独立"
+ },
+ "notification_colonial_reparations_paid_notice_name": {
+  "en": "Reparations Paid",
+  "ja": "賠償金の支払い"
+ },
+ "notification_colonial_reparations_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('reparations_payer').GetName] has refused our demand for colonial reparations.",
+  "ja": "[SCOPE.sCountry('reparations_payer').GetName]は植民地賠償を求める我が国の要求を拒否しました。"
+ },
+ "notification_colonial_reparations_refused_notice_name": {
+  "en": "Reparations Refused",
+  "ja": "賠償の拒否"
+ },
+ "notification_counter_propaganda_backlash_name": {
+  "en": "Propaganda Countered",
+  "ja": "プロパガンダへの反撃"
+ },
+ "notification_covert_backlash_public_notice_name": {
+  "en": "Anger at Foreign Friends",
+  "ja": "外国の友好国への怒り"
+ },
+ "notification_covert_catch_watched_notice_name": {
+  "en": "Foreign Operation Watched",
+  "ja": "外国の工作を監視中"
+ },
+ "notification_covert_exposure_expelled_notice_name": {
+  "en": "Operation Exposed, Diplomats Expelled",
+  "ja": "工作が露見、外交官が追放されました"
+ },
+ "notification_covert_exposure_repeat_notice_name": {
+  "en": "Another Operation Exposed",
+  "ja": "またも工作が露見"
+ },
+ "notification_covert_exposure_shored_notice_name": {
+  "en": "Operation Exposed",
+  "ja": "工作の露見"
+ },
+ "notification_covert_exposure_turned_notice_name": {
+  "en": "Operation Exposed and Turned",
+  "ja": "工作が露見し、逆用される"
+ },
+ "notification_covert_severe_exposure_notice_name": {
+  "en": "Foreign Subversion Exposed",
+  "ja": "外国による破壊工作の露見"
+ },
+ "notification_decentralized_claims_renounced_name": {
+  "en": "Colonial Claims Renounced",
+  "ja": "植民地の領有権主張の放棄"
+ },
+ "notification_decol_border_claim_pressed_notice_name": {
+  "en": "A Claim on Our Border",
+  "ja": "国境をめぐる要求"
+ },
+ "notification_decol_border_mediation_lost_notice_name": {
+  "en": "The Mediators Find Against Us",
+  "ja": "調停者は我が国に不利な裁定"
+ },
+ "notification_decol_border_mediation_split_notice_name": {
+  "en": "The Border Is Mediated",
+  "ja": "国境の調停"
+ },
+ "notification_decol_border_mediation_won_notice_name": {
+  "en": "The Mediators Find for Us",
+  "ja": "調停者は我が国に有利な裁定"
+ },
+ "notification_decol_collapse_aftershock_notice_name": {
+  "en": "Our Overlord's Empire Collapses",
+  "ja": "宗主国の帝国が崩壊"
+ },
+ "notification_decol_iw_accords_notice_name": {
+  "en": "The Accords Are Agreed",
+  "ja": "協定の合意"
+ },
+ "notification_decol_iw_allied_arms_notice_name": {
+  "en": "Arms from a Friend",
+  "ja": "友好国からの武器"
+ },
+ "notification_decol_iw_intervention_notice_name": {
+  "en": "A Great Power Intervenes",
+  "ja": "列強の介入"
+ },
+ "notification_decol_iw_rebels_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('decol_iw_side_taker').GetName] is arming the rebels we are fighting.",
+  "ja": "[SCOPE.sCountry('decol_iw_side_taker').GetName]は我が国が戦っている反乱勢力に武器を供与しています。"
+ },
+ "notification_decol_iw_rebels_armed_notice_name": {
+  "en": "Foreign Arms for the Rebels",
+  "ja": "反乱勢力への外国の武器"
+ },
+ "notification_decol_iw_talks_opened_notice_desc": {
+  "en": "[SCOPE.sCountry('decol_iw_talks_metropole').GetName] has opened talks to end the war.",
+  "ja": "[SCOPE.sCountry('decol_iw_talks_metropole').GetName]は戦争を終結させる協議を開始しました。"
+ },
+ "notification_decol_iw_talks_opened_notice_name": {
+  "en": "Talks Begin",
+  "ja": "協議の開始"
+ },
+ "notification_decol_iw_war_begins_notice_name": {
+  "en": "A War of Independence",
+  "ja": "独立戦争"
+ },
+ "notification_decol_iw_war_begins_rebels_notice_name": {
+  "en": "They Have Sent the Army",
+  "ja": "軍が派遣された"
+ },
+ "notification_decol_iw_war_ends_notice_name": {
+  "en": "A War of Independence Ends",
+  "ja": "独立戦争の終結"
+ },
+ "notification_decol_iw_war_unstarted_notice_name": {
+  "en": "No War Came",
+  "ja": "戦争は起きなかった"
+ },
+ "notification_decol_iw_war_won_rebels_notice_name": {
+  "en": "Independence Won",
+  "ja": "独立の勝ち取り"
+ },
+ "notification_decol_liberation_contagion_notice_name": {
+  "en": "Independence Spreads",
+  "ja": "独立の波及"
+ },
+ "notification_decol_truce_proposal_accepted_notice_name": {
+  "en": "Truce Accepted",
+  "ja": "停戦協定の受諾"
+ },
+ "notification_decol_truce_proposal_declined_notice_desc": {
+  "en": "[SCOPE.sCountry('truce_responder').GetName] has refused our offer of a five-year truce.",
+  "ja": "[SCOPE.sCountry('truce_responder').GetName]は5年間の停戦協定を結ぶ我が国の提案を拒否しました。"
+ },
+ "notification_decol_truce_proposal_declined_notice_name": {
+  "en": "Truce Refused",
+  "ja": "停戦協定の拒否"
+ },
+ "notification_espionage_agent_quietly_exposed_name": {
+  "en": "Agent Exchanged",
+  "ja": "工作員の交換"
+ },
+ "notification_former_colony_ties_declined_notice_desc": {
+  "en": "[SCOPE.sCountry('ties_former_overlord').GetName] has turned down our proposal for closer ties.",
+  "ja": "[SCOPE.sCountry('ties_former_overlord').GetName]は関係強化を求める我が国の提案を断りました。"
+ },
+ "notification_former_colony_ties_declined_notice_name": {
+  "en": "Overture Rebuffed",
+  "ja": "働きかけの拒絶"
+ },
+ "notification_former_colony_ties_welcomed_notice_desc": {
+  "en": "[SCOPE.sCountry('ties_former_overlord').GetName] has welcomed our proposal for closer ties.",
+  "ja": "[SCOPE.sCountry('ties_former_overlord').GetName]は関係強化を求める我が国の提案を歓迎しました。"
+ },
+ "notification_former_colony_ties_welcomed_notice_name": {
+  "en": "Closer Ties Welcomed",
+  "ja": "関係強化の歓迎"
+ },
+ "notification_gp_condemnation_reforms_announced_notice_name": {
+  "en": "Colonial Reforms Announced",
+  "ja": "植民地改革の発表"
+ },
+ "notification_gp_condemnation_rejected_notice_name": {
+  "en": "Condemnation Rejected",
+  "ja": "非難の拒否"
+ },
+ "notification_gp_intervention_condemned_notice_name": {
+  "en": "Our Intervention Condemned",
+  "ja": "我が国の介入への非難"
+ },
+ "notification_gp_intervention_target_notice_name": {
+  "en": "Foreign Troops Land",
+  "ja": "外国軍の上陸"
+ },
+ "notification_gp_support_accepted_notice_name": {
+  "en": "A Colonial Power Stands With Us",
+  "ja": "植民地国家が我が国を支持"
+ },
+ "notification_gp_support_declined_notice_name": {
+  "en": "A Colonial Power Keeps Its Distance",
+  "ja": "植民地国家が距離を置く"
+ },
+ "notification_headlines_nd_icbms_fielded_name": {
+  "en": "#b THE FIRST INTERCONTINENTAL MISSILES ARE DEPLOYED #!",
+  "ja": "#b 初の大陸間ミサイルが配備される#!"
+ },
+ "notification_headlines_nd_subs_fielded_name": {
+  "en": "#b THE FIRST MISSILE SUBMARINES PUT TO SEA #!",
+  "ja": "#b 初のミサイル潜水艦が出航#!"
+ },
+ "notification_headlines_tech_ICBMs_name": {
+  "en": "#b ROCKETS NOW CAPABLE OF STRIKING ACROSS CONTINENTS #!",
+  "ja": "#b ロケットが大陸を越えて攻撃可能に#!"
+ },
+ "notification_headlines_tech_LGBTQ_rights_movement_name": {
+  "en": "#b CALLS FOR EQUALITY AND ACCEPTANCE GROW #!",
+  "ja": "#b 平等と受容を求める声が高まる#!"
+ },
+ "notification_headlines_tech_abyssal_plain_mining_name": {
+  "en": "#b MINING THE OCEAN FLOOR FOR RARE RESOURCES #!",
+  "ja": "#b 海底の希少資源を採掘#!"
+ },
+ "notification_headlines_tech_additive_manufacturing_name": {
+  "en": "#b MANUFACTURING REVOLUTION: 'PRINTING' SOLID OBJECTS #!",
+  "ja": "#b 製造業に革命：固体を「印刷」#!"
+ },
+ "notification_headlines_tech_advanced_agricultural_statistics_name": {
+  "en": "#b FARMING BY THE NUMBERS PROMISES RECORD HARVESTS #!",
+  "ja": "#b 数字で行う農業、記録的豊作を約束#!"
+ },
+ "notification_headlines_tech_advanced_assembly_lines_name": {
+  "en": "#b FACTORIES ADOPT 'JUST-IN-TIME' PRODUCTION #!",
+  "ja": "#b 工場が「ジャストインタイム」生産を採用#!"
+ },
+ "notification_headlines_tech_advanced_body_armor_name": {
+  "en": "#b NEW COMPOSITE ARMOR INCREASES SOLDIER SURVIVABILITY #!",
+  "ja": "#b 新型複合装甲で兵士の生存率が向上#!"
+ },
+ "notification_headlines_tech_advanced_materials_armor_name": {
+  "en": "#b NEXT-GEN ARMOR MAKES VEHICLES MORE RESILIENT #!",
+  "ja": "#b 次世代装甲で車両の耐久力が向上#!"
+ },
+ "notification_headlines_tech_advanced_military_aircraft_name": {
+  "en": "#b NEW GENERATION OF JETS DOMINATES THE SKIES #!",
+  "ja": "#b 新世代のジェット機が空を支配#!"
+ },
+ "notification_headlines_tech_advanced_nanofabrication_name": {
+  "en": "#b BUILDING AT THE ATOMIC LEVEL NOW POSSIBLE #!",
+  "ja": "#b 原子レベルでの組み立てが可能に#!"
+ },
+ "notification_headlines_tech_advanced_structural_engineering_name": {
+  "en": "#b STRONGER, LIGHTER, BETTER: THE FUTURE OF CONSTRUCTION #!",
+  "ja": "#b より強く、より軽く、より優れて：建設の未来#!"
+ },
+ "notification_headlines_tech_advanced_submarine_technology_name": {
+  "en": "#b SILENT HUNTERS PROWL THE DEEP #!",
+  "ja": "#b 静かなる狩人が深海を徘徊#!"
+ },
+ "notification_headlines_tech_advanced_workflow_optimization_name": {
+  "en": "#b DATA-DRIVEN EFFICIENCY SWEEPS INDUSTRIES #!",
+  "ja": "#b データ主導の効率化が産業界を席巻#!"
+ },
+ "notification_headlines_tech_aluminum_mass_production_name": {
+  "en": "#b FORMER 'JEWELRY METAL' NOW PLENTIFUL #!",
+  "ja": "#b かつての「宝飾用金属」が大量供給に#!"
+ },
+ "notification_headlines_tech_animation_name": {
+  "en": "#b DRAWINGS THAT MOVE DELIGHT AUDIENCES #!",
+  "ja": "#b 動く絵が観客を魅了#!"
+ },
+ "notification_headlines_tech_anti_sub_warfare_name": {
+  "en": "#b NEW TACTICS TO COUNTER UNDERSEA MENACE #!",
+  "ja": "#b 海中の脅威に対抗する新戦術#!"
+ },
+ "notification_headlines_tech_anti_war_movement_name": {
+  "en": "#b THOUSANDS MARCH, DEMANDING 'PEACE NOW!' #!",
+  "ja": "#b 数千人が行進し「今こそ平和を！」と訴える#!"
+ },
+ "notification_headlines_tech_antibiotic_mass_production_name": {
+  "en": "#b 'WONDER DRUGS' NOW WIDELY AVAILABLE #!",
+  "ja": "#b 「特効薬」が広く行き渡る#!"
+ },
+ "notification_headlines_tech_antimatter_production_name": {
+  "en": "#b EXOTIC MATTER UNLOCKS UNPRECEDENTED ENERGY #!",
+  "ja": "#b 未知の物質が前例のないエネルギーを解き放つ#!"
+ },
+ "notification_headlines_tech_art_deco_architecture_name": {
+  "en": "#b SLEEK LINES AND BOLD SHAPES DEFINE MODERN CITIES #!",
+  "ja": "#b 洗練された線と大胆な形が近代都市を彩る#!"
+ },
+ "notification_headlines_tech_artificial_intelligence_name": {
+  "en": "#b A 'THINKING MACHINE' IS BORN #!",
+  "ja": "#b 「考える機械」の誕生#!"
+ },
+ "notification_headlines_tech_asteroid_mining_name": {
+  "en": "#b A GOLD RUSH IN THE HEAVENS #!",
+  "ja": "#b 天空のゴールドラッシュ#!"
+ },
+ "notification_headlines_tech_augmented_reality_warfare_name": {
+  "en": "#b DIGITAL OVERLAYS ENHANCE THE MODERN BATTLEFIELD #!",
+  "ja": "#b デジタル情報の重ね合わせが現代の戦場を強化#!"
+ },
+ "notification_headlines_tech_automated_surveillance_name": {
+  "en": "#b THE UNBLINKING EYE: SURVEILLANCE GOES AUTOMATIC #!",
+  "ja": "#b まばたかぬ目：監視が自動化へ#!"
+ },
+ "notification_headlines_tech_autonomous_vehicles_name": {
+  "en": "#b CARS THAT DRIVE THEMSELVES HIT THE ROAD #!",
+  "ja": "#b 自動運転車が道路に登場#!"
+ },
+ "notification_headlines_tech_barcodes_and_scanners_name": {
+  "en": "#b BLACK AND WHITE LINES TRANSFORM RETAIL #!",
+  "ja": "#b 白黒の線が小売業を一変させる#!"
+ },
+ "notification_headlines_tech_bergius_process_name": {
+  "en": "#b SYNTHETIC FUEL FROM COAL ANNOUNCED #!",
+  "ja": "#b 石炭からの合成燃料を発表#!"
+ },
+ "notification_headlines_tech_bioenhanced_soldiers_name": {
+  "en": "#b HUMAN AUGMENTATION ENTERS MILITARY REALM #!",
+  "ja": "#b 人間拡張が軍事分野に進出#!"
+ },
+ "notification_headlines_tech_biohacking_and_human_augmentation_name": {
+  "en": "#b BEYOND HUMAN: THE AUGMENTATION DEBATE #!",
+  "ja": "#b 人間を超えて：人間拡張をめぐる議論#!"
+ },
+ "notification_headlines_tech_biological_immortality_name": {
+  "en": "#b SCIENTISTS CLAIM TO HAVE HALTED AGING #!",
+  "ja": "#b 科学者ら、老化の停止に成功と主張#!"
+ },
+ "notification_headlines_tech_biotechnology_name": {
+  "en": "#b PRECISION GENE-EDITING TOOLS DEVELOPED #!",
+  "ja": "#b 精密な遺伝子編集技術が開発される#!"
+ },
+ "notification_headlines_tech_bombing_aircraft_name": {
+  "en": "#b CITIES NOW VULNERABLE TO AERIAL ATTACK #!",
+  "ja": "#b 都市が空爆の脅威にさらされる#!"
+ },
+ "notification_headlines_tech_brain_computer_interfaces_name": {
+  "en": "#b DIRECT LINK BETWEEN BRAIN AND MACHINE ACHIEVED #!",
+  "ja": "#b 脳と機械の直接接続を実現#!"
+ },
+ "notification_headlines_tech_cellular_networks_name": {
+  "en": "#b PHONE CALLS UNTETHERED FROM WIRES #!",
+  "ja": "#b 電話が電線から解放される#!"
+ },
+ "notification_headlines_tech_civil_rights_movement_name": {
+  "en": "#b MARCHES FOR CIVIL RIGHTS CHALLENGE STATUS QUO #!",
+  "ja": "#b 公民権を求める行進が今の状況に挑む#!"
+ },
+ "notification_headlines_tech_clean_energy_technologies_name": {
+  "en": "#b POWER FROM THE SUN AND WIND GROWS #!",
+  "ja": "#b 太陽光と風力による発電が拡大#!"
+ },
+ "notification_headlines_tech_cloud_computing_name": {
+  "en": "#b DATA 'IN THE CLOUD' TRANSFORMS TECH #!",
+  "ja": "#b データを「クラウド」に置く時代、技術が一変#!"
+ },
+ "notification_headlines_tech_combined_arms_name": {
+  "en": "#b NEW DOCTRINE SYNCHRONIZES MILITARY FORCES #!",
+  "ja": "#b 新ドクトリンが軍の諸兵科を連携させる#!"
+ },
+ "notification_headlines_tech_commercial_aviation_name": {
+  "en": "#b AIR TRAVEL SHRINKS THE GLOBE #!",
+  "ja": "#b 空の旅が世界を狭くする#!"
+ },
+ "notification_headlines_tech_compact_fusion_reactors_name": {
+  "en": "#b FUSION POWER IN A SMALLER PACKAGE #!",
+  "ja": "#b 核融合発電がより小さな形に#!"
+ },
+ "notification_headlines_tech_computer_aided_design_name": {
+  "en": "#b DIGITAL BLUEPRINTS REVOLUTIONIZE ENGINEERING #!",
+  "ja": "#b デジタル設計図が工学に革命をもたらす#!"
+ },
+ "notification_headlines_tech_computer_networks_name": {
+  "en": "#b COMPUTERS BEGIN TO 'TALK' TO ONE ANOTHER #!",
+  "ja": "#b コンピュータ同士が「会話」を始める#!"
+ },
+ "notification_headlines_tech_computing_machines_name": {
+  "en": "#b 'ELECTRONIC BRAINS' TACKLE COMPLEX CALCULATIONS #!",
+  "ja": "#b 「電子頭脳」が複雑な計算に挑む#!"
+ },
+ "notification_headlines_tech_consumer_credit_name": {
+  "en": "#b 'BUY NOW, PAY LATER' FUELS ECONOMIC GROWTH #!",
+  "ja": "#b 「今買って、後で払う」が経済成長を後押し#!"
+ },
+ "notification_headlines_tech_containerization_name": {
+  "en": "#b THE SIMPLE BOX THAT CHANGED GLOBAL TRADE #!",
+  "ja": "#b 世界の貿易を変えた単純な箱#!"
+ },
+ "notification_headlines_tech_contraceptive_pill_name": {
+  "en": "#b 'THE PILL' SPARKS SOCIAL REVOLUTION #!",
+  "ja": "#b 「ピル」が社会革命の火種に#!"
+ },
+ "notification_headlines_tech_cryptography_name": {
+  "en": "#b THE SECRET WAR OF CODES AND CIPHERS #!",
+  "ja": "#b 暗号と符号をめぐる秘密の戦い#!"
+ },
+ "notification_headlines_tech_cyber_warfare_name": {
+  "en": "#b CONFLICT MOVES TO THE DIGITAL REALM #!",
+  "ja": "#b 紛争がデジタル領域へ#!"
+ },
+ "notification_headlines_tech_cybersecurity_name": {
+  "en": "#b DIGITAL FORTRESSES GUARD AGAINST NEW THREATS #!",
+  "ja": "#b デジタルの要塞が新たな脅威を防ぐ#!"
+ },
+ "notification_headlines_tech_decline_of_organized_religion_name": {
+  "en": "#b RISE OF SECULARISM NOTED IN NEW SURVEYS #!",
+  "ja": "#b 新たな調査で世俗化の台頭が明らかに#!"
+ },
+ "notification_headlines_tech_decolonization_name": {
+  "en": "#b THE AGE OF EMPIRE ENDS, NEW NATIONS EMERGE #!",
+  "ja": "#b 帝国の時代が終わり、新たな国々が誕生#!"
+ },
+ "notification_headlines_tech_digital_education_name": {
+  "en": "#b THE CLASSROOM OF THE FUTURE IS ONLINE #!",
+  "ja": "#b 未来の教室はオンラインに#!"
+ },
+ "notification_headlines_tech_digital_entertainment_name": {
+  "en": "#b ON-DEMAND ENTERTAINMENT RESHAPES LEISURE #!",
+  "ja": "#b オンデマンドの娯楽が余暇を一変させる#!"
+ },
+ "notification_headlines_tech_digital_telecommunications_name": {
+  "en": "#b CLEARER CALLS, FASTER DATA WITH DIGITAL #!",
+  "ja": "#b デジタル化で通話は鮮明に、通信は高速に#!"
+ },
+ "notification_headlines_tech_directed_energy_defenses_name": {
+  "en": "#b LASERS TO FORM DEFENSIVE SHIELD #!",
+  "ja": "#b レーザーが防御の盾を形成#!"
+ },
+ "notification_headlines_tech_directed_energy_weapons_name": {
+  "en": "#b 'RAY GUNS' NO LONGER SCIENCE FICTION #!",
+  "ja": "#b 「光線銃」はもはやSFではない#!"
+ },
+ "notification_headlines_tech_early_nanotechnology_name": {
+  "en": "#b SCIENCE OF THE SMALL PROMISES BIG FUTURE #!",
+  "ja": "#b 微小の科学が大いなる未来を約束#!"
+ },
+ "notification_headlines_tech_electronic_warfare_name": {
+  "en": "#b THE INVISIBLE WAR OF THE AIRWAVES #!",
+  "ja": "#b 電波をめぐる見えない戦い#!"
+ },
+ "notification_headlines_tech_environmental_movement_name": {
+  "en": "#b A GREEN WAVE: ACTIVISTS DEMAND PLANET'S PROTECTION #!",
+  "ja": "#b 緑の波：活動家が地球の保護を要求#!"
+ },
+ "notification_headlines_tech_fiber_optics_name": {
+  "en": "#b MESSAGES SENT AT THE SPEED OF LIGHT #!",
+  "ja": "#b 光の速さでメッセージが届く#!"
+ },
+ "notification_headlines_tech_fluorescent_lamps_name": {
+  "en": "#b EFFICIENT NEW LAMPS BRIGHTEN CITIES #!",
+  "ja": "#b 効率的な新型ランプが都市を明るく照らす#!"
+ },
+ "notification_headlines_tech_fusion_batteries_name": {
+  "en": "#b THE BATTERY THAT NEVER DIES? #!",
+  "ja": "#b 決して尽きない電池？#!"
+ },
+ "notification_headlines_tech_fusion_power_name": {
+  "en": "#b HARNESSING THE POWER OF A STAR #!",
+  "ja": "#b 星の力を手中に#!"
+ },
+ "notification_headlines_tech_generative_ai_name": {
+  "en": "#b AI LEARNS TO CREATE ART, MUSIC, AND MORE #!",
+  "ja": "#b AIが芸術や音楽などの創作を学ぶ#!"
+ },
+ "notification_headlines_tech_genetic_engineering_name": {
+  "en": "#b REWRITING THE BOOK OF LIFE #!",
+  "ja": "#b 生命の書の書き換え#!"
+ },
+ "notification_headlines_tech_globalization_name": {
+  "en": "#b A TRULY INTERCONNECTED WORLD #!",
+  "ja": "#b 真につながった世界#!"
+ },
+ "notification_headlines_tech_green_revolution_name": {
+  "en": "#b NEW FARMING TECHNIQUES TO FEED THE WORLD #!",
+  "ja": "#b 世界を養う新たな農法#!"
+ },
+ "notification_headlines_tech_guided_missiles_name": {
+  "en": "#b 'SMART' MISSILES CAN NOW FIND THEIR OWN TARGETS #!",
+  "ja": "#b 「スマート」ミサイルが自ら目標を発見#!"
+ },
+ "notification_headlines_tech_hydraulic_fracturing_name": {
+  "en": "#b 'FRACKING' UNLOCKS VAST ENERGY RESERVES #!",
+  "ja": "#b 「フラッキング」が膨大なエネルギー埋蔵量を解放#!"
+ },
+ "notification_headlines_tech_hypersonic_weapons_name": {
+  "en": "#b NEW WEAPONS CAN TRAVEL FASTER THAN SOUND #!",
+  "ja": "#b 音速を超えて飛ぶ新兵器#!"
+ },
+ "notification_headlines_tech_inertial_navigation_systems_name": {
+  "en": "#b NAVIGATE ANYWHERE WITHOUT EXTERNAL SIGNALS #!",
+  "ja": "#b 外部信号なしでどこへでも航行#!"
+ },
+ "notification_headlines_tech_infrared_night_vision_name": {
+  "en": "#b TECHNOLOGY TURNS NIGHT INTO DAY #!",
+  "ja": "#b 技術が夜を昼に変える#!"
+ },
+ "notification_headlines_tech_integrated_circuits_name": {
+  "en": "#b AN ENTIRE CIRCUIT ON A TINY CHIP #!",
+  "ja": "#b 小さなチップに回路のすべてを#!"
+ },
+ "notification_headlines_tech_intergovernmental_organizations_name": {
+  "en": "#b NATIONS UNITE FOR GLOBAL COOPERATION #!",
+  "ja": "#b 国々が団結し世界的協力へ#!"
+ },
+ "notification_headlines_tech_isoprene_name": {
+  "en": "#b SYNTHETIC RUBBER PRODUCTION SOARS #!",
+  "ja": "#b 合成ゴムの生産が急増#!"
+ },
+ "notification_headlines_tech_jadc2_name": {
+  "en": "#b ALL FORCES CONNECTED IN NEW BATTLE NETWORK #!",
+  "ja": "#b 全軍が新たな戦闘ネットワークで接続#!"
+ },
+ "notification_headlines_tech_jet_engine_technology_name": {
+  "en": "#b THE JET AGE HAS ARRIVED #!",
+  "ja": "#b ジェット時代の到来#!"
+ },
+ "notification_headlines_tech_keynesian_economics_name": {
+  "en": "#b GOVERNMENT SPENDING TO TACKLE ECONOMIC CRISIS #!",
+  "ja": "#b 経済危機に立ち向かう政府支出#!"
+ },
+ "notification_headlines_tech_knowledge_economy_name": {
+  "en": "#b IDEAS, NOT IRON, NOW DRIVE THE ECONOMY #!",
+  "ja": "#b 経済を動かすのは鉄ではなく発想#!"
+ },
+ "notification_headlines_tech_laser_technology_name": {
+  "en": "#b THE POWERFUL BEAM OF LIGHT WITH ENDLESS USES #!",
+  "ja": "#b 無限の用途を持つ強力な光線#!"
+ },
+ "notification_headlines_tech_mainframe_computers_name": {
+  "en": "#b 'BIG IRON' COMPUTERS POWER MODERN INDUSTRY #!",
+  "ja": "#b 「ビッグアイアン」が近代産業を支える#!"
+ },
+ "notification_headlines_tech_marketing_research_name": {
+  "en": "#b SCIENCE OF SELLING: WHAT DO CONSUMERS WANT? #!",
+  "ja": "#b 販売の科学：消費者は何を求めているのか？#!"
+ },
+ "notification_headlines_tech_mass_media_name": {
+  "en": "#b RADIO, TV, AND NEWSPAPERS SHAPE PUBLIC OPINION #!",
+  "ja": "#b ラジオ、テレビ、新聞が世論を形づくる#!"
+ },
+ "notification_headlines_tech_mental_health_awareness_name": {
+  "en": "#b STIGMA AROUND MENTAL HEALTH BEGINS TO FADE #!",
+  "ja": "#b 心の健康への偏見が薄れ始める#!"
+ },
+ "notification_headlines_tech_microprocessor_name": {
+  "en": "#b A COMPUTER ON A SINGLE CHIP #!",
+  "ja": "#b 1個のチップにコンピュータを#!"
+ },
+ "notification_headlines_tech_military_grade_cybersecurity_name": {
+  "en": "#b DIGITAL WARFARE DEMANDS DIGITAL DEFENSES #!",
+  "ja": "#b デジタル戦にはデジタルの防御が必要#!"
+ },
+ "notification_headlines_tech_mind_backups_name": {
+  "en": "#b DIGITAL IMMORTALITY MAY SOON BE POSSIBLE #!",
+  "ja": "#b デジタルの不死がまもなく可能に#!"
+ },
+ "notification_headlines_tech_missile_defense_systems_name": {
+  "en": "#b DEFENSE SHIELD AGAINST MISSILES DEVELOPED #!",
+  "ja": "#b ミサイルに対する防御の盾を開発#!"
+ },
+ "notification_headlines_tech_modern_automotive_technology_name": {
+  "en": "#b MODERN AUTOMOBILES OFFER COMFORT AND RELIABILITY #!",
+  "ja": "#b 現代の自動車が快適さと信頼性を提供#!"
+ },
+ "notification_headlines_tech_modern_chemical_processes_name": {
+  "en": "#b CHEMICAL INDUSTRY REVOLUTIONIZED #!",
+  "ja": "#b 化学産業に革命#!"
+ },
+ "notification_headlines_tech_modern_management_techniques_name": {
+  "en": "#b 'SCIENTIFIC MANAGEMENT' BOOSTS PRODUCTIVITY #!",
+  "ja": "#b 「科学的管理法」が生産性を押し上げる#!"
+ },
+ "notification_headlines_tech_modern_material_science_name": {
+  "en": "#b 'WONDER MATERIALS' TO CHANGE THE FUTURE #!",
+  "ja": "#b 「夢の素材」が未来を変える#!"
+ },
+ "notification_headlines_tech_modern_materials_name": {
+  "en": "#b FIBERGLASS AND NYLON: MATERIALS OF TOMORROW, TODAY #!",
+  "ja": "#b グラスファイバーとナイロン：未来の素材を今に#!"
+ },
+ "notification_headlines_tech_modern_pharmaceuticals_name": {
+  "en": "#b THE DAWN OF THE MIRACLE DRUG ERA #!",
+  "ja": "#b 奇跡の薬の時代が幕を開ける#!"
+ },
+ "notification_headlines_tech_modern_skyscrapers_name": {
+  "en": "#b A RACE TO THE CLOUDS: SKYLINES REDEFINED #!",
+  "ja": "#b 雲を目指す競争：スカイラインの再定義#!"
+ },
+ "notification_headlines_tech_modern_tools_name": {
+  "en": "#b FORKLIFTS MODERNIZE THE WORKPLACE #!",
+  "ja": "#b フォークリフトが職場を近代化#!"
+ },
+ "notification_headlines_tech_modern_vaccines_name": {
+  "en": "#b DEADLY DISEASES DEFEATED BY VACCINATION #!",
+  "ja": "#b 致死的な病がワクチンで克服される#!"
+ },
+ "notification_headlines_tech_molecular_assemblers_name": {
+  "en": "#b BUILDING ANYTHING, ONE ATOM AT A TIME #!",
+  "ja": "#b 原子ひとつずつ、何でも作れる#!"
+ },
+ "notification_headlines_tech_motorized_artillery_name": {
+  "en": "#b ARTILLERY NOW KEEPS PACE WITH ADVANCING ARMIES #!",
+  "ja": "#b 砲兵が進軍する軍に追随できるように#!"
+ },
+ "notification_headlines_tech_naval_convoy_defense_name": {
+  "en": "#b NEW TACTICS TO GUARD THE SEA LANES #!",
+  "ja": "#b 海上交通路を守る新戦術#!"
+ },
+ "notification_headlines_tech_naval_fire_control_systems_name": {
+  "en": "#b COMPUTER-AIMED NAVAL GUNS OFFER DEADLY ACCURACY #!",
+  "ja": "#b コンピュータ照準の艦砲が致命的な精度を実現#!"
+ },
+ "notification_headlines_tech_network_centric_warfare_name": {
+  "en": "#b FIGHTING AT THE SPEED OF INFORMATION #!",
+  "ja": "#b 情報の速さで戦う#!"
+ },
+ "notification_headlines_tech_neural_lace_name": {
+  "en": "#b A SEAMLESS CONNECTION BETWEEN MIND AND MACHINE #!",
+  "ja": "#b 精神と機械のシームレスな接続#!"
+ },
+ "notification_headlines_tech_nuclear_energy_name": {
+  "en": "#b ATOMS FOR PEACE: CLEAN ENERGY FOR THE FUTURE #!",
+  "ja": "#b 平和のための原子力：未来のクリーンエネルギー#!"
+ },
+ "notification_headlines_tech_nuclear_weapons_name": {
+  "en": "#b A WEAPON THAT CAN DESTROY WORLDS #!",
+  "ja": "#b 世界を破壊しうる兵器#!"
+ },
+ "notification_headlines_tech_orbital_manufacturing_name": {
+  "en": "#b FACTORIES NOW ORBITING THE EARTH #!",
+  "ja": "#b 工場が地球を周回する時代に#!"
+ },
+ "notification_headlines_tech_orbital_weapon_platforms_name": {
+  "en": "#b THE ULTIMATE STRATEGIC HIGH GROUND #!",
+  "ja": "#b 究極の戦略的高所#!"
+ },
+ "notification_headlines_tech_personal_appliances_name": {
+  "en": "#b MODERN CONVENIENCES EASE HOUSEHOLD BURDENS #!",
+  "ja": "#b 現代の便利な家電が家事の負担を軽減#!"
+ },
+ "notification_headlines_tech_personal_computers_name": {
+  "en": "#b A COMPUTER IN EVERY HOME! #!",
+  "ja": "#b すべての家庭にコンピュータを！#!"
+ },
+ "notification_headlines_tech_personalized_medicine_name": {
+  "en": "#b MEDICAL TREATMENTS TAILORED TO YOUR DNA #!",
+  "ja": "#b あなたのDNAに合わせた医療#!"
+ },
+ "notification_headlines_tech_photocopiers_name": {
+  "en": "#b INSTANT COPIES REVOLUTIONIZE THE OFFICE #!",
+  "ja": "#b 瞬時のコピーがオフィスに革命#!"
+ },
+ "notification_headlines_tech_plastic_mass_production_name": {
+  "en": "#b PLASTIC: THE MATERIAL OF A THOUSAND USES #!",
+  "ja": "#b プラスチック：千の用途を持つ素材#!"
+ },
+ "notification_headlines_tech_pollution_control_name": {
+  "en": "#b NATIONS BEGIN TO CLEAN UP THEIR ACT #!",
+  "ja": "#b 各国が環境の浄化に乗り出す#!"
+ },
+ "notification_headlines_tech_precision_guided_munitions_name": {
+  "en": "#b 'SMART BOMBS' CAN HIT A PINPOINT TARGET #!",
+  "ja": "#b 「スマート爆弾」がピンポイントで命中#!"
+ },
+ "notification_headlines_tech_predictive_logistics_name": {
+  "en": "#b GETTING SUPPLIES THERE BEFORE THEY'RE NEEDED #!",
+  "ja": "#b 必要になる前に物資を届ける#!"
+ },
+ "notification_headlines_tech_programmable_matter_name": {
+  "en": "#b SHAPE-SHIFTING MATERIALS NOW A REALITY #!",
+  "ja": "#b 形を変える素材が現実に#!"
+ },
+ "notification_headlines_tech_public_works_programs_name": {
+  "en": "#b NATIONS BUILD THEIR WAY OUT OF DEPRESSION #!",
+  "ja": "#b 国々が建設で不況を脱する#!"
+ },
+ "notification_headlines_tech_quantum_communications_name": {
+  "en": "#b THE UNBREAKABLE CODE IS HERE #!",
+  "ja": "#b 解読不能の暗号が登場#!"
+ },
+ "notification_headlines_tech_quantum_computing_name": {
+  "en": "#b QUANTUM COMPUTERS TO SOLVE THE UNSOLVABLE #!",
+  "ja": "#b 量子コンピュータが解けない問題を解く#!"
+ },
+ "notification_headlines_tech_quantum_materials_name": {
+  "en": "#b ENGINEERING MATTER AT THE QUANTUM LEVEL #!",
+  "ja": "#b 量子レベルで物質を設計#!"
+ },
+ "notification_headlines_tech_radar_name": {
+  "en": "#b UNSEEN EYE SPOTS ENEMY AIRCRAFT #!",
+  "ja": "#b 見えざる目が敵機を捕捉#!"
+ },
+ "notification_headlines_tech_rapid_deployment_forces_name": {
+  "en": "#b ELITE TROOPS READY TO DEPLOY ANYWHERE, ANYTIME #!",
+  "ja": "#b 精鋭部隊がいつでもどこへでも展開可能に#!"
+ },
+ "notification_headlines_tech_recon_satellites_name": {
+  "en": "#b THE SPY IN THE SKY WATCHES FROM ABOVE #!",
+  "ja": "#b 空のスパイが上空から監視#!"
+ },
+ "notification_headlines_tech_reusable_rocketry_name": {
+  "en": "#b ROCKETS THAT CAN LAND THEMSELVES #!",
+  "ja": "#b 自力で着陸できるロケット#!"
+ },
+ "notification_headlines_tech_robotics_name": {
+  "en": "#b ROBOTS NOW ON THE ASSEMBLY LINE #!",
+  "ja": "#b 組立ラインにロボットが登場#!"
+ },
+ "notification_headlines_tech_rocketry_name": {
+  "en": "#b REACHING FOR THE HEAVENS AND BEYOND #!",
+  "ja": "#b 天空とその彼方へ手を伸ばす#!"
+ },
+ "notification_headlines_tech_rural_electrification_name": {
+  "en": "#b LIGHTS COME TO THE COUNTRYSIDE #!",
+  "ja": "#b 田舎に明かりが灯る#!"
+ },
+ "notification_headlines_tech_satellite_communications_name": {
+  "en": "#b A GLOBAL PHONE BOOTH NOW IN ORBIT #!",
+  "ja": "#b 地球規模の電話ボックスが軌道上に#!"
+ },
+ "notification_headlines_tech_second_wave_feminism_name": {
+  "en": "#b WOMEN'S LIBERATION MOVEMENT DEMANDS EQUALITY #!",
+  "ja": "#b 女性解放運動が平等を要求#!"
+ },
+ "notification_headlines_tech_semiautomatic_rifle_name": {
+  "en": "#b MORE FIREPOWER FOR THE AVERAGE SOLDIER #!",
+  "ja": "#b 一般兵士に高まる火力#!"
+ },
+ "notification_headlines_tech_sexual_revolution_name": {
+  "en": "#b TRADITIONAL VALUES CHALLENGED BY THE YOUTH #!",
+  "ja": "#b 伝統的価値観が若者に挑まれる#!"
+ },
+ "notification_headlines_tech_smart_grids_name": {
+  "en": "#b A SMARTER GRID FOR A SMARTER WORLD #!",
+  "ja": "#b より賢い世界のために、より賢い電力網を#!"
+ },
+ "notification_headlines_tech_social_justice_movements_name": {
+  "en": "#b A CALL FOR A FAIRER SOCIETY FOR ALL #!",
+  "ja": "#b すべての人のためのより公正な社会を求める声#!"
+ },
+ "notification_headlines_tech_social_media_name": {
+  "en": "#b CONNECTING THE WORLD, ONE POST AT A TIME #!",
+  "ja": "#b 投稿ひとつずつ、世界をつなぐ#!"
+ },
+ "notification_headlines_tech_sonar_name": {
+  "en": "#b HEARING UNDERWATER: SUBMARINES HAVE NOWHERE TO HIDE #!",
+  "ja": "#b 水中を聴く：潜水艦に隠れ場所なし#!"
+ },
+ "notification_headlines_tech_space_based_solar_power_name": {
+  "en": "#b BEAMING ENERGY DOWN FROM ORBIT #!",
+  "ja": "#b 軌道上からエネルギーを送信#!"
+ },
+ "notification_headlines_tech_space_colonization_name": {
+  "en": "#b HUMANITY'S NEXT FRONTIER: THE STARS #!",
+  "ja": "#b 人類の次なるフロンティア：星々#!"
+ },
+ "notification_headlines_tech_space_elevator_name": {
+  "en": "#b AN ELEVATOR TO THE STARS #!",
+  "ja": "#b 星々へのエレベーター#!"
+ },
+ "notification_headlines_tech_space_exploration_name": {
+  "en": "#b ONE SMALL STEP FOR A MAN... #!",
+  "ja": "#b 一人の人間にとっては小さな一歩……#!"
+ },
+ "notification_headlines_tech_space_militarization_name": {
+  "en": "#b THE NEXT BATTLEFIELD IS SPACE #!",
+  "ja": "#b 次なる戦場は宇宙#!"
+ },
+ "notification_headlines_tech_stainless_steel_mass_production_name": {
+  "en": "#b THE END OF RUST? STAINLESS STEEL FOR EVERYONE #!",
+  "ja": "#b 錆の終わり？ ステンレス鋼がすべての人に#!"
+ },
+ "notification_headlines_tech_stealth_technology_name": {
+  "en": "#b THE INVISIBLE AIRCRAFT IS NOW A REALITY #!",
+  "ja": "#b 見えない航空機が現実に#!"
+ },
+ "notification_headlines_tech_supersonic_aircraft_name": {
+  "en": "#b BREAKING THE SOUND BARRIER #!",
+  "ja": "#b 音の壁を破る#!"
+ },
+ "notification_headlines_tech_swarm_technology_name": {
+  "en": "#b A SWARM OF DRONES, ACTING AS ONE #!",
+  "ja": "#b ドローンの群れが一体となって行動#!"
+ },
+ "notification_headlines_tech_synthetic_biology_name": {
+  "en": "#b DESIGNING LIFE FROM SCRATCH #!",
+  "ja": "#b 生命をゼロから設計#!"
+ },
+ "notification_headlines_tech_tactical_nuclear_weapons_name": {
+  "en": "#b BATTLEFIELD NUKES A DANGEROUS ESCALATION #!",
+  "ja": "#b 戦場の核兵器、危険なエスカレーション#!"
+ },
+ "notification_headlines_tech_telepathic_communities_name": {
+  "en": "#b A COMMUNITY OF MINDS #!",
+  "ja": "#b 精神の共同体#!"
+ },
+ "notification_headlines_tech_television_broadcasting_name": {
+  "en": "#b BROADCASTING TO THE NATION #!",
+  "ja": "#b 全国へ放送#!"
+ },
+ "notification_headlines_tech_television_name": {
+  "en": "#b PICTURES IN YOUR LIVING ROOM #!",
+  "ja": "#b 居間に映像が届く#!"
+ },
+ "notification_headlines_tech_terrorism_and_anti_terrorism_name": {
+  "en": "#b A NEW KIND OF WARFARE #!",
+  "ja": "#b 新しい形の戦争#!"
+ },
+ "notification_headlines_tech_transistors_name": {
+  "en": "#b THE TINY SWITCH THAT WILL CHANGE THE WORLD #!",
+  "ja": "#b 世界を変える小さなスイッチ#!"
+ },
+ "notification_headlines_tech_universal_basic_income_name": {
+  "en": "#b A PAYCHECK FOR EVERYONE? #!",
+  "ja": "#b 全員に給料を？#!"
+ },
+ "notification_headlines_tech_video_games_name": {
+  "en": "#b A NEW PASTIME: THE RISE OF VIDEO GAMES #!",
+  "ja": "#b 新たな娯楽：ビデオゲームの台頭#!"
+ },
+ "notification_headlines_tech_virtual_reality_name": {
+  "en": "#b STEPPING INTO ANOTHER WORLD #!",
+  "ja": "#b 別世界への一歩#!"
+ },
+ "notification_headlines_tech_wireless_internet_name": {
+  "en": "#b INTERNET WITHOUT THE WIRES #!",
+  "ja": "#b 線のないインターネット#!"
+ },
+ "notification_headlines_tech_world_wide_web_name": {
+  "en": "#b 'WORLD WIDE WEB' CONNECTS THE GLOBE #!",
+  "ja": "#b 「ワールド・ワイド・ウェブ」が地球をつなぐ#!"
+ },
+ "notification_homeland_created_desc": {
+  "en": "A new [SCOPE.sCulture('form_culture').GetName] [concept_homeland] has been created in [SCOPE.GetRootScope.GetState.GetName].",
+  "ja": "[SCOPE.GetRootScope.GetState.GetName]に新たな[SCOPE.sCulture('form_culture').GetName]の[concept_homeland]が作られました。"
+ },
+ "notification_homeland_created_name": {
+  "en": "Homeland Created",
+  "ja": "母国の創設"
+ },
+ "notification_homeland_removed_desc": {
+  "en": "The [SCOPE.sCulture('removal_culture').GetName] [concept_homeland] in [SCOPE.GetRootScope.GetState.GetName] has been removed.",
+  "ja": "[SCOPE.GetRootScope.GetState.GetName]の[SCOPE.sCulture('removal_culture').GetName]の[concept_homeland]が除去されました。"
+ },
+ "notification_homeland_removed_name": {
+  "en": "Homeland Removed",
+  "ja": "母国の除去"
+ },
+ "notification_industrial_nuke_succeeds_attacker_desc": {
+  "en": "Our [concept_nuclear_strike] on [SCOPE.sState('target_state').GetName] has been successful.",
+  "ja": "[SCOPE.sState('target_state').GetName]への我が国の[concept_nuclear_strike]は成功しました。"
+ },
+ "notification_industrial_nuke_succeeds_attacker_name": {
+  "en": "[concept_nuclear_strike] Successful",
+  "ja": "[concept_nuclear_strike]の成功"
+ },
+ "notification_industrial_nuke_succeeds_defender_desc": {
+  "en": "[SCOPE.sCountry('nd_current_strike_launcher').GetName] has struck [SCOPE.sState('target_state').GetName] with a [concept_nuclear_strike].",
+  "ja": "[SCOPE.sCountry('nd_current_strike_launcher').GetName]が[SCOPE.sState('target_state').GetName]に[concept_nuclear_strike]を行いました。"
+ },
+ "notification_industrial_nuke_succeeds_defender_name": {
+  "en": "[concept_nuclear_strike] Successful",
+  "ja": "[concept_nuclear_strike]の成功"
+ },
+ "notification_irr_cultural_ties_notice_name": {
+  "en": "Cultural Ties Funded",
+  "ja": "文化的つながりへの資金提供"
+ },
+ "notification_irr_overlord_allowed_cession_notice_desc": {
+  "en": "[SCOPE.sCountry('irr_overlord').GetName] has allowed its subject [SCOPE.sCountry('target_country').GetName] to cede [SCOPE.sState('irr_demanded_state').GetName] to [SCOPE.sCountry('irr_unifier').GetName].",
+  "ja": "[SCOPE.sCountry('irr_overlord').GetName]は従属国の[SCOPE.sCountry('target_country').GetName]が[SCOPE.sState('irr_demanded_state').GetName]を[SCOPE.sCountry('irr_unifier').GetName]に割譲することを認めました。"
+ },
+ "notification_irr_overlord_allowed_cession_notice_name": {
+  "en": "Cession Allowed",
+  "ja": "割譲の容認"
+ },
+ "notification_irr_overlord_forbade_cession_no_play_notice_name": {
+  "en": "Cession Forbidden",
+  "ja": "割譲の禁止"
+ },
+ "notification_irr_overlord_forbade_cession_notice_name": {
+  "en": "Cession Forbidden",
+  "ja": "割譲の禁止"
+ },
+ "notification_irr_play_against_subject_notice_name": {
+  "en": "A Play Against Our Subject",
+  "ja": "我が従属国に対する外交戦"
+ },
+ "notification_iw_election_interference_confidence_name": {
+  "en": "Election Interference Detected",
+  "ja": "選挙干渉の検知"
+ },
+ "notification_iw_operation_cancelled_desc": {
+  "en": "A cyber operation has been terminated.",
+  "ja": "サイバー作戦が打ち切られました。"
+ },
+ "notification_iw_operation_cancelled_name": {
+  "en": "Cyber Operation Canceled",
+  "ja": "サイバー作戦の中止"
+ },
+ "notification_iw_operation_launched_name": {
+  "en": "Cyber Operation Launched",
+  "ja": "サイバー作戦の開始"
+ },
+ "notification_nationalization_notice_name": {
+  "en": "Foreign Assets Nationalized",
+  "ja": "外国資産の国有化"
+ },
+ "notification_nd_authority_bound_by_delivery_name": {
+  "en": "Launch Authority Returns to Central",
+  "ja": "発射権限が中央に戻る"
+ },
+ "notification_nd_backing_ended_name": {
+  "en": "The Crisis We Backed Is Over",
+  "ja": "支持していた危機は終結"
+ },
+ "notification_nd_backing_expired_name": {
+  "en": "The Demand We Backed Expired",
+  "ja": "支持していた要求が失効"
+ },
+ "notification_nd_backing_joined_issuer_name": {
+  "en": "Our Demand Has a Backer",
+  "ja": "我が国の要求に支持者が現れた"
+ },
+ "notification_nd_backing_joined_target_name": {
+  "en": "Another Power Backs the Threat",
+  "ja": "他国が脅しを支持"
+ },
+ "notification_nd_backing_lapsed_name": {
+  "en": "Our Backing Has Lapsed",
+  "ja": "我が国の支持が失効"
+ },
+ "notification_nd_backing_lost_name": {
+  "en": "The Demand We Backed Was Dropped",
+  "ja": "支持していた要求が取り下げられた"
+ },
+ "notification_nd_backing_withdrawn_issuer_name": {
+  "en": "A Backer Withdraws",
+  "ja": "支持者が撤回"
+ },
+ "notification_nd_backing_won_name": {
+  "en": "The Demand We Backed Succeeded",
+  "ja": "支持していた要求が成功"
+ },
+ "notification_nd_crisis_ultimatum_issued_name": {
+  "en": "A Nuclear Ultimatum",
+  "ja": "核の最後通牒"
+ },
+ "notification_nd_crisis_warning_reported_name": {
+  "en": "A Nuclear Warning, Reported",
+  "ja": "核の警告の報道"
+ },
+ "notification_nd_deploy_bar_enforced_name": {
+  "en": "Missile Defense Switched Off",
+  "ja": "ミサイル防衛の停止"
+ },
+ "notification_nd_doctrine_bound_by_law_name": {
+  "en": "Doctrine Bound by Law",
+  "ja": "法律によるドクトリンの拘束"
+ },
+ "notification_nd_exchange_war_failed_name": {
+  "en": "No War After the Exchange",
+  "ja": "核の応酬後に戦争は起きず"
+ },
+ "notification_nd_high_alert_reminder_name": {
+  "en": "Forces Still on High Alert",
+  "ja": "依然として高警戒態勢の部隊"
+ },
+ "notification_nd_raze_foreign_assets_lost_name": {
+  "en": "Holdings Abroad Nationalized",
+  "ja": "海外保有資産の国有化"
+ },
+ "notification_sr_earth_hostile_notice_name": {
+  "en": "A Hostile Fleet Is Bound for Earth",
+  "ja": "敵対艦隊が地球に向かっている"
+ },
+ "notification_sr_ebase_move_notice_name": {
+  "en": "Extraplanetary Mine Levels Moving",
+  "ja": "惑星外鉱山のレベルが変動中"
+ },
+ "notification_sr_fleet_arrived_ceres_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_ceres$",
+  "ja": "艦隊が到着：$sr_loc_name_ceres$"
+ },
+ "notification_sr_fleet_arrived_earth_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_earth$",
+  "ja": "艦隊が到着：$sr_loc_name_earth$"
+ },
+ "notification_sr_fleet_arrived_eris_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_eris$",
+  "ja": "艦隊が到着：$sr_loc_name_eris$"
+ },
+ "notification_sr_fleet_arrived_haumea_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_haumea$",
+  "ja": "艦隊が到着：$sr_loc_name_haumea$"
+ },
+ "notification_sr_fleet_arrived_hygiea_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_hygiea$",
+  "ja": "艦隊が到着：$sr_loc_name_hygiea$"
+ },
+ "notification_sr_fleet_arrived_jupiter_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_jupiter$",
+  "ja": "艦隊が到着：$sr_loc_name_jupiter$"
+ },
+ "notification_sr_fleet_arrived_makemake_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_makemake$",
+  "ja": "艦隊が到着：$sr_loc_name_makemake$"
+ },
+ "notification_sr_fleet_arrived_mars_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_mars$",
+  "ja": "艦隊が到着：$sr_loc_name_mars$"
+ },
+ "notification_sr_fleet_arrived_mercury_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_mercury$",
+  "ja": "艦隊が到着：$sr_loc_name_mercury$"
+ },
+ "notification_sr_fleet_arrived_neptune_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_neptune$",
+  "ja": "艦隊が到着：$sr_loc_name_neptune$"
+ },
+ "notification_sr_fleet_arrived_pallas_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_pallas$",
+  "ja": "艦隊が到着：$sr_loc_name_pallas$"
+ },
+ "notification_sr_fleet_arrived_pluto_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_pluto$",
+  "ja": "艦隊が到着：$sr_loc_name_pluto$"
+ },
+ "notification_sr_fleet_arrived_psyche_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_psyche$",
+  "ja": "艦隊が到着：$sr_loc_name_psyche$"
+ },
+ "notification_sr_fleet_arrived_saturn_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_saturn$",
+  "ja": "艦隊が到着：$sr_loc_name_saturn$"
+ },
+ "notification_sr_fleet_arrived_sedna_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_sedna$",
+  "ja": "艦隊が到着：$sr_loc_name_sedna$"
+ },
+ "notification_sr_fleet_arrived_uranus_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_uranus$",
+  "ja": "艦隊が到着：$sr_loc_name_uranus$"
+ },
+ "notification_sr_fleet_arrived_venus_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_venus$",
+  "ja": "艦隊が到着：$sr_loc_name_venus$"
+ },
+ "notification_sr_fleet_arrived_vesta_notice_name": {
+  "en": "Fleet Arrived: $sr_loc_name_vesta$",
+  "ja": "艦隊が到着：$sr_loc_name_vesta$"
+ },
+ "notification_sr_space_command_dismantled_notice_name": {
+  "en": "Space Command Dismantled",
+  "ja": "宇宙司令部の解体"
+ },
+ "notification_tactical_nuke_succeeds_attacker_desc": {
+  "en": "Our tactical [concept_nuclear_strike] on [SCOPE.sState('target_state').GetName] has been successful.",
+  "ja": "[SCOPE.sState('target_state').GetName]への我が国の戦術[concept_nuclear_strike]は成功しました。"
+ },
+ "notification_tactical_nuke_succeeds_attacker_name": {
+  "en": "Tactical [concept_nuclear_strike] Successful",
+  "ja": "戦術[concept_nuclear_strike]の成功"
+ },
+ "notification_te_antarctic_treaty_lapsed_notice_name": {
+  "en": "The Antarctic Treaty Lapses",
+  "ja": "南極条約の失効"
+ },
+ "notification_te_cm_merge_complete_notice_desc": {
+  "en": "The merge [SCOPE.sCountry('te_cm_ev_starter').GetName] began is complete: [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_switched')] to [SCOPE.sCulture('te_cm_ev_result').GetName].",
+  "ja": "[SCOPE.sCountry('te_cm_ev_starter').GetName]が開始した統合が完了しました：[SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_switched')]から[SCOPE.sCulture('te_cm_ev_result').GetName]へ。"
+ },
+ "notification_te_cm_merge_complete_notice_name": {
+  "en": "A Culture Merge Completes",
+  "ja": "文化統合の完了"
+ },
+ "notification_te_cm_merge_started_notice_name": {
+  "en": "A Culture Merge Begins",
+  "ja": "文化統合の開始"
+ },
+ "notification_te_cm_merge_started_sphere_notice_name": {
+  "en": "A Culture Merge Begins in Our Sphere",
+  "ja": "勢力圏内での文化統合の開始"
+ },
+ "notification_te_law_replaced_notice_name": {
+  "en": "A Law Replaced",
+  "ja": "法律の置き換え"
+ },
+ "notification_te_mon_swap_repaid_notice_name": {
+  "en": "Swap Line Repaid",
+  "ja": "スワップ枠の返済"
+ },
+ "notification_te_mon_swap_settled_notice_name": {
+  "en": "Swap Line Called In",
+  "ja": "スワップ枠の返還要求"
+ },
+ "notification_te_pa_bloodshed_name": {
+  "en": "Bloodshed at [SCOPE.sCompany('te_pa_note_firm').GetName]'s Works",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]の工場で流血"
+ },
+ "notification_te_pa_campaign_money_big_name": {
+  "en": "Firms Bankroll [SCOPE.sParty('te_pa_note_party').GetName]",
+  "ja": "各社が[SCOPE.sParty('te_pa_note_party').GetName]に資金提供"
+ },
+ "notification_te_pa_cn_basis_lost_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Loses Its Legal Basis",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]が法的根拠を失う"
+ },
+ "notification_te_pa_defiance_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Defies Us",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]が我が国に反抗"
+ },
+ "notification_te_pa_expel_declared_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Faces Expulsion",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に追放の危機"
+ },
+ "notification_te_pa_firm_big_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Reaches Market Power [GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]が市場支配力[GetPlayer.MakeScope.ScriptValue('te_pa_big_power_points')|0]に到達"
+ },
+ "notification_te_pa_firm_failing_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Is Failing",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]が経営不振"
+ },
+ "notification_te_pa_foreign_move_name": {
+  "en": "A Move Abroad",
+  "ja": "海外への動き"
+ },
+ "notification_te_pa_fv_scandal_name": {
+  "en": "Money We Asked of [SCOPE.sCompany('te_pa_note_firm').GetName] Exposed",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に求めた資金が露見"
+ },
+ "notification_te_pa_gp_due_name": {
+  "en": "Protection Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に約束した保護の期限"
+ },
+ "notification_te_pa_incident_name": {
+  "en": "An Incident in [SCOPE.sState('te_pa_note_state').GetName]",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]での事件"
+ },
+ "notification_te_pa_labor_case_lost_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Wins Its Labor Case",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]が労働訴訟に勝訴"
+ },
+ "notification_te_pa_labor_case_won_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName] Loses Its Labor Case",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]が労働訴訟に敗訴"
+ },
+ "notification_te_pa_move_declared_name": {
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] Petitions the Government",
+  "ja": "[SCOPE.sCompany('te_pa_mv_firm').GetName]が政府に請願"
+ },
+ "notification_te_pa_org_assn_failed_name": {
+  "en": "An Attempt on the Head of [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]の社主への襲撃未遂"
+ },
+ "notification_te_pa_org_assn_known_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]：社主が殺害される"
+ },
+ "notification_te_pa_org_assn_lead_failed_name": {
+  "en": "An Attempt on a Group's Leader",
+  "ja": "集団の指導者への襲撃未遂"
+ },
+ "notification_te_pa_org_assn_lead_known_name": {
+  "en": "A Group's Leader Killed",
+  "ja": "集団の指導者が殺害される"
+ },
+ "notification_te_pa_org_assn_lead_unknown_name": {
+  "en": "A Group's Leader Killed",
+  "ja": "集団の指導者が殺害される"
+ },
+ "notification_te_pa_org_assn_unknown_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]：社主が殺害される"
+ },
+ "notification_te_pa_org_assn_voice_failed_name": {
+  "en": "An Attempt on an Organization's Leader",
+  "ja": "組織の指導者への襲撃未遂"
+ },
+ "notification_te_pa_org_assn_voice_known_name": {
+  "en": "An Organization's Leader Killed",
+  "ja": "組織の指導者が殺害される"
+ },
+ "notification_te_pa_org_assn_voice_unknown_name": {
+  "en": "An Organization's Leader Killed",
+  "ja": "組織の指導者が殺害される"
+ },
+ "notification_te_pa_org_attack_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Armed Attacks",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：武装攻撃"
+ },
+ "notification_te_pa_org_attack_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Armed Attacks",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：武装攻撃"
+ },
+ "notification_te_pa_org_cboy_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Boycotted",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：利権のボイコット"
+ },
+ "notification_te_pa_org_cm_scandal_name": {
+  "en": "Money We Asked of the [GetPlayer.GetCustom('te_pa_org_name_cn')] Exposed",
+  "ja": "[GetPlayer.GetCustom('te_pa_org_name_cn')]に求めた資金が露見"
+ },
+ "notification_te_pa_org_csab_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Sabotaged",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：利権への妨害工作"
+ },
+ "notification_te_pa_org_csab_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Sabotaged",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：利権への妨害工作"
+ },
+ "notification_te_pa_org_disobey_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Refusal",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：納税拒否"
+ },
+ "notification_te_pa_org_disobey_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Refusal",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：納税拒否"
+ },
+ "notification_te_pa_org_expr_known_name": {
+  "en": "The Treasury Robbed",
+  "ja": "国庫が強奪された"
+ },
+ "notification_te_pa_org_expr_unknown_name": {
+  "en": "The Treasury Robbed",
+  "ja": "国庫が強奪された"
+ },
+ "notification_te_pa_org_infra_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：破壊工作"
+ },
+ "notification_te_pa_org_infra_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：破壊工作"
+ },
+ "notification_te_pa_org_parallel_known_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Parallel Administration",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：並行行政"
+ },
+ "notification_te_pa_org_parallel_unknown_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Parallel Administration",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：並行行政"
+ },
+ "notification_te_pa_org_pl_broken_name": {
+  "en": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: Our Pledge Broken",
+  "ja": "[GetPlayer.GetCustom('te_pa_org_name_cn')]：我が国の公約の不履行"
+ },
+ "notification_te_pa_org_pt_declared_name": {
+  "en": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: A Petition",
+  "ja": "[GetPlayer.GetCustom('te_pa_org_name_cn')]：請願"
+ },
+ "notification_te_pa_org_rl_disobey_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Strike",
+  "ja": "[SCOPE.sState('te_pa_note_state').GetName]：納税ストライキ"
+ },
+ "notification_te_pa_org_sabotage_known_name": {
+  "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]での妨害工作"
+ },
+ "notification_te_pa_org_sabotage_unknown_name": {
+  "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]での妨害工作"
+ },
+ "notification_te_pa_org_slot_lost_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Disbands",
+  "ja": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]：組織の解散"
+ },
+ "notification_te_pa_org_stage_down_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Steps Back",
+  "ja": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]：組織が後退"
+ },
+ "notification_te_pa_org_stage_up_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Organization Hardens",
+  "ja": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]：組織が先鋭化"
+ },
+ "notification_te_pa_osa_em_lapsed_name": {
+  "en": "Emergency Measures Lapse",
+  "ja": "非常措置の失効"
+ },
+ "notification_te_pa_osa_terms_no_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Our Terms Refused",
+  "ja": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]：我が国の条件を拒否"
+ },
+ "notification_te_pa_osa_terms_yes_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Our Terms Accepted",
+  "ja": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]：我が国の条件を受諾"
+ },
+ "notification_te_pa_osa_verdict_lost_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Leaders Acquitted",
+  "ja": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]：指導者らに無罪判決"
+ },
+ "notification_te_pa_osa_verdict_won_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Its Leaders Convicted",
+  "ja": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]：指導者らに有罪判決"
+ },
+ "notification_te_pa_play_pressed_name": {
+  "en": "[SCOPE.sCountry('te_pa_note_home').GetName] Acts over [SCOPE.sState('te_pa_note_state').GetName]",
+  "ja": "[SCOPE.sCountry('te_pa_note_home').GetName]が[SCOPE.sState('te_pa_note_state').GetName]をめぐり行動"
+ },
+ "notification_te_pa_pledge_broken_abroad_name": {
+  "en": "Our Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Broken",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]への我が国の公約の不履行"
+ },
+ "notification_te_pa_pledge_broken_name": {
+  "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Broken",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]への公約の不履行"
+ },
+ "notification_te_pa_pledge_due_name": {
+  "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]への公約の期限"
+ },
+ "notification_te_pa_pv_counter_note_name": {
+  "en": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: Turned Toward Revolt",
+  "ja": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]：反乱へ傾く"
+ },
+ "notification_te_pa_pv_neg_short_name": {
+  "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Favor Running Short",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]：好意が不足"
+ },
+ "notification_te_pa_pv_neg_short_org_name": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')]: Favor Running Short",
+  "ja": "[GetPlayer.GetCustom('te_pa_org_name_cn')]：好意が不足"
+ },
+ "notification_te_pa_rights_broken_name": {
+  "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Not Obtained",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に約束した権利を確保できず"
+ },
+ "notification_te_pa_rights_due_name": {
+  "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
+  "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に約束した権利の期限"
+ },
+ "notification_te_seabed_basin_full_notice_arctic_name": {
+  "en": "The $te_seabed_basin_arctic$ Ocean Is Fully Licensed",
+  "ja": "$te_seabed_basin_arctic$海域の免許が満杯に"
+ },
+ "notification_te_seabed_basin_full_notice_atlantic_name": {
+  "en": "The $te_seabed_basin_atlantic$ Ocean Is Fully Licensed",
+  "ja": "$te_seabed_basin_atlantic$海域の免許が満杯に"
+ },
+ "notification_te_seabed_basin_full_notice_indian_name": {
+  "en": "The $te_seabed_basin_indian$ Ocean Is Fully Licensed",
+  "ja": "$te_seabed_basin_indian$海域の免許が満杯に"
+ },
+ "notification_te_seabed_basin_full_notice_pacific_name": {
+  "en": "The $te_seabed_basin_pacific$ Ocean Is Fully Licensed",
+  "ja": "$te_seabed_basin_pacific$海域の免許が満杯に"
+ },
+ "notification_te_seabed_basin_full_notice_southern_name": {
+  "en": "The $te_seabed_basin_southern$ Ocean Is Fully Licensed",
+  "ja": "$te_seabed_basin_southern$海域の免許が満杯に"
+ },
+ "notification_te_seabed_new_claimant_notice_arctic_name": {
+  "en": "A New Claimant in the $te_seabed_basin_arctic$ Ocean",
+  "ja": "$te_seabed_basin_arctic$海域に新たな権利主張国"
+ },
+ "notification_te_seabed_new_claimant_notice_atlantic_name": {
+  "en": "A New Claimant in the $te_seabed_basin_atlantic$ Ocean",
+  "ja": "$te_seabed_basin_atlantic$海域に新たな権利主張国"
+ },
+ "notification_te_seabed_new_claimant_notice_indian_name": {
+  "en": "A New Claimant in the $te_seabed_basin_indian$ Ocean",
+  "ja": "$te_seabed_basin_indian$海域に新たな権利主張国"
+ },
+ "notification_te_seabed_new_claimant_notice_pacific_name": {
+  "en": "A New Claimant in the $te_seabed_basin_pacific$ Ocean",
+  "ja": "$te_seabed_basin_pacific$海域に新たな権利主張国"
+ },
+ "notification_te_seabed_new_claimant_notice_southern_name": {
+  "en": "A New Claimant in the $te_seabed_basin_southern$ Ocean",
+  "ja": "$te_seabed_basin_southern$海域に新たな権利主張国"
+ },
+ "notification_te_seabed_regime_open_notice_name": {
+  "en": "The Seabed Is Open",
+  "ja": "海底の開放"
+ },
+ "notification_te_seabed_regime_regulated_notice_name": {
+  "en": "The Law of the Sea Regulates the Seabed",
+  "ja": "海洋法が海底を規制"
+ },
+ "notification_te_seabed_regime_scramble_notice_name": {
+  "en": "A Scramble for the Seabed",
+  "ja": "海底の争奪戦"
+ },
+ "notification_un_arms_embargo_lifted_notice_name": {
+  "en": "The Arms Embargo Ends",
+  "ja": "武器禁輸の終了"
+ },
+ "notification_un_article_19_notice_name": {
+  "en": "Article 19: Our Vote Is Lost",
+  "ja": "第19条：我が国の議決権の喪失"
+ },
+ "notification_un_bloc_vacuum_notice_name": {
+  "en": "Blocs Fill the Vacuum",
+  "ja": "ブロックが空白を埋める"
+ },
+ "notification_un_charter_reform_ripe_notice_name": {
+  "en": "The Charter Has Been Outgrown",
+  "ja": "憲章は時代遅れに"
+ },
+ "notification_un_conference_opened_notice_name": {
+  "en": "A Founding Conference",
+  "ja": "創設会議"
+ },
+ "notification_un_court_bar_notice_name": {
+  "en": "A Claim the Court Struck Down",
+  "ja": "裁判所が退けた主張"
+ },
+ "notification_un_credentials_restored_notice_name": {
+  "en": "Our Credentials Are Restored",
+  "ja": "我が国の信任状の回復"
+ },
+ "notification_un_credentials_suspended_notice_name": {
+  "en": "Our Credentials Are Suspended",
+  "ja": "我が国の信任状の停止"
+ },
+ "notification_un_crisis_closed_notice_name": {
+  "en": "The UN Crisis Has Passed",
+  "ja": "国連の危機は過ぎ去った"
+ },
+ "notification_un_crisis_opened_notice_name": {
+  "en": "The United Nations in Crisis",
+  "ja": "危機に陥った国際連合"
+ },
+ "notification_un_decolonization_pressure_notice_name": {
+  "en": "The Decolonization Declaration",
+  "ja": "脱植民地化宣言"
+ },
+ "notification_un_dev_fund_contribution_lapsed_notice_name": {
+  "en": "Development Programs Contribution Ended",
+  "ja": "開発計画への拠出の終了"
+ },
+ "notification_un_dissolution_vacuum_notice_name": {
+  "en": "The Blocs After the United Nations",
+  "ja": "国際連合なき後のブロック"
+ },
+ "notification_un_floor_open_notice_name": {
+  "en": "The Floor Is Open",
+  "ja": "発言の場が開かれた"
+ },
+ "notification_un_food_reserve_drawn_notice_name": {
+  "en": "Our Grain Feeds a UN Aid Mission",
+  "ja": "我が国の穀物が国連の援助ミッションを支える"
+ },
+ "notification_un_food_reserve_empty_notice_name": {
+  "en": "The World Food Reserve Is Empty",
+  "ja": "世界食糧備蓄の枯渇"
+ },
+ "notification_un_food_reserve_relief_notice_name": {
+  "en": "Grain from the World Food Reserve",
+  "ja": "世界食糧備蓄からの穀物"
+ },
+ "notification_un_force_war_goal_struck_notice_name": {
+  "en": "A War Goal Struck",
+  "ja": "戦争目標の破棄"
+ },
+ "notification_un_headquarters_host_notice_name": {
+  "en": "The UN Headquarters Comes to Us",
+  "ja": "国連本部が我が国に来る"
+ },
+ "notification_un_humanitarian_token_received_name": {
+  "en": "Humanitarian Assistance Received",
+  "ja": "人道支援の受領"
+ },
+ "notification_un_league_becomes_un_notice_name": {
+  "en": "The League Becomes the United Nations",
+  "ja": "連盟から国際連合へ"
+ },
+ "notification_un_mission_aid_failed_notice_name": {
+  "en": "A UN Aid Mission Fails",
+  "ja": "国連の援助ミッションの失敗"
+ },
+ "notification_un_mission_aid_succeeded_notice_name": {
+  "en": "A UN Aid Mission Accomplished",
+  "ja": "国連の援助ミッションの達成"
+ },
+ "notification_un_mission_electoral_failed_notice_name": {
+  "en": "UN Electoral Observers Withdrawn",
+  "ja": "国連選挙監視団の撤収"
+ },
+ "notification_un_mission_electoral_lapsed_notice_name": {
+  "en": "UN Electoral Observers Go Home",
+  "ja": "国連選挙監視団の帰還"
+ },
+ "notification_un_mission_electoral_succeeded_notice_name": {
+  "en": "An Election Observed",
+  "ja": "選挙の監視"
+ },
+ "notification_un_mission_lapsed_notice_name": {
+  "en": "A UN Mission Ends",
+  "ja": "国連ミッションの終了"
+ },
+ "notification_un_mission_opened_notice_name": {
+  "en": "A UN Mission Arrives",
+  "ja": "国連ミッションの到着"
+ },
+ "notification_un_mission_peacekeeping_failed_notice_name": {
+  "en": "A UN Peacekeeping Mission Fails",
+  "ja": "国連平和維持活動の失敗"
+ },
+ "notification_un_mission_peacekeeping_succeeded_notice_name": {
+  "en": "A UN Peacekeeping Mission Accomplished",
+  "ja": "国連平和維持活動の達成"
+ },
+ "notification_un_mission_reinforced_notice_name": {
+  "en": "A UN Mission Reinforced",
+  "ja": "国連ミッションの増強"
+ },
+ "notification_un_mission_stabilisation_failed_notice_name": {
+  "en": "A UN Stabilization Mission Fails",
+  "ja": "国連安定化ミッションの失敗"
+ },
+ "notification_un_mission_stabilisation_succeeded_notice_name": {
+  "en": "A UN Stabilization Mission Accomplished",
+  "ja": "国連安定化ミッションの達成"
+ },
+ "notification_un_mission_withdrawn_notice_name": {
+  "en": "A UN Contingent Goes Home",
+  "ja": "国連派遣部隊の帰還"
+ },
+ "notification_un_permanent_seat_granted_notice_name": {
+  "en": "A Permanent Seat",
+  "ja": "常任の議席"
+ },
+ "notification_un_representation_restored_notice_name": {
+  "en": "Our UN Representation Is Restored",
+  "ja": "我が国の国連代表権の回復"
+ },
+ "notification_un_representation_suspended_notice_name": {
+  "en": "Our UN Representation Is Suspended",
+  "ja": "我が国の国連代表権の停止"
+ },
+ "notification_un_sanctions_lapsed_notice_name": {
+  "en": "The Sanctions on Us Lapse",
+  "ja": "我が国への制裁の失効"
+ },
+ "notification_un_tariff_retaliation_received_name": {
+  "en": "Tariffs Imposed on Us",
+  "ja": "我が国への関税の賦課"
+ },
+ "notification_un_trade_arbitration_received_name": {
+  "en": "Dispute Sent to Arbitration",
+  "ja": "紛争の仲裁付託"
+ },
+ "notification_un_trade_deal_received_name": {
+  "en": "Trade Concessions Offered",
+  "ja": "貿易上の譲歩の提示"
+ },
+ "notification_un_war_surcharge_notice_name": {
+  "en": "A War Without a Mandate",
+  "ja": "権限なき戦争"
+ },
+ "notification_wonder_construction_complete_antimatter_facility_name": {
+  "en": "Antimatter Containment Facility Completed",
+  "ja": "反物質封じ込め施設が完成"
+ },
+ "notification_wonder_construction_complete_consciousness_network_name": {
+  "en": "Consciousness Network Completed",
+  "ja": "意識ネットワークが完成"
+ },
+ "notification_wonder_construction_complete_mind_upload_nexus_name": {
+  "en": "Mind Upload Nexus Completed",
+  "ja": "精神アップロード中枢が完成"
+ },
+ "notification_wonder_construction_complete_nanofabrication_center_name": {
+  "en": "Nanofabrication Center Completed",
+  "ja": "ナノ製造センターが完成"
+ },
+ "notification_wonder_construction_complete_orbital_battlestation_name": {
+  "en": "Orbital Battlestation Completed",
+  "ja": "軌道戦闘ステーションが完成"
+ },
+ "notification_wonder_construction_complete_solar_collector_name": {
+  "en": "Orbital Solar Collector Completed",
+  "ja": "軌道太陽光集光施設が完成"
+ },
+ "notification_wonder_construction_complete_space_elevator_name": {
+  "en": "Space Elevator Completed",
+  "ja": "宇宙エレベーターが完成"
+ }
+}

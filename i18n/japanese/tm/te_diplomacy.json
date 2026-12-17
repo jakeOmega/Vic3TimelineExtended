@@ -1,0 +1,26 @@
+{
+ "colonial_collapse_subject_unrest_modifier": {
+  "en": "Imperial Collapse Aftershock",
+  "ja": "帝国崩壊の余波"
+ },
+ "identity_diplomatic": {
+  "en": "Diplomatic Framework",
+  "ja": "外交の枠組み"
+ },
+ "intelligence_sharing_pact": {
+  "en": "Intelligence Sharing Pact",
+  "ja": "情報共有協定"
+ },
+ "principle_group_diplomacy": {
+  "en": "Foreign Service",
+  "ja": "外務職"
+ },
+ "ste_telepathic_diplomacy": {
+  "en": "Telepathic Diplomacy",
+  "ja": "テレパシー外交"
+ },
+ "te_diplomacy_tab_un": {
+  "en": "UN",
+  "ja": "国連"
+ }
+}

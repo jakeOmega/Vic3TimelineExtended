@@ -1,0 +1,14 @@
+{
+ "mobilization_option_air_transport": {
+  "en": "Air Transport",
+  "ja": "航空輸送"
+ },
+ "mobilization_option_medevac_helicopters": {
+  "en": "Medevac Helicopters",
+  "ja": "救急搬送ヘリコプター"
+ },
+ "mobilization_option_space_transport": {
+  "en": "Space Transport",
+  "ja": "宇宙輸送"
+ }
+}

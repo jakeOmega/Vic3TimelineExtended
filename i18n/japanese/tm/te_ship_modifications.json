@@ -1,0 +1,258 @@
+{
+ "ship_mod_arsenal_ship_armor_high": {
+  "en": "Heavy Composite Plate",
+  "ja": "重複合装甲板"
+ },
+ "ship_mod_arsenal_ship_armor_light": {
+  "en": "Composite Plate",
+  "ja": "複合装甲板"
+ },
+ "ship_mod_arsenal_ship_armor_medium": {
+  "en": "Reinforced Composite",
+  "ja": "強化複合装甲"
+ },
+ "ship_mod_arsenal_ship_guns_high": {
+  "en": "Saturated VLS Cells",
+  "ja": "飽和型VLSセル"
+ },
+ "ship_mod_arsenal_ship_guns_light": {
+  "en": "Standard VLS Cells",
+  "ja": "標準VLSセル"
+ },
+ "ship_mod_arsenal_ship_guns_medium": {
+  "en": "Expanded VLS Cells",
+  "ja": "拡張VLSセル"
+ },
+ "ship_mod_arsenal_ship_propulsion_high": {
+  "en": "Heavy Integrated Drive",
+  "ja": "重統合推進装置"
+ },
+ "ship_mod_arsenal_ship_propulsion_light": {
+  "en": "Diesel-Gas Turbine",
+  "ja": "ディーゼル・ガスタービン"
+ },
+ "ship_mod_arsenal_ship_propulsion_medium": {
+  "en": "Combined Diesel-Electric",
+  "ja": "複合ディーゼル・エレクトリック"
+ },
+ "ship_mod_arsenal_ship_range_high": {
+  "en": "Strategic Magazines",
+  "ja": "戦略弾薬庫"
+ },
+ "ship_mod_arsenal_ship_range_light": {
+  "en": "Tactical Magazines",
+  "ja": "戦術弾薬庫"
+ },
+ "ship_mod_arsenal_ship_range_medium": {
+  "en": "Operational Magazines",
+  "ja": "作戦級弾薬庫"
+ },
+ "ship_mod_expeditionary_sea_base_armor_high": {
+  "en": "Hardened Mission Hull",
+  "ja": "強化任務船体"
+ },
+ "ship_mod_expeditionary_sea_base_armor_light": {
+  "en": "Standard Mercantile Hull",
+  "ja": "標準商船型船体"
+ },
+ "ship_mod_expeditionary_sea_base_armor_medium": {
+  "en": "Reinforced Auxiliary Hull",
+  "ja": "強化補助船体"
+ },
+ "ship_mod_expeditionary_sea_base_guns_high": {
+  "en": "Heavy Defensive Battery",
+  "ja": "重防御砲台"
+ },
+ "ship_mod_expeditionary_sea_base_guns_light": {
+  "en": "Defensive Battery",
+  "ja": "防御砲台"
+ },
+ "ship_mod_expeditionary_sea_base_guns_light_desc": {
+  "en": "Light point-defense guns and CIWS mounts. Self-defense only.",
+  "ja": "軽量の近接防御砲とCIWS架台。自衛専用。"
+ },
+ "ship_mod_expeditionary_sea_base_guns_medium": {
+  "en": "Multi-Role Battery",
+  "ja": "多目的砲台"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_high": {
+  "en": "Heavy Cruising Drive",
+  "ja": "重巡航推進装置"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_light": {
+  "en": "Cruising Drive",
+  "ja": "巡航推進装置"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_light_desc": {
+  "en": "Economical mercantile drive. Slow but cheap to run.",
+  "ja": "経済的な商船型推進装置。低速だが運用費は安い。"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_medium": {
+  "en": "Sustained Cruising Drive",
+  "ja": "持続巡航推進装置"
+ },
+ "ship_mod_expeditionary_sea_base_range_high": {
+  "en": "Theater Logistics",
+  "ja": "戦域兵站"
+ },
+ "ship_mod_expeditionary_sea_base_range_light": {
+  "en": "Forward Logistics",
+  "ja": "前進兵站"
+ },
+ "ship_mod_expeditionary_sea_base_range_medium": {
+  "en": "Sustained Logistics",
+  "ja": "持続兵站"
+ },
+ "ship_mod_guided_missile_ship_armor_high": {
+  "en": "Hardened Combatant Hull",
+  "ja": "強化戦闘艦船体"
+ },
+ "ship_mod_guided_missile_ship_armor_light": {
+  "en": "Standard Naval Hull",
+  "ja": "標準海軍船体"
+ },
+ "ship_mod_guided_missile_ship_armor_medium": {
+  "en": "Reinforced Composite Hull",
+  "ja": "強化複合船体"
+ },
+ "ship_mod_guided_missile_ship_guns_high": {
+  "en": "Saturated Missile Battery",
+  "ja": "飽和型ミサイル砲台"
+ },
+ "ship_mod_guided_missile_ship_guns_light": {
+  "en": "Single Missile Battery",
+  "ja": "単装ミサイル砲台"
+ },
+ "ship_mod_guided_missile_ship_guns_medium": {
+  "en": "Twin Missile Battery",
+  "ja": "連装ミサイル砲台"
+ },
+ "ship_mod_guided_missile_ship_propulsion_high": {
+  "en": "Combined-Cycle Drive",
+  "ja": "複合サイクル推進装置"
+ },
+ "ship_mod_guided_missile_ship_propulsion_light": {
+  "en": "Diesel-Electric Drive",
+  "ja": "ディーゼル・エレクトリック推進"
+ },
+ "ship_mod_guided_missile_ship_propulsion_medium": {
+  "en": "Gas Turbine Drive",
+  "ja": "ガスタービン推進装置"
+ },
+ "ship_mod_guided_missile_ship_range_high": {
+  "en": "Theater Magazines",
+  "ja": "戦域弾薬庫"
+ },
+ "ship_mod_guided_missile_ship_range_light": {
+  "en": "Standard Magazines",
+  "ja": "標準弾薬庫"
+ },
+ "ship_mod_guided_missile_ship_range_medium": {
+  "en": "Extended Magazines",
+  "ja": "拡張弾薬庫"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_high": {
+  "en": "Plasma Defense Hull",
+  "ja": "プラズマ防御船体"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_light": {
+  "en": "Stealthed Composite Hull",
+  "ja": "ステルス複合船体"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_light_desc": {
+  "en": "Radar-absorbent composite hull. Reduces [concept_detection] range and incidental damage.",
+  "ja": "レーダー吸収性の複合船体。[concept_detection]の範囲と付随被害を減少させます。"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_medium": {
+  "en": "Energetic Reactive Plating",
+  "ja": "爆発反応装甲"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_high": {
+  "en": "Heavy MaRV Salvo",
+  "ja": "重MaRV斉射"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_light": {
+  "en": "Single Hypersonic Salvo",
+  "ja": "単発極超音速斉射"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_medium": {
+  "en": "Dual-Mode Salvo Battery",
+  "ja": "二重モード斉射砲台"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_high": {
+  "en": "Superconducting Magnetic Drive",
+  "ja": "超伝導磁気推進装置"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_light": {
+  "en": "Combined-Cycle Drive",
+  "ja": "複合サイクル推進装置"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_medium": {
+  "en": "Integrated Electric Propulsion",
+  "ja": "統合電気推進"
+ },
+ "ship_mod_hypersonic_missile_platform_range_high": {
+  "en": "Global Strike Range",
+  "ja": "全地球攻撃射程"
+ },
+ "ship_mod_hypersonic_missile_platform_range_light": {
+  "en": "Theater Strike Range",
+  "ja": "戦域攻撃射程"
+ },
+ "ship_mod_hypersonic_missile_platform_range_light_desc": {
+  "en": "Magazine load configured for theater-scale strike operations.",
+  "ja": "弾薬搭載量を戦域規模の攻撃作戦向けに調整しています。"
+ },
+ "ship_mod_hypersonic_missile_platform_range_medium": {
+  "en": "Continental Strike Range",
+  "ja": "大陸攻撃射程"
+ },
+ "ship_mod_nuclear_submarine_armor_high": {
+  "en": "Deep-Diving Pressure Hull",
+  "ja": "深々度耐圧殻"
+ },
+ "ship_mod_nuclear_submarine_armor_light": {
+  "en": "Pressure Hull",
+  "ja": "耐圧殻"
+ },
+ "ship_mod_nuclear_submarine_armor_medium": {
+  "en": "Reinforced Pressure Hull",
+  "ja": "強化耐圧殻"
+ },
+ "ship_mod_nuclear_submarine_guns_high": {
+  "en": "Mk-48 ADCAP Battery",
+  "ja": "Mk-48 ADCAP発射管"
+ },
+ "ship_mod_nuclear_submarine_guns_light": {
+  "en": "Mk-37 Torpedo Battery",
+  "ja": "Mk-37魚雷発射管"
+ },
+ "ship_mod_nuclear_submarine_guns_medium": {
+  "en": "Wire-Guided Torpedo Suite",
+  "ja": "有線誘導魚雷システム"
+ },
+ "ship_mod_nuclear_submarine_propulsion_high": {
+  "en": "S8G Natural-Circulation Reactor",
+  "ja": "S8G自然循環炉"
+ },
+ "ship_mod_nuclear_submarine_propulsion_light": {
+  "en": "S5W Reactor Plant",
+  "ja": "S5W原子炉プラント"
+ },
+ "ship_mod_nuclear_submarine_propulsion_medium": {
+  "en": "S6G Reactor Plant",
+  "ja": "S6G原子炉プラント"
+ },
+ "ship_mod_nuclear_submarine_range_high": {
+  "en": "Indefinite Patrol Provisioning",
+  "ja": "無期限哨戒補給"
+ },
+ "ship_mod_nuclear_submarine_range_light": {
+  "en": "Patrol Provisioning",
+  "ja": "哨戒補給"
+ },
+ "ship_mod_nuclear_submarine_range_medium": {
+  "en": "Strategic Patrol Provisioning",
+  "ja": "戦略哨戒補給"
+ }
+}

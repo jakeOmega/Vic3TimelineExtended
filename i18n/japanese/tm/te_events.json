@@ -1,0 +1,446 @@
+{
+ "amendment_petition_events.1.t": {
+  "en": "The Old Letters",
+  "ja": "古い手紙"
+ },
+ "amendment_petition_events.10.t": {
+  "en": "Never the First",
+  "ja": "先陣は切らず"
+ },
+ "amendment_petition_events.11.t": {
+  "en": "Necessity Knows No Law",
+  "ja": "必要の前に法なし"
+ },
+ "amendment_petition_events.12.t": {
+  "en": "Pennies Against Millions",
+  "ja": "数百万に挑む数ペニー"
+ },
+ "amendment_petition_events.13.t": {
+  "en": "An Exemption for Faith",
+  "ja": "信仰のための適用除外"
+ },
+ "amendment_petition_events.14.t": {
+  "en": "Rotation in Office",
+  "ja": "役職の輪番制"
+ },
+ "amendment_petition_events.15.t": {
+  "en": "Company Men",
+  "ja": "会社人間"
+ },
+ "amendment_petition_events.16.t": {
+  "en": "Complaints Against the Force",
+  "ja": "警察力への苦情"
+ },
+ "amendment_petition_events.17.t": {
+  "en": "What the Dead Owe",
+  "ja": "死者が負うもの"
+ },
+ "amendment_petition_events.18.t": {
+  "en": "Dynasty Trusts",
+  "ja": "王朝信託"
+ },
+ "amendment_petition_events.19.t": {
+  "en": "The Duty and the Stake",
+  "ja": "義務と持ち分"
+ },
+ "amendment_petition_events.2.t": {
+  "en": "Spoken Like a Citizen",
+  "ja": "市民として語る"
+ },
+ "amendment_petition_events.21.t": {
+  "en": "The Writ Suspended",
+  "ja": "停止された令状"
+ },
+ "amendment_petition_events.22.t": {
+  "en": "Let the People Choose Their Judges",
+  "ja": "裁判官は民が選ぶ"
+ },
+ "amendment_petition_events.23.t": {
+  "en": "Courts for the Merchants",
+  "ja": "商人のための裁判所"
+ },
+ "amendment_petition_events.24.t": {
+  "en": "Twelve Good Citizens",
+  "ja": "十二人の善良な市民"
+ },
+ "amendment_petition_events.25.t": {
+  "en": "Courts-Martial for Rebels",
+  "ja": "反乱者への軍法会議"
+ },
+ "amendment_petition_events.26.t": {
+  "en": "Justice of the Party",
+  "ja": "党の正義"
+ },
+ "amendment_petition_events.27.t": {
+  "en": "A Human Signature",
+  "ja": "人間の署名"
+ },
+ "amendment_petition_events.28.t": {
+  "en": "Two Parties Are Enough",
+  "ja": "二党で十分"
+ },
+ "amendment_petition_events.3.t": {
+  "en": "A Second Official Tongue",
+  "ja": "第二の公用語"
+ },
+ "amendment_petition_events.4.t": {
+  "en": "Too Large to Break",
+  "ja": "潰すには大きすぎる"
+ },
+ "amendment_petition_events.5.t": {
+  "en": "The Workers' Own Firms",
+  "ja": "労働者自身の会社"
+ },
+ "amendment_petition_events.6.t": {
+  "en": "Order in the Courts",
+  "ja": "法廷の秩序"
+ },
+ "amendment_petition_events.7.t": {
+  "en": "The Cost of Cells",
+  "ja": "独房の費用"
+ },
+ "amendment_petition_events.8.t": {
+  "en": "The Data Lobby",
+  "ja": "データロビー"
+ },
+ "amendment_petition_events.9.t": {
+  "en": "Those Who Speak Up",
+  "ja": "声を上げる人々"
+ },
+ "colonial_stability_negative_event": {
+  "en": "Colonial Crisis",
+  "ja": "植民地危機"
+ },
+ "movement_events_te.1.a": {
+  "en": "Let them march in peace",
+  "ja": "平和的な行進を認める"
+ },
+ "movement_events_te.1.b": {
+  "en": "Disperse the crowds",
+  "ja": "群衆を解散させる"
+ },
+ "movement_events_te.1.c": {
+  "en": "We march alongside them",
+  "ja": "我々も共に行進する"
+ },
+ "movement_events_te.1.t": {
+  "en": "Civil Rights March",
+  "ja": "公民権行進"
+ },
+ "movement_events_te.10.a": {
+  "en": "Subsidize augmentations for all",
+  "ja": "全員に身体増強を補助する"
+ },
+ "movement_events_te.10.b": {
+  "en": "Regulate pricing",
+  "ja": "価格を規制する"
+ },
+ "movement_events_te.10.c": {
+  "en": "Let the market decide",
+  "ja": "市場に任せる"
+ },
+ "movement_events_te.10.t": {
+  "en": "The Augmentation Divide",
+  "ja": "身体増強の格差"
+ },
+ "movement_events_te.100.a": {
+  "en": "Order has been restored",
+  "ja": "秩序は回復された"
+ },
+ "movement_events_te.100.b": {
+  "en": "Accelerate the [concept_assimilation] program",
+  "ja": "[concept_assimilation]計画を加速させる"
+ },
+ "movement_events_te.100.c": {
+  "en": "Enforce strict separation",
+  "ja": "厳格な分離を徹底する"
+ },
+ "movement_events_te.100.e": {
+  "en": "They are no longer welcome here",
+  "ja": "彼らにもはや居場所はない"
+ },
+ "movement_events_te.100.t": {
+  "en": "The Movement Broken",
+  "ja": "打ち砕かれた運動"
+ },
+ "movement_events_te.11.a": {
+  "en": "Shut them down",
+  "ja": "閉鎖させる"
+ },
+ "movement_events_te.11.b": {
+  "en": "License and regulate them",
+  "ja": "免許制にして規制する"
+ },
+ "movement_events_te.11.c": {
+  "en": "Send researchers to study their methods",
+  "ja": "研究者を送り手法を調べさせる"
+ },
+ "movement_events_te.11.t": {
+  "en": "The Biohacker Underground",
+  "ja": "バイオハッカーの地下社会"
+ },
+ "movement_events_te.12.a": {
+  "en": "Digital copies are property",
+  "ja": "デジタルコピーは財産だ"
+ },
+ "movement_events_te.12.b": {
+  "en": "Form an ethics commission",
+  "ja": "倫理委員会を設置する"
+ },
+ "movement_events_te.12.c": {
+  "en": "Recognize digital consciousness",
+  "ja": "デジタル意識を認める"
+ },
+ "movement_events_te.12.t": {
+  "en": "The Digital Consciousness Debate",
+  "ja": "デジタル意識をめぐる論争"
+ },
+ "movement_events_te.13.a": {
+  "en": "Root out these smuggling networks",
+  "ja": "密航ネットワークを摘発する"
+ },
+ "movement_events_te.13.b": {
+  "en": "Look the other way",
+  "ja": "見て見ぬふりをする"
+ },
+ "movement_events_te.13.c": {
+  "en": "Quietly fund the networks",
+  "ja": "ひそかにネットワークに資金を出す"
+ },
+ "movement_events_te.13.t": {
+  "en": "The Way Out",
+  "ja": "脱出路"
+ },
+ "movement_events_te.14.a": {
+  "en": "Protect the targeted businesses",
+  "ja": "標的にされた商店を守る"
+ },
+ "movement_events_te.14.b": {
+  "en": "A lesson in loyalty",
+  "ja": "忠誠を教える機会だ"
+ },
+ "movement_events_te.14.c": {
+  "en": "Rally consumers to support minority shops",
+  "ja": "消費者に少数派の店を支えるよう呼びかける"
+ },
+ "movement_events_te.14.t": {
+  "en": "The Boycott",
+  "ja": "ボイコット"
+ },
+ "movement_events_te.15.a": {
+  "en": "Declare a national day of mourning",
+  "ja": "国民追悼の日を宣言する"
+ },
+ "movement_events_te.15.c": {
+  "en": "Open a formal investigation",
+  "ja": "正式な調査を開始する"
+ },
+ "movement_events_te.15.t": {
+  "en": "Blood of a Martyr",
+  "ja": "殉教者の血"
+ },
+ "movement_events_te.16.a": {
+  "en": "Arrest them all",
+  "ja": "全員を逮捕する"
+ },
+ "movement_events_te.16.b": {
+  "en": "Offer limited concessions",
+  "ja": "限定的な譲歩を提示する"
+ },
+ "movement_events_te.16.c": {
+  "en": "Let the world watch",
+  "ja": "世界に見せつける"
+ },
+ "movement_events_te.16.t": {
+  "en": "Mass Disobedience",
+  "ja": "大規模な不服従"
+ },
+ "movement_events_te.17.a": {
+  "en": "Condemn them before the world",
+  "ja": "世界の前で非難する"
+ },
+ "movement_events_te.17.b": {
+  "en": "It is not our affair",
+  "ja": "我々の関知するところではない"
+ },
+ "movement_events_te.17.t": {
+  "en": "A Stain on Their Record",
+  "ja": "彼らの経歴に付いた汚点"
+ },
+ "movement_events_te.2.a": {
+  "en": "The law is the law",
+  "ja": "法は法だ"
+ },
+ "movement_events_te.2.b": {
+  "en": "Make an exception this time",
+  "ja": "今回は例外を認める"
+ },
+ "movement_events_te.2.c": {
+  "en": "This must change",
+  "ja": "これは変えなければならない"
+ },
+ "movement_events_te.2.t": {
+  "en": "Segregation Incident",
+  "ja": "人種隔離をめぐる事件"
+ },
+ "movement_events_te.200.t": {
+  "en": "A New Era of Equality",
+  "ja": "平等の新時代"
+ },
+ "movement_events_te.220.t": {
+  "en": "The Civil Rights Mandate is Signed",
+  "ja": "公民権の命令に署名がなされた"
+ },
+ "movement_events_te.221.t": {
+  "en": "The Movement Carries the Day",
+  "ja": "運動が勝利を収める"
+ },
+ "movement_events_te.222.t": {
+  "en": "A Settlement, At Last",
+  "ja": "ついに訪れた和解"
+ },
+ "movement_events_te.223.t": {
+  "en": "Reform on Paper",
+  "ja": "紙の上の改革"
+ },
+ "movement_events_te.230.t": {
+  "en": "The Movement Demobilizes",
+  "ja": "運動の解散"
+ },
+ "movement_events_te.231.t": {
+  "en": "The Long Drift",
+  "ja": "長い漂流"
+ },
+ "movement_events_te.232.t": {
+  "en": "The Movement Fades",
+  "ja": "運動の衰退"
+ },
+ "movement_events_te.240.t": {
+  "en": "Victory on Paper",
+  "ja": "紙の上の勝利"
+ },
+ "movement_events_te.3.a": {
+  "en": "Fund a state cultural program",
+  "ja": "国家の文化事業に資金を出す"
+ },
+ "movement_events_te.3.b": {
+  "en": "Let it flourish on its own",
+  "ja": "自力で花開くに任せる"
+ },
+ "movement_events_te.3.c": {
+  "en": "Channel it into national unity propaganda",
+  "ja": "国民統合のプロパガンダに活用する"
+ },
+ "movement_events_te.3.t": {
+  "en": "Cultural Renaissance",
+  "ja": "文化的ルネサンス"
+ },
+ "movement_events_te.301.t": {
+  "en": "First Mass Rally Draws Notice",
+  "ja": "初の大規模集会が注目を集める"
+ },
+ "movement_events_te.302.t": {
+  "en": "Equal on Paper",
+  "ja": "紙の上の平等"
+ },
+ "movement_events_te.303.t": {
+  "en": "Coalition Forms with Trade Unions",
+  "ja": "労働組合との連合が成立"
+ },
+ "movement_events_te.304.t": {
+  "en": "Federal Commission Recommends Action",
+  "ja": "連邦委員会が行動を勧告"
+ },
+ "movement_events_te.305.t": {
+  "en": "The March on the Capital",
+  "ja": "首都への行進"
+ },
+ "movement_events_te.4.a": {
+  "en": "We reject foreign interference",
+  "ja": "外国の干渉は拒絶する"
+ },
+ "movement_events_te.4.b": {
+  "en": "We will work toward reform",
+  "ja": "改革に取り組む"
+ },
+ "movement_events_te.4.c": {
+  "en": "Deflect with counter-accusations",
+  "ja": "反論の非難でかわす"
+ },
+ "movement_events_te.4.t": {
+  "en": "International Pressure on Human Rights",
+  "ja": "人権をめぐる国際的圧力"
+ },
+ "movement_events_te.5.a": {
+  "en": "Hunt down the deserters",
+  "ja": "脱走兵を追い詰める"
+ },
+ "movement_events_te.5.b": {
+  "en": "Allow alternative service",
+  "ja": "代替役務を認める"
+ },
+ "movement_events_te.5.c": {
+  "en": "Ignore the problem for now",
+  "ja": "今は問題に目をつぶる"
+ },
+ "movement_events_te.5.t": {
+  "en": "Draft Resistance",
+  "ja": "徴兵への抵抗"
+ },
+ "movement_events_te.6.a": {
+  "en": "Discredit these traitors",
+  "ja": "裏切り者の信用を失墜させる"
+ },
+ "movement_events_te.6.c": {
+  "en": "Invite them to advise on policy",
+  "ja": "政策について助言するよう招く"
+ },
+ "movement_events_te.6.t": {
+  "en": "Veterans Speak Against the War",
+  "ja": "戦争に反対する退役軍人たち"
+ },
+ "movement_events_te.7.a": {
+  "en": "Let them have their say",
+  "ja": "言い分を聞く"
+ },
+ "movement_events_te.7.b": {
+  "en": "This threatens national security",
+  "ja": "国家安全保障への脅威だ"
+ },
+ "movement_events_te.7.c": {
+  "en": "Use this momentum for diplomacy",
+  "ja": "この勢いを外交に生かす"
+ },
+ "movement_events_te.7.t": {
+  "en": "Peace Rally Fills the Capital",
+  "ja": "平和集会が首都を埋め尽くす"
+ },
+ "movement_events_te.8.a": {
+  "en": "Investigate and prosecute",
+  "ja": "調査し訴追する"
+ },
+ "movement_events_te.8.b": {
+  "en": "Dismiss as baseless propaganda",
+  "ja": "根拠のないプロパガンダとして退ける"
+ },
+ "movement_events_te.8.c": {
+  "en": "Tax their excess profits",
+  "ja": "不当な超過利益に課税する"
+ },
+ "movement_events_te.8.t": {
+  "en": "War Profiteering Exposed",
+  "ja": "戦争の不当利益が暴かれる"
+ },
+ "movement_events_te.9.a": {
+  "en": "Approve the civilian trials",
+  "ja": "民間人での試験を承認する"
+ },
+ "movement_events_te.9.b": {
+  "en": "Military applications only",
+  "ja": "軍事用途に限る"
+ },
+ "movement_events_te.9.t": {
+  "en": "Neural Implant Human Trials",
+  "ja": "神経インプラントの人体試験"
+ }
+}

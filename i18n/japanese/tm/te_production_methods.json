@@ -1,0 +1,522 @@
+{
+ "pm_3d_printed_buildings": {
+  "en": "3D Printed Buildings",
+  "ja": "3Dプリント建築"
+ },
+ "pm_advanced_construction": {
+  "en": "Advanced Construction",
+  "ja": "先進建設"
+ },
+ "pm_advanced_ocean_mine": {
+  "en": "Advanced Deep-Sea Mining",
+  "ja": "先進深海採掘"
+ },
+ "pm_ai_managed_building_motor_industry": {
+  "en": "AI Managed Factory",
+  "ja": "AI管理工場"
+ },
+ "pm_ai_managed_building_munition_plant": {
+  "en": "AI-Managed Munition Plants",
+  "ja": "AI管理の弾薬工場"
+ },
+ "pm_ai_managed_building_tooling_workshop": {
+  "en": "AI-Managed Tooling Workshops",
+  "ja": "AI管理の工具工房"
+ },
+ "pm_ai_managed_power_plant": {
+  "en": "AI Managed Power Plant",
+  "ja": "AI管理発電所"
+ },
+ "pm_ammonium_nitrate_building_coal_mine": {
+  "en": "Ammonium Nitrate",
+  "ja": "硝酸アンモニウム"
+ },
+ "pm_ammonium_nitrate_building_iron_mine": {
+  "en": "Ammonium Nitrate",
+  "ja": "硝酸アンモニウム"
+ },
+ "pm_ammonium_nitrate_building_lead_mine": {
+  "en": "Ammonium Nitrate",
+  "ja": "硝酸アンモニウム"
+ },
+ "pm_ammonium_nitrate_building_tech_metals_mine": {
+  "en": "Ammonium Nitrate",
+  "ja": "硝酸アンモニウム"
+ },
+ "pm_automated_ocean_mine": {
+  "en": "Automated Deep-Sea Mining",
+  "ja": "自動化深海採掘"
+ },
+ "pm_automated_trading": {
+  "en": "Automated Trading",
+  "ja": "自動取引"
+ },
+ "pm_autonomous_harvesters_plantation": {
+  "en": "Autonomous Harvesters",
+  "ja": "自律型収穫機"
+ },
+ "pm_condensing_engine_pump_building_tech_metals_mine": {
+  "en": "Condensing Engine Pump",
+  "ja": "復水機関ポンプ"
+ },
+ "pm_continuous_miners_building_coal_mine": {
+  "en": "Continuous Miners",
+  "ja": "連続採掘機"
+ },
+ "pm_continuous_miners_building_iron_mine": {
+  "en": "Continuous Miners",
+  "ja": "連続採掘機"
+ },
+ "pm_continuous_miners_building_lead_mine": {
+  "en": "Continuous Miners",
+  "ja": "連続採掘機"
+ },
+ "pm_continuous_miners_building_tech_metals_mine": {
+  "en": "Continuous Miners",
+  "ja": "連続採掘機"
+ },
+ "pm_deep_space_exploration": {
+  "en": "Deep Space Exploration",
+  "ja": "深宇宙探査"
+ },
+ "pm_diesel_pump_building_tech_metals_mine": {
+  "en": "Diesel Pump",
+  "ja": "ディーゼルポンプ"
+ },
+ "pm_digital_trading": {
+  "en": "Digital Trading",
+  "ja": "デジタル取引"
+ },
+ "pm_direct_air_capture": {
+  "en": "Direct Air Capture",
+  "ja": "大気直接回収"
+ },
+ "pm_disney_world": {
+  "en": "Disney World",
+  "ja": "ディズニー・ワールド"
+ },
+ "pm_dragline_excavators_coal_mine": {
+  "en": "Dragline Excavators",
+  "ja": "ドラッグライン掘削機"
+ },
+ "pm_dragline_excavators_iron_mine": {
+  "en": "Dragline Excavators",
+  "ja": "ドラッグライン掘削機"
+ },
+ "pm_dragline_excavators_lead_mine": {
+  "en": "Dragline Excavators",
+  "ja": "ドラッグライン掘削機"
+ },
+ "pm_dragline_excavators_tech_metals_mine": {
+  "en": "Dragline Excavators",
+  "ja": "ドラッグライン掘削機"
+ },
+ "pm_dynamite_building_tech_metals_mine": {
+  "en": "Dynamite",
+  "ja": "ダイナマイト"
+ },
+ "pm_earth_orbit": {
+  "en": "Earth Orbit",
+  "ja": "地球周回軌道"
+ },
+ "pm_electronic_brokerage": {
+  "en": "Electronic Brokerage",
+  "ja": "電子仲介取引"
+ },
+ "pm_engineering_and_logistics_no_effect": {
+  "en": "No Effect",
+  "ja": "効果なし"
+ },
+ "pm_generic_industrial_city": {
+  "en": "Private Industrial City",
+  "ja": "民間工業都市"
+ },
+ "pm_generic_monument_to_industry": {
+  "en": "Monument to Industry",
+  "ja": "産業記念碑"
+ },
+ "pm_geophysical_survey_techniques_coal_mine": {
+  "en": "Geophysical Survey Techniques",
+  "ja": "地球物理探査技術"
+ },
+ "pm_geophysical_survey_techniques_iron_mine": {
+  "en": "Geophysical Survey Techniques",
+  "ja": "地球物理探査技術"
+ },
+ "pm_geophysical_survey_techniques_lead_mine": {
+  "en": "Geophysical Survey Techniques",
+  "ja": "地球物理探査技術"
+ },
+ "pm_geophysical_survey_techniques_tech_metals_mine": {
+  "en": "Geophysical Survey Techniques",
+  "ja": "地球物理探査技術"
+ },
+ "pm_high_pressure_hydraulic_pump_building_coal_mine": {
+  "en": "High-Pressure Hydraulic Pump",
+  "ja": "高圧油圧ポンプ"
+ },
+ "pm_high_pressure_hydraulic_pump_building_iron_mine": {
+  "en": "High-Pressure Hydraulic Pump",
+  "ja": "高圧油圧ポンプ"
+ },
+ "pm_high_pressure_hydraulic_pump_building_lead_mine": {
+  "en": "High-Pressure Hydraulic Pump",
+  "ja": "高圧油圧ポンプ"
+ },
+ "pm_high_pressure_hydraulic_pump_building_tech_metals_mine": {
+  "en": "High-Pressure Hydraulic Pump",
+  "ja": "高圧油圧ポンプ"
+ },
+ "pm_hq_research_commons": {
+  "en": "Joint Research Institute",
+  "ja": "共同研究所"
+ },
+ "pm_interstellar_mission": {
+  "en": "Interstellar Mission",
+  "ja": "恒星間ミッション"
+ },
+ "pm_large_scale_earth_movers_coal_mine": {
+  "en": "Large Scale Earth Movers",
+  "ja": "大型土工機械"
+ },
+ "pm_large_scale_earth_movers_iron_mine": {
+  "en": "Large Scale Earth Movers",
+  "ja": "大型土工機械"
+ },
+ "pm_large_scale_earth_movers_lead_mine": {
+  "en": "Large Scale Earth Movers",
+  "ja": "大型土工機械"
+ },
+ "pm_large_scale_earth_movers_tech_metals_mine": {
+  "en": "Large-Scale Earth Movers",
+  "ja": "大型土工機械"
+ },
+ "pm_laser_excavation_technology_coal_mine": {
+  "en": "Laser Excavation Technology",
+  "ja": "レーザー掘削技術"
+ },
+ "pm_laser_excavation_technology_iron_mine": {
+  "en": "Laser Excavation Technology",
+  "ja": "レーザー掘削技術"
+ },
+ "pm_laser_excavation_technology_lead_mine": {
+  "en": "Laser Excavation Technology",
+  "ja": "レーザー掘削技術"
+ },
+ "pm_laser_excavation_technology_tech_metals_mine": {
+  "en": "Laser Excavation Technology",
+  "ja": "レーザー掘削技術"
+ },
+ "pm_mars_mission": {
+  "en": "Mars Mission",
+  "ja": "火星ミッション"
+ },
+ "pm_metamaterial_explosives_building_coal_mine": {
+  "en": "Metamaterial Explosives",
+  "ja": "メタマテリアル爆薬"
+ },
+ "pm_metamaterial_explosives_building_iron_mine": {
+  "en": "Metamaterial Explosives",
+  "ja": "メタマテリアル爆薬"
+ },
+ "pm_metamaterial_explosives_building_lead_mine": {
+  "en": "Metamaterial Explosives",
+  "ja": "メタマテリアル爆薬"
+ },
+ "pm_metamaterial_explosives_building_tech_metals_mine": {
+  "en": "Metamaterial Explosives",
+  "ja": "メタマテリアル爆薬"
+ },
+ "pm_monument_athletic": {
+  "en": "Grand Stadium",
+  "ja": "大競技場"
+ },
+ "pm_monument_civic": {
+  "en": "To the Nation",
+  "ja": "国家に捧ぐ"
+ },
+ "pm_monument_historic": {
+  "en": "To History",
+  "ja": "歴史に捧ぐ"
+ },
+ "pm_monument_undedicated": {
+  "en": "Undedicated",
+  "ja": "献呈先なし"
+ },
+ "pm_monument_war_memorial": {
+  "en": "War Memorial",
+  "ja": "戦争記念碑"
+ },
+ "pm_moon_mission": {
+  "en": "Moon Mission",
+  "ja": "月ミッション"
+ },
+ "pm_nanomaterial_buildings": {
+  "en": "Nanomaterial Buildings",
+  "ja": "ナノ素材建築"
+ },
+ "pm_ocean_mine": {
+  "en": "Deep-Sea Mining",
+  "ja": "深海採掘"
+ },
+ "pm_officer_academies": {
+  "en": "Officer Academies",
+  "ja": "士官学校"
+ },
+ "pm_ore_sorting_and_separation_technology_coal_mine": {
+  "en": "Ore Sorting and Separation Technology",
+  "ja": "鉱石選別・分離技術"
+ },
+ "pm_ore_sorting_and_separation_technology_iron_mine": {
+  "en": "Ore Sorting and Separation Technology",
+  "ja": "鉱石選別・分離技術"
+ },
+ "pm_ore_sorting_and_separation_technology_lead_mine": {
+  "en": "Ore Sorting and Separation Technology",
+  "ja": "鉱石選別・分離技術"
+ },
+ "pm_ore_sorting_and_separation_technology_tech_metals_mine": {
+  "en": "Ore Sorting and Separation Technology",
+  "ja": "鉱石選別・分離技術"
+ },
+ "pm_political_commissars": {
+  "en": "Political Commissars",
+  "ja": "政治委員"
+ },
+ "pm_principle_engineering_and_logistics": {
+  "en": "Engineering and Logistics [concept_power_bloc_principle] 1",
+  "ja": "工兵・兵站[concept_power_bloc_principle]1"
+ },
+ "pm_reinforced_concrete_buildings": {
+  "en": "Reinforced Concrete Buildings",
+  "ja": "鉄筋コンクリート建築"
+ },
+ "pm_reserve_cadre": {
+  "en": "Reserve Cadre",
+  "ja": "予備幹部"
+ },
+ "pm_resettlement_planned_towns": {
+  "en": "Planned Towns",
+  "ja": "計画都市"
+ },
+ "pm_robotic_food_processing": {
+  "en": "Robotic Food Processing",
+  "ja": "ロボット食品加工"
+ },
+ "pm_self_replicating_construction": {
+  "en": "Self-Replicating Construction",
+  "ja": "自己複製型建設"
+ },
+ "pm_self_replicating_miners": {
+  "en": "Self-Replicating Miners",
+  "ja": "自己複製型採掘機"
+ },
+ "pm_smart_miners_building_coal_mine": {
+  "en": "Smart Miners",
+  "ja": "スマート採掘機"
+ },
+ "pm_smart_miners_building_iron_mine": {
+  "en": "Smart Miners",
+  "ja": "スマート採掘機"
+ },
+ "pm_smart_miners_building_lead_mine": {
+  "en": "Smart Miners",
+  "ja": "スマート採掘機"
+ },
+ "pm_smart_miners_building_tech_metals_mine": {
+  "en": "Smart Miners",
+  "ja": "スマート採掘機"
+ },
+ "pm_solar_colonization": {
+  "en": "Solar Colonization",
+  "ja": "太陽系植民地化"
+ },
+ "pm_spaceport": {
+  "en": "Spaceport",
+  "ja": "宇宙港"
+ },
+ "pm_sr_fabrication_fusion_shipyards": {
+  "en": "Fusion Shipyards",
+  "ja": "核融合造船所"
+ },
+ "pm_sr_fabrication_lunar_foundries": {
+  "en": "Orbital Foundries",
+  "ja": "軌道鋳造所"
+ },
+ "pm_sr_fabrication_none": {
+  "en": "No Module Fabrication",
+  "ja": "モジュール製造なし"
+ },
+ "pm_sr_fabrication_orbital_assembly": {
+  "en": "Orbital Assembly",
+  "ja": "軌道組立"
+ },
+ "pmg_alpine_donawitz_steelworks": {
+  "en": "Alpine Donawitz Steelworks",
+  "ja": "アルピーネ・ドナヴィッツ製鋼所"
+ },
+ "pmg_altos_hornos_baracaldo_furnaces": {
+  "en": "Altos Hornos de Baracaldo Furnaces",
+  "ja": "アルトス・オルノス・デ・バラカルド高炉"
+ },
+ "pmg_basf_ludwigshafen_plant": {
+  "en": "BASF Ludwigshafen Plant",
+  "ja": "BASFルートヴィヒスハーフェン工場"
+ },
+ "pmg_bhp_broken_hill_mine": {
+  "en": "BHP Broken Hill Mine",
+  "ja": "BHPブロークンヒル鉱山"
+ },
+ "pmg_bolckow_eston_ironworks": {
+  "en": "Bolckow Eston Ironworks",
+  "ja": "ボルコウ・エストン製鉄所"
+ },
+ "pmg_calcutta_electric_victoria_house": {
+  "en": "Calcutta Electric Victoria House",
+  "ja": "カルカッタ電力ヴィクトリア・ハウス"
+ },
+ "pmg_carnegie_homestead_mill": {
+  "en": "Carnegie Homestead Mill",
+  "ja": "カーネギー・ホームステッド製鋼所"
+ },
+ "pmg_chr_hansen_copenhagen_laboratory": {
+  "en": "Chr. Hansen Copenhagen Laboratory",
+  "ja": "クリスチャン・ハンセン・コペンハーゲン研究所"
+ },
+ "pmg_cockerill_seraing_works": {
+  "en": "Cockerill Seraing Works",
+  "ja": "コッカリル・スラン工場"
+ },
+ "pmg_duro_la_felguera_steelworks": {
+  "en": "Duro La Felguera Steelworks",
+  "ja": "ドゥーロ・ラ・フェルゲラ製鋼所"
+ },
+ "pmg_eea_dock_sud_power_station": {
+  "en": "EEA Dock Sud Power Station",
+  "ja": "EEAドック・スッド発電所"
+ },
+ "pmg_electricidad_caracas_power_house": {
+  "en": "Electricidad de Caracas Power House",
+  "ja": "カラカス電力発電所"
+ },
+ "pmg_explosives_building_tech_metals_mine": {
+  "en": "Explosives",
+  "ja": "爆薬"
+ },
+ "pmg_fundicao_ipanema_sorocaba_foundry": {
+  "en": "Fundição Ipanema Sorocaba Foundry",
+  "ja": "イパネマ鋳造所ソロカバ工場"
+ },
+ "pmg_fundidora_monterrey_blast_furnace": {
+  "en": "Fundidora Monterrey Blast Furnace",
+  "ja": "フンディドーラ・モンテレイ高炉"
+ },
+ "pmg_generic_foundry_complex": {
+  "en": "Foundry Complex",
+  "ja": "鋳造コンプレックス"
+ },
+ "pmg_generic_mineral_refinery": {
+  "en": "Mineral Refinery Operations",
+  "ja": "鉱物精製事業"
+ },
+ "pmg_generic_power_hub": {
+  "en": "High-Efficiency Power Hub",
+  "ja": "高効率電力ハブ"
+ },
+ "pmg_hanseong_jeongi_gwanghwamun_station": {
+  "en": "Hanseong Jeongi Gwanghwamun Station",
+  "ja": "漢城電気光化門発電所"
+ },
+ "pmg_hughes_yuzovka_steelworks": {
+  "en": "Hughes Yuzovka Steelworks",
+  "ja": "ヒューズ・ユゾフカ製鋼所"
+ },
+ "pmg_ilva_bagnoli_steelworks": {
+  "en": "ILVA Bagnoli Steelworks",
+  "ja": "イルヴァ・バニョーリ製鋼所"
+ },
+ "pmg_ingolstadt_power_station": {
+  "en": "Ingolstadt Power Station",
+  "ja": "インゴルシュタット発電所"
+ },
+ "pmg_lilpop_warsaw_metalworks": {
+  "en": "Lilpop Warsaw Metalworks",
+  "ja": "リルポップ・ワルシャワ金属工場"
+ },
+ "pmg_markwald_bangkok_rice_mill": {
+  "en": "Markwald Bangkok Rice Mill",
+  "ja": "マークヴァルト・バンコク精米所"
+ },
+ "pmg_mfo_oerlikon_works": {
+  "en": "MFO Oerlikon Works",
+  "ja": "MFOエルリコン工場"
+ },
+ "pmg_mining_equipment_building_tech_metals_mine": {
+  "en": "Mining Equipment",
+  "ja": "採掘用具"
+ },
+ "pmg_norsk_hydro_rjukan_plant": {
+  "en": "Norsk Hydro Rjukan Plant",
+  "ja": "ノルスク・ハイドロ・ユーカン工場"
+ },
+ "pmg_sandford_newcastle_natal_ironworks": {
+  "en": "Sandford Newcastle Natal Ironworks",
+  "ja": "サンドフォード・ニューカッスル・ナタール製鉄所"
+ },
+ "pmg_schneider_le_creusot": {
+  "en": "Schneider Le Creusot Works",
+  "ja": "シュネーデル・ル・クルーゾ工場"
+ },
+ "pmg_siam_electric_wat_liab_station": {
+  "en": "Siam Electricity Wat Liab Power Station",
+  "ja": "シャム電力ワット・リアブ発電所"
+ },
+ "pmg_space_program_module_fabrication": {
+  "en": "Module Fabrication",
+  "ja": "モジュール製造"
+ },
+ "pmg_space_program_module_storage": {
+  "en": "Module Storage",
+  "ja": "モジュール保管"
+ },
+ "pmg_steam_automation_building_tech_metals_mine": {
+  "en": "Automation",
+  "ja": "自動化"
+ },
+ "pmg_sumitomo_besshi_mine": {
+  "en": "Sumitomo Besshi Mine",
+  "ja": "住友別子銅山"
+ },
+ "pmg_synthetic_opium": {
+  "en": "Pharmaceuticals",
+  "ja": "医薬品"
+ },
+ "pmg_tata_jamshedpur_works": {
+  "en": "Tata Jamshedpur Works",
+  "ja": "タタ・ジャムシェドプル製鉄所"
+ },
+ "pmg_thyssen_steelworks": {
+  "en": "Thyssen Steelworks",
+  "ja": "ティッセン製鋼所"
+ },
+ "pmg_tokyo_electric_asakusa_station": {
+  "en": "Tokyo Electric Asakusa Power Station",
+  "ja": "東京電灯浅草発電所"
+ },
+ "pmg_uniao_fabril_barreiro_plant": {
+  "en": "União Fabril Barreiro Plant",
+  "ja": "ウニアン・ファブリル・バレイロ工場"
+ },
+ "pmg_van_vlissingen_oostenburg_works": {
+  "en": "Van Vlissingen Oostenburg Works",
+  "ja": "ファン・フリッシンゲン・オーステンブルク工場"
+ },
+ "pmg_witkowitzer_ostrava_ironworks": {
+  "en": "Witkowitzer Ostrava Ironworks",
+  "ja": "ヴィトコヴィツェ・オストラヴァ製鉄所"
+ },
+ "pmg_yasuda_atosanupuri_mine": {
+  "en": "Yasuda Atosanupuri Sulfur Mine",
+  "ja": "安田アトサヌプリ硫黄鉱山"
+ }
+}

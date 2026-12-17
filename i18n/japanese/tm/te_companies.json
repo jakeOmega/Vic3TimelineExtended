@@ -1,0 +1,382 @@
+{
+ "company_airbus": {
+  "en": "Airbus",
+  "ja": "エアバス"
+ },
+ "company_ajinomoto": {
+  "en": "Ajinomoto",
+  "ja": "味の素"
+ },
+ "company_alibaba": {
+  "en": "Alibaba",
+  "ja": "アリババ"
+ },
+ "company_amazon": {
+  "en": "Amazon",
+  "ja": "アマゾン"
+ },
+ "company_apple": {
+  "en": "Apple",
+  "ja": "アップル"
+ },
+ "company_asml": {
+  "en": "ASML",
+  "ja": "ASML"
+ },
+ "company_axiom_space": {
+  "en": "Axiom Space",
+  "ja": "アクシオム・スペース"
+ },
+ "company_bae_systems": {
+  "en": "BAE Systems",
+  "ja": "BAEシステムズ"
+ },
+ "company_basic_advanced_materials": {
+  "en": "Advanced Materials",
+  "ja": "先端素材"
+ },
+ "company_basic_aerospace": {
+  "en": "Aerospace",
+  "ja": "航空宇宙"
+ },
+ "company_basic_autarky": {
+  "en": "Synthetic Fuels & Rubber",
+  "ja": "合成燃料・ゴム"
+ },
+ "company_basic_biotechnology": {
+  "en": "Biotechnology",
+  "ja": "バイオテクノロジー"
+ },
+ "company_basic_electronics": {
+  "en": "Electronics",
+  "ja": "電子産業"
+ },
+ "company_basic_entertainment": {
+  "en": "Entertainment",
+  "ja": "娯楽産業"
+ },
+ "company_basic_power": {
+  "en": "Power",
+  "ja": "電力"
+ },
+ "company_basic_software": {
+  "en": "Software",
+  "ja": "ソフトウェア"
+ },
+ "company_basic_synthetics": {
+  "en": "Synthetic Dyes & Fibers",
+  "ja": "合成染料・繊維"
+ },
+ "company_bayer": {
+  "en": "Bayer",
+  "ja": "バイエル"
+ },
+ "company_bgi": {
+  "en": "BGI Group",
+  "ja": "BGIグループ"
+ },
+ "company_bhp_group": {
+  "en": "BHP Group",
+  "ja": "BHPグループ"
+ },
+ "company_biocon": {
+  "en": "Biocon",
+  "ja": "バイオコン"
+ },
+ "company_biontech": {
+  "en": "BioNTech",
+  "ja": "ビオンテック"
+ },
+ "company_blackberry": {
+  "en": "BlackBerry",
+  "ja": "ブラックベリー"
+ },
+ "company_boeing": {
+  "en": "Boeing",
+  "ja": "ボーイング"
+ },
+ "company_boston_dynamics": {
+  "en": "Boston Dynamics",
+  "ja": "ボストン・ダイナミクス"
+ },
+ "company_bp": {
+  "en": "BP",
+  "ja": "BP"
+ },
+ "company_bytedance": {
+  "en": "ByteDance",
+  "ja": "バイトダンス"
+ },
+ "company_catl": {
+  "en": "CATL",
+  "ja": "CATL"
+ },
+ "company_cochlear": {
+  "en": "Cochlear",
+  "ja": "コクレア"
+ },
+ "company_dassault_aviation": {
+  "en": "Dassault Aviation",
+  "ja": "ダッソー・アビエーション"
+ },
+ "company_disney": {
+  "en": "The Walt Disney Company",
+  "ja": "ウォルト・ディズニー・カンパニー"
+ },
+ "company_dupont": {
+  "en": "DuPont",
+  "ja": "デュポン"
+ },
+ "company_eni": {
+  "en": "ENI",
+  "ja": "ENI"
+ },
+ "company_fanuc": {
+  "en": "FANUC",
+  "ja": "ファナック"
+ },
+ "company_ferrari": {
+  "en": "Ferrari",
+  "ja": "フェラーリ"
+ },
+ "company_gazprom": {
+  "en": "Gazprom",
+  "ja": "ガスプロム"
+ },
+ "company_genentech": {
+  "en": "Genentech",
+  "ja": "ジェネンテック"
+ },
+ "company_google": {
+  "en": "Google",
+  "ja": "グーグル"
+ },
+ "company_hanka_precision": {
+  "en": "Hanka Precision Instruments",
+  "ja": "ハンカ精密機器"
+ },
+ "company_hp": {
+  "en": "Hewlett-Packard",
+  "ja": "ヒューレット・パッカード"
+ },
+ "company_huawei": {
+  "en": "Huawei",
+  "ja": "ファーウェイ"
+ },
+ "company_hyundai": {
+  "en": "Hyundai",
+  "ja": "現代自動車"
+ },
+ "company_ig_farben": {
+  "en": "IG Farben",
+  "ja": "IGファルベン"
+ },
+ "company_ikea": {
+  "en": "IKEA",
+  "ja": "イケア"
+ },
+ "company_infosys": {
+  "en": "Infosys",
+  "ja": "インフォシス"
+ },
+ "company_infrastructure": {
+  "en": "Infrastructure",
+  "ja": "インフラ"
+ },
+ "company_ingen": {
+  "en": "InGen",
+  "ja": "インジェン"
+ },
+ "company_intel": {
+  "en": "Intel",
+  "ja": "インテル"
+ },
+ "company_jardine_matheson": {
+  "en": "Jardine Matheson",
+  "ja": "ジャーディン・マセソン"
+ },
+ "company_jsr": {
+  "en": "Japan Synthetic Rubber",
+  "ja": "日本合成ゴム"
+ },
+ "company_jsw_steel": {
+  "en": "JSW Steel",
+  "ja": "JSWスチール"
+ },
+ "company_lockheed_martin": {
+  "en": "Lockheed Martin",
+  "ja": "ロッキード・マーティン"
+ },
+ "company_megastructure_consortium": {
+  "en": "Megastructure",
+  "ja": "巨大構造物"
+ },
+ "company_michelin": {
+  "en": "Michelin",
+  "ja": "ミシュラン"
+ },
+ "company_microsoft": {
+  "en": "Microsoft",
+  "ja": "マイクロソフト"
+ },
+ "company_monsanto": {
+  "en": "Monsanto",
+  "ja": "モンサント"
+ },
+ "company_netflix": {
+  "en": "Netflix",
+  "ja": "ネットフリックス"
+ },
+ "company_neurovault": {
+  "en": "Neurovault Systems",
+  "ja": "ニューロボルト・システムズ"
+ },
+ "company_nintendo": {
+  "en": "Nintendo",
+  "ja": "任天堂"
+ },
+ "company_novo_nordisk": {
+  "en": "Novo Nordisk",
+  "ja": "ノボ ノルディスク"
+ },
+ "company_nvidia": {
+  "en": "Nvidia",
+  "ja": "エヌビディア"
+ },
+ "company_openai": {
+  "en": "OpenAI",
+  "ja": "オープンAI"
+ },
+ "company_oracle": {
+  "en": "Oracle",
+  "ja": "オラクル"
+ },
+ "company_petrobras": {
+  "en": "Petrobras",
+  "ja": "ペトロブラス"
+ },
+ "company_pfizer": {
+  "en": "Pfizer",
+  "ja": "ファイザー"
+ },
+ "company_pirelli": {
+  "en": "Pirelli",
+  "ja": "ピレリ"
+ },
+ "company_rejoovenesense": {
+  "en": "RejoovenEsense",
+  "ja": "リジューブネセンス"
+ },
+ "company_rekal": {
+  "en": "Rekal Incorporated",
+  "ja": "リコール社"
+ },
+ "company_reliance": {
+  "en": "Reliance Industries",
+  "ja": "リライアンス・インダストリーズ"
+ },
+ "company_renault": {
+  "en": "Renault",
+  "ja": "ルノー"
+ },
+ "company_roche": {
+  "en": "Roche",
+  "ja": "ロシュ"
+ },
+ "company_rolls_royce": {
+  "en": "Rolls-Royce",
+  "ja": "ロールス・ロイス"
+ },
+ "company_rosatom": {
+  "en": "Rosatom",
+  "ja": "ロスアトム"
+ },
+ "company_roscosmos": {
+  "en": "Roscosmos",
+  "ja": "ロスコスモス"
+ },
+ "company_rosen_association": {
+  "en": "Rosen Association",
+  "ja": "ローゼン協会"
+ },
+ "company_samsung": {
+  "en": "Samsung",
+  "ja": "サムスン"
+ },
+ "company_sap": {
+  "en": "SAP",
+  "ja": "SAP"
+ },
+ "company_saudi_aramco": {
+  "en": "Saudi Aramco",
+  "ja": "サウジアラムコ"
+ },
+ "company_shell": {
+  "en": "Royal Dutch Shell",
+  "ja": "ロイヤル・ダッチ・シェル"
+ },
+ "company_shopify": {
+  "en": "Shopify",
+  "ja": "ショッピファイ"
+ },
+ "company_sibur": {
+  "en": "Sibur",
+  "ja": "シブール"
+ },
+ "company_softbank": {
+  "en": "SoftBank",
+  "ja": "ソフトバンク"
+ },
+ "company_sony": {
+  "en": "Sony",
+  "ja": "ソニー"
+ },
+ "company_spacex": {
+  "en": "SpaceX",
+  "ja": "スペースX"
+ },
+ "company_tencent": {
+  "en": "Tencent",
+  "ja": "テンセント"
+ },
+ "company_tessier_ashpool": {
+  "en": "Tessier-Ashpool S.A.",
+  "ja": "テスィエ＝アシュプール社"
+ },
+ "company_thyssen": {
+  "en": "Thyssen",
+  "ja": "ティッセン"
+ },
+ "company_toyota": {
+  "en": "Toyota",
+  "ja": "トヨタ"
+ },
+ "company_tsmc": {
+  "en": "TSMC",
+  "ja": "TSMC"
+ },
+ "company_tycho_manufacturing": {
+  "en": "Tycho Manufacturing & Engineering",
+  "ja": "ティコ製造・工学"
+ },
+ "company_universal": {
+  "en": "Universal Pictures",
+  "ja": "ユニバーサル・ピクチャーズ"
+ },
+ "company_vale": {
+  "en": "Vale",
+  "ja": "ヴァーレ"
+ },
+ "company_verizon": {
+  "en": "Verizon",
+  "ja": "ベライゾン"
+ },
+ "company_volkswagen": {
+  "en": "Volkswagen",
+  "ja": "フォルクスワーゲン"
+ },
+ "company_yoyodyne_propulsion": {
+  "en": "Yoyodyne Propulsion Systems",
+  "ja": "ヨーヨーダイン推進システムズ"
+ }
+}

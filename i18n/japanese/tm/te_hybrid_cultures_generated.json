@@ -1,0 +1,654 @@
+{
+ "hc_burmic_african": {
+  "en": "Burmese $heritage_group_african$",
+  "ja": "ビルマ・$heritage_group_african$"
+ },
+ "hc_burmic_central_asian": {
+  "en": "Burmese $heritage_group_central_asian$",
+  "ja": "ビルマ・$heritage_group_central_asian$"
+ },
+ "hc_burmic_east_asian": {
+  "en": "Burmese $heritage_group_east_asian$",
+  "ja": "ビルマ・$heritage_group_east_asian$"
+ },
+ "hc_burmic_european": {
+  "en": "Burmese $heritage_group_european$",
+  "ja": "ビルマ・$heritage_group_european$"
+ },
+ "hc_burmic_indigenous_american": {
+  "en": "Burmese $heritage_group_indigenous_american$",
+  "ja": "ビルマ・$heritage_group_indigenous_american$"
+ },
+ "hc_burmic_indigenous_oceanic": {
+  "en": "Burmese $heritage_group_indigenous_oceanic$",
+  "ja": "ビルマ・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_burmic_middle_eastern": {
+  "en": "Burmese $heritage_group_middle_eastern$",
+  "ja": "ビルマ・$heritage_group_middle_eastern$"
+ },
+ "hc_burmic_north_asian": {
+  "en": "Burmese $heritage_group_north_asian$",
+  "ja": "ビルマ・$heritage_group_north_asian$"
+ },
+ "hc_burmic_south_asian": {
+  "en": "Burmese $heritage_group_south_asian$",
+  "ja": "ビルマ・$heritage_group_south_asian$"
+ },
+ "hc_eastern_romance_african": {
+  "en": "Romanian $heritage_group_african$",
+  "ja": "ルーマニア・$heritage_group_african$"
+ },
+ "hc_eastern_romance_central_asian": {
+  "en": "Romanian $heritage_group_central_asian$",
+  "ja": "ルーマニア・$heritage_group_central_asian$"
+ },
+ "hc_eastern_romance_east_asian": {
+  "en": "Romanian $heritage_group_east_asian$",
+  "ja": "ルーマニア・$heritage_group_east_asian$"
+ },
+ "hc_eastern_romance_indigenous_american": {
+  "en": "Romanian $heritage_group_indigenous_american$",
+  "ja": "ルーマニア・$heritage_group_indigenous_american$"
+ },
+ "hc_eastern_romance_indigenous_oceanic": {
+  "en": "Romanian $heritage_group_indigenous_oceanic$",
+  "ja": "ルーマニア・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_eastern_romance_middle_eastern": {
+  "en": "Romanian $heritage_group_middle_eastern$",
+  "ja": "ルーマニア・$heritage_group_middle_eastern$"
+ },
+ "hc_eastern_romance_north_asian": {
+  "en": "Romanian $heritage_group_north_asian$",
+  "ja": "ルーマニア・$heritage_group_north_asian$"
+ },
+ "hc_eastern_romance_south_asian": {
+  "en": "Romanian $heritage_group_south_asian$",
+  "ja": "ルーマニア・$heritage_group_south_asian$"
+ },
+ "hc_eastern_romance_southeast_asian": {
+  "en": "Romanian $heritage_group_southeast_asian$",
+  "ja": "ルーマニア・$heritage_group_southeast_asian$"
+ },
+ "hc_galla_central_asian": {
+  "en": "Oromo $heritage_group_central_asian$",
+  "ja": "オロモ・$heritage_group_central_asian$"
+ },
+ "hc_galla_east_asian": {
+  "en": "Oromo $heritage_group_east_asian$",
+  "ja": "オロモ・$heritage_group_east_asian$"
+ },
+ "hc_galla_european": {
+  "en": "Oromo $heritage_group_european$",
+  "ja": "オロモ・$heritage_group_european$"
+ },
+ "hc_galla_indigenous_american": {
+  "en": "Oromo $heritage_group_indigenous_american$",
+  "ja": "オロモ・$heritage_group_indigenous_american$"
+ },
+ "hc_galla_indigenous_oceanic": {
+  "en": "Oromo $heritage_group_indigenous_oceanic$",
+  "ja": "オロモ・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_galla_middle_eastern": {
+  "en": "Oromo $heritage_group_middle_eastern$",
+  "ja": "オロモ・$heritage_group_middle_eastern$"
+ },
+ "hc_galla_north_asian": {
+  "en": "Oromo $heritage_group_north_asian$",
+  "ja": "オロモ・$heritage_group_north_asian$"
+ },
+ "hc_galla_south_asian": {
+  "en": "Oromo $heritage_group_south_asian$",
+  "ja": "オロモ・$heritage_group_south_asian$"
+ },
+ "hc_galla_southeast_asian": {
+  "en": "Oromo $heritage_group_southeast_asian$",
+  "ja": "オロモ・$heritage_group_southeast_asian$"
+ },
+ "hc_jurchenic_african": {
+  "en": "Manchu $heritage_group_african$",
+  "ja": "満州・$heritage_group_african$"
+ },
+ "hc_jurchenic_central_asian": {
+  "en": "Manchu $heritage_group_central_asian$",
+  "ja": "満州・$heritage_group_central_asian$"
+ },
+ "hc_jurchenic_east_asian": {
+  "en": "Manchu $heritage_group_east_asian$",
+  "ja": "満州・$heritage_group_east_asian$"
+ },
+ "hc_jurchenic_european": {
+  "en": "Manchu $heritage_group_european$",
+  "ja": "満州・$heritage_group_european$"
+ },
+ "hc_jurchenic_indigenous_american": {
+  "en": "Manchu $heritage_group_indigenous_american$",
+  "ja": "満州・$heritage_group_indigenous_american$"
+ },
+ "hc_jurchenic_indigenous_oceanic": {
+  "en": "Manchu $heritage_group_indigenous_oceanic$",
+  "ja": "満州・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_jurchenic_middle_eastern": {
+  "en": "Manchu $heritage_group_middle_eastern$",
+  "ja": "満州・$heritage_group_middle_eastern$"
+ },
+ "hc_jurchenic_south_asian": {
+  "en": "Manchu $heritage_group_south_asian$",
+  "ja": "満州・$heritage_group_south_asian$"
+ },
+ "hc_jurchenic_southeast_asian": {
+  "en": "Manchu $heritage_group_southeast_asian$",
+  "ja": "満州・$heritage_group_southeast_asian$"
+ },
+ "hc_lacustrine_bantu_central_asian": {
+  "en": "Great Lakes Bantu $heritage_group_central_asian$",
+  "ja": "五大湖バンツー・$heritage_group_central_asian$"
+ },
+ "hc_lacustrine_bantu_east_asian": {
+  "en": "Great Lakes Bantu $heritage_group_east_asian$",
+  "ja": "五大湖バンツー・$heritage_group_east_asian$"
+ },
+ "hc_lacustrine_bantu_european": {
+  "en": "Great Lakes Bantu $heritage_group_european$",
+  "ja": "五大湖バンツー・$heritage_group_european$"
+ },
+ "hc_lacustrine_bantu_indigenous_american": {
+  "en": "Great Lakes Bantu $heritage_group_indigenous_american$",
+  "ja": "五大湖バンツー・$heritage_group_indigenous_american$"
+ },
+ "hc_lacustrine_bantu_indigenous_oceanic": {
+  "en": "Great Lakes Bantu $heritage_group_indigenous_oceanic$",
+  "ja": "五大湖バンツー・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_lacustrine_bantu_middle_eastern": {
+  "en": "Great Lakes Bantu $heritage_group_middle_eastern$",
+  "ja": "五大湖バンツー・$heritage_group_middle_eastern$"
+ },
+ "hc_lacustrine_bantu_north_asian": {
+  "en": "Great Lakes Bantu $heritage_group_north_asian$",
+  "ja": "五大湖バンツー・$heritage_group_north_asian$"
+ },
+ "hc_lacustrine_bantu_south_asian": {
+  "en": "Great Lakes Bantu $heritage_group_south_asian$",
+  "ja": "五大湖バンツー・$heritage_group_south_asian$"
+ },
+ "hc_lacustrine_bantu_southeast_asian": {
+  "en": "Great Lakes Bantu $heritage_group_southeast_asian$",
+  "ja": "五大湖バンツー・$heritage_group_southeast_asian$"
+ },
+ "hc_magadhan_african": {
+  "en": "Bengali $heritage_group_african$",
+  "ja": "ベンガル・$heritage_group_african$"
+ },
+ "hc_magadhan_central_asian": {
+  "en": "Bengali $heritage_group_central_asian$",
+  "ja": "ベンガル・$heritage_group_central_asian$"
+ },
+ "hc_magadhan_east_asian": {
+  "en": "Bengali $heritage_group_east_asian$",
+  "ja": "ベンガル・$heritage_group_east_asian$"
+ },
+ "hc_magadhan_european": {
+  "en": "Bengali $heritage_group_european$",
+  "ja": "ベンガル・$heritage_group_european$"
+ },
+ "hc_magadhan_indigenous_american": {
+  "en": "Bengali $heritage_group_indigenous_american$",
+  "ja": "ベンガル・$heritage_group_indigenous_american$"
+ },
+ "hc_magadhan_indigenous_oceanic": {
+  "en": "Bengali $heritage_group_indigenous_oceanic$",
+  "ja": "ベンガル・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_magadhan_middle_eastern": {
+  "en": "Bengali $heritage_group_middle_eastern$",
+  "ja": "ベンガル・$heritage_group_middle_eastern$"
+ },
+ "hc_magadhan_north_asian": {
+  "en": "Bengali $heritage_group_north_asian$",
+  "ja": "ベンガル・$heritage_group_north_asian$"
+ },
+ "hc_magadhan_southeast_asian": {
+  "en": "Bengali $heritage_group_southeast_asian$",
+  "ja": "ベンガル・$heritage_group_southeast_asian$"
+ },
+ "hc_northwestern_indic_african": {
+  "en": "Punjabi $heritage_group_african$",
+  "ja": "パンジャブ・$heritage_group_african$"
+ },
+ "hc_northwestern_indic_central_asian": {
+  "en": "Punjabi $heritage_group_central_asian$",
+  "ja": "パンジャブ・$heritage_group_central_asian$"
+ },
+ "hc_northwestern_indic_east_asian": {
+  "en": "Punjabi $heritage_group_east_asian$",
+  "ja": "パンジャブ・$heritage_group_east_asian$"
+ },
+ "hc_northwestern_indic_european": {
+  "en": "Punjabi $heritage_group_european$",
+  "ja": "パンジャブ・$heritage_group_european$"
+ },
+ "hc_northwestern_indic_indigenous_american": {
+  "en": "Punjabi $heritage_group_indigenous_american$",
+  "ja": "パンジャブ・$heritage_group_indigenous_american$"
+ },
+ "hc_northwestern_indic_indigenous_oceanic": {
+  "en": "Punjabi $heritage_group_indigenous_oceanic$",
+  "ja": "パンジャブ・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_northwestern_indic_middle_eastern": {
+  "en": "Punjabi $heritage_group_middle_eastern$",
+  "ja": "パンジャブ・$heritage_group_middle_eastern$"
+ },
+ "hc_northwestern_indic_north_asian": {
+  "en": "Punjabi $heritage_group_north_asian$",
+  "ja": "パンジャブ・$heritage_group_north_asian$"
+ },
+ "hc_northwestern_indic_southeast_asian": {
+  "en": "Punjabi $heritage_group_southeast_asian$",
+  "ja": "パンジャブ・$heritage_group_southeast_asian$"
+ },
+ "hc_occitano_romance_african": {
+  "en": "Occitan $heritage_group_african$",
+  "ja": "オック・$heritage_group_african$"
+ },
+ "hc_occitano_romance_central_asian": {
+  "en": "Occitan $heritage_group_central_asian$",
+  "ja": "オック・$heritage_group_central_asian$"
+ },
+ "hc_occitano_romance_east_asian": {
+  "en": "Occitan $heritage_group_east_asian$",
+  "ja": "オック・$heritage_group_east_asian$"
+ },
+ "hc_occitano_romance_indigenous_american": {
+  "en": "Occitan $heritage_group_indigenous_american$",
+  "ja": "オック・$heritage_group_indigenous_american$"
+ },
+ "hc_occitano_romance_indigenous_oceanic": {
+  "en": "Occitan $heritage_group_indigenous_oceanic$",
+  "ja": "オック・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_occitano_romance_middle_eastern": {
+  "en": "Occitan $heritage_group_middle_eastern$",
+  "ja": "オック・$heritage_group_middle_eastern$"
+ },
+ "hc_occitano_romance_north_asian": {
+  "en": "Occitan $heritage_group_north_asian$",
+  "ja": "オック・$heritage_group_north_asian$"
+ },
+ "hc_occitano_romance_south_asian": {
+  "en": "Occitan $heritage_group_south_asian$",
+  "ja": "オック・$heritage_group_south_asian$"
+ },
+ "hc_occitano_romance_southeast_asian": {
+  "en": "Occitan $heritage_group_southeast_asian$",
+  "ja": "オック・$heritage_group_southeast_asian$"
+ },
+ "hc_oghuz_african": {
+  "en": "Turkic $heritage_group_african$",
+  "ja": "テュルク・$heritage_group_african$"
+ },
+ "hc_oghuz_central_asian": {
+  "en": "Turkic $heritage_group_central_asian$",
+  "ja": "テュルク・$heritage_group_central_asian$"
+ },
+ "hc_oghuz_east_asian": {
+  "en": "Turkic $heritage_group_east_asian$",
+  "ja": "テュルク・$heritage_group_east_asian$"
+ },
+ "hc_oghuz_european": {
+  "en": "Turkic $heritage_group_european$",
+  "ja": "テュルク・$heritage_group_european$"
+ },
+ "hc_oghuz_indigenous_american": {
+  "en": "Turkic $heritage_group_indigenous_american$",
+  "ja": "テュルク・$heritage_group_indigenous_american$"
+ },
+ "hc_oghuz_indigenous_oceanic": {
+  "en": "Turkic $heritage_group_indigenous_oceanic$",
+  "ja": "テュルク・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_oghuz_middle_eastern": {
+  "en": "Turkic $heritage_group_middle_eastern$",
+  "ja": "テュルク・$heritage_group_middle_eastern$"
+ },
+ "hc_oghuz_north_asian": {
+  "en": "Turkic $heritage_group_north_asian$",
+  "ja": "テュルク・$heritage_group_north_asian$"
+ },
+ "hc_oghuz_south_asian": {
+  "en": "Turkic $heritage_group_south_asian$",
+  "ja": "テュルク・$heritage_group_south_asian$"
+ },
+ "hc_oghuz_southeast_asian": {
+  "en": "Turkic $heritage_group_southeast_asian$",
+  "ja": "テュルク・$heritage_group_southeast_asian$"
+ },
+ "hc_pahari_african": {
+  "en": "Nepali $heritage_group_african$",
+  "ja": "ネパール・$heritage_group_african$"
+ },
+ "hc_pahari_central_asian": {
+  "en": "Nepali $heritage_group_central_asian$",
+  "ja": "ネパール・$heritage_group_central_asian$"
+ },
+ "hc_pahari_east_asian": {
+  "en": "Nepali $heritage_group_east_asian$",
+  "ja": "ネパール・$heritage_group_east_asian$"
+ },
+ "hc_pahari_european": {
+  "en": "Nepali $heritage_group_european$",
+  "ja": "ネパール・$heritage_group_european$"
+ },
+ "hc_pahari_indigenous_american": {
+  "en": "Nepali $heritage_group_indigenous_american$",
+  "ja": "ネパール・$heritage_group_indigenous_american$"
+ },
+ "hc_pahari_indigenous_oceanic": {
+  "en": "Nepali $heritage_group_indigenous_oceanic$",
+  "ja": "ネパール・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_pahari_middle_eastern": {
+  "en": "Nepali $heritage_group_middle_eastern$",
+  "ja": "ネパール・$heritage_group_middle_eastern$"
+ },
+ "hc_pahari_north_asian": {
+  "en": "Nepali $heritage_group_north_asian$",
+  "ja": "ネパール・$heritage_group_north_asian$"
+ },
+ "hc_pahari_southeast_asian": {
+  "en": "Nepali $heritage_group_southeast_asian$",
+  "ja": "ネパール・$heritage_group_southeast_asian$"
+ },
+ "hc_philippinic_african": {
+  "en": "Filipino $heritage_group_african$",
+  "ja": "フィリピン・$heritage_group_african$"
+ },
+ "hc_philippinic_central_asian": {
+  "en": "Filipino $heritage_group_central_asian$",
+  "ja": "フィリピン・$heritage_group_central_asian$"
+ },
+ "hc_philippinic_east_asian": {
+  "en": "Filipino $heritage_group_east_asian$",
+  "ja": "フィリピン・$heritage_group_east_asian$"
+ },
+ "hc_philippinic_european": {
+  "en": "Filipino $heritage_group_european$",
+  "ja": "フィリピン・$heritage_group_european$"
+ },
+ "hc_philippinic_indigenous_american": {
+  "en": "Filipino $heritage_group_indigenous_american$",
+  "ja": "フィリピン・$heritage_group_indigenous_american$"
+ },
+ "hc_philippinic_indigenous_oceanic": {
+  "en": "Filipino $heritage_group_indigenous_oceanic$",
+  "ja": "フィリピン・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_philippinic_middle_eastern": {
+  "en": "Filipino $heritage_group_middle_eastern$",
+  "ja": "フィリピン・$heritage_group_middle_eastern$"
+ },
+ "hc_philippinic_north_asian": {
+  "en": "Filipino $heritage_group_north_asian$",
+  "ja": "フィリピン・$heritage_group_north_asian$"
+ },
+ "hc_philippinic_south_asian": {
+  "en": "Filipino $heritage_group_south_asian$",
+  "ja": "フィリピン・$heritage_group_south_asian$"
+ },
+ "hc_quechuan_african": {
+  "en": "Quechua $heritage_group_african$",
+  "ja": "ケチュア・$heritage_group_african$"
+ },
+ "hc_quechuan_central_asian": {
+  "en": "Quechua $heritage_group_central_asian$",
+  "ja": "ケチュア・$heritage_group_central_asian$"
+ },
+ "hc_quechuan_east_asian": {
+  "en": "Quechua $heritage_group_east_asian$",
+  "ja": "ケチュア・$heritage_group_east_asian$"
+ },
+ "hc_quechuan_european": {
+  "en": "Quechua $heritage_group_european$",
+  "ja": "ケチュア・$heritage_group_european$"
+ },
+ "hc_quechuan_indigenous_oceanic": {
+  "en": "Quechua $heritage_group_indigenous_oceanic$",
+  "ja": "ケチュア・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_quechuan_middle_eastern": {
+  "en": "Quechua $heritage_group_middle_eastern$",
+  "ja": "ケチュア・$heritage_group_middle_eastern$"
+ },
+ "hc_quechuan_north_asian": {
+  "en": "Quechua $heritage_group_north_asian$",
+  "ja": "ケチュア・$heritage_group_north_asian$"
+ },
+ "hc_quechuan_south_asian": {
+  "en": "Quechua $heritage_group_south_asian$",
+  "ja": "ケチュア・$heritage_group_south_asian$"
+ },
+ "hc_quechuan_southeast_asian": {
+  "en": "Quechua $heritage_group_southeast_asian$",
+  "ja": "ケチュア・$heritage_group_southeast_asian$"
+ },
+ "hc_siamese_african": {
+  "en": "Thai $heritage_group_african$",
+  "ja": "タイ・$heritage_group_african$"
+ },
+ "hc_siamese_central_asian": {
+  "en": "Thai $heritage_group_central_asian$",
+  "ja": "タイ・$heritage_group_central_asian$"
+ },
+ "hc_siamese_east_asian": {
+  "en": "Thai $heritage_group_east_asian$",
+  "ja": "タイ・$heritage_group_east_asian$"
+ },
+ "hc_siamese_european": {
+  "en": "Thai $heritage_group_european$",
+  "ja": "タイ・$heritage_group_european$"
+ },
+ "hc_siamese_indigenous_american": {
+  "en": "Thai $heritage_group_indigenous_american$",
+  "ja": "タイ・$heritage_group_indigenous_american$"
+ },
+ "hc_siamese_indigenous_oceanic": {
+  "en": "Thai $heritage_group_indigenous_oceanic$",
+  "ja": "タイ・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_siamese_middle_eastern": {
+  "en": "Thai $heritage_group_middle_eastern$",
+  "ja": "タイ・$heritage_group_middle_eastern$"
+ },
+ "hc_siamese_north_asian": {
+  "en": "Thai $heritage_group_north_asian$",
+  "ja": "タイ・$heritage_group_north_asian$"
+ },
+ "hc_siamese_south_asian": {
+  "en": "Thai $heritage_group_south_asian$",
+  "ja": "タイ・$heritage_group_south_asian$"
+ },
+ "hc_south_central_african": {
+  "en": "Telugu $heritage_group_african$",
+  "ja": "テルグ・$heritage_group_african$"
+ },
+ "hc_south_central_central_asian": {
+  "en": "Telugu $heritage_group_central_asian$",
+  "ja": "テルグ・$heritage_group_central_asian$"
+ },
+ "hc_south_central_east_asian": {
+  "en": "Telugu $heritage_group_east_asian$",
+  "ja": "テルグ・$heritage_group_east_asian$"
+ },
+ "hc_south_central_european": {
+  "en": "Telugu $heritage_group_european$",
+  "ja": "テルグ・$heritage_group_european$"
+ },
+ "hc_south_central_indigenous_american": {
+  "en": "Telugu $heritage_group_indigenous_american$",
+  "ja": "テルグ・$heritage_group_indigenous_american$"
+ },
+ "hc_south_central_indigenous_oceanic": {
+  "en": "Telugu $heritage_group_indigenous_oceanic$",
+  "ja": "テルグ・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_south_central_middle_eastern": {
+  "en": "Telugu $heritage_group_middle_eastern$",
+  "ja": "テルグ・$heritage_group_middle_eastern$"
+ },
+ "hc_south_central_north_asian": {
+  "en": "Telugu $heritage_group_north_asian$",
+  "ja": "テルグ・$heritage_group_north_asian$"
+ },
+ "hc_south_central_southeast_asian": {
+  "en": "Telugu $heritage_group_southeast_asian$",
+  "ja": "テルグ・$heritage_group_southeast_asian$"
+ },
+ "hc_southern_indic_african": {
+  "en": "Marathi $heritage_group_african$",
+  "ja": "マラーティー・$heritage_group_african$"
+ },
+ "hc_southern_indic_central_asian": {
+  "en": "Marathi $heritage_group_central_asian$",
+  "ja": "マラーティー・$heritage_group_central_asian$"
+ },
+ "hc_southern_indic_east_asian": {
+  "en": "Marathi $heritage_group_east_asian$",
+  "ja": "マラーティー・$heritage_group_east_asian$"
+ },
+ "hc_southern_indic_european": {
+  "en": "Marathi $heritage_group_european$",
+  "ja": "マラーティー・$heritage_group_european$"
+ },
+ "hc_southern_indic_indigenous_american": {
+  "en": "Marathi $heritage_group_indigenous_american$",
+  "ja": "マラーティー・$heritage_group_indigenous_american$"
+ },
+ "hc_southern_indic_indigenous_oceanic": {
+  "en": "Marathi $heritage_group_indigenous_oceanic$",
+  "ja": "マラーティー・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_southern_indic_middle_eastern": {
+  "en": "Marathi $heritage_group_middle_eastern$",
+  "ja": "マラーティー・$heritage_group_middle_eastern$"
+ },
+ "hc_southern_indic_north_asian": {
+  "en": "Marathi $heritage_group_north_asian$",
+  "ja": "マラーティー・$heritage_group_north_asian$"
+ },
+ "hc_southern_indic_southeast_asian": {
+  "en": "Marathi $heritage_group_southeast_asian$",
+  "ja": "マラーティー・$heritage_group_southeast_asian$"
+ },
+ "hc_tamil_tulu_african": {
+  "en": "Tamil $heritage_group_african$",
+  "ja": "タミル・$heritage_group_african$"
+ },
+ "hc_tamil_tulu_central_asian": {
+  "en": "Tamil $heritage_group_central_asian$",
+  "ja": "タミル・$heritage_group_central_asian$"
+ },
+ "hc_tamil_tulu_east_asian": {
+  "en": "Tamil $heritage_group_east_asian$",
+  "ja": "タミル・$heritage_group_east_asian$"
+ },
+ "hc_tamil_tulu_european": {
+  "en": "Tamil $heritage_group_european$",
+  "ja": "タミル・$heritage_group_european$"
+ },
+ "hc_tamil_tulu_indigenous_american": {
+  "en": "Tamil $heritage_group_indigenous_american$",
+  "ja": "タミル・$heritage_group_indigenous_american$"
+ },
+ "hc_tamil_tulu_indigenous_oceanic": {
+  "en": "Tamil $heritage_group_indigenous_oceanic$",
+  "ja": "タミル・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_tamil_tulu_middle_eastern": {
+  "en": "Tamil $heritage_group_middle_eastern$",
+  "ja": "タミル・$heritage_group_middle_eastern$"
+ },
+ "hc_tamil_tulu_north_asian": {
+  "en": "Tamil $heritage_group_north_asian$",
+  "ja": "タミル・$heritage_group_north_asian$"
+ },
+ "hc_tamil_tulu_southeast_asian": {
+  "en": "Tamil $heritage_group_southeast_asian$",
+  "ja": "タミル・$heritage_group_southeast_asian$"
+ },
+ "hc_vietic_african": {
+  "en": "Vietnamese $heritage_group_african$",
+  "ja": "ベトナム・$heritage_group_african$"
+ },
+ "hc_vietic_central_asian": {
+  "en": "Vietnamese $heritage_group_central_asian$",
+  "ja": "ベトナム・$heritage_group_central_asian$"
+ },
+ "hc_vietic_east_asian": {
+  "en": "Vietnamese $heritage_group_east_asian$",
+  "ja": "ベトナム・$heritage_group_east_asian$"
+ },
+ "hc_vietic_european": {
+  "en": "Vietnamese $heritage_group_european$",
+  "ja": "ベトナム・$heritage_group_european$"
+ },
+ "hc_vietic_indigenous_american": {
+  "en": "Vietnamese $heritage_group_indigenous_american$",
+  "ja": "ベトナム・$heritage_group_indigenous_american$"
+ },
+ "hc_vietic_indigenous_oceanic": {
+  "en": "Vietnamese $heritage_group_indigenous_oceanic$",
+  "ja": "ベトナム・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_vietic_middle_eastern": {
+  "en": "Vietnamese $heritage_group_middle_eastern$",
+  "ja": "ベトナム・$heritage_group_middle_eastern$"
+ },
+ "hc_vietic_north_asian": {
+  "en": "Vietnamese $heritage_group_north_asian$",
+  "ja": "ベトナム・$heritage_group_north_asian$"
+ },
+ "hc_vietic_south_asian": {
+  "en": "Vietnamese $heritage_group_south_asian$",
+  "ja": "ベトナム・$heritage_group_south_asian$"
+ },
+ "hc_yue_african": {
+  "en": "Cantonese $heritage_group_african$",
+  "ja": "広東・$heritage_group_african$"
+ },
+ "hc_yue_central_asian": {
+  "en": "Cantonese $heritage_group_central_asian$",
+  "ja": "広東・$heritage_group_central_asian$"
+ },
+ "hc_yue_european": {
+  "en": "Cantonese $heritage_group_european$",
+  "ja": "広東・$heritage_group_european$"
+ },
+ "hc_yue_indigenous_american": {
+  "en": "Cantonese $heritage_group_indigenous_american$",
+  "ja": "広東・$heritage_group_indigenous_american$"
+ },
+ "hc_yue_indigenous_oceanic": {
+  "en": "Cantonese $heritage_group_indigenous_oceanic$",
+  "ja": "広東・$heritage_group_indigenous_oceanic$"
+ },
+ "hc_yue_middle_eastern": {
+  "en": "Cantonese $heritage_group_middle_eastern$",
+  "ja": "広東・$heritage_group_middle_eastern$"
+ },
+ "hc_yue_north_asian": {
+  "en": "Cantonese $heritage_group_north_asian$",
+  "ja": "広東・$heritage_group_north_asian$"
+ },
+ "hc_yue_south_asian": {
+  "en": "Cantonese $heritage_group_south_asian$",
+  "ja": "広東・$heritage_group_south_asian$"
+ },
+ "hc_yue_southeast_asian": {
+  "en": "Cantonese $heritage_group_southeast_asian$",
+  "ja": "広東・$heritage_group_southeast_asian$"
+ }
+}

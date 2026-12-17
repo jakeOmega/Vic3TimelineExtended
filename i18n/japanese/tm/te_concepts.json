@@ -1,0 +1,1150 @@
+{
+ "CB_ASSET_RELIEF": {
+  "en": "Asset Relief Program",
+  "ja": "資産救済プログラム"
+ },
+ "CB_BAIL_IN": {
+  "en": "Bail-in Regime",
+  "ja": "ベイルイン制度"
+ },
+ "CB_BANK_HOLIDAY": {
+  "en": "Declare a Bank Holiday",
+  "ja": "銀行休業を宣言"
+ },
+ "CB_COUNTERCYCLICAL_BUFFER": {
+  "en": "Enable Counter-cyclical Buffer",
+  "ja": "カウンターシクリカル・バッファーを有効化"
+ },
+ "CB_EMERGENCY_LIQUIDITY": {
+  "en": "Emergency Liquidity Program",
+  "ja": "緊急流動性供給プログラム"
+ },
+ "CB_EXPORT_CREDIT": {
+  "en": "Export Credit Facility",
+  "ja": "輸出信用枠"
+ },
+ "CB_FX_SURRENDER": {
+  "en": "Foreign Exchange Surrender Requirement",
+  "ja": "外貨売却義務"
+ },
+ "CB_MORAL_SUASION": {
+  "en": "Moral Suasion",
+  "ja": "モラル・スエージョン"
+ },
+ "CB_RESERVE_REQUIREMENTS": {
+  "en": "Raise Reserve Requirements",
+  "ja": "準備率の引き上げ"
+ },
+ "CB_RESTRICT_INFLOWS": {
+  "en": "Restrict Speculative Inflows",
+  "ja": "投機的資金流入の制限"
+ },
+ "CB_STERILIZE_INFLOWS": {
+  "en": "Sterilization",
+  "ja": "不胎化"
+ },
+ "CE_ADMIN_CAMPAIGN": {
+  "en": "Administrative Performance Campaign",
+  "ja": "行政効率化キャンペーン"
+ },
+ "CE_CONSOLIDATION_ORDER": {
+  "en": "Plant Consolidation Order",
+  "ja": "工場統合命令"
+ },
+ "CE_COORDINATION_PROTOCOL": {
+  "en": "Inter-Sectoral Coordination Protocol",
+  "ja": "部門間調整プロトコル"
+ },
+ "CE_DISTRIBUTION_UPGRADE": {
+  "en": "Central Distribution Upgrade",
+  "ja": "中央配給網の強化"
+ },
+ "CE_EMERGENCY_ALLOCATION": {
+  "en": "Emergency Resource Allocation",
+  "ja": "緊急資源配分"
+ },
+ "CE_PLAN_REVISION": {
+  "en": "Emergency Plan Revision",
+  "ja": "緊急計画改定"
+ },
+ "CE_STRATEGIC_STOCKPILE": {
+  "en": "Strategic Material Stockpile",
+  "ja": "戦略物資備蓄"
+ },
+ "CE_TARGET_REDUCTION": {
+  "en": "Production Target Reduction",
+  "ja": "生産目標の引き下げ"
+ },
+ "CH_SPONSOR_ORGS": {
+  "en": "Sponsor Kindred Organizations",
+  "ja": "同胞組織への支援"
+ },
+ "CR_FEDERAL_PROTECTION": {
+  "en": "Federal Protection",
+  "ja": "連邦による保護"
+ },
+ "CR_GRADUALIST_ACCOMMODATION": {
+  "en": "Gradualist Accommodation",
+  "ja": "漸進的な融和"
+ },
+ "CR_GRASSROOTS_ORGANIZING": {
+  "en": "Grassroots Organizing",
+  "ja": "草の根の組織化"
+ },
+ "CR_SEGREGATIONIST_CONSOLIDATION": {
+  "en": "Segregationist Consolidation",
+  "ja": "人種隔離主義の固定化"
+ },
+ "CR_SUPPRESSION_CRACKDOWN": {
+  "en": "Suppression / Crackdown",
+  "ja": "弾圧・取り締まり"
+ },
+ "CW_CAPITAL_PLAN": {
+  "en": "Collective Capital Investment Plan",
+  "ja": "共同資本投資計画"
+ },
+ "CW_CONSUMPTION_CEILING": {
+  "en": "Consumption Ceiling Resolution",
+  "ja": "消費上限決議"
+ },
+ "CW_COUNCIL_DIRECTIVE": {
+  "en": "Federation Council Advisory Directive",
+  "ja": "連邦評議会勧告指令"
+ },
+ "CW_CREDIT_EXPANSION": {
+  "en": "Cooperative Credit Union Expansion",
+  "ja": "協同信用組合の拡大"
+ },
+ "CW_DIVIDEND_RESTRAINT": {
+  "en": "Dividend Restraint Resolution",
+  "ja": "配当抑制決議"
+ },
+ "CW_SOLIDARITY_CAMPAIGN": {
+  "en": "Worker Solidarity Campaign",
+  "ja": "労働者連帯キャンペーン"
+ },
+ "CW_WORKER_BUYOUT": {
+  "en": "Worker Buyout Facilitation",
+  "ja": "労働者による買収の促進"
+ },
+ "GW_REFORESTATION_ROW": {
+  "en": "Reforestation Subsidies",
+  "ja": "植林補助金"
+ },
+ "advanced_materials": {
+  "en": "Advanced Materials",
+  "ja": "先端素材"
+ },
+ "algorithmic_mandate": {
+  "en": "Algorithmic Mandate",
+  "ja": "アルゴリズムによる統治権限"
+ },
+ "amendment_birthright_endowment": {
+  "en": "Birthright Endowment",
+  "ja": "生得権の付与"
+ },
+ "amendment_collective_administration": {
+  "en": "Collegial Administration",
+  "ja": "合議制行政"
+ },
+ "amendment_collective_algorithmic_commons": {
+  "en": "Algorithmic Commons",
+  "ja": "アルゴリズム・コモンズ"
+ },
+ "amendment_collective_direct_democracy": {
+  "en": "Direct Democracy",
+  "ja": "直接民主制"
+ },
+ "amendment_collective_free_federation": {
+  "en": "Free Federation",
+  "ja": "自由連邦制"
+ },
+ "amendment_collective_leadership": {
+  "en": "Collective Leadership",
+  "ja": "集団指導体制"
+ },
+ "amendment_collective_patrician_council": {
+  "en": "Patrician Council",
+  "ja": "貴族評議会"
+ },
+ "amendment_community_service": {
+  "en": "Community Service Alternative",
+  "ja": "社会奉仕による代替"
+ },
+ "amendment_compromise_modifier": {
+  "en": "Compromise Amendment",
+  "ja": "妥協修正"
+ },
+ "amendment_cooperative_preference": {
+  "en": "Worker Cooperative Preference",
+  "ja": "労働者協同組合の優遇"
+ },
+ "amendment_estate_duties": {
+  "en": "Estate Duties",
+  "ja": "相続税"
+ },
+ "amendment_judicial_elections": {
+  "en": "Judicial Elections",
+  "ja": "司法官選挙"
+ },
+ "amendment_jury_trials": {
+  "en": "Jury Trials",
+  "ja": "陪審裁判"
+ },
+ "amendment_langreform_constructed": {
+  "en": "Constructed Language",
+  "ja": "人工言語"
+ },
+ "amendment_langreform_revival": {
+  "en": "Classical Language Revival",
+  "ja": "古典語の復興"
+ },
+ "amendment_langreform_simplification": {
+  "en": "Language Simplification",
+  "ja": "言語の簡略化"
+ },
+ "amendment_mandatory_minimums": {
+  "en": "Mandatory Minimum Sentences",
+  "ja": "法定最低刑"
+ },
+ "amendment_military_tribunals": {
+  "en": "Military Tribunals for Civilians",
+  "ja": "民間人への軍事法廷"
+ },
+ "amendment_official_bilingualism": {
+  "en": "Official Bilingualism",
+  "ja": "公用語の二言語制"
+ },
+ "amendment_peoples_tribunals": {
+  "en": "People’s Tribunals",
+  "ja": "人民法廷"
+ },
+ "amendment_perpetual_trusts": {
+  "en": "Perpetual Dynastic Trusts",
+  "ja": "王朝信託の永続化"
+ },
+ "amendment_purist_modifier": {
+  "en": "Unamended Bill",
+  "ja": "無修正の法案"
+ },
+ "amendment_religious_exemption": {
+  "en": "Religious Exemption Clause",
+  "ja": "宗教的免除条項"
+ },
+ "amendment_spoils_system": {
+  "en": "Spoils System",
+  "ja": "猟官制"
+ },
+ "amendment_whistleblower_shield": {
+  "en": "Whistleblower Protection Act",
+  "ja": "内部告発者保護法"
+ },
+ "antimatter": {
+  "en": "Antimatter",
+  "ja": "反物質"
+ },
+ "archaeological_concession": {
+  "en": "Excavation Concession",
+  "ja": "発掘権"
+ },
+ "banking_bank_holiday": {
+  "en": "Bank Holiday",
+  "ja": "銀行休業"
+ },
+ "banking_reserve_requirements": {
+  "en": "Raised Reserve Requirements",
+  "ja": "準備率の引き上げ"
+ },
+ "banking_restrict_inflows": {
+  "en": "Speculative Inflow Restrictions",
+  "ja": "投機的資金流入の制限"
+ },
+ "banking_sterilize_inflows": {
+  "en": "Sterilization",
+  "ja": "不胎化"
+ },
+ "bg_biotechnology": {
+  "en": "Biotechnology",
+  "ja": "バイオテクノロジー"
+ },
+ "bg_clean_power": {
+  "en": "Clean Power",
+  "ja": "クリーン電力"
+ },
+ "bg_company_buildings": {
+  "en": "Company Buildings",
+  "ja": "企業施設"
+ },
+ "bg_discoverable_mining": {
+  "en": "Discoverable Mining",
+  "ja": "発見型鉱業"
+ },
+ "bg_exotic": {
+  "en": "Exotic Infrastructure",
+  "ja": "特殊インフラ"
+ },
+ "bg_grand_monuments": {
+  "en": "Grand Monuments",
+  "ja": "大記念碑"
+ },
+ "bg_high_tech": {
+  "en": "High-Tech Industry",
+  "ja": "ハイテク産業"
+ },
+ "bg_parks": {
+  "en": "Parks",
+  "ja": "公園"
+ },
+ "bg_resettlement": {
+  "en": "Resettlement",
+  "ja": "再入植"
+ },
+ "ch_model_anarchist": {
+  "en": "Anarchist",
+  "ja": "無政府主義者"
+ },
+ "ch_model_communist": {
+  "en": "Communist / Vanguardist",
+  "ja": "共産主義・前衛主義"
+ },
+ "ch_model_corporatist": {
+  "en": "Corporatist",
+  "ja": "協調組合主義"
+ },
+ "ch_model_fascist": {
+  "en": "Fascist / Ethnonationalist",
+  "ja": "ファシスト・民族主義"
+ },
+ "ch_model_liberal": {
+  "en": "Liberal / Progressive Democratic",
+  "ja": "自由主義・進歩的民主主義"
+ },
+ "ch_model_other": {
+  "en": "Mixed / Other",
+  "ja": "混合・その他"
+ },
+ "ch_model_reactionary": {
+  "en": "Reactionary / Authoritarian",
+  "ja": "反動主義・権威主義"
+ },
+ "ch_model_religious": {
+  "en": "Theocratic / Religious",
+  "ja": "神権政治・宗教"
+ },
+ "ch_model_republican": {
+  "en": "Republican",
+  "ja": "共和主義者"
+ },
+ "ch_model_socialist": {
+  "en": "Socialist / Cooperative",
+  "ja": "社会主義・協同組合主義"
+ },
+ "ch_model_technocratic": {
+  "en": "Technocratic",
+  "ja": "技術家政治主義"
+ },
+ "ch_world_exposition": {
+  "en": "International Cultural Outreach",
+  "ja": "国際文化交流事業"
+ },
+ "climate_adaptation_modifier": {
+  "en": "Climate Adaptation Program",
+  "ja": "気候適応計画"
+ },
+ "concept_agent_network": {
+  "en": "Agent Network",
+  "ja": "工作員網"
+ },
+ "concept_antimatter_facility": {
+  "en": "Antimatter Facility",
+  "ja": "反物質施設"
+ },
+ "concept_asat_strike": {
+  "en": "Anti-Satellite Strike",
+  "ja": "衛星攻撃"
+ },
+ "concept_banking_backstops": {
+  "en": "Backstops",
+  "ja": "下支え"
+ },
+ "concept_banking_contagion": {
+  "en": "Banking Contagion",
+  "ja": "銀行危機の波及"
+ },
+ "concept_banking_crash": {
+  "en": "Banking Crash",
+  "ja": "銀行危機"
+ },
+ "concept_banking_cycle": {
+  "en": "Banking Cycle",
+  "ja": "銀行業の循環"
+ },
+ "concept_banking_delegation": {
+  "en": "Delegation",
+  "ja": "委任"
+ },
+ "concept_banking_inflation": {
+  "en": "Inflation",
+  "ja": "インフレーション"
+ },
+ "concept_banking_mandate": {
+  "en": "Mandate",
+  "ja": "責務"
+ },
+ "concept_banking_momentum": {
+  "en": "Banking Momentum",
+  "ja": "銀行業の勢い"
+ },
+ "concept_banking_monetisation": {
+  "en": "Monetizing the Deficit",
+  "ja": "赤字の貨幣化"
+ },
+ "concept_bubble_pressure": {
+  "en": "Bubble Pressure",
+  "ja": "バブル圧力"
+ },
+ "concept_capital_controls": {
+  "en": "Capital Controls",
+  "ja": "資本規制"
+ },
+ "concept_ch_infamy": {
+  "en": "Infamy",
+  "ja": "悪名"
+ },
+ "concept_ch_instability": {
+  "en": "Instability",
+  "ja": "不安定"
+ },
+ "concept_ch_megaprojects": {
+  "en": "Megaprojects",
+  "ja": "巨大事業"
+ },
+ "concept_ch_modifiers": {
+  "en": "Other Modifiers",
+  "ja": "その他の補正"
+ },
+ "concept_ch_monuments": {
+  "en": "Monuments",
+  "ja": "記念碑"
+ },
+ "concept_ch_prestige": {
+  "en": "Prestige",
+  "ja": "威信"
+ },
+ "concept_ch_sol": {
+  "en": "Standard of Living",
+  "ja": "生活水準"
+ },
+ "concept_climate_policy": {
+  "en": "Climate Policy",
+  "ja": "気候政策"
+ },
+ "concept_colonial_band": {
+  "en": "Stability Band",
+  "ja": "安定帯"
+ },
+ "concept_colonial_overreach": {
+  "en": "Imperial Overreach",
+  "ja": "帝国の過剰拡張"
+ },
+ "concept_colonial_stability": {
+  "en": "Colonial Stability",
+  "ja": "植民地の安定"
+ },
+ "concept_colonial_subject": {
+  "en": "Colonial Subject",
+  "ja": "植民地従属国"
+ },
+ "concept_colonial_territory": {
+  "en": "Colonial Territory",
+  "ja": "植民地領"
+ },
+ "concept_combined_arms": {
+  "en": "Combined Arms",
+  "ja": "諸兵科連合"
+ },
+ "concept_command_redundancy": {
+  "en": "Command Redundancy",
+  "ja": "指揮系統の冗長性"
+ },
+ "concept_consortium_guarantee": {
+  "en": "Consortium Guarantee",
+  "ja": "コンソーシアムの保証"
+ },
+ "concept_contested_monument": {
+  "en": "Contested Monument",
+  "ja": "係争中の記念碑"
+ },
+ "concept_covert_efficiency": {
+  "en": "Efficiency Factor",
+  "ja": "効率係数"
+ },
+ "concept_covert_friend": {
+  "en": "Friend",
+  "ja": "友好"
+ },
+ "concept_covert_funding": {
+  "en": "Covert Funding",
+  "ja": "秘密資金"
+ },
+ "concept_covert_operations": {
+  "en": "Covert Operations",
+  "ja": "秘密工作"
+ },
+ "concept_cultural_friction": {
+  "en": "Cultural Friction",
+  "ja": "文化的摩擦"
+ },
+ "concept_cultural_pull": {
+  "en": "Cultural Pull",
+  "ja": "文化的引力"
+ },
+ "concept_currency_devaluation": {
+  "en": "Currency Devaluation",
+  "ja": "通貨切り下げ"
+ },
+ "concept_decolonization_system": {
+  "en": "Decolonization",
+  "ja": "脱植民地化"
+ },
+ "concept_directed_credit": {
+  "en": "Directed Credit",
+  "ja": "指導融資"
+ },
+ "concept_environmental_crisis": {
+  "en": "Environmental Crisis",
+  "ja": "環境危機"
+ },
+ "concept_feminism_movement": {
+  "en": "Second-Wave Feminism",
+  "ja": "第二波フェミニズム"
+ },
+ "concept_financial_regulation": {
+  "en": "Financial Regulation",
+  "ja": "金融規制"
+ },
+ "concept_fortification_level": {
+  "en": "Fortification Level",
+  "ja": "要塞化レベル"
+ },
+ "concept_fortification_system": {
+  "en": "Fortifications",
+  "ja": "要塞"
+ },
+ "concept_fortified_bastion": {
+  "en": "Fortified Bastion",
+  "ja": "要塞化された砦"
+ },
+ "concept_fortified_position": {
+  "en": "Fortified Position",
+  "ja": "要塞化された陣地"
+ },
+ "concept_fortified_stronghold": {
+  "en": "Fortified Stronghold",
+  "ja": "要塞化された拠点"
+ },
+ "concept_fossil_transition": {
+  "en": "Fossil Transition",
+  "ja": "化石燃料からの転換"
+ },
+ "concept_funding_stealth": {
+  "en": "Funding Stealth",
+  "ja": "資金の秘匿"
+ },
+ "concept_grandeur": {
+  "en": "Grandeur",
+  "ja": "壮麗さ"
+ },
+ "concept_heritage_monument": {
+  "en": "Heritage Monument",
+  "ja": "遺産記念碑"
+ },
+ "concept_homeland_dynamics": {
+  "en": "Homeland Dynamics",
+  "ja": "母国の動態"
+ },
+ "concept_impregnable_fortress": {
+  "en": "Impregnable Fortress",
+  "ja": "難攻不落の要塞"
+ },
+ "concept_inheritance_concentration": {
+  "en": "Dynastic Wealth",
+  "ja": "王朝の富"
+ },
+ "concept_intelligence_capacity": {
+  "en": "Intelligence Capacity",
+  "ja": "情報活動能力"
+ },
+ "concept_internal_resettlement": {
+  "en": "Internal Resettlement",
+  "ja": "国内再定住"
+ },
+ "concept_judicial_independence": {
+  "en": "Judicial Independence",
+  "ja": "司法の独立"
+ },
+ "concept_launch_authority": {
+  "en": "Launch Authority",
+  "ja": "発射権限"
+ },
+ "concept_local_climate": {
+  "en": "Local Climate",
+  "ja": "地域の気候"
+ },
+ "concept_migration_crowding": {
+  "en": "Migration Crowding",
+  "ja": "移住による過密"
+ },
+ "concept_mind_hosting": {
+  "en": "Mind Hosting",
+  "ja": "精神ホスティング"
+ },
+ "concept_ministry_system": {
+  "en": "Ministry System",
+  "ja": "省庁制度"
+ },
+ "concept_nuclear_credibility": {
+  "en": "Nuclear Credibility",
+  "ja": "核の信頼性"
+ },
+ "concept_nuclear_doctrine": {
+  "en": "Nuclear Doctrine",
+  "ja": "核ドクトリン"
+ },
+ "concept_nuclear_program": {
+  "en": "Nuclear Program",
+  "ja": "核開発計画"
+ },
+ "concept_nuclear_readiness": {
+  "en": "Nuclear Readiness",
+  "ja": "核戦力の即応性"
+ },
+ "concept_nuclear_stockpile": {
+  "en": "Nuclear Stockpile",
+  "ja": "核備蓄"
+ },
+ "concept_nuclear_strike": {
+  "en": "Nuclear Strike",
+  "ja": "核攻撃"
+ },
+ "concept_nuclear_taboo": {
+  "en": "Nuclear Taboo",
+  "ja": "核のタブー"
+ },
+ "concept_operation_detection": {
+  "en": "Detection Risk",
+  "ja": "発覚リスク"
+ },
+ "concept_operation_phase": {
+  "en": "Operation Phase",
+  "ja": "作戦段階"
+ },
+ "concept_operation_slots": {
+  "en": "Operation Slots",
+  "ja": "作戦枠"
+ },
+ "concept_orbital_debris": {
+  "en": "Orbital Debris",
+  "ja": "軌道上のデブリ"
+ },
+ "concept_overseas_colony": {
+  "en": "Overseas Colony",
+  "ja": "海外植民地"
+ },
+ "concept_pollution_system": {
+  "en": "Pollution",
+  "ja": "汚染"
+ },
+ "concept_posture_business": {
+  "en": "Business View",
+  "ja": "経済界の見解"
+ },
+ "concept_posture_militarist": {
+  "en": "Militarist View",
+  "ja": "軍国主義者の見解"
+ },
+ "concept_posture_officers": {
+  "en": "Officers' View",
+  "ja": "士官の見解"
+ },
+ "concept_posture_restraint": {
+  "en": "Restraint View",
+  "ja": "自制派の見解"
+ },
+ "concept_power_grid": {
+  "en": "Power Grid",
+  "ja": "送電網"
+ },
+ "concept_religious_revival": {
+  "en": "Religious Revival",
+  "ja": "宗教復興"
+ },
+ "concept_reserve_battalions": {
+  "en": "Reserve Battalions",
+  "ja": "予備大隊"
+ },
+ "concept_seabed_claim": {
+  "en": "Seabed Claim",
+  "ja": "海底の領有権主張"
+ },
+ "concept_seabed_licence": {
+  "en": "Seabed License",
+  "ja": "海底ライセンス"
+ },
+ "concept_seabed_regime": {
+  "en": "Seabed Regime",
+  "ja": "海底体制"
+ },
+ "concept_sol_expectations": {
+  "en": "Adaptive SoL Expectations",
+  "ja": "適応型生活水準への期待"
+ },
+ "concept_solar_colonization": {
+  "en": "Solar Colonization",
+  "ja": "太陽系植民地化"
+ },
+ "concept_space_milestone": {
+  "en": "Space Milestone",
+  "ja": "宇宙開発の節目"
+ },
+ "concept_space_race": {
+  "en": "Space Race",
+  "ja": "宇宙開発競争"
+ },
+ "concept_sr_approach": {
+  "en": "Approach",
+  "ja": "接近"
+ },
+ "concept_sr_blockade": {
+  "en": "Blockade",
+  "ja": "封鎖"
+ },
+ "concept_sr_crew": {
+  "en": "Crew",
+  "ja": "乗組員"
+ },
+ "concept_sr_drive": {
+  "en": "Drive",
+  "ja": "推進機関"
+ },
+ "concept_sr_estimate": {
+  "en": "Program Estimate",
+  "ja": "計画の見積もり"
+ },
+ "concept_sr_funding": {
+  "en": "Program Funding",
+  "ja": "計画への資金"
+ },
+ "concept_sr_garrison": {
+  "en": "Garrison",
+  "ja": "守備隊"
+ },
+ "concept_sr_integrity": {
+  "en": "Colony Integrity",
+  "ja": "植民地の健全性"
+ },
+ "concept_sr_marines": {
+  "en": "Marines",
+  "ja": "海兵隊"
+ },
+ "concept_sr_module": {
+  "en": "Colony Module",
+  "ja": "植民地モジュール"
+ },
+ "concept_subjugation_strength": {
+  "en": "Subjugation Strength",
+  "ja": "征服力"
+ },
+ "concept_taboo_breaker": {
+  "en": "Taboo-Breaker",
+  "ja": "タブー破り"
+ },
+ "concept_target_defenses": {
+  "en": "Target's Defenses",
+  "ja": "標的の防衛力"
+ },
+ "concept_tax_bill": {
+  "en": "Tax Bill",
+  "ja": "税法案"
+ },
+ "concept_tax_code": {
+  "en": "Tax Code",
+  "ja": "税法典"
+ },
+ "concept_tax_commencement": {
+  "en": "Commencement",
+  "ja": "開始"
+ },
+ "concept_temperature_anomaly": {
+  "en": "Temperature Anomaly",
+  "ja": "気温異常"
+ },
+ "concept_tourism_art": {
+  "en": "Art",
+  "ja": "芸術"
+ },
+ "concept_tourism_cities": {
+  "en": "Cities",
+  "ja": "都市"
+ },
+ "concept_tourism_infrastructure": {
+  "en": "Excess Infrastructure",
+  "ja": "余剰インフラ"
+ },
+ "concept_tourism_monuments": {
+  "en": "Monuments",
+  "ja": "記念碑"
+ },
+ "concept_tourism_output": {
+  "en": "Tourism Output",
+  "ja": "観光産出量"
+ },
+ "concept_tourism_parks": {
+  "en": "Parks",
+  "ja": "公園"
+ },
+ "concept_tourism_system": {
+  "en": "Tourism",
+  "ja": "観光"
+ },
+ "concept_tourism_throughput": {
+  "en": "Tourism Throughput",
+  "ja": "観光生産量"
+ },
+ "concept_tradecraft": {
+  "en": "Tradecraft",
+  "ja": "諜報技術"
+ },
+ "concept_un_authority": {
+  "en": "UN Authority",
+  "ja": "国連の権威"
+ },
+ "concept_un_case": {
+  "en": "Case Strength",
+  "ja": "案件の強さ"
+ },
+ "concept_un_charter": {
+  "en": "UN Charter",
+  "ja": "国連憲章"
+ },
+ "concept_un_contingent": {
+  "en": "Contingent",
+  "ja": "派遣部隊"
+ },
+ "concept_un_credentials": {
+  "en": "Credentials",
+  "ja": "信任状"
+ },
+ "concept_un_docket": {
+  "en": "Docket",
+  "ja": "審議予定"
+ },
+ "concept_un_dues": {
+  "en": "UN Dues",
+  "ja": "国連分担金"
+ },
+ "concept_un_enforcement": {
+  "en": "UN Enforcement",
+  "ja": "国連の強制措置"
+ },
+ "concept_un_lean": {
+  "en": "Lean",
+  "ja": "傾向"
+ },
+ "concept_un_mission": {
+  "en": "UN Mission",
+  "ja": "国連ミッション"
+ },
+ "concept_un_peacekeeping": {
+  "en": "UN Peacekeeping",
+  "ja": "国連平和維持活動"
+ },
+ "concept_un_represented": {
+  "en": "Represented",
+  "ja": "代表権あり"
+ },
+ "concept_un_resolution": {
+  "en": "Resolution",
+  "ja": "決議"
+ },
+ "concept_un_sanctions": {
+  "en": "UN Sanctions",
+  "ja": "国連制裁"
+ },
+ "concept_un_standing": {
+  "en": "International Standing",
+  "ja": "国際的地位"
+ },
+ "concept_un_veto": {
+  "en": "Veto",
+  "ja": "拒否権"
+ },
+ "concept_un_weight": {
+  "en": "Weight",
+  "ja": "比重"
+ },
+ "concept_uploaded_minds": {
+  "en": "Uploaded Minds",
+  "ja": "アップロードされた精神"
+ },
+ "concept_urban_engineering": {
+  "en": "Urban Engineering",
+  "ja": "都市工学"
+ },
+ "concept_wonder_building": {
+  "en": "Wonder Building",
+  "ja": "驚異の建造物"
+ },
+ "construction_cost_scaling": {
+  "en": "Development Cost Scaling",
+  "ja": "開発費用の拡大"
+ },
+ "consumer_appliances": {
+  "en": "Consumer Appliances",
+  "ja": "家電製品"
+ },
+ "corporate_concessions": {
+  "en": "Corporate Concessions",
+  "ja": "企業への譲歩"
+ },
+ "cultural_exchange_program": {
+  "en": "Cultural Exchange Program",
+  "ja": "文化交流プログラム"
+ },
+ "cultural_hegemony_effect": {
+  "en": "Cultural Hegemony",
+  "ja": "文化的覇権"
+ },
+ "currency_peg": {
+  "en": "Currency Peg",
+  "ja": "通貨ペッグ"
+ },
+ "digital_access": {
+  "en": "Digital Access",
+  "ja": "デジタル接続"
+ },
+ "digital_assets": {
+  "en": "Software",
+  "ja": "ソフトウェア"
+ },
+ "education_aid": {
+  "en": "Education Aid",
+  "ja": "教育援助"
+ },
+ "electronic_components": {
+  "en": "Electronic Components",
+  "ja": "電子部品"
+ },
+ "excavation_permit": {
+  "en": "Excavation Permit",
+  "ja": "発掘許可"
+ },
+ "global_technological_development": {
+  "en": "Global Technological Development",
+  "ja": "世界的な技術発展"
+ },
+ "global_warming": {
+  "en": "Climate Warming",
+  "ja": "気候温暖化"
+ },
+ "grid_interconnection_agreement": {
+  "en": "Grid Interconnection Agreement",
+  "ja": "送電網相互接続協定"
+ },
+ "grid_power": {
+  "en": "Grid Power",
+  "ja": "系統電力"
+ },
+ "gw_climate_dislocation": {
+  "en": "Climate Dislocation",
+  "ja": "気候による社会混乱"
+ },
+ "identity_creditors_consortium": {
+  "en": "Creditors' Consortium",
+  "ja": "債権者協議団"
+ },
+ "identity_research_commons": {
+  "en": "Research Commons",
+  "ja": "研究コモンズ"
+ },
+ "inh_concentrated_property": {
+  "en": "Concentrated Property",
+  "ja": "集中した財産"
+ },
+ "inh_dispersed_property": {
+  "en": "Dispersed Property",
+  "ja": "分散した財産"
+ },
+ "inh_dispersed_wealth": {
+  "en": "Dispersed Wealth",
+  "ja": "分散した富"
+ },
+ "inh_great_fortunes": {
+  "en": "Great Family Fortunes",
+  "ja": "名家の巨万の富"
+ },
+ "inh_land_hunger": {
+  "en": "Land Hunger",
+  "ja": "土地不足"
+ },
+ "inh_primogeniture_rural": {
+  "en": "Cadet Sons Leave the Land",
+  "ja": "土地を離れる次男以下"
+ },
+ "joint_military_exercises": {
+  "en": "Joint Military Exercises",
+  "ja": "合同軍事演習"
+ },
+ "launch_capacity": {
+  "en": "Launch Capacity",
+  "ja": "打ち上げ能力"
+ },
+ "lender_of_last_resort": {
+  "en": "Lender of Last Resort",
+  "ja": "最後の貸し手"
+ },
+ "magnetic_drive_ships": {
+  "en": "Magnetic Drive Ships",
+  "ja": "磁気推進船"
+ },
+ "minority_protection": {
+  "en": "Minority Protection",
+  "ja": "少数派の保護"
+ },
+ "motor_ships": {
+  "en": "Motor Ships",
+  "ja": "内燃機関船"
+ },
+ "nd_icbm_force": {
+  "en": "ICBM Force",
+  "ja": "ICBM戦力"
+ },
+ "nuclear_disarmament": {
+  "en": "Nuclear Disarmament",
+  "ja": "核軍縮"
+ },
+ "nuclear_guarantee": {
+  "en": "Nuclear Guarantee",
+  "ja": "核の保証"
+ },
+ "nuclear_power": {
+  "en": "Nuclear Power",
+  "ja": "原子力"
+ },
+ "nuclear_program_aid": {
+  "en": "Nuclear Program Aid",
+  "ja": "核開発計画への援助"
+ },
+ "nuclear_program_pause": {
+  "en": "Nuclear Program Freeze",
+  "ja": "核開発計画の凍結"
+ },
+ "party_green": {
+  "en": "Green Party",
+  "ja": "緑の党"
+ },
+ "party_populist": {
+  "en": "Populist Party",
+  "ja": "大衆党"
+ },
+ "party_technocratic": {
+  "en": "Technocratic Party",
+  "ja": "技術家政治党"
+ },
+ "re_spectrum_auction": {
+  "en": "Spectrum Auction",
+  "ja": "周波数オークション"
+ },
+ "science_aid": {
+  "en": "Modernization Aid",
+  "ja": "近代化援助"
+ },
+ "science_aid_2": {
+  "en": "Extensive Modernization Aid",
+  "ja": "大規模な近代化援助"
+ },
+ "security_aid": {
+  "en": "Security Aid",
+  "ja": "安全保障援助"
+ },
+ "spacers_no_icon": {
+  "en": "Spacers",
+  "ja": "宇宙居住者"
+ },
+ "sr_ground_carbonaceous": {
+  "en": "Carbonaceous",
+  "ja": "炭素質"
+ },
+ "sr_ground_hydrocarbon": {
+  "en": "Hydrocarbon",
+  "ja": "炭化水素質"
+ },
+ "sr_ground_icy": {
+  "en": "Icy",
+  "ja": "氷質"
+ },
+ "sr_ground_metallic": {
+  "en": "Metallic",
+  "ja": "金属質"
+ },
+ "sr_ground_mixed": {
+  "en": "Mixed",
+  "ja": "混合"
+ },
+ "sr_ground_rocky": {
+  "en": "Rocky",
+  "ja": "岩石質"
+ },
+ "sr_ground_sulfurous": {
+  "en": "Sulfurous",
+  "ja": "硫黄質"
+ },
+ "sr_strike_settlement": {
+  "en": "Colony Strike Settlement",
+  "ja": "植民地ストライキの解決"
+ },
+ "swap_line": {
+  "en": "Swap Line",
+  "ja": "スワップライン"
+ },
+ "te_automation_displacement": {
+  "en": "Displaced Workers",
+  "ja": "職を失った労働者"
+ },
+ "te_continuous_vote": {
+  "en": "Continuous Vote",
+  "ja": "継続投票"
+ },
+ "te_jmap_area": {
+  "en": "Area",
+  "ja": "面積"
+ },
+ "te_jmap_color": {
+  "en": "Color",
+  "ja": "色"
+ },
+ "te_jmap_outliers": {
+  "en": "Outliers",
+  "ja": "外れ値"
+ },
+ "te_jmap_scale": {
+  "en": "Scale",
+  "ja": "スケール"
+ },
+ "tech_metals": {
+  "en": "Tech-Critical Metals",
+  "ja": "技術上不可欠な金属"
+ },
+ "tourism": {
+  "en": "Tourism",
+  "ja": "観光業"
+ },
+ "un_headquarters_modifier": {
+  "en": "UN Headquarters Host",
+  "ja": "国連本部の所在国"
+ },
+ "works_investment": {
+  "en": "Works Investment",
+  "ja": "公共事業投資"
+ }
+}

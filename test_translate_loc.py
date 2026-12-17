@@ -276,6 +276,9 @@ class QuoteFormatTests(unittest.TestCase):
     def test_chinese_curly_quotes_with_single_inside(self):
         self.assertEqual(t.localize_quotes('他说：\\"我们说‘是’。\\"', "simp_chinese"), "他说：“我们说‘是’。”")
 
+    def test_japanese_corner_brackets_with_double_inside(self):
+        self.assertEqual(t.localize_quotes('彼は\\"『はい』と言おう\\"と言った', "japanese"), "彼は「『はい』と言おう」と言った")
+
     def test_spanish_apostrophe_is_not_a_quote(self):
         self.assertEqual(t.localize_quotes('O’Higgins dijo \\"no\\"', "spanish"), "O’Higgins dijo «no»")
 
@@ -337,6 +340,18 @@ class RussianTermCheckTests(unittest.TestCase):
         }
         self.assertEqual(t.term_mismatches(tm, {"Regional Bloc": "地区集团"}, "zh"),
                          [("b", "Regional Bloc", "地区集团")])
+
+    def test_japanese_renderings_must_appear_whole(self):
+        tm = {
+            "a": {"en": "The Regional Bloc grows.", "ja": "地域ブロックが拡大する。"},
+            "b": {"en": "The Regional Bloc grows.", "ja": "地域連合が拡大する。"},
+        }
+        self.assertEqual(t.term_mismatches(tm, {"Regional Bloc": "地域ブロック"}, "ja"),
+                         [("b", "Regional Bloc", "地域ブロック")])
+
+    def test_japanese_length_ratio_allows_shorter_text(self):
+        en = "Raises the legitimacy of the government by a small amount."
+        self.assertEqual(t.check_translation(en, "政府の正当性をわずかに高める。", "japanese"), ([], []))
 
     def test_chinese_length_ratio_allows_shorter_text(self):
         en = "Raises the legitimacy of the government by a small amount."

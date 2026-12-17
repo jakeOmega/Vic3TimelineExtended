@@ -1,0 +1,182 @@
+{
+ "building_anzin_colliery_throughput_add": {
+  "en": "Mines d’Anzin Colliery [concept_throughput]",
+  "ja": "アンザン炭鉱会社の炭鉱 [concept_throughput]"
+ },
+ "building_generic_vintner_hall_throughput_add": {
+  "en": "Vintner’s Hall [concept_throughput]",
+  "ja": "ブドウ酒醸造家ホール [concept_throughput]"
+ },
+ "building_guinness_st_james_gate_brewery_throughput_add": {
+  "en": "Guinness St. James’s Gate Brewery [concept_throughput]",
+  "ja": "ギネス・セントジェームズ・ゲート醸造所 [concept_throughput]"
+ },
+ "building_hbc_york_factory_throughput_add": {
+  "en": "Hudson’s Bay York Factory [concept_throughput]",
+  "ja": "ハドソン湾会社 ヨークファクトリー [concept_throughput]"
+ },
+ "te_pa_concession_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_concession$",
+  "ja": "コルト特許銃器製造会社$te_pa_holding_concession$"
+ },
+ "te_pa_concession_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_concession$",
+  "ja": "アンザン鉱山会社$te_pa_holding_concession$"
+ },
+ "te_pa_concession_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_concession$",
+  "ja": "サン＝テティエンヌ兵器製造所$te_pa_holding_concession$"
+ },
+ "te_pa_found_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_found$",
+  "ja": "コルト特許銃器製造会社$te_pa_holding_found$"
+ },
+ "te_pa_found_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_found$",
+  "ja": "アンザン鉱山会社$te_pa_holding_found$"
+ },
+ "te_pa_found_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_found$",
+  "ja": "サン＝テティエンヌ兵器製造所$te_pa_holding_found$"
+ },
+ "te_pa_gen_ps_sys_aerosol_injection": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_environmental$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_against$$movement_environmental$の組織（#v -2#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_carbon_removal": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_environmental$の組織（#v +1#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_climate_adaptation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_environmental$の組織（#v +1#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_colonial_assimilation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ independence organizations (#v -2#!). $te_pa_ps_sys_tail_level$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_against$独立派の組織（#v -2#!）。$te_pa_ps_sys_tail_level$"
+ },
+ "te_pa_gen_ps_sys_colonial_investment": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ colonial firms (#v +2#!). $te_pa_ps_sys_tail_level$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$植民地の会社（#v +2#!）。$te_pa_ps_sys_tail_level$"
+ },
+ "te_pa_gen_ps_sys_green_building_codes": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_environmental$の組織（#v +1#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_arsenal": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -1#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_against$$movement_anti_war$の組織（#v -1#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_ban": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_anti_war$の組織（#v +2#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_disarmament": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_anti_war$の組織（#v +2#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_freeze": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_anti_war$の組織（#v +2#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_high_alert": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_against$$movement_anti_war$の組織（#v -2#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_no_first_use": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_anti_war$の組織（#v +1#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_public_transit": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_environmental$の組織（#v +1#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_reforestation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_environmental$の組織（#v +2#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_renewable_investment": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_environmental$の組織（#v +1#!）。$te_pa_ps_sys_tail$"
+ },
+ "te_pa_mn_none": {
+  "en": "(No Holding)",
+  "ja": "（保有なし）"
+ },
+ "te_pa_oname_who_movement_dominican_national": {
+  "en": "Dominican",
+  "ja": "ドミニカ"
+ },
+ "te_pa_oname_who_movement_german_national": {
+  "en": "German",
+  "ja": "ドイツ"
+ },
+ "te_pa_oname_who_movement_india_pan_national": {
+  "en": "Indian",
+  "ja": "インド"
+ },
+ "te_pa_oname_who_movement_italian_national": {
+  "en": "Italian",
+  "ja": "イタリア"
+ },
+ "te_pa_oname_who_movement_yugoslav_national": {
+  "en": "Yugoslav",
+  "ja": "ユーゴスラビア"
+ },
+ "te_pa_oshort_movement_carlist": {
+  "en": "Carlist",
+  "ja": "カルリスタ"
+ },
+ "te_pa_oshort_movement_miguelist": {
+  "en": "Miguelist",
+  "ja": "ミゲリスタ"
+ },
+ "te_pa_post_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_post_word$",
+  "ja": "コルト特許銃器製造会社$te_pa_post_word$"
+ },
+ "te_pa_post_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_post_word$",
+  "ja": "アンザン鉱山会社$te_pa_post_word$"
+ },
+ "te_pa_post_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_post_word$",
+  "ja": "サン＝テティエンヌ兵器製造所$te_pa_post_word$"
+ },
+ "te_pa_relief_lift_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_relief_lift_word$",
+  "ja": "コルト特許銃器製造会社$te_pa_relief_lift_word$"
+ },
+ "te_pa_relief_lift_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_relief_lift_word$",
+  "ja": "アンザン鉱山会社$te_pa_relief_lift_word$"
+ },
+ "te_pa_relief_lift_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_relief_lift_word$",
+  "ja": "サン＝テティエンヌ兵器製造所$te_pa_relief_lift_word$"
+ },
+ "te_pa_town_harsh_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_town_harsh_name$",
+  "ja": "コルト特許銃器製造会社$te_pa_town_harsh_name$"
+ },
+ "te_pa_town_harsh_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_town_harsh_name$",
+  "ja": "アンザン鉱山会社$te_pa_town_harsh_name$"
+ },
+ "te_pa_town_harsh_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_town_harsh_name$",
+  "ja": "サン＝テティエンヌ兵器製造所$te_pa_town_harsh_name$"
+ },
+ "te_pa_town_mild_company_colt_firearms": {
+  "en": "Colt’s Patent Firearms Manufacturing Company $te_pa_holding_town$",
+  "ja": "コルト特許銃器製造会社$te_pa_holding_town$"
+ },
+ "te_pa_town_mild_company_mines_anzin": {
+  "en": "Compagnie des mines d’Anzin $te_pa_holding_town$",
+  "ja": "アンザン鉱山会社 $te_pa_holding_town$"
+ },
+ "te_pa_town_mild_company_saint_etienne": {
+  "en": "Manufacture d’armes de Saint-Étienne $te_pa_holding_town$",
+  "ja": "サン＝テティエンヌ兵器製造所 $te_pa_holding_town$"
+ }
+}

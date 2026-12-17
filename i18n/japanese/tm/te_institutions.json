@@ -1,0 +1,146 @@
+{
+ "institution_migration_controls": {
+  "en": "Migration Controls",
+  "ja": "移住規制"
+ },
+ "institution_ministry_of_commerce": {
+  "en": "Ministry of Commerce",
+  "ja": "商務省"
+ },
+ "institution_ministry_of_consumer_protection": {
+  "en": "Ministry of Consumer Protection",
+  "ja": "消費者保護省"
+ },
+ "institution_ministry_of_culture": {
+  "en": "Ministry of Culture",
+  "ja": "文化省"
+ },
+ "institution_ministry_of_foreign_affairs": {
+  "en": "Ministry of Foreign Affairs",
+  "ja": "外務省"
+ },
+ "institution_ministry_of_intelligence_and_security": {
+  "en": "Ministry of Intelligence and Security",
+  "ja": "情報保安省"
+ },
+ "institution_ministry_of_intelligence_and_security_agency": {
+  "en": "National Intelligence Agency",
+  "ja": "国家情報局"
+ },
+ "institution_ministry_of_intelligence_and_security_committee": {
+  "en": "Committee for State Security",
+  "ja": "国家保安委員会"
+ },
+ "institution_ministry_of_intelligence_and_security_directorate": {
+  "en": "Directorate of State Security",
+  "ja": "国家保安総局"
+ },
+ "institution_ministry_of_international_aid": {
+  "en": "Ministry of International Aid",
+  "ja": "国際援助省"
+ },
+ "institution_ministry_of_labor": {
+  "en": "Ministry of Labor",
+  "ja": "労働省"
+ },
+ "institution_ministry_of_labor_commissariat": {
+  "en": "People's Commissariat of Labor",
+  "ja": "労働人民委員部"
+ },
+ "institution_ministry_of_labor_corporations": {
+  "en": "Ministry of Corporations",
+  "ja": "協調組合省"
+ },
+ "institution_ministry_of_labor_department": {
+  "en": "Department of Labor",
+  "ja": "労働局"
+ },
+ "institution_ministry_of_propaganda": {
+  "en": "Ministry of Propaganda",
+  "ja": "宣伝省"
+ },
+ "institution_ministry_of_propaganda_agitprop": {
+  "en": "Department of Agitation and Propaganda",
+  "ja": "扇動宣伝部"
+ },
+ "institution_ministry_of_propaganda_guidance": {
+  "en": "Ministry of Guidance",
+  "ja": "指導省"
+ },
+ "institution_ministry_of_propaganda_information": {
+  "en": "Ministry of Information",
+  "ja": "情報省"
+ },
+ "institution_ministry_of_propaganda_popular_culture": {
+  "en": "Ministry of Popular Culture",
+  "ja": "大衆文化省"
+ },
+ "institution_ministry_of_refugee_affairs": {
+  "en": "Ministry of Refugee Affairs",
+  "ja": "難民省"
+ },
+ "institution_ministry_of_religion": {
+  "en": "Ministry of Religion",
+  "ja": "宗教省"
+ },
+ "institution_ministry_of_science": {
+  "en": "Ministry of Science",
+  "ja": "科学省"
+ },
+ "institution_ministry_of_the_environment": {
+  "en": "Ministry of the Environment",
+  "ja": "環境省"
+ },
+ "institution_ministry_of_thought_control": {
+  "en": "Ministry of Thought Control",
+  "ja": "思想統制省"
+ },
+ "institution_ministry_of_urban_planning": {
+  "en": "Ministry of Urban Planning",
+  "ja": "都市計画省"
+ },
+ "institution_ministry_of_war": {
+  "en": "Ministry of War",
+  "ja": "戦争省"
+ },
+ "institution_ministry_of_war_defense": {
+  "en": "Ministry of Defense",
+  "ja": "国防省"
+ },
+ "institution_ministry_of_war_department": {
+  "en": "Department of War",
+  "ja": "陸軍省"
+ },
+ "institution_ministry_of_war_department_of_defense": {
+  "en": "Department of Defense",
+  "ja": "国防総省"
+ },
+ "institution_national_bank": {
+  "en": "National Bank",
+  "ja": "国立銀行"
+ },
+ "institution_national_bank_bank_of_england": {
+  "en": "Bank of England",
+  "ja": "イングランド銀行"
+ },
+ "institution_national_bank_bank_of_france": {
+  "en": "Bank of France",
+  "ja": "フランス銀行"
+ },
+ "institution_national_bank_bank_of_japan": {
+  "en": "Bank of Japan",
+  "ja": "日本銀行"
+ },
+ "institution_national_bank_bank_of_the_united_states": {
+  "en": "Bank of the United States",
+  "ja": "合衆国銀行"
+ },
+ "institution_national_bank_federal_reserve": {
+  "en": "Federal Reserve",
+  "ja": "連邦準備制度"
+ },
+ "institution_national_bank_state_bank": {
+  "en": "State Bank",
+  "ja": "国家銀行"
+ }
+}

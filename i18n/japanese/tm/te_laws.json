@@ -1,0 +1,814 @@
+{
+ "law_active_persecution": {
+  "en": "Active Persecution",
+  "ja": "積極的迫害"
+ },
+ "law_algorithmic_governance": {
+  "en": "Algorithmic Governance",
+  "ja": "アルゴリズム統治"
+ },
+ "law_algorithmic_jurisprudence": {
+  "en": "Algorithmic Jurisprudence",
+  "ja": "アルゴリズム法学"
+ },
+ "law_automated_bureaucracy": {
+  "en": "Automated Bureaucracy",
+  "ja": "自動化官僚制"
+ },
+ "law_automation_dividend": {
+  "en": "Automation Dividend",
+  "ja": "自動化配当"
+ },
+ "law_auxiliary_fleet": {
+  "en": "Auxiliary Fleet",
+  "ja": "補助艦隊"
+ },
+ "law_ban_on_genetic_modification": {
+  "en": "Ban on Genetic Modification",
+  "ja": "遺伝子改変の禁止"
+ },
+ "law_basic_protections": {
+  "en": "Basic Protections",
+  "ja": "基本的保護"
+ },
+ "law_central_bank_independence": {
+  "en": "Central Bank Independence",
+  "ja": "中央銀行の独立性"
+ },
+ "law_civic_monolingualism": {
+  "en": "Civic Monolingualism",
+  "ja": "市民的単一言語主義"
+ },
+ "law_clade_citizenship": {
+  "en": "Clade Citizenship",
+  "ja": "クレード市民権"
+ },
+ "law_command_cooperative_economy": {
+  "en": "Command/Cooperative Economy",
+  "ja": "指令・協同経済"
+ },
+ "law_commodity_money": {
+  "en": "Commodity Money",
+  "ja": "商品貨幣"
+ },
+ "law_communal_child_rearing": {
+  "en": "Communal Child-Rearing",
+  "ja": "共同育児"
+ },
+ "law_comprehensive_rights": {
+  "en": "Anti-Discrimination Laws",
+  "ja": "差別禁止法"
+ },
+ "law_constitutional_review": {
+  "en": "Constitutional Review",
+  "ja": "違憲審査"
+ },
+ "law_contracted_administration": {
+  "en": "Contracted Administration",
+  "ja": "委託行政"
+ },
+ "law_corporate_genetic_licensing": {
+  "en": "Corporate Genetic Licensing",
+  "ja": "企業による遺伝子ライセンス"
+ },
+ "law_creative_commons": {
+  "en": "Creative Commons",
+  "ja": "クリエイティブ・コモンズ"
+ },
+ "law_decentralized_cryptocurrency": {
+  "en": "Decentralized Cryptocurrency",
+  "ja": "分散型暗号通貨"
+ },
+ "law_devolution": {
+  "en": "Devolved Administration",
+  "ja": "権限移譲行政"
+ },
+ "law_digital_currency": {
+  "en": "Digital Currency",
+  "ja": "デジタル通貨"
+ },
+ "law_direct_democracy": {
+  "en": "Collective Governance",
+  "ja": "集団統治"
+ },
+ "law_directed_credit_development_banks": {
+  "en": "Directed Credit & Development Banks",
+  "ja": "指導融資・開発銀行"
+ },
+ "law_dirigisme": {
+  "en": "Dirigiste Policy",
+  "ja": "国家主導政策"
+ },
+ "law_donation_limits": {
+  "en": "Donation Limits",
+  "ja": "寄付上限"
+ },
+ "law_equal_inheritance": {
+  "en": "Forced Heirship",
+  "ja": "遺留分制度"
+ },
+ "law_executive_tribunals": {
+  "en": "Executive Tribunals",
+  "ja": "行政審判所"
+ },
+ "law_federal_system": {
+  "en": "Federal System",
+  "ja": "連邦制"
+ },
+ "law_feudal_contracts": {
+  "en": "Traditional Vassalage",
+  "ja": "伝統的な臣従制"
+ },
+ "law_fiat_currency": {
+  "en": "Fiat Money",
+  "ja": "不換紙幣"
+ },
+ "law_fossil_expansion_moratorium": {
+  "en": "Fossil Expansion Moratorium",
+  "ja": "化石燃料拡大の凍結"
+ },
+ "law_free_mutual_banking": {
+  "en": "Free & Mutual Banking",
+  "ja": "自由・相互銀行制"
+ },
+ "law_free_testation": {
+  "en": "Freedom of Testation",
+  "ja": "遺言の自由"
+ },
+ "law_freedom_of_contract": {
+  "en": "Freedom of Contract",
+  "ja": "契約の自由"
+ },
+ "law_freedom_of_information": {
+  "en": "Freedom of Information",
+  "ja": "情報の自由"
+ },
+ "law_full_equality_and_protection": {
+  "en": "Full Equality and Protection",
+  "ja": "完全な平等と保護"
+ },
+ "law_gold_standard": {
+  "en": "Gold Standard",
+  "ja": "金本位制"
+ },
+ "law_guilds_chartered_monopolies": {
+  "en": "Guilds and Chartered Monopolies",
+  "ja": "ギルドと特許独占"
+ },
+ "law_human_labor_quotas": {
+  "en": "Human Labor Quotas",
+  "ja": "人間労働の割当"
+ },
+ "law_human_purity": {
+  "en": "Human Purity",
+  "ja": "人類の純粋性"
+ },
+ "law_humanitarian_regulations": {
+  "en": "Humanitarian Regulations",
+  "ja": "人道規制"
+ },
+ "law_informal_government_secrecy": {
+  "en": "Informal Government Secrecy",
+  "ja": "非公式の政府機密"
+ },
+ "law_international_ai_oversight": {
+  "en": "International Oversight",
+  "ja": "国際監督"
+ },
+ "law_intrusive_surveillance": {
+  "en": "Intrusive Surveillance System",
+  "ja": "侵襲的監視体制"
+ },
+ "law_judicial_supremacy": {
+  "en": "Judicial Supremacy",
+  "ja": "司法優位"
+ },
+ "law_legal_limbo": {
+  "en": "Legal Limbo",
+  "ja": "法的空白"
+ },
+ "law_licensed_modification": {
+  "en": "Licensed Modification",
+  "ja": "認可制改変"
+ },
+ "law_limited_war": {
+  "en": "Limited War",
+  "ja": "限定戦争"
+ },
+ "law_linguistic_purity": {
+  "en": "Linguistic Purity",
+  "ja": "言語の純粋性"
+ },
+ "law_liquid_democracy": {
+  "en": "Liquid Democracy",
+  "ja": "リキッド・デモクラシー"
+ },
+ "law_littoral_defense": {
+  "en": "Littoral Defense",
+  "ja": "沿岸防衛"
+ },
+ "law_local_vernacular": {
+  "en": "Local Vernacular",
+  "ja": "地方方言"
+ },
+ "law_managed_fossil_phaseout": {
+  "en": "Managed Fossil Phaseout",
+  "ja": "計画的な化石燃料廃止"
+ },
+ "law_mandatory_augmentation": {
+  "en": "Mandatory Augmentation",
+  "ja": "義務的身体拡張"
+ },
+ "law_medical_augmentation_only": {
+  "en": "Medical Augmentation Only",
+  "ja": "医療目的の拡張のみ"
+ },
+ "law_minimal_privacy_protection": {
+  "en": "Minimal Privacy Protection",
+  "ja": "最小限のプライバシー保護"
+ },
+ "law_ministry_of_commerce": {
+  "en": "Ministry of Commerce Established",
+  "ja": "商務省設置"
+ },
+ "law_ministry_of_consumer_protection": {
+  "en": "Ministry of Consumer Protection Established",
+  "ja": "消費者保護省設置"
+ },
+ "law_ministry_of_culture": {
+  "en": "Ministry of Culture Established",
+  "ja": "文化省設置"
+ },
+ "law_ministry_of_foreign_affairs": {
+  "en": "Ministry of Foreign Affairs Established",
+  "ja": "外務省設置"
+ },
+ "law_ministry_of_intelligence_and_security": {
+  "en": "Ministry of Intelligence and Security Established",
+  "ja": "情報・安全保障省設置"
+ },
+ "law_ministry_of_international_aid": {
+  "en": "Ministry of International Aid Established",
+  "ja": "国際援助省設置"
+ },
+ "law_ministry_of_propaganda": {
+  "en": "Ministry of Propaganda Established",
+  "ja": "宣伝省設置"
+ },
+ "law_ministry_of_refugee_affairs": {
+  "en": "Ministry of Refugee Affairs Established",
+  "ja": "難民省設置"
+ },
+ "law_ministry_of_religion": {
+  "en": "Ministry of Religion Established",
+  "ja": "宗教省設置"
+ },
+ "law_ministry_of_science": {
+  "en": "Ministry of Science Established",
+  "ja": "科学省設置"
+ },
+ "law_ministry_of_the_environment": {
+  "en": "Ministry of the Environment Established",
+  "ja": "環境省設置"
+ },
+ "law_ministry_of_thought_control": {
+  "en": "Ministry of Thought Control Established",
+  "ja": "思想統制省設置"
+ },
+ "law_ministry_of_urban_planning": {
+  "en": "Ministry of Urban Planning Established",
+  "ja": "都市計画省設置"
+ },
+ "law_ministry_of_war": {
+  "en": "Ministry of War Established",
+  "ja": "戦争省設置"
+ },
+ "law_minority_rights_affirmative_action": {
+  "en": "Affirmative Action",
+  "ja": "肯定的アクション"
+ },
+ "law_minority_rights_cultural_assimilation": {
+  "en": "Cultural Assimilation",
+  "ja": "文化的同化"
+ },
+ "law_minority_rights_discrimination": {
+  "en": "Discrimination",
+  "ja": "差別"
+ },
+ "law_minority_rights_ghettoization": {
+  "en": "Ghettoization",
+  "ja": "ゲットー化"
+ },
+ "law_minority_rights_indifference": {
+  "en": "Indifference",
+  "ja": "無関心"
+ },
+ "law_minority_rights_protection": {
+  "en": "Protection",
+  "ja": "保護"
+ },
+ "law_minority_rights_violent_hostility": {
+  "en": "Violent Hostility",
+  "ja": "暴力的な敵対"
+ },
+ "law_moderate_data_privacy": {
+  "en": "Moderate Data Privacy",
+  "ja": "適度なデータプライバシー"
+ },
+ "law_morphological_freedom": {
+  "en": "Morphological Freedom",
+  "ja": "形態の自由"
+ },
+ "law_multilingual_federalism": {
+  "en": "Multilingual Federalism",
+  "ja": "多言語連邦主義"
+ },
+ "law_national_ai_licensing": {
+  "en": "National Licensing",
+  "ja": "国家ライセンス制"
+ },
+ "law_national_bank": {
+  "en": "National Bank Established",
+  "ja": "国立銀行設立"
+ },
+ "law_natural_form": {
+  "en": "Natural Form",
+  "ja": "自然な姿"
+ },
+ "law_neocameralism": {
+  "en": "Neocameralism",
+  "ja": "ネオカメラリズム"
+ },
+ "law_neocolonialism": {
+  "en": "Neocolonialism",
+  "ja": "新植民地主義"
+ },
+ "law_net_neutrality": {
+  "en": "Net Neutrality",
+  "ja": "ネット中立性"
+ },
+ "law_no_augmentation": {
+  "en": "No Augmentation",
+  "ja": "拡張禁止"
+ },
+ "law_no_campaign_finance_laws": {
+  "en": "No Campaign Finance Laws",
+  "ja": "選挙資金法なし"
+ },
+ "law_no_frontier_ai_policy": {
+  "en": "No Frontier AI Policy",
+  "ja": "最先端AI政策なし"
+ },
+ "law_no_internet_policy": {
+  "en": "No Internet Policy",
+  "ja": "インターネット政策なし"
+ },
+ "law_no_ip_protection": {
+  "en": "Minimal IP Protection",
+  "ja": "最小限の知的財産保護"
+ },
+ "law_no_ministry_of_commerce": {
+  "en": "No Ministry of Commerce",
+  "ja": "商務省なし"
+ },
+ "law_no_ministry_of_consumer_protection": {
+  "en": "No Ministry of Consumer Protection",
+  "ja": "消費者保護省なし"
+ },
+ "law_no_ministry_of_culture": {
+  "en": "No Ministry of Culture",
+  "ja": "文化省なし"
+ },
+ "law_no_ministry_of_foreign_affairs": {
+  "en": "No Ministry of Foreign Affairs",
+  "ja": "外務省なし"
+ },
+ "law_no_ministry_of_intelligence_and_security": {
+  "en": "No Ministry of Intelligence and Security",
+  "ja": "情報・安全保障省なし"
+ },
+ "law_no_ministry_of_international_aid": {
+  "en": "No Ministry of International Aid",
+  "ja": "国際援助省なし"
+ },
+ "law_no_ministry_of_labor": {
+  "en": "No Ministry of Labor",
+  "ja": "労働省なし"
+ },
+ "law_no_ministry_of_propaganda": {
+  "en": "No Ministry of Propaganda",
+  "ja": "宣伝省なし"
+ },
+ "law_no_ministry_of_refugee_affairs": {
+  "en": "No Ministry of Refugee Affairs",
+  "ja": "難民省なし"
+ },
+ "law_no_ministry_of_religion": {
+  "en": "No Ministry of Religion",
+  "ja": "宗教省なし"
+ },
+ "law_no_ministry_of_science": {
+  "en": "No Ministry of Science",
+  "ja": "科学省なし"
+ },
+ "law_no_ministry_of_the_environment": {
+  "en": "No Ministry of the Environment",
+  "ja": "環境省なし"
+ },
+ "law_no_ministry_of_thought_control": {
+  "en": "No Ministry of Thought Control",
+  "ja": "思想統制省なし"
+ },
+ "law_no_ministry_of_urban_planning": {
+  "en": "No Ministry of Urban Planning",
+  "ja": "都市計画省なし"
+ },
+ "law_no_ministry_of_war": {
+  "en": "No Ministry of War",
+  "ja": "戦争省なし"
+ },
+ "law_no_national_bank": {
+  "en": "No National Bank",
+  "ja": "国立銀行なし"
+ },
+ "law_non_inheritable_usage_rights": {
+  "en": "Possession by Use",
+  "ja": "使用による占有"
+ },
+ "law_open_government": {
+  "en": "Open Government",
+  "ja": "開かれた政府"
+ },
+ "law_open_source_genetics": {
+  "en": "Open-Source Genetics",
+  "ja": "オープンソース遺伝学"
+ },
+ "law_open_source_innovation": {
+  "en": "Open Source Innovation",
+  "ja": "オープンソース革新"
+ },
+ "law_open_weights": {
+  "en": "Open Weights",
+  "ja": "オープンウェイト"
+ },
+ "law_partible": {
+  "en": "Customary Inheritance",
+  "ja": "慣習相続"
+ },
+ "law_penal_labor_camps": {
+  "en": "Penal Labor Camps",
+  "ja": "懲罰労働収容所"
+ },
+ "law_population_control_measures": {
+  "en": "Population Control Measures",
+  "ja": "人口抑制策"
+ },
+ "law_post-scarcity": {
+  "en": "Post-Scarcity Economy",
+  "ja": "脱希少性経済"
+ },
+ "law_prescribed_form": {
+  "en": "Prescribed Form",
+  "ja": "規定の姿"
+ },
+ "law_primogeniture": {
+  "en": "Primogeniture & Entail",
+  "ja": "長子相続・限嗣相続"
+ },
+ "law_private_ai_labs": {
+  "en": "Private Labs",
+  "ja": "民間研究所"
+ },
+ "law_private_military_contractors": {
+  "en": "Private Military Contractors",
+  "ja": "民間軍事請負企業"
+ },
+ "law_private_policing": {
+  "en": "Private Policing",
+  "ja": "民間警察活動"
+ },
+ "law_pro_capital_ministry_of_labor": {
+  "en": "Pro-Capital Ministry of Labor Established",
+  "ja": "資本寄り労働省設置"
+ },
+ "law_pro_labor_ministry_of_labor": {
+  "en": "Pro-Labor Ministry of Labor Established",
+  "ja": "労働者寄り労働省設置"
+ },
+ "law_pro_natalist_subsidies": {
+  "en": "Pro-Natalist Policy",
+  "ja": "出産奨励政策"
+ },
+ "law_protected_class": {
+  "en": "Protected Class",
+  "ja": "保護階級"
+ },
+ "law_prudential_narrow_banking": {
+  "en": "Prudential / Narrow Banking",
+  "ja": "健全性重視・狭義銀行制"
+ },
+ "law_publicly_funded_elections": {
+  "en": "Publicly Funded Elections",
+  "ja": "公費選挙"
+ },
+ "law_punishment_focused_criminal_justice": {
+  "en": "Punishment-Focused Criminal Justice",
+  "ja": "懲罰重視の刑事司法"
+ },
+ "law_regulated_augmentation_market": {
+  "en": "Regulated Augmentation Market",
+  "ja": "規制された拡張市場"
+ },
+ "law_regulated_utilities": {
+  "en": "Regulated Utilities",
+  "ja": "規制された公益事業"
+ },
+ "law_rehabilitation_focused_criminal_justice": {
+  "en": "Rehabilitation-Focused Criminal Justice",
+  "ja": "更生重視の刑事司法"
+ },
+ "law_religious_courts": {
+  "en": "Religious Courts",
+  "ja": "宗教裁判所"
+ },
+ "law_restorative_justice": {
+  "en": "Restorative Justice",
+  "ja": "修復的司法"
+ },
+ "law_robot_tax": {
+  "en": "Robot Tax",
+  "ja": "ロボット税"
+ },
+ "law_state_ai_monopoly": {
+  "en": "State Monopoly",
+  "ja": "国家独占"
+ },
+ "law_state_controlled_internet": {
+  "en": "State-Controlled Internet",
+  "ja": "国家管理インターネット"
+ },
+ "law_state_eugenics_program": {
+  "en": "State Eugenics Program",
+  "ja": "国家優生計画"
+ },
+ "law_state_intellectual_property": {
+  "en": "State Intellectual Property",
+  "ja": "国家知的財産"
+ },
+ "law_state_led_language_reform": {
+  "en": "State-Led Language Reform",
+  "ja": "国家主導の言語改革"
+ },
+ "law_state_owned_banking": {
+  "en": "State-Owned Banking",
+  "ja": "国有銀行制"
+ },
+ "law_state_secrets": {
+  "en": "State Secrets",
+  "ja": "国家機密"
+ },
+ "law_state_sponsored_family_planning": {
+  "en": "State-Sponsored Family Planning",
+  "ja": "国営の家族計画"
+ },
+ "law_state_universal_heir": {
+  "en": "State as Universal Heir",
+  "ja": "国家が唯一の相続人"
+ },
+ "law_statutory_courts": {
+  "en": "Statutory Courts",
+  "ja": "制定法裁判所"
+ },
+ "law_strict_ip_protection": {
+  "en": "Strict IP Protection",
+  "ja": "厳格な知的財産保護"
+ },
+ "law_strong_privacy_rights": {
+  "en": "Strong Privacy Rights",
+  "ja": "強力なプライバシー権"
+ },
+ "law_total_war": {
+  "en": "Total War",
+  "ja": "総力戦"
+ },
+ "law_traditional_family_structure": {
+  "en": "Traditional Family Structure",
+  "ja": "伝統的家族構造"
+ },
+ "law_traditional_heredity": {
+  "en": "Traditional Heredity",
+  "ja": "伝統的な遺伝"
+ },
+ "law_traditional_ip_protection": {
+  "en": "Traditional IP Protection",
+  "ja": "伝統的な知的財産保護"
+ },
+ "law_traditional_rules_of_war": {
+  "en": "Traditional Rules of War",
+  "ja": "伝統的な戦争ルール"
+ },
+ "law_trust_busting": {
+  "en": "Antitrust Enforcement",
+  "ja": "独占禁止法の執行"
+ },
+ "law_ubiquitous_translation": {
+  "en": "Ubiquitous Translation",
+  "ja": "遍在する翻訳"
+ },
+ "law_unitary_state": {
+  "en": "Unitary State",
+  "ja": "単一国家"
+ },
+ "law_universal_banking_light_prudence": {
+  "en": "Universal Banking (Light Prudence)",
+  "ja": "ユニバーサル・バンキング（緩い健全性規制）"
+ },
+ "law_universal_basic_income": {
+  "en": "Universal Basic Income",
+  "ja": "ベーシックインカム"
+ },
+ "law_unregulated_banking": {
+  "en": "Unregulated Banking",
+  "ja": "無規制の銀行制"
+ },
+ "law_unregulated_donations": {
+  "en": "Unregulated Donations",
+  "ja": "無規制の寄付"
+ },
+ "law_unregulated_internet": {
+  "en": "Unregulated Internet",
+  "ja": "無規制のインターネット"
+ },
+ "law_unrestricted_augmentation": {
+  "en": "Unrestricted Augmentation",
+  "ja": "無制限の拡張"
+ },
+ "law_unrestricted_automation": {
+  "en": "Unrestricted Automation",
+  "ja": "無制限の自動化"
+ },
+ "law_unrestricted_extraction": {
+  "en": "Unrestricted Extraction",
+  "ja": "無制限の採掘"
+ },
+ "law_war_crimes_forbidden": {
+  "en": "War Crimes Forbidden",
+  "ja": "戦争犯罪の禁止"
+ },
+ "lawgroup_LGBTQ_rights": {
+  "en": "LGBTQ+ Rights",
+  "ja": "LGBTQ+の権利"
+ },
+ "lawgroup_antitrust": {
+  "en": "Antitrust & Market Structure",
+  "ja": "独占禁止と市場構造"
+ },
+ "lawgroup_automation_policy": {
+  "en": "Automation Policy",
+  "ja": "自動化政策"
+ },
+ "lawgroup_bodily_autonomy": {
+  "en": "Bodily Autonomy",
+  "ja": "身体の自己決定"
+ },
+ "lawgroup_criminal_justice": {
+  "en": "Criminal Justice",
+  "ja": "刑事司法"
+ },
+ "lawgroup_electoral_finance": {
+  "en": "Electoral Finance",
+  "ja": "選挙資金"
+ },
+ "lawgroup_family_reproductive_policy": {
+  "en": "Family & Reproductive Policy",
+  "ja": "家族・生殖政策"
+ },
+ "lawgroup_financial_regulation": {
+  "en": "Financial Regulation",
+  "ja": "金融規制"
+ },
+ "lawgroup_frontier_ai_control": {
+  "en": "Frontier AI Control",
+  "ja": "最先端AI規制"
+ },
+ "lawgroup_genetic_rights": {
+  "en": "Genetic Rights",
+  "ja": "遺伝子の権利"
+ },
+ "lawgroup_human_augmentation": {
+  "en": "Human Augmentation",
+  "ja": "人間拡張"
+ },
+ "lawgroup_inheritance": {
+  "en": "Inheritance Laws",
+  "ja": "相続法"
+ },
+ "lawgroup_intellectual_property": {
+  "en": "Intellectual Property",
+  "ja": "知的財産"
+ },
+ "lawgroup_internet_governance": {
+  "en": "Internet Governance",
+  "ja": "インターネット統治"
+ },
+ "lawgroup_judiciary": {
+  "en": "Judiciary",
+  "ja": "司法"
+ },
+ "lawgroup_language_policy": {
+  "en": "Language Policy",
+  "ja": "言語政策"
+ },
+ "lawgroup_ministry_of_commerce": {
+  "en": "Ministry of Commerce",
+  "ja": "商務省"
+ },
+ "lawgroup_ministry_of_consumer_protection": {
+  "en": "Ministry of Consumer Protection",
+  "ja": "消費者保護省"
+ },
+ "lawgroup_ministry_of_culture": {
+  "en": "Ministry of Culture",
+  "ja": "文化省"
+ },
+ "lawgroup_ministry_of_foreign_affairs": {
+  "en": "Ministry of Foreign Affairs",
+  "ja": "外務省"
+ },
+ "lawgroup_ministry_of_intelligence_and_security": {
+  "en": "Ministry of Intelligence and Security",
+  "ja": "情報・安全保障省"
+ },
+ "lawgroup_ministry_of_international_aid": {
+  "en": "Ministry of International Aid",
+  "ja": "国際援助省"
+ },
+ "lawgroup_ministry_of_labor": {
+  "en": "Ministry of Labor",
+  "ja": "労働省"
+ },
+ "lawgroup_ministry_of_propaganda": {
+  "en": "Ministry of Propaganda",
+  "ja": "宣伝省"
+ },
+ "lawgroup_ministry_of_refugee_affairs": {
+  "en": "Ministry of Refugee Affairs",
+  "ja": "難民省"
+ },
+ "lawgroup_ministry_of_religion": {
+  "en": "Ministry of Religion",
+  "ja": "宗教省"
+ },
+ "lawgroup_ministry_of_science": {
+  "en": "Ministry of Science",
+  "ja": "科学省"
+ },
+ "lawgroup_ministry_of_the_environment": {
+  "en": "Ministry of the Environment",
+  "ja": "環境省"
+ },
+ "lawgroup_ministry_of_thought_control": {
+  "en": "Ministry of Thought Control",
+  "ja": "思想統制省"
+ },
+ "lawgroup_ministry_of_urban_planning": {
+  "en": "Ministry of Urban Planning",
+  "ja": "都市計画省"
+ },
+ "lawgroup_ministry_of_war": {
+  "en": "Ministry of War",
+  "ja": "戦争省"
+ },
+ "lawgroup_minority_rights": {
+  "en": "Minority Rights",
+  "ja": "少数派権利"
+ },
+ "lawgroup_monetary_policy": {
+  "en": "Monetary Policy",
+  "ja": "金融政策"
+ },
+ "lawgroup_national_bank": {
+  "en": "National Bank",
+  "ja": "国立銀行"
+ },
+ "lawgroup_privacy_rights": {
+  "en": "Privacy Rights",
+  "ja": "プライバシー権"
+ },
+ "lawgroup_resource_transition": {
+  "en": "Resource Transition",
+  "ja": "資源転換"
+ },
+ "lawgroup_right_to_information": {
+  "en": "Right to Information",
+  "ja": "情報への権利"
+ },
+ "lawgroup_rules_of_war": {
+  "en": "Rules of War",
+  "ja": "戦争のルール"
+ },
+ "lawgroup_state_power": {
+  "en": "State Power",
+  "ja": "国家権力"
+ }
+}

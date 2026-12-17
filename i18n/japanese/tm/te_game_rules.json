@@ -1,0 +1,50 @@
+{
+ "rule_assimilation_cultures_rule": {
+  "en": "Assimilation Across Heritages",
+  "ja": "系統をまたぐ同化"
+ },
+ "rule_cultural_hegemony_rule": {
+  "en": "Cultural Hegemony",
+  "ja": "文化的覇権"
+ },
+ "rule_culture_merges_cross_family_rule": {
+  "en": "Cross-Family Culture Merges",
+  "ja": "語族をまたぐ文化統合"
+ },
+ "rule_culture_merges_rule": {
+  "en": "Culture Merges",
+  "ja": "文化統合"
+ },
+ "rule_decolonization_rule": {
+  "en": "Decolonization",
+  "ja": "脱植民地化"
+ },
+ "rule_free_market_construction_rule": {
+  "en": "Free Market Construction",
+  "ja": "自由市場建設"
+ },
+ "rule_te_principle_slots_rule": {
+  "en": "Power Bloc Principle Slots",
+  "ja": "勢力ブロック原則の枠数"
+ },
+ "rule_te_small_economy_construction_rule": {
+  "en": "Small-Economy Construction",
+  "ja": "小規模経済の建設"
+ },
+ "setting_assimilation_cultures_hybrid": {
+  "en": "Hybrid Cultures",
+  "ja": "混成文化"
+ },
+ "setting_assimilation_cultures_none": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "setting_assimilation_cultures_unrestricted": {
+  "en": "Unrestricted",
+  "ja": "制限なし"
+ },
+ "setting_te_principle_slots_four": {
+  "en": "Four (Base Game)",
+  "ja": "4枠（基本ゲーム）"
+ }
+}

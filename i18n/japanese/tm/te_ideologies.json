@@ -1,0 +1,138 @@
+{
+ "ideology_anti_colonialist": {
+  "en": "Anti-Colonialist",
+  "ja": "反植民地主義者"
+ },
+ "ideology_anti_colonialist_leader": {
+  "en": "Anti-Colonialist",
+  "ja": "反植民地主義者"
+ },
+ "ideology_corporate": {
+  "en": "Corpocrat",
+  "ja": "コーポクラット"
+ },
+ "ideology_custom_religion_aristocratic_governance": {
+  "en": "Aristocracy",
+  "ja": "貴族制"
+ },
+ "ideology_custom_religion_corporate_governance": {
+  "en": "Corporate Rule",
+  "ja": "企業支配"
+ },
+ "ideology_custom_religion_exploitative_outlook": {
+  "en": "Exploitation",
+  "ja": "搾取"
+ },
+ "ideology_custom_religion_free_market_economy": {
+  "en": "Divine Wealth",
+  "ja": "神聖なる富"
+ },
+ "ideology_custom_religion_imperial_cult_economy": {
+  "en": "Enlightened Imperial Economy",
+  "ja": "啓蒙帝国経済"
+ },
+ "ideology_custom_religion_imperial_cult_governance": {
+  "en": "Imperial Cult",
+  "ja": "皇帝崇拝"
+ },
+ "ideology_custom_religion_imperial_cult_society": {
+  "en": "Imperial Society",
+  "ja": "帝国社会"
+ },
+ "ideology_custom_religion_imperialist_outlook": {
+  "en": "Imperialism",
+  "ja": "帝国主義"
+ },
+ "ideology_custom_religion_inclusive_society": {
+  "en": "Inclusive Society",
+  "ja": "包摂的社会"
+ },
+ "ideology_custom_religion_isolationist_outlook": {
+  "en": "Isolationism",
+  "ja": "孤立主義"
+ },
+ "ideology_custom_religion_meritocratic_society": {
+  "en": "Meritocracy",
+  "ja": "能力主義"
+ },
+ "ideology_custom_religion_militarist_outlook": {
+  "en": "Militarism",
+  "ja": "軍国主義"
+ },
+ "ideology_custom_religion_pacifist_outlook": {
+  "en": "Pacifism",
+  "ja": "平和主義"
+ },
+ "ideology_custom_religion_republican_governance": {
+  "en": "Republicanism",
+  "ja": "共和主義"
+ },
+ "ideology_custom_religion_social_democratic_economy": {
+  "en": "Social Welfare",
+  "ja": "社会福祉"
+ },
+ "ideology_custom_religion_socialist_economy": {
+  "en": "Divine Command Economy",
+  "ja": "神聖指令経済"
+ },
+ "ideology_custom_religion_technocratic_governance": {
+  "en": "Technocracy",
+  "ja": "技術家政治"
+ },
+ "ideology_custom_religion_theocratic_economy": {
+  "en": "Theocratic Economy",
+  "ja": "神権経済"
+ },
+ "ideology_custom_religion_theocratic_governance": {
+  "en": "Theocracy",
+  "ja": "神権制"
+ },
+ "ideology_custom_religion_theocratic_outlook": {
+  "en": "Theocratic Expansion",
+  "ja": "神権的拡張"
+ },
+ "ideology_custom_religion_theocratic_society": {
+  "en": "Theocratic Society",
+  "ja": "神権社会"
+ },
+ "ideology_custom_religion_totalitarian_society": {
+  "en": "Totalitarianism",
+  "ja": "全体主義"
+ },
+ "ideology_custom_religion_traditionalist_economy": {
+  "en": "Traditionalism",
+  "ja": "伝統主義"
+ },
+ "ideology_custom_religion_traditionalist_society": {
+  "en": "Social Orthodoxy",
+  "ja": "社会的正統主義"
+ },
+ "ideology_environmentalists": {
+  "en": "Environmentalist",
+  "ja": "環境保護主義者"
+ },
+ "ideology_islamic_inheritance": {
+  "en": "Islamic Inheritance",
+  "ja": "イスラーム的相続"
+ },
+ "ideology_multicultural": {
+  "en": "Multiculturalist",
+  "ja": "多文化主義者"
+ },
+ "ideology_multicultural_ig": {
+  "en": "Multiculturalist",
+  "ja": "多文化主義者"
+ },
+ "ideology_multicultural_inclusive": {
+  "en": "Inclusive Multiculturalist",
+  "ja": "包摂的多文化主義者"
+ },
+ "ideology_optimist_transhumanist": {
+  "en": "Optimist Transhumanist",
+  "ja": "楽観的トランスヒューマニスト"
+ },
+ "ideology_pan_religious_movement": {
+  "en": "Pan-Religious",
+  "ja": "汎宗教"
+ }
+}

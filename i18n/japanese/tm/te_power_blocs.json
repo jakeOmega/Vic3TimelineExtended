@@ -1,0 +1,74 @@
+{
+ "principle_group_artistic_expression": {
+  "en": "Artistic Expression",
+  "ja": "芸術表現"
+ },
+ "principle_group_conditionality": {
+  "en": "Conditionality",
+  "ja": "条件付け"
+ },
+ "principle_group_cultural_plurality": {
+  "en": "Cultural Plurality",
+  "ja": "文化的多元性"
+ },
+ "principle_group_cultural_unity": {
+  "en": "Cultural Unity",
+  "ja": "文化的統一"
+ },
+ "principle_group_development_lending": {
+  "en": "Development Lending",
+  "ja": "開発融資"
+ },
+ "principle_group_education": {
+  "en": "Education",
+  "ja": "教育"
+ },
+ "principle_group_engineering_and_logistics": {
+  "en": "Engineering and Logistics",
+  "ja": "工学と兵站"
+ },
+ "principle_group_engineering_and_logistics_desc": {
+  "en": "The [concept_power_bloc] encourages military engineering and logistics development.",
+  "ja": "この[concept_power_bloc]は軍事工学と兵站の発展を奨励します。"
+ },
+ "principle_group_environmental_sustainability": {
+  "en": "Environmental Sustainability",
+  "ja": "環境の持続可能性"
+ },
+ "principle_group_global_security": {
+  "en": "Global Security",
+  "ja": "世界の安全保障"
+ },
+ "principle_group_healthcare": {
+  "en": "Healthcare",
+  "ja": "医療"
+ },
+ "principle_group_military_training": {
+  "en": "Military Training",
+  "ja": "軍事訓練"
+ },
+ "principle_group_monetary_union": {
+  "en": "Monetary Union",
+  "ja": "通貨同盟"
+ },
+ "principle_group_multilateral_institutions": {
+  "en": "Multilateral Institutions",
+  "ja": "多国間機関"
+ },
+ "principle_group_rural": {
+  "en": "Rural Development",
+  "ja": "農村開発"
+ },
+ "principle_group_technology_controls": {
+  "en": "Technology Controls",
+  "ja": "技術管理"
+ },
+ "principle_group_urban_planning": {
+  "en": "Urban Planning",
+  "ja": "都市計画"
+ },
+ "principle_group_welfare": {
+  "en": "Welfare",
+  "ja": "福祉"
+ }
+}

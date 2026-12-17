@@ -1,0 +1,482 @@
+{
+ "cm_american": {
+  "en": "American",
+  "ja": "アメリカ"
+ },
+ "cm_andean": {
+  "en": "Andean",
+  "ja": "アンデス"
+ },
+ "cm_anglophone": {
+  "en": "Anglophone",
+  "ja": "英語圏"
+ },
+ "cm_arab": {
+  "en": "Arab",
+  "ja": "アラブ"
+ },
+ "cm_belgian": {
+  "en": "Belgian",
+  "ja": "ベルギー"
+ },
+ "cm_canadian": {
+  "en": "Canadian",
+  "ja": "カナダ"
+ },
+ "cm_czechoslovak": {
+  "en": "Czechoslovak",
+  "ja": "チェコスロバキア"
+ },
+ "cm_dravidian": {
+  "en": "Dravidian",
+  "ja": "ドラヴィダ"
+ },
+ "cm_east_african": {
+  "en": "East African",
+  "ja": "東アフリカ"
+ },
+ "cm_east_asian": {
+  "en": "East Asian",
+  "ja": "東アジア"
+ },
+ "cm_east_slavic": {
+  "en": "East Slavic",
+  "ja": "東スラブ"
+ },
+ "cm_ethiopian": {
+  "en": "Ethiopian",
+  "ja": "エチオピア"
+ },
+ "cm_european": {
+  "en": "European",
+  "ja": "ヨーロッパ"
+ },
+ "cm_german": {
+  "en": "German",
+  "ja": "ドイツ"
+ },
+ "cm_gran_colombian": {
+  "en": "Gran Colombian",
+  "ja": "大コロンビア"
+ },
+ "cm_indian": {
+  "en": "Indian",
+  "ja": "インド"
+ },
+ "cm_indic": {
+  "en": "Indic",
+  "ja": "インド・アーリア"
+ },
+ "cm_indonesian": {
+  "en": "Indonesian",
+  "ja": "インドネシア"
+ },
+ "cm_italian": {
+  "en": "Italian",
+  "ja": "イタリア"
+ },
+ "cm_latin": {
+  "en": "Latin",
+  "ja": "ラテン"
+ },
+ "cm_latin_american": {
+  "en": "Latin American",
+  "ja": "ラテンアメリカ"
+ },
+ "cm_mesoamerican": {
+  "en": "Mesoamerican",
+  "ja": "メソアメリカ"
+ },
+ "cm_middle_eastern": {
+  "en": "Middle Eastern",
+  "ja": "中東"
+ },
+ "cm_native_american": {
+  "en": "Native American",
+  "ja": "アメリカ先住民族"
+ },
+ "cm_native_south_american": {
+  "en": "Native South American",
+  "ja": "南米先住民族"
+ },
+ "cm_nguni": {
+  "en": "Greater Nguni",
+  "ja": "大ングニ"
+ },
+ "cm_oghuz_turkic": {
+  "en": "Oghuz Turkic",
+  "ja": "オグズ・テュルク"
+ },
+ "cm_pan_american": {
+  "en": "Pan-American",
+  "ja": "汎アメリカ"
+ },
+ "cm_pan_asian": {
+  "en": "Pan-Asian",
+  "ja": "汎アジア"
+ },
+ "cm_pan_bantu": {
+  "en": "Pan-Bantu",
+  "ja": "汎バンツー"
+ },
+ "cm_pan_malay": {
+  "en": "Pan-Malay",
+  "ja": "汎マレー"
+ },
+ "cm_pan_slavic": {
+  "en": "Pan-Slavic",
+  "ja": "汎スラブ"
+ },
+ "cm_pan_turkic": {
+  "en": "Pan-Turkic",
+  "ja": "汎テュルク"
+ },
+ "cm_platine": {
+  "en": "Platine",
+  "ja": "ラプラタ"
+ },
+ "cm_scandinavian": {
+  "en": "Scandinavian",
+  "ja": "スカンジナビア"
+ },
+ "cm_siberian": {
+  "en": "Siberian",
+  "ja": "シベリア"
+ },
+ "cm_south_african": {
+  "en": "South African",
+  "ja": "南アフリカ"
+ },
+ "cm_southeast_asian": {
+  "en": "Southeast Asian",
+  "ja": "東南アジア"
+ },
+ "cm_swiss": {
+  "en": "Swiss",
+  "ja": "スイス"
+ },
+ "cm_west_african": {
+  "en": "West African",
+  "ja": "西アフリカ"
+ },
+ "cm_yugoslav": {
+  "en": "Yugoslav",
+  "ja": "ユーゴスラビア"
+ },
+ "je_te_cm_american": {
+  "en": "Cultural Merge: $cm_american$",
+  "ja": "文化統合：$cm_american$"
+ },
+ "je_te_cm_andean": {
+  "en": "Cultural Merge: $cm_andean$",
+  "ja": "文化統合：$cm_andean$"
+ },
+ "je_te_cm_anglophone": {
+  "en": "Cultural Merge: $cm_anglophone$",
+  "ja": "文化統合：$cm_anglophone$"
+ },
+ "je_te_cm_arab": {
+  "en": "Cultural Merge: $cm_arab$",
+  "ja": "文化統合：$cm_arab$"
+ },
+ "je_te_cm_belgian": {
+  "en": "Cultural Merge: $cm_belgian$",
+  "ja": "文化統合：$cm_belgian$"
+ },
+ "je_te_cm_brazilian": {
+  "en": "Cultural Merge: $brazilian$",
+  "ja": "文化統合：$brazilian$"
+ },
+ "je_te_cm_british": {
+  "en": "Cultural Merge: $british$",
+  "ja": "文化統合：$british$"
+ },
+ "je_te_cm_canadian": {
+  "en": "Cultural Merge: $cm_canadian$",
+  "ja": "文化統合：$cm_canadian$"
+ },
+ "je_te_cm_chinese": {
+  "en": "Cultural Merge: $han$",
+  "ja": "文化統合：$han$"
+ },
+ "je_te_cm_czechoslovak": {
+  "en": "Cultural Merge: $cm_czechoslovak$",
+  "ja": "文化統合：$cm_czechoslovak$"
+ },
+ "je_te_cm_dravidian": {
+  "en": "Cultural Merge: $cm_dravidian$",
+  "ja": "文化統合：$cm_dravidian$"
+ },
+ "je_te_cm_dutch": {
+  "en": "Cultural Merge: $dutch$",
+  "ja": "文化統合：$dutch$"
+ },
+ "je_te_cm_east_african": {
+  "en": "Cultural Merge: $cm_east_african$",
+  "ja": "文化統合：$cm_east_african$"
+ },
+ "je_te_cm_east_asian": {
+  "en": "Cultural Merge: $cm_east_asian$",
+  "ja": "文化統合：$cm_east_asian$"
+ },
+ "je_te_cm_east_slavic": {
+  "en": "Cultural Merge: $cm_east_slavic$",
+  "ja": "文化統合：$cm_east_slavic$"
+ },
+ "je_te_cm_ethiopian": {
+  "en": "Cultural Merge: $cm_ethiopian$",
+  "ja": "文化統合：$cm_ethiopian$"
+ },
+ "je_te_cm_european": {
+  "en": "Cultural Merge: $cm_european$",
+  "ja": "文化統合：$cm_european$"
+ },
+ "je_te_cm_filipino": {
+  "en": "Cultural Merge: $filipino$",
+  "ja": "文化統合：$filipino$"
+ },
+ "je_te_cm_finnish": {
+  "en": "Cultural Merge: $finnish$",
+  "ja": "文化統合：$finnish$"
+ },
+ "je_te_cm_french": {
+  "en": "Cultural Merge: $french$",
+  "ja": "文化統合：$french$"
+ },
+ "je_te_cm_german": {
+  "en": "Cultural Merge: $cm_german$",
+  "ja": "文化統合：$cm_german$"
+ },
+ "je_te_cm_gran_colombian": {
+  "en": "Cultural Merge: $cm_gran_colombian$",
+  "ja": "文化統合：$cm_gran_colombian$"
+ },
+ "je_te_cm_hindustani": {
+  "en": "Cultural Merge: $hindustani$",
+  "ja": "文化統合：$hindustani$"
+ },
+ "je_te_cm_hungarian": {
+  "en": "Cultural Merge: $hungarian$",
+  "ja": "文化統合：$hungarian$"
+ },
+ "je_te_cm_indian": {
+  "en": "Cultural Merge: $cm_indian$",
+  "ja": "文化統合：$cm_indian$"
+ },
+ "je_te_cm_indic": {
+  "en": "Cultural Merge: $cm_indic$",
+  "ja": "文化統合：$cm_indic$"
+ },
+ "je_te_cm_indonesian": {
+  "en": "Cultural Merge: $cm_indonesian$",
+  "ja": "文化統合：$cm_indonesian$"
+ },
+ "je_te_cm_italian": {
+  "en": "Cultural Merge: $cm_italian$",
+  "ja": "文化統合：$cm_italian$"
+ },
+ "je_te_cm_japanese": {
+  "en": "Cultural Merge: $japanese$",
+  "ja": "文化統合：$japanese$"
+ },
+ "je_te_cm_latin": {
+  "en": "Cultural Merge: $cm_latin$",
+  "ja": "文化統合：$cm_latin$"
+ },
+ "je_te_cm_latin_american": {
+  "en": "Cultural Merge: $cm_latin_american$",
+  "ja": "文化統合：$cm_latin_american$"
+ },
+ "je_te_cm_mesoamerican": {
+  "en": "Cultural Merge: $cm_mesoamerican$",
+  "ja": "文化統合：$cm_mesoamerican$"
+ },
+ "je_te_cm_middle_eastern": {
+  "en": "Cultural Merge: $cm_middle_eastern$",
+  "ja": "文化統合：$cm_middle_eastern$"
+ },
+ "je_te_cm_mongol": {
+  "en": "Cultural Merge: $mongol$",
+  "ja": "文化統合：$mongol$"
+ },
+ "je_te_cm_native_american": {
+  "en": "Cultural Merge: $cm_native_american$",
+  "ja": "文化統合：$cm_native_american$"
+ },
+ "je_te_cm_native_south_american": {
+  "en": "Cultural Merge: $cm_native_south_american$",
+  "ja": "文化統合：$cm_native_south_american$"
+ },
+ "je_te_cm_nguni": {
+  "en": "Cultural Merge: $cm_nguni$",
+  "ja": "文化統合：$cm_nguni$"
+ },
+ "je_te_cm_oghuz_turkic": {
+  "en": "Cultural Merge: $cm_oghuz_turkic$",
+  "ja": "文化統合：$cm_oghuz_turkic$"
+ },
+ "je_te_cm_pan_american": {
+  "en": "Cultural Merge: $cm_pan_american$",
+  "ja": "文化統合：$cm_pan_american$"
+ },
+ "je_te_cm_pan_asian": {
+  "en": "Cultural Merge: $cm_pan_asian$",
+  "ja": "文化統合：$cm_pan_asian$"
+ },
+ "je_te_cm_pan_bantu": {
+  "en": "Cultural Merge: $cm_pan_bantu$",
+  "ja": "文化統合：$cm_pan_bantu$"
+ },
+ "je_te_cm_pan_malay": {
+  "en": "Cultural Merge: $cm_pan_malay$",
+  "ja": "文化統合：$cm_pan_malay$"
+ },
+ "je_te_cm_pan_slavic": {
+  "en": "Cultural Merge: $cm_pan_slavic$",
+  "ja": "文化統合：$cm_pan_slavic$"
+ },
+ "je_te_cm_pan_turkic": {
+  "en": "Cultural Merge: $cm_pan_turkic$",
+  "ja": "文化統合：$cm_pan_turkic$"
+ },
+ "je_te_cm_persian": {
+  "en": "Cultural Merge: $persian$",
+  "ja": "文化統合：$persian$"
+ },
+ "je_te_cm_platine": {
+  "en": "Cultural Merge: $cm_platine$",
+  "ja": "文化統合：$cm_platine$"
+ },
+ "je_te_cm_polynesian": {
+  "en": "Cultural Merge: $polynesian$",
+  "ja": "文化統合：$polynesian$"
+ },
+ "je_te_cm_scandinavian": {
+  "en": "Cultural Merge: $cm_scandinavian$",
+  "ja": "文化統合：$cm_scandinavian$"
+ },
+ "je_te_cm_siberian": {
+  "en": "Cultural Merge: $cm_siberian$",
+  "ja": "文化統合：$cm_siberian$"
+ },
+ "je_te_cm_south_african": {
+  "en": "Cultural Merge: $cm_south_african$",
+  "ja": "文化統合：$cm_south_african$"
+ },
+ "je_te_cm_southeast_asian": {
+  "en": "Cultural Merge: $cm_southeast_asian$",
+  "ja": "文化統合：$cm_southeast_asian$"
+ },
+ "je_te_cm_swiss": {
+  "en": "Cultural Merge: $cm_swiss$",
+  "ja": "文化統合：$cm_swiss$"
+ },
+ "je_te_cm_west_african": {
+  "en": "Cultural Merge: $cm_west_african$",
+  "ja": "文化統合：$cm_west_african$"
+ },
+ "je_te_cm_yugoslav": {
+  "en": "Cultural Merge: $cm_yugoslav$",
+  "ja": "文化統合：$cm_yugoslav$"
+ },
+ "language_cm_belgian": {
+  "en": "Belgian",
+  "ja": "ベルギー"
+ },
+ "language_cm_canadian": {
+  "en": "Canadian",
+  "ja": "カナダ"
+ },
+ "language_cm_east_african": {
+  "en": "East African",
+  "ja": "東アフリカ"
+ },
+ "language_cm_east_asian": {
+  "en": "East Asian",
+  "ja": "東アジア"
+ },
+ "language_cm_ethiopian": {
+  "en": "Ethiopian",
+  "ja": "エチオピア"
+ },
+ "language_cm_european": {
+  "en": "European",
+  "ja": "ヨーロッパ"
+ },
+ "language_cm_indian": {
+  "en": "Indian",
+  "ja": "インド"
+ },
+ "language_cm_indic": {
+  "en": "Indic",
+  "ja": "インド・アーリア"
+ },
+ "language_cm_latin": {
+  "en": "Latin",
+  "ja": "ラテン"
+ },
+ "language_cm_latin_american": {
+  "en": "Latin American",
+  "ja": "ラテンアメリカ"
+ },
+ "language_cm_mesoamerican": {
+  "en": "Mesoamerican",
+  "ja": "メソアメリカ"
+ },
+ "language_cm_middle_eastern": {
+  "en": "Middle Eastern",
+  "ja": "中東"
+ },
+ "language_cm_native_american": {
+  "en": "Native American",
+  "ja": "アメリカ先住民族"
+ },
+ "language_cm_native_south_american": {
+  "en": "Native South American",
+  "ja": "南米先住民族"
+ },
+ "language_cm_pan_american": {
+  "en": "Pan-American",
+  "ja": "汎アメリカ"
+ },
+ "language_cm_pan_asian": {
+  "en": "Pan-Asian",
+  "ja": "汎アジア"
+ },
+ "language_cm_pan_bantu": {
+  "en": "Pan-Bantu",
+  "ja": "汎バンツー"
+ },
+ "language_cm_pan_malay": {
+  "en": "Pan-Malay",
+  "ja": "汎マレー"
+ },
+ "language_cm_pan_slavic": {
+  "en": "Pan-Slavic",
+  "ja": "汎スラブ"
+ },
+ "language_cm_pan_turkic": {
+  "en": "Pan-Turkic",
+  "ja": "汎テュルク"
+ },
+ "language_cm_siberian": {
+  "en": "Siberian",
+  "ja": "シベリア"
+ },
+ "language_cm_south_african": {
+  "en": "South African",
+  "ja": "南アフリカ"
+ },
+ "language_cm_southeast_asian": {
+  "en": "Southeast Asian",
+  "ja": "東南アジア"
+ },
+ "language_cm_swiss": {
+  "en": "Swiss",
+  "ja": "スイス"
+ },
+ "language_cm_west_african": {
+  "en": "West African",
+  "ja": "西アフリカ"
+ }
+}

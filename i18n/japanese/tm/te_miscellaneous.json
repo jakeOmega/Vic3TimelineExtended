@@ -1,0 +1,5802 @@
+{
+ "BANKING_POINTS_1": {
+  "en": "At least #bold 1#! free intervention point",
+  "ja": "無償の介入ポイントが#bold 1#!以上"
+ },
+ "BANKING_POINTS_2": {
+  "en": "At least #bold 2#! free intervention points",
+  "ja": "無償の介入ポイントが#bold 2#!以上"
+ },
+ "BANKING_POINTS_3": {
+  "en": "At least #bold 3#! free intervention points",
+  "ja": "無償の介入ポイントが#bold 3#!以上"
+ },
+ "BANKING_POINTS_4": {
+  "en": "At least #bold 4#! free intervention points",
+  "ja": "無償の介入ポイントが#bold 4#!以上"
+ },
+ "BANKING_POINTS_5": {
+  "en": "At least #bold 5#! free intervention points",
+  "ja": "無償の介入ポイントが#bold 5#!以上"
+ },
+ "CB_CAPITAL_CONTROLS_OUT": {
+  "en": "Capital Controls",
+  "ja": "資本規制"
+ },
+ "CB_DIRECTED_CREDIT_AGRI": {
+  "en": "Directed Credit to Agriculture",
+  "ja": "農業への指導融資"
+ },
+ "CB_DIRECTED_CREDIT_ARMS": {
+  "en": "Directed Credit to Armaments",
+  "ja": "軍需産業への指導融資"
+ },
+ "CB_DIRECTED_CREDIT_ELEC": {
+  "en": "Directed Credit to Electrification",
+  "ja": "電化への指導融資"
+ },
+ "CB_DIRECTED_CREDIT_HEAVY": {
+  "en": "Directed Credit to Heavy Industry",
+  "ja": "重工業への指導融資"
+ },
+ "CB_DIRECTED_CREDIT_INFRA": {
+  "en": "Directed Credit to [concept_infrastructure]",
+  "ja": "[concept_infrastructure]への指導融資"
+ },
+ "CB_EMERGENCY_IMPORT_FINANCING": {
+  "en": "Emergency Import Financing",
+  "ja": "緊急輸入融資"
+ },
+ "CB_EXPAND_DEPOSIT_GUARANTEE": {
+  "en": "Expand Deposit Guarantee",
+  "ja": "預金保証の拡大"
+ },
+ "CB_FOREIGN_BORROWING_LIMITS": {
+  "en": "Limit Foreign-Currency Borrowing",
+  "ja": "外貨建て借入の制限"
+ },
+ "CB_OPEN_MARKET_OPS": {
+  "en": "Open-Market Operations",
+  "ja": "公開市場操作"
+ },
+ "CB_RAISE_MARGIN_REQ": {
+  "en": "Raise Margin Requirements",
+  "ja": "証拠金率の引き上げ"
+ },
+ "CE_INVEST_POOL_INJECT": {
+  "en": "Capital Injection",
+  "ja": "資本注入"
+ },
+ "CE_INVEST_POOL_WITHDRAW": {
+  "en": "Capital Withdrawal",
+  "ja": "資本引き揚げ"
+ },
+ "COUNCIL_POINTS_1": {
+  "en": "At least #bold 1#! free council mandate point",
+  "ja": "無償の評議会委任ポイントが#bold 1#!以上"
+ },
+ "COUNCIL_POINTS_2": {
+  "en": "At least #bold 2#! free council mandate points",
+  "ja": "無償の評議会委任ポイントが#bold 2#!以上"
+ },
+ "COUNCIL_POINTS_3": {
+  "en": "At least #bold 3#! free council mandate points",
+  "ja": "無償の評議会委任ポイントが#bold 3#!以上"
+ },
+ "COUNCIL_POINTS_4": {
+  "en": "At least #bold 4#! free council mandate points",
+  "ja": "無償の評議会委任ポイントが#bold 4#!以上"
+ },
+ "CW_MUTUAL_AID_FUND": {
+  "en": "Mutual Aid Fund Deployment",
+  "ja": "相互扶助基金の投入"
+ },
+ "GW_AEROSOL_INJECTION_ROW": {
+  "en": "Aerosol Injection",
+  "ja": "エアロゾル散布"
+ },
+ "GW_CARBON_REMOVAL_ROW": {
+  "en": "Carbon Removal Support",
+  "ja": "炭素除去支援"
+ },
+ "GW_CARBON_TAX_ROW": {
+  "en": "Carbon Tax",
+  "ja": "炭素税"
+ },
+ "GW_CLIMATE_ADAPTATION_ROW": {
+  "en": "Climate Adaptation",
+  "ja": "気候適応"
+ },
+ "GW_EMISSION_STANDARDS_ROW": {
+  "en": "Emission Standards",
+  "ja": "排出基準"
+ },
+ "GW_FOSSIL_FUEL_DIVESTMENT_ROW": {
+  "en": "Fossil-Fuel Divestment",
+  "ja": "化石燃料からの投資撤退"
+ },
+ "GW_FOSSIL_FUEL_TARIFFS_ROW": {
+  "en": "Fossil-Fuel Tariffs",
+  "ja": "化石燃料関税"
+ },
+ "GW_GREEN_BUILDING_CODES_ROW": {
+  "en": "Green Building Codes",
+  "ja": "環境配慮型建築基準"
+ },
+ "GW_PUBLIC_TRANSIT_ROW": {
+  "en": "Public Transit",
+  "ja": "公共交通機関"
+ },
+ "GW_RENEWABLE_INVESTMENT_ROW": {
+  "en": "Renewable Investment",
+  "ja": "再生可能エネルギー投資"
+ },
+ "PLANNING_POINTS_1": {
+  "en": "At least #bold 1#! free planning budget point",
+  "ja": "無償の計画予算ポイントが#bold 1#!以上"
+ },
+ "PLANNING_POINTS_2": {
+  "en": "At least #bold 2#! free planning budget points",
+  "ja": "無償の計画予算ポイントが#bold 2#!以上"
+ },
+ "PLANNING_POINTS_3": {
+  "en": "At least #bold 3#! free planning budget points",
+  "ja": "無償の計画予算ポイントが#bold 3#!以上"
+ },
+ "PLANNING_POINTS_4": {
+  "en": "At least #bold 4#! free planning budget points",
+  "ja": "無償の計画予算ポイントが#bold 4#!以上"
+ },
+ "RULER_TITLE_TE_BASILEUS": {
+  "en": "Basileus",
+  "ja": "バシレウス"
+ },
+ "RULER_TITLE_TE_BASILISSA": {
+  "en": "Basilissa",
+  "ja": "バシリッサ"
+ },
+ "RULER_TITLE_TE_CAESAR": {
+  "en": "Caesar",
+  "ja": "カエサル"
+ },
+ "RULER_TITLE_TE_DESPOINA": {
+  "en": "Despoina",
+  "ja": "デスポイナ"
+ },
+ "RULER_TITLE_TE_DESPOT": {
+  "en": "Despot",
+  "ja": "デスポテス"
+ },
+ "RULER_TITLE_TE_ECUMENICAL_PATRIARCH": {
+  "en": "Ecumenical Patriarch",
+  "ja": "全地総主教"
+ },
+ "RULER_TITLE_TE_GRAND_LOGOTHETE": {
+  "en": "Grand Logothete",
+  "ja": "大ロゴテテス"
+ },
+ "RULER_TITLE_TE_LATIN_PATRIARCH": {
+  "en": "Latin Patriarch",
+  "ja": "ラテン総大司教"
+ },
+ "TE_CM_HOW_IT_WORKS": {
+  "en": "How the Construction Market Works",
+  "ja": "建設市場のしくみ"
+ },
+ "TE_CM_MODE_BUDGET": {
+  "en": "Fixed Budget",
+  "ja": "予算固定"
+ },
+ "TE_CM_MODE_QUANTITY": {
+  "en": "Fixed Quantity",
+  "ja": "数量固定"
+ },
+ "TE_CM_SECTION_HEADER": {
+  "en": "Construction Market",
+  "ja": "建設市場"
+ },
+ "TE_CM_STAT_MARKET": {
+  "en": "On sale / wanted",
+  "ja": "売り出し中／需要"
+ },
+ "TE_STATE_CLIMATE_ROW_COMFORT": {
+  "en": "Comfort",
+  "ja": "快適さ"
+ },
+ "TE_STATE_CLIMATE_ROW_FARM": {
+  "en": "Farming",
+  "ja": "農業"
+ },
+ "TE_STATE_CLIMATE_ROW_WORKS": {
+  "en": "Building",
+  "ja": "建築"
+ },
+ "TE_STATE_CROWDING_ROW_POP": {
+  "en": "Population",
+  "ja": "人口"
+ },
+ "TE_STATE_CROWDING_ROW_PULL": {
+  "en": "Pull Penalty",
+  "ja": "吸引力の低下"
+ },
+ "TE_STATE_CROWDING_ROW_THRESHOLD": {
+  "en": "Threshold",
+  "ja": "閾値"
+ },
+ "amendment_cb_dual_mandate": {
+  "en": "Dual Mandate Act",
+  "ja": "二重責務法"
+ },
+ "amendment_cb_inflation_targeting": {
+  "en": "Inflation Targeting Act",
+  "ja": "インフレ目標法"
+ },
+ "amendment_civilian_police_oversight": {
+  "en": "Civilian Oversight",
+  "ja": "文民監督"
+ },
+ "amendment_corporate_data_exemption": {
+  "en": "Corporate Data Access Exemption",
+  "ja": "企業のデータアクセス免除"
+ },
+ "amendment_corporate_security_powers": {
+  "en": "Corporate Security Powers",
+  "ja": "企業の保安権限"
+ },
+ "amendment_env_grandfather_clause": {
+  "en": "Environmental Grandfather Clause",
+  "ja": "環境規制の既得権条項"
+ },
+ "amendment_first_past_the_post": {
+  "en": "First Past the Post",
+  "ja": "単純小選挙区制"
+ },
+ "amendment_green_party_dominance": {
+  "en": "Green Party-State",
+  "ja": "緑の党国家"
+ },
+ "amendment_habeas_corpus_suspension": {
+  "en": "Suspension of Habeas Corpus",
+  "ja": "人身保護令状の停止"
+ },
+ "amendment_human_in_the_loop": {
+  "en": "Human-in-the-Loop Appeals",
+  "ja": "人間関与の不服申立て"
+ },
+ "amendment_langreform_advisory_panel": {
+  "en": "Language Advisory Panel",
+  "ja": "言語諮問委員会"
+ },
+ "amendment_langreform_minority_protection": {
+  "en": "Minority Language Protection",
+  "ja": "少数言語の保護"
+ },
+ "amendment_langreform_national_focus": {
+  "en": "National Language Priority",
+  "ja": "国語優先"
+ },
+ "amendment_langreform_powerful_academy": {
+  "en": "Language Academy Established",
+  "ja": "言語アカデミー設置"
+ },
+ "amendment_langreform_revived_arabic": {
+  "en": "Classical Arabic Revival",
+  "ja": "古典アラビア語の復興"
+ },
+ "amendment_langreform_revived_aramaic": {
+  "en": "Aramaic Revival",
+  "ja": "アラム語の復興"
+ },
+ "amendment_langreform_revived_avestan": {
+  "en": "Avestan Revival",
+  "ja": "アヴェスター語の復興"
+ },
+ "amendment_langreform_revived_chinese": {
+  "en": "Literary Chinese Revival",
+  "ja": "漢文の復興"
+ },
+ "amendment_langreform_revived_coptic": {
+  "en": "Coptic Revival",
+  "ja": "コプト語の復興"
+ },
+ "amendment_langreform_revived_geez": {
+  "en": "Ge'ez Revival",
+  "ja": "ゲエズ語の復興"
+ },
+ "amendment_langreform_revived_gothic": {
+  "en": "Gothic Revival",
+  "ja": "ゴート語の復興"
+ },
+ "amendment_langreform_revived_greek": {
+  "en": "Classical Greek Revival",
+  "ja": "古典ギリシャ語の復興"
+ },
+ "amendment_langreform_revived_hebrew": {
+  "en": "Hebrew Revival",
+  "ja": "ヘブライ語の復興"
+ },
+ "amendment_langreform_revived_irish": {
+  "en": "Classical Irish Revival",
+  "ja": "古典アイルランド語の復興"
+ },
+ "amendment_langreform_revived_latin": {
+  "en": "Latin Revival",
+  "ja": "ラテン語の復興"
+ },
+ "amendment_langreform_revived_mayan": {
+  "en": "Classic Mayan Revival",
+  "ja": "古典マヤ語の復興"
+ },
+ "amendment_langreform_revived_nahuatl": {
+  "en": "Classical Nahuatl Revival",
+  "ja": "古典ナワトル語の復興"
+ },
+ "amendment_langreform_revived_norse": {
+  "en": "Old Norse Revival",
+  "ja": "古ノルド語の復興"
+ },
+ "amendment_langreform_revived_pali": {
+  "en": "Pali Revival",
+  "ja": "パーリ語の復興"
+ },
+ "amendment_langreform_revived_prussian": {
+  "en": "Old Prussian Revival",
+  "ja": "古プロイセン語の復興"
+ },
+ "amendment_langreform_revived_sanskrit": {
+  "en": "Sanskrit Revival",
+  "ja": "サンスクリット語の復興"
+ },
+ "amendment_langreform_revived_slavonic": {
+  "en": "Old Church Slavonic Revival",
+  "ja": "古代教会スラヴ語の復興"
+ },
+ "amendment_language_naturalization_requirement": {
+  "en": "Language Requirement for Naturalization",
+  "ja": "帰化の言語要件"
+ },
+ "amendment_military_necessity_clause": {
+  "en": "Military Necessity Clause",
+  "ja": "軍事上の必要条項"
+ },
+ "amendment_minority_script_preservation": {
+  "en": "Minority Script Preservation",
+  "ja": "少数派文字の保存"
+ },
+ "amendment_mixed_commercial_courts": {
+  "en": "Mixed Commercial Courts",
+  "ja": "混合商事裁判所"
+ },
+ "amendment_national_champion_exemption": {
+  "en": "National Champion Exemption",
+  "ja": "国家代表企業の適用除外"
+ },
+ "amendment_no_first_strike": {
+  "en": "No-First-Strike Pledge",
+  "ja": "先制不使用の誓約"
+ },
+ "amendment_populist_party_dominance": {
+  "en": "Populist Party-State",
+  "ja": "大衆主義の党国家"
+ },
+ "amendment_small_donor_matching": {
+  "en": "Small Donor Matching",
+  "ja": "小口献金の上乗せ補助"
+ },
+ "amendment_technocratic_party_dominance": {
+  "en": "Technocratic Party-State",
+  "ja": "技術家政治主義の党国家"
+ },
+ "amendment_undivided_farm_succession": {
+  "en": "Undivided Farm Succession",
+  "ja": "農地の単独相続"
+ },
+ "arms_race_rival_pressure_modifier": {
+  "en": "Arms Race Pressure",
+  "ja": "軍拡競争の圧力"
+ },
+ "banking_capital_controls_out": {
+  "en": "Capital Controls",
+  "ja": "資本規制"
+ },
+ "banking_dash_cat_crisis": {
+  "en": "Crisis Response",
+  "ja": "危機対応"
+ },
+ "banking_dash_cat_external": {
+  "en": "External & Currency",
+  "ja": "対外・通貨"
+ },
+ "banking_dash_cat_prudential": {
+  "en": "Prudential Regulation",
+  "ja": "健全性規制"
+ },
+ "banking_dash_mon_band_label": {
+  "en": "Price Band",
+  "ja": "物価帯"
+ },
+ "banking_dash_mon_btn_recapitalise": {
+  "en": "Recapitalize the Bank",
+  "ja": "銀行への資本再注入"
+ },
+ "banking_dash_mon_fx_effect_label": {
+  "en": "[Concept('concept_banking_exchange_rate','Trade and Prices')]",
+  "ja": "[Concept('concept_banking_exchange_rate','貿易と物価')]"
+ },
+ "banking_dash_mon_mandate_dual": {
+  "en": "Dual Mandate",
+  "ja": "二重の使命"
+ },
+ "banking_dash_mon_mandate_growth": {
+  "en": "Growth",
+  "ja": "成長"
+ },
+ "banking_dash_mon_mandate_inflation": {
+  "en": "Inflation Targeting",
+  "ja": "インフレ目標"
+ },
+ "banking_dash_mon_mandate_peg": {
+  "en": "Peg Defense",
+  "ja": "ペッグ防衛"
+ },
+ "banking_dash_mon_pressure_label": {
+  "en": "[Concept('concept_banking_price_pressure','Price Pressure')]",
+  "ja": "[Concept('concept_banking_price_pressure','物価上昇圧力')]"
+ },
+ "banking_dash_mon_target_label": {
+  "en": "[Concept('concept_banking_rate_target','Target')]",
+  "ja": "[Concept('concept_banking_rate_target','目標')]"
+ },
+ "banking_dash_mon_world_label": {
+  "en": "[Concept('concept_banking_reference_rate','Reference Rate')]",
+  "ja": "[Concept('concept_banking_reference_rate','基準レート')]"
+ },
+ "banking_dash_price_band_comfort": {
+  "en": "Stable prices",
+  "ja": "物価安定"
+ },
+ "banking_dash_price_band_deflation": {
+  "en": "Deflation",
+  "ja": "デフレ"
+ },
+ "banking_dash_price_band_elevated": {
+  "en": "Elevated",
+  "ja": "やや高い"
+ },
+ "banking_dash_price_band_high": {
+  "en": "High",
+  "ja": "高い"
+ },
+ "banking_dash_price_band_hyper": {
+  "en": "Hyperinflation",
+  "ja": "ハイパーインフレ"
+ },
+ "banking_dash_price_band_very_high": {
+  "en": "Very high",
+  "ja": "非常に高い"
+ },
+ "banking_expand_deposit_guarantee": {
+  "en": "Expanded Deposit Guarantee",
+  "ja": "預金保証の拡大"
+ },
+ "banking_external_import_charge": {
+  "en": "Import Financing Bill",
+  "ja": "輸入融資の請求額"
+ },
+ "banking_external_sterilization_charge": {
+  "en": "Sterilization Bill",
+  "ja": "不胎化の請求額"
+ },
+ "banking_foreign_borrowing_limits": {
+  "en": "Foreign-Currency Borrowing Limits",
+  "ja": "外貨建て借入の制限"
+ },
+ "banking_nonmod_foreign_borrowing_limits_tt": {
+  "en": "$banking_nonmod_monthly_label$\\n[GetStaticModifier('banking_monthly_foreign_borrowing_limits').GetDesc]\\nUp to #v 50%#! after #v 24#! months.",
+  "ja": "$banking_nonmod_monthly_label$\\n[GetStaticModifier('banking_monthly_foreign_borrowing_limits').GetDesc]\\n#v 24#!か月後に最大#v 50%#!まで。"
+ },
+ "banking_nonmod_lifted_label": {
+  "en": "#title After lifting:#!",
+  "ja": "#title 解除後：#!"
+ },
+ "banking_nonmod_monthly_label": {
+  "en": "#title Each month:#!",
+  "ja": "#title 毎月：#!"
+ },
+ "banking_nonmod_war_end_label": {
+  "en": "#title When the war ends:#!",
+  "ja": "#title 戦争終結時：#!"
+ },
+ "banking_raise_margin_requirements": {
+  "en": "Raised Margin Requirements",
+  "ja": "証拠金率の引き上げ"
+ },
+ "bg_megastructure_capped_private": {
+  "en": "Private Megastructure Facility",
+  "ja": "民間巨大構造物施設"
+ },
+ "bg_sr_colony_sites": {
+  "en": "Solar System Colonies",
+  "ja": "太陽系コロニー"
+ },
+ "border_dispute_resolved_modifier": {
+  "en": "Border Dispute Resolved",
+  "ja": "国境紛争の解決"
+ },
+ "ch_cultural_institutes_program": {
+  "en": "Cultural Institutes Program",
+  "ja": "文化機関計画"
+ },
+ "ch_cultural_protectionism_program": {
+  "en": "Cultural Protectionism",
+  "ja": "文化保護主義"
+ },
+ "ch_global_media_campaign": {
+  "en": "Global Media Campaign",
+  "ja": "世界メディアキャンペーン"
+ },
+ "ch_model_developmentalist_junta": {
+  "en": "Developmentalist Junta",
+  "ja": "開発主義軍事政権"
+ },
+ "ch_model_military_junta": {
+  "en": "Conservative Military Junta",
+  "ja": "保守派軍事政権"
+ },
+ "ch_model_royalist_absolutist": {
+  "en": "Absolutist Monarchist",
+  "ja": "絶対王政主義者"
+ },
+ "ch_model_royalist_constitutional": {
+  "en": "Constitutional Monarchist",
+  "ja": "立憲君主主義者"
+ },
+ "civil_rights_support_bar_name": {
+  "en": "Movement Support",
+  "ja": "運動への支持"
+ },
+ "colonial_cultural_assimilation_modifier": {
+  "en": "Cultural Assimilation Program",
+  "ja": "文化的同化計画"
+ },
+ "concept_asset_relief_program": {
+  "en": "Asset Relief Program",
+  "ja": "資産救済プログラム"
+ },
+ "concept_banking_asset_purchases": {
+  "en": "Asset Purchases",
+  "ja": "資産購入"
+ },
+ "concept_banking_bank_gold": {
+  "en": "Bank's Gold",
+  "ja": "銀行の金"
+ },
+ "concept_banking_borrowed_gold": {
+  "en": "Borrowed Gold",
+  "ja": "借入金"
+ },
+ "concept_banking_common_currency": {
+  "en": "Common Currency",
+  "ja": "共通通貨"
+ },
+ "concept_banking_credit_standing": {
+  "en": "Credit Standing",
+  "ja": "信用度"
+ },
+ "concept_banking_currency_reach": {
+  "en": "Currency Reach",
+  "ja": "通貨の到達範囲"
+ },
+ "concept_banking_exchange_rate": {
+  "en": "Exchange Rate Index",
+  "ja": "為替レート指数"
+ },
+ "concept_banking_expected_inflation": {
+  "en": "Expected Inflation",
+  "ja": "期待インフレ率"
+ },
+ "concept_banking_gold_flow": {
+  "en": "Gold Flow",
+  "ja": "金の流れ"
+ },
+ "concept_banking_hot_money": {
+  "en": "Hot Money",
+  "ja": "ホットマネー"
+ },
+ "concept_banking_inflation_anchoring": {
+  "en": "Inflation Anchoring",
+  "ja": "インフレ期待の安定"
+ },
+ "concept_banking_intervention_budget": {
+  "en": "Intervention Budget",
+  "ja": "市場介入予算"
+ },
+ "concept_banking_monetary_anchor": {
+  "en": "Monetary Anchor",
+  "ja": "金融アンカー"
+ },
+ "concept_banking_monetary_union": {
+  "en": "Monetary Union",
+  "ja": "通貨同盟"
+ },
+ "concept_banking_peg_confidence": {
+  "en": "Peg Confidence",
+  "ja": "ペッグへの信認"
+ },
+ "concept_banking_policy_rate": {
+  "en": "Policy Rate",
+  "ja": "政策金利"
+ },
+ "concept_banking_policy_stance": {
+  "en": "Policy Stance",
+  "ja": "政策スタンス"
+ },
+ "concept_banking_price_pressure": {
+  "en": "Price Pressure",
+  "ja": "物価上昇圧力"
+ },
+ "concept_banking_rate_paid": {
+  "en": "Rate Paid",
+  "ja": "支払金利"
+ },
+ "concept_banking_rate_target": {
+  "en": "Rate Target",
+  "ja": "目標金利"
+ },
+ "concept_banking_reference_rate": {
+  "en": "Reference Rate",
+  "ja": "基準金利"
+ },
+ "concept_banking_risk_premium": {
+  "en": "Risk Premium",
+  "ja": "リスクプレミアム"
+ },
+ "concept_banking_wage_pressure": {
+  "en": "Wage Pressure",
+  "ja": "賃金圧力"
+ },
+ "concept_banking_world_rate": {
+  "en": "World Rate",
+  "ja": "世界金利"
+ },
+ "concept_ch_art_diminishing_returns": {
+  "en": "Diminishing Returns",
+  "ja": "収穫逓減"
+ },
+ "concept_ch_art_production": {
+  "en": "Art Production",
+  "ja": "芸術作品の生産"
+ },
+ "concept_ch_exported_model": {
+  "en": "Exported Model",
+  "ja": "輸出されたモデル"
+ },
+ "concept_ch_influence_tier": {
+  "en": "Influence Tier",
+  "ja": "影響力の段階"
+ },
+ "concept_ch_modifier_bonus": {
+  "en": "Modifier Bonus",
+  "ja": "補正ボーナス"
+ },
+ "concept_ch_tech_leadership": {
+  "en": "Tech Leadership",
+  "ja": "技術的主導権"
+ },
+ "concept_civil_rights_movement": {
+  "en": "Civil Rights Movement",
+  "ja": "公民権運動"
+ },
+ "concept_construction_cost_scaling": {
+  "en": "Construction Cost Scaling",
+  "ja": "建設費の上昇"
+ },
+ "concept_covert_warfare_system": {
+  "en": "Covert Warfare",
+  "ja": "秘密戦"
+ },
+ "concept_cultural_hegemony_system": {
+  "en": "Cultural Hegemony",
+  "ja": "文化的覇権"
+ },
+ "concept_cultural_pull_components": {
+  "en": "[concept_cultural_pull] Components",
+  "ja": "[concept_cultural_pull]の構成要素"
+ },
+ "concept_cultural_pull_raw_score": {
+  "en": "Raw Score",
+  "ja": "素点"
+ },
+ "concept_cultural_pull_share": {
+  "en": "Cultural Share",
+  "ja": "文化シェア"
+ },
+ "concept_custom_treaty_articles": {
+  "en": "Custom Treaty Articles",
+  "ja": "独自の条約の条項"
+ },
+ "concept_digital_rights_system": {
+  "en": "Digital Rights",
+  "ja": "デジタルの権利"
+ },
+ "concept_emissions_reduction_treaty": {
+  "en": "Emissions Reduction",
+  "ja": "排出削減"
+ },
+ "concept_export_credit_facility": {
+  "en": "Export Credit Facility",
+  "ja": "輸出信用枠"
+ },
+ "concept_foreign_cultural_benchmark": {
+  "en": "Foreign Cultural Benchmark",
+  "ja": "外国の文化的基準"
+ },
+ "concept_fx_swap_lines": {
+  "en": "Swap Lines",
+  "ja": "スワップライン"
+ },
+ "concept_global_warming_system": {
+  "en": "Global Warming",
+  "ja": "地球温暖化"
+ },
+ "concept_greenhouse_gas_emissions": {
+  "en": "Greenhouse Gas Emissions",
+  "ja": "温室効果ガス排出"
+ },
+ "concept_health_care_access": {
+  "en": "Health Care Access",
+  "ja": "医療へのアクセス"
+ },
+ "concept_heir_education_system": {
+  "en": "Heir Education",
+  "ja": "後継者の教育"
+ },
+ "concept_human_augmentation_system": {
+  "en": "Human Augmentation",
+  "ja": "人間拡張"
+ },
+ "concept_legislative_override_capacity": {
+  "en": "Legislative Override Capacity",
+  "ja": "立法による覆す力"
+ },
+ "concept_lgbtq_rights_movement": {
+  "en": "LGBTQ+",
+  "ja": "LGBTQ+"
+ },
+ "concept_mental_health_crisis": {
+  "en": "Mental Health Crisis",
+  "ja": "精神衛生の危機"
+ },
+ "concept_open_market_operations": {
+  "en": "Open Market Operations",
+  "ja": "公開市場操作"
+ },
+ "concept_post_scarcity_system": {
+  "en": "Post-Scarcity",
+  "ja": "脱希少性"
+ },
+ "concept_rules_of_war_system": {
+  "en": "Rules of War",
+  "ja": "戦争のルール"
+ },
+ "concept_seabed_claim_weight": {
+  "en": "Claim Weight",
+  "ja": "権利主張の重み"
+ },
+ "concept_separated_from_capital": {
+  "en": "Separated from the Capital",
+  "ja": "首都からの分断"
+ },
+ "concept_solar_collector_array": {
+  "en": "Solar Collector",
+  "ja": "太陽光集光アレイ"
+ },
+ "concept_sr_base_grade": {
+  "en": "Mine Grade",
+  "ja": "鉱山の品位"
+ },
+ "concept_sr_colony_autonomy": {
+  "en": "Colony Autonomy",
+  "ja": "コロニーの自治"
+ },
+ "concept_sr_colony_fleet": {
+  "en": "Colony Fleet",
+  "ja": "コロニー艦隊"
+ },
+ "concept_sr_free_colony": {
+  "en": "Free Colony",
+  "ja": "自由コロニー"
+ },
+ "concept_sr_funding_level": {
+  "en": "Funding Level",
+  "ja": "資金水準"
+ },
+ "concept_sr_ground_type": {
+  "en": "Ground Type",
+  "ja": "地盤の種類"
+ },
+ "concept_sr_launch_window": {
+  "en": "Launch Window",
+  "ja": "打ち上げウィンドウ"
+ },
+ "concept_sr_planetary_population": {
+  "en": "Planetary Population",
+  "ja": "惑星の人口"
+ },
+ "concept_sr_propellant_depots": {
+  "en": "Propellant Depots",
+  "ja": "推進剤補給基地"
+ },
+ "concept_sr_resort_draw": {
+  "en": "Resort Draw",
+  "ja": "観光地の集客力"
+ },
+ "concept_sr_role_carrier": {
+  "en": "Assault Carrier",
+  "ja": "強襲空母"
+ },
+ "concept_sr_role_rapid": {
+  "en": "Rapid Response Ship",
+  "ja": "即応部隊艦"
+ },
+ "concept_sr_role_siege": {
+  "en": "Siege Ship",
+  "ja": "攻城艦"
+ },
+ "concept_sr_role_tender": {
+  "en": "Tender",
+  "ja": "補給艦"
+ },
+ "concept_sr_role_warship": {
+  "en": "Warship",
+  "ja": "軍艦"
+ },
+ "concept_sr_setback_risk": {
+  "en": "Setback Risk",
+  "ja": "後退のリスク"
+ },
+ "concept_sr_ship_role": {
+  "en": "Ship Role",
+  "ja": "艦の役割"
+ },
+ "concept_sr_space_command": {
+  "en": "Space Command",
+  "ja": "宇宙軍司令部"
+ },
+ "concept_sr_space_fleet": {
+  "en": "Space Fleet",
+  "ja": "宇宙艦隊"
+ },
+ "concept_sr_space_personnel": {
+  "en": "Space Forces Personnel",
+  "ja": "宇宙軍要員"
+ },
+ "concept_sr_yard_reach": {
+  "en": "Yard Reach",
+  "ja": "造船所の到達範囲"
+ },
+ "concept_st_res_active_rate": {
+  "en": "Active",
+  "ja": "稼働中"
+ },
+ "concept_st_res_adjustment_step": {
+  "en": "Adjustment Step",
+  "ja": "調整幅"
+ },
+ "concept_st_res_flow_cap": {
+  "en": "Flow Cap",
+  "ja": "流量上限"
+ },
+ "concept_st_res_policy": {
+  "en": "Reserve Policy",
+  "ja": "備蓄方針"
+ },
+ "concept_st_res_rate_setting": {
+  "en": "Rate Setting",
+  "ja": "レート設定"
+ },
+ "concept_state_collapse_system": {
+  "en": "State Collapse",
+  "ja": "国家崩壊"
+ },
+ "concept_tax_static_estimate": {
+  "en": "Static Estimate",
+  "ja": "静的推計"
+ },
+ "concept_te_construction_market": {
+  "en": "Construction Market",
+  "ja": "建設市場"
+ },
+ "concept_te_construction_queue_cap": {
+  "en": "Queue Cap",
+  "ja": "キュー上限"
+ },
+ "concept_te_pa_armed_wing": {
+  "en": "Armed Wing",
+  "ja": "武装部門"
+ },
+ "concept_te_pa_basis": {
+  "en": "Legal Basis",
+  "ja": "法的根拠"
+ },
+ "concept_te_pa_cartel_control": {
+  "en": "Cartel Control",
+  "ja": "カルテルの支配"
+ },
+ "concept_te_pa_ceiling": {
+  "en": "Ceiling",
+  "ja": "上限"
+ },
+ "concept_te_pa_cells": {
+  "en": "Secret Network",
+  "ja": "秘密ネットワーク"
+ },
+ "concept_te_pa_firm_research": {
+  "en": "Firm Research",
+  "ja": "会社の研究"
+ },
+ "concept_te_pa_hold": {
+  "en": "Hold",
+  "ja": "掌握"
+ },
+ "concept_te_pa_investment_reduction": {
+  "en": "Investment Reduction",
+  "ja": "投資の削減"
+ },
+ "concept_te_pa_main_type": {
+  "en": "Main Building Type",
+  "ja": "主要施設タイプ"
+ },
+ "concept_te_pa_militancy": {
+  "en": "Militancy",
+  "ja": "過激度"
+ },
+ "concept_te_pa_open_body": {
+  "en": "Open Body",
+  "ja": "公然組織"
+ },
+ "concept_te_pa_org_bombing": {
+  "en": "Bombing",
+  "ja": "爆破"
+ },
+ "concept_te_pa_org_stage": {
+  "en": "Organization Stage",
+  "ja": "組織の段階"
+ },
+ "concept_te_pa_petition": {
+  "en": "Petition",
+  "ja": "請願"
+ },
+ "concept_te_pa_pledge": {
+  "en": "Pledge",
+  "ja": "公約"
+ },
+ "concept_te_pa_pv_acc": {
+  "en": "Anti-Corruption Commission",
+  "ja": "汚職対策委員会"
+ },
+ "concept_te_pa_pv_adm": {
+  "en": "Delegated Administration",
+  "ja": "委任行政"
+ },
+ "concept_te_pa_pv_afo": {
+  "en": "Asset Forfeiture",
+  "ja": "資産没収"
+ },
+ "concept_te_pa_pv_aml": {
+  "en": "Anti-Money-Laundering Mandate",
+  "ja": "資金洗浄対策の権限"
+ },
+ "concept_te_pa_pv_apg": {
+  "en": "Appointed Governors",
+  "ja": "任命制知事"
+ },
+ "concept_te_pa_pv_asm": {
+  "en": "Assembly and Uniform Restrictions",
+  "ja": "集会・制服の制限"
+ },
+ "concept_te_pa_pv_ban": {
+  "en": "Proscription",
+  "ja": "非合法化"
+ },
+ "concept_te_pa_pv_blk": {
+  "en": "Block Grants",
+  "ja": "一括補助金"
+ },
+ "concept_te_pa_pv_burden": {
+  "en": "Burden",
+  "ja": "負担"
+ },
+ "concept_te_pa_pv_cgr": {
+  "en": "Conditional Grants",
+  "ja": "条件付き補助金"
+ },
+ "concept_te_pa_pv_champ": {
+  "en": "National Champion",
+  "ja": "国家代表企業"
+ },
+ "concept_te_pa_pv_charter": {
+  "en": "Monopoly Charter",
+  "ja": "独占認可"
+ },
+ "concept_te_pa_pv_cor": {
+  "en": "Protected Smuggling Corridor",
+  "ja": "保護された密輸回廊"
+ },
+ "concept_te_pa_pv_csp": {
+  "en": "Conspiracy Statute",
+  "ja": "共謀罪法"
+ },
+ "concept_te_pa_pv_cus": {
+  "en": "Customs Inspection Regime",
+  "ja": "税関検査体制"
+ },
+ "concept_te_pa_pv_dep": {
+  "en": "Auxiliary Deputization",
+  "ja": "補助保安官の任命"
+ },
+ "concept_te_pa_pv_dna": {
+  "en": "Deniable Asset",
+  "ja": "否認可能な資産"
+ },
+ "concept_te_pa_pv_entitled": {
+  "en": "Entitled",
+  "ja": "受給資格あり"
+ },
+ "concept_te_pa_pv_entr": {
+  "en": "Entrenchment",
+  "ja": "既得権化"
+ },
+ "concept_te_pa_pv_excl": {
+  "en": "Exclusive Representation",
+  "ja": "排他的代表権"
+ },
+ "concept_te_pa_pv_ext": {
+  "en": "Overseas Charter",
+  "ja": "海外認可"
+ },
+ "concept_te_pa_pv_fis": {
+  "en": "Fiscal Autonomy",
+  "ja": "財政自治"
+ },
+ "concept_te_pa_pv_frz": {
+  "en": "Asset Freeze",
+  "ja": "資産凍結"
+ },
+ "concept_te_pa_pv_fund": {
+  "en": "Public Funding",
+  "ja": "公的資金"
+ },
+ "concept_te_pa_pv_gfd": {
+  "en": "Guard Federalization",
+  "ja": "州兵の連邦化"
+ },
+ "concept_te_pa_pv_gold": {
+  "en": "Golden Share",
+  "ja": "黄金株"
+ },
+ "concept_te_pa_pv_hrc": {
+  "en": "Home Rule Charter",
+  "ja": "内政自治認可"
+ },
+ "concept_te_pa_pv_icp": {
+  "en": "Interstate Commerce Preemption",
+  "ja": "州際通商の専占"
+ },
+ "concept_te_pa_pv_imposed": {
+  "en": "Imposed",
+  "ja": "押し付け"
+ },
+ "concept_te_pa_pv_inf": {
+  "en": "Informant Network",
+  "ja": "密告者ネットワーク"
+ },
+ "concept_te_pa_pv_inj": {
+  "en": "Direct-Action Injunction",
+  "ja": "直接行動の差止命令"
+ },
+ "concept_te_pa_pv_ip": {
+  "en": "Compulsory IP Licensing",
+  "ja": "知的財産の強制実施許諾"
+ },
+ "concept_te_pa_pv_lcd": {
+  "en": "Labor Consent Decree",
+  "ja": "労働同意判決"
+ },
+ "concept_te_pa_pv_len": {
+  "en": "Leniency for Cooperation",
+  "ja": "協力への減刑"
+ },
+ "concept_te_pa_pv_levy": {
+  "en": "Cartel Rent Levy",
+  "ja": "カルテル地代税"
+ },
+ "concept_te_pa_pv_liability": {
+  "en": "Liability",
+  "ja": "責任"
+ },
+ "concept_te_pa_pv_llc": {
+  "en": "Limited Liability",
+  "ja": "有限責任"
+ },
+ "concept_te_pa_pv_lpc": {
+  "en": "Local Police Control",
+  "ja": "地元警察の統制"
+ },
+ "concept_te_pa_pv_mch": {
+  "en": "Political Machine Deal",
+  "ja": "政治マシーンとの取引"
+ },
+ "concept_te_pa_pv_mcr": {
+  "en": "Militarized Crackdown",
+  "ja": "軍事化した弾圧"
+ },
+ "concept_te_pa_pv_media": {
+  "en": "State Media Access",
+  "ja": "国営メディアへのアクセス"
+ },
+ "concept_te_pa_pv_min": {
+  "en": "Regional Affairs Ministry",
+  "ja": "地域問題省"
+ },
+ "concept_te_pa_pv_mus": {
+  "en": "Hired Muscle",
+  "ja": "雇われ用心棒"
+ },
+ "concept_te_pa_pv_negotiated": {
+  "en": "Negotiated",
+  "ja": "交渉による"
+ },
+ "concept_te_pa_pv_neu": {
+  "en": "Political Neutrality Covenant",
+  "ja": "政治的中立の誓約"
+ },
+ "concept_te_pa_pv_oversight": {
+  "en": "Special Oversight",
+  "ja": "特別監督"
+ },
+ "concept_te_pa_pv_pat": {
+  "en": "Patronage Appointments",
+  "ja": "縁故任用"
+ },
+ "concept_te_pa_pv_pob": {
+  "en": "Public-Office Ban",
+  "ja": "公職就任禁止"
+ },
+ "concept_te_pa_pv_pol": {
+  "en": "Political Activity Bar",
+  "ja": "政治活動の禁止"
+ },
+ "concept_te_pa_pv_privilege": {
+  "en": "Privilege",
+  "ja": "特権"
+ },
+ "concept_te_pa_pv_proc": {
+  "en": "Procurement Contract",
+  "ja": "調達契約"
+ },
+ "concept_te_pa_pv_rap": {
+  "en": "Reapportionment",
+  "ja": "議席の再配分"
+ },
+ "concept_te_pa_pv_rcl": {
+  "en": "Revenue Clawback",
+  "ja": "収益の回収"
+ },
+ "concept_te_pa_pv_rco": {
+  "en": "Regulatory Carve-Out",
+  "ja": "規制の適用除外"
+ },
+ "concept_te_pa_pv_rcv": {
+  "en": "Federal Receivership",
+  "ja": "連邦管財"
+ },
+ "concept_te_pa_pv_recog": {
+  "en": "Legal Recognition",
+  "ja": "法的承認"
+ },
+ "concept_te_pa_pv_rsg": {
+  "en": "Regulatory Autonomy",
+  "ja": "規制自治"
+ },
+ "concept_te_pa_pv_rsv": {
+  "en": "Guaranteed Representation",
+  "ja": "代表の保証"
+ },
+ "concept_te_pa_pv_scr": {
+  "en": "Investment Screening",
+  "ja": "投資審査"
+ },
+ "concept_te_pa_pv_seat": {
+  "en": "Council Seat",
+  "ja": "評議会の議席"
+ },
+ "concept_te_pa_pv_sez": {
+  "en": "Special Economic Zone",
+  "ja": "経済特区"
+ },
+ "concept_te_pa_pv_stf": {
+  "en": "Special Task Force",
+  "ja": "特別対策班"
+ },
+ "concept_te_pa_pv_tax": {
+  "en": "Tax Exemption",
+  "ja": "免税"
+ },
+ "concept_te_pa_pv_tenure": {
+  "en": "Tenure",
+  "ja": "在任保障"
+ },
+ "concept_te_pa_pv_thr": {
+  "en": "Targeted Throttling",
+  "ja": "標的を絞った絞り込み"
+ },
+ "concept_te_pa_pv_trc": {
+  "en": "Informal Truce",
+  "ja": "非公式停戦"
+ },
+ "concept_te_pa_pv_ufm": {
+  "en": "Unfunded Mandates",
+  "ja": "財源なき義務付け"
+ },
+ "concept_te_pa_pv_util": {
+  "en": "Public Utility",
+  "ja": "公益事業"
+ },
+ "concept_te_pa_pv_veto": {
+  "en": "Regional Veto",
+  "ja": "地域の拒否権"
+ },
+ "concept_te_pa_pv_vic": {
+  "en": "Tolerated Vice Districts",
+  "ja": "容認された悪徳地区"
+ },
+ "concept_te_pa_pv_wit": {
+  "en": "Witness Protection",
+  "ja": "証人保護"
+ },
+ "concept_te_pa_rb_admin": {
+  "en": "Regional Administration",
+  "ja": "地域行政"
+ },
+ "concept_te_pa_rb_caucus": {
+  "en": "Regional Caucus",
+  "ja": "地域議員連盟"
+ },
+ "concept_te_pa_rb_devboard": {
+  "en": "Development Board",
+  "ja": "開発委員会"
+ },
+ "concept_te_pa_rb_guard": {
+  "en": "State Guard",
+  "ja": "州防衛隊"
+ },
+ "concept_te_pa_rb_leverage": {
+  "en": "Regional Leverage",
+  "ja": "地域の交渉力"
+ },
+ "concept_te_pa_reach": {
+  "en": "Reach",
+  "ja": "到達範囲"
+ },
+ "concept_te_pa_reach_no_interest": {
+  "en": "No Interest",
+  "ja": "関心なし"
+ },
+ "concept_te_pa_reach_outranks": {
+  "en": "Outranks Us",
+  "ja": "我が国より格上"
+ },
+ "concept_te_pa_reach_peer": {
+  "en": "Equal in Rank",
+  "ja": "同格"
+ },
+ "concept_te_pa_reach_sheltered": {
+  "en": "Sheltered",
+  "ja": "庇護下"
+ },
+ "concept_te_pa_reach_within": {
+  "en": "Within Reach",
+  "ja": "到達圏内"
+ },
+ "concept_te_pa_reason_cheap_imports": {
+  "en": "Cheap Imports",
+  "ja": "安価な輸入品"
+ },
+ "concept_te_pa_reason_failing": {
+  "en": "Failing",
+  "ja": "経営破綻"
+ },
+ "concept_te_pa_reason_friendly_law": {
+  "en": "Friendly Law",
+  "ja": "好意的な法律"
+ },
+ "concept_te_pa_reason_harsh_town": {
+  "en": "Harsh Town",
+  "ja": "厳しい町"
+ },
+ "concept_te_pa_reason_hostile_law": {
+  "en": "Hostile Law",
+  "ja": "敵対的な法律"
+ },
+ "concept_te_pa_reason_input_prices": {
+  "en": "Input Prices",
+  "ja": "投入財の価格"
+ },
+ "concept_te_pa_reason_labor_law": {
+  "en": "Labor Law",
+  "ja": "労働法"
+ },
+ "concept_te_pa_reason_market_power": {
+  "en": "Market Power",
+  "ja": "市場支配力"
+ },
+ "concept_te_pa_reason_no_tariff": {
+  "en": "No Tariff",
+  "ja": "関税なし"
+ },
+ "concept_te_pa_reason_ownership_law": {
+  "en": "Ownership Law",
+  "ja": "所有権法"
+ },
+ "concept_te_pa_reason_rival_abroad": {
+  "en": "Rival Abroad",
+  "ja": "海外のライバル"
+ },
+ "concept_te_pa_reason_slump": {
+  "en": "Slump",
+  "ja": "不振"
+ },
+ "concept_te_pa_reason_strike": {
+  "en": "Strike",
+  "ja": "ストライキ"
+ },
+ "concept_te_pa_reason_tech_gap": {
+  "en": "Technology Gap",
+  "ja": "技術格差"
+ },
+ "concept_te_pa_reason_trouble_abroad": {
+  "en": "Trouble Abroad",
+  "ja": "海外の混乱"
+ },
+ "concept_te_pa_reason_unrest": {
+  "en": "Unrest",
+  "ja": "不安"
+ },
+ "concept_te_pa_rest_level": {
+  "en": "Resting Level",
+  "ja": "静止水準"
+ },
+ "concept_te_pa_strength": {
+  "en": "Holding Strength",
+  "ja": "掌握力"
+ },
+ "concept_te_pa_unlocated": {
+  "en": "Unlocated",
+  "ja": "所在不明"
+ },
+ "concept_te_rb_cohesion": {
+  "en": "Regional Cohesion",
+  "ja": "地域の結束力"
+ },
+ "concept_tourism_base_appeal": {
+  "en": "Base Appeal",
+  "ja": "基本の魅力"
+ },
+ "concept_un_arms_embargo": {
+  "en": "UN Arms Embargo",
+  "ja": "国連武器禁輸"
+ },
+ "concept_un_authority_cap": {
+  "en": "Authority Cap",
+  "ja": "権力上限"
+ },
+ "concept_un_defiance_record": {
+  "en": "Defiance Record",
+  "ja": "違反の記録"
+ },
+ "concept_un_development_fund": {
+  "en": "World Development Fund",
+  "ja": "世界開発基金"
+ },
+ "concept_un_food_reserve": {
+  "en": "World Food Reserve",
+  "ja": "世界食料備蓄"
+ },
+ "concept_un_general_assembly": {
+  "en": "General Assembly",
+  "ja": "総会"
+ },
+ "concept_un_graduated_form": {
+  "en": "Graduated Form",
+  "ja": "段階的形態"
+ },
+ "concept_un_mission_aid": {
+  "en": "Aid Mission",
+  "ja": "援助ミッション"
+ },
+ "concept_un_mission_electoral": {
+  "en": "Electoral Observer Mission",
+  "ja": "選挙監視ミッション"
+ },
+ "concept_un_mission_peacekeeping": {
+  "en": "Peacekeeping Mission",
+  "ja": "平和維持ミッション"
+ },
+ "concept_un_mission_stabilisation": {
+  "en": "Stabilization Mission",
+  "ja": "安定化ミッション"
+ },
+ "concept_un_observer_mission": {
+  "en": "Observer Mission",
+  "ja": "監視ミッション"
+ },
+ "concept_un_passage_majority": {
+  "en": "Majority",
+  "ja": "過半数"
+ },
+ "concept_un_passage_two_thirds": {
+  "en": "Two-Thirds",
+  "ja": "3分の2"
+ },
+ "concept_un_permanent_member": {
+  "en": "Permanent Member",
+  "ja": "常任理事国"
+ },
+ "concept_un_resolution_binding": {
+  "en": "Binding Resolution",
+  "ja": "拘束力のある決議"
+ },
+ "concept_un_resolution_recommendatory": {
+  "en": "Recommendatory Resolution",
+  "ja": "勧告的決議"
+ },
+ "concept_un_security_council": {
+  "en": "Security Council",
+  "ja": "安全保障理事会"
+ },
+ "concept_un_specialized_agencies": {
+  "en": "UN Specialized Agencies",
+  "ja": "国連専門機関"
+ },
+ "concept_un_standing_force": {
+  "en": "Standing UN Force",
+  "ja": "国連常設軍"
+ },
+ "concept_un_suspended_representation": {
+  "en": "Suspended Representation",
+  "ja": "代表権の停止"
+ },
+ "concept_un_tier_contested": {
+  "en": "Contested",
+  "ja": "係争状態"
+ },
+ "concept_un_tier_established": {
+  "en": "Established",
+  "ja": "確立"
+ },
+ "concept_un_tier_moribund": {
+  "en": "Moribund",
+  "ja": "瀕死"
+ },
+ "concept_un_tier_strong": {
+  "en": "Strong",
+  "ja": "強力"
+ },
+ "concept_un_tier_supranational": {
+  "en": "Supranational",
+  "ja": "超国家的"
+ },
+ "concept_un_world_court": {
+  "en": "World Court",
+  "ja": "世界裁判所"
+ },
+ "concept_united_nations_system": {
+  "en": "United Nations",
+  "ja": "国際連合"
+ },
+ "concept_world_war_system": {
+  "en": "World War",
+  "ja": "世界大戦"
+ },
+ "counter_propaganda_backlash_modifier": {
+  "en": "Propaganda Backfire",
+  "ja": "宣伝の裏目"
+ },
+ "country_nuclear_disarmament_bool": {
+  "en": "Nuclear Disarmament",
+  "ja": "核軍縮"
+ },
+ "country_nuclear_program_pause_bool": {
+  "en": "Nuclear Program Freeze",
+  "ja": "核開発計画の凍結"
+ },
+ "covert_exposed_op_link": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],covert_exposed_op_tt #b [GetPlayer.GetCustom('covert_last_exposed_type_name')]#!#!",
+  "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],covert_exposed_op_tt #b [GetPlayer.GetCustom('covert_last_exposed_type_name')]#!#!"
+ },
+ "covert_foreign_ties_discredited": {
+  "en": "Foreign Ties Discredited",
+  "ja": "外国とのつながりの信用失墜"
+ },
+ "cr_btn_ending_coopted": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],cr_btn_ending_coopted_tt #b Reform on Paper#!#!",
+  "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],cr_btn_ending_coopted_tt #b 紙の上の改革#!#!"
+ },
+ "cr_btn_ending_federal": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],cr_btn_ending_federal_tt #b The Civil Rights Mandate is Signed#!#!",
+  "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],cr_btn_ending_federal_tt #b 公民権の命令に署名がなされた#!#!"
+ },
+ "cr_btn_ending_gradualist": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],cr_btn_ending_gradualist_tt #b A Settlement, At Last#!#!",
+  "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],cr_btn_ending_gradualist_tt #b ついに訪れた和解#!#!"
+ },
+ "cr_btn_ending_grassroots": {
+  "en": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],cr_btn_ending_grassroots_tt #b The Movement Carries the Day#!#!",
+  "ja": "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],cr_btn_ending_grassroots_tt #b 運動が勝利を収める#!#!"
+ },
+ "cr_cooptation_push_tt": {
+  "en": "Cooptation / Token Reform",
+  "ja": "取り込み・名目だけの改革"
+ },
+ "cr_federal_push_tt": {
+  "en": "Federal Protection",
+  "ja": "連邦による保護"
+ },
+ "cr_gradualist_push_tt": {
+  "en": "Gradualist Accommodation",
+  "ja": "漸進的な融和"
+ },
+ "cr_grassroots_push_tt": {
+  "en": "Grassroots Organizing",
+  "ja": "草の根の組織化"
+ },
+ "cr_segregationist_push_tt": {
+  "en": "Segregationist Consolidation",
+  "ja": "人種隔離主義の固定化"
+ },
+ "cr_suppression_push_tt": {
+  "en": "Suppression / Crackdown",
+  "ja": "弾圧・取り締まり"
+ },
+ "decol_support_colonial_empire": {
+  "en": "Support $je_colonial_empire$",
+  "ja": "$je_colonial_empire$を支援"
+ },
+ "espionage_agent_exposed_modifier": {
+  "en": "Intelligence Network Exposed",
+  "ja": "諜報網の露見"
+ },
+ "gm_arch_history_lead": {
+  "en": "Historical note:",
+  "ja": "歴史メモ："
+ },
+ "gm_arch_site_ephesus_place": {
+  "en": "the silted plain of the Cayster below Ayasuluk",
+  "ja": "アヤスルクの麓、カイストロス川の沈泥平野"
+ },
+ "gm_arch_site_hampi_place": {
+  "en": "the boulder hills on the Tungabhadra around Hampi",
+  "ja": "ハンピ周辺、トゥンガバドラー川沿いの巨岩の丘陵"
+ },
+ "gm_arch_site_hattusa_place": {
+  "en": "the hills above Boğazköy, east of Ankara",
+  "ja": "アンカラ東方、ボアズキョイを見下ろす丘陵"
+ },
+ "gm_arch_site_khajuraho_place": {
+  "en": "the jungle around the village of Khajuraho",
+  "ja": "カジュラーホー村を囲むジャングル"
+ },
+ "gm_arch_site_mogao_caves_place": {
+  "en": "the cliff of the Mogao grottoes near Dunhuang",
+  "ja": "敦煌近郊、莫高窟の断崖"
+ },
+ "gm_arch_site_monte_alban_place": {
+  "en": "the leveled mountaintop above the valley of Oaxaca",
+  "ja": "オアハカ盆地を見下ろす、平らにならされた山頂"
+ },
+ "gm_arch_site_mount_nemrut_place": {
+  "en": "the summit of Mount Nemrut in the Taurus",
+  "ja": "タウルス山脈、ネムルト山の山頂"
+ },
+ "gm_arch_site_palace_of_knossos_place": {
+  "en": "the hill of Kephala, south of Heraklion",
+  "ja": "イラクリオン南方、ケファラの丘"
+ },
+ "gm_arch_site_royal_cemetery_at_ur_place": {
+  "en": "Tell al-Muqayyar, the mound of Ur, near Nasiriyah",
+  "ja": "ナーシリーヤ近郊、ウルの丘、テル・アル＝ムカイヤル"
+ },
+ "gm_arch_site_royal_tombs_of_sipan_place": {
+  "en": "Huaca Rajada, the eroded adobe pyramids at Sipán",
+  "ja": "シパンの風化した日干しレンガのピラミッド、ワカ・ラハダ"
+ },
+ "gm_arch_site_tomb_of_marquis_yi_place": {
+  "en": "Leigudun hill outside Suizhou",
+  "ja": "随州郊外の擂鼓墩の丘"
+ },
+ "gm_arch_site_tomb_of_philip_ii_place": {
+  "en": "the Great Tumulus at Vergina",
+  "ja": "ヴェルギナの大墳丘"
+ },
+ "gm_arch_site_villa_of_the_papyri_place": {
+  "en": "the buried Roman villa outside Herculaneum",
+  "ja": "ヘルクラネウム郊外に埋もれたローマ時代の別荘"
+ },
+ "gm_arch_site_vindolanda_tablets_place": {
+  "en": "the Roman fort of Vindolanda, behind Hadrian's Wall",
+  "ja": "ハドリアヌスの長城の背後にあるローマ時代の砦、ヴィンドランダ"
+ },
+ "gm_boon_centenary": {
+  "en": "A Century of Nationhood",
+  "ja": "建国百年"
+ },
+ "gm_boon_defeat": {
+  "en": "Lest We Forget",
+  "ja": "忘れざるために"
+ },
+ "gm_boon_faith": {
+  "en": "A Faith Proclaimed",
+  "ja": "宣言された信仰"
+ },
+ "gm_boon_great_power": {
+  "en": "A Seat Among the Powers",
+  "ja": "列強の一角に"
+ },
+ "gm_boon_homecoming": {
+  "en": "The Homecoming",
+  "ja": "帰還"
+ },
+ "gm_boon_regime": {
+  "en": "The New Order Proclaimed",
+  "ja": "宣言された新たなる秩序"
+ },
+ "gm_boon_reign": {
+  "en": "The New Reign",
+  "ja": "新たな治世"
+ },
+ "gm_boon_ruler_death": {
+  "en": "A Nation in Mourning",
+  "ja": "喪に服す国"
+ },
+ "gm_boon_space": {
+  "en": "The Space Age",
+  "ja": "宇宙時代"
+ },
+ "gm_boon_tech_artistic": {
+  "en": "A Golden Age of the Arts",
+  "ja": "芸術の黄金時代"
+ },
+ "gm_boon_tech_athletic": {
+  "en": "A Sporting Nation",
+  "ja": "スポーツ立国"
+ },
+ "gm_boon_tech_industrial": {
+  "en": "The Great Exhibition",
+  "ja": "万国博覧会"
+ },
+ "gm_boon_tech_naturalist": {
+  "en": "The Green Movement",
+  "ja": "環境保護運動"
+ },
+ "gm_boon_tech_scientific": {
+  "en": "An Age of Inquiry",
+  "ja": "探究の時代"
+ },
+ "gm_boon_victory": {
+  "en": "Victory Parade",
+  "ja": "戦勝パレード"
+ },
+ "gm_mon_prev_rd_sup_line": {
+  "en": "\\nIts old supporters: #R [THIS.ScriptValue('gm_mon_disp_prev_rd_sup')|+1]#! approval, fading",
+  "ja": "\\n旧支持者：#R [THIS.ScriptValue('gm_mon_disp_prev_rd_sup')|+1]#!の支持、減衰中"
+ },
+ "gm_mon_prev_td_sup_line": {
+  "en": "\\nIts old supporters: #R [THIS.ScriptValue('gm_mon_disp_prev_td_sup')|+1]#! approval, fading",
+  "ja": "\\n旧支持者：#R [THIS.ScriptValue('gm_mon_disp_prev_td_sup')|+1]#!の支持、減衰中"
+ },
+ "gm_mon_row_where": {
+  "en": "Stands in #v [ScriptContainer.MakeScope.Var('gm_tr_origin').GetState.GetName]#!",
+  "ja": "所在地：#v [ScriptContainer.MakeScope.Var('gm_tr_origin').GetState.GetName]#!"
+ },
+ "gm_name_centenary_evt": {
+  "en": "the Centenary [ROOT.GetState.GetCustom('gm_form_name')]",
+  "ja": "建国百周年の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_city_evt": {
+  "en": "the [ROOT.GetState.GetCityHubName] [ROOT.GetState.GetCustom('gm_form_name')]",
+  "ja": "[ROOT.GetState.GetCityHubName]の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_defeat_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] to the Fallen of [ROOT.GetState.MakeScope.ScriptValue('gm_state_name_year')|0]",
+  "ja": "[ROOT.GetState.MakeScope.ScriptValue('gm_state_name_year')|0]年の戦没者への[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_honours_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] of [ROOT.GetState.GetCustom('gm_honours_name')]",
+  "ja": "[ROOT.GetState.GetCustom('gm_honours_name')]の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_ruler_evt": {
+  "en": "[ROOT.GetState.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]'s [ROOT.GetState.GetCustom('gm_form_name')]",
+  "ja": "[ROOT.GetState.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_skin_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_skin_name')]",
+  "ja": "[ROOT.GetState.GetCustom('gm_skin_name')]"
+ },
+ "gm_name_space_interstellar_probe_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] of the Interstellar Voyage",
+  "ja": "星間航行の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_space_mars_landing_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] of the Mars Landing",
+  "ja": "火星着陸の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_space_moon_base_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] of the Lunar Colony",
+  "ja": "月面植民地の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_space_moon_landing_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] of the Moon Landing",
+  "ja": "月面着陸の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_space_orbital_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] of the First Orbit",
+  "ja": "初の周回飛行の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_state_evt": {
+  "en": "the [ROOT.GetState.GetNameNoFormatting] [ROOT.GetState.GetCustom('gm_form_name')]",
+  "ja": "[ROOT.GetState.GetNameNoFormatting]の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_victory_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] of the [ROOT.GetState.MakeScope.Var('gm_name_enemy_cap').GetState.GetCountry.GetAdjectiveNoFormatting] War",
+  "ja": "[ROOT.GetState.MakeScope.Var('gm_name_enemy_cap').GetState.GetCountry.GetAdjectiveNoFormatting]戦争の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_year_evt": {
+  "en": "the [ROOT.GetState.GetCustom('gm_form_name')] of [ROOT.GetState.MakeScope.ScriptValue('gm_state_name_year')|0]",
+  "ja": "[ROOT.GetState.MakeScope.ScriptValue('gm_state_name_year')|0]年の[ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_policy_ceremonial": {
+  "en": "State Ceremonial",
+  "ja": "国家儀礼"
+ },
+ "gm_policy_culture": {
+  "en": "Cultural Promotion",
+  "ja": "文化振興"
+ },
+ "gm_policy_education": {
+  "en": "Public Education",
+  "ja": "公教育"
+ },
+ "gm_policy_open": {
+  "en": "Open to the Public",
+  "ja": "一般公開"
+ },
+ "gm_prev_rd_sup_line": {
+  "en": "\\nIts old supporters, #v [THIS.GetState.GetCustom('gm_supporter_ig_name')]#!: #R [THIS.GetState.MakeScope.ScriptValue('gm_state_disp_prev_rd_sup')|+1]#! approval, fading",
+  "ja": "\\n旧支持者、#v [THIS.GetState.GetCustom('gm_supporter_ig_name')]#!：#R [THIS.GetState.MakeScope.ScriptValue('gm_state_disp_prev_rd_sup')|+1]#!の支持、減衰中"
+ },
+ "gm_prev_td_base_line": {
+  "en": "\\n#v [THIS.GetState.GetCustom('gm_base_ig_name')]#! approval: #G [THIS.GetState.MakeScope.ScriptValue('gm_state_disp_prev_td_base')|+1]#!, fading",
+  "ja": "\\n#v [THIS.GetState.GetCustom('gm_base_ig_name')]#!の支持：#G [THIS.GetState.MakeScope.ScriptValue('gm_state_disp_prev_td_base')|+1]#!、減衰中"
+ },
+ "gm_prev_td_sup_line": {
+  "en": "\\n#v [THIS.GetState.GetCustom('gm_supporter_ig_name')]#! approval: #R [THIS.GetState.MakeScope.ScriptValue('gm_state_disp_prev_td_sup')|+1]#!, fading",
+  "ja": "\\n#v [THIS.GetState.GetCustom('gm_supporter_ig_name')]#!の支持：#R [THIS.GetState.MakeScope.ScriptValue('gm_state_disp_prev_td_sup')|+1]#!、減衰中"
+ },
+ "gm_sig_antiquity": {
+  "en": "Ancestral Antiquity",
+  "ja": "祖先の古代"
+ },
+ "gm_sig_archive": {
+  "en": "Epigraphic Archive",
+  "ja": "碑文の文書庫"
+ },
+ "gm_sig_concert_of_nations": {
+  "en": "To the Concert of Nations",
+  "ja": "諸国協調に捧ぐ"
+ },
+ "gm_sig_conquerors_of_space": {
+  "en": "To the Conquerors of Space",
+  "ja": "宇宙の征服者に捧ぐ"
+ },
+ "gm_sig_conquerors_of_space_effect": {
+  "en": "#G +2%#! [concept_innovation]; the $ig_intelligentsia$ approve",
+  "ja": "#G +2%#! [concept_innovation]、$ig_intelligentsia$が支持"
+ },
+ "gm_sig_heroes": {
+  "en": "Heroes of the Nation",
+  "ja": "国民の英雄"
+ },
+ "gm_sig_liberty": {
+  "en": "Liberty",
+  "ja": "自由"
+ },
+ "gm_sig_martial_glory": {
+  "en": "Martial Glory",
+  "ja": "武勲"
+ },
+ "gm_sig_name_arc_de_triomphe": {
+  "en": "To the Grande Armée",
+  "ja": "大陸軍に捧ぐ"
+ },
+ "gm_sig_name_parthenon": {
+  "en": "The Glory of Athens",
+  "ja": "アテネの栄光"
+ },
+ "gm_sig_name_temple_of_heaven": {
+  "en": "The Mandate of Heaven",
+  "ja": "天命の遵守"
+ },
+ "gm_sig_name_terracotta_army": {
+  "en": "The First Emperor’s Army",
+  "ja": "始皇帝の軍団"
+ },
+ "gm_sig_olympic": {
+  "en": "Olympic",
+  "ja": "オリンピック"
+ },
+ "gm_sig_royal_pantheon": {
+  "en": "Royal Pantheon",
+  "ja": "王家のパンテオン"
+ },
+ "gm_sig_throne": {
+  "en": "Seat of the Throne",
+  "ja": "玉座の座"
+ },
+ "gm_sig_to_victory": {
+  "en": "To Victory",
+  "ja": "勝利に捧ぐ"
+ },
+ "gm_sig_unknown_soldier": {
+  "en": "To the Unknown Soldier",
+  "ja": "無名戦士に捧ぐ"
+ },
+ "gm_skin_landmark_aachen_cathedral": {
+  "en": "Aachen Cathedral",
+  "ja": "アーヘン大聖堂"
+ },
+ "gm_skin_landmark_abu_simbel": {
+  "en": "Abu Simbel",
+  "ja": "アブ・シンベル"
+ },
+ "gm_skin_landmark_alexander_column": {
+  "en": "Alexander Column",
+  "ja": "アレクサンドルの円柱"
+ },
+ "gm_skin_landmark_alhambra": {
+  "en": "Alhambra",
+  "ja": "アルハンブラ宮殿"
+ },
+ "gm_skin_landmark_amphitheatre_of_el_djem": {
+  "en": "Amphitheater of El Djem",
+  "ja": "エル・ジェムの円形闘技場"
+ },
+ "gm_skin_landmark_antikythera_mechanism": {
+  "en": "Antikythera Mechanism",
+  "ja": "アンティキティラ島の機械"
+ },
+ "gm_skin_landmark_arc_de_triomphe": {
+  "en": "Arc de Triomphe",
+  "ja": "凱旋門"
+ },
+ "gm_skin_landmark_arch_of_ctesiphon": {
+  "en": "Arch of Ctesiphon",
+  "ja": "クテシフォンのアーチ"
+ },
+ "gm_skin_landmark_arco_de_santa_maria": {
+  "en": "Arco de Santa María",
+  "ja": "サンタ・マリア門"
+ },
+ "gm_skin_landmark_baba_merzoug": {
+  "en": "Baba Merzoug",
+  "ja": "ババ・メルズーグ"
+ },
+ "gm_skin_landmark_basilica_of_saint_francis": {
+  "en": "Basilica of Saint Francis",
+  "ja": "聖フランチェスコ聖堂"
+ },
+ "gm_skin_landmark_basilica_of_superga": {
+  "en": "Basilica of Superga",
+  "ja": "スペルガ聖堂"
+ },
+ "gm_skin_landmark_bodrum_castle": {
+  "en": "Bodrum Castle",
+  "ja": "ボドルム城"
+ },
+ "gm_skin_landmark_borobudur": {
+  "en": "Borobudur",
+  "ja": "ボロブドゥール"
+ },
+ "gm_skin_landmark_brandenburg_gate": {
+  "en": "Brandenburg Gate",
+  "ja": "ブランデンブルク門"
+ },
+ "gm_skin_landmark_buddhas_of_bamiyan": {
+  "en": "Buddhas of Bamiyan",
+  "ja": "バーミヤンの大仏"
+ },
+ "gm_skin_landmark_bukgwan_victory_stele": {
+  "en": "Bukgwan Victory Stele",
+  "ja": "北関大捷碑"
+ },
+ "gm_skin_landmark_bulguksa": {
+  "en": "Bulguksa",
+  "ja": "仏国寺"
+ },
+ "gm_skin_landmark_bunker_hill_monument": {
+  "en": "Bunker Hill Monument",
+  "ja": "バンカーヒル記念塔"
+ },
+ "gm_skin_landmark_bust_of_nefertiti": {
+  "en": "Bust of Nefertiti",
+  "ja": "ネフェルティティの胸像"
+ },
+ "gm_skin_landmark_capitoline_museums": {
+  "en": "Capitoline Museums",
+  "ja": "カピトリーノ美術館"
+ },
+ "gm_skin_landmark_caral_supe": {
+  "en": "Caral",
+  "ja": "カラル"
+ },
+ "gm_skin_landmark_cenotaph_of_maximilian": {
+  "en": "Cenotaph of Maximilian I",
+  "ja": "マクシミリアン1世の空墓"
+ },
+ "gm_skin_landmark_changdeokgung": {
+  "en": "Changdeokgung",
+  "ja": "昌徳宮"
+ },
+ "gm_skin_landmark_charminar": {
+  "en": "Charminar",
+  "ja": "チャールミナール"
+ },
+ "gm_skin_landmark_chateau_de_chambord": {
+  "en": "Château de Chambord",
+  "ja": "シャンボール城"
+ },
+ "gm_skin_landmark_chichen_itza": {
+  "en": "Chichén Itzá",
+  "ja": "チチェン・イッツァ"
+ },
+ "gm_skin_landmark_chogha_zanbil": {
+  "en": "Chogha Zanbil",
+  "ja": "チョガ・ザンビール"
+ },
+ "gm_skin_landmark_citadel_of_aleppo": {
+  "en": "Citadel of Aleppo",
+  "ja": "アレッポの城塞"
+ },
+ "gm_skin_landmark_cyrene": {
+  "en": "Cyrene",
+  "ja": "キュレネ"
+ },
+ "gm_skin_landmark_dead_sea_scrolls": {
+  "en": "Dead Sea Scrolls",
+  "ja": "死海文書"
+ },
+ "gm_skin_landmark_deir_el_bahari_cache": {
+  "en": "Deir el-Bahari",
+  "ja": "デイル・エル＝バハリ"
+ },
+ "gm_skin_landmark_delphi": {
+  "en": "Delphi",
+  "ja": "デルフォイ"
+ },
+ "gm_skin_landmark_diocletians_palace": {
+  "en": "Diocletian's Palace",
+  "ja": "ディオクレティアヌス宮殿"
+ },
+ "gm_skin_landmark_ephesus": {
+  "en": "Ephesus",
+  "ja": "エフェソス"
+ },
+ "gm_skin_landmark_fasil_ghebbi": {
+  "en": "Fasil Ghebbi",
+  "ja": "ファシル・ゲビ"
+ },
+ "gm_skin_landmark_gobekli_tepe": {
+  "en": "Göbekli Tepe",
+  "ja": "ギョベクリ・テペ"
+ },
+ "gm_skin_landmark_golestan_palace": {
+  "en": "Golestan Palace",
+  "ja": "ゴレスターン宮殿"
+ },
+ "gm_skin_landmark_grand_palace_bangkok": {
+  "en": "Grand Palace",
+  "ja": "王宮"
+ },
+ "gm_skin_landmark_great_zimbabwe": {
+  "en": "Great Zimbabwe",
+  "ja": "グレート・ジンバブエ"
+ },
+ "gm_skin_landmark_gwalior_fort": {
+  "en": "Gwalior Fort",
+  "ja": "グワーリヤル城塞"
+ },
+ "gm_skin_landmark_hampi": {
+  "en": "Hampi",
+  "ja": "ハンピ"
+ },
+ "gm_skin_landmark_hattusa": {
+  "en": "Hattusa",
+  "ja": "ハットゥシャ"
+ },
+ "gm_skin_landmark_horses_of_saint_mark": {
+  "en": "Horses of Saint Mark",
+  "ja": "サン・マルコの馬"
+ },
+ "gm_skin_landmark_humble_administrators_garden": {
+  "en": "Humble Administrator's Garden",
+  "ja": "拙政園"
+ },
+ "gm_skin_landmark_imperial_city_of_hue": {
+  "en": "Imperial City of Huế",
+  "ja": "フエの王宮"
+ },
+ "gm_skin_landmark_ishtar_gate_babylon": {
+  "en": "Ishtar Gate of Babylon",
+  "ja": "バビロンのイシュタル門"
+ },
+ "gm_skin_landmark_itchan_kala": {
+  "en": "Itchan Kala",
+  "ja": "イチャン・カラ"
+ },
+ "gm_skin_landmark_itsukushima_shrine": {
+  "en": "Itsukushima Shrine",
+  "ja": "厳島神社"
+ },
+ "gm_skin_landmark_jantar_mantar": {
+  "en": "Jantar Mantar",
+  "ja": "ジャンタル・マンタル"
+ },
+ "gm_skin_landmark_jardim_botanico": {
+  "en": "Jardim Botânico",
+  "ja": "ジャルディン・ボタニコ"
+ },
+ "gm_skin_landmark_jeronimos_monastery": {
+  "en": "Jerónimos Monastery",
+  "ja": "ジェロニモス修道院"
+ },
+ "gm_skin_landmark_kazan_kremlin": {
+  "en": "Kazan Kremlin",
+  "ja": "カザン・クレムリン"
+ },
+ "gm_skin_landmark_khajuraho": {
+  "en": "Khajuraho",
+  "ja": "カジュラーホー"
+ },
+ "gm_skin_landmark_kinkaku_ji": {
+  "en": "Kinkaku-ji",
+  "ja": "金閣寺"
+ },
+ "gm_skin_landmark_klungkung_palace": {
+  "en": "Klungkung Palace",
+  "ja": "クルンクン宮殿"
+ },
+ "gm_skin_landmark_la_scala": {
+  "en": "La Scala",
+  "ja": "スカラ座"
+ },
+ "gm_skin_landmark_lascaux_caves": {
+  "en": "Lascaux",
+  "ja": "ラスコー"
+ },
+ "gm_skin_landmark_leptis_magna": {
+  "en": "Leptis Magna",
+  "ja": "レプティス・マグナ"
+ },
+ "gm_skin_landmark_leshan_giant_buddha": {
+  "en": "Leshan Giant Buddha",
+  "ja": "楽山大仏"
+ },
+ "gm_skin_landmark_liberty_column": {
+  "en": "Liberty Column",
+  "ja": "自由の円柱"
+ },
+ "gm_skin_landmark_lion_monument": {
+  "en": "Lion Monument",
+  "ja": "ライオン記念碑"
+ },
+ "gm_skin_landmark_lion_of_saint_mark": {
+  "en": "Lion of Saint Mark",
+  "ja": "サン・マルコのライオン"
+ },
+ "gm_skin_landmark_longmen_grottoes": {
+  "en": "Longmen Grottoes",
+  "ja": "龍門石窟"
+ },
+ "gm_skin_landmark_luxor_obelisk": {
+  "en": "Luxor Obelisk",
+  "ja": "ルクソールのオベリスク"
+ },
+ "gm_skin_landmark_machu_picchu": {
+  "en": "Machu Picchu",
+  "ja": "マチュピチュ"
+ },
+ "gm_skin_landmark_marksburg": {
+  "en": "Marksburg",
+  "ja": "マルクスブルク城"
+ },
+ "gm_skin_landmark_mausoleum_of_sultan_sanjar": {
+  "en": "Mausoleum of Sultan Sanjar",
+  "ja": "スルタン・サンジャル廟"
+ },
+ "gm_skin_landmark_mawangdui_tombs": {
+  "en": "Mawangdui Tombs",
+  "ja": "馬王堆漢墓"
+ },
+ "gm_skin_landmark_merida_theatre": {
+  "en": "Roman Theater of Mérida",
+  "ja": "メリダのローマ劇場"
+ },
+ "gm_skin_landmark_mesha_stele": {
+  "en": "Mesha Stele",
+  "ja": "メシャ碑文"
+ },
+ "gm_skin_landmark_meteora": {
+  "en": "Meteora",
+  "ja": "メテオラ"
+ },
+ "gm_skin_landmark_mezquita_of_cordoba": {
+  "en": "Mezquita of Córdoba",
+  "ja": "コルドバのメスキータ"
+ },
+ "gm_skin_landmark_mogao_caves": {
+  "en": "Mogao Library Cave",
+  "ja": "莫高窟の蔵経洞"
+ },
+ "gm_skin_landmark_mohenjo_daro": {
+  "en": "Mohenjo-daro",
+  "ja": "モヘンジョ・ダロ"
+ },
+ "gm_skin_landmark_mont_saint_michel": {
+  "en": "Mont-Saint-Michel",
+  "ja": "モン・サン・ミシェル"
+ },
+ "gm_skin_landmark_monte_alban": {
+  "en": "Monte Albán",
+  "ja": "モンテ・アルバン"
+ },
+ "gm_skin_landmark_moscow_kremlin": {
+  "en": "Moscow Kremlin",
+  "ja": "モスクワ・クレムリン"
+ },
+ "gm_skin_landmark_mount_nemrut": {
+  "en": "Mount Nemrut",
+  "ja": "ネムルト山"
+ },
+ "gm_skin_landmark_muhammad_ali_mosque": {
+  "en": "Muhammad Ali Mosque",
+  "ja": "ムハンマド・アリー・モスク"
+ },
+ "gm_skin_landmark_musalla_of_herat": {
+  "en": "Musalla of Herat",
+  "ja": "ヘラートのムサッラー"
+ },
+ "gm_skin_landmark_mycenae_grave_circle": {
+  "en": "Mycenae",
+  "ja": "ミケーネ"
+ },
+ "gm_skin_landmark_nag_hammadi_library": {
+  "en": "Nag Hammadi Library",
+  "ja": "ナグ・ハマディ文書"
+ },
+ "gm_skin_landmark_naqsh_e_jahan_square": {
+  "en": "Naqsh-e Jahan Square",
+  "ja": "イマーム広場"
+ },
+ "gm_skin_landmark_nelsons_column": {
+  "en": "Nelson's Column",
+  "ja": "ネルソン記念柱"
+ },
+ "gm_skin_landmark_nikko_toshogu": {
+  "en": "Nikkō Tōshō-gū",
+  "ja": "日光東照宮"
+ },
+ "gm_skin_landmark_nineveh_library": {
+  "en": "Library of Ashurbanipal",
+  "ja": "アッシュールバニパルの図書館"
+ },
+ "gm_skin_landmark_obelisk_of_the_second_of_may": {
+  "en": "Obelisk of the Second of May",
+  "ja": "5月2日のオベリスク"
+ },
+ "gm_skin_landmark_obelisks_of_karnak": {
+  "en": "Obelisks of Karnak",
+  "ja": "カルナックのオベリスク"
+ },
+ "gm_skin_landmark_old_city_of_sanaa": {
+  "en": "Old City of Sana'a",
+  "ja": "サナアの旧市街"
+ },
+ "gm_skin_landmark_olympia": {
+  "en": "Olympia",
+  "ja": "オリンピア"
+ },
+ "gm_skin_landmark_oseberg_ship": {
+  "en": "Oseberg Ship",
+  "ja": "オーセベリ船"
+ },
+ "gm_skin_landmark_otzi_the_iceman": {
+  "en": "Ötzi the Iceman",
+  "ja": "アイスマンのエッツィ"
+ },
+ "gm_skin_landmark_palace_of_knossos": {
+  "en": "Palace of Knossos",
+  "ja": "クノッソス宮殿"
+ },
+ "gm_skin_landmark_palais_des_papes": {
+  "en": "Palais des Papes",
+  "ja": "教皇庁宮殿"
+ },
+ "gm_skin_landmark_palmyra": {
+  "en": "Palmyra",
+  "ja": "パルミラ"
+ },
+ "gm_skin_landmark_parthenon": {
+  "en": "Parthenon",
+  "ja": "パルテノン神殿"
+ },
+ "gm_skin_landmark_pergamon_altar": {
+  "en": "Pergamon Altar",
+  "ja": "ペルガモン大祭壇"
+ },
+ "gm_skin_landmark_persepolis": {
+  "en": "Persepolis",
+  "ja": "ペルセポリス"
+ },
+ "gm_skin_landmark_petra": {
+  "en": "Petra",
+  "ja": "ペトラ"
+ },
+ "gm_skin_landmark_piraeus_lion": {
+  "en": "Piraeus Lion",
+  "ja": "ピレウスのライオン"
+ },
+ "gm_skin_landmark_pompeii": {
+  "en": "Pompeii",
+  "ja": "ポンペイ"
+ },
+ "gm_skin_landmark_pont_du_gard": {
+  "en": "Pont du Gard",
+  "ja": "ポン・デュ・ガール"
+ },
+ "gm_skin_landmark_potala_palace": {
+  "en": "Potala Palace",
+  "ja": "ポタラ宮"
+ },
+ "gm_skin_landmark_pyramids_of_giza": {
+  "en": "Pyramids of Giza",
+  "ja": "ギザのピラミッド"
+ },
+ "gm_skin_landmark_pyramids_of_meroe": {
+  "en": "Pyramids of Meroë",
+  "ja": "メロエのピラミッド"
+ },
+ "gm_skin_landmark_red_fort": {
+  "en": "Red Fort",
+  "ja": "赤い城"
+ },
+ "gm_skin_landmark_registan": {
+  "en": "Registan",
+  "ja": "レギスタン"
+ },
+ "gm_skin_landmark_rosetta_stone": {
+  "en": "Rosetta Stone",
+  "ja": "ロゼッタ・ストーン"
+ },
+ "gm_skin_landmark_royal_cemetery_at_ur": {
+  "en": "Royal Cemetery at Ur",
+  "ja": "ウルの王墓"
+ },
+ "gm_skin_landmark_royal_palace_of_benin": {
+  "en": "Royal Palace of Benin",
+  "ja": "ベニンの王宮"
+ },
+ "gm_skin_landmark_royal_palace_of_kandy": {
+  "en": "Royal Palace of Kandy",
+  "ja": "キャンディの王宮"
+ },
+ "gm_skin_landmark_royal_palace_of_kumasi": {
+  "en": "Royal Palace of Kumasi",
+  "ja": "クマシの王宮"
+ },
+ "gm_skin_landmark_royal_palaces_of_abomey": {
+  "en": "Royal Palaces of Abomey",
+  "ja": "アボメーの王宮群"
+ },
+ "gm_skin_landmark_royal_tombs_of_sipan": {
+  "en": "Royal Tombs of Sipán",
+  "ja": "シパンの王墓"
+ },
+ "gm_skin_landmark_saint_sophia_kiev": {
+  "en": "Saint Sophia Cathedral",
+  "ja": "聖ソフィア大聖堂"
+ },
+ "gm_skin_landmark_sans_souci_palace": {
+  "en": "Sans-Souci Palace",
+  "ja": "サンスーシ宮殿"
+ },
+ "gm_skin_landmark_sanxingdui_pits": {
+  "en": "Sanxingdui",
+  "ja": "三星堆"
+ },
+ "gm_skin_landmark_shalimar_gardens": {
+  "en": "Shalimar Gardens",
+  "ja": "シャーリマール庭園"
+ },
+ "gm_skin_landmark_shibam": {
+  "en": "Shibam",
+  "ja": "シバーム"
+ },
+ "gm_skin_landmark_shore_temple": {
+  "en": "Shore Temple of Mahabalipuram",
+  "ja": "マハーバリプラムの海岸寺院"
+ },
+ "gm_skin_landmark_sidon_necropolis": {
+  "en": "Royal Necropolis of Sidon",
+  "ja": "シドンの王家の墓所"
+ },
+ "gm_skin_landmark_statue_of_louis_xiv": {
+  "en": "Statue of Louis XIV",
+  "ja": "ルイ14世の像"
+ },
+ "gm_skin_landmark_stelae_of_aksum": {
+  "en": "Stelae of Aksum",
+  "ja": "アクスムの石碑群"
+ },
+ "gm_skin_landmark_sutton_hoo": {
+  "en": "Sutton Hoo",
+  "ja": "サットン・フー"
+ },
+ "gm_skin_landmark_swayambhunath": {
+  "en": "Swayambhunath",
+  "ja": "スワヤンブナート"
+ },
+ "gm_skin_landmark_teatro_di_san_carlo": {
+  "en": "Teatro di San Carlo",
+  "ja": "サン・カルロ劇場"
+ },
+ "gm_skin_landmark_temple_of_confucius": {
+  "en": "Temple of Confucius",
+  "ja": "孔子廟"
+ },
+ "gm_skin_landmark_temple_of_dendera": {
+  "en": "Temple of Dendera",
+  "ja": "デンデラ神殿"
+ },
+ "gm_skin_landmark_temple_of_heaven": {
+  "en": "Temple of Heaven",
+  "ja": "天壇"
+ },
+ "gm_skin_landmark_temple_of_seti_abydos": {
+  "en": "Temple of Seti I at Abydos",
+  "ja": "アビドスのセティ1世神殿"
+ },
+ "gm_skin_landmark_temples_of_baalbek": {
+  "en": "Temples of Baalbek",
+  "ja": "バールベックの神殿群"
+ },
+ "gm_skin_landmark_teotihuacan": {
+  "en": "Teotihuacan",
+  "ja": "テオティワカン"
+ },
+ "gm_skin_landmark_terracotta_army": {
+  "en": "Terracotta Army",
+  "ja": "兵馬俑"
+ },
+ "gm_skin_landmark_tikal": {
+  "en": "Tikal",
+  "ja": "ティカル"
+ },
+ "gm_skin_landmark_tipus_tiger": {
+  "en": "Tipu's Tiger",
+  "ja": "ティプーの虎"
+ },
+ "gm_skin_landmark_todai_ji": {
+  "en": "Tōdai-ji",
+  "ja": "東大寺"
+ },
+ "gm_skin_landmark_tomb_of_alexander": {
+  "en": "Tomb of Alexander the Great",
+  "ja": "アレクサンドロス大王の墓"
+ },
+ "gm_skin_landmark_tomb_of_marquis_yi": {
+  "en": "Tomb of Marquis Yi",
+  "ja": "曾侯乙墓"
+ },
+ "gm_skin_landmark_tomb_of_pakal": {
+  "en": "Temple of the Inscriptions",
+  "ja": "碑文の神殿"
+ },
+ "gm_skin_landmark_tomb_of_philip_ii": {
+  "en": "Royal Tombs of Vergina",
+  "ja": "ヴェルギナの王墓"
+ },
+ "gm_skin_landmark_tomb_of_tutankhamun": {
+  "en": "Tomb of Tutankhamun",
+  "ja": "ツタンカーメンの墓"
+ },
+ "gm_skin_landmark_tomb_of_william_the_silent": {
+  "en": "Tomb of William the Silent",
+  "ja": "沈黙公ウィレムの墓"
+ },
+ "gm_skin_landmark_topkapi_palace": {
+  "en": "Topkapı Palace",
+  "ja": "トプカプ宮殿"
+ },
+ "gm_skin_landmark_troy_hisarlik": {
+  "en": "Troy",
+  "ja": "トロイ"
+ },
+ "gm_skin_landmark_uffizi_gallery": {
+  "en": "Uffizi",
+  "ja": "ウフィツィ美術館"
+ },
+ "gm_skin_landmark_valley_of_the_temples": {
+  "en": "Valley of the Temples",
+  "ja": "神殿の谷"
+ },
+ "gm_skin_landmark_venus_de_milo": {
+  "en": "Venus de Milo",
+  "ja": "ミロのヴィーナス"
+ },
+ "gm_skin_landmark_villa_of_the_papyri": {
+  "en": "Villa of the Papyri",
+  "ja": "パピルス荘"
+ },
+ "gm_skin_landmark_vindolanda_tablets": {
+  "en": "Vindolanda",
+  "ja": "ヴィンドランダ"
+ },
+ "gm_skin_landmark_walhalla": {
+  "en": "Walhalla",
+  "ja": "ヴァルハラ神殿"
+ },
+ "gm_skin_landmark_walls_of_tallinn": {
+  "en": "Walls of Tallinn",
+  "ja": "タリンの城壁"
+ },
+ "gm_skin_landmark_washington_monument": {
+  "en": "Washington Monument",
+  "ja": "ワシントン記念塔"
+ },
+ "gm_skin_landmark_washington_monument_baltimore": {
+  "en": "Baltimore's Washington Monument",
+  "ja": "ボルチモアのワシントン記念塔"
+ },
+ "gm_skin_landmark_windsor_castle": {
+  "en": "Windsor Castle",
+  "ja": "ウィンザー・キャッスル"
+ },
+ "gm_skin_landmark_winged_victory_of_samothrace": {
+  "en": "Winged Victory of Samothrace",
+  "ja": "サモトラケのニケ"
+ },
+ "gm_skin_landmark_xanthos": {
+  "en": "Xanthos",
+  "ja": "クサントス"
+ },
+ "gm_skin_landmark_yungang_grottoes": {
+  "en": "Yungang Grottoes",
+  "ja": "雲岡石窟"
+ },
+ "gm_tr_row_detail": {
+  "en": "[ScriptContainer.GetCustom('gm_tr_dedication_name')], from [ScriptContainer.MakeScope.Var('gm_tr_origin').GetState.GetName], taken in [ScriptContainer.MakeScope.ScriptValue('gm_tr_disp_year')|0]",
+  "ja": "[ScriptContainer.GetCustom('gm_tr_dedication_name')]：[ScriptContainer.MakeScope.Var('gm_tr_origin').GetState.GetName]出身、[ScriptContainer.MakeScope.ScriptValue('gm_tr_disp_year')|0]年に持ち出された"
+ },
+ "gm_tr_row_held_by": {
+  "en": "Held by #v [ScriptContainer.MakeScope.Var('gm_tr_site').GetState.GetOwner.GetName]#! in [ScriptContainer.MakeScope.Var('gm_tr_site').GetState.GetName]",
+  "ja": "[ScriptContainer.MakeScope.Var('gm_tr_site').GetState.GetName]で#v [ScriptContainer.MakeScope.Var('gm_tr_site').GetState.GetOwner.GetName]#!が保有"
+ },
+ "gm_tr_row_landmark_tt": {
+  "en": "#b Historical monument#!\\n[ScriptContainer.GetCustom('gm_tr_landmark_desc')]",
+  "ja": "#b 歴史的記念碑#!\\n[ScriptContainer.GetCustom('gm_tr_landmark_desc')]"
+ },
+ "gp_intervention_condemned_modifier": {
+  "en": "Intervention Condemned",
+  "ja": "介入への非難"
+ },
+ "gp_intervention_target_modifier": {
+  "en": "Foreign Intervention",
+  "ja": "外国の介入"
+ },
+ "gw_hist_chart_share_title": {
+  "en": "Our Share of World Emissions",
+  "ja": "世界の排出量に占める我が国の割合"
+ },
+ "gw_hist_chart_temp_title": {
+  "en": "Global Temperature",
+  "ja": "地球の気温"
+ },
+ "ig_approval_negative_modifier": {
+  "en": "Disapproves of Policy",
+  "ja": "政策に不支持"
+ },
+ "ig_approval_positive_modifier": {
+  "en": "Approves of Policy",
+  "ja": "政策を支持"
+ },
+ "ig_approval_very_negative_modifier": {
+  "en": "Strongly Disapproves of Policy",
+  "ja": "政策に強く不支持"
+ },
+ "imperial_federation_act_civilizing_mission": {
+  "en": "Civilizing Mission Compact",
+  "ja": "教化ミッション協定"
+ },
+ "imperial_federation_act_iron_fist": {
+  "en": "Imperial Federation Act",
+  "ja": "帝国連邦法"
+ },
+ "inh_continuity_of_title": {
+  "en": "Continuity of Title",
+  "ja": "爵位の継承"
+ },
+ "inh_forced_heirship_rural": {
+  "en": "Divided Holdings",
+  "ja": "分割された所領"
+ },
+ "inh_undivided_farm_rural": {
+  "en": "Undivided Farms",
+  "ja": "分割されない農地"
+ },
+ "irr_cultural_ties_modifier": {
+  "en": "Cultural Ties Strengthened",
+  "ja": "強化された文化的結びつき"
+ },
+ "irr_seek_war_blessing": {
+  "en": "Seek Blessing for Reunification",
+  "ja": "再統一への祝福を求める"
+ },
+ "iw_catch_policy_name_0": {
+  "en": "Ask",
+  "ja": "尋問"
+ },
+ "iw_catch_policy_name_1": {
+  "en": "Expose most",
+  "ja": "大半を暴露"
+ },
+ "iw_catch_policy_name_2": {
+  "en": "Expose",
+  "ja": "暴露"
+ },
+ "iw_catch_policy_name_3": {
+  "en": "Watch",
+  "ja": "監視"
+ },
+ "iw_catch_policy_name_4": {
+  "en": "Watch most",
+  "ja": "大半を監視"
+ },
+ "iw_funding_name_0": {
+  "en": "Dormant",
+  "ja": "休眠"
+ },
+ "iw_funding_name_1": {
+  "en": "Operational",
+  "ja": "稼働"
+ },
+ "iw_funding_name_2": {
+  "en": "Professional",
+  "ja": "専門職"
+ },
+ "iw_funding_name_3": {
+  "en": "Covert Network",
+  "ja": "秘密ネットワーク"
+ },
+ "iw_funding_name_4": {
+  "en": "Black Budget",
+  "ja": "裏予算"
+ },
+ "iw_funding_name_5": {
+  "en": "Deep State",
+  "ja": "ディープステート"
+ },
+ "iw_op_name_comms_disruption": {
+  "en": "Communications Disruption",
+  "ja": "通信妨害"
+ },
+ "iw_op_name_counterintel_support": {
+  "en": "Counterintelligence Support",
+  "ja": "防諜支援"
+ },
+ "iw_op_name_cultivate_assets": {
+  "en": "Cultivate Assets",
+  "ja": "協力者の育成"
+ },
+ "iw_op_name_destabilization": {
+  "en": "Destabilization",
+  "ja": "不安定化工作"
+ },
+ "iw_op_name_election_interference": {
+  "en": "Election Interference",
+  "ja": "選挙干渉"
+ },
+ "iw_op_name_financial_subversion": {
+  "en": "Financial Subversion",
+  "ja": "金融破壊工作"
+ },
+ "iw_op_name_fund_org": {
+  "en": "Fund a Foreign Organization",
+  "ja": "外国組織への資金提供"
+ },
+ "iw_op_name_ideological_subversion": {
+  "en": "Ideological Subversion",
+  "ja": "思想的破壊工作"
+ },
+ "iw_op_name_incite_autonomy": {
+  "en": "Incite Colonial Autonomy",
+  "ja": "植民地の自治を扇動"
+ },
+ "iw_op_name_industrial_espionage": {
+  "en": "Industrial Espionage",
+  "ja": "産業スパイ"
+ },
+ "iw_op_name_influence_campaign": {
+  "en": "Influence Campaign",
+  "ja": "影響力工作"
+ },
+ "iw_op_name_infrastructure_sabotage": {
+  "en": "Infrastructure Sabotage",
+  "ja": "インフラ破壊工作"
+ },
+ "iw_op_name_military_espionage": {
+  "en": "Military Espionage",
+  "ja": "軍事スパイ"
+ },
+ "iw_op_name_nuclear_sabotage": {
+  "en": "Nuclear Program Sabotage",
+  "ja": "核開発計画の妨害"
+ },
+ "iw_op_name_regime_change": {
+  "en": "Regime Change",
+  "ja": "体制変更"
+ },
+ "iw_op_name_sabotage_colony": {
+  "en": "Sabotage Colony",
+  "ja": "植民地の妨害"
+ },
+ "iw_op_name_secure_material": {
+  "en": "Secure Loose Material",
+  "ja": "流出物資の確保"
+ },
+ "iw_op_name_space_espionage": {
+  "en": "Space Program Espionage",
+  "ja": "宇宙計画のスパイ"
+ },
+ "iw_op_name_survey_defences": {
+  "en": "Survey Colony Defenses",
+  "ja": "植民地の防衛調査"
+ },
+ "iw_op_name_undermine_org": {
+  "en": "Undermine a Foreign Organization",
+  "ja": "外国組織の弱体化"
+ },
+ "iw_tradecraft_tier_name_1": {
+  "en": "Fledgling",
+  "ja": "駆け出し"
+ },
+ "iw_tradecraft_tier_name_2": {
+  "en": "Established",
+  "ja": "確立"
+ },
+ "iw_tradecraft_tier_name_3": {
+  "en": "Seasoned",
+  "ja": "熟練"
+ },
+ "iw_tradecraft_tier_name_4": {
+  "en": "Veteran",
+  "ja": "ベテラン"
+ },
+ "nd_authority_1": {
+  "en": "Central Authorization",
+  "ja": "中央承認"
+ },
+ "nd_authority_2": {
+  "en": "Conditional Delegation",
+  "ja": "条件付き委任"
+ },
+ "nd_authority_3": {
+  "en": "Launch on Warning",
+  "ja": "警報即発射"
+ },
+ "nd_authority_4": {
+  "en": "Automatic Retaliation",
+  "ja": "自動報復"
+ },
+ "nd_readiness_2": {
+  "en": "Heightened",
+  "ja": "警戒強化"
+ },
+ "nd_readiness_mod_3": {
+  "en": "Nuclear Forces on High Alert",
+  "ja": "核戦力の厳戒態勢"
+ },
+ "nd_taboo_band_1": {
+  "en": "Normalized",
+  "ja": "常態化"
+ },
+ "nd_taboo_band_2": {
+  "en": "Fragile",
+  "ja": "脆弱"
+ },
+ "nd_taboo_band_3": {
+  "en": "Established",
+  "ja": "確立"
+ },
+ "nd_taboo_band_4": {
+  "en": "Strong",
+  "ja": "強固"
+ },
+ "nd_taboo_band_5": {
+  "en": "Absolute",
+  "ja": "絶対"
+ },
+ "nd_taboo_hist_target_title": {
+  "en": "Where the Taboo Was Heading",
+  "ja": "タブーの向かう先"
+ },
+ "nd_taboo_hist_title": {
+  "en": "The Nuclear Taboo",
+  "ja": "核のタブー"
+ },
+ "nd_w_crisis_moves_sub": {
+  "en": "Our Moves",
+  "ja": "我々の手"
+ },
+ "nd_w_hold_label": {
+  "en": "Chance of a halt",
+  "ja": "中止の可能性"
+ },
+ "nd_w_posture_header": {
+  "en": "Nuclear Posture",
+  "ja": "核態勢"
+ },
+ "nd_w_surv_part_bombers": {
+  "en": "Dispersed bombers: #v ×[Country.MakeScope.ScriptValue('nd_display_exposure_factor_bombers')|2]#!",
+  "ja": "分散配備された爆撃機：#v ×[Country.MakeScope.ScriptValue('nd_display_exposure_factor_bombers')|2]#!"
+ },
+ "nd_withdraw_umbrella_action": {
+  "en": "Withdraw Nuclear Umbrella",
+  "ja": "核の傘の撤回"
+ },
+ "nuclear_standoff_relief_modifier": {
+  "en": "Nuclear Crisis Averted",
+  "ja": "核危機の回避"
+ },
+ "nuclear_standoff_tension_modifier": {
+  "en": "Nuclear Standoff",
+  "ja": "核の対立"
+ },
+ "nuclear_standoff_terror_modifier": {
+  "en": "Nuclear Terror",
+  "ja": "核の恐怖"
+ },
+ "nuclear_weapon_program_funding": {
+  "en": "Nuclear Weapons Program Funding",
+  "ja": "核兵器開発計画への資金"
+ },
+ "principle_monetary_union_1": {
+  "en": "Monetary Cooperation",
+  "ja": "通貨協力"
+ },
+ "principle_monetary_union_2": {
+  "en": "Common Currency",
+  "ja": "共通通貨"
+ },
+ "principle_monetary_union_3": {
+  "en": "Fiscal Backstop",
+  "ja": "財政バックストップ"
+ },
+ "principle_monetary_union_4": {
+  "en": "Banking Union",
+  "ja": "銀行同盟"
+ },
+ "principle_monetary_union_5": {
+  "en": "Reserve Currency",
+  "ja": "準備通貨"
+ },
+ "proxy_conflict_destabilized_modifier": {
+  "en": "Sphere Destabilized",
+  "ja": "勢力圏の不安定化"
+ },
+ "sr_colony_amalthea_physics": {
+  "en": "Amalthea Physics Lab",
+  "ja": "アマルテア物理学研究所"
+ },
+ "sr_colony_amalthea_rings": {
+  "en": "Amalthea Ring Study",
+  "ja": "アマルテア環の研究"
+ },
+ "sr_colony_arcadia_civilian": {
+  "en": "Arcadia Civilian Colony",
+  "ja": "アルカディア民間植民地"
+ },
+ "sr_colony_arcadia_military": {
+  "en": "Arcadia Military Outpost",
+  "ja": "アルカディア軍事前哨基地"
+ },
+ "sr_colony_ariel_cryovolcanic": {
+  "en": "Ariel Cryovolcanic Station",
+  "ja": "アリエル氷火山観測所"
+ },
+ "sr_colony_ariel_quarrying": {
+  "en": "Ariel Ice Quarrying",
+  "ja": "アリエル氷採掘"
+ },
+ "sr_colony_callisto_agricultural": {
+  "en": "Callisto Agricultural Colony",
+  "ja": "カリスト農業植民地"
+ },
+ "sr_colony_callisto_gateway": {
+  "en": "Callisto Gateway Colony",
+  "ja": "カリスト玄関口植民地"
+ },
+ "sr_colony_ceres_observatory": {
+  "en": "Ceres Observatory",
+  "ja": "ケレス天文台"
+ },
+ "sr_colony_ceres_waystation": {
+  "en": "Ceres Deep-Space Waystation",
+  "ja": "ケレス深宇宙中継基地"
+ },
+ "sr_colony_daedalus_relay": {
+  "en": "Daedalus Deep-Space Relay",
+  "ja": "ダイダロス深宇宙中継局"
+ },
+ "sr_colony_daedalus_telescope": {
+  "en": "Daedalus Radio Telescope",
+  "ja": "ダイダロス電波望遠鏡"
+ },
+ "sr_colony_enceladus_astrobiology": {
+  "en": "Enceladus Astrobiology Lab",
+  "ja": "エンケラドス宇宙生物学研究所"
+ },
+ "sr_colony_enceladus_water": {
+  "en": "Enceladus Water Extraction",
+  "ja": "エンケラドス水資源採取"
+ },
+ "sr_colony_eris_monitoring": {
+  "en": "Eris Monitoring Station",
+  "ja": "エリス監視基地"
+ },
+ "sr_colony_eris_selfsufficiency": {
+  "en": "Eris Self-Sufficiency Colony",
+  "ja": "エリス自給自足植民地"
+ },
+ "sr_colony_europa_drilling": {
+  "en": "Europa Subsurface Drilling",
+  "ja": "エウロパ地下掘削"
+ },
+ "sr_colony_europa_surface": {
+  "en": "Europa Surface Habitat",
+  "ja": "エウロパ地表居住施設"
+ },
+ "sr_colony_ganymede_command": {
+  "en": "Ganymede Command Center",
+  "ja": "ガニメデ司令センター"
+ },
+ "sr_colony_ganymede_settlement": {
+  "en": "Ganymede Settlement",
+  "ja": "ガニメデ入植地"
+ },
+ "sr_colony_haumea_dynamics": {
+  "en": "Haumea Dynamics Laboratory",
+  "ja": "ハウメア力学研究所"
+ },
+ "sr_colony_haumea_rings": {
+  "en": "Haumea Ring Study",
+  "ja": "ハウメア環の研究"
+ },
+ "sr_colony_hellas_astrobiology": {
+  "en": "Hellas Astrobiology Lab",
+  "ja": "ヘラス宇宙生物学研究所"
+ },
+ "sr_colony_hellas_settlement": {
+  "en": "Hellas Basin Settlement",
+  "ja": "ヘラス盆地入植地"
+ },
+ "sr_colony_himalia_depot": {
+  "en": "Himalia Fuel Depot",
+  "ja": "ヒマリア燃料貯蔵庫"
+ },
+ "sr_colony_himalia_telescope": {
+  "en": "Himalia Telescope Array",
+  "ja": "ヒマリア望遠鏡群"
+ },
+ "sr_colony_hygiea_automated": {
+  "en": "Hygiea Automated Hub",
+  "ja": "ヒギエア自動化ハブ"
+ },
+ "sr_colony_hygiea_volatiles": {
+  "en": "Hygiea Volatile Extraction",
+  "ja": "ヒギエア揮発性物質採取"
+ },
+ "sr_colony_iapetus_organics": {
+  "en": "Iapetus Organic Analysis",
+  "ja": "イアペトゥス有機物分析"
+ },
+ "sr_colony_iapetus_ridge": {
+  "en": "Iapetus Ridge Survey",
+  "ja": "イアペトゥス赤道海嶺調査"
+ },
+ "sr_colony_imbrium_kreep": {
+  "en": "Imbrium KREEP Mining",
+  "ja": "インブリウムKREEP採掘"
+ },
+ "sr_colony_imbrium_massdriver": {
+  "en": "Imbrium Mass Driver",
+  "ja": "インブリウム・マスドライバー"
+ },
+ "sr_colony_io_mining": {
+  "en": "Io Mining Operations",
+  "ja": "イオ採掘事業"
+ },
+ "sr_colony_io_research": {
+  "en": "Io Volcanological Station",
+  "ja": "イオ火山学観測所"
+ },
+ "sr_colony_makemake_chemistry": {
+  "en": "Makemake Ice Chemistry",
+  "ja": "マケマケ氷化学研究"
+ },
+ "sr_colony_makemake_solarwind": {
+  "en": "Makemake Solar Wind Research",
+  "ja": "マケマケ太陽風研究"
+ },
+ "sr_colony_marius_hardened": {
+  "en": "Marius Hills Hardened Installation",
+  "ja": "マリウス丘陵堅牢化施設"
+ },
+ "sr_colony_marius_lavatubes": {
+  "en": "Marius Hills Lava Tube City",
+  "ja": "マリウス丘陵溶岩洞窟都市"
+ },
+ "sr_colony_mercury_ice": {
+  "en": "Mercury Polar Ice Extraction",
+  "ja": "水星極地氷採取"
+ },
+ "sr_colony_mercury_solar": {
+  "en": "Mercury Solar Megastation",
+  "ja": "水星太陽光巨大基地"
+ },
+ "sr_colony_mimas_gravity": {
+  "en": "Mimas Gravity Research",
+  "ja": "ミマス重力研究"
+ },
+ "sr_colony_mimas_installation": {
+  "en": "Mimas Crater Installation",
+  "ja": "ミマス・クレーター施設"
+ },
+ "sr_colony_miranda_drilling": {
+  "en": "Miranda Subsurface Drilling",
+  "ja": "ミランダ地下掘削"
+ },
+ "sr_colony_miranda_rupes": {
+  "en": "Miranda Verona Rupes Camp",
+  "ja": "ミランダ・ヴェローナ断崖キャンプ"
+ },
+ "sr_colony_oberon_relay": {
+  "en": "Oberon Communications Relay",
+  "ja": "オベロン通信中継局"
+ },
+ "sr_colony_oberon_research": {
+  "en": "Oberon Isolated Research",
+  "ja": "オベロン孤立研究施設"
+ },
+ "sr_colony_olympus_mons_atmospheric": {
+  "en": "Olympus Mons Atmospheric Station",
+  "ja": "オリンポス山大気観測所"
+ },
+ "sr_colony_olympus_mons_geothermal": {
+  "en": "Olympus Mons Geothermal Colony",
+  "ja": "オリンポス山地熱植民地"
+ },
+ "sr_colony_pallas_composites": {
+  "en": "Pallas Composite Manufacturing",
+  "ja": "パラス複合材製造"
+ },
+ "sr_colony_pallas_observatory": {
+  "en": "Pallas Observatory",
+  "ja": "パラス天文台"
+ },
+ "sr_colony_peary_observatory": {
+  "en": "Peary Polar Observatory",
+  "ja": "ピアリー極地天文台"
+ },
+ "sr_colony_peary_solar": {
+  "en": "Peary Solar Power",
+  "ja": "ピアリー太陽光発電"
+ },
+ "sr_colony_pluto_harvesting": {
+  "en": "Pluto-Charon Ice Harvesting",
+  "ja": "冥王星・カロン氷採取"
+ },
+ "sr_colony_pluto_research": {
+  "en": "Pluto-Charon Research Complex",
+  "ja": "冥王星・カロン研究複合施設"
+ },
+ "sr_colony_proteus_extraction": {
+  "en": "Proteus Extraction Outpost",
+  "ja": "プロテウス採取前哨基地"
+ },
+ "sr_colony_proteus_probe": {
+  "en": "Proteus Atmospheric Relay",
+  "ja": "プロテウス大気中継局"
+ },
+ "sr_colony_psyche_careful": {
+  "en": "Psyche Careful Extraction",
+  "ja": "プシケ慎重採掘"
+ },
+ "sr_colony_psyche_industrial": {
+  "en": "Psyche Industrial Mining",
+  "ja": "プシケ産業採掘"
+ },
+ "sr_colony_rhea_observation": {
+  "en": "Rhea Ring Observation",
+  "ja": "レア環観測"
+ },
+ "sr_colony_rhea_propellant": {
+  "en": "Rhea Propellant Refinery",
+  "ja": "レア推進剤精製所"
+ },
+ "sr_colony_sedna_interstellar": {
+  "en": "Sedna Interstellar Station",
+  "ja": "セドナ星間基地"
+ },
+ "sr_colony_sedna_outpost": {
+  "en": "Sedna Far Outpost",
+  "ja": "セドナ辺境前哨基地"
+ },
+ "sr_colony_shackleton_depot": {
+  "en": "Shackleton Propellant Depot",
+  "ja": "シャクルトン推進剤貯蔵庫"
+ },
+ "sr_colony_shackleton_outpost": {
+  "en": "Shackleton Polar Outpost",
+  "ja": "シャクルトン極地前哨基地"
+ },
+ "sr_colony_titan_hydrocarbons": {
+  "en": "Titan Hydrocarbon Harvesting",
+  "ja": "タイタン炭化水素採取"
+ },
+ "sr_colony_titan_prebiotic": {
+  "en": "Titan Prebiotic Research",
+  "ja": "タイタン前生物研究"
+ },
+ "sr_colony_titania_geophysics": {
+  "en": "Titania Geophysics Station",
+  "ja": "タイタニア地球物理観測所"
+ },
+ "sr_colony_titania_mining": {
+  "en": "Titania Canyon Mining",
+  "ja": "タイタニア渓谷採掘"
+ },
+ "sr_colony_tranquility_helium": {
+  "en": "Tranquility Helium-3 Extraction",
+  "ja": "静かの基地ヘリウム3採取"
+ },
+ "sr_colony_tranquility_heritage": {
+  "en": "Tranquility Heritage Site",
+  "ja": "静かの基地遺産"
+ },
+ "sr_colony_triton_gateway": {
+  "en": "Triton Gateway Base",
+  "ja": "トリトン玄関口基地"
+ },
+ "sr_colony_triton_geyser": {
+  "en": "Triton Geyser Energy",
+  "ja": "トリトン間欠泉エネルギー"
+ },
+ "sr_colony_utopia_agriculture": {
+  "en": "Utopia Agricultural Domes",
+  "ja": "ユートピア農業ドーム"
+ },
+ "sr_colony_utopia_ice": {
+  "en": "Utopia Ice Extraction",
+  "ja": "ユートピア氷採取"
+ },
+ "sr_colony_valles_marineris_mining": {
+  "en": "Valles Marineris Mining",
+  "ja": "マリネリス峡谷採掘"
+ },
+ "sr_colony_valles_marineris_research": {
+  "en": "Valles Marineris Research",
+  "ja": "マリネリス峡谷研究"
+ },
+ "sr_colony_venus_atmospheric": {
+  "en": "Venus Atmospheric Habitat",
+  "ja": "金星大気居住施設"
+ },
+ "sr_colony_venus_extraction": {
+  "en": "Venus Gas Extraction",
+  "ja": "金星ガス採取"
+ },
+ "sr_colony_vesta_mining": {
+  "en": "Vesta Mining Operations",
+  "ja": "ベスタ採掘事業"
+ },
+ "sr_colony_vesta_science": {
+  "en": "Vesta Science Outpost",
+  "ja": "ベスタ科学前哨基地"
+ },
+ "sr_commercial_space_dividend": {
+  "en": "Commercial Space Industry",
+  "ja": "商業宇宙産業"
+ },
+ "sr_dome_breach_repairs": {
+  "en": "Dome Breach Repairs",
+  "ja": "ドーム破損の修復"
+ },
+ "sr_ebase_room_bonus": {
+  "en": "Extraplanetary Mine Room",
+  "ja": "惑星外鉱山の余地"
+ },
+ "sr_loc_name_earth": {
+  "en": "Earth Orbit",
+  "ja": "地球軌道"
+ },
+ "sr_loc_name_jupiter": {
+  "en": "Jupiter",
+  "ja": "木星"
+ },
+ "sr_loc_name_mars": {
+  "en": "Mars",
+  "ja": "火星"
+ },
+ "sr_loc_name_neptune": {
+  "en": "Neptune",
+  "ja": "海王星"
+ },
+ "sr_loc_name_saturn": {
+  "en": "Saturn",
+  "ja": "土星"
+ },
+ "sr_loc_name_uranus": {
+  "en": "Uranus",
+  "ja": "天王星"
+ },
+ "sr_mq_module_bunker": {
+  "en": "Nuclear Command Center",
+  "ja": "核司令センター"
+ },
+ "sr_mq_module_yard": {
+  "en": "Orbital Yard",
+  "ja": "軌道造船所"
+ },
+ "sr_power_state_data_received": {
+  "en": "#G launched, and its data received#!",
+  "ja": "#G 打ち上げられ、データを受信済み#!"
+ },
+ "sr_prog_state_running": {
+  "en": "#bold;yellow under way#!",
+  "ja": "#bold;yellow 進行中#!"
+ },
+ "sr_prog_state_signal_received": {
+  "en": "#G the signal has reached us#!",
+  "ja": "#G 信号が到達した#!"
+ },
+ "sr_site_name_amalthea": {
+  "en": "Amalthea",
+  "ja": "アマルテア"
+ },
+ "sr_site_name_arcadia_planitia": {
+  "en": "Arcadia Planitia",
+  "ja": "アルカディア平原"
+ },
+ "sr_site_name_ariel": {
+  "en": "Ariel",
+  "ja": "アリエル"
+ },
+ "sr_site_name_callisto": {
+  "en": "Callisto",
+  "ja": "カリスト"
+ },
+ "sr_site_name_ceres": {
+  "en": "Ceres",
+  "ja": "ケレス"
+ },
+ "sr_site_name_daedalus": {
+  "en": "Daedalus Crater",
+  "ja": "ダイダロス・クレーター"
+ },
+ "sr_site_name_enceladus": {
+  "en": "Enceladus",
+  "ja": "エンケラドス"
+ },
+ "sr_site_name_eris": {
+  "en": "Eris",
+  "ja": "エリス"
+ },
+ "sr_site_name_europa": {
+  "en": "Europa",
+  "ja": "エウロパ"
+ },
+ "sr_site_name_ganymede": {
+  "en": "Ganymede",
+  "ja": "ガニメデ"
+ },
+ "sr_site_name_haumea": {
+  "en": "Haumea",
+  "ja": "ハウメア"
+ },
+ "sr_site_name_hellas_planitia": {
+  "en": "Hellas Planitia",
+  "ja": "ヘラス平原"
+ },
+ "sr_site_name_himalia": {
+  "en": "Himalia",
+  "ja": "ヒマリア"
+ },
+ "sr_site_name_hygiea": {
+  "en": "10 Hygiea",
+  "ja": "10ヒギエア"
+ },
+ "sr_site_name_iapetus": {
+  "en": "Iapetus",
+  "ja": "イアペトゥス"
+ },
+ "sr_site_name_imbrium": {
+  "en": "Mare Imbrium",
+  "ja": "雨の海"
+ },
+ "sr_site_name_io": {
+  "en": "Io",
+  "ja": "イオ"
+ },
+ "sr_site_name_makemake": {
+  "en": "Makemake",
+  "ja": "マケマケ"
+ },
+ "sr_site_name_marius_hills": {
+  "en": "Marius Hills",
+  "ja": "マリウス丘陵"
+ },
+ "sr_site_name_mercury": {
+  "en": "Mercury",
+  "ja": "水星"
+ },
+ "sr_site_name_mimas": {
+  "en": "Mimas",
+  "ja": "ミマス"
+ },
+ "sr_site_name_miranda": {
+  "en": "Miranda",
+  "ja": "ミランダ"
+ },
+ "sr_site_name_near_earth": {
+  "en": "Near-Earth Asteroids",
+  "ja": "地球近傍小惑星"
+ },
+ "sr_site_name_oberon": {
+  "en": "Oberon",
+  "ja": "オベロン"
+ },
+ "sr_site_name_olympus_mons": {
+  "en": "Olympus Mons",
+  "ja": "オリンポス山"
+ },
+ "sr_site_name_pallas": {
+  "en": "2 Pallas",
+  "ja": "2パラス"
+ },
+ "sr_site_name_peary": {
+  "en": "Peary Crater",
+  "ja": "ピアリー・クレーター"
+ },
+ "sr_site_name_pluto": {
+  "en": "Pluto-Charon",
+  "ja": "冥王星・カロン"
+ },
+ "sr_site_name_proteus": {
+  "en": "Proteus",
+  "ja": "プロテウス"
+ },
+ "sr_site_name_psyche": {
+  "en": "16 Psyche",
+  "ja": "16プシケ"
+ },
+ "sr_site_name_rhea": {
+  "en": "Rhea",
+  "ja": "レア"
+ },
+ "sr_site_name_sedna": {
+  "en": "Sedna",
+  "ja": "セドナ"
+ },
+ "sr_site_name_shackleton": {
+  "en": "Shackleton Crater",
+  "ja": "シャクルトン・クレーター"
+ },
+ "sr_site_name_titan": {
+  "en": "Titan",
+  "ja": "タイタン"
+ },
+ "sr_site_name_titania": {
+  "en": "Titania",
+  "ja": "タイタニア"
+ },
+ "sr_site_name_tranquility": {
+  "en": "Tranquility Base",
+  "ja": "静かの基地"
+ },
+ "sr_site_name_triton": {
+  "en": "Triton",
+  "ja": "トリトン"
+ },
+ "sr_site_name_utopia_planitia": {
+  "en": "Utopia Planitia",
+  "ja": "ユートピア平原"
+ },
+ "sr_site_name_valles_marineris": {
+  "en": "Valles Marineris",
+  "ja": "マリネリス峡谷"
+ },
+ "sr_site_name_venus": {
+  "en": "Venus Cloud Habitat",
+  "ja": "金星雲上居住施設"
+ },
+ "sr_site_name_vesta": {
+  "en": "4 Vesta",
+  "ja": "4ベスタ"
+ },
+ "sr_solar_system_trade": {
+  "en": "Interplanetary Trade Networks",
+  "ja": "惑星間貿易網"
+ },
+ "sr_window_name_ceres": {
+  "en": "Ceres",
+  "ja": "ケレス"
+ },
+ "sr_window_name_eris": {
+  "en": "Eris",
+  "ja": "エリス"
+ },
+ "sr_window_name_haumea": {
+  "en": "Haumea",
+  "ja": "ハウメア"
+ },
+ "sr_window_name_hygiea": {
+  "en": "Hygiea",
+  "ja": "ヒギエア"
+ },
+ "sr_window_name_jupiter": {
+  "en": "Jupiter system",
+  "ja": "木星系"
+ },
+ "sr_window_name_makemake": {
+  "en": "Makemake",
+  "ja": "マケマケ"
+ },
+ "sr_window_name_mars": {
+  "en": "Mars",
+  "ja": "火星"
+ },
+ "sr_window_name_mercury": {
+  "en": "Mercury",
+  "ja": "水星"
+ },
+ "sr_window_name_neptune": {
+  "en": "Neptune system",
+  "ja": "海王星系"
+ },
+ "sr_window_name_pallas": {
+  "en": "Pallas",
+  "ja": "パラス"
+ },
+ "sr_window_name_pluto": {
+  "en": "Pluto",
+  "ja": "冥王星"
+ },
+ "sr_window_name_psyche": {
+  "en": "Psyche",
+  "ja": "プシケ"
+ },
+ "sr_window_name_saturn": {
+  "en": "Saturn system",
+  "ja": "土星系"
+ },
+ "sr_window_name_sedna": {
+  "en": "Sedna",
+  "ja": "セドナ"
+ },
+ "sr_window_name_uranus": {
+  "en": "Uranus system",
+  "ja": "天王星系"
+ },
+ "sr_window_name_venus": {
+  "en": "Venus",
+  "ja": "金星"
+ },
+ "sr_window_name_vesta": {
+  "en": "Vesta",
+  "ja": "ベスタ"
+ },
+ "st_res_policy_buy_cheap": {
+  "en": "Buy When Cheap",
+  "ja": "安値で購入"
+ },
+ "st_res_policy_label_budget": {
+  "en": "Weekly purchase budget (@money!)",
+  "ja": "週あたり購入予算（@money!）"
+ },
+ "st_res_policy_label_buy_thr": {
+  "en": "Buy below (% of base price)",
+  "ja": "購入基準（基本価格の%）"
+ },
+ "st_res_policy_label_ceil_pct": {
+  "en": "Target stockpile (% full)",
+  "ja": "目標備蓄量（満杯の%）"
+ },
+ "st_res_policy_label_floor_pct": {
+  "en": "Protected stockpile (% full)",
+  "ja": "保護備蓄量（満杯の%）"
+ },
+ "st_res_policy_label_max_flow": {
+  "en": "Maximum weekly flow (units)",
+  "ja": "週あたり最大流量（単位）"
+ },
+ "st_res_policy_label_price_memory": {
+  "en": "Price memory (weeks averaged)",
+  "ja": "価格の記憶（平均する週数）"
+ },
+ "st_res_policy_label_ramp": {
+  "en": "Response ramp (points)",
+  "ja": "反応の傾斜（ポイント）"
+ },
+ "st_res_policy_label_sell_thr": {
+  "en": "Release above (% of base price)",
+  "ja": "放出基準（基本価格の%）"
+ },
+ "st_res_policy_manual": {
+  "en": "Manual",
+  "ja": "手動"
+ },
+ "st_res_policy_range_possible": {
+  "en": "Stays within this setting's range",
+  "ja": "この設定の範囲内にとどまる"
+ },
+ "st_res_policy_release_high": {
+  "en": "Release When Expensive",
+  "ja": "高値で放出"
+ },
+ "st_res_policy_short_buy_cheap": {
+  "en": "Buy Cheap",
+  "ja": "安値購入"
+ },
+ "st_res_policy_short_manual": {
+  "en": "Manual",
+  "ja": "手動"
+ },
+ "st_res_policy_short_release_high": {
+  "en": "Release High",
+  "ja": "高値放出"
+ },
+ "st_res_policy_short_stabilize": {
+  "en": "Stabilize",
+  "ja": "安定化"
+ },
+ "st_res_policy_short_stockpile": {
+  "en": "Stockpile",
+  "ja": "備蓄"
+ },
+ "st_res_policy_stabilize": {
+  "en": "Stabilize Prices",
+  "ja": "価格安定化"
+ },
+ "st_res_policy_stockpile": {
+  "en": "Stockpile",
+  "ja": "備蓄"
+ },
+ "state_power_grid_connection_bool": {
+  "en": "[concept_power_grid] Connection",
+  "ja": "[concept_power_grid]への接続"
+ },
+ "state_power_grid_disrupted_bool": {
+  "en": "[concept_power_grid] Disruption",
+  "ja": "[concept_power_grid]の途絶"
+ },
+ "te_budget_tab_banking": {
+  "en": "Banking",
+  "ja": "銀行業"
+ },
+ "te_capital_controls_fatigue": {
+  "en": "Trapped Capital",
+  "ja": "閉じ込められた資本"
+ },
+ "te_construction_market_bg": {
+  "en": "Construction Sites",
+  "ja": "建設現場"
+ },
+ "te_construction_market_site": {
+  "en": "Construction Site",
+  "ja": "建設現場"
+ },
+ "te_crim_lb_acc_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_acc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_acc')]を課す"
+ },
+ "te_crim_lb_acc_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_acc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_acc')]を解除"
+ },
+ "te_crim_lb_afo_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_afo')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_afo')]を課す"
+ },
+ "te_crim_lb_afo_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_afo')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_afo')]を解除"
+ },
+ "te_crim_lb_aml_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_aml')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_aml')]を課す"
+ },
+ "te_crim_lb_aml_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_aml')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_aml')]を解除"
+ },
+ "te_crim_lb_csp_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_csp')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_csp')]を課す"
+ },
+ "te_crim_lb_csp_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_csp')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_csp')]を解除"
+ },
+ "te_crim_lb_cus_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_cus')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_cus')]を課す"
+ },
+ "te_crim_lb_cus_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_cus')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_cus')]を解除"
+ },
+ "te_crim_lb_mcr_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_mcr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_mcr')]を課す"
+ },
+ "te_crim_lb_mcr_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_mcr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_mcr')]を解除"
+ },
+ "te_crim_lb_stf_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_stf')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_stf')]を課す"
+ },
+ "te_crim_lb_stf_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_stf')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_stf')]を解除"
+ },
+ "te_crim_lb_wit_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_wit')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_wit')]を課す"
+ },
+ "te_crim_lb_wit_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_wit')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_wit')]を解除"
+ },
+ "te_crim_pv_cor_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_cor')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_cor')]を付与"
+ },
+ "te_crim_pv_cor_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_cor')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_cor')]を撤回"
+ },
+ "te_crim_pv_dna_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_dna')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_dna')]を付与"
+ },
+ "te_crim_pv_dna_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_dna')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_dna')]を撤回"
+ },
+ "te_crim_pv_inf_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_inf')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_inf')]を付与"
+ },
+ "te_crim_pv_inf_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_inf')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_inf')]を撤回"
+ },
+ "te_crim_pv_len_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_len')]を付与"
+ },
+ "te_crim_pv_len_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_len')]を撤回"
+ },
+ "te_crim_pv_mch_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_mch')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_mch')]を付与"
+ },
+ "te_crim_pv_mch_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_mch')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_mch')]を撤回"
+ },
+ "te_crim_pv_mus_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_mus')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_mus')]を付与"
+ },
+ "te_crim_pv_mus_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_mus')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_mus')]を撤回"
+ },
+ "te_crim_pv_trc_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]を付与"
+ },
+ "te_crim_pv_trc_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]を撤回"
+ },
+ "te_crim_pv_vic_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_vic')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_vic')]を付与"
+ },
+ "te_crim_pv_vic_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_vic')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_vic')]を撤回"
+ },
+ "te_decision_establish_strategic_reserve": {
+  "en": "Establish a $je_strategic_reserve$",
+  "ja": "$je_strategic_reserve$を設立"
+ },
+ "te_decision_resume_solar_colonization": {
+  "en": "Resume $je_space_race_solar_colonization$",
+  "ja": "$je_space_race_solar_colonization$を再開"
+ },
+ "te_demog_cd_dc_chr_deaths": {
+  "en": "Last year: #v $te_demog_cd_dc_chr_fig$#! deaths, #v [Country.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_cd_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_cd_dc_chr_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_cd_dc_chr_fig$#!人が死亡、全体の#v [Country.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_cd_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_cd_dc_chr_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_cd_dc_ext_deaths": {
+  "en": "Last year: #v $te_demog_cd_dc_ext_fig$#! deaths, #v [Country.MakeScope.ScriptValue('te_demog_dc_share_ext')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_ext'), '(CFixedPoint)1' ), 'te_demog_cd_dc_ext_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_ext'), '(CFixedPoint)2' ), 'te_demog_cd_dc_ext_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_cd_dc_ext_fig$#!人が死亡、全体の#v [Country.MakeScope.ScriptValue('te_demog_dc_share_ext')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_ext'), '(CFixedPoint)1' ), 'te_demog_cd_dc_ext_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_ext'), '(CFixedPoint)2' ), 'te_demog_cd_dc_ext_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_cd_dc_inf_deaths": {
+  "en": "Last year: #v $te_demog_cd_dc_inf_fig$#! deaths, #v [Country.MakeScope.ScriptValue('te_demog_dc_share_inf')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_inf'), '(CFixedPoint)1' ), 'te_demog_cd_dc_inf_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_inf'), '(CFixedPoint)2' ), 'te_demog_cd_dc_inf_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_cd_dc_inf_fig$#!人が死亡、全体の#v [Country.MakeScope.ScriptValue('te_demog_dc_share_inf')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_inf'), '(CFixedPoint)1' ), 'te_demog_cd_dc_inf_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_inf'), '(CFixedPoint)2' ), 'te_demog_cd_dc_inf_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_cd_dc_kill_deaths": {
+  "en": "Last year: #v $te_demog_cd_dc_kill_fig$#! deaths, #v [Country.MakeScope.ScriptValue('te_demog_dc_share_kill')|%0]#! of all.",
+  "ja": "昨年：#v $te_demog_cd_dc_kill_fig$#!人が死亡、全体の#v [Country.MakeScope.ScriptValue('te_demog_dc_share_kill')|%0]#!。"
+ },
+ "te_demog_cd_dc_mat_deaths": {
+  "en": "Last year: #v $te_demog_cd_dc_mat_fig$#! deaths, #v [Country.MakeScope.ScriptValue('te_demog_dc_share_mat')|%0]#! of all.",
+  "ja": "昨年：#v $te_demog_cd_dc_mat_fig$#!人が死亡、全体の#v [Country.MakeScope.ScriptValue('te_demog_dc_share_mat')|%0]#!。"
+ },
+ "te_demog_cd_dc_war_deaths": {
+  "en": "Last year: #v $te_demog_cd_dc_war_fig$#! deaths, #v [Country.MakeScope.ScriptValue('te_demog_dc_share_war')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_war'), '(CFixedPoint)1' ), 'te_demog_cd_dc_war_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_war'), '(CFixedPoint)2' ), 'te_demog_cd_dc_war_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_cd_dc_war_fig$#!人が死亡、全体の#v [Country.MakeScope.ScriptValue('te_demog_dc_share_war')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_war'), '(CFixedPoint)1' ), 'te_demog_cd_dc_war_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_war'), '(CFixedPoint)2' ), 'te_demog_cd_dc_war_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_cd_dc_work_deaths": {
+  "en": "Last year: #v $te_demog_cd_dc_work_fig$#! deaths, #v [Country.MakeScope.ScriptValue('te_demog_dc_share_work')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_work'), '(CFixedPoint)1' ), 'te_demog_cd_dc_work_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_work'), '(CFixedPoint)2' ), 'te_demog_cd_dc_work_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_cd_dc_work_fig$#!人が死亡、全体の#v [Country.MakeScope.ScriptValue('te_demog_dc_share_work')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_work'), '(CFixedPoint)1' ), 'te_demog_cd_dc_work_top_more', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_demog_dc_top_code_work'), '(CFixedPoint)2' ), 'te_demog_cd_dc_work_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_census_fewer_men": {
+  "en": "Census: Fewer Men",
+  "ja": "国勢調査：男性の減少"
+ },
+ "te_demog_census_more_men": {
+  "en": "Census: More Men",
+  "ja": "国勢調査：男性の増加"
+ },
+ "te_demog_census_youth_bulge": {
+  "en": "Census: Youth Bulge",
+  "ja": "国勢調査：ユースバルジ"
+ },
+ "te_demog_dc_chr": {
+  "en": "Chronic Illness",
+  "ja": "慢性疾患"
+ },
+ "te_demog_dc_chr_word": {
+  "en": "Chronic Illness",
+  "ja": "慢性疾患"
+ },
+ "te_demog_dc_ext": {
+  "en": "Accidents, Violence",
+  "ja": "事故、暴力"
+ },
+ "te_demog_dc_ext_word": {
+  "en": "Accidents",
+  "ja": "事故"
+ },
+ "te_demog_dc_inf": {
+  "en": "Infection, Hunger",
+  "ja": "感染症、飢餓"
+ },
+ "te_demog_dc_inf_word": {
+  "en": "Infection",
+  "ja": "感染症"
+ },
+ "te_demog_dc_kill": {
+  "en": "Killed by Events",
+  "ja": "イベントによる死亡"
+ },
+ "te_demog_dc_kill_word": {
+  "en": "Killed by Events",
+  "ja": "イベントによる死亡"
+ },
+ "te_demog_dc_mat": {
+  "en": "Childbirth",
+  "ja": "出産"
+ },
+ "te_demog_dc_mat_word": {
+  "en": "Childbirth",
+  "ja": "出産"
+ },
+ "te_demog_dc_top_chr_what": {
+  "en": "pollution, the climate, drugs and addiction, radiation",
+  "ja": "汚染、気候、薬物と依存症、放射線"
+ },
+ "te_demog_dc_top_ext_what": {
+  "en": "disasters, massacres, crackdowns, mental health",
+  "ja": "災害、虐殺、弾圧、心の健康"
+ },
+ "te_demog_dc_top_war_what": {
+  "en": "devastation and war's other harms",
+  "ja": "荒廃など戦争による被害"
+ },
+ "te_demog_dc_top_work_what": {
+  "en": "dangerous workplaces, forced labor",
+  "ja": "危険な職場、強制労働"
+ },
+ "te_demog_dc_war": {
+  "en": "War, Devastation",
+  "ja": "戦争、荒廃"
+ },
+ "te_demog_dc_war_word": {
+  "en": "War",
+  "ja": "戦争"
+ },
+ "te_demog_dc_work": {
+  "en": "Work",
+  "ja": "労働"
+ },
+ "te_demog_dc_work_word": {
+  "en": "Work",
+  "ja": "労働"
+ },
+ "te_demog_ms_bl_plain": {
+  "en": "Birth Limit",
+  "ja": "出生制限"
+ },
+ "te_demog_ms_child_allowance": {
+  "en": "Child Allowance",
+  "ja": "児童手当"
+ },
+ "te_demog_ms_crash_campaign": {
+  "en": "Crash Campaign",
+  "ja": "緊急キャンペーン"
+ },
+ "te_demog_ms_family_housing": {
+  "en": "Family Housing",
+  "ja": "家族向け住宅"
+ },
+ "te_demog_ms_free_contraception": {
+  "en": "Free Contraception",
+  "ja": "避妊の無償化"
+ },
+ "te_demog_ms_honours": {
+  "en": "Honors for Large Families",
+  "ja": "大家族への表彰"
+ },
+ "te_demog_ms_later_longer_fewer": {
+  "en": "Later, Longer, Fewer",
+  "ja": "より遅く、より間隔を空け、より少なく"
+ },
+ "te_demog_ms_parental_leave": {
+  "en": "Parental Leave",
+  "ja": "育児休暇"
+ },
+ "te_demog_ms_restricted_contraception": {
+  "en": "Restricted Contraception",
+  "ja": "避妊の制限"
+ },
+ "te_demog_ms_rural_exemption": {
+  "en": "Rural Exemption",
+  "ja": "農村の適用除外"
+ },
+ "te_demog_ms_sex_education": {
+  "en": "Sex Education",
+  "ja": "性教育"
+ },
+ "te_demog_mt_bar_area": {
+  "en": "Area",
+  "ja": "面積"
+ },
+ "te_demog_mt_bar_capital": {
+  "en": "Capital",
+  "ja": "首都"
+ },
+ "te_demog_mt_bar_crowding": {
+  "en": "Crowding",
+  "ja": "過密"
+ },
+ "te_demog_mt_bar_gateway": {
+  "en": "Trade and Finance",
+  "ja": "貿易と金融"
+ },
+ "te_demog_mt_bar_infra": {
+  "en": "Infrastructure",
+  "ja": "インフラ"
+ },
+ "te_demog_mt_bar_planning": {
+  "en": "Urban Planning",
+  "ja": "都市計画"
+ },
+ "te_demog_mt_bar_urban": {
+  "en": "Urbanization",
+  "ja": "都市化"
+ },
+ "te_demog_mt_bar_work": {
+  "en": "Farms and Mines",
+  "ja": "農場と鉱山"
+ },
+ "te_demog_mt_crowding": {
+  "en": "Metropolitan Crowding",
+  "ja": "大都市の過密"
+ },
+ "te_demog_mt_label_0": {
+  "en": "Metropolis",
+  "ja": "巨大都市"
+ },
+ "te_demog_mt_label_1": {
+  "en": "Leading City",
+  "ja": "主要都市"
+ },
+ "te_demog_mt_label_2": {
+  "en": "Several Cities",
+  "ja": "複数の都市"
+ },
+ "te_demog_mt_label_3": {
+  "en": "Market Towns",
+  "ja": "市場町"
+ },
+ "te_demog_ov_e0_over": {
+  "en": "#v over 10,000#!",
+  "ja": "#v 10,000超#!"
+ },
+ "te_demog_pattern_0": {
+  "en": "Primate",
+  "ja": "一極集中型"
+ },
+ "te_demog_pattern_1": {
+  "en": "Dominant",
+  "ja": "支配的"
+ },
+ "te_demog_pattern_2": {
+  "en": "Balanced",
+  "ja": "均衡"
+ },
+ "te_demog_pattern_3": {
+  "en": "Dispersed",
+  "ja": "分散"
+ },
+ "te_demog_sec_longevity": {
+  "en": "Longevity",
+  "ja": "長寿"
+ },
+ "te_demog_sec_work": {
+  "en": "Work and Retirement",
+  "ja": "労働と引退"
+ },
+ "te_demog_st_dc_chr_deaths": {
+  "en": "Last year: #v $te_demog_st_dc_chr_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_st_dc_chr_fig$#!人が死亡、全体の#v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_st_dc_ext_deaths": {
+  "en": "Last year: #v $te_demog_st_dc_ext_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_ext')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_ext'), '(CFixedPoint)1' ), 'te_demog_st_dc_ext_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_ext'), '(CFixedPoint)2' ), 'te_demog_st_dc_ext_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_st_dc_ext_fig$#!人が死亡、全体の#v [State.MakeScope.ScriptValue('te_demog_dc_share_ext')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_ext'), '(CFixedPoint)1' ), 'te_demog_st_dc_ext_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_ext'), '(CFixedPoint)2' ), 'te_demog_st_dc_ext_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_st_dc_inf_deaths": {
+  "en": "Last year: #v $te_demog_st_dc_inf_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_inf')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_inf'), '(CFixedPoint)1' ), 'te_demog_st_dc_inf_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_inf'), '(CFixedPoint)2' ), 'te_demog_st_dc_inf_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_st_dc_inf_fig$#!人が死亡、全体の#v [State.MakeScope.ScriptValue('te_demog_dc_share_inf')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_inf'), '(CFixedPoint)1' ), 'te_demog_st_dc_inf_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_inf'), '(CFixedPoint)2' ), 'te_demog_st_dc_inf_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_st_dc_kill_deaths": {
+  "en": "Last year: #v $te_demog_st_dc_kill_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_kill')|%0]#! of all.",
+  "ja": "昨年：#v $te_demog_st_dc_kill_fig$#!人が死亡、全体の#v [State.MakeScope.ScriptValue('te_demog_dc_share_kill')|%0]#!。"
+ },
+ "te_demog_st_dc_mat_deaths": {
+  "en": "Last year: #v $te_demog_st_dc_mat_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_mat')|%0]#! of all.",
+  "ja": "昨年：#v $te_demog_st_dc_mat_fig$#!人が死亡、全体の#v [State.MakeScope.ScriptValue('te_demog_dc_share_mat')|%0]#!。"
+ },
+ "te_demog_st_dc_war_deaths": {
+  "en": "Last year: #v $te_demog_st_dc_war_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_war')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_war'), '(CFixedPoint)1' ), 'te_demog_st_dc_war_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_war'), '(CFixedPoint)2' ), 'te_demog_st_dc_war_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_st_dc_war_fig$#!人が死亡、全体の#v [State.MakeScope.ScriptValue('te_demog_dc_share_war')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_war'), '(CFixedPoint)1' ), 'te_demog_st_dc_war_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_war'), '(CFixedPoint)2' ), 'te_demog_st_dc_war_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_st_dc_work_deaths": {
+  "en": "Last year: #v $te_demog_st_dc_work_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_work')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_work'), '(CFixedPoint)1' ), 'te_demog_st_dc_work_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_work'), '(CFixedPoint)2' ), 'te_demog_st_dc_work_top_less', 'te_tt_blank' ) )]",
+  "ja": "昨年：#v $te_demog_st_dc_work_fig$#!人が死亡、全体の#v [State.MakeScope.ScriptValue('te_demog_dc_share_work')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_work'), '(CFixedPoint)1' ), 'te_demog_st_dc_work_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_work'), '(CFixedPoint)2' ), 'te_demog_st_dc_work_top_less', 'te_tt_blank' ) )]"
+ },
+ "te_demog_st_trt_chr": {
+  "en": "Chronic Illness Treatment",
+  "ja": "慢性疾患の治療"
+ },
+ "te_demog_st_trt_inf": {
+  "en": "Infection Treatment",
+  "ja": "感染症の治療"
+ },
+ "te_demog_st_trt_mat": {
+  "en": "Childbirth Treatment",
+  "ja": "出産時の医療"
+ },
+ "te_direct_construction_base_modifier": {
+  "en": "Base Construction",
+  "ja": "基本建設力"
+ },
+ "te_grid_mix_coal": {
+  "en": "Coal",
+  "ja": "石炭"
+ },
+ "te_grid_mix_fusion": {
+  "en": "Fusion",
+  "ja": "核融合"
+ },
+ "te_grid_mix_hydro": {
+  "en": "Hydro",
+  "ja": "水力"
+ },
+ "te_grid_mix_nuclear": {
+  "en": "Nuclear",
+  "ja": "原子力"
+ },
+ "te_grid_mix_oil": {
+  "en": "Oil",
+  "ja": "石油"
+ },
+ "te_grid_mix_renewable": {
+  "en": "Renewables",
+  "ja": "再生可能エネルギー"
+ },
+ "te_grid_mix_space_solar": {
+  "en": "Space Solar",
+  "ja": "宇宙太陽光"
+ },
+ "te_grid_mode_idle": {
+  "en": "Idle",
+  "ja": "待機"
+ },
+ "te_grid_mode_offline": {
+  "en": "Offline",
+  "ja": "オフライン"
+ },
+ "te_grid_mode_receiving": {
+  "en": "Receiving",
+  "ja": "受電"
+ },
+ "te_grid_mode_sending": {
+  "en": "Sending",
+  "ja": "送電"
+ },
+ "te_hist_chart_bank_bubble_title": {
+  "en": "Bubble Pressure",
+  "ja": "バブル圧力"
+ },
+ "te_hist_chart_bank_momentum_title": {
+  "en": "Banking Momentum",
+  "ja": "銀行業の勢い"
+ },
+ "te_hist_chart_bank_value_title": {
+  "en": "Banking Cycle Value",
+  "ja": "銀行業の循環の値"
+ },
+ "te_hist_chart_colonial_drift_title": {
+  "en": "Monthly Stability Change",
+  "ja": "月ごとの安定の変化"
+ },
+ "te_hist_chart_colonial_stability_title": {
+  "en": "Colonial Stability",
+  "ja": "植民地の安定"
+ },
+ "te_hist_chart_mon_fx_title": {
+  "en": "Exchange Rate Index",
+  "ja": "為替レート指数"
+ },
+ "te_hist_chart_mon_inflation_title": {
+  "en": "Inflation",
+  "ja": "インフレ"
+ },
+ "te_hist_chart_mon_policy_title": {
+  "en": "Policy Rate",
+  "ja": "政策金利"
+ },
+ "te_hist_chart_mon_rate_paid_title": {
+  "en": "Rate Paid on Debt",
+  "ja": "債務の支払金利"
+ },
+ "te_jmap_area_continent": {
+  "en": "Continent",
+  "ja": "大陸"
+ },
+ "te_jmap_area_world": {
+  "en": "World",
+  "ja": "世界"
+ },
+ "te_jmap_cat_classes": {
+  "en": "Classes",
+  "ja": "階級"
+ },
+ "te_jmap_classes_count": {
+  "en": "Count",
+  "ja": "件数"
+ },
+ "te_jmap_classes_share": {
+  "en": "Share",
+  "ja": "割合"
+ },
+ "te_jmap_color_grey": {
+  "en": "Grayscale",
+  "ja": "グレースケール"
+ },
+ "te_jmap_color_safe": {
+  "en": "Colorblind-Safe",
+  "ja": "色覚対応"
+ },
+ "te_jmap_options_heading": {
+  "en": "Map Options",
+  "ja": "マップ設定"
+ },
+ "te_jmap_pick_base_comfort": {
+  "en": "Base Comfort",
+  "ja": "基礎快適度"
+ },
+ "te_jmap_pick_fertility": {
+  "en": "Fertility",
+  "ja": "出生力"
+ },
+ "te_jmap_scale_linear": {
+  "en": "Linear",
+  "ja": "線形"
+ },
+ "te_jmap_scale_log": {
+  "en": "Logarithmic",
+  "ja": "対数"
+ },
+ "te_jmap_scale_own": {
+  "en": "Map Default",
+  "ja": "マップ既定"
+ },
+ "te_jmap_scale_ranked": {
+  "en": "Ranked",
+  "ja": "順位"
+ },
+ "te_jmap_trim_default": {
+  "en": "Trim 4 Each End",
+  "ja": "両端4件を除外"
+ },
+ "te_jmap_trim_none": {
+  "en": "Keep All",
+  "ja": "すべて残す"
+ },
+ "te_jmap_trim_percent": {
+  "en": "Trim 5%",
+  "ja": "5%を除外"
+ },
+ "te_market_tab_global_warming": {
+  "en": "Climate",
+  "ja": "気候"
+ },
+ "te_market_tab_strategic_reserve": {
+  "en": "Reserve",
+  "ja": "備蓄"
+ },
+ "te_military_tab_covert": {
+  "en": "Covert",
+  "ja": "秘密工作"
+ },
+ "te_military_tab_nuclear": {
+  "en": "Nuclear",
+  "ja": "核"
+ },
+ "te_nation_all_header": {
+  "en": "All Modifiers",
+  "ja": "すべての補正"
+ },
+ "te_nation_how_sub_construction": {
+  "en": "Construction Cost",
+  "ja": "建設コスト"
+ },
+ "te_nation_in_force": {
+  "en": "In force",
+  "ja": "効力"
+ },
+ "te_nation_ov_jud_short": {
+  "en": "Judiciary",
+  "ja": "司法"
+ },
+ "te_nation_ov_override_cause": {
+  "en": "Capacity: #v [Country.GetModifier.GetValueWithBreakdownFor('country_legislative_override_capacity_add')]#!",
+  "ja": "能力：#v [Country.GetModifier.GetValueWithBreakdownFor('country_legislative_override_capacity_add')]#!"
+ },
+ "te_nation_ov_override_short": {
+  "en": "Override",
+  "ja": "覆し"
+ },
+ "te_nation_ov_wc_short": {
+  "en": "Wealth",
+  "ja": "財力"
+ },
+ "te_nation_sources_header": {
+  "en": "Where These Come From",
+  "ja": "これらの出どころ"
+ },
+ "te_nation_wc_row_tt": {
+  "en": "The score moves toward its target each year.",
+  "ja": "スコアは毎年、目標に向かって動きます。"
+ },
+ "te_np_ov_fric_short": {
+  "en": "Friction",
+  "ja": "摩擦"
+ },
+ "te_officer_academies_standing": {
+  "en": "Academy Officer Corps",
+  "ja": "士官学校の将校団"
+ },
+ "te_pa_aw_bold": {
+  "en": "Boldness",
+  "ja": "大胆さ"
+ },
+ "te_pa_aw_case_chance_line": {
+  "en": "Our chance as things stand: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!",
+  "ja": "現状での成功の見込み：#v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_chance')|0]%#!"
+ },
+ "te_pa_aw_goal_how": {
+  "en": "Pressure: $te_pa_det_pressure_tt$\\nWeight: $te_pa_det_weight_tt$\\nScore: $te_pa_det_score_tt$",
+  "ja": "圧力：$te_pa_det_pressure_tt$\\n重み：$te_pa_det_weight_tt$\\nスコア：$te_pa_det_score_tt$"
+ },
+ "te_pa_aw_l_bd_griev": {
+  "en": "Grievance",
+  "ja": "不満"
+ },
+ "te_pa_aw_l_priv": {
+  "en": "Subsidy",
+  "ja": "補助金"
+ },
+ "te_pa_aw_l_trade": {
+  "en": "[Concept('concept_te_pa_privilege','Frontier Trade')]",
+  "ja": "[Concept('concept_te_pa_privilege','辺境貿易')]"
+ },
+ "te_pa_aw_power": {
+  "en": "Market Power",
+  "ja": "市場支配力"
+ },
+ "te_pa_aw_status_no_basis": {
+  "en": "No Basis",
+  "ja": "根拠なし"
+ },
+ "te_pa_aw_status_unpaid": {
+  "en": "Unpaid",
+  "ja": "未払い"
+ },
+ "te_pa_cartel_unproven": {
+  "en": "Unproven",
+  "ja": "未証明"
+ },
+ "te_pa_cn_host_privileges": {
+  "en": "Concession Subsidies",
+  "ja": "利権の補助金"
+ },
+ "te_pa_ct_n_base": {
+  "en": "Base",
+  "ja": "基本"
+ },
+ "te_pa_ct_n_ceiling": {
+  "en": "Ceiling",
+  "ja": "上限"
+ },
+ "te_pa_ct_n_held": {
+  "en": "Held between 0 and 100",
+  "ja": "0から100の間で保持"
+ },
+ "te_pa_ct_n_held_cn": {
+  "en": "Held between 0 and [GetPlayer.MakeScope.ScriptValue('te_pa_cn_max')|0]",
+  "ja": "0から[GetPlayer.MakeScope.ScriptValue('te_pa_cn_max')|0]の間で保持"
+ },
+ "te_pa_ct_n_rivals": {
+  "en": "Rivals' pressure",
+  "ja": "ライバルの圧力"
+ },
+ "te_pa_cut_word": {
+  "en": "Cartels in",
+  "ja": "カルテル参加分"
+ },
+ "te_pa_di_down_btn": {
+  "en": "Lower Priority",
+  "ja": "優先度を下げる"
+ },
+ "te_pa_di_open_btn": {
+  "en": "Investigate",
+  "ja": "調査"
+ },
+ "te_pa_di_up_btn": {
+  "en": "Raise Priority",
+  "ja": "優先度を上げる"
+ },
+ "te_pa_fv_back_btn": {
+  "en": "Back This Law",
+  "ja": "この法律を支持"
+ },
+ "te_pa_fv_card_sub": {
+  "en": "Favors",
+  "ja": "好意"
+ },
+ "te_pa_fv_down_btn": {
+  "en": "Stand Down",
+  "ja": "撤収"
+ },
+ "te_pa_fv_ease_btn": {
+  "en": "Ease the Cartel",
+  "ja": "カルテルを緩和"
+ },
+ "te_pa_fv_gov_btn": {
+  "en": "Back the Groups in Government",
+  "ja": "政府内の集団を支持"
+ },
+ "te_pa_fv_inv_btn": {
+  "en": "Invest Here",
+  "ja": "ここに投資"
+ },
+ "te_pa_fv_leave_btn": {
+  "en": "Leave Them Be",
+  "ja": "放っておけばいい"
+ },
+ "te_pa_fv_pay_tt": {
+  "en": "It spends the [concept_te_pa_favor] this asks.",
+  "ja": "これが求める[concept_te_pa_favor]を消費します。"
+ },
+ "te_pa_fv_peace_btn": {
+  "en": "Keep the Peace",
+  "ja": "平穏を保つ"
+ },
+ "te_pa_goal_1": {
+  "en": "Cheaper Inputs",
+  "ja": "安価な原料"
+ },
+ "te_pa_goal_2": {
+  "en": "A Protected Market",
+  "ja": "保護された市場"
+ },
+ "te_pa_goal_3": {
+  "en": "Security of Its Assets Abroad",
+  "ja": "海外資産の安全"
+ },
+ "te_pa_goal_4": {
+  "en": "A Friendly Law",
+  "ja": "友好的な法律"
+ },
+ "te_pa_goal_5": {
+  "en": "Dominance",
+  "ja": "支配"
+ },
+ "te_pa_goal_6": {
+  "en": "Labor Peace",
+  "ja": "労使の平和"
+ },
+ "te_pa_goal_7": {
+  "en": "A Technical Lead",
+  "ja": "技術的優位"
+ },
+ "te_pa_goal_8": {
+  "en": "Survival",
+  "ja": "存続"
+ },
+ "te_pa_goal_short_1": {
+  "en": "Cheaper Inputs",
+  "ja": "安価な原料"
+ },
+ "te_pa_goal_short_2": {
+  "en": "Protected Market",
+  "ja": "保護された市場"
+ },
+ "te_pa_goal_short_3": {
+  "en": "Security Abroad",
+  "ja": "海外の安全"
+ },
+ "te_pa_goal_short_4": {
+  "en": "A Friendly Law",
+  "ja": "友好的な法律"
+ },
+ "te_pa_goal_short_5": {
+  "en": "Dominance",
+  "ja": "支配"
+ },
+ "te_pa_goal_short_6": {
+  "en": "Labor Peace",
+  "ja": "労使の平和"
+ },
+ "te_pa_goal_short_7": {
+  "en": "Technical Lead",
+  "ja": "技術的優位"
+ },
+ "te_pa_goal_short_8": {
+  "en": "Survival",
+  "ja": "存続"
+ },
+ "te_pa_holding_cartel": {
+  "en": "Cartel",
+  "ja": "カルテル"
+ },
+ "te_pa_holding_cartel_rents": {
+  "en": "Cartel Rents",
+  "ja": "カルテルの超過利潤"
+ },
+ "te_pa_holding_concession": {
+  "en": "Concession",
+  "ja": "利権"
+ },
+ "te_pa_holding_found": {
+  "en": "Foundation",
+  "ja": "財団"
+ },
+ "te_pa_holding_lab": {
+  "en": "Laboratory",
+  "ja": "研究所"
+ },
+ "te_pa_holding_press": {
+  "en": "Press",
+  "ja": "新聞社"
+ },
+ "te_pa_holding_reg": {
+  "en": "Captured Regulator",
+  "ja": "取り込まれた規制当局"
+ },
+ "te_pa_holding_town": {
+  "en": "Company Town",
+  "ja": "企業城下町"
+ },
+ "te_pa_how_sub_posture": {
+  "en": "Posture",
+  "ja": "姿勢"
+ },
+ "te_pa_k_l_trouble": {
+  "en": "Trouble",
+  "ja": "紛争"
+ },
+ "te_pa_lc_page_title": {
+  "en": "Locals",
+  "ja": "現地住民"
+ },
+ "te_pa_lc_word": {
+  "en": "Local",
+  "ja": "現地"
+ },
+ "te_pa_link_cn": {
+  "en": "[Concept('concept_te_pa_concession','Concessions')]",
+  "ja": "[Concept('concept_te_pa_concession','利権')]"
+ },
+ "te_pa_move_grant_btn": {
+  "en": "Grant",
+  "ja": "付与"
+ },
+ "te_pa_move_refuse_btn": {
+  "en": "No",
+  "ja": "拒否"
+ },
+ "te_pa_move_stand_btn": {
+  "en": "Not Now",
+  "ja": "今はしない"
+ },
+ "te_pa_mv_word": {
+  "en": "Movement",
+  "ja": "運動"
+ },
+ "te_pa_mvmoney_word": {
+  "en": "Money from Firms",
+  "ja": "会社からの資金"
+ },
+ "te_pa_nk_row_arsenal": {
+  "en": "Holding Nuclear Weapons",
+  "ja": "核兵器の保有"
+ },
+ "te_pa_nk_row_disarm": {
+  "en": "Nuclear Disarmament",
+  "ja": "核軍縮"
+ },
+ "te_pa_nk_row_nfu": {
+  "en": "No First Use Doctrine",
+  "ja": "先制不使用ドクトリン"
+ },
+ "te_pa_ofv_afford_hold_tt": {
+  "en": "It holds the Favor this asks",
+  "ja": "これが求める便宜を保有しています"
+ },
+ "te_pa_ofv_arms_btn": {
+  "en": "Lay Down Arms",
+  "ja": "武器を置く"
+ },
+ "te_pa_ofv_back_btn": {
+  "en": "Back This Law",
+  "ja": "この法律を支持"
+ },
+ "te_pa_ofv_calloff_btn": {
+  "en": "Call Off the Strike",
+  "ja": "ストライキを中止"
+ },
+ "te_pa_ofv_down_btn": {
+  "en": "Stand Down",
+  "ja": "撤収"
+ },
+ "te_pa_ofv_gov_btn": {
+  "en": "Back the Groups in Government",
+  "ja": "政府内の集団を支持"
+ },
+ "te_pa_ofv_open_btn": {
+  "en": "Come Into the Open",
+  "ja": "公然と活動"
+ },
+ "te_pa_ofv_pay_hold_tt": {
+  "en": "It spends the Favor this asks.",
+  "ja": "これが求める便宜を消費します。"
+ },
+ "te_pa_ord_btn_high": {
+  "en": "At [Country.MakeScope.ScriptValue('te_pa_ord_suit_high')|0]%",
+  "ja": "[Country.MakeScope.ScriptValue('te_pa_ord_suit_high')|0]%の水準"
+ },
+ "te_pa_ord_btn_low": {
+  "en": "At [Country.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%",
+  "ja": "[Country.MakeScope.ScriptValue('te_pa_ord_suit_low')|0]%の水準"
+ },
+ "te_pa_ord_exempt_btn": {
+  "en": "Exempt",
+  "ja": "適用除外"
+ },
+ "te_pa_ord_follow_btn": {
+  "en": "Follow Orders",
+  "ja": "命令に従う"
+ },
+ "te_pa_org_arch_1": {
+  "en": "Union",
+  "ja": "組合"
+ },
+ "te_pa_org_arch_2": {
+  "en": "Vanguard or paramilitary",
+  "ja": "前衛組織または準軍事組織"
+ },
+ "te_pa_org_arch_3": {
+  "en": "National organization",
+  "ja": "全国組織"
+ },
+ "te_pa_org_arch_4": {
+  "en": "Reform league",
+  "ja": "改革同盟"
+ },
+ "te_pa_org_ask_amnesty": {
+  "en": "an amnesty for its convicted leaders",
+  "ja": "有罪判決を受けた指導者の恩赦"
+ },
+ "te_pa_org_ask_lift": {
+  "en": "an end to its ban",
+  "ja": "禁止の解除"
+ },
+ "te_pa_org_ask_posture": {
+  "en": "an end to the government's restrictions on it",
+  "ja": "政府による規制の撤廃"
+ },
+ "te_pa_org_ask_recog": {
+  "en": "recognition",
+  "ja": "承認"
+ },
+ "te_pa_org_ask_terms": {
+  "en": "terms: an amnesty, and its demands heard",
+  "ja": "条件：恩赦と、要求への耳の傾聴"
+ },
+ "te_pa_org_goal_301": {
+  "en": "Its Demand",
+  "ja": "その要求"
+ },
+ "te_pa_org_goal_302": {
+  "en": "Recognition",
+  "ja": "承認"
+ },
+ "te_pa_org_goal_303": {
+  "en": "Growth",
+  "ja": "成長"
+ },
+ "te_pa_org_goal_304": {
+  "en": "Resistance",
+  "ja": "抵抗"
+ },
+ "te_pa_org_goal_305": {
+  "en": "Power",
+  "ja": "権力"
+ },
+ "te_pa_org_goal_306": {
+  "en": "Labor's Share",
+  "ja": "労働者の取り分"
+ },
+ "te_pa_org_goal_307": {
+  "en": "Autonomy",
+  "ja": "自治"
+ },
+ "te_pa_org_goal_308": {
+  "en": "Defend Its Own",
+  "ja": "身内の防衛"
+ },
+ "te_pa_osa_ban_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_ban')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ban')]を課す"
+ },
+ "te_pa_osa_em_off_btn": {
+  "en": "Lift Emergency Measures",
+  "ja": "非常措置を解除"
+ },
+ "te_pa_osa_em_on_btn": {
+  "en": "Emergency Measures",
+  "ja": "非常措置"
+ },
+ "te_pa_osa_inquiry_btn": {
+  "en": "Open an Inquiry",
+  "ja": "調査を開始"
+ },
+ "te_pa_osa_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_ban')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ban')]を解除"
+ },
+ "te_pa_osa_obar_btn": {
+  "en": "Bar Foreign Funding",
+  "ja": "外国資金の遮断"
+ },
+ "te_pa_osa_prosecute_btn": {
+  "en": "Prosecute",
+  "ja": "訴追"
+ },
+ "te_pa_osa_protect_btn": {
+  "en": "Protect the State",
+  "ja": "国家を守る"
+ },
+ "te_pa_osa_recognize_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_recog')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_recog')]を付与"
+ },
+ "te_pa_osa_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_recog')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_recog')]を撤回"
+ },
+ "te_pa_osa_sweep_btn": {
+  "en": "Sweep",
+  "ja": "一斉摘発"
+ },
+ "te_pa_osa_terms_btn": {
+  "en": "Offer Terms",
+  "ja": "条件を提示"
+ },
+ "te_pa_patronage_word": {
+  "en": "Patronage from Firms",
+  "ja": "会社からの後援"
+ },
+ "te_pa_post_word": {
+  "en": "Trading Post",
+  "ja": "交易所"
+ },
+ "te_pa_posture_favored": {
+  "en": "Favored",
+  "ja": "優遇"
+ },
+ "te_pa_posture_favored_btn": {
+  "en": "Favor",
+  "ja": "優遇する"
+ },
+ "te_pa_posture_restrained": {
+  "en": "Restrained",
+  "ja": "抑制"
+ },
+ "te_pa_posture_restrained_btn": {
+  "en": "Restrain",
+  "ja": "抑制する"
+ },
+ "te_pa_posture_tolerated": {
+  "en": "Tolerated",
+  "ja": "容認"
+ },
+ "te_pa_posture_tolerated_btn": {
+  "en": "Tolerate",
+  "ja": "容認する"
+ },
+ "te_pa_press_heavy_btn": {
+  "en": "Heavy Pressure",
+  "ja": "強い圧力"
+ },
+ "te_pa_press_none_btn": {
+  "en": "No Pressure",
+  "ja": "圧力なし"
+ },
+ "te_pa_press_on_btn": {
+  "en": "Pressure",
+  "ja": "圧力"
+ },
+ "te_pa_ps_sys_against": {
+  "en": "against it,",
+  "ja": "反対側、"
+ },
+ "te_pa_ps_sys_for": {
+  "en": "for it,",
+  "ja": "賛成側、"
+ },
+ "te_pa_ps_sys_head": {
+  "en": "#b Private actors:#!",
+  "ja": "#b 民間勢力：#!"
+ },
+ "te_pa_pv_adm_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_adm')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_adm')]を付与"
+ },
+ "te_pa_pv_adm_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_adm')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_adm')]を撤回"
+ },
+ "te_pa_pv_asm_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_asm')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_asm')]を課す"
+ },
+ "te_pa_pv_asm_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_asm')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_asm')]を解除"
+ },
+ "te_pa_pv_champ_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_champ')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_champ')]を付与"
+ },
+ "te_pa_pv_champ_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_champ')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_champ')]を撤回"
+ },
+ "te_pa_pv_charter_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_charter')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_charter')]を撤回"
+ },
+ "te_pa_pv_dep_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_dep')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_dep')]を付与"
+ },
+ "te_pa_pv_dep_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_dep')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_dep')]を撤回"
+ },
+ "te_pa_pv_excl_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_excl')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_excl')]を付与"
+ },
+ "te_pa_pv_excl_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_excl')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_excl')]を撤回"
+ },
+ "te_pa_pv_ext_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_ext')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ext')]を付与"
+ },
+ "te_pa_pv_ext_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_ext')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ext')]を撤回"
+ },
+ "te_pa_pv_frz_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_frz')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_frz')]を課す"
+ },
+ "te_pa_pv_frz_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_frz')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_frz')]を解除"
+ },
+ "te_pa_pv_fund_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_fund')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_fund')]を付与"
+ },
+ "te_pa_pv_fund_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_fund')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_fund')]を撤回"
+ },
+ "te_pa_pv_gold_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_gold')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_gold')]を課す"
+ },
+ "te_pa_pv_gold_lift_btn": {
+  "en": "Give Up [GetPlayer.GetCustom('te_pa_gen_pv_name_gold')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_gold')]を放棄"
+ },
+ "te_pa_pv_gold_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_gold')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_gold')]を交渉"
+ },
+ "te_pa_pv_inj_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_inj')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_inj')]を課す"
+ },
+ "te_pa_pv_inj_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_inj')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_inj')]を解除"
+ },
+ "te_pa_pv_inj_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_inj')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_inj')]を交渉"
+ },
+ "te_pa_pv_ip_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_ip')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ip')]を課す"
+ },
+ "te_pa_pv_ip_lift_btn": {
+  "en": "End [GetPlayer.GetCustom('te_pa_gen_pv_name_ip')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ip')]を終了"
+ },
+ "te_pa_pv_ip_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_ip')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ip')]を交渉"
+ },
+ "te_pa_pv_lcd_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_lcd')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_lcd')]を課す"
+ },
+ "te_pa_pv_lcd_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_lcd')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_lcd')]を解除"
+ },
+ "te_pa_pv_lcd_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_lcd')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_lcd')]を交渉"
+ },
+ "te_pa_pv_llc_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_llc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_llc')]を付与"
+ },
+ "te_pa_pv_llc_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_llc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_llc')]を撤回"
+ },
+ "te_pa_pv_media_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_media')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_media')]を付与"
+ },
+ "te_pa_pv_media_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_media')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_media')]を撤回"
+ },
+ "te_pa_pv_neu_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]を課す"
+ },
+ "te_pa_pv_neu_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]を解除"
+ },
+ "te_pa_pv_neu_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]を交渉"
+ },
+ "te_pa_pv_ovo_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_ovo')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ovo')]を課す"
+ },
+ "te_pa_pv_ovo_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_ovo')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ovo')]を解除"
+ },
+ "te_pa_pv_ovo_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_ovo')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ovo')]を交渉"
+ },
+ "te_pa_pv_ovs_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_ovs')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ovs')]を課す"
+ },
+ "te_pa_pv_ovs_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_ovs')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ovs')]を解除"
+ },
+ "te_pa_pv_ovs_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_ovs')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ovs')]を交渉"
+ },
+ "te_pa_pv_pat_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_pat')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_pat')]を付与"
+ },
+ "te_pa_pv_pat_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_pat')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_pat')]を撤回"
+ },
+ "te_pa_pv_pob_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_pob')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_pob')]を課す"
+ },
+ "te_pa_pv_pob_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_pob')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_pob')]を解除"
+ },
+ "te_pa_pv_pol_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_pol')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_pol')]を課す"
+ },
+ "te_pa_pv_pol_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_pol')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_pol')]を解除"
+ },
+ "te_pa_pv_proc_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_proc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_proc')]を付与"
+ },
+ "te_pa_pv_proc_revoke_btn": {
+  "en": "Cancel [GetPlayer.GetCustom('te_pa_gen_pv_name_proc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_proc')]を取り消し"
+ },
+ "te_pa_pv_rsg_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_rsg')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rsg')]を付与"
+ },
+ "te_pa_pv_rsg_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_rsg')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rsg')]を撤回"
+ },
+ "te_pa_pv_rsv_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_rsv')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rsv')]を付与"
+ },
+ "te_pa_pv_rsv_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_rsv')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rsv')]を撤回"
+ },
+ "te_pa_pv_scr_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_scr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_scr')]を課す"
+ },
+ "te_pa_pv_scr_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_scr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_scr')]を解除"
+ },
+ "te_pa_pv_scr_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_scr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_scr')]を交渉"
+ },
+ "te_pa_pv_seat_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_seat')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_seat')]を付与"
+ },
+ "te_pa_pv_seat_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_seat')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_seat')]を撤回"
+ },
+ "te_pa_pv_tax_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_tax')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_tax')]を付与"
+ },
+ "te_pa_pv_tax_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_tax')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_tax')]を撤回"
+ },
+ "te_pa_pv_thr_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_thr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_thr')]を課す"
+ },
+ "te_pa_pv_thr_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_thr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_thr')]を解除"
+ },
+ "te_pa_pv_util_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_util')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_util')]を課す"
+ },
+ "te_pa_pv_util_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_util')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_util')]を解除"
+ },
+ "te_pa_pv_util_neg_btn": {
+  "en": "Negotiate [GetPlayer.GetCustom('te_pa_gen_pv_name_util')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_util')]を交渉"
+ },
+ "te_pa_pvg_at_15": {
+  "en": "at fifteen years",
+  "ja": "15年で"
+ },
+ "te_pa_pvg_axis_auth": {
+  "en": "authority",
+  "ja": "権力"
+ },
+ "te_pa_pvg_axis_bur": {
+  "en": "bureaucracy",
+  "ja": "行政力"
+ },
+ "te_pa_pvg_axis_exp": {
+  "en": "a week",
+  "ja": "1週間"
+ },
+ "te_pa_pvg_axis_legit": {
+  "en": "legitimacy",
+  "ja": "正当性"
+ },
+ "te_pa_pvg_entr_tt_a": {
+  "en": "The privilege adds its weight,",
+  "ja": "特権が加える重みは、"
+ },
+ "te_pa_pvg_entr_tt_b": {
+  "en": "at once, which grows to",
+  "ja": "直ちに生じ、次の値まで増大する："
+ },
+ "te_pa_pvg_l_gives_bur": {
+  "en": "Gives",
+  "ja": "付与"
+ },
+ "te_pa_pvg_l_upk_auth": {
+  "en": "Upkeep",
+  "ja": "維持費"
+ },
+ "te_pa_pvg_l_upk_bur": {
+  "en": "Upkeep",
+  "ja": "維持費"
+ },
+ "te_pa_pvg_l_upk_exp": {
+  "en": "Payments to it",
+  "ja": "支払い"
+ },
+ "te_pa_pvg_l_upk_legit": {
+  "en": "Upkeep",
+  "ja": "維持費"
+ },
+ "te_pa_pvg_legit_tt": {
+  "en": "Our laws charge legitimacy for it:",
+  "ja": "我が国の法律では、この維持に正当性を要する："
+ },
+ "te_pa_pvg_nothing_v": {
+  "en": "Nothing",
+  "ja": "なし"
+ },
+ "te_pa_pvg_resent_business": {
+  "en": "The interest groups hostile to business",
+  "ja": "企業に敵対的な利益集団"
+ },
+ "te_pa_pvg_resent_demand": {
+  "en": "The governing groups that oppose its demand",
+  "ja": "その要求に反対する与党の集団"
+ },
+ "te_pa_pvg_rv_15_label": {
+  "en": "After fifteen years:",
+  "ja": "15年後："
+ },
+ "te_pa_pvg_side_liab_bloc": {
+  "en": "A liability on #b [ScriptContainer.GetCustom('te_pa_ca_name')]#!.",
+  "ja": "#b [ScriptContainer.GetCustom('te_pa_ca_name')]#!に対する負担。"
+ },
+ "te_pa_pvg_side_liab_firm": {
+  "en": "A [concept_te_pa_pv_liability] on #b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!.",
+  "ja": "#b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!に対する[concept_te_pa_pv_liability]。"
+ },
+ "te_pa_pvg_side_liab_org": {
+  "en": "A [concept_te_pa_pv_liability] on the #b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!.",
+  "ja": "#b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!に対する[concept_te_pa_pv_liability]。"
+ },
+ "te_pa_pvg_side_priv_bloc": {
+  "en": "A [concept_te_pa_pv_privilege] for #b [ScriptContainer.GetCustom('te_pa_ca_name')]#!.",
+  "ja": "#b [ScriptContainer.GetCustom('te_pa_ca_name')]#!に対する[concept_te_pa_pv_privilege]。"
+ },
+ "te_pa_pvg_side_priv_firm": {
+  "en": "A [concept_te_pa_pv_privilege] for #b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!.",
+  "ja": "#b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!に対する[concept_te_pa_pv_privilege]。"
+ },
+ "te_pa_pvg_side_priv_org": {
+  "en": "A [concept_te_pa_pv_privilege] for the #b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!.",
+  "ja": "#b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!に対する[concept_te_pa_pv_privilege]。"
+ },
+ "te_pa_pvg_status_cov": {
+  "en": "Covert under our laws.",
+  "ja": "我が国の法律の下では秘匿されている。"
+ },
+ "te_pa_pvg_status_held": {
+  "en": "In force. Years held:",
+  "ja": "効力あり。保有年数："
+ },
+ "te_pa_pvg_status_neg": {
+  "en": "[concept_te_pa_pv_negotiated], so it adds nothing to the [concept_te_pa_pv_burden].",
+  "ja": "[concept_te_pa_pv_negotiated]ため、[concept_te_pa_pv_burden]には加算されない。"
+ },
+ "te_pa_pvg_upk_base": {
+  "en": "Its base is",
+  "ja": "基本値は"
+ },
+ "te_pa_pvg_upk_breakdown": {
+  "en": "The laws that change it:",
+  "ja": "これを変える法律："
+ },
+ "te_pa_pvg_upk_bur_a": {
+  "en": "That base is",
+  "ja": "その基本値は"
+ },
+ "te_pa_pvg_upk_bur_b": {
+  "en": "of one institution level here,",
+  "ja": "ここでの制度レベル1段階分に相当し、"
+ },
+ "te_pa_pvg_upk_no_law": {
+  "en": "No law changes it.",
+  "ja": "これを変える法律はない。"
+ },
+ "te_pa_pvg_upk_times": {
+  "en": "and our laws multiply it by",
+  "ja": "我が国の法律により次の倍率がかかる："
+ },
+ "te_pa_pvg_w_and": {
+  "en": "and",
+  "ja": "および"
+ },
+ "te_pa_pvg_w_appr": {
+  "en": "approval",
+  "ja": "支持"
+ },
+ "te_pa_pvg_w_favor": {
+  "en": "Favor",
+  "ja": "好意"
+ },
+ "te_pa_pvg_w_griev": {
+  "en": "Grievance",
+  "ja": "不満"
+ },
+ "te_pa_pvg_weight": {
+  "en": "Weight",
+  "ja": "重み"
+ },
+ "te_pa_pvg_word_held": {
+  "en": "Years:",
+  "ja": "年数："
+ },
+ "te_pa_relief_lift_word": {
+  "en": "Relief Works",
+  "ja": "救済事業"
+ },
+ "te_pa_relief_word": {
+  "en": "Relief Line",
+  "ja": "救済配給"
+ },
+ "te_pa_roster_view_compact": {
+  "en": "Compact",
+  "ja": "簡易"
+ },
+ "te_pa_roster_view_expanded": {
+  "en": "Expanded",
+  "ja": "詳細"
+ },
+ "te_pa_row_conn_tt": {
+  "en": "#b Connections#!\\n$te_pa_row_conn$ of 100.",
+  "ja": "#b コネ#!\\n100中$te_pa_row_conn$。"
+ },
+ "te_pa_row_stand_tt": {
+  "en": "#b Standing#!\\n$te_pa_row_stand$ of 100.",
+  "ja": "#b 地位#!\\n100中$te_pa_row_stand$。"
+ },
+ "te_pa_rx_l_conn": {
+  "en": "Connections",
+  "ja": "コネ"
+ },
+ "te_pa_rx_l_funds": {
+  "en": "Funds",
+  "ja": "資金"
+ },
+ "te_pa_rx_l_fv": {
+  "en": "Favor",
+  "ja": "好意"
+ },
+ "te_pa_rx_l_stand": {
+  "en": "Standing",
+  "ja": "地位"
+ },
+ "te_pa_sa_arbitrate_btn": {
+  "en": "Arbitrate",
+  "ja": "仲裁"
+ },
+ "te_pa_sa_audit_btn": {
+  "en": "Audit the Regulator",
+  "ja": "規制当局を監査"
+ },
+ "te_pa_sa_break_town_btn": {
+  "en": "Break the Town",
+  "ja": "企業城下町を解体"
+ },
+ "te_pa_sa_charter_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_charter')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_charter')]を付与"
+ },
+ "te_pa_sa_close_press_btn": {
+  "en": "Close the Press",
+  "ja": "報道機関を閉鎖"
+ },
+ "te_pa_sa_end_relief_btn": {
+  "en": "End the Relief Line",
+  "ja": "救済配給を終了"
+ },
+ "te_pa_sa_enforce_btn": {
+  "en": "Enforce the Order",
+  "ja": "命令を執行"
+ },
+ "te_pa_sa_inquiry_btn": {
+  "en": "Inquiry",
+  "ja": "調査"
+ },
+ "te_pa_sa_levy_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_levy')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_levy')]を課す"
+ },
+ "te_pa_sa_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_levy')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_levy')]を解除"
+ },
+ "te_pa_sa_suit_btn": {
+  "en": "Bring Suit",
+  "ja": "訴訟を起こす"
+ },
+ "te_pa_sa_troops_btn": {
+  "en": "Send Troops",
+  "ja": "部隊を派遣"
+ },
+ "te_pa_system_name": {
+  "en": "Private Actors",
+  "ja": "民間勢力"
+ },
+ "te_pa_town_harsh_name": {
+  "en": "Company Town (Harsh)",
+  "ja": "企業城下町（過酷）"
+ },
+ "te_pa_un_name_arms_embargo": {
+  "en": "Arms Embargo",
+  "ja": "武器禁輸"
+ },
+ "te_pa_un_name_ceasefire": {
+  "en": "Binding Ceasefire",
+  "ja": "拘束力のある停戦"
+ },
+ "te_pa_un_name_climate": {
+  "en": "Climate Accord",
+  "ja": "気候協定"
+ },
+ "te_pa_un_name_credentials": {
+  "en": "Challenge to a Delegation's Credentials",
+  "ja": "代表団の信任状への異議申し立て"
+ },
+ "te_pa_un_name_cultural_diversity": {
+  "en": "Convention on Cultural Diversity",
+  "ja": "文化多様性条約"
+ },
+ "te_pa_un_name_decolonization": {
+  "en": "Decolonization Resolution",
+  "ja": "脱植民地化決議"
+ },
+ "te_pa_un_name_human_rights": {
+  "en": "Universal Declaration of Human Rights",
+  "ja": "世界人権宣言"
+ },
+ "te_pa_un_name_military_mandate": {
+  "en": "Military Mandate",
+  "ja": "軍事的権限付与"
+ },
+ "te_pa_un_name_npt": {
+  "en": "Non-Proliferation Treaty",
+  "ja": "核兵器不拡散条約"
+ },
+ "te_pa_un_name_nuclear_ban": {
+  "en": "Treaty on the Prohibition of Nuclear Weapons",
+  "ja": "核兵器禁止条約"
+ },
+ "te_pa_un_name_physical_protection": {
+  "en": "Convention on the Physical Protection of Nuclear Material",
+  "ja": "核物質防護条約"
+ },
+ "te_pa_un_name_referendum": {
+  "en": "Self-Determination Referendum",
+  "ja": "民族自決の住民投票"
+ },
+ "te_pa_un_name_refugee": {
+  "en": "Refugee Crisis Response",
+  "ja": "難民危機への対応"
+ },
+ "te_political_commissars_indoctrination": {
+  "en": "Commissar Indoctrination",
+  "ja": "政治委員による教化"
+ },
+ "te_pops_tab_demog": {
+  "en": "Demographics",
+  "ja": "人口統計"
+ },
+ "te_rb_dv_how_n1": {
+  "en": "less farming",
+  "ja": "農業の縮小"
+ },
+ "te_rb_dv_how_n2": {
+  "en": "less industry",
+  "ja": "工業の縮小"
+ },
+ "te_rb_dv_how_n3": {
+  "en": "less town work",
+  "ja": "都市部の仕事の減少"
+ },
+ "te_rb_dv_how_n4": {
+  "en": "fewer slaves",
+  "ja": "奴隷の減少"
+ },
+ "te_rb_dv_how_p1": {
+  "en": "more farming",
+  "ja": "農業の拡大"
+ },
+ "te_rb_dv_how_p2": {
+  "en": "more industry",
+  "ja": "工業の拡大"
+ },
+ "te_rb_dv_how_p3": {
+  "en": "more town work",
+  "ja": "都市部の仕事の増加"
+ },
+ "te_rb_dv_how_p4": {
+  "en": "more slaves",
+  "ja": "奴隷の増加"
+ },
+ "te_rb_dv_how_p5": {
+  "en": "other cultures",
+  "ja": "他の文化"
+ },
+ "te_rb_dv_how_p6": {
+  "en": "other faiths",
+  "ja": "他の信仰"
+ },
+ "te_rb_lb_apg_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_apg')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_apg')]を課す"
+ },
+ "te_rb_lb_apg_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_apg')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_apg')]を解除"
+ },
+ "te_rb_lb_cgr_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_cgr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_cgr')]を課す"
+ },
+ "te_rb_lb_cgr_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_cgr')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_cgr')]を解除"
+ },
+ "te_rb_lb_gfd_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_gfd')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_gfd')]を課す"
+ },
+ "te_rb_lb_gfd_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_gfd')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_gfd')]を解除"
+ },
+ "te_rb_lb_icp_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_icp')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_icp')]を課す"
+ },
+ "te_rb_lb_icp_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_icp')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_icp')]を解除"
+ },
+ "te_rb_lb_rap_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_rap')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rap')]を課す"
+ },
+ "te_rb_lb_rap_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_rap')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rap')]を解除"
+ },
+ "te_rb_lb_rcl_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_rcl')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rcl')]を課す"
+ },
+ "te_rb_lb_rcl_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_rcl')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rcl')]を解除"
+ },
+ "te_rb_lb_rcv_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_rcv')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rcv')]を課す"
+ },
+ "te_rb_lb_rcv_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_rcv')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rcv')]を解除"
+ },
+ "te_rb_lb_ufm_imp_btn": {
+  "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_ufm')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ufm')]を課す"
+ },
+ "te_rb_lb_ufm_lift_btn": {
+  "en": "Lift [GetPlayer.GetCustom('te_pa_gen_pv_name_ufm')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_ufm')]を解除"
+ },
+ "te_rb_pv_blk_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_blk')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_blk')]を付与"
+ },
+ "te_rb_pv_blk_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_blk')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_blk')]を撤回"
+ },
+ "te_rb_pv_fis_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_fis')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_fis')]を付与"
+ },
+ "te_rb_pv_fis_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_fis')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_fis')]を撤回"
+ },
+ "te_rb_pv_hrc_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_hrc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_hrc')]を付与"
+ },
+ "te_rb_pv_hrc_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_hrc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_hrc')]を撤回"
+ },
+ "te_rb_pv_lpc_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_lpc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_lpc')]を付与"
+ },
+ "te_rb_pv_lpc_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_lpc')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_lpc')]を撤回"
+ },
+ "te_rb_pv_min_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_min')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_min')]を付与"
+ },
+ "te_rb_pv_min_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_min')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_min')]を撤回"
+ },
+ "te_rb_pv_rco_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_rco')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rco')]を付与"
+ },
+ "te_rb_pv_rco_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_rco')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_rco')]を撤回"
+ },
+ "te_rb_pv_sez_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_sez')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_sez')]を付与"
+ },
+ "te_rb_pv_sez_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_sez')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_sez')]を撤回"
+ },
+ "te_rb_pv_veto_grant_btn": {
+  "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_veto')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_veto')]を付与"
+ },
+ "te_rb_pv_veto_revoke_btn": {
+  "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_veto')]",
+  "ja": "[GetPlayer.GetCustom('te_pa_gen_pv_name_veto')]を撤回"
+ },
+ "te_rc_technology_embargo": {
+  "en": "Technology Embargo",
+  "ja": "技術禁輸"
+ },
+ "te_seabed_administer_claims": {
+  "en": "Administer Seabed Claims",
+  "ja": "海底権益を管理"
+ },
+ "te_seabed_basin_arctic": {
+  "en": "Arctic",
+  "ja": "北極"
+ },
+ "te_seabed_basin_atlantic": {
+  "en": "Atlantic",
+  "ja": "大西洋"
+ },
+ "te_seabed_basin_indian": {
+  "en": "Indian",
+  "ja": "インド洋"
+ },
+ "te_seabed_basin_pacific": {
+  "en": "Pacific",
+  "ja": "太平洋"
+ },
+ "te_seabed_basin_southern": {
+  "en": "Southern",
+  "ja": "南極"
+ },
+ "te_seabed_basins_header": {
+  "en": "Ocean Basins",
+  "ja": "海盆"
+ },
+ "te_seabed_col_free": {
+  "en": "Free",
+  "ja": "空き"
+ },
+ "te_seabed_local_only": {
+  "en": "Build only on local claims",
+  "ja": "自国の権益内のみ建設可"
+ },
+ "te_seabed_long_haul": {
+  "en": "Long-Haul Seabed Operations",
+  "ja": "遠隔海底事業"
+ },
+ "te_seabed_regime_name_3": {
+  "en": "Scramble",
+  "ja": "争奪戦"
+ },
+ "te_society_tab_ch": {
+  "en": "Hegemony",
+  "ja": "覇権"
+ },
+ "te_sp_tt_e_1930s": {
+  "en": "1930s",
+  "ja": "1930年代"
+ },
+ "te_sp_tt_e_1960s": {
+  "en": "1960s",
+  "ja": "1960年代"
+ },
+ "te_sp_tt_e_1980s": {
+  "en": "1980s",
+  "ja": "1980年代"
+ },
+ "te_sp_tt_e_1990s": {
+  "en": "1990s",
+  "ja": "1990年代"
+ },
+ "te_sp_tt_e_2000s": {
+  "en": "2000s",
+  "ja": "2000年代"
+ },
+ "te_sp_tt_e_2020s": {
+  "en": "2020s",
+  "ja": "2020年代"
+ },
+ "te_sp_tt_e_2030s": {
+  "en": "Near Future",
+  "ja": "近未来"
+ },
+ "te_sp_tt_e_2040s": {
+  "en": "Near Future",
+  "ja": "近未来"
+ },
+ "te_sp_tt_e_2080s": {
+  "en": "Far Future",
+  "ja": "遠い未来"
+ },
+ "te_sp_tt_k_affluent": {
+  "en": "Affluent Street",
+  "ja": "裕福な街並み"
+ },
+ "te_sp_tt_k_boomtown": {
+  "en": "Boomtown",
+  "ja": "新興都市"
+ },
+ "te_sp_tt_k_city": {
+  "en": "City Street",
+  "ja": "市街"
+ },
+ "te_sp_tt_k_cleared_land": {
+  "en": "Cleared Land",
+  "ja": "開拓地"
+ },
+ "te_sp_tt_k_colliery": {
+  "en": "Colliery",
+  "ja": "炭鉱"
+ },
+ "te_sp_tt_k_declining": {
+  "en": "Declining City",
+  "ja": "衰退する都市"
+ },
+ "te_sp_tt_k_devastated": {
+  "en": "Ruins",
+  "ja": "廃墟"
+ },
+ "te_sp_tt_k_divided": {
+  "en": "Divided City",
+  "ja": "分断された都市"
+ },
+ "te_sp_tt_k_farmland": {
+  "en": "Farmland",
+  "ja": "農地"
+ },
+ "te_sp_tt_k_forestry": {
+  "en": "Forestry",
+  "ja": "林業地"
+ },
+ "te_sp_tt_k_harbor": {
+  "en": "Harbor",
+  "ja": "港"
+ },
+ "te_sp_tt_k_housing_blocks": {
+  "en": "Housing Blocks",
+  "ja": "集合住宅団地"
+ },
+ "te_sp_tt_k_industry": {
+  "en": "Industrial City",
+  "ja": "工業都市"
+ },
+ "te_sp_tt_k_land_desert": {
+  "en": "Desert",
+  "ja": "砂漠"
+ },
+ "te_sp_tt_k_land_forest": {
+  "en": "Forest",
+  "ja": "森林"
+ },
+ "te_sp_tt_k_land_hills": {
+  "en": "Hills",
+  "ja": "丘陵"
+ },
+ "te_sp_tt_k_land_jungle": {
+  "en": "Jungle",
+  "ja": "ジャングル"
+ },
+ "te_sp_tt_k_land_mountain": {
+  "en": "Mountains",
+  "ja": "山地"
+ },
+ "te_sp_tt_k_land_plains": {
+  "en": "Plains",
+  "ja": "平原"
+ },
+ "te_sp_tt_k_land_savanna": {
+  "en": "Savanna",
+  "ja": "サバンナ"
+ },
+ "te_sp_tt_k_land_tundra": {
+  "en": "Tundra",
+  "ja": "ツンドラ"
+ },
+ "te_sp_tt_k_land_wetland": {
+  "en": "Wetland",
+  "ja": "湿地"
+ },
+ "te_sp_tt_k_major_port": {
+  "en": "Major Port",
+  "ja": "主要港"
+ },
+ "te_sp_tt_k_megacity": {
+  "en": "Megacity",
+  "ja": "巨大都市"
+ },
+ "te_sp_tt_k_metropolis": {
+  "en": "Metropolis",
+  "ja": "大都会"
+ },
+ "te_sp_tt_k_nuclear": {
+  "en": "After a Nuclear Strike",
+  "ja": "核攻撃後"
+ },
+ "te_sp_tt_k_oil": {
+  "en": "Oil Field",
+  "ja": "油田"
+ },
+ "te_sp_tt_k_open_pit": {
+  "en": "Open-Pit Mine",
+  "ja": "露天掘り鉱山"
+ },
+ "te_sp_tt_k_plantation": {
+  "en": "Plantation",
+  "ja": "プランテーション"
+ },
+ "te_sp_tt_k_poor": {
+  "en": "Poor Street",
+  "ja": "貧しい街並み"
+ },
+ "te_sp_tt_k_ranch": {
+  "en": "Ranch",
+  "ja": "牧場"
+ },
+ "te_sp_tt_k_resort": {
+  "en": "Resort",
+  "ja": "リゾート地"
+ },
+ "te_sp_tt_k_rundown": {
+  "en": "Run-Down Street",
+  "ja": "荒れた街並み"
+ },
+ "te_sp_tt_k_smog": {
+  "en": "City in Smog",
+  "ja": "スモッグに覆われた都市"
+ },
+ "te_sp_tt_k_town": {
+  "en": "Town",
+  "ja": "町"
+ },
+ "te_sp_tt_terrain_docks": {
+  "en": "Terrain: port, set by the game.",
+  "ja": "地形：港。ゲームにより設定。"
+ },
+ "te_sp_tt_terrain_mining": {
+  "en": "Terrain: mining, set by the game.",
+  "ja": "地形：鉱山。ゲームにより設定。"
+ },
+ "te_sp_tt_why_cleared_land": {
+  "en": "The game gives this state cleared land terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に開拓地の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_devastated": {
+  "en": "Its [concept_devastation] is #v [State.MakeScope.ScriptValue('te_state_picture_k_ruins')|%0]#! or more.",
+  "ja": "その[concept_devastation]が#v [State.MakeScope.ScriptValue('te_state_picture_k_ruins')|%0]#!以上である。"
+ },
+ "te_sp_tt_why_farmland": {
+  "en": "The game gives this state farmland terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に農地の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_forestry": {
+  "en": "The game gives this state forestry terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に林業地の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_harbor": {
+  "en": "The game gives this state port terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に港の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_housing_blocks": {
+  "en": "[State.GetOwner.GetName] runs a $law_command_economy$ and has researched $prefabricated_construction$.",
+  "ja": "[State.GetOwner.GetName]は$law_command_economy$を敷いており、$prefabricated_construction$を研究済みである。"
+ },
+ "te_sp_tt_why_land_desert": {
+  "en": "The game gives this state desert terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に砂漠の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_land_forest": {
+  "en": "The game gives this state forest terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に森林の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_land_hills": {
+  "en": "The game gives this state hills terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に丘陵の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_land_jungle": {
+  "en": "The game gives this state jungle terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州にジャングルの地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_land_mountain": {
+  "en": "The game gives this state mountain terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に山地の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_land_plains": {
+  "en": "The game gives this state plains terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に平原の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_land_savanna": {
+  "en": "The game gives this state savanna terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州にサバンナの地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_land_tundra": {
+  "en": "The game gives this state tundra terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州にツンドラの地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_land_wetland": {
+  "en": "The game gives this state wetland terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に湿地の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_open_pit": {
+  "en": "The game gives this state mining terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に鉱山の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_plantation": {
+  "en": "The game gives this state plantation terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州にプランテーションの地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_ranch": {
+  "en": "The game gives this state pasture terrain. $te_sp_tt_land_city$",
+  "ja": "ゲームはこの州に牧草地の地形を割り当てています。$te_sp_tt_land_city$"
+ },
+ "te_sp_tt_why_smog": {
+  "en": "Its region's [concept_pollution_impact] is #v [State.MakeScope.ScriptValue('te_state_picture_k_smog_share')|%0]#! or more.",
+  "ja": "その地域の[concept_pollution_impact]が#v [State.MakeScope.ScriptValue('te_state_picture_k_smog_share')|%0]#!以上である。"
+ },
+ "te_state_climate_comfort_none": {
+  "en": "#v None#!",
+  "ja": "#v なし#!"
+ },
+ "te_state_pa_lc_btn": {
+  "en": "Open a Local Here",
+  "ja": "ここに支部を開設"
+ },
+ "te_systems_window_title": {
+  "en": "Timeline Extended",
+  "ja": "Timeline Extended"
+ },
+ "te_window_tab_colonial_empire": {
+  "en": "Colonial Empire",
+  "ja": "植民地帝国"
+ },
+ "te_window_tab_grand_monuments": {
+  "en": "Grand Monuments",
+  "ja": "大記念碑"
+ },
+ "te_window_tab_nation": {
+  "en": "Nation",
+  "ja": "国家"
+ },
+ "te_window_tab_national_politics": {
+  "en": "National Politics",
+  "ja": "国内政治"
+ },
+ "te_window_tab_power_grids": {
+  "en": "Power Grids",
+  "ja": "電力網"
+ },
+ "te_window_tab_seabed": {
+  "en": "Seabed",
+  "ja": "海底"
+ },
+ "te_window_tab_space_race": {
+  "en": "Space Race",
+  "ja": "宇宙開発競争"
+ },
+ "too_much_private_construction": {
+  "en": "Excess [concept_private_construction]",
+  "ja": "[concept_private_construction]の過剰"
+ },
+ "trade_embargo_suffered_modifier": {
+  "en": "Trade Embargo",
+  "ja": "貿易禁輸"
+ },
+ "un_arms_control_participant_modifier": {
+  "en": "Arms Control Participant",
+  "ja": "軍備管理への参加"
+ },
+ "un_bloc_vacuum_modifier": {
+  "en": "Vacuum of World Order",
+  "ja": "世界秩序の空白"
+ },
+ "un_champion_order_cost": {
+  "en": "Champion International Order",
+  "ja": "国際秩序の擁護"
+ },
+ "un_decolonization_pressure_modifier": {
+  "en": "Decolonization Declaration: International Pressure",
+  "ja": "脱植民地化宣言：国際的圧力"
+ },
+ "un_dissolution_vacuum_modifier": {
+  "en": "The UN Has Fallen",
+  "ja": "国連の崩壊"
+ },
+ "un_hist_chart_auth_title": {
+  "en": "UN Authority",
+  "ja": "国連の権威"
+ },
+ "un_hist_chart_target_title": {
+  "en": "Where Authority Was Heading",
+  "ja": "権威が向かっていた先"
+ },
+ "un_human_rights_champion_modifier": {
+  "en": "Human Rights Champion",
+  "ja": "人権の擁護者"
+ },
+ "un_peacekeeping_contributor_cost": {
+  "en": "Peacekeeping Contribution Expenses",
+  "ja": "平和維持活動の拠出費用"
+ },
+ "un_peacekeeping_contributor_modifier": {
+  "en": "[concept_un_peacekeeping] Contributor",
+  "ja": "[concept_un_peacekeeping]への貢献国"
+ },
+ "un_standing_disgraced_modifier": {
+  "en": "International Standing: Disgraced",
+  "ja": "国際的地位：失墜"
+ },
+ "un_standing_exemplary_modifier": {
+  "en": "International Standing: Exemplary",
+  "ja": "国際的地位：模範"
+ },
+ "un_standing_poor_modifier": {
+  "en": "International Standing: Poor",
+  "ja": "国際的地位：低い"
+ },
+ "un_standing_respected_modifier": {
+  "en": "International Standing: Respected",
+  "ja": "国際的地位：尊敬"
+ },
+ "un_tariff_retaliation_modifier": {
+  "en": "Targeted by Unilateral Tariffs",
+  "ja": "一方的関税の標的"
+ },
+ "un_trade_deal_bilateral_modifier": {
+  "en": "Bilateral Trade Agreement",
+  "ja": "二国間貿易協定"
+ },
+ "un_undermine_order_cost": {
+  "en": "Undermine International Order",
+  "ja": "国際秩序の切り崩し"
+ },
+ "war_goal_te_seize_strait_type_name": {
+  "en": "Seize Strait",
+  "ja": "海峡の奪取"
+ },
+ "war_goal_te_un_mandate_restore_state_type_name": {
+  "en": "Authorized Restoration",
+  "ja": "認可された復古"
+ }
+}

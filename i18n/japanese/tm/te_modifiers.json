@@ -1,0 +1,126 @@
+{
+ "country_colonial_stability_drift_add": {
+  "en": "[concept_colonial_stability] Drift",
+  "ja": "[concept_colonial_stability]の漂流"
+ },
+ "country_covert_defense_economic_add": {
+  "en": "Economic Covert Defense",
+  "ja": "経済面の秘密工作防御"
+ },
+ "country_covert_defense_ideological_add": {
+  "en": "Ideological Covert Defense",
+  "ja": "思想面の秘密工作防御"
+ },
+ "country_covert_defense_military_add": {
+  "en": "Military Covert Defense",
+  "ja": "軍事面の秘密工作防御"
+ },
+ "country_covert_operation_efficiency_mult": {
+  "en": "Covert Operation Efficiency",
+  "ja": "秘密工作の効率"
+ },
+ "country_cultural_hegemony_art_mult": {
+  "en": "Cultural Pull from Art",
+  "ja": "芸術による文化的引力"
+ },
+ "country_culture_merge_speed_mult": {
+  "en": "Culture Merge Speed",
+  "ja": "文化統合の速度"
+ },
+ "country_inflation_anchoring_add": {
+  "en": "Inflation Anchoring",
+  "ja": "インフレ期待の固定"
+ },
+ "country_inflation_pressure_add": {
+  "en": "Price Pressure",
+  "ja": "物価上昇圧力"
+ },
+ "country_nd_k_ratio_add": {
+  "en": "Counterforce Ratio",
+  "ja": "対兵力比"
+ },
+ "country_org_exposure_add": {
+  "en": "Chance of Exposing Organizations’ Secrets",
+  "ja": "組織の秘密が露見する確率"
+ },
+ "country_risk_premium_add": {
+  "en": "Risk Premium",
+  "ja": "リスクプレミアム"
+ },
+ "country_sol_expectations_lower_offset_add": {
+  "en": "[concept_sol_expectations] [concept_lower_strata] Offset",
+  "ja": "[concept_sol_expectations]の[concept_lower_strata]相殺"
+ },
+ "country_space_race_progress_mult": {
+  "en": "[concept_space_race] Progress",
+  "ja": "[concept_space_race]の進捗"
+ },
+ "country_space_race_risk_mult": {
+  "en": "[concept_space_race] Failure Risk",
+  "ja": "[concept_space_race]の失敗リスク"
+ },
+ "country_un_authority_target_add": {
+  "en": "UN Authority Target",
+  "ja": "国連の権威の目標値"
+ },
+ "country_wage_pressure_add": {
+  "en": "Wage Pressure",
+  "ja": "賃金上昇圧力"
+ },
+ "goods_output_tourism_mult": {
+  "en": "Building @tourism! [concept_tourism_output]",
+  "ja": "施設の@tourism![concept_tourism_output]"
+ },
+ "goods_trade_advantage_fine_art_mult": {
+  "en": "[concept_trade_advantage] for [GetGoods('fine_art').GetName]",
+  "ja": "[GetGoods('fine_art').GetName]の[concept_trade_advantage]"
+ },
+ "state_arable_land_mult": {
+  "en": "Arable Land",
+  "ja": "耕作地"
+ },
+ "state_birth_limit_relief_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Rural Exemption from the Birth Limit[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]出生制限の農村免除[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_desired_fertility_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Desired Family Size[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]希望する家族の規模[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_fertility_means_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Fertility Control[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]出生抑制手段[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_maternal_mortality_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Maternal Deaths[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]妊産婦死亡[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_means_literacy_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Planning Knowledge[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]家族計画の知識[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_medical_diffusion_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Spread of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]医療の普及[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_medicine_reach_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]医療の到達範囲[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_migration_crowding_density_mult": {
+  "en": "[concept_migration_crowding] Tolerance",
+  "ja": "[concept_migration_crowding]への許容度"
+ },
+ "state_sex_ratio_at_birth_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]出生時の女児100人あたりの男児数[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_sr_space_personnel_add": {
+  "en": "Space Forces Personnel",
+  "ja": "宇宙軍の人員"
+ },
+ "state_urban_fertility_relief_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]都市部の家族向け住宅[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ }
+}

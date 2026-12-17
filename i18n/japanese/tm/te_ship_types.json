@@ -1,0 +1,70 @@
+{
+ "ship_type_amphibious_assault_ship": {
+  "en": "Amphibious Assault Ship",
+  "ja": "強襲揚陸艦"
+ },
+ "ship_type_antimatter_battleship": {
+  "en": "Antimatter Battleship",
+  "ja": "反物質戦艦"
+ },
+ "ship_type_arsenal_ship": {
+  "en": "Arsenal Ship",
+  "ja": "アーセナルシップ"
+ },
+ "ship_type_asw_destroyer": {
+  "en": "ASW Destroyer",
+  "ja": "対潜駆逐艦"
+ },
+ "ship_type_autonomous_swarm_submarine": {
+  "en": "Autonomous Swarm Submarine",
+  "ja": "自律型群体潜水艦"
+ },
+ "ship_type_expeditionary_sea_base": {
+  "en": "Expeditionary Sea Base",
+  "ja": "遠征海上基地"
+ },
+ "ship_type_fleet_carrier": {
+  "en": "Fleet Carrier",
+  "ja": "艦隊型空母"
+ },
+ "ship_type_guided_missile_ship": {
+  "en": "Guided Missile Ship",
+  "ja": "ミサイル艦"
+ },
+ "ship_type_hypersonic_missile_platform": {
+  "en": "Hypersonic Missile Platform",
+  "ja": "極超音速ミサイルプラットフォーム"
+ },
+ "ship_type_networked_air_defense_cruiser": {
+  "en": "Networked Air Defense Cruiser",
+  "ja": "ネットワーク防空巡洋艦"
+ },
+ "ship_type_nuclear_submarine": {
+  "en": "Nuclear Submarine",
+  "ja": "原子力潜水艦"
+ },
+ "ship_type_nuclear_supercarrier": {
+  "en": "Nuclear Supercarrier",
+  "ja": "原子力超大型空母"
+ },
+ "ship_type_orbital_support_amphibious_mothership": {
+  "en": "Orbital Support Mothership",
+  "ja": "軌道支援母艦"
+ },
+ "ship_type_pulsed_laser_escort": {
+  "en": "Pulsed Laser Escort",
+  "ja": "パルスレーザー護衛艦"
+ },
+ "ship_type_stealth_attack_submarine": {
+  "en": "Stealth Attack Submarine",
+  "ja": "ステルス攻撃潜水艦"
+ },
+ "ship_type_stealth_battlecruiser": {
+  "en": "Stealth Battlecruiser",
+  "ja": "ステルス巡洋戦艦"
+ },
+ "ship_type_swarm_coordination_vessel": {
+  "en": "Swarm Coordination Vessel",
+  "ja": "群体統制艦"
+ }
+}

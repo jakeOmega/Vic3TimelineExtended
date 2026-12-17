@@ -1,0 +1,342 @@
+{
+ "POP_BROWSER": {
+  "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
+  "ja": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]国家情報"
+ },
+ "WARGOAL_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoal.GetTarget.GetName][AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]",
+  "ja": "[WarGoal.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoal.GetHolder.IsLocalPlayer, 'YOU'))]が[WarGoal.GetTarget.GetName]を標的とする[AddLocalizationIf(WarGoal.HoldsArticle, 'TE_WARGOAL_ARTICLE_COMPANY')]"
+ },
+ "WAR_GOAL_DRAFT_SUBHEADER_HOLDER_AND_TARGET": {
+  "en": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))] targeting [WarGoalDraft.GetTarget.GetName][AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]",
+  "ja": "[WarGoalDraft.GetHolder.GetName][ConcatIfNeitherEmpty(' ', AddLocalizationIf(WarGoalDraft.GetHolder.IsLocalPlayer, 'YOU'))]が[WarGoalDraft.GetTarget.GetName]を標的とする[AddLocalizationIf(WarGoalDraft.HoldsArticle, 'TE_WAR_GOAL_DRAFT_ARTICLE_COMPANY')]"
+ },
+ "building_art_academy": {
+  "en": "Creative Industry",
+  "ja": "創造産業"
+ },
+ "building_chemical_plant": {
+  "en": "Chemical Plants",
+  "ja": "化学プラント"
+ },
+ "building_electrics_industry": {
+  "en": "Wired Telecommunications Industries",
+  "ja": "有線通信産業"
+ },
+ "building_synthetics_plant": {
+  "en": "Synthetic Dyes Industries",
+  "ja": "合成染料産業"
+ },
+ "coal": {
+  "en": "Energy and Carbon Minerals",
+  "ja": "エネルギー・炭素鉱物"
+ },
+ "company_basic_electrics": {
+  "en": "Telecommunications",
+  "ja": "通信"
+ },
+ "company_basic_electrics_dynamic_name_tag_plural": {
+  "en": "Telecommunications",
+  "ja": "通信"
+ },
+ "company_basic_electrics_dynamic_name_tag_singular": {
+  "en": "Telecommunication",
+  "ja": "通信"
+ },
+ "concept_harvest_condition": {
+  "en": "Local Condition",
+  "ja": "地域の状況"
+ },
+ "concept_harvest_condition_intensity": {
+  "en": "Intensity",
+  "ja": "強度"
+ },
+ "concept_harvest_conditions": {
+  "en": "Local Conditions",
+  "ja": "地域の状況"
+ },
+ "copper": {
+  "en": "Conductive Metals",
+  "ja": "導電性金属"
+ },
+ "country_institution_cost_institution_home_affairs_mult": {
+  "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_home_affairs').GetName]",
+  "ja": "[GetInstitutionType('institution_home_affairs').GetName]の@bur![Nbsp][concept_bureaucracy]コスト"
+ },
+ "cultural_erasure": {
+  "en": "Latent Hostility",
+  "ja": "潜在的敵意"
+ },
+ "fertilizer": {
+  "en": "Chemicals",
+  "ja": "化学薬品"
+ },
+ "fine_art": {
+  "en": "Art and Entertainment",
+  "ja": "芸術・娯楽"
+ },
+ "glass": {
+  "en": "Glass and Plastics",
+  "ja": "ガラス・プラスチック"
+ },
+ "goods_input_coal_add": {
+  "en": "@coal! $coal$ input",
+  "ja": "@coal! $coal$投入"
+ },
+ "goods_input_copper_add": {
+  "en": "@copper! $copper$ input",
+  "ja": "@copper! $copper$投入"
+ },
+ "goods_input_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Input",
+  "ja": "@fertilizer! $fertilizer$投入"
+ },
+ "goods_input_glass_add": {
+  "en": "@glass! $glass$ input",
+  "ja": "@glass! $glass$投入"
+ },
+ "goods_input_iron_add": {
+  "en": "@iron! $iron$ input",
+  "ja": "@iron! $iron$投入"
+ },
+ "goods_input_lead_add": {
+  "en": "@lead! $lead$ input",
+  "ja": "@lead! $lead$投入"
+ },
+ "goods_input_opium_add": {
+  "en": "@opium! $opium$ input",
+  "ja": "@opium! $opium$投入"
+ },
+ "goods_input_radios_add": {
+  "en": "@radios! $radios$ input",
+  "ja": "@radios! $radios$投入"
+ },
+ "goods_input_radios_mult": {
+  "en": "@radios![Nbsp]$radios$ input",
+  "ja": "@radios![Nbsp]$radios$投入"
+ },
+ "goods_input_sulfur_add": {
+  "en": "@sulfur! $sulfur$ input",
+  "ja": "@sulfur! $sulfur$投入"
+ },
+ "goods_input_telephones_add": {
+  "en": "@telephones! $telephones$ input",
+  "ja": "@telephones! $telephones$投入"
+ },
+ "goods_input_transportation_add": {
+  "en": "@transportation! $transportation$ input",
+  "ja": "@transportation! $transportation$投入"
+ },
+ "goods_output_coal_add": {
+  "en": "@coal! $coal$ output",
+  "ja": "@coal! $coal$産出"
+ },
+ "goods_output_copper_add": {
+  "en": "@copper! $copper$ output",
+  "ja": "@copper! $copper$産出"
+ },
+ "goods_output_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Output",
+  "ja": "@fertilizer! $fertilizer$産出"
+ },
+ "goods_output_fertilizer_mult": {
+  "en": "Building @fertilizer! $fertilizer$ output",
+  "ja": "施設の@fertilizer! $fertilizer$産出"
+ },
+ "goods_output_fine_art_add": {
+  "en": "@fine_art! $fine_art$ output",
+  "ja": "@fine_art! $fine_art$産出"
+ },
+ "goods_output_fine_art_mult": {
+  "en": "Building @fine_art! $fine_art$ output",
+  "ja": "施設の@fine_art! $fine_art$産出"
+ },
+ "goods_output_glass_add": {
+  "en": "@glass! $glass$ output",
+  "ja": "@glass! $glass$産出"
+ },
+ "goods_output_iron_add": {
+  "en": "@iron! $iron$ output",
+  "ja": "@iron! $iron$産出"
+ },
+ "goods_output_lead_add": {
+  "en": "@lead! $lead$ output",
+  "ja": "@lead! $lead$産出"
+ },
+ "goods_output_opium_add": {
+  "en": "@opium! $opium$ output",
+  "ja": "@opium! $opium$産出"
+ },
+ "goods_output_radios_add": {
+  "en": "@radios! $radios$ output",
+  "ja": "@radios! $radios$産出"
+ },
+ "goods_output_radios_mult": {
+  "en": "Building @radios! $radios$ output",
+  "ja": "施設の@radios! $radios$産出"
+ },
+ "goods_output_sulfur_add": {
+  "en": "@sulfur! $sulfur$ output",
+  "ja": "@sulfur! $sulfur$産出"
+ },
+ "goods_output_telephones_add": {
+  "en": "@telephones! $telephones$ output",
+  "ja": "@telephones! $telephones$産出"
+ },
+ "goods_output_transportation_add": {
+  "en": "@transportation! $transportation$ output",
+  "ja": "@transportation! $transportation$産出"
+ },
+ "institution_health_system": {
+  "en": "Ministry of Health",
+  "ja": "保健省"
+ },
+ "institution_police": {
+  "en": "Ministry of Public Safety",
+  "ja": "公安省"
+ },
+ "institution_schools": {
+  "en": "Ministry of Education",
+  "ja": "教育省"
+ },
+ "iron": {
+  "en": "Structural Metals",
+  "ja": "構造用金属"
+ },
+ "law_cultural_exclusion": {
+  "en": "Assimilatory Citizenship",
+  "ja": "同化型市民権"
+ },
+ "law_ethnostate": {
+  "en": "Ancestral Citizenship",
+  "ja": "血統市民権"
+ },
+ "law_multicultural": {
+  "en": "Universal Citizenship",
+  "ja": "普遍的市民権"
+ },
+ "law_national_supremacy": {
+  "en": "Cultural Citizenship",
+  "ja": "文化的市民権"
+ },
+ "law_racial_segregation": {
+  "en": "Racialized Citizenship",
+  "ja": "人種化市民権"
+ },
+ "law_subjecthood": {
+  "en": "Sovereign Subjecthood",
+  "ja": "主権的臣民性"
+ },
+ "lead": {
+  "en": "Base Metals",
+  "ja": "卑金属"
+ },
+ "no_veterancy": {
+  "en": "Recruit",
+  "ja": "新兵"
+ },
+ "opium": {
+  "en": "Drugs",
+  "ja": "薬物"
+ },
+ "pm_artificial_fertilizers": {
+  "en": "Basic Chemical Production",
+  "ja": "基礎化学生産"
+ },
+ "pm_film_art": {
+  "en": "Moving Pictures",
+  "ja": "映画"
+ },
+ "pm_improved_fertilizer": {
+  "en": "Refined Chemical Processes",
+  "ja": "精製化学工程"
+ },
+ "pm_nitrogen_fixation": {
+  "en": "Synthetic Nitrogen Production",
+  "ja": "合成窒素生産"
+ },
+ "pm_no_maintenance": {
+  "en": "No Maintenance",
+  "ja": "保守なし"
+ },
+ "pm_photographic_art": {
+  "en": "Photography",
+  "ja": "写真"
+ },
+ "pmg_fencing": {
+  "en": "Herd Management",
+  "ja": "家畜管理"
+ },
+ "pmg_fertilizer_production": {
+  "en": "Chemicals Production",
+  "ja": "化学薬品生産"
+ },
+ "pmg_passenger_trains": {
+  "en": "Rolling Stock",
+  "ja": "鉄道車両"
+ },
+ "prestige_good_brunn_type_engines": {
+  "en": "High-Performance Engines",
+  "ja": "高性能エンジン"
+ },
+ "prestige_good_generic_fertilizer": {
+  "en": "Specialty Reagents",
+  "ja": "特殊試薬"
+ },
+ "prestige_good_generic_opium": {
+  "en": "Potent Formulations",
+  "ja": "強力製剤"
+ },
+ "prestige_good_radiola_radios": {
+  "en": "Precision Wireless Gear",
+  "ja": "精密無線機器"
+ },
+ "radios": {
+  "en": "Wireless Telecommunication Gear",
+  "ja": "無線通信機器"
+ },
+ "second_rate_citizen": {
+  "en": "Provisional Acceptance",
+  "ja": "暫定的受容"
+ },
+ "setting_free_construction_scaled_player_exemption": {
+  "en": "No Effect",
+  "ja": "効果なし"
+ },
+ "stockpile_navy_requirement_coal_add": {
+  "en": "Navy @coal! $coal$ Consumption",
+  "ja": "海軍の@coal! $coal$消費"
+ },
+ "sulfur": {
+  "en": "Chemical and Industrial Minerals",
+  "ja": "化学・工業鉱物"
+ },
+ "telephones": {
+  "en": "Wired Telecommunication Gear",
+  "ja": "有線通信機器"
+ },
+ "veterancy0": {
+  "en": "Green",
+  "ja": "未熟"
+ },
+ "veterancy1": {
+  "en": "Regular",
+  "ja": "正規"
+ },
+ "veterancy2": {
+  "en": "Disciplined",
+  "ja": "規律"
+ },
+ "veterancy3": {
+  "en": "Hardened",
+  "ja": "鍛えられた"
+ },
+ "veterancy4": {
+  "en": "Seasoned",
+  "ja": "熟練"
+ },
+ "war_goal_treaty_article_type_name": {
+  "en": "Treaty Enforcement",
+  "ja": "条約の履行"
+ }
+}

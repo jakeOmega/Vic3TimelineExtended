@@ -1,0 +1,90 @@
+{
+ "je_tax_code": {
+  "en": "Tax Code",
+  "ja": "税法典"
+ },
+ "law_te_tax_code": {
+  "en": "Legislated Tax Code",
+  "ja": "制定された税法典"
+ },
+ "rule_te_tax_code_rule": {
+  "en": "Legislated Tax Code",
+  "ja": "税法典の法定化"
+ },
+ "te_tax_est_ch_consumption": {
+  "en": "Consumption",
+  "ja": "消費"
+ },
+ "te_tax_est_ch_dividends": {
+  "en": "Dividends",
+  "ja": "配当"
+ },
+ "te_tax_est_ch_income": {
+  "en": "Income",
+  "ja": "所得"
+ },
+ "te_tax_est_ch_poll": {
+  "en": "Poll",
+  "ja": "人頭"
+ },
+ "te_tax_ig_fisc": {
+  "en": "State of the Budget",
+  "ja": "財政状況"
+ },
+ "te_tax_ig_gov": {
+  "en": "In Government",
+  "ja": "政府内"
+ },
+ "te_tax_ig_ideo": {
+  "en": "Views on Taxation",
+  "ja": "課税への見解"
+ },
+ "te_tax_ig_mat": {
+  "en": "Cost to Members",
+  "ja": "構成員の負担"
+ },
+ "te_tax_ig_prom": {
+  "en": "Promises",
+  "ja": "公約"
+ },
+ "te_tax_ig_trust": {
+  "en": "Trust",
+  "ja": "信頼"
+ },
+ "te_tax_inst_cons": {
+  "en": "Consumption Tax",
+  "ja": "消費税"
+ },
+ "te_tax_inst_div": {
+  "en": "Dividend Tax",
+  "ja": "配当税"
+ },
+ "te_tax_inst_head": {
+  "en": "Head Tax",
+  "ja": "人頭税"
+ },
+ "te_tax_inst_land": {
+  "en": "Rural Assessment",
+  "ja": "農村査定"
+ },
+ "te_tax_inst_wage": {
+  "en": "Wage Tax",
+  "ja": "賃金税"
+ },
+ "te_tax_pol_force": {
+  "en": "Force Through",
+  "ja": "強行採決"
+ },
+ "te_tax_rv_relief_benefit": {
+  "en": "Benefits",
+  "ja": "給付"
+ },
+ "te_tax_rv_relief_forgoes": {
+  "en": "Forgoes",
+  "ja": "放棄"
+ },
+ "te_tax_tab": {
+  "en": "Tax Code",
+  "ja": "税法典"
+ }
+}
