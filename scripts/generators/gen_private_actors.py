@@ -7268,8 +7268,8 @@ def _pv_row(label: str, value: str, tip: str | None = None, visible: str | None 
 # would charge now, through te_pa_resent_<tag>_ig_sgui / _any_sgui (te_pa_sguis.txt). An organization's Demand's
 # opponents are read in government alone, as te_pa_gen_pv_resent_refresh charges them.
 _PV_RESENT_LIVE = {
-    "demand_hostile": ("dem", "GetPlayer.AccessInterestGroupsInGovernment", True),
-    "te_pa_gen_ig_business_hostile": ("biz", "GetPlayer.AccessAllInterestGroups", False),
+    "demand_hostile": ("dem", "AccessPlayer.AccessInterestGroupsInGovernment", True),
+    "te_pa_gen_ig_business_hostile": ("biz", "AccessPlayer.AccessAllInterestGroups", False),
 }
 
 
