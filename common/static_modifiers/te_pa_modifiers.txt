@@ -300,6 +300,25 @@ te_pa_org_backlash = {
 	political_movement_radicalism_add = 0.05
 }
 
+# The movement link (the owner, 2026-12-17; te_pa_org_link_effects.txt, whose te_pa_org_link_quarter is the one refresh
+# site of all three, on the movement at the organization's quarter, dropped by te_pa_org_link_clear):
+# - te_pa_org_mobilize: its organization lifts the movement's activism toward its stage's floor, 1 point a unit, at a
+#   literal multiplier of 2 to 40 (te_pa_org_mob_apply's rungs).
+# - te_pa_org_restrain: an open organization holds back a movement past its stage's ceiling, 2 to 14 points.
+# - te_pa_org_drive: the recruitment drive, +2.5% attraction a unit, 1 to 9 units.
+te_pa_org_mobilize = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = 0.01
+}
+te_pa_org_restrain = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_radicalism_add = -0.01
+}
+te_pa_org_drive = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.025
+}
+
 # Organizations A2a (§ 10.3): a Union's strike at a firm's seat, on the state for six months (te_pa_st_strike_until), at
 # a multiplier of the Union's reach (0.2 to 1.5: -0.01 to -0.075 throughput), removed and re-added by the state pulse
 # (te_pa_orgv_strike_state_monthly, its one refresh site) and removed when its mark ends. Two copies of one effect, for

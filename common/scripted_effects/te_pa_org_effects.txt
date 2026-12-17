@@ -258,6 +258,9 @@ te_pa_org_quarter = {
 	}
 	# A1b (§ 21.9): the movement's untimed modifiers kept to their stamps, their one refresh site (te_pa_osa_quarter).
 	te_pa_osa_quarter = yes
+	# The movement link (2026-12-17): its mobilization of its movement's activism and its recruitment drive
+	# (te_pa_org_link_effects.txt).
+	te_pa_org_link_quarter = yes
 }
 
 # Political movement scope, an organization. Militancy (§ 8.1): each term from its value onto the record, in
@@ -1082,7 +1085,19 @@ te_pa_org_row_copy = {
 		save_scope_value_as = { name = te_pa_r_line_up_now value = te_pa_org_line_up_value }
 		save_scope_value_as = { name = te_pa_r_line_down_now value = te_pa_org_line_down_value }
 		save_scope_value_as = { name = te_pa_r_mil_raw_now value = te_pa_org_mil_raw }
+		# the movement link (te_pa_org_link_values.txt): its movement's activism now, the band its stage pulls it into,
+		# and what its open body's next point costs by it
+		save_scope_value_as = { name = te_pa_r_mv_act_now value = te_pa_org_link_act_value }
+		save_scope_value_as = { name = te_pa_r_mob_floor_now value = te_pa_org_mob_floor_value }
+		save_scope_value_as = { name = te_pa_r_mob_ceil_now value = te_pa_org_mob_ceil_value }
+		save_scope_value_as = { name = te_pa_r_vol_now value = te_pa_org_vol_value }
 	}
+	set_variable = { name = te_pa_r_mv_act value = scope:te_pa_r_mv_act_now }
+	set_variable = { name = te_pa_r_mob_floor value = scope:te_pa_r_mob_floor_now }
+	set_variable = { name = te_pa_r_mob_ceil value = scope:te_pa_r_mob_ceil_now }
+	set_variable = { name = te_pa_r_vol value = scope:te_pa_r_vol_now }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_mob_m TO = te_pa_r_mob }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_drive_m TO = te_pa_r_drive }
 	set_variable = { name = te_pa_r_mvn value = scope:te_pa_r_mvn_now }
 	set_variable = { name = te_pa_r_oarch value = scope:te_pa_r_oarch_now }
 	# Slice C (§ 12.2, § 21.10): a National organization's people, its movement's own culture or religion, copied for

@@ -573,6 +573,9 @@ MA_DERIVED_FIELDS: tuple = (
     # its holdings' ceiling, upkeep, state, price, starting strength and trend (the strength module's step and trend,
     # at each quarter)
     "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
+    # the movement link (2026-12-17): its mobilization's term and its drive's rung, placed afresh at each quarter
+    # (te_pa_org_link_quarter; dropped at its suspend, so a re-formed movement reads its activism without them)
+    "te_pa_org_mob_m", "te_pa_org_drive_m",
     *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
     # the play-test notes' U3: its holdings' ceiling terms, written with the ceiling by the strength step at each
     # quarter (ORG_CEILING_TERMS)
