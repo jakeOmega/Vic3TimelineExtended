@@ -354,6 +354,10 @@ CA_ALLOW = {
 CA_TEXT_ALLOW: dict = {
     ("text", "text set", "te_pa_ledger_verb_880"):
         "a Criminal Network's Skim Firms (step 3b) names the firms it skims, which are what the line is about",
+    # The grant window's second round (2026-12-17): Grievance is one concept for every kind of actor, and says what it
+    # does to each, a firm among them.
+    ("text", "text set", "concept_te_pa_grievance_desc"):
+        "Grievance's concept is shared by every kind of actor and says what it does to each, a firm's among them",
 }
 
 # The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can
