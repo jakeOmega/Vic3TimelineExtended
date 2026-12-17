@@ -1712,7 +1712,7 @@
  je_space_race_widget_eb_gain:0 "[JournalEntry.GetCountry.GetCustom('sr_eb_place_move_to')] earns #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_gap')|%0]#! more a level"
  je_space_race_widget_eb_if_prices_hold:0 "If prices hold"
  je_space_race_widget_eb_if_prices_hold_tt:0 "What the mine would make and earn once the checkbox had moved our levels as far as it would at today's prices, without waiting for the pace. Prices respond as the levels move, so the real moves may stop sooner or go further."
- je_space_race_widget_eb_io_antimatter:0 "@antimatter! $antimatter$ from Io"
+ je_space_race_widget_eb_io_antimatter:0 "$antimatter$ from Io"
  je_space_race_widget_eb_io_antimatter_tt:0 "Io sits in Jupiter's radiation belts, where antiprotons are trapped. $pm_self_replicating_miners$ levels working there harvest half a unit of $antimatter$ a week each; levels anywhere else make none."
  je_space_race_widget_eb_last:0 "Last move: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_last_began_year')|0]#! to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_last_ended_year')|0]#!"
  je_space_race_widget_eb_last_from_to:0 "From [JournalEntry.GetCountry.GetCustom('sr_eb_place_last_from')] to [JournalEntry.GetCountry.GetCustom('sr_eb_place_last_to')]"

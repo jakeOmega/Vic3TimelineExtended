@@ -37,7 +37,6 @@ WONDERS = ROOT / "common/buildings/08_zz_te_wonders.txt"
 PLACED_BY_SCRIPT = {
     "building_solar_collector": "generic_wonder_construction_base, when its construction site completes",
     "building_orbital_battlestation": "generic_wonder_construction_base, when its construction site completes",
-    "building_antimatter_facility": "generic_wonder_construction_base, when its construction site completes",
     "building_consciousness_network": "generic_wonder_construction_base, when its construction site completes",
     "building_space_program": "te_decision_found_space_program (its ai_chance carries the AI's conditions)",
 }
