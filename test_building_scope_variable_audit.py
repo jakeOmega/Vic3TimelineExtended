@@ -21,6 +21,27 @@ class ScopeTests(unittest.TestCase):
                 self.assertEqual([f.construct for f in flags], ["set_variable"])
                 self.assertEqual(flags[0].enclosing_iterator, scope)
 
+    def test_regional_hq_walks_come_from_the_engine_summary(self):
+        # #2271: read from iterator_targets_summary.txt, not guessed by name.
+        for kind in ("every", "random", "ordered", "any"):
+            self.assertIn(f"{kind}_scope_regional_hqs", audit.BUILDING_ITERATORS)
+        flags = self.scan("e = { every_scope_regional_hqs = { set_variable = x } }")
+        self.assertEqual([f.enclosing_iterator for f in flags], ["every_scope_regional_hqs"])
+
+    def test_without_the_summary_the_scope_building_names_remain(self):
+        with tempfile.TemporaryDirectory() as td:
+            self.assertEqual(audit.building_iterators(td),
+                             {f"{k}_scope_building" for k in ("every", "random", "ordered", "any")})
+            os.makedirs(os.path.join(td, "docs", "engine"))
+            Path(td, "docs", "engine", "iterator_targets_summary.txt").write_text(
+                "# header\nevery_scope_x|building\nevery_scope_state|state\n", encoding="utf-8")
+            self.assertEqual(audit.building_iterators(td), {"every_scope_x"})
+            os.makedirs(os.path.join(td, "events"))
+            Path(td, "events", "a.txt").write_text(
+                "e = { every_scope_x = { set_variable = x } }\n"
+                "f = { every_scope_building = { set_variable = x } }\n", encoding="utf-8")
+            self.assertEqual([f.line for f in audit.audit(mod_path=td).flags], [1])
+
     def test_operations_and_variable_lists(self):
         keys = sorted(audit.VARIABLE_KEYS) + [
             "add_to_variable_list", "remove_from_variable_list", "clear_variable_list",

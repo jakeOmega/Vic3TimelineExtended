@@ -14,15 +14,22 @@ from bisect import bisect_right
 from dataclasses import dataclass, field
 
 from audit_common import AuditResult as _AuditResult
-from audit_common import cli_main, parse_reviewed, write_text
+from audit_common import building_iterators, cli_main, parse_reviewed, write_text
 from iterator_limit_audit import blank_comments_and_strings
 from prev_scope_audit import _is_scope_change, load_links
 
 AUDIT_DIRS = ("common", "events")
-BUILDING_ITERATORS = {
-    f"{kind}_scope_building" for kind in ("every", "random", "ordered", "any")
-}
-_BUILDING_HINT = re.compile(r"(?:every|any|random|ordered)_scope_building\b|\bb:")
+# Every iterator into a building, from the engine's iterator_targets_summary.txt
+# (#2271): the regional HQ walks too, not only `*_scope_building`.
+BUILDING_ITERATORS = building_iterators()
+
+
+def _hint(iterators: frozenset[str]) -> re.Pattern:
+    names = "|".join(sorted(map(re.escape, iterators)))
+    return re.compile(rf"\b(?:{names})\b|\bb:")
+
+
+_BUILDING_HINT = _hint(BUILDING_ITERATORS)
 VARIABLE_KEYS = {
     "set_variable", "change_variable", "remove_variable", "clamp_variable",
     "has_variable", "round_variable",
@@ -66,9 +73,10 @@ def _bare_var(token: str | None) -> bool:
     return bool(token and token.startswith("var:"))
 
 
-def _building_scope(key: str, aliases: set[str]) -> bool:
+def _building_scope(key: str, aliases: set[str],
+                    iterators: frozenset[str] = BUILDING_ITERATORS) -> bool:
     # A chain ending in owner/state is not itself a building scope.
-    return key in BUILDING_ITERATORS or (
+    return key in iterators or (
         "." not in key and (
             key.startswith("b:")
             or (key.startswith("scope:") and key[6:] in aliases)
@@ -76,10 +84,12 @@ def _building_scope(key: str, aliases: set[str]) -> bool:
     )
 
 
-def _scan(text: str, rel_path: str, links: set[str], aliases: set[str]):
+def _scan(text: str, rel_path: str, links: set[str], aliases: set[str],
+          iterators: frozenset[str] = BUILDING_ITERATORS,
+          hint: re.Pattern = _BUILDING_HINT):
     # Most scripts never enter a building. Skip tokenizing those, while still
     # revisiting saved-scope callers when the fixed point learns new aliases.
-    if not _BUILDING_HINT.search(text) and not any(
+    if not hint.search(text) and not any(
         f"scope:{name}" in text for name in aliases
     ):
         return [], set()
@@ -116,7 +126,7 @@ def _scan(text: str, rel_path: str, links: set[str], aliases: set[str]):
                     exemption=parse_reviewed(comments.get(flag_line)),
                 ))
         if m.group("open"):
-            if _building_scope(key, aliases):
+            if _building_scope(key, aliases, iterators):
                 current = (key, line)
             elif not stack or _is_scope_change(key, scope_links):
                 current = None
@@ -149,12 +159,14 @@ def audit(mod_state=None, mod_path: str | None = None) -> AuditResult:
                     with open(path, encoding="utf-8-sig", errors="replace") as fh:
                         sources.append((os.path.relpath(path, mod_path), fh.read()))
     links = load_links(mod_path)
+    iterators = building_iterators(mod_path)
+    hint = _hint(iterators)
     aliases: set[str] = set()
     while True:
         flags = []
         saved = set()
         for path, text in sources:
-            found, names = _scan(text, path, links, aliases)
+            found, names = _scan(text, path, links, aliases, iterators, hint)
             flags.extend(found)
             saved.update(names)
         if saved <= aliases:

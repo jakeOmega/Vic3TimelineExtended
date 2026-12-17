@@ -12,6 +12,8 @@ An audit is a function that finds flags. Everything around it is here:
   suppression text taken from `audit_registry.suppression_hint`.
 * `cli_main(audit_fn)` gives every audit the same command line: `--strict`
   exits 1 when the result fails.
+* `building_iterators(mod_path)`: every iterator whose block runs in a
+  building, read from the engine's `iterator_targets_summary.txt` (#2271).
 
 `docs/guides/audits.md` § "Adding an audit" says how a new audit uses these.
 Every audit in `audit_registry` is on this module (#1536). The ones older than
@@ -144,6 +146,34 @@ class AuditResult:
     @property
     def failed(self) -> bool:
         return bool(self.failing)
+
+
+ITERATOR_TARGETS = os.path.join("docs", "engine", "iterator_targets_summary.txt")
+# What the audits knew before #2271, kept for a tree without the summary.
+_SCOPE_BUILDING = frozenset(
+    f"{kind}_scope_building" for kind in ("every", "random", "ordered", "any"))
+
+
+def building_iterators(mod_path: str | None = None) -> frozenset[str]:
+    """Every iterator (`any_`, `every_`, `random_`, `ordered_`) whose block
+    runs in a building, per `docs/engine/iterator_targets_summary.txt`
+    (`name|targets`, from the engine's own dump): `*_scope_building` and
+    `*_scope_regional_hqs` as of 1.15.3. A name guess missed the regional HQ
+    walks (#2271). `mod_path` defaults to this repository; with no summary
+    there, the four `*_scope_building` forms."""
+    root = mod_path or os.path.dirname(os.path.abspath(__file__))
+    found: set[str] = set()
+    try:
+        with open(os.path.join(root, ITERATOR_TARGETS), encoding="utf-8-sig") as fh:
+            for line in fh:
+                if line.startswith("#") or "|" not in line:
+                    continue
+                name, _, targets = line.strip().partition("|")
+                if "building" in {t.strip() for t in targets.split(",")}:
+                    found.add(name.strip())
+    except OSError:
+        pass
+    return frozenset(found) or _SCOPE_BUILDING
 
 
 def write_text(path: str, text: str) -> None:

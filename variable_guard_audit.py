@@ -192,8 +192,8 @@ def load_scope_links(mod_path: str, objects_only: bool = False) -> set[str]:
     boolean beside another type (`modifier`: value,boolean;
     `named_script_value`: value,color; `yes`, `no`). As a block key,
     `modifier = { add = … }` is a weight (a `random_list` branch's), not a
-    scope: tooltip_walk_variable_audit reads it so (#2394). This audit and
-    change_variable_init_audit keep the old reading for now."""
+    scope: tooltip_walk_variable_audit reads it so (#2394), and so do this
+    audit and change_variable_init_audit (#2403)."""
     path = os.path.join(mod_path, EVENT_TARGETS)
     links: set[str] = set()
     try:
@@ -395,7 +395,7 @@ def audit(mod_state=None, mod_path: str | None = None) -> AuditResult:
         from path_constants import mod_path as _default
         mod_path = _default
 
-    links = load_scope_links(mod_path)
+    links = load_scope_links(mod_path, objects_only=True)
     flags: list[Flag] = []
     files_audited = 0
     for sub in AUDIT_DIRS:

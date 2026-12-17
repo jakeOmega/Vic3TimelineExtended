@@ -72,7 +72,9 @@ types te_pa_movement_types
 	### the stored-capital route to a country, gotcha #15); its list is that
 	### country's te_pa_ma_rows, each row shown while it is an organization we
 	### could act on (te_pa_fb_view_sgui). The organization it was opened on
-	### is marked. 640 wide, the popup's default; its rows 600.
+	### is marked. Its text and rows are 610 wide, so the window is 720: the
+	### 610, the window's margins (2 x 35), the list's (2 x 10) and a
+	### scrollbar (16). At 660 the right of every row, Undermine, was cut off.
 	type te_pa_fb_act_popup = te_ui_popup {
 		blockoverride "popup_visible" {
 			visible = "[GetVariableSystem.HasValue('te_popup', 'pa_fb_act')]"
@@ -81,7 +83,7 @@ types te_pa_movement_types
 			text = "te_pa_fb_act_title"
 		}
 		blockoverride "popup_size" {
-			size = { 660 620 }
+			size = { 720 620 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
