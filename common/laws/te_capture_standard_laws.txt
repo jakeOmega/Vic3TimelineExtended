@@ -1,0 +1,125 @@
+﻿# ============================================================================
+# CAPTURE STANDARD (2026-12-17, owner: "control the carbon capture PMs by
+# policy choices in the global warming page")
+# docs/systems/mod_systems/global_warming.md § Capture Standard
+# ============================================================================
+# Four laws in lawgroup_capture_standard (Economy):
+#
+#   law_capture_standard_none   the default; owners choose capture freely
+#   law_capture_standard_1      no eligible source runs without capture
+#   law_capture_standard_2      at least Carbon Capture and Storage (50%)
+#   law_capture_standard_3      Advanced Carbon Capture (75%) only
+#
+# WHAT ENFORCES THEM. The generated capture methods' disallowing_laws
+# (pm_carbon_capture.py, common/production_methods/carbon_capture_generated_pms.txt):
+# each tier forbids "No Carbon Capture" and every capture tier beneath it, the
+# way law_managed_fossil_phaseout forbids the two lowest steps. The engine moves
+# a building off a forbidden method itself. "Capture Not Applicable" (a source
+# method that burns no capturable fuel) is never forbidden.
+#
+# HOW THEY ARE SET. Only from the climate panel: the Capture Standard rows of
+# Mitigation Policies, or the AI's buttons (gw_effect_capture_standard_<n>,
+# common/scripted_effects/global_warming_effects.txt), with activate_law, which
+# skips can_enact. The laws are hidden (is_visible) and refuse enactment
+# (can_enact), so the Laws panel cannot start one. Each tier needs its method's
+# technology; the panel's possible checks it, since activate_law does not.
+#
+# A law, not a country variable like the other climate policies, because a
+# production method can be forbidden only by a law, a technology or a
+# principle. A revolution's new country takes the old one's laws, so the
+# standard survives a civil war as the variable-backed policies do.
+#
+# ORDER MATTERS. law_capture_standard_none comes first in this file: the engine
+# gives any country that history leaves without a law in a group the group's
+# first law in file order, which is also what an old save loading this group
+# for the first time gets (docs/guides/scripting_best_practices.md, "First Law
+# in a Lawgroup File Is the Unseeded Default").
+# ============================================================================
+
+law_capture_standard_none = {
+	group = lawgroup_capture_standard
+	icon = "gfx/interface/icons/law_icons/law_unrestricted_extraction.dds"
+	progressiveness = 0
+
+	is_visible = { always = no }
+	can_enact = {
+		custom_tooltip = {
+			text = gw_cs_set_on_climate_page_tt
+			always = no
+		}
+	}
+
+	ai_enact_weight_modifier = {
+		value = 0
+
+		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
+		multiply = te_ai_mod_law_group_factor
+		add = te_ai_mod_law_group_offset
+	}
+}
+
+law_capture_standard_1 = {
+	group = lawgroup_capture_standard
+	icon = "gfx/interface/icons/law_icons/law_managed_fossil_phaseout.dds"
+	progressiveness = 0
+
+	is_visible = { always = no }
+	can_enact = {
+		custom_tooltip = {
+			text = gw_cs_set_on_climate_page_tt
+			always = no
+		}
+	}
+
+	ai_enact_weight_modifier = {
+		value = 0
+
+		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
+		multiply = te_ai_mod_law_group_factor
+		add = te_ai_mod_law_group_offset
+	}
+}
+
+law_capture_standard_2 = {
+	group = lawgroup_capture_standard
+	icon = "gfx/interface/icons/law_icons/law_managed_fossil_phaseout.dds"
+	progressiveness = 0
+
+	is_visible = { always = no }
+	can_enact = {
+		custom_tooltip = {
+			text = gw_cs_set_on_climate_page_tt
+			always = no
+		}
+	}
+
+	ai_enact_weight_modifier = {
+		value = 0
+
+		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
+		multiply = te_ai_mod_law_group_factor
+		add = te_ai_mod_law_group_offset
+	}
+}
+
+law_capture_standard_3 = {
+	group = lawgroup_capture_standard
+	icon = "gfx/interface/icons/law_icons/law_managed_fossil_phaseout.dds"
+	progressiveness = 0
+
+	is_visible = { always = no }
+	can_enact = {
+		custom_tooltip = {
+			text = gw_cs_set_on_climate_page_tt
+			always = no
+		}
+	}
+
+	ai_enact_weight_modifier = {
+		value = 0
+
+		# Half while the country holds an unreformed social law (#1877 trap 4, te_ai_law_weight_values.txt).
+		multiply = te_ai_mod_law_group_factor
+		add = te_ai_mod_law_group_offset
+	}
+}

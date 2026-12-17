@@ -15611,6 +15611,10 @@ te_pa_gen_ps_on_carbon_removal = {
 	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_carbon_removal_active = yes } }
 	trigger_else = { owner ?= { gw_policy_carbon_removal_active = yes } }
 }
+te_pa_gen_ps_on_capture_standard = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_capture_standard_active = yes } }
+	trigger_else = { owner ?= { gw_policy_capture_standard_active = yes } }
+}
 te_pa_gen_ps_on_fossil_fuel_tariffs = {
 	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_runs_fossil_fuel_tariffs = yes } }
 	trigger_else = { owner ?= { gw_runs_fossil_fuel_tariffs = yes } }

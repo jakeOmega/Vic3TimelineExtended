@@ -1143,6 +1143,71 @@ types global_warming_widget_types
 				}
 			}
 
+			### The Capture Standard, one row per tier: adopting a tier replaces the
+			### one in force; repeal returns to None (te_capture_standard_laws.txt).
+			gw_policy_row = {
+				datacontext = "[GetScriptedGui('gw_active_capture_standard_1_sgui')]"
+				blockoverride "row_icon" {
+					texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+				}
+				blockoverride "row_label" {
+					text = "GW_CAPTURE_STANDARD_1_ROW"
+					tooltip = "GW_CAPTURE_STANDARD_1_DESC"
+				}
+				blockoverride "adopt_action" {
+					gw_adopt_button = {
+						datacontext = "[GetScriptedGui('gw_policy_capture_standard_1_sgui')]"
+					}
+				}
+				blockoverride "repeal_action" {
+					gw_repeal_button = {
+						datacontext = "[GetScriptedGui('gw_policy_capture_standard_1_sgui')]"
+					}
+				}
+			}
+
+			gw_policy_row = {
+				datacontext = "[GetScriptedGui('gw_active_capture_standard_2_sgui')]"
+				blockoverride "row_icon" {
+					texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+				}
+				blockoverride "row_label" {
+					text = "GW_CAPTURE_STANDARD_2_ROW"
+					tooltip = "GW_CAPTURE_STANDARD_2_DESC"
+				}
+				blockoverride "adopt_action" {
+					gw_adopt_button = {
+						datacontext = "[GetScriptedGui('gw_policy_capture_standard_2_sgui')]"
+					}
+				}
+				blockoverride "repeal_action" {
+					gw_repeal_button = {
+						datacontext = "[GetScriptedGui('gw_policy_capture_standard_2_sgui')]"
+					}
+				}
+			}
+
+			gw_policy_row = {
+				datacontext = "[GetScriptedGui('gw_active_capture_standard_3_sgui')]"
+				blockoverride "row_icon" {
+					texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+				}
+				blockoverride "row_label" {
+					text = "GW_CAPTURE_STANDARD_3_ROW"
+					tooltip = "GW_CAPTURE_STANDARD_3_DESC"
+				}
+				blockoverride "adopt_action" {
+					gw_adopt_button = {
+						datacontext = "[GetScriptedGui('gw_policy_capture_standard_3_sgui')]"
+					}
+				}
+				blockoverride "repeal_action" {
+					gw_repeal_button = {
+						datacontext = "[GetScriptedGui('gw_policy_capture_standard_3_sgui')]"
+					}
+				}
+			}
+
 			gw_policy_row = {
 				datacontext = "[GetScriptedGui('gw_active_public_transit_sgui')]"
 				blockoverride "row_icon" {
@@ -1311,6 +1376,14 @@ types global_warming_widget_types
 					}
 					blockoverride "row_value" {
 						text = "gw_world_n_carbon_removal"
+					}
+				}
+				gw_value_row = {
+					blockoverride "row_label" {
+						text = "GW_CAPTURE_STANDARD_ROW"
+					}
+					blockoverride "row_value" {
+						text = "gw_world_n_capture_standard"
 					}
 				}
 				gw_value_row = {

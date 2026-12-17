@@ -1406,7 +1406,7 @@ Close the Press, Send Troops, Break the Town) 5, never below 0. Not Now
 changes nothing. A No to a law gives every actor against it 5.
 
 **Policies in force.** Some of your government's choices outside the laws
-matter to private actors: the eleven climate policies (see
+matter to private actors: the twelve climate policies (see
 [Climate policies](15-climate.md#climate-policies)) and the three colonial
 programs (see [The three colonial
 programs](12-decolonization.md#the-three-colonial-programs)), and your nuclear

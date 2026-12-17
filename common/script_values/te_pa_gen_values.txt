@@ -49459,6 +49459,26 @@ te_pa_gen_ps_carbon_removal = {
 	if = { limit = { te_pa_gen_ps_on_carbon_removal = yes } add = te_pa_gen_ps_s_carbon_removal }
 }
 
+# capture_standard (global_warming): Mandatory capture on every furnace and boiler: a real cut, but it keeps
+# the fuel burning; a running cost on the firms that burn it.
+te_pa_gen_ps_s_capture_standard = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_fossil ?= 1 } add = -1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_capture_standard = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_capture_standard = yes } add = te_pa_gen_ps_s_capture_standard }
+}
+
 # fossil_fuel_tariffs (global_warming): Dearer coal and oil across the market: the movement approves; fossil
 # firms lose trade.
 te_pa_gen_ps_s_fossil_fuel_tariffs = {
@@ -49852,6 +49872,7 @@ te_pa_gen_ps_for = {
 	if = { limit = { te_pa_gen_ps_fossil_fuel_divestment > 0 } add = te_pa_gen_ps_fossil_fuel_divestment }
 	if = { limit = { te_pa_gen_ps_green_building_codes > 0 } add = te_pa_gen_ps_green_building_codes }
 	if = { limit = { te_pa_gen_ps_carbon_removal > 0 } add = te_pa_gen_ps_carbon_removal }
+	if = { limit = { te_pa_gen_ps_capture_standard > 0 } add = te_pa_gen_ps_capture_standard }
 	if = { limit = { te_pa_gen_ps_fossil_fuel_tariffs > 0 } add = te_pa_gen_ps_fossil_fuel_tariffs }
 	if = { limit = { te_pa_gen_ps_aerosol_injection > 0 } add = te_pa_gen_ps_aerosol_injection }
 	if = { limit = { te_pa_gen_ps_colonial_investment > 0 } add = te_pa_gen_ps_colonial_investment }
@@ -49877,6 +49898,7 @@ te_pa_gen_ps_against = {
 	if = { limit = { te_pa_gen_ps_fossil_fuel_divestment < 0 } subtract = te_pa_gen_ps_fossil_fuel_divestment }
 	if = { limit = { te_pa_gen_ps_green_building_codes < 0 } subtract = te_pa_gen_ps_green_building_codes }
 	if = { limit = { te_pa_gen_ps_carbon_removal < 0 } subtract = te_pa_gen_ps_carbon_removal }
+	if = { limit = { te_pa_gen_ps_capture_standard < 0 } subtract = te_pa_gen_ps_capture_standard }
 	if = { limit = { te_pa_gen_ps_fossil_fuel_tariffs < 0 } subtract = te_pa_gen_ps_fossil_fuel_tariffs }
 	if = { limit = { te_pa_gen_ps_aerosol_injection < 0 } subtract = te_pa_gen_ps_aerosol_injection }
 	if = { limit = { te_pa_gen_ps_colonial_investment < 0 } subtract = te_pa_gen_ps_colonial_investment }
@@ -49902,6 +49924,7 @@ te_pa_gen_ps_n = {
 	if = { limit = { OR = { te_pa_gen_ps_fossil_fuel_divestment > 0 te_pa_gen_ps_fossil_fuel_divestment < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_green_building_codes > 0 te_pa_gen_ps_green_building_codes < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_carbon_removal > 0 te_pa_gen_ps_carbon_removal < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_capture_standard > 0 te_pa_gen_ps_capture_standard < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_fossil_fuel_tariffs > 0 te_pa_gen_ps_fossil_fuel_tariffs < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_aerosol_injection > 0 te_pa_gen_ps_aerosol_injection < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_colonial_investment > 0 te_pa_gen_ps_colonial_investment < 0 } } add = 1 }

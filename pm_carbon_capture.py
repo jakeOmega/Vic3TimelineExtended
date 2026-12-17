@@ -23,6 +23,15 @@ LOC = Path("localization/english/te_production_methods_l_english.yml")
 REPORT = Path("docs/systems/carbon_capture_coverage.md")
 PREFIX = "pmg_carbon_capture_"
 MANDATE = "law_managed_fossil_phaseout"
+# The Capture Standard (common/laws/te_capture_standard_laws.txt): tier N
+# forbids "No Carbon Capture" and every capture tier beneath N.
+STANDARDS = ("law_capture_standard_1", "law_capture_standard_2", "law_capture_standard_3")
+
+
+def forbidding_laws(tier):
+    """The laws that forbid capture tier `tier` (0 = No Carbon Capture)."""
+    laws = [MANDATE] if tier <= 1 else []
+    return laws + list(STANDARDS[tier:])
 TIERS = ((1, Decimal("0.25"), "Partial Carbon Capture", "clean_energy_technologies"),
          (2, Decimal("0.50"), "Carbon Capture and Storage", "carbon_capture_and_storage"),
          (3, Decimal("0.75"), "Advanced Carbon Capture", "modern_material_science"))
@@ -203,7 +212,7 @@ def plan_outputs(state, root):
             eligible = [pm for pm in u(u(source_groups[source])["production_methods"]) if pm not in exempt]
             methods.extend(["\tis_hidden_when_unavailable = yes",
                             "\tunlocking_production_methods = { " + " ".join(eligible) + " }"])
-        methods.extend([f"\tdisallowing_laws = {{ {MANDATE} }}", "}", ""])
+        methods.extend(["\tdisallowing_laws = { " + " ".join(forbidding_laws(0)) + " }", "}", ""])
         if exempt:
             na = "pm_carbon_capture_na_" + token
             names.append(na)
@@ -229,8 +238,8 @@ def plan_outputs(state, root):
                 methods.extend([f"{name} = {{", f'\ttexture = "gfx/interface/icons/production_method_icons/{ICONS[tier-1]}.dds"',
                                 "\tis_hidden_when_unavailable = yes", f"\tunlocking_technologies = {{ {tech} }}",
                                 "\tunlocking_production_methods = { " + " ".join(pms) + " }"])
-                if tier == 1:
-                    methods.append(f"\tdisallowing_laws = {{ {MANDATE} }}")
+                if forbidding_laws(tier):
+                    methods.append("\tdisallowing_laws = { " + " ".join(forbidding_laws(tier)) + " }")
                 methods.extend(["\tstate_modifiers = {", "\t\tworkforce_scaled = {",
                                 f"\t\t\t{emissions.STATE_MODIFIER} = -{cut_text}", "\t\t}", "\t}",
                                 "\tbuilding_modifiers = {", "\t\tworkforce_scaled = {"])
