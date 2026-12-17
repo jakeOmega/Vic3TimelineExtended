@@ -346,6 +346,10 @@ te_pa_pz_bt_name = {
 		localization_key = building_wheat_farm
 	}
 	text = {
+		trigger = { var:te_pa_pz_bt ?= 86 }
+		localization_key = building_antimatter_facility
+	}
+	text = {
 		localization_key = te_pa_building_unknown
 	}
 }

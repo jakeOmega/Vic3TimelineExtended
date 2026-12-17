@@ -6908,6 +6908,7 @@
  prestige_good_advanced_aircraft:0 "Superior Airframes"
  prestige_good_advanced_telecom:0 "Advanced Telecommunications"
  prestige_good_advanced_weaponry:0 "Cutting-Edge Armaments"
+ prestige_good_containment_grade_antimatter:0 "Containment-Grade Antimatter"
  prestige_good_generic_advanced_materials:0 "High-Performance Materials"
  prestige_good_generic_ammunition:0 "Match-Grade Ammunition"
  prestige_good_generic_consumer_appliances:0 "Premium Appliances"

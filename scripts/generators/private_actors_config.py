@@ -2314,6 +2314,7 @@ COMPATIBLE_VERSIONS = {
     44548: 56,  # laws 57 to 62 (the Colonization group, LAW_GROUPS_AFTER_TRADE) appended on 2026-12-11; 1 to 56 unchanged
     74687: 62,  # Universal Translation appended to the researchable technologies on 2026-12-14 (RESEARCH_APPENDED)
     90111: 62,  # Antimatter appended to the goods on 2026-12-16 (GOODS_APPENDED)
+    35226: 62,  # the Antimatter Containment Facility appended to the building types on 2026-12-17 (BUILDINGS_APPENDED)
 }
 
 # Goods left out of the numbered goods list, so adding them renumbers nothing a save holds (the generator's version
@@ -2331,7 +2332,7 @@ GOODS_APPENDED = (
 )
 
 # How many of GOODS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_GOODS_APPENDED: dict[int, int] = {}
+COMPATIBLE_GOODS_APPENDED: dict[int, int] = {35226: 1}
 
 # The sector technologies (the technologies that unlock a sector's buildings' methods) added after the alphabetical
 # numbering was first saved, numbered after every other in this order, as GOODS_APPENDED.
@@ -2340,7 +2341,17 @@ SECTOR_TECHS_APPENDED = (
 )
 
 # How many of SECTOR_TECHS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {}
+COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {35226: 1}
+
+# The building types added to a sector after the alphabetical numbering was first saved, numbered after every other
+# in this order, as GOODS_APPENDED (gen_pa_privatize numbers its building types the same way, so a works under way
+# keeps its building).
+BUILDINGS_APPENDED = (
+    "building_antimatter_facility",  # 2026-12-17, Yoyodyne Propulsion's roster: Containment-Grade Antimatter
+)
+
+# How many of BUILDINGS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
+COMPATIBLE_BUILDINGS_APPENDED: dict[int, int] = {}
 
 # The researchable technologies added after the alphabetical numbering was first saved, numbered after every other
 # in this order (research_catalog), so a new technology moves no number a save holds. A new one goes at the end, and
@@ -2350,7 +2361,7 @@ RESEARCH_APPENDED = (
 )
 
 # How many of RESEARCH_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1}
+COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1, 35226: 1}
 
 # ---------------------------------------------------------------------------
 # Temperament (§ 5.3): what the executive's personality traits and ideology say about the firm

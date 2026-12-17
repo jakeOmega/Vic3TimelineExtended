@@ -43,6 +43,17 @@ class GeneratedTest(unittest.TestCase):
         self.assertFalse(result["changed"], f"stale: {result['changed_files']}; rerun "
                          "python3 scripts/generators/gen_pa_privatize.py")
 
+    def test_the_facility_is_handed_over_but_never_built(self):
+        """The Antimatter Containment Facility (Yoyodyne's, 2026-12-17): a firm may be handed its government levels,
+        but Build Works never places one (its levels come only from its construction site), and it is numbered
+        after every older type, so a works under way keeps its number."""
+        firms, buildings, _rural = gen.sectors_and_buildings(state())
+        self.assertEqual(buildings[-1], "building_antimatter_facility")
+        src = text(GEN_EFFECTS)
+        self.assertIn("B = building_antimatter_facility", block(src, "te_pa_gen_pz_scan"))
+        for name in gen.WORKS_EXCLUDED:
+            self.assertNotIn(f"B = {name} ", block(src, "te_pa_gen_wk_pick"))
+
     def test_every_eligible_type_is_scanned_and_given(self):
         firms, buildings, _rural = gen.sectors_and_buildings(state())
         index = {b: n for n, b in enumerate(buildings, start=1)}

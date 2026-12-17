@@ -10612,6 +10612,10 @@ te_pa_row_main_name = {
 		localization_key = building_wheat_farm
 	}
 	text = {
+		trigger = { var:te_pa_r_main ?= 408 }
+		localization_key = building_antimatter_facility
+	}
+	text = {
 		localization_key = te_pa_building_unknown
 	}
 }
@@ -12833,7 +12837,6 @@ te_pa_cn_draw_groups = {
 				var:te_pa_ab_type ?= 285
 				var:te_pa_ab_type ?= 286
 				var:te_pa_ab_type ?= 303
-				var:te_pa_ab_type ?= 325
 			}
 		}
 		localization_key = te_pa_cn_groups_high_tech
@@ -12852,6 +12855,7 @@ te_pa_cn_draw_groups = {
 				var:te_pa_ab_type ?= 297
 				var:te_pa_ab_type ?= 298
 				var:te_pa_ab_type ?= 305
+				var:te_pa_ab_type ?= 325
 			}
 		}
 		localization_key = te_pa_cn_groups_high_tech_infrastructure

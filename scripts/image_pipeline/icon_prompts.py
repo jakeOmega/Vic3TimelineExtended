@@ -1773,6 +1773,8 @@ ICONS: dict[str, dict[str, dict]] = {
         # "... with a plain dark grey body and four strap-on boosters, lifting off" a dark upright
         # sliver, lost on the dark UI at 32 px. Light, and at a slant to fill the square.
         "prestige_good_heavy_lift_launch": {"subject": "a huge realistic multi-stage heavy-lift rocket with a light silver-grey body, thin black bands and four strap-on boosters, climbing at a steep diagonal slant on a long plume of bright orange flame", "seed": 2},
+        # [antimatter] Containment-Grade Antimatter: Yoyodyne Propulsion (antimatter phase 2, 2026-12-17).
+        "prestige_good_containment_grade_antimatter": {"subject": "a sleek cylindrical gold-plated containment flask with a small round window glowing bright violet, banded by polished steel rings with thin copper coils, standing at a slight angle", "seed": 2},
         # [oil] Refined Petrochemicals: Aramco, Shell, BP, Petrobras.
         "prestige_good_refined_petrochemicals": {"subject": "a glossy dark-blue steel oil drum with polished brass bands, beside a tall glass laboratory flask of clear amber liquid", "seed": 2},
         # [merchant_marine] Integrated Logistics Solutions: Amazon (SAP and Shopify until #1050).

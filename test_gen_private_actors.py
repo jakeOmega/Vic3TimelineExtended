@@ -817,7 +817,7 @@ class VersionTest(unittest.TestCase):
         import dataclasses
 
         plan = gen.build_plan(state())
-        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56, 74687: 62, 90111: 62})
+        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56, 74687: 62, 90111: 62, 35226: 62})
         # the technologies added later are numbered last (cfg.RESEARCH_APPENDED), so no earlier number moves
         appended = [t.key for t in plan.research if t.key in cfg.RESEARCH_APPENDED]
         self.assertEqual(appended, list(cfg.RESEARCH_APPENDED))
@@ -836,12 +836,17 @@ class VersionTest(unittest.TestCase):
                 goods = plan.goods[:len(plan.goods) - goods_later]
                 techs_later = len(cfg.SECTOR_TECHS_APPENDED) - cfg.COMPATIBLE_SECTOR_TECHS_APPENDED.get(version, 0)
                 techs = plan.techs[:len(plan.techs) - techs_later]
+                # and the building types (2026-12-17)
+                bt_later = len(cfg.BUILDINGS_APPENDED) - cfg.COMPATIBLE_BUILDINGS_APPENDED.get(version, 0)
+                buildings = plan.buildings[:len(plan.buildings) - bt_later]
                 self.assertEqual(dataclasses.replace(plan, laws=plan.laws[:count], research=research, goods=goods,
-                                                     techs=techs).version(), version)
+                                                     techs=techs, buildings=buildings).version(), version)
         self.assertEqual(list(plan.goods[len(plan.goods) - len(cfg.GOODS_APPENDED):]), list(cfg.GOODS_APPENDED))
         self.assertEqual(list(plan.techs[len(plan.techs) - len(cfg.SECTOR_TECHS_APPENDED):]),
                          list(cfg.SECTOR_TECHS_APPENDED))
-        self.assertEqual(plan.compatible_versions(), [44548, 74687, 77877, 90111])
+        self.assertEqual(list(plan.buildings[len(plan.buildings) - len(cfg.BUILDINGS_APPENDED):]),
+                         list(cfg.BUILDINGS_APPENDED))
+        self.assertEqual(plan.compatible_versions(), [35226, 44548, 74687, 77877, 90111])
         # the generator writes no entry that is not (a wrong count, an unknown version, the present one, or another
         # list changed under it), so a save stamped with one gets the full treatment
         bad = {
