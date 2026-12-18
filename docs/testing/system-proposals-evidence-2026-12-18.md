@@ -11,7 +11,7 @@ Build: `main` at `b406b34bf` (the deployed mod matched it; `scripts/deploy.sh` d
 | A1. Private Actors balance (PA 1) | **CONCERN** | Five of seven § 9 targets met in every save, but A Friendly Law is still the largest goal (28–44% of AI firms), and late in both campaigns the firms' holdings and point buying fall away as the world factor climbs (1,425 in 2009, 42,565 in 2062). |
 | A2 (5). PA self-checks | **CONCERN** | `pa_works_hq_input` BROKEN in today's log, most likely confounded. A bug: `cc_names_firm` can never arm (#2736). Four checks BROKEN on their latest harness reading. |
 | A2 (6). PA timing, rule on against off | **Not run** | It needs at least two launches a save; the brief said to skip it then. |
-| A2 (7). The 20 largest AI economies | **CONCERN** | None in default. But some large economies stall or run away: a Construction Site with no worker stops all construction (ATL and PEU, 8th and 10th AI economies in 2009; TWT, 9th in 2062; #1787). GBR's investment pool reaches 458 times its GDP (#2737). |
+| A2 (7). The 20 largest AI economies | **CONCERN** | None in default. But a Construction Site with no worker stops all of a country's construction (#1787): mostly for a moment, but Peru, the 10th AI economy, spent under 0.3 construction points a week in three saves over 15 months (2007.11 to 2009.2) and had no site in its capital in one, although the weekly pulse should put one back. Atlantica's stall in 2009 is under 74 days old. GBR's investment pool (154B in 2062) is fed by British-owned buildings abroad, 57% of them in India, and it spends almost nothing (#2737). |
 | A3. Banking 2, rows 24–28 | **OK** (24, 25, 26), **can't be read** (27, 28) | No country at 50% inflation or more in any save (2062 AI median 3.23%). The trap of row 26 never formed. A deflation tail among anchored countries is a CONCERN. |
 | A4. Decolonization 1 | **CONCERN** | Empires shrink over decades in total (Britain 28 territories in 1909, 8 in 1994), but in one-day bursts: 15 countries from Britain on ~1946.3.18, 6 from the Dutch East Indies on ~1964.3.20. Britain collapses every 12.9 years as predicted, but each collapse frees 0 to 2 territories, not 3. |
 | A5. Automation 3 | **OK** | Only small AI countries hold the Dividend (largest: the 19th AI economy). Holders grew no faster than comparable countries (median 2.57% against 4.67% a year, 2044–2062). |
@@ -36,6 +36,7 @@ Copies in `/mnt/d/vic3te-data/evidence-2026-12-18/saves/`, read offline. The Ott
 | Ottoman | ott_19090118 | 1909.1.18 | 2026-12-12 | TUR |
 | Ottoman | ott_19430107, ott_19520220, ott_19690120 | 1943.1.7, 1952.2.20, 1969.1.20 | 2026-12-13 | DAR (Dar al-Islam, the "Ottoman Caliphate") |
 | Ottoman | ott_19820425, ott_19940522 | 1982.4.25, 1994.5.22 | 2026-12-15 | DAR |
+| Ottoman | ott_20070207, ott_20071123 (read for A2's stall only) | 2007.2.7, 2007.11.23 | 2026-12-17 | DAR |
 | Ottoman | ott_20081130 | 2008.11.30 | 2026-12-17 | DAR |
 | Ottoman | ott_2009_exit (`autosave_exit.v3`) | 2009.2.12 | 2026-12-18 | DAR |
 | Roman | rom_20200316, rom_20311113, rom_20440201, rom_20620227 | 2020.3.16, 2031.11.13, 2044.2.1, 2062.2.27 | 2026-12-03, 12-05, 12-06, 12-08 | BYZ |
@@ -228,9 +229,34 @@ What stands out:
   - 8 in 1969, 3 in 1994 and 4 in 2009 (ATL 8th, PEU 10th).
   - 6 in 2031, **37** in 2044 (SMB 7th, GER 11th, JAP 14th, OYO 16th) and 6 in 2062 (TWT 9th).
   - ATL's and PEU's sites read level 1, staffing 0.1, no employee, throughput 0.99. Chile's capital site, by contrast, has 1 employee and a throughput of 728.9.
+  - **How long a stall lasts**, from the Ottoman saves closest together (points a week spent on construction, and the sites):
+
+    | Save | ATL | PEU |
+    |---|---|---|
+    | 1994.5.22 | 395; 7 sites, all staffed | 330; 3 sites, all staffed |
+    | 2007.2.7 | 825; 7 sites, 6 staffed | 227; 4 sites, all staffed |
+    | 2007.11.23 | 756; 6 sites, all staffed | **0.29**; 2 sites (the capital's among them), none staffed |
+    | 2008.11.30 | 988; 7 sites, all staffed (the capital's standing by) | **0.13**; **no site at all** |
+    | 2009.2.12 | **0.23**; the capital's site only, unstaffed | **0.11**; 1 site (not the capital's), unstaffed |
+
+    So Atlantica's stall began less than 74 days before the 2009 save; it could be a week old. Peru's lasted at least the 15 months from 2007.11.23 to 2009.2.12, with 39 to 50 projects queued in its two queues; the saves can't show whether it lifted in between.
+  - **Peru had no site in its capital, Lima, on 2008.11.30.** The weekly pulse puts one back (`te_construction_market_ensure_site`), and the pulse ran: Peru's price stabilizer and calibration variables changed between the saves. Either the site's placement fails there or something removes it each week, perhaps the AI downsizing it, which the effect's own comment allows. The saves can't tell which. Added to #1787.
+  - Peru's GDP fell 19.7% from 2007.2.7 to 2009.2.12, while the median of the 25 largest economies grew 3.1%. Others fell more with no stall (BRZ −52.7%, SAF −28.9%), and in the last 74 days alone most large economies fell (CHL −22.3%, KOR −7.1%, ATL −7.4%; median −1.6%), so the stall is not shown to be the cause.
+  - In the saves scanned for every country, years apart, few stalls recur. Ottoman 1969, 1994 and 2009: no country stalled in two in a row. Roman 2031, 2044 and 2062: Chiang Mai (CMI) stalled in 2044 and 2062 (93 then 162 projects, no points) and Oman in all three (4 projects); the 2044 four (SMB, GER, JAP, OYO) were no longer stalled in 2062.
   - The mod's `construction_site_unstaffed` check can't see it: it stops at `te_cm_site_crew_delivery_check2_done`, which every save from 1909 holds.
   - Added to #1787 as a comment.
-- **GBR's investment pool runs away** in the Roman game: 7.21B (2020), 14.21B (2031), 19.09B (2044), then 154.08B (2062), on a GDP of 336M. Its weekly income, 25.2M, is mostly one slot (23.4M) whose source wasn't traced. JAP (8.4× GDP) and UNA (4.7×) show the same in a milder form. Issue #2737.
+- **GBR's investment pool runs away** in the Roman game: 7.21B (2020), 14.21B (2031), 19.09B (2044), then 154.08B (2062), on a GDP of 336M. Its weekly income, 25.2M, is mostly one slot (23.4M) whose name the save doesn't give. JAP (8.4× GDP) and UNA (4.7×) show the same in a milder form. Issue #2737.
+  - **Where it comes from: British-owned buildings abroad.** From the building ownership records (scratch `foreign.py`; field meanings decoded from a 1.14.5 save in October, #1050, and inferred to hold on 1.15.3, where every owner record resolved):
+
+    | | 2044.2.1 | 2062.2.27 |
+    |---|---|---|
+    | Levels British owners hold abroad | 13,228 | 12,694 |
+    | of them in India (BHA) | 7,798 | 7,261 |
+    | Their share of those buildings' weekly profit after reserves | 40.2M | 116.5M |
+    | of it from India | 33.1M | 100.1M |
+    | Levels in Britain's own states (owned by foreigners) | 32,441 (101) | 48,399 (157) |
+
+    The owners abroad in 2062: manor houses 4,112 levels, financial districts 3,087, companies 5,146 (Guinness 1,405, Hudson's Bay 1,291), the government 349. The holdings stayed about the same size; their profit nearly tripled as India's GDP grew tenfold. The pool grew 143M a week on average from 2044 to 2062, the same order as that profit, and spends 1.12M a week. Measured against the profit from abroad, the pool is about 25 years of it. For comparison: UNA holds 2,479 levels abroad (8.7M a week) and JAP 652 (0.24M).
 - **India runs a deficit equal to its own revenue** (−219.3M a week, 2062). Its debt is 42% of the limit and rising, with 1,000 private projects queued.
 - **Flat or shrinking**: BRZ −4.7% a year (2009, under a deep default restructuring); UNA, KOR and SAF +0.2% (2009); GBR −2.8% and UNL +0.3% (2062).
 
@@ -316,7 +342,10 @@ Each is 12.9–13.0 years after the last: the ten-year lockout plus about 34 mon
   - Portugal 4 on ~1960.10.4;
   - France 2 on ~1969.5.6.
 
-  Only the all-at-once paths free several countries on one day: `decolonization_events.401` option a (Planned Full Decolonization) and `.75` option a (the Captains' Revolt's step-aside). A collapse wave spaces its declarations 60 days apart. Which path fired is inferred; the save records the release, not the event.
+  Only the all-at-once paths free several countries on one day: `decolonization_events.401` option a (Planned Full Decolonization) and `.75` option a (the Captains' Revolt's step-aside). A collapse wave spaces its declarations 60 days apart. The save records the release, not the event, but for **Britain's 15 in 1946** the evidence points to one path:
+  - **One day.** All 15 hold `recently_decolonized` with exactly 5,136 days left on 1952.2.20 (reading key 0x0385 as days left is inferred), so it was set 2,164 days earlier, ~1946.3.18. Britain's own `peaceful_decolonization_modifier` starts at hour 60,848,784, also 2,164 days before the save (a recorded start, not inferred), and runs 3,650 days, `long_modifier_time`. The new countries' first modifiers start 24 hours later.
+  - **Planned Full Decolonization, chosen by the AI.** Only `.1`, `.401` option a and `decol_chosen_release_rewards` with long time add that modifier at that length; `.75` option a adds none, and only `.401` option a frees several countries at once. The AI reaches `.401` through the journal entry's `ce_planned_decolonization` button, whose weight rises with the great powers that condemn the empire and the territories that accept it poorly.
+  - **Britain's own states, not a subject's.** In 1943 Britain itself owned a state in each of the 17 regions released (Himalayas, Guatemala, Ceylon, Guayana, the Solomon Islands, Western and Eastern New Guinea, Kachin, Mandalay, the Shan States, Panama, Fiji, Malaya, Jamaica, the Bahamas, Bermuda and the West Indies). All 15 new countries name Britain as `former_overlord`, and in 1952 none is its subject.
 - **A collapse wave frees 0 to 2 territories**, not the 3 the proposal assumed:
   - 1949: Vanuatu declared, was fought, and stayed British until 1986.
   - 1962: two countries, 2 and 61 days after the collapse.
@@ -564,13 +593,13 @@ BHA's treaty with the player, frozen by BHA, carries the player's crisis resolut
 |---|---|
 | #2735 | Cultural Hegemony: `ch_we_boycott_sgui` reads `scope:op` unguarded, 15,000 script errors in 12 minutes (and `ch_cultural_institutes_on` never set) |
 | #2736 | Private Actors: `cc_names_firm` can never arm (it shares `te_pa_sc_cc_done` with `law_camp_chance`) |
-| #2737 | Great Britain's investment pool runs away in a late game (154B on a 336M GDP) |
+| #2737 | Great Britain's investment pool runs away in a late game (154B on a 336M GDP); a comment adds its source, British-owned buildings abroad |
 | #2738 | game_qa: verbs that type still run under `left_running`; a read into a running late save crashed it |
 | #2739 | Private Actors works abroad place a building whose technology the host lacks |
 | #2740 | Private Actors: dominant firms read an import share of exactly 1, zeroing their Market Power |
 | #2741 | `pa_save_scan`: protection petitions read 0 though AI firms are answered |
 | #2742 | `save_world_report`: a treaty's `binding_started_on` is read at the 1.14 key; frozen, withdrawn and enforced aren't read |
-| #1787 (comment) | AI Construction Sites with no worker stall all construction in large economies; the self-check is spent early |
+| #1787 (two comments) | AI Construction Sites with no worker stall all construction; the self-check is spent early. The second corrects the first (only Peru's stall is shown to last) and adds Peru's missing capital site |
 
 ## What remains unread, and what would read it
 
@@ -583,8 +612,9 @@ BHA's treaty with the player, frozen by BHA, carries the player's crisis resolut
 | Banking rows 27 and 28 | A player's dial moved by hand (test country D25) |
 | PA timing, rule on against off | Two launches per save past 1930, through `profile` |
 | PA verdicts lost to log rotation (21 checks) | Remove a done flag on a copy and play until the check arms |
-| GBR's runaway pool | A look at GBR's budget panel in the 2062 Roman save |
+| Why GBR's pool spends almost nothing, and what its 23.4M income line is | A look at GBR's budget and construction panels in the 2062 Roman save |
+| Whether Peru's capital site fails to be placed or is removed each week | A session on a copy of the 2008.11.30 save: read `capital` for the site, let one weekly pulse pass, read again |
 | B5, a frozen article's modifier | `read "c:BHA.modifier:country_legitimacy_min_add"` on a copy of the 2062 Roman save |
 | Which side a Nuclear Program Freeze binds | A session that enforces a `nuclear_program_pause` war goal |
-| Which event freed each decolonization burst | The `DECOL_DEBUG` lines of those sessions, if their logs survive |
+| Which event freed the other decolonization bursts (Britain's of 1946 is answered under A4) | The `DECOL_DEBUG` lines of those sessions, if their logs survive |
 | Treaty withdrawals by article | A `debug_log` line in the costly articles' `on_withdrawal` hooks (a script change) |
