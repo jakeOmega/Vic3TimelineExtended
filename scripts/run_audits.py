@@ -28,6 +28,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO_ROOT)
 
 import audit_registry  # noqa: E402
+import game_running  # noqa: E402
 
 # path_constants resolves lazily, so these only need to be set, not real.
 DUMMY_ENV = {
@@ -115,7 +116,9 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("names", nargs="*", help="Audits to run (default: every CI audit).")
     parser.add_argument("--list", action="store_true", help="List the CI audits and exit.")
-    parser.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 2)
+    parser.add_argument("-j", "--jobs", type=int, default=None,
+                        help="Audits at a time. Default: one per CPU, or the game's allowance while Victoria 3 is "
+                             "running (game_running.py).")
     parser.add_argument(
         "--tail", type=int, default=60,
         help="Lines of a failing audit's output to show (0: all). Default 60.",
@@ -132,6 +135,12 @@ def main(argv=None) -> int:
             print(audit.command)
         return 0
 
+    if args.jobs is None:
+        args.jobs = os.cpu_count() or 2
+        if not IN_ACTIONS and game_running.game_running(max_age=0):
+            args.jobs = game_running.workers_beside_game()
+            print(f"Victoria 3 is running: {args.jobs} audits at a time so the game keeps its CPUs "
+                  f"({game_running.ENV_SWITCH}=off, or --jobs N, overrides).", flush=True)
     env = child_env(args.real_paths)
     started = time.monotonic()
     failed = []

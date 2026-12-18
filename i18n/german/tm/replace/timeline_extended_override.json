@@ -131,6 +131,18 @@
   "en": "Art and Entertainment",
   "de": "Kunst und Unterhaltung"
  },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "de": "[Concept('concept_building_level','$concept_building_levels|q$')] im Besitz der [glossary_zaibatsu] machen mindestens [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] der [ROOT.GetCountry.GetAdjective|l]en $concept_building_levels$ in Farmen, Minen, Industrie, Energie und privater Infrastruktur aus (derzeit [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_ge_to_25_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "de": "[Concept('concept_building_level','$concept_building_levels|q$')] im Besitz der [glossary_zaibatsu] machen mindestens [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] der [ROOT.GetCountry.GetAdjective|l]en $concept_building_levels$ in Farmen, Minen, Industrie, Energie und privater Infrastruktur aus (derzeit [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
+ "fraction_of_country_levels_owned_by_zaibatsu_less_than_10_tt": {
+  "en": "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are less than [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])",
+  "de": "[Concept('concept_building_level','$concept_building_levels|q$')] im Besitz der [glossary_zaibatsu] machen weniger als [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] der [ROOT.GetCountry.GetAdjective|l]en $concept_building_levels$ in Farmen, Minen, Industrie, Energie und privater Infrastruktur aus (derzeit [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ },
  "glass": {
   "en": "Glass and Plastics",
   "de": "Glas und Kunststoffe"

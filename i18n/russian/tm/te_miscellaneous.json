@@ -1583,6 +1583,38 @@
   "en": "Aerosol Injection",
   "ru": "Закачка аэрозолей"
  },
+ "GW_CAPTURE_STANDARD_1_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 25%#! of its emissions, with #v Partial Carbon Capture#! or better. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен улавливать #v 25%#! своих выбросов, применяя #v частичное улавливание углерода#! или лучше. Здание с более слабым методом улавливания переходит на более сильный, а его владелец оплачивает эксплуатационные расходы улавливания. Заменяет любой другой норматив улавливания.$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_1_ROW": {
+  "en": "Capture Standard I",
+  "ru": "Норматив улавливания I"
+ },
+ "GW_CAPTURE_STANDARD_2_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 50%#! of its emissions, with #v Carbon Capture and Storage#! or better. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен улавливать #v 50%#! своих выбросов, применяя #v улавливание и хранение углерода#! или лучше. Здание с более слабым методом улавливания переходит на более сильный, а его владелец оплачивает эксплуатационные расходы улавливания. Заменяет любой другой норматив улавливания.$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_2_ROW": {
+  "en": "Capture Standard II",
+  "ru": "Норматив улавливания II"
+ },
+ "GW_CAPTURE_STANDARD_3_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 75%#! of its emissions, with #v Advanced Carbon Capture#!. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен улавливать #v 75%#! своих выбросов, применяя #v усовершенствованное улавливание углерода#!. Здание с более слабым методом улавливания переходит на более сильный, а его владелец оплачивает эксплуатационные расходы улавливания. Заменяет любой другой норматив улавливания.$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_3_ROW": {
+  "en": "Capture Standard III",
+  "ru": "Норматив улавливания III"
+ },
+ "GW_CAPTURE_STANDARD_DESC": {
+  "en": "Raise the Capture Standard by one tier.",
+  "ru": "Повысить норматив улавливания на одну ступень."
+ },
+ "GW_CAPTURE_STANDARD_ROW": {
+  "en": "Capture Standard",
+  "ru": "Норматив улавливания"
+ },
  "GW_CARBON_REMOVAL_DESC": {
   "en": "Subsidize $building_synthetics_plant_coal$ to pull carbon dioxide out of the air.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$",
   "ru": "Субсидировать здания «$building_synthetics_plant_coal$» для извлечения углекислого газа из воздуха.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$"
@@ -1666,6 +1698,14 @@
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
   "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
   "ru": "Прекращает политику и её постоянные расходы в 1% ВВП в год:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nЕсли ни одна другая страна не продолжает полёты самолётов, потепление, скрываемое дымкой, возвращается. 63% его возвращается в течение одного года и 95% — в течение трёх.$te_pa_gen_ps_sys_aerosol_injection$"
+ },
+ "GW_REMOVE_CAPTURE_STANDARD": {
+  "en": "Lower the Capture Standard",
+  "ru": "Понизить норматив улавливания"
+ },
+ "GW_REMOVE_CAPTURE_STANDARD_DESC": {
+  "en": "Ends the Capture Standard. Owners may again run eligible sources with any capture level, or none.$te_pa_gen_ps_sys_capture_standard$",
+  "ru": "Отменяет норматив улавливания. Владельцы снова могут эксплуатировать подходящие источники с любым уровнем улавливания или вовсе без него.$te_pa_gen_ps_sys_capture_standard$"
  },
  "GW_REMOVE_CARBON_REMOVAL": {
   "en": "End Atmospheric Carbon Removal Support",
@@ -5852,8 +5892,8 @@
   "ru": "валютный совет при стране #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! — ставка #v [Country.MakeScope.ScriptValue('te_mon_anchor_rate_display')|2]%#! + #v [Country.MakeScope.ScriptValue('te_mon_anchor_spread_display')|2]#!"
  },
  "banking_dash_mon_anchor_state_none": {
-  "en": "none — its money is its own",
-  "ru": "нет — деньги страны собственные"
+  "en": "None — its money is its own",
+  "ru": "Нет — деньги страны собственные"
  },
  "banking_dash_mon_anchor_state_peg": {
   "en": "pegged to #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! — rate #v [Country.MakeScope.ScriptValue('te_mon_anchor_rate_display')|2]%#! + #v [Country.MakeScope.ScriptValue('te_mon_anchor_spread_display')|2]#!",
@@ -5912,8 +5952,8 @@
   "ru": "#G −[Country.MakeScope.ScriptValue('te_mon_arr_recipient_display')|2]#! получено"
  },
  "banking_dash_mon_backstops_received_none": {
-  "en": "none received",
-  "ru": "не получено"
+  "en": "None received",
+  "ru": "Не получено"
  },
  "banking_dash_mon_backstops_received_small": {
   "en": "under 0.01 received",
@@ -8908,8 +8948,8 @@
   "ru": "Запрет"
  },
  "concept_te_pa_pv_blk": {
-  "en": "Block Grants",
-  "ru": "Блочные дотации"
+  "en": "Development Grants",
+  "ru": "Гранты на развитие"
  },
  "concept_te_pa_pv_burden": {
   "en": "Burden",
@@ -8980,16 +9020,16 @@
   "ru": "Федерализация гвардии"
  },
  "concept_te_pa_pv_gold": {
-  "en": "Golden Share",
-  "ru": "Золотая акция"
+  "en": "State Golden Share",
+  "ru": "Золотая акция государства"
  },
  "concept_te_pa_pv_hrc": {
   "en": "Home Rule Charter",
   "ru": "Хартия самоуправления"
  },
  "concept_te_pa_pv_icp": {
-  "en": "Interstate Commerce Preemption",
-  "ru": "Приоритет межрегиональной торговли"
+  "en": "Internal Market Preemption",
+  "ru": "Приоритет внутреннего рынка"
  },
  "concept_te_pa_pv_imposed": {
   "en": "Imposed",
@@ -9056,8 +9096,8 @@
   "ru": "Согласованное"
  },
  "concept_te_pa_pv_neu": {
-  "en": "Political Neutrality Covenant",
-  "ru": "Пакт о политическом нейтралитете"
+  "en": "Political Neutrality Clause",
+  "ru": "Оговорка о политическом нейтралитете"
  },
  "concept_te_pa_pv_oversight": {
   "en": "Special Oversight",
@@ -9136,8 +9176,8 @@
   "ru": "Срок владения"
  },
  "concept_te_pa_pv_thr": {
-  "en": "Targeted Throttling",
-  "ru": "Точечное ограничение"
+  "en": "Media Blackout",
+  "ru": "Информационная блокада"
  },
  "concept_te_pa_pv_trc": {
   "en": "Informal Truce",
@@ -17947,6 +17987,10 @@
   "en": "Global warming has reached #v 1.0 °C#!",
   "ru": "Глобальное потепление достигло #v 1,0 °C#!"
  },
+ "gw_cs_set_on_climate_page_tt": {
+  "en": "Set from the Mitigation Policies of the Global Warming journal entry",
+  "ru": "Устанавливается в разделе «Меры смягчения» записи журнала «Глобальное потепление»"
+ },
  "gw_emis_aerosol_label": {
   "en": "Aerosol Mask",
   "ru": "Аэрозольная завеса"
@@ -18004,16 +18048,16 @@
   "ru": "Мир потеплел на 0,1 °C, либо у вас действует закон «[GetLawType('law_fossil_expansion_moratorium').GetName]» или «[GetLawType('law_managed_fossil_phaseout').GetName]»"
  },
  "gw_hist_chart_share_legend": {
-  "en": "#lore per cent of world annual emissions, one bar a year#!",
-  "ru": "#lore процентов мировых годовых выбросов, один столбец в год#!"
+  "en": "#lore Per cent of world annual emissions, one bar a year.#!",
+  "ru": "#lore Доля мировых годовых выбросов в процентах, один столбец в год.#!"
  },
  "gw_hist_chart_share_title": {
   "en": "Our Share of World Emissions",
   "ru": "Наша доля мировых выбросов"
  },
  "gw_hist_chart_temp_legend": {
-  "en": "#lore °C above pre-industrial, 0-4, one bar a year#!",
-  "ru": "#lore °C выше доиндустриального уровня, 0–4, один столбец в год#!"
+  "en": "#lore °C above pre-industrial, 0-4, one bar a year.#!",
+  "ru": "#lore °C выше доиндустриального уровня, 0–4, один столбец в год.#!"
  },
  "gw_hist_chart_temp_title": {
   "en": "Global Temperature",
@@ -18128,8 +18172,8 @@
   "ru": "Сокращение выбросов #v [Country.MakeScope.ScriptValue('gw_emissions_cut_pct_display')|0]%#!"
  },
  "gw_ov_pie_cut_tt": {
-  "en": "The reduction to this country's remaining industrial [concept_greenhouse_gas_emissions]: its own climate policies, Ministry of the Environment and other reductions together.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! of 11\\n\\n#lore A live reading. Source capture, atmospheric removal and household reductions contribute separately to annual emissions. Tariffs grant no automatic emissions cut.#!",
-  "ru": "Снижение оставшихся промышленных [Concept('concept_greenhouse_gas_emissions','выбросов парниковых газов')] этой страны: её собственные климатические политики, Министерство окружающей среды и прочие сокращения вместе.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! из 11\\n\\n#lore Показатель в реальном времени. Улавливание у источника, удаление из атмосферы и сокращения в домохозяйствах вносят свой вклад в годовые выбросы отдельно. Пошлины не дают автоматического сокращения выбросов.#!"
+  "en": "The reduction to this country's remaining industrial [concept_greenhouse_gas_emissions]: its own climate policies, Ministry of the Environment and other reductions together.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! of 12\\n\\n#lore A live reading. Source capture, atmospheric removal and household reductions contribute separately to annual emissions. Tariffs grant no automatic emissions cut.#!",
+  "ru": "Снижение оставшихся промышленных [Concept('concept_greenhouse_gas_emissions','выбросов парниковых газов')] этой страны: её собственные климатические политики, Министерство окружающей среды и прочие сокращения вместе.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! из 12\\n\\n#lore Показатель в реальном времени. Улавливание у источника, удаление из атмосферы и сокращения в домохозяйствах вносят свой вклад в годовые выбросы отдельно. Пошлины не дают автоматического сокращения выбросов.#!"
  },
  "gw_ov_share_ours": {
   "en": "Our Share",
@@ -18352,47 +18396,51 @@
   "ru": "Страна, сокращающая выбросы, изучила технологии «[GetTechnology('clean_energy_technologies').GetName]», «[GetTechnology('pollution_control').GetName]» и «[GetTechnology('modern_urban_planning').GetName]», которые нужны для политик, которые её заставят принять"
  },
  "gw_world_n_aerosol_injection": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!"
  },
+ "gw_world_n_capture_standard": {
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_capture_standard_display')|0]#!",
+  "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_capture_standard_display')|0]#!"
+ },
  "gw_world_n_carbon_removal": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!"
  },
  "gw_world_n_carbon_tax": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!"
  },
  "gw_world_n_climate_adaptation": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!"
  },
  "gw_world_n_emission_standards": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!"
  },
  "gw_world_n_fossil_fuel_divestment": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!"
  },
  "gw_world_n_fossil_fuel_tariffs": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#! market leaders",
+  "en": "Market Leaders: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!",
   "ru": "Лидеров рынков: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!"
  },
  "gw_world_n_green_building_codes": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!"
  },
  "gw_world_n_public_transit": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!"
  },
  "gw_world_n_reforestation": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!"
  },
  "gw_world_n_renewable_investment": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#! nations",
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!",
   "ru": "Стран: #v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!"
  },
  "hate_crime_investigation_modifier": {
@@ -20548,44 +20596,44 @@
   "ru": "#tooltip_header Нагрузка на расчёты#!\\n$TOOLTIP_DELIMITER$\\nОфицеры возражают против того, чтобы расчёты держали на «Повышенной готовности», когда их нагрузка достигает 50."
  },
  "nd_home_view_1": {
-  "en": "[Concept('concept_posture_militarist', 'militarist')]",
-  "ru": "[Concept('concept_posture_militarist', 'милитаристы')]"
+  "en": "[Concept('concept_posture_militarist', 'Militarist')]",
+  "ru": "[Concept('concept_posture_militarist', 'Милитаристы')]"
  },
  "nd_home_view_10": {
-  "en": "[Concept('concept_posture_business', 'business')]",
-  "ru": "[Concept('concept_posture_business', 'бизнес')]"
+  "en": "[Concept('concept_posture_business', 'Business')]",
+  "ru": "[Concept('concept_posture_business', 'Бизнес')]"
  },
  "nd_home_view_2": {
-  "en": "[Concept('concept_posture_militarist', 'militarist')] (mild)",
-  "ru": "[Concept('concept_posture_militarist', 'позиция милитаристов')] (умеренная)"
+  "en": "[Concept('concept_posture_militarist', 'Militarist')] (mild)",
+  "ru": "[Concept('concept_posture_militarist', 'Позиция милитаристов')] (умеренная)"
  },
  "nd_home_view_3": {
-  "en": "[Concept('concept_posture_restraint', 'restraint')]",
-  "ru": "[Concept('concept_posture_restraint', 'сдержанность')]"
+  "en": "[Concept('concept_posture_restraint', 'Restraint')]",
+  "ru": "[Concept('concept_posture_restraint', 'Сдержанность')]"
  },
  "nd_home_view_4": {
-  "en": "[Concept('concept_posture_restraint', 'restraint')] (mild)",
-  "ru": "[Concept('concept_posture_restraint', 'позиция сдержанности')] (умеренная)"
+  "en": "[Concept('concept_posture_restraint', 'Restraint')] (mild)",
+  "ru": "[Concept('concept_posture_restraint', 'Позиция сдержанности')] (умеренная)"
  },
  "nd_home_view_5": {
-  "en": "[Concept('concept_posture_officers', 'officers')], hawkish",
-  "ru": "[Concept('concept_posture_officers', 'позиция офицеров')], ястребиная"
+  "en": "[Concept('concept_posture_officers', 'Officers')], hawkish",
+  "ru": "[Concept('concept_posture_officers', 'Позиция офицеров')], ястребиная"
  },
  "nd_home_view_6": {
-  "en": "[Concept('concept_posture_officers', 'officers')], restrained",
-  "ru": "[Concept('concept_posture_officers', 'позиция офицеров')], сдержанная"
+  "en": "[Concept('concept_posture_officers', 'Officers')], restrained",
+  "ru": "[Concept('concept_posture_officers', 'Позиция офицеров')], сдержанная"
  },
  "nd_home_view_7": {
-  "en": "[Concept('concept_posture_officers', 'officers')]",
-  "ru": "[Concept('concept_posture_officers', 'офицеры')]"
+  "en": "[Concept('concept_posture_officers', 'Officers')]",
+  "ru": "[Concept('concept_posture_officers', 'Офицеры')]"
  },
  "nd_home_view_8": {
-  "en": "[Concept('concept_posture_business', 'business')], hawkish",
-  "ru": "[Concept('concept_posture_business', 'позиция бизнеса')], ястребиная"
+  "en": "[Concept('concept_posture_business', 'Business')], hawkish",
+  "ru": "[Concept('concept_posture_business', 'Позиция бизнеса')], ястребиная"
  },
  "nd_home_view_9": {
-  "en": "[Concept('concept_posture_business', 'business')], restrained",
-  "ru": "[Concept('concept_posture_business', 'позиция бизнеса')], сдержанная"
+  "en": "[Concept('concept_posture_business', 'Business')], restrained",
+  "ru": "[Concept('concept_posture_business', 'Позиция бизнеса')], сдержанная"
  },
  "nd_host_accident_silence": {
   "en": "Silence over a Weapons Accident",
@@ -21124,12 +21172,12 @@
   "ru": "\\n\\nДемонтаж: осталось #v [Country.MakeScope.ScriptValue('nd_disp_dismantle_months_left')|0]#! мес.; разобрано в этом месяце: #v [Country.MakeScope.ScriptValue('nd_disp_dismantle_per_month')|0]#! боеголовок."
  },
  "nd_taboo_hist_legend": {
-  "en": "#lore 0-100, the year's lowest month, one bar a year#!",
-  "ru": "#lore 0–100, самый низкий месяц года, один столбец в год#!"
+  "en": "#lore 0-100, the year's lowest month, one bar a year.#!",
+  "ru": "#lore 0–100, самый низкий месяц года, один столбец в год.#!"
  },
  "nd_taboo_hist_target_legend": {
-  "en": "#lore where the world's state was pulling it, 0-100#!",
-  "ru": "#lore куда тянуло мир в этот момент, 0-100#!"
+  "en": "#lore Where the world's state was pulling it, 0-100.#!",
+  "ru": "#lore Куда тянуло мир в этот момент, 0–100.#!"
  },
  "nd_taboo_hist_target_title": {
   "en": "Where the Taboo Was Heading",
@@ -25779,6 +25827,62 @@
   "en": "Commercial Space Industry",
   "ru": "Коммерческая космическая индустрия"
  },
+ "sr_confed_formed_mars_tt": {
+  "en": "While we supply any of the free colonies on Mars, our ties with each of the others rise #v 1#! a month.",
+  "ru": "Пока мы снабжаем любую из свободных колоний на Марсе, наши связи с каждой из остальных растут на #v 1#! в месяц."
+ },
+ "sr_confed_formed_moon_tt": {
+  "en": "While we supply any of the Moon's free colonies, our ties with each of the others rise #v 1#! a month.",
+  "ru": "Пока мы снабжаем любую из свободных колоний Луны, наши связи с каждой из остальных растут на #v 1#! в месяц."
+ },
+ "sr_confed_member_mars_1": {
+  "en": "\\nIt belongs to the Martian Confederation, a confederation of free colonies.",
+  "ru": "\\nОна входит в «Марсианскую конфедерацию» — конфедерацию свободных колоний."
+ },
+ "sr_confed_member_mars_2": {
+  "en": "\\nIt belongs to the Ares Compact, a confederation of free colonies.",
+  "ru": "\\nОна входит в «Пакт Ареса» — конфедерацию свободных колоний."
+ },
+ "sr_confed_member_mars_3": {
+  "en": "\\nIt belongs to the Free Settlements of Mars, a confederation of free colonies.",
+  "ru": "\\nОна входит в «Свободные поселения Марса» — конфедерацию свободных колоний."
+ },
+ "sr_confed_member_moon_1": {
+  "en": "\\nIt belongs to the Lunar Compact, a confederation of free colonies.",
+  "ru": "\\nОна входит в «Лунный пакт» — конфедерацию свободных колоний."
+ },
+ "sr_confed_member_moon_2": {
+  "en": "\\nIt belongs to the Selene Accord, a confederation of free colonies.",
+  "ru": "\\nОна входит в «Соглашение Селены» — конфедерацию свободных колоний."
+ },
+ "sr_confed_member_moon_3": {
+  "en": "\\nIt belongs to the Free Lunar Assembly, a confederation of free colonies.",
+  "ru": "\\nОна входит в «Свободную лунную ассамблею» — конфедерацию свободных колоний."
+ },
+ "sr_confed_name_mars_1": {
+  "en": "Martian Confederation",
+  "ru": "Марсианская конфедерация"
+ },
+ "sr_confed_name_mars_2": {
+  "en": "Ares Compact",
+  "ru": "Пакт Ареса"
+ },
+ "sr_confed_name_mars_3": {
+  "en": "Free Settlements of Mars",
+  "ru": "Свободные поселения Марса"
+ },
+ "sr_confed_name_moon_1": {
+  "en": "Lunar Compact",
+  "ru": "Лунный пакт"
+ },
+ "sr_confed_name_moon_2": {
+  "en": "Selene Accord",
+  "ru": "Соглашение Селены"
+ },
+ "sr_confed_name_moon_3": {
+  "en": "Free Lunar Assembly",
+  "ru": "Свободная лунная ассамблея"
+ },
  "sr_destroyed_notice_tt": {
   "en": "The site lies ruined: no colony can be founded there for #v 25#! years.",
   "ru": "Участок разрушен: в течение #v 25#! лет там нельзя основать колонию."
@@ -26483,6 +26587,10 @@
   "en": "The fleet is not refitting",
   "ru": "Флот не переоснащается"
  },
+ "sr_fl_req_all_rapid_tt": {
+  "en": "The fleet is rapid response ships alone, with no colony ships aboard",
+  "ru": "Флот состоит только из кораблей быстрого реагирования, без колониальных кораблей на борту"
+ },
  "sr_fl_req_colony_marines_tt": {
   "en": "Marines of ours stand at this colony",
   "ru": "В этой колонии стоят наши морпехи"
@@ -26610,6 +26718,18 @@
  "sr_fl_short_tt": {
   "en": "The fleet has at least the minimum strength, and carries the propellant the leg needs this month",
   "ru": "У флота есть хотя бы минимальная сила, и он несёт топливо, нужное для этого участка пути в этом месяце"
+ },
+ "sr_fl_slow_off_tt": {
+  "en": "Leg Out is #v Ordinary#!: the fleet flies its drive's ordinary leg, like any other fleet on that drive. $sr_fl_slow_rule$ A click sets it to Fast.",
+  "ru": "«Путь туда»: #v обычный#!. Флот проходит обычный этап своего двигателя, как любой другой флот с этим двигателем. $sr_fl_slow_rule$ Щелчок переключает на «быстрый»."
+ },
+ "sr_fl_slow_on_tt": {
+  "en": "Leg Out is #v Fast#!: the fleet flies its rapid leg whenever it carries the propellant for it. $sr_fl_slow_rule$ A click sets it to Ordinary.",
+  "ru": "«Путь туда»: #v быстрый#!. Флот проходит быстрый этап, когда у него хватает для этого топлива. $sr_fl_slow_rule$ Щелчок переключает на «обычный»."
+ },
+ "sr_fl_slow_rule": {
+  "en": "A fleet of rapid response ships alone carries twice its drive's propellant. The fast leg spends much of it to arrive sooner. The ordinary leg is slower and cheaper, and keeps propellant for the way home. A fleet in flight keeps the leg it is on.",
+  "ru": "Флот из одних кораблей быстрого реагирования везёт вдвое больше топлива, чем положено его двигателю. Быстрый этап тратит значительную часть его, чтобы прибыть раньше. Обычный этап медленнее и дешевле и сохраняет топливо на обратный путь. Флот в полёте сохраняет этап, на котором находится."
  },
  "sr_fl_stance_1_held_tt": {
   "en": "#header Avoid#!, the fleet's stance\\n$sr_fl_stance_1_rule$\\n$sr_fl_stance_break_note$",
@@ -28140,8 +28260,8 @@
   "ru": "$sr_window_name_vesta$: окно через #v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! мес."
  },
  "sr_window_list_fusion": {
-  "en": "#G Fusion drives:#! no launch windows. Fleets leave as soon as they are ready.",
-  "ru": "#G Термоядерные двигатели:#! стартовых окон нет. Флоты уходят, как только готовы."
+  "en": "#G Fusion torch or antimatter drive:#! no launch windows. Fleets leave as soon as they are ready.",
+  "ru": "#G Термоядерный факел или антиматериальный двигатель:#! стартовых окон нет. Флоты уходят, как только готовы."
  },
  "sr_window_list_pending": {
   "en": "The launch windows are worked out on the first of the month.",
@@ -28344,7 +28464,7 @@
   "ru": "Отпуск зерна из стратегического резерва"
  },
  "st_res_hist_legend": {
-  "en": "#lore one bar per month: the share of capacity filled. Building Silos lowers the share of the same stock.#!",
+  "en": "#lore One bar per month: the share of capacity filled. Building Silos lowers the share of the same stock.#!",
   "ru": "#lore По одному столбцу на месяц: доля заполненной ёмкости. Строительство силосов снижает долю при том же запасе.#!"
  },
  "st_res_hist_title": {
@@ -31032,8 +31152,8 @@
   "ru": "У сети ещё нет: [concept_te_pa_pv_vic]"
  },
  "te_crim_pv_revoke_cost_tt": {
-  "en": "Its Grievance rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "ru": "Её Недовольство растёт, а Расположение падает на стоимость отзыва, указанную выше. Она растёт с годами, прошедшими с получения привилегии, и с числом других привилегий."
+  "en": "Its Grievance rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "ru": "Её Недовольство растёт, а Расположение падает на стоимость отзыва, указанную выше. Она растёт с годами, прошедшими с получения привилегии, и с числом других привилегий. Расположение, которое она не может оплатить, вместо этого превращается в Недовольство: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! за каждый недостающий пункт."
  },
  "te_crim_pv_trc_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]",
@@ -31343,6 +31463,18 @@
   "en": "Build a new seat of government away from our great city, as Washington, Canberra, Brasília, Abuja and Astana were built. The ministries, the courts and the parliament move to a planned city, and builders, clerks and settlers follow them to a region the old metropolis left behind. It costs #v [GetPlayer.MakeScope.ScriptValue('te_demog_pc_money_shown')|D]#! at once and #v 100#! [concept_authority] for the five years of building, and the new capital grows faster for 20 years. Another can't be founded for 50 years.",
   "ru": "Построить новую резиденцию правительства вдали от нашего великого города, как были построены Вашингтон, Канберра, Бразилиа, Абуджа и Астана. Министерства, суды и парламент переезжают в планируемый город, а строители, чиновники и переселенцы следуют за ними в регион, который покинула старая метрополия. Это стоит #v [GetPlayer.MakeScope.ScriptValue('te_demog_pc_money_shown')|D]#! сразу и #v 100#! [Concept('concept_authority','авторитета')] на пять лет строительства, а новая столица растёт быстрее в течение 20 лет. Следующую нельзя основать в течение 50 лет."
  },
+ "te_decision_restore_dar_al_islam": {
+  "en": "Restore the Name Dar al-Islam",
+  "ru": "Вернуть название «Дар аль-Ислам»"
+ },
+ "te_decision_restore_dar_al_islam_desc": {
+  "en": "Our state holds to Islam once more, and the faithful ask that our [concept_power_bloc] take back its old name.",
+  "ru": "Наше государство вновь привержено исламу, и верующие просят, чтобы наш [concept_power_bloc|l] вернул себе прежнее название."
+ },
+ "te_decision_restore_dar_al_islam_tt": {
+  "en": "Our [concept_power_bloc] is renamed $dar_al_islam$.",
+  "ru": "Наш [concept_power_bloc|l] получает название $dar_al_islam$."
+ },
  "te_decision_restructure_debt": {
   "en": "Restructure the Public Debt",
   "ru": "Реструктурировать государственный долг"
@@ -31358,6 +31490,22 @@
  "te_decision_resume_solar_colonization_desc": {
   "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
   "ru": "Все места за пределами Луны заняты, а места на Луне ещё свободны. Заселять их теперь выбор, и наше космическое агентство предлагает сделать его: наша программа колонизации будет работать на Луне, пока та не заполнится."
+ },
+ "te_decision_secularize_bloc_name": {
+  "en": "Secularize the Bloc's Name",
+  "ru": "Сделать название блока светским"
+ },
+ "te_decision_secularize_bloc_name_crescent_tt": {
+  "en": "Our [concept_power_bloc] is renamed the $crescent_commonwealth$.",
+  "ru": "Наш [concept_power_bloc|l] получает название $crescent_commonwealth$."
+ },
+ "te_decision_secularize_bloc_name_desc": {
+  "en": "Our [concept_power_bloc] still bears a name taken from the faith, though our state no longer holds to it. A name that speaks of the nations we lead, not of their religion, would suit us better.",
+  "ru": "Наш [concept_power_bloc|l] всё ещё носит название, взятое из веры, хотя наше государство больше ей не привержено. Нам больше подошло бы название, говорящее о возглавляемых нами странах, а не об их религии."
+ },
+ "te_decision_secularize_bloc_name_sublime_tt": {
+  "en": "Our [concept_power_bloc] is renamed the $sublime_union$.",
+  "ru": "Наш [concept_power_bloc|l] получает название $sublime_union$."
  },
  "te_decision_space_mission_deep_space": {
   "en": "Begin $pm_deep_space_exploration$",
@@ -32202,6 +32350,26 @@
  "te_demog_how_work": {
   "en": "The workforce is counted in the game's units, the share of all people at work. It is the share of working age, times the share of them at work, plus those still at work past the working ages. Working age runs from 15, with children of 10 to 14 working at a share under the child labor laws, to the pension age. With no pension age, it runs to where old age begins, the age at which people have fifteen years of life left, so it rises as lives lengthen. Under the Full setting the census sets each state's workforce from these figures, in place of the laws' and technologies' own workforce lines. The game's own count moves toward it over the years that follow.",
   "ru": "Рабочая сила считается в единицах игры, как доля всех людей, занятых трудом. Это доля трудоспособного возраста, умноженная на долю работающих среди них, плюс те, кто продолжает работать после трудоспособного возраста. Трудоспособный возраст начинается с 15 лет (дети от 10 до 14 лет работают в доле, зависящей от законов о детском труде) и длится до пенсионного возраста. Если пенсионного возраста нет, он длится до начала старости, то есть возраста, в котором людям остаётся пятнадцать лет жизни, так что он растёт вместе с продолжительностью жизни. При настройке «Полное» перепись населения задаёт рабочую силу каждой области по этим цифрам вместо собственных строк рабочей силы в законах и технологиях. Собственный подсчёт игры в последующие годы сдвигается к ней."
+ },
+ "te_demog_ineq_hh": {
+  "en": "#b Old Money.#! Incomes are far apart, and the great fortunes pass down whole. Heirs live on rents and dividends while most people live on wages, and the gap carries over from one generation to the next.",
+  "ru": "#b Старые деньги.#! Доходы сильно различаются, а крупные состояния передаются по наследству целиком. Наследники живут на ренты и дивиденды, тогда как большинство людей живёт на зарплату, и разрыв переходит из поколения в поколение."
+ },
+ "te_demog_ineq_hl": {
+  "en": "#b New Money.#! Incomes are far apart, but fortunes do not last. Wealth is made and lost within a lifetime and split among heirs, so today's rich are seldom the children of yesterday's.",
+  "ru": "#b Новые деньги.#! Доходы сильно различаются, но состояния недолговечны. Богатство создаётся и теряется за одну жизнь и делится между наследниками, поэтому сегодняшние богачи редко бывают детьми вчерашних."
+ },
+ "te_demog_ineq_lh": {
+  "en": "#b Quiet Dynasties.#! Incomes are close, yet a few families still hold much of the property. Wages are fair, but the great firms and estates stay in the same hands from one generation to the next.",
+  "ru": "#b Тихие династии.#! Доходы близки, но немногие семьи по-прежнему держат значительную часть собственности. Зарплаты справедливы, но крупные фирмы и поместья остаются в одних руках из поколения в поколение."
+ },
+ "te_demog_ineq_ll": {
+  "en": "#b Broad Middle.#! Incomes are close and property is spread widely. Few families stand far above the rest, and none stays there for long.",
+  "ru": "#b Широкая середина.#! Доходы близки, а собственность распределена широко. Мало семей стоит намного выше остальных, и ни одна не остаётся там надолго."
+ },
+ "te_demog_ineq_tt": {
+  "en": "#b Inequality at a Glance#!\\nThe Gini and [concept_inheritance_concentration] read together. The Gini counts as high from 0.40, where it starts to raise the [concept_inheritance_concentration] target. [concept_inheritance_concentration] counts as high above 50, where its effects change sides.\\n• Old Money: a high Gini and high [concept_inheritance_concentration].\\n• New Money: a high Gini and low [concept_inheritance_concentration].\\n• Quiet Dynasties: a low Gini and high [concept_inheritance_concentration].\\n• Broad Middle: a low Gini and low [concept_inheritance_concentration].",
+  "ru": "#b Неравенство вкратце#!\\nИндекс Джини и [concept_inheritance_concentration|l] читаются вместе. Индекс Джини считается высоким начиная с 0,40, где он начинает повышать цель для [Concept('concept_inheritance_concentration','династического богатства')]. [concept_inheritance_concentration] считается высоким выше 50, где его эффекты меняют знак.\\n• Старые деньги: высокий индекс Джини и высокое [concept_inheritance_concentration|l].\\n• Новые деньги: высокий индекс Джини и низкое [concept_inheritance_concentration|l].\\n• Тихие династии: низкий индекс Джини и высокое [concept_inheritance_concentration|l].\\n• Широкая середина: низкий индекс Джини и низкое [concept_inheritance_concentration|l]."
  },
  "te_demog_line_births_down": {
   "en": "Laws and Institutions",
@@ -34127,6 +34295,10 @@
   "en": " by the body's age (longevity care keeps bodies young: here the average body, counting children and those outside care, is #v [State.MakeScope.ScriptValue('te_demog_lx_body_gap')|1]#! years younger than its age)",
   "ru": " по возрасту тела (медицина долголетия сохраняет тела молодыми: здесь среднее тело, считая детей и не охваченных медициной, моложе своего возраста на #v [State.MakeScope.ScriptValue('te_demog_lx_body_gap')|1]#! г.)"
  },
+ "te_demog_st_contra_moving": {
+  "en": "\\n Modern contraception still spreading: #v [State.MakeScope.ScriptValue('te_demog_contraception')|%0]#! of the #v [State.MakeScope.ScriptValue('te_demog_contraception_target')|%0]#! the state's technologies give",
+  "ru": "\\n Современная контрацепция всё ещё распространяется: #v [State.MakeScope.ScriptValue('te_demog_contraception')|%0]#! из #v [State.MakeScope.ScriptValue('te_demog_contraception_target')|%0]#!, которые дают технологии области"
+ },
  "te_demog_st_dc_chr_deaths": {
   "en": "Last year: #v $te_demog_st_dc_chr_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]",
   "ru": "За прошлый год: смертей — #v $te_demog_st_dc_chr_fig$#!, #v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#! от всех.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]"
@@ -34296,8 +34468,8 @@
   "ru": "#b Коэффициент Джини#!\\nНасколько неравномерно распределён доход между людьми самой области, от 0 (все равны) к 1."
  },
  "te_demog_st_inf_adult_line": {
-  "en": "\\nAged 15–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed adults, so it cuts their deaths twice over",
-  "ru": "\\nВ возрасте 15–64 лет — ещё ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: медицина лечит и предотвращает туберкулёз, брюшной тиф и пневмонию, убивавшие взрослых, поэтому она сокращает их смертность вдвойне"
+  "en": "\\nAged 5–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed schoolchildren and adults, so it cuts their deaths twice over",
+  "ru": "\\nВ возрасте 5–64 лет — ещё ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: медицина лечит и предотвращает туберкулёз, брюшной тиф и пневмонию, убивавшие школьников и взрослых, поэтому она сокращает их смертность вдвойне"
  },
  "te_demog_st_lead_pending_tt": {
   "en": "#b Leading Cause of Death#!\\nThe cause behind the most of last year's deaths in the state, from the census's next count.",
@@ -34768,8 +34940,8 @@
   "ru": "#grey (прошлая перепись: [State.MakeScope.Var('te_dg_prev_tfr').GetValue|2])#!"
  },
  "te_demog_st_tfr_terms": {
-  "en": " Wealth alone: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Women's legal standing: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Late marriage: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (women marry at about #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Birth spacing: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Few men to marry: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Education: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Child survival: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Urban life: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Family policy: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n The cultural hegemon's example: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Means to plan a family: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, family limitation's part #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!\\n Births added on top of the census: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!",
-  "ru": " Только богатство: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Правовое положение женщин: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Поздние браки: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (женщины выходят замуж примерно в #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Промежутки между родами: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Мало женихов: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Образование: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Выживаемость детей: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Городская жизнь: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Семейная политика: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n Пример культурного гегемона: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Средства планирования семьи: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, доля ограничения размера семьи #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!\\n Рождения сверх данных переписи: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!"
+  "en": " Wealth alone: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Women's legal standing: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Late marriage: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (women marry at about #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Birth spacing: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Few men to marry: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Education: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Child survival: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Urban life: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Family policy: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n The cultural hegemon's example: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Means to plan a family: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, family limitation's part #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!$te_demog_st_contra$\\n Births added on top of the census: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!",
+  "ru": " Только богатство: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Правовое положение женщин: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Поздние браки: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (женщины выходят замуж примерно в #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Промежутки между родами: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Мало женихов: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Образование: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Выживаемость детей: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Городская жизнь: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Семейная политика: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n Пример культурного гегемона: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Средства планирования семьи: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, доля ограничения размера семьи #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!$te_demog_st_contra$\\n Рождения сверх данных переписи: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!"
  },
  "te_demog_st_tfr_tt": {
   "en": "#b Children per Woman#! [SelectLocalization( Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_trend_tfr'), '(CFixedPoint)2' ) ), 'te_demog_st_tfr_prev', '' )]\\nThe children a woman in this state would have over her life at this year's rates. Each × line below multiplies what wealth alone would give. The two customs that hold births down are late marriage and birth spacing.\\n$te_demog_st_tfr_terms$\\n[SelectLocalization( GetScriptedGui('te_demog_lx_state_mab_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_tfr_mab', 'te_demog_tfr_mab_pending' )]\\n\\n[SelectLocalization( GetScriptedGui('te_demog_state_stepped_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_births', 'te_demog_ov_births_pending' )]",
@@ -35964,8 +36136,8 @@
   "ru": "В зоне досягаемости нет станции с собственным кабелем, или нет такой, к которой мы можем подключиться. Наши собственные станции в этой [Concept('concept_market_area','рыночной области')] уже в сети и не учитываются."
  },
  "te_grid_card_balance": {
-  "en": "Stations: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
-  "ru": "Станции: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] в неделю"
+  "en": "Balance: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
+  "ru": "Баланс: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] в неделю"
  },
  "te_grid_card_balance_tt": {
   "en": "#b Stations' Balance#!\\nWhat the grid's stations made or lost in the week before the last monthly balancing, every owner's: #v @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]#!. Each government pays its own stations' losses as subsidies.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
@@ -36752,8 +36924,8 @@
   "ru": "Как работает эта система: правила, стоящие за каждым показателем и кнопкой."
  },
  "te_hist_chart_bank_bubble_legend": {
-  "en": "#lore one bar per month#!",
-  "ru": "#lore один столбец в месяц#!"
+  "en": "#lore Each bar is one month.#!",
+  "ru": "#lore Каждый столбец — один месяц.#!"
  },
  "te_hist_chart_bank_bubble_title": {
   "en": "Bubble Pressure",
@@ -36768,24 +36940,24 @@
   "ru": "Банковский импульс"
  },
  "te_hist_chart_bank_value_legend": {
-  "en": "#lore one bar per month, colored by the phase the reading falls in#!",
-  "ru": "#lore один столбец в месяц, цвет — по фазе, в которую попадает показание#!"
+  "en": "#lore Each bar is one month, colored by the phase the reading falls in.#!",
+  "ru": "#lore Каждый столбец — один месяц, цвет — по фазе, в которую попадает показание.#!"
  },
  "te_hist_chart_bank_value_title": {
   "en": "Banking Cycle Value",
   "ru": "Значение банковского цикла"
  },
  "te_hist_chart_colonial_drift_legend": {
-  "en": "#lore one bar per month, above or below the line#!",
-  "ru": "#lore один столбец в месяц, выше или ниже линии#!"
+  "en": "#lore Each bar is one month, above or below the line.#!",
+  "ru": "#lore Каждый столбец — один месяц, выше или ниже линии.#!"
  },
  "te_hist_chart_colonial_drift_title": {
   "en": "Monthly Stability Change",
   "ru": "Ежемесячное изменение стабильности"
  },
  "te_hist_chart_colonial_stability_legend": {
-  "en": "#lore one bar per month, sampled to the nearest 5#!",
-  "ru": "#lore один столбец в месяц, округление до ближайших 5#!"
+  "en": "#lore Each bar is one month, sampled to the nearest 5.#!",
+  "ru": "#lore Каждый столбец — один месяц, округление до ближайших 5.#!"
  },
  "te_hist_chart_colonial_stability_title": {
   "en": "Colonial Stability",
@@ -36832,12 +37004,12 @@
   "ru": "#lore Пока ничего не записано. Первый столбец появится на следующем ежемесячном такте.#!"
  },
  "te_hist_legend_crash": {
-  "en": "#lore a banking crash: the country's own, or one that reached it through contagion#!",
-  "ru": "#lore банковский крах: собственный страны или дошедший до неё через заражение#!"
+  "en": "#lore A banking crash: the country's own, or one that reached it through contagion.#!",
+  "ru": "#lore Банковский крах: собственный страны или дошедший до неё через заражение.#!"
  },
  "te_hist_legend_marker": {
-  "en": "#lore something was recorded this month — a policy, an action or a crash. Hover the bar.#!",
-  "ru": "#lore в этом месяце что-то записано — политика, действие или крах. Наведите курсор на столбец.#!"
+  "en": "#lore Something was recorded this month: a policy, an action or a crash. Hover the bar.#!",
+  "ru": "#lore Что-то записано в этом месяце: политика, действие или крах. Наведите курсор на столбец.#!"
  },
  "te_hist_mk_action": {
   "en": "#v Action taken this month:#!",
@@ -40064,8 +40236,8 @@
   "ru": "При законе «[GetLawType('law_unitary_state').GetName]» страна получает #v [Country.MakeScope.ScriptValue('te_rb_law_unitary')|%0]#! эффекта Регионального разнообразия: торможение выше [Country.MakeScope.ScriptValue('te_rb_div_neutral')|0] или сплочённость ниже него, без смягчения от её блоков. При сегодняшнем значении: #v [Country.MakeScope.ScriptValue('te_np_div_under_unitary')|%1]#!."
  },
  "te_np_div_nat_row": {
-  "en": "Bureaucracy: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1], Movement Radicalism: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]",
-  "ru": "Бюрократия: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1], радикализм движений: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]"
+  "en": "Bureaucracy: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]\\nMovement Radicalism: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]",
+  "ru": "Бюрократия: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]\\nРадикализм движений: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]"
  },
  "te_np_div_nat_tt": {
   "en": "The country modifier Regional Diversity (a drag) or Regional Cohesion, at its size now. Hover it below for the full figures.",
@@ -40076,16 +40248,16 @@
   "ru": "Региональное разнообразие входит в «Частные акторы», которые отключены в правилах этой игры."
  },
  "te_np_div_out_row": {
-  "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
-  "ru": "Нетипичные области: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, налоговая ёмкость до [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
+  "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!\\nTax Capacity There: up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
+  "ru": "Нетипичные области: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!\\nНалоговая ёмкость в них: до [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
  },
  "te_np_div_out_tt": {
   "en": "Each incorporated state that scores over [Country.MakeScope.ScriptValue('te_np_div_out_line')|0] on its own carries Outlier Region. The modifier scales with how far the score is past [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], measured against [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], times the share its state-power law takes and what relief leaves. At a score of 100 under Unitary State, it gives tax capacity −20% and bureaucracy cost +20%, and more past that score. The most divergent state collects [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1] tax and costs [Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1] more bureaucracy to run.",
   "ru": "Каждая включённая область, чей собственный показатель выше [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], несёт модификатор «Нетипичный регион». Модификатор растёт по мере того, насколько показатель превышает [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], в сравнении с [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], умноженному на долю, которую берёт закон о власти областей, и на то, что оставляет смягчение. При показателе 100 при законе «Унитарное государство» он даёт налоговую ёмкость −20% и стоимость бюрократии +20%, а выше этого показателя — больше. Самая отличающаяся область собирает налогов: [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1], а её управление обходится дороже по бюрократии на [Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1]."
  },
  "te_np_div_rel_row": {
-  "en": "States of Cooperative Regional Blocs: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]",
-  "ru": "Области сотрудничающих региональных блоков: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!, налоговая ёмкость до [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]"
+  "en": "States of Cooperative Regional Blocs: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!\\nTax Capacity There: up to [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]",
+  "ru": "Области сотрудничающих региональных блоков: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!\\nНалоговая ёмкость в них: до [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]"
  },
  "te_np_div_rel_tt": {
   "en": "Each state of a regional bloc that gives back bureaucracy collects more tax, by how far its bloc cooperates.",
@@ -40136,8 +40308,8 @@
   "ru": "При значении 1 или больше против приезжих могут вспыхнуть нативистские волнения."
  },
  "te_np_fric_mil_row": {
-  "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!",
-  "ru": "Воинственность организаций: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!"
+  "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-1]#!",
+  "ru": "Воинственность организаций: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-1]#!"
  },
  "te_np_fric_mil_tt": {
   "en": "Each organization of the cultural majority or fascist movements adds this to its militancy. Each point of friction adds 7, to 21 at most.",
@@ -40274,6 +40446,10 @@
  "te_np_ov_div_cap": {
   "en": "Diversity",
   "ru": "Разнообразие"
+ },
+ "te_np_ov_div_fig_on": {
+  "en": "Score #v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!",
+  "ru": "Оценка #v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!"
  },
  "te_np_ov_div_tt": {
   "en": "#header Regional Diversity#!\\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)3' ), 'te_np_div_drag_tt', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)0' ), 'te_np_div_off', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)1' ), 'te_np_div_few', 'te_np_div_unset' ) ) )]",
@@ -40646,6 +40822,10 @@
  "te_pa_aw_bd_griev_tt": {
   "en": "#b Grievance#!\\nUp for each time the state has ruled against the firm, and down as its Grievance fades, by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year.",
   "ru": "#b Недовольство#!\\nРастёт каждый раз, когда государство выносило решение против компании, и снижается по мере угасания её Недовольства — на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! от него самого в год."
+ },
+ "te_pa_aw_bd_marks": {
+  "en": "The terms add up to the Total, which is held between #v 0#! and #v 100#!. Lines: Keep It Quietly #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!, Defy #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!, Seek a Protector #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!",
+  "ru": "Слагаемые складываются в Итог, который удерживается между #v 0#! и #v 100#!. Пороги: «Держать в тайне» #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!, «Бросить вызов» #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!, «Искать покровителя» #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!"
  },
  "te_pa_aw_bd_power_tt": {
   "en": "#b Market Power#!\\nUp with its Market Power: a firm that can set its own prices fears its government less.",
@@ -41056,8 +41236,8 @@
   "ru": "Поощрить"
  },
  "te_pa_aw_l_bd_gold": {
-  "en": "Golden Share",
-  "ru": "Золотая акция"
+  "en": "State Golden Share",
+  "ru": "Золотая акция государства"
  },
  "te_pa_aw_l_bd_griev": {
   "en": "Grievance",
@@ -41406,6 +41586,10 @@
  "te_pa_aw_property": {
   "en": "Property",
   "ru": "Собственность"
+ },
+ "te_pa_aw_property_levels": {
+  "en": "Levels",
+  "ru": "Уровни"
  },
  "te_pa_aw_property_no_hq": {
   "en": "It has no headquarters.",
@@ -42048,8 +42232,8 @@
   "ru": "Накал: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_heat')|0]#! (стремится к #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_target')|0]#!)"
  },
  "te_pa_ca_crim_heat_tt": {
-  "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
-  "ru": "#b Накал#!\\nНасколько сильно сеть применяет насилие. Каждый год он сдвигается на 34% пути к своей цели:\\nБоевики: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nВоенизированная полиция: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nКарательное уголовное правосудие: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nВойна за территорию из-за низкой Репутации: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nВооружённая: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nЗатаивание: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nЕё привилегии и обременения: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nНакал повышает беспорядки в областях, где сеть действует."
+  "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n[concept_te_pa_grievance]: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_griev')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
+  "ru": "#b Накал#!\\nНасколько сильно сеть применяет насилие. Каждый год он сдвигается на 34% пути к своей цели:\\nБоевики: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nВоенизированная полиция: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nКарательное уголовное правосудие: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nТерриториальная война из-за низкой Репутации: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nВооружённая: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n[concept_te_pa_grievance]: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_griev')|=+1]#!\\nЗатаивание: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nЕё привилегии и обременения: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nНакал повышает беспорядки в областях, где сеть действует."
  },
  "te_pa_ca_crim_hold_head": {
   "en": "Holdings",
@@ -42440,8 +42624,8 @@
   "ru": "[concept_te_pa_pv_blk]: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_money')|K]#! в неделю"
  },
  "te_pa_ca_rb_fx_money_tt": {
-  "en": "#b Block Grants#!\\nThe treasury pays the bloc #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! of its member states' GDP a year while it holds [concept_te_pa_pv_blk].",
-  "ru": "#b Блочные дотации#!\\nКазна выплачивает блоку #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! ВВП его областей в год, пока он держит [concept_te_pa_pv_blk|l]."
+  "en": "#b Development Grants#!\\nThe treasury pays the bloc #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! of its member states' GDP a year while it holds [concept_te_pa_pv_blk].",
+  "ru": "#b Гранты на развитие#!\\nКазна выплачивает блоку #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! ВВП его областей в год, пока он держит [concept_te_pa_pv_blk|l]."
  },
  "te_pa_ca_rb_fx_relief": {
   "en": "Regional Diversity Relief: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief')|=+%0]#!",
@@ -42571,6 +42755,42 @@
   "en": "Incorporated.",
   "ru": "Включена."
  },
+ "te_pa_ca_rb_l_lev_aim": {
+  "en": "Its Unmet Aim",
+  "ru": "Его невыполненная цель"
+ },
+ "te_pa_ca_rb_l_lev_cau": {
+  "en": "Its Regional Caucus",
+  "ru": "Его региональная фракция"
+ },
+ "te_pa_ca_rb_l_lev_cmp": {
+  "en": "Interstate Compact",
+  "ru": "Межобластной договор"
+ },
+ "te_pa_ca_rb_l_lev_dir": {
+  "en": "Capital's Directive",
+  "ru": "Директива столицы"
+ },
+ "te_pa_ca_rb_l_lev_drag": {
+  "en": "Drag on Its States",
+  "ru": "Нагрузка на его области"
+ },
+ "te_pa_ca_rb_l_lev_fis": {
+  "en": "Fiscal Balance",
+  "ru": "Фискальный баланс"
+ },
+ "te_pa_ca_rb_l_lev_held": {
+  "en": "The Bounds",
+  "ru": "Границы"
+ },
+ "te_pa_ca_rb_l_lev_law": {
+  "en": "State-Power Law",
+  "ru": "Закон о полномочиях областей"
+ },
+ "te_pa_ca_rb_l_lev_pv": {
+  "en": "Its Privileges",
+  "ru": "Его привилегии"
+ },
  "te_pa_ca_rb_lev_head": {
   "en": "Regional Leverage and Aim",
   "ru": "Региональные рычаги и цель"
@@ -42644,8 +42864,8 @@
   "ru": "Получает обратно: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_s')|%0]#! национальных расходов"
  },
  "te_pa_ca_rb_pm_s_tt": {
-  "en": "#b What It Gets Back#!\\nIts share of what the country spends, from:\\nGovernment-funded buildings in its states, by staffed level: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! of the country's (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! points)\\nGovernment building and state-owned industry over about the last five years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! of the country's\\nThe buildings count for 70%, recent building for 30%. Block Grants add 25% of what it pays in.",
-  "ru": "#b Что он получает обратно#!\\nЕго доля в расходах страны, из:\\nЗданий за счёт правительства в его областях, по укомплектованным уровням: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! страновых (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! пунктов)\\nПравительственного строительства и государственной промышленности примерно за последние пять лет: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! страновых\\nЗдания дают 70%, недавнее строительство 30%. Блочные дотации добавляют 25% от того, что он вносит."
+  "en": "#b What It Gets Back#!\\nIts share of what the country spends, from:\\nGovernment-funded buildings in its states, by staffed level: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! of the country's (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! points)\\nGovernment building and state-owned industry over about the last five years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! of the country's\\nThe buildings count for 70%, recent building for 30%. Development Grants add 25% of what it pays in.",
+  "ru": "#b Что он получает обратно#!\\nЕго доля в расходах страны, из:\\nЗданий за счёт правительства в его областях, по укомплектованным уровням: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! страновых (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! пунктов)\\nПравительственного строительства и государственной промышленности примерно за последние пять лет: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! страновых\\nЗдания дают 70%, недавнее строительство 30%. Гранты на развитие добавляют 25% от того, что он вносит."
  },
  "te_pa_ca_rb_pm_small_tt": {
   "en": "\\nIts states produce under 5% of the country's GDP, too little for the balance to count.",
@@ -43520,6 +43740,14 @@
   "ru": "#b Основной тип здания#!\\nВ свой последний ход основным типом здания компании было: [ScriptContainer.GetCustom('te_pa_row_main_name')]. Её основная продукция — [ScriptContainer.GetCustom('te_pa_row_main_good')], а её Охват и Репутация зависят от цены и торговли этим товаром. Текущая цель сохраняет основной тип, с которым была поставлена, пока не завершится."
  },
  "te_pa_det_money": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
+  "ru": "Деньги на кампании: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! всего, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! на принимаемый закон"
+ },
+ "te_pa_det_money_all": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all",
+  "ru": "Деньги на кампании: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! всего"
+ },
+ "te_pa_det_money_side": {
   "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
   "ru": "Деньги на кампании: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! всего, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! на принимаемый закон"
  },
@@ -47344,8 +47572,8 @@
   "ru": "получает от правительства фискальную автономию"
  },
  "te_pa_ledger_verb_831": {
-  "en": "is granted Block Grants by the government",
-  "ru": "получает от правительства блочные дотации"
+  "en": "is granted Development Grants by the government",
+  "ru": "получает от правительства гранты на развитие"
  },
  "te_pa_ledger_verb_832": {
   "en": "is granted a Regulatory Carve-Out by the government",
@@ -47364,8 +47592,8 @@
   "ru": "лишается фискальной автономии"
  },
  "te_pa_ledger_verb_836": {
-  "en": "has its Block Grants revoked",
-  "ru": "лишается блочных дотаций"
+  "en": "has its Development Grants revoked",
+  "ru": "лишается грантов на развитие"
  },
  "te_pa_ledger_verb_837": {
   "en": "has its Regulatory Carve-Out revoked",
@@ -47388,8 +47616,8 @@
   "ru": "теряет фискальную автономию в унитарном государстве"
  },
  "te_pa_ledger_verb_841": {
-  "en": "loses its Block Grants under a unitary state",
-  "ru": "теряет блочные дотации в унитарном государстве"
+  "en": "loses its Development Grants under a unitary state",
+  "ru": "теряет гранты на развитие в унитарном государстве"
  },
  "te_pa_ledger_verb_842": {
   "en": "loses its Regulatory Carve-Out under a unitary state",
@@ -47400,8 +47628,8 @@
   "ru": "теряет местный контроль над полицией в унитарном государстве"
  },
  "te_pa_ledger_verb_845": {
-  "en": "is put under Interstate Commerce Preemption by the government",
-  "ru": "подпадает по решению правительства под приоритет межрегиональной торговли"
+  "en": "is put under Internal Market Preemption by the government",
+  "ru": "подпадает по решению правительства под приоритет внутреннего рынка"
  },
  "te_pa_ledger_verb_846": {
   "en": "is put under a Revenue Clawback by the government",
@@ -47420,8 +47648,8 @@
   "ru": "разоблачается: крала исследование технологии [ScriptContainer.GetCustom('te_pa_ledger_tech')] у компании страны [ScriptContainer.MakeScope.Var('te_pa_l_target').GetCountry.GetName], #v +$te_pa_ledger_progress$#! прогресса"
  },
  "te_pa_ledger_verb_850": {
-  "en": "has its Interstate Commerce Preemption lifted",
-  "ru": "видит отмену приоритета межрегиональной торговли"
+  "en": "has its Internal Market Preemption lifted",
+  "ru": "видит отмену приоритета внутреннего рынка"
  },
  "te_pa_ledger_verb_851": {
   "en": "has its Revenue Clawback lifted",
@@ -48835,6 +49063,14 @@
   "en": "At an organization's call, many in this state have stopped paying their taxes.",
   "ru": "По призыву организации многие в этой области перестали платить налоги."
  },
+ "te_pa_org_drive": {
+  "en": "Recruitment Drive",
+  "ru": "Кампания по набору"
+ },
+ "te_pa_org_drive_desc": {
+  "en": "The movement's organization is paying for leaflets, halls and organizers to bring in new supporters.",
+  "ru": "Организация движения оплачивает листовки, залы и организаторов, чтобы привлечь новых сторонников."
+ },
  "te_pa_org_ev_ban_tt": {
   "en": "It is not banned already",
   "ru": "Она ещё не запрещена"
@@ -49087,6 +49323,38 @@
   "en": "Global warming",
   "ru": "Глобальное потепление"
  },
+ "te_pa_org_link_act": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!",
+  "ru": "Активизм её движения: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!"
+ },
+ "te_pa_org_link_act_down": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_mob')|%0]#! held back by it",
+  "ru": "Активизм её движения: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, из них #v [ScriptContainer.GetVariableValue('te_pa_r_mob')|%0]#! сдерживает она"
+ },
+ "te_pa_org_link_act_tt": {
+  "en": "#b The Movement's Activism#!\\nAn organization keeps its movement stirred up, and the movement's mood feeds the organization in turn.\\n\\nActivism moves law enactment from #v 10%#!, brings protests from #v 50%#!, turns militant from #v 75%#! and starts a revolution at #v 100%#!.\\n\\n[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' ), 'te_pa_org_link_band_open', 'te_pa_org_link_band_hidden' )]\\n\\nVolunteers: the more stirred up its movement, the more people come to it unpaid. New strength for its open body and its network costs #v [ScriptContainer.GetVariableValue('te_pa_r_vol')|2]#! times the usual price, from #v 1.25#! with no activism to #v 0.75#! from 50%.",
+  "ru": "#b Активизм движения#!\\nОрганизация держит своё движение в напряжении, а настроение движения, в свою очередь, питает организацию.\\n\\nАктивизм подталкивает принятие закона начиная с #v 10%#!, вызывает протесты с #v 50%#!, делает движение воинственным с #v 75%#! и начинает революцию при #v 100%#!.\\n\\n[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' ), 'te_pa_org_link_band_open', 'te_pa_org_link_band_hidden' )]\\n\\nДобровольцы: чем сильнее встревожено её движение, тем больше людей приходит к ней бесплатно. Новая сила её открытой части и тайной сети стоит ×#v [ScriptContainer.GetVariableValue('te_pa_r_vol')|2]#! от обычной цены: от ×#v 1,25#! без активизма до ×#v 0,75#! начиная с 50%."
+ },
+ "te_pa_org_link_act_up": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #G [ScriptContainer.GetVariableValue('te_pa_r_mob')|+%0]#! from its organizing",
+  "ru": "Активизм её движения: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #G [ScriptContainer.GetVariableValue('te_pa_r_mob')|+%0]#! благодаря её организационной работе"
+ },
+ "te_pa_org_link_band_hidden": {
+  "en": "Driven underground, it lifts its movement's activism toward #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! and holds nobody back. An armed organization's floor rises with its militancy, up to #v 80%#!. The stronger its network, the higher the floor.",
+  "ru": "Загнанная в подполье, она подтягивает активизм своего движения к #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! и никого не сдерживает. Нижняя граница вооружённой организации растёт вместе с её воинственностью, до #v 80%#!. Чем сильнее её тайная сеть, тем выше нижняя граница."
+ },
+ "te_pa_org_link_band_open": {
+  "en": "At its stage it lifts its movement's activism toward #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! and holds it back above #v [ScriptContainer.GetVariableValue('te_pa_r_mob_ceil')|%0]#!, by up to #v 14%#!, so a movement with reason enough to be angry can still go past it. The stronger its open body or network, the higher the floor.",
+  "ru": "На своей стадии она подтягивает активизм своего движения к #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! и сдерживает его выше #v [ScriptContainer.GetVariableValue('te_pa_r_mob_ceil')|%0]#!, не более чем на #v 14%#!, так что движение, у которого достаточно причин для гнева, всё равно может выйти за этот предел. Чем сильнее её открытая часть или тайная сеть, тем выше нижняя граница."
+ },
+ "te_pa_org_link_drive": {
+  "en": "Recruitment drive: #G [Multiply_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0.025' )|+%1]#! attraction to its movement this quarter",
+  "ru": "Кампания по набору: #G [Multiply_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0.025' )|+%1]#! к притяжению её движения в этом квартале"
+ },
+ "te_pa_org_link_drive_tt": {
+  "en": "#b Recruitment Drive#!\\nWith money to spare above a year's dues, the organization spends part of each quarter's dues bringing people to its movement. A bolder leadership spends more, and a stronger open body gets more out of each pound.",
+  "ru": "#b Кампания по набору#!\\nПри деньгах сверх годовых взносов организация тратит часть взносов каждого квартала на привлечение людей к своему движению. Более смелое руководство тратит больше, а более сильная открытая часть извлекает больше из каждого фунта."
+ },
  "te_pa_org_march": {
   "en": "Militia on the March",
   "ru": "Марш ополчения"
@@ -49222,6 +49490,14 @@
  "te_pa_org_ml_name_warming": {
   "en": "global warming",
   "ru": "глобальное потепление"
+ },
+ "te_pa_org_mobilize": {
+  "en": "Organized Mobilization",
+  "ru": "Организованная мобилизация"
+ },
+ "te_pa_org_mobilize_desc": {
+  "en": "The movement's organization keeps its supporters marching, meeting and signing.",
+  "ru": "Организация движения заставляет сторонников маршировать, собираться и подписывать."
  },
  "te_pa_org_name_none": {
   "en": "Organization",
@@ -49510,6 +49786,14 @@
  "te_pa_org_regicide_shock_desc": {
   "en": "An armed organization has killed the head of state, and the government's orders are obeyed less readily while the country recovers.",
   "ru": "Вооружённая организация убила главу государства, и приказы правительства выполняются менее охотно, пока страна приходит в себя."
+ },
+ "te_pa_org_restrain": {
+  "en": "Organization’s Restraint",
+  "ru": "Сдержанность организации"
+ },
+ "te_pa_org_restrain_desc": {
+  "en": "The movement's organization is keeping its supporters off the streets.",
+  "ru": "Организация движения удерживает своих сторонников от выхода на улицы."
  },
  "te_pa_org_revulsion": {
   "en": "Revulsion",
@@ -50056,8 +50340,8 @@
   "ru": "#b $te_pa_osa_revoke_btn$#!\\nОтзыв сейчас стоит #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_recog_rg')|1]#! Недовольства и #v [ScriptContainer.GetVariableValue('te_pa_r_pv_recog_rf')|0]#! Расположения.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_osa_revoke_does_tt": {
-  "en": "We withdraw its [concept_te_pa_pv_recog]. Its [concept_te_pa_grievance] rises and it loses Favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! at first, up to twice that once it has been recognized fifteen years, and more with its other [concept_te_pa_pv_privilege]s.",
-  "ru": "Мы отзываем её [concept_te_pa_pv_recog|l]. Её [concept_te_pa_grievance|l] растёт, и она теряет Расположение: сначала #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! и #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! соответственно, а после пятнадцати лет признания — вдвое больше, и ещё больше при наличии у неё других [Concept('concept_te_pa_pv_privilege','привилегий')]."
+  "en": "We withdraw its [concept_te_pa_pv_recog]. Its [concept_te_pa_grievance] rises and it loses Favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! at first, up to twice that once it has been recognized fifteen years, and more with its other [concept_te_pa_pv_privilege]s. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "ru": "Мы отзываем её [concept_te_pa_pv_recog|l]. Её [concept_te_pa_grievance|l] растёт, и она теряет Расположение: сначала #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! и #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! соответственно, а после пятнадцати лет признания — вдвое больше, и ещё больше при наличии у неё других [Concept('concept_te_pa_pv_privilege','привилегий')]. Расположение, которое она не может оплатить, вместо этого превращается в Недовольство: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! за каждый недостающий пункт."
  },
  "te_pa_osa_sweep_auth": {
   "en": "Sweeps Under Way",
@@ -50802,6 +51086,18 @@
  "te_pa_ps_line": {
   "en": "Policies: #v [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|+2]#! Grievance and up to #v [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|+2]#! Favor a year",
   "ru": "Политика: Недовольство #v [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|+2]#! и Расположение до #v [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|+2]#! в год"
+ },
+ "te_pa_ps_line_both": {
+  "en": "Policies: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Grievance and up to [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Favor a year",
+  "ru": "Политики: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Недовольства и до [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Расположения в год"
+ },
+ "te_pa_ps_line_fv": {
+  "en": "Policies: up to [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Favor a year",
+  "ru": "Политики: до [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Расположения в год"
+ },
+ "te_pa_ps_line_griev": {
+  "en": "Policies: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Grievance a year",
+  "ru": "Политики: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Недовольства в год"
  },
  "te_pa_ps_line_tt": {
   "en": "#b Policies in force#!\\nThe government's standing policies outside its laws that this actor takes a side on, each from #v -2#! to #v +2#!. Each year, each point of opposition adds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_griev_per_point')|2]#! Grievance, and each point of support earns #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_fv_per_point')|2]#! Favor while its Favor is below its resting level. At most #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_points_cap')|0]#! points of each count.$te_pa_gen_ps_lines$",
@@ -51811,41 +52107,17 @@
   "en": "The organization gains [concept_te_pa_pv_media].",
   "ru": "Организация получает привилегию: [concept_te_pa_pv_media]."
  },
- "te_pa_pv_name_acc_1": {
-  "en": "Commission of Inquiry into Corruption",
-  "ru": "Комиссия по расследованию коррупции"
- },
- "te_pa_pv_name_acc_2": {
+ "te_pa_pv_name_acc": {
   "en": "Anti-Corruption Commission",
   "ru": "Антикоррупционная комиссия"
  },
- "te_pa_pv_name_acc_3": {
-  "en": "Independent Anti-Corruption Agency",
-  "ru": "Независимое антикоррупционное агентство"
- },
- "te_pa_pv_name_adm_1": {
-  "en": "Communal Self-Administration",
-  "ru": "Общинное самоуправление"
- },
- "te_pa_pv_name_adm_2": {
+ "te_pa_pv_name_adm": {
   "en": "Delegated Administration",
   "ru": "Делегированное администрирование"
  },
- "te_pa_pv_name_adm_3": {
-  "en": "Devolved Service Delivery",
-  "ru": "Передача услуг на места"
- },
- "te_pa_pv_name_afo_1": {
-  "en": "Seizure of Criminal Property",
-  "ru": "Изъятие преступного имущества"
- },
- "te_pa_pv_name_afo_2": {
+ "te_pa_pv_name_afo": {
   "en": "Asset Forfeiture",
   "ru": "Конфискация активов"
- },
- "te_pa_pv_name_afo_3": {
-  "en": "Civil Asset Forfeiture",
-  "ru": "Гражданская конфискация активов"
  },
  "te_pa_pv_name_aml_1": {
   "en": "Banking Disclosure Act",
@@ -51855,31 +52127,11 @@
   "en": "Anti-Money-Laundering Mandate",
   "ru": "Мандат по борьбе с отмыванием денег"
  },
- "te_pa_pv_name_aml_3": {
-  "en": "Financial Intelligence Mandate",
-  "ru": "Мандат финансовой разведки"
- },
- "te_pa_pv_name_apg_1": {
-  "en": "Crown Governors",
-  "ru": "Губернаторы от короны"
- },
- "te_pa_pv_name_apg_2": {
+ "te_pa_pv_name_apg": {
   "en": "Appointed Governors",
   "ru": "Назначаемые губернаторы"
  },
- "te_pa_pv_name_apg_3": {
-  "en": "Appointed Prefects",
-  "ru": "Назначаемые префекты"
- },
- "te_pa_pv_name_asm_1": {
-  "en": "Prohibition of Drilling",
-  "ru": "Запрет строевой подготовки"
- },
- "te_pa_pv_name_asm_2": {
-  "en": "Political Uniforms Ban",
-  "ru": "Запрет политической формы"
- },
- "te_pa_pv_name_asm_3": {
+ "te_pa_pv_name_asm": {
   "en": "Public Order Restrictions",
   "ru": "Ограничения общественного порядка"
  },
@@ -51887,165 +52139,61 @@
   "en": "Proscription",
   "ru": "Запрет"
  },
- "te_pa_pv_name_blk_1": {
-  "en": "Provincial Subsidy",
-  "ru": "Провинциальная субсидия"
+ "te_pa_pv_name_blk": {
+  "en": "Development Grants",
+  "ru": "Гранты на развитие"
  },
- "te_pa_pv_name_blk_2": {
-  "en": "Block Grants",
-  "ru": "Блочные дотации"
- },
- "te_pa_pv_name_blk_3": {
-  "en": "Revenue Sharing",
-  "ru": "Разделение доходов"
- },
- "te_pa_pv_name_cgr_1": {
-  "en": "Conditional Subsidies",
-  "ru": "Условные субсидии"
- },
- "te_pa_pv_name_cgr_2": {
+ "te_pa_pv_name_cgr": {
   "en": "Conditional Grants",
   "ru": "Условные дотации"
  },
- "te_pa_pv_name_cgr_3": {
-  "en": "Conditional Transfers",
-  "ru": "Условные трансферты"
- },
- "te_pa_pv_name_champ_1": {
-  "en": "Protected Enterprise",
-  "ru": "Охраняемое предприятие"
- },
- "te_pa_pv_name_champ_2": {
+ "te_pa_pv_name_champ": {
   "en": "National Champion",
   "ru": "Национальный чемпион"
- },
- "te_pa_pv_name_champ_3": {
-  "en": "Strategic Enterprise",
-  "ru": "Стратегическое предприятие"
  },
  "te_pa_pv_name_charter": {
   "en": "Monopoly Charter",
   "ru": "Монопольная хартия"
  },
- "te_pa_pv_name_cor_1": {
-  "en": "Protected Smuggling Route",
-  "ru": "Охраняемый путь контрабанды"
+ "te_pa_pv_name_cor": {
+  "en": "Smuggling Corridor",
+  "ru": "Коридор контрабанды"
  },
- "te_pa_pv_name_cor_2": {
-  "en": "Protected Smuggling Corridor",
-  "ru": "Охраняемый коридор контрабанды"
- },
- "te_pa_pv_name_cor_3": {
-  "en": "Protected Supply Line",
-  "ru": "Охраняемая линия снабжения"
- },
- "te_pa_pv_name_csp_1": {
-  "en": "Criminal Conspiracy Law",
-  "ru": "Закон об уголовном сговоре"
- },
- "te_pa_pv_name_csp_2": {
+ "te_pa_pv_name_csp": {
   "en": "Conspiracy Statute",
   "ru": "Закон о заговоре"
  },
- "te_pa_pv_name_csp_3": {
-  "en": "Racketeering Statute",
-  "ru": "Закон о рэкете"
- },
- "te_pa_pv_name_cus_1": {
-  "en": "Harbor Inspections",
-  "ru": "Досмотр в гавани"
- },
- "te_pa_pv_name_cus_2": {
+ "te_pa_pv_name_cus": {
   "en": "Customs Inspection Regime",
   "ru": "Режим таможенного досмотра"
  },
- "te_pa_pv_name_cus_3": {
-  "en": "Container Screening Regime",
-  "ru": "Режим досмотра контейнеров"
- },
- "te_pa_pv_name_dep_1": {
-  "en": "Special Constabulary",
-  "ru": "Специальная констебльская служба"
- },
- "te_pa_pv_name_dep_2": {
+ "te_pa_pv_name_dep": {
   "en": "Auxiliary Police",
   "ru": "Вспомогательная полиция"
  },
- "te_pa_pv_name_dep_3": {
-  "en": "Volunteer Security Auxiliary",
-  "ru": "Добровольная вспомогательная охрана"
- },
- "te_pa_pv_name_dna_1": {
-  "en": "Smugglers in Service",
-  "ru": "Контрабандисты на службе"
- },
- "te_pa_pv_name_dna_2": {
+ "te_pa_pv_name_dna": {
   "en": "Deniable Asset",
   "ru": "Отрицаемый актив"
  },
- "te_pa_pv_name_dna_3": {
-  "en": "Off-the-Books Operatives",
-  "ru": "Негласные оперативники"
- },
- "te_pa_pv_name_excl_1": {
-  "en": "Sole Recognized Body",
-  "ru": "Единственный признанный орган"
- },
- "te_pa_pv_name_excl_2": {
+ "te_pa_pv_name_excl": {
   "en": "Exclusive Representation",
   "ru": "Исключительное представительство"
  },
- "te_pa_pv_name_excl_3": {
-  "en": "Designated Social Partner",
-  "ru": "Назначенный социальный партнёр"
+ "te_pa_pv_name_ext": {
+  "en": "Overseas Charter",
+  "ru": "Заморская хартия"
  },
- "te_pa_pv_name_ext_1": {
-  "en": "Overseas Company Charter",
-  "ru": "Устав заморской компании"
- },
- "te_pa_pv_name_ext_2": {
-  "en": "Extraterritorial Concession",
-  "ru": "Экстерриториальная концессия"
- },
- "te_pa_pv_name_ext_3": {
-  "en": "Special Economic Zone Charter",
-  "ru": "Устав особой экономической зоны"
- },
- "te_pa_pv_name_fis_1": {
-  "en": "Provincial Revenue Rights",
-  "ru": "Права провинций на доходы"
- },
- "te_pa_pv_name_fis_2": {
+ "te_pa_pv_name_fis": {
   "en": "Fiscal Autonomy",
   "ru": "Фискальная автономия"
  },
- "te_pa_pv_name_fis_3": {
-  "en": "Fiscal Devolution",
-  "ru": "Фискальная деволюция"
- },
- "te_pa_pv_name_frz_1": {
-  "en": "Sequestration of Funds",
-  "ru": "Секвестр средств"
- },
- "te_pa_pv_name_frz_2": {
+ "te_pa_pv_name_frz": {
   "en": "Asset Freeze",
   "ru": "Заморозка активов"
  },
- "te_pa_pv_name_frz_3": {
-  "en": "Payment Debanking Order",
-  "ru": "Приказ об отключении от платежей"
- },
- "te_pa_pv_name_fund_1": {
-  "en": "Grant-in-Aid",
-  "ru": "Целевая дотация"
- },
- "te_pa_pv_name_fund_2": {
-  "en": "State Subsidy",
-  "ru": "Государственная субсидия"
- },
- "te_pa_pv_name_fund_3": {
-  "en": "Core Public Funding",
-  "ru": "Базовое государственное финансирование"
+ "te_pa_pv_name_fund": {
+  "en": "Public Funding",
+  "ru": "Государственное финансирование"
  },
  "te_pa_pv_name_gfd_1": {
   "en": "Militia Act",
@@ -52055,105 +52203,37 @@
   "en": "Guard Federalization",
   "ru": "Федерализация гвардии"
  },
- "te_pa_pv_name_gfd_3": {
-  "en": "National Guard Integration",
-  "ru": "Интеграция национальной гвардии"
+ "te_pa_pv_name_gold": {
+  "en": "State Golden Share",
+  "ru": "Золотая акция государства"
  },
- "te_pa_pv_name_gold_1": {
-  "en": "State Shareholding",
-  "ru": "Государственная доля в капитале"
- },
- "te_pa_pv_name_gold_2": {
-  "en": "Golden Share",
-  "ru": "Золотая акция"
- },
- "te_pa_pv_name_gold_3": {
-  "en": "Sovereign Equity Stake",
-  "ru": "Суверенная доля в капитале"
- },
- "te_pa_pv_name_hrc_1": {
-  "en": "Provincial Charter",
-  "ru": "Провинциальная хартия"
- },
- "te_pa_pv_name_hrc_2": {
+ "te_pa_pv_name_hrc": {
   "en": "Home Rule Charter",
   "ru": "Хартия самоуправления"
  },
- "te_pa_pv_name_hrc_3": {
-  "en": "Devolved Assembly",
-  "ru": "Делегированная ассамблея"
+ "te_pa_pv_name_icp": {
+  "en": "Internal Market Preemption",
+  "ru": "Приоритет внутреннего рынка"
  },
- "te_pa_pv_name_icp_1": {
-  "en": "Commerce Clause Preemption",
-  "ru": "Приоритет торговой статьи"
- },
- "te_pa_pv_name_icp_2": {
-  "en": "Interstate Commerce Preemption",
-  "ru": "Приоритет межрегиональной торговли"
- },
- "te_pa_pv_name_icp_3": {
-  "en": "Single Market Preemption",
-  "ru": "Приоритет единого рынка"
- },
- "te_pa_pv_name_inf_1": {
-  "en": "Police Informers",
-  "ru": "Полицейские осведомители"
- },
- "te_pa_pv_name_inf_2": {
+ "te_pa_pv_name_inf": {
   "en": "Informant Network",
   "ru": "Сеть осведомителей"
  },
- "te_pa_pv_name_inf_3": {
-  "en": "Confidential Informant Program",
-  "ru": "Программа конфиденциальных информаторов"
+ "te_pa_pv_name_inj": {
+  "en": "Direct-Action Injunction",
+  "ru": "Судебный запрет прямых действий"
  },
- "te_pa_pv_name_inj_1": {
-  "en": "Combination Injunction",
-  "ru": "Судебный запрет на объединения"
- },
- "te_pa_pv_name_inj_2": {
-  "en": "No-Strike Order",
-  "ru": "Запрет на забастовки"
- },
- "te_pa_pv_name_inj_3": {
-  "en": "Emergency Action Injunction",
-  "ru": "Запрет экстренных акций"
- },
- "te_pa_pv_name_ip_1": {
-  "en": "Patent Override",
-  "ru": "Принудительное использование патентов"
- },
- "te_pa_pv_name_ip_2": {
+ "te_pa_pv_name_ip": {
   "en": "Compulsory License",
   "ru": "Принудительная лицензия"
  },
- "te_pa_pv_name_ip_3": {
-  "en": "Open Licensing Mandate",
-  "ru": "Мандат открытого лицензирования"
+ "te_pa_pv_name_lcd": {
+  "en": "Labor Inspection Order",
+  "ru": "Приказ о трудовой инспекции"
  },
- "te_pa_pv_name_lcd_1": {
-  "en": "Factory Inspection Order",
-  "ru": "Предписание фабричной инспекции"
- },
- "te_pa_pv_name_lcd_2": {
-  "en": "Workplace Compliance Monitor",
-  "ru": "Контролёр соблюдения норм на рабочем месте"
- },
- "te_pa_pv_name_lcd_3": {
-  "en": "Workplace Compliance Monitor",
-  "ru": "Контролёр соблюдения норм на рабочем месте"
- },
- "te_pa_pv_name_len_1": {
-  "en": "Pardons for Informers",
-  "ru": "Помилование информаторов"
- },
- "te_pa_pv_name_len_2": {
+ "te_pa_pv_name_len": {
   "en": "Leniency for Cooperation",
   "ru": "Снисхождение за сотрудничество"
- },
- "te_pa_pv_name_len_3": {
-  "en": "Plea Bargaining Program",
-  "ru": "Программа сделок со следствием"
  },
  "te_pa_pv_name_levy": {
   "en": "Cartel Rent Levy",
@@ -52164,268 +52244,100 @@
   "ru": "Устав с ограниченной ответственностью"
  },
  "te_pa_pv_name_llc_2": {
-  "en": "Statutory Indemnity",
-  "ru": "Законное возмещение убытков"
- },
- "te_pa_pv_name_llc_3": {
   "en": "Liability Safe Harbor",
-  "ru": "Защитная гавань от ответственности"
+  "ru": "Гарантированная защита от ответственности"
  },
- "te_pa_pv_name_lpc_1": {
-  "en": "Provincial Constabulary",
-  "ru": "Провинциальная жандармерия"
- },
- "te_pa_pv_name_lpc_2": {
+ "te_pa_pv_name_lpc": {
   "en": "Local Police Control",
   "ru": "Местный контроль над полицией"
  },
- "te_pa_pv_name_lpc_3": {
-  "en": "Regional Policing Authority",
-  "ru": "Региональное полицейское управление"
- },
- "te_pa_pv_name_mch_1": {
-  "en": "Ward Boss Arrangement",
-  "ru": "Договорённость с районным боссом"
- },
- "te_pa_pv_name_mch_2": {
+ "te_pa_pv_name_mch": {
   "en": "Political Machine Deal",
   "ru": "Сделка с политической машиной"
  },
- "te_pa_pv_name_mch_3": {
-  "en": "Vote-Brokering Pact",
-  "ru": "Пакт о скупке голосов"
- },
- "te_pa_pv_name_mcr_1": {
-  "en": "Martial Law in the Slums",
-  "ru": "Военное положение в трущобах"
- },
- "te_pa_pv_name_mcr_2": {
+ "te_pa_pv_name_mcr": {
   "en": "Militarized Crackdown",
   "ru": "Военизированное подавление"
- },
- "te_pa_pv_name_mcr_3": {
-  "en": "War on Organized Crime",
-  "ru": "Война с организованной преступностью"
  },
  "te_pa_pv_name_media_1": {
   "en": "Official Gazette Access",
   "ru": "Доступ к официальному вестнику"
  },
  "te_pa_pv_name_media_2": {
-  "en": "Public Broadcast Access",
-  "ru": "Доступ к общественному вещанию"
+  "en": "State Media Access",
+  "ru": "Доступ к государственным СМИ"
  },
- "te_pa_pv_name_media_3": {
-  "en": "Platform Priority",
-  "ru": "Приоритет на платформе"
- },
- "te_pa_pv_name_min_1": {
-  "en": "Office for the Provinces",
-  "ru": "Управление по делам провинций"
- },
- "te_pa_pv_name_min_2": {
+ "te_pa_pv_name_min": {
   "en": "Regional Affairs Ministry",
   "ru": "Министерство по делам регионов"
  },
- "te_pa_pv_name_min_3": {
-  "en": "Ministry of Regional Affairs",
-  "ru": "Министерство региональных дел"
- },
- "te_pa_pv_name_mus_1": {
-  "en": "Hired Toughs",
-  "ru": "Нанятые головорезы"
- },
- "te_pa_pv_name_mus_2": {
+ "te_pa_pv_name_mus": {
   "en": "Hired Muscle",
   "ru": "Наёмные громилы"
  },
- "te_pa_pv_name_mus_3": {
-  "en": "Private Security Contracts",
-  "ru": "Контракты на частную охрану"
+ "te_pa_pv_name_neu": {
+  "en": "Neutrality Clause",
+  "ru": "Оговорка о нейтралитете"
  },
- "te_pa_pv_name_neu_1": {
-  "en": "Non-Political Charter",
-  "ru": "Неполитический устав"
- },
- "te_pa_pv_name_neu_2": {
-  "en": "Charitable-Status Covenant",
-  "ru": "Соглашение о благотворительном статусе"
- },
- "te_pa_pv_name_neu_3": {
-  "en": "Electoral Activity Bar",
-  "ru": "Запрет на избирательную деятельность"
- },
- "te_pa_pv_name_ovo_1": {
+ "te_pa_pv_name_ovo": {
   "en": "Police Surveillance",
-  "ru": "Полицейское наблюдение"
+  "ru": "Полицейская слежка"
  },
- "te_pa_pv_name_ovo_2": {
-  "en": "Watch-List Designation",
-  "ru": "Включение в список наблюдения"
+ "te_pa_pv_name_ovs": {
+  "en": "Appointed Monitor",
+  "ru": "Назначенный наблюдатель"
  },
- "te_pa_pv_name_ovo_3": {
-  "en": "Algorithmic Risk Flagging",
-  "ru": "Алгоритмическая пометка рисков"
+ "te_pa_pv_name_pat": {
+  "en": "Patronage Appointments",
+  "ru": "Назначения по протекции"
  },
- "te_pa_pv_name_ovs_1": {
-  "en": "Resident Auditor",
-  "ru": "Штатный аудитор"
- },
- "te_pa_pv_name_ovs_2": {
-  "en": "Court-Appointed Monitor",
-  "ru": "Назначенный судом наблюдатель"
- },
- "te_pa_pv_name_ovs_3": {
-  "en": "Compliance Telemetry",
-  "ru": "Телеметрия соответствия"
- },
- "te_pa_pv_name_pat_1": {
-  "en": "Sinecures and Prefectures",
-  "ru": "Синекуры и префектуры"
- },
- "te_pa_pv_name_pat_2": {
-  "en": "Civil-Service Quotas",
-  "ru": "Квоты на госслужбе"
- },
- "te_pa_pv_name_pat_3": {
-  "en": "Directorate Appointments",
-  "ru": "Назначения в дирекцию"
- },
- "te_pa_pv_name_pob_1": {
-  "en": "Disqualification from Office",
-  "ru": "Лишение права занимать должности"
- },
- "te_pa_pv_name_pob_2": {
+ "te_pa_pv_name_pob": {
   "en": "Public-Office Ban",
   "ru": "Запрет на занятие госдолжностей"
  },
- "te_pa_pv_name_pob_3": {
-  "en": "Security Clearance Denial",
-  "ru": "Отказ в допуске к секретности"
+ "te_pa_pv_name_pol": {
+  "en": "Political Activity Bar",
+  "ru": "Запрет политической деятельности"
  },
- "te_pa_pv_name_pol_1": {
-  "en": "Bar on Political Subscriptions",
-  "ru": "Запрет политических взносов"
+ "te_pa_pv_name_proc": {
+  "en": "State Contract",
+  "ru": "Государственный заказ"
  },
- "te_pa_pv_name_pol_2": {
-  "en": "Lobbying Prohibition",
-  "ru": "Запрет лоббирования"
- },
- "te_pa_pv_name_pol_3": {
-  "en": "Political Spending Ban",
-  "ru": "Запрет политических расходов"
- },
- "te_pa_pv_name_proc_1": {
-  "en": "Purveyance Charter",
-  "ru": "Хартия поставщика"
- },
- "te_pa_pv_name_proc_2": {
-  "en": "Standing State Contract",
-  "ru": "Постоянный госконтракт"
- },
- "te_pa_pv_name_proc_3": {
-  "en": "Standing Procurement",
-  "ru": "Постоянные закупки"
- },
- "te_pa_pv_name_rap_1": {
-  "en": "Redistricting Act",
-  "ru": "Закон о перекройке округов"
- },
- "te_pa_pv_name_rap_2": {
+ "te_pa_pv_name_rap": {
   "en": "Reapportionment",
   "ru": "Перераспределение мандатов"
  },
- "te_pa_pv_name_rap_3": {
-  "en": "Electoral Boundary Review",
-  "ru": "Пересмотр избирательных границ"
- },
- "te_pa_pv_name_rcl_1": {
-  "en": "Revenue Recall",
-  "ru": "Возврат доходов"
- },
- "te_pa_pv_name_rcl_2": {
+ "te_pa_pv_name_rcl": {
   "en": "Revenue Clawback",
   "ru": "Изъятие доходов"
  },
- "te_pa_pv_name_rcl_3": {
-  "en": "Fiscal Equalization Clawback",
-  "ru": "Изъятие при фискальном выравнивании"
- },
- "te_pa_pv_name_rco_1": {
-  "en": "Local Exemption",
-  "ru": "Местное освобождение"
- },
- "te_pa_pv_name_rco_2": {
+ "te_pa_pv_name_rco": {
   "en": "Regulatory Carve-Out",
   "ru": "Регуляторное изъятие"
  },
- "te_pa_pv_name_rco_3": {
-  "en": "Regulatory Opt-Out",
-  "ru": "Регуляторный выход"
- },
- "te_pa_pv_name_rcv_1": {
+ "te_pa_pv_name_rcv": {
   "en": "Direct Rule",
   "ru": "Прямое правление"
- },
- "te_pa_pv_name_rcv_2": {
-  "en": "Federal Receivership",
-  "ru": "Федеральное внешнее управление"
- },
- "te_pa_pv_name_rcv_3": {
-  "en": "Federal Administration",
-  "ru": "Федеральная администрация"
  },
  "te_pa_pv_name_recog": {
   "en": "Legal Recognition",
   "ru": "Правовое признание"
  },
- "te_pa_pv_name_rsg_1": {
-  "en": "Trade Self-Regulation",
-  "ru": "Саморегулирование торговли"
+ "te_pa_pv_name_rsg": {
+  "en": "Self-Regulation",
+  "ru": "Саморегулирование"
  },
- "te_pa_pv_name_rsg_2": {
-  "en": "Self-Regulatory Body",
-  "ru": "Саморегулируемый орган"
- },
- "te_pa_pv_name_rsg_3": {
-  "en": "Industry Code Authority",
-  "ru": "Орган отраслевого кодекса"
- },
- "te_pa_pv_name_rsv_1": {
+ "te_pa_pv_name_rsv": {
   "en": "Reserved Seats",
   "ru": "Зарезервированные места"
  },
- "te_pa_pv_name_rsv_2": {
-  "en": "Functional Representation",
-  "ru": "Функциональное представительство"
- },
- "te_pa_pv_name_rsv_3": {
-  "en": "Guaranteed Representation",
-  "ru": "Гарантированное представительство"
- },
- "te_pa_pv_name_scr_1": {
-  "en": "Foreign Trading License",
-  "ru": "Лицензия на зарубежную торговлю"
- },
- "te_pa_pv_name_scr_2": {
+ "te_pa_pv_name_scr": {
   "en": "Capital Export Controls",
   "ru": "Контроль вывоза капитала"
  },
- "te_pa_pv_name_scr_3": {
-  "en": "Investment Screening",
-  "ru": "Проверка инвестиций"
- },
- "te_pa_pv_name_seat_1": {
-  "en": "Board of Trade Seat",
-  "ru": "Место в Торговом совете"
- },
- "te_pa_pv_name_seat_2": {
-  "en": "Sectoral Advisory Board",
-  "ru": "Отраслевой консультативный совет"
- },
- "te_pa_pv_name_seat_3": {
-  "en": "Policy Council Seat",
-  "ru": "Место в совете по политике"
+ "te_pa_pv_name_seat": {
+  "en": "Council Seat",
+  "ru": "Место в совете"
  },
  "te_pa_pv_name_sez_1": {
   "en": "Free Port Charter",
@@ -52435,117 +52347,45 @@
   "en": "Special Economic Zone",
   "ru": "Особая экономическая зона"
  },
- "te_pa_pv_name_sez_3": {
-  "en": "Enterprise Zone",
-  "ru": "Зона предпринимательства"
- },
- "te_pa_pv_name_stf_1": {
-  "en": "Special Investigations Bureau",
-  "ru": "Бюро специальных расследований"
- },
- "te_pa_pv_name_stf_2": {
+ "te_pa_pv_name_stf": {
   "en": "Special Task Force",
   "ru": "Специальная оперативная группа"
  },
- "te_pa_pv_name_stf_3": {
-  "en": "Joint Organized Crime Task Force",
-  "ru": "Объединённая оперативная группа по борьбе с организованной преступностью"
- },
- "te_pa_pv_name_tax_1": {
-  "en": "Exemption from Duties",
-  "ru": "Освобождение от пошлин"
- },
- "te_pa_pv_name_tax_2": {
-  "en": "Tax Abatement Agreement",
-  "ru": "Соглашение о налоговых льготах"
- },
- "te_pa_pv_name_tax_3": {
-  "en": "Preferential Tax Ruling",
-  "ru": "Льготное налоговое постановление"
+ "te_pa_pv_name_tax": {
+  "en": "Tax Exemption",
+  "ru": "Налоговое освобождение"
  },
  "te_pa_pv_name_thr_1": {
-  "en": "Stamp-Duty Harassment",
-  "ru": "Придирки по гербовому сбору"
+  "en": "Press Harassment",
+  "ru": "Давление на прессу"
  },
  "te_pa_pv_name_thr_2": {
-  "en": "Broadcast Exclusion",
-  "ru": "Исключение из эфира"
+  "en": "Media Blackout",
+  "ru": "Информационная блокада"
  },
- "te_pa_pv_name_thr_3": {
-  "en": "Shadow-Banning",
-  "ru": "Теневой бан"
- },
- "te_pa_pv_name_trc_1": {
-  "en": "Looking the Other Way",
-  "ru": "Закрывать глаза"
- },
- "te_pa_pv_name_trc_2": {
+ "te_pa_pv_name_trc": {
   "en": "Informal Truce",
   "ru": "Неформальное перемирие"
  },
- "te_pa_pv_name_trc_3": {
-  "en": "Quiet Accord",
-  "ru": "Тихое соглашение"
- },
- "te_pa_pv_name_ufm_1": {
-  "en": "Unfunded Obligations",
-  "ru": "Нефинансируемые обязательства"
- },
- "te_pa_pv_name_ufm_2": {
+ "te_pa_pv_name_ufm": {
   "en": "Unfunded Mandates",
   "ru": "Нефинансируемые поручения"
  },
- "te_pa_pv_name_ufm_3": {
-  "en": "Unfunded Mandates",
-  "ru": "Нефинансируемые поручения"
+ "te_pa_pv_name_util": {
+  "en": "Public Utility Order",
+  "ru": "Приказ о коммунальном предприятии"
  },
- "te_pa_pv_name_util_1": {
-  "en": "Common Carrier Obligation",
-  "ru": "Обязательство общего перевозчика"
- },
- "te_pa_pv_name_util_2": {
-  "en": "Public Utility Rate Order",
-  "ru": "Приказ о тарифах коммунального предприятия"
- },
- "te_pa_pv_name_util_3": {
-  "en": "Universal Service Mandate",
-  "ru": "Мандат всеобщей услуги"
- },
- "te_pa_pv_name_veto_1": {
-  "en": "Provincial Veto",
-  "ru": "Провинциальное вето"
- },
- "te_pa_pv_name_veto_2": {
-  "en": "Upper-House Veto",
-  "ru": "Вето верхней палаты"
- },
- "te_pa_pv_name_veto_3": {
+ "te_pa_pv_name_veto": {
   "en": "Regional Veto",
   "ru": "Региональное вето"
  },
- "te_pa_pv_name_vic_1": {
-  "en": "Tolerated Vice Quarter",
-  "ru": "Терпимый квартал порока"
- },
- "te_pa_pv_name_vic_2": {
+ "te_pa_pv_name_vic": {
   "en": "Tolerated Vice Districts",
   "ru": "Терпимые районы порока"
  },
- "te_pa_pv_name_vic_3": {
-  "en": "Red-Light Zoning",
-  "ru": "Зонирование красных фонарей"
- },
- "te_pa_pv_name_wit_1": {
-  "en": "Crown Witness Protection",
-  "ru": "Защита свидетелей короны"
- },
- "te_pa_pv_name_wit_2": {
+ "te_pa_pv_name_wit": {
   "en": "Witness Protection",
   "ru": "Защита свидетелей"
- },
- "te_pa_pv_name_wit_3": {
-  "en": "Witness Security Program",
-  "ru": "Программа безопасности свидетелей"
  },
  "te_pa_pv_neu_imp_btn": {
   "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]",
@@ -52904,8 +52744,8 @@
   "ru": "Эта группа возмущена пожалованиями, которые правительство предоставляет некоторым частным акторам: по пункту за каждую единицу их веса, пока они действуют."
  },
  "te_pa_pv_revoke_cost_tt": {
-  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "ru": "[concept_te_pa_grievance] растёт, а Расположение падает на указанную выше стоимость отзыва; она растёт с каждым годом владения привилегией и с числом других привилегий актора."
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "ru": "Её [concept_te_pa_grievance|l] растёт, а Расположение падает на указанную выше стоимость отзыва; она растёт с каждым годом владения привилегией и с числом других привилегий. Расположение, которое она не может оплатить, вместо этого превращается в Недовольство: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! за каждый недостающий пункт."
  },
  "te_pa_pv_role_1_l": {
   "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_1')]",
@@ -53279,17 +53119,13 @@
   "en": ", from earlier money, which is fading: its money goes elsewhere now",
   "ru": ", от прежних денег, которые угасают: теперь её деньги идут в другое место"
  },
- "te_pa_pvg_acc_ceil": {
-  "en": "Bought Officials ceiling",
-  "ru": "Потолок Купленных чиновников"
+ "te_pa_pvg_abroad": {
+  "en": "abroad",
+  "ru": "за рубежом"
  },
  "te_pa_pvg_acc_ex": {
   "en": "Its Exposure",
   "ru": "Разоблачённость"
- },
- "te_pa_pvg_adm_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ru": "Потолок: [Concept('concept_te_pa_open_body','открытая часть')]"
  },
  "te_pa_pvg_adm_conn": {
   "en": "Connections a year",
@@ -53327,10 +53163,6 @@
   "en": "The Connections Money Laundering earns it, as a share of what it would earn.",
   "ru": "Связи, которые ей приносит Отмывание денег, в долях от обычного."
  },
- "te_pa_pvg_aml_ceil": {
-  "en": "Pipeline ceiling",
-  "ru": "Потолок Контрабандного канала"
- },
  "te_pa_pvg_aml_income": {
   "en": "Its income",
   "ru": "Её доход"
@@ -53350,10 +53182,6 @@
  "te_pa_pvg_aml_launder_v": {
   "en": "#P None#!",
   "ru": "#P Нет#!"
- },
- "te_pa_pvg_apg_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_admin]"
  },
  "te_pa_pvg_apg_coop": {
   "en": "Cooperation",
@@ -53383,10 +53211,6 @@
   "en": "None until Armed, then Unlocated",
   "ru": "Нет до «Вооружённой», затем не выявлено"
  },
- "te_pa_pvg_asm_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ru": "Потолок: [Concept('concept_te_pa_open_body','открытая часть')]"
- },
  "te_pa_pvg_asm_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_asm_ceiling')|0]#! lower",
   "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_asm_ceiling')|0]#!"
@@ -53406,6 +53230,10 @@
  "te_pa_pvg_at_15": {
   "en": "at fifteen years",
   "ru": "через пятнадцать лет"
+ },
+ "te_pa_pvg_at_most": {
+  "en": "at most",
+  "ru": "не более"
  },
  "te_pa_pvg_axis_auth": {
   "en": "authority",
@@ -53479,9 +53307,9 @@
   "en": "Met, adds no Regional Leverage",
   "ru": "Выполнена, Региональные рычаги не прибавляет"
  },
- "te_pa_pvg_blk_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_devboard]"
+ "te_pa_pvg_blocked": {
+  "en": "Blocked",
+  "ru": "Заблокировано"
  },
  "te_pa_pvg_bmil_tt": {
   "en": "The organization's [Concept('concept_te_pa_militancy','militancy')] rises with its [concept_te_pa_pv_burden]. The first figure is today's, and the second is the figure with this liability imposed.",
@@ -53498,6 +53326,10 @@
  "te_pa_pvg_burden_tt": {
   "en": "The summed weight of the liabilities imposed on the actor against its will. The first figure is today's, and the second is the figure with this one imposed.",
   "ru": "Суммарный вес обременений, навязанных актору против его воли. Первое число — сегодняшнее, второе — если навязать и это."
+ },
+ "te_pa_pvg_by_agreement": {
+  "en": "by agreement",
+  "ru": "по согласованию"
  },
  "te_pa_pvg_cancel": {
   "en": "Cancel",
@@ -53587,10 +53419,6 @@
   "en": "$ig_petty_bourgeoisie$, #R -2#! approval, fading",
   "ru": "$ig_petty_bourgeoisie$, #R -2#! одобрения, затухает"
  },
- "te_pa_pvg_cor_ceil": {
-  "en": "Pipeline ceiling",
-  "ru": "Потолок Контрабандного канала"
- },
  "te_pa_pvg_covert_no": {
   "en": "Open",
   "ru": "Открытый"
@@ -53618,10 +53446,6 @@
  "te_pa_pvg_csp_shield_tt": {
   "en": "How much its Bought Officials and Connections still shield it from Prosecute.",
   "ru": "Насколько Купленные чиновники и Связи всё ещё защищают её от Преследования."
- },
- "te_pa_pvg_cus_ceil": {
-  "en": "Pipeline ceiling",
-  "ru": "Потолок Контрабандного канала"
  },
  "te_pa_pvg_cus_ports": {
   "en": "Ports in its coastal states",
@@ -53651,17 +53475,13 @@
   "en": "Not open to us",
   "ru": "Нам недоступно"
  },
- "te_pa_pvg_dep_others": {
-  "en": "Other organizations",
-  "ru": "Другие организации"
- },
- "te_pa_pvg_dep_others_tt": {
+ "te_pa_pvg_dep_oceil_cells_tt": {
   "en": "Every other organization in the country, of any interest group, has its cells' and armed wing's ceilings this much lower while the auxiliaries patrol.",
-  "ru": "Потолки ячеек и вооружённого крыла у каждой другой организации в стране, любой группы интересов, ниже на эту величину, пока вспомогательная полиция несёт патруль."
+  "ru": "У любой другой организации в стране, какой бы группы интересов она ни была, потолки тайной сети и вооружённого крыла ниже на столько же, пока патрулируют вспомогательные силы."
  },
- "te_pa_pvg_dep_others_v": {
-  "en": "Cells and armed wing #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#!",
-  "ru": "Ячейки и вооружённое крыло #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#!"
+ "te_pa_pvg_dep_open": {
+  "en": "Open at any stage",
+  "ru": "Открыто на любой стадии"
  },
  "te_pa_pvg_dna_conn": {
   "en": "Its Connections a year",
@@ -53683,10 +53503,6 @@
   "en": "after fifteen years of [concept_te_pa_pv_tenure]. The first figure is today's [concept_te_pa_pv_entr], and the second is the figure with this privilege in force.",
   "ru": "после пятнадцати лет [Concept('concept_te_pa_pv_tenure','срока владения')]. Первое число — сегодняшняя [Concept('concept_te_pa_pv_entr','укоренённость')], а второе — значение при действующей привилегии."
  },
- "te_pa_pvg_excl_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ru": "Потолок: [Concept('concept_te_pa_open_body','открытая часть')]"
- },
  "te_pa_pvg_excl_ceil_tt": {
   "en": "As its group's one body, the organization can grow this much stronger in the open.",
   "ru": "Как единственный орган своей группы, организация может открыто стать сильнее на эту величину."
@@ -53703,17 +53519,13 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower",
   "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#!"
  },
- "te_pa_pvg_excl_rivals": {
-  "en": "Its group's other organizations",
-  "ru": "Другие организации её группы"
- },
- "te_pa_pvg_excl_rivals_tt": {
+ "te_pa_pvg_excl_rceil_tt": {
   "en": "Every other organization backing its interest group has its open body's ceiling this much lower, and we can't recognize any of them while the grant holds.",
-  "ru": "Потолок открытой части у каждой другой организации, поддерживающей её группу интересов, ниже на эту величину, и мы не можем признать ни одну из них, пока пожалование действует."
+  "ru": "У любой другой организации, поддерживающей эту группу интересов, потолок открытой части ниже на столько же, и пока действует это назначение, мы не можем признать ни одну из них."
  },
- "te_pa_pvg_excl_rivals_v": {
-  "en": "Ceilings #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#!, never recognized",
-  "ru": "Потолки #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#!, не признаются"
+ "te_pa_pvg_excl_rrecog": {
+  "en": "Rivals' recognition",
+  "ru": "Признание соперников"
  },
  "te_pa_pvg_ext_bold_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_ext_points')|0]#! higher",
@@ -53726,10 +53538,6 @@
  "te_pa_pvg_ext_cap_v": {
   "en": "#P +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! over its size's limit",
   "ru": "#P +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! сверх предела по её размеру"
- },
- "te_pa_pvg_ext_ceil": {
-  "en": "Concession ceilings",
-  "ru": "Потолки концессий"
  },
  "te_pa_pvg_ext_ceil_tt": {
   "en": "Each of its concessions abroad can grow this much stronger.",
@@ -53758,10 +53566,6 @@
  "te_pa_pvg_fis_aim_v": {
   "en": "Met, adds no Regional Leverage",
   "ru": "Выполнена, Региональные рычаги не прибавляет"
- },
- "te_pa_pvg_fis_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_admin]"
  },
  "te_pa_pvg_fis_tax": {
   "en": "Tax capacity in its states",
@@ -53806,10 +53610,6 @@
  "te_pa_pvg_fund_pay_v": {
   "en": "Half its dues again",
   "ru": "Ещё половина взносов"
- },
- "te_pa_pvg_gfd_ceil": {
-  "en": "[concept_te_pa_rb_guard] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_guard]"
  },
  "te_pa_pvg_gfd_enf": {
   "en": "Federal Enforcement",
@@ -53871,10 +53671,6 @@
   "en": "Met, adds no Regional Leverage",
   "ru": "Выполнена, Региональные рычаги не прибавляет"
  },
- "te_pa_pvg_hrc_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_admin]"
- },
  "te_pa_pvg_hrc_lobby": {
   "en": "Under a unitary law",
   "ru": "При унитарном законе"
@@ -53887,10 +53683,6 @@
   "en": "Administration and relief",
   "ru": "Администрация и послабление"
  },
- "te_pa_pvg_icp_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_devboard]"
- },
  "te_pa_pvg_imp_appr_firm_on": {
   "en": "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#! from the [ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter.GetInterestGroup.GetName] for five years",
   "ru": "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#! одобрения группы интересов: [ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter.GetInterestGroup.GetName], на пять лет"
@@ -53898,6 +53690,14 @@
  "te_pa_pvg_imp_appr_firm_tt": {
   "en": "Moving against a firm the public thinks well of costs us the approval of its executive's interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to the firm's Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. Some people at its seat also turn radical. At or below that Standing the public dislikes the firm, so no group objects and the seat gains loyalists instead.",
   "ru": "Действия против компании, которой благоволит общество, стоят нам одобрения группы интересов её руководителя на пять лет. Цена — до #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! пунктов, пропорционально превышению Репутацией компании значения #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. Часть людей в её штаб-квартире также радикализируется. При такой Репутации или ниже общество компанию не любит, поэтому ни одна группа не возражает, а штаб-квартира вместо этого получает лоялистов."
+ },
+ "te_pa_pvg_imp_appr_noexec": {
+  "en": "None, with no executive",
+  "ru": "Нет, руководителя нет"
+ },
+ "te_pa_pvg_imp_appr_noig": {
+  "en": "None, as it speaks for no interest group",
+  "ru": "Нет, так как она не выступает от имени группы интересов"
  },
  "te_pa_pvg_imp_appr_off": {
   "en": "None, at its Standing",
@@ -53908,8 +53708,8 @@
   "ru": "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#! одобрения группы интересов: [ScriptContainer.MakeScope.Var('te_pa_r_ma_ig').GetInterestGroup.GetName], на пять лет"
  },
  "te_pa_pvg_imp_appr_org_tt": {
-  "en": "Moving against an organization the public thinks well of costs us the approval of its own interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to its Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. At or below that Standing no group objects.",
-  "ru": "Действия против организации, которой благоволит общество, стоят нам одобрения её собственной группы интересов на пять лет. Цена — до #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! пунктов, пропорционально превышению её Репутацией значения #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. При такой Репутации или ниже ни одна группа не возражает."
+  "en": "Moving against an organization the public thinks well of costs us the approval of its own interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to its Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. At or below that Standing no group objects, and none does while its movement influences no interest group.",
+  "ru": "Действия против организации, которой благоволит общество, стоят нам одобрения её собственной группы интересов на пять лет. Цена — до #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! пунктов, пропорционально превышению её Репутацией значения #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. При такой Репутации или ниже ни одна группа не возражает, как и пока её движение не влияет ни на одну группу интересов."
  },
  "te_pa_pvg_imp_once_bloc_tt": {
   "en": "Imposed against its will, the liability raises the bloc's Grievance and costs Favor with it. The button's hover lists each cost.",
@@ -53975,14 +53775,6 @@
   "en": "None",
   "ru": "Нет"
  },
- "te_pa_pvg_ip_ceil": {
-  "en": "Laboratory and cartel ceilings",
-  "ru": "Потолки лаборатории и картеля"
- },
- "te_pa_pvg_ip_ceil_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_ceiling')|0]#! lower",
-  "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_ceiling')|0]#!"
- },
  "te_pa_pvg_ip_lab": {
   "en": "Its [Concept('concept_te_pa_laboratory','laboratory')]",
   "ru": "Её [Concept('concept_te_pa_laboratory','лаборатория')]"
@@ -54012,8 +53804,8 @@
   "ru": "Одобрение"
  },
  "te_pa_pvg_l_bgriev": {
-  "en": "Grievance a year from Burden",
-  "ru": "Недовольство в год от бремени"
+  "en": "[concept_te_pa_grievance] a year from Burden",
+  "ru": "[concept_te_pa_grievance] в год от бремени"
  },
  "te_pa_pvg_l_bmil": {
   "en": "[Concept('concept_te_pa_militancy','Militancy')] from Burden",
@@ -54023,6 +53815,10 @@
   "en": "[concept_te_pa_boldness] from Entrenchment",
   "ru": "[concept_te_pa_boldness] от укоренённости"
  },
+ "te_pa_pvg_l_ceil": {
+  "en": "Ceilings",
+  "ru": "Потолки"
+ },
  "te_pa_pvg_l_favor": {
   "en": "Favor",
   "ru": "Расположение"
@@ -54030,6 +53826,10 @@
  "te_pa_pvg_l_gives_bur": {
   "en": "Gives",
   "ru": "Даёт"
+ },
+ "te_pa_pvg_l_goal": {
+  "en": "Goal pressure",
+  "ru": "Давление целей"
  },
  "te_pa_pvg_l_held": {
   "en": "Years held",
@@ -54043,6 +53843,10 @@
   "en": "Favor a year",
   "ru": "Расположение в год"
  },
+ "te_pa_pvg_l_oceil": {
+  "en": "Others' ceilings",
+  "ru": "Потолки других"
+ },
  "te_pa_pvg_l_once": {
   "en": "At once",
   "ru": "Сразу"
@@ -54050,6 +53854,10 @@
  "te_pa_pvg_l_part": {
   "en": "Its part of [concept_te_pa_pv_entr]",
   "ru": "Вклад в [concept_te_pa_pv_entr|l]"
+ },
+ "te_pa_pvg_l_rceil": {
+  "en": "Rivals' ceilings",
+  "ru": "Потолки соперников"
  },
  "te_pa_pvg_l_resent": {
   "en": "Resented by",
@@ -54070,6 +53878,10 @@
  "te_pa_pvg_l_rv_now": {
   "en": "Revoke cost",
   "ru": "Стоимость отзыва"
+ },
+ "te_pa_pvg_l_upk": {
+  "en": "Upkeep",
+  "ru": "Содержание"
  },
  "te_pa_pvg_l_upk_auth": {
   "en": "Upkeep",
@@ -54195,14 +54007,6 @@
   "en": "A cooperative bloc's State Guard damps the turmoil in its states. Under the bloc's own police it damps it more.",
   "ru": "Региональная гвардия сотрудничающего блока гасит беспорядки в его областях. Под собственной полицией блока она гасит их сильнее."
  },
- "te_pa_pvg_lpc_ceil": {
-  "en": "[concept_te_pa_rb_guard] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_guard]"
- },
- "te_pa_pvg_mch_ceil": {
-  "en": "Bought Officials ceiling",
-  "ru": "Потолок Купленных чиновников"
- },
  "te_pa_pvg_mch_legit": {
   "en": "Legitimacy",
   "ru": "Легитимность"
@@ -54214,10 +54018,6 @@
  "te_pa_pvg_mch_legit_v": {
   "en": "#P +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mch_legit')|0]#! at most",
   "ru": "#P не более +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mch_legit')|0]#!"
- },
- "te_pa_pvg_mcr_ceil": {
-  "en": "Enforcers ceiling",
-  "ru": "Потолок Боевиков"
  },
  "te_pa_pvg_mcr_heat": {
   "en": "Heat's target",
@@ -54255,10 +54055,6 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! higher",
   "ru": "выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#!"
  },
- "te_pa_pvg_min_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_caucus]"
- },
  "te_pa_pvg_min_coop": {
   "en": "Cooperation",
   "ru": "Сотрудничество"
@@ -54286,6 +54082,22 @@
  "te_pa_pvg_mus_unions_tt": {
   "en": "Its toughs break strikes, which weakens the unions in our politics.",
   "ru": "Её головорезы ломают забастовки, что ослабляет профсоюзы в нашей политике."
+ },
+ "te_pa_pvg_n_enforcers": {
+  "en": "Enforcers",
+  "ru": "Боевики"
+ },
+ "te_pa_pvg_n_officials": {
+  "en": "Bought Officials",
+  "ru": "Купленные чиновники"
+ },
+ "te_pa_pvg_n_pipeline": {
+  "en": "Pipeline",
+  "ru": "Контрабандный канал"
+ },
+ "te_pa_pvg_n_rackets": {
+  "en": "Rackets",
+  "ru": "Рэкеты"
  },
  "te_pa_pvg_neg_burden_tt": {
   "en": "An agreed liability adds nothing to the [concept_te_pa_pv_burden].",
@@ -54338,14 +54150,6 @@
  "te_pa_pvg_over_v": {
   "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] times size or more",
   "ru": "Да, при #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [Concept('concept_te_pa_pv_entr','укоренённости')], умноженной на размер, и выше"
- },
- "te_pa_pvg_ovo_cells": {
-  "en": "[Concept('concept_te_pa_cells','Cells')] ceiling",
-  "ru": "Потолок: [Concept('concept_te_pa_cells','ячейки')]"
- },
- "te_pa_pvg_ovo_cells_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower",
-  "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#!"
  },
  "te_pa_pvg_ovo_covert": {
   "en": "Under our laws",
@@ -54403,25 +54207,9 @@
   "en": "The chance of exposure builds to its full size",
   "ru": "Вероятность разоблачения нарастает до полной величины"
  },
- "te_pa_pvg_ovs_reg": {
-  "en": "[Concept('concept_te_pa_regulator','Captured regulator')] ceiling",
-  "ru": "Потолок: [Concept('concept_te_pa_regulator','захваченный регулятор')]"
- },
- "te_pa_pvg_ovs_reg_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower",
-  "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#!"
- },
- "te_pa_pvg_pat_ceil": {
-  "en": "Ceilings",
-  "ru": "Потолки"
- },
- "te_pa_pvg_pat_ceil_tt": {
+ "te_pa_pvg_pat_ceil_open_tt": {
   "en": "Its [Concept('concept_te_pa_open_body','open body')] can grow larger, while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.",
-  "ru": "Её [Concept('concept_te_pa_open_body','открытая часть')] может стать больше, а её [Concept('concept_te_pa_cells','ячейки')] и [Concept('concept_te_pa_armed_wing','вооружённое крыло')] сжимаются."
- },
- "te_pa_pvg_pat_ceil_v": {
-  "en": "Open body #P +10#!, cells and armed wing #P -10#!",
-  "ru": "Открытая часть #P +10#!, тайные ячейки и вооружённое крыло #P -10#!"
+  "ru": "Её [Concept('concept_te_pa_open_body','открытая часть')] может вырасти, тогда как [Concept('concept_te_pa_cells','тайная сеть')] и [Concept('concept_te_pa_armed_wing','вооружённое крыло')] сжимаются."
  },
  "te_pa_pvg_pat_conn": {
   "en": "Connections a year",
@@ -54459,10 +54247,6 @@
   "en": "Shut out",
   "ru": "Отстранена"
  },
- "te_pa_pvg_pol_law_v": {
-  "en": "Pressed half as hard",
-  "ru": "Давление вдвое слабее"
- },
  "te_pa_pvg_pol_money": {
   "en": "Campaign money",
   "ru": "Деньги на кампании"
@@ -54483,29 +54267,13 @@
   "en": "None",
   "ru": "Нет"
  },
- "te_pa_pvg_proc_goals": {
-  "en": "[concept_te_pa_goal_survival] and [concept_te_pa_goal_market]",
-  "ru": "[concept_te_pa_goal_survival] и [concept_te_pa_goal_market|l]"
- },
- "te_pa_pvg_proc_goals_tt": {
+ "te_pa_pvg_proc_goal_surv_tt": {
   "en": "With the state as an assured buyer, the firm presses half as hard for these goals. The payments follow the firm's share of the country's buildings, and they are held to 0.25% of GDP a year.",
-  "ru": "Когда государство — гарантированный покупатель, компания вдвое слабее добивается этих целей. Платежи зависят от доли компании в зданиях страны и не превышают 0,25% ВВП в год."
- },
- "te_pa_pvg_proc_goals_v": {
-  "en": "Pressed half as hard",
-  "ru": "Давление вдвое слабее"
- },
- "te_pa_pvg_rap_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_caucus]"
+  "ru": "Когда государство — гарантированный покупатель, компания вдвое слабее добивается этих целей. Выплаты следуют доле компании в зданиях страны и ограничены 0,25% ВВП в год."
  },
  "te_pa_pvg_rap_lev_tt": {
   "en": "Fewer seats are less weight to throw against the capital, so its Regional Leverage is lower while it holds.",
   "ru": "Меньше мест — меньше веса, который можно бросить против столицы, поэтому её Региональные рычаги ниже, пока она действует."
- },
- "te_pa_pvg_rcl_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_admin]"
  },
  "te_pa_pvg_rcl_tax": {
   "en": "Tax capacity in its states",
@@ -54523,9 +54291,9 @@
   "en": "Met, adds no Regional Leverage",
   "ru": "Выполнена, Региональные рычаги не прибавляет"
  },
- "te_pa_pvg_rco_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_admin]"
+ "te_pa_pvg_rcv_ends": {
+  "en": "and one running ends",
+  "ru": "и одно действующее прекращается"
  },
  "te_pa_pvg_rcv_hold": {
   "en": "Its holdings",
@@ -54550,10 +54318,6 @@
  "te_pa_pvg_rcv_mr_v": {
   "en": "Ended, cannot begin",
   "ru": "Прекращено, начаться не может"
- },
- "te_pa_pvg_recog_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ru": "Потолок: [Concept('concept_te_pa_open_body','открытая часть')]"
  },
  "te_pa_pvg_recog_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_org_recog')|0]#! higher",
@@ -54619,13 +54383,9 @@
   "en": "Not open to us",
   "ru": "Нам недоступно"
  },
- "te_pa_pvg_rsg_reg": {
-  "en": "[Concept('concept_te_pa_regulator','Captured regulator')] ceiling",
-  "ru": "Потолок: [Concept('concept_te_pa_regulator','захваченный регулятор')]"
- },
- "te_pa_pvg_rsg_reg_tt": {
+ "te_pa_pvg_rsg_ceil_tt": {
   "en": "With the industry writing its own rules, the firm's hold on the regulator can grow this much larger.",
-  "ru": "Когда отрасль сама пишет правила, влияние компании на регулятора может вырасти на эту величину."
+  "ru": "Когда отрасль сама пишет себе правила, влияние компании на регулятора может вырасти на столько же."
  },
  "te_pa_pvg_rsv_clout": {
   "en": "Its interest group's clout",
@@ -54656,16 +54416,8 @@
   "ru": "Через пятнадцать лет:"
  },
  "te_pa_pvg_rv_tt": {
-  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. The figure for fifteen years assumes nothing else changes.",
-  "ru": "Отзыв привилегии увеличивает Недовольство актора и стоит Расположения, а группа интересов его руководителя одобряет нас меньше в течение пяти лет. За пятнадцать лет [Concept('concept_te_pa_pv_tenure','срока владения')] цена удваивается, а ещё она растёт вместе с другими привилегиями актора. Если компания впала в [Concept('concept_te_pa_pv_entitled','избалованность')], её Недовольство дополнительно растёт на половину её [Concept('concept_te_pa_pv_entr','укоренённости')]. Значение для пятнадцати лет предполагает, что больше ничего не изменится."
- },
- "te_pa_pvg_scr_abroad_v": {
-  "en": "Pressed half as hard",
-  "ru": "Давление вдвое слабее"
- },
- "te_pa_pvg_scr_ceil": {
-  "en": "Concession ceilings",
-  "ru": "Потолки концессий"
+  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. Favor it can't pay becomes Grievance, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! a point. The figure for fifteen years assumes nothing else changes.",
+  "ru": "Отзыв привилегии увеличивает Недовольство актора и стоит Расположения, а группа интересов его руководителя одобряет нас меньше в течение пяти лет. За пятнадцать лет [Concept('concept_te_pa_pv_tenure','срока владения')] цена удваивается, а ещё она растёт вместе с другими привилегиями актора. Если компания впала в [Concept('concept_te_pa_pv_entitled','избалованность')], её Недовольство дополнительно растёт на половину её [Concept('concept_te_pa_pv_entr','укоренённости')]. Расположение, которое он не может оплатить, становится Недовольством: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! за пункт. Значение для пятнадцати лет предполагает, что больше ничего не изменится."
  },
  "te_pa_pvg_scr_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_scr_cn_ceiling')|0]#! lower",
@@ -54683,25 +54435,17 @@
   "en": "None",
   "ru": "Нет"
  },
- "te_pa_pvg_seat_ceil": {
-  "en": "Press and foundation ceilings",
-  "ru": "Потолки прессы и фонда"
- },
- "te_pa_pvg_seat_ceil_tt": {
+ "te_pa_pvg_seat_ceil_press_tt": {
   "en": "Its [Concept('concept_te_pa_press','press')] and [Concept('concept_te_pa_foundation','foundation')] can grow this much larger.",
-  "ru": "Её [Concept('concept_te_pa_press','пресса')] и [Concept('concept_te_pa_foundation','фонд')] могут вырасти на эту величину."
+  "ru": "Потолки её [Concept('concept_te_pa_press','прессы')] и [Concept('concept_te_pa_foundation','фонда')] выше на столько же."
  },
  "te_pa_pvg_seat_conn": {
   "en": "Connections a year",
   "ru": "Связи в год"
  },
- "te_pa_pvg_seat_law_tt": {
+ "te_pa_pvg_seat_goal_law_tt": {
   "en": "With a seat where laws are made, the firm presses 25% less hard for the laws it wants.",
-  "ru": "Имея место там, где принимаются законы, компания на 25% слабее добивается нужных ей законов."
- },
- "te_pa_pvg_seat_law_v": {
-  "en": "Pressed 25% less",
-  "ru": "Давление слабее на 25%"
+  "ru": "Имея место там, где создаются законы, компания на 25% слабее добивается нужных ей законов."
  },
  "te_pa_pvg_sez_aim": {
   "en": "Regional Development aim",
@@ -54718,10 +54462,6 @@
  "te_pa_pvg_sez_build_tt": {
   "en": "Investors build faster where the rules are easier, in every member state of the bloc.",
   "ru": "Инвесторы строят быстрее там, где правила мягче, — во всех областях блока."
- },
- "te_pa_pvg_sez_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_devboard]"
  },
  "te_pa_pvg_side_liab_bloc": {
   "en": "A liability on #b [ScriptContainer.GetCustom('te_pa_ca_name')]#!.",
@@ -54771,6 +54511,10 @@
   "en": "Its Exposure",
   "ru": "Разоблачённость"
  },
+ "te_pa_pvg_tax_funds": {
+  "en": "[concept_te_pa_funds] growth",
+  "ru": "Рост [concept_te_pa_funds|l]"
+ },
  "te_pa_pvg_tax_funds_tt": {
   "en": "The treasury pays the firm #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#! of what it keeps back from its earnings, each week, and the money reaches its Funds each quarter as state payments. The payments above are what it pays now.",
   "ru": "Казна каждую неделю платит компании #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#! от того, что та удерживает из своих доходов, и деньги доходят до её Средств каждый квартал как государственные выплаты. Выплаты выше — это то, что она платит сейчас."
@@ -54799,10 +54543,6 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! slower",
   "ru": "медленнее на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#!"
  },
- "te_pa_pvg_thr_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ru": "Потолок: [Concept('concept_te_pa_open_body','открытая часть')]"
- },
  "te_pa_pvg_thr_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#! lower",
   "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#!"
@@ -54826,10 +54566,6 @@
  "te_pa_pvg_title": {
   "en": "Privileges and Liabilities",
   "ru": "Привилегии и обременения"
- },
- "te_pa_pvg_trc_ceil": {
-  "en": "Rackets ceiling",
-  "ru": "Потолок Рэкетов"
  },
  "te_pa_pvg_trc_heat": {
   "en": "Heat's target",
@@ -54899,29 +54635,13 @@
   "en": "and our laws multiply it by",
   "ru": "а наши законы умножают его на"
  },
- "te_pa_pvg_util_cartel": {
-  "en": "Cartel ceiling",
-  "ru": "Потолок картеля"
- },
- "te_pa_pvg_util_cartel_tt": {
+ "te_pa_pvg_util_ceil_tt": {
   "en": "However the other terms add up, the firm's cartel can grow no stronger than this.",
-  "ru": "Как бы ни складывались остальные условия, картель компании не может стать сильнее этого значения."
+  "ru": "Как бы ни складывались другие условия, картель компании не может стать сильнее этого значения."
  },
- "te_pa_pvg_util_cartel_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_util_cartel_cap')|0]#! at most",
-  "ru": "не более #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_util_cartel_cap')|0]#!"
- },
- "te_pa_pvg_util_dom_v": {
-  "en": "Pressed half as hard",
-  "ru": "Давление вдвое слабее"
- },
- "te_pa_pvg_util_surv_tt": {
+ "te_pa_pvg_util_goal_surv_tt": {
   "en": "Only by agreement: with a fair return assured, the firm fears failure half as much.",
-  "ru": "Только по соглашению: при гарантированной справедливой прибыли компания вдвое меньше боится краха."
- },
- "te_pa_pvg_util_surv_v": {
-  "en": "Pressed half as hard, by agreement",
-  "ru": "Давление вдвое слабее, по соглашению"
+  "ru": "Только по согласованию: при гарантированной прибыли компания вдвое меньше боится краха."
  },
  "te_pa_pvg_veto_aim": {
   "en": "Jurisdictional Autonomy aim",
@@ -54930,10 +54650,6 @@
  "te_pa_pvg_veto_aim_v": {
   "en": "Met, adds no Regional Leverage",
   "ru": "Выполнена, Региональные рычаги не прибавляет"
- },
- "te_pa_pvg_veto_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "ru": "Потолок: [concept_te_pa_rb_caucus]"
  },
  "te_pa_pvg_veto_lev_tt": {
   "en": "A veto is power the bloc can use against the capital, so it adds to the bloc's Regional Leverage while it holds.",
@@ -55060,8 +54776,8 @@
   "ru": "из #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_max')|0]#!, которые компания может взять"
  },
  "te_pa_pz_amt_tt": {
-  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by five, Ctrl-click to go to the fewest or the most.",
-  "ru": "#b Уровни#!\\nСколько уровней передать. Щелчок с Shift меняет значение на пять, щелчок с Ctrl — до наименьшего или наибольшего."
+  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by ten, Alt-click by a hundred, Ctrl-click to go to the fewest or the most.",
+  "ru": "#b Уровни#!\\nСколько уровней передать. Щелчок с Shift меняет значение на десять, щелчок с Alt — на сто, щелчок с Ctrl — до наименьшего или наибольшего."
  },
  "te_pa_pz_cf_disc": {
   "en": "Sell [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] at a discount for @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!, and the firm earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor].",
@@ -55136,8 +54852,8 @@
   "ru": "Недоступно при законе «$law_cooperative_ownership$», коллективизирующем частные владения."
  },
  "te_pa_pz_less_btn_tt": {
-  "en": "#b Fewer Levels#!\\nShift-click: five fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
-  "ru": "#b Меньше уровней#!\\nЩелчок с Shift: на пять меньше. Щелчок с Ctrl: один.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+  "en": "#b Fewer Levels#!\\nShift-click: ten fewer. Alt-click: a hundred fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
+  "ru": "#b Меньше уровней#!\\nЩелчок с Shift: на десять меньше. Щелчок с Alt: на сто меньше. Щелчок с Ctrl: один.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
  },
  "te_pa_pz_line_tt": {
   "en": "#b [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!\\nOur government owns #v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! of its #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! levels. A level sells for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]#!, what private investors would pay to privatize it.\\n[GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]",
@@ -55160,8 +54876,8 @@
   "ru": "Продать"
  },
  "te_pa_pz_more_btn_tt": {
-  "en": "#b More Levels#!\\nShift-click: five more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
-  "ru": "#b Больше уровней#!\\nЩелчок с Shift: на пять больше. Щелчок с Ctrl: максимум, который может взять компания.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+  "en": "#b More Levels#!\\nShift-click: ten more. Alt-click: a hundred more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
+  "ru": "#b Больше уровней#!\\nЩелчок с Shift: на десять больше. Щелчок с Alt: на сто больше. Щелчок с Ctrl: максимум, который может взять компания.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
  },
  "te_pa_pz_more_tt": {
   "en": "The firm can take another level on these terms.",
@@ -56086,6 +55802,10 @@
  "te_pa_sum_cartel_card": {
   "en": "Its card under Holdings gives its ceiling, upkeep and where its strength is heading, and the state's actions against it.",
   "ru": "Карточка картеля в разделе «Владения» показывает его потолок, содержание, куда движется его сила и действия государства против него."
+ },
+ "te_pa_sum_cartel_ceil": {
+  "en": "$te_pa_holding_cartel$: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil')|0]#!",
+  "ru": "$te_pa_holding_cartel$: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#! из #v [ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil')|0]#!"
  },
  "te_pa_sum_cartel_none": {
   "en": "$te_pa_holding_cartel$: None",
@@ -57864,8 +57584,8 @@
   "ru": "Блок получает: [concept_te_pa_pv_rco]."
  },
  "te_rb_pv_revoke_cost_tt": {
-  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "ru": "[concept_te_pa_grievance] растёт, а Расположение падает на указанную выше стоимость отзыва; она растёт с каждым годом владения привилегией и с числом других привилегий актора."
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "ru": "Её [concept_te_pa_grievance|l] растёт, а Расположение падает на указанную выше стоимость отзыва; она растёт с каждым годом владения привилегией и с числом других привилегий. Расположение, которое она не может оплатить, вместо этого превращается в Недовольство: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! за каждый недостающий пункт."
  },
  "te_rb_pv_sez_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_sez')]",
@@ -60536,8 +60256,8 @@
   "ru": "Международный порядок ООН"
  },
  "un_hist_chart_auth_legend": {
-  "en": "#lore 0-100, one bar a year#!",
-  "ru": "#lore 0–100, один столбец в год#!"
+  "en": "#lore 0-100, one bar a year.#!",
+  "ru": "#lore 0–100, один столбец в год.#!"
  },
  "un_hist_chart_auth_title": {
   "en": "UN Authority",
