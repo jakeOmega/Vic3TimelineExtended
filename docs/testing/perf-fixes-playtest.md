@@ -40,7 +40,7 @@ queued; 10 and a fiftieth for a local good's), so the engine's weekly investment
 proposal 4). **One harness session has run** (2026-11-27, `20261127T082220Z`: batching forced on for the USA by a
 setup, 25 days; `construction.md` § the first run): the rows it answered are struck through below. It ran the first
 batch rule (a hundred as the most a building could have queued); the rule as it stands, a country switching on by
-itself, ownership, payment and a long game are still to see. Use the
+itself, ownership, payment and a long game are still to see. **A second set of sessions** (2026-12-06, the owner's Logothesion of April 2043 and January 2044, batching on by itself for 34 and 44 months; `docs/audits/late_game_performance_2044.md`, finding 5) timed the rule as it stood and found most picks single levels of buildings past their tenth: the rule past the tenth dates from it. Use the
 2050 USA copy (`te_qa_copy_iua2050_20261126`) and the report's method (`profile start`, `advance`, `weekest.py`). A
 country is watched at its first monthly pulse after the load and batches from the second. The save is of 6 February
 2050, so the USA is watched on 1 March, `TE_BI on` prints on 1 April, the weeks to time are April's, and

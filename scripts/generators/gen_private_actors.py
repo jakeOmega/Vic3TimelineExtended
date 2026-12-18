@@ -240,6 +240,12 @@ CUT_BUCKET_PREFIX = "te_pa_cb_"
 # levels of the type out among them (te_pa_hold_type, te_pa_core_effects.txt).
 HOLD_HELD_PREFIX = "te_pa_hh_"
 HOLD_SUM_PREFIX = "te_pa_hs_"
+# Issue #2289, the cartel's share: the part of a firm's levels of a building type that is in its home country, as its
+# last turn's walk read it (a company variable, te_pa_hf_<building type>: its country's investors' levels of the type
+# at home over their levels anywhere, 0 to 1). te_pa_gen_held_levels and te_pa_gen_cut_add take the headquarters'
+# worldwide asset count times it; unset (a firm before its first turn, or one whose country's investors read no levels
+# of the type), the worldwide count, as before.
+HOLD_HOME_PREFIX = "te_pa_hf_"
 CARTEL_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 FOUNDATION_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 # The workforce (Task 6): the company town, two state modifiers a firm type, one a kind (organize_loc files their names
@@ -2053,13 +2059,16 @@ HOLD_PREAMBLE = """\
 #                         saved: for each of its type's building types, the levels its headquarters owns
 #                         (num_building_assets_of_type, worldwide: te_pa_ho), the levels of the type in every country of
 #                         its home market (te_pa_hm), and, where it owns any, the levels of the type its country's
-#                         investors own in the market (te_pa_hi) and anywhere (te_pa_hw: "levels_owned_by_country" in
-#                         each state's building of the type, b:<type>; issue #2289's in-market count); then
+#                         investors own at home (te_pa_hc), in the market (te_pa_hi: those and the market's other
+#                         countries') and anywhere (te_pa_hw: "levels_owned_by_country" in each state's building of
+#                         the type, b:<type>, each state read once; issue #2289's in-market and home counts); then
 #                         te_pa_hold_type, which takes its count in the market as its own levels times the investors'
 #                         share in the market, holds it to the market's levels, puts it in the country's sum
-#                         (te_pa_hs_<t>) in place of its last reading (te_pa_hh_<t>), and shares the market's levels out
-#                         where the sum passes them. Leaves the sums of its owned, in-market, held and market levels and
-#                         its country's investors' levels in te_pa_hr_own, _in, _held, _mkt and _inv for the caller (the
+#                         (te_pa_hs_<t>) in place of its last reading (te_pa_hh_<t>), shares the market's levels out
+#                         where the sum passes them, and keeps the investors' share at home (te_pa_hf_<t>) for its
+#                         cartel's share and cut (te_pa_gen_held_levels, te_pa_gen_cut_add). Leaves the sums of its
+#                         owned, in-market, held and market levels and its country's investors' levels in
+#                         te_pa_hr_own, _in, _held, _mkt and _inv for the caller (the
 #                         turn keeps them, the seed drops them), and how many of its types were held to the market
 #                         (te_pa_hold_capped) or shared out (te_pa_hold_shared). Also the country's first pulse with Hold
 #                         by type (te_pa_hold_seed), with scope:te_pa_hq found the same way.
@@ -2069,7 +2078,8 @@ HOLD_PREAMBLE = """\
 #                         0 where unset)
 #   te_pa_gen_hold_take   company scope: its last counts taken out of its owner's sums (at least 0), as it is cleared
 #                         or found with no headquarters
-#   te_pa_gen_hold_drop   company scope, after the take: its last counts dropped, so the next quarter's sums leave it out
+#   te_pa_gen_hold_drop   company scope, after the take: its last counts and shares at home dropped, so the next
+#                         quarter's sums leave it out
 """
 
 
@@ -2094,16 +2104,18 @@ def render_hold_effects(plan: Plan) -> str:
                 f" add = \"country_has_building_type_levels(bt:{b})\" }} }} }}",
                 f"\t\t\tset_variable = {{ name = te_pa_ho value = {{ value = 0 scope:te_pa_hq = {{ add ="
                 f" \"num_building_assets_of_type({b})\" }} }} }}",
+                "\t\t\tset_variable = { name = te_pa_hc value = 0 }",
                 "\t\t\tset_variable = { name = te_pa_hi value = 0 }",
                 "\t\t\tset_variable = { name = te_pa_hw value = 0 }",
                 "\t\t\tif = {",
                 "\t\t\t\tlimit = { var:te_pa_ho > 0 }",
-                f"\t\t\t\tset_variable = {{ name = te_pa_hi value = {{ value = 0 every_country = {{ limit = {{ {in_market} }}"
-                f" {owned_by_home} }} }} }}",
+                f"\t\t\t\tset_variable = {{ name = te_pa_hc value = {{ value = 0 scope:te_pa_home = {{ {owned_by_home} }} }} }}",
+                f"\t\t\t\tset_variable = {{ name = te_pa_hi value = {{ value = var:te_pa_hc every_country = {{ limit = {{"
+                f" {in_market} NOT = {{ this = scope:te_pa_home }} }} {owned_by_home} }} }} }}",
                 f"\t\t\t\tset_variable = {{ name = te_pa_hw value = {{ value = var:te_pa_hi every_country = {{ limit = {{"
                 f" NOT = {{ AND = {{ {in_market} }} }} }} {owned_by_home} }} }} }}",
                 "\t\t\t}",
-                f"\t\t\tte_pa_hold_type = {{ HELD = {HOLD_HELD_PREFIX}{b} SUM = {HOLD_SUM_PREFIX}{b} }}",
+                f"\t\t\tte_pa_hold_type = {{ HELD = {HOLD_HELD_PREFIX}{b} SUM = {HOLD_SUM_PREFIX}{b} HOME = {HOLD_HOME_PREFIX}{b} }}",
             ]
         read.append("\t\t}")
         add.append(limit)
@@ -2118,9 +2130,10 @@ def render_hold_effects(plan: Plan) -> str:
                         f" var:{total} < 0 }} set_variable = {{ name = {total} value = 0 }} }} }} }} }}")
         add.append("\t}")
         take.append("\t}")
-        drop += [limit, *(f"\t\tte_pa_drop = {{ VAR = {HOLD_HELD_PREFIX}{b} }}" for b in s.buildings), "\t}"]
+        drop += [limit, *(f"\t\tte_pa_drop = {{ VAR = {prefix}{b} }}" for b in s.buildings
+                          for prefix in (HOLD_HELD_PREFIX, HOLD_HOME_PREFIX)), "\t}"]
     read += ["\t}", *(f"\tte_pa_drop = {{ VAR = {v} }}" for v in (
-        "te_pa_ho", "te_pa_hm", "te_pa_hi", "te_pa_hw", "te_pa_hh", "te_pa_hin", "te_pa_hsum")), "}"]
+        "te_pa_ho", "te_pa_hm", "te_pa_hc", "te_pa_hi", "te_pa_hw", "te_pa_hh", "te_pa_hin", "te_pa_hsum")), "}"]
     types = sorted({b for s in plan.sectors for b in s.buildings})
     clear = ["te_pa_gen_hold_clear = {", *(f"\tte_pa_drop = {{ VAR = {HOLD_SUM_PREFIX}{b} }}" for b in types), "}"]
     return HOLD_PREAMBLE + "\n".join(_block(part) for part in (read, clear, add + ["}"], take + ["}"], drop + ["}"]))
@@ -2601,11 +2614,12 @@ CUT_PREAMBLE = """\
 # The cartels' cut, a building type (#2288; te_pa_trust_effects.txt's te_pa_cut_refresh calls these, its one refresh
 # site, from the country's monthly pulse at the quarter and in a month a cartel ended, so ROOT is the country). For a
 # building type t a firm type lists, the country's cut on t is
-#   bonus x min(sum over its cartel firms of strength / 100 x min(the levels of t its headquarters owns, the
+#   bonus x min(sum over its cartel firms of strength / 100 x min(the levels of t it owns at home, the
 #   country's levels of t), the country's levels of t) / the country's levels of t
 # (te_pa_trust_values.txt § The cut): never more than the bonus, and never more on t than one firm owning all those
-# levels would cut at the highest of the strengths. The asset count is worldwide (#2289), so a firm's levels of t
-# abroad count toward t, held to the country's levels of t; they never reach another type.
+# levels would cut at the highest of the strengths. The asset count is worldwide (#2289), so a firm's levels of t at
+# home are its headquarters' count times the part of its country's investors' levels of t that is at home, as its last
+# turn read it (te_pa_hf_<t>, te_pa_hold_type; the worldwide count until that turn), held to the country's levels of t.
 #   te_pa_gen_cut_add    company scope, a cartel firm, scope:te_pa_hq its headquarters and scope:te_pa_cut_s its
 #                        strength over 100 (0 while eased): adds its part to te_pa_cs_<t> on its owner for each of
 #                        its types (the variable started at 0 where unset: change_variable makes none)
@@ -2621,16 +2635,18 @@ CUT_PREAMBLE = """\
 def render_cut_effects(plan: Plan) -> str:
     types = plan.cut_types()
     bucket = {b: (i // CUT_BUCKET) + 1 for i, b in enumerate(types)}
-    add = ["te_pa_gen_cut_add = {"]
+    add = ["te_pa_gen_cut_add = {", "\tsave_scope_as = te_pa_cut_firm"]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
         add += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}", "\t\towner = {"]
         for b in s.buildings:
-            var = f"{CUT_SUM_PREFIX}{b}"
+            var, home = f"{CUT_SUM_PREFIX}{b}", f"{HOLD_HOME_PREFIX}{b}"
             add += [
                 f"\t\t\tif = {{ limit = {{ NOT = {{ has_variable = {var} }} }} set_variable = {{ name = {var} value = 0 }} }}",
                 f"\t\t\tchange_variable = {{ name = {var} add = {{ value = 0 add = \"country_has_building_type_levels(bt:{b})\""
-                f" max = {{ value = 0 scope:te_pa_hq = {{ add = \"num_building_assets_of_type({b})\" }} }}"
+                f" max = {{ value = 0 scope:te_pa_hq = {{ add = \"num_building_assets_of_type({b})\" }}"
+                f" if = {{ limit = {{ scope:te_pa_cut_firm = {{ has_variable = {home} }} }}"
+                f" multiply = scope:te_pa_cut_firm.var:{home} }} }}"
                 " multiply = scope:te_pa_cut_s } }",
             ]
         for k in sorted({bucket[b] for b in s.buildings}):
@@ -4922,9 +4938,11 @@ def render_trust_values(plan: Plan) -> str:
                 "# none: the favor_cartel_eased self-check's want.",
                 "te_pa_gen_cut_main_pts = {", "\tvalue = 0"]
     held = ["# Scope: a company, scope:te_pa_hq its headquarters (te_pa_hq_locate). The levels of its type's building types",
-            "# its headquarters owns, each type's held to the country's levels of it (the asset count is worldwide,",
-            "# #2289): its cartel's share of the sector is this over te_pa_gen_home_levels, a share held type by type,",
-            "# so levels abroad of one type never fill another (#2288). 0 without a headquarters.",
+            "# it owns at home, each type's held to the country's levels of it: its cartel's share of the sector is this",
+            "# over te_pa_gen_home_levels, a share held type by type, so one type's levels never fill another (#2288).",
+            "# The asset count is worldwide (#2289), so a type's levels at home are the count times the part of its",
+            "# country's investors' levels of the type that is at home, as its last turn read it (te_pa_hf_<type>,",
+            "# te_pa_hold_type); the worldwide count until that turn. 0 without a headquarters.",
             "te_pa_gen_held_levels = {", "\tvalue = 0", "\tif = {", "\t\tlimit = { exists = scope:te_pa_hq }"]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
@@ -4937,7 +4955,8 @@ def render_trust_values(plan: Plan) -> str:
                                                  f" add = var:{CUT_PTS_PREFIX}{b} }} }}"], "\t\t"), "\t}"]
         held += [f"\t\t{keyword} = {{", f"\t\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
                  *(f"\t\t\tadd = {{ value = 0 owner = {{ add = \"country_has_building_type_levels(bt:{b2})\" }}"
-                   f" max = {{ value = 0 scope:te_pa_hq = {{ add = \"num_building_assets_of_type({b2})\" }} }} }}"
+                   f" max = {{ value = 0 scope:te_pa_hq = {{ add = \"num_building_assets_of_type({b2})\" }}"
+                   f" if = {{ limit = {{ has_variable = {HOLD_HOME_PREFIX}{b2} }} multiply = var:{HOLD_HOME_PREFIX}{b2} }} }} }}"
                    for b2 in s.buildings),
                  "\t\t}"]
     held += ["\t}", "}"]

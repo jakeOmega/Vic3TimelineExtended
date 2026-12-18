@@ -855,3 +855,41 @@ covert_ai_hostility_gone = {
 		$TARGET$.relations:root <= relations_threshold:poor
 	}
 }
+
+# The AI's counterintelligence floor (covert_ai_funding_floor, #2406): what a
+# country below major power has to lose to the severe operations. A colony
+# with enough people for autonomy to build (incite colonial autonomy and
+# sabotage colony need one to launch), or a nuclear programme under way
+# (nuclear programme sabotage needs one). Not a test of being targeted, which
+# the AI cannot know.
+# Scope: country
+covert_ai_has_stakes = {
+	OR = {
+		AND = {
+			sr_colonies_contested_enabled = yes
+			sr_life_has_colony = { MIN = sr_free_colony_minimum }
+		}
+		nuclear_program_is_proliferating = yes
+	}
+}
+
+# What the AI knows of operations against it: one was exposed on its soil
+# within iw_ai_funding_alert_months (covert_op_burn's record, aged by the
+# monthly pulse), or it watches one now (a record in iw_known_ops; a friend's
+# Counterintelligence Support is no threat). Raises its funding floor.
+# Scope: country
+covert_ai_alerted = {
+	OR = {
+		AND = {
+			has_variable = iw_last_exposed_age
+			var:iw_last_exposed_age < iw_ai_funding_alert_months
+		}
+		AND = {
+			has_variable_list = iw_known_ops
+			any_in_list = {
+				variable = iw_known_ops
+				NOT = { has_tag = iw_known_counterintel_support }
+			}
+		}
+	}
+}

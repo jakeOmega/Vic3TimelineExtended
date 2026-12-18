@@ -467,12 +467,16 @@ AUDITS: tuple[Audit, ...] = (
         "keeps set are left out.",
         where="trailing on the read line; for a read passed as a `$PARAM$` argument, on the line of the "
               "call that passes it",
-        tags=("tooltip_walk",),
+        tags=("tooltip_walk", "tooltip_walk_new"),
         post_load=False,
         report=None,
         note="`--root <scripted GUI, event id or decision>` lists one root's flags with their call chains, "
              "then its reads of names other code keeps set, each with the write that keeps it: such a read "
              "logs only where that code has not yet run, as on a save from before the name (#2394). "
+             "`--base <ref> --strict` is a second check, preflight's `new-kept-vars` (on a pull request, "
+             "against its base): it flags those reads for the kept names the branch adds, the only ones a "
+             "save can lack, and takes the `(tooltip_walk_new)` comment, which the audit itself ignores and "
+             "never calls stale (#2404). "
              "It reads `script_call_graph.py` to tell which effects run outside a tooltip. Not on reload: "
              "a run takes about 25 s cold and 13 to 15 s warm.",
     ),
@@ -541,6 +545,25 @@ AUDITS: tuple[Audit, ...] = (
         tags=("treaty_scope",),
         report=None,
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",
+    ),
+    Audit(
+        "hidden_trigger_scope_audit",
+        "A scope saved (`save_temporary_scope_as`, `save_scope_as`) inside a `hidden_trigger` and read as "
+        "`scope:X` outside it in the same trigger block. The plain read that enables a button has the "
+        "scope; the pass that builds its tooltip does not, so the hovered tooltip logs script errors every "
+        "frame, lists a met line as unmet and passes clauses unjudged (#2320). Pass what the clauses need "
+        "as arguments, or reach it through a link in each clause; keep in `hidden_trigger` only tests "
+        "whose saves nothing outside reads.",
+        post_load=False,
+        where="trailing on the flagged line (the first read outside, or the call that reads it) or on "
+              "the save's line",
+        tags=("hidden_scope",),
+        report=None,
+        note="Reads every scripted trigger and every trigger block of `common/` and `events/` holding a "
+             "`hidden_trigger`, and follows the mod's scripted triggers to any depth (a save in one "
+             "called inside the `hidden_trigger`, a read in one called outside). A name saved outside a "
+             "`hidden_trigger` too is not judged: whether such a save survives the tooltip's pass is "
+             "unverified. Names with a `$PARAM$` in them and script values are not followed. About 2 s.",
     ),
     Audit(
         "principle_tier_audit",
