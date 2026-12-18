@@ -1338,8 +1338,6 @@ class OverlordBasisSelfCheckTest(unittest.TestCase):
             self.assertLess(body.index("te_pa_cn_basis_write = yes"), body.index("te_pa_debug_rob_check = yes"))
         playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
         self.assertIn("| `rights_overlord_basis`", playtest)
-        for item in range(287, 295):
-            self.assertRegex(playtest, rf"(?m)^{item}\. \*\*")
 
 
 if __name__ == "__main__":

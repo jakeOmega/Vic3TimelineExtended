@@ -1,4 +1,4 @@
-"""Read the economy growth sim's calibration series from Victoria 3 1.14.5 binary saves (issue #1034).
+"""Read the economy growth sim's calibration series from Victoria 3 1.14.5 and 1.15 binary saves (issue #1034).
 
 Per save and per country: the `pop_statistics` counts, the weekly GDP history,
 the budget's investment figures, the construction queues and the state list,
@@ -9,8 +9,19 @@ game's save folder in place). Run it with `python3 -I`.
 Tokens are those of `~/src/vic3te-save-analysis-2026-10-17/series_probe/token_map.md`
 (derived by field order against the plain-text `french commune_1949_07_20.v3`,
 checked on binary `french commune_1917_10_02.v3` and `european union_1998_12_29.v3`).
-They are validated on 1.14.5 only, so any other version is refused
-(`check_supported`), as is a plain-text save.
+They are validated on 1.14.5 and on 1.15 (`SUPPORTED_VERSIONS`), so any other
+version is refused (`check_supported`), as is a plain-text save.
+
+1.15 (#2361, checked 2026-12-18 on 1.15.3 saves of playthrough 44963af6: eleven
+saves from 1992.4.1 to 2008.11.30, one of them an autosave). Every token below
+still resolves. In all 78 country blocks of the 2008.10.1 autosave, workforce =
+salaried + subsisting + unemployed exactly and slot 11 == subsisting_workforce.
+On 2008.11.30 the pops of the player's 437 states sum to 1,588,070,355 people
+(pop_statistics: 1,588,046,063), 315,780,158 employed (salaried: 316,182,373)
+and 152,379,659 unemployed (151,889,319); its 17,716 buildings all carry a type
+and production methods, and their employees (515,041,770) match salaried +
+subsisting (515,898,250). The budget figures were read for plausibility only:
+nothing in a save checks them. One thing changed: the trend rings (see below).
 
 "fx" is token 0x0167 read as a raw i64 (`fx_tokens`). Money and rates are
 fx / 1e5; the pop counts in `pop_statistics` are raw integers stored as fx (no
@@ -39,6 +50,33 @@ Great Britain's 1917 object reads 931). So compare samples of different
 countries by date, never by index. When index >= count (5214, about 100 years)
 it has wrapped: newest at (index - 1) % count, oldest at index % count.
 The trend's date is the save date; the GDP sample is the yearly-rate GDP.
+
+That is 1.14.5, where every country's ring is weekly (sample_rate 28 ticks,
+count 5214: all 264 blocks of the 1917 save, all 137 of the 1998 one). In 1.15
+only the player's is. Every other country's gdp, prestige, literacy and
+avg SoL trends have sample_rate 120 and count 1216 (all 767 countries of a new
+1.15.3 game), so one sample a month at most: the United States' ring took 150
+samples in the 6,118 days from 1992.4.1 to 2008.11.30, one every 41 days, at
+uneven gaps, and its date is its last sample's, up to six weeks before the
+save's. The player's ring (28 / 5214, dated the save date) is rebuilt on
+every load: each of 1216 monthly samples four times (index 4864), then one
+real sample a week while the session runs (2008.11.30: 1216 runs of 4, then 52
+single samples). Its index therefore drops at every load and says nothing
+about the country's age. Worse, that monthly history is stale: the 4,864
+rebuilt samples are identical in the saves of 1992.4.1, 2007.2.7, 2008.10.1
+and 2008.11.30, and end at £2.5 billion where the 1992 save's own weekly
+samples read £77 billion. So the game takes no monthly samples of the country
+being played, and throws the weekly ones away at the next load. When that
+history stopped can't be read from the save.
+
+What the reader does about it: `country_record` reports the ring's rate as
+`gdp_sample_ticks` and the length of a rebuilt history as
+`gdp_rebuilt_samples` (`rebuilt_prefix`); `extract_from_blob` warns of one;
+and `_ring_since` spaces samples by the rate (4 ticks a day) and leaves the
+rebuilt ones out, since they can't be dated. On 1.15, then, `gdp_yearly` has
+the player's GDP only for the weeks of each save's own session (each save's
+`gdp` is still right), and a monthly sample older than the save before is
+dated only roughly: too recent by about a quarter of its true age.
 
 Budget 0x3171 (all fx / 1e5):
 
@@ -91,7 +129,7 @@ country block names its bloc's record id under token 0x5dd8.
 
 Save files: SAV0100 is plain text. SAV0105 keeps the meta as a `meta` zip
 entry; SAV0103 (autosaves) keeps it between the 24-byte header and the zip.
-Binary meta writes the version as token 0x00ee = "1.14.5".
+Binary meta writes the version as token 0x00ee = "1.14.5" (or "1.15.3").
 """
 
 from __future__ import annotations
@@ -112,7 +150,10 @@ if str(REPO) not in sys.path:
 from scripts.analysis import save_country_probe, save_world_report  # noqa: E402
 
 FX_SCALE = 100_000
-SUPPORTED_VERSION = "1.14.5"
+# The versions the token map is validated on: a version itself, or a release line as "X.Y." (every patch of it).
+# 1.15: fields checked on 1.15.3 (#2361), the budget and power-bloc notes on 1.15.1.
+SUPPORTED_VERSIONS = ("1.14.5", "1.15.")
+TICKS_PER_DAY, WEEKLY_TICKS = 4, 28
 PROFESSIONS = ("academics", "aristocrats", "bureaucrats", "capitalists", "clergymen", "clerks", "engineers",
                "farmers", "laborers", "machinists", "officers", "peasants", "shopkeepers", "slaves", "soldiers",
                # the mod's own, loaded after vanilla's (common/pop_types/te_spacers.txt)
@@ -120,7 +161,7 @@ PROFESSIONS = ("academics", "aristocrats", "bureaucrats", "capitalists", "clergy
 
 KEY_DEF, KEY_BUDGET, KEY_POP_STATS, KEY_STATES = 0x07DD, 0x3171, 0x330D, 0x09CD
 KEY_GDP_TREND, KEY_TREND_COUNT, KEY_TREND_CHANNELS = 0x3F16, 0x045A, 0x3F15
-KEY_TREND_INDEX, KEY_TREND_VALUES = 0x020C, 0x06EE
+KEY_TREND_INDEX, KEY_TREND_VALUES, KEY_TREND_RATE = 0x020C, 0x06EE, 0x3F14
 QUEUES = ((0x5720, "government"), (0x5721, "private"))
 KEY_ELEMENTS, KEY_SPEED, KEY_BASE_SPEED = 0x567F, 0x2E77, 0x59A1
 STRATA = (0x573C, 0x573D, 0x573E)
@@ -134,7 +175,7 @@ VERSION_RE = re.compile(rb"\d+\.\d+\.\d+")
 
 
 class UnsupportedSave(Exception):
-    """The save is not a 1.14.5 binary save, so the token map can't be trusted on it."""
+    """The save is not a binary save of a supported version, so the token map can't be trusted on it."""
 
 
 # ---------------------------------------------------------------- tokens (lifted from series_probe/../scripts/tok.py)
@@ -240,6 +281,26 @@ def dense(lst):
     return {k[1]: v for k, v in lst if k is not None and k[0] == "int"} if isinstance(lst, list) else {}
 
 
+def rebuilt_prefix(values):
+    """How many of a weekly ring's oldest samples are a monthly history written four times over (1.15).
+
+    1.15 rebuilds the player's ring that way at every load (see the module
+    docstring). Counted as whole runs of four equal samples from the oldest
+    on, after a first run that a wrapped ring may have cut short. The value
+    must change between runs at least three times, or it is no history but a
+    GDP that stood still. Ask this of a 1.15 ring only: a 1.14.5 ring is never
+    rebuilt, but a dozen in the owner's 1.14.5 saves open with four such runs
+    (and a one-province country's can hold several hundred equal samples).
+    """
+    n = len(values)
+    lead = next((i for i in range(1, min(n, 4)) if values[i] != values[0]), 0)
+    at, changes = lead, 0
+    while at + 4 <= n and values[at] == values[at + 1] == values[at + 2] == values[at + 3]:
+        changes += at > 0 and values[at] != values[at - 1]
+        at += 4
+    return at if changes >= 3 else 0
+
+
 def unwrap_ring(values, index, count):
     """A trend ring buffer in chronological order, newest last.
 
@@ -291,8 +352,13 @@ def save_version(path):
     return version_in(_binary_meta(path)[0])
 
 
+def version_supported(version):
+    """Whether `version` is one of SUPPORTED_VERSIONS, or a patch of one of its release lines."""
+    return any(version.startswith(v) if v.endswith(".") else version == v for v in SUPPORTED_VERSIONS)
+
+
 def check_supported(path):
-    """Raise UnsupportedSave unless `path` is a 1.14.5 binary save with a gamestate."""
+    """Raise UnsupportedSave unless `path` is a binary save of a supported version with a gamestate."""
     with open(path, "rb") as handle:
         head = handle.read(256)
     if head.startswith(b"SAV0100") or save_world_report.is_text_save(path):
@@ -301,9 +367,10 @@ def check_supported(path):
     if "gamestate" not in names:
         raise UnsupportedSave("no gamestate in the zip")
     version = version_in(meta)
-    if not version.startswith(SUPPORTED_VERSION):
+    if not version_supported(version):
+        validated = " and ".join(v.rstrip(".") for v in SUPPORTED_VERSIONS)
         raise UnsupportedSave(f"game version {version or 'unknown'}; the token map is validated on "
-                              f"{SUPPORTED_VERSION} only")
+                              f"{validated} only")
 
 
 # ---------------------------------------------------------------- country record
@@ -326,7 +393,7 @@ def _pop_statistics(items):
     return out
 
 
-def _gdp(items):
+def _gdp(items, rebuilt_history=True):
     trend = get(items, KEY_GDP_TREND)
     channels = get(trend, KEY_TREND_CHANNELS)
     channel = channels[0][1] if isinstance(channels, list) and channels else None
@@ -334,10 +401,15 @@ def _gdp(items):
     index = count_value(get(channel, KEY_TREND_INDEX))
     count = count_value(get(trend, KEY_TREND_COUNT))
     if not isinstance(values, list) or index is None or count is None:
-        return {"gdp_weekly": [], "gdp": None, "gdp_week_index": None}
+        return {"gdp_weekly": [], "gdp": None, "gdp_week_index": None, "gdp_sample_ticks": None,
+                "gdp_rebuilt_samples": 0}
     raw = [v[1] for _, v in values if isinstance(v, tuple) and v[0] == "fx"]
     weekly = [v / FX_SCALE for v in unwrap_ring(raw, index, count)]
-    return {"gdp_weekly": weekly, "gdp": weekly[-1] if weekly else None, "gdp_week_index": index}
+    # "weekly" is 1.14.5's name: a 1.15 ring of a country the player doesn't play is monthly (gdp_sample_ticks 120).
+    rate = count_value(get(trend, KEY_TREND_RATE))
+    return {"gdp_weekly": weekly, "gdp": weekly[-1] if weekly else None, "gdp_week_index": index,
+            "gdp_sample_ticks": rate,
+            "gdp_rebuilt_samples": rebuilt_prefix(weekly) if rebuilt_history and rate == WEEKLY_TICKS else 0}
 
 
 def _budget(items):
@@ -371,12 +443,15 @@ def _queues(items):
             "per_project_cap": max(caps) if caps else None}
 
 
-def country_record(blob, offset):
-    """One country block's economy fields (see the module docstring); absent sections read None, {} or []."""
+def country_record(blob, offset, rebuilt_history=True):
+    """One country block's economy fields (see the module docstring); absent sections read None, {} or [].
+
+    rebuilt_history=False for a 1.14.5 save, whose rings are never rebuilt: gdp_rebuilt_samples then reads 0.
+    """
     items, _ = fx_parse_block(blob, offset)
     rec = {"tag": str_value(get(items, KEY_DEF))}
     rec.update(_pop_statistics(items))
-    rec.update(_gdp(items))
+    rec.update(_gdp(items, rebuilt_history))
     rec.update(_budget(items))
     rec.update(_queues(items))
     states = get(items, KEY_STATES)
@@ -530,7 +605,7 @@ def _owner_of(states, pops, state_owner):
     return owner, share, by_owner
 
 
-def extract_from_blob(blob, date, country_ids, core=None, headers=None, core_names=None):
+def extract_from_blob(blob, date, country_ids, core=None, headers=None, core_names=None, rebuilt_history=True):
     """One save's extract from its gamestate (see `extract`).
 
     headers: [(offset, id, tag, ...)] for the country blocks; default
@@ -538,7 +613,7 @@ def extract_from_blob(blob, date, country_ids, core=None, headers=None, core_nam
     left out of countries and whole. A core set is territory: it is sliced
     whoever holds it, and its owner's record joins countries. The world sums
     run over every block (a civil war splits a nation's pops between blocks,
-    one of which may hold no states).
+    one of which may hold no states). rebuilt_history: as country_record's.
     """
     warnings = []
     headers = save_country_probe.country_headers(blob) if headers is None else headers
@@ -546,7 +621,7 @@ def extract_from_blob(blob, date, country_ids, core=None, headers=None, core_nam
     countries, offsets, state_owner, world_gdp, world_pop = {}, {}, {}, 0.0, 0
     for head in headers:
         offset, cid = head[0], head[1]
-        rec = country_record(blob, offset)
+        rec = country_record(blob, offset, rebuilt_history)
         world_gdp += rec["gdp"] or 0.0
         world_pop += rec["population"] or 0
         offsets[cid] = offset
@@ -568,7 +643,7 @@ def extract_from_blob(blob, date, country_ids, core=None, headers=None, core_nam
     for cid, states in core_sets.items():
         owner, share, by_owner = _owner_of(states, pops, state_owner)
         if owner is not None and owner not in countries:
-            countries[owner] = country_record(blob, offsets[owner])
+            countries[owner] = country_record(blob, offsets[owner], rebuilt_history)
         core_out[cid] = {"name": (core_names or {}).get(cid, str(cid)), "state_ids": sorted(states),
                          "owner_id": owner, "owner_share": round(share, 6),
                          "population_by_owner": {("none" if o is None else str(o)): n for o, n in by_owner.items()},
@@ -577,6 +652,10 @@ def extract_from_blob(blob, date, country_ids, core=None, headers=None, core_nam
         techs = {t["country"]: t["acquired"] for t in save_world_report.binary_techs(blob, warnings)}
         land = land_laws(blob, warnings)
         for cid, rec in countries.items():
+            if rec["gdp_rebuilt_samples"]:
+                warnings.append(f"country {cid} ({rec['tag']}): the oldest {rec['gdp_rebuilt_samples']} of its "
+                                f"{len(rec['gdp_weekly'])} GDP samples are a stale monthly history rebuilt at load "
+                                f"(1.15); gdp_yearly leaves them out")
             rec["acquired_techs"] = sorted(techs.get(cid, []))
             rec["land_law"] = land.get(cid)
     return {
@@ -602,12 +681,14 @@ def extract(path, country_ids, core=None, core_names=None):
     UnsupportedSave.
     """
     check_supported(path)
+    version = save_version(path)
     world = save_world_report.World(path)
     try:
-        out = extract_from_blob(world.source.blob, world.date, country_ids, core, core_names=core_names)
+        out = extract_from_blob(world.source.blob, world.date, country_ids, core, core_names=core_names,
+                                rebuilt_history=not version.startswith("1.14."))
     finally:
         world.close()
-    return {"save": Path(path).name, "date": out.pop("date"), "version": save_version(path), **out}
+    return {"save": Path(path).name, "date": out.pop("date"), "version": version, **out}
 
 
 def core_states_from(path, country_ids):
@@ -727,19 +808,26 @@ def _year(hours):
 
 
 def _ring_since(rec, hours, after):
-    """[(year, £/yr)] for a record's weekly GDP samples dated after `after` (hours; None for all).
+    """[(year, £/yr)] for a record's GDP samples dated after `after` (hours; None for all).
 
     Samples are placed by date, not by ring index: a ring's index counts weeks
     since its own country was created (France's, alive since 1836, matches the
     game week; a revolution winner's starts at 0), so two owners' indices can't
     be compared. The newest sample is the save date's; the ones before it are
-    a week apart (the ring's own date equals the save date: 1917.10.2).
+    a week apart (the ring's own date equals the save date: 1917.10.2), or
+    the ring's own `gdp_sample_ticks` apart when the record has it: a month for
+    a 1.15 country the player doesn't play, which is only roughly right. The
+    `gdp_rebuilt_samples` oldest ones are left out: a stale history that no
+    date fits (see the module docstring).
     """
     values = rec.get("gdp_weekly") or []
     n = len(values)
+    step = (rec.get("gdp_sample_ticks") or WEEKLY_TICKS) * 24 // TICKS_PER_DAY
     out = []
     for j, v in enumerate(values):
-        at = hours - (n - 1 - j) * 168
+        if j < (rec.get("gdp_rebuilt_samples") or 0):
+            continue
+        at = hours - (n - 1 - j) * step
         if after is None or at > after:
             out.append((_year(at), v))
     return out
@@ -818,7 +906,8 @@ def build_dataset(raw, player_id=PLAYER_ID):
 # ---------------------------------------------------------------- CLI
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Extract the economy growth sim's calibration series from 1.14.5 binary saves (issue #1034).")
+        description="Extract the economy growth sim's calibration series from 1.14.5 and 1.15 binary saves "
+                    "(issue #1034).")
     parser.add_argument("inputs", nargs="+", help=".v3 saves to extract (copies, not the game's folder), "
                         "or .json extracts an earlier --out wrote")
     parser.add_argument("--country-id", type=int, action="append", default=[],

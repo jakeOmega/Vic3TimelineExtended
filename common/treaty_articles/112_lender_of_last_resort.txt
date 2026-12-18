@@ -234,6 +234,16 @@ lender_of_last_resort = {
 		inherent_accept_score = {
 			value = 0
 
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+
 			# --- the PROVIDER'S side -------------------------------------------
 			if = {
 				limit = { scope:source_country ?= this }
@@ -348,7 +358,7 @@ lender_of_last_resort = {
 			}
 
 			if = {
-				limit = { has_diplomatic_pact = { who = scope:other_country type = rivalry } }
+				limit = { has_diplomatic_pact = { who = scope:te_treaty_partner type = rivalry } }
 				add = {
 					desc = "te_ai_arrangement_rivalry"
 					value = -1000
@@ -357,9 +367,9 @@ lender_of_last_resort = {
 			if = {
 				limit = {
 					OR = {
-						has_attitude = { who = scope:other_country attitude = antagonistic }
-						has_attitude = { who = scope:other_country attitude = domineering }
-						has_attitude = { who = scope:other_country attitude = belligerent }
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
 					}
 				}
 				add = {

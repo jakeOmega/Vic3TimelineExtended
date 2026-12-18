@@ -1260,8 +1260,8 @@
   "ru": "Насколько больше или меньше авторитета требует каждая организация с исключительным представительством."
  },
  "country_pv_gold_cost_mult": {
-  "en": "Golden Share Upkeep",
-  "ru": "Содержание золотых акций"
+  "en": "State Golden Share Upkeep",
+  "ru": "Содержание золотой акции государства"
  },
  "country_pv_gold_cost_mult_desc": {
   "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",

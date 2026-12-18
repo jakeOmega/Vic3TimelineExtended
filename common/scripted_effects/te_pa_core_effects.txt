@@ -4632,8 +4632,8 @@ te_pa_gen_ver_firm = {
 # use current numbers. What a firm or the country holds by an old number lapses, with no cost to anyone:
 #   - the move under way, if it asks for a law or a good by number (Task 5b's and Task 8's asks), with its line (19),
 #     and the petition's record;
-#   - a firm's staged ask, its pledge (Task 5b), its law at stake (Task 5a), its research and theft aims (Task 7),
-#     and the reason its row gives, each rewritten at its next turn;
+#   - a firm's staged ask, its pledge (Task 5b), its campaign for a law (#2217), its law at stake (Task 5a), its
+#     research and theft aims (Task 7), and the reason its row gives, each rewritten at its next turn;
 #   - the country's marks of the last stalled and sped law (Task 5a), and the sides' law: renumbered while a law is
 #     being enacted (the sides are on it), dropped with the sides otherwise;
 #   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after;
@@ -4677,7 +4677,10 @@ te_pa_gen_ver_check = {
 		}
 		every_company = {
 			limit = { has_variable = te_pa_init }
-			te_pa_gen_ver_firm = yes
+			# Its staged ask, its pledge and its campaign's law go before it is assessed afresh (#2217): the
+			# assessment's law pick (te_pa_gen_law_pick) reads the ask's and the pledge's laws, and the campaign's
+			# keep rule holds a law it already names, each by a number that now names another law. The campaign
+			# lapses with no line, as the ledger's would name the wrong law; the firm may begin one again at its turn.
 			if = {
 				limit = {
 					OR = {
@@ -4696,6 +4699,11 @@ te_pa_gen_ver_check = {
 				}
 				te_pa_pledge_drop = yes
 			}
+			if = {
+				limit = { has_variable = te_pa_camp_law }
+				te_pa_camp_drop = yes
+			}
+			te_pa_gen_ver_firm = yes
 			te_pa_gen_ver_zero = { VAR = te_pa_stake_law }
 			te_pa_gen_ver_zero = { VAR = te_pa_rs_tech }
 			te_pa_gen_ver_zero = { VAR = te_pa_sp_tech }
