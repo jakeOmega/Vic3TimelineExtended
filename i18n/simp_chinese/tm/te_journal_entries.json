@@ -2899,6 +2899,26 @@
   "en": "Every tier reached.",
   "zh": "已达到所有等级。"
  },
+ "je_iw_te_pa_di_col_power": {
+  "en": "Exposure",
+  "zh": "暴露"
+ },
+ "je_iw_te_pa_di_col_power_tt": {
+  "en": "#bold Exposure#!\\nHow much higher the investigation makes this actor's chance of exposure.",
+  "zh": "#bold 暴露#!\\n调查使该势力暴露的几率提高多少。"
+ },
+ "je_iw_te_pa_di_col_pri": {
+  "en": "Priority",
+  "zh": "优先级"
+ },
+ "je_iw_te_pa_di_col_pri_tt": {
+  "en": "#bold Priority#!\\nEach level fills one operation slot.",
+  "zh": "#bold 优先级#!\\n每一级占用一个行动名额。"
+ },
+ "je_iw_te_pa_di_col_target": {
+  "en": "Target",
+  "zh": "目标"
+ },
  "je_iw_te_pa_di_head": {
   "en": "Domestic Investigations: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! running, filling #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#! operation slots",
   "zh": "国内调查：#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#!项运行中，占用#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#!个行动名额"
@@ -4844,8 +4864,8 @@
   "zh": "天王星与海王星卫星"
  },
  "je_space_race_widget_cf_costs_header": {
-  "en": "#b Founding a colony takes#!",
-  "zh": "#b 建立殖民地需要#!"
+  "en": "Founding a Colony Takes",
+  "zh": "建立殖民地所需"
  },
  "je_space_race_widget_cf_costs_tt": {
   "en": "#header Founding a Colony#!\\nThe [concept_sr_colony_fleet] strength a colony fleet uses to found a colony in each place. The rest stays aboard, so one fleet can found several colonies. Each place's figure is its stage's goal. At the site our Moon Landing named, a colony takes 25% less. An automatic launch outside the place's launch window costs more progress than this, but the fleet carries only this much.",
@@ -6367,6 +6387,22 @@
   "en": "Found a Colony",
   "zh": "建立殖民地"
  },
+ "je_space_race_widget_free_confed_mars": {
+  "en": "Confederation: #b [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!",
+  "zh": "邦联：#b [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!"
+ },
+ "je_space_race_widget_free_confed_mars_tt": {
+  "en": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!\\nA confederation of the free colonies on Mars. It forms when two or more of them are free, and dissolves when fewer are. While we supply one member, our ties with each member we don't supply rise #v 1#! a month.",
+  "zh": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!\\n火星自由殖民地的邦联。两处或更多殖民地自由时它即组成，少于两处时即解散。当我们向其中一个成员提供补给时，我们与每个未向其提供补给的成员之间的关系每月提升#v 1#!。"
+ },
+ "je_space_race_widget_free_confed_moon": {
+  "en": "Confederation: #b [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!",
+  "zh": "邦联：#b [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!"
+ },
+ "je_space_race_widget_free_confed_moon_tt": {
+  "en": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!\\nA confederation of the Moon's free colonies. It forms when two or more of them are free, and dissolves when fewer are. While we supply one member, our ties with each member we don't supply rise #v 1#! a month.",
+  "zh": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!\\n月球自由殖民地的邦联。两处或更多殖民地自由时它即组成，少于两处时即解散。当我们向其中一个成员提供补给时，我们与每个未向其提供补给的成员之间的关系每月提升#v 1#!。"
+ },
  "je_space_race_widget_free_empty": {
   "en": "There is no free colony in the solar system.",
   "zh": "太阳系中没有自由殖民地。"
@@ -6670,6 +6706,14 @@
  "je_space_race_widget_fw_ships": {
   "en": "Ships",
   "zh": "舰船"
+ },
+ "je_space_race_widget_fw_slow_fast": {
+  "en": "Leg Out: Fast",
+  "zh": "去程：快速"
+ },
+ "je_space_race_widget_fw_slow_ordinary": {
+  "en": "Leg Out: Ordinary",
+  "zh": "去程：常规"
  },
  "je_space_race_widget_fw_target": {
   "en": "Target",
@@ -9160,8 +9204,8 @@
   "zh": "下一窗口"
  },
  "je_space_race_widget_win_col_window_tt": {
-  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now.",
-  "zh": "#header 下一窗口#!\\n该目的地的下一个[concept_sr_launch_window]。舰队届时可无溢价出发。月球和水星无需窗口，使用聚变火炬或反物质推进器的舰队也无需窗口。拥有[concept_sr_propellant_depots]时，该列还会显示立即出发的溢价。"
+  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now, except under Full Colonies with By Hand dispatch, where a fleet we send pays none.",
+  "zh": "#header 下一窗口#!\\n该目的地的下一个[concept_sr_launch_window]。舰队届时可无溢价出发。月球和水星无需窗口，使用聚变火炬或反物质推进器的舰队也无需窗口。拥有[concept_sr_propellant_depots]时，该列还会显示立即出发的溢价，但在完全殖民地下采用手动调度时，我们派出的舰队无需支付溢价。"
  },
  "je_space_race_widget_win_none": {
   "en": "No world we may target is within our drive's reach.",
@@ -9203,6 +9247,70 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_neptune')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
   "zh": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_neptune')|%0]#!（现在），#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#!个月后"
  },
+ "je_space_race_widget_win_paid_over_ceres": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_eris": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_haumea": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_hygiea": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_jupiter": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_makemake": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_mars": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_neptune": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_pallas": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_pluto": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_psyche": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_saturn": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_sedna": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_uranus": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_venus": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#!个月"
+ },
+ "je_space_race_widget_win_paid_over_vesta": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
+  "zh": "现超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!个月"
+ },
  "je_space_race_widget_win_paid_pallas": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pallas')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
   "zh": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pallas')|%0]#!（现在），#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#!个月后"
@@ -9223,6 +9331,70 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_sedna')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
   "zh": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_sedna')|%0]#!（现在），#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#!个月后"
  },
+ "je_space_race_widget_win_paid_tt_ceres": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_ceres')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_ceres')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_eris": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_eris')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_eris')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_haumea": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_haumea')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_haumea')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_hygiea": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_hygiea')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_hygiea')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_jupiter": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_jupiter')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_jupiter')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_makemake": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_makemake')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_makemake')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_mars": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_mars')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_mars')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_neptune": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_neptune')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_neptune')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_pallas": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pallas')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pallas')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_pluto": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pluto')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pluto')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_psyche": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_psyche')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_psyche')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_saturn": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_saturn')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_saturn')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_sedna": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_sedna')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_sedna')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_uranus": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_uranus')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_uranus')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_venus": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_venus')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_venus')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#!个月后开启。"
+ },
+ "je_space_race_widget_win_paid_tt_vesta": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! months.",
+  "zh": "立即出发的溢价：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!\\n窗口将于#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!个月后开启。"
+ },
  "je_space_race_widget_win_paid_uranus": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_uranus')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
   "zh": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_uranus')|%0]#!（现在），#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#!个月后"
@@ -9234,6 +9406,70 @@
  "je_space_race_widget_win_paid_vesta": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_vesta')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
   "zh": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_vesta')|%0]#!（现在），#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!个月后"
+ },
+ "je_space_race_widget_win_site_over_ceres": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_eris": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_haumea": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_hygiea": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_jupiter": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_makemake": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_mars": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_neptune": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_pallas": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_pluto": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_psyche": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_saturn": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_sedna": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_uranus": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_venus": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#!个月"
+ },
+ "je_space_race_widget_win_site_over_vesta": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
+  "zh": "超过#v 10×#!，需等#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!个月"
  },
  "je_space_race_widget_win_transit_ceres": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_ceres')|0]#! months",
@@ -9268,8 +9504,8 @@
   "zh": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_mercury')|0]#!个月"
  },
  "je_space_race_widget_win_transit_moon": {
-  "en": "#v Days#!",
-  "zh": "#v 数日#!"
+  "en": "Days",
+  "zh": "数日"
  },
  "je_space_race_widget_win_transit_neptune": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_neptune')|0]#! months",
@@ -9660,8 +9896,8 @@
   "zh": "#bold [GetBuildingType('building_strategic_reserve_hub').GetName]#!\\n你没有枢纽。储备处于等待状态：不买入也不卖出，库存不再衰减，存货保持不变，直到你的首都建起新的枢纽。请建造一座，或采取决议#b $te_decision_establish_strategic_reserve$#!。"
  },
  "je_strategic_reserve_ov_hub_staffed": {
-  "en": "Hub Operating",
-  "zh": "枢纽运转中"
+  "en": "Operating",
+  "zh": "运转中"
  },
  "je_strategic_reserve_ov_hub_tt": {
   "en": "#bold [GetBuildingType('building_strategic_reserve_hub').GetName]#!\\n#bold Staffing:#! [JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_hub_staffing')|%0]\\nThe hub buys and sells only while it is fully staffed. Below full [concept_occupancy] it trades nothing and cannot replace what decays, so every good reads Blocked.",

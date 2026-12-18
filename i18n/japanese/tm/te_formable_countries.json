@@ -331,6 +331,14 @@
   "en": "American Technate",
   "ja": "アメリカ・テクネート"
  },
+ "dyn_c_arab_commonwealth": {
+  "en": "Arab Commonwealth",
+  "ja": "アラブ・コモンウェルス"
+ },
+ "dyn_c_arab_commonwealth_adj": {
+  "en": "Arab",
+  "ja": "アラブ"
+ },
  "dyn_c_associated_trusts_of_america": {
   "en": "Associated Trusts of America",
   "ja": "アメリカ連合トラスト"
@@ -486,6 +494,22 @@
  "dyn_c_cosmic_soviet_union": {
   "en": "Cosmic Soviet Union",
   "ja": "宇宙ソビエト連邦"
+ },
+ "dyn_c_crescent_adj": {
+  "en": "Crescent",
+  "ja": "三日月"
+ },
+ "dyn_c_crescent_federation": {
+  "en": "Crescent Federation",
+  "ja": "三日月連邦"
+ },
+ "dyn_c_crescent_league": {
+  "en": "Crescent League",
+  "ja": "三日月同盟"
+ },
+ "dyn_c_crescent_socialist_union": {
+  "en": "Crescent Socialist Union",
+  "ja": "三日月社会主義連邦"
  },
  "dyn_c_crown_of_saint_stephen": {
   "en": "Crown of Saint Stephen",
@@ -691,6 +715,10 @@
   "en": "Ottoman",
   "ja": "オスマン"
  },
+ "dyn_c_ottoman_commonwealth": {
+  "en": "Ottoman Commonwealth",
+  "ja": "オスマン・コモンウェルス"
+ },
  "dyn_c_pan_african_socialist_federation": {
   "en": "Pan-African Socialist Federation",
   "ja": "汎アフリカ社会主義連邦"
@@ -718,6 +746,14 @@
  "dyn_c_peoples_republic_of_indonesia": {
   "en": "People's Republic of Indonesia",
   "ja": "インドネシア人民共和国"
+ },
+ "dyn_c_persian_commonwealth": {
+  "en": "Persian Commonwealth",
+  "ja": "ペルシャ・コモンウェルス"
+ },
+ "dyn_c_persian_commonwealth_adj": {
+  "en": "Persian",
+  "ja": "ペルシャ"
  },
  "dyn_c_polish_lithuanian_commonwealth": {
   "en": "Polish-Lithuanian Commonwealth",
@@ -786,6 +822,14 @@
  "dyn_c_state_and_district_of_america": {
   "en": "State and District of America",
   "ja": "アメリカ州・特別区"
+ },
+ "dyn_c_sublime_union": {
+  "en": "Sublime Union",
+  "ja": "高門連合"
+ },
+ "dyn_c_sublime_union_adj": {
+  "en": "Sublime",
+  "ja": "高門"
  },
  "dyn_c_technocratic_republic_of_china": {
   "en": "Technocratic Republic of China",

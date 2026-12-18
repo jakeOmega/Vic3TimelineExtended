@@ -1583,6 +1583,38 @@
   "en": "Aerosol Injection",
   "zh": "气溶胶注入"
  },
+ "GW_CAPTURE_STANDARD_1_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 25%#! of its emissions, with #v Partial Carbon Capture#! or better. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须捕集其排放量的#v 25%#!，采用#v 部分碳捕集#!或更好的方式。采用较低捕集方式的建筑会升级，其业主需承担捕集的运行成本。取代其他任何碳捕集标准。$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_1_ROW": {
+  "en": "Capture Standard I",
+  "zh": "碳捕集标准一级"
+ },
+ "GW_CAPTURE_STANDARD_2_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 50%#! of its emissions, with #v Carbon Capture and Storage#! or better. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须捕集其排放量的#v 50%#!，采用#v 碳捕集与封存#!或更好的方式。采用较低捕集方式的建筑会升级，其业主需承担捕集的运行成本。取代其他任何碳捕集标准。$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_2_ROW": {
+  "en": "Capture Standard II",
+  "zh": "碳捕集标准二级"
+ },
+ "GW_CAPTURE_STANDARD_3_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 75%#! of its emissions, with #v Advanced Carbon Capture#!. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须捕集其排放量的#v 75%#!，采用#v 先进碳捕集#!。采用较低捕集方式的建筑会升级，其业主需承担捕集的运行成本。取代其他任何碳捕集标准。$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_3_ROW": {
+  "en": "Capture Standard III",
+  "zh": "碳捕集标准三级"
+ },
+ "GW_CAPTURE_STANDARD_DESC": {
+  "en": "Raise the Capture Standard by one tier.",
+  "zh": "将碳捕集标准提高一级。"
+ },
+ "GW_CAPTURE_STANDARD_ROW": {
+  "en": "Capture Standard",
+  "zh": "碳捕集标准"
+ },
  "GW_CARBON_REMOVAL_DESC": {
   "en": "Subsidize $building_synthetics_plant_coal$ to pull carbon dioxide out of the air.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$",
   "zh": "补贴$building_synthetics_plant_coal$，从空气中抽取二氧化碳。\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$"
@@ -1666,6 +1698,14 @@
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
   "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
   "zh": "终止该政策及其每年GDP的1%的运行成本：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n如果没有其他国家继续出动飞机，薄雾所掩盖的变暖就会卷土重来。其中63%会在一年内回归，95%会在三年内回归。$te_pa_gen_ps_sys_aerosol_injection$"
+ },
+ "GW_REMOVE_CAPTURE_STANDARD": {
+  "en": "Lower the Capture Standard",
+  "zh": "降低碳捕集标准"
+ },
+ "GW_REMOVE_CAPTURE_STANDARD_DESC": {
+  "en": "Ends the Capture Standard. Owners may again run eligible sources with any capture level, or none.$te_pa_gen_ps_sys_capture_standard$",
+  "zh": "终止碳捕集标准。业主可再次以任何捕集水平运行符合条件的排放源，或不进行捕集。$te_pa_gen_ps_sys_capture_standard$"
  },
  "GW_REMOVE_CARBON_REMOVAL": {
   "en": "End Atmospheric Carbon Removal Support",
@@ -5852,8 +5892,8 @@
   "zh": "货币局制度，锚定#v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! —— 利率 #v [Country.MakeScope.ScriptValue('te_mon_anchor_rate_display')|2]%#! + #v [Country.MakeScope.ScriptValue('te_mon_anchor_spread_display')|2]#!"
  },
  "banking_dash_mon_anchor_state_none": {
-  "en": "none — its money is its own",
-  "zh": "无 —— 其货币完全独立"
+  "en": "None — its money is its own",
+  "zh": "无——其货币完全独立"
  },
  "banking_dash_mon_anchor_state_peg": {
   "en": "pegged to #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! — rate #v [Country.MakeScope.ScriptValue('te_mon_anchor_rate_display')|2]%#! + #v [Country.MakeScope.ScriptValue('te_mon_anchor_spread_display')|2]#!",
@@ -5912,7 +5952,7 @@
   "zh": "已获得#G −[Country.MakeScope.ScriptValue('te_mon_arr_recipient_display')|2]#!"
  },
  "banking_dash_mon_backstops_received_none": {
-  "en": "none received",
+  "en": "None received",
   "zh": "未获得"
  },
  "banking_dash_mon_backstops_received_small": {
@@ -8904,8 +8944,8 @@
   "zh": "取缔"
  },
  "concept_te_pa_pv_blk": {
-  "en": "Block Grants",
-  "zh": "整笔拨款"
+  "en": "Development Grants",
+  "zh": "发展拨款"
  },
  "concept_te_pa_pv_burden": {
   "en": "Burden",
@@ -8976,16 +9016,16 @@
   "zh": "国民警卫队联邦化"
  },
  "concept_te_pa_pv_gold": {
-  "en": "Golden Share",
-  "zh": "黄金股"
+  "en": "State Golden Share",
+  "zh": "国有黄金股"
  },
  "concept_te_pa_pv_hrc": {
   "en": "Home Rule Charter",
   "zh": "自治特许状"
  },
  "concept_te_pa_pv_icp": {
-  "en": "Interstate Commerce Preemption",
-  "zh": "州际商务优先权"
+  "en": "Internal Market Preemption",
+  "zh": "内部市场优先权"
  },
  "concept_te_pa_pv_imposed": {
   "en": "Imposed",
@@ -9052,8 +9092,8 @@
   "zh": "协商"
  },
  "concept_te_pa_pv_neu": {
-  "en": "Political Neutrality Covenant",
-  "zh": "政治中立契约"
+  "en": "Political Neutrality Clause",
+  "zh": "政治中立条款"
  },
  "concept_te_pa_pv_oversight": {
   "en": "Special Oversight",
@@ -9132,8 +9172,8 @@
   "zh": "任期保障"
  },
  "concept_te_pa_pv_thr": {
-  "en": "Targeted Throttling",
-  "zh": "定向限流"
+  "en": "Media Blackout",
+  "zh": "媒体封锁"
  },
  "concept_te_pa_pv_trc": {
   "en": "Informal Truce",
@@ -17875,6 +17915,10 @@
   "en": "Global warming has reached #v 1.0 °C#!",
   "zh": "全球变暖已达#v 1.0 °C#!"
  },
+ "gw_cs_set_on_climate_page_tt": {
+  "en": "Set from the Mitigation Policies of the Global Warming journal entry",
+  "zh": "在全球变暖日志条目的缓解政策中设定"
+ },
  "gw_emis_aerosol_label": {
   "en": "Aerosol Mask",
   "zh": "气溶胶遮蔽"
@@ -17932,16 +17976,16 @@
   "zh": "世界已变暖0.1 °C，或你已颁布[GetLawType('law_fossil_expansion_moratorium').GetName]或[GetLawType('law_managed_fossil_phaseout').GetName]"
  },
  "gw_hist_chart_share_legend": {
-  "en": "#lore per cent of world annual emissions, one bar a year#!",
-  "zh": "#lore 占世界年排放量的百分比，每年一根柱#!"
+  "en": "#lore Per cent of world annual emissions, one bar a year.#!",
+  "zh": "#lore 占世界年排放量的百分比，每年一根柱。#!"
  },
  "gw_hist_chart_share_title": {
   "en": "Our Share of World Emissions",
   "zh": "我国占世界排放的份额"
  },
  "gw_hist_chart_temp_legend": {
-  "en": "#lore °C above pre-industrial, 0-4, one bar a year#!",
-  "zh": "#lore 高于工业化前的°C，0-4，每年一根柱#!"
+  "en": "#lore °C above pre-industrial, 0-4, one bar a year.#!",
+  "zh": "#lore 高于工业化前的°C，0-4，每年一根柱。#!"
  },
  "gw_hist_chart_temp_title": {
   "en": "Global Temperature",
@@ -18056,8 +18100,8 @@
   "zh": "减排幅度#v [Country.MakeScope.ScriptValue('gw_emissions_cut_pct_display')|0]%#!"
  },
  "gw_ov_pie_cut_tt": {
-  "en": "The reduction to this country's remaining industrial [concept_greenhouse_gas_emissions]: its own climate policies, Ministry of the Environment and other reductions together.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! of 11\\n\\n#lore A live reading. Source capture, atmospheric removal and household reductions contribute separately to annual emissions. Tariffs grant no automatic emissions cut.#!",
-  "zh": "该国剩余工业[concept_greenhouse_gas_emissions]所获的削减：包括其自身的气候政策、环境部以及其他减排措施的总和。\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#!项，共11项\\n\\n#lore 这是实时读数。源头捕获、大气清除和家庭减排分别计入年度排放。关税不会自动带来减排。#!"
+  "en": "The reduction to this country's remaining industrial [concept_greenhouse_gas_emissions]: its own climate policies, Ministry of the Environment and other reductions together.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! of 12\\n\\n#lore A live reading. Source capture, atmospheric removal and household reductions contribute separately to annual emissions. Tariffs grant no automatic emissions cut.#!",
+  "zh": "该国剩余工业[concept_greenhouse_gas_emissions]所获的削减：包括其自身的气候政策、环境部以及其他减排措施的总和。\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#!项，共12项\\n\\n#lore 这是实时读数。源头捕获、大气清除和家庭减排分别计入年度排放。关税不会自动带来减排。#!"
  },
  "gw_ov_share_ours": {
   "en": "Our Share",
@@ -18280,48 +18324,52 @@
   "zh": "削减排放的国家已研究[GetTechnology('clean_energy_technologies').GetName]、[GetTechnology('pollution_control').GetName]和[GetTechnology('modern_urban_planning').GetName]，被迫采用的政策需要这些科技"
  },
  "gw_world_n_aerosol_injection": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!个"
+ },
+ "gw_world_n_capture_standard": {
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_capture_standard_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_capture_standard_display')|0]#!个"
  },
  "gw_world_n_carbon_removal": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!个"
  },
  "gw_world_n_carbon_tax": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!个"
  },
  "gw_world_n_climate_adaptation": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!个"
  },
  "gw_world_n_emission_standards": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!个"
  },
  "gw_world_n_fossil_fuel_divestment": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!个"
  },
  "gw_world_n_fossil_fuel_tariffs": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#! market leaders",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!个市场领导国"
+  "en": "Market Leaders: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!",
+  "zh": "市场领导国：#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!个"
  },
  "gw_world_n_green_building_codes": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!个"
  },
  "gw_world_n_public_transit": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!个"
  },
  "gw_world_n_reforestation": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!个"
  },
  "gw_world_n_renewable_investment": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#! nations",
-  "zh": "#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!个国家"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!",
+  "zh": "国家：#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!个"
  },
  "hate_crime_investigation_modifier": {
   "en": "Hate Crime Investigation",
@@ -20476,43 +20524,43 @@
   "zh": "#tooltip_header 乘员压力#!\\n$TOOLTIP_DELIMITER$\\n乘员压力达到50后，军官们反对让乘员保持高度戒备。"
  },
  "nd_home_view_1": {
-  "en": "[Concept('concept_posture_militarist', 'militarist')]",
+  "en": "[Concept('concept_posture_militarist', 'Militarist')]",
   "zh": "[Concept('concept_posture_militarist', '军国主义')]"
  },
  "nd_home_view_10": {
-  "en": "[Concept('concept_posture_business', 'business')]",
+  "en": "[Concept('concept_posture_business', 'Business')]",
   "zh": "[Concept('concept_posture_business', '商界')]"
  },
  "nd_home_view_2": {
-  "en": "[Concept('concept_posture_militarist', 'militarist')] (mild)",
+  "en": "[Concept('concept_posture_militarist', 'Militarist')] (mild)",
   "zh": "[Concept('concept_posture_militarist', '军国主义')]（温和）"
  },
  "nd_home_view_3": {
-  "en": "[Concept('concept_posture_restraint', 'restraint')]",
+  "en": "[Concept('concept_posture_restraint', 'Restraint')]",
   "zh": "[Concept('concept_posture_restraint', '克制')]"
  },
  "nd_home_view_4": {
-  "en": "[Concept('concept_posture_restraint', 'restraint')] (mild)",
+  "en": "[Concept('concept_posture_restraint', 'Restraint')] (mild)",
   "zh": "[Concept('concept_posture_restraint', '克制')]（温和）"
  },
  "nd_home_view_5": {
-  "en": "[Concept('concept_posture_officers', 'officers')], hawkish",
+  "en": "[Concept('concept_posture_officers', 'Officers')], hawkish",
   "zh": "[Concept('concept_posture_officers', '军官')]，鹰派"
  },
  "nd_home_view_6": {
-  "en": "[Concept('concept_posture_officers', 'officers')], restrained",
+  "en": "[Concept('concept_posture_officers', 'Officers')], restrained",
   "zh": "[Concept('concept_posture_officers', '军官')]，克制"
  },
  "nd_home_view_7": {
-  "en": "[Concept('concept_posture_officers', 'officers')]",
+  "en": "[Concept('concept_posture_officers', 'Officers')]",
   "zh": "[Concept('concept_posture_officers', '军官')]"
  },
  "nd_home_view_8": {
-  "en": "[Concept('concept_posture_business', 'business')], hawkish",
+  "en": "[Concept('concept_posture_business', 'Business')], hawkish",
   "zh": "[Concept('concept_posture_business', '商界')]，鹰派"
  },
  "nd_home_view_9": {
-  "en": "[Concept('concept_posture_business', 'business')], restrained",
+  "en": "[Concept('concept_posture_business', 'Business')], restrained",
   "zh": "[Concept('concept_posture_business', '商界')]，克制"
  },
  "nd_host_accident_silence": {
@@ -21052,12 +21100,12 @@
   "zh": "\\n\\n拆除：还剩#v [Country.MakeScope.ScriptValue('nd_disp_dismantle_months_left')|0]#!个月，本月拆解了#v [Country.MakeScope.ScriptValue('nd_disp_dismantle_per_month')|0]#!枚弹头。"
  },
  "nd_taboo_hist_legend": {
-  "en": "#lore 0-100, the year's lowest month, one bar a year#!",
-  "zh": "#lore 0-100，取当年最低的月份，每年一根柱#!"
+  "en": "#lore 0-100, the year's lowest month, one bar a year.#!",
+  "zh": "#lore 0-100，取当年最低的月份，每年一根柱。#!"
  },
  "nd_taboo_hist_target_legend": {
-  "en": "#lore where the world's state was pulling it, 0-100#!",
-  "zh": "#lore 世界局势将其拉向何处，0至100#!"
+  "en": "#lore Where the world's state was pulling it, 0-100.#!",
+  "zh": "#lore 世界局势将其拉向何处，0至100。#!"
  },
  "nd_taboo_hist_target_title": {
   "en": "Where the Taboo Was Heading",
@@ -25707,6 +25755,62 @@
   "en": "Commercial Space Industry",
   "zh": "商业航天产业"
  },
+ "sr_confed_formed_mars_tt": {
+  "en": "While we supply any of the free colonies on Mars, our ties with each of the others rise #v 1#! a month.",
+  "zh": "当我们向火星上的任何一处自由殖民地提供补给时，我们与其他每一处的关系每月提升#v 1#!。"
+ },
+ "sr_confed_formed_moon_tt": {
+  "en": "While we supply any of the Moon's free colonies, our ties with each of the others rise #v 1#! a month.",
+  "zh": "当我们向月球上的任何一处自由殖民地提供补给时，我们与其他每一处的关系每月提升#v 1#!。"
+ },
+ "sr_confed_member_mars_1": {
+  "en": "\\nIt belongs to the Martian Confederation, a confederation of free colonies.",
+  "zh": "\\n它隶属于火星邦联，这是一个自由殖民地的邦联。"
+ },
+ "sr_confed_member_mars_2": {
+  "en": "\\nIt belongs to the Ares Compact, a confederation of free colonies.",
+  "zh": "\\n它隶属于阿瑞斯盟约，这是一个自由殖民地的邦联。"
+ },
+ "sr_confed_member_mars_3": {
+  "en": "\\nIt belongs to the Free Settlements of Mars, a confederation of free colonies.",
+  "zh": "\\n它隶属于火星自由定居点联盟，这是一个自由殖民地的邦联。"
+ },
+ "sr_confed_member_moon_1": {
+  "en": "\\nIt belongs to the Lunar Compact, a confederation of free colonies.",
+  "zh": "\\n它隶属于月球盟约，这是一个自由殖民地的邦联。"
+ },
+ "sr_confed_member_moon_2": {
+  "en": "\\nIt belongs to the Selene Accord, a confederation of free colonies.",
+  "zh": "\\n它隶属于塞勒涅协定，这是一个自由殖民地的邦联。"
+ },
+ "sr_confed_member_moon_3": {
+  "en": "\\nIt belongs to the Free Lunar Assembly, a confederation of free colonies.",
+  "zh": "\\n它隶属于月球自由议会，这是一个自由殖民地的邦联。"
+ },
+ "sr_confed_name_mars_1": {
+  "en": "Martian Confederation",
+  "zh": "火星邦联"
+ },
+ "sr_confed_name_mars_2": {
+  "en": "Ares Compact",
+  "zh": "阿瑞斯盟约"
+ },
+ "sr_confed_name_mars_3": {
+  "en": "Free Settlements of Mars",
+  "zh": "火星自由定居点联盟"
+ },
+ "sr_confed_name_moon_1": {
+  "en": "Lunar Compact",
+  "zh": "月球盟约"
+ },
+ "sr_confed_name_moon_2": {
+  "en": "Selene Accord",
+  "zh": "塞勒涅协定"
+ },
+ "sr_confed_name_moon_3": {
+  "en": "Free Lunar Assembly",
+  "zh": "月球自由议会"
+ },
  "sr_destroyed_notice_tt": {
   "en": "The site lies ruined: no colony can be founded there for #v 25#! years.",
   "zh": "该地点已成废墟：#v 25#!年内无法在此建立殖民地。"
@@ -26411,6 +26515,10 @@
   "en": "The fleet is not refitting",
   "zh": "舰队未在改装"
  },
+ "sr_fl_req_all_rapid_tt": {
+  "en": "The fleet is rapid response ships alone, with no colony ships aboard",
+  "zh": "舰队全部由快速反应舰组成，船上没有殖民飞船"
+ },
  "sr_fl_req_colony_marines_tt": {
   "en": "Marines of ours stand at this colony",
   "zh": "我方海军陆战队驻扎在此殖民地"
@@ -26538,6 +26646,18 @@
  "sr_fl_short_tt": {
   "en": "The fleet has at least the minimum strength, and carries the propellant the leg needs this month",
   "zh": "舰队至少具备最低战力，且携带本月该航段所需的推进剂"
+ },
+ "sr_fl_slow_off_tt": {
+  "en": "Leg Out is #v Ordinary#!: the fleet flies its drive's ordinary leg, like any other fleet on that drive. $sr_fl_slow_rule$ A click sets it to Fast.",
+  "zh": "去程为#v 常规#!：舰队飞行其推进方式的常规航程，与该推进方式下的其他舰队一样。$sr_fl_slow_rule$点击可设为快速。"
+ },
+ "sr_fl_slow_on_tt": {
+  "en": "Leg Out is #v Fast#!: the fleet flies its rapid leg whenever it carries the propellant for it. $sr_fl_slow_rule$ A click sets it to Ordinary.",
+  "zh": "去程为#v 快速#!：只要携带了所需的推进剂，舰队就飞行其快速航程。$sr_fl_slow_rule$点击可设为常规。"
+ },
+ "sr_fl_slow_rule": {
+  "en": "A fleet of rapid response ships alone carries twice its drive's propellant. The fast leg spends much of it to arrive sooner. The ordinary leg is slower and cheaper, and keeps propellant for the way home. A fleet in flight keeps the leg it is on.",
+  "zh": "全部由快速反应舰组成的舰队携带其推进方式两倍的推进剂。快速航程会消耗其中大部分以更早抵达。常规航程较慢也较省，并为返程保留推进剂。飞行中的舰队保持其当前所用的航程。"
  },
  "sr_fl_stance_1_held_tt": {
   "en": "#header Avoid#!, the fleet's stance\\n$sr_fl_stance_1_rule$\\n$sr_fl_stance_break_note$",
@@ -28068,8 +28188,8 @@
   "zh": "$sr_window_name_vesta$：窗口在#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!个月后"
  },
  "sr_window_list_fusion": {
-  "en": "#G Fusion drives:#! no launch windows. Fleets leave as soon as they are ready.",
-  "zh": "#G 聚变推进：#!没有发射窗口。舰队一旦就绪即可出发。"
+  "en": "#G Fusion torch or antimatter drive:#! no launch windows. Fleets leave as soon as they are ready.",
+  "zh": "#G 聚变火炬或反物质推进器：#!没有发射窗口。舰队一旦就绪即可出发。"
  },
  "sr_window_list_pending": {
   "en": "The launch windows are worked out on the first of the month.",
@@ -28272,7 +28392,7 @@
   "zh": "战略储备粮食出库"
  },
  "st_res_hist_legend": {
-  "en": "#lore one bar per month: the share of capacity filled. Building Silos lowers the share of the same stock.#!",
+  "en": "#lore One bar per month: the share of capacity filled. Building Silos lowers the share of the same stock.#!",
   "zh": "#lore 每根柱代表一个月：已填充容量的占比。修建储备仓会降低相同库存所占的比例。#!"
  },
  "st_res_hist_title": {
@@ -30960,8 +31080,8 @@
   "zh": "该网络尚未拥有[concept_te_pa_pv_vic]"
  },
  "te_crim_pv_revoke_cost_tt": {
-  "en": "Its Grievance rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "zh": "其不满上升、好感下降，幅度即上述撤销代价，该代价随其持有该特权的年数及其其他特权而增加。"
+  "en": "Its Grievance rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "zh": "其不满上升、好感下降，幅度即上述撤销代价，该代价随其持有该特权的年数及其其他特权而增加。无力支付的好感会转为不满，每缺一点为#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!。"
  },
  "te_crim_pv_trc_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]",
@@ -31271,6 +31391,18 @@
   "en": "Build a new seat of government away from our great city, as Washington, Canberra, Brasília, Abuja and Astana were built. The ministries, the courts and the parliament move to a planned city, and builders, clerks and settlers follow them to a region the old metropolis left behind. It costs #v [GetPlayer.MakeScope.ScriptValue('te_demog_pc_money_shown')|D]#! at once and #v 100#! [concept_authority] for the five years of building, and the new capital grows faster for 20 years. Another can't be founded for 50 years.",
   "zh": "在远离我们这座大城市的地方兴建新的政府所在地，正如华盛顿、堪培拉、巴西利亚、阿布贾和阿斯塔纳的建设。各部委、法院和议会迁入规划城市，建设者、办事员和移民随之前往旧大都市所遗忘的地区。这需要立即支付#v [GetPlayer.MakeScope.ScriptValue('te_demog_pc_money_shown')|D]#!，并在五年建设期内占用#v 100#!点[concept_authority]，新首都将在20年内加速发展。50年内不能再建一座。"
  },
+ "te_decision_restore_dar_al_islam": {
+  "en": "Restore the Name Dar al-Islam",
+  "zh": "恢复伊斯兰之家之名"
+ },
+ "te_decision_restore_dar_al_islam_desc": {
+  "en": "Our state holds to Islam once more, and the faithful ask that our [concept_power_bloc] take back its old name.",
+  "zh": "我国再次信奉伊斯兰教，信众请求我们的[concept_power_bloc]恢复其旧称。"
+ },
+ "te_decision_restore_dar_al_islam_tt": {
+  "en": "Our [concept_power_bloc] is renamed $dar_al_islam$.",
+  "zh": "我们的[concept_power_bloc]更名为$dar_al_islam$。"
+ },
  "te_decision_restructure_debt": {
   "en": "Restructure the Public Debt",
   "zh": "重组公共债务"
@@ -31286,6 +31418,22 @@
  "te_decision_resume_solar_colonization_desc": {
   "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
   "zh": "月球以外的所有地点都已被占据，而月球上的地点仍然空着。如今是否前往定居成了一个选择，我们的航天机构建议这样做：我们的殖民计划将针对月球运行，直至月球殖民地满员。"
+ },
+ "te_decision_secularize_bloc_name": {
+  "en": "Secularize the Bloc's Name",
+  "zh": "使集团名称世俗化"
+ },
+ "te_decision_secularize_bloc_name_crescent_tt": {
+  "en": "Our [concept_power_bloc] is renamed the $crescent_commonwealth$.",
+  "zh": "我们的[concept_power_bloc]更名为$crescent_commonwealth$。"
+ },
+ "te_decision_secularize_bloc_name_desc": {
+  "en": "Our [concept_power_bloc] still bears a name taken from the faith, though our state no longer holds to it. A name that speaks of the nations we lead, not of their religion, would suit us better.",
+  "zh": "我们的[concept_power_bloc]仍沿用取自宗教的名称，而我国已不再信奉该教。一个体现我们所领导的各国而非其宗教的名称，会更适合我们。"
+ },
+ "te_decision_secularize_bloc_name_sublime_tt": {
+  "en": "Our [concept_power_bloc] is renamed the $sublime_union$.",
+  "zh": "我们的[concept_power_bloc]更名为$sublime_union$。"
  },
  "te_decision_space_mission_deep_space": {
   "en": "Begin $pm_deep_space_exploration$",
@@ -32130,6 +32278,26 @@
  "te_demog_how_work": {
   "en": "The workforce is counted in the game's units, the share of all people at work. It is the share of working age, times the share of them at work, plus those still at work past the working ages. Working age runs from 15, with children of 10 to 14 working at a share under the child labor laws, to the pension age. With no pension age, it runs to where old age begins, the age at which people have fifteen years of life left, so it rises as lives lengthen. Under the Full setting the census sets each state's workforce from these figures, in place of the laws' and technologies' own workforce lines. The game's own count moves toward it over the years that follow.",
   "zh": "劳动力以游戏的单位统计，即工作人口占全体人口的比例。它等于工作年龄人口占比，乘以其中在工作者的占比，再加上超过工作年龄仍在工作的人。工作年龄从15岁起，10至14岁的儿童按童工法律规定的比例工作，直至养老年龄。没有养老年龄时，则延续到老年开始的年龄，即人们还剩十五年寿命的年龄，因此随着寿命延长而上升。在完整设置下，普查根据这些数字设定各地区的劳动力，取代各项法律和科技自带的劳动力条目。游戏自身的统计在其后数年中向它靠拢。"
+ },
+ "te_demog_ineq_hh": {
+  "en": "#b Old Money.#! Incomes are far apart, and the great fortunes pass down whole. Heirs live on rents and dividends while most people live on wages, and the gap carries over from one generation to the next.",
+  "zh": "#b 老钱。#! 收入差距悬殊，巨额财富整体传承。继承人靠租金和股息度日，而多数人靠工资生活，这道鸿沟代代延续。"
+ },
+ "te_demog_ineq_hl": {
+  "en": "#b New Money.#! Incomes are far apart, but fortunes do not last. Wealth is made and lost within a lifetime and split among heirs, so today's rich are seldom the children of yesterday's.",
+  "zh": "#b 新钱。#! 收入差距悬殊，但财富难以长久。财富在一代人之内积累又失去，并在继承人之间分割，因此今日的富人很少是昨日富人的子女。"
+ },
+ "te_demog_ineq_lh": {
+  "en": "#b Quiet Dynasties.#! Incomes are close, yet a few families still hold much of the property. Wages are fair, but the great firms and estates stay in the same hands from one generation to the next.",
+  "zh": "#b 隐形世家。#! 收入差距不大，但少数家族仍掌握着大部分财产。工资尚属公平，但大企业和大庄园一代代仍留在同样的人手里。"
+ },
+ "te_demog_ineq_ll": {
+  "en": "#b Broad Middle.#! Incomes are close and property is spread widely. Few families stand far above the rest, and none stays there for long.",
+  "zh": "#b 宽阔的中间层。#! 收入差距不大，财产分布广泛。很少有家族远高于其他人，也没有哪个家族能长久地站在高处。"
+ },
+ "te_demog_ineq_tt": {
+  "en": "#b Inequality at a Glance#!\\nThe Gini and [concept_inheritance_concentration] read together. The Gini counts as high from 0.40, where it starts to raise the [concept_inheritance_concentration] target. [concept_inheritance_concentration] counts as high above 50, where its effects change sides.\\n• Old Money: a high Gini and high [concept_inheritance_concentration].\\n• New Money: a high Gini and low [concept_inheritance_concentration].\\n• Quiet Dynasties: a low Gini and high [concept_inheritance_concentration].\\n• Broad Middle: a low Gini and low [concept_inheritance_concentration].",
+  "zh": "#b 不平等一览#!\\n基尼系数与[concept_inheritance_concentration]需结合起来看。基尼系数自0.40起算作偏高，此时它开始抬高[concept_inheritance_concentration]的目标值。[concept_inheritance_concentration]高于50时算作偏高，其效果在此发生转向。\\n• 老钱：基尼系数高，且[concept_inheritance_concentration]高。\\n• 新钱：基尼系数高，且[concept_inheritance_concentration]低。\\n• 隐形世家：基尼系数低，且[concept_inheritance_concentration]高。\\n• 宽阔的中间层：基尼系数低，且[concept_inheritance_concentration]低。"
  },
  "te_demog_line_births_down": {
   "en": "Laws and Institutions",
@@ -34055,6 +34223,10 @@
   "en": " by the body's age (longevity care keeps bodies young: here the average body, counting children and those outside care, is #v [State.MakeScope.ScriptValue('te_demog_lx_body_gap')|1]#! years younger than its age)",
   "zh": "（按生理年龄计算；长寿医疗使身体保持年轻：此处包括儿童和未接受治疗者在内的平均身体年龄，比实际年龄年轻#v [State.MakeScope.ScriptValue('te_demog_lx_body_gap')|1]#!岁）"
  },
+ "te_demog_st_contra_moving": {
+  "en": "\\n Modern contraception still spreading: #v [State.MakeScope.ScriptValue('te_demog_contraception')|%0]#! of the #v [State.MakeScope.ScriptValue('te_demog_contraception_target')|%0]#! the state's technologies give",
+  "zh": "\\n 现代避孕手段仍在普及：达到该地区科技所能提供水平#v [State.MakeScope.ScriptValue('te_demog_contraception_target')|%0]#!的#v [State.MakeScope.ScriptValue('te_demog_contraception')|%0]#!"
+ },
  "te_demog_st_dc_chr_deaths": {
   "en": "Last year: #v $te_demog_st_dc_chr_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]",
   "zh": "去年：#v $te_demog_st_dc_chr_fig$#!人死亡，占总数的#v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]"
@@ -34224,8 +34396,8 @@
   "zh": "#b 基尼系数#!\\n收入在该地区居民之间的分配有多不平等，从0（人人相同）趋向1。"
  },
  "te_demog_st_inf_adult_line": {
-  "en": "\\nAged 15–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed adults, so it cuts their deaths twice over",
-  "zh": "\\n对15–64岁人群，另乘×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!：医疗可治愈并预防曾夺去成人生命的肺结核、伤寒和肺炎，因此对他们的死亡率起到双重削减作用"
+  "en": "\\nAged 5–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed schoolchildren and adults, so it cuts their deaths twice over",
+  "zh": "\\n对5–64岁人群，另乘×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!：医疗可治愈并预防曾夺去学童和成人生命的肺结核、伤寒和肺炎，因此对他们的死亡率起到双重削减作用"
  },
  "te_demog_st_lead_pending_tt": {
   "en": "#b Leading Cause of Death#!\\nThe cause behind the most of last year's deaths in the state, from the census's next count.",
@@ -34696,8 +34868,8 @@
   "zh": "#grey （上次普查：[State.MakeScope.Var('te_dg_prev_tfr').GetValue|2]）#!"
  },
  "te_demog_st_tfr_terms": {
-  "en": " Wealth alone: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Women's legal standing: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Late marriage: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (women marry at about #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Birth spacing: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Few men to marry: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Education: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Child survival: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Urban life: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Family policy: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n The cultural hegemon's example: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Means to plan a family: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, family limitation's part #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!\\n Births added on top of the census: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!",
-  "zh": " 仅计财富：#v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n 女性的法律地位：×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n 晚婚：×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#!（女性约在#v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!岁结婚）\\n 生育间隔：×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n 适婚男性稀少：×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n 教育：×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n 儿童存活率：×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n 城市生活：×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n 家庭政策：×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n 文化霸权国的榜样：×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n 计划生育的手段：#v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!，其中限制生育的部分为#v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!\\n 在人口普查之上额外增加的出生：×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!"
+  "en": " Wealth alone: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Women's legal standing: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Late marriage: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (women marry at about #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Birth spacing: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Few men to marry: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Education: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Child survival: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Urban life: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Family policy: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n The cultural hegemon's example: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Means to plan a family: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, family limitation's part #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!$te_demog_st_contra$\\n Births added on top of the census: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!",
+  "zh": " 仅计财富：#v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n 女性的法律地位：×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n 晚婚：×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#!（女性约在#v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!岁结婚）\\n 生育间隔：×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n 适婚男性稀少：×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n 教育：×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n 儿童存活率：×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n 城市生活：×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n 家庭政策：×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n 文化霸权国的榜样：×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n 计划生育的手段：#v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!，其中限制生育的部分为#v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!$te_demog_st_contra$\\n 在人口普查之上额外增加的出生：×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!"
  },
  "te_demog_st_tfr_tt": {
   "en": "#b Children per Woman#! [SelectLocalization( Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_trend_tfr'), '(CFixedPoint)2' ) ), 'te_demog_st_tfr_prev', '' )]\\nThe children a woman in this state would have over her life at this year's rates. Each × line below multiplies what wealth alone would give. The two customs that hold births down are late marriage and birth spacing.\\n$te_demog_st_tfr_terms$\\n[SelectLocalization( GetScriptedGui('te_demog_lx_state_mab_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_tfr_mab', 'te_demog_tfr_mab_pending' )]\\n\\n[SelectLocalization( GetScriptedGui('te_demog_state_stepped_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_births', 'te_demog_ov_births_pending' )]",
@@ -35892,8 +36064,8 @@
   "zh": "没有自带电缆的转换站在其范围内，或没有我们可以连接的转换站。我们在该[concept_market_area]内的转换站已在电网上，不计入此处。"
  },
  "te_grid_card_balance": {
-  "en": "Stations: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
-  "zh": "转换站：@money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]每周"
+  "en": "Balance: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
+  "zh": "收支：@money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]每周"
  },
  "te_grid_card_balance_tt": {
   "en": "#b Stations' Balance#!\\nWhat the grid's stations made or lost in the week before the last monthly balancing, every owner's: #v @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]#!. Each government pays its own stations' losses as subsidies.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
@@ -36664,8 +36836,8 @@
   "zh": "此系统的运作方式：每个数字和按钮背后的规则。"
  },
  "te_hist_chart_bank_bubble_legend": {
-  "en": "#lore one bar per month#!",
-  "zh": "#lore 每月一条柱#!"
+  "en": "#lore Each bar is one month.#!",
+  "zh": "#lore 每根柱代表一个月。#!"
  },
  "te_hist_chart_bank_bubble_title": {
   "en": "Bubble Pressure",
@@ -36680,24 +36852,24 @@
   "zh": "银行业势头"
  },
  "te_hist_chart_bank_value_legend": {
-  "en": "#lore one bar per month, colored by the phase the reading falls in#!",
-  "zh": "#lore 每月一条柱，按读数所处的阶段着色#!"
+  "en": "#lore Each bar is one month, colored by the phase the reading falls in.#!",
+  "zh": "#lore 每根柱代表一个月，按读数所处的阶段着色。#!"
  },
  "te_hist_chart_bank_value_title": {
   "en": "Banking Cycle Value",
   "zh": "银行业周期值"
  },
  "te_hist_chart_colonial_drift_legend": {
-  "en": "#lore one bar per month, above or below the line#!",
-  "zh": "#lore 每月一条柱，位于线之上或线之下#!"
+  "en": "#lore Each bar is one month, above or below the line.#!",
+  "zh": "#lore 每根柱代表一个月，位于线之上或线之下。#!"
  },
  "te_hist_chart_colonial_drift_title": {
   "en": "Monthly Stability Change",
   "zh": "每月稳定度变化"
  },
  "te_hist_chart_colonial_stability_legend": {
-  "en": "#lore one bar per month, sampled to the nearest 5#!",
-  "zh": "#lore 每月一条柱，取最接近的5的倍数#!"
+  "en": "#lore Each bar is one month, sampled to the nearest 5.#!",
+  "zh": "#lore 每根柱代表一个月，取最接近的5的倍数。#!"
  },
  "te_hist_chart_colonial_stability_title": {
   "en": "Colonial Stability",
@@ -36744,12 +36916,12 @@
   "zh": "#lore 尚无记录。第一条柱将在下一个月度结算时出现。#!"
  },
  "te_hist_legend_crash": {
-  "en": "#lore a banking crash: the country's own, or one that reached it through contagion#!",
-  "zh": "#lore 银行业崩溃：本国自身的崩溃，或经由传导波及本国的崩溃#!"
+  "en": "#lore A banking crash: the country's own, or one that reached it through contagion.#!",
+  "zh": "#lore 银行业崩溃：本国自身的崩溃，或经由传导波及本国的崩溃。#!"
  },
  "te_hist_legend_marker": {
-  "en": "#lore something was recorded this month — a policy, an action or a crash. Hover the bar.#!",
-  "zh": "#lore 本月有事件被记录——一项政策、一次行动或一次崩溃。将鼠标悬停在柱上查看。#!"
+  "en": "#lore Something was recorded this month: a policy, an action or a crash. Hover the bar.#!",
+  "zh": "#lore 本月有事件被记录：一项政策、一次行动或一次崩溃。将鼠标悬停在柱上查看。#!"
  },
  "te_hist_mk_action": {
   "en": "#v Action taken this month:#!",
@@ -39976,8 +40148,8 @@
   "zh": "在[GetLawType('law_unitary_state').GetName]下，国家承受其地区多样性效果的#v [Country.MakeScope.ScriptValue('te_rb_law_unitary')|%0]#!：多样性高于[Country.MakeScope.ScriptValue('te_rb_div_neutral')|0]时为拖累，低于时为凝聚力，其集团不提供任何缓解。按今日的数字：#v [Country.MakeScope.ScriptValue('te_np_div_under_unitary')|%1]#!。"
  },
  "te_np_div_nat_row": {
-  "en": "Bureaucracy: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1], Movement Radicalism: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]",
-  "zh": "行政力：[Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]，运动激进度：[Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]"
+  "en": "Bureaucracy: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]\\nMovement Radicalism: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]",
+  "zh": "行政力：[Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]\\n运动激进度：[Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]"
  },
  "te_np_div_nat_tt": {
   "en": "The country modifier Regional Diversity (a drag) or Regional Cohesion, at its size now. Hover it below for the full figures.",
@@ -39988,16 +40160,16 @@
   "zh": "地区多样性属于民间势力，而它在本局游戏的规则中已被关闭。"
  },
  "te_np_div_out_row": {
-  "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
-  "zh": "离群地区：#v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!，税收能力至多[Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
+  "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!\\nTax Capacity There: up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
+  "zh": "离群地区：#v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!\\n该处税收能力：至多[Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
  },
  "te_np_div_out_tt": {
   "en": "Each incorporated state that scores over [Country.MakeScope.ScriptValue('te_np_div_out_line')|0] on its own carries Outlier Region. The modifier scales with how far the score is past [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], measured against [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], times the share its state-power law takes and what relief leaves. At a score of 100 under Unitary State, it gives tax capacity −20% and bureaucracy cost +20%, and more past that score. The most divergent state collects [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1] tax and costs [Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1] more bureaucracy to run.",
   "zh": "每个自身得分超过[Country.MakeScope.ScriptValue('te_np_div_out_line')|0]的已整合地区都带有离群地区修正。该修正的大小取决于得分超出[Country.MakeScope.ScriptValue('te_np_div_out_line')|0]的程度（以[Country.MakeScope.ScriptValue('te_np_div_out_line')|0]为基准），乘以其地区权力法律所承担的份额以及缓解后所剩的部分。在单一制国家下得分为100时，它使税收能力−20%、行政成本+20%，超过该得分则更多。最离群的地区征得的税收为[Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]，治理它所需的行政成本多出[Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1]。"
  },
  "te_np_div_rel_row": {
-  "en": "States of Cooperative Regional Blocs: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]",
-  "zh": "合作的地区集团所属地区：#v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!，税收能力至多[Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]"
+  "en": "States of Cooperative Regional Blocs: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!\\nTax Capacity There: up to [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]",
+  "zh": "合作的地区集团所属地区：#v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!\\n该处税收能力：至多[Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]"
  },
  "te_np_div_rel_tt": {
   "en": "Each state of a regional bloc that gives back bureaucracy collects more tax, by how far its bloc cooperates.",
@@ -40048,8 +40220,8 @@
   "zh": "达到1或以上时，针对新来者可能爆发本土主义骚乱。"
  },
  "te_np_fric_mil_row": {
-  "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!",
-  "zh": "组织激进程度：#v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!"
+  "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-1]#!",
+  "zh": "组织激进程度：#v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-1]#!"
  },
  "te_np_fric_mil_tt": {
   "en": "Each organization of the cultural majority or fascist movements adds this to its militancy. Each point of friction adds 7, to 21 at most.",
@@ -40186,6 +40358,10 @@
  "te_np_ov_div_cap": {
   "en": "Diversity",
   "zh": "多样性"
+ },
+ "te_np_ov_div_fig_on": {
+  "en": "Score #v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!",
+  "zh": "得分#v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!"
  },
  "te_np_ov_div_tt": {
   "en": "#header Regional Diversity#!\\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)3' ), 'te_np_div_drag_tt', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)0' ), 'te_np_div_off', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)1' ), 'te_np_div_few', 'te_np_div_unset' ) ) )]",
@@ -40558,6 +40734,10 @@
  "te_pa_aw_bd_griev_tt": {
   "en": "#b Grievance#!\\nUp for each time the state has ruled against the firm, and down as its Grievance fades, by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year.",
   "zh": "#b 不满#!\\n国家每次作出不利于该企业的裁决就上升，随着其不满消退而下降，每年下降其自身的#v [ScriptContainer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#!。"
+ },
+ "te_pa_aw_bd_marks": {
+  "en": "The terms add up to the Total, which is held between #v 0#! and #v 100#!. Lines: Keep It Quietly #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!, Defy #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!, Seek a Protector #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!",
+  "zh": "各项相加得出总计，总计限定在#v 0#!至#v 100#!之间。各条线：悄悄保持#v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!，公然抗命#v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!，寻求庇护者#v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!"
  },
  "te_pa_aw_bd_power_tt": {
   "en": "#b Market Power#!\\nUp with its Market Power: a firm that can set its own prices fears its government less.",
@@ -40940,8 +41120,8 @@
   "zh": "好感"
  },
  "te_pa_aw_l_bd_gold": {
-  "en": "Golden Share",
-  "zh": "黄金股"
+  "en": "State Golden Share",
+  "zh": "国有黄金股"
  },
  "te_pa_aw_l_bd_griev": {
   "en": "Grievance",
@@ -41290,6 +41470,10 @@
  "te_pa_aw_property": {
   "en": "Property",
   "zh": "财产"
+ },
+ "te_pa_aw_property_levels": {
+  "en": "Levels",
+  "zh": "等级"
  },
  "te_pa_aw_property_no_hq": {
   "en": "It has no headquarters.",
@@ -41884,8 +42068,8 @@
   "zh": "热度：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_heat')|0]#!（趋向#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_target')|0]#!）"
  },
  "te_pa_ca_crim_heat_tt": {
-  "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
-  "zh": "#b 热度#!\\n网络使用暴力的程度。每年向目标值靠近34%：\\n打手：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\n军事化警察：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\n惩罚性刑事司法：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\n声望低下引发的地盘之争：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\n武装：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n潜伏：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\n其特权与责任：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\n热度会加剧其活动地区的动乱。"
+  "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n[concept_te_pa_grievance]: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_griev')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
+  "zh": "#b 热度#!\\n网络使用暴力的程度。每年向目标值靠近34%：\\n执行者：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\n军事化警察：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\n惩罚性刑事司法：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\n声望低下引发的地盘之争：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\n武装：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n[concept_te_pa_grievance]：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_griev')|=+1]#!\\n潜伏：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\n其特权与责任：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\n热度会加剧其活动地区的动乱。"
  },
  "te_pa_ca_crim_hold_head": {
   "en": "Holdings",
@@ -42276,8 +42460,8 @@
   "zh": "[concept_te_pa_pv_blk]：每周@money!#v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_money')|K]#!"
  },
  "te_pa_ca_rb_fx_money_tt": {
-  "en": "#b Block Grants#!\\nThe treasury pays the bloc #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! of its member states' GDP a year while it holds [concept_te_pa_pv_blk].",
-  "zh": "#b 整笔拨款#!\\n在该集团持有[concept_te_pa_pv_blk]期间，国库每年向集团拨付其成员地区GDP的#v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#!。"
+  "en": "#b Development Grants#!\\nThe treasury pays the bloc #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! of its member states' GDP a year while it holds [concept_te_pa_pv_blk].",
+  "zh": "#b 发展拨款#!\\n在该集团持有[concept_te_pa_pv_blk]期间，国库每年向集团拨付其成员地区GDP的#v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#!。"
  },
  "te_pa_ca_rb_fx_relief": {
   "en": "Regional Diversity Relief: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief')|=+%0]#!",
@@ -42407,6 +42591,42 @@
   "en": "Incorporated.",
   "zh": "已整合。"
  },
+ "te_pa_ca_rb_l_lev_aim": {
+  "en": "Its Unmet Aim",
+  "zh": "其未达成的目标"
+ },
+ "te_pa_ca_rb_l_lev_cau": {
+  "en": "Its Regional Caucus",
+  "zh": "其地区党团"
+ },
+ "te_pa_ca_rb_l_lev_cmp": {
+  "en": "Interstate Compact",
+  "zh": "州际协定"
+ },
+ "te_pa_ca_rb_l_lev_dir": {
+  "en": "Capital's Directive",
+  "zh": "首都的指令"
+ },
+ "te_pa_ca_rb_l_lev_drag": {
+  "en": "Drag on Its States",
+  "zh": "对其所辖地区的拖累"
+ },
+ "te_pa_ca_rb_l_lev_fis": {
+  "en": "Fiscal Balance",
+  "zh": "财政收支"
+ },
+ "te_pa_ca_rb_l_lev_held": {
+  "en": "The Bounds",
+  "zh": "界限"
+ },
+ "te_pa_ca_rb_l_lev_law": {
+  "en": "State-Power Law",
+  "zh": "州权法律"
+ },
+ "te_pa_ca_rb_l_lev_pv": {
+  "en": "Its Privileges",
+  "zh": "其特权"
+ },
  "te_pa_ca_rb_lev_head": {
   "en": "Regional Leverage and Aim",
   "zh": "地区杠杆与诉求"
@@ -42480,8 +42700,8 @@
   "zh": "所得回报：占国家开支的#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_s')|%0]#!"
  },
  "te_pa_ca_rb_pm_s_tt": {
-  "en": "#b What It Gets Back#!\\nIts share of what the country spends, from:\\nGovernment-funded buildings in its states, by staffed level: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! of the country's (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! points)\\nGovernment building and state-owned industry over about the last five years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! of the country's\\nThe buildings count for 70%, recent building for 30%. Block Grants add 25% of what it pays in.",
-  "zh": "#b 所得回报#!\\n其在国家开支中所占的份额，来源包括：\\n其地区内的政府出资建筑，按已配备人员的等级计：占全国的#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#!（#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#!点）\\n约最近五年的政府建设和国有产业：占全国的#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#!\\n建筑占70%，近期建设占30%。整笔拨款会加上其缴入额的25%。"
+  "en": "#b What It Gets Back#!\\nIts share of what the country spends, from:\\nGovernment-funded buildings in its states, by staffed level: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! of the country's (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! points)\\nGovernment building and state-owned industry over about the last five years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! of the country's\\nThe buildings count for 70%, recent building for 30%. Development Grants add 25% of what it pays in.",
+  "zh": "#b 所得回报#!\\n其在国家开支中所占的份额，来源包括：\\n其地区内的政府出资建筑，按已配备人员的等级计：占全国的#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#!（#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#!点）\\n约最近五年的政府建设和国有产业：占全国的#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#!\\n建筑占70%，近期建设占30%。发展拨款会加上其缴入额的25%。"
  },
  "te_pa_ca_rb_pm_small_tt": {
   "en": "\\nIts states produce under 5% of the country's GDP, too little for the balance to count.",
@@ -43356,6 +43576,14 @@
   "zh": "#b 主要建筑类型#!\\n在其上一次行动时，企业的主要建筑类型为[ScriptContainer.GetCustom('te_pa_row_main_name')]。其主要产出为[ScriptContainer.GetCustom('te_pa_row_main_good')]，其触及范围和声望取决于该商品的价格和贸易。进行中的目标会保留设定时的主要类型，直至目标结束。"
  },
  "te_pa_det_money": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
+  "zh": "竞选资金：共@money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#!，其中@money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#!用于正在制定的法律"
+ },
+ "te_pa_det_money_all": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all",
+  "zh": "竞选资金：共@money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#!"
+ },
+ "te_pa_det_money_side": {
   "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
   "zh": "竞选资金：共@money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#!，其中@money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#!用于正在制定的法律"
  },
@@ -47180,8 +47408,8 @@
   "zh": "被政府授予财政自主"
  },
  "te_pa_ledger_verb_831": {
-  "en": "is granted Block Grants by the government",
-  "zh": "被政府授予整笔拨款"
+  "en": "is granted Development Grants by the government",
+  "zh": "被政府授予发展拨款"
  },
  "te_pa_ledger_verb_832": {
   "en": "is granted a Regulatory Carve-Out by the government",
@@ -47200,8 +47428,8 @@
   "zh": "其财政自主被撤销"
  },
  "te_pa_ledger_verb_836": {
-  "en": "has its Block Grants revoked",
-  "zh": "其整笔拨款被撤销"
+  "en": "has its Development Grants revoked",
+  "zh": "其发展拨款被撤销"
  },
  "te_pa_ledger_verb_837": {
   "en": "has its Regulatory Carve-Out revoked",
@@ -47224,8 +47452,8 @@
   "zh": "在单一制国家体制下失去财政自主"
  },
  "te_pa_ledger_verb_841": {
-  "en": "loses its Block Grants under a unitary state",
-  "zh": "在单一制国家体制下失去整笔拨款"
+  "en": "loses its Development Grants under a unitary state",
+  "zh": "在单一制国家体制下失去发展拨款"
  },
  "te_pa_ledger_verb_842": {
   "en": "loses its Regulatory Carve-Out under a unitary state",
@@ -47236,8 +47464,8 @@
   "zh": "在单一制国家体制下失去地方警察控制"
  },
  "te_pa_ledger_verb_845": {
-  "en": "is put under Interstate Commerce Preemption by the government",
-  "zh": "被政府施以州际商务优先权"
+  "en": "is put under Internal Market Preemption by the government",
+  "zh": "被政府施以内部市场优先权"
  },
  "te_pa_ledger_verb_846": {
   "en": "is put under a Revenue Clawback by the government",
@@ -47256,8 +47484,8 @@
   "zh": "被揭露从[ScriptContainer.MakeScope.Var('te_pa_l_target').GetCountry.GetName]的一家企业窃取[ScriptContainer.GetCustom('te_pa_ledger_tech')]的研究成果，进度#v +$te_pa_ledger_progress$#!"
  },
  "te_pa_ledger_verb_850": {
-  "en": "has its Interstate Commerce Preemption lifted",
-  "zh": "其州际商务优先权被解除"
+  "en": "has its Internal Market Preemption lifted",
+  "zh": "其内部市场优先权被解除"
  },
  "te_pa_ledger_verb_851": {
   "en": "has its Revenue Clawback lifted",
@@ -48671,6 +48899,14 @@
   "en": "At an organization's call, many in this state have stopped paying their taxes.",
   "zh": "在某个组织的号召下，该地区许多人已停止纳税。"
  },
+ "te_pa_org_drive": {
+  "en": "Recruitment Drive",
+  "zh": "招募行动"
+ },
+ "te_pa_org_drive_desc": {
+  "en": "The movement's organization is paying for leaflets, halls and organizers to bring in new supporters.",
+  "zh": "运动的组织正出钱印传单、租会堂、雇组织者，以吸引新的支持者。"
+ },
  "te_pa_org_ev_ban_tt": {
   "en": "It is not banned already",
   "zh": "其尚未被取缔"
@@ -48833,7 +49069,7 @@
  },
  "te_pa_org_l_ml_activism": {
   "en": "Activism",
-  "zh": "行动主义"
+  "zh": "活跃度"
  },
  "te_pa_org_l_ml_base": {
   "en": "Its Kind",
@@ -48922,6 +49158,38 @@
  "te_pa_org_l_ml_warming": {
   "en": "Global warming",
   "zh": "全球变暖"
+ },
+ "te_pa_org_link_act": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!",
+  "zh": "其运动的活跃度：#v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!"
+ },
+ "te_pa_org_link_act_down": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_mob')|%0]#! held back by it",
+  "zh": "其运动的活跃度：#v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!，其中#v [ScriptContainer.GetVariableValue('te_pa_r_mob')|%0]#!被其压制"
+ },
+ "te_pa_org_link_act_tt": {
+  "en": "#b The Movement's Activism#!\\nAn organization keeps its movement stirred up, and the movement's mood feeds the organization in turn.\\n\\nActivism moves law enactment from #v 10%#!, brings protests from #v 50%#!, turns militant from #v 75%#! and starts a revolution at #v 100%#!.\\n\\n[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' ), 'te_pa_org_link_band_open', 'te_pa_org_link_band_hidden' )]\\n\\nVolunteers: the more stirred up its movement, the more people come to it unpaid. New strength for its open body and its network costs #v [ScriptContainer.GetVariableValue('te_pa_r_vol')|2]#! times the usual price, from #v 1.25#! with no activism to #v 0.75#! from 50%.",
+  "zh": "#b 运动的活跃度#!\\n组织使其运动保持躁动，而运动的情绪又反过来滋养组织。\\n\\n活跃度自#v 10%#!起推动法律出台，自#v 50%#!起引发抗议，自#v 75%#!起转向激进，达到#v 100%#!时引发革命。\\n\\n[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' ), 'te_pa_org_link_band_open', 'te_pa_org_link_band_hidden' )]\\n\\n志愿者：其运动越躁动，无偿加入的人越多。为其公开团体和网络增添新力量的花费为通常价格的#v [ScriptContainer.GetVariableValue('te_pa_r_vol')|2]#!倍，从没有活跃度时的#v 1.25#!倍，降到活跃度达50%时的#v 0.75#!倍。"
+ },
+ "te_pa_org_link_act_up": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #G [ScriptContainer.GetVariableValue('te_pa_r_mob')|+%0]#! from its organizing",
+  "zh": "其运动的活跃度：#v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!，其中#G [ScriptContainer.GetVariableValue('te_pa_r_mob')|+%0]#!来自其组织活动"
+ },
+ "te_pa_org_link_band_hidden": {
+  "en": "Driven underground, it lifts its movement's activism toward #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! and holds nobody back. An armed organization's floor rises with its militancy, up to #v 80%#!. The stronger its network, the higher the floor.",
+  "zh": "被迫转入地下时，它会把其运动的活跃度推向#v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#!，且不压制任何人。武装组织的下限随其激进程度上升，最高可达#v 80%#!。其网络越强，下限越高。"
+ },
+ "te_pa_org_link_band_open": {
+  "en": "At its stage it lifts its movement's activism toward #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! and holds it back above #v [ScriptContainer.GetVariableValue('te_pa_r_mob_ceil')|%0]#!, by up to #v 14%#!, so a movement with reason enough to be angry can still go past it. The stronger its open body or network, the higher the floor.",
+  "zh": "在其所处阶段，它会把其运动的活跃度推向#v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#!，并在活跃度高于#v [ScriptContainer.GetVariableValue('te_pa_r_mob_ceil')|%0]#!时压制它，压制幅度最多#v 14%#!，因此有足够理由愤怒的运动仍可突破这一上限。其公开团体或网络越强，下限越高。"
+ },
+ "te_pa_org_link_drive": {
+  "en": "Recruitment drive: #G [Multiply_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0.025' )|+%1]#! attraction to its movement this quarter",
+  "zh": "招募行动：本季度其运动的吸引力#G [Multiply_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0.025' )|+%1]#!"
+ },
+ "te_pa_org_link_drive_tt": {
+  "en": "#b Recruitment Drive#!\\nWith money to spare above a year's dues, the organization spends part of each quarter's dues bringing people to its movement. A bolder leadership spends more, and a stronger open body gets more out of each pound.",
+  "zh": "#b 招募行动#!\\n当手头资金超出一年的会费时，组织会把每季度会费的一部分用于吸引人们加入其运动。领导层越大胆，花得越多，而公开团体越强，每一英镑的效果就越大。"
  },
  "te_pa_org_march": {
   "en": "Militia on the March",
@@ -49058,6 +49326,14 @@
  "te_pa_org_ml_name_warming": {
   "en": "global warming",
   "zh": "全球变暖"
+ },
+ "te_pa_org_mobilize": {
+  "en": "Organized Mobilization",
+  "zh": "有组织的动员"
+ },
+ "te_pa_org_mobilize_desc": {
+  "en": "The movement's organization keeps its supporters marching, meeting and signing.",
+  "zh": "运动的组织让其支持者持续游行、集会和签名。"
  },
  "te_pa_org_name_none": {
   "en": "Organization",
@@ -49342,6 +49618,14 @@
  "te_pa_org_regicide_shock_desc": {
   "en": "An armed organization has killed the head of state, and the government's orders are obeyed less readily while the country recovers.",
   "zh": "一个武装组织杀害了国家元首，国家恢复期间，政府的命令不再那么容易得到服从。"
+ },
+ "te_pa_org_restrain": {
+  "en": "Organization’s Restraint",
+  "zh": "组织的克制"
+ },
+ "te_pa_org_restrain_desc": {
+  "en": "The movement's organization is keeping its supporters off the streets.",
+  "zh": "运动的组织正让其支持者远离街头。"
  },
  "te_pa_org_revulsion": {
   "en": "Revulsion",
@@ -49884,8 +50168,8 @@
   "zh": "#b $te_pa_osa_revoke_btn$#!\\n现在撤销它的代价是#v +[ScriptContainer.GetVariableValue('te_pa_r_pv_recog_rg')|1]#!不满和#v [ScriptContainer.GetVariableValue('te_pa_r_pv_recog_rf')|0]#!好感。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_osa_revoke_does_tt": {
-  "en": "We withdraw its [concept_te_pa_pv_recog]. Its [concept_te_pa_grievance] rises and it loses Favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! at first, up to twice that once it has been recognized fifteen years, and more with its other [concept_te_pa_pv_privilege]s.",
-  "zh": "我们撤回其[concept_te_pa_pv_recog]。其[concept_te_pa_grievance]上升，并失去好感：起初分别为#v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#!和#v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#!，受承认满十五年后最高可达其两倍，其另有[concept_te_pa_pv_privilege]时还会更多。"
+  "en": "We withdraw its [concept_te_pa_pv_recog]. Its [concept_te_pa_grievance] rises and it loses Favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! at first, up to twice that once it has been recognized fifteen years, and more with its other [concept_te_pa_pv_privilege]s. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "zh": "我们撤回其[concept_te_pa_pv_recog]。其[concept_te_pa_grievance]上升，并失去好感：起初分别为#v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#!和#v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#!，受承认满十五年后最高可达其两倍，其另有[concept_te_pa_pv_privilege]时还会更多。无力支付的好感会转为不满，每缺一点为#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!。"
  },
  "te_pa_osa_sweep_auth": {
   "en": "Sweeps Under Way",
@@ -50630,6 +50914,18 @@
  "te_pa_ps_line": {
   "en": "Policies: #v [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|+2]#! Grievance and up to #v [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|+2]#! Favor a year",
   "zh": "政策：每年#v [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|+2]#!点不满，最多#v [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|+2]#!点好感"
+ },
+ "te_pa_ps_line_both": {
+  "en": "Policies: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Grievance and up to [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Favor a year",
+  "zh": "政策：每年[ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2]不满，好感至多[ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2]"
+ },
+ "te_pa_ps_line_fv": {
+  "en": "Policies: up to [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Favor a year",
+  "zh": "政策：每年好感至多[ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2]"
+ },
+ "te_pa_ps_line_griev": {
+  "en": "Policies: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Grievance a year",
+  "zh": "政策：每年[ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2]不满"
  },
  "te_pa_ps_line_tt": {
   "en": "#b Policies in force#!\\nThe government's standing policies outside its laws that this actor takes a side on, each from #v -2#! to #v +2#!. Each year, each point of opposition adds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_griev_per_point')|2]#! Grievance, and each point of support earns #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_fv_per_point')|2]#! Favor while its Favor is below its resting level. At most #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_points_cap')|0]#! points of each count.$te_pa_gen_ps_lines$",
@@ -51639,41 +51935,17 @@
   "en": "The organization gains [concept_te_pa_pv_media].",
   "zh": "该组织获得[concept_te_pa_pv_media]。"
  },
- "te_pa_pv_name_acc_1": {
-  "en": "Commission of Inquiry into Corruption",
-  "zh": "腐败问题调查委员会"
- },
- "te_pa_pv_name_acc_2": {
+ "te_pa_pv_name_acc": {
   "en": "Anti-Corruption Commission",
   "zh": "反腐败委员会"
  },
- "te_pa_pv_name_acc_3": {
-  "en": "Independent Anti-Corruption Agency",
-  "zh": "独立反腐败机构"
- },
- "te_pa_pv_name_adm_1": {
-  "en": "Communal Self-Administration",
-  "zh": "社区自治管理"
- },
- "te_pa_pv_name_adm_2": {
+ "te_pa_pv_name_adm": {
   "en": "Delegated Administration",
   "zh": "行政委托"
  },
- "te_pa_pv_name_adm_3": {
-  "en": "Devolved Service Delivery",
-  "zh": "下放服务提供"
- },
- "te_pa_pv_name_afo_1": {
-  "en": "Seizure of Criminal Property",
-  "zh": "查封犯罪财产"
- },
- "te_pa_pv_name_afo_2": {
+ "te_pa_pv_name_afo": {
   "en": "Asset Forfeiture",
   "zh": "资产没收"
- },
- "te_pa_pv_name_afo_3": {
-  "en": "Civil Asset Forfeiture",
-  "zh": "民事资产没收"
  },
  "te_pa_pv_name_aml_1": {
   "en": "Banking Disclosure Act",
@@ -51683,31 +51955,11 @@
   "en": "Anti-Money-Laundering Mandate",
   "zh": "反洗钱授权"
  },
- "te_pa_pv_name_aml_3": {
-  "en": "Financial Intelligence Mandate",
-  "zh": "金融情报授权"
- },
- "te_pa_pv_name_apg_1": {
-  "en": "Crown Governors",
-  "zh": "王室总督"
- },
- "te_pa_pv_name_apg_2": {
+ "te_pa_pv_name_apg": {
   "en": "Appointed Governors",
   "zh": "任命总督"
  },
- "te_pa_pv_name_apg_3": {
-  "en": "Appointed Prefects",
-  "zh": "任命行政长官"
- },
- "te_pa_pv_name_asm_1": {
-  "en": "Prohibition of Drilling",
-  "zh": "禁止操练"
- },
- "te_pa_pv_name_asm_2": {
-  "en": "Political Uniforms Ban",
-  "zh": "政治制服禁令"
- },
- "te_pa_pv_name_asm_3": {
+ "te_pa_pv_name_asm": {
   "en": "Public Order Restrictions",
   "zh": "公共秩序限制"
  },
@@ -51715,165 +51967,61 @@
   "en": "Proscription",
   "zh": "取缔"
  },
- "te_pa_pv_name_blk_1": {
-  "en": "Provincial Subsidy",
-  "zh": "省级补贴"
+ "te_pa_pv_name_blk": {
+  "en": "Development Grants",
+  "zh": "发展拨款"
  },
- "te_pa_pv_name_blk_2": {
-  "en": "Block Grants",
-  "zh": "整笔拨款"
- },
- "te_pa_pv_name_blk_3": {
-  "en": "Revenue Sharing",
-  "zh": "税收分成"
- },
- "te_pa_pv_name_cgr_1": {
-  "en": "Conditional Subsidies",
-  "zh": "附条件补贴"
- },
- "te_pa_pv_name_cgr_2": {
+ "te_pa_pv_name_cgr": {
   "en": "Conditional Grants",
   "zh": "附条件拨款"
  },
- "te_pa_pv_name_cgr_3": {
-  "en": "Conditional Transfers",
-  "zh": "附条件转移支付"
- },
- "te_pa_pv_name_champ_1": {
-  "en": "Protected Enterprise",
-  "zh": "受保护企业"
- },
- "te_pa_pv_name_champ_2": {
+ "te_pa_pv_name_champ": {
   "en": "National Champion",
   "zh": "国家冠军企业"
- },
- "te_pa_pv_name_champ_3": {
-  "en": "Strategic Enterprise",
-  "zh": "战略企业"
  },
  "te_pa_pv_name_charter": {
   "en": "Monopoly Charter",
   "zh": "垄断特许"
  },
- "te_pa_pv_name_cor_1": {
-  "en": "Protected Smuggling Route",
-  "zh": "受保护的走私路线"
+ "te_pa_pv_name_cor": {
+  "en": "Smuggling Corridor",
+  "zh": "走私通道"
  },
- "te_pa_pv_name_cor_2": {
-  "en": "Protected Smuggling Corridor",
-  "zh": "受保护的走私通道"
- },
- "te_pa_pv_name_cor_3": {
-  "en": "Protected Supply Line",
-  "zh": "受保护的补给线"
- },
- "te_pa_pv_name_csp_1": {
-  "en": "Criminal Conspiracy Law",
-  "zh": "刑事共谋法"
- },
- "te_pa_pv_name_csp_2": {
+ "te_pa_pv_name_csp": {
   "en": "Conspiracy Statute",
   "zh": "共谋罪法规"
  },
- "te_pa_pv_name_csp_3": {
-  "en": "Racketeering Statute",
-  "zh": "敲诈勒索法规"
- },
- "te_pa_pv_name_cus_1": {
-  "en": "Harbor Inspections",
-  "zh": "港口检查"
- },
- "te_pa_pv_name_cus_2": {
+ "te_pa_pv_name_cus": {
   "en": "Customs Inspection Regime",
   "zh": "海关检查制度"
  },
- "te_pa_pv_name_cus_3": {
-  "en": "Container Screening Regime",
-  "zh": "集装箱筛查制度"
- },
- "te_pa_pv_name_dep_1": {
-  "en": "Special Constabulary",
-  "zh": "特别警务队"
- },
- "te_pa_pv_name_dep_2": {
+ "te_pa_pv_name_dep": {
   "en": "Auxiliary Police",
   "zh": "辅警"
  },
- "te_pa_pv_name_dep_3": {
-  "en": "Volunteer Security Auxiliary",
-  "zh": "志愿安保辅助队"
- },
- "te_pa_pv_name_dna_1": {
-  "en": "Smugglers in Service",
-  "zh": "受雇的走私者"
- },
- "te_pa_pv_name_dna_2": {
+ "te_pa_pv_name_dna": {
   "en": "Deniable Asset",
   "zh": "可否认资产"
  },
- "te_pa_pv_name_dna_3": {
-  "en": "Off-the-Books Operatives",
-  "zh": "账外特工"
- },
- "te_pa_pv_name_excl_1": {
-  "en": "Sole Recognized Body",
-  "zh": "唯一获认可团体"
- },
- "te_pa_pv_name_excl_2": {
+ "te_pa_pv_name_excl": {
   "en": "Exclusive Representation",
   "zh": "排他代表权"
  },
- "te_pa_pv_name_excl_3": {
-  "en": "Designated Social Partner",
-  "zh": "指定社会伙伴"
+ "te_pa_pv_name_ext": {
+  "en": "Overseas Charter",
+  "zh": "海外特许"
  },
- "te_pa_pv_name_ext_1": {
-  "en": "Overseas Company Charter",
-  "zh": "海外公司特许"
- },
- "te_pa_pv_name_ext_2": {
-  "en": "Extraterritorial Concession",
-  "zh": "治外特许权"
- },
- "te_pa_pv_name_ext_3": {
-  "en": "Special Economic Zone Charter",
-  "zh": "经济特区特许状"
- },
- "te_pa_pv_name_fis_1": {
-  "en": "Provincial Revenue Rights",
-  "zh": "省级收入权"
- },
- "te_pa_pv_name_fis_2": {
+ "te_pa_pv_name_fis": {
   "en": "Fiscal Autonomy",
   "zh": "财政自主"
  },
- "te_pa_pv_name_fis_3": {
-  "en": "Fiscal Devolution",
-  "zh": "财政下放"
- },
- "te_pa_pv_name_frz_1": {
-  "en": "Sequestration of Funds",
-  "zh": "资金扣押"
- },
- "te_pa_pv_name_frz_2": {
+ "te_pa_pv_name_frz": {
   "en": "Asset Freeze",
   "zh": "资产冻结"
  },
- "te_pa_pv_name_frz_3": {
-  "en": "Payment Debanking Order",
-  "zh": "支付封停令"
- },
- "te_pa_pv_name_fund_1": {
-  "en": "Grant-in-Aid",
-  "zh": "补助金"
- },
- "te_pa_pv_name_fund_2": {
-  "en": "State Subsidy",
-  "zh": "国家补贴"
- },
- "te_pa_pv_name_fund_3": {
-  "en": "Core Public Funding",
-  "zh": "核心公共资助"
+ "te_pa_pv_name_fund": {
+  "en": "Public Funding",
+  "zh": "公共资助"
  },
  "te_pa_pv_name_gfd_1": {
   "en": "Militia Act",
@@ -51883,105 +52031,37 @@
   "en": "Guard Federalization",
   "zh": "国民警卫队联邦化"
  },
- "te_pa_pv_name_gfd_3": {
-  "en": "National Guard Integration",
-  "zh": "国民警卫队整编"
+ "te_pa_pv_name_gold": {
+  "en": "State Golden Share",
+  "zh": "国有黄金股"
  },
- "te_pa_pv_name_gold_1": {
-  "en": "State Shareholding",
-  "zh": "国家持股"
- },
- "te_pa_pv_name_gold_2": {
-  "en": "Golden Share",
-  "zh": "黄金股"
- },
- "te_pa_pv_name_gold_3": {
-  "en": "Sovereign Equity Stake",
-  "zh": "主权股权"
- },
- "te_pa_pv_name_hrc_1": {
-  "en": "Provincial Charter",
-  "zh": "省级特许状"
- },
- "te_pa_pv_name_hrc_2": {
+ "te_pa_pv_name_hrc": {
   "en": "Home Rule Charter",
   "zh": "自治特许状"
  },
- "te_pa_pv_name_hrc_3": {
-  "en": "Devolved Assembly",
-  "zh": "权力下放议会"
+ "te_pa_pv_name_icp": {
+  "en": "Internal Market Preemption",
+  "zh": "内部市场优先权"
  },
- "te_pa_pv_name_icp_1": {
-  "en": "Commerce Clause Preemption",
-  "zh": "商业条款优先权"
- },
- "te_pa_pv_name_icp_2": {
-  "en": "Interstate Commerce Preemption",
-  "zh": "州际商务优先权"
- },
- "te_pa_pv_name_icp_3": {
-  "en": "Single Market Preemption",
-  "zh": "单一市场优先权"
- },
- "te_pa_pv_name_inf_1": {
-  "en": "Police Informers",
-  "zh": "警方线人"
- },
- "te_pa_pv_name_inf_2": {
+ "te_pa_pv_name_inf": {
   "en": "Informant Network",
   "zh": "线人网络"
  },
- "te_pa_pv_name_inf_3": {
-  "en": "Confidential Informant Program",
-  "zh": "机密线人计划"
+ "te_pa_pv_name_inj": {
+  "en": "Direct-Action Injunction",
+  "zh": "直接行动禁令"
  },
- "te_pa_pv_name_inj_1": {
-  "en": "Combination Injunction",
-  "zh": "结社禁令"
- },
- "te_pa_pv_name_inj_2": {
-  "en": "No-Strike Order",
-  "zh": "禁止罢工令"
- },
- "te_pa_pv_name_inj_3": {
-  "en": "Emergency Action Injunction",
-  "zh": "紧急行动禁令"
- },
- "te_pa_pv_name_ip_1": {
-  "en": "Patent Override",
-  "zh": "专利凌驾"
- },
- "te_pa_pv_name_ip_2": {
+ "te_pa_pv_name_ip": {
   "en": "Compulsory License",
   "zh": "强制许可"
  },
- "te_pa_pv_name_ip_3": {
-  "en": "Open Licensing Mandate",
-  "zh": "开放许可令"
+ "te_pa_pv_name_lcd": {
+  "en": "Labor Inspection Order",
+  "zh": "劳动检查令"
  },
- "te_pa_pv_name_lcd_1": {
-  "en": "Factory Inspection Order",
-  "zh": "工厂检查令"
- },
- "te_pa_pv_name_lcd_2": {
-  "en": "Workplace Compliance Monitor",
-  "zh": "工作场所合规监督员"
- },
- "te_pa_pv_name_lcd_3": {
-  "en": "Workplace Compliance Monitor",
-  "zh": "工作场所合规监督员"
- },
- "te_pa_pv_name_len_1": {
-  "en": "Pardons for Informers",
-  "zh": "赦免线人"
- },
- "te_pa_pv_name_len_2": {
+ "te_pa_pv_name_len": {
   "en": "Leniency for Cooperation",
   "zh": "合作宽大处理"
- },
- "te_pa_pv_name_len_3": {
-  "en": "Plea Bargaining Program",
-  "zh": "认罪协商计划"
  },
  "te_pa_pv_name_levy": {
   "en": "Cartel Rent Levy",
@@ -51992,268 +52072,100 @@
   "zh": "有限责任特许状"
  },
  "te_pa_pv_name_llc_2": {
-  "en": "Statutory Indemnity",
-  "zh": "法定赔偿保障"
- },
- "te_pa_pv_name_llc_3": {
   "en": "Liability Safe Harbor",
-  "zh": "责任避风港"
+  "zh": "责任安全港"
  },
- "te_pa_pv_name_lpc_1": {
-  "en": "Provincial Constabulary",
-  "zh": "省级警务队"
- },
- "te_pa_pv_name_lpc_2": {
+ "te_pa_pv_name_lpc": {
   "en": "Local Police Control",
   "zh": "地方警察控制"
  },
- "te_pa_pv_name_lpc_3": {
-  "en": "Regional Policing Authority",
-  "zh": "地区警务机构"
- },
- "te_pa_pv_name_mch_1": {
-  "en": "Ward Boss Arrangement",
-  "zh": "选区头目安排"
- },
- "te_pa_pv_name_mch_2": {
+ "te_pa_pv_name_mch": {
   "en": "Political Machine Deal",
   "zh": "政治机器交易"
  },
- "te_pa_pv_name_mch_3": {
-  "en": "Vote-Brokering Pact",
-  "zh": "选票掮客协定"
- },
- "te_pa_pv_name_mcr_1": {
-  "en": "Martial Law in the Slums",
-  "zh": "贫民窟戒严"
- },
- "te_pa_pv_name_mcr_2": {
+ "te_pa_pv_name_mcr": {
   "en": "Militarized Crackdown",
   "zh": "军事化镇压"
- },
- "te_pa_pv_name_mcr_3": {
-  "en": "War on Organized Crime",
-  "zh": "向有组织犯罪宣战"
  },
  "te_pa_pv_name_media_1": {
   "en": "Official Gazette Access",
   "zh": "官方公报准入"
  },
  "te_pa_pv_name_media_2": {
-  "en": "Public Broadcast Access",
-  "zh": "公共广播准入"
+  "en": "State Media Access",
+  "zh": "国家媒体渠道"
  },
- "te_pa_pv_name_media_3": {
-  "en": "Platform Priority",
-  "zh": "平台优先权"
- },
- "te_pa_pv_name_min_1": {
-  "en": "Office for the Provinces",
-  "zh": "省务办公室"
- },
- "te_pa_pv_name_min_2": {
+ "te_pa_pv_name_min": {
   "en": "Regional Affairs Ministry",
   "zh": "地区事务部"
  },
- "te_pa_pv_name_min_3": {
-  "en": "Ministry of Regional Affairs",
-  "zh": "地区事务部"
- },
- "te_pa_pv_name_mus_1": {
-  "en": "Hired Toughs",
-  "zh": "雇佣打手"
- },
- "te_pa_pv_name_mus_2": {
+ "te_pa_pv_name_mus": {
   "en": "Hired Muscle",
   "zh": "雇佣打手"
  },
- "te_pa_pv_name_mus_3": {
-  "en": "Private Security Contracts",
-  "zh": "私人安保合同"
+ "te_pa_pv_name_neu": {
+  "en": "Neutrality Clause",
+  "zh": "中立条款"
  },
- "te_pa_pv_name_neu_1": {
-  "en": "Non-Political Charter",
-  "zh": "非政治特许状"
- },
- "te_pa_pv_name_neu_2": {
-  "en": "Charitable-Status Covenant",
-  "zh": "慈善地位契约"
- },
- "te_pa_pv_name_neu_3": {
-  "en": "Electoral Activity Bar",
-  "zh": "选举活动禁令"
- },
- "te_pa_pv_name_ovo_1": {
+ "te_pa_pv_name_ovo": {
   "en": "Police Surveillance",
   "zh": "警方监视"
  },
- "te_pa_pv_name_ovo_2": {
-  "en": "Watch-List Designation",
-  "zh": "监控名单列管"
+ "te_pa_pv_name_ovs": {
+  "en": "Appointed Monitor",
+  "zh": "受任监督员"
  },
- "te_pa_pv_name_ovo_3": {
-  "en": "Algorithmic Risk Flagging",
-  "zh": "算法风险标记"
+ "te_pa_pv_name_pat": {
+  "en": "Patronage Appointments",
+  "zh": "庇护任命"
  },
- "te_pa_pv_name_ovs_1": {
-  "en": "Resident Auditor",
-  "zh": "驻场审计员"
- },
- "te_pa_pv_name_ovs_2": {
-  "en": "Court-Appointed Monitor",
-  "zh": "法院指派监督员"
- },
- "te_pa_pv_name_ovs_3": {
-  "en": "Compliance Telemetry",
-  "zh": "合规遥测"
- },
- "te_pa_pv_name_pat_1": {
-  "en": "Sinecures and Prefectures",
-  "zh": "闲职与地方长官职位"
- },
- "te_pa_pv_name_pat_2": {
-  "en": "Civil-Service Quotas",
-  "zh": "公务员配额"
- },
- "te_pa_pv_name_pat_3": {
-  "en": "Directorate Appointments",
-  "zh": "理事会任命"
- },
- "te_pa_pv_name_pob_1": {
-  "en": "Disqualification from Office",
-  "zh": "取消任职资格"
- },
- "te_pa_pv_name_pob_2": {
+ "te_pa_pv_name_pob": {
   "en": "Public-Office Ban",
   "zh": "公职禁令"
  },
- "te_pa_pv_name_pob_3": {
-  "en": "Security Clearance Denial",
-  "zh": "拒发安全许可"
+ "te_pa_pv_name_pol": {
+  "en": "Political Activity Bar",
+  "zh": "政治活动禁令"
  },
- "te_pa_pv_name_pol_1": {
-  "en": "Bar on Political Subscriptions",
-  "zh": "政治订阅禁令"
+ "te_pa_pv_name_proc": {
+  "en": "State Contract",
+  "zh": "国家合同"
  },
- "te_pa_pv_name_pol_2": {
-  "en": "Lobbying Prohibition",
-  "zh": "游说禁令"
- },
- "te_pa_pv_name_pol_3": {
-  "en": "Political Spending Ban",
-  "zh": "政治支出禁令"
- },
- "te_pa_pv_name_proc_1": {
-  "en": "Purveyance Charter",
-  "zh": "供给特许状"
- },
- "te_pa_pv_name_proc_2": {
-  "en": "Standing State Contract",
-  "zh": "长期国家合同"
- },
- "te_pa_pv_name_proc_3": {
-  "en": "Standing Procurement",
-  "zh": "长期采购"
- },
- "te_pa_pv_name_rap_1": {
-  "en": "Redistricting Act",
-  "zh": "选区重划法案"
- },
- "te_pa_pv_name_rap_2": {
+ "te_pa_pv_name_rap": {
   "en": "Reapportionment",
-  "zh": "席位重新分配"
+  "zh": "重新分配议席"
  },
- "te_pa_pv_name_rap_3": {
-  "en": "Electoral Boundary Review",
-  "zh": "选区边界审查"
- },
- "te_pa_pv_name_rcl_1": {
-  "en": "Revenue Recall",
-  "zh": "收入召回"
- },
- "te_pa_pv_name_rcl_2": {
+ "te_pa_pv_name_rcl": {
   "en": "Revenue Clawback",
   "zh": "收入追缴"
  },
- "te_pa_pv_name_rcl_3": {
-  "en": "Fiscal Equalization Clawback",
-  "zh": "财政均衡追缴"
- },
- "te_pa_pv_name_rco_1": {
-  "en": "Local Exemption",
-  "zh": "地方豁免"
- },
- "te_pa_pv_name_rco_2": {
+ "te_pa_pv_name_rco": {
   "en": "Regulatory Carve-Out",
   "zh": "监管豁免"
  },
- "te_pa_pv_name_rco_3": {
-  "en": "Regulatory Opt-Out",
-  "zh": "监管退出权"
- },
- "te_pa_pv_name_rcv_1": {
+ "te_pa_pv_name_rcv": {
   "en": "Direct Rule",
   "zh": "直接统治"
- },
- "te_pa_pv_name_rcv_2": {
-  "en": "Federal Receivership",
-  "zh": "联邦托管"
- },
- "te_pa_pv_name_rcv_3": {
-  "en": "Federal Administration",
-  "zh": "联邦行政管理"
  },
  "te_pa_pv_name_recog": {
   "en": "Legal Recognition",
   "zh": "法律承认"
  },
- "te_pa_pv_name_rsg_1": {
-  "en": "Trade Self-Regulation",
-  "zh": "行业自律"
+ "te_pa_pv_name_rsg": {
+  "en": "Self-Regulation",
+  "zh": "自我监管"
  },
- "te_pa_pv_name_rsg_2": {
-  "en": "Self-Regulatory Body",
-  "zh": "自律机构"
- },
- "te_pa_pv_name_rsg_3": {
-  "en": "Industry Code Authority",
-  "zh": "行业规范管理局"
- },
- "te_pa_pv_name_rsv_1": {
+ "te_pa_pv_name_rsv": {
   "en": "Reserved Seats",
   "zh": "保留席位"
  },
- "te_pa_pv_name_rsv_2": {
-  "en": "Functional Representation",
-  "zh": "职能代表制"
- },
- "te_pa_pv_name_rsv_3": {
-  "en": "Guaranteed Representation",
-  "zh": "保障代表权"
- },
- "te_pa_pv_name_scr_1": {
-  "en": "Foreign Trading License",
-  "zh": "外国贸易许可"
- },
- "te_pa_pv_name_scr_2": {
+ "te_pa_pv_name_scr": {
   "en": "Capital Export Controls",
-  "zh": "资本出口管制"
+  "zh": "资本输出管制"
  },
- "te_pa_pv_name_scr_3": {
-  "en": "Investment Screening",
-  "zh": "投资审查"
- },
- "te_pa_pv_name_seat_1": {
-  "en": "Board of Trade Seat",
-  "zh": "贸易委员会席位"
- },
- "te_pa_pv_name_seat_2": {
-  "en": "Sectoral Advisory Board",
-  "zh": "行业咨询委员会"
- },
- "te_pa_pv_name_seat_3": {
-  "en": "Policy Council Seat",
-  "zh": "政策理事会席位"
+ "te_pa_pv_name_seat": {
+  "en": "Council Seat",
+  "zh": "理事会席位"
  },
  "te_pa_pv_name_sez_1": {
   "en": "Free Port Charter",
@@ -52263,117 +52175,45 @@
   "en": "Special Economic Zone",
   "zh": "经济特区"
  },
- "te_pa_pv_name_sez_3": {
-  "en": "Enterprise Zone",
-  "zh": "企业区"
- },
- "te_pa_pv_name_stf_1": {
-  "en": "Special Investigations Bureau",
-  "zh": "特别调查局"
- },
- "te_pa_pv_name_stf_2": {
+ "te_pa_pv_name_stf": {
   "en": "Special Task Force",
   "zh": "特别工作组"
  },
- "te_pa_pv_name_stf_3": {
-  "en": "Joint Organized Crime Task Force",
-  "zh": "联合有组织犯罪专案组"
- },
- "te_pa_pv_name_tax_1": {
-  "en": "Exemption from Duties",
-  "zh": "关税豁免"
- },
- "te_pa_pv_name_tax_2": {
-  "en": "Tax Abatement Agreement",
-  "zh": "减税协议"
- },
- "te_pa_pv_name_tax_3": {
-  "en": "Preferential Tax Ruling",
-  "zh": "优惠税务裁定"
+ "te_pa_pv_name_tax": {
+  "en": "Tax Exemption",
+  "zh": "免税"
  },
  "te_pa_pv_name_thr_1": {
-  "en": "Stamp-Duty Harassment",
-  "zh": "印花税刁难"
+  "en": "Press Harassment",
+  "zh": "报刊刁难"
  },
  "te_pa_pv_name_thr_2": {
-  "en": "Broadcast Exclusion",
-  "zh": "广播排除"
+  "en": "Media Blackout",
+  "zh": "媒体封锁"
  },
- "te_pa_pv_name_thr_3": {
-  "en": "Shadow-Banning",
-  "zh": "影子封禁"
- },
- "te_pa_pv_name_trc_1": {
-  "en": "Looking the Other Way",
-  "zh": "睁一只眼闭一只眼"
- },
- "te_pa_pv_name_trc_2": {
+ "te_pa_pv_name_trc": {
   "en": "Informal Truce",
   "zh": "非正式停战"
  },
- "te_pa_pv_name_trc_3": {
-  "en": "Quiet Accord",
-  "zh": "默契协议"
- },
- "te_pa_pv_name_ufm_1": {
-  "en": "Unfunded Obligations",
-  "zh": "无资金义务"
- },
- "te_pa_pv_name_ufm_2": {
+ "te_pa_pv_name_ufm": {
   "en": "Unfunded Mandates",
   "zh": "无经费授权"
  },
- "te_pa_pv_name_ufm_3": {
-  "en": "Unfunded Mandates",
-  "zh": "无经费授权"
+ "te_pa_pv_name_util": {
+  "en": "Public Utility Order",
+  "zh": "公共事业令"
  },
- "te_pa_pv_name_util_1": {
-  "en": "Common Carrier Obligation",
-  "zh": "公共承运人义务"
- },
- "te_pa_pv_name_util_2": {
-  "en": "Public Utility Rate Order",
-  "zh": "公共事业费率令"
- },
- "te_pa_pv_name_util_3": {
-  "en": "Universal Service Mandate",
-  "zh": "普遍服务授权"
- },
- "te_pa_pv_name_veto_1": {
-  "en": "Provincial Veto",
-  "zh": "省级否决权"
- },
- "te_pa_pv_name_veto_2": {
-  "en": "Upper-House Veto",
-  "zh": "上议院否决权"
- },
- "te_pa_pv_name_veto_3": {
+ "te_pa_pv_name_veto": {
   "en": "Regional Veto",
   "zh": "地区否决权"
  },
- "te_pa_pv_name_vic_1": {
-  "en": "Tolerated Vice Quarter",
-  "zh": "容忍的恶习街区"
- },
- "te_pa_pv_name_vic_2": {
+ "te_pa_pv_name_vic": {
   "en": "Tolerated Vice Districts",
   "zh": "容忍的恶习区"
  },
- "te_pa_pv_name_vic_3": {
-  "en": "Red-Light Zoning",
-  "zh": "红灯区规划"
- },
- "te_pa_pv_name_wit_1": {
-  "en": "Crown Witness Protection",
-  "zh": "王室证人保护"
- },
- "te_pa_pv_name_wit_2": {
+ "te_pa_pv_name_wit": {
   "en": "Witness Protection",
   "zh": "证人保护"
- },
- "te_pa_pv_name_wit_3": {
-  "en": "Witness Security Program",
-  "zh": "证人安全计划"
  },
  "te_pa_pv_neu_imp_btn": {
   "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]",
@@ -52732,8 +52572,8 @@
   "zh": "该集团对政府给予某些民间势力的授权心怀不满，每一单位授权权重带来一点怨恨，直至授权终止。"
  },
  "te_pa_pv_revoke_cost_tt": {
-  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "zh": "其[concept_te_pa_grievance]上升，其好感下降，幅度为上方所示的撤销代价；该代价会随其持有这项特权的年数以及其他特权的多少而增长。"
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "zh": "其[concept_te_pa_grievance]上升，其好感下降，幅度为上方所示的撤销代价；该代价会随其持有这项特权的年数以及其他特权的多少而增长。无力支付的好感会转为不满，每缺一点为#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!。"
  },
  "te_pa_pv_role_1_l": {
   "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_1')]",
@@ -53107,17 +52947,13 @@
   "en": ", from earlier money, which is fading: its money goes elsewhere now",
   "zh": "，来自早先的资金，且正在消退：它的资金如今流向别处"
  },
- "te_pa_pvg_acc_ceil": {
-  "en": "Bought Officials ceiling",
-  "zh": "被收买的官员上限"
+ "te_pa_pvg_abroad": {
+  "en": "abroad",
+  "zh": "在海外"
  },
  "te_pa_pvg_acc_ex": {
   "en": "Its Exposure",
   "zh": "其暴露度"
- },
- "te_pa_pvg_adm_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "zh": "[Concept('concept_te_pa_open_body','公开团体')]上限"
  },
  "te_pa_pvg_adm_conn": {
   "en": "Connections a year",
@@ -53155,10 +52991,6 @@
   "en": "The Connections Money Laundering earns it, as a share of what it would earn.",
   "zh": "洗钱为其带来的人脉，以占其本可获得人脉的比例计。"
  },
- "te_pa_pvg_aml_ceil": {
-  "en": "Pipeline ceiling",
-  "zh": "走私渠道上限"
- },
  "te_pa_pvg_aml_income": {
   "en": "Its income",
   "zh": "其收入"
@@ -53178,10 +53010,6 @@
  "te_pa_pvg_aml_launder_v": {
   "en": "#P None#!",
   "zh": "#P 无#!"
- },
- "te_pa_pvg_apg_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "zh": "[concept_te_pa_rb_admin]上限"
  },
  "te_pa_pvg_apg_coop": {
   "en": "Cooperation",
@@ -53211,10 +53039,6 @@
   "en": "None until Armed, then Unlocated",
   "zh": "武装阶段前无，此后为未定位"
  },
- "te_pa_pvg_asm_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "zh": "[Concept('concept_te_pa_open_body','公开团体')]上限"
- },
  "te_pa_pvg_asm_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_asm_ceiling')|0]#! lower",
   "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_asm_ceiling')|0]#!"
@@ -53234,6 +53058,10 @@
  "te_pa_pvg_at_15": {
   "en": "at fifteen years",
   "zh": "十五年时"
+ },
+ "te_pa_pvg_at_most": {
+  "en": "at most",
+  "zh": "至多"
  },
  "te_pa_pvg_axis_auth": {
   "en": "authority",
@@ -53307,9 +53135,9 @@
   "en": "Met, adds no Regional Leverage",
   "zh": "达成时不增加地区杠杆"
  },
- "te_pa_pvg_blk_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "zh": "[concept_te_pa_rb_devboard]上限"
+ "te_pa_pvg_blocked": {
+  "en": "Blocked",
+  "zh": "被阻止"
  },
  "te_pa_pvg_bmil_tt": {
   "en": "The organization's [Concept('concept_te_pa_militancy','militancy')] rises with its [concept_te_pa_pv_burden]. The first figure is today's, and the second is the figure with this liability imposed.",
@@ -53326,6 +53154,10 @@
  "te_pa_pvg_burden_tt": {
   "en": "The summed weight of the liabilities imposed on the actor against its will. The first figure is today's, and the second is the figure with this one imposed.",
   "zh": "违背势力意愿强加给它的各项责任的权重总和。第一个数字为当前值，第二个数字为强加此项责任后的数值。"
+ },
+ "te_pa_pvg_by_agreement": {
+  "en": "by agreement",
+  "zh": "经同意"
  },
  "te_pa_pvg_cancel": {
   "en": "Cancel",
@@ -53415,10 +53247,6 @@
   "en": "$ig_petty_bourgeoisie$, #R -2#! approval, fading",
   "zh": "$ig_petty_bourgeoisie$，支持度#R -2#!，逐渐消退"
  },
- "te_pa_pvg_cor_ceil": {
-  "en": "Pipeline ceiling",
-  "zh": "走私渠道上限"
- },
  "te_pa_pvg_covert_no": {
   "en": "Open",
   "zh": "公开"
@@ -53446,10 +53274,6 @@
  "te_pa_pvg_csp_shield_tt": {
   "en": "How much its Bought Officials and Connections still shield it from Prosecute.",
   "zh": "其被收买的官员和人脉仍能在多大程度上使其免受起诉。"
- },
- "te_pa_pvg_cus_ceil": {
-  "en": "Pipeline ceiling",
-  "zh": "走私渠道上限"
  },
  "te_pa_pvg_cus_ports": {
   "en": "Ports in its coastal states",
@@ -53479,17 +53303,13 @@
   "en": "Not open to us",
   "zh": "我们无法对其采取行动"
  },
- "te_pa_pvg_dep_others": {
-  "en": "Other organizations",
-  "zh": "其他组织"
- },
- "te_pa_pvg_dep_others_tt": {
+ "te_pa_pvg_dep_oceil_cells_tt": {
   "en": "Every other organization in the country, of any interest group, has its cells' and armed wing's ceilings this much lower while the auxiliaries patrol.",
-  "zh": "辅警巡逻期间，国内所有其他组织（无论属于哪个利益集团）的秘密网络和武装派别上限都会降低这么多。"
+  "zh": "辅警巡逻期间，国内其他每个组织，无论属于哪个利益集团，其秘密网络和武装派别的上限都会降低这么多。"
  },
- "te_pa_pvg_dep_others_v": {
-  "en": "Cells and armed wing #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#!",
-  "zh": "秘密网络与武装派别#N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#!"
+ "te_pa_pvg_dep_open": {
+  "en": "Open at any stage",
+  "zh": "任何阶段均可"
  },
  "te_pa_pvg_dna_conn": {
   "en": "Its Connections a year",
@@ -53511,10 +53331,6 @@
   "en": "after fifteen years of [concept_te_pa_pv_tenure]. The first figure is today's [concept_te_pa_pv_entr], and the second is the figure with this privilege in force.",
   "zh": "（[concept_te_pa_pv_tenure]满十五年之后）。第一个数字为当前的[concept_te_pa_pv_entr]，第二个数字为此项特权生效后的数值。"
  },
- "te_pa_pvg_excl_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "zh": "[Concept('concept_te_pa_open_body','公开团体')]上限"
- },
  "te_pa_pvg_excl_ceil_tt": {
   "en": "As its group's one body, the organization can grow this much stronger in the open.",
   "zh": "作为其集团的唯一团体，该组织在公开场合可以壮大这么多。"
@@ -53531,17 +53347,13 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower",
   "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#!"
  },
- "te_pa_pvg_excl_rivals": {
-  "en": "Its group's other organizations",
-  "zh": "其集团的其他组织"
- },
- "te_pa_pvg_excl_rivals_tt": {
+ "te_pa_pvg_excl_rceil_tt": {
   "en": "Every other organization backing its interest group has its open body's ceiling this much lower, and we can't recognize any of them while the grant holds.",
-  "zh": "支持其利益集团的所有其他组织，其公开团体的上限都会降低这么多，且授权持续期间我们无法承认其中任何一个。"
+  "zh": "在该授予生效期间，每个支持其利益集团的其他组织，其公开团体的上限都会降低这么多，我们也无法承认其中任何一个。"
  },
- "te_pa_pvg_excl_rivals_v": {
-  "en": "Ceilings #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#!, never recognized",
-  "zh": "上限#N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#!，永不承认"
+ "te_pa_pvg_excl_rrecog": {
+  "en": "Rivals' recognition",
+  "zh": "对手的承认"
  },
  "te_pa_pvg_ext_bold_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_ext_points')|0]#! higher",
@@ -53554,10 +53366,6 @@
  "te_pa_pvg_ext_cap_v": {
   "en": "#P +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! over its size's limit",
   "zh": "比其规模上限多#P +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#!"
- },
- "te_pa_pvg_ext_ceil": {
-  "en": "Concession ceilings",
-  "zh": "特许权上限"
  },
  "te_pa_pvg_ext_ceil_tt": {
   "en": "Each of its concessions abroad can grow this much stronger.",
@@ -53586,10 +53394,6 @@
  "te_pa_pvg_fis_aim_v": {
   "en": "Met, adds no Regional Leverage",
   "zh": "达成时不增加地区杠杆"
- },
- "te_pa_pvg_fis_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "zh": "[concept_te_pa_rb_admin]上限"
  },
  "te_pa_pvg_fis_tax": {
   "en": "Tax capacity in its states",
@@ -53634,10 +53438,6 @@
  "te_pa_pvg_fund_pay_v": {
   "en": "Half its dues again",
   "zh": "再加其会费的一半"
- },
- "te_pa_pvg_gfd_ceil": {
-  "en": "[concept_te_pa_rb_guard] ceiling",
-  "zh": "[concept_te_pa_rb_guard]上限"
  },
  "te_pa_pvg_gfd_enf": {
   "en": "Federal Enforcement",
@@ -53699,10 +53499,6 @@
   "en": "Met, adds no Regional Leverage",
   "zh": "达成时不增加地区杠杆"
  },
- "te_pa_pvg_hrc_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "zh": "[concept_te_pa_rb_admin]上限"
- },
  "te_pa_pvg_hrc_lobby": {
   "en": "Under a unitary law",
   "zh": "单一制法律下"
@@ -53715,10 +53511,6 @@
   "en": "Administration and relief",
   "zh": "行政机构与缓解"
  },
- "te_pa_pvg_icp_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "zh": "[concept_te_pa_rb_devboard]上限"
- },
  "te_pa_pvg_imp_appr_firm_on": {
   "en": "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#! from the [ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter.GetInterestGroup.GetName] for five years",
   "zh": "五年内来自[ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter.GetInterestGroup.GetName]的支持度#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#!"
@@ -53726,6 +53518,14 @@
  "te_pa_pvg_imp_appr_firm_tt": {
   "en": "Moving against a firm the public thinks well of costs us the approval of its executive's interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to the firm's Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. Some people at its seat also turn radical. At or below that Standing the public dislikes the firm, so no group objects and the seat gains loyalists instead.",
   "zh": "对付一家深得公众好感的企业，会使我们在五年内失去其执行官所属利益集团的支持度。代价最多为#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#!点，与该企业声望超过#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!的部分成比例。其所在地的部分民众也会变得激进。声望等于或低于该水平时，公众厌恶该企业，因此没有集团反对，该地区反而会获得效忠派。"
+ },
+ "te_pa_pvg_imp_appr_noexec": {
+  "en": "None, with no executive",
+  "zh": "无，因其没有执行官"
+ },
+ "te_pa_pvg_imp_appr_noig": {
+  "en": "None, as it speaks for no interest group",
+  "zh": "无，因其不代表任何利益集团"
  },
  "te_pa_pvg_imp_appr_off": {
   "en": "None, at its Standing",
@@ -53736,8 +53536,8 @@
   "zh": "五年内来自[ScriptContainer.MakeScope.Var('te_pa_r_ma_ig').GetInterestGroup.GetName]的支持度#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#!"
  },
  "te_pa_pvg_imp_appr_org_tt": {
-  "en": "Moving against an organization the public thinks well of costs us the approval of its own interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to its Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. At or below that Standing no group objects.",
-  "zh": "对付一个深得公众好感的组织，会使我们在五年内失去其所属利益集团的支持度。代价最多为#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#!点，与其声望超过#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!的部分成比例。声望等于或低于该水平时，没有集团反对。"
+  "en": "Moving against an organization the public thinks well of costs us the approval of its own interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to its Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. At or below that Standing no group objects, and none does while its movement influences no interest group.",
+  "zh": "对付一个深得公众好感的组织，会使我们在五年内失去其所属利益集团的支持度。代价最多为#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#!点，与其声望超过#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!的部分成比例。声望等于或低于该水平时，没有集团反对；其运动不影响任何利益集团时，同样没有集团反对。"
  },
  "te_pa_pvg_imp_once_bloc_tt": {
   "en": "Imposed against its will, the liability raises the bloc's Grievance and costs Favor with it. The button's hover lists each cost.",
@@ -53803,14 +53603,6 @@
   "en": "None",
   "zh": "无"
  },
- "te_pa_pvg_ip_ceil": {
-  "en": "Laboratory and cartel ceilings",
-  "zh": "实验室与卡特尔上限"
- },
- "te_pa_pvg_ip_ceil_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_ceiling')|0]#! lower",
-  "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_ceiling')|0]#!"
- },
  "te_pa_pvg_ip_lab": {
   "en": "Its [Concept('concept_te_pa_laboratory','laboratory')]",
   "zh": "其[Concept('concept_te_pa_laboratory','实验室')]"
@@ -53840,8 +53632,8 @@
   "zh": "支持度"
  },
  "te_pa_pvg_l_bgriev": {
-  "en": "Grievance a year from Burden",
-  "zh": "负担每年带来的不满"
+  "en": "[concept_te_pa_grievance] a year from Burden",
+  "zh": "每年来自负担的[concept_te_pa_grievance]"
  },
  "te_pa_pvg_l_bmil": {
   "en": "[Concept('concept_te_pa_militancy','Militancy')] from Burden",
@@ -53851,6 +53643,10 @@
   "en": "[concept_te_pa_boldness] from Entrenchment",
   "zh": "来自稳固地位的[concept_te_pa_boldness]"
  },
+ "te_pa_pvg_l_ceil": {
+  "en": "Ceilings",
+  "zh": "上限"
+ },
  "te_pa_pvg_l_favor": {
   "en": "Favor",
   "zh": "好感"
@@ -53858,6 +53654,10 @@
  "te_pa_pvg_l_gives_bur": {
   "en": "Gives",
   "zh": "提供"
+ },
+ "te_pa_pvg_l_goal": {
+  "en": "Goal pressure",
+  "zh": "目标压力"
  },
  "te_pa_pvg_l_held": {
   "en": "Years held",
@@ -53871,6 +53671,10 @@
   "en": "Favor a year",
   "zh": "每年好感"
  },
+ "te_pa_pvg_l_oceil": {
+  "en": "Others' ceilings",
+  "zh": "他者的上限"
+ },
  "te_pa_pvg_l_once": {
   "en": "At once",
   "zh": "立即"
@@ -53878,6 +53682,10 @@
  "te_pa_pvg_l_part": {
   "en": "Its part of [concept_te_pa_pv_entr]",
   "zh": "其在[concept_te_pa_pv_entr]中的份额"
+ },
+ "te_pa_pvg_l_rceil": {
+  "en": "Rivals' ceilings",
+  "zh": "对手的上限"
  },
  "te_pa_pvg_l_resent": {
   "en": "Resented by",
@@ -53898,6 +53706,10 @@
  "te_pa_pvg_l_rv_now": {
   "en": "Revoke cost",
   "zh": "撤销的代价"
+ },
+ "te_pa_pvg_l_upk": {
+  "en": "Upkeep",
+  "zh": "维护费"
  },
  "te_pa_pvg_l_upk_auth": {
   "en": "Upkeep",
@@ -54023,14 +53835,6 @@
   "en": "A cooperative bloc's State Guard damps the turmoil in its states. Under the bloc's own police it damps it more.",
   "zh": "合作的地区集团的州卫队会平息其各地区的动乱。在该集团自己的警察之下，平息得更多。"
  },
- "te_pa_pvg_lpc_ceil": {
-  "en": "[concept_te_pa_rb_guard] ceiling",
-  "zh": "[concept_te_pa_rb_guard]上限"
- },
- "te_pa_pvg_mch_ceil": {
-  "en": "Bought Officials ceiling",
-  "zh": "被收买的官员上限"
- },
  "te_pa_pvg_mch_legit": {
   "en": "Legitimacy",
   "zh": "合法性"
@@ -54042,10 +53846,6 @@
  "te_pa_pvg_mch_legit_v": {
   "en": "#P +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mch_legit')|0]#! at most",
   "zh": "至多#P +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mch_legit')|0]#!"
- },
- "te_pa_pvg_mcr_ceil": {
-  "en": "Enforcers ceiling",
-  "zh": "打手上限"
  },
  "te_pa_pvg_mcr_heat": {
   "en": "Heat's target",
@@ -54083,10 +53883,6 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! higher",
   "zh": "高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#!"
  },
- "te_pa_pvg_min_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "zh": "[concept_te_pa_rb_caucus]上限"
- },
  "te_pa_pvg_min_coop": {
   "en": "Cooperation",
   "zh": "合作"
@@ -54114,6 +53910,22 @@
  "te_pa_pvg_mus_unions_tt": {
   "en": "Its toughs break strikes, which weakens the unions in our politics.",
   "zh": "其打手破坏罢工，从而削弱了工会在我国政坛的地位。"
+ },
+ "te_pa_pvg_n_enforcers": {
+  "en": "Enforcers",
+  "zh": "执行者"
+ },
+ "te_pa_pvg_n_officials": {
+  "en": "Bought Officials",
+  "zh": "被收买官员"
+ },
+ "te_pa_pvg_n_pipeline": {
+  "en": "Pipeline",
+  "zh": "走私渠道"
+ },
+ "te_pa_pvg_n_rackets": {
+  "en": "Rackets",
+  "zh": "勒索业务"
  },
  "te_pa_pvg_neg_burden_tt": {
   "en": "An agreed liability adds nothing to the [concept_te_pa_pv_burden].",
@@ -54166,14 +53978,6 @@
  "te_pa_pvg_over_v": {
   "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] times size or more",
   "zh": "是，当[concept_te_pa_pv_entr]乘以规模达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!或更高时"
- },
- "te_pa_pvg_ovo_cells": {
-  "en": "[Concept('concept_te_pa_cells','Cells')] ceiling",
-  "zh": "[Concept('concept_te_pa_cells','秘密网络')]上限"
- },
- "te_pa_pvg_ovo_cells_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower",
-  "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#!"
  },
  "te_pa_pvg_ovo_covert": {
   "en": "Under our laws",
@@ -54231,25 +54035,9 @@
   "en": "The chance of exposure builds to its full size",
   "zh": "暴露几率逐步增至全额"
  },
- "te_pa_pvg_ovs_reg": {
-  "en": "[Concept('concept_te_pa_regulator','Captured regulator')] ceiling",
-  "zh": "[Concept('concept_te_pa_regulator','被俘获的监管机构')]上限"
- },
- "te_pa_pvg_ovs_reg_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower",
-  "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#!"
- },
- "te_pa_pvg_pat_ceil": {
-  "en": "Ceilings",
-  "zh": "上限"
- },
- "te_pa_pvg_pat_ceil_tt": {
+ "te_pa_pvg_pat_ceil_open_tt": {
   "en": "Its [Concept('concept_te_pa_open_body','open body')] can grow larger, while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.",
   "zh": "其[Concept('concept_te_pa_open_body','公开团体')]可以壮大，而其[Concept('concept_te_pa_cells','秘密网络')]和[Concept('concept_te_pa_armed_wing','武装派别')]会萎缩。"
- },
- "te_pa_pvg_pat_ceil_v": {
-  "en": "Open body #P +10#!, cells and armed wing #P -10#!",
-  "zh": "公开团体#P +10#!，秘密网络与武装派别#P -10#!"
  },
  "te_pa_pvg_pat_conn": {
   "en": "Connections a year",
@@ -54287,10 +54075,6 @@
   "en": "Shut out",
   "zh": "被排除在外"
  },
- "te_pa_pvg_pol_law_v": {
-  "en": "Pressed half as hard",
-  "zh": "推动力减半"
- },
  "te_pa_pvg_pol_money": {
   "en": "Campaign money",
   "zh": "竞选资金"
@@ -54311,29 +54095,13 @@
   "en": "None",
   "zh": "无"
  },
- "te_pa_pvg_proc_goals": {
-  "en": "[concept_te_pa_goal_survival] and [concept_te_pa_goal_market]",
-  "zh": "[concept_te_pa_goal_survival]和[concept_te_pa_goal_market]"
- },
- "te_pa_pvg_proc_goals_tt": {
+ "te_pa_pvg_proc_goal_surv_tt": {
   "en": "With the state as an assured buyer, the firm presses half as hard for these goals. The payments follow the firm's share of the country's buildings, and they are held to 0.25% of GDP a year.",
-  "zh": "有国家作为稳定的买家，该企业对这些目标的推动力减半。付款金额取决于该企业在全国建筑中所占的份额，每年不超过GDP的0.25%。"
- },
- "te_pa_pvg_proc_goals_v": {
-  "en": "Pressed half as hard",
-  "zh": "推动力减半"
- },
- "te_pa_pvg_rap_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "zh": "[concept_te_pa_rb_caucus]上限"
+  "zh": "有国家作为稳定的买家，企业对这些目标施压的力度减半。款项依企业在全国建筑中所占的份额而定，每年被限制在GDP的0.25%以内。"
  },
  "te_pa_pvg_rap_lev_tt": {
   "en": "Fewer seats are less weight to throw against the capital, so its Regional Leverage is lower while it holds.",
   "zh": "席位减少，对抗首都的分量随之减轻，因此生效期间其地区杠杆更低。"
- },
- "te_pa_pvg_rcl_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "zh": "[concept_te_pa_rb_admin]上限"
  },
  "te_pa_pvg_rcl_tax": {
   "en": "Tax capacity in its states",
@@ -54351,9 +54119,9 @@
   "en": "Met, adds no Regional Leverage",
   "zh": "达成时不增加地区杠杆"
  },
- "te_pa_pvg_rco_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "zh": "[concept_te_pa_rb_admin]上限"
+ "te_pa_pvg_rcv_ends": {
+  "en": "and one running ends",
+  "zh": "且有一项运行中的随之终止"
  },
  "te_pa_pvg_rcv_hold": {
   "en": "Its holdings",
@@ -54378,10 +54146,6 @@
  "te_pa_pvg_rcv_mr_v": {
   "en": "Ended, cannot begin",
   "zh": "已终止，无法发起"
- },
- "te_pa_pvg_recog_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "zh": "[Concept('concept_te_pa_open_body','公开团体')]上限"
  },
  "te_pa_pvg_recog_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_org_recog')|0]#! higher",
@@ -54447,13 +54211,9 @@
   "en": "Not open to us",
   "zh": "我们无法对其采取行动"
  },
- "te_pa_pvg_rsg_reg": {
-  "en": "[Concept('concept_te_pa_regulator','Captured regulator')] ceiling",
-  "zh": "[Concept('concept_te_pa_regulator','被俘获的监管机构')]上限"
- },
- "te_pa_pvg_rsg_reg_tt": {
+ "te_pa_pvg_rsg_ceil_tt": {
   "en": "With the industry writing its own rules, the firm's hold on the regulator can grow this much larger.",
-  "zh": "行业自行制定规则，该企业对监管机构的控制可以增强这么多。"
+  "zh": "行业自行制定规则后，企业对监管机构的掌控可以增长这么多。"
  },
  "te_pa_pvg_rsv_clout": {
   "en": "Its interest group's clout",
@@ -54484,16 +54244,8 @@
   "zh": "十五年后："
  },
  "te_pa_pvg_rv_tt": {
-  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. The figure for fifteen years assumes nothing else changes.",
-  "zh": "撤销特权会使该势力的不满上升、好感下降，其执行官所属利益集团对我们的支持度也会在五年内降低。该代价在[concept_te_pa_pv_tenure]满十五年时翻倍，并随该势力的其他特权增多而上升。[concept_te_pa_pv_entitled]的企业还会额外产生相当于其[concept_te_pa_pv_entr]一半的不满。十五年后的数字假定其他条件不变。"
- },
- "te_pa_pvg_scr_abroad_v": {
-  "en": "Pressed half as hard",
-  "zh": "推动力减半"
- },
- "te_pa_pvg_scr_ceil": {
-  "en": "Concession ceilings",
-  "zh": "特许权上限"
+  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. Favor it can't pay becomes Grievance, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! a point. The figure for fifteen years assumes nothing else changes.",
+  "zh": "撤销特权会使该势力的不满上升、好感下降，其执行官所属利益集团对我们的支持度也会在五年内降低。该代价在[concept_te_pa_pv_tenure]满十五年时翻倍，并随该势力的其他特权增多而上升。[concept_te_pa_pv_entitled]的企业还会额外产生相当于其[concept_te_pa_pv_entr]一半的不满。无力支付的好感会转为不满，每一点为#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!。十五年后的数字假定其他条件不变。"
  },
  "te_pa_pvg_scr_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_scr_cn_ceiling')|0]#! lower",
@@ -54511,25 +54263,17 @@
   "en": "None",
   "zh": "无"
  },
- "te_pa_pvg_seat_ceil": {
-  "en": "Press and foundation ceilings",
-  "zh": "媒体与基金会上限"
- },
- "te_pa_pvg_seat_ceil_tt": {
+ "te_pa_pvg_seat_ceil_press_tt": {
   "en": "Its [Concept('concept_te_pa_press','press')] and [Concept('concept_te_pa_foundation','foundation')] can grow this much larger.",
-  "zh": "其[Concept('concept_te_pa_press','媒体')]和[Concept('concept_te_pa_foundation','基金会')]可以壮大这么多。"
+  "zh": "其[Concept('concept_te_pa_press','报刊')]和[Concept('concept_te_pa_foundation','基金会')]可以壮大这么多。"
  },
  "te_pa_pvg_seat_conn": {
   "en": "Connections a year",
   "zh": "每年人脉"
  },
- "te_pa_pvg_seat_law_tt": {
+ "te_pa_pvg_seat_goal_law_tt": {
   "en": "With a seat where laws are made, the firm presses 25% less hard for the laws it wants.",
-  "zh": "有了参与立法的席位，该企业对其所求法律的推动力减弱25%。"
- },
- "te_pa_pvg_seat_law_v": {
-  "en": "Pressed 25% less",
-  "zh": "推动力减弱25%"
+  "zh": "在制定法律的场所占有一席之后，企业对其想要的法律施压的力度减少25%。"
  },
  "te_pa_pvg_sez_aim": {
   "en": "Regional Development aim",
@@ -54546,10 +54290,6 @@
  "te_pa_pvg_sez_build_tt": {
   "en": "Investors build faster where the rules are easier, in every member state of the bloc.",
   "zh": "在规则更宽松的地方，投资者建造得更快，该集团的每个成员地区均是如此。"
- },
- "te_pa_pvg_sez_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "zh": "[concept_te_pa_rb_devboard]上限"
  },
  "te_pa_pvg_side_liab_bloc": {
   "en": "A liability on #b [ScriptContainer.GetCustom('te_pa_ca_name')]#!.",
@@ -54599,6 +54339,10 @@
   "en": "Its Exposure",
   "zh": "其暴露度"
  },
+ "te_pa_pvg_tax_funds": {
+  "en": "[concept_te_pa_funds] growth",
+  "zh": "[concept_te_pa_funds]增长"
+ },
  "te_pa_pvg_tax_funds_tt": {
   "en": "The treasury pays the firm #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#! of what it keeps back from its earnings, each week, and the money reaches its Funds each quarter as state payments. The payments above are what it pays now.",
   "zh": "国库每周向该企业支付其从收入中留存部分的#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#!，这笔钱每季度作为国家付款汇入其资金。上方所示的付款是它目前所获得的金额。"
@@ -54627,10 +54371,6 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! slower",
   "zh": "慢#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#!"
  },
- "te_pa_pvg_thr_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "zh": "[Concept('concept_te_pa_open_body','公开团体')]上限"
- },
  "te_pa_pvg_thr_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#! lower",
   "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#!"
@@ -54654,10 +54394,6 @@
  "te_pa_pvg_title": {
   "en": "Privileges and Liabilities",
   "zh": "特权与责任"
- },
- "te_pa_pvg_trc_ceil": {
-  "en": "Rackets ceiling",
-  "zh": "非法产业上限"
  },
  "te_pa_pvg_trc_heat": {
   "en": "Heat's target",
@@ -54727,29 +54463,13 @@
   "en": "and our laws multiply it by",
   "zh": "且我国法律将其乘以"
  },
- "te_pa_pvg_util_cartel": {
-  "en": "Cartel ceiling",
-  "zh": "卡特尔上限"
- },
- "te_pa_pvg_util_cartel_tt": {
+ "te_pa_pvg_util_ceil_tt": {
   "en": "However the other terms add up, the firm's cartel can grow no stronger than this.",
-  "zh": "无论其他条款加起来如何，该企业的卡特尔都不能比这更强。"
+  "zh": "无论其他各项如何相加，企业的卡特尔都不能强于这一水平。"
  },
- "te_pa_pvg_util_cartel_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_util_cartel_cap')|0]#! at most",
-  "zh": "至多#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_util_cartel_cap')|0]#!"
- },
- "te_pa_pvg_util_dom_v": {
-  "en": "Pressed half as hard",
-  "zh": "推动力减半"
- },
- "te_pa_pvg_util_surv_tt": {
+ "te_pa_pvg_util_goal_surv_tt": {
   "en": "Only by agreement: with a fair return assured, the firm fears failure half as much.",
-  "zh": "仅限协商一致时：有了合理回报的保障，该企业对失败的恐惧减半。"
- },
- "te_pa_pvg_util_surv_v": {
-  "en": "Pressed half as hard, by agreement",
-  "zh": "推动力减半，仅限协商一致"
+  "zh": "仅限经同意时：在公平回报有保证的情况下，企业对失败的担忧减半。"
  },
  "te_pa_pvg_veto_aim": {
   "en": "Jurisdictional Autonomy aim",
@@ -54758,10 +54478,6 @@
  "te_pa_pvg_veto_aim_v": {
   "en": "Met, adds no Regional Leverage",
   "zh": "达成时不增加地区杠杆"
- },
- "te_pa_pvg_veto_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "zh": "[concept_te_pa_rb_caucus]上限"
  },
  "te_pa_pvg_veto_lev_tt": {
   "en": "A veto is power the bloc can use against the capital, so it adds to the bloc's Regional Leverage while it holds.",
@@ -54888,8 +54604,8 @@
   "zh": "企业最多可接手#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_max')|0]#!个"
  },
  "te_pa_pz_amt_tt": {
-  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by five, Ctrl-click to go to the fewest or the most.",
-  "zh": "#b 等级#!\\n要移交多少等级。按住Shift点击每次改变五个，按住Ctrl点击直接跳到最少或最多。"
+  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by ten, Alt-click by a hundred, Ctrl-click to go to the fewest or the most.",
+  "zh": "#b 等级#!\\n要移交多少等级。按住Shift点击每次改变十个，按住Alt点击每次改变一百个，按住Ctrl点击直接跳到最少或最多。"
  },
  "te_pa_pz_cf_disc": {
   "en": "Sell [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] at a discount for @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!, and the firm earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor].",
@@ -54964,8 +54680,8 @@
   "zh": "$law_cooperative_ownership$下不可进行，该法律会将私人持有的资产集体化。"
  },
  "te_pa_pz_less_btn_tt": {
-  "en": "#b Fewer Levels#!\\nShift-click: five fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
-  "zh": "#b 减少等级#!\\n按住Shift点击：减少五个。按住Ctrl点击：减到一个。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+  "en": "#b Fewer Levels#!\\nShift-click: ten fewer. Alt-click: a hundred fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
+  "zh": "#b 减少等级#!\\n按住Shift点击：减少十个。按住Alt点击：减少一百个。按住Ctrl点击：减到一个。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
  },
  "te_pa_pz_line_tt": {
   "en": "#b [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!\\nOur government owns #v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! of its #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! levels. A level sells for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]#!, what private investors would pay to privatize it.\\n[GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]",
@@ -54988,8 +54704,8 @@
   "zh": "出售"
  },
  "te_pa_pz_more_btn_tt": {
-  "en": "#b More Levels#!\\nShift-click: five more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
-  "zh": "#b 增加等级#!\\n按住Shift点击：增加五个。按住Ctrl点击：增至企业可接手的最大数量。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+  "en": "#b More Levels#!\\nShift-click: ten more. Alt-click: a hundred more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
+  "zh": "#b 增加等级#!\\n按住Shift点击：增加十个。按住Alt点击：增加一百个。按住Ctrl点击：增至企业可接手的最大数量。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
  },
  "te_pa_pz_more_tt": {
   "en": "The firm can take another level on these terms.",
@@ -55914,6 +55630,10 @@
  "te_pa_sum_cartel_card": {
   "en": "Its card under Holdings gives its ceiling, upkeep and where its strength is heading, and the state's actions against it.",
   "zh": "“资产”下的卡片列出它的上限、维持费、实力走向，以及国家对它采取的行动。"
+ },
+ "te_pa_sum_cartel_ceil": {
+  "en": "$te_pa_holding_cartel$: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil')|0]#!",
+  "zh": "$te_pa_holding_cartel$：#v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!，上限为#v [ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil')|0]#!"
  },
  "te_pa_sum_cartel_none": {
   "en": "$te_pa_holding_cartel$: None",
@@ -57656,8 +57376,8 @@
   "zh": "该集团获得[concept_te_pa_pv_rco]。"
  },
  "te_rb_pv_revoke_cost_tt": {
-  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "zh": "其[concept_te_pa_grievance]上升，其好感下降，幅度为上方所示的撤销代价；该代价会随其持有这项特权的年数以及其他特权的多少而增长。"
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "zh": "其[concept_te_pa_grievance]上升，其好感下降，幅度为上方所示的撤销代价；该代价会随其持有这项特权的年数以及其他特权的多少而增长。无力支付的好感会转为不满，每缺一点为#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!。"
  },
  "te_rb_pv_sez_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_sez')]",
@@ -60328,8 +60048,8 @@
   "zh": "联合国国际秩序"
  },
  "un_hist_chart_auth_legend": {
-  "en": "#lore 0-100, one bar a year#!",
-  "zh": "#lore 0-100，每年一根柱#!"
+  "en": "#lore 0-100, one bar a year.#!",
+  "zh": "#lore 0-100，每年一根柱。#!"
  },
  "un_hist_chart_auth_title": {
   "en": "UN Authority",

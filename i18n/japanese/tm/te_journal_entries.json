@@ -2899,6 +2899,26 @@
   "en": "Every tier reached.",
   "ja": "全段階に到達済み。"
  },
+ "je_iw_te_pa_di_col_power": {
+  "en": "Exposure",
+  "ja": "露見度"
+ },
+ "je_iw_te_pa_di_col_power_tt": {
+  "en": "#bold Exposure#!\\nHow much higher the investigation makes this actor's chance of exposure.",
+  "ja": "#bold 露見度#!\\n調査によって、この勢力が露見する確率がどれだけ高まるかを示します。"
+ },
+ "je_iw_te_pa_di_col_pri": {
+  "en": "Priority",
+  "ja": "優先度"
+ },
+ "je_iw_te_pa_di_col_pri_tt": {
+  "en": "#bold Priority#!\\nEach level fills one operation slot.",
+  "ja": "#bold 優先度#!\\n1レベルごとに、作戦枠が1つ埋まります。"
+ },
+ "je_iw_te_pa_di_col_target": {
+  "en": "Target",
+  "ja": "標的"
+ },
  "je_iw_te_pa_di_head": {
   "en": "Domestic Investigations: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! running, filling #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#! operation slots",
   "ja": "国内調査：#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#!件が実行中、工作枠#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#!を使用"
@@ -4844,8 +4864,8 @@
   "ja": "天王星と海王星の衛星"
  },
  "je_space_race_widget_cf_costs_header": {
-  "en": "#b Founding a colony takes#!",
-  "ja": "#b 植民地の建設に必要な量#!"
+  "en": "Founding a Colony Takes",
+  "ja": "植民地の建設に必要な量"
  },
  "je_space_race_widget_cf_costs_tt": {
   "en": "#header Founding a Colony#!\\nThe [concept_sr_colony_fleet] strength a colony fleet uses to found a colony in each place. The rest stays aboard, so one fleet can found several colonies. Each place's figure is its stage's goal. At the site our Moon Landing named, a colony takes 25% less. An automatic launch outside the place's launch window costs more progress than this, but the fleet carries only this much.",
@@ -6367,6 +6387,22 @@
   "en": "Found a Colony",
   "ja": "植民地の建設"
  },
+ "je_space_race_widget_free_confed_mars": {
+  "en": "Confederation: #b [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!",
+  "ja": "連合：#b [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!"
+ },
+ "je_space_race_widget_free_confed_mars_tt": {
+  "en": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!\\nA confederation of the free colonies on Mars. It forms when two or more of them are free, and dissolves when fewer are. While we supply one member, our ties with each member we don't supply rise #v 1#! a month.",
+  "ja": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!\\n火星の自由植民地の連合です。2つ以上が自由である場合に結成され、それを下回ると解散します。我々が構成員の1つに物資を供給している間、物資を供給していない各構成員との関係が毎月#v 1#!上昇します。"
+ },
+ "je_space_race_widget_free_confed_moon": {
+  "en": "Confederation: #b [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!",
+  "ja": "連合：#b [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!"
+ },
+ "je_space_race_widget_free_confed_moon_tt": {
+  "en": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!\\nA confederation of the Moon's free colonies. It forms when two or more of them are free, and dissolves when fewer are. While we supply one member, our ties with each member we don't supply rise #v 1#! a month.",
+  "ja": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!\\n月の自由植民地の連合です。2つ以上が自由である場合に結成され、それを下回ると解散します。我々が構成員の1つに物資を供給している間、物資を供給していない各構成員との関係が毎月#v 1#!上昇します。"
+ },
  "je_space_race_widget_free_empty": {
   "en": "There is no free colony in the solar system.",
   "ja": "太陽系に自由コロニーはない。"
@@ -6670,6 +6706,14 @@
  "je_space_race_widget_fw_ships": {
   "en": "Ships",
   "ja": "艦船"
+ },
+ "je_space_race_widget_fw_slow_fast": {
+  "en": "Leg Out: Fast",
+  "ja": "往路：高速"
+ },
+ "je_space_race_widget_fw_slow_ordinary": {
+  "en": "Leg Out: Ordinary",
+  "ja": "往路：通常"
  },
  "je_space_race_widget_fw_target": {
   "en": "Target",
@@ -9160,8 +9204,8 @@
   "ja": "次回ウィンドウ"
  },
  "je_space_race_widget_win_col_window_tt": {
-  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now.",
-  "ja": "#header 次のウィンドウ#!\\nその目的地に次に開く[concept_sr_launch_window]です。そのとき艦隊は割増なしで出発できます。月と水星にはウィンドウが不要で、核融合トーチや反物質推進機関の艦隊も同様です。[concept_sr_propellant_depots]があれば、今すぐ出発するための割増額もこの列に表示されます。"
+  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now, except under Full Colonies with By Hand dispatch, where a fleet we send pays none.",
+  "ja": "#header 次のウィンドウ#!\\nその目的地に次に開く[concept_sr_launch_window]です。そのとき艦隊は割増なしで出発できます。月と水星にはウィンドウが不要で、核融合トーチや反物質推進機関の艦隊も同様です。[concept_sr_propellant_depots]があれば、今すぐ出発するための割増額もこの列に表示されます。ただし、完全植民地かつ手動の派遣では、我々が送る艦隊は割増を支払いません。"
  },
  "je_space_race_widget_win_none": {
   "en": "No world we may target is within our drive's reach.",
@@ -9203,6 +9247,70 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_neptune')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
   "ja": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_neptune')|%0]#!で今すぐ、または#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#!か月待つ"
  },
+ "je_space_race_widget_win_paid_over_ceres": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_eris": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_haumea": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_hygiea": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_jupiter": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_makemake": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_mars": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_neptune": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_pallas": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_pluto": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_psyche": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_saturn": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_sedna": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_uranus": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_venus": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#!か月"
+ },
+ "je_space_race_widget_win_paid_over_vesta": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
+  "ja": "現在#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!か月"
+ },
  "je_space_race_widget_win_paid_pallas": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pallas')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
   "ja": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pallas')|%0]#!で今すぐ、または#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#!か月待つ"
@@ -9223,6 +9331,70 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_sedna')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
   "ja": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_sedna')|%0]#!で今すぐ、または#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#!か月待つ"
  },
+ "je_space_race_widget_win_paid_tt_ceres": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_ceres')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_ceres')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_eris": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_eris')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_eris')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_haumea": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_haumea')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_haumea')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_hygiea": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_hygiea')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_hygiea')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_jupiter": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_jupiter')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_jupiter')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_makemake": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_makemake')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_makemake')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_mars": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_mars')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_mars')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_neptune": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_neptune')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_neptune')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_pallas": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pallas')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pallas')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_pluto": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pluto')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pluto')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_psyche": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_psyche')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_psyche')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_saturn": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_saturn')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_saturn')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_sedna": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_sedna')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_sedna')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_uranus": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_uranus')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_uranus')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_venus": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_venus')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_venus')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#!か月後に開きます。"
+ },
+ "je_space_race_widget_win_paid_tt_vesta": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! months.",
+  "ja": "今すぐ出発する場合の割増：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!\\nウィンドウは#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!か月後に開きます。"
+ },
  "je_space_race_widget_win_paid_uranus": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_uranus')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
   "ja": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_uranus')|%0]#!で今すぐ、または#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#!か月待つ"
@@ -9234,6 +9406,70 @@
  "je_space_race_widget_win_paid_vesta": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_vesta')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
   "ja": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_vesta')|%0]#!で今すぐ、または#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!か月待つ"
+ },
+ "je_space_race_widget_win_site_over_ceres": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_eris": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_haumea": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_hygiea": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_jupiter": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_makemake": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_mars": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_neptune": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_pallas": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_pluto": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_psyche": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_saturn": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_sedna": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_uranus": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_venus": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#!か月"
+ },
+ "je_space_race_widget_win_site_over_vesta": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
+  "ja": "#v 10×#!超、#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!か月"
  },
  "je_space_race_widget_win_transit_ceres": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_ceres')|0]#! months",
@@ -9268,8 +9504,8 @@
   "ja": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_mercury')|0]#!か月"
  },
  "je_space_race_widget_win_transit_moon": {
-  "en": "#v Days#!",
-  "ja": "#v 日数#!"
+  "en": "Days",
+  "ja": "日数"
  },
  "je_space_race_widget_win_transit_neptune": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_neptune')|0]#! months",
@@ -9660,8 +9896,8 @@
   "ja": "#bold [GetBuildingType('building_strategic_reserve_hub').GetName]#!\\nハブがありません。備蓄は停止状態になり、売買は行われず、備蓄は目減りせず、新しいハブが首都に建つまで備蓄量は変わりません。ハブを建設するか、決定#b $te_decision_establish_strategic_reserve$#!を実行してください。"
  },
  "je_strategic_reserve_ov_hub_staffed": {
-  "en": "Hub Operating",
-  "ja": "ハブ稼働中"
+  "en": "Operating",
+  "ja": "稼働中"
  },
  "je_strategic_reserve_ov_hub_tt": {
   "en": "#bold [GetBuildingType('building_strategic_reserve_hub').GetName]#!\\n#bold Staffing:#! [JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_hub_staffing')|%0]\\nThe hub buys and sells only while it is fully staffed. Below full [concept_occupancy] it trades nothing and cannot replace what decays, so every good reads Blocked.",
