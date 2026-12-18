@@ -13,7 +13,7 @@ THE STATE (as the script keeps it)
 - Country: te_seabed_unbuilt_<basin> (U: entitled and unused),
   te_seabed_held_<basin> (records in its states, refreshed yearly),
   te_seabed_w_<basin> (claim weight), te_seabed_ent_<basin> (entitlement),
-  te_seabed_policy (1 Survey, 2 Sponsor, 3 Unilateral), te_seabed_floor_<basin>
+  te_seabed_policy (1 Measured, 2 Sponsor, 3 Unilateral), te_seabed_floor_<basin>
   (the share a sharing may not go below, fixed at the year's first sharing),
   te_seabed_relinq_<basin> (1 = relinquished: weight 0 there until Claim Again),
   te_seabed_lease_src_<basin> (the lessor of its lease there, a country) with

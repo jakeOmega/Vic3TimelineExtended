@@ -28,7 +28,7 @@
 #                                         (yearly; absent for a claimant)
 #            te_seabed_w_<basin>          claim weight (yearly)
 #            te_seabed_home_<basin>       flag: borders the basin
-#            te_seabed_policy(_prev)      1 Survey, 2 Sponsor, 3 Unilateral
+#            te_seabed_policy(_prev)      1 Measured, 2 Sponsor, 3 Unilateral
 #                                         (absent = 1; never seeded, so a
 #                                         revolution's winner inherits it)
 #            te_seabed_floor_<basin>      Sponsor's floor: the share a sharing
@@ -131,7 +131,7 @@
 # ============================================================================
 
 # Country scope. The country's variables, at its first recording; never the
-# policy (absent reads as Survey, so a revolution's winner inherits the
+# policy (absent reads as Measured Claims, so a revolution's winner inherits the
 # nation's own choice rather than a seeded 1).
 te_seabed_init_country = {
 	if = {
@@ -3248,8 +3248,8 @@ te_seabed_refresh_long_haul = {
 # ============================================================================
 
 # Country scope. The one policy change, from the panel's buttons, the AI and
-# the yearly pass (a non-claimant drops to Survey). $POLICY$: 1 Scientific
-# Survey, 2 Sponsor Contractors, 3 Unilateral Licensing. Influence is held by
+# the yearly pass (a non-claimant drops to Measured Claims). $POLICY$: 1 Measured
+# Claims, 2 Sponsor Contractors, 3 Unilateral Licensing. Influence is held by
 # a modifier while the policy stands; the weights follow at the next sharing.
 te_seabed_set_policy = {
 	set_variable = { name = te_seabed_policy_prev value = te_seabed_policy_value }
@@ -3264,11 +3264,11 @@ te_seabed_set_policy = {
 # modifiers, pays from its next monthly pulse); the two modifiers' one refresh
 # site. Unit modifiers with the cost as multiplier (seabed claims spec § 2.3),
 # cached so the monthly check can tell when it moves (the cache stays on
-# Survey, as the royalty's does: a multiplier's variable is never removed
+# Measured Claims, as the royalty's does: a multiplier's variable is never removed
 # where its modifier is applied). A multiplier reads ROOT:
 # every caller that adds one has ROOT = this country (its monthly pulse, the
 # policy buttons, the AI's yearly pulse); the yearly pass's forced reset to
-# Survey only removes.
+# Measured Claims only removes.
 te_seabed_refresh_policy_cost = {
 	remove_modifier = te_seabed_policy_sponsor_cost
 	remove_modifier = te_seabed_policy_unilateral_cost

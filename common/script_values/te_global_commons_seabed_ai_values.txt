@@ -10,7 +10,7 @@
 # Scope: country, with ROOT = the same country (the yearly country pulse).
 #
 #   policy        when it scores
-#   Survey        always te_seabed_ai_will_survey: the default
+#   Measured Claims always te_seabed_ai_will_survey: the default
 #   Sponsor       the policy would bring at least te_seabed_ai_gain_min
 #                 licences AND the mine's metals sell above base price at
 #                 home (te_seabed_ai_metals_premium): 30, +40 per 100% the

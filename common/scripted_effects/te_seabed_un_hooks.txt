@@ -132,7 +132,7 @@ te_seabed_un_clear_scramble_clock = {
 #     § 2.4): at once if the five years have run, as the policy lock lets it
 #     leave no sooner. An old save's defection, stored as a flag with no month,
 #     keeps the old rule, five years from leaving. Leaving for Scientific
-#     Survey or Sponsor Contractors counts alike, and a later switch between
+#     Measured Claims or Sponsor Contractors counts alike, and a later switch between
 #     the two never restarts the clock;
 #   - a non-party (it refused the convention, or is outside the UN) pays
 #     nothing extra for Unilateral Licensing: the seabed's own relations
