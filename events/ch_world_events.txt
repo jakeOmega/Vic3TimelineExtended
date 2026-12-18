@@ -29,6 +29,7 @@ ch_world_events.1 = {
 	option = {
 		name = ch_world_events.call.a
 		default_option = yes
+		# REVIEWED 2026-12-18 (no_effect_option): the decline; the tooltip says no bid is entered
 		custom_tooltip = ch_we_no_bid_tt
 	}
 
@@ -86,6 +87,7 @@ ch_world_events.2 = {
 	option = {
 		name = ch_world_events.call.a
 		default_option = yes
+		# REVIEWED 2026-12-18 (no_effect_option): the decline; the tooltip says no bid is entered
 		custom_tooltip = ch_we_no_bid_tt
 	}
 
@@ -143,6 +145,7 @@ ch_world_events.3 = {
 	option = {
 		name = ch_world_events.call.a
 		default_option = yes
+		# REVIEWED 2026-12-18 (no_effect_option): the decline; the tooltip says no bid is entered
 		custom_tooltip = ch_we_no_bid_tt
 	}
 

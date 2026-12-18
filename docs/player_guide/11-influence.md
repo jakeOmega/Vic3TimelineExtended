@@ -324,9 +324,9 @@ Institutes program.
 
 ### World Events
 
-Three recurring events are awarded by bid: the **World's Fair** every five
-years, the **Olympic Games** every four once any country knows Mass Media, and
-the **World Cup** every four once any country knows Television, two years off
+Three recurring events are awarded by bid: the World's Fair every five
+years, the Olympic Games every four once any country knows Mass Media, and
+the World Cup every four once any country knows Television, two years off
 the Games. When bids are called, an event offers a modest, serious or lavish
 bid for 100, 250 or 500 Soft Power, and shows your chance at each. The host is
 drawn among the bidders: a larger bid, a larger cultural share and Fit in the

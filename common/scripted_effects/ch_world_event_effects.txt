@@ -229,24 +229,30 @@ ch_we_tick = {
 							10 = {
 								trigger = { NOT = { var:ch_we_last_build ?= 1 } }
 								modifier = {
-									trigger = { weekly_net_fixed_income < 0 }
-									add = 10
+									if = {
+										limit = { weekly_net_fixed_income < 0 }
+										add = 10
+									}
 								}
 								trigger_event = { id = ch_world_events.10 }
 							}
 							10 = {
 								trigger = { NOT = { var:ch_we_last_build ?= 2 } }
 								modifier = {
-									trigger = { has_law = law_type:law_no_workers_rights }
-									add = 15
+									if = {
+										limit = { has_law = law_type:law_no_workers_rights }
+										add = 15
+									}
 								}
 								trigger_event = { id = ch_world_events.11 }
 							}
 							10 = {
 								trigger = { NOT = { var:ch_we_last_build ?= 3 } }
 								modifier = {
-									trigger = { bureaucracy < 0 }
-									add = 10
+									if = {
+										limit = { bureaucracy < 0 }
+										add = 10
+									}
 								}
 								trigger_event = { id = ch_world_events.12 }
 							}
@@ -257,8 +263,10 @@ ch_we_tick = {
 							8 = {
 								trigger = { NOT = { var:ch_we_last_build ?= 5 } }
 								modifier = {
-									trigger = { has_variable = ch_sp_art_on }
-									add = 8
+									if = {
+										limit = { has_variable = ch_sp_art_on }
+										add = 8
+									}
 								}
 								trigger_event = { id = ch_world_events.14 }
 							}

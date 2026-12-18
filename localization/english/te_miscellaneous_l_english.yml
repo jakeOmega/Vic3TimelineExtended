@@ -2604,7 +2604,7 @@
  ch_we_cup_status_none:0 "waits for a country to learn Television"
  ch_we_cup_status_open:0 "bids are open, months left: #v [GetGlobalVariable('ch_we_cup_timer').GetValue|0]#!"
  ch_we_cup_status_wait:0 "months to the call for bids: #v [GetGlobalVariable('ch_we_cup_timer').GetValue|0]#!"
- ch_we_fair_building:0 "Building for the World's Fair"
+ ch_we_fair_building:0 "Building for the World’s Fair"
  ch_we_fair_chance_1_tt:0 "Chance at this bid: about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_fair_chance_1')|0]%#!"
  ch_we_fair_chance_2_tt:0 "Chance at this bid: about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_fair_chance_2')|0]%#!"
  ch_we_fair_chance_3_tt:0 "Chance at this bid: about #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_we_fair_chance_3')|0]%#!"
