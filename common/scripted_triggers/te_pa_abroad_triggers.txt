@@ -48,6 +48,14 @@ te_pa_cn_holds_firm = {
 	}
 }
 
+# Company scope (issue #2383). Its own index of its concessions' states, te_pa_cn_states, is whole: made from the
+# world's index or started at its first concession (te_pa_cn_listed), and still there. While this holds, a walk of its
+# concessions reads that list; otherwise the world's index (te_pa_cn_list_check makes the list at its next quarter).
+te_pa_cn_is_listed = {
+	has_variable = te_pa_cn_listed
+	has_variable_list = te_pa_cn_states
+}
+
 # State scope, slot N (scope:te_pa_inv_to a country; issue #2171, P4 of the play-test notes of 2026-12-04): it holds a
 # concession whose Involvement goes to that country, as te_pa_cn_involve sends it: under the flag of a protector still
 # alive, to the protector; otherwise to its home. te_pa_inv_adders_at counts them.
@@ -720,6 +728,31 @@ te_pa_ex_ev_stands = {
 # ---------------------------------------------------------------------------
 # The Abroad section (te_pa_ab_refresh)
 # ---------------------------------------------------------------------------
+
+# Country scope (issue #2383). No firm of its that holds a concession lacks its own index of them (te_pa_cn_is_listed),
+# so the rows of its firms' concessions abroad can be made from those indexes (te_pa_ab_out_by_lists).
+te_pa_ab_firms_listed = {
+	NOT = {
+		any_company = {
+			te_pa_v_cn_n > 0
+			te_pa_cn_is_listed = no
+		}
+	}
+}
+
+# State scope (scope:te_pa_ab_firm_now a firm of scope:te_pa_ab_home; te_pa_ab_out_one). Slot N is that firm's, as
+# te_pa_cn_slot_of finds a firm's slot: the company, else its type and home (probe 3's fallback identity).
+te_pa_ab_out_firm = {
+	OR = {
+		var:te_pa_c$N$_firm ?= scope:te_pa_ab_firm_now
+		AND = {
+			var:te_pa_c$N$_home ?= scope:te_pa_ab_home
+			has_variable = te_pa_c$N$_type
+			var:te_pa_c$N$_type >= te_pa_ab_ref_type
+			var:te_pa_c$N$_type <= te_pa_ab_ref_type
+		}
+	}
+}
 
 # State scope. Slot N is one of scope:te_pa_ab_home's firms' concessions abroad.
 te_pa_ab_out_of = {

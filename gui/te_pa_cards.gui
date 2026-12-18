@@ -858,7 +858,7 @@ types te_pa_card_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
+					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList('te_pa_rec_list')]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -1147,7 +1147,7 @@ types te_pa_card_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
+					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList('te_pa_rec_list')]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -1386,7 +1386,7 @@ types te_pa_card_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_rec_rows')]"
+					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList('te_pa_rec_list')]"
 					direction = vertical
 					ignoreinvisible = yes
 
@@ -1533,7 +1533,9 @@ types te_pa_card_types
 	### (te_pa_page_cn_above, te_pa_page_cn_unpaid). With two or more, the
 	### strongest one's strength and how many, and the most troubled; with one,
 	### neither, since its own row says it. Then each concession its home knows
-	### of (te_pa_ab_out, the firm's own and not kept quietly) with its own
+	### of (te_pa_ab_mine on the firm, its own rows of its country's
+	### te_pa_ab_out, none kept quietly: issue #2383, so the card builds an
+	### item for each of its own and none for the other firms') with its own
 	### figures; defiance and a protector while either runs; Enforce the Order
 	### while the firm defies its government. P4 of the play-test notes of
 	### 2026-12-04: first among its lines, how many it holds of its limit by
@@ -1602,7 +1604,7 @@ types te_pa_card_types
 				ignoreinvisible = yes
 
 				flowcontainer = {
-					datamodel = "[Country.MakeScope.GetList('te_pa_ab_out')]"
+					datamodel = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList('te_pa_ab_mine')]"
 					direction = vertical
 					ignoreinvisible = yes
 

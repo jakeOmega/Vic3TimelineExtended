@@ -22,7 +22,7 @@ import re
 import unittest
 from pathlib import Path
 
-from paradox_file_parser import ParadoxFileParser
+from hidden_trigger_scope_audit import hidden_saved_scope_reads
 from test_nuclear_deterrence import block, read, strip_comments
 
 ROOT = Path(__file__).resolve().parent
@@ -30,50 +30,6 @@ TRIGGERS = ROOT / "common/scripted_triggers/nuclear_deterrence_triggers.txt"
 SGUIS = ROOT / "common/scripted_guis/nuclear_deterrence_sguis.txt"
 WEAPON_EVENTS = ROOT / "events/nuclear_weapon_events.txt"
 SCRIPT_DIRS = ("common", "events")
-
-_SAVE_KEYS = {"save_temporary_scope_as", "save_scope_as"}
-_SCOPE_READ = re.compile(r"\bscope:(\w+)")
-
-
-def hidden_saved_scope_reads(body):
-    """Names of scopes that `body` reads outside every `hidden_trigger` while
-    saving them only inside one. Such a read finds nothing when the engine
-    builds the trigger's tooltip.
-
-    `body` is script text (a trigger's body, an `is_valid` block). Walks its
-    tokens with a stack of block keys, so a read or a save anywhere under a
-    `hidden_trigger = { }` counts as inside it."""
-    tokens = ParadoxFileParser().tokenize(body)
-    stack = []
-    saved_inside, saved_outside, read_outside = set(), set(), set()
-    i = 0
-    while i < len(tokens):
-        tok = tokens[i]
-        nxt = tokens[i + 1] if i + 1 < len(tokens) else None
-        after = tokens[i + 2] if i + 2 < len(tokens) else None
-        hidden = "hidden_trigger" in stack
-        if tok == "{":
-            stack.append("")  # an anonymous block, as in a list
-            i += 1
-            continue
-        if tok == "}":
-            if stack:
-                stack.pop()
-            i += 1
-            continue
-        if tok in _SAVE_KEYS and nxt is not None and nxt.endswith("=") and after is not None:
-            (saved_inside if hidden else saved_outside).add(after)
-            i += 3
-            continue
-        if not hidden:
-            read_outside.update(_SCOPE_READ.findall(tok))
-        if nxt is not None and nxt.endswith("=") and after == "{":
-            stack.append(tok)  # `scope:x = { … }` was read just above
-            i += 3
-            continue
-        i += 1
-    return read_outside & (saved_inside - saved_outside)
-
 
 def calls_of(text, name):
     """Each `name = { … }` call in `text` that is not the definition (a line
@@ -84,48 +40,6 @@ def calls_of(text, name):
             continue
         calls.append(dict(re.findall(r"([A-Z_]+)\s*=\s*(\S+)", m.group(1))))
     return calls
-
-
-class TestHiddenSavedScopeCheck(unittest.TestCase):
-    """The checker itself, on the shape that broke and on its neighbours."""
-
-    def test_flags_the_old_shape(self):
-        old = """
-            hidden_trigger = {
-                save_temporary_scope_as = nd_bk_backer
-                $TARGET$ = { var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_bk_issuer } }
-            }
-            custom_tooltip = {
-                text = x
-                exists = scope:nd_bk_issuer
-                NOT = { $TARGET$ = { nd_is_guaranteed_by = { GUARANTOR = scope:nd_bk_backer } } }
-            }
-        """
-        self.assertEqual(hidden_saved_scope_reads(old), {"nd_bk_backer", "nd_bk_issuer"})
-
-    def test_reads_inside_the_hidden_trigger_are_fine(self):
-        body = """
-            hidden_trigger = { save_temporary_scope_as = a  scope:a = { always = yes } }
-            custom_tooltip = { text = x  always = yes }
-        """
-        self.assertEqual(hidden_saved_scope_reads(body), set())
-
-    def test_a_scope_saved_outside_too_is_not_flagged(self):
-        # Not this check's question: whether a save outside hidden_trigger
-        # survives the tooltip's pass is unverified (#2320).
-        body = """
-            save_temporary_scope_as = a
-            hidden_trigger = { save_temporary_scope_as = a }
-            custom_tooltip = { text = x  scope:a = { always = yes } }
-        """
-        self.assertEqual(hidden_saved_scope_reads(body), set())
-
-    def test_a_chained_read_counts(self):
-        body = """
-            hidden_trigger = { save_temporary_scope_as = iss }
-            NOT = { var:x = scope:iss.var:nd_crisis_id }
-        """
-        self.assertEqual(hidden_saved_scope_reads(body), {"iss"})
 
 
 class TestBackGate(unittest.TestCase):

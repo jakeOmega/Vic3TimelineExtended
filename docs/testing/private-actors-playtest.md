@@ -1189,3 +1189,13 @@ sector). One item only, since a share that reads wrong shows in no log and looks
       yearly turn and its cartel's next quarter, the cartel's share on the firm's page reads below 1.00 where the firm
       owns fewer levels at home than the country has (the 1900 soak save's Cuban plantation firm: about 0.59, 1.00
       before), and the throughput cut on its types falls to match.
+
+## A firm's own lists (issue #2383; 2026-12-18)
+
+A firm's quarter and page now read lists the firm keeps, where they read the world's or its country's. One check,
+the one that would fail with nothing on screen or in the log (a card with no rows is plain to see, and is not listed):
+
+1. **A concession its firm's list missed would stop being stepped.** On a save a year or more into this build, open
+   the Abroad section's list of concessions abroad and take three, one of them opened since the build: each one's
+   `te_pa_c<N>_q` on its state (the month its firm last wrote it) is within the last three months. One that is older
+   while its firm still stands is missing from its firm's `te_pa_cn_states`.

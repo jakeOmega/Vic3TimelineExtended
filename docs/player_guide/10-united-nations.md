@@ -668,6 +668,13 @@ finds for you, the holder chooses in The World Court Rules Against Us:
 A holder that voted for the referral accepted the verdict in advance: it may
 only abide by the ruling.
 
+A holder that is another country's subject still makes this choice itself, but
+it cannot cede the state without its overlord's consent. If it abides, its
+overlord is asked, in a window titled with the subject's name and Accepts the
+Court's Ruling, whether to let the ruling be carried out or forbid it. An overlord that forbids it takes the
+costs of defiance in the holder's place. The holder keeps the state, and the
+ten-year mandate opening is against the holder.
+
 If the court finds for the holder, your claim on the region is withdrawn, and
 for twenty years each diplomatic play in which you take a war goal there costs
 you 10 × enforcement extra infamy, once per play. The case is struck off as
