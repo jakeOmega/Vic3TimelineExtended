@@ -184,7 +184,7 @@ From the prep doc's § 7.1 shortlist and § 4.11. Thresholds here are first gues
   The payer's name printed blank and the engine logged the line twice as a data error: the string read
   `[ROOT.GetCountry…]`, which `debug_log` can't resolve. The five lines of the two checks now read `THIS` (the
   event's country). `treaty_state_transfer` has not fired yet.
-- **`enact_law` on six event options (#1443; C20's `enact_law` part).** `cultural_hegemony.16.a`,
+- **`enact_law` on eight event options (#1443; C20's `enact_law` part).** `cultural_hegemony.16.a`,
   `extra_law_events.36.b`, `decolonization_events.75.a` and `.c`, `te_judiciary_events.5.a` and `te_peg.3.b` pass their
   law with `enact_law` through `te_enact_law_checked` (`common/scripted_effects/te_enact_law_effects.txt`) where they
   used `activate_law` (and, written for it, `te_demog_wave.11.a` and `.b`, #2234). What a player should see: the law passes the day the option is picked, as before, and now as a

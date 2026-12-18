@@ -1000,15 +1000,21 @@ class TestCausesOfDeath(unittest.TestCase):
         self.assertEqual(ring.medicine, M.medicine_targets(inp))
         self.assertEqual(M.medicine_drift(None, inp), M.medicine_targets(inp))
 
-    def test_a_seed_ignores_drifted_medicine(self):
-        # the script's seed sets medicine at its targets before its rates (te_demog_medicine_at_target, then
-        # te_demog_prepare), so a seed given drifted values (a harness reading a save's te_dg_acc) seeds as the script
-        # does (review of Tasks 4-5, minor 4)
+    def test_a_seed_keeps_drifted_medicine(self):
+        # the script's seed sets medicine at its targets only where the state holds none (te_demog_medicine_at_target,
+        # then te_demog_prepare), so a reseed after the rule was off keeps the drifted values and seeds at their rates
+        # (#2282: a snap to the targets paid the toggle the whole drift at once)
         inp = M.Inputs(sol=12, literacy=0.3, mods=dict(self.MODS))
-        held = dataclasses.replace(inp, medicine={"access": 0.41, "infection": 0.01, "maternal": 0.0, "chronic": 0.0})
+        medicine = {"access": 0.41, "infection": 0.01, "maternal": 0.0, "chronic": 0.0}
+        held = dataclasses.replace(inp, medicine=medicine)
         a, b = M.seed(inp, 1836, 1e6), M.seed(held, 1836, 1e6)
-        self.assertEqual(b.medicine, M.medicine_targets(inp))
-        self.assertEqual((b.f, b.m, b.scale), (a.f, a.m, a.scale))
+        self.assertEqual(a.medicine, M.medicine_targets(inp))
+        self.assertEqual(b.medicine, medicine)
+        self.assertIsNot(b.medicine, medicine)
+        self.assertNotEqual(b.f, a.f)
+        at_target = dataclasses.replace(inp, medicine=M.medicine_targets(inp))
+        c = M.seed(at_target, 1836, 1e6)
+        self.assertEqual((c.f, c.m, c.scale), (a.f, a.m, a.scale))
 
     def test_medicine_moves_a_share_of_the_gap_each_step(self):
         inp0 = M.Inputs(sol=12, literacy=0.3)
