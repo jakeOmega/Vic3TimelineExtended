@@ -17,6 +17,7 @@ Build: `main` at `b406b34bf` (the deployed mod matched it; `scripts/deploy.sh` d
 | A5. Automation 3 | **OK** | Only small AI countries hold the Dividend (largest: the 19th AI economy). Holders grew no faster than comparable countries (median 2.57% against 4.67% a year, 2044–2062). |
 | A6. Space 4/5, AI solvency | **OK**, with a **CONCERN** for a deficit-keyed self-check | No AI programme holder in default, and no programme over 12.8% of its owner's revenue. But holders run deficits from other spending in 6 of 7 saves, so a check keyed to "in deficit" would fire in most games. |
 | A7. Treaties 2 | **CONCERN** | The AI breaks pegs (`te_peg.2`, six times) and leaves money transfers it has defaulted on. There is no sign it ever leaves an aid, swap or lender line it pays for: AI anchors hold them for 50 to 116 years. |
+| A8. Military buildings' share of the workforce (the owner's look at Britain, 2062) | **CONCERN** | Army Logistics Centers and Naval Administrations employ 30.5% of Britain's workforce (8.3% in 2044). The logistics levels follow the mod's late units' goods upkeep, up to 50 times vanilla's. The AI keeps Naval Administrations its fleet doesn't need. The owner chose staff-saving methods and a downsizing pass (#2745). |
 | B1. Automation marker | **OK** | `TE_SELF_CHECK OK automation_marker` logged afresh. The automation share reads 0.87 (DAR) and 0.09 (BRZ), far from 0. Quotas moved BRZ and JAP from 324 and 249 automated levels to 0 within a week. |
 | B2. Home rule: `create_diplomatic_pact` from an event | **OK** | From a setup's effect, a fresh minor and a released subject both became protectorates of DAR the same day. |
 | B3. Judiciary phases 2–4 (item 20) | **Can't be answered** in this save | No war anywhere in 2009, and the amendment didn't attach at peace (so, inferred, it can't be). |
@@ -259,7 +260,7 @@ What stands out:
     | Levels in Britain's own states (owned by foreigners) | 32,441 (101) | 48,399 (157) |
 
     The owners abroad in 2062: manor houses 4,112 levels, financial districts 3,087, companies 5,146 (Guinness 1,405, Hudson's Bay 1,291), the government 349. The holdings stayed about the same size; their profit nearly tripled as India's GDP grew tenfold. The pool grew 143M a week on average from 2044 to 2062, the same order as that profit, and spends 1.12M a week. Measured against the profit from abroad, the pool is about 25 years of it. For comparison: UNA holds 2,479 levels abroad (8.7M a week) and JAP 652 (0.24M).
-  - **Why it can't spend.** At home, British owners queue little: 2 private projects in 2020, 8 in 2031, 48 in 2044 and 4 in 2062. All four of 2062's are in one state, each at the per-project cap of 240 points a week, so the pool pays for 960 points. Britain has no spare workers: 1,761 unemployed in a workforce of 6.9M, and its population halved from 34.1M (2044) to 17.8M (2062). Inferred: investors queue nothing they can't staff. Abroad, no country's queue holds a British-owned project. Britain's four foreign-investment-rights articles are all with BYZ, the player, whose private queue sits at the engine's 1,000 in 2044 and 2062. India's queue is also at 1,000, all Indian-owned, and Britain holds no rights there. Comment on #2737.
+  - **Why it can't spend.** At home, British owners queue little: 2 private projects in 2020, 8 in 2031, 48 in 2044 and 4 in 2062. All four of 2062's are in one state, each at the per-project cap of 240 points a week, so the pool pays for 960 points. Britain has no spare workers: 1,761 unemployed in a workforce of 6.9M, and its population halved from 34.1M (2044) to 17.8M (2062). Inferred: investors queue nothing they can't staff. Most of the shortage is two military buildings, which employ 30.5% of the workforce (A8). Abroad, no country's queue holds a British-owned project. Britain's four foreign-investment-rights articles are all with BYZ, the player, whose private queue sits at the engine's 1,000 in 2044 and 2062. India's queue is also at 1,000, all Indian-owned, and Britain holds no rights there. Comment on #2737.
 - **India runs a deficit equal to its own revenue** (−219.3M a week, 2062). Its debt is 42% of the limit and rising, with 1,000 private projects queued.
 - **Flat or shrinking**: BRZ −4.7% a year (2009, under a deep default restructuring); UNA, KOR and SAF +0.2% (2009); GBR −2.8% and UNL +0.3% (2062).
 
@@ -465,6 +466,50 @@ Notes: `/mnt/d/vic3te-data/evidence-2026-12-18/decol/findings.md` § Item 2.
 
 ---
 
+### A8. Military buildings' share of the workforce: CONCERN
+
+Asked by the owner after a look at Britain's building list in `politeia of the romans_2062_02_27.v3`, which showed 1.56M workers in 19,151 Army Logistics Centers and 536K in 560 Naval Administrations, against 23.1K sailors needed. The owner's words: "Seems like they have an absurd number of people working in army logistics and naval admin. I think for the former, we perhaps need more advanced PMs that take less people. For the latter, I am guessing they have downsized their navy but not disbanded their admin."
+
+**Britain** (read from the building records, scratch `mil_share.py`):
+
+| | 2044.2.1 | 2062.2.27 |
+|---|---|---|
+| Workforce | 12.0M | 6.9M |
+| Army Logistics Center levels (workers) | 4,769 (455K) | 19,107 (1.57M) |
+| Naval Administration levels (workers) | 541 (541K) | 560 (532K) |
+| Share of the workforce in the two | 8.3% | 30.5% |
+
+**Other countries.** In 2062, two small countries reach 32% (UNL, BAL), AFU 10.8%, NSW 8.2%, GER 5.6% and RUS 5.2%. The median of the 20 largest AI economies is 1.6%, against 0.7% in 2044 and 0.8% in the Ottoman game in 2009. Barracks aren't in these figures: the scan looked for `building_barracks`, an alias, and the type is `building_barrack`.
+
+**Army Logistics Center: the engine sizes it from the units' goods upkeep.**
+- The building is vanilla's, and only the engine sizes it: `buildable`, `expandable` and `downsizeable` are all `no`.
+  - The engine adds one level per 10 base supply consumed by the formations that use the state as their hub (`LOGISTICS_CENTER_SUPPLY_PER_LEVEL = 10`).
+  - Each level employs 100 workers (60 laborers, 30 bureaucrats, 10 officers) through `pm_basic_army_logistics_center`, the only method of `pmg_army_logistics_center`. The mod changes none of this.
+- The owner's supply tooltip shows that base supply is the units' goods upkeep: 28 DEW Tanks draw 17.9K a week, made up of ammunition, wireless gear, artillery, electronic components, oil, industrial robotics and tanks.
+- Goods upkeep per battalion (1,000 soldiers):
+
+  | Source | Unit | Goods upkeep |
+  |---|---|---|
+  | Vanilla | heavy tank (the most) | 15 |
+  | Vanilla | light tanks | 10 |
+  | Vanilla | mechanized infantry | 9 |
+  | Mod | orbital weapons platforms | 797 |
+  | Mod | DEW tank | 763 |
+  | Mod | railgun tank | 508 |
+  | Mod | bioenhanced marines | 379 |
+  | Mod | reactive armor tank | 181 |
+  | Mod | swarm bots | 153 |
+
+  So one DEW tank battalion brings 64 to 76 logistics levels, 6,400 to 7,600 workers (639 a battalion in the owner's tooltip, 763 in the unit's file), where a vanilla heavy-tank battalion brings about 150 workers.
+- The mod's supply cuts (`unit_supply_consumption_mult` in an era 8 technology, two power bloc principles and one method) probably don't shrink the building: the define reads base consumption, and the tooltip labels that figure "Base" (inferred).
+
+**Naval Administration: kept when the fleet doesn't need it.**
+- The building is vanilla's. Each level holds 1,000 sailors and employs 1,000 workers (900 soldiers and 100 officers, `pm_simple_sailor_recruitment`, the group's only method).
+- The AI doesn't downsize it. Britain already had 541 levels in 2044, so the saves don't show whether its navy shrank under the levels or the levels always outran it. Its fleet's history in game would tell.
+- Script can see the need: the engine has `has_sufficient_sailors` and can count ships (`any_scope_ship`).
+
+**The owner's decision** (2026-12-18): build staff-saving era methods for the Army Logistics Center, and for Naval Administration the same kind of methods plus an AI pass that removes surplus levels while the navy still has enough sailors. Options 1 and 4 of #2745; a higher `LOGISTICS_CENTER_SUPPLY_PER_LEVEL` and lower unit upkeep were not chosen.
+
 ## Part B: the console session
 
 All reads were made in DAR's scope, and are the harness's `read` answers verbatim (values; trigger reads answer yes or no). Setup bodies: `/tmp/claude-1000/s/811413302382/scratchpad/setups/`, summarized under each item.
@@ -602,6 +647,8 @@ BHA's treaty with the player, frozen by BHA, carries the player's crisis resolut
 | #2740 | Private Actors: dominant firms read an import share of exactly 1, zeroing their Market Power |
 | #2741 | `pa_save_scan`: protection petitions read 0 though AI firms are answered |
 | #2742 | `save_world_report`: a treaty's `binding_started_on` is read at the 1.14 key; frozen, withdrawn and enforced aren't read |
+| #2745 | Army Logistics Centers employ up to a quarter of a late AI workforce (the mod's late units' goods upkeep at vanilla's one level per 10 supply); the AI keeps Naval Administrations it doesn't need. Holds the owner's decision (A8) |
+| #2737 (third comment) | Most of Britain's labour shortage is the two military buildings of A8 |
 | #1787 (two comments) | AI Construction Sites with no worker stall all construction; the self-check is spent early. The second corrects the first (only Peru's stall is shown to last) and adds Peru's missing capital site |
 
 ## What remains unread, and what would read it
@@ -617,6 +664,7 @@ BHA's treaty with the player, frozen by BHA, carries the player's crisis resolut
 | PA verdicts lost to log rotation (21 checks) | Remove a done flag on a copy and play until the check arms |
 | Whether Byzantium's full queue is what keeps British projects out, and what GBR's 23.4M income line is | A look at GBR's budget, construction and investment panels in `politeia of the romans_2062_02_27.v3` |
 | What removes Peru's capital site (placing it works, A2) | Watching Lima for a week in `ottoman caliphate_2008_11_30.v3` by hand: the harness's `advance` crashes this save (#2738) |
+| Whether Britain's navy shrank under its Naval Administrations, or the levels always outran it (A8) | Britain's fleet in the military panel of `politeia of the romans_2062_02_27.v3`, and of an earlier save of that game |
 | B5, a frozen article's modifier | `read "c:BHA.modifier:country_legitimacy_min_add"` on a copy of the 2062 Roman save |
 | Which side a Nuclear Program Freeze binds | A session that enforces a `nuclear_program_pause` war goal |
 | Which event freed the other decolonization bursts (Britain's of 1946 is answered under A4) | The `DECOL_DEBUG` lines of those sessions, if their logs survive |
