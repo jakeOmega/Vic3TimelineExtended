@@ -2,7 +2,7 @@
 
 Static estimate of event popups per country per year, vanilla beside the mod, from `scripts/analysis/event_rate_report.py`. The script's docstring gives the model. These are what script allows when its conditions hold, not measurements: read the columns against each other, not as counts a game will show.
 
-Run of 2026-12-18 against vanilla 1.15.3 (`.venv/bin/python scripts/analysis/event_rate_report.py --vanilla <game>/game --top 45`). A snapshot: rerun the script for the current tree.
+Run of 2026-12-18 against vanilla 1.15.3 (`.venv/bin/python scripts/analysis/event_rate_report.py --vanilla <game>/game --top 45`). A snapshot: rerun the script for the current tree. The mod's uncapped events are read one by one in `event_rate_uncapped_triage.md`.
 
 ## Inventory of visible events
 
@@ -25,18 +25,18 @@ Every condition passes except the ones that name a tag, culture, religion or reg
 
 | Era | From about | Vanilla random | Mod random | Mod share | Vanilla state-driven cap | Mod state-driven cap | Uncapped state-driven events (vanilla / mod) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 2 | 1836 | 10.26 | 136.84 | 93% | 13.79 | 2.87 | 12 / 233 |
-| 3 | 1862 | 10.32 | 136.87 | 93% | 14.15 | 2.87 | 13 / 235 |
-| 4 | 1887 | 10.36 | 136.97 | 93% | 14.16 | 2.87 | 13 / 235 |
-| 5 | 1911 | 10.79 | 136.97 | 93% | 14.16 | 2.89 | 13 / 236 |
-| 6 | 1919 | 10.79 | 142.01 | 93% | 14.16 | 3.47 | 13 / 249 |
-| 7 | 1946 | 10.79 | 142.26 | 93% | 14.16 | 3.54 | 13 / 253 |
-| 8 | 1968 | 10.79 | 142.11 | 93% | 14.16 | 3.55 | 13 / 254 |
-| 9 | 1988 | 10.79 | 142.73 | 93% | 14.16 | 3.67 | 13 / 254 |
-| 10 | 2013 | 10.79 | 142.80 | 93% | 14.16 | 3.73 | 13 / 254 |
-| 11 | 2040 | 10.79 | 143.06 | 93% | 14.16 | 3.75 | 13 / 255 |
-| 12 | 2070 | 10.79 | 143.15 | 93% | 14.16 | 3.75 | 13 / 255 |
-| 13 | 2100 | 10.79 | 144.70 | 93% | 14.16 | 3.75 | 13 / 256 |
+| 2 | 1836 | 9.55 | 135.31 | 93% | 13.67 | 96.87 | 12 / 188 |
+| 3 | 1862 | 9.61 | 135.34 | 93% | 13.87 | 96.87 | 13 / 190 |
+| 4 | 1887 | 9.64 | 135.44 | 93% | 13.88 | 96.88 | 13 / 190 |
+| 5 | 1911 | 9.67 | 135.44 | 93% | 13.88 | 96.90 | 13 / 191 |
+| 6 | 1919 | 9.67 | 140.87 | 94% | 13.88 | 97.48 | 13 / 202 |
+| 7 | 1946 | 9.67 | 141.46 | 94% | 13.88 | 97.55 | 13 / 206 |
+| 8 | 1968 | 9.67 | 141.59 | 94% | 13.88 | 97.56 | 13 / 207 |
+| 9 | 1988 | 9.67 | 142.18 | 94% | 13.88 | 97.68 | 13 / 207 |
+| 10 | 2013 | 9.67 | 142.25 | 94% | 13.88 | 97.75 | 13 / 207 |
+| 11 | 2040 | 9.67 | 142.44 | 94% | 13.88 | 97.77 | 13 / 207 |
+| 12 | 2070 | 9.67 | 142.53 | 94% | 13.88 | 97.77 | 13 / 207 |
+| 13 | 2100 | 9.67 | 143.79 | 94% | 13.88 | 97.77 | 13 / 208 |
 
 ## Always-on load, every gate open
 
@@ -44,18 +44,18 @@ The flavor conditions pass too. No one country sees all of it; a major with its 
 
 | Era | From about | Vanilla random | Mod random | Mod share | Vanilla state-driven cap | Mod state-driven cap | Uncapped state-driven events (vanilla / mod) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 2 | 1836 | 11.96 | 136.83 | 92% | 17.51 | 2.87 | 23 / 235 |
-| 3 | 1862 | 15.07 | 136.86 | 90% | 17.99 | 2.87 | 26 / 237 |
-| 4 | 1887 | 15.21 | 136.96 | 90% | 18.05 | 2.87 | 28 / 237 |
-| 5 | 1911 | 15.29 | 136.96 | 90% | 18.05 | 2.89 | 28 / 238 |
-| 6 | 1919 | 15.29 | 142.00 | 90% | 18.05 | 3.47 | 28 / 251 |
-| 7 | 1946 | 15.29 | 142.26 | 90% | 18.05 | 3.54 | 28 / 255 |
-| 8 | 1968 | 15.29 | 142.10 | 90% | 18.05 | 3.55 | 28 / 256 |
-| 9 | 1988 | 15.29 | 142.73 | 90% | 18.05 | 3.67 | 28 / 256 |
-| 10 | 2013 | 15.29 | 142.79 | 90% | 18.05 | 3.73 | 28 / 256 |
-| 11 | 2040 | 15.29 | 143.05 | 90% | 18.05 | 3.75 | 28 / 257 |
-| 12 | 2070 | 15.29 | 143.15 | 90% | 18.05 | 3.75 | 28 / 257 |
-| 13 | 2100 | 15.29 | 144.69 | 90% | 18.05 | 3.75 | 28 / 258 |
+| 2 | 1836 | 10.67 | 135.31 | 93% | 15.09 | 96.89 | 15 / 189 |
+| 3 | 1862 | 10.78 | 135.33 | 93% | 15.42 | 96.89 | 16 / 191 |
+| 4 | 1887 | 10.88 | 135.44 | 93% | 15.48 | 96.90 | 18 / 191 |
+| 5 | 1911 | 10.91 | 135.44 | 93% | 15.48 | 96.92 | 18 / 192 |
+| 6 | 1919 | 10.92 | 140.87 | 93% | 15.48 | 97.50 | 18 / 203 |
+| 7 | 1946 | 10.92 | 141.46 | 93% | 15.48 | 97.57 | 18 / 207 |
+| 8 | 1968 | 10.92 | 141.59 | 93% | 15.48 | 97.58 | 18 / 208 |
+| 9 | 1988 | 10.92 | 142.18 | 93% | 15.48 | 97.70 | 18 / 208 |
+| 10 | 2013 | 10.92 | 142.24 | 93% | 15.48 | 97.76 | 18 / 208 |
+| 11 | 2040 | 10.92 | 142.44 | 93% | 15.48 | 97.78 | 18 / 208 |
+| 12 | 2070 | 10.92 | 142.53 | 93% | 15.48 | 97.78 | 18 / 208 |
+| 13 | 2100 | 10.92 | 143.79 | 93% | 15.48 | 97.78 | 18 / 209 |
 
 "Random" is the rate of events with a written chance on their route. "State-driven cap" is the most their cooldowns allow events with no chance on their route: a bound, not an expectation. "Uncapped" events have neither a chance nor a cooldown the script shows: they fire whenever their trigger is true, and are counted, not rated.
 
@@ -65,51 +65,51 @@ The flavor conditions pass too. No one country sees all of it; a major with its 
 
 | Namespace | Visible events | Always-on random / yr | In episodes, random / yr | State-driven cap / yr | Uncapped | From era |
 |---|---:|---:|---:|---:|---:|---:|
-| `monument_events` | 20 | 60.937 | 0.000 | 0.000 | 8 | 0 |
+| `monument_events` | 20 | 63.082 | 0.000 | 9.504 | 7 | 0 |
 | `covert_warfare` | 3 | 24.000 | 0.000 | 0.000 | 3 | 0 |
 | `nuclear_loose` | 8 | 13.122 | 0.000 | 0.000 | 0 | 0 |
 | `arch_events` | 2 | 12.000 | 0.000 | 0.000 | 2 | 0 |
-| `minor_events_timelineextended` | 6 | 6.467 | 0.000 | 0.000 | 2 | 0 |
-| `nuclear_crisis` | 13 | 4.523 | 0.000 | 0.000 | 13 | 0 |
+| `nuclear_crisis` | 13 | 4.456 | 0.000 | 0.003 | 12 | 0 |
+| `minor_events_timelineextended` | 6 | 3.470 | 0.000 | 0.000 | 2 | 0 |
 | `te_pa_org` | 11 | 3.426 | 0.000 | 0.000 | 7 | 0 |
-| `decolonization_events` | 55 | 2.806 | 0.000 | 0.049 | 7 | 0 |
+| `decolonization_events` | 55 | 2.806 | 0.000 | 0.972 | 6 | 0 |
 | `nuclear_incident` | 16 | 2.520 | 0.000 | 0.000 | 1 | 0 |
 | `te_pb_summit` | 2 | 2.024 | 0.000 | 0.000 | 0 | 0 |
-| `wonder_events` | 26 | 1.418 | 0.000 | 0.000 | 0 | 0 |
 | `space_race_discovery_events` | 20 | 1.392 | 0.000 | 0.000 | 0 | 0 |
+| `wonder_events` | 26 | 1.389 | 0.000 | 0.000 | 0 | 0 |
 | `international_relations_events` | 18 | 1.264 | 0.000 | 0.000 | 0 | 0 |
 | `te_orbital_debris` | 2 | 1.200 | 0.000 | 0.000 | 0 | 13 |
 | `irredentism` | 14 | 0.865 | 0.000 | 0.500 | 0 | 0 |
 | `amendment_petition_events` | 28 | 0.734 | 0.000 | 0.000 | 0 | 0 |
 | `extra_law_events` | 90 | 0.634 | 0.000 | 1.377 | 0 | 0 |
 | `banking_cycle_events` | 83 | 0.618 | 0.000 | 0.000 | 0 | 0 |
-| `inheritance_events` | 13 | 0.606 | 0.000 | 0.039 | 0 | 0 |
-| `society_technology_events` | 37 | 0.553 | 0.000 | 0.100 | 0 | 0 |
-| `environmentalism_events` | 24 | 0.508 | 0.000 | 0.000 | 12 | 0 |
+| `environmentalism_events` | 24 | 0.508 | 0.000 | 0.037 | 1 | 0 |
 | `social_tensions_events` | 18 | 0.490 | 0.000 | 0.000 | 0 | 0 |
+| `society_technology_events` | 37 | 0.454 | 0.000 | 0.000 | 0 | 0 |
 | `movement_events_te` | 32 | 0.434 | 0.821 | 0.000 | 0 | 0 |
-| `space_race_events` | 123 | 0.413 | 96.000 | 0.000 | 30 | 0 |
+| `resettlement` | 10 | 0.432 | 0.000 | 0.000 | 2 | 0 |
+| `space_race_events` | 123 | 0.413 | 96.000 | 77.571 | 15 | 0 |
 | `treaty_article_events` | 12 | 0.395 | 0.000 | 0.000 | 0 | 0 |
 | `repeatable_events` | 10 | 0.384 | 0.000 | 0.000 | 0 | 6 |
-| `cultural_hegemony` | 20 | 0.326 | 0.000 | 0.401 | 0 | 0 |
+| `cultural_hegemony` | 20 | 0.326 | 0.000 | 0.337 | 0 | 0 |
+| `inheritance_events` | 13 | 0.311 | 0.000 | 0.039 | 0 | 0 |
 | `drugs_shortage` | 1 | 0.261 | 0.000 | 0.000 | 0 | 0 |
-| `nuclear_weapon_events` | 34 | 0.133 | 0.000 | 0.000 | 9 | 0 |
+| `nuclear_weapon_events` | 34 | 0.133 | 0.000 | 0.003 | 7 | 0 |
 | `te_demog_wave` | 11 | 0.100 | 0.000 | 0.000 | 11 | 0 |
 | `religious_revival_events` | 7 | 0.081 | 0.000 | 0.000 | 0 | 7 |
-| `un_events` | 38 | 0.047 | 0.000 | 0.000 | 36 | 0 |
+| `un_events` | 38 | 0.047 | 0.000 | 0.152 | 34 | 0 |
 | `te_judiciary_events` | 14 | 0.018 | 0.000 | 0.029 | 3 | 0 |
 | `banking_debt_events` | 4 | 0.001 | 0.000 | 0.000 | 2 | 0 |
 | `world_war_events` | 17 | 0.000 | 1.394 | 0.000 | 0 | 4 |
-| `heir_education_events` | 4 | 0.000 | 0.720 | 0.000 | 0 | 0 |
 | `augmentation_events` | 7 | 0.000 | 0.531 | 0.000 | 0 | 11 |
 | `mental_health_events` | 7 | 0.000 | 0.531 | 0.000 | 0 | 10 |
 | `post_scarcity_events` | 6 | 0.000 | 0.451 | 0.000 | 0 | 12 |
+| `heir_education_events` | 4 | 0.000 | 0.419 | 0.000 | 0 | 0 |
 | `surveillance_events` | 7 | 0.000 | 0.176 | 0.000 | 0 | 9 |
 | `morphological_freedom_events` | 9 | 0.000 | 0.058 | 0.000 | 0 | 12 |
-| `ministry_law_events` | 59 | 0.000 | 0.000 | 0.949 | 0 | 0 |
-| `modern_election_events` | 35 | 0.000 | 0.000 | 0.297 | 0 | 5 |
-| `te_fptp_events` | 2 | 0.000 | 0.000 | 0.010 | 0 | 0 |
-| `monument_trophy_events` | 1 | 0.000 | 0.000 | 0.000 | 1 | 0 |
+| `te_mandate` | 1 | 0.000 | 0.000 | 2.427 | 0 | 0 |
+| `te_peg` | 3 | 0.000 | 0.000 | 2.427 | 2 | 0 |
+| `te_culture_merge` | 4 | 0.000 | 0.000 | 1.123 | 0 | 0 |
 
 ## Vanilla: namespaces, generic country, last era
 
@@ -119,13 +119,12 @@ The flavor conditions pass too. No one country sees all of it; a major with its 
 |---|---:|---:|---:|---:|---:|---:|
 | `nemo_events` | 4 | 4.500 | 0.000 | 0.000 | 0 | 0 |
 | `ip4_coup` | 5 | 2.420 | 0.000 | 0.000 | 0 | 0 |
-| `garibaldi_events` | 4 | 0.706 | 0.000 | 0.000 | 0 | 0 |
-| `spooky_halloween_events` | 6 | 0.480 | 0.000 | 0.000 | 0 | 0 |
-| `oscar_wilde_events` | 1 | 0.406 | 0.000 | 0.000 | 0 | 5 |
+| `garibaldi_events` | 4 | 0.373 | 0.000 | 0.000 | 0 | 0 |
 | `government_petition_events` | 1 | 0.300 | 0.000 | 0.000 | 0 | 0 |
 | `nomenklatura` | 6 | 0.288 | 0.000 | 0.003 | 0 | 0 |
 | `lobby_events` | 50 | 0.218 | 0.000 | 0.000 | 0 | 0 |
 | `movement_events` | 15 | 0.192 | 0.000 | 0.000 | 0 | 0 |
+| `spooky_halloween_events` | 6 | 0.124 | 0.000 | 0.000 | 0 | 0 |
 | `fund_lobbies_events` | 5 | 0.097 | 0.000 | 0.000 | 0 | 0 |
 | `lobby_proposal` | 4 | 0.093 | 0.000 | 0.000 | 0 | 0 |
 | `exiles_events` | 11 | 0.082 | 0.000 | 0.000 | 0 | 0 |
@@ -137,31 +136,32 @@ The flavor conditions pass too. No one country sees all of it; a major with its 
 | `production_tech_events` | 13 | 0.043 | 0.000 | 0.000 | 0 | 0 |
 | `siberia` | 2 | 0.042 | 0.000 | 0.000 | 0 | 0 |
 | `famine_events` | 2 | 0.039 | 0.000 | 0.000 | 0 | 0 |
-| `anarchism_events` | 7 | 0.038 | 0.000 | 0.099 | 0 | 3 |
+| `anarchism_events` | 7 | 0.038 | 0.000 | 0.000 | 0 | 3 |
 | `strike` | 9 | 0.033 | 0.461 | 0.000 | 0 | 0 |
 | `neighbor_events` | 7 | 0.027 | 0.000 | 0.000 | 0 | 0 |
-| `psychology_events` | 6 | 0.023 | 0.000 | 0.000 | 0 | 2 |
-| `character_events` | 5 | 0.022 | 0.000 | 0.000 | 0 | 0 |
+| `character_events` | 5 | 0.021 | 0.000 | 0.000 | 0 | 0 |
 | `prostitution` | 4 | 0.020 | 0.000 | 0.000 | 0 | 0 |
 | `trade_route_events` | 5 | 0.019 | 0.000 | 0.000 | 0 | 0 |
+| `psychology_events` | 6 | 0.018 | 0.000 | 0.000 | 0 | 2 |
 | `trench_warfare` | 1 | 0.018 | 0.000 | 0.000 | 0 | 0 |
 | `ig_leaders` | 7 | 0.017 | 0.000 | 0.007 | 0 | 0 |
 | `technology_events` | 6 | 0.017 | 0.000 | 0.000 | 0 | 2 |
 | `naval_tech_events` | 5 | 0.017 | 0.000 | 0.000 | 0 | 4 |
 | `pm_events` | 5 | 0.015 | 0.019 | 0.000 | 0 | 0 |
 | `discrimination_events` | 4 | 0.015 | 0.000 | 0.000 | 0 | 0 |
-| `industrial_accident_events` | 6 | 0.014 | 0.000 | 0.000 | 0 | 0 |
 | `law_events` | 3 | 0.014 | 0.000 | 0.006 | 0 | 0 |
 | `military_tech_events` | 4 | 0.013 | 0.000 | 0.000 | 0 | 0 |
 | `regency` | 3 | 0.013 | 0.000 | 2.799 | 0 | 0 |
 | `cultural_homeland_events` | 6 | 0.013 | 0.000 | 0.000 | 0 | 0 |
+| `industrial_accident_events` | 6 | 0.013 | 0.000 | 0.000 | 0 | 0 |
 | `commander_events` | 5 | 0.012 | 0.000 | 0.000 | 0 | 0 |
 | `goldrush` | 5 | 0.011 | 0.000 | 0.000 | 0 | 0 |
 | `obligation_events` | 6 | 0.011 | 0.000 | 0.000 | 0 | 0 |
-| `national_awakening` | 7 | 0.010 | 0.378 | 0.000 | 0 | 0 |
-| `plague` | 7 | 0.010 | 11.726 | 0.000 | 0 | 0 |
 | `india_events` | 18 | 0.010 | 0.000 | 0.099 | 0 | 0 |
 | `society_tech_events` | 4 | 0.010 | 0.000 | 0.000 | 0 | 0 |
+| `autocracy` | 4 | 0.008 | 0.035 | 0.000 | 0 | 0 |
+| `diplomatic_friction` | 4 | 0.008 | 0.000 | 0.000 | 0 | 0 |
+| `natural_disaster_events` | 8 | 0.008 | 0.000 | 0.000 | 0 | 0 |
 
 ## Journal entries that conclude, by what their own pulses fire while they run
 
@@ -217,6 +217,8 @@ Generic country; only events the pulse fires directly, each capped by its own co
 
 ## Shared cooldown variables found
 
+A roll behind `NOT = { has_variable = V }` that sets V when it fires. 616 more are flags nothing removes, which hold their events to once a game.
+
 | Variable | Cooldown (years) |
 |---|---:|
 | `anarchist_terror_var` | 5.00 |
@@ -230,6 +232,7 @@ Generic country; only events the pulse fires directly, each capped by its own co
 | `bribery_scandal` | 50.00 |
 | `british_dictate_cooldown` | 10.00 |
 | `cable_street_var` | 2.50 |
+| `ch_ldr_lock` | 0.49 |
 | `church_sol_variable` | 5.00 |
 | `circassian_expulsion_stall` | 0.25 |
 | `coalition_coupons_cooldown` | 10.00 |
@@ -250,6 +253,7 @@ Generic country; only events the pulse fires directly, each capped by its own co
 | `gm_mon_orders_relay_queued` | 0.01 |
 | `gp_accepted_nationalization` | 10.00 |
 | `gp_colonial_policy_cooldown` | 3.00 |
+| `heir_education_event_cooldown` | 1.00 |
 | `industrialists_favouring_var` | 5.00 |
 | `industrialists_petition_var` | 5.00 |
 | `intelligentsia_disapprove_religious_schools` | 5.00 |
@@ -264,12 +268,8 @@ Generic country; only events the pulse fires directly, each capped by its own co
 | `monarchist_law_stall_timer` | 2.00 |
 | `monarchy_law_debate_timer` | 2.00 |
 | `nationalization_cooldown_var` | 20.00 |
-| `nd_custody_arrival_pending` | 0.08 |
-| `nd_doctrine` | 0.08 |
-| `nd_exchange_offer_sent` | 0.02 |
 | `nd_loose_demand_from` | 0.16 |
 | `nd_razed_today` | 0.00 |
-| `nuclear_proliferation_alert_sent` | 0.02 |
 | `nursing_cooldown` | 0.50 |
 | `ongoing_government_conflicts` | 152.08 |
 | `petite_petition_var` | 5.00 |
@@ -294,12 +294,93 @@ Generic country; only events the pulse fires directly, each capped by its own co
 | `spanish_regionalism_cooldown_var` | 5.00 |
 | `sr_battle_notice_pending` | 0.02 |
 | `sr_discovery_cooldown` | 0.49 |
+| `sr_site_aut_asked_amalthea` | 5.00 |
+| `sr_site_aut_asked_arcadia_planitia` | 5.00 |
+| `sr_site_aut_asked_ariel` | 5.00 |
+| `sr_site_aut_asked_callisto` | 5.00 |
+| `sr_site_aut_asked_ceres` | 5.00 |
+| `sr_site_aut_asked_daedalus` | 5.00 |
+| `sr_site_aut_asked_enceladus` | 5.00 |
+| `sr_site_aut_asked_eris` | 5.00 |
+| `sr_site_aut_asked_europa` | 5.00 |
+| `sr_site_aut_asked_ganymede` | 5.00 |
+| `sr_site_aut_asked_haumea` | 5.00 |
+| `sr_site_aut_asked_hellas_planitia` | 5.00 |
+| `sr_site_aut_asked_himalia` | 5.00 |
+| `sr_site_aut_asked_hygiea` | 5.00 |
+| `sr_site_aut_asked_iapetus` | 5.00 |
+| `sr_site_aut_asked_imbrium` | 5.00 |
+| `sr_site_aut_asked_io` | 5.00 |
+| `sr_site_aut_asked_makemake` | 5.00 |
+| `sr_site_aut_asked_marius_hills` | 5.00 |
+| `sr_site_aut_asked_mercury` | 5.00 |
+| `sr_site_aut_asked_mimas` | 5.00 |
+| `sr_site_aut_asked_miranda` | 5.00 |
+| `sr_site_aut_asked_oberon` | 5.00 |
+| `sr_site_aut_asked_olympus_mons` | 5.00 |
+| `sr_site_aut_asked_pallas` | 5.00 |
+| `sr_site_aut_asked_peary` | 5.00 |
+| `sr_site_aut_asked_pluto` | 5.00 |
+| `sr_site_aut_asked_proteus` | 5.00 |
+| `sr_site_aut_asked_psyche` | 5.00 |
+| `sr_site_aut_asked_rhea` | 5.00 |
+| `sr_site_aut_asked_sedna` | 5.00 |
+| `sr_site_aut_asked_shackleton` | 5.00 |
+| `sr_site_aut_asked_titan` | 5.00 |
+| `sr_site_aut_asked_titania` | 5.00 |
+| `sr_site_aut_asked_tranquility` | 5.00 |
+| `sr_site_aut_asked_triton` | 5.00 |
+| `sr_site_aut_asked_utopia_planitia` | 5.00 |
+| `sr_site_aut_asked_valles_marineris` | 5.00 |
+| `sr_site_aut_asked_venus` | 5.00 |
+| `sr_site_aut_asked_vesta` | 5.00 |
 | `sr_site_heir_notice_queued` | 0.08 |
+| `sr_site_petition_amalthea` | 1.00 |
+| `sr_site_petition_arcadia_planitia` | 1.00 |
+| `sr_site_petition_ariel` | 1.00 |
+| `sr_site_petition_callisto` | 1.00 |
+| `sr_site_petition_ceres` | 1.00 |
+| `sr_site_petition_daedalus` | 1.00 |
+| `sr_site_petition_enceladus` | 1.00 |
+| `sr_site_petition_eris` | 1.00 |
+| `sr_site_petition_europa` | 1.00 |
+| `sr_site_petition_ganymede` | 1.00 |
+| `sr_site_petition_haumea` | 1.00 |
+| `sr_site_petition_hellas_planitia` | 1.00 |
+| `sr_site_petition_himalia` | 1.00 |
+| `sr_site_petition_hygiea` | 1.00 |
+| `sr_site_petition_iapetus` | 1.00 |
+| `sr_site_petition_imbrium` | 1.00 |
+| `sr_site_petition_io` | 1.00 |
+| `sr_site_petition_makemake` | 1.00 |
+| `sr_site_petition_marius_hills` | 1.00 |
+| `sr_site_petition_mercury` | 1.00 |
+| `sr_site_petition_mimas` | 1.00 |
+| `sr_site_petition_miranda` | 1.00 |
+| `sr_site_petition_oberon` | 1.00 |
+| `sr_site_petition_olympus_mons` | 1.00 |
+| `sr_site_petition_pallas` | 1.00 |
+| `sr_site_petition_peary` | 1.00 |
+| `sr_site_petition_pluto` | 1.00 |
+| `sr_site_petition_proteus` | 1.00 |
+| `sr_site_petition_psyche` | 1.00 |
+| `sr_site_petition_rhea` | 1.00 |
+| `sr_site_petition_sedna` | 1.00 |
+| `sr_site_petition_shackleton` | 1.00 |
+| `sr_site_petition_titan` | 1.00 |
+| `sr_site_petition_titania` | 1.00 |
+| `sr_site_petition_tranquility` | 1.00 |
+| `sr_site_petition_triton` | 1.00 |
+| `sr_site_petition_utopia_planitia` | 1.00 |
+| `sr_site_petition_valles_marineris` | 1.00 |
+| `sr_site_petition_venus` | 1.00 |
+| `sr_site_petition_vesta` | 1.00 |
 | `stairs_sol_variable` | 5.00 |
 | `subsistence_farms_var` | 50.00 |
 | `suffrage_cooldown` | 2.50 |
 | `suspected_conversions` | 3.00 |
 | `tanzimat_cooldown` | 2.50 |
+| `te_cm_census_lock` | 0.90 |
 | `te_dr_leak_recent` | 2.00 |
 | `te_ea_cr_condemned` | 0.25 |
 | `te_ea_ir_arms_declined` | 1.00 |
@@ -310,8 +391,6 @@ Generic country; only events the pulse fires directly, each capped by its own co
 | `te_jud_case_filed` | 0.74 |
 | `te_mf_event_recent` | 2.00 |
 | `te_mon_mandate_asked` | 0.33 |
-| `te_pa_ch_asked` | 0.08 |
-| `te_pa_osa_ai_done` | 0.08 |
 | `te_peg_resume_asked` | 0.33 |
 | `the_gamble_var` | 5.00 |
 | `trade_unions_petititon_var` | 5.00 |
