@@ -131,6 +131,89 @@ class TooltipRuleTests(unittest.TestCase):
         for i, value in enumerate(self.RELATIVE_LEGITIMATE):
             self.assertNotIn(("relative-figure", f"x_{i}_tt"), _scan_one(f' x_{i}_tt:0 "{value}"\n'), value)
 
+    COLON_OFFENDERS = (
+        "What an actor's [concept_privilege]s have built: each one's weight times its tenure.",
+        "The yearly interest on your government's debt: the market yield, less the inflation that erodes it.",
+        "What your currency is worth to foreigners, in real terms: 100 is par.",
+        "A firm's own money, kept back from its [concept_cartel]: it pays dividends from it.",
+        "How full a country's Nexuses are: the share of their places taken.",
+    )
+    COLON_LEGITIMATE = (
+        "Entrenchment measures how firmly an actor's privileges are rooted: each one adds its weight.",
+        r"A State is Isolated if all of these hold:\n• It has no land link.\n• It has no port link.",
+        r"Conditions:#!\n• It has no land link.",
+        "Hold is a firm's share of what its home market consumes: a tenth of it.",
+        "An approval depends on two main factors: how much comes from wages and how well they live.",
+        "A measure of your capabilities in three areas: naval, land and air.",
+        "The organization grows slowly each month while its movement stays small and its dues stay low: it waits.",
+        "A firm's money.\nCash: 5",
+    )
+    FRACTION_OFFENDERS = (
+        "The treasury takes a quarter of the rents.", "Each step adds a third more.",
+        "It keeps two thirds of its earnings.", "The levy costs a tenth of GDP.", "Three quarters of its pops leave.",
+        "Each ceiling is a fifth lower.", "The firm presses a quarter less hard.", "It pays one fifth of the sum.",
+    )
+    FRACTION_LEGITIMATE = (
+        "The treasury takes 25% of the rents.", "The levy costs half of GDP.", "Prices double.",
+        "Each quarter, the firm pays.", "The grant lasts two quarters.", "At the end of the third year, the firm pays.",
+        "It takes a third option.", "The firm pays once a quarter, and its rival does not.",
+        "In the first quarter of the year, the firm pays.",
+    )
+
+    @staticmethod
+    def _block(words_in_it, tail=""):
+        return " ".join(["word"] * words_in_it) + "." + tail
+
+    def test_wall_of_text_both_ways(self):
+        limit = cls.WALL_OF_TEXT_WORDS
+        self.assertIn(("wall-of-text", "concept_x_desc"),
+                      _scan_one(f' concept_x_desc:0 "{self._block(limit + 1)}"\n'))
+        for body in (
+            f' concept_x_desc:0 "{self._block(limit)}"\n',                              # at the limit
+            f' concept_x_desc:0 "{self._block(limit + 1, chr(92) + "n")} More."\n',      # a line break splits it
+            f' concept_x_desc:0 "{self._block(limit // 2, chr(92) + "n" + chr(92) + "n")}{self._block(limit)}"\n',
+            f' x_tt:0 "{self._block(limit + 1)}"\n',                                      # a tooltip is not a concept
+            f' sample.1.d:0 "{self._block(limit + 1)}"\n',                               # nor an event's narrative
+        ):
+            self.assertNotIn("wall-of-text", [r for r, _ in _scan_one(body)], body)
+
+    def test_colon_opener_both_ways(self):
+        for i, value in enumerate(self.COLON_OFFENDERS):
+            self.assertIn(("colon-opener", f"concept_x{i}_desc"), _scan_one(f' concept_x{i}_desc:0 "{value}"\n'), value)
+        for i, value in enumerate(self.COLON_LEGITIMATE):
+            self.assertNotIn(("colon-opener", f"concept_x{i}_desc"), _scan_one(f' concept_x{i}_desc:0 "{value}"\n'),
+                             value)
+        # The rule is about a concept's opening, not a "Label: value" line in a tooltip.
+        self.assertNotIn("colon-opener", [r for r, _ in _scan_one(' x_tt:0 "What it is worth: 5"\n')])
+
+    def test_spelled_fraction_both_ways(self):
+        for i, value in enumerate(self.FRACTION_OFFENDERS):
+            self.assertIn(("spelled-fraction", f"x_{i}_tt"), _scan_one(f' x_{i}_tt:0 "{value}"\n'), value)
+        for i, value in enumerate(self.FRACTION_LEGITIMATE):
+            self.assertNotIn(("spelled-fraction", f"x_{i}_tt"), _scan_one(f' x_{i}_tt:0 "{value}"\n'), value)
+        # An event's narrative may say "a third of the army"; rules text gives the figure.
+        self.assertEqual([r for r, _ in _scan_one(' sample.1.d:0 "A third of the army deserted."\n')], [])
+        self.assertIn(("spelled-fraction", "x_tt"), _scan_one(' x_tt:0 "A third of the army deserts."\n'))
+
+    # The most of vanilla's own text that each rule may fire on (a rate of the texts it looks at), with the rate
+    # measured on 1.15.3 beside it. A threshold that drifts from vanilla fails here, and is moved with the rate.
+    VANILLA_CEILING = {
+        "wall-of-text": 0.025,       # 12 of 627 concepts (1.9%)
+        "colon-opener": 0.002,       # none
+        "spelled-fraction": 0.0001,  # 1 text of 100,972
+    }
+
+    def test_concept_and_figure_rules_stay_near_vanilla(self):
+        from scripts.analysis.loc_corpus import vanilla_texts
+        texts = vanilla_texts()
+        for rule, ceiling in self.VANILLA_CEILING.items():
+            _, wants_key, pattern = cls._SCOPED[rule]
+            pool = [t for t in texts if wants_key(t.key, t.file)]
+            hits = [t.key for t in pool if pattern.search(t.prose)]
+            self.assertGreater(len(pool), 500, rule)
+            self.assertLessEqual(len(hits) / len(pool), ceiling,
+                                 f"{rule}: {len(hits)} of {len(pool)} vanilla texts, e.g. {hits[:3]}")
+
     def test_gate_rules_quiet_on_vanilla(self):
         """Vanilla's text that explains a rule (26,000 values) has none of the habits these two rules fail on."""
         from scripts.analysis.loc_corpus import vanilla_texts

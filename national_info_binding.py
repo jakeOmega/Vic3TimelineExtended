@@ -63,6 +63,8 @@ WORLD_LOC_BY_HEADING: dict[str, dict[str, str]] = {
         "state_urban_fertility_relief_add_desc": "its description: as state_birth_limit_relief_add",
         "te_demog_census_off_name_ingame": "those names' custom loc, which asks the Demographics rule "
                                            "(te_demog_cohorts_run)",
+        "te_demog_census_off_open_ingame": "those names' grey opener, which asks the Demographics rule "
+                                           "(te_demog_cohorts_run)",
         "te_demog_census_off_desc_ingame": "those descriptions' custom loc, which asks the Demographics rule "
                                            "(te_demog_cohorts_run)",
         "te_demog_wf_womens_name_ingame": "a name's custom loc, which asks the Demographics rule (te_demog_effects_run)",

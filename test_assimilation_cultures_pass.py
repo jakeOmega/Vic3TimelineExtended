@@ -1,6 +1,6 @@
 """The assimilation cultures' yearly pass: who is taken, what each pop becomes, and the shape of the walk.
 
-Design: docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md, § The pass and § The rule; the plan's
+Design: docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md, § The pass and § The rule; the plan's
 Task 5 holds the names. Once a year, from each country's own pulse and under every setting of the rule, the pass
 walks the country's incorporated states where a culture of another heritage group lives. In each it picks the host,
 the owner's primary culture with the most people there (the capital's host where none lives there, worked out once a
@@ -19,7 +19,9 @@ host language's hybrids, "cross" the owner's crossing share and "blocked" Ancest
 
 and nothing converts in a state with no host. The local culture is found by trait in every state, so no culture is
 named: one with people in the country, of the pop's heritage group, speaking the host's language, whose homeland is
-this state or a state the owner holds that is also a primary culture's homeland.
+this state or a state the owner holds that is also a primary culture's homeland. Under Unrestricted, a pop the engine
+is moving within its heritage group (has_ongoing_assimilation) into a receiver in the state is left to the engine,
+and as many people of the receiver join the host after the walk (RedirectTest, #2591).
 
 The script can't run offline, so a small interpreter (`Interp`) runs it over a stub world of countries, states,
 pops and cultures. It models if/else_if/else and trigger_if, limits with AND/OR/NOT/NOR/NAND, local variables,
@@ -294,6 +296,7 @@ class World:
         self.mode = mode
         self.ents = {}
         self.deltas = {}    # (state, culture) -> the culture's community acceptance delta in that state
+        self.acceptance = {}    # (state, culture) -> its acceptance there; default 100 primary, 50 otherwise
 
     def add(self, eid, kind, **attrs):
         assert eid not in self.ents, eid
@@ -315,10 +318,17 @@ class World:
         return self.add(eid, "state", owner=owner, region=region, incorporated=incorporated,
                         modifiers=dict(modifiers or {}), pops=[], facts=facts)
 
-    def pop(self, eid, state, culture, size=1000, acceptance=90.0, radicals=0.0, slave=False):
+    def pop(self, eid, state, culture, size=1000, acceptance=90.0, radicals=0.0, slave=False, assimilating=False):
+        """`assimilating` is the engine's has_ongoing_assimilation: the define keeps a pop of another heritage group
+        than the primary cultures inside its own group, so for one of those it means a step within the group."""
         self.ents[state].pops.append(eid)
         return self.add(eid, "pop", state=state, culture=culture, size=size, acceptance=acceptance,
-                        radicals=radicals, slave=slave)
+                        radicals=radicals, slave=slave, assimilating=assimilating)
+
+    def state_acceptance(self, sid, cid):
+        if (sid, cid) in self.acceptance:
+            return float(self.acceptance[(sid, cid)])
+        return 100.0 if cid in self.ents[self.ents[sid].owner].primaries else 50.0
 
     def of_kind(self, kind):
         return [e for e in self.ents.values() if e.kind == kind]
@@ -391,6 +401,7 @@ class World:
 
 LINKS = ("owner", "state", "culture", "capital", "state_region")
 _DELTA_READ = re.compile(r'"cultural_acceptance_delta\((scope:\w+)\)"')
+_ACCEPTANCE_READ = re.compile(r'"state_cultural_acceptance\((scope:\w+)\)"')
 VALUE_READS = {"pop_radical_fraction": "pop", "total_size": "pop", "pop_acceptance": "pop",
                "culture_current_fervor": "culture"}
 _ITERATOR = re.compile(r"^(every|random|ordered|any)_(scope_state|scope_pop|scope_culture|primary_culture"
@@ -900,6 +911,14 @@ class Interp:
             if not any(self.ent(pid).culture == culture for pid in e.pops):
                 raise ScriptBug(f"cultural_acceptance_delta of {culture}, which has no community in {e.id}")
             return float(self.world.deltas.get((e.id, culture), 0.0))
+        m = _ACCEPTANCE_READ.fullmatch(name)
+        if m:
+            if e.kind != "state":
+                raise ScriptBug(f"state_cultural_acceptance read on a {e.kind}")
+            culture = self.resolve(m.group(1), stack, reading=True)
+            if self.ent(culture).kind != "culture":
+                raise ScriptBug(f"state_cultural_acceptance of a {self.ent(culture).kind}")
+            return self.world.state_acceptance(e.id, culture)
         if name in VALUE_READS:
             if e.kind != VALUE_READS[name]:
                 raise ScriptBug(f"{name} read on a {e.kind}")
@@ -1019,6 +1038,13 @@ def _incorporated(interp, n, stack):
     return state.incorporated == (n.value == "yes")
 
 
+def _ongoing_assimilation(interp, n, stack):
+    pop = interp.ent(stack[-1])
+    if pop.kind != "pop" or n.value not in ("yes", "no"):
+        raise ScriptBug(f"{n!r} in {pop.kind} scope")
+    return pop.assimilating == (n.value == "yes")
+
+
 def _pop_type(interp, n, stack):
     pop = interp.ent(stack[-1])
     if pop.kind != "pop":
@@ -1049,6 +1075,7 @@ _TRIGGERS = {
     "is_incorporated": _incorporated,
     "culture_has_community_in_state": _community_in,
     "is_pop_type": _pop_type,
+    "has_ongoing_assimilation": _ongoing_assimilation,
 }
 
 
@@ -2003,6 +2030,293 @@ class LiftTest(unittest.TestCase):
         self.assertEqual(len(converts), 2)
         self.assertLess(reset, min(converts))
         self.assertGreater(lift, max(converts))
+
+
+
+REDIRECT_STEP, FLOW = "te_hc_redirect_step", "te_hc_pop_flow"
+
+
+class RedirectTest(unittest.TestCase):
+    """The engine's step within the group, under Unrestricted (#2591). The define still lets the engine move a pop of
+    another heritage group than the primary cultures into the most accepted culture of its own group in the state: a
+    Fulbe pop in a French-held Bambara homeland became Bambara and stayed so, where the base game would have made it
+    French. The receivers of a group in a state are its cultures living there that are not themselves assimilating
+    and read the highest acceptance among those. Where a taken pop is assimilating and its culture reads strictly below
+    its group's receivers, the pass leaves the pop to the engine, counts the people the engine takes from it in a year
+    (te_hc_pop_flow), and after the pop walk moves that many of the receivers' people into the host, shared by size.
+    The receivers' own pops still join the host as any taken pop does: outside their homeland, or where the state
+    carries state_allow_assimilation_in_homeland_bool (Promote National Values, Linguistic Purity)."""
+
+    def world(self, mode=2, receivers=(("C_BAM", True, 5000),), sources=(("C_FUL", 1000, True, False),),
+              state_bool=0, states=("S1",), acceptance=None, source_acceptance=30.0):
+        """An owner with the primary culture C_FR (European). Each state of `states` holds a French pop and, for each
+        receiver (culture, at home in the state, people), one African pop of it that is not assimilating, and for
+        each source (culture, people, assimilating, slave) one African pop of it. Acceptance in each state: C_FR 100,
+        receivers 50, sources `source_acceptance` (a newer community: the engine moves a pop only into a more
+        accepted culture), and `acceptance` over those."""
+        w = World(mode=mode)
+        w.culture("C_FR", "european", "l_fr")
+        regions = {f"R_{sid}" for sid in states}
+        cultures = {c for c, *_ in receivers} | {c for c, *_ in sources}
+        for cid in sorted(cultures):
+            at_home = any(c == cid and home for c, home, _ in receivers)
+            w.culture(cid, "african", f"l_{cid}", homelands=regions if at_home else {"R_ELSEWHERE"})
+        w.country("OWNER", ["C_FR"], capital="SC", modifiers=country_modifiers(cross=0.0))
+        for sid in states:
+            w.state(sid, "OWNER", modifiers={HOMELAND_BOOL: float(state_bool)})
+            w.pop(f"FR_{sid}", sid, "C_FR")
+            for cid, _, size in receivers:
+                w.pop(f"{cid}_{sid}", sid, cid, size=size)
+            for n, (cid, size, assimilating, slave) in enumerate(sources):
+                w.pop(f"{cid}_{sid}_{n}", sid, cid, size=size, assimilating=assimilating, slave=slave)
+        w.state("SC", "OWNER")
+        w.pop("FR_SC", "SC", "C_FR")
+        receiving = {c for c, *_ in receivers}
+        for sid in states:
+            for cid in cultures - receiving:
+                w.acceptance[(sid, cid)] = source_acceptance
+        for (sid, cid), value in (acceptance or {}).items():
+            w.acceptance[(sid, cid)] = value
+        return w
+
+    def run_pass(self, world):
+        interp = Interp(script(), world)
+        values = {}
+        # Each redirect's fraction, as te_hc_redirect_step reads it at the conversion.
+        original = interp.change_pop_culture
+
+        def record(n, stack):
+            original(n, stack)
+            if n.child("value").value == REDIRECT_STEP:
+                values[stack[-1]] = interp.value(REDIRECT_STEP, stack)
+        interp.change_pop_culture = record
+        interp.run_effect("te_hc_yearly_country", ["OWNER"])
+        return interp, values
+
+    def test_the_sahel_case_moves_the_receivers_people_not_the_source(self):
+        # A Fulbe pop the engine moves into Bambara, at home in the state: the pass leaves the Fulbe pop to the engine
+        # and moves 2.4% of its 1,000 people, 24, out of the Bambara pop of 5,000 into French.
+        world = self.world()
+        interp, values = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [])
+        self.assertEqual(conversions_of(interp, "C_BAM_S1"), [("scope:te_hc_host", REDIRECT_STEP)])
+        self.assertAlmostEqual(values["C_BAM_S1"], 24 / 5000)
+        self.assertEqual([saved for pop, _, saved, _ in interp.conversions], ["C_FR"])
+
+    def test_the_homeland_bool_lets_the_receiver_join_the_host_too(self):
+        # With the state bool (Promote National Values, Linguistic Purity) the Bambara pop in its homeland is taken as
+        # any pop is: it joins the host at its own rate, 0.75 of it in a homeland, and gives up the redirect besides.
+        world = self.world(state_bool=1)
+        interp, values = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [])
+        self.assertEqual(conversions_of(interp, "C_BAM_S1"),
+                         [("scope:te_hc_host", STEP), ("scope:te_hc_host", REDIRECT_STEP)])
+        self.assertAlmostEqual(value_in(world, STEP, stack=["OWNER", "S1", "C_BAM_S1"]), 0.024 * 0.75)
+        self.assertAlmostEqual(values["C_BAM_S1"], 24 / 5000)
+        # And a Fulbe pop in its own homeland is taken only with the bool: without it there is no flow (Bambara, not at
+        # home here, joins the host at its own rate only); with it the engine's share is the homeland rate.
+        world = self.world(receivers=(("C_BAM", False, 5000),), sources=(("C_FUL", 1000, True, False),))
+        world.ents["C_FUL"].homelands = {"R_S1"}
+        interp, _ = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [])
+        self.assertEqual(conversions_of(interp, "C_BAM_S1"), [("scope:te_hc_host", STEP)])
+        world = self.world(receivers=(("C_BAM", False, 5000),), state_bool=1)
+        world.ents["C_FUL"].homelands = {"R_S1"}
+        interp, values = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [])
+        self.assertAlmostEqual(values["C_BAM_S1"], 0.024 * 0.75 * 1000 / 5000)
+
+    def test_a_receiver_outside_its_homeland_drains_at_its_own_rate_and_the_redirect(self):
+        # The Maghreb: the engine moves Maghrebi into Sephardic, which is not at home in Algeria. Sephardic is taken
+        # and joins the host at its rate, and gives up what the engine moved into it: one step's time, not two.
+        world = self.world(receivers=(("C_SEP", False, 2000),), sources=(("C_MAG", 1000, True, False),))
+        interp, values = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_MAG_S1_0"), [])
+        self.assertEqual(conversions_of(interp, "C_SEP_S1"),
+                         [("scope:te_hc_host", STEP), ("scope:te_hc_host", REDIRECT_STEP)])
+        self.assertAlmostEqual(values["C_SEP_S1"], 24 / 2000)
+
+    def test_a_pop_the_engine_is_not_moving_joins_the_host_as_before(self):
+        world = self.world(sources=(("C_FUL", 1000, False, False),))
+        interp, _ = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [("scope:te_hc_host", STEP)])
+        self.assertEqual(conversions_of(interp, "C_BAM_S1"), [])
+
+    def test_with_no_receiver_the_pop_joins_the_host_as_before(self):
+        # Every culture of the group in the state is assimilating: none is the one the engine moves people into.
+        world = self.world(receivers=(), sources=(("C_FUL", 1000, True, False), ("C_MAN", 800, True, False)))
+        interp, _ = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [("scope:te_hc_host", STEP)])
+        self.assertEqual(conversions_of(interp, "C_MAN_S1_1"), [("scope:te_hc_host", STEP)])
+        # A receiver of another heritage group is no receiver for an African pop.
+        world = self.world(receivers=(("C_BAM", True, 5000),))
+        world.ents["C_BAM"].group = "middle_eastern"
+        interp, _ = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [("scope:te_hc_host", STEP)])
+        self.assertEqual(conversions_of(interp, "C_BAM_S1"), [])
+
+    def test_a_culture_with_one_pop_assimilating_is_no_receiver(self):
+        # Fulbe pops both assimilating and not: Fulbe is a source, so it is no receiver even where it reads highest.
+        # Bambara is the receiver, and the Fulbe pop the engine leaves joins the host as before.
+        world = self.world(sources=(("C_FUL", 1000, True, False), ("C_FUL", 600, False, False)),
+                           acceptance={("S1", "C_FUL"): 70.0, ("S1", "C_BAM"): 80.0})
+        interp, values = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [])
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_1"), [("scope:te_hc_host", STEP)])
+        self.assertEqual(conversions_of(interp, "C_BAM_S1"), [("scope:te_hc_host", REDIRECT_STEP)])
+
+    def test_the_receivers_are_the_most_accepted_and_ties_share_by_size(self):
+        # Two candidates: the more accepted takes the whole redirect; tied, both give it up by size (the engine's
+        # pick among cultures tied at the top is unknown, review 2026-12-12), so neither keeps the whole inflow nor
+        # gives up natives for the whole of it.
+        receivers = (("C_BAM", True, 5000), ("C_MAN", False, 3000))
+        for acceptance, chosen in (({("S1", "C_BAM"): 40.0, ("S1", "C_MAN"): 60.0}, {"C_MAN_S1": 24 / 3000}),
+                                   ({("S1", "C_BAM"): 60.0, ("S1", "C_MAN"): 40.0}, {"C_BAM_S1": 24 / 5000}),
+                                   ({}, {"C_BAM_S1": 24 / 8000, "C_MAN_S1": 24 / 8000})):
+            with self.subTest(acceptance=acceptance):
+                interp, values = self.run_pass(self.world(receivers=receivers, acceptance=acceptance))
+                self.assertEqual(sorted(values), sorted(chosen))
+                for pop, fraction in chosen.items():
+                    self.assertAlmostEqual(values[pop], fraction)
+                self.assertEqual(interp.locals["te_hc_rd_n"], len(chosen))
+
+    def test_a_source_not_below_its_receivers_joins_the_host_as_before(self):
+        # The engine moves a pop only into a more accepted culture, so a source that reads as high as the receivers
+        # is not theirs to answer: it joins the host as before, and nothing is redirected. So does every source where
+        # the read gives one figure for every culture, or nothing.
+        for source in (50.0, 60.0):
+            with self.subTest(source=source):
+                interp, values = self.run_pass(self.world(source_acceptance=source))
+                self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [("scope:te_hc_host", STEP)])
+                self.assertEqual(values, {})
+                self.assertEqual((interp.locals["te_hc_placed"], interp.locals["te_hc_unplaced"]), (0, 1))
+        world = self.world()
+        for key in list(world.acceptance) + [("S1", "C_FR"), ("S1", "C_BAM")]:
+            world.acceptance[key] = 0.0
+        interp, values = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [("scope:te_hc_host", STEP)])
+        self.assertEqual(values, {})
+
+    def test_flows_add_up_and_each_group_redirects_its_own(self):
+        # Two African sources into Bambara: 24 + 12 people. A South Asian source into a South Asian receiver: 24.
+        world = self.world(sources=(("C_FUL", 1000, True, False), ("C_MAN", 500, True, False)))
+        world.culture("C_BEN", "south_asian", "l_ben")
+        world.culture("C_TAM", "south_asian", "l_tam")
+        world.pop("C_BEN_S1", "S1", "C_BEN", size=1000, assimilating=True)
+        world.pop("C_TAM_S1", "S1", "C_TAM", size=3000)
+        world.acceptance[("S1", "C_BEN")] = 30.0
+        interp, values = self.run_pass(world)
+        self.assertAlmostEqual(values["C_BAM_S1"], 36 / 5000)
+        self.assertAlmostEqual(values["C_TAM_S1"], 24 / 3000)
+        self.assertEqual(conversions_of(interp, "C_BEN_S1"), [])
+
+    def test_the_flow_is_shared_over_the_receivers_pops_by_size(self):
+        world = self.world()
+        world.pop("C_BAM_S1_b", "S1", "C_BAM", size=3000)
+        interp, values = self.run_pass(world)
+        self.assertAlmostEqual(values["C_BAM_S1"], 24 / 8000)
+        self.assertAlmostEqual(values["C_BAM_S1_b"], 24 / 8000)
+        # No cap below the whole (review, 2026-12-12): a small receiver whose pool is mostly this year's inflow gives
+        # it all up. 1,000 Bambara natives and 1,000,000 Fulbe: the pool holds the year's 24,000 too.
+        interp, values = self.run_pass(self.world(receivers=(("C_BAM", True, 25000),),
+                                                  sources=(("C_FUL", 1000000, True, False),)))
+        self.assertAlmostEqual(values["C_BAM_S1"], 24000 / 25000)
+        # A flow past the pool (an overestimate, as in the year a source starts) takes the whole receiver, no more.
+        interp, values = self.run_pass(self.world(receivers=(("C_BAM", True, 20),)))
+        self.assertAlmostEqual(values["C_BAM_S1"], 1.0)
+        # One person at least, as every conversion of the pass.
+        interp, values = self.run_pass(self.world(receivers=(("C_BAM", True, 100000),),
+                                                  sources=(("C_FUL", 10, True, False),)))
+        self.assertAlmostEqual(values["C_BAM_S1"], 1 / 100000)
+
+    def test_slaves_are_neither_counted_nor_redirected(self):
+        # The base game keeps a slave inside its heritage group too: no flow from a slave, no slave pop of the
+        # receiver joins the host, and a receiver of slaves only takes no redirect.
+        world = self.world(sources=(("C_FUL", 1000, True, True),))
+        interp, _ = self.run_pass(world)
+        self.assertEqual(interp.conversions, [])
+        world = self.world()
+        world.pop("C_BAM_S1_slaves", "S1", "C_BAM", size=5000, slave=True)
+        interp, values = self.run_pass(world)
+        self.assertEqual(conversions_of(interp, "C_BAM_S1_slaves"), [])
+        self.assertAlmostEqual(values["C_BAM_S1"], 24 / 5000)
+        world = self.world()
+        world.ents["C_BAM_S1"].slave = True
+        interp, _ = self.run_pass(world)
+        self.assertEqual(interp.conversions, [])
+
+    def test_a_zero_rate_gives_no_flow(self):
+        world = self.world()
+        world.ents["S1"].modifiers[STATE_MULT] = -1.0
+        interp, _ = self.run_pass(world)
+        self.assertEqual(interp.conversions, [])
+
+    def test_only_under_unrestricted(self):
+        # Under Hybrid Cultures and None the assimilating pop takes the table's step, and nothing is redirected.
+        for mode in (1, 3):
+            with self.subTest(mode=mode):
+                world = self.world(mode=mode)
+                world.ents["OWNER"].modifiers[SHARE] = 1.0
+                interp = Interp(script(), world, effects={"te_hcg_save_targets": lambda i, s, a: None})
+                interp.run_effect("te_hc_yearly_country", ["OWNER"])
+                self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [("scope:te_hc_host", CROSS_STEP)])
+                self.assertEqual(conversions_of(interp, "C_BAM_S1"), [])
+                names = {name for name, _ in interp.calls}
+                for name in ("te_hc_find_receivers", "te_hc_siphon", "te_hc_redirect_flows"):
+                    self.assertNotIn(name, names)
+
+    def test_a_flow_in_one_state_is_not_redirected_in_the_next(self):
+        # The flows and receivers are locals that outlive a state's pass: each state resets them first. S1 has no
+        # Fulbe pop, so nothing of Bambara moves there.
+        world = self.world(states=("S0", "S1"))
+        world.ents["S1"].pops = [pid for pid in world.ents["S1"].pops if not pid.startswith("C_FUL")]
+        interp, values = self.run_pass(world)
+        self.assertEqual(sorted(values), ["C_BAM_S0"])
+        self.assertEqual(conversions_of(interp, "C_BAM_S1"), [])
+        # S1 has a Fulbe pop the engine moves, but no Bambara: the receiver found in S0 is not S1's, and the Fulbe
+        # pop there joins the host as before.
+        world = self.world(states=("S0", "S1"))
+        world.ents["S1"].pops = [pid for pid in world.ents["S1"].pops if not pid.startswith("C_BAM")]
+        interp, values = self.run_pass(world)
+        self.assertEqual(sorted(values), ["C_BAM_S0"])
+        self.assertEqual(conversions_of(interp, "C_FUL_S1_0"), [("scope:te_hc_host", STEP)])
+        # The list of candidates lasts one state's pass.
+        self.assertEqual([key for key in interp.lists if key[1] == "te_hc_rcands"], [])
+
+    def test_a_state_with_no_pop_assimilating_walks_no_cultures(self):
+        world = self.world(sources=(("C_FUL", 1000, False, False),))
+        interp, _ = self.run_pass(world)
+        walks = [w for w in interp.walks if w[0] == "every_scope_culture" and "te_hc_find_receivers" in w[2]]
+        self.assertEqual(walks, [])
+        interp, _ = self.run_pass(self.world())
+        walks = [w for w in interp.walks if w[0] == "every_scope_culture" and "te_hc_find_receivers" in w[2]]
+        self.assertEqual(len(walks), 1)
+
+    def test_the_redirect_fraction_keeps_its_digits_in_the_engines_units(self):
+        # Values are stored in units of 1e-5. A flow of 50 over a pool of 1.5 million is 0.0000333, kept as 0.00003:
+        # 45 people for 50. The flow and the pool are whole people, so the fraction is cut once, at the division.
+        world = self.world(receivers=(("C_BAM", True, 1500000),))
+        interp = Interp(script(), world, locals_={"te_hc_flow": 50.0, "te_hc_pool": 1500000.0},
+                        saved={"te_hc_owner": "OWNER", "te_hc_state": "S1"})
+        fraction = interp.value(REDIRECT_STEP, ["OWNER", "S1", "C_BAM_S1"])
+        self.assertAlmostEqual(fraction, 50 / 1500000)
+        self.assertGreaterEqual(math.floor(fraction * 100000) / 100000 * 1500000, 45)
+
+    def test_the_receivers_come_before_the_walk_and_the_redirect_after(self):
+        interp, _ = self.run_pass(self.world())
+        calls = interp.calls
+        find = calls.index(("te_hc_find_receivers", "S1"))
+        redirect = calls.index(("te_hc_redirect_flows", "S1"))
+        converts = [i for i, (name, scope) in enumerate(calls) if name == "te_hc_convert_pop"]
+        self.assertTrue(converts)
+        self.assertLess(find, min(converts))
+        self.assertGreater(redirect, max(converts))
+
+    def test_the_flow_is_the_passs_own_fraction_of_the_pop(self):
+        for size, state_mult in ((1000, 0.0), (1000, 1.0), (10, 0.0), (1000, 40.0)):
+            with self.subTest(size=size, state_mult=state_mult):
+                world = rate_world(size=size, state_mult=state_mult)
+                self.assertAlmostEqual(value_in(world, FLOW), value_in(world, STEP) * size)
 
 
 def culture_keys():

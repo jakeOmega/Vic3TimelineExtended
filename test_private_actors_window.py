@@ -44,10 +44,10 @@ import os
 import re
 import unittest
 
+from gui_test_helpers import PA_GUI_FILES, pa_gui
 from test_banking_layout import _all_loc, _block_from, _read, _type_body
 
 REPO = os.path.dirname(os.path.abspath(__file__))
-GUI = os.path.join(REPO, "gui", "te_pa_widgets.gui")
 SGUIS = os.path.join(REPO, "common", "scripted_guis", "te_pa_sguis.txt")
 CONCEPTS = os.path.join(REPO, "common", "game_concepts", "extra_concepts.txt")
 CUSTOM_LOC = os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt")
@@ -157,8 +157,11 @@ class KeywordTest(unittest.TestCase):
         self.assertEqual(ours, {f"concept_te_pa_reason_{k}" for k in KEYWORDS})
 
     def test_the_row_shows_the_keyword_and_the_reading_on_hover(self):
-        row = _type_body(_read(GUI), "te_pa_firm_row")
-        self.assertIn("ScriptContainer.GetCustom('te_pa_reason_keyword')", row)
+        # the row prints the goal alone since the owner's brief of 2026-12-12; the keyword is on its cell's hover and
+        # the expanded card
+        row = _type_body(pa_gui(), "te_pa_firm_row")
+        self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', row)
+        self.assertIn("ScriptContainer.GetCustom('te_pa_reason_keyword')", self.loc["te_pa_row_goal_held_tt"])
         # the figure behind the keyword is on the cell's hover: the reason's sentence, which reads the row's figure,
         # while the firm holds a goal (te_pa_row_goal_why), a plain line while it holds none
         held = self.loc["te_pa_row_goal_held_tt"]
@@ -170,10 +173,7 @@ class KeywordTest(unittest.TestCase):
         self.assertIn(("has_variable = te_pa_r_goal", "te_pa_row_goal_held_tt"), why)
         self.assertNotIn("[", self.loc["te_pa_row_goal_none_tt"])
         self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', row)
-        # the keyword's line is hidden while the firm holds no goal
-        self.assertRegex(row, r"visible = \"\[GreaterThan_CFixedPoint\( ScriptContainer\.GetVariableValue\('te_pa_r_goal'\), "
-                              r"'\(CFixedPoint\)0' \)\]\"\s*(?:\w+ = [^\n]+\s*)*text = \"\[ScriptContainer\.GetCustom"
-                              r"\('te_pa_reason_keyword'\)\]\"")
+        self.assertNotIn("te_pa_reason_keyword", row)
 
 
 class GoalConceptTest(unittest.TestCase):
@@ -183,7 +183,7 @@ class GoalConceptTest(unittest.TestCase):
     def setUpClass(cls):
         cls.loc = _all_loc()
         cls.concepts = set(re.findall(r"(?m)^(concept_\w+) = \{", _read(CONCEPTS)))
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
 
     def rendered(self, value, depth=0):
         """What a hover prints: splices and concept links by their names, formatting out."""
@@ -205,7 +205,7 @@ class GoalConceptTest(unittest.TestCase):
                 desc = self.loc[f"{concept}_desc"]
                 words = len(self.rendered(desc).split())
                 self.assertGreaterEqual(words, 40, "the rule, enough to plan around (loc_style_guide.md)")
-                self.assertLessEqual(len(self.rendered(desc)), 500, "long_tooltip_audit's limit, names rendered")
+                self.assertLessEqual(words, CONCEPT_MAX_WORDS, "the loc guide's ceiling, names rendered")
                 self.assertNotIn("\u2014", desc)
                 # every concept it links exists, and it links the keyword of each of its own reasons (the codes
                 # whose tens digit is the goal's)
@@ -236,8 +236,8 @@ class GoalConceptTest(unittest.TestCase):
         self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_short')]\"", row)
         self.assertIn("ScriptContainer.GetCustom('te_pa_goal_link')", self.loc["te_pa_aw_goal"])
         self.assertIn("'te_pa_aw_goal'", _type_body(self.gui, "te_pa_page_header"))
-        self.assertEqual(self.loc["te_pa_ov_goal_word"], "[Country.GetCustom('te_pa_ov_goal_short')]")
-        self.assertIn("'te_pa_ov_goal_word'", _type_body(self.gui, "te_pa_overview_panel"))
+        self.assertEqual(self.loc["te_pa_ov_goal_line"], "Goal: [Country.GetCustom('te_pa_ov_goal_short')]")
+        self.assertIn("'te_pa_ov_goal_line'", _type_body(self.gui, "te_pa_overview_panel"))
         goals = _type_body(self.gui, "te_pa_page_goals")
         for g in GOALS:
             self.assertIn(f'text = "te_pa_goal_link_short_{g}"', goals)
@@ -250,7 +250,7 @@ class GoalConceptTest(unittest.TestCase):
         """The goal's link sits in a cell whose own hover gives the reading, as the keyword's does: no hover on the
         word's textbox, the cell's on the widget around it."""
         row = _type_body(self.gui, "te_pa_firm_row")
-        at = row.rindex("widget = {", 0, row.index("position = { 166 0 }"))
+        at = row.rindex("widget = {", 0, row.index("position = { 296 0 }"))
         cell = _block_from(row, row.index("{", at))
         self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', cell)
         for m in re.finditer(r"textbox = \{", cell):
@@ -273,21 +273,23 @@ TERMS = {
     "funds": ("te_pa_rx_l_funds", ("te_pa_funds_rate", "te_pa_funds_cap_years")),
     "connections": ("te_pa_rx_l_conn", ("te_pa_conn_start", "te_pa_conn_decay_quarter", "te_pa_move_refuse_conn",
                                         "te_pa_stall_conn", "te_pa_speed_conn")),
-    "standing": ("te_pa_rx_l_stand", ("te_pa_stand_drift_quarter", "te_pa_stand_neutral", "te_pa_sa_cost_line")),
+    "standing": ("te_pa_rx_l_stand", ("te_pa_stand_drift_quarter", "te_pa_sa_cost_line")),
+    # #2459: the level Standing drifts toward, and what a granted law or tariff petition commits the government to
+    "rest_level": (None, ("te_pa_stand_neutral",)),
+    "pledge": (None, ("te_pa_pl_law_months", "te_pa_pl_tariff_months", "te_pa_pl_speed_months", "te_pa_favor_broken")),
     "boldness": ("te_pa_aw_bold", ("te_pa_bd_base_points", "te_pa_ld_quiet_line", "te_pa_ld_defy_line",
                                    "te_pa_ld_protector_line", "te_pa_relief_terms_bold")),
     "grievance": ("te_pa_aw_l_bd_griev", ("te_pa_griev_restrained_years", "te_pa_bd_griev_points", "te_pa_griev_fade")),
     "market_power": ("te_pa_aw_power", ("te_pa_reach_adv_lo", "te_pa_reach_adv_hi", "te_pa_cartel_power_points")),
     "posture": ("te_pa_how_sub_posture", ("te_pa_ceiling_posture",)),
-    "petition": (None, ("te_pa_move_gap", "te_pa_move_countdown", "te_pa_move_refuse_conn", "te_pa_pl_law_months",
-                        "te_pa_pl_tariff_months")),
+    "petition": (None, ("te_pa_move_gap", "te_pa_move_countdown", "te_pa_move_refuse_conn")),
     # the Concessions track's two (the coordinator, 2026-11-29: "the concessions branch would add two more")
     "basis": (None, ("te_pa_ceiling_cn_legal_rights", "te_pa_ceiling_cn_legal_cc", "te_pa_cn_t_no_basis")),
     "privilege": ("te_pa_aw_l_priv", ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
                                       "te_pa_cn_trade_mult")),
     # the third pass's Favor
     "favor": ("te_pa_rx_l_fv", ("te_pa_favor_petition_mult", "te_pa_favor_refused", "te_pa_favor_broken",
-                                "te_pa_favor_fade")),
+                                "te_pa_favor_fade", "te_pa_favor_rest", "te_pa_favor_grace_years")),
     # the rights track's third pass (R3): how attainable a petition for investment rights is
     "reach": (None, ("te_pa_rp_reach_min", "te_pa_rp_rank_lower", "te_pa_rp_rank_equal", "te_pa_rp_rank_higher",
                      "te_pa_rp_shelter_major", "te_pa_rp_shelter_lesser", "te_pa_rp_no_interest", "te_pa_rp_reach_hard",
@@ -303,30 +305,207 @@ TERMS = {
     # P1 of the 2026-12-03 play-test notes and issue #2289: Hold, the levels a firm counts in its market, a concept of
     # its own since Market Power's rule and Hold's together came to more than 500 characters; it states no figure
     "hold": (None, ()),
+    # issue #2490: the firm's main building type, read from the levels it owns, and the margin that moves it
+    "main_type": (None, ("te_pa_main_margin_more",)),
+    # F6 of the 2026-12-07 play-test feedback (the owner: "In vanilla companies do not do any research. The concept says
+    # that the company does pay for its research. But what is that research?")
+    "firm_research": (None, ("te_pa_research_lab_share", "te_pa_gen_research_lab_extra")),
+    # the privileges spec (§ 11): a firm's and an organization's grants, and the two sums they make
+    "pv_privilege": (None, ("te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
+    "pv_liability": (None, ("te_pa_gen_pv_ovs_neg_favor",)),
+    "pv_entr": (None, ("te_pa_favor_rest", "te_pa_fv_rest_most", "te_pa_pv_entr_price", "te_pa_pv_fallout_per_point",
+                       "te_pa_bd_entr_most", "te_pa_pv_clout_ceiling", "te_pa_pv_clout_conn", "te_pa_pv_line")),
+    # the owner, 2026-12-08: Entrenchment's tenure and the state at its line were named inline in four texts
+    "pv_tenure": (None, ("te_pa_pv_tf_entr_rise", "te_pa_pv_tf_revoke_rise", "te_pa_pv_tenure_years")),
+    "pv_entitled": (None, ("te_pa_pv_line", "te_pa_pv_om_law_extra")),
+    "pv_burden": (None, ("te_pa_ml_burden_least", "te_pa_ml_burden_most")),
+    # the grant picker (the owner, 2026-12-08: "negotiate and imposed as concepts, so players know that they apply when
+    # you do/don't have favors"): a liability's two modes, its popup's column heads
+    "pv_negotiated": (None, ("te_pa_gen_pv_ovs_neg_favor",)),
+    "pv_imposed": (None, ("te_pa_favor_hostile",)),
+    # the owner, 2026-12-08 ("'Firm gains a procurement contract' - procurement contract should be a concept. Same for
+    # others"): each grant's own, a firm's and an organization's Special Oversight one (test_pa_privileges.py holds each
+    # to its grant's side and weight and to the lines that link it)
+    "pv_charter": (None, ("te_pa_charter_conn",)),
+    "pv_champ": (None, ("te_pa_gen_pv_champ_up_auth",)),
+    "pv_seat": (None, ("te_pa_pv_seat_ceiling", "te_pa_pv_seat_conn_year", "te_pa_gen_pv_seat_up_auth")),
+    "pv_proc": (None, ("te_pa_gen_pv_proc_up_auth",)),
+    # the firm privileges of 2026-12-08
+    "pv_rsg": (None, ("te_pa_pv_rsg_reg_ceiling", "te_pa_pv_rsg_back_value")),
+    "pv_ext": (None, ("te_pa_pv_ext_cn_ceiling", "te_pa_pv_ext_cn_more", "te_pa_bd_ext_points",
+                      "te_pa_gen_pv_ext_up_auth")),
+    "pv_tax": (None, ("te_pa_pv_tax_funds_share",)),
+    "pv_llc": (None, ("te_pa_bd_llc_points", "te_pa_gen_pv_llc_up_auth")),
+    "pv_oversight": (None, ("te_pa_pv_ovs_expose", "te_pa_pv_ovs_reg_ceiling", "te_pa_pv_ovo_cell_ceiling",
+                            "te_pa_gen_pv_ovs_up_bur", "te_pa_gen_pv_ovs_up_auth")),
+    "pv_gold": (None, ("te_pa_pv_gold_share", "te_pa_bd_gold_points", "te_pa_gen_pv_gold_up_bur")),
+    "pv_ip": (None, ("te_pa_pv_ip_research_more", "te_pa_pv_ip_ceiling", "te_pa_pv_ip_auth")),
+    "pv_levy": (None, ("te_pa_levy_share",)),
+    "pv_scr": (None, ("te_pa_pv_scr_cn_ceiling",)),
+    "pv_util": (None, ("te_pa_pv_util_cartel_cap",)),
+    "pv_lcd": (None, ()),
+    "pv_pol": (None, ("te_pa_gen_pv_pol_up_auth",)),
+    "pv_recog": (None, ("te_pa_ml_recog_pts", "te_pa_ceiling_org_recog", "te_pa_org_stand_recog",
+                        "te_pa_osa_recog_conn", "te_pa_osa_recog_fv")),
+    "pv_pat": (None, ("te_pa_pv_pat_mil", "te_pa_gen_pv_pat_up_bur", "te_pa_gen_pv_pat_up_auth")),
+    "pv_media": (None, ("te_pa_pv_media_attract", "te_pa_pv_media_stand", "te_pa_gen_pv_media_up_auth")),
+    "pv_thr": (None, ("te_pa_pv_media_attract", "te_pa_pv_thr_ceiling", "te_pa_gen_pv_thr_up_auth")),
+    "pv_excl": (None, ("te_pa_pv_excl_ceiling", "te_pa_pv_excl_dues_mult", "te_pa_pv_excl_mil",
+                       "te_pa_pv_excl_rival_ceiling")),
+    "pv_fund": (None, ("te_pa_pv_fund_mil",)),
+    "pv_dep": (None, ("te_pa_pv_dep_ceiling", "te_pa_pv_dep_other_ceiling")),
+    "pv_adm": (None, ("te_pa_pv_adm_ceiling", "te_pa_pv_adm_conn_year", "te_pa_pv_adm_stand", "te_pa_pv_adm_mil",
+                      "te_pa_pv_adm_back_value")),
+    "pv_rsv": (None, ("te_pa_pv_rsv_clout_share",)),
+    # the organization liabilities of 2026-12-09
+    "pv_pob": (None, ("te_pa_pv_pob_conn_mult", "te_pa_gen_pv_pob_up_auth")),
+    "pv_asm": (None, ("te_pa_pv_asm_ceiling", "te_pa_gen_pv_asm_up_auth")),
+    "pv_frz": (None, ("te_pa_pv_frz_price_mult", "te_pa_gen_pv_frz_up_bur")),
+    "pv_inj": (None, ("te_pa_gen_pv_inj_up_bur", "te_pa_gen_pv_inj_up_auth")),
+    "pv_neu": (None, ("te_pa_pv_neu_stand", "te_pa_gen_pv_neu_up_bur", "te_pa_gen_pv_neu_up_auth")),
+    "pv_ban": (None, ("te_pa_ml_repress_banned",)),
+    # a Regional Bloc's privileges (Phase 2, slice c3a)
+    "pv_fis": (None, ("te_rb_pv_fis_tax", "te_rb_pv_fis_ceil", "te_pa_gen_pv_fis_up_auth")),
+    "pv_blk": (None, ("te_rb_pv_blk_share", "te_rb_pv_blk_ceil")),
+    "pv_rco": (None, ("te_rb_pv_rco_ceil", "te_pa_gen_pv_rco_up_auth")),
+    "pv_veto": (None, ("te_rb_pv_veto_ceil", "te_rb_pv_veto_lev", "te_pa_gen_pv_veto_up_auth")),
+    "pv_lpc": (None, ("te_rb_pv_lpc_ceil", "te_rb_pv_lpc_calm", "te_pa_gen_pv_lpc_up_auth")),
+    # its liabilities (slice c3b)
+    "pv_icp": (None, ("te_rb_lb_icp_ceil", "te_pa_gen_pv_icp_up_bur")),
+    "pv_rcl": (None, ("te_rb_lb_rcl_tax", "te_rb_lb_rcl_ceil", "te_pa_gen_pv_rcl_up_auth")),
+    "pv_cgr": (None, ("te_rb_lb_cgr_lev", "te_pa_gen_pv_cgr_up_auth")),
+    "pv_rcv": (None, ("te_pa_gen_pv_rcv_up_bur", "te_pa_gen_pv_rcv_up_auth")),
+    # eight a side (2026-12-11)
+    "pv_hrc": (None, ("te_rb_h_unitary", "te_rb_pv_hrc_ceil", "te_pa_gen_pv_hrc_up_auth")),
+    "pv_sez": (None, ("te_rb_pv_sez_build", "te_rb_pv_sez_ceil", "te_pa_gen_pv_sez_up_auth", "te_pa_gen_pv_sez_up_bur")),
+    "pv_min": (None, ("te_rb_pv_min_coop", "te_rb_pv_min_stand", "te_rb_pv_min_ceil", "te_pa_gen_pv_min_up_auth")),
+    "pv_rap": (None, ("te_rb_lb_rap_ceil", "te_rb_lb_rap_lev", "te_pa_gen_pv_rap_up_auth")),
+    "pv_apg": (None, ("te_rb_lb_apg_ceil", "te_rb_lb_apg_lev", "te_pa_gen_pv_apg_up_auth")),
+    "pv_gfd": (None, ("te_rb_lb_gfd_ceil", "te_pa_gen_pv_gfd_up_auth")),
+    "pv_ufm": (None, ("te_rb_lb_ufm_income", "te_pa_gen_pv_ufm_up_auth", "te_pa_gen_pv_ufm_up_bur")),
+    # a Criminal Network's privileges (Phase 3, step 4a)
+    "pv_trc": (None, ('te_crim_pv_trc_heat', 'te_crim_pv_trc_turf', 'te_crim_pv_trc_crk', 'te_pa_gen_pv_trc_up_auth',)),
+    "pv_cor": (None, ('te_crim_pv_cor_cpl', 'te_pa_gen_pv_cor_up_auth',)),
+    "pv_inf": (None, ('te_crim_pv_inf_org', 'te_crim_pv_inf_org_intel', 'te_crim_pv_inf_ex', 'te_crim_pv_inf_griev', 'te_pa_gen_pv_inf_up_auth',)),
+    "pv_mch": (None, ('te_crim_pv_mch_conn_div', 'te_crim_pv_mch_legit', 'te_crim_pv_mch_cbo', 'te_pa_gen_pv_mch_up_auth',)),
+    "pv_vic": (None, ('te_crim_pv_vic_heat', 'te_crim_pv_vic_tax', 'te_crim_pv_vic_inc', 'te_pa_gen_pv_vic_up_auth',)),
+    "pv_len": (None, ('te_crim_pv_len_heat', 'te_crim_pv_len_ex', 'te_crim_pv_len_stand', 'te_pa_gen_pv_len_up_auth',)),
+    "pv_mus": (None, ('te_crim_pv_mus_unions', 'te_crim_pv_mus_heat', 'te_crim_pv_mus_inc', 'te_pa_gen_pv_mus_up_auth',)),
+    "pv_dna": (None, ('te_crim_pv_dna_conn', 'te_crim_pv_dna_ex', 'te_pa_gen_pv_dna_up_auth',)),
+    # its liabilities (step 4b)
+    "pv_stf": (None, ('te_crim_lb_stf_ex', 'te_pa_gen_pv_stf_up_auth',)),
+    "pv_afo": (None, ('te_crim_lb_afo_inc', 'te_crim_lb_afo_launder', 'te_pa_gen_pv_afo_up_auth',)),
+    "pv_wit": (None, ('te_crim_lb_wit_pros', 'te_pa_gen_pv_wit_up_auth',)),
+    "pv_mcr": (None, ('te_crim_lb_mcr_cen', 'te_crim_lb_mcr_heat', 'te_crim_lb_mcr_turmoil', 'te_pa_gen_pv_mcr_up_auth',)),
+    "pv_aml": (None, ('te_crim_lb_aml_cpl', 'te_crim_lb_aml_inc', 'te_pa_gen_pv_aml_up_bur',)),
+    "pv_cus": (None, ('te_crim_lb_cus_cpl', 'te_crim_lb_cus_ports', 'te_pa_gen_pv_cus_up_auth',)),
+    "pv_csp": (None, ('te_crim_lb_csp_shield', 'te_pa_gen_pv_csp_up_auth',)),
+    "pv_acc": (None, ('te_crim_lb_acc_cbo', 'te_crim_lb_acc_ex', 'te_pa_gen_pv_acc_up_bur',)),
+    # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
+    # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
+    # kind), and a firm's four holdings beside its cartel and town, named from te_pa_holding_<h>
+    # (the stage readings moved to concept_te_pa_org_stage, #2459)
+    "militancy": (None, ()),
+    "open_body": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
+                         "te_pa_ceiling_base", "te_pa_ceiling_org_recog")),
+    "cells": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
+                     "te_pa_ceiling_cell_base", "te_pa_ceiling_cell_mil_div", "te_pa_ceiling_police_step",
+                     "te_pa_ceiling_cell_home_affairs")),
+    "armed_wing": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
+                          "te_pa_ceiling_arm_base", "te_pa_ceiling_arm_mil_div", "te_pa_ceiling_police_step",
+                          "te_pa_org_convict_hold_months")),
+    "regulator": ("te_pa_holding_reg", ("te_pa_reg_capture_conn", "te_pa_ceiling_reg_conn_div", "te_pa_ceiling_reg_admin")),
+    "press": ("te_pa_holding_press", ("te_pa_press_own_cut", "te_pa_press_push", "te_pa_press_cm_extra",
+                                      "te_pa_press_stand_cut", "te_pa_press_discredit")),
+    "foundation": ("te_pa_holding_found", ("te_pa_found_stand_below", "te_pa_gen_found_education",
+                                           "te_pa_gen_found_mortality", "te_pa_found_stand_year",
+                                           "te_pa_ceiling_found_literacy", "te_pa_ceiling_found_literacy_line",
+                                           "te_pa_found_taint")),
+    "laboratory": ("te_pa_holding_lab", ("te_pa_gen_research_lab_extra", "te_pa_gen_lab_throughput",
+                                         "te_pa_lab_strict_factor", "te_pa_ceiling_lab_ip", "te_pa_ceiling_lab_mos",
+                                         "te_pa_lab_robbed")),
+    # the window's holding cards (the owner, 2026-12-08: "We should ensure every type of holding has a concept
+    # associated"): the cartel, the company town, the concessions and an organization's locals
+    "cartel": ("te_pa_holding_cartel", ("te_pa_cartel_power_points", "te_pa_cartel_funds_extra")),
+    "town": ("te_pa_holding_town", ("te_pa_gen_town_sol", "te_pa_gen_town_migration", "te_pa_gen_town_throughput",
+                                    "te_pa_town_conn_year", "te_pa_town_to_mild")),
+    "concession": ("te_pa_holding_concession", ("te_pa_cn_trouble_wear_line",)),
+    "locals": ("te_pa_lc_page_title", ("te_pa_lc_support_step", "te_pa_lc_max", "te_pa_gen_lc_radicals",
+                                       "te_pa_gen_lc_support")),
+    # Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1): a network or armed wing we
+    # know of and cannot reach, and the months an exposure Locates it for
+    "unlocated": (None, ("te_pa_org_known_months",)),
 }
-TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
+TERM_NAMES = {"pledge": "Pledge", "rest_level": "Resting Level", "strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
-              "hold": "Hold"}
+              "hold": "Hold", "main_type": "Main Building Type", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
+              "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
+              "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
+              "pv_rsg": "Regulatory Autonomy", "pv_ext": "Overseas Charter", "pv_tax": "Tax Exemption",
+              "pv_llc": "Limited Liability", "pv_oversight": "Special Oversight", "pv_gold": "State Golden Share", "pv_ip": "Compulsory IP Licensing",
+              "pv_levy": "Cartel Rent Levy", "pv_scr": "Investment Screening", "pv_util": "Public Utility",
+              "pv_lcd": "Labor Consent Decree", "pv_pol": "Political Activity Bar", "pv_recog": "Legal Recognition", "pv_pat": "Patronage Appointments",
+              "pv_media": "State Media Access", "pv_thr": "Media Blackout", "pv_ban": "Proscription",
+              "pv_excl": "Exclusive Representation", "pv_fund": "Public Funding", "pv_dep": "Auxiliary Deputization",
+              "pv_adm": "Delegated Administration", "pv_rsv": "Guaranteed Representation",
+              "pv_pob": "Public-Office Ban", "pv_asm": "Assembly and Uniform Restrictions", "pv_frz": "Asset Freeze",
+              "pv_inj": "Direct-Action Injunction", "pv_neu": "Political Neutrality Clause",
+              "pv_fis": "Fiscal Autonomy", "pv_blk": "Development Grants", "pv_rco": "Regulatory Carve-Out",
+              "pv_veto": "Regional Veto", "pv_lpc": "Local Police Control",
+              "pv_icp": "Internal Market Preemption", "pv_rcl": "Revenue Clawback", "pv_cgr": "Conditional Grants",
+              "pv_rcv": "Federal Receivership", "pv_hrc": "Home Rule Charter", "pv_sez": "Special Economic Zone",
+              "pv_min": "Regional Affairs Ministry", "pv_rap": "Reapportionment", "pv_apg": "Appointed Governors",
+              "pv_gfd": "Guard Federalization", "pv_ufm": "Unfunded Mandates",
+              "pv_trc": "Informal Truce", "pv_cor": "Protected Smuggling Corridor", "pv_inf": "Informant Network",
+              "pv_mch": "Political Machine Deal", "pv_vic": "Tolerated Vice Districts", "pv_len": "Leniency for Cooperation",
+              "pv_mus": "Hired Muscle", "pv_dna": "Deniable Asset",
+              "pv_stf": "Special Task Force", "pv_afo": "Asset Forfeiture", "pv_wit": "Witness Protection",
+              "pv_mcr": "Militarized Crackdown", "pv_aml": "Anti-Money-Laundering Mandate",
+              "pv_cus": "Customs Inspection Regime", "pv_csp": "Conspiracy Statute", "pv_acc": "Anti-Corruption Commission",
+              "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing",
+              "unlocated": "Unlocated"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
-TERM_FIGURES = {"strength": {"50", "0"}}
+# A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
+TERM_FIGURES = {"strength": {"50", "0"}, "market_power": {"25"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban", "excl", "dep",
+                                                                        "adm", "rsv", "fis", "veto", "rcv", "hrc", "trc",
+                                                                        "mch", "mcr", "csp")},
+                **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
+                                              "scr", "util", "lcd", "pol",
+                                              "recog", "pat", "media", "thr", "fund",
+                                              "pob", "asm", "frz", "inj", "neu", "blk", "rco", "lpc",
+                                              "icp", "rcl", "cgr", "sez", "min", "rap", "apg", "gfd",
+                                              "ufm", "cor", "inf", "vic", "len", "mus", "dna",
+                                              "stf", "afo", "wit", "aml", "cus", "acc")}}
+# A fraction is a numeral in rules text (tooltip_style_guide.md rule 4): the seat's 25% less pressure for a law
+# (1 minus te_pa_pv_seat_law_mult) and the contract's 0.25% of GDP cap (te_pa_pv_proc_gdp_cap) are typed figures.
+TERM_FIGURES["pv_seat"] = {"1", "25"}
+TERM_FIGURES["pv_proc"] = {"1", "0", "25"}
+# A Private Actors concept runs to at most 120 words, the top of loc_style_guide.md's 40 to 120 for a concept, counted
+# as a hover prints it (names rendered). It replaced a 500-character cap copied from long_tooltip_audit, which reads
+# GUI-referenced keys and not concepts: that cap left a dozen terms packed to 495 to 499 characters, the clipped style
+# tooltip_style_guide.md asks writers to leave, and a concept laid out as rule 11 asks (meaning, formula, a list of
+# effects, the threshold) needs more room than that (owner, 2026-12-11, #2459).
+CONCEPT_MAX_WORDS = 120
 SCRIPT_VALUES_DIR = os.path.join(REPO, "common", "script_values")
 VANILLA_CONCEPTS = os.path.join(REPO, "vanilla_parsed", "common", "game_concepts.json")
 
 
 # U2 of the play-test notes of 2026-12-03 ("aims should be concepts. Kinds probably should as well"): an organization's
-# eight aims in code order (te_pa_goal 301-308), each key its own in script (te_pa_p_o_<aim>_value), and the three kinds
-# built (te_pa_gen_org_arch 1-3; the Reform league, 4, is slice D's and keeps its plain name).
+# eight aims in code order (te_pa_goal 301-308), each key its own in script (te_pa_p_o_<aim>_value), and the four kinds
+# built (te_pa_gen_org_arch 1-4; the Reform league, 4, slice D's).
 ORG_AIMS = (("demand", 301), ("recog", 302), ("growth", 303), ("resist", 304), ("power", 305), ("share", 306),
             ("auton", 307), ("defend", 308))
-ORG_KINDS = (("union", 1), ("vanguard", 2), ("national", 3))
+ORG_KINDS = (("union", 1), ("vanguard", 2), ("national", 3), ("reform", 4))
 # The aims each kind pursues, as its concept names them: Labor's Share is the Union's alone (te_pa_p_o_share_value reads
 # te_pa_gen_org_arch = 1), Power the Vanguard or paramilitary's (arch 2), Autonomy the National organization's (arch 3),
-# and Recognition every kind's but the Vanguard's (te_pa_osa_recognizable).
+# Recognition every kind's but the Vanguard's (te_pa_osa_recognizable), and Defend Its Own only a side's (te_pa_orgv_left
+# or te_pa_orgv_right, which leave out the National organization and the Reform league).
 ORG_KIND_AIMS = {
     "union": {"demand", "recog", "growth", "resist", "share", "defend"},
     "vanguard": {"demand", "growth", "resist", "defend", "power"},
     "national": {"demand", "recog", "growth", "resist", "auton"},
+    "reform": {"demand", "recog", "growth", "resist"},
 }
 ORGV_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_orgv_values.txt")
 ORGV_C_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_orgv_c_values.txt")
@@ -356,7 +535,7 @@ class OrgConceptTest(unittest.TestCase):
         desc = self.loc[f"{concept}_desc"]
         words = len(self.rendered(desc).split())
         self.assertGreaterEqual(words, 40, "the rule, enough to plan around (loc_style_guide.md)")
-        self.assertLessEqual(len(self.rendered(desc)), 500, "long_tooltip_audit's limit, names rendered")
+        self.assertLessEqual(words, CONCEPT_MAX_WORDS, "the loc guide's ceiling, names rendered")
         self.assertNotIn("\u2014", desc)
         for linked in re.findall(r"\[(concept_\w+)\]|\[Concept\('(\w+)'", desc):
             name = linked[0] or linked[1]
@@ -376,7 +555,7 @@ class OrgConceptTest(unittest.TestCase):
                 self.check_desc(f"concept_te_pa_org_goal_{aim}")
         # the eight codes are the turn's (te_pa_orgv_act's lists)
         act = _txt_block(_read(ORGV_EFFECTS), "te_pa_orgv_act")
-        self.assertEqual(sorted(int(c) for c in re.findall(r"var:te_pa_goal \?= (\d+)", act)), [c for _, c in ORG_AIMS])
+        self.assertEqual(sorted({int(c) for c in re.findall(r"var:te_pa_goal \?= (\d+)", act)}), [c for _, c in ORG_AIMS])
 
     def test_every_kind_built_has_a_concept(self):
         ours = {c for c in self.concepts if c.startswith("concept_te_pa_org_kind_")}
@@ -409,7 +588,7 @@ class OrgConceptTest(unittest.TestCase):
                          + [("", "te_pa_org_arch_4")])
         self.assertEqual(self.loc["te_pa_org_page_goal"], "Aim: [ScriptContainer.GetCustom('te_pa_org_goal_link')]")
         self.assertEqual(self.loc["te_pa_org_page_arch"], "Kind: [ScriptContainer.GetCustom('te_pa_org_kind_link')]")
-        gui = _no_comments(_read(GUI))
+        gui = _no_comments(pa_gui())
         self.assertIn('text = "te_pa_org_page_goal"', gui)
         self.assertIn('text = "te_pa_org_page_arch"', gui)
         # the kind hover's heading keeps the plain name
@@ -444,7 +623,7 @@ class _TermTexts:
         for path in sorted(glob.glob(os.path.join(SCRIPT_VALUES_DIR, "*.txt"))):
             for m in re.finditer(r"(?m)^(\w+) = (-?[\d.]+)?", _read(path)):
                 cls.values[m.group(1)] = float(m.group(2)) if m.group(2) else None
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
 
     def figure(self, name, fmt):
         """A named value as the text prints it, its literal where it has one, else three figures wide."""
@@ -474,10 +653,10 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
 
     def test_every_term_has_a_concept(self):
         # the reasons, the goals and the reach's words are keywords, held to their own tests, and an organization's
-        # aims and kinds are OrgConceptTest's
+        # aims and kinds are OrgConceptTest's, and a Regional Bloc's Leverage and holdings test_rb_holdings.py's
         ours = {c for c in self.concepts if c.startswith("concept_te_pa_") and
                 not c.startswith(("concept_te_pa_reason_", "concept_te_pa_goal_", "concept_te_pa_reach_",
-                                  "concept_te_pa_org_"))}
+                                  "concept_te_pa_org_", "concept_te_pa_rb_"))}
         self.assertEqual(ours, {f"concept_te_pa_{t}" for t in TERMS})
         for term, (source, values) in TERMS.items():
             concept = f"concept_te_pa_{term}"
@@ -491,7 +670,8 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
                 desc = self.loc[f"{concept}_desc"]
                 shown = self.rendered(desc)
                 self.assertGreaterEqual(len(shown.split()), 40, "the rule, enough to act on")
-                self.assertLess(len(shown), 500, f"long_tooltip_audit's limit, names rendered: {len(shown)}")
+                words = len(shown.split())
+                self.assertLessEqual(words, CONCEPT_MAX_WORDS, f"the loc guide's ceiling, names rendered: {words}")
                 self.assertNotIn("—", desc)
                 self.assertNotRegex(shown, r"(?i)\b(we|our|us)\b")
                 # every figure a named value states is read live, and the text writes none of its own
@@ -520,15 +700,18 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
 
 # The labels' links, for the labels whose plain key is a concept's name (a label can't print its own concept).
 TERM_LINKS = {"funds": "funds", "conn": "connections", "stand": "standing", "power": "market_power",
-              "bold": "boldness", "griev": "grievance", "trouble": "trouble", "privilege": "privilege"}
+              "bold": "boldness", "griev": "grievance", "trouble": "trouble", "privilege": "privilege",
+              # issue #2453: the four holding cards' names, and (the owner, 2026-12-08) the other three and the locals
+              "reg": "regulator", "press": "press", "found": "foundation", "lab": "laboratory",
+              "cartel": "cartel", "town": "town", "lc": "locals"}
 BASIS_HOVERS = ("none", "hidden", "subject", "rights", "bloc", "cc", "open", "frontier")
 HOLDINGS = ("cartel", "reg", "press", "town", "lab", "found")
 # Every label that names a term, by its key, and the terms it prints as their concepts (gui_style_guide.md rule 3).
 TERM_SURFACES = {
     "te_pa_ov_top_cap": ("market_power",),
-    "te_pa_roster_view_compact_tt": ("funds", "connections", "standing"),
-    "te_pa_roster_view_expanded_tt": ("market_power", "boldness", "funds", "connections", "standing", "strength",
-                                      "ceiling"),
+    "te_pa_roster_view_compact_tt": ("posture", "favor"),
+    "te_pa_roster_view_expanded_tt": ("posture", "favor", "market_power", "boldness", "grievance", "funds",
+                                      "connections", "standing", "strength", "ceiling"),
     "te_pa_row_bar_funds_tt": ("funds",),
     "te_pa_row_bar_conn_tt": ("connections",),
     "te_pa_row_bar_stand_tt": ("standing",),
@@ -573,6 +756,13 @@ TERM_SURFACES = {
     "te_pa_aw_l_conc": ("privilege",),
     "te_pa_cn_pay_here_cost": ("privilege",),
     "te_pa_cn_pay_out_priv": ("privilege",),
+    # issue #2453: an organization's militancy on its row and page, and its holdings' hovers on its page (the lines
+    # name each holding by kind, so the hover links the generic term)
+    "te_pa_org_row_mil": ("militancy",),
+    "te_pa_org_page_mil": ("militancy",),
+    "te_pa_org_h_org_tt": ("open_body",),
+    "te_pa_org_h_cell_tt": ("cells", "unlocated", "militancy"),
+    "te_pa_org_h_arm_tt": ("armed_wing", "unlocated", "militancy"),
 }
 # The hovers cut to the firm's own figures once a concept said the rest, each by a phrase of the rule it gave.
 TERM_CUTS = {
@@ -649,6 +839,18 @@ class TermLinkTest(_TermTexts, unittest.TestCase):
             with self.subTest(shown=key):
                 self.assertTrue(f'"{key}"' in everything or f"'{key}'" in picked
                                 or re.search(rf"localization_key = {key}\b", custom), key)
+        # every holding card prints its name as a link (issue #2453; the owner, 2026-12-08, for the cartel, the
+        # company town and the concessions), alone or with its count ("x 3": te_pa_aw_head_<h>_n, which splices the
+        # link); the row's chips keep the plain name
+        for h in ("cartel", "reg", "press", "town", "found", "lab", "cn"):
+            with self.subTest(card=h):
+                card = _type_body(self.gui, f"te_pa_card_{h}")
+                name = re.search(r'blockoverride "card_name" \{[^}]*?text = "([^"]+)"', card).group(1)
+                self.assertTrue(name == f"te_pa_link_{h}" or f"'te_pa_link_{h}'" in name, name)
+                for key in re.findall(r"'(te_pa_aw_head_\w+)'", name):
+                    self.assertIn(f"$te_pa_link_{h}$", self.loc[key])
+                self.assertNotIn(f'text = "te_pa_holding_{h}"', card)
+                self.assertNotIn('te_pa_aw_holding_cn', card)
         # the concession card's privilege cell prints the link key, Frontier Trade for a trading post
         row = _type_body(self.gui, "te_pa_card_cn_row")
         self.assertIn("'te_pa_aw_l_trade', 'te_pa_link_privilege' )]", row)
@@ -676,7 +878,7 @@ class PetitionBoxTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _read(GUI)
+        cls.gui = pa_gui()
         cls.loc = _all_loc()
         cls.box = _type_body(cls.gui, "te_pa_petition_box")
 
@@ -715,7 +917,12 @@ class PetitionBoxTest(unittest.TestCase):
                 self.assertIn("scope = country", block)
                 self.assertIn("is_shown = { te_pa_on = yes }", block)
                 self.assertIn("ai_is_valid = { always = no }", block)
-                self.assertIn("is_valid = { te_pa_move_answerable = yes }", block)
+                if shape == "grant":
+                    # Grant also needs what the request asks to be grantable (te_pa_move_can_grant: protection's
+                    # Corporate Charters, the 2026-12-13 pledges design § 3)
+                    self.assertRegex(block, r"is_valid = \{\s*te_pa_move_answerable = yes\s*te_pa_move_can_grant = yes\s*\}")
+                else:
+                    self.assertIn("is_valid = { te_pa_move_answerable = yes }", block)
                 self.assertIn(f"te_pa_move_answer_now = {{ SHAPE = {shape} }}", block)
                 tip = self.loc[f"te_pa_move_{shape}_btn_tt"]
                 self.assertIn("ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )", tip)
@@ -789,13 +996,14 @@ class PetitionBoxTest(unittest.TestCase):
         self.assertEqual(sections[:2], ["te_pa_overview_panel", "te_pa_petition_panel"])
         wide = _type_body(self.gui, "te_pa_wide_sections")
         column = wide[wide.index('blockoverride "column_1"'):wide.index('blockoverride "column_2"')]
-        # the QoL pass's Standing Orders follow the box, What Our Firms Want them (P2 of the 2026-12-03 play-test
-        # notes), and the chassis S3's movement actors that
+        # column 1, what is happening and our rules (the owner's brief of 2026-12-12): the box, the Year in Brief and
+        # the QoL pass's Standing Orders, then What Our Actors Want last (the final polish of 2026-12-13), so a long
+        # list never pushes the two off the screen
         self.assertEqual(re.findall(r"(te_pa_\w+_panel) = \{\}", column), ["te_pa_overview_panel",
                                                                            "te_pa_petition_panel",
+                                                                           "te_pa_brief_panel",
                                                                            "te_pa_orders_panel",
-                                                                           "te_pa_wants_panel",
-                                                                           "te_pa_ma_roster_panel"])
+                                                                           "te_pa_wants_panel"])
         panel = _type_body(self.gui, "te_pa_petition_panel")
         self.assertIn("te_pa_petition_box = {}", panel)
 
@@ -805,7 +1013,7 @@ class RowTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _read(GUI)
+        cls.gui = pa_gui()
         cls.loc = _all_loc()
         cls.row = _no_comments(_type_body(cls.gui, "te_pa_firm_row"))
 
@@ -836,12 +1044,18 @@ class RowTest(unittest.TestCase):
         self.assertIn('tooltip = "te_pa_row_petition_tt"', self.row)
         self.assertNotIn("[", self.loc["te_pa_row_petition_tt"])   # a row's hover can't reach Country: no figures
 
-    def test_it_keeps_the_chips_and_the_three_bars(self):
+    def test_it_keeps_the_chips_and_drops_the_bars(self):
+        """The owner's brief of 2026-12-12: the currencies are what a firm acts with, not where we stand with it, so
+        the compact row drops their bars for its posture, Favor and Market Power; the expanded card keeps them."""
         self.assertIn("te_pa_holding_chips = {", self.row)
         for field in ("te_pa_r_funds_fill", "te_pa_r_conn", "te_pa_r_stand"):
-            self.assertIn(f"ScriptContainer.GetVariableValue('{field}')", self.row)
+            self.assertNotIn(f"ScriptContainer.GetVariableValue('{field}')", self.row)
+        self.assertIn('text = "te_pa_rx_fv_cell"', self.row)
+        self.assertIn('tooltip = "te_pa_row_fv_tt"', self.row)
+        self.assertIn('tooltip = "te_pa_row_posture_tt"', self.row)
+        card = _type_body(self.gui, "te_pa_firm_row_expanded")
         for key in ("te_pa_row_bar_funds_tt", "te_pa_row_bar_conn_tt", "te_pa_row_bar_stand_tt"):
-            self.assertIn(f'"{key}"', self.row)
+            self.assertIn(f'"{key}"', card)
             self.assertIn(key, self.loc)
 
 
@@ -851,17 +1065,35 @@ class RowTest(unittest.TestCase):
 POPUPS = os.path.join(REPO, "gui", "te_popups.gui")
 ABROAD_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")
 WINDOW_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_window_values.txt")
-GUI_PATH = "gui/te_pa_widgets.gui"
 # A card a holding, in the chips' order, the fixed order the holdings' ties fall back on.
 CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
-LEFT = ["te_pa_page_header", "te_pa_page_petition", "te_pa_page_currencies", "te_pa_page_power",
-        "te_pa_page_boldness", "te_pa_page_goals"]
-RIGHT = ["te_pa_page_holdings", "te_pa_page_ties", "te_pa_page_property", "te_pa_page_recent"]
+# The page's three columns (the owner, 2026-12-08, the second pass, to match the movement's page): the firm, its money
+# and what it holds; what passes between it and the state, and where it stands; its privileges and liabilities. The
+# middle in the owner's order of 2026-12-09: the actions, then political ties and patronage, then Goals, then
+# Boldness, then Market Power.
+COLUMNS = [["te_pa_page_header", "te_pa_page_currencies", "te_pa_page_holdings"],
+           ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_privatize", "te_pa_page_firm", "te_pa_page_ties", "te_pa_page_goals",
+            "te_pa_page_boldness", "te_pa_page_power"],
+           ["te_pa_page_grants", "te_pa_page_recent", "te_pa_page_property"]]
+# A movement's page in kind (the owner, 2026-12-09, the firm's order): its actions, its ties, its Aims, its Militancy.
+MA_COLUMNS = [["te_pa_ma_page_header", "te_pa_ma_page_org", "te_pa_ma_page_currencies", "te_pa_ma_page_holdings",
+               "te_pa_ma_page_locals"],
+              ["te_pa_ma_page_petition", "te_pa_ma_page_requests", "te_pa_ma_page_actions", "te_pa_ma_page_ties",
+               "te_pa_ma_page_aims", "te_pa_ma_page_militancy"],
+              ["te_pa_ma_page_grants", "te_pa_ma_page_recent"]]
+# A container actor's page (Phase 1's container host, gui/te_pa_ca.gui), read only: who it is and its currencies; the
+# middle empty until a type brings a petition, requests or actions (Phase 2 and 3); its recent lines.
+CA_COLUMNS = [["te_pa_ca_page_header", "te_pa_ca_page_currencies"], [], ["te_pa_ca_page_recent"]]
+LEFT = COLUMNS[0] + COLUMNS[1]
+RIGHT = COLUMNS[2]
 # Where each of the state's actions sits (spec § 6.6, "grouped under the holding each acts on"): the card of the
 # holding it acts on, or the firm's own group for an action on the firm. An Inquiry and an Audit look for what the
 # state cannot see (a secret holding draws no card), and the workforce's two act on the firm's workers at its seat.
 ACTION_HOME = {
-    "te_pa_card_cartel": ("suit", "levy", "lift", "charter"),
+    "te_pa_card_cartel": ("suit",),
+    # the privileges spec (§ 11): the Levy and the Charter are grants, their buttons in the grant picker's popup
+    # (gui/te_pa_grants_generated.gui), in a button slot of a shape that holds the guard and the observer test
+    "te_pa_pv_popup_firm": ("levy", "lift", "charter"),
     "te_pa_card_press": ("close_press",),
     "te_pa_card_town": ("break_town",),
     "te_pa_card_cn": ("enforce",),
@@ -872,10 +1104,10 @@ FOCUS = "GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeSc
 
 
 def _page_types():
-    """The window's types in this file: every type te_pa_actor_popup draws, all the way down."""
+    """The window's types in the Private Actors GUI library: every type te_pa_actor_popup draws, all the way down."""
     from gui_test_helpers import mod_types, type_closure
     types = mod_types()
-    return {n: types[n] for n in type_closure({"te_pa_actor_popup"}, types) if types[n].path == GUI_PATH}
+    return {n: types[n] for n in type_closure({"te_pa_actor_popup"}, types) if types[n].path in PA_GUI_FILES}
 
 
 def _keys_shown(text):
@@ -904,7 +1136,7 @@ class WindowTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.types = _page_types()
 
@@ -918,7 +1150,7 @@ class WindowTest(unittest.TestCase):
         popup = _type_body(self.gui, "te_pa_actor_popup")
         self.assertRegex(popup, r'blockoverride "popup_visible" \{\s*visible = '
                                 r'"\[GetVariableSystem\.HasValue\(\'te_popup\', \'pa_actor\'\)\]"\s*\}')
-        self.assertRegex(popup, r'blockoverride "popup_size" \{\s*size = \{ 1320 860 \}')
+        self.assertRegex(popup, r'blockoverride "popup_size" \{\s*size = \{ 1840 90% \}')
         # the tab's scope-free gate and the player as Country on the body's parent; a line when the rule is off
         gate = "GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )"
         at = popup.index(f'visible = "[{gate}]"')
@@ -934,7 +1166,9 @@ class WindowTest(unittest.TestCase):
         self.assertRegex(body, r"te_pa_actor_switch_row = \{\s*datacontext = \"\[Scope\.GetScriptContainer\]\"")
         row = _type_body(self.gui, "te_pa_actor_switch_row")
         self.assertIn("minimumsize = { 212 44 }", row)
-        self.assertIn(f'enabled = "[Not( {FOCUS} )]"', row)
+        # the open actor's row keeps its brightness and takes the selection frame (the GUI pass of 2026-12-18)
+        self.assertNotIn("enabled =", row)
+        self.assertIn(f'using = highlighted_square_selection\n\t\t\tvisible = "[{FOCUS}]"', row)
         self.assertIn("onclick = \"[GetVariableSystem.Set( 'te_pa_actor_focus', "
                       "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]\"", row)
         # the petition mark, read live from the country's move, as the roster's row reads it
@@ -963,7 +1197,13 @@ class WindowTest(unittest.TestCase):
         page = _type_body(self.gui, "te_pa_actor_page")
         sections = re.findall(r"(te_pa_page_\w+) = \{\}", page)
         self.assertEqual(sections, LEFT + RIGHT)
-        self.assertIn("te_pa_page_firm = {}", _type_body(self.gui, "te_pa_page_holdings"))
+        # and each in its own column: the page's three flowcontainers, in order
+        columns = [re.findall(r"(te_pa_page_\w+) = \{\}", chunk) for chunk in page.split("minimumsize = { 480 -1 }")[1:]]
+        self.assertEqual(columns, COLUMNS)
+        # the holdings hold the cards alone: the firm's requests and the state's actions are in the middle column
+        holdings = _type_body(self.gui, "te_pa_page_holdings")
+        for section in ("te_pa_page_firm", "te_pa_page_grants", "te_pa_page_favors"):
+            self.assertNotIn(f"{section} = {{}}", holdings)
 
     def test_the_petition_box_is_on_its_firms_page_only(self):
         box = _type_body(self.gui, "te_pa_page_petition")
@@ -1026,10 +1266,21 @@ class WindowTest(unittest.TestCase):
         bodies = "\n".join(t.body for t in self.types.values())
         sguis = re.findall(r"GetScriptedGui\('(\w+)'\)", bodies)
         for posture in POSTURES:
-            self.assertEqual(sguis.count(f"te_pa_posture_{posture}_sgui"), 1, posture)
+            # the button, and its stand-in while the posture is in force (te_pa_current_mark, for its hover)
+            self.assertEqual(sguis.count(f"te_pa_posture_{posture}_sgui"), 2, posture)
         for shape in SHAPES:
             self.assertIn(f"te_pa_move_{shape}_sgui", sguis)
+        picker = _read(os.path.join(REPO, "gui", "te_pa_grants_generated.gui"))
         for home, actions in ACTION_HOME.items():
+            if home == "te_pa_pv_popup_firm":
+                body = _type_body(picker, home)
+                for action in actions:
+                    with self.subTest(action=action, home=home):
+                        at = body.index(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\"")
+                        self.assertEqual(body.count(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\""), 1)
+                        slot = body[:at][body[:at].rindex("blockoverride "):]
+                        self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "slot_button"')))
+                continue
             body = _type_body(self.gui, home)
             for action in actions:
                 with self.subTest(action=action, home=home):
@@ -1048,22 +1299,21 @@ class WindowTest(unittest.TestCase):
             self.assertIn(f"te_pa_posture_{posture}_btn_tt", header)
         self.assertIn('text = "te_pa_row_posture"', header)
 
-    def test_holdings_show_three_then_all(self):
-        """§ 6.6: the holdings that matter most first, three shown and the rest under Show All. A GUI cannot sort,
-        so each holding has a place, 1 to 7 (te_pa_page_holding_pos_<h>), and the section draws seven slots, each
-        holding every card under a test that its place is the slot's: slot k draws the k-th card exactly."""
+    def test_holdings_show_every_card_closed(self):
+        """§ 6.6: the holdings that matter most first. A GUI cannot sort, so each holding has a place, 1 to 7
+        (te_pa_page_holding_pos_<h>), and the section draws seven slots, each holding every card under a test that its
+        place is the slot's: slot k draws the k-th card exactly. Every slot shows (the owner, 2026-12-08: each card
+        closes to its head line, so Show All went), and each card opens on a flag of its own, closed by default."""
         hold = _type_body(self.gui, "te_pa_page_holdings")
         count = "ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')"
-        flag = "[GetVariableSystem.Exists('te_pa_holdings_all_open')]"
-        rest = hold.index(f'visible = "{flag}"')
-        rest_block = _block_from(hold, hold.rindex("{", 0, rest))
+        self.assertNotIn("te_pa_holdings_all_open", self.gui)
+        self.assertNotIn("te_pa_aw_show_all", hold)
         found = set()
         for k in range(1, 8):
             m = re.search(rf"visible = \"\[GreaterThanOrEqualTo_CFixedPoint\( {re.escape(count)}, "
                           rf"'\(CFixedPoint\){k}' \)\]\"", hold)
             self.assertIsNotNone(m, f"no slot {k}")
             slot = _block_from(hold, hold.rindex("{", 0, m.start()))
-            self.assertEqual(slot in rest_block, k > 3, f"slot {k}")
             for card, h, n in re.findall(r"te_pa_card_(\w+) = \{\s*visible = \"\[EqualTo_CFixedPoint\( ScriptContainer"
                                          r"\.MakeScope\.ScriptValue\('te_pa_page_holding_pos_(\w+)'\), "
                                          r"'\(CFixedPoint\)(\d)' \)\]\"\s*\}", slot):
@@ -1071,17 +1321,28 @@ class WindowTest(unittest.TestCase):
                 found.add((h, k))
             self.assertEqual(slot.count("te_pa_card_"), len(CARDS))
         self.assertEqual(found, {(h, k) for h in CARDS for k in range(1, 8)})
-        # Show All, centred under the cards, while more than three are held
-        at = hold.index("GetVariableSystem.Toggle('te_pa_holdings_all_open')")
-        shown = hold.rindex("visible", 0, at)
-        row = _block_from(hold, hold.rindex("{", 0, shown))
-        self.assertIn(f"[GreaterThan_CFixedPoint( {count}, '(CFixedPoint)3' )]", hold[shown:at])
-        self.assertGreater(hold.index("te_pa_page_firm = {}"), at)
-        self.assertIn("parentanchor = center", row)
-        self.assertIn("SelectLocalization( Not( GetVariableSystem.Exists('te_pa_holdings_all_open') ), "
-                      "'te_pa_aw_show_all', 'te_pa_aw_show_fewer' )", row)
         for h in CARDS:
-            self.assertRegex(self.gui, rf"type te_pa_card_{h} = te_pa_holding_card \{{")
+            with self.subTest(card=h):
+                self.assertRegex(self.gui, rf"type te_pa_card_{h} = te_pa_holding_card \{{")
+                self.assert_closed_by_default(_type_body(self.gui, f"te_pa_card_{h}"), f"te_pa_hold_{h}_open")
+        # an organization's locals use the same card
+        self.assert_closed_by_default(_type_body(self.gui, "te_pa_ma_page_locals"), "te_pa_hold_lc_open")
+
+    def assert_closed_by_default(self, card, flag):
+        """The card's drop-down toggles its own flag, its arrow points down while the flag is unset, and its body shows
+        only while it is set: the head line (name, number held, highest strength, status) always shows."""
+        toggle = re.search(r'blockoverride "card_toggle" \{', card)
+        self.assertIsNotNone(toggle)
+        toggle = _block_from(card, toggle.end() - 1)
+        self.assertIn("te_pa_expand_toggle = {", toggle)
+        self.assertIn(f"onclick = \"[GetVariableSystem.Toggle('{flag}')]\"", toggle)
+        self.assertIn('tooltip = "te_pa_hold_expand_tt"', toggle)
+        self.assertIn(f"visible = \"[Not( GetVariableSystem.Exists('{flag}') )]\"", toggle)
+        self.assertIn(f"visible = \"[GetVariableSystem.Exists('{flag}')]\"", toggle)
+        body = re.search(r'blockoverride "card_body_shown" \{', card)
+        self.assertIsNotNone(body)
+        self.assertEqual(_block_from(card, body.end() - 1).split("{", 1)[1].strip().rstrip("}").strip(),
+                         f"visible = \"[GetVariableSystem.Exists('{flag}')]\"")
 
     def test_the_order_is_rank_then_strength_then_the_chips(self):
         values = _read(WINDOW_VALUES)
@@ -1158,8 +1419,8 @@ class StandingBreakdownTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
-        cls.raw = _read(GUI)
+        cls.gui = _no_comments(pa_gui())
+        cls.raw = pa_gui()
         cls.loc = _all_loc()
         cls.values = _read(WINDOW_VALUES)
         cls.types = _page_types()
@@ -1240,8 +1501,11 @@ class StandingBreakdownTest(unittest.TestCase):
         terms = _block_from(self.stand, self.stand.rindex("{", 0, at))
         self.assertEqual(terms.count("te_pa_page_term = {"), 8)
         self.assertNotIn("te_pa_aw_l_drift", terms)
-        # both sit inside the Standing section's own gate, with the anchor's row after them
-        outer_at = self.stand.index("ScriptValue('te_pa_page_stand_read'), '(CFixedPoint)0' )]\"\n")
+        # both sit inside the Standing section's own gate, shown while its drop-down is open (the owner, 2026-12-08),
+        # with the anchor's row after them
+        outer_at = self.stand.index("visible = \"[And( GetVariableSystem.Exists('te_pa_cur_stand_open'), "
+                                    "GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue("
+                                    "'te_pa_page_stand_read'), '(CFixedPoint)0' ) )]\"\n")
         outer = _block_from(self.stand, self.stand.rindex("{", 0, outer_at))
         self.assertIn(terms, outer)
         self.assertGreater(outer.index("te_pa_aw_l_drift"), outer.index(terms))
@@ -1345,7 +1609,7 @@ class SignTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # comments kept: a figure's color code starts with "#", which _no_comments would cut
-        cls.gui = _read(GUI)
+        cls.gui = pa_gui()
         cls.state = _read(os.path.join(REPO, "gui", "te_state_panel_widgets.gui"))
 
     def test_every_card_figure_is_signed_and_colored(self):
@@ -1392,7 +1656,7 @@ class ConcessionsCardTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.card = _type_body(cls.gui, "te_pa_card_cn")
         cls.row = _type_body(cls.gui, "te_pa_card_cn_row")
@@ -1469,7 +1733,7 @@ class WindowWidthTest(unittest.TestCase):
         cls.budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         cls.budget.setUpClass()
         cls.units = UNITS
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
 
     def fits(self, key, width, font="row", number="99"):
         with self.subTest(key=key, width=width):
@@ -1491,21 +1755,26 @@ class WindowWidthTest(unittest.TestCase):
 
     def test_the_window_holds_its_columns(self):
         popup = _type_body(self.gui, "te_pa_actor_popup")
-        self.assertIn("size = { 1320 860 }", popup)
+        self.assertIn("size = { 1840 90% }", popup)
         body = _type_body(self.gui, "te_pa_actor_popup_body")
         self.assertIn("minimumsize = { 212 -1 }", body)
-        self.assertIn("minimumsize = { 976 -1 }", body)
-        page = _type_body(self.gui, "te_pa_actor_page")
-        self.assertIn("spacing = 16", page)
-        self.assertEqual(page.count("minimumsize = { 480 -1 }"), 2)
-        self.assertEqual(480 + 16 + 480, 976)
-        # pa7 (the owner, 2026-12-02): two scroll boxes in the window's 1250 inside its margins (2 x 35), each with
+        self.assertIn("minimumsize = { 1500 -1 }", body)
+        # a container actor's page (Phase 1's container host) holds the same three columns
+        for name in ("te_pa_actor_page", "te_pa_ma_page", "te_pa_ca_page"):
+            page = _type_body(self.gui, name)
+            with self.subTest(page=name):
+                self.assertIn("spacing = 30", page)
+                self.assertEqual(page.count("minimumsize = { 480 -1 }"), 3)
+        self.assertEqual(480 + 30 + 480 + 30 + 480, 1500)
+        # pa7 (the owner, 2026-12-02): two scroll boxes in the window's 1770 inside its margins (2 x 35), each with
         # its margins (2 x 10) and vanilla's scrollbar of 8 (core.gui's vertical_scrollbar, min_width 8). The 14
         # that stood between the list and the page in one scroll box is now the list's margin, its bar and the page's
         # margin, 28.
         self.assertIn("size = { 240 -1 }", body)
         self.assertEqual(10 + 212 + 10 + 8, 240)
-        self.assertLessEqual(240 + (10 + 976 + 10 + 8) + 70, 1320)
+        self.assertLessEqual(240 + (10 + 1500 + 10 + 8) + 70, 1840)
+        # sized for a 1920 x 1080 screen (the owner, 2026-12-08), with room to spare for a drag
+        self.assertLess(1840, 1920)
 
     def test_the_firms_list(self):
         """212: 4, the icon 28, 4, the name 150, 4, the mark 18, 4. The name wraps rather than ending in "..." (style
@@ -1554,7 +1823,9 @@ class WindowWidthTest(unittest.TestCase):
             self.assertIn(f"private_actors_icons/posture_{posture}.dds", head)
         self.assertIn("size = { 284 28 }", head)
         self.assertEqual(head.count("size = { 92 28 }"), 3)
-        self.assertEqual(head.count("max_width = 84"), 3)
+        # each button's text and its "in force" mark's (te_pa_current_mark)
+        self.assertEqual(head.count("max_width = 84"), 6)
+        self.assertEqual(head.count("te_pa_current_mark = {"), 3)
         self.assertEqual(192 + 4 + 284, 480)
         self.assertEqual(3 * 92 + 2 * 4, 284)
         for posture in POSTURES:
@@ -1563,8 +1834,10 @@ class WindowWidthTest(unittest.TestCase):
             with self.subTest(posture=posture):
                 # at its smallest, 15 of the row's 17
                 self.assertLessEqual(len(f"Posture: {posture}") * self.units["row"] * 15 / 17 * 1.1, 164)
-        self.assertIn("maximumsize = { 432 44 }", head)
-        self.assertEqual(40 + 8 + 432, 480)
+        # the name between the icon and the map button (One Firm's, 2026-12-07): icon 40, 8, name 395, 8, button 29
+        self.assertIn("maximumsize = { 395 44 }", head)
+        self.assertIn("te_jmap_fp_map_button = {}", head)
+        self.assertEqual(40 + 8 + 395 + 8 + 29, 480)
         self.fits("te_pa_row_exec_none", 480)
         self.fits("te_pa_det_seat_none", 480)
 
@@ -1574,8 +1847,9 @@ class WindowWidthTest(unittest.TestCase):
         row = _type_body(self.gui, "te_pa_ord_row")
         self.assertIn("size = { 192 28 }", row)
         self.assertIn("fontsize_min = 15", row)
-        self.assertEqual(row.count("size = { 140 28 }"), 2)
-        self.assertEqual(row.count("max_width = 132"), 2)
+        # each button, and the stand-in that shows in its place while its setting is in force (te_pa_current_mark)
+        self.assertEqual(row.count("size = { 140 28 }"), 4)
+        self.assertEqual(row.count("max_width = 132"), 4)
         self.assertEqual(2 * 140 + 4, 284)
         for key in ("te_pa_ord_follow_btn", "te_pa_ord_exempt_btn"):
             self.fits(key, 132)
@@ -1614,7 +1888,7 @@ class WindowWidthTest(unittest.TestCase):
         for key in labels:
             self.fits(key, 136)
         # the figures from the file as it stands: a color code starts with "#", which _no_comments would cut
-        raws = sorted(set(re.findall(r'blockoverride "kv_value" \{\s*raw_text = "([^"]+)"', _read(GUI))))
+        raws = sorted(set(re.findall(r'blockoverride "kv_value" \{\s*raw_text = "([^"]+)"', pa_gui())))
         self.assertGreater(len(raws), 30)
         for raw in raws:
             self.raw_fits(raw, 92)
@@ -1633,12 +1907,12 @@ class WindowWidthTest(unittest.TestCase):
         for name in ("te_pa_page_bar_row", "te_pa_page_signed_row"):
             body = _type_body(self.gui, name)
             with self.subTest(row=name):
-                self.assertIn("maximumsize = { 150 22 }", body)
-                self.assertIn("size = { 260 22 }", body)
+                self.assertIn("maximumsize = { 190 22 }", body)
+                self.assertIn("size = { 220 22 }", body)
                 self.assertIn("58", body)
-        self.assertEqual(150 + 6 + 260 + 6 + 58, 480)
+        self.assertEqual(190 + 6 + 220 + 6 + 58, 480)
         for key in self.cells("bar_label"):
-            self.fits(key, 150)
+            self.fits(key, 190)
         # a percentage and the largest part's flag, 18, share the figure's 58
         self.assertLessEqual(len("100%") * self.units["row"] * 1.1 + 18, 58)
         self.assertLessEqual(len("+40") * self.units["row"] * 1.1, 58)
@@ -1667,7 +1941,7 @@ class WindowWidthTest(unittest.TestCase):
         self.assertEqual(len(labels), 8)
         for key in labels:
             self.fits(key, 176)
-        raws = sorted(set(re.findall(r'blockoverride "term_value" \{\s*raw_text = "([^"]+)"', _read(GUI))))
+        raws = sorted(set(re.findall(r'blockoverride "term_value" \{\s*raw_text = "([^"]+)"', pa_gui())))
         self.assertEqual(len(raws), 8)
         for raw in raws:
             self.raw_fits(raw, 60)
@@ -1676,10 +1950,21 @@ class WindowWidthTest(unittest.TestCase):
         card = _type_body(self.gui, "te_pa_holding_card")
         self.assertIn("margin = { 8 6 }", card)
         self.assertIn("minimumsize = { 480 -1 }", card)
+        # the head line (the owner, 2026-12-08: the card closes to it): the drop-down 20, 2, the icon 24, 4, the name 170,
+        # the number held and highest strength 122, the status 122 at the right
         self.assertIn("size = { 464 28 }", card)
-        self.assertIn("max_width = 280", card)
-        self.assertIn("max_width = 150", card)
-        self.assertLessEqual(24 + 6 + 280 + 150, 464)
+        head = card[card.index("size = { 464 28 }"):card.index('block "card_body_shown"')]
+        self.assertIn("position = { 22 0 }", head)
+        self.assertIn("position = { 50 0 }", head)
+        self.assertIn("position = { 220 0 }", head)
+        self.assertEqual(re.findall(r"max_width = (\d+)", head), ["170", "122", "122"])
+        self.assertEqual(head.count("using = te_pa_fontsize_row"), 3)
+        self.assertNotIn("te_pa_fontsize_heading", head)
+        self.assertEqual(_type_body(self.gui, "te_pa_expand_toggle").count("size = { 20 22 }"), 1)
+        self.assertLessEqual(20 + 2, 22)
+        self.assertLessEqual(22 + 24 + 4, 50)
+        self.assertLessEqual(50 + 170, 220)
+        self.assertEqual(220 + 122 + 122, 464)
         self.assertIn("maximumsize = { 130 22 }", card)
         self.assertIn("size = { 136 22 }", card)
         self.assertIn("maximumsize = { 122 22 }", card)
@@ -1691,10 +1976,22 @@ class WindowWidthTest(unittest.TestCase):
             self.fits(f"te_pa_aw_dy_{h}", 58, number="-12")
         line = _type_body(self.gui, "te_pa_card_line")
         self.assertIn("maximumsize = { 464 -1 }", line)
+        def keys(body, block):
+            text = re.search(rf'blockoverride "{block}" \{{[^{{}}]*?text = "([^"]+)"', body).group(1)
+            # a SelectLocalization's two keys, after its test (which names the field it reads)
+            return re.findall(r"'(te_pa_\w+)'", text.split("),", 1)[-1]) or [text]
+
+        heads = {h: _type_body(self.gui, f"te_pa_card_{h}") for h in CARDS}
+        heads["lc"] = _type_body(self.gui, "te_pa_ma_page_locals")
+        for h, body in heads.items():
+            # the name, alone or with its count at two figures ("Laboratories x 12")
+            for key in keys(body, "card_name"):
+                self.fits(key, 170)
+            # "Strength 100", or "Strongest 100" while two or more are held
+            for key in keys(body, "card_head_figure"):
+                self.fits(key, 122, number="100")
         for h in CARDS:
-            body = _type_body(self.gui, f"te_pa_card_{h}")
-            name = re.search(r'blockoverride "card_name" \{\s*tooltip = "\w+"\s*text = "(\w+)"', body).group(1)
-            self.fits(name, 280, "heading")
+            body = heads[h]
             strength = re.search(r'blockoverride "card_strength_text" \{\s*tooltip = "\w+"\s*text = "(\w+)"', body)
             self.fits(strength.group(1), 130, number="100")
             ceiling = re.search(r'blockoverride "card_ceiling_text" \{[^{}]*text = "(\w+)"', body)
@@ -1703,7 +2000,7 @@ class WindowWidthTest(unittest.TestCase):
             self.fits(ceiling.group(1), 122, number="99" if h in ("town", "lab", "found") else "100")
         for key in ("te_pa_aw_status_action", "te_pa_aw_status_trouble", "te_pa_aw_status_above",
                     "te_pa_aw_status_unpaid"):
-            self.fits(key, 150)
+            self.fits(key, 122)
 
     def test_the_buttons(self):
         for name, width, text in (("te_pa_card_button", 228, 220), ("te_pa_action_button", 236, 228)):
@@ -1715,7 +2012,7 @@ class WindowWidthTest(unittest.TestCase):
                 self.fits(f"te_pa_sa_{action}_btn", text)
         self.assertEqual(2 * 228 + 8, 464)
         self.assertEqual(2 * 236 + 8, 480)
-        for key in ("te_pa_aw_show_all", "te_pa_aw_show_fewer"):
+        for key in ("te_pa_roster_show_all", "te_pa_ma_roster_show_all", "te_pa_aw_show_fewer"):
             self.fits(key, 148)
 
     def test_the_property_line(self):
@@ -1737,7 +2034,7 @@ class SecondLookTest(unittest.TestCase):
     def setUpClass(cls):
         cls.window = _read(WINDOW_VALUES)
         cls.core = _read(CORE_VALUES)
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
 
     def test_the_shown_floor(self):
         self.assertRegex(self.core, r"(?m)^te_pa_shown_min = 0\.01$")
@@ -1790,7 +2087,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.fx = _no_comments(_read(ABROAD_EFFECTS))
         cls.fill = _txt_block(cls.fx, "te_pa_ab_row_fill")
@@ -1917,7 +2214,9 @@ class ConcessionSurfacesTest(unittest.TestCase):
         self.assertIn("'te_pa_link_privilege'", self.row)
         self.assertIn("'te_pa_aw_l_trade'", self.row)
         self.assertIn("'te_pa_aw_cn_pay_value'", self.row)
-        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')|D0", self.loc["te_pa_aw_cn_pay_value"])
+        # in K/M through the small-figure switch (test_pa_money_figures.py), which reads the same value
+        self.assertIn("$te_pa_fig_page_cn_pay_q$", self.loc["te_pa_aw_cn_pay_value"])
+        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')|K", self.loc["te_pa_fig_page_cn_pay_q_k"])
         # unpaid: the word, never a bare 0
         self.assertIn("'te_pa_aw_cn_unpaid_value'", self.row)
         value = self.row[self.row.index("'te_pa_aw_cn_unpaid_value'") - 300:self.row.index("'te_pa_aw_cn_unpaid_value'")]
@@ -1928,8 +2227,12 @@ class ConcessionSurfacesTest(unittest.TestCase):
         branches = _custom_branches("te_pa_cn_pay_hover")
         self.assertIn("te_pa_cn_priv_tt", branches.values())
         priv = self.loc["te_pa_cn_priv_tt"]
+        # each figure in K/M through its small-figure switch (test_pa_money_figures.py), which reads the same value
         for name in ("te_pa_page_cn_pay_q", "te_pa_ab_pw"):
-            self.assertIn(f"ScriptValue('{name}')" if not name.startswith("te_pa_ab_") else f"('{name}')", priv, name)
+            fig = "te_pa_fig_" + name[len("te_pa_"):]
+            self.assertIn(f"${fig}$", priv, name)
+            self.assertIn(f"ScriptValue('{name}')" if not name.startswith("te_pa_ab_") else f"('{name}')",
+                          self.loc[fig], name)
         self.assertIn("$te_pa_cn_host_privileges$", priv)
         rule = self.loc["concept_te_pa_privilege_desc"]
         for name in ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
@@ -1939,7 +2242,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
             self.assertIn(words, rule)
         self.assertIn("te_pa_cn_unpaid_tt", branches.values())
         # the host's Abroad row shows the privilege as its cost, a week, as its budget does
-        self.assertIn("te_pa_ab_pw", self.loc["te_pa_cn_pay_here_cost"])
+        self.assertIn("$te_pa_fig_ab_pw$", self.loc["te_pa_cn_pay_here_cost"])
         self.assertIn("a week", self.loc["te_pa_cn_pay_here_cost"])
         self.assertIn("GetCustom('te_pa_cn_pay_here')", self.loc["te_pa_ab_here_line2"])
         self.assertIn("GetCustom('te_pa_cn_pay_out')", self.loc["te_pa_ab_out_line2"])
@@ -1958,8 +2261,10 @@ class ConcessionSurfacesTest(unittest.TestCase):
         self.assertEqual(self.loc["te_pa_aw_cn_sf"], "[Concept('concept_te_pa_privilege','Pays for Itself')]")
         # the hover: its own pay and upkeep; what it means, the concept
         tt = self.loc["te_pa_cn_sf_tt"]
-        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')", tt)
-        self.assertIn("GetVariableValue('te_pa_ab_upk')", tt)
+        self.assertIn("$te_pa_fig_page_cn_pay_q$", tt)
+        self.assertIn("$te_pa_fig_ab_upk$", tt)
+        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')", self.loc["te_pa_fig_page_cn_pay_q"])
+        self.assertIn("GetVariableValue('te_pa_ab_upk')", self.loc["te_pa_fig_ab_upk"])
         rule = self.loc["concept_te_pa_privilege_desc"]
         self.assertIn("Pays for Itself", rule)
         self.assertIn("retrenchment", rule)
@@ -1977,7 +2282,8 @@ class ConcessionSurfacesTest(unittest.TestCase):
                       _txt_block(self.values, "te_pa_page_funds_read"))
         # a trading post's own figure on its Abroad row: new money too, and on the card its week's and quarter's
         self.assertIn("new money", self.loc["te_pa_cn_pay_out_trade"])
-        self.assertIn("GetVariableValue('te_pa_ab_tw')", self.loc["te_pa_cn_trade_tt"])
+        self.assertIn("$te_pa_fig_ab_tw$", self.loc["te_pa_cn_trade_tt"])
+        self.assertIn("GetVariableValue('te_pa_ab_tw')", self.loc["te_pa_fig_ab_tw"])
 
     def test_a_quiet_concession_hides_its_basis(self):
         at = self.fill.index("limit = { var:te_pa_ab_quiet ?= 1 }")
@@ -2006,7 +2312,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
         self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_draw'), '(CFixedPoint)0' )",
                       cell)
         self.assertIn("raw_text = \"#G [ScriptContainer.GetVariableValue('te_pa_ab_draw')|=%0]#!\"", _type_body(
-            _read(GUI), "te_pa_card_cn_row"))
+            pa_gui(), "te_pa_card_cn_row"))
         self.assertIn('text = "te_pa_aw_l_draw"', cell)
         tt = self.loc["te_pa_cn_draw_tt"]
         self.assertIn("GetCustom('te_pa_cn_draw_groups')", tt)
@@ -2022,8 +2328,9 @@ class ConcessionSurfacesTest(unittest.TestCase):
                 self.assertNotIn("throughput", text)
                 self.assertNotIn("pays the firm Funds", text)
                 self.assertNotIn("pays its firm Funds", text)
-        self.assertIn("privilege", self.loc["te_pa_chip_concession_tt"])
-        self.assertIn("privilege", self.loc["te_pa_ab_header_tt"])
+        # the privileges spec's package 0: the host's payment is a subsidy ("privilege" is a grant's now)
+        self.assertIn("subsidy", self.loc["te_pa_chip_concession_tt"])
+        self.assertIn("subsidy", self.loc["te_pa_ab_header_tt"])
 
     def test_the_rights_pledge_shows_on_the_firms_page(self):
         goals = _type_body(self.gui, "te_pa_page_goals")
@@ -2141,8 +2448,8 @@ class RosterViewTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.raw = _code(_read(GUI))
-        cls.gui = _no_comments(_read(GUI))
+        cls.raw = _code(pa_gui())
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.roster = _type_body(cls.gui, "te_pa_roster_panel")
         cls.row = _type_body(cls.raw, "te_pa_firm_row_expanded")
@@ -2157,11 +2464,13 @@ class RosterViewTest(unittest.TestCase):
         buttons = _instances(head, "te_pa_view_button")
         self.assertEqual(len(buttons), 2)
         compact, expanded = buttons
-        # each sets the key; the one in force is greyed, as the charts' range buttons are
+        # each sets the key; the one in force is drawn pressed (the GUI pass of 2026-12-18: greyed, it read as
+        # unavailable), and neither is disabled
         self.assertIn(f"onclick = \"[GetVariableSystem.Set( '{VIEW_KEY}', 'compact' )]\"", compact)
-        self.assertIn(f"enabled = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", compact)
+        self.assertIn(f"down = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"", compact)
         self.assertIn(f"onclick = \"[GetVariableSystem.Set( '{VIEW_KEY}', 'expanded' )]\"", expanded)
-        self.assertIn(f"enabled = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"", expanded)
+        self.assertIn(f"down = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", expanded)
+        self.assertNotIn("enabled =", compact + expanded)
         for button, view in ((compact, "compact"), (expanded, "expanded")):
             with self.subTest(view=view):
                 self.assertIn(f'text = "te_pa_roster_view_{view}"', button)
@@ -2176,14 +2485,28 @@ class RosterViewTest(unittest.TestCase):
         """The compact list while the key is unset or compact, the expanded while it is expanded, each gated on the
         container that holds its datamodel, so the view not chosen builds no row; neither row reads the key."""
         lists = [_block_from(self.roster, m.end() - 1) for m in re.finditer(r"\bflowcontainer = \{", self.roster)]
-        compact = [b for b in lists if "te_pa_firm_row = {" in b]
-        expanded = [b for b in lists if "te_pa_firm_row_expanded = {" in b]
+        compact = [b for b in lists if "te_pa_firm_row = {" in b and VIEW_KEY in _head(b)]
+        expanded = [b for b in lists if "te_pa_firm_row_expanded = {" in b and VIEW_KEY in _head(b)]
         self.assertEqual(len(compact), 1)
         self.assertEqual(len(expanded), 1)
-        self.assertIn(f"visible = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"",
-                      _head(compact[0]))
-        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", _head(compact[0]))
-        self.assertIn(f"visible = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", _head(expanded[0]))
+        self.assertIn(f"visible = \"[And( Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) ), "
+                      f"Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]\"", _head(compact[0]))
+        self.assertIn(f"visible = \"[And( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ), "
+                      f"Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]\"", _head(expanded[0]))
+        # the owner, 2026-12-13: each view shows the five largest, the rest under Show All (N)
+        for view in (compact[0], expanded[0]):
+            self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]\"",
+                          view)
+            self.assertIn("datamodel = \"[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]\"",
+                          view)
+            self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_all_open'), GreaterThanOrEqualTo_int32( "
+                          "GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), '(int32)6' ) )]\"", view)
+            self.assertNotIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", view)
+        self.assertIn("onclick = \"[GetVariableSystem.Toggle('te_pa_all_open')]\"", self.roster)
+        self.assertIn("visible = \"[And( GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), "
+                      "'(int32)5' ), Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]\"", self.roster)
+        self.assertIn("'te_pa_roster_show_all'", self.roster)
+        self.assertIn("te_pa_tab_firms", self.loc["te_pa_roster_show_all"])
         self.assertNotIn("te_pa_firm_row = {", expanded[0])
         self.assertNotIn("te_pa_firm_row_expanded", compact[0])
         for name in ("te_pa_firm_row",) + EXPANDED:
@@ -2197,7 +2520,7 @@ class RosterViewTest(unittest.TestCase):
         grid_at = self.roster.rindex("fixedgridbox = {", 0, at)
         grid = _block_from(self.roster, self.roster.index("{", grid_at))
         self.assertIn("te_pa_firm_row_expanded = {", grid)
-        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", grid)
+        self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]\"", grid)
         self.assertIn("max_update_rate = 10", grid)
         self.assertIn("addcolumn = 480", grid)
         self.assertIn(f"addrow = {ROW_H + 6}", grid)
@@ -2209,6 +2532,10 @@ class RosterViewTest(unittest.TestCase):
         writes on the row; every value it reads is the row's (the window's and the tab's readers)."""
         sync = _txt_block(_read(CORE_EFFECTS), "te_pa_row_sync")
         written = set(re.findall(r"\bTO = (te_pa_r_\w+)", sync)) | set(re.findall(r"name = (te_pa_r_\w+)", sync))
+        # the privileges spec: the sync's te_pa_gen_pv_row_copy writes the grants card's fields and Favor's resting level
+        self.assertIn("te_pa_gen_pv_row_copy = yes", sync)
+        pv_copy = _txt_block(_read("common/scripted_effects/te_pa_gen_effects.txt"), "te_pa_gen_pv_row_copy")
+        written |= set(re.findall(r"name = (te_pa_r_\w+)", pv_copy))
         text = self.bodies + "\n" + _loc_closure(self.loc, _keys_shown(self.bodies))
         read = set(re.findall(r"\b(te_pa_r_\w+)", text))
         for name in ("te_pa_r_funds", "te_pa_r_conn", "te_pa_r_stand", "te_pa_r_stand_anchor", "te_pa_r_cartel_ceil",
@@ -2286,25 +2613,28 @@ class RosterViewTest(unittest.TestCase):
         cn = next(c for c in chips if 'tooltip = "te_pa_chip_concession_tt"' in c)
         self.assertIn('text = "te_pa_aw_holding_cn"', cn)
         self.assertIn("raw_text = \"#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#!\"", cn)
-        # a firm with none reads No Holdings, on the row's own count
-        self.assertIn("ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)0' ) )]\"", self.row)
-        self.assertIn('text = "te_pa_rx_no_holdings"', self.row)
-        self.assertEqual(self.loc["te_pa_rx_no_holdings"], "No Holdings")
+        # a firm with none prints nothing there (the owner's brief of 2026-12-12: no filler)
+        self.assertNotIn("te_pa_rx_no_holdings", self.row)
+        self.assertNotIn("te_pa_rx_no_holdings", self.loc)
 
     def test_the_currencies_and_the_figures(self):
-        """The three currencies, each its label and figure over a bar of 152 (the compact's 40); Standing also where
-        it drifts to while that is read and a point or more away; Market Power and Boldness on the head, or "Not read
-        yet" before the firm's first turn on this build, as the page says over Market Power's parts."""
+        """The three currencies, each its label and figure (the owner's brief of 2026-12-12: "Funds absolute,
+        Connections and Standing slim"): Funds the money itself with no bar, Connections and Standing each over a slim
+        bar of 0 to 100; Standing also where it drifts to while that is read and a point or more away. The headline
+        strip: Market Power and Boldness, or "Not read yet" before the firm's first turn on this build, as the page
+        says over Market Power's parts, then Grievance through the page's loc line, which tests 0 alone."""
         cells = _instances(self.row, "te_pa_rx_currency")
         self.assertEqual(len(cells), 3)
-        for cell, (label, field, top) in zip(cells, (("funds", "te_pa_r_funds_fill", "1"),
-                                                      ("conn", "te_pa_r_conn", "100"),
-                                                      ("stand", "te_pa_r_stand", "100"))):
+        for cell, label in zip(cells, ("funds", "conn", "stand")):
             with self.subTest(currency=label):
-                # the label is its concept's link (TermLinkTest): te_pa_rx_l_<label> is the concept's name
+                # the label is its concept's link (TermLinkTest)
                 self.assertIn(f'text = "te_pa_link_{label}"', cell)
+        self.assertIn('blockoverride "cur_bar" {}', cells[0])
+        self.assertNotIn("value =", cells[0])
+        for cell, field in zip(cells[1:], ("te_pa_r_conn", "te_pa_r_stand")):
+            with self.subTest(bar=field):
                 self.assertIn(f"value = \"[FixedPointToFloat( ScriptContainer.GetVariableValue('{field}') )]\"", cell)
-                self.assertIn(f"max = {top}", cell)
+                self.assertIn("max = 100", cell)
         self.assertIn("'te_pa_rx_funds', 'te_pa_rx_funds_small'", cells[0])
         self.assertIn("ScriptValue('te_pa_page_stand_drifts')", cells[2])
         self.assertIn("'te_pa_rx_stand_drift', 'te_pa_rx_stand'", cells[2])
@@ -2315,36 +2645,43 @@ class RosterViewTest(unittest.TestCase):
                      "te_pa_page_stand_gap >= 1", "te_pa_page_stand_gap <= -1"):
             self.assertIn(line, drifts)
         cur = _type_body(self.gui, "te_pa_rx_currency")
-        # the bar 16 thick under its 22 of label, 2 between (the owner, 2026-11-29: "I'd use the empty space to make
-        # the bars thicker actually"; 8 before)
-        self.assertIn("size = { 152 40 }", cur)
-        self.assertIn("position = { 0 24 }\n\t\t\tsize = { 152 16 }", cur)
-        self.assertEqual(22 + 2 + 16, 40)
-        self.assertGreaterEqual(152, 2 * 40)
+        # the bar 6 thick under its 22 of label, 2 between
+        self.assertIn("size = { 150 30 }", cur)
+        self.assertIn("position = { 0 24 }\n\t\t\t\tsize = { 150 6 }", cur)
+        self.assertIn('block "cur_bar" {', cur)
+        self.assertEqual(22 + 2 + 6, 30)
         # Market Power and Boldness, read; else Not read yet
         read = "GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )"
         self.assertIn(f'visible = "[{read}]"', self.row)
         self.assertIn(f'visible = "[Not( {read} )]"', self.row)
         self.assertIn('text = "te_pa_aw_not_read"', self.row)
-        for label, hover in (("te_pa_link_power", "te_pa_det_share_tt"), ("te_pa_link_bold", "te_pa_det_bold_tt")):
+        for label, hover in (("te_pa_link_power", "te_pa_det_share_tt"), ("te_pa_link_bold", "te_pa_det_bold_tt"),
+                             ("te_pa_link_griev", "te_pa_det_griev_tt")):
             self.assertIn(f'text = "{label}"', self.row)
             self.assertIn(f'tooltip = "{hover}"', self.row)
         self.assertIn("ScriptValue('te_pa_row_power_points')|0]", self.row)
         self.assertIn("GetVariableValue('te_pa_r_ladder_bold')|0]", self.row)
+        self.assertIn('text = "te_pa_rx_griev"', self.row)
+        self.assertIn("'te_pa_det_griev_none', 'te_pa_det_griev_n'", self.loc["te_pa_rx_griev"])
 
     def test_the_goal_and_its_reading(self):
-        """The goal's concept link under the name, and the reading behind it on its own two lines: the reason's
-        keyword (a concept link) and its sentence, the compact goal cell's hover (te_pa_row_goal_why), each cell
-        with that hover and no hover on the words' textboxes (the keyword's shape)."""
-        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_short')]\"", self.row)
-        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_why')]\"", self.row)
-        for word in ("te_pa_row_goal_short", "te_pa_row_goal_why"):
-            at = self.row.index(f"GetCustom('{word}')")
-            cell = _block_from(self.row, self.row.index("{", self.row.rindex("widget = {", 0, at)))
-            with self.subTest(cell=word):
-                self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', _head(cell))
-                for box in _instances(cell, "textbox"):
-                    self.assertNotIn("tooltip", box)
+        """The intent on two lines: the goal's concept link and the reading behind it (the reason's keyword, a concept
+        link, and its sentence), the compact goal cell's hover (te_pa_row_goal_kw_tt) on the cell and no hover on the
+        words' textboxes; the goal alone while it holds none, so an idle firm prints no filler."""
+        intent = self.loc["te_pa_rx_intent"]
+        self.assertIn("[ScriptContainer.GetCustom('te_pa_row_goal_short')]", intent)
+        self.assertIn("[ScriptContainer.GetCustom('te_pa_row_goal_why')]", intent)
+        at = self.row.index('text = "te_pa_rx_intent"')
+        cell = _block_from(self.row, self.row.index("{", self.row.rindex("widget = {", 0, at)))
+        self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', _head(cell))
+        boxes = _instances(cell, "textbox")
+        self.assertEqual(len(boxes), 2)
+        for box in boxes:
+            self.assertNotIn("tooltip", box)
+        goal = "GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' )"
+        self.assertIn(f'visible = "[{goal}]"', boxes[0])
+        self.assertIn(f'visible = "[Not( {goal} )]"', boxes[1])
+        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_short')]\"", boxes[1])
 
     def test_the_width_budget(self):
         """Every cell fits its longest text in the 480 of both layouts (the window's column and the full screen's
@@ -2354,31 +2691,39 @@ class RosterViewTest(unittest.TestCase):
         budget.setUpClass()
         per = UNITS["row"] * 1.1
         row = self.row
-        # the head: the icon 36 at 4, the name 290 at 46, Favor 86 at 340 (the third pass), the mark 18 at 430, the
-        # arrow 24 at 452; under the name the goal 156 at 46 and Market Power and Boldness 146 + 8 + 110 at 208
-        for x, w in ((4, 36), (46, 290), (340, 86), (430, 18), (452, 24)):
-            self.assertRegex(row, rf"position = \{{ {x} [34] \}}\s*size = \{{ {w} ")
-        self.assertLessEqual(46 + 290, 340)
+        # the head: the icon 36 at 4, the name 270 at 46, the posture's icon 16 at 320, Favor 86 at 340, the mark 18
+        # at 430, the arrow 24 at 452 (the owner's brief of 2026-12-12: icon, name, posture, Favor, arrow)
+        for x, w in ((4, 36), (46, 270), (340, 86), (430, 18), (452, 24)):
+            self.assertRegex(row, rf"position = \{{ {x} [45] \}}\s*size = \{{ {w} ")
+        self.assertIn("position = { 320 4 }", row)
+        self.assertIn("size = { 16 26 }", _type_body(self.gui, "te_pa_rx_posture"))
+        self.assertLessEqual(46 + 270, 320)
+        self.assertLessEqual(320 + 16, 340)
         self.assertLessEqual(340 + 86, 430)
         self.assertLessEqual(len("Favor 100") * per, 86)
         self.assertLessEqual(452 + 24, 476)
-        self.assertIn("position = { 46 26 }\n\t\t\tsize = { 156 22 }", row)
-        self.assertIn("position = { 208 26 }\n\t\t\tsize = { 264 22 }", row)
-        self.assertEqual(146 + 8 + 110, 264)
-        self.assertLessEqual(208 + 264, 476)
-        self.assertIn("size = { 146 22 }", row)
-        self.assertIn("size = { 110 22 }", row)
-        for g in GOALS:
-            budget.fits(f"te_pa_goal_link_short_{g}", 156, "row")
-        budget.fits("te_pa_goal_0", 156, "row")
-        budget.fits("te_pa_link_power", 114, "row")
-        budget.fits("te_pa_link_bold", 76, "row")
-        self.assertLessEqual(3 * per, 30)                 # a figure to 100
-        budget.fits("te_pa_aw_not_read", 264, "row")
-        # the name: one line of 290, at 17 down to 12 before it elides; most names fit at 17 (and every one at 12),
+        # the headline strip at 46, 32: Market Power 142, Boldness 142, Grievance 130, 8 between; Not read yet 292
+        self.assertIn("position = { 46 32 }", row)
+        self.assertIn("size = { 142 22 }", _type_body(self.gui, "te_pa_rx_headline"))
+        self.assertIn("size = { 130 22 }", row)
+        self.assertIn("size = { 292 22 }", row)
+        self.assertEqual(142 + 8 + 142, 292)
+        self.assertLessEqual(46 + 142 + 8 + 142 + 8 + 130, 476)
+        head = _type_body(self.gui, "te_pa_rx_headline")
+        self.assertIn("max_width = 114", head)
+        self.assertIn("max_width = 40", head)
+        for label in ("power", "bold", "griev"):
+            budget.fits(f"te_pa_link_{label}", 114, "row")
+        # each label beside its figure: "Market Power 100", "Boldness 100", "Grievance 12.5"
+        for label, figure, w in (("Market Power", "100", 142), ("Boldness", "100", 142), ("Grievance", "12.5", 130)):
+            self.assertLessEqual((len(label) + len(figure)) * per, w)
+        self.assertLessEqual(len("None") * per, 40)       # Grievance's figure at 0
+        self.assertLessEqual(4 * per, 40)                 # a figure to 100.0
+        budget.fits("te_pa_aw_not_read", 292, "row")
+        # the name: one line of 270, at 17 down to 12 before it elides; most names fit at 17 (and every one at 12),
         # and the whole name is on its hover
         self.assertIn("fontsize_min = 12", row)
-        self.assertLessEqual(len("United Eastern Thrace Paper Producers") * per * 12 / 17, 290)
+        self.assertLessEqual(len("United Eastern Thrace Paper Producers") * per * 12 / 17, 270)
         # the reading: two lines of 472 for every reason, with any good the game names and any law of 30 letters or
         # fewer; the few longer laws (the two labor ministries, two banking laws, the guilds) may take a third line
         # on a law reason, which elides, the whole reading on the cell's hover
@@ -2402,18 +2747,18 @@ class RosterViewTest(unittest.TestCase):
                     with self.subTest(code=code, name=name):
                         self.fail(lines)
         self.assertIn("maximumsize = { 472 44 }", row)
-        reading = _block_from(row, row.index("{", row.rindex("textbox = {", 0, row.index("te_pa_row_goal_why"))))
+        reading = _block_from(row, row.index("{", row.rindex("textbox = {", 0, row.index("te_pa_rx_intent"))))
         self.assertIn("elide = right", reading)
         self.assertIn("ScriptContainer.GetCustom('te_pa_row_goal_why')", self.loc["te_pa_row_goal_kw_tt"])
-        # the currencies: three cells of 152 with 8 between; each label and figure side by side within its cell
-        self.assertEqual(3 * 152 + 2 * 8, 472)
-        for x in (0, 160, 320):
+        # the currencies: three cells of 150 with 8 between; each label and figure side by side within its cell
+        self.assertLessEqual(3 * 150 + 2 * 8, 472)
+        for x in (0, 158, 316):
             self.assertIn(f"position = {{ {x} 0 }}", row)
         cur = _type_body(self.gui, "te_pa_rx_currency")
-        self.assertIn("max_width = 108", cur)
+        self.assertIn("max_width = 104", cur)
         self.assertIn("max_width = 76", cur)
         for label in ("funds", "conn", "stand"):
-            budget.fits(f"te_pa_link_{label}", 108, "row")
+            budget.fits(f"te_pa_link_{label}", 104, "row")
         budget.fits("te_pa_rx_funds", 76, "row", "999.9M")
         budget.fits("te_pa_rx_funds_small", 76, "row", "999")
         budget.fits("te_pa_rx_conn", 76, "row", "100")
@@ -2421,7 +2766,7 @@ class RosterViewTest(unittest.TestCase):
         self.assertLessEqual(len("100 → 99") * per, 76)
         for label, figure in (("Funds", "£999.9M"), ("Connections", "100"), ("Standing", "100 → 99")):
             with self.subTest(cell=label):
-                self.assertLessEqual((len(label) + len(figure)) * per, 152)
+                self.assertLessEqual((len(label) + len(figure)) * per, 150)
         # the holdings: three lines of chips in the 472, each chip its icon 20, 3, its name, 3, its figure
         chips_type = _type_body(self.gui, "te_pa_rx_chip")
         self.assertIn("size = { 20 20 }", chips_type)
@@ -2447,10 +2792,11 @@ class RosterViewTest(unittest.TestCase):
         # the lines: three of 22 with 2 between in the region of 70, from 138 to the row's 2 under them
         self.assertIn("position = { 4 138 }\n\t\t\tsize = { 472 70 }", row)
         self.assertEqual(138 + 3 * 22 + 2 * 2 + 2, ROW_H)
-        # the card's four parts, 2 apart: the head, the reading, the currencies with their thicker bars, the holdings
-        self.assertIn("position = { 4 50 }\n\t\t\tsize = { 472 44 }", row)
-        self.assertIn("position = { 4 96 }\n\t\t\tsize = { 472 40 }", row)
-        self.assertEqual(4 + 44 + 2 + 44 + 2 + 40 + 2 + 70 + 2, ROW_H)
+        # the card's five parts: the head (26), the headline strip (22), the intent (44), the resources (30), the
+        # holdings (70)
+        self.assertIn("position = { 4 58 }\n\t\t\tsize = { 472 44 }", row)
+        self.assertIn("position = { 4 104 }\n\t\t\tsize = { 472 30 }", row)
+        self.assertEqual(4 + 26 + 2 + 22 + 4 + 44 + 2 + 30 + 4 + 70 + 2, ROW_H)
         # the heading: "Firms" at the left, the count in its slot of 92 at 204, the buttons 88 + 4 + 88 at 300
         head = _type_body(self.gui, "te_pa_roster_heading")
         self.assertIn("position = { 204 0 }", head)
@@ -2500,7 +2846,7 @@ class ScrollBoxTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.body = _type_body(cls.gui, "te_pa_actor_popup_body")
         cls.boxes = _blocks(cls.body, "scrollarea = {")
 
@@ -2535,13 +2881,16 @@ class ScrollBoxTest(unittest.TestCase):
 
     def test_the_list_scrolls_apart_from_the_page(self):
         lst, page = self.boxes
-        for needle in ("te_pa_ma_actor_list = {}", 'text = "te_pa_roster_header"', "te_pa_actor_switch_row = {"):
+        # the container actors' list (Phase 1's container host) with the others
+        for needle in ("te_pa_ma_actor_list = {}", "te_pa_ca_actor_list = {}", 'text = "te_pa_roster_header"',
+                       "te_pa_actor_switch_row = {"):
             with self.subTest(needle=needle):
                 self.assertIn(needle, lst)
                 self.assertNotIn(needle, page)
         # the rows' datamodel feeds both: the list's buttons and, under the focus test, the pages
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", lst)
-        for needle in ("te_pa_actor_page = {}", "te_pa_ma_page = {}", "te_pa_aw_pick", "te_pa_aw_foreign"):
+        for needle in ("te_pa_actor_page = {}", "te_pa_ma_page = {}", "te_pa_ca_page = {}", "te_pa_aw_pick",
+                       "te_pa_aw_foreign"):
             with self.subTest(needle=needle):
                 self.assertIn(needle, page)
                 self.assertNotIn(needle, lst)
@@ -2564,8 +2913,8 @@ class ScrollBoxTest(unittest.TestCase):
 
 SUMMARY_LINES = (
     # (what, its text key, its hover key): the owner's five, in the owner's order (2026-12-02: "1. Favors 2. (known)
-    # Cartel strength ... 3. Market power 4. Boldness 5. Grievance")
-    ("favor", "te_pa_row_fv", "te_pa_row_fv_tt"),
+    # Cartel strength ... 3. Market power 4. Boldness 5. Grievance"), less Favor since the polish brief of 2026-12-12
+    # ("Remove Favor from the top summary/header"; its home is the currencies)
     ("cartel", "te_pa_sum_cartel", "te_pa_sum_cartel_tt"),
     ("power", "te_pa_sum_power", "te_pa_det_share_tt"),
     ("bold", "te_pa_sum_bold", "te_pa_det_bold_tt"),
@@ -2581,7 +2930,7 @@ class SummaryTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = _no_comments(_read(GUI))
+        cls.gui = _no_comments(pa_gui())
         cls.loc = _all_loc()
         cls.summary = _type_body(cls.gui, "te_pa_page_summary")
 
@@ -2599,7 +2948,7 @@ class SummaryTest(unittest.TestCase):
         for key in ("te_pa_row_fv_tt", "te_pa_det_share_tt", "te_pa_det_bold_tt", "te_pa_det_griev_tt"):
             self.assertGreaterEqual(self.gui.count(f'"{key}"'), 2, key)
 
-    def test_the_five_lines_in_the_owners_order(self):
+    def test_the_lines_in_the_owners_order(self):
         at = [self.summary.index(text) for _, text, _ in SUMMARY_LINES]
         self.assertEqual(at, sorted(at))
         for what, text, tip in SUMMARY_LINES:
@@ -2609,25 +2958,27 @@ class SummaryTest(unittest.TestCase):
                 self.assertIn(tip, self.summary)
 
     def test_each_hover_is_its_sections(self):
-        """Favor's meter is its section's; the cartel's hover is its card's name hover with a pointer to the card;
-        Market Power's, Boldness's and Grievance's are their sections' own."""
+        """The cartel's hover is its card's name hover with a pointer to the card; Market Power's, Boldness's and
+        Grievance's are their sections' own. Favor is not in the summary (the polish brief of 2026-12-12)."""
         self.assertIn("$te_pa_chip_cartel_tt$", self.loc["te_pa_sum_cartel_tt"])
         self.assertIn("$te_pa_sum_cartel_card$", self.loc["te_pa_sum_cartel_tt"])
         self.assertIn("Holdings", self.loc["te_pa_sum_cartel_card"])
-        self.assertIn("te_pa_page_meter = {", self.summary)
-        self.assertIn("cur_favor.dds", self.summary)
+        self.assertNotIn("te_pa_page_meter = {", self.summary)
+        self.assertNotIn("cur_favor.dds", self.summary)
+        self.assertNotIn("te_pa_row_fv", self.summary)
         cards = _type_body(self.gui, "te_pa_card_cartel")
         self.assertIn("te_pa_chip_cartel_tt", cards)
 
     def test_meters_where_the_sections_have_them(self):
-        """A bar for Favor, the cartel (its ceiling a line) and Boldness (the ladder's three lines); Market Power and
+        """A bar for the cartel (its ceiling a line) and Boldness (the ladder's three lines); Market Power and
         Grievance are a figure alone, as their sections give them."""
         self.assertEqual(self.summary.count("gold_progressbar_horizontal = {"), 2)      # the cartel's and Boldness's
         self.assertIn("te_pa_r_cartel_ceil", self.summary)
         for line in ("quiet", "defy", "protector"):
             self.assertIn(f"te_pa_ld_{line}_line", self.summary)
         lines = _blocks(self.summary, "te_pa_sum_line = {")
-        self.assertEqual(len(lines), 3)        # Market Power, Boldness before it is read, Grievance
+        self.assertEqual(len(lines), 5)        # Market Power, Boldness before it is read, Grievance, Policies,
+        # the Colonial Empire
         self.assertNotIn("progressbar", "".join(lines))
 
     def test_a_firm_with_no_cartel_says_so(self):
@@ -2654,7 +3005,7 @@ class SummaryTest(unittest.TestCase):
         for needed in ("has_variable = te_pa_r_cartel", "var:te_pa_r_cartel > 0", "var:te_pa_r_cartel_proven ?= 0",
                        "NOT = { var:te_pa_r_cartel_open ?= 1 }", "NOT = { var:te_pa_r_charter ?= 1 }"):
             self.assertIn(needed, value)
-        gui = open(os.path.join(REPO, "gui/te_pa_widgets.gui"), encoding="utf-8-sig").read()
+        gui = pa_gui()
         self.assertEqual(gui.count("ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_unproven')"), 2)
         self.assertNotIn("GetVariableValue('te_pa_r_cartel_proven')", gui)
         status = open(os.path.join(REPO, "common/customizable_localization/te_pa_custom_loc.txt"), encoding="utf-8-sig").read()
@@ -2717,13 +3068,137 @@ class SummaryTest(unittest.TestCase):
                 self.assertNotRegex(_loc_closure(self.loc, {key}), r"(?<![\w.])(Country|JournalEntry)\.")
 
     def test_an_organizations_page_in_kind(self):
-        """An organization's page already heads with its Grievance, militancy and stage; its Favor joins its head, the
-        same meter its currencies end with. The cartel, Market Power and Boldness are a firm's."""
+        """An organization's page heads with its Grievance, militancy and stage; its Favor is in its currencies alone
+        (the polish brief of 2026-12-12: no Favor in the header), and so is a bloc's. The cartel, Market Power and
+        Boldness are a firm's."""
         head = _type_body(self.gui, "te_pa_ma_page_header")
-        self.assertIn("te_pa_page_meter = {", head)
-        self.assertIn('text = "te_pa_ma_page_fv"', head)
-        self.assertIn('tooltip = "te_pa_ma_row_fv_tt"', head)
-        self.assertLess(head.index("te_pa_ma_page_griev"), head.index("te_pa_ma_page_fv"))
+        self.assertIn("te_pa_ma_page_griev", head)
+        for name in ("te_pa_ma_page_header", "te_pa_ca_page_header"):
+            with self.subTest(header=name):
+                self.assertNotIn("te_pa_page_meter = {", _type_body(self.gui, name))
+                self.assertNotIn("cur_favor.dds", _type_body(self.gui, name))
+
+
+
+class PageLayoutTest(unittest.TestCase):
+    """The owner's notes of 2026-12-09 on the actor window: the middle column reordered (the actions, then political
+    ties and patronage, then Goals or Aims, then Boldness or Militancy, then Market Power); Goals, Aims, Market Power,
+    Boldness and Militancy each closed by default to a head line, as the currencies and the holdings were on
+    2026-12-08; and the middle and right columns start level with the posture, so the name heads the page."""
+
+    # Each closing section: its type, its flag, its drop-down's hover, what shows while it is closed and what only
+    # while it is open.
+    SECTIONS = (
+        ("te_pa_page_goals", "te_pa_goals_open", "te_pa_goals_expand_tt", (),
+         ("te_pa_det_position_sub", "te_pa_det_griev", "te_pa_det_pledge", "te_pa_det_retrench")),
+        ("te_pa_page_power", "te_pa_power_open", "te_pa_power_expand_tt", ("te_pa_det_share", "te_pa_aw_not_read"),
+         ("te_pa_aw_l_hold", "te_pa_aw_l_reach", "te_pa_aw_reach_local", "te_pa_aw_l_reach_tariff")),
+        ("te_pa_page_boldness", "te_pa_bold_open", "te_pa_terms_expand_tt", ("te_pa_aw_l_bd_total",),
+         ("te_pa_aw_l_bd_base", "te_pa_link_griev", "te_pa_aw_l_bd_favor", "te_pa_aw_l_bd_pv")),
+        ("te_pa_ma_page_aims", "te_pa_ma_aims_open", "te_pa_aims_expand_tt", ("te_pa_aw_not_read",), ()),
+        ("te_pa_ma_page_militancy", "te_pa_ma_mil_open", "te_pa_terms_expand_tt", ("te_pa_aw_l_bd_total",),
+         ("te_pa_org_l_ml_base", "te_pa_org_l_ml_temper", "te_pa_org_l_ml_convict")),
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(pa_gui())
+        cls.loc = _all_loc()
+
+    def columns(self, name):
+        """The page's three column blocks, in order."""
+        page = _type_body(self.gui, name)
+        found, at = [], 0
+        while True:
+            at = page.find("flowcontainer = {", at)
+            if at < 0:
+                return found
+            block = _block_from(page, at)
+            found.append(block)
+            at += len(block)
+
+    def test_the_columns_in_order(self):
+        for name, prefix, expected in (("te_pa_actor_page", "te_pa_page_", COLUMNS),
+                                       ("te_pa_ma_page", "te_pa_ma_page_", MA_COLUMNS),
+                                       ("te_pa_ca_page", "te_pa_ca_page_", CA_COLUMNS)):
+            with self.subTest(page=name):
+                got = [re.findall(rf"({prefix}\w+) = \{{\}}", c) for c in self.columns(name)]
+                self.assertEqual(got, expected)
+
+    def test_the_middle_and_right_start_level_with_the_posture(self):
+        """Columns 2 and 3 take a top margin of the head's name cell, its spacing, the rule under the name and the
+        spacing again, so their first section starts level with the posture's row (the firm's) or line (a movement's);
+        column 1 takes none."""
+        for page, header in (("te_pa_actor_page", "te_pa_page_header"), ("te_pa_ma_page", "te_pa_ma_page_header"),
+                             ("te_pa_ca_page", "te_pa_ca_page_header")):
+            with self.subTest(page=page):
+                head = _type_body(self.gui, header)
+                spacing = int(re.search(r"\bspacing = (\d+)", head).group(1))
+                name_cell = re.search(r"widget = \{[^{}]*?size = \{ 480 (\d+) \}", head)
+                rule = re.search(r"divider_clean = \{\s*blockoverride \"size\" \{\s*size = \{ 480 (\d+) \}", head)
+                self.assertIsNotNone(name_cell)
+                self.assertIsNotNone(rule)
+                # the name cell, then the rule, then the posture: nothing else above it
+                self.assertLess(name_cell.start(), rule.start())
+                self.assertEqual(head.count("divider_clean = {"), 1)
+                offset = int(name_cell.group(1)) + spacing + int(rule.group(1)) + spacing
+                self.assertEqual(offset, 54)
+                margins = [re.findall(r"^\t*margin_top = (\d+)", c.split("{", 1)[1].split("{", 1)[0], re.M)
+                           for c in self.columns(page)]
+                self.assertEqual(margins, [[], [str(offset)], [str(offset)]])
+
+    def test_each_section_closes_to_its_head(self):
+        for name, flag, tooltip, shown, opened in self.SECTIONS:
+            with self.subTest(section=name):
+                body = _type_body(self.gui, name)
+                # rule 7: a section that starts closed names its flag _open
+                self.assertTrue(flag.endswith("_open"))
+                self.assertIn(tooltip, self.loc)
+                heading = _block_from(body, body.index("te_pa_heading = {"))
+                toggle = _block_from(heading, heading.index('blockoverride "heading_toggle" {'))
+                self.assertIn("te_pa_expand_toggle = {", toggle)
+                self.assertIn(f"onclick = \"[GetVariableSystem.Toggle('{flag}')]\"", toggle)
+                self.assertIn(f'tooltip = "{tooltip}"', toggle)
+                self.assertIn(f"visible = \"[Not( GetVariableSystem.Exists('{flag}') )]\"", toggle)
+                self.assertIn(f"visible = \"[GetVariableSystem.Exists('{flag}')]\"", toggle)
+                # the name moves right of the drop-down (20, and 8 as a currency's meter has)
+                self.assertRegex(heading, r'blockoverride "heading_text" \{\s*position = \{ (28|58) 0 \}')
+                rest = body.replace(heading, "")
+                # the block each test on the flag shows, outside the heading
+                gated = [_block_from(rest, rest.rindex("{", 0, m.start()))
+                         for m in re.finditer(rf"visible = \"\[[^\"]*GetVariableSystem\.Exists\('{flag}'\)", rest)]
+                self.assertTrue(gated)
+                for key in opened:
+                    self.assertTrue(any(f'"{key}"' in g for g in gated), key)
+                for key in shown:
+                    self.assertIn(f'"{key}"', rest)
+                    self.assertFalse(any(f'"{key}"' in g for g in gated), key)
+        # a section that opens its whole body has its flag tested once, the drop-down's twice
+        self.assertEqual(_type_body(self.gui, "te_pa_page_boldness").count("te_pa_bold_open"), 5)
+        self.assertEqual(_type_body(self.gui, "te_pa_ma_page_militancy").count("te_pa_ma_mil_open"), 4)
+
+    def test_goals_and_aims_close_to_the_held_row(self):
+        """Closed, the firm's Goals show the goal it holds and its Aims the aim it holds: each row shows while the
+        flag is set or it is the held one; an aim's row, as before, only for an aim its kind weighs."""
+        goals = _type_body(self.gui, "te_pa_page_goals")
+        rows = re.findall(r"te_pa_page_goal_row = \{\s*visible = \"([^\"]+)\"", goals)
+        self.assertEqual(rows, [f"[Or( GetVariableSystem.Exists('te_pa_goals_open'), EqualTo_CFixedPoint( "
+                                f"ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint){n}' ) )]"
+                                for n in range(1, 9)])
+        aims = _type_body(self.gui, "te_pa_ma_page_aims")
+        rows = re.findall(r"te_pa_page_goal_row = \{\s*visible = \"([^\"]+)\"", aims)
+        self.assertEqual(len(rows), 8)
+        for row, (aim, code) in zip(rows, re.findall(r"te_pa_r_p_o_(\w+)'\), '\(CFixedPoint\)0' \) \), "
+                                                     r"EqualTo_CFixedPoint\( ScriptContainer\.GetVariableValue\("
+                                                     r"'te_pa_r_ogoal'\), '\(CFixedPoint\)(\d+)'", aims)):
+            with self.subTest(aim=aim):
+                self.assertEqual(row, f"[Or( And( GetVariableSystem.Exists('te_pa_ma_aims_open'), "
+                                      f"GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_p_o_{aim}'), "
+                                      f"'(CFixedPoint)0' ) ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue("
+                                      f"'te_pa_r_ogoal'), '(CFixedPoint){code}' ) )]")
+                held = _block_from(aims, aims.rindex("te_pa_page_goal_row = {", 0, aims.index(row)))
+                self.assertIn(f"EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), "
+                              f"'(CFixedPoint){code}' )", held.split('blockoverride "goal_held"', 1)[1])
 
 
 if __name__ == "__main__":

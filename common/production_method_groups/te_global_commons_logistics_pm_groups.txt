@@ -4,7 +4,9 @@
 # No ai_selection: under the default, most_profitable, the AI should take an upgrade once it has
 # the technology. Each upgrade only lowers the Launch Capacity bill, with the same output and
 # staff, so it is the more profitable method at every price and the choice can't flip back and
-# forth with the market (scripting_best_practices.md § AI PM Hysteresis). Its retooling (the
+# forth with the market (scripting_best_practices.md § AI PM Hysteresis). Antimatter Tugs is the
+# exception: it buys 2 Antimatter a level for its larger cut, so it pays only while Antimatter
+# costs less than about 9,600 against Launch Capacity at 200. Its retooling (the
 # 0.2 construction a week of maintenance at +1000% for five years, at most 520,000 a level at
 # base prices) is repaid in about 18 weeks on Mining Colony and 72 on Asteroid Mine.
 
@@ -21,5 +23,6 @@ pmg_transport_in_space_building_space_mine = {
 	production_methods = {
 		pm_chemical_tugs_building_space_mine
 		pm_fusion_tugs_building_space_mine
+		pm_antimatter_tugs_building_space_mine
 	}
 }

@@ -51,6 +51,8 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(report["bad_entry"], [], "empty subject, or seed not None/int/'keep'")
         self.assertEqual(report["missing_dds"], [],
                          "accepted icons whose DDS is not committed: run generate_icons.py --stage write")
+        self.assertEqual(report["byte_copy"], [],
+                         "accepted icons whose DDS is a copy of another entry's: set the seed to None, remove it")
 
     def test_every_generated_category_names_its_entities(self):
         for cat in ip.ICONS:
@@ -140,6 +142,34 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(r["states"]["technology"],
                          {"unreviewed": 2, "accepted": 1, "kept": 1, "reused": 1, "derived": 0})
 
+    def test_check_finds_an_accepted_seed_on_a_copied_dds(self):
+        # #2590: Fund Organization's DDS was Financial Subversion's, byte for byte, under an accepted seed
+        saved = ip.ICONS
+        try:
+            ip.ICONS = {"technology": {
+                "picked": {"subject": "a lamp", "seed": 1},
+                "copy": {"subject": "a quill", "seed": 2},
+                "twin_a": {"subject": "a key", "seed": 3},
+                "twin_b": {"subject": "a key", "seed": 3},
+                "unreviewed": {"subject": "a bell", "seed": None},
+                "reuses": {"use": "gfx/interface/icons/x.dds"},
+            }}
+            d = tempfile.mkdtemp()
+            on_disk = set()
+            for key, data in (("picked", b"A"), ("copy", b"A"), ("twin_a", b"K"), ("twin_b", b"K"),
+                              ("unreviewed", b"K")):
+                path = ip.icon_path("technology", key)
+                Path(d, path).parent.mkdir(parents=True, exist_ok=True)
+                Path(d, path).write_bytes(data)
+                on_disk.add(path)
+            r = ip.check(d, on_disk=on_disk)
+        finally:
+            ip.ICONS = saved
+        # Both sides of a copy are named: the registry cannot say which was rendered. Same prompt and seed may
+        # match (one picture for five seabed basins); a match with an unreviewed entry's file still counts.
+        self.assertEqual(sorted(r["byte_copy"]), [("technology", "copy"), ("technology", "picked"),
+                                                  ("technology", "twin_a"), ("technology", "twin_b")])
+
     def test_check_knows_replace_or_create_definitions(self):
         saved = ip.ICONS
         try:
@@ -208,6 +238,7 @@ class RegistryTests(unittest.TestCase):
         The Map Room (te_journal_maps.txt) borrows vanilla's event_map.dds while it is under test
         (docs/testing/journal-map-modes-playtest.md); its page is opened only by buttons. The World Climate
         entry (je_world_climate.txt, #1448) shares Global Warming's icon, as the same climate seen from the world.
+        The Private Actors' law pledges (je_te_pa_pledges.txt) use vanilla's promise icon, event_scales.dds.
         The culture merge entries (te_culture_merges_generated.txt, one per merge) share one picture, the
         journal_entry_shared entry the generator points them all at (#1508): checked here by its path, since the
         registry does not wire a generated file.
@@ -222,12 +253,15 @@ class RegistryTests(unittest.TestCase):
         merges = {"je_te_cm_%s" % m.key for m in cfg.MERGES}  # exactly the roster's, not whatever carries the prefix
         self.assertEqual({name for name in defined if name.startswith("je_te_cm_")}, merges)
         import gen_culture_merges as gcm
+        from private_actors_config import PLEDGE_JE_SLOTS
         self.assertEqual(gcm.JE_ICON, ip.icon_path("journal_entry_shared", "je_te_culture_merge"))
         self.assertIn("je_te_culture_merge", ip.ICONS["journal_entry_shared"])
         generated = Path(MOD_ROOT, "common", "journal_entries", "te_culture_merges_generated.txt").read_text(encoding="utf-8-sig")
         self.assertEqual(len(re.findall(r'^\ticon = "%s"$' % re.escape(gcm.JE_ICON), generated, re.M)), len(merges))
+        # The Private Actors' law pledges use vanilla's promise icon (event_scales.dds), as vanilla's petitions do.
         self.assertEqual(defined - registered - merges,
-                         {"je_nuclear_program", "je_te_map_room", "je_world_climate"})
+                         {"je_nuclear_program", "je_te_map_room", "je_world_climate"}
+                         | {"je_te_pa_pledge_%d" % n for n in range(1, PLEDGE_JE_SLOTS + 1)})
         self.assertEqual(registered - defined, set())
 
 

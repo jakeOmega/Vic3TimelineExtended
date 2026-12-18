@@ -35,10 +35,23 @@
 ###                      Hidden, not grayed: another country sees no control.
 ###                      test_te_system_tab_bodies.py's GuardTest and
 ###                      BindingTest hold every public tab to it.
+### te_player_acts_abroad  the one exception (owner, 2026-12-13): the player's
+###                      own move on another country, as vanilla's diplomatic
+###                      actions on its country panel. A widget carrying it
+###                      shows only on another country's panel, never to an
+###                      observer, and what sits inside acts as the player
+###                      (rooted on GetPlayer), never as the shown country.
+###                      The tests read it as a guard like te_own_country_only.
+###                      Today: Private Actors' Fund or Undermine button on
+###                      another country's organization (te_pa_fb_row_button).
 ### --- end other countries' panels --------------------------------------------
 
 template te_own_country_only {
 	visible = "[Country.IsLocalPlayer]"
+}
+
+template te_player_acts_abroad {
+	visible = "[And( Not( Country.IsLocalPlayer ), Not( GetMetaPlayer.IsObserver ) )]"
 }
 
 types te_system_tab_widgets

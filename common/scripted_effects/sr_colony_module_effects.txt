@@ -167,14 +167,14 @@ sr_mod_fab_build_lunar = {
 
 # Country scope: the module of shipment code CODE for the world KEY (index INDEX)
 # is paid for (local_var:sr_mq_head_cost_now) and installed at once through the
-# landing's own install (sr_mod_install_<key>; a full cap loses it, as a landing
+# landing's own install (sr_mod_install; a full cap loses it, as a landing
 # does), with no shipment slot: a lunar world's (sr_mod_fab_build_lunar) or one
 # built at an Orbital Yard on its world (sr_mod_fab_build).
 sr_mod_fab_install_now = {
 	change_variable = { name = sr_fab_stock subtract = local_var:sr_mq_head_cost_now }
 	set_local_variable = { name = sr_ms_type_now value = $CODE$ }
 	set_local_variable = { name = sr_ms_installed value = 0 }
-	sr_mod_install_$KEY$ = yes
+	sr_site_by_key = { DO = install KEY = $KEY$ }
 	# Lost on a full cap: the console's record, and the log.
 	if = {
 		limit = { local_var:sr_ms_installed = 0 }
@@ -275,20 +275,6 @@ sr_ms_fill_slot = {
 	change_variable = { name = sr_ms_count add = 1 }
 }
 
-sr_ms_clear_slot = {
-	if = { limit = { has_variable = sr_ms_$N$_site } remove_variable = sr_ms_$N$_site }
-	if = { limit = { has_variable = sr_ms_$N$_type } remove_variable = sr_ms_$N$_type }
-	if = { limit = { has_variable = sr_ms_$N$_arrive } remove_variable = sr_ms_$N$_arrive }
-	if = {
-		limit = { has_variable = sr_ms_count }
-		change_variable = { name = sr_ms_count subtract = 1 }
-		if = {
-			limit = { var:sr_ms_count <= 0 }
-			remove_variable = sr_ms_count
-		}
-	}
-}
-
 # Any scope. One more of the world's shipments on their way (VAR, a global
 # sr_site_ship_<type>_<key>).
 sr_ms_count_add = {
@@ -345,7 +331,17 @@ sr_ms_step_slot = {
 			if = {
 				limit = { var:sr_ms_$N$_arrive <= te_history_month_index }
 				set_local_variable = { name = sr_ms_installed value = 0 }
-				sr_ms_clear_slot = { N = $N$ }
+				if = { limit = { has_variable = sr_ms_$N$_site } remove_variable = sr_ms_$N$_site }
+				if = { limit = { has_variable = sr_ms_$N$_type } remove_variable = sr_ms_$N$_type }
+				if = { limit = { has_variable = sr_ms_$N$_arrive } remove_variable = sr_ms_$N$_arrive }
+				if = {
+					limit = { has_variable = sr_ms_count }
+					change_variable = { name = sr_ms_count subtract = 1 }
+					if = {
+						limit = { var:sr_ms_count <= 0 }
+						remove_variable = sr_ms_count
+					}
+				}
 				sr_ms_land_by_index = yes
 				# Lost on a world released or full: the console's record, and the log.
 				if = {
@@ -389,9 +385,9 @@ sr_ms_count_slot = {
 sr_mod_run_method = {
 	if = {
 		limit = { NOT = { sr_mod_fabrication_runs = { PM = $PM$ } } }
-		activate_production_method = {
-			building_type = building_space_program
-			production_method = $PM$
+		te_activate_production_method = {
+			BUILDING = building_space_program
+			PM = $PM$
 		}
 	}
 }
@@ -439,7 +435,7 @@ sr_mod_activate_best_fabrication = {
 # Country scope, from the entry's pulse; once a year. A holder or top-three
 # space power (sr_ai_tends_colonies) with money to spare queues one module at
 # each colony with nothing on the way
-# (sr_mod_ai_plan_<key>: a Habitat when its people fill three quarters of its
+# (sr_mod_ai_plan: a Habitat when its people fill three quarters of its
 # room, else its next specialization level its crews can run; never the
 # placeholder Defences or Spaceport), and runs the dearest fabrication method
 # within its budget while anything is queued and the stock has room
@@ -1053,7 +1049,7 @@ sr_marker_self_check = {
 		limit = {
 			NOT = { has_global_variable = sr_habitat_marker_checked }
 			sr_has_space_colony = yes
-			OR = {
+			OR = {  # REVIEWED 2026-12-11: the five technologies that carry country_sr_habitat_room_add; a hidden self-check
 				has_technology_researched = nuclear_thermal_propulsion
 				has_technology_researched = orbital_manufacturing
 				has_technology_researched = advanced_nanofabrication

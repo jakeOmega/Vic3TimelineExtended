@@ -12,7 +12,7 @@ te_history_chart = {
 	blockoverride "chart_legend" {
 		text = "nd_taboo_hist_legend"
 	}
-	# The store's marker pips belong to other systems.
+	# This series records no markers.
 	blockoverride "marker_pips" {}
 	blockoverride "bar_tooltip" {
 		tooltip = "nd_taboo_hist_tt"
@@ -45,7 +45,7 @@ te_history_chart = {
 	blockoverride "chart_legend" {
 		text = "nd_taboo_hist_target_legend"
 	}
-	# The store's marker pips belong to other systems.
+	# This series records no markers.
 	blockoverride "marker_pips" {}
 	blockoverride "bar_tooltip" {
 		tooltip = "nd_taboo_hist_target_tt"

@@ -87,6 +87,14 @@
   "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Old-Age Pensions.",
   "es": "No es un segundo cargo: la línea de $country_expenses_add$ ya incluye este importe. Se repite para que la pestaña Desglose del panel Presupuesto pueda mostrarlo bajo Pensiones de jubilación."
  },
+ "country_te_budget_expense_privileges_add": {
+  "en": "Breakdown: Privileges",
+  "es": "Desglose: privilegios"
+ },
+ "country_te_budget_expense_privileges_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Privileges.",
+  "es": "No es un segundo cargo: la partida de $country_expenses_add$ ya incluye este importe. Se repite para que la pestaña Desglose del panel Presupuesto pueda enumerarlo en Privilegios."
+ },
  "country_te_budget_expense_space_add": {
   "en": "Breakdown: Space Race",
   "es": "Desglose: Carrera espacial"
@@ -510,6 +518,14 @@
  "te_budget_chart_source_expense_pensions_tt": {
   "en": "#b Old-Age Pensions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_pensions')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_pensions_add')]",
   "es": "#b Pensiones de jubilación#!\\nImporte semanal: @money![TopScope.ScriptValue('te_budget_expense_pensions')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_pensions_add')]"
+ },
+ "te_budget_chart_source_expense_privileges": {
+  "en": "Privileges",
+  "es": "Privilegios"
+ },
+ "te_budget_chart_source_expense_privileges_tt": {
+  "en": "#b Privileges#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_privileges')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_privileges_add')]",
+  "es": "#b Privilegios#!\\nImporte semanal: @money![TopScope.ScriptValue('te_budget_expense_privileges')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_privileges_add')]"
  },
  "te_budget_chart_source_expense_space": {
   "en": "Space Race",

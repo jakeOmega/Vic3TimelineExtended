@@ -11,9 +11,17 @@
   "en": "Covert Warfare",
   "ru": "Тайная война"
  },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "ru": "Культурное трение"
+ },
  "rule_cultural_hegemony_rule": {
   "en": "Cultural Hegemony",
   "ru": "Культурная гегемония"
+ },
+ "rule_culture_merges_cross_family_rule": {
+  "en": "Cross-Family Culture Merges",
+  "ru": "Слияния культур разных языковых семей"
  },
  "rule_culture_merges_rule": {
   "en": "Culture Merges",
@@ -187,6 +195,22 @@
   "en": "The [concept_cultural_hegemony_system] [concept_journal_entry] opens once any country has $mass_media$. Nations compete for global cultural influence through art, [concept_prestige], living standards, and technology, and the dominant cultural power attracts migrants.",
   "ru": "[concept_journal_entry] о [Concept('concept_cultural_hegemony_system','культурной гегемонии')] открывается, как только у любой страны появляется технология $mass_media$. Страны соперничают за глобальное культурное влияние через искусство, [concept_prestige|l], уровень жизни и технологии, а доминирующая культурная держава привлекает мигрантов."
  },
+ "setting_culture_merges_cross_family_disabled": {
+  "en": "Cross-Family Culture Merges Disabled",
+  "ru": "Слияния культур разных языковых семей отключены"
+ },
+ "setting_culture_merges_cross_family_disabled_desc": {
+  "en": "Only related cultures merge. The merges across language families, such as $flemish$ and $wallonian$ into Belgian, never start. Turned off mid-game, a running one takes in no culture that needs $universal_translation$, and the cultures already joined finish converting.",
+  "ru": "Сливаются только родственные культуры. Слияния культур разных языковых семей, например $flemish$ и $wallonian$ в бельгийскую, никогда не начинаются. Если отключить правило посреди партии, идущее слияние не принимает ни одной культуры, которой нужна технология $universal_translation$, а уже присоединившиеся культуры завершают обращение."
+ },
+ "setting_culture_merges_cross_family_enabled": {
+  "en": "Cross-Family Culture Merges Enabled",
+  "ru": "Слияния культур разных языковых семей включены"
+ },
+ "setting_culture_merges_cross_family_enabled_desc": {
+  "en": "Once $universal_translation$ is researched, cultures that speak unrelated languages can merge too, such as $flemish$ and $wallonian$ into Belgian. They need everything a merge of related cultures needs, and fifty years held and accepted together. Needs the $rule_culture_merges_rule$ rule on.",
+  "ru": "После изучения технологии $universal_translation$ сливаться могут и культуры, говорящие на неродственных языках, например $flemish$ и $wallonian$ в бельгийскую. Им нужно всё, что нужно слиянию родственных культур, и пятьдесят лет, которые они вместе удерживаются и принимаются. Требуется включённое правило $rule_culture_merges_rule$."
+ },
  "setting_culture_merges_disabled": {
   "en": "Culture Merges Disabled",
   "ru": "Слияния культур отключены"
@@ -256,8 +280,8 @@
   "ru": "Полное"
  },
  "setting_demographics_full_desc": {
-  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them; severe starvation, war and other shocks still apply.",
-  "ru": "Экспериментально. Каждая область ведёт перепись населения по возрасту и полу, которая отображается на панели «Демография». Перепись определяет рождаемость, смертность и рабочую силу вместо большинства эффектов законов и технологий на них; сильный голод, война и другие потрясения по-прежнему действуют."
+  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them. Severe starvation, war and other shocks still apply.",
+  "ru": "Экспериментально. Каждая область ведёт перепись населения по возрасту и полу, которая отображается на панели «Демография». Перепись определяет рождаемость, смертность и рабочую силу вместо большинства эффектов законов и технологий на них. Сильный голод, война и другие потрясения по-прежнему действуют."
  },
  "setting_free_market_construction_disabled": {
   "en": "Free Market Construction Disabled",
@@ -346,6 +370,14 @@
  "setting_grand_monuments_enabled_desc": {
   "en": "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy.",
   "ru": "Страны могут возводить Великие монументы в честь своей короны, республики, революции, лидера, веры или нации. То, что чтит монумент, может пасть вместе с режимом, который его воздвиг, а следующее правительство решает, снести ли его, посвятить заново или сохранить как наследие. Оккупационная армия может увезти его как трофей."
+ },
+ "setting_grand_monuments_historical": {
+  "en": "Grand Monuments: Historical Only",
+  "ru": "Великие монументы: только исторические"
+ },
+ "setting_grand_monuments_historical_desc": {
+  "en": "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies.",
+  "ru": "Великие монументы, стоявшие в 1836 году, остаются на месте, а археология по-прежнему может откопать погребённые, но ни одна страна не может построить новый, и никто этого не требует. Режимы по-прежнему падают, монументы по-прежнему переосвящаются, сносятся или увозятся как трофеи."
  },
  "setting_heir_education_disabled": {
   "en": "Heir Education Disabled",
@@ -464,8 +496,24 @@
   "ru": "Пакетные инвестиции включены"
  },
  "setting_te_batch_investment_enabled_desc": {
-  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
-  "ru": "Ускоряет позднюю игру. Когда инвесторы страны ставят в очередь сотни уровней зданий в неделю, каждое выбранное ими дома здание растёт сразу до десятой доли своего размера, а не на один уровень. За рубежом они по-прежнему инвестируют по одному уровню, поэтому туда уходит меньше их денег."
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to 10% of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "ru": "Ускоряет позднюю игру. Когда инвесторы страны ставят в очередь сотни уровней зданий в неделю, каждое выбранное ими дома здание растёт сразу до 10% своего размера, а не на один уровень. За рубежом они по-прежнему инвестируют по одному уровню, поэтому туда уходит меньше их денег."
+ },
+ "setting_te_cultural_friction_disabled": {
+  "en": "Cultural Friction Disabled",
+  "ru": "Культурное трение отключено"
+ },
+ "setting_te_cultural_friction_disabled_desc": {
+  "en": "Newcomers cost a country nothing politically beyond what the base game gives. The national mood and hard times do not move the cultural majority and fascist movements either. Turned off mid-game, it applies within a year.",
+  "ru": "Приезжие ничего не стоят стране в политическом плане сверх того, что даёт базовая игра. Настроение нации и тяжёлые времена также не влияют на движения культурного большинства и фашистов. Если отключить правило посреди игры, оно начнёт действовать в течение года."
+ },
+ "setting_te_cultural_friction_enabled": {
+  "en": "Cultural Friction Enabled",
+  "ru": "Культурное трение включено"
+ },
+ "setting_te_cultural_friction_enabled_desc": {
+  "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
+  "ru": "Каждый год страна измеряет, сколько приезжих, не похожих на её основные культуры, прибывает и оседает. Это трение повышает поддержку движений культурного большинства и фашистов, а также воинственность их организаций. Радикальное настроение и тяжёлые времена тоже повышают эту поддержку."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
@@ -512,8 +560,8 @@
   "ru": "Десятая часть стоимости для малых экономик"
  },
  "setting_te_small_economy_construction_enabled_desc": {
-  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] a tenth of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
-  "ru": "Экспериментально. Строительство и его содержание обходятся стране почти без [Concept('concept_gdp','ВВП')] в десятую часть цены, с линейным ростом до полной цены при ВВП в 10 млн. ИИ получает то же самое. При изменении в идущей игре действует на каждую страну с её следующим годовым обновлением."
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 10% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ru": "Экспериментально. Строительство и его содержание обходятся стране почти без [concept_gdp|l] в 10% цены, с линейным ростом до полной цены при ВВП в 10 млн. ИИ получает то же самое. При изменении в идущей игре действует на каждую страну с её следующим годовым обновлением."
  },
  "setting_te_small_economy_construction_mild": {
   "en": "Half the Cost for Small Economies",
@@ -528,8 +576,8 @@
   "ru": "Пятая часть стоимости для малых экономик"
  },
  "setting_te_small_economy_construction_standard_desc": {
-  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] a fifth of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
-  "ru": "Экспериментально. Строительство и его содержание обходятся стране почти без [Concept('concept_gdp','ВВП')] в пятую часть цены, с линейным ростом до полной цены при ВВП в 10 млн. ИИ получает то же самое. При изменении в идущей игре действует на каждую страну с её следующим годовым обновлением."
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 20% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ru": "Экспериментально. Строительство и его содержание обходятся стране почти без [concept_gdp|l] в 20% цены, с линейным ростом до полной цены при ВВП в 10 млн. ИИ получает то же самое. При изменении в идущей игре действует на каждую страну с её следующим годовым обновлением."
  },
  "setting_united_nations_disabled": {
   "en": "United Nations Disabled",

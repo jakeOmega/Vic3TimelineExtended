@@ -107,6 +107,10 @@
   "en": "We are conducting covert financial subversion against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], destabilizing their financial markets.",
   "ru": "Мы ведём скрытую финансовую диверсию против страны [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], дестабилизируя её финансовые рынки."
  },
+ "covert_fund_org_action_pact_desc": {
+  "en": "We are paying an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ru": "Мы платим организации в стране [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
+ },
  "covert_ideological_subversion_action_pact_desc": {
   "en": "We are covertly promoting our ideology within [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], supporting sympathetic [Concept('concept_political_movement', 'political movements')].",
   "ru": "Мы тайно продвигаем нашу идеологию в стране [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], поддерживая сочувствующие [Concept('concept_political_movement', 'политические движения')]."
@@ -155,6 +159,10 @@
   "en": "We are surveying the colony defenses of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
   "ru": "Мы изучаем оборону колоний страны [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
  },
+ "covert_undermine_org_action_pact_desc": {
+  "en": "We are working against an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "ru": "Мы действуем против организации в стране [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
+ },
  "decol_support_colonial_empire_pact_desc": {
   "en": "[SCOPE.sCountry('country').GetName] supports the colonial empire of [SCOPE.sCountry('target_country').GetName].",
   "ru": "Страна [SCOPE.sCountry('country').GetName] поддерживает колониальную империю страны [SCOPE.sCountry('target_country').GetName]."
@@ -176,12 +184,12 @@
   "ru": "Колониальная поддержка отклонена"
  },
  "decol_support_colonial_empire_proposal_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month. [INITIATOR_COUNTRY.GetName] bears the cost.",
-  "ru": "Страна [INITIATOR_COUNTRY.GetName] предлагает поддержать нашу колониальную империю. Пока действует поддержка, наша [concept_colonial_stability|l] растёт каждый месяц. Расходы несёт страна [INITIATOR_COUNTRY.GetName]."
+  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls. [INITIATOR_COUNTRY.GetName] bears the cost.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] предлагает поддержать нашу колониальную империю. Пока действует поддержка, наша [concept_colonial_stability|l] растёт каждый месяц, а наше [concept_liberty_desire|l] падает. Расходы несёт страна [INITIATOR_COUNTRY.GetName]."
  },
  "decol_support_colonial_empire_proposal_notification_effects_desc": {
-  "en": "If we accept, our [concept_colonial_stability] rises each month while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
-  "ru": "Если мы согласимся, наша [concept_colonial_stability|l] будет расти каждый месяц, пока действует поддержка. Страна [INITIATOR_COUNTRY.GetName] оплачивает поддержку деньгами и замедленным спадом [Concept('concept_infamy','дурной славы')]."
+  "en": "If we accept, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
+  "ru": "Если мы согласимся, наша [concept_colonial_stability|l] будет расти каждый месяц, а наше [concept_liberty_desire|l] — падать, пока действует поддержка. Страна [INITIATOR_COUNTRY.GetName] оплачивает поддержку деньгами и замедленным спадом [Concept('concept_infamy','дурной славы')]."
  },
  "decol_support_colonial_empire_proposal_notification_name": {
   "en": "Offer of Colonial Support",
@@ -192,8 +200,8 @@
   "ru": "Страна [SCOPE.sCountry('target_country').GetName] — наше непосредственное [concept_subject|l]"
  },
  "decol_support_terms_subject_tt": {
-  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it.",
-  "ru": "[concept_colonial_stability] страны [SCOPE.sCountry('target_country').GetName] растёт не более чем на #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! в месяц. Поддержка вырастает до этой величины за #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! мес. [concept_great_power] даёт полную величину: #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. Крупная держава даёт #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! от неё. Любой другой сюзерен даёт #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! от неё."
+  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it. The [concept_liberty_desire] of [SCOPE.sCountry('target_country').GetName] falls by #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! a week from the first month, whatever the overlord's rank.",
+  "ru": "[concept_colonial_stability] страны [SCOPE.sCountry('target_country').GetName] растёт не более чем на #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! в месяц. Поддержка вырастает до этой величины за #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! мес. [concept_great_power] даёт полную величину: #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. Крупная держава даёт #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! от неё. Любой другой сюзерен даёт #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! от неё. [concept_liberty_desire] страны [SCOPE.sCountry('target_country').GetName] падает на #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! в неделю с первого месяца, каков бы ни был ранг сюзерена."
  },
  "decolonize_diplo_action": {
   "en": "Decolonize",

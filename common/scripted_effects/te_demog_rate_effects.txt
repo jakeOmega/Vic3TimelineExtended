@@ -238,7 +238,34 @@ te_demog_on_top_split = {
 		te_demog_on_top_split_clear = yes
 	}
 	# and by cause (owner, 2026-10-22)
-	te_demog_on_top_causes = yes
+	# THIS = a state, the walk's tail, straight after te_demog_on_top_split: each cause's deaths on top over the window
+	# (te_dg_ot_<c>), under Full where the window took a start that stored its parts by cause; otherwise none, and the
+	# step spreads all of dz over the census's own causes, as before the causes were split.
+	if = {
+		limit = {
+			te_demog_effects_run = yes
+			has_variable = te_dg_sr_d
+			has_variable = te_dg_tb_d
+			has_variable = te_dg_sc_inf
+			has_variable = te_dg_sc_chr
+			has_variable = te_dg_sc_ext
+			has_variable = te_dg_sc_work
+			has_variable = te_dg_sc_war
+		}
+		te_demog_on_top_own_parts = yes
+		te_demog_on_top_cause = { C = inf }
+		te_demog_on_top_cause = { C = chr }
+		te_demog_on_top_cause = { C = ext }
+		te_demog_on_top_cause = { C = work }
+		te_demog_on_top_cause = { C = war }
+	}
+	else = {
+		te_demog_on_top_causes_clear_one = { C = inf }
+		te_demog_on_top_causes_clear_one = { C = chr }
+		te_demog_on_top_causes_clear_one = { C = ext }
+		te_demog_on_top_causes_clear_one = { C = work }
+		te_demog_on_top_causes_clear_one = { C = war }
+	}
 }
 
 te_demog_on_top_split_clear = {
@@ -285,19 +312,6 @@ te_demog_on_top_own_parts = {
 	set_local_variable = { name = te_dg_oo_war value = local_var:te_dg_w_odq }
 }
 
-# THIS = a state, in te_demog_rates_refresh beside te_dg_ss_d (its locals; te_dg_tb_d already this refresh's).
-te_demog_on_top_start_store = {
-	te_demog_on_top_own_parts = yes
-	# the class pairs the refresh has just cleared are in the walk's class reads (te_dg_w_odx, accidents and
-	# violence: no pair is a soldier's or officer's) but not in the window that starts here (#1689); 0 but at a takeover
-	change_local_variable = { name = te_dg_oo_ext subtract = local_var:te_dg_w_edl }
-	te_demog_on_top_start_part = { C = inf }
-	te_demog_on_top_start_part = { C = chr }
-	te_demog_on_top_start_part = { C = ext }
-	te_demog_on_top_start_part = { C = work }
-	te_demog_on_top_start_part = { C = war }
-}
-
 te_demog_on_top_start_part = {
 	set_variable = { name = te_dg_st_$C$ value = { value = 0 add = modifier:state_death_cause_$C$_mult } }
 	set_variable = {
@@ -332,33 +346,6 @@ te_demog_on_top_start_clear_one = {
 	}
 }
 
-# THIS = a state, the walk's tail, straight after te_demog_on_top_split: each cause's deaths on top over the window
-# (te_dg_ot_<c>), under Full where the window took a start that stored its parts by cause; otherwise none, and the
-# step spreads all of dz over the census's own causes, as before the causes were split.
-te_demog_on_top_causes = {
-	if = {
-		limit = {
-			te_demog_effects_run = yes
-			has_variable = te_dg_sr_d
-			has_variable = te_dg_tb_d
-			has_variable = te_dg_sc_inf
-			has_variable = te_dg_sc_chr
-			has_variable = te_dg_sc_ext
-			has_variable = te_dg_sc_work
-			has_variable = te_dg_sc_war
-		}
-		te_demog_on_top_own_parts = yes
-		te_demog_on_top_cause = { C = inf }
-		te_demog_on_top_cause = { C = chr }
-		te_demog_on_top_cause = { C = ext }
-		te_demog_on_top_cause = { C = work }
-		te_demog_on_top_cause = { C = war }
-	}
-	else = {
-		te_demog_on_top_causes_clear = yes
-	}
-}
-
 # One cause's window: the end's part from the walk, then the trapezoid with the start's.
 te_demog_on_top_cause = {
 	set_local_variable = {
@@ -387,36 +374,10 @@ te_demog_on_top_cause = {
 	}
 }
 
-te_demog_on_top_causes_clear = {
-	te_demog_on_top_causes_clear_one = { C = inf }
-	te_demog_on_top_causes_clear_one = { C = chr }
-	te_demog_on_top_causes_clear_one = { C = ext }
-	te_demog_on_top_causes_clear_one = { C = work }
-	te_demog_on_top_causes_clear_one = { C = war }
-}
-
 te_demog_on_top_causes_clear_one = {
 	if = {
 		limit = { has_variable = te_dg_ot_$C$ }
 		remove_variable = te_dg_ot_$C$
-	}
-}
-
-# THIS = a state, at the top of te_demog_on_top_scales: the deaths clamp of the refresh whose M the window just
-# measured ran on, before this step's refresh writes the next window's (te_dg_rate_clamp_d). With none (not Full, the
-# first Full step after a seed or after Display only, an old save), the copy goes and the section's row waits for the
-# next count.
-te_demog_on_top_clamp_copy = {
-	if = {
-		limit = {
-			te_demog_effects_run = yes
-			has_variable = te_dg_rate_clamp_d
-		}
-		set_variable = { name = te_dg_ed_clamp_d value = var:te_dg_rate_clamp_d }
-	}
-	else_if = {
-		limit = { has_variable = te_dg_ed_clamp_d }
-		remove_variable = te_dg_ed_clamp_d
 	}
 }
 
@@ -434,7 +395,21 @@ te_demog_on_top_clamp_copy = {
 # so the step skips it there (te_demog_step_begin).
 te_demog_on_top_scales = {
 	# the clamp that bit the window this step measures, for the Causes of Death section's hover
-	te_demog_on_top_clamp_copy = yes
+	# THIS = a state, at the top of te_demog_on_top_scales: the deaths clamp of the refresh whose M the window just
+	# measured ran on, before this step's refresh writes the next window's (te_dg_rate_clamp_d). With none (not Full, the
+	# first Full step after a seed or after Display only, an old save), the copy goes and the section's row waits for the
+	# next count.
+	if = {
+		limit = {
+			te_demog_effects_run = yes
+			has_variable = te_dg_rate_clamp_d
+		}
+		set_variable = { name = te_dg_ed_clamp_d value = var:te_dg_rate_clamp_d }
+	}
+	else_if = {
+		limit = { has_variable = te_dg_ed_clamp_d }
+		remove_variable = te_dg_ed_clamp_d
+	}
 	set_local_variable = { name = te_dg_bz value = 0 }
 	set_local_variable = { name = te_dg_dz value = 0 }
 	set_variable = { name = te_dg_eb_target value = 0 }
@@ -722,7 +697,15 @@ te_demog_rates_refresh = {
 				}
 			}
 			te_demog_rate_clamp = yes
-			te_demog_rate_ceiling = yes
+			# local te_dg_rate_m at most te_demog_k_rate_births_ceiling, noting a clamp (births only; #1476). No figure in range
+			# reaches it: target / bare is at most the model's birth rate over the curves' lowest, about 6, and the largest sane term
+			# was +4.05 (Turkmenia, 2020). It bounds a term computed from figures the census's guards (te_demog_census_out_of_range)
+			# let through; the runaway tripwire's sign 7 is a term at it.
+			if = {
+				limit = { local_var:te_dg_rate_m > te_demog_k_rate_births_ceiling }
+				set_local_variable = { name = te_dg_rate_m value = te_demog_k_rate_births_ceiling }
+				set_local_variable = { name = te_dg_rate_clamped value = 1 }
+			}
 			set_variable = { name = te_dg_mb value = local_var:te_dg_rate_m }
 			set_variable = { name = te_dg_tb_b value = local_var:te_dg_rate_tb }
 			set_variable = { name = te_dg_os_b value = local_var:te_dg_rate_os }
@@ -874,7 +857,16 @@ te_demog_rates_refresh = {
 			}
 			set_variable = { name = te_dg_ss_d value = { value = local_var:te_dg_w_sevd divide = { value = state_population min = 1 } } }
 			# each cause's part of that start rate, and the tags' reads (Causes of Death, owner 2026-10-22)
-			te_demog_on_top_start_store = yes
+			# THIS = a state, in te_demog_rates_refresh beside te_dg_ss_d (its locals; te_dg_tb_d already this refresh's).
+			te_demog_on_top_own_parts = yes
+			# the class pairs the refresh has just cleared are in the walk's class reads (te_dg_w_odx, accidents and
+			# violence: no pair is a soldier's or officer's) but not in the window that starts here (#1689); 0 but at a takeover
+			change_local_variable = { name = te_dg_oo_ext subtract = local_var:te_dg_w_edl }
+			te_demog_on_top_start_part = { C = inf }
+			te_demog_on_top_start_part = { C = chr }
+			te_demog_on_top_start_part = { C = ext }
+			te_demog_on_top_start_part = { C = work }
+			te_demog_on_top_start_part = { C = war }
 			set_local_variable = { name = te_dg_rate_sr value = 1 }
 			te_demog_rates_apply = yes
 			set_local_variable = { name = te_dg_rate_new_b value = var:te_dg_mb }
@@ -918,18 +910,6 @@ te_demog_rate_clamp = {
 		set_local_variable = { name = te_dg_rate_m value = local_var:te_dg_rate_lo }
 		set_local_variable = { name = te_dg_rate_clamped value = 1 }
 		set_local_variable = { name = te_dg_rate_side value = 1 }
-	}
-}
-
-# local te_dg_rate_m at most te_demog_k_rate_births_ceiling, noting a clamp (births only; #1476). No figure in range
-# reaches it: target / bare is at most the model's birth rate over the curves' lowest, about 6, and the largest sane term
-# was +4.05 (Turkmenia, 2020). It bounds a term computed from figures the census's guards (te_demog_census_out_of_range)
-# let through; the runaway tripwire's sign 7 is a term at it.
-te_demog_rate_ceiling = {
-	if = {
-		limit = { local_var:te_dg_rate_m > te_demog_k_rate_births_ceiling }
-		set_local_variable = { name = te_dg_rate_m value = te_demog_k_rate_births_ceiling }
-		set_local_variable = { name = te_dg_rate_clamped value = 1 }
 	}
 }
 
@@ -1144,7 +1124,7 @@ te_demog_rates_clear = {
 # THIS = a state, in te_demog_flows straight after the residual (te_dg_mig, after Internal Resettlement's known moves):
 # an armed state's verdict, then a candidate baseline from the window just measured.
 te_demog_rbm_selfcheck_flows = {
-	# the console's replay (te_debug_demog_replay) runs te_demog_flows with no walk: nothing to read, so nothing here
+	# the console's replay (te_debug_demog.1 option a) runs te_demog_flows with no walk: nothing to read, so nothing here
 	if = {
 		limit = { has_local_variable = te_dg_w_ed0 }
 		if = {

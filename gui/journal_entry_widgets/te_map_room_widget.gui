@@ -2,6 +2,7 @@
 ###
 ###   widget_je_te_map_room   custom_widget_container_1 (above the description)
 ###     The options in force, while any is off its default (te_jmap_options_set): one line under the heading.
+###     One Firm's firm, while that map is the pick (te_jmap_fp_page_firm), or that none is chosen.
 ###     The picks (te_jmap_pick_row, gui/te_map_widgets.gui): one button per map, the current one pressed.
 ###     The options (te_jmap_options, the same file): Area and Outliers, one collapsed section below the picks.
 ###
@@ -40,6 +41,27 @@ flowcontainer = {
 		visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_options_set'), '(CFixedPoint)1' )]"
 		text = "te_jmap_options_in_use"
 		tooltip = "te_jmap_options_in_use_tt"
+	}
+
+	### One Firm (93, 2026-12-07): while it is the pick, which firm it shows, since the map itself names none until a
+	### hover; or, its firm gone, that none is chosen. Both say where to choose one (te_jmap_fp_map_button).
+	textbox = {
+		parentanchor = hcenter
+		autoresize = yes
+		multiline = yes
+		max_width = 500
+		align = center|nobaseline
+		visible = "[And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)93' ), EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_fp_ready'), '(CFixedPoint)1' ) )]"
+		text = "te_jmap_fp_page_firm"
+	}
+	textbox = {
+		parentanchor = hcenter
+		autoresize = yes
+		multiline = yes
+		max_width = 500
+		align = center|nobaseline
+		visible = "[And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)93' ), Not( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_fp_ready'), '(CFixedPoint)1' ) ) )]"
+		text = "te_jmap_fp_page_none"
 	}
 
 	te_jmap_pick_row = {}

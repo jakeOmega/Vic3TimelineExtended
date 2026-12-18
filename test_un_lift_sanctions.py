@@ -99,7 +99,9 @@ class LiftTests(unittest.TestCase):
                         body.index("remove_variable = un_sanctions_enforced_by"))
 
     def test_a_carried_petition_lifts_unless_vetoed_and_is_moot_when_already_lifted(self):
-        body = _flat(_block(self.effects, "un_lift_sanctions_on_carried"))
+        carried_all = _flat(_block(_read(_path("common", "scripted_effects", "un_charter_effects.txt")),
+                                   "un_charter_on_carried"))
+        body = carried_all[carried_all.index("has_tag = un_topic_lift_sanctions"):]
         vetoed, rest = body.split("else_if", 1)
         self.assertIn("has_tag = un_res_vetoed", vetoed)
         self.assertNotIn("un_sanctions_lift_regime", vetoed)
@@ -115,11 +117,15 @@ class MonthlyTests(unittest.TestCase):
     def setUpClass(cls):
         cls.effects = _read(JUSTICE_EFFECTS)
         cls.triggers = _read(JUSTICE_TRIGGERS)
-        cls.update = _flat(_block(cls.effects, "un_sanctions_regime_monthly_update"))
+        pulse = _flat(_block(_read(_path("common", "on_actions", "un_on_actions.txt")), "un_global_authority_on_action"))
+        # The justice section of the monthly pulse: sanctions regimes, then the
+        # court referral, up to the arms embargo countdown.
+        start = pulse.index("limit = { un_sanctions_regime_orphaned = yes }")
+        cls.update = pulse[start:pulse.index("limit = { has_variable = un_arms_embargo_months }", start)]
 
     def test_the_owner_runs_it_every_month(self):
-        self.assertIn("un_sanctions_regime_monthly_update = yes",
-                      _flat(_block(self.effects, "un_justice_monthly_update")))
+        self.assertIn("un_sanctions_regime_on = yes",
+                      self.update)
 
     def test_an_orphaned_regime_lapses_and_a_human_target_is_told(self):
         lapse = self.update[:self.update.index("un_sanctions_months")]
@@ -178,7 +184,7 @@ class ForgetTheMonthsTests(unittest.TestCase):
         self.assertIn("remove_variable = un_sanctions_months", loop)
 
     def test_a_dissolution(self):
-        strip = _flat(_block(_read(LADDER), "un_dissolve_strip_country"))
+        strip = _flat(_block(_read(LADDER), "un_dissolve_quiet"))
         self.assertIn("if = { limit = { has_variable = un_sanctions_target_on } remove_variable = un_sanctions_target_on }", strip)
         on_dissolve = _flat(_block(_read(JUSTICE_EFFECTS), "un_justice_on_dissolve"))
         self.assertIn("limit = { has_variable = un_sanctions_months } remove_variable = un_sanctions_months",

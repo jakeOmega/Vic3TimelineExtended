@@ -273,6 +273,8 @@ te_pa_cm_cap = {
 te_pa_cm_cap_room = {
 	value = 0
 	owner = { add = te_pa_cm_cap }
+	# Special Oversight (the privileges spec § 7.2, grant 2): its open cap halved.
+	multiply = te_pa_pv_ovs_cm_value
 	subtract = te_pa_v_cm_open_year
 	min = 0
 }
@@ -788,10 +790,22 @@ te_pa_ceiling_press_stake_max = 2
 
 # Company scope. The weight of its law at stake, 0 to 2: the largest of its side on the law being enacted (the stake's,
 # issue #2188), its stance on the worst in force and its side on the best it could move to (§ 8.1's -2 to 2), 0 with
-# none at stake.
+# none at stake. A Reform league's press (organizations slice D): its law at stake is its Demand, 1 while it holds one
+# and 2 while its country enacts it.
 te_pa_press_stake_weight = {
 	value = 0
 	if = {
+		limit = { te_pa_is_ma = yes }
+		if = {
+			limit = { has_variable = te_pa_org_demand }
+			value = 1
+		}
+		if = {
+			limit = { te_pa_gen_od_enacting = { VAR = te_pa_org_demand } }
+			value = 2
+		}
+	}
+	else_if = {
 		limit = { te_pa_has_stake = yes }
 		value = te_pa_v_law_best
 		min = te_pa_v_side_enacting
@@ -845,6 +859,7 @@ te_pa_ct_press_raw = {
 	add = te_pa_ct_press_assembly_value
 	add = te_pa_ct_press_censorship_value
 	add = te_pa_ct_press_stake_value
+	add = te_pa_ct_press_pv_value
 }
 te_pa_press_ceiling_bare = {
 	value = te_pa_ct_press_raw
@@ -866,6 +881,8 @@ te_pa_press_price_value = {
 	value = te_pa_press_base_price
 	multiply = te_pa_point_factor
 	multiply = te_pa_world_factor_value
+	# A Reform league's press under an Asset Freeze (2026-12-09) pays through frozen accounts, as its other holdings do.
+	if = { limit = { has_variable = te_pa_pv_frz } multiply = te_pa_pv_frz_price_mult }
 }
 te_pa_press_upkeep_value = {
 	value = te_pa_press_base_upkeep
@@ -902,7 +919,8 @@ te_pa_press_own_term = {
 	multiply = -1
 }
 
-# Company scope (a press's firm, an entry of te_pa_presses): its press's push on the firm being rolled.
+# A press's holder, an entry of te_pa_presses (a firm, or a Reform league since organizations slice D): its press's
+# push on the firm being rolled.
 te_pa_press_push_value = {
 	value = te_pa_v_press
 	divide = 100
@@ -983,7 +1001,7 @@ te_pa_row_press_cm = {
 }
 
 # ---------------------------------------------------------------------------
-# The tab's Politics section (country scope, gui/te_pa_widgets.gui): the stored figures, 0 while unset
+# The tab's Politics section (country scope, gui/te_pa_tab.gui): the stored figures, 0 while unset
 # ---------------------------------------------------------------------------
 
 te_pa_pol_has_law = { value = 0 if = { limit = { has_variable = te_pa_side_law } value = 1 } }
@@ -1082,14 +1100,20 @@ te_pa_pt_side_conn = 20
 te_pa_pt_side_per = 5
 # A record whose answer is this many months past due and whose move has gone (a lapse) is cleared.
 te_pa_pt_grace = 2
-# The pledge (Take it up): a law begun within two years, a tariff kept five years; the firm's free speed at most
-# once this often; its backing at the next election waited for at most this long; a player's reminder this long
-# before a law's deadline.
-te_pa_pl_law_months = 24
+# The pledge (Take it up): a law in force within five years, on every actor's rule (te_pa_law_pledge_broken; the owner, 2026-12-11: "substantially longer", vanilla as the
+# template: an interest group's petition, je_government_petition, gives five years), a tariff kept five years; the
+# firm's free speed at most once this often; its backing at the next election waited for at most this long; a player's
+# reminder this long before a law's deadline.
+te_pa_pl_law_months = 60
 te_pa_pl_tariff_months = 60
 te_pa_pl_speed_months = 12
 te_pa_pl_back_months = 60
 te_pa_pl_due_months = 6
+# The extension a law pledge's journal entry offers once (te_pa_pje_extend; vanilla's negotiation_extension_button,
+# 1,095 days): the deadline moves on this many months, and the Favor the pledge pays when kept is multiplied by this
+# (vanilla halves an interest group's reward for a petition met after an extension).
+te_pa_pl_ext_months = 36
+te_pa_pl_ext_fv_mult = 0.5
 # The highest import tariff level (max tariffs).
 te_pa_tariff_top = 3
 
@@ -1502,3 +1526,32 @@ te_pa_pol_pt_amt_against_1 = { value = 0 if = { limit = { has_variable = te_pa_p
 te_pa_pol_pt_amt_against_2 = { value = 0 if = { limit = { has_variable = te_pa_pt_amt_against_2 } value = var:te_pa_pt_amt_against_2 } }
 te_pa_pol_pt_amt_against_3 = { value = 0 if = { limit = { has_variable = te_pa_pt_amt_against_3 } value = var:te_pa_pt_amt_against_3 } }
 te_pa_pol_pt_months_value = { value = te_pa_v_move_months }
+
+# The law pledges' journal entries (te_pa_pledge_je_effects.txt): 1 or 0, read in a firm's or an organization's scope
+# for its slot's copy.
+te_pa_pje_firm_begun_value = { value = 0 if = { limit = { has_variable = te_pa_pl_begun } value = 1 } }
+te_pa_pje_firm_ext_value = { value = 0 if = { limit = { has_variable = te_pa_pl_ext } value = 1 } }
+te_pa_pje_org_begun_value = { value = 0 if = { limit = { te_pa_org_pl_enacting = yes } value = 1 } }
+te_pa_pje_org_ext_value = { value = 0 if = { limit = { has_variable = te_pa_org_pl_ext } value = 1 } }
+# The pledges abroad's copies (the 2026-12-13 pledges design § 9), company scope: investment rights' and protection's
+# extension, and what started a protection pledge's avenge clock (0 in its treaty clock).
+te_pa_pje_rp_ext_value = { value = 0 if = { limit = { has_variable = te_pa_rp_ext } value = 1 } }
+te_pa_pje_gp_ext_value = { value = 0 if = { limit = { has_variable = te_pa_gp_ext } value = 1 } }
+te_pa_pje_gp_cause_value = { value = 0 if = { limit = { has_variable = te_pa_gp_cause } value = var:te_pa_gp_cause } }
+
+# Country scope: anything for the Politics section to show (the owner's brief of 2026-12-12: "Politics one line" while
+# nothing is under way): a law being enacted, a petition, a row of campaign money or patronage, a movement the firms'
+# money moves, or secret money at risk. 0 shows the section's heading and one line (te_pa_pol_idle).
+te_pa_pol_busy = {
+	value = te_pa_pol_has_law
+	add = te_pa_pol_has_pt
+	if = { limit = { te_pa_pol_secret_value > 0 } add = 1 }
+	if = {
+		limit = { has_variable_list = te_pa_pol_view }
+		every_in_list = { variable = te_pa_pol_view add = 1 }
+	}
+	if = {
+		limit = { has_variable_list = te_pa_mv_view }
+		every_in_list = { variable = te_pa_mv_view add = 1 }
+	}
+}

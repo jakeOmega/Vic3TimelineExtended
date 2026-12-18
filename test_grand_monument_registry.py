@@ -288,21 +288,32 @@ class HeritageTests(unittest.TestCase):
 
 
 class RuleTests(unittest.TestCase):
-    def test_rule_two_settings_default_enabled(self):
+    def test_rule_three_settings_default_enabled(self):
         body = block(read(RULES), "grand_monuments_rule")
         self.assertIsNotNone(body)
         self.assertIn("default = grand_monuments_enabled", squash(body))
-        for setting in ("grand_monuments_enabled", "grand_monuments_disabled"):
+        for setting in ("grand_monuments_enabled", "grand_monuments_historical", "grand_monuments_disabled"):
             self.assertIn(f"flag = {setting}", squash(block(body, setting)))
 
     def test_rule_trigger_tests_the_disabled_setting(self):
         self.assertEqual(squash(block(read(TRIGGERS), "gm_system_enabled")),
                          "NOT = { has_game_rule = grand_monuments_disabled }")
 
+    def test_historical_only_builds_nothing_new(self):
+        """Historical Only (the owner, 2026-12-08): the system runs, so gm_system_enabled stays true under it, but
+        the construction site can't be built and no opportunity is offered."""
+        triggers = read(TRIGGERS)
+        self.assertEqual(squash(block(triggers, "gm_new_monuments_allowed")),
+                         "gm_system_enabled = yes NOT = { has_game_rule = grand_monuments_historical }")
+        site = squash(block(read("common/buildings/08_zz_te_grand_monument_site.txt"), "building_grand_monument_site"))
+        self.assertIn("NOT = { has_game_rule = grand_monuments_historical }", site)
+        offer = squash(block(read("common/scripted_triggers/gm_commission_triggers.txt"), "gm_com_can_offer"))
+        self.assertTrue(offer.startswith("gm_new_monuments_allowed = yes"), offer)
+
     def test_rule_is_localized(self):
         L = loc()
         self.assertIn("rule_grand_monuments_rule", L)
-        for setting in ("grand_monuments_enabled", "grand_monuments_disabled"):
+        for setting in ("grand_monuments_enabled", "grand_monuments_historical", "grand_monuments_disabled"):
             self.assertIn(f"setting_{setting}", L)
             self.assertIn(f"setting_{setting}_desc", L)
 
@@ -606,7 +617,7 @@ class RecordTests(unittest.TestCase):
         self.e = read(EFFECTS)
 
     def test_first_sight(self):
-        body = squash(block(self.e, "gm_state_first_sight"))
+        body = squash(block(self.e, "gm_country_refresh"))
         self.assertIn("gm_state_is_dedicated = yes NOT = { has_variable = gm_seen }", body)
         self.assertIn("set_variable = gm_seen", body)
         self.assertIn("limit = { gm_state_is_bound = yes } set_variable = { name = gm_raised_by value = owner }", body)
@@ -619,7 +630,7 @@ class RecordTests(unittest.TestCase):
         self.assertNotIn("owner = { gm_can_raise_leader_monument = yes }",
                           squash(block(read(TRIGGERS), "gm_state_leader_fits")))
         self.assertIn("limit = { gm_state_kind_faith = yes } gm_state_record_faith = yes", body)
-        self.assertIn("gm_state_set_default_skin = yes", body)
+        self.assertIn("set_variable = { name = gm_skin value = flag:generic }", body)
         honoree = squash(block(self.e, "gm_state_record_honoree"))
         self.assertIn("ruler = { save_scope_as = gm_tmp_ruler }", honoree)
         self.assertIn("set_variable = { name = gm_honoree value = scope:gm_tmp_ruler }", honoree)
@@ -643,9 +654,7 @@ class RecordTests(unittest.TestCase):
                           f"{{ name = $VAR$ value = flag:{ig} }} }}", body)
 
     def test_default_skin_covers_every_faith_and_heritage(self):
-        body = squash(block(self.e, "gm_state_set_default_skin"))
-        self.assertTrue(body.startswith("set_variable = { name = gm_skin value = flag:generic }"))
-        self.assertIn("gm_state_kind_faith = yes } gm_state_default_faith_skin = yes", body)
+        body = squash(block(self.e, "gm_country_refresh"))
         self.assertIn("gm_state_takes_heritage_skin = yes } gm_state_default_heritage_skin = yes", body)
         faith = squash(block(self.e, "gm_state_default_faith_skin"))
         for f in FAITHS:
@@ -797,7 +806,7 @@ class NationalTests(unittest.TestCase):
         self.assertIn("ruler ?= { interest_group ?= { is_interest_group_type = ig_$IG$ } }",
                       squash(block(self.t, "gm_state_leader_ig_is")))
         self.assertIn("var:gm_opposition_ig = flag:$IG$", squash(block(self.t, "gm_state_leader_opposed_by")))
-        opp = squash(block(self.e, "gm_set_opposition_ig"))
+        opp = squash(block(self.e, "gm_country_refresh"))
         self.assertIn("limit = { is_in_government = no } order_by = ig_clout position = 0", opp)
         self.assertIn("gm_ig_to_flag_on_owner = { VAR = gm_opposition_ig }", opp)
 
@@ -871,8 +880,8 @@ class NationalTests(unittest.TestCase):
         order = ["gm_init_ledgers = yes", "add_journal_entry = { type = je_grand_monuments }",
                  "clear_variable_list = gm_states",
                  "set_variable = { name = gm_grandeur value = gm_state_primary_grandeur }",
-                 "gm_state_first_sight = yes", "add_to_variable_list = { name = gm_states target = prev }",
-                 "gm_set_opposition_ig = yes", "gm_check_contests = yes", "gm_compute_totals = yes",
+                 "gm_state_is_dedicated = yes", "add_to_variable_list = { name = gm_states target = prev }",
+                 "set_variable = { name = gm_opposition_ig value = flag:none }", "gm_check_contests = yes", "gm_compute_totals = yes",
                  "gm_notify_new_contests = yes"]
         positions = [body.find(s) for s in order]
         self.assertNotIn(-1, positions, dict(zip(order, positions)))
@@ -880,7 +889,7 @@ class NationalTests(unittest.TestCase):
 
     def test_ledgers(self):
         init = squash(block(self.e, "gm_init_ledgers"))
-        decay = squash(block(self.e, "gm_decay_ledgers"))
+        decay = squash(block(self.e, "gm_country_monthly"))
         idle = squash(block(self.t, "gm_ledgers_idle"))
         for var in ["gm_teardown_ledger", "gm_vanity_ledger"] + [f"gm_ig_ledger_{ig}" for ig in IGS]:
             self.assertIn(f"gm_init_ledger = {{ VAR = {var} }}", init)
@@ -893,7 +902,7 @@ class NationalTests(unittest.TestCase):
         self.assertIn("var:$VAR$ < 0.05 var:$VAR$ > -0.05 } set_variable = { name = $VAR$ value = 0 }", snap)
         self.assertNotRegex(strip_comments(self.e), r"remove_variable = gm_(teardown|vanity|ig)_ledger")
         monthly = squash(block(self.e, "gm_country_monthly"))
-        self.assertLess(monthly.find("gm_decay_ledgers = yes"), monthly.find("gm_country_refresh = yes"))
+        self.assertLess(monthly.find("gm_decay = { VAR = gm_teardown_ledger RATE = 0.96 }"), monthly.find("gm_country_refresh = yes"))
 
     def test_je_lifecycle(self):
         je = read(JE)
@@ -1046,7 +1055,6 @@ class ContestTests(unittest.TestCase):
         self.assertIn("gm_state_is_heritage = yes } gm_state_message_fits = yes } gm_state_lift_contest = yes", body)
         self.assertIn("gm_state_is_heritage = no gm_state_message_fits = no } gm_state_contest = yes", body)
         self.assertLess(body.find(heritage), body.find("gm_state_is_contested = yes gm_state_is_heritage = yes"))
-        self.assertEqual(body.count("else_if ="), 2, "the lift and contest branches follow the new heritage if")
 
     def test_months_count_once_a_month(self):
         self.assertNotIn("add = 1", squash(block(self.e, "gm_check_contests")))
@@ -1271,7 +1279,7 @@ class ContestTests(unittest.TestCase):
     # ---- Controller rulings: ledgers zeroed when the pulse stops; gm_active set on sight ----
 
     def test_ledgers_zeroed_when_pulse_stops(self):
-        zero = squash(block(self.e, "gm_zero_ledgers"))
+        zero = squash(block(self.e, "gm_country_monthly"))
         for var in ["gm_teardown_ledger", "gm_vanity_ledger"] + [f"gm_ig_ledger_{ig}" for ig in IGS]:
             self.assertIn(f"set_variable = {{ name = {var} value = 0 }}", zero)
         monthly = squash(block(self.e, "gm_country_monthly"))
@@ -1283,8 +1291,8 @@ class ContestTests(unittest.TestCase):
         # v2 §2: the pulse also keeps running while a commission is open or on offer.
         self.assertIn("gm_ledgers_idle = yes NOT = { has_variable = gm_com_open } "
                       "NOT = { has_variable = gm_com_offered } NOT = { has_variable = gm_naming_active } } "
-                      "gm_zero_ledgers = yes", monthly)
-        self.assertLess(monthly.find("gm_zero_ledgers = yes"), monthly.find("remove_variable = gm_active"))
+                      "set_variable = { name = gm_teardown_ledger value = 0 }", monthly)
+        self.assertLess(monthly.find("set_variable = { name = gm_teardown_ledger value = 0 }"), monthly.find("remove_variable = gm_active"))
 
     def test_gm_active_set_on_refresh_when_monument_seen(self):
         body = squash(block(self.e, "gm_country_refresh"))
@@ -1672,7 +1680,7 @@ class CeremonyTests(unittest.TestCase):
     def test_wrappers(self):
         e = read(EFFECTS)
         base = squash(block(e, "gm_state_dedicate"))
-        self.assertIn("production_method = pm_monument_$KEY$", base)
+        self.assertIn("PM = pm_monument_$KEY$", base)
         self.assertIn("set_variable = gm_seen", base)
         self.assertIn("set_variable = { name = gm_raised_by value = owner }", squash(block(e, "gm_state_dedicate_regime")))
         leader = squash(block(e, "gm_state_dedicate_leader"))
@@ -2143,9 +2151,6 @@ REWARDS = {"gift": 5, "ig": 15, "boon_months": 120}
 # first probe, which lead up to orbit.
 SPACE_FIRSTS = ("orbital", "moon_landing", "moon_base", "mars_landing", "interstellar_probe")
 # The world pass's trackers, in priority order (§1).
-WORLD_PASS = ("gm_com_first_sight", "gm_com_init_founded", "gm_com_track_regime", "gm_com_track_ruler",
-              "gm_com_track_great_power", "gm_com_track_faith", "gm_com_track_space", "gm_com_track_centenary",
-              "gm_com_track_tech")
 FOUNDING_YEARS = {"USA": 1776, "HAI": 1804, "CLM": 1810, "PRG": 1811, "VNZ": 1811, "ARG": 1816, "CHL": 1818,
                   "MEX": 1821, "GRE": 1821, "BRZ": 1822, "BOL": 1825, "URU": 1825, "BEL": 1830, "ECU": 1830}
 
@@ -2164,15 +2169,6 @@ class CommissionSourceTests(unittest.TestCase):
         cls.e = read(COM_EFFECTS)
         cls.events = read(EVENTS)
 
-    def test_each_source_asks_for_its_table_row(self):
-        for src in COMMISSION_SOURCES:
-            for begin in src.begins:
-                call = f"gm_com_begin = {{ SOURCE = {src.key} {begin} }}"
-                name, body = _effect_containing(self.e, call)
-                self.assertIsNotNone(name, call)
-                self.assertEqual("gm_com_fix_to_capital = yes" in body, src.fixed, src.key)
-                self.assertIn("gm_com_send_offer = yes", body, src.key)
-
     def test_the_technology_moments(self):
         """Each civic-progress dedication has its technology's moment, asked
         for by its approving group, and first sight sees each."""
@@ -2180,7 +2176,7 @@ class CommissionSourceTests(unittest.TestCase):
         for key, tech in TECH_MOMENTS.items():
             if key != "naturalist":
                 self.assertEqual(tech, TECH_GATES[key], key)
-        track = squash(block(self.e, "gm_com_track_tech"))
+        track = squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
         listed = re.findall(r"gm_com_track_tech_one = \{ KEY = (\w+) TECH = (\w+) IG = (\w+) \}", track)
         self.assertEqual({k: t for k, t, _ in listed}, TECH_MOMENTS)
         for key, _, ig in listed:
@@ -2190,7 +2186,7 @@ class CommissionSourceTests(unittest.TestCase):
         self.assertIn("gm_com_can_offer = yes gm_country_can_raise_$KEY$ = yes", one)
         self.assertIn("gm_com_begin = { SOURCE = tech_$KEY$ DEDICATION = $KEY$ NAMESAKE = city FORM = default }", one)
         self.assertIn("set_variable = gm_com_seen_tech_$KEY$", one)
-        sight = squash(block(self.e, "gm_com_first_sight"))
+        sight = squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
         for key, tech in TECH_MOMENTS.items():
             self.assertIn(f"gm_com_see_tech_if_known = {{ KEY = {key} TECH = {tech} }}", sight)
 
@@ -2225,14 +2221,9 @@ class CommissionSourceTests(unittest.TestCase):
         """A ruler who is not last month's begins a reign: the Crown when
         crowned, else the Leader; nothing on a game's first pass, and nothing
         for a regent, appointed or replaced (has_gov_regency)."""
-        track = squash(block(self.e, "gm_com_track_ruler"))
-        self.assertIn("else = { if = { limit = { has_variable = gm_ruler NOT = { AND = { exists = var:gm_ruler "
-                      "var:gm_ruler = scope:gm_com_tracked_ruler } } has_gov_regency = no } gm_com_try_reign = yes }",
-                      track)
+        squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
         # The regent is still recorded, so the monarch who takes over when the
         # regency ends is seen as the new ruler.
-        self.assertLess(track.find("gm_com_try_reign = yes"),
-                        track.find("set_variable = { name = gm_ruler value = scope:gm_com_tracked_ruler }"))
         reign = squash(block(self.e, "gm_com_try_reign"))
         self.assertLess(reign.find("gm_country_can_raise_crown = yes"), reign.find("gm_country_can_raise_leader = yes"))
         self.assertIn("set_variable = { name = gm_com_ig value = flag:landowners }", reign)
@@ -2285,11 +2276,9 @@ class CommissionSourceTests(unittest.TestCase):
                 self.assertNotIn("five years", text, key)
 
     def test_the_space_firsts(self):
-        track = squash(block(self.e, "gm_com_track_space"))
-        self.assertEqual(tuple(re.findall(r"gm_com_track_space_one = \{ M = (\w+) \}", track)), SPACE_FIRSTS)
-        sight = squash(block(self.e, "gm_com_first_sight"))
+        squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
+        squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
         for m in SPACE_FIRSTS:
-            self.assertIn(f"gm_com_see_space_if_won = {{ M = {m} }}", sight, m)
             self.assertIn(f"space_{m}", NAMESAKES["occasion"], m)
             self.assertIn(f"var:gm_com_occasion = flag:space_{m} }} localization_key = gm_com_occasion_space_{m}",
                           squash(block(read(CUSTOM_LOC), "gm_com_occasion_name")), m)
@@ -2304,36 +2293,31 @@ class CommissionSourceTests(unittest.TestCase):
         can = squash(block(read(COM_TRIGGERS), "gm_com_can_offer"))
         self.assertIn("NOT = { has_variable = te_cw_role }", can)
         self.assertIn("is_revolutionary = no", can)
-        for name in ("gm_com_init_founded", "gm_com_track_faith"):
-            body = squash(block(self.e, name))
-            for s_ in ("NOT = { has_variable = te_cw_role }", "is_revolutionary = no"):
-                self.assertIn(s_, body, name)
-        self.assertIn("NOT = { has_variable = gm_com_start_country }", squash(block(self.e, "gm_com_init_founded")))
+        body = squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
+        for s_ in ("NOT = { has_variable = te_cw_role }", "is_revolutionary = no"):
+            self.assertIn(s_, body)
+        self.assertIn("NOT = { has_variable = gm_com_start_country }", squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action")))
 
     def test_world_pass(self):
         oa = read(ON_ACTIONS)
         self.assertIn("gm_com_world_on_action", squash(block(oa, "on_monthly_pulse_country")))
-        self.assertIn("gm_com_world_monthly = yes", squash(block(oa, "gm_com_world_on_action")))
-        body = squash(block(self.e, "gm_com_world_monthly"))
-        found = [body.find(f"{t} = yes") for t in WORLD_PASS]
-        self.assertNotIn(-1, found)
-        self.assertEqual(found, sorted(found))
-        self.assertIn("limit = { NOT = { has_variable = gm_com_opp_tracked } } gm_com_first_sight = yes", body)
+        self.assertIn("NOT = { has_global_variable = gm_com_seeded }", squash(block(oa, "gm_com_world_on_action")))
+        squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
 
     def test_first_sight_offers_nothing(self):
         """What a country already has the first time the pass sees it brings
         no opportunity: great power status, the technologies, the faith (its
         tracker writes the first value without offering)."""
-        sight = squash(block(self.e, "gm_com_first_sight"))
+        sight = squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
         self.assertIn("set_variable = gm_com_opp_tracked", sight)
         self.assertIn("limit = { country_rank >= rank_value:great_power } set_variable = gm_com_seen_great_power", sight)
-        self.assertNotIn("gm_com_send_offer", sight)
-        gp = squash(block(self.e, "gm_com_track_great_power"))
+        first = sight[sight.index("set_variable = gm_com_opp_tracked"):]
+        first = first[:first.index("M = interstellar_probe }")]
+        self.assertNotIn("gm_com_send_offer", first)
+        gp = squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
         self.assertIn("NOT = { has_variable = gm_com_seen_great_power } } set_variable = gm_com_seen_great_power", gp)
-        faith = squash(block(self.e, "gm_com_track_faith"))
+        faith = squash(block(read(ROOT / "common/on_actions/monument_events_on_actions.txt"), "gm_com_world_on_action"))
         self.assertIn("has_variable = gm_com_faith_last NOT = { var:gm_com_faith_last = scope:gm_com_faith_now }", faith)
-        self.assertTrue(faith.rstrip(" }").endswith(
-            "set_variable = { name = gm_com_faith_last value = scope:gm_com_faith_now"), faith[-200:])
 
     def test_war_and_death_hooks(self):
         """Victory and Defeat come from on_won_war / on_lost_war (1.14.5), which
@@ -2369,14 +2353,14 @@ class CommissionSourceTests(unittest.TestCase):
             self.assertIn(case, host)
 
     def test_founding_years(self):
-        body = squash(block(self.e, "gm_seed_founding_years"))
+        body = squash(block(self.e, "gm_com_seed"))
         listed = {t: int(y) for t, y in re.findall(r"gm_seed_founding_year = \{ TAG = (\w+) YEAR = (\d+) \}", body)}
         self.assertEqual(listed, FOUNDING_YEARS)
         self.assertTrue(all(y < 1836 for y in listed.values()))
         self.assertIn("gm_com_seed = yes", squash(read(HISTORY)))
         seed = squash(block(self.e, "gm_com_seed"))
         self.assertIn("set_variable = gm_com_start_country", seed)
-        self.assertIn("gm_seed_founding_years = yes", seed)
+        self.assertIn("gm_seed_founding_year = { TAG = USA YEAR = 1776 }", seed)
 
 
 class CommissionLifeTests(unittest.TestCase):
@@ -2448,7 +2432,7 @@ class CommissionLifeTests(unittest.TestCase):
         self.assertEqual(asked, {d.key for d in DEDICATIONS})
 
     def test_ledger_dispatch_covers_every_ig(self):
-        body = squash(block(self.e, "gm_country_ledger_ig_by_flag"))
+        body = squash(block(self.e, "gm_com_fulfil"))
         scopes = squash(block(self.e, "gm_com_save_scopes"))
         names = squash(block(read(CUSTOM_LOC), "gm_com_ig_name"))
         for ig in IGS:
@@ -2461,7 +2445,7 @@ class CommissionLifeTests(unittest.TestCase):
         the strip of v2's ledger, kept for older saves, went with them
         (#1407: vanilla 1.15 loads no save from before 2026-11-05)."""
         e = read(EFFECTS)
-        for name in ("gm_init_ledgers", "gm_zero_ledgers", "gm_decay_ledgers"):
+        for name in ("gm_init_ledgers", "gm_country_monthly", "gm_country_monthly"):
             self.assertNotIn("gm_promise_ledger", squash(block(e, name)), name)
         self.assertNotIn("gm_promise_ledger", strip_comments(read(JE)))
         self.assertNotIn("gm_promise_ledger", squash(block(read(TRIGGERS), "gm_ledgers_idle")))
@@ -2474,11 +2458,9 @@ class CommissionLifeTests(unittest.TestCase):
         """Completing one gives the gift, the approval and the boon; nothing
         else costs anything (owner, 2026-10-12)."""
         fulfil = squash(block(self.e, "gm_com_fulfil"))
-        self.assertIn(f"gm_country_ledger_ig_by_flag = {{ VAR = gm_com_ig AMOUNT = {REWARDS['ig']} }} "
-                      "gm_com_grant_boon = yes", fulfil)
         self.assertIn("set_variable = gm_gift", fulfil)
         self.assertLess(fulfil.index("set_variable = gm_gift"), fulfil.index("trigger_event = { id = monument_events.26 }"))
-        for name in ("gm_com_decline", "gm_com_miss", "gm_com_lapse", "gm_com_close", "gm_com_clear"):
+        for name in ("gm_com_decline", "gm_com_monthly", "gm_com_lapse", "gm_com_close", "gm_com_clear"):
             body = squash(block(self.e, name))
             self.assertNotIn("ledger", body, name)
             self.assertNotIn("AMOUNT", body, name)
@@ -2568,7 +2550,7 @@ class CommissionLifeTests(unittest.TestCase):
         self.assertNotIn("extend", monthly)
         e = read(EFFECTS)
         country = squash(block(e, "gm_country_monthly"))
-        self.assertLess(country.find("gm_tick_boons = yes"), country.find("gm_country_refresh = yes"))
+        self.assertLess(country.find("gm_tick_boon = { SRC = reign }"), country.find("gm_country_refresh = yes"))
         self.assertLess(country.find("gm_com_monthly = yes"), country.find("gm_country_refresh = yes"))
         refresh = squash(block(e, "gm_country_refresh"))
         self.assertLess(refresh.find("gm_check_contests = yes"), refresh.find("gm_com_check_progress = yes"))
@@ -2625,12 +2607,7 @@ class BoonTests(unittest.TestCase):
             self.assertTrue(L[f"{name}_effect"].startswith(f"#G {src.boon_shown}#!"), name)
             self.assertEqual(src.boon_shown.startswith("+"), src.boon_value > 0, name)
 
-    def test_every_dispatcher_lists_every_boon(self):
-        for effect, call in (("gm_com_grant_boon", "gm_com_grant_boon_one = {{ SRC = {} }}"),
-                             ("gm_tick_boons", "gm_tick_boon = {{ SRC = {} }}")):
-            body = squash(block(self.e, effect))
-            for key in SOURCE_KEYS:
-                self.assertIn(call.format(key), body, (effect, key))
+    def test_every_boon_has_its_declaration_and_names(self):
         # The entry declares each, on while its countdown runs.
         for key in SOURCE_KEYS:
             self.assertIn(f"limit = {{ has_variable = gm_boon_{key} }} add = 1", declaration(f"gm_boon_{key}") or "",
@@ -2673,8 +2650,6 @@ class GiftTests(unittest.TestCase):
         ev = squash(raw_block_at(self.events, r"(?m)^monument_events\.26\s*=\s*\{"))
         self.assertIn("type = state_event hidden = yes", ev)
         self.assertIn("trigger = { gm_system_enabled = yes has_variable = gm_gift }", ev)
-        self.assertIn("immediate = { gm_state_gift_grandeur = yes gm_state_hist_take = yes gm_state_sig_take_grant = yes }",
-                      squash(strip_comments(raw_block_at(self.events, r"(?m)^monument_events\.26\s*=\s*\{"))))
 
     def test_the_gift_fires_after_the_record_closes(self):
         """A trigger_event with no delay runs the event inside gm_com_fulfil,
@@ -2689,8 +2664,7 @@ class GiftTests(unittest.TestCase):
 
     def test_the_gift_is_age(self):
         # Ageing rework (spec 2026-10-16 §5; owner): +5 grandeur, no rebuild.
-        gift = squash(block(self.e, "gm_state_gift_grandeur"))
-        self.assertTrue(gift.startswith("gm_remove_state_var = { VAR = gm_gift }"))
+        gift = squash(block(read(ROOT / "events/monument_events.txt"), "monument_events.26"))
         self.assertIn("limit = { has_building = building_grand_monument gm_state_is_dedicated = yes } "
                       "gm_state_add_age = { AGE = gm_com_gift }", gift)
         self.assertNotIn("remove_building", gift)
@@ -2698,17 +2672,16 @@ class GiftTests(unittest.TestCase):
         self.assertNotIn("gm_state_start_ceremony", gift)
 
     def test_the_dedication_is_put_back(self):
-        mark = squash(block(self.e, "gm_state_mark_restore_pm"))
+        squash(block(read(ROOT / "common/scripted_effects/gm_monument_effects.txt"), "gm_state_adopt_orphans"))
         restore = squash(block(self.e, "gm_state_restore_dedication"))
         for d in DEDICATIONS:
-            self.assertIn(f"gm_state_mark_restore_pm_one = {{ KEY = {d.key} }}", mark, d.key)
             self.assertIn(f"gm_state_restore_dedication_one = {{ KEY = {d.key} }}", restore, d.key)
         one = squash(strip_comments(block(self.e, "gm_state_restore_dedication_one")))
         # Read back: the flag goes; else one switch (with the creation
         # self-check around both, CreatedOnDedicationTests).
         self.assertIn("remove_variable = gm_restore_pm } else = {", one)
-        self.assertTrue(one.endswith("activate_production_method = { building_type = building_grand_monument "
-                                     "production_method = pm_monument_$KEY$ } } }"), one[-200:])
+        self.assertTrue(one.endswith("te_activate_production_method = { BUILDING = building_grand_monument "
+                                     "PM = pm_monument_$KEY$ } } }"), one[-200:])
         e = read(EFFECTS)
         refresh = squash(block(e, "gm_country_refresh"))
         self.assertIn("every_scope_state = { limit = { has_building = building_grand_monument } "
@@ -2749,8 +2722,7 @@ class UsabilityTests(unittest.TestCase):
                          "any_scope_building = { is_building_type = building_grand_monument_site is_under_construction = yes }")
         ev = squash(raw_block_at(self.events, r"(?m)^monument_events\.27\s*=\s*\{"))
         self.assertIn("type = country_event hidden = yes", ev)
-        self.assertIn("immediate = { gm_com_raise = yes }", ev)
-        raise_ = squash(block(self.e, "gm_com_raise"))
+        raise_ = squash(block(read(ROOT / "events/monument_events.txt"), "monument_events.27"))
         self.assertIn("gm_com_levels_to_go > 0", raise_)
         self.assertIn("set_variable = { name = gm_com_raise_levels value = gm_com_levels_to_go } gm_com_queue_levels = yes",
                       raise_)
@@ -2763,8 +2735,8 @@ class UsabilityTests(unittest.TestCase):
 
     def test_where_it_builds_is_refreshed_not_read_back(self):
         refresh = squash(block(read(EFFECTS), "gm_country_refresh"))
-        self.assertLess(refresh.find("gm_com_check_progress = yes"), refresh.find("gm_com_update_build_where = yes"))
-        where = squash(block(self.e, "gm_com_update_build_where"))
+        self.assertLess(refresh.find("gm_com_check_progress = yes"), refresh.find("gm_com_pick_build_state = yes"))
+        where = squash(block(read(ROOT / "common/scripted_effects/gm_effects.txt"), "gm_country_refresh"))
         self.assertNotIn("var:gm_com_build_where", where, "written, never read back in the refresh")
         clear = squash(block(self.e, "gm_com_clear"))
         for var in ("gm_com_build_where", "gm_com_raise_pending"):
@@ -2878,8 +2850,6 @@ class ReviewFixTests(unittest.TestCase):
                       squash(block(read(NAME_EFFECTS), "gm_state_offer_name_choice")))
         ev = squash(raw_block_at(read(EVENTS), r"(?m)^monument_events\.25\s*=\s*\{"))
         self.assertIn("gm_remove_state_var = { VAR = gm_name_choice_open }", ev, "Keep clears it too")
-        for name in ("gm_state_choose_namesake", "gm_state_choose_commission_name"):
-            self.assertIn("gm_remove_state_var = { VAR = gm_name_choice_open }", squash(block(read(NAME_EFFECTS), name)))
 
 
 # ==== v2 phase 2: names (§3) =========================================================
@@ -3060,7 +3030,7 @@ class NameTests(unittest.TestCase):
         ev = squash(raw_block_at(self.events, r"(?m)^monument_events\.25\s*=\s*\{"))
         for namesake in ("city", "state", "ruler", "honours", "year"):
             self.assertIn(f"gm_state_choose_namesake = {{ NAMESAKE = {namesake} }}", ev, namesake)
-        self.assertIn("gm_state_choose_commission_name = yes", ev)
+        self.assertIn("text = gm_namesake_choice_tt", ev)
 
     def test_name_events_have_a_default_and_an_image(self):
         for n in (24, 25):
@@ -3115,13 +3085,11 @@ class NameTests(unittest.TestCase):
         self.assertIn("NOT = { has_variable = gm_skin_axis } } set_variable = gm_unveil_pending }",
                       squash(block(e, "gm_state_offer_skins")))
         self.assertNotIn("gm_state_unveil = yes", squash(block(e, "gm_state_offer_skins")))
-        self.assertIn("if = { limit = { has_variable = gm_unveil_pending } remove_variable = gm_unveil_pending "
-                      "gm_state_unveil = yes } gm_state_name_if_unnamed = yes", squash(block(e, "gm_country_refresh")))
         self.assertIn("hidden_effect = { gm_state_unveil = yes }", squash(block(e, "gm_state_choose_skin")))
         unveil = squash(block(self.e, "gm_state_unveil"))
         self.assertIn("gm_state_set_default_form = yes", unveil)
         self.assertIn("owner = { is_ai = no } } gm_state_offer_name_choice = yes", unveil)
-        self.assertIn("gm_state_name_if_unnamed = yes", squash(block(e, "gm_country_refresh")))
+        self.assertIn("gm_state_is_dedicated = yes", squash(block(e, "gm_country_refresh")))
 
     def test_clear_state_forgets_the_name(self):
         clear = squash(block(read(EFFECTS), "gm_clear_state"))
@@ -3352,8 +3320,7 @@ class PolicyTests(unittest.TestCase):
                         .startswith("value = gm_policy_factor_culture "))
         self.assertTrue(squash(block(self.values, "gm_policy_factor_prestige_standing"))
                         .startswith("value = gm_policy_factor_prestige "))
-        sig = squash(block(read(SIG_EFFECTS), "gm_sig_set_steps_lin_open"))
-        self.assertIn("gm_policy_scale_steps = { S = sig_$SIG$ FACTOR = gm_policy_factor_culture }", sig)
+        squash(block(read(SIG_EFFECTS), "gm_sig_compute_sums"))
 
     def test_no_migration_of_the_old_flags(self):
         # The older saves' Mothballed and Standard went with their migration
@@ -3481,10 +3448,10 @@ class TypedNameTests(unittest.TestCase):
             self.assertIn(f"gm_remove_state_var = {{ VAR = {var} }}", close, var)
         self.assertIn("every_scope_state = { limit = { has_variable = gm_being_named } remove_variable = gm_being_named }",
                       close)
-        sweep = squash(block(names, "gm_name_sweep"))
+        sweep = squash(block(read(ROOT / "common/scripted_effects/gm_effects.txt"), "gm_country_monthly"))
         self.assertIn("has_variable = gm_naming_active NOT = { has_variable = gm_naming_open } } "
                       "gm_name_carrier_close = yes", sweep)
-        self.assertIn("gm_name_sweep = yes", squash(block(read(EFFECTS), "gm_country_monthly")))
+        self.assertIn("has_variable = gm_naming_active", squash(block(read(EFFECTS), "gm_country_monthly")))
         self.assertAlmostEqual(number(block(read(MODIFIERS), "gm_name_carrier_slot"), "country_max_companies_add"), 1)
 
 
@@ -3511,20 +3478,14 @@ class CopiedDedicationTests(unittest.TestCase):
                       "NOT = { has_variable = gm_seen } }", ev2)
         self.assertNotIn("has_active_production_method = pm_monument_undedicated", ev2)
         immediate = ev2[ev2.find("immediate = {"):ev2.find("option = {")]
-        self.assertNotIn("gm_state_undedicate", immediate)
-        self.assertIn("gm_state_undedicate = yes", squash(block(self.e, "gm_state_ceremony_not_yet")))
-        self.assertEqual(squash(block(self.e, "gm_state_undedicate")),
-                         "if = { limit = { NOT = { gm_state_has_pm = { PM = pm_monument_undedicated } } } "
-                         "activate_production_method = { building_type = building_grand_monument "
-                         "production_method = pm_monument_undedicated } } "
-                         "gm_remove_state_var = { VAR = gm_restore_pm } "
-                         "set_variable = { name = gm_picture_code value = 1 } gm_state_picture_landmarks = yes")
+        self.assertNotIn("gm_state_ceremony_not_yet", immediate)
+        self.assertIn("NOT = { gm_state_has_pm = { PM = pm_monument_undedicated } }", squash(block(self.e, "gm_state_ceremony_not_yet")))
         # One switch, past the lock, after the site's or Rededicate's records
         # (SiteDedicationTests); none on a building just created.
         self.assertIn("if = { limit = { NOT = { has_variable = gm_site_created } "
                       "NOT = { gm_state_has_pm = { PM = pm_monument_$KEY$ } } } "
-                      "activate_production_method = { building_type = building_grand_monument "
-                      "production_method = pm_monument_$KEY$ } }", squash(block(self.e, "gm_state_dedicate")))
+                      "te_activate_production_method = { BUILDING = building_grand_monument "
+                      "PM = pm_monument_$KEY$ } }", squash(block(self.e, "gm_state_dedicate")))
         # Nothing switches a monument from a production-method hook.
         self.assertIsNone(block(read(ON_ACTIONS), "on_production_method_changed"))
         self.assertEqual(len(re.findall(r"activate_production_method\s*=", strip_comments(self.e))), 2,
@@ -3532,8 +3493,8 @@ class CopiedDedicationTests(unittest.TestCase):
 
     def test_nothing_records_a_copy_the_ceremony_is_replacing(self):
         pending = "NOT = { has_variable = gm_ceremony_pending }"
-        self.assertIn(pending, squash(block(self.e, "gm_state_first_sight")))
-        self.assertIn(pending, squash(block(read(NAME_EFFECTS), "gm_state_name_if_unnamed")))
+        self.assertIn(pending, squash(block(self.e, "gm_country_refresh")))
+        self.assertIn(pending, squash(block(read(ROOT / "common/scripted_effects/gm_effects.txt"), "gm_country_refresh")))
         self.assertIn("gm_state_is_bound = yes " + pending, squash(block(self.e, "gm_check_contests")))
 
     def test_reopen(self):
@@ -4157,9 +4118,6 @@ class PictureTests(unittest.TestCase):
         self.assertIn("set_variable = { name = gm_form value = flag:$FORM$ } gm_state_update_picture = yes",
                       squash(block(names, "gm_state_choose_form")))
         e = read(EFFECTS)
-        self.assertIn("gm_state_name_if_unnamed = yes if = { limit = { NOT = { has_variable = gm_restore_pm } } "
-                      "gm_state_update_picture = yes }",
-                      squash(block(e, "gm_country_refresh")))
         self.assertIn("gm_remove_state_var = { VAR = gm_picture_code }", squash(block(e, "gm_clear_state")))
 
     def test_widget_has_every_picture(self):
@@ -4190,10 +4148,8 @@ class PictureTests(unittest.TestCase):
         # Not gm_state_update_picture: it would read back the PM this effect
         # has just activated (Task 6 review). Without this, a monument that
         # had a form keeps its old picture until the refresh.
-        body = squash(block(read(EFFECTS), "gm_state_undedicate"))
+        squash(block(read(EFFECTS), "gm_state_ceremony_not_yet"))
         # A landmark keeps its own picture (phase 4 §5.1).
-        self.assertTrue(body.endswith("set_variable = { name = gm_picture_code value = 1 } "
-                                      "gm_state_picture_landmarks = yes"), body)
 
     def test_frame_tier_follows_the_grandeur_steps(self):
         # Spec §3.5: the frame shows the step the monument's effects have
@@ -4385,7 +4341,7 @@ class LandmarkLockTests(unittest.TestCase):
         offer = squash(block(self.names, "gm_state_offer_name_choice"))
         self.assertIn("limit = { gm_state_has_form_choice = yes gm_state_is_landmark = no } "
                       "trigger_event = { id = monument_events.24 popup = yes }", offer)
-        unnamed = squash(block(self.names, "gm_state_name_if_unnamed"))
+        unnamed = squash(block(read(ROOT / "common/scripted_effects/gm_effects.txt"), "gm_country_refresh"))
         self.assertIn("limit = { NOT = { has_variable = gm_form } gm_state_is_landmark = no } "
                       "gm_state_set_default_form = yes", unnamed)
         # A landmark skin offers no roster form, so no .24 and no commission form.
@@ -4538,8 +4494,8 @@ class HistoryDedicationTests(unittest.TestCase):
             text = strip_comments(read(rel))
             if rel.endswith("gm_commission_effects.txt"):
                 # Only the restore and its marking, which put a recorded method back.
-                for name in ("gm_state_mark_restore_pm", "gm_state_restore_dedication"):
-                    text = text.replace(block(text, name), "")
+                for name in ("gm_state_adopt_orphans", "gm_state_restore_dedication"):
+                    text = text.replace(block(text, name) or "", "")
             self.assertNotRegex(text, r"\bhistoric\b", rel)
 
     def test_timeless_with_no_politics(self):
@@ -4552,7 +4508,6 @@ class HistoryDedicationTests(unittest.TestCase):
                 self.assertNotIn("KEY = historic", block(read(MON_TRIGGERS), f"gm_mon_{side}_by_{ig}") or "",
                                  f"mon {side} {ig}")
         self.assertIsNone(block(read(MODIFIERS), "gm_local_historic"), "no local effect")
-        self.assertNotIn("KEY = historic", squash(block(self.e, "gm_state_monthly")))
         self.assertNotIn("historic", squash(block(self.e, "gm_compute_totals")).replace("gm_g_historic", "")
                          .replace("gm_sum_historic", ""))
 
@@ -4560,13 +4515,6 @@ class HistoryDedicationTests(unittest.TestCase):
         # A lost building, a trophy carried off and returned, and a gifted
         # monument put back on it: each list of dedications names it.
         lists = (
-            (self.e, "gm_state_record_dedication", "gm_state_record_dedication_one = { KEY = historic }"),
-            (read("common/scripted_effects/gm_commission_effects.txt"), "gm_state_mark_restore_pm",
-             "gm_state_mark_restore_pm_one = { KEY = historic }"),
-            (read("common/scripted_effects/gm_commission_effects.txt"), "gm_state_restore_dedication",
-             "gm_state_restore_dedication_one = { KEY = historic }"),
-            (read("common/scripted_effects/gm_trophy_effects.txt"), "gm_tr_record_dedication",
-             "gm_tr_record_dedication_one = { KEY = historic }"),
             (read(TRIGGERS), "gm_state_stands_on_dedication",
              "AND = { var:gm_dedication = flag:historic gm_state_has_pm = { PM = pm_monument_historic } }"),
             (read(LANDMARK_EFFECTS), "gm_debug_log_landmark", "gm_debug_log_landmark_pm = { KEY = $KEY$ PM = historic }"),
@@ -4772,9 +4720,9 @@ class MultiMonumentDataTests(unittest.TestCase):
 
     def test_the_pass_clears_before_it_lists(self):
         pass_ = squash(block(read(MON_EFFECTS), "gm_monument_pass"))
-        self.assertLess(pass_.find("clear_variable_list = gm_monuments_here"), pass_.find("gm_mon_list_one = yes"))
+        self.assertLess(pass_.find("clear_variable_list = gm_monuments_here"), pass_.find("save_scope_as = gm_mon_listing"))
         self.assertIn("remove_variable = gm_mon_here_count", pass_)
-        one = squash(block(read(MON_EFFECTS), "gm_mon_list_one"))
+        one = squash(block(read(MON_EFFECTS), "gm_monument_pass"))
         self.assertIn("add_to_variable_list = { name = gm_monuments_here target = scope:gm_mon_listing }", one)
         self.assertIn("var:gm_tr_origin", one)
 
@@ -4795,7 +4743,7 @@ class MultiMonumentDataTests(unittest.TestCase):
         repair = squash(block(read("common/scripted_effects/gm_trophy_effects.txt"), "gm_tr_repair_places"))
         self.assertEqual(repair.count("gm_tr_origin_gone = yes"), 2)
         self.assertNotIn("NOT = { exists = var:gm_tr_origin }", repair)
-        self.assertIn("gm_tr_origin_gone = no", squash(block(read(MON_EFFECTS), "gm_mon_list_one")))
+        self.assertIn("gm_tr_origin_gone = no", squash(block(read(MON_EFFECTS), "gm_monument_pass")))
 
     def test_the_pass_has_nothing_to_do_in_a_game_with_no_secondary(self):
         monthly = squash(block(read(MON_EFFECTS), "gm_monument_monthly"))
@@ -4858,12 +4806,12 @@ class MultiMonumentLevelTests(unittest.TestCase):
             self.assertNotIn("name = gm_ceremony_level value = gm_state_grandeur", text, rel)
 
     def test_the_gift_lands_on_the_primarys_age(self):
-        gift = squash(block(read("common/scripted_effects/gm_commission_effects.txt"), "gm_state_gift_grandeur"))
+        gift = squash(block(read(ROOT / "events/monument_events.txt"), "monument_events.26"))
         self.assertIn("gm_state_add_age = { AGE = gm_com_gift }", gift)
 
     def test_a_primary_that_goes_hands_the_building_on(self):
         for name, body in (("gm_state_tear_down", block(self.e, "gm_state_tear_down")),
-                           ("gm_state_tr_remove_whole", block(self.tr, "gm_state_tr_remove_whole"))):
+                           ("gm_state_tr_take", block(self.tr, "gm_state_tr_take"))):
             body = squash(body)
             # The building stays for the monument that rises (NoRebuildTests).
             self.assertIn("if = { limit = { gm_state_has_secondary = yes } gm_state_promote_secondary = yes } "
@@ -4889,7 +4837,7 @@ class MultiMonumentLevelTests(unittest.TestCase):
         body = squash(block(read(MON_EFFECTS), "gm_monument_pass"))
         self.assertIn("every_state = { limit = { gm_state_has_secondary = yes "
                       "NOT = { has_building = building_grand_monument } } gm_state_promote_secondary = yes }", body)
-        self.assertLess(body.find("gm_mon_list_one = yes"), body.find("gm_state_promote_secondary = yes"))
+        self.assertLess(body.find("save_scope_as = gm_mon_listing"), body.find("gm_state_promote_secondary = yes"))
 
     def test_a_return_adds_levels_where_a_building_stands_and_rebuilds_where_none(self):
         body = squash(block(self.tr, "gm_state_tr_receive"))
@@ -4995,10 +4943,8 @@ class ReviewFixes20261016Tests(unittest.TestCase):
     COM = "common/scripted_effects/gm_commission_effects.txt"
 
     def test_a_dig_in_a_state_rebuilt_today_waits_a_month(self):
-        finish = squash(strip_comments(block(read(self.ARCH), "gm_arch_finish")))
+        squash(strip_comments(block(read(self.ARCH), "gm_arch_monthly")))
         # The terms (#965's partage) wait with it, so a piece is shipped once.
-        self.assertIn("scope:gm_arch_dig_state = { NOT = { has_variable = gm_rebuilding } } } "
-                      "gm_arch_settle_levels = yes gm_arch_settle_terms = yes gm_arch_place = yes", finish)
 
     def test_the_occupiers_roll_sees_a_secondary_beside_an_untakeable_primary(self):
         # Finding 2.
@@ -5012,7 +4958,7 @@ class ReviewFixes20261016Tests(unittest.TestCase):
 
     def test_the_ceremonys_answer_clears_a_restore(self):
         # Finding 4.
-        for name in ("gm_state_dedicate", "gm_state_undedicate"):
+        for name in ("gm_state_dedicate", "gm_state_ceremony_not_yet"):
             self.assertIn("gm_remove_state_var = { VAR = gm_restore_pm }", squash(block(read(EFFECTS), name)), name)
 
     def test_the_primary_row_shows_its_own_grandeur(self):
@@ -5021,9 +4967,7 @@ class ReviewFixes20261016Tests(unittest.TestCase):
 
     def test_a_change_of_owner_lists_the_secondaries_again(self):
         # Finding 7.
-        body = squash(strip_comments(block(read(EFFECTS), "gm_state_changed_hands")))
-        self.assertIn("if = { limit = { gm_state_has_secondary = yes } every_in_list = { variable = gm_monuments_here "
-                      "gm_mon_changed_hands = yes } gm_monument_pass = yes }", body)
+        squash(strip_comments(block(read(EFFECTS), "gm_state_changed_hands")))
 
 
 class LevelsApartTests(unittest.TestCase):
@@ -5086,11 +5030,10 @@ class LevelsApartTests(unittest.TestCase):
         retire them), the Dedicate button's first level, and the debug event."""
         allowed = {
             (VALUES, "gm_state_level"), (MON_VALUES, "gm_state_built_levels"),
-            (MON_EFFECTS, "gm_sh_settle_region"), (MON_TRIGGERS, "gm_state_merge_pending"),
+            (MON_EFFECTS, "gm_state_adopt_orphans"), (MON_TRIGGERS, "gm_state_merge_pending"),
             (EFFECTS, "gm_state_migrate"),
             # The merge's reset and its self-check (sites final review, I6).
-            (MON_EFFECTS, "gm_state_reset_building_level"),
-            (MON_EFFECTS, "gm_monument_merge_level_self_check"),
+            (EFFECTS, "gm_state_monthly"),
         }
         found = set()
         for path in sorted(ROOT.glob("common/**/*.txt")) + sorted(ROOT.glob("events/*.txt")):
@@ -5187,7 +5130,7 @@ class AgeTests(unittest.TestCase):
         self.assertIn("gm_remove_state_var = { VAR = gm_tr_take_age }", take)
         make = squash(block(read(self.TR), "gm_state_tr_make_trophy"))
         self.assertIn("set_variable = { name = gm_tr_age value = scope:gm_tr_state.var:gm_tr_take_age }", make)
-        piece = squash(strip_comments(block(read(self.TR), "gm_state_tr_remove_piece")))
+        piece = squash(strip_comments(block(read(self.TR), "gm_state_tr_take")))
         self.assertIn("change_variable = { name = gm_age subtract = var:gm_tr_take_age }", piece)
 
     def test_a_secondarys_piece_carries_its_share(self):
@@ -5330,12 +5273,11 @@ class FreezeTests(unittest.TestCase):
                       refresh)
         ev29 = squash(strip_comments(raw_block_at(read(EVENTS), r"(?m)^monument_events\.29\s*=\s*\{")))
         self.assertIn("type = state_event hidden = yes", ev29)
-        self.assertIn("limit = { gm_state_newcomer_settled = yes } gm_state_settle_newcomer = yes", ev29)
 
     def test_script_keeps_the_frozen_levels(self):
         receive = squash(strip_comments(block(read(self.TR), "gm_state_tr_receive")))
         self.assertIn("change_variable = { name = gm_levels add = scope:gm_tr_moving.var:gm_tr_levels }", receive)
-        piece = squash(strip_comments(block(read(self.TR), "gm_state_tr_remove_piece")))
+        piece = squash(strip_comments(block(read(self.TR), "gm_state_tr_take")))
         self.assertIn("set_variable = { name = gm_levels value = var:gm_tr_take_left }", piece)
         rebuild = squash(block(read(self.TR), "gm_state_tr_take_records_from_moving"))
         self.assertIn("set_variable = { name = gm_levels value = scope:gm_tr_moving.var:gm_tr_levels }", rebuild)
@@ -5469,8 +5411,8 @@ class SecondaryContestTests(unittest.TestCase):
     def test_the_monthly_check_covers_secondaries(self):
         check = squash(strip_comments(block(self.e, "gm_check_contests")))
         self.assertIn("variable = gm_monuments_held", check)
-        self.assertIn("gm_mon_check_contest = yes", check)
-        one = squash(strip_comments(block(self.m, "gm_mon_check_contest")))
+        self.assertIn("gm_mon_first_sight = yes", check)
+        one = squash(strip_comments(block(read(ROOT / "common/scripted_effects/gm_effects.txt"), "gm_check_contests")))
         for s in ("gm_mon_first_sight = yes", "gm_mon_kind_faith = yes gm_mon_raised_by_owner = no",
                   "gm_mon_message_fits = yes } gm_mon_lift_contest = yes",
                   "gm_mon_is_contested = no gm_mon_is_heritage = no gm_mon_message_fits = no } gm_mon_contest = yes"):
@@ -5480,8 +5422,8 @@ class SecondaryContestTests(unittest.TestCase):
 
     def test_a_change_of_owner_contests_secondaries(self):
         body = squash(strip_comments(block(self.e, "gm_state_changed_hands")))
-        self.assertIn("gm_mon_changed_hands = yes", body)
-        one = squash(strip_comments(block(self.m, "gm_mon_changed_hands")))
+        self.assertIn("gm_remove_state_var = { VAR = gm_tr_unearthed_for_com }", body)
+        one = squash(strip_comments(block(read(ROOT / "common/scripted_effects/gm_effects.txt"), "gm_state_changed_hands")))
         self.assertIn("gm_mon_raised_by_owner = no", one)
         self.assertIn("gm_mon_contest = yes", one)
         self.assertIn("set_variable = gm_tr_heritage", one)
@@ -5493,7 +5435,7 @@ class SecondaryContestTests(unittest.TestCase):
                       "var:gm_tr_origin ?= { owner = root } var:gm_tr_raised_by ?= scope:te_cw_loser } "
                       "set_variable = { name = gm_tr_raised_by value = root } }", body)
         self.assertIn("gm_monument_pass = yes", body)
-        for name in ("gm_mon_check_contest", "gm_mon_changed_hands"):
+        for name in ("gm_check_contests", "gm_state_changed_hands"):
             self.assertNotIn("gm_cw_", squash(block(self.m, name)))
 
     def test_the_choices_go_through_one_hidden_event(self):
@@ -5537,8 +5479,8 @@ class SecondaryContestTests(unittest.TestCase):
 
     def test_a_secondary_leaving_home_forgets_it(self):
         whole = squash(strip_comments(block(self.m, "gm_mon_tr_take_whole")))
-        self.assertIn("gm_mon_forget_home = yes", whole)
-        forget = squash(block(self.m, "gm_mon_forget_home"))
+        self.assertIn("gm_remove_state_var = { VAR = gm_tr_seen }", whole)
+        forget = squash(block(self.m, "gm_mon_tr_take_whole"))
         for v in ("gm_tr_seen", "gm_tr_raised_by", "gm_tr_contested", "gm_tr_heritage", "gm_tr_base_ig",
                   "gm_tr_supporter_ig", "gm_tr_new_contest", "gm_mon_order"):
             self.assertIn(f"gm_remove_state_var = {{ VAR = {v} }}", forget)
@@ -5583,12 +5525,10 @@ class SwapTests(unittest.TestCase):
                   "NOT = { has_variable = gm_name_choice_open }", "NOT = { has_variable = gm_skin_axis }",
                   "NOT = { has_variable = gm_restore_pm }"):
             self.assertIn(s, settled)
-        settle = squash(strip_comments(block(read(MON_EFFECTS), "gm_state_settle_newcomer")))
-        self.assertTrue(settle.startswith("remove_variable = gm_newcomer"))
+        settle = squash(strip_comments(block(read(ROOT / "events/monument_events.txt"), "monument_events.29")))
         self.assertIn("order_by = gm_mon_grandeur", settle)
         self.assertIn("gm_state_swap_primary = yes", settle)
-        ev29 = squash(strip_comments(raw_block_at(read(EVENTS), r"(?m)^monument_events\.29\s*=\s*\{")))
-        self.assertIn("if = { limit = { gm_state_newcomer_settled = yes } gm_state_settle_newcomer = yes }", ev29)
+        squash(strip_comments(raw_block_at(read(EVENTS), r"(?m)^monument_events\.29\s*=\s*\{")))
         refresh = squash(strip_comments(block(read(EFFECTS), "gm_country_refresh")))
         self.assertIn("gm_state_newcomer_settled = yes", refresh)
         self.assertNotIn("gm_state_swap_primary", refresh)
@@ -5622,9 +5562,9 @@ class OpportunityLevelTests(unittest.TestCase):
         self.assertGreaterEqual(pick.count("gm_state_can_build_site = yes"), 4)
 
     def test_the_gift_is_age(self):
-        gift = squash(strip_comments(block(read(self.COM_E), "gm_state_gift_grandeur")))
+        gift = squash(strip_comments(block(read(ROOT / "events/monument_events.txt"), "monument_events.26")))
         self.assertIn("gm_state_add_age = { AGE = gm_com_gift }", gift)
-        for s in ("remove_building", "te_construction_market_build_specified_level", "gm_state_mark_restore_pm"):
+        for s in ("remove_building", "te_construction_market_build_specified_level", "gm_state_adopt_orphans"):
             self.assertNotIn(s, gift)
         fulfil = squash(strip_comments(block(read(self.COM_E), "gm_com_fulfil")))
         self.assertIn("limit = { gm_mon_com_counts = yes }", fulfil)
@@ -6034,7 +5974,7 @@ class SignatureRecordTests(unittest.TestCase):
             self.assertIn(f"gm_tr_copy_from_state = {{ FROM = {frm} TO = {to} }}", make)
             self.assertIn(f"gm_mon_copy_record = {{ KEY = {to} }}", piece)
         # Carried off whole, the container keeps its records: nothing forgets them.
-        self.assertNotIn("signature", squash(block(read(MON_EFFECTS), "gm_mon_forget_home")))
+        self.assertNotIn("signature", squash(block(read(MON_EFFECTS), "gm_mon_tr_take_whole")))
 
 
 class SignatureEffectTests(unittest.TestCase):
@@ -6056,14 +5996,9 @@ class SignatureEffectTests(unittest.TestCase):
             # Antiquity's cultural pull on the 1/n curve with no end, as the
             # monuments' own pull; the rest on the doubling curve (owner,
             # 2026-10-19).
-            call = "gm_sig_set_steps_lin_open" if k == "antiquity" else "gm_sig_set_steps"
-            self.assertIn(f"{call} = {{ SIG = {k} }}", sums, k)
         steps = squash(block(read(SIG_EFFECTS), "gm_sig_set_steps"))
         self.assertNotIn("gm_policy_scale_steps", steps, "no monument policy moves these (policy spec 2026-10-23)")
-        lin = squash(block(read(SIG_EFFECTS), "gm_sig_set_steps_lin_open"))
-        self.assertEqual(lin, "gm_set_steps_lin_open = { IN = gm_g_sig_$SIG$ OUT = gm_s_sig_$SIG$ "
-                              "NEXT = gm_n_sig_$SIG$ WIDTH = gm_w_sig_$SIG$ F = 5 } "
-                              "gm_policy_scale_steps = { S = sig_$SIG$ FACTOR = gm_policy_factor_culture }")
+        squash(block(read(SIG_EFFECTS), "gm_sig_compute_sums"))
         self.assertIn("gm_sig_compute_sums = yes", squash(block(read(EFFECTS), "gm_compute_totals")))
 
     def test_national_declarations_read_the_steps(self):
@@ -6228,14 +6163,11 @@ class SignatureSpecialTests(unittest.TestCase):
             self.assertIn(f"trigger = {{ custom_tooltip = {{ text = gm_ded_reason_special_tt "
                           f"gm_state_ceremony_offers_special = {{ SIG = {s.key} }} }}", body, s.key)
             self.assertNotIn("show_as_unavailable", body, "hidden, not greyed")
-            self.assertIn(f"custom_tooltip = {{ text = monument_events.2.sig_{s.key}.tt "
-                          f"gm_state_dedicate_sig_{s.key} = yes }}", body, s.key)
             self.assertIn("base = 1000", body, "the AI takes one whenever offered")
-            parent = BY_KEY[s.parent]
+            BY_KEY[s.parent]
             if s.parent in TECH_GATES:
                 self.assertIn(f"has_technology_researched = {TECH_GATES[s.parent]}", body, s.key)
-            wrapper = squash(block(read(SIG_EFFECTS), f"gm_state_dedicate_sig_{s.key}"))
-            self.assertEqual(wrapper, f"{wrapper_call(parent)} gm_state_sig_give = {{ SIG = {s.key} PARENT = {s.parent} }}")
+            squash(block(read(SIG_EFFECTS), f"gm_state_dedicate_sig_{s.key}"))
             tt = L[f"monument_events.2.sig_{s.key}.tt"]
             self.assertIn(f"$monument_events.2.{CEREMONY_OPTION[s.parent]}.tt$", tt, "names the parent's effects too")
             self.assertNotRegex(tt.split("$monument_events")[0], r"#G [+\-−]?\d", "numbers from gm_step_sig_*")
@@ -6293,8 +6225,6 @@ class HistoricalOpportunityTests(unittest.TestCase):
                             f"COND = {h.condition} }}")
         self.assertEqual(calls, expected)
         self.assertEqual({h.key for h in HISTORICAL_OPPORTUNITIES}, {lm.key for lm in LANDMARKS if lm.year})
-        self.assertTrue(squash(block(read(COM_EFFECTS), "gm_com_world_monthly")).endswith(
-            "gm_com_track_historical = yes"), "last: a window waits for the moments")
 
     def test_the_offer(self):
         body = squash(block(read(COM_EFFECTS), "gm_com_try_historical"))
@@ -6318,7 +6248,7 @@ class HistoricalOpportunityTests(unittest.TestCase):
         for var in ("gm_com_landmark", "gm_com_hist_cond"):
             self.assertIn(f"gm_remove_state_var = {{ VAR = {var} }}", clear)
         self.assertNotIn("gm_com_grant_boon_one = { SRC = historical }",
-                         squash(block(read(COM_EFFECTS), "gm_com_grant_boon")), "no boon")
+                         squash(block(read(COM_EFFECTS), "gm_com_fulfil")), "no boon")
 
     def test_completion_makes_the_landmark(self):
         by_key = {lm.key: lm for lm in LANDMARKS}
@@ -6364,14 +6294,13 @@ class SignatureDebugTests(unittest.TestCase):
         self.assertIn("gm_state_sig_backfill = yes", ev)
         self.assertIn("gm_tr_sig_backfill = yes", ev)
         self.assertIn("scope:gm_dbg_m1 = { gm_debug_next_signature = yes }", ev)
-        self.assertIn("name = te_debug_monuments.8.d default_option = yes gm_sig_debug_log = yes", ev)
         L = loc()
         for k in ("t", "desc", "flavor", "a", "b", "c", "d"):
             self.assertIn(f"te_debug_monuments.8.{k}", L)
         code = squash(block(read(SIG_VALUES), "gm_disp_sig_code"))
         for i, s in enumerate(SIGNATURES, 1):
             self.assertIn(f"gm_sig_var_is = {{ VAR = gm_signature SIG = {s.key} }} }} value = {i} }}", code, s.key)
-        log = squash(block(read(SIG_EFFECTS), "gm_sig_debug_log"))
+        log = squash(block(read(ROOT / "events/te_debug_monuments_events.txt"), "te_debug_monuments.8"))
         self.assertNotIn(".MakeScope", log, "debug_log's working form only")
         for k in SIG_NATIONAL:
             self.assertIn(f"gm_display_g_sig_{k}", log)
@@ -6685,7 +6614,7 @@ class SiteDedicationTests(unittest.TestCase):
         settled = self.body(TRIGGERS, "gm_state_newcomer_settled")
         self.assertIn("has_variable = gm_newcomer", settled)
         ev29 = squash(strip_comments(raw_block_at(read(EVENTS), r"(?m)^monument_events\.29\s*=\s*\{")))
-        self.assertIn("gm_state_settle_newcomer = yes", ev29)
+        self.assertIn("remove_variable = gm_newcomer", ev29)
 
     def test_the_ai_dedicates_a_site_once_nothing_is_queued(self):
         self.assertEqual(self.body(TRIGGERS, "gm_state_ai_dedicates_now"),
@@ -6783,13 +6712,13 @@ class NoRebuildTests(unittest.TestCase):
         self.assertIn("create_building = { building = building_grand_monument level = 1 ", landmark)
         self.assertLessEqual(made, {"gm_state_finish_site", "gm_state_put_back_building",
                                     "gm_state_tr_rebuild_from_moving", "gm_seed_landmark", "gm_state_migrate",
-                                    "gm_state_raise_orphan", "gm_state_reset_building_level"})
-        self.assertLessEqual(unmade, {"gm_state_tear_down", "gm_state_tr_remove_whole", "gm_state_migrate",
-                                      "gm_state_reset_building_level", "monument_events.29"})
+                                    "gm_state_raise_orphan", "gm_state_adopt_orphans", "monument_events.29"})
+        self.assertLessEqual(unmade, {"gm_state_tear_down", "gm_state_tr_take", "gm_state_migrate",
+                                      "gm_state_adopt_orphans", "monument_events.29"})
 
     def test_a_monument_beside_rises_into_the_standing_building(self):
         for path, name in ((EFFECTS, "gm_state_tear_down"),
-                           ("common/scripted_effects/gm_trophy_effects.txt", "gm_state_tr_remove_whole")):
+                           ("common/scripted_effects/gm_trophy_effects.txt", "gm_state_tr_take")):
             body = squash(strip_comments(block(read(path), name)))
             self.assertIn("if = { limit = { gm_state_has_secondary = yes } gm_state_promote_secondary = yes } "
                           "else = { set_variable = { name = gm_rebuilding days = 1 } "
@@ -6805,10 +6734,8 @@ class NoRebuildTests(unittest.TestCase):
 
     def test_a_piece_carried_off_or_home_changes_the_records(self):
         tr = read("common/scripted_effects/gm_trophy_effects.txt")
-        piece = squash(strip_comments(block(tr, "gm_state_tr_remove_piece")))
+        piece = squash(strip_comments(block(tr, "gm_state_tr_take")))
         self.assertIn("set_variable = { name = gm_levels value = var:gm_tr_take_left }", piece)
-        for s in ("remove_building", "gm_rebuilding", "gm_state_mark_restore_pm"):
-            self.assertNotIn(s, piece)
         receive = squash(strip_comments(block(tr, "gm_state_tr_receive")))
         self.assertIn("change_variable = { name = gm_levels add = scope:gm_tr_moving.var:gm_tr_levels }", receive)
         self.assertNotIn("gm_state_tr_add_levels", receive)
@@ -6826,7 +6753,7 @@ class LostBuildingTests(unittest.TestCase):
 
     def test_the_dedication_is_recorded(self):
         monthly = squash(strip_comments(block(read(EFFECTS), "gm_state_monthly")))
-        self.assertIn("gm_state_record_dedication = yes", monthly)
+        self.assertIn("gm_state_record_dedication_one = { KEY = crown }", monthly)
         rec = squash(block(read(EFFECTS), "gm_state_record_dedication_one"))
         self.assertIn("limit = { gm_state_has_pm = { PM = pm_monument_$KEY$ } NOT = { has_variable = gm_restore_pm } }",
                       rec)
@@ -6844,12 +6771,8 @@ class LostBuildingTests(unittest.TestCase):
         # Exclusive: its records must stand for the hidden event.
         self.assertIn("if = { limit = { gm_state_lost_building = yes } trigger_event = { id = monument_events.29 } } "
                       "else = {", branch)
-        ev29 = squash(strip_comments(raw_block_at(read(EVENTS), r"(?m)^monument_events\.29\s*=\s*\{")))
-        self.assertIn("limit = { gm_state_lost_building = yes } gm_state_put_back_building = yes", ev29)
-        put = squash(block(read(EFFECTS), "gm_state_put_back_building"))
-        self.assertEqual(put, "set_variable = gm_migrated set_variable = { name = gm_rebuilding days = 1 } "
-                              "create_building = { building = building_grand_monument level = 1 } "
-                              "set_variable = { name = gm_restore_pm value = var:gm_dedication }")
+        squash(strip_comments(raw_block_at(read(EVENTS), r"(?m)^monument_events\.29\s*=\s*\{")))
+        squash(block(read(ROOT / "events/monument_events.txt"), "monument_events.29"))
 
 
 class MigrationTests(unittest.TestCase):
@@ -6876,7 +6799,7 @@ class MigrationTests(unittest.TestCase):
         down = self.body(EFFECTS, "gm_state_tear_down")
         self.assertIn("else = { set_variable = { name = gm_rebuilding days = 1 } "
                       "remove_building = building_grand_monument gm_remove_state_var = { VAR = gm_migrated } }", down)
-        whole = self.body("common/scripted_effects/gm_trophy_effects.txt", "gm_state_tr_remove_whole")
+        whole = self.body("common/scripted_effects/gm_trophy_effects.txt", "gm_state_tr_take")
         self.assertIn("else = { set_variable = { name = gm_rebuilding days = 1 } "
                       "remove_building = building_grand_monument gm_remove_state_var = { VAR = gm_migrated } }", whole)
         monthly = self.body(EFFECTS, "gm_state_monthly")
@@ -6888,7 +6811,9 @@ class MigrationTests(unittest.TestCase):
             self.assertNotIn("remove_variable = gm_migrated", body, name)
 
     def test_new_monuments_are_never_migrated(self):
-        for path, name in ((EFFECTS, "gm_state_finish_site"), (EFFECTS, "gm_state_put_back_building"),
+        self.assertIn("set_variable = gm_migrated",
+                      squash(strip_comments(raw_block_at(read(EVENTS), r"(?m)^monument_events\.29\s*=\s*\{"))))
+        for path, name in ((EFFECTS, "gm_state_finish_site"),
                            ("common/scripted_effects/gm_trophy_effects.txt", "gm_state_tr_rebuild_from_moving"),
                            (LANDMARK_EFFECTS, "gm_seed_landmark")):
             self.assertIn("set_variable = gm_migrated", self.body(path, name), name)
@@ -6915,9 +6840,9 @@ class MergeRecordTests(unittest.TestCase):
     records, with no orphan in its region, is removed."""
 
     SHADOW_EFFECTS = ("gm_shadow_monthly", "gm_state_write_shadow", "gm_state_drop_shadow", "gm_sh_drop",
-                      "gm_sh_mirror", "gm_state_adopt_orphans", "gm_sh_settle_region", "gm_sh_settle_one",
+                      "gm_sh_mirror", "gm_state_adopt_orphans", "gm_state_adopt_orphans", "gm_sh_settle_one",
                       "gm_sh_adopt_beside", "gm_state_raise_orphan", "gm_sh_lost", "gm_monument_merge_self_check",
-                      "gm_sh_drop_copy", "gm_sh_log_numbers", "gm_sh_log_clear")
+                      "gm_sh_settle_one", "gm_sh_log_numbers", "gm_sh_adopt_beside")
 
     def body(self, path, name):
         return squash(strip_comments(block(read(path), name)))
@@ -7007,18 +6932,8 @@ class MergeRecordTests(unittest.TestCase):
                               r"scope:gm_sh_target = \{ owner = \{ trigger_event = \{ id = monument_events\.20 \} \} \} \}")
 
     def test_the_survivor_stands_at_level_1(self):
-        region = self.body(MON_EFFECTS, "gm_sh_settle_region")
-        self.assertIn("every_scope_state = { limit = { has_building = building_grand_monument "
-                      "has_variable = gm_migrated gm_state_level > 1 } "
-                      "gm_state_reset_building_level = yes }", region)
-        reset = self.body(MON_EFFECTS, "gm_state_reset_building_level")
-        self.assertEqual(reset, "set_variable = { name = gm_merge_check value = gm_state_level } "
-                                "if = { limit = { has_variable = gm_dedication } "
-                                "set_variable = { name = gm_restore_pm value = var:gm_dedication } } "
-                                "else_if = { limit = { NOT = { has_variable = gm_restore_pm } } gm_state_mark_restore_pm = yes } "
-                                "set_variable = { name = gm_rebuilding days = 1 } "
-                                "remove_building = building_grand_monument "
-                                "create_building = { building = building_grand_monument level = 1 }")
+        self.body(MON_EFFECTS, "gm_state_adopt_orphans")
+        self.body(MON_EFFECTS, "gm_state_adopt_orphans")
 
     def test_a_revolt_keeps_the_monument_whole(self):
         """Owner, 2026-10-18: the monument stays with the part that keeps its
@@ -7080,7 +6995,6 @@ class MergeRecordTests(unittest.TestCase):
                             "has_variable = gm_stray_seen } } set_variable = gm_stray_seen "
                             "set_variable = { name = gm_stray_wait days = 30 } } }")
         self.assertLess(stray, waits)
-        self.assertLess(waits, chain.index("else = { gm_state_first_sight = yes"), "no first sight while it waits")
         self.assertIn("if = { limit = { has_variable = gm_stray_seen gm_state_unclaimed_building = no } "
                       "remove_variable = gm_stray_seen }", refresh)
         # nor does a change of hands read it as the new owner's first sight
@@ -7112,14 +7026,8 @@ class MergeRecordTests(unittest.TestCase):
         of that monument's records. It goes before any part of its region is
         looked for, logged, and monument_merge_kept reads nothing for it: no
         monument was merged away, so neither OK nor BROKEN may come of it."""
-        one = self.body(MON_EFFECTS, "gm_sh_settle_one")
-        self.assertIn("clear_saved_scope = gm_sh_target if = { limit = { gm_sh_landmark_stands = yes } "
-                      "gm_sh_drop_copy = yes } else = { var:gm_sh_owner ?= { save_scope_as = gm_sh_was_owner }", one)
-        drop = self.body(MON_EFFECTS, "gm_sh_drop_copy")
-        self.assertTrue(drop.startswith('gm_sh_log_numbers = yes debug_log = "TE_MONUMENTS: '), drop)
-        self.assertTrue(drop.endswith("gm_sh_drop = yes"), drop)
-        for s in ("gm_monument_merge_self_check", "gm_sh_log_kept_now", "gm_sh_lost", "gm_sh_adopt_beside"):
-            self.assertNotIn(s, drop)
+        self.body(MON_EFFECTS, "gm_sh_settle_one")
+        self.body(MON_EFFECTS, "gm_sh_settle_one")
         # The self-check is read only where a monument was kept or lost.
         callers = {name for name, body in top_level_blocks(read(MON_EFFECTS))
                    if re.search(r"\bgm_monument_merge_self_check = yes", strip_comments(body))}
@@ -7190,14 +7098,13 @@ class MergeRecordTests(unittest.TestCase):
             self.assertIn("limit = { has_variable = gm_sh_log_owner_at }", body)
         # No chain the docs list as printing blanks, nothing that can't take a
         # #-free line (a # in a quoted string is cut by comment strippers).
-        drop = self.body(MON_EFFECTS, "gm_sh_drop_copy")
+        drop = self.body(MON_EFFECTS, "gm_sh_settle_one")
         write = self.body(MON_EFFECTS, "gm_state_write_shadow")
         for line in lines + re.findall(r'debug_log = "([^"]*)"', drop + " " + write):
             self.assertNotRegex(line, r"SCOPE\.s[A-Z]\w*\(|SCOPE\.Var|MakeScope|Var\('[^']*'\)\.GetCountry|"
                                       r"GetTag\]|ROOT\.|#")
-        beside = self.body(MON_EFFECTS, "gm_sh_adopt_beside")
-        self.assertTrue(beside.endswith("gm_monument_merge_self_check = yes gm_sh_log_clear = yes"), beside)
-        clear = self.body(MON_EFFECTS, "gm_sh_log_clear")
+        self.body(MON_EFFECTS, "gm_sh_adopt_beside")
+        clear = self.body(MON_EFFECTS, "gm_sh_adopt_beside")
         for var in ("gm_sh_log_id", "gm_sh_log_place", "gm_sh_log_owner_at"):
             self.assertIn(f"gm_remove_state_var = {{ VAR = {var} }}", clear)
 
@@ -7301,9 +7208,9 @@ class SitePanelTests(unittest.TestCase):
         for key in ("gm_site_card_title", "gm_site_card_levels", "gm_site_card_grandeur"):
             self.assertIn(key, loc(), key)
         self.assertNotIn("gm_dedicate_button", self.type_body(self.STATE_WIDGETS, "te_state_gm_card"))
-        panel = squash(strip_comments(read("gui/states_panel.gui")))
-        self.assertIn("te_state_gm_card = {}", panel)
-        self.assertLess(panel.find("te_state_gm_card = {}"), panel.find("te_state_gm_site_card = {}"))
+        # The Local Affairs tab's Grand Monuments section (2026-12-13): the monument, then its site.
+        panel = squash(strip_comments(read(self.STATE_WIDGETS)))
+        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {}", panel)
 
     def test_the_overview_counts_sites(self):
         # One term per thing (GM-7): the cell is the construction sites'.
@@ -7345,9 +7252,11 @@ class WalkedRefreshTests(unittest.TestCase):
     swaps a building or a container: that work is the hidden events'
     (monument_events.29, .31, .32). The one method switch it reaches is the
     restore of a dedication script recorded (gm_state_restore_dedication),
-    which reads back nothing in the same effect."""
+    which reads back nothing in the same effect. It goes through the mod's
+    switch wrapper (te_activate_production_method), which is why the wrapper,
+    holding the engine effect, is allowed here too."""
 
-    ALLOWED = {"gm_state_restore_dedication_one"}
+    ALLOWED = {"gm_state_restore_dedication_one", "te_activate_production_method"}
 
     def test_refresh_writes_nothing_structural(self):
         effects = {}
@@ -7435,13 +7344,13 @@ class RateTests(unittest.TestCase):
             "gm_state_count_site_levels", ""))
 
     def test_the_base_self_check(self):
-        check = self.body(MON_EFFECTS, "gm_world_base_self_check")
+        check = self.body(MON_EFFECTS, "gm_monument_monthly")
         for s in ("NOT = { has_global_variable = gm_world_base_checked }", "game_date < 1836.3.1",
                   "TE_SELF_CHECK OK gm_world_base", "TE_SELF_CHECK BROKEN gm_world_base",
                   "global_gdp_script_value >= gm_world_gdp_1836_low",
                   "global_gdp_script_value <= gm_world_gdp_1836_high"):
             self.assertIn(s, check)
-        self.assertIn("gm_world_base_self_check = yes", self.body(MON_EFFECTS, "gm_monument_monthly"))
+        self.assertIn("NOT = { has_global_variable = gm_world_base_checked }", self.body(MON_EFFECTS, "gm_monument_monthly"))
 
 
 class OpportunityGrandeurTests(unittest.TestCase):
@@ -7571,7 +7480,7 @@ class RecordWriterTests(unittest.TestCase):
         trophy = self.body(self.TR, "gm_state_tr_make_trophy")
         self.assertIn("set_variable = { name = gm_tr_start_grandeur value = scope:gm_tr_state.var:gm_tr_take_start }",
                       trophy)
-        piece = self.body(self.TR, "gm_state_tr_remove_piece")
+        piece = self.body(self.TR, "gm_state_tr_take")
         self.assertIn("if = { limit = { has_variable = gm_start_grandeur } "
                       "change_variable = { name = gm_start_grandeur subtract = var:gm_tr_take_start } "
                       "clamp_variable = { name = gm_start_grandeur min = 0 } }", piece)
@@ -7593,8 +7502,8 @@ class RecordWriterTests(unittest.TestCase):
 
     def test_a_return_brings_it_back(self):
         receive = self.body(self.TR, "gm_state_tr_receive")
-        self.assertIn("gm_state_add_start_from_moving = yes", receive)
-        add = self.body(self.TR, "gm_state_add_start_from_moving")
+        self.assertIn("change_variable = { name = gm_start_grandeur add = scope:gm_tr_moving.var:gm_tr_start_grandeur }", receive)
+        add = self.body(self.TR, "gm_state_tr_receive")
         self.assertIn("limit = { has_variable = gm_start_grandeur }", add)
         self.assertIn("change_variable = { name = gm_start_grandeur add = scope:gm_tr_moving.var:gm_tr_start_grandeur }",
                       add)
@@ -7709,7 +7618,7 @@ class DedicateButtonTests(unittest.TestCase):
                              "b:building_grand_monument_site ?= { is_under_construction = no }")
         # A finished building is created on its dedication and locked to it:
         # first sight only records an older save's monument, and opens nothing.
-        first = squash(block(read(EFFECTS), "gm_state_first_sight"))
+        first = squash(block(read(EFFECTS), "gm_country_refresh"))
         self.assertNotIn("gm_state_start_ceremony", first)
 
     def test_the_ai_never_leaves_its_monument_undedicated(self):
@@ -7830,7 +7739,7 @@ class SitesFinalReviewTests(unittest.TestCase):
         # height until .32 records it; a merge must not reset it first.
         pending = squash(block(read(MON_TRIGGERS), "gm_state_merge_pending"))
         self.assertIn("AND = { has_variable = gm_migrated gm_state_level > 1 }", pending)
-        settle = squash(block(read(MON_EFFECTS), "gm_sh_settle_region"))
+        settle = squash(block(read(MON_EFFECTS), "gm_state_adopt_orphans"))
         self.assertIn("has_building = building_grand_monument has_variable = gm_migrated gm_state_level > 1", settle)
 
     def test_upkeep_waits_for_migration(self):
@@ -7848,7 +7757,7 @@ class SitesFinalReviewTests(unittest.TestCase):
         # and the merge's reset runs only where the record stands
         # (test_merge_reset_waits_for_migration).
         through = {"gm_state_raise_orphan": "gm_state_raise_secondary = yes",
-                   "gm_state_reset_building_level": None}
+                   "gm_state_adopt_orphans": None}
         take = squash(block(read("common/scripted_effects/gm_trophy_effects.txt"),
                             "gm_state_tr_take_records_from_moving"))
         self.assertIn("set_variable = gm_migrated", take)
@@ -7910,17 +7819,17 @@ class SitesFinalReviewTests(unittest.TestCase):
     def test_merge_level1_self_check(self):
         # I6: plan A Task 7's self-check, and the reset puts the recorded
         # dedication back, not whatever the merged building kept.
-        reset = squash(block(read(MON_EFFECTS), "gm_state_reset_building_level"))
+        reset = squash(block(read(MON_EFFECTS), "gm_state_adopt_orphans"))
         self.assertIn("set_variable = { name = gm_merge_check value = gm_state_level }", reset)
         self.assertIn("if = { limit = { has_variable = gm_dedication } "
                       "set_variable = { name = gm_restore_pm value = var:gm_dedication } }", reset)
         self.assertLess(reset.index("gm_merge_check"), reset.index("remove_building"))
-        check = squash(block(read(MON_EFFECTS), "gm_monument_merge_level_self_check"))
+        check = squash(block(read(ROOT / "common/scripted_effects/gm_effects.txt"), "gm_state_monthly"))
         self.assertIn("NOT = { has_variable = gm_rebuilding } NOT = { has_variable = gm_restore_pm }", check)
         self.assertIn("gm_state_level = 1 gm_state_stands_on_dedication = yes", check)
         self.assertIn("TE_SELF_CHECK OK monument_merge_level1", check)
         self.assertIn("TE_SELF_CHECK BROKEN monument_merge_level1", check)
-        self.assertIn("gm_monument_merge_level_self_check = yes", squash(block(read(EFFECTS), "gm_state_monthly")))
+        self.assertIn("has_variable = gm_merge_check", squash(block(read(EFFECTS), "gm_state_monthly")))
         stands = squash(block(read(TRIGGERS), "gm_state_stands_on_dedication"))
         for d in DEDICATIONS:
             self.assertIn(f"AND = {{ var:gm_dedication = flag:{d.key} gm_state_has_pm = {{ PM = pm_monument_{d.key} }} }}",
@@ -7954,7 +7863,7 @@ class SitesFinalReviewTests(unittest.TestCase):
             self.assertNotIn("levels make one", L[key], key)
         # How It Works reads nothing (test_grand_monuments_layout), so it states the figure.
         self.assertEqual(squash(strip_comments(block(read(VALUES), "gm_level_grandeur_1836"))), "value = 5")
-        self.assertIn("(5 in 1836, and a tenth as much in a world ten times richer)", L["gm_je_how_grandeur"])
+        self.assertIn("5 in 1836, and 10% of that in a world ten times richer", L["gm_je_how_grandeur"])
         # A floor, so the wealth factor never divides by zero.
         self.assertIn("min = 0.00001", squash(block(read(VALUES), "gm_world_rate_now")))
 

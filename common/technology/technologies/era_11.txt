@@ -601,6 +601,33 @@ biohacking_and_human_augmentation = {
 	}
 }
 
+universal_translation = {
+	# Real-time translation in every earpiece and on every screen (culture merges across language families,
+	# docs/superpowers/specs/2026-12-14-culture-merges-cross-family-design.md § 4). It is to open the culture merges' tier 4
+	# (te_cm_tier_tech_4) and narrows the language gap in acceptance under every citizenship law. Not capped where it
+	# flattens or inverts a law's ladder (Official Nationality's no-shared-language 5 becomes 15): the UN's human rights
+	# declaration and the language reform's minority protection already add the same +10 / +5 uncapped. It unlocks the
+	# Ubiquitous Translation language law. Its prerequisites are society technologies so the tree draws the line
+	# (it was Generative AI, a production technology, which the society tree never shows).
+	era = era_11
+	texture = "gfx/interface/icons/invention_icons/universal_translation.dds"
+	category = society
+
+	unlocking_technologies = {
+		globalization
+		social_media
+	}
+
+	modifier = {
+		country_acceptance_no_shared_language_trait_add = 10
+		country_acceptance_shared_language_trait_group_add = 5
+	}
+
+	ai_weight = {
+		value = 1
+	}
+}
+
 ai_tutors = {
 	# A personal tutor for every child (era 13 spec § 7.6). It unlocks no content: its downside (the owner's call 8,
 	# indoctrination by unscrupulous governments or private actors) is the Ministry of Thought Control's raised

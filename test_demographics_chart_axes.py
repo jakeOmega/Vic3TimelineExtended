@@ -147,7 +147,7 @@ class TestAxesWiring(unittest.TestCase):
 
     def test_the_census_and_a_revolutions_winner_set_them(self):
         record = _block(self.effects, "te_demog_history_record")
-        self.assertGreater(record.index("te_demog_history_axes = yes"), record.index("te_demog_history_markers = yes"))
+        self.assertGreater(record.index("te_demog_history_axes = yes"), record.index("has_variable = te_dg_war_mk_year"))
         # the winner takes the loser's older samples, so its axes are read again over the joined list
         self.assertRegex(_text(CIVIL_WAR), r"limit = \{ has_variable_list = te_dg_hist \}\s+te_demog_history_axes = yes")
         for text in (self.effects, _text(CIVIL_WAR)):

@@ -546,7 +546,7 @@ class ResortModuleTest(unittest.TestCase):
         effects = _strip(_raw(*gss.EFFECTS_OUT.parts))
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                plan = _block(effects, f"sr_mod_ai_plan_{site.key}")
+                plan = gss.AI_PLAN.body_in(effects, site.key)
                 resort = plan.index(f"sr_mod_can_queue_resort_{site.key} = yes")
                 self.assertLess(plan.index(f"sr_mod_can_queue_mine_{site.key} = yes"), resort)
                 branch = plan[resort:plan.index("}", plan.index("sr_resort_queued_levels", resort))]

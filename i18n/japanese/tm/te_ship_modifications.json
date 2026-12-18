@@ -1,0 +1,970 @@
+{
+ "ship_mod_arsenal_ship_armor_high": {
+  "en": "Heavy Composite Plate",
+  "ja": "重複合装甲板"
+ },
+ "ship_mod_arsenal_ship_armor_high_desc": {
+  "en": "Maximum-density composite armor over every critical compartment. A missile box built to absorb counter-fire.",
+  "ja": "すべての重要区画を最大密度の複合装甲で覆う。反撃を受け止めるために作られたミサイル発射艦。"
+ },
+ "ship_mod_arsenal_ship_armor_light": {
+  "en": "Composite Plate",
+  "ja": "複合装甲板"
+ },
+ "ship_mod_arsenal_ship_armor_light_desc": {
+  "en": "Standard composite naval plate. Adequate for blue-water operations under air cover.",
+  "ja": "標準的な複合素材の艦用装甲板。航空支援下での外洋作戦には十分。"
+ },
+ "ship_mod_arsenal_ship_armor_medium": {
+  "en": "Reinforced Composite",
+  "ja": "強化複合装甲"
+ },
+ "ship_mod_arsenal_ship_armor_medium_desc": {
+  "en": "Multi-layer composite with Kevlar inserts protecting magazines and engineering spaces.",
+  "ja": "ケブラー材を挟んだ多層複合装甲が、弾薬庫と機関区画を守る。"
+ },
+ "ship_mod_arsenal_ship_guns_high": {
+  "en": "Saturated VLS Cells",
+  "ja": "飽和型VLSセル"
+ },
+ "ship_mod_arsenal_ship_guns_high_desc": {
+  "en": "Hull packed with VLS cells from stem to stern. One ship's first salvo can wipe out a small fleet's defensive picture.",
+  "ja": "艦首から艦尾までVLSセルで埋め尽くした船体。この一隻の第一斉射が、小規模艦隊の防御態勢を壊滅させることもある。"
+ },
+ "ship_mod_arsenal_ship_guns_light": {
+  "en": "Standard VLS Cells",
+  "ja": "標準VLSセル"
+ },
+ "ship_mod_arsenal_ship_guns_light_desc": {
+  "en": "A single 64-cell vertical launching system. The minimum loadout to count as an arsenal ship.",
+  "ja": "64セルの垂直発射システムを1基搭載。アーセナルシップを名乗れる最低限の装備。"
+ },
+ "ship_mod_arsenal_ship_guns_medium": {
+  "en": "Expanded VLS Cells",
+  "ja": "拡張VLSセル"
+ },
+ "ship_mod_arsenal_ship_guns_medium_desc": {
+  "en": "Multiple VLS modules totaling several hundred cells, with mixed anti-ship and land-attack rounds.",
+  "ja": "合計数百セルに及ぶ複数のVLSモジュールに、対艦弾と対地攻撃弾を混載する。"
+ },
+ "ship_mod_arsenal_ship_propulsion_high": {
+  "en": "Heavy Integrated Drive",
+  "ja": "重統合推進装置"
+ },
+ "ship_mod_arsenal_ship_propulsion_high_desc": {
+  "en": "Full integrated electric propulsion sourced from gas-turbine generators. Powers both propulsion and the future weapons load with margin.",
+  "ja": "ガスタービン発電機による完全統合電気推進。推進と将来の兵装負荷の双方に余裕をもって電力を供給する。"
+ },
+ "ship_mod_arsenal_ship_propulsion_light": {
+  "en": "Diesel-Gas Turbine",
+  "ja": "ディーゼル・ガスタービン"
+ },
+ "ship_mod_arsenal_ship_propulsion_light_desc": {
+  "en": "Hybrid plant: diesel for cruise, gas turbine for sprint. Cost-effective and serviceable.",
+  "ja": "ハイブリッド機関。巡航はディーゼル、全力航行はガスタービン。費用対効果に優れ、整備もしやすい。"
+ },
+ "ship_mod_arsenal_ship_propulsion_medium": {
+  "en": "Combined Diesel-Electric",
+  "ja": "複合ディーゼル・エレクトリック"
+ },
+ "ship_mod_arsenal_ship_propulsion_medium_desc": {
+  "en": "Integrated electric drive on a diesel-electric power bus. Quieter and more efficient than direct mechanical drive.",
+  "ja": "ディーゼル電気方式の電力母線による統合電気推進。直接機械駆動より静かで効率が高い。"
+ },
+ "ship_mod_arsenal_ship_range_high": {
+  "en": "Strategic Magazines",
+  "ja": "戦略弾薬庫"
+ },
+ "ship_mod_arsenal_ship_range_high_desc": {
+  "en": "Maximum magazine capacity plus reload-at-sea fittings. Essentially unlimited firepower while replenishment ships are available.",
+  "ja": "最大の弾薬庫容量に加え、洋上再装填設備を備える。補給艦がある限り、火力は事実上無制限。"
+ },
+ "ship_mod_arsenal_ship_range_light": {
+  "en": "Tactical Magazines",
+  "ja": "戦術弾薬庫"
+ },
+ "ship_mod_arsenal_ship_range_light_desc": {
+  "en": "Single-engagement magazine load. Limited to one major naval action before resupply.",
+  "ja": "1回の交戦分の弾薬搭載量。補給を受けるまでは大規模な海戦1回に限られる。"
+ },
+ "ship_mod_arsenal_ship_range_medium": {
+  "en": "Operational Magazines",
+  "ja": "作戦級弾薬庫"
+ },
+ "ship_mod_arsenal_ship_range_medium_desc": {
+  "en": "Sustained-operations magazine load supports multiple engagements without leaving the theater.",
+  "ja": "持続作戦向けの弾薬搭載量により、戦域を離れずに複数回の交戦をこなせる。"
+ },
+ "ship_mod_asw_destroyer_armor_high": {
+  "en": "Acoustic-Stealth Hull",
+  "ja": "音響ステルス船体"
+ },
+ "ship_mod_asw_destroyer_armor_high_desc": {
+  "en": "Sound-dampening hull treatment paired with double-layered armor plating. Both harder to find and harder to sink.",
+  "ja": "消音処理を施した船体に二重装甲板を組み合わせる。発見されにくく、沈みにくい。"
+ },
+ "ship_mod_asw_destroyer_armor_light": {
+  "en": "Standard Hull Plating",
+  "ja": "標準船体装甲"
+ },
+ "ship_mod_asw_destroyer_armor_light_desc": {
+  "en": "Modern naval-grade steel hull. The baseline expectation for any postwar destroyer.",
+  "ja": "近代的な艦艇用鋼の船体。戦後の駆逐艦なら当然備えているべき水準。"
+ },
+ "ship_mod_asw_destroyer_armor_medium": {
+  "en": "Reinforced Hull Plating",
+  "ja": "強化船体装甲"
+ },
+ "ship_mod_asw_destroyer_armor_medium_desc": {
+  "en": "Welded composite plate over high-tensile steel. Survives anti-ship missile glancing hits and torpedo near-misses.",
+  "ja": "高張力鋼の上に溶接した複合板。対艦ミサイルのかすめ撃ちや魚雷の至近弾に耐える。"
+ },
+ "ship_mod_asw_destroyer_guns_high": {
+  "en": "Heavy ASW Battery",
+  "ja": "重対潜兵装"
+ },
+ "ship_mod_asw_destroyer_guns_high_desc": {
+  "en": "Vertical-launch ASROC cells, towed sonar array, and Mk-46 lightweight torpedoes. A nuclear submarine's worst day.",
+  "ja": "垂直発射式のASROCセル、曳航ソナーアレイ、Mk-46軽量魚雷。原子力潜水艦にとっての最悪の日。"
+ },
+ "ship_mod_asw_destroyer_guns_light": {
+  "en": "Light ASW Battery",
+  "ja": "軽対潜兵装"
+ },
+ "ship_mod_asw_destroyer_guns_light_desc": {
+  "en": "Standard depth-charge mounts and a 5-inch dual-purpose gun. Sufficient against snorkeling diesel boats.",
+  "ja": "標準的な爆雷投射機と5インチ両用砲。シュノーケル航行するディーゼル潜水艦には十分。"
+ },
+ "ship_mod_asw_destroyer_guns_medium": {
+  "en": "Standard ASW Suite",
+  "ja": "標準対潜装備一式"
+ },
+ "ship_mod_asw_destroyer_guns_medium_desc": {
+  "en": "Hedgehog and Limbo ahead-throwing weapons paired with homing torpedo tubes. The post-war destroyer standard.",
+  "ja": "ヘッジホッグとリンボーの前方投射兵器に、誘導魚雷発射管を組み合わせる。戦後の駆逐艦の標準。"
+ },
+ "ship_mod_asw_destroyer_propulsion_high": {
+  "en": "Combined Diesel-Electric / Gas Turbine",
+  "ja": "ディーゼル・エレクトリック／ガスタービン複合推進"
+ },
+ "ship_mod_asw_destroyer_propulsion_high_desc": {
+  "en": "CODAG plant: diesel-electric for quiet patrol, gas turbine for sprint pursuit. Best of both regimes.",
+  "ja": "CODAG機関。静粛な哨戒にはディーゼル電気、全速追撃にはガスタービン。両方式のいいとこ取り。"
+ },
+ "ship_mod_asw_destroyer_propulsion_light": {
+  "en": "Standard Diesel-Electric Drive",
+  "ja": "標準ディーゼル・エレクトリック推進"
+ },
+ "ship_mod_asw_destroyer_propulsion_light_desc": {
+  "en": "Reliable, quiet, fuel-efficient. Ideal for sub-hunting where engine noise gives you away.",
+  "ja": "信頼性が高く、静かで燃費がよい。機関音で居場所が知れてしまう潜水艦狩りに最適。"
+ },
+ "ship_mod_asw_destroyer_propulsion_medium": {
+  "en": "Twin-Shaft Gas Turbine",
+  "ja": "双軸ガスタービン"
+ },
+ "ship_mod_asw_destroyer_propulsion_medium_desc": {
+  "en": "Aviation-derived gas turbines drive twin shafts. Faster than the diesel-electric option but louder and thirstier.",
+  "ja": "航空機由来のガスタービンが2本の軸を駆動する。ディーゼル電気方式より速いが、騒音が大きく燃料も食う。"
+ },
+ "ship_mod_asw_destroyer_range_high": {
+  "en": "Extended Bluewater Loadout",
+  "ja": "長距離外洋装備"
+ },
+ "ship_mod_asw_destroyer_range_high_desc": {
+  "en": "Sustainment for indefinite forward deployment, with onboard cold storage and replenishment-at-sea fittings.",
+  "ja": "搭載冷蔵庫と洋上補給設備により、無期限の前方展開を支える補給能力。"
+ },
+ "ship_mod_asw_destroyer_range_light": {
+  "en": "Coastal Patrol Loadout",
+  "ja": "沿岸哨戒装備"
+ },
+ "ship_mod_asw_destroyer_range_light_desc": {
+  "en": "Provisions for short coastal patrols. Designed to refuel from a tender every few days.",
+  "ja": "短期の沿岸哨戒向けの備蓄。数日ごとに補給艦から給油する前提で設計されている。"
+ },
+ "ship_mod_asw_destroyer_range_medium": {
+  "en": "Standard Bluewater Loadout",
+  "ja": "標準外洋装備"
+ },
+ "ship_mod_asw_destroyer_range_medium_desc": {
+  "en": "Provisioning sufficient for several weeks of bluewater operations away from a tender.",
+  "ja": "補給艦から離れて数週間の外洋作戦を行うのに十分な備蓄。"
+ },
+ "ship_mod_expeditionary_sea_base_armor_high": {
+  "en": "Hardened Mission Hull",
+  "ja": "強化任務船体"
+ },
+ "ship_mod_expeditionary_sea_base_armor_high_desc": {
+  "en": "Compartmentalized hardened hull with redundant damage-control trunks. Survives hits a normal auxiliary would not.",
+  "ja": "区画化された強化船体に、冗長化した損害制御用トランクを備える。通常の補助艦なら沈む被弾にも耐える。"
+ },
+ "ship_mod_expeditionary_sea_base_armor_light": {
+  "en": "Standard Mercantile Hull",
+  "ja": "標準商船型船体"
+ },
+ "ship_mod_expeditionary_sea_base_armor_light_desc": {
+  "en": "Auxiliary-grade hull. Optimized for cargo capacity, not combat survivability.",
+  "ja": "補助艦級の船体。戦闘での生存性よりも貨物容量を優先している。"
+ },
+ "ship_mod_expeditionary_sea_base_armor_medium": {
+  "en": "Reinforced Auxiliary Hull",
+  "ja": "強化補助船体"
+ },
+ "ship_mod_expeditionary_sea_base_armor_medium_desc": {
+  "en": "Selectively reinforced bulkheads protect critical mission-systems compartments and the helicopter hangar.",
+  "ja": "要所を補強した隔壁が、重要な任務システム区画とヘリコプター格納庫を守る。"
+ },
+ "ship_mod_expeditionary_sea_base_guns_high": {
+  "en": "Heavy Defensive Battery",
+  "ja": "重防御砲台"
+ },
+ "ship_mod_expeditionary_sea_base_guns_high_desc": {
+  "en": "Mixed gun and missile defenses across the superstructure. The ship can hold off light attackers without escorts.",
+  "ja": "上部構造全体に砲とミサイルの混成防御を配置。護衛なしでも軽装の攻撃側を撃退できる。"
+ },
+ "ship_mod_expeditionary_sea_base_guns_light": {
+  "en": "Defensive Battery",
+  "ja": "防御砲台"
+ },
+ "ship_mod_expeditionary_sea_base_guns_light_desc": {
+  "en": "Light point-defense guns and CIWS mounts. Self-defense only.",
+  "ja": "軽量の近接防御砲とCIWS架台。自衛専用。"
+ },
+ "ship_mod_expeditionary_sea_base_guns_medium": {
+  "en": "Multi-Role Battery",
+  "ja": "多目的砲台"
+ },
+ "ship_mod_expeditionary_sea_base_guns_medium_desc": {
+  "en": "Light surface-to-air cells plus reinforced point defense. Capable of escorting itself in low-threat areas.",
+  "ja": "軽量の艦対空セルと強化した近接防御。脅威の低い海域なら自力で護衛をこなせる。"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_high": {
+  "en": "Heavy Cruising Drive",
+  "ja": "重巡航推進装置"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_high_desc": {
+  "en": "High-power diesel-electric plant. Keeps pace with most amphibious task groups even in heavy seas.",
+  "ja": "高出力のディーゼル電気機関。荒天でもたいていの水陸両用任務群に遅れずついていける。"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_light": {
+  "en": "Cruising Drive",
+  "ja": "巡航推進装置"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_light_desc": {
+  "en": "Economical mercantile drive. Slow but cheap to run.",
+  "ja": "経済的な商船型推進装置。低速だが運用費は安い。"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_medium": {
+  "en": "Sustained Cruising Drive",
+  "ja": "持続巡航推進装置"
+ },
+ "ship_mod_expeditionary_sea_base_propulsion_medium_desc": {
+  "en": "Improved diesel powerplant rated for continuous high-load operation. Better suited to keeping up with surface task groups.",
+  "ja": "高負荷での連続運転に対応した改良型ディーゼル機関。水上任務群との同行に向く。"
+ },
+ "ship_mod_expeditionary_sea_base_range_high": {
+  "en": "Theater Logistics",
+  "ja": "戦域兵站"
+ },
+ "ship_mod_expeditionary_sea_base_range_high_desc": {
+  "en": "Maximum-capacity logistics suite with onboard fabrication. The sea base becomes a self-sustaining forward operating site.",
+  "ja": "艦上製造機能を備えた最大容量の兵站設備。洋上基地は自給自足の前方作戦拠点となる。"
+ },
+ "ship_mod_expeditionary_sea_base_range_light": {
+  "en": "Forward Logistics",
+  "ja": "前進兵站"
+ },
+ "ship_mod_expeditionary_sea_base_range_light_desc": {
+  "en": "Standard sea-base provisioning. Sustains a small expeditionary force for weeks.",
+  "ja": "標準的な洋上基地の備蓄。小規模な遠征部隊を数週間支えられる。"
+ },
+ "ship_mod_expeditionary_sea_base_range_medium": {
+  "en": "Sustained Logistics",
+  "ja": "持続兵站"
+ },
+ "ship_mod_expeditionary_sea_base_range_medium_desc": {
+  "en": "Expanded vehicle and provisioning storage. Enables sustained forward operations for a [concept_battalion]-sized force.",
+  "ja": "車両と物資の貯蔵を拡張。[concept_battalion]規模の部隊による持続的な前方作戦が可能になる。"
+ },
+ "ship_mod_guided_missile_ship_armor_high": {
+  "en": "Hardened Combatant Hull",
+  "ja": "強化戦闘艦船体"
+ },
+ "ship_mod_guided_missile_ship_armor_high_desc": {
+  "en": "Compartmentalized double hull with Kevlar splinter shielding throughout. The missile box that takes a punch.",
+  "ja": "区画化した二重船体の全域にケブラーの破片防護を施す。一撃に耐えるミサイル艦。"
+ },
+ "ship_mod_guided_missile_ship_armor_light": {
+  "en": "Standard Naval Hull",
+  "ja": "標準海軍船体"
+ },
+ "ship_mod_guided_missile_ship_armor_light_desc": {
+  "en": "Conventional steel hull with damage-control compartmentalization. Adequate against shrapnel and small-caliber fire.",
+  "ja": "損害制御用の区画化を施した従来型の鋼製船体。破片や小口径の射撃には十分。"
+ },
+ "ship_mod_guided_missile_ship_armor_medium": {
+  "en": "Reinforced Composite Hull",
+  "ja": "強化複合船体"
+ },
+ "ship_mod_guided_missile_ship_armor_medium_desc": {
+  "en": "Composite plating over the magazines and engineering spaces. Cuts the chance of a missile hit going catastrophic.",
+  "ja": "弾薬庫と機関区画を複合装甲板で覆う。ミサイル命中が致命的な事態になる確率を下げる。"
+ },
+ "ship_mod_guided_missile_ship_guns_high": {
+  "en": "Saturated Missile Battery",
+  "ja": "飽和型ミサイル砲台"
+ },
+ "ship_mod_guided_missile_ship_guns_high_desc": {
+  "en": "Vertical-launch cells across the foredeck and aft. Throws enough missiles in one salvo to overwhelm any defense.",
+  "ja": "艦首甲板と艦尾に垂直発射セルを並べる。一斉射でどんな防御も圧倒できる数のミサイルを放つ。"
+ },
+ "ship_mod_guided_missile_ship_guns_light": {
+  "en": "Single Missile Battery",
+  "ja": "単装ミサイル砲台"
+ },
+ "ship_mod_guided_missile_ship_guns_light_desc": {
+  "en": "An eight-cell launcher for early subsonic anti-ship missiles. A coastal escort with stand-off teeth.",
+  "ja": "初期の亜音速対艦ミサイル用の8セル発射機。スタンドオフ攻撃力を持つ沿岸護衛艦。"
+ },
+ "ship_mod_guided_missile_ship_guns_medium": {
+  "en": "Twin Missile Battery",
+  "ja": "連装ミサイル砲台"
+ },
+ "ship_mod_guided_missile_ship_guns_medium_desc": {
+  "en": "Two-bank launcher firing both anti-ship and surface-to-air missiles. Multi-role at the cost of magazine depth.",
+  "ja": "対艦ミサイルと艦対空ミサイルの両方を撃てる二連装発射機。多用途の代わりに弾倉は浅くなる。"
+ },
+ "ship_mod_guided_missile_ship_propulsion_high": {
+  "en": "Combined-Cycle Drive",
+  "ja": "複合サイクル推進装置"
+ },
+ "ship_mod_guided_missile_ship_propulsion_high_desc": {
+  "en": "CODAG plant for quiet cruise and high-power sprint. The mature destroyer powerplant.",
+  "ja": "静かな巡航と高出力の全力航行を両立するCODAG機関。成熟した駆逐艦用機関。"
+ },
+ "ship_mod_guided_missile_ship_propulsion_light": {
+  "en": "Diesel-Electric Drive",
+  "ja": "ディーゼル・エレクトリック推進"
+ },
+ "ship_mod_guided_missile_ship_propulsion_light_desc": {
+  "en": "Quiet and fuel-efficient. Adequate cruise speed but unimpressive sprint.",
+  "ja": "静かで燃費がよい。巡航速度は十分だが、全力航行は見劣りする。"
+ },
+ "ship_mod_guided_missile_ship_propulsion_medium": {
+  "en": "Gas Turbine Drive",
+  "ja": "ガスタービン推進装置"
+ },
+ "ship_mod_guided_missile_ship_propulsion_medium_desc": {
+  "en": "Aero-derivative gas turbines on twin shafts. Sprints with the carriers.",
+  "ja": "航空機由来のガスタービンを双軸で搭載。空母と並んで疾走できる。"
+ },
+ "ship_mod_guided_missile_ship_range_high": {
+  "en": "Theater Magazines",
+  "ja": "戦域弾薬庫"
+ },
+ "ship_mod_guided_missile_ship_range_high_desc": {
+  "en": "Maximum-load magazine arrangement. The ship can sustain a campaign at sea given any replenishment route.",
+  "ja": "最大積載の弾倉配置。補給経路さえあれば、洋上での作戦行動を維持できる。"
+ },
+ "ship_mod_guided_missile_ship_range_light": {
+  "en": "Standard Magazines",
+  "ja": "標準弾薬庫"
+ },
+ "ship_mod_guided_missile_ship_range_light_desc": {
+  "en": "Routine missile and gun ammunition load — enough for a single high-tempo engagement.",
+  "ja": "通常のミサイルと砲弾の搭載量。テンポの速い交戦1回分には足りる。"
+ },
+ "ship_mod_guided_missile_ship_range_medium": {
+  "en": "Extended Magazines",
+  "ja": "拡張弾薬庫"
+ },
+ "ship_mod_guided_missile_ship_range_medium_desc": {
+  "en": "Augmented magazine capacity supports multiple engagements without returning to port.",
+  "ja": "弾倉容量を増強し、帰港せずに複数回の交戦を支える。"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_high": {
+  "en": "Plasma Defense Hull",
+  "ja": "プラズマ防御船体"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_high_desc": {
+  "en": "Active plasma-window defense disperses incoming directed-energy weapons. Critical against later-era laser threats.",
+  "ja": "能動式プラズマウィンドウ防御が、飛来する指向性エネルギー兵器を拡散させる。後の時代のレーザーの脅威に対して極めて重要。"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_light": {
+  "en": "Stealthed Composite Hull",
+  "ja": "ステルス複合船体"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_light_desc": {
+  "en": "Radar-absorbent composite hull. Reduces [concept_detection] range and incidental damage.",
+  "ja": "レーダー吸収性の複合船体。[concept_detection]の範囲と付随被害を減少させます。"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_medium": {
+  "en": "Energetic Reactive Plating",
+  "ja": "爆発反応装甲"
+ },
+ "ship_mod_hypersonic_missile_platform_armor_medium_desc": {
+  "en": "Reactive armor panels detonate outward to disrupt incoming kinetic projectiles. Effective against shaped-charge anti-ship warheads.",
+  "ja": "反応装甲パネルが外向きに爆発し、飛来する運動エネルギー弾を妨害する。成形炸薬の対艦弾頭に有効。"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_high": {
+  "en": "Heavy MaRV Salvo",
+  "ja": "重MaRV斉射"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_high_desc": {
+  "en": "Maneuvering reentry vehicles with terminal-phase course correction. No fixed defense intercepts them reliably.",
+  "ja": "終末段階で針路を修正する機動再突入体。固定式の防御では確実に迎撃できない。"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_light": {
+  "en": "Single Hypersonic Salvo",
+  "ja": "単発極超音速斉射"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_light_desc": {
+  "en": "A single battery of glide-vehicle hypersonic missiles. Devastating accuracy at theater range.",
+  "ja": "滑空体型の極超音速ミサイルを1砲列搭載。戦域規模の射程で壊滅的な精度を誇る。"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_medium": {
+  "en": "Dual-Mode Salvo Battery",
+  "ja": "二重モード斉射砲台"
+ },
+ "ship_mod_hypersonic_missile_platform_guns_medium_desc": {
+  "en": "Mixed boost-glide and air-breathing hypersonic missiles. Different defenses, different counters.",
+  "ja": "ブースト・グライド型と空気吸い込み型の極超音速ミサイルを混載。防御方法が違えば、対抗手段も違う。"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_high": {
+  "en": "Superconducting Magnetic Drive",
+  "ja": "超伝導磁気推進装置"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_high_desc": {
+  "en": "Cryogenic superconducting motors with magnetohydrodynamic thrust assist. Silent, efficient, fast.",
+  "ja": "磁気流体推進の補助を備えた極低温超伝導モーター。静かで効率的で、速い。"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_light": {
+  "en": "Combined-Cycle Drive",
+  "ja": "複合サイクル推進装置"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_light_desc": {
+  "en": "Combined gas-and-steam cycle drives twin shafts. The mature surface-combatant powerplant.",
+  "ja": "ガス・蒸気複合サイクルが双軸を駆動する。成熟した水上戦闘艦用機関。"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_medium": {
+  "en": "Integrated Electric Propulsion",
+  "ja": "統合電気推進"
+ },
+ "ship_mod_hypersonic_missile_platform_propulsion_medium_desc": {
+  "en": "Full IEP with high-density power bus. Powers the propulsion and any future directed-energy fitments.",
+  "ja": "高密度電力母線を備えた完全統合電気推進。推進と、将来の指向性エネルギー装備の双方に電力を供給する。"
+ },
+ "ship_mod_hypersonic_missile_platform_range_high": {
+  "en": "Global Strike Range",
+  "ja": "全地球攻撃射程"
+ },
+ "ship_mod_hypersonic_missile_platform_range_high_desc": {
+  "en": "Maximum-range hypersonic glide vehicles plus extended endurance package. The ship can hold any target on Earth at risk.",
+  "ja": "最大射程の極超音速滑空体に、航続力拡張パッケージを加える。地球上のあらゆる目標を危険にさらせる。"
+ },
+ "ship_mod_hypersonic_missile_platform_range_light": {
+  "en": "Theater Strike Range",
+  "ja": "戦域攻撃射程"
+ },
+ "ship_mod_hypersonic_missile_platform_range_light_desc": {
+  "en": "Magazine load configured for theater-scale strike operations.",
+  "ja": "弾薬搭載量を戦域規模の攻撃作戦向けに調整しています。"
+ },
+ "ship_mod_hypersonic_missile_platform_range_medium": {
+  "en": "Continental Strike Range",
+  "ja": "大陸攻撃射程"
+ },
+ "ship_mod_hypersonic_missile_platform_range_medium_desc": {
+  "en": "Extended-range missile complement and supporting magazines. Continental-scale reach from a single position.",
+  "ja": "射程を延長したミサイルと支援用の弾倉。1か所から大陸規模に到達する。"
+ },
+ "ship_mod_nuclear_submarine_armor_high": {
+  "en": "Deep-Diving Pressure Hull",
+  "ja": "深々度耐圧殻"
+ },
+ "ship_mod_nuclear_submarine_armor_high_desc": {
+  "en": "Titanium-alloy pressure hull. Operates below the layer where surface escorts cannot detect or attack it.",
+  "ja": "チタン合金の耐圧殻。水上護衛艦が探知も攻撃もできない深度で行動する。"
+ },
+ "ship_mod_nuclear_submarine_armor_light": {
+  "en": "Pressure Hull",
+  "ja": "耐圧殻"
+ },
+ "ship_mod_nuclear_submarine_armor_light_desc": {
+  "en": "HY-80 high-yield steel pressure hull. Standard for a first-generation nuclear attack submarine.",
+  "ja": "HY-80高降伏点鋼の耐圧殻。第一世代の原子力攻撃潜水艦の標準。"
+ },
+ "ship_mod_nuclear_submarine_armor_medium": {
+  "en": "Reinforced Pressure Hull",
+  "ja": "強化耐圧殻"
+ },
+ "ship_mod_nuclear_submarine_armor_medium_desc": {
+  "en": "HY-100 hull with anechoic tile coating. Goes deeper, runs quieter.",
+  "ja": "無響タイルで覆ったHY-100船体。より深く潜り、より静かに航行する。"
+ },
+ "ship_mod_nuclear_submarine_guns_high": {
+  "en": "Mk-48 ADCAP Battery",
+  "ja": "Mk-48 ADCAP発射管"
+ },
+ "ship_mod_nuclear_submarine_guns_high_desc": {
+  "en": "Advanced-capability heavyweight torpedoes plus vertical-launch anti-ship missile cells. Few capital ships survive a successful approach.",
+  "ja": "高性能の大型魚雷に、垂直発射式の対艦ミサイルセルを加える。接近に成功されて無事な主力艦はほとんどない。"
+ },
+ "ship_mod_nuclear_submarine_guns_light": {
+  "en": "Mk-37 Torpedo Battery",
+  "ja": "Mk-37魚雷発射管"
+ },
+ "ship_mod_nuclear_submarine_guns_light_desc": {
+  "en": "First-generation electric homing torpedoes in standard 21-inch tubes. Lethal against unsuspecting surface ships.",
+  "ja": "標準の21インチ発射管から放つ第一世代の電動ホーミング魚雷。無警戒の水上艦には致命的。"
+ },
+ "ship_mod_nuclear_submarine_guns_medium": {
+  "en": "Wire-Guided Torpedo Suite",
+  "ja": "有線誘導魚雷システム"
+ },
+ "ship_mod_nuclear_submarine_guns_medium_desc": {
+  "en": "Wire-guided, swim-out torpedoes paired with the early SUBROC anti-submarine missile. The submarine becomes a long-range stalker.",
+  "ja": "有線誘導の泳ぎ出し式魚雷に、初期型SUBROC対潜ミサイルを組み合わせる。潜水艦は長距離の追跡者となる。"
+ },
+ "ship_mod_nuclear_submarine_propulsion_high": {
+  "en": "S8G Natural-Circulation Reactor",
+  "ja": "S8G自然循環炉"
+ },
+ "ship_mod_nuclear_submarine_propulsion_high_desc": {
+  "en": "Natural-circulation reactor — no main coolant pumps below patrol speed. The quietest plant ever put to sea.",
+  "ja": "自然循環式原子炉。哨戒速度未満では主冷却材ポンプを使わない。海に出た中で最も静かな機関。"
+ },
+ "ship_mod_nuclear_submarine_propulsion_light": {
+  "en": "S5W Reactor Plant",
+  "ja": "S5W原子炉プラント"
+ },
+ "ship_mod_nuclear_submarine_propulsion_light_desc": {
+  "en": "First-generation pressurized-water naval reactor. The early standard for nuclear-powered submarines.",
+  "ja": "第一世代の加圧水型艦載原子炉。原子力潜水艦の初期の標準。"
+ },
+ "ship_mod_nuclear_submarine_propulsion_medium": {
+  "en": "S6G Reactor Plant",
+  "ja": "S6G原子炉プラント"
+ },
+ "ship_mod_nuclear_submarine_propulsion_medium_desc": {
+  "en": "Second-generation reactor with quieter pumped-coolant flow. Faster and harder to track.",
+  "ja": "冷却材ポンプの流れを静かにした第二世代原子炉。より速く、より追跡されにくい。"
+ },
+ "ship_mod_nuclear_submarine_range_high": {
+  "en": "Indefinite Patrol Provisioning",
+  "ja": "無期限哨戒補給"
+ },
+ "ship_mod_nuclear_submarine_range_high_desc": {
+  "en": "Onboard mass-balance and food-printing systems. Patrol duration is limited only by crew morale.",
+  "ja": "艦内での物質収支管理と食料印刷システムを備える。哨戒期間を制限するのは乗組員の士気だけ。"
+ },
+ "ship_mod_nuclear_submarine_range_light": {
+  "en": "Patrol Provisioning",
+  "ja": "哨戒補給"
+ },
+ "ship_mod_nuclear_submarine_range_light_desc": {
+  "en": "Standard 60-day patrol stores. Adequate for routine cruises within friendly waters.",
+  "ja": "標準の60日間哨戒用物資。友好海域での通常の航海には十分。"
+ },
+ "ship_mod_nuclear_submarine_range_medium": {
+  "en": "Strategic Patrol Provisioning",
+  "ja": "戦略哨戒補給"
+ },
+ "ship_mod_nuclear_submarine_range_medium_desc": {
+  "en": "90-day patrol stores with redundant air-revitalization equipment. Suited to deterrent patrols anywhere on Earth.",
+  "ja": "冗長化した空気再生装置を備えた90日間哨戒用物資。地球上のどこでも抑止哨戒を行える。"
+ },
+ "ship_mod_nuclear_supercarrier_armor_high": {
+  "en": "Reinforced Damage-Control Hull",
+  "ja": "強化損害制御船体"
+ },
+ "ship_mod_nuclear_supercarrier_armor_high_desc": {
+  "en": "Layered armor protection with redundant damage-control trunks throughout. The carrier that fights through hits and keeps launching.",
+  "ja": "多層装甲に、全域へ冗長化した損害制御用トランクを組み合わせる。被弾してもなお発艦を続ける空母。"
+ },
+ "ship_mod_nuclear_supercarrier_armor_light": {
+  "en": "Compartmentalized Hull",
+  "ja": "区画化船体"
+ },
+ "ship_mod_nuclear_supercarrier_armor_light_desc": {
+  "en": "Multi-bulkhead hull design with armored flight deck. Standard for postwar fleet carriers.",
+  "ja": "多重隔壁の船体設計に装甲飛行甲板を備える。戦後の艦隊空母の標準。"
+ },
+ "ship_mod_nuclear_supercarrier_armor_medium": {
+  "en": "Composite Hull Plating",
+  "ja": "複合船体装甲"
+ },
+ "ship_mod_nuclear_supercarrier_armor_medium_desc": {
+  "en": "Hardened composite plate over the reactor spaces and aviation magazines. Mitigates the worst-case scenarios.",
+  "ja": "原子炉区画と航空弾薬庫を硬化複合板で覆う。最悪の事態を緩和する。"
+ },
+ "ship_mod_nuclear_supercarrier_guns_high": {
+  "en": "Fleet Strike Group",
+  "ja": "艦隊打撃群"
+ },
+ "ship_mod_nuclear_supercarrier_guns_high_desc": {
+  "en": "Maximum-strike-density air wing — multi-role fighters, stand-off bombers, refueling tankers. [concept_power_projection] in air-frame form.",
+  "ja": "多用途戦闘機、スタンドオフ爆撃機、空中給油機からなる、打撃密度最大の航空団。機体の形をした[concept_power_projection]。"
+ },
+ "ship_mod_nuclear_supercarrier_guns_light": {
+  "en": "Fleet Air Defense Wing",
+  "ja": "艦隊防空航空団"
+ },
+ "ship_mod_nuclear_supercarrier_guns_light_desc": {
+  "en": "An air group composed primarily of interceptors and anti-submarine helicopters. Optimized for fleet defense.",
+  "ja": "迎撃機と対潜ヘリコプターを主体とする航空群。艦隊防衛に最適化している。"
+ },
+ "ship_mod_nuclear_supercarrier_guns_medium": {
+  "en": "Composite Carrier Air Wing",
+  "ja": "複合空母航空団"
+ },
+ "ship_mod_nuclear_supercarrier_guns_medium_desc": {
+  "en": "Mixed wing of strike fighters, electronic-warfare aircraft, and AEW. The post-1960s carrier standard.",
+  "ja": "戦闘攻撃機、電子戦機、早期警戒機を混成した航空団。1960年代以降の空母の標準。"
+ },
+ "ship_mod_nuclear_supercarrier_propulsion_high": {
+  "en": "Heavy Twin-Reactor Plant",
+  "ja": "大型双原子炉機関"
+ },
+ "ship_mod_nuclear_supercarrier_propulsion_high_desc": {
+  "en": "Twin A6W reactors with electric-drive integration. Indefinite range, blistering top speed, full damage redundancy.",
+  "ja": "電気駆動と統合した双発のA6W原子炉。航続距離は無限、最高速度は猛烈、損傷への冗長性も万全。"
+ },
+ "ship_mod_nuclear_supercarrier_propulsion_light": {
+  "en": "Single-Reactor Plant",
+  "ja": "単原子炉機関"
+ },
+ "ship_mod_nuclear_supercarrier_propulsion_light_desc": {
+  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise, modest sprint.",
+  "ja": "単発のA4W艦載原子炉が減速歯車を介して4軸すべてを駆動する。巡航は十分で、全力航行はほどほど。"
+ },
+ "ship_mod_nuclear_supercarrier_propulsion_medium": {
+  "en": "Twin-Reactor Plant",
+  "ja": "双原子炉機関"
+ },
+ "ship_mod_nuclear_supercarrier_propulsion_medium_desc": {
+  "en": "Twin A4W reactors on independent shaft pairs. Survives a hit to one reactor and keeps moving.",
+  "ja": "独立した軸対に双発のA4W原子炉。片方の原子炉が被弾しても動き続けられる。"
+ },
+ "ship_mod_nuclear_supercarrier_range_high": {
+  "en": "Permanent Strike Group",
+  "ja": "常駐打撃群"
+ },
+ "ship_mod_nuclear_supercarrier_range_high_desc": {
+  "en": "Maximum stores capacity plus replenishment integration. The carrier remains at sea for the entire campaign.",
+  "ja": "最大の貯蔵容量に補給の統合を加える。空母は作戦期間を通して洋上にとどまる。"
+ },
+ "ship_mod_nuclear_supercarrier_range_light": {
+  "en": "Coastal Operations",
+  "ja": "沿岸作戦"
+ },
+ "ship_mod_nuclear_supercarrier_range_light_desc": {
+  "en": "Storage configured for short forward-deployed cruises. The carrier still needs the home port nearby.",
+  "ja": "短期の前方展開航海向けの貯蔵構成。空母は依然として近くに母港を必要とする。"
+ },
+ "ship_mod_nuclear_supercarrier_range_medium": {
+  "en": "Forward Strike Group",
+  "ja": "前方打撃群"
+ },
+ "ship_mod_nuclear_supercarrier_range_medium_desc": {
+  "en": "Provisioning for sustained forward-deployed operations with periodic underway replenishment.",
+  "ja": "航行中の補給を定期的に受けながら、持続的な前方展開作戦を行うための備蓄。"
+ },
+ "ship_mod_pulsed_laser_escort_armor_high": {
+  "en": "Adaptive Thermal Hull",
+  "ja": "適応型耐熱船体"
+ },
+ "ship_mod_pulsed_laser_escort_armor_high_desc": {
+  "en": "Phase-change cooling channels embedded in the armor distribute incident heat. Resists sustained DEW engagements.",
+  "ja": "装甲に埋め込んだ相変化冷却流路が、受けた熱を分散させる。持続的な指向性エネルギー兵器の交戦にも耐える。"
+ },
+ "ship_mod_pulsed_laser_escort_armor_light": {
+  "en": "Heat-Resistant Hull",
+  "ja": "耐熱船体"
+ },
+ "ship_mod_pulsed_laser_escort_armor_light_desc": {
+  "en": "Ceramic-impregnated composite hull. Resists thermal damage from directed-energy fire.",
+  "ja": "セラミックを含浸させた複合船体。指向性エネルギー攻撃による熱損傷に耐える。"
+ },
+ "ship_mod_pulsed_laser_escort_armor_medium": {
+  "en": "Reflective Composite Hull",
+  "ja": "反射複合船体"
+ },
+ "ship_mod_pulsed_laser_escort_armor_medium_desc": {
+  "en": "Mirrored coatings over the heat-resistant substrate. Bounces a meaningful fraction of incoming laser energy.",
+  "ja": "耐熱基材の上に鏡面コーティングを施す。飛来するレーザーエネルギーのかなりの割合を弾き返す。"
+ },
+ "ship_mod_pulsed_laser_escort_guns_high": {
+  "en": "Pulsed Laser Array",
+  "ja": "パルスレーザーアレイ"
+ },
+ "ship_mod_pulsed_laser_escort_guns_high_desc": {
+  "en": "Phase-locked turret array delivers focused pulses with sub-millisecond timing. Lethal against capital ships at line of sight.",
+  "ja": "位相同期した砲塔アレイが、ミリ秒未満のタイミングで集束パルスを放つ。視線が通れば主力艦にも致命的。"
+ },
+ "ship_mod_pulsed_laser_escort_guns_light": {
+  "en": "Single Laser Battery",
+  "ja": "単装レーザー砲台"
+ },
+ "ship_mod_pulsed_laser_escort_guns_light_desc": {
+  "en": "One main directed-energy turret with supporting capacitor bank. Effective against soft targets and missiles.",
+  "ja": "支援用コンデンサバンクを備えた主指向性エネルギー砲塔1基。非装甲の目標やミサイルに有効。"
+ },
+ "ship_mod_pulsed_laser_escort_guns_medium": {
+  "en": "Multi-Spectrum Laser Suite",
+  "ja": "多波長レーザー装備"
+ },
+ "ship_mod_pulsed_laser_escort_guns_medium_desc": {
+  "en": "Multiple wavelength bands in independent turrets. Penetrates a wider range of armor and counter-laser defenses.",
+  "ja": "独立した砲塔に複数の波長帯を割り当てる。より広範囲の装甲や対レーザー防御を貫通できる。"
+ },
+ "ship_mod_pulsed_laser_escort_propulsion_high": {
+  "en": "Sustained High-Power Drive",
+  "ja": "持続高出力機関"
+ },
+ "ship_mod_pulsed_laser_escort_propulsion_high_desc": {
+  "en": "Triple-redundant turbine generators with cryogenic capacitor banking. Sustains weapon-fire and propulsion simultaneously.",
+  "ja": "極低温コンデンサバンクを備えた三重冗長のタービン発電機。兵器の発射と推進を同時に維持できる。"
+ },
+ "ship_mod_pulsed_laser_escort_propulsion_light": {
+  "en": "Power-Density Drive",
+  "ja": "高出力密度機関"
+ },
+ "ship_mod_pulsed_laser_escort_propulsion_light_desc": {
+  "en": "Compact gas-turbine plant balanced for the ship's electrical demands.",
+  "ja": "艦の電力需要に合わせて調整した、小型のガスタービン機関。"
+ },
+ "ship_mod_pulsed_laser_escort_propulsion_medium": {
+  "en": "High-Power Drive",
+  "ja": "高出力機関"
+ },
+ "ship_mod_pulsed_laser_escort_propulsion_medium_desc": {
+  "en": "Augmented turbine generators with heavy-load DC bus. The standard plant for a directed-energy combatant.",
+  "ja": "高負荷直流母線を備えた増強型タービン発電機。指向性エネルギー戦闘艦の標準機関。"
+ },
+ "ship_mod_pulsed_laser_escort_range_high": {
+  "en": "Sustained Capacitor Bank",
+  "ja": "持続型コンデンサバンク"
+ },
+ "ship_mod_pulsed_laser_escort_range_high_desc": {
+  "en": "Maximum-capacity hybrid capacitor and battery stack with onboard fast-charge generation. Effectively unlimited weapon fire.",
+  "ja": "艦内高速充電発電を備えた、最大容量のコンデンサ・電池ハイブリッドスタック。兵器の発射は事実上無制限。"
+ },
+ "ship_mod_pulsed_laser_escort_range_light": {
+  "en": "Capacitor Bank",
+  "ja": "コンデンサバンク"
+ },
+ "ship_mod_pulsed_laser_escort_range_light_desc": {
+  "en": "Standard capacitor stack supports limited high-rate-of-fire engagements.",
+  "ja": "標準のコンデンサスタックは、限られた高発射レートの交戦を支える。"
+ },
+ "ship_mod_pulsed_laser_escort_range_medium": {
+  "en": "Heavy Capacitor Bank",
+  "ja": "大型コンデンサバンク"
+ },
+ "ship_mod_pulsed_laser_escort_range_medium_desc": {
+  "en": "Expanded capacitor and supercapacitor stack. Many sustained engagements before recharge.",
+  "ja": "コンデンサとスーパーキャパシタを拡張したスタック。再充電までに持続的な交戦を何度もこなせる。"
+ },
+ "ship_mod_swarm_coordination_vessel_armor_high": {
+  "en": "Self-Healing Composite Hull",
+  "ja": "自己修復複合船体"
+ },
+ "ship_mod_swarm_coordination_vessel_armor_high_desc": {
+  "en": "Active polymer composite redistributes itself to seal small breaches. The ship literally repairs minor damage on the fly.",
+  "ja": "能動ポリマー複合材が自ら移動して小さな破孔をふさぐ。軽微な損傷なら、艦が文字どおり航行中に修復する。"
+ },
+ "ship_mod_swarm_coordination_vessel_armor_light": {
+  "en": "Networked Hull Sensors",
+  "ja": "ネットワーク型船体センサー"
+ },
+ "ship_mod_swarm_coordination_vessel_armor_light_desc": {
+  "en": "Distributed strain and damage sensors. Damage-control teams have real-time hull awareness.",
+  "ja": "分散配置したひずみ・損傷センサー。損害制御班は船体の状態をリアルタイムで把握できる。"
+ },
+ "ship_mod_swarm_coordination_vessel_armor_medium": {
+  "en": "Distributed Damage Control",
+  "ja": "分散型損害制御"
+ },
+ "ship_mod_swarm_coordination_vessel_armor_medium_desc": {
+  "en": "Automated damage-control nodes seal compartments and route firefighting resources without crew intervention.",
+  "ja": "自動の損害制御ノードが区画を封鎖し、消火資源を乗組員の介入なしに振り向ける。"
+ },
+ "ship_mod_swarm_coordination_vessel_guns_high": {
+  "en": "Saturated Drone Swarm",
+  "ja": "飽和ドローン群"
+ },
+ "ship_mod_swarm_coordination_vessel_guns_high_desc": {
+  "en": "Maximum hangar capacity with on-board drone fabrication. The vessel projects a self-replicating, distributed combat presence.",
+  "ja": "艦内でのドローン製造を備えた最大のハンガー容量。自己複製する分散型の戦闘能力を展開する。"
+ },
+ "ship_mod_swarm_coordination_vessel_guns_light": {
+  "en": "Drone Hangar",
+  "ja": "ドローンハンガー"
+ },
+ "ship_mod_swarm_coordination_vessel_guns_light_desc": {
+  "en": "Compact internal drone bay launches and recovers a modest drone swarm continuously.",
+  "ja": "小型の艦内ドローンベイが、中規模のドローン群を絶えず発進・回収する。"
+ },
+ "ship_mod_swarm_coordination_vessel_guns_medium": {
+  "en": "Expanded Drone Hangar",
+  "ja": "拡張ドローンハンガー"
+ },
+ "ship_mod_swarm_coordination_vessel_guns_medium_desc": {
+  "en": "Multi-deck drone bay with simultaneous launch and recovery from flight, surface, and submerged drone classes.",
+  "ja": "多層構造のドローンベイで、飛行型・水上型・水中型のドローンを同時に発進・回収する。"
+ },
+ "ship_mod_swarm_coordination_vessel_propulsion_high": {
+  "en": "Distributed Power Mesh",
+  "ja": "分散型電力メッシュ"
+ },
+ "ship_mod_swarm_coordination_vessel_propulsion_high_desc": {
+  "en": "Mesh-topology power network with autonomous reconfiguration. No part of the ship loses power unless the entire ship does.",
+  "ja": "自律的に再構成するメッシュ構造の電力網。艦全体が止まらない限り、どの部分も電力を失わない。"
+ },
+ "ship_mod_swarm_coordination_vessel_propulsion_light": {
+  "en": "Networked Power Plant",
+  "ja": "ネットワーク型動力装置"
+ },
+ "ship_mod_swarm_coordination_vessel_propulsion_light_desc": {
+  "en": "Distributed gas-turbine generators on a redundant power network. Survives single-point failures.",
+  "ja": "冗長化した電力網につながる分散型ガスタービン発電機。単一故障にも耐える。"
+ },
+ "ship_mod_swarm_coordination_vessel_propulsion_medium": {
+  "en": "Integrated Power Network",
+  "ja": "統合電力網"
+ },
+ "ship_mod_swarm_coordination_vessel_propulsion_medium_desc": {
+  "en": "Fully integrated electric propulsion with priority-rerouting bus. Power flows where it's needed in milliseconds.",
+  "ja": "優先経路切り替え母線を備えた完全統合電気推進。電力は必要な場所へミリ秒で流れる。"
+ },
+ "ship_mod_swarm_coordination_vessel_range_high": {
+  "en": "Drone Strategic Base",
+  "ja": "ドローン戦略基地"
+ },
+ "ship_mod_swarm_coordination_vessel_range_high_desc": {
+  "en": "Onboard drone fabrication, repair, and stockpiling. The vessel's drone swarm is regenerated faster than it is attrited.",
+  "ja": "艦内でのドローンの製造、修理、備蓄。ドローン群は消耗するより速く再生される。"
+ },
+ "ship_mod_swarm_coordination_vessel_range_light": {
+  "en": "Drone Refit Bay",
+  "ja": "ドローン改修ベイ"
+ },
+ "ship_mod_swarm_coordination_vessel_range_light_desc": {
+  "en": "Onboard drone rearming and minor refit capability. Sustains drone operations for limited engagements.",
+  "ja": "艦内でドローンの再武装と軽微な改修を行える。限られた交戦ならドローン運用を維持できる。"
+ },
+ "ship_mod_swarm_coordination_vessel_range_medium": {
+  "en": "Drone Forward Base",
+  "ja": "ドローン前進基地"
+ },
+ "ship_mod_swarm_coordination_vessel_range_medium_desc": {
+  "en": "Full drone refit, rearming, and field repair facilities. Sustains a drone air group through extended operations.",
+  "ja": "ドローンの全面改修、再武装、野戦修理の設備を備える。長期の作戦でもドローン航空群を維持できる。"
+ },
+ "utility_mod_aegis_air_defense": {
+  "en": "Aegis Air Defense",
+  "ja": "イージス防空"
+ },
+ "utility_mod_aegis_air_defense_desc": {
+  "en": "Networked phased-array radars and surface-to-air missile cells provide layered fleet air defense, particularly effective at engaging missile-armed surface combatants before they reach launch range.",
+  "ja": "ネットワーク化したフェーズドアレイレーダーと艦対空ミサイルセルが多層の艦隊防空を提供する。ミサイルを搭載した水上戦闘艦が発射距離に達する前に迎え撃つのに特に有効。"
+ },
+ "utility_mod_ballistic_missile_bay": {
+  "en": "Ballistic Missile Bay",
+  "ja": "弾道ミサイルベイ"
+ },
+ "utility_mod_ballistic_missile_bay_desc": {
+  "en": "Vertical-launch missile cells turn the ship into a long-range bombardment platform, dramatically increasing its [concept_blockade_strength] and [Concept('concept_hull_attack_damage', 'hull damage')].",
+  "ja": "垂直発射式ミサイルセルが艦を長距離砲撃プラットフォームに変え、[concept_blockade_strength]と[Concept('concept_hull_attack_damage', '船体ダメージ')]を大幅に高める。"
+ },
+ "utility_mod_ciws": {
+  "en": "Close-In Weapon System",
+  "ja": "近接防御火器システム"
+ },
+ "utility_mod_ciws_desc": {
+  "en": "Radar-directed rotary cannon shoot down incoming missiles and shells in their last seconds of flight. Fewer shots aimed at the ship land, and its [concept_vulnerability] falls sharply, so the enemy picks other targets.",
+  "ja": "レーダー誘導の回転式機関砲が、飛来するミサイルや砲弾を飛翔の最後の数秒で撃ち落とす。艦に命中する射撃が減り、[concept_vulnerability]が大きく下がるため、敵は別の目標を選ぶ。"
+ },
+ "utility_mod_composite_armor_plating": {
+  "en": "Composite Armor Plating",
+  "ja": "複合装甲板"
+ },
+ "utility_mod_composite_armor_plating_desc": {
+  "en": "Layered ceramic-and-metal-matrix composite armor with reactive elements absorbs and deflects modern anti-ship munitions, reducing both incoming damage and the chance of catastrophic critical hits.",
+  "ja": "反応要素を組み込んだ、セラミックと金属基複合材の多層装甲が、現代の対艦弾薬を吸収・受け流し、受けるダメージと致命的なクリティカルヒットの確率の両方を下げる。"
+ },
+ "utility_mod_damage_control_teams": {
+  "en": "Damage Control Teams",
+  "ja": "損害制御班"
+ },
+ "utility_mod_damage_control_teams_desc": {
+  "en": "Trained repair parties, compartment flooding and firefighting gear stationed throughout the ship contain fires and flooding before they spread, so each hit does less [Concept('concept_hull_attack_damage', 'hull damage')] and kills fewer of the [concept_ship_crew].",
+  "ja": "艦内各所に配置した訓練済みの修理班、区画浸水・消火設備が、火災や浸水の拡大を食い止める。そのため1発あたりの[Concept('concept_hull_attack_damage', '船体ダメージ')]が減り、死亡する[concept_ship_crew]も減る。"
+ },
+ "utility_mod_dew_point_defense": {
+  "en": "DEW Point Defense",
+  "ja": "DEW近接防御"
+ },
+ "utility_mod_dew_point_defense_desc": {
+  "en": "Directed-energy turrets burn down incoming missiles, aircraft and drones at the speed of light. Far fewer shots aimed at the ship land, its [concept_vulnerability] falls further than with a Close-In Weapon System. It protects only the ship that carries it and adds nothing to fleet [concept_screening].",
+  "ja": "指向性エネルギー砲塔が、飛来するミサイル、航空機、ドローンを光速で焼き払う。艦に命中する射撃が大幅に減り、[concept_vulnerability]は近接防御火器システムよりもさらに下がる。防護するのは搭載艦のみで、艦隊の[concept_screening]には寄与しない。"
+ },
+ "utility_mod_drone_complement": {
+  "en": "Drone Complement",
+  "ja": "ドローン搭載"
+ },
+ "utility_mod_drone_complement_desc": {
+  "en": "An onboard drone hangar and control suite that improves the ship's accuracy and [concept_screening] capability while extending [concept_detection] range.",
+  "ja": "艦載のドローンハンガーと管制設備が、艦の精度と[concept_screening]能力を高め、[concept_detection]範囲を広げる。"
+ },
+ "utility_mod_electronic_countermeasures": {
+  "en": "Electronic Countermeasures",
+  "ja": "電子対抗手段"
+ },
+ "utility_mod_electronic_countermeasures_desc": {
+  "en": "Radar jammers, chaff and decoy launchers feed false returns to enemy fire control, cutting the [concept_accuracy] of ships firing at this one and its [concept_visibility] to enemy fleets.",
+  "ja": "レーダー妨害装置、チャフ、デコイ発射機が敵の射撃管制に偽の反応を送り込み、この艦を撃つ艦の[concept_accuracy]と、敵艦隊からの[concept_visibility]を下げる。"
+ },
+ "utility_mod_helicopter_pad": {
+  "en": "Helicopter Pad",
+  "ja": "ヘリコプター甲板"
+ },
+ "utility_mod_helicopter_pad_desc": {
+  "en": "A flight deck and hangar for naval helicopters and tilt-rotor aircraft, expanding the ship's troop transport and amphibious assault capabilities.",
+  "ja": "海軍ヘリコプターとティルトローター機のための飛行甲板と格納庫。艦の兵員輸送能力と水陸両用強襲能力を拡大する。"
+ },
+ "utility_mod_precision_warheads": {
+  "en": "Precision Warheads",
+  "ja": "精密弾頭"
+ },
+ "utility_mod_precision_warheads_desc": {
+  "en": "Guided shaped-charge and penetrating warheads strike machinery spaces and magazines rather than the hull at large, raising the [concept_critical_hit_chance] and the [Concept('concept_crew_attack_damage', 'crew damage')] of every hit.",
+  "ja": "誘導式の成形炸薬弾頭と貫通弾頭が、船体全体ではなく機関区画や弾薬庫を狙い、すべての命中の[concept_critical_hit_chance]と[Concept('concept_crew_attack_damage', '乗組員ダメージ')]を高める。"
+ },
+ "utility_mod_sonar_suite": {
+  "en": "Sonar Suite",
+  "ja": "ソナー装備一式"
+ },
+ "utility_mod_sonar_suite_desc": {
+  "en": "Active and passive sonar arrays paired with depth-charge mounts. Devastating against submarines, with greatly improved general [concept_detection].",
+  "ja": "能動・受動ソナーアレイに爆雷投射機を組み合わせる。潜水艦に対して壊滅的で、全般的な[concept_detection]も大きく向上する。"
+ },
+ "utility_mod_surface_search_radar": {
+  "en": "Surface Search Radar",
+  "ja": "水上捜索レーダー"
+ },
+ "utility_mod_surface_search_radar_desc": {
+  "en": "A surface-search radar finds and tracks targets through fog, darkness and heavy seas, so bad weather costs the ship far less [concept_accuracy], and its [concept_detection] range grows.",
+  "ja": "水上捜索レーダーが霧、闇、荒天の中でも目標を発見・追跡するため、悪天候による[concept_accuracy]の低下がはるかに小さくなり、[concept_detection]範囲も広がる。"
+ },
+ "utility_mod_underway_replenishment": {
+  "en": "Underway Replenishment",
+  "ja": "洋上補給"
+ },
+ "utility_mod_underway_replenishment_desc": {
+  "en": "Specialized fuel and stores transfer systems allow the ship to be resupplied at sea, dramatically extending operational range and time-on-station.",
+  "ja": "燃料と物資を移送する専用システムにより、艦は洋上で補給を受けられ、作戦行動範囲と在泊時間が大幅に伸びる。"
+ }
+}

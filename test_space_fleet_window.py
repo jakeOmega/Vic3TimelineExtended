@@ -290,6 +290,22 @@ class SlotsTest(unittest.TestCase):
                 for kind in ("fleets", "defences"):
                     self.assertIn(f'raw_text = "[{_sv(f"sr_disp_fl_{n}_fire_{kind}")}|1]"', _override(page, f"fp_fire_{kind}"))
 
+    def test_the_page_s_leg_out_toggle(self):
+        """#2419: Leg Out, under Pursue, Pursue's button with its own words, shown
+        for a fleet of rapid response alone (sr_disp_fl_<n>_slow 1 Fast, 2 Ordinary)."""
+        for n, page, card in zip(SLOTS, self.pages, self.cards):
+            with self.subTest(slot=n):
+                button = _override(page, "fp_slow_button")
+                self.assertIn("GetScriptedGui('sr_fleet_slow_sgui').Execute(", button)
+                for block, op, value in (("fp_slow_visible", "GreaterThanOrEqualTo", 1),
+                                         ("fp_slow_fast_visible", "EqualTo", 1),
+                                         ("fp_slow_ordinary_visible", "EqualTo", 2)):
+                    self.assertIn(f"{op}_CFixedPoint( {_sv(f'sr_disp_fl_{n}_slow')}, '(CFixedPoint){value}' )",
+                                  _override(page, block))
+                self.assertNotIn("fp_slow", card)
+        self.assertRegex(self.gui, r'blockoverride "pt_on_text" \{\s*text = "je_space_race_widget_fw_slow_fast"')
+        self.assertRegex(self.gui, r'blockoverride "pt_off_text" \{\s*text = "je_space_race_widget_fw_slow_ordinary"')
+
     def test_the_page_s_pursue_toggle(self):
         """2026-11-25 design § 6 (the owner, 2026-12-02): Pursue, an order beside
         the stance, on the page alone (the card's orders line is full): one
@@ -307,8 +323,9 @@ class SlotsTest(unittest.TestCase):
                                   _override(page, block))
                 self.assertNotIn("pursue", card)
         toggle = _type_body(self.gui, "te_sr_pursue_toggle")
-        self.assertEqual(re.findall(r'text = "je_space_race_widget_fw_pursue_(\w+)"\s*block "pt_(\w+)"', toggle),
-                         [("on", "on"), ("off", "off")])
+        self.assertEqual(re.findall(r'block "pt_(\w+)_text" \{\s*text = "je_space_race_widget_fw_pursue_(\w+)"\s*\}'
+                                    r'\s*block "pt_(\w+)"', toggle),
+                         [("on", "on", "on"), ("off", "off", "off")])
         width = int(re.search(r"size = \{ (\d+) 26 \}", toggle).group(1))
         choice = int(re.search(r"size = \{ (\d+) 26 \}", _type_body(self.gui, "te_sr_stance_choice")).group(1))
         self.assertEqual(width, choice)
@@ -316,7 +333,8 @@ class SlotsTest(unittest.TestCase):
         # Destination row (play-test, 2026-12-03; gui_modding_guide.md gotcha #52).
         self.assertNotIn("parentanchor", toggle.split("textbox = {")[0])
         page = self.page_type
-        self.assertEqual(page.count("te_sr_pursue_toggle = {"), 1)
+        # Two: Pursue, and Leg Out under it (#2419).
+        self.assertEqual(page.count("te_sr_pursue_toggle = {"), 2)
         # After the four stances, in their column beside the Battle caption.
         self.assertLess(page.index('text = "je_space_race_widget_fl_stance_4"'), page.index("te_sr_pursue_toggle = {"))
         self.assertLess(page.index("te_sr_pursue_toggle = {"), page.index('text = "je_space_race_widget_fw_destination"'))
@@ -572,7 +590,9 @@ class TextTest(unittest.TestCase):
             with self.subTest(role=role):
                 text = self.loc[f"je_space_race_widget_fw_role_{role}_tt"]
                 self.assertIn(f"$concept_sr_role_{concept}_desc$", text)
-                self.assertTrue(text.startswith(f"#header $concept_sr_role_{concept}$s#!\\n"))
+                # The row's own plural label, not the concept's name with an "s" glued on,
+                # which no translation can inflect (i18n/README.md § "Text a translation can't reach").
+                self.assertTrue(text.startswith(f"#header $je_space_race_widget_fw_role_{role}$#!\\n"))
 
     def test_the_fire_hovers_name_what_the_script_multiplies(self):
         """sr_fleet_quality's three technologies by their own keys, the crewed

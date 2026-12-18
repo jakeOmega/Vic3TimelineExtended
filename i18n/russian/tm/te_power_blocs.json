@@ -156,8 +156,8 @@
   "ru": "Исследования членов идут лидеру"
  },
  "power_bloc_research_pool_bool_desc": {
-  "en": "Members other than the [concept_power_bloc_leader] research nothing themselves. Each sends the leader 75% of its weekly [concept_innovation], counted before its multipliers and after what its own programs spend, and the leader's innovation cap rises by a tenth of what they send. Every member is given each [concept_technology] another member knows, once a month and whenever one acquires a new one.",
-  "ru": "Члены, кроме [Concept('concept_power_bloc_leader','лидера')], сами ничего не исследуют. Каждый отправляет лидеру 75% своих еженедельных [Concept('concept_innovation','инноваций')], считая до своих множителей и после расходов своих собственных программ, а предел инноваций лидера растёт на десятую часть отправленного. Каждый член получает каждую [Concept('concept_technology','технологию')], известную другому члену, раз в месяц и всякий раз, когда кто-то приобретает новую."
+  "en": "Members other than the [concept_power_bloc_leader] research nothing themselves. Each member sends the leader 75% of its weekly [concept_innovation], counted before its multipliers and after what its own programs spend. The leader's innovation cap rises by 10% of what the members send. Every member is given each [concept_technology] another member knows, once a month and whenever one acquires a new one.",
+  "ru": "Члены, кроме [Concept('concept_power_bloc_leader','лидера')], сами ничего не исследуют. Каждый член отправляет лидеру 75% своих еженедельных [Concept('concept_innovation','инноваций')], считая до своих множителей и после расходов своих собственных программ. Предел инноваций лидера растёт на 10% отправленного членами. Каждый член получает каждую [Concept('concept_technology','технологию')], известную другому члену, раз в месяц и всякий раз, когда кто-то приобретает новую."
  },
  "power_bloc_reserve_currency_bool": {
   "en": "[concept_banking_common_currency] Is a Reserve Currency",

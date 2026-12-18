@@ -34,7 +34,8 @@ LEDGER_EFFECTS = "common/scripted_effects/te_pa_ledger_effects.txt"
 POLITICS_EFFECTS = "common/scripted_effects/te_pa_politics_effects.txt"
 ABROAD_EFFECTS = "common/scripted_effects/te_pa_abroad_effects.txt"
 
-TERMS = ("base", "temper", "swing", "griev", "power", "funds", "attach", "cn", "reach")
+# the privileges spec (§ 5.2) adds Entrenchment, which raises it, and Favor, which lowers it
+TERMS = ("base", "temper", "swing", "griev", "power", "funds", "attach", "cn", "reach", "entr", "favor", "gold", "pv")
 
 
 def read(rel) -> str:
@@ -85,7 +86,7 @@ class BoldnessTermsTest(unittest.TestCase):
         self.assertEqual(re.findall(r"(?:value|add) = (te_pa_bd_\w+_value)", bold),
                          [f"te_pa_bd_{t}_value" for t in TERMS])
         self.assertNotIn("subtract", bold, "every term carries its own sign")
-        self.assertLess(bold.index("te_pa_bd_reach_value"), bold.index("min = 0"))
+        self.assertLess(bold.index("te_pa_bd_favor_value"), bold.index("min = 0"))
         self.assertIn("max = 100", bold)
         values = all_values()
         for t in TERMS:
@@ -94,6 +95,7 @@ class BoldnessTermsTest(unittest.TestCase):
         for t in ("attach", "cn", "reach"):
             with self.subTest(term=t):
                 self.assertIn("multiply = -1", values[f"te_pa_bd_{t}_value"])
+        self.assertRegex(values["te_pa_bd_favor_value"], r"value = 0\s+subtract = \{")
         # One writer puts each term and the total on the firm, and the row copies each.
         write = block(CORE_EFFECTS, "te_pa_bd_write")
         for t in TERMS:
@@ -177,9 +179,13 @@ class StandingAnchorTest(unittest.TestCase):
         values = all_values()
         neutral = values["te_pa_stand_neutral_now"]
         # organizations A1b (§ 21.14): a movement actor's own neutral value in place of the firm's six terms
+        # Phase 1's container host: a container actor's by its type (te_pa_ca_stand_neutral), before the firm's terms
         self.assertEqual(re.findall(r"(?:value|add) = (te_pa_\w+)", neutral),
-                         ["te_pa_stand_neutral", "te_pa_ma_stand_neutral"] + [f"te_pa_v_sn_{t}" for t in SN_TERMS])
-        self.assertRegex(neutral, r"limit = \{ te_pa_is_ma = yes \}\s*value = te_pa_ma_stand_neutral\s*\}\s*else = \{")
+                         ["te_pa_stand_neutral", "te_pa_ma_stand_neutral", "te_pa_ca_stand_neutral"]
+                         + [f"te_pa_v_sn_{t}" for t in SN_TERMS])
+        self.assertRegex(neutral, r"limit = \{ te_pa_is_ma = yes \}\s*value = te_pa_ma_stand_neutral\s*\}\s*"
+                                  r"(?:#[^\n]*\n\s*)*else_if = \{\s*limit = \{ te_pa_is_ca = yes \}\s*value = te_pa_ca_stand_neutral\s*\}"
+                                  r"\s*else = \{")
         self.assertNotIn("subtract", neutral, "every term carries its own sign")
         self.assertLess(neutral.index("te_pa_v_sn_price"), neutral.index("min = 0"))
         self.assertIn("max = 100", neutral)
@@ -188,7 +194,7 @@ class StandingAnchorTest(unittest.TestCase):
                 self.assertIn(f"has_variable = te_pa_sn_{t} }} value = var:te_pa_sn_{t}", values[f"te_pa_v_sn_{t}"])
         # One writer puts each term (and the foundation's floor beside them) on the firm, at the quarter, before the
         # anchor; the row copies each, and the wage share.
-        write = block(CORE_EFFECTS, "te_pa_stand_terms_write")
+        write = block(CORE_EFFECTS, "te_pa_accrue")
         sync = block(CORE_EFFECTS, "te_pa_row_sync")
         for t in (*SN_TERMS, "found"):
             with self.subTest(term=t):
@@ -196,7 +202,7 @@ class StandingAnchorTest(unittest.TestCase):
                 self.assertIn(f"FROM = te_pa_sn_{t} TO = te_pa_r_sn_{t} }}", sync)
         self.assertIn("FROM = te_pa_wage_share TO = te_pa_r_wage_share }", sync)
         accrue = block(CORE_EFFECTS, "te_pa_accrue")
-        self.assertLess(accrue.index("te_pa_stand_terms_write = yes"),
+        self.assertLess(accrue.index("set_variable = { name = te_pa_sn_cartel value = te_pa_sn_cartel_value }"),
                         accrue.index("name = te_pa_stand_anchor_now value = te_pa_stand_anchor"))
         self.assertLess(accrue.index("name = te_pa_stand_anchor_now value = te_pa_stand_anchor"),
                         accrue.index("te_pa_stand_after_quarter"))
@@ -276,7 +282,7 @@ class StandingAnchorTest(unittest.TestCase):
             self.assertIn(needed, values["te_pa_wg_b_va_here"])
         self.assertIn("value = weekly_profit", values["te_pa_wg_b_pr_here"])
         self.assertIn("multiply = te_pa_weeks_a_year", values["te_pa_wg_b_pr_here"])
-        read_ = block(CORE_EFFECTS, "te_pa_wage_read")
+        read_ = block(CORE_EFFECTS, "te_pa_turn")
         self.assertLess(read_.index("name = te_pa_wg_va value = 0"), read_.index("te_pa_gen_wage_walk = yes"))
         self.assertLess(read_.index("te_pa_gen_wage_walk = yes"),
                         read_.index("set_variable = { name = te_pa_wage_share value = te_pa_wage_share_value }"))
@@ -293,7 +299,7 @@ class StandingAnchorTest(unittest.TestCase):
         self.assertNotIn("save_scope_value_as", building)
         self.assertIn("te_pa_drop = { VAR = te_pa_wg_jobs }", read_)
         turn = block(CORE_EFFECTS, "te_pa_turn")
-        self.assertLess(turn.index("te_pa_read_seat = yes"), turn.index("te_pa_wage_read = yes"))
+        self.assertLess(turn.index("te_pa_read_seat = yes"), turn.index("save_scope_as = te_pa_wg_firm"))
         # The self-check: both lines, its degenerate inputs left out, its row.
         debug = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_wage_share")
         for needed in ("TE_SELF_CHECK OK wage_share", "TE_SELF_CHECK BROKEN wage_share", "level >= 5", "occupancy >= 0.8",
@@ -317,6 +323,8 @@ class TalliesTest(unittest.TestCase):
         # The chassis S4: a movement actor's record's start, as te_pa_make_record's, and its restore from the mirror
         # (the values it had when its movement went, not a change).
         ("te_pa_ma_effects.txt", "te_pa_ma_attach"), ("te_pa_gen_effects.txt", "te_pa_gen_ma_mirror_read"),
+        # Phase 1's container host: a container actor's record's start and its quarter, the movement actor's counterparts.
+        ("te_pa_ca_effects.txt", "te_pa_ca_make"), ("te_pa_ca_effects.txt", "te_pa_ca_quarter_one"),
     }
 
     def test_only_the_two_effects_change_connections_and_standing(self):
@@ -506,7 +514,7 @@ class RowSecrecyTest(unittest.TestCase):
                 effects[name] = body
         for name, amount in (("te_pa_do_bribe", "te_pa_cn_bribe_cost_value"),
                              ("te_pa_do_cm_abroad", "te_pa_pr_cm_cost_value"),
-                             ("te_pa_do_steal", "te_pa_spy_cost_value")):
+                             ("te_pa_act_tech", "te_pa_spy_cost_value")):
             with self.subTest(spend=name):
                 self.assertIn(f"te_pa_spend_funds = {{ AMOUNT = {amount} USE = secret }}", effects[name])
         self.assertIn("te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }",
@@ -514,7 +522,7 @@ class RowSecrecyTest(unittest.TestCase):
         sb = effects["te_pa_do_strikebreak"]
         secret_branch = sb[sb.index("te_pa_sb_secret_law = yes"):sb.index("VERB = 61 KNOWN = 0")]
         self.assertIn("te_pa_spend_reclass = { AMOUNT = var:te_pa_spend_amt FROM = labor TO = secret }", secret_branch)
-        for name in ("te_pa_strength_pay_funds", "te_pa_strength_buy"):
+        for name in ("te_pa_strength_step", "te_pa_strength_buy"):
             with self.subTest(holding=name):
                 self.assertRegex(effects[name], r"limit = \{ te_pa_st_hidden = \{ H = \$H\$ \} \}\n\t+te_pa_spend_funds"
                                                 r" = \{ AMOUNT = \S+ USE = secret \}")
@@ -549,14 +557,14 @@ class RowSecrecyTest(unittest.TestCase):
         self.assertIn("te_pa_tally_move = { K = inc_conc_hid }", tally)
         self.assertNotIn("te_pa_inc_conc_hid", sync)
         # The Concessions track's C3: the concessions' share is the privilege its hosts pay, and a quiet slot's sum
-        # joins the hidden tally where it is paid (te_pa_cn_pay, test_private_actors_privilege.py).
-        pay = effects["te_pa_cn_pay"]
+        # joins the hidden tally where it is paid (te_pa_cn_strength_step, test_private_actors_privilege.py).
+        pay = effects["te_pa_cn_strength_step"]  # where a slot pays its privilege
         self.assertLess(pay.index("te_pa_cn_is_quiet = { N = $N$ }"),
                         pay.index("change_variable = { name = te_pa_inc_conc_hid_acc add = te_pa_cn_priv_paid_value }"))
         # The regulator's Connections never reach the row's spent while it is unknown: its capture, upkeep and points
         # go to the secret tally, and only a known regulator's to spent.
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = secret }", effects["te_pa_do_capture_reg"])
-        for name in ("te_pa_strength_pay_conn", "te_pa_strength_buy_conn"):
+        for name in ("te_pa_strength_step", "te_pa_strength_buy_conn"):
             with self.subTest(regulator=name):
                 body = effects[name]
                 m = re.search(r"limit = \{ te_pa_st_hidden = \{ H = \$H\$ \} \}\n\t+te_pa_conn_set = \{ TO = (\w+) WHY = secret \}"

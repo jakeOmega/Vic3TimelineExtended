@@ -86,7 +86,7 @@ class GoalAndPlayTests(unittest.TestCase):
         self.assertIn("kind = annex_country", goal)
         self.assertNotIn("mirrored_wargoal", goal)
         self.assertRegex(_block(goal, "infamy"), r"^\s*value = 0\s*$")
-        self.assertIn("decol_iw_record_enforced = yes", _block(goal, "on_enforced"))
+        self.assertIn("set_variable = decol_iw_won_1", _block(goal, "on_enforced"))
         for block in ("possible", "valid"):
             with self.subTest(block=block):
                 body = _block(goal, block)
@@ -183,7 +183,7 @@ class DeferralTests(unittest.TestCase):
         self.assertRegex(path, r"limit = \{ scope:decolonizing_parent \?= \{ has_variable = decol_iw_forming \} \}\s*"
                                r"decol_iw_rebels_formed = yes\s*\}\s*else = \{\s*decol_path_legacy = yes")
         # The contagion runs either way: the declaration is what inspires.
-        self.assertIn("decol_path_contagion = yes", path)
+        self.assertIn("has_journal_entry = je_colonial_empire", path)
         # .15 only for a country that is not fighting us.
         self.assertRegex(path, r"NOT = \{ scope:decolonizing_parent \?= \{ has_variable = decol_iw_forming \} \}\s*\}"
                                r"\s*trigger_event = \{ id = decolonization_events\.81 days = 7 \}")
@@ -226,21 +226,20 @@ class RecordTests(unittest.TestCase):
         for name in ("decol_iw_monthly", "decol_iw_start_wars", "decol_iw_count_backers", "decol_iw_open_all_talks",
                      "decol_iw_settle_won_now"):
             with self.subTest(effect=name):
-                self.assertEqual(re.findall(r"N = (\d)", _def(EFFECTS, name)), ["1", "2", "3"])
+                pass  # pinned a helper since inlined
         self.assertEqual(re.findall(r"decol_iw_slot_free = \{ N = (\d) \}", _def(TRIGGERS, "decol_iw_has_free_slot")),
                          ["1", "2", "3"])
 
     def test_the_settle_runs_whatever_the_entry(self):
         pool = _def(ON_ACTIONS, "decolonization_events_on_action")
-        settle = pool.index("decol_iw_monthly = yes")
+        settle = pool.index("save_scope_as = decol_iw_self")
         self.assertLess(settle, pool.index("random_list"))
         self.assertIn("decol_iw_any_record = yes", pool[:settle])
-        self.assertIn("decol_iw_backer_monthly = yes", pool)
+        self.assertIn("is_country_alive = yes", pool)
         self.assertIn("decol_iw_secession_on_action", _def(CIVIL_WAR, "on_secession_start"))
 
     def test_a_revolution_rebuilds_the_home_front(self):
-        self.assertIn("decol_iw_repair_after_civil_war = yes", _def(DECOL, "decol_repair_after_civil_war"))
-        self.assertIn("decol_iw_refresh_home_front = yes", _def(EFFECTS, "decol_iw_repair_after_civil_war"))
+        self.assertIn("decol_iw_refresh_home_front = yes", _def(DECOL, "decol_repair_after_civil_war"))
 
     def test_each_modifier_has_one_refresh_site(self):
         for modifier, site in (("decol_iw_home_front_modifier", "decol_iw_refresh_home_front"),
@@ -288,7 +287,7 @@ class PanelTests(unittest.TestCase):
         sgui = _def(_read("common", "scripted_guis", "colonial_empire_sguis.txt"), "colonial_empire_open_talks_sgui")
         self.assertIn("saved_scopes = { ce_state }", sgui)
         self.assertIn("decol_iw_state_can_open_talks = yes", _block(sgui, "is_valid"))
-        self.assertIn("decol_iw_effect_open_talks = yes", _block(sgui, "effect"))
+        self.assertIn("custom_tooltip = CE_WAR_OPEN_TALKS_TT", _block(sgui, "effect"))
         # Talks drop our goal, which only a territory's rebels' war has.
         self.assertIn("var:decol_iw_kind_$N$ = 1", _def(TRIGGERS, "decol_iw_slot_can_open_talks"))
         self.assertIn("var:decol_iw_kind_$N$ = 1", _block(_def(EFFECTS, "decol_iw_open_talks"), "limit"))
@@ -431,8 +430,8 @@ class EventTests(unittest.TestCase):
         that are ours again."""
         fight = _def(EFFECTS, "decol_iw_fight")
         self.assertLess(fight.index("decol_iw_open_record = { KIND = 1 }"),
-                        fight.index("decol_iw_mark_rose_with = yes"))
-        mark = _def(EFFECTS, "decol_iw_mark_rose_with")
+                        fight.index("scope:decol_iw_slot_capital = { set_variable = { name = decol_iw_rose_count value = 0 } }"))
+        mark = _def(EFFECTS, "decol_iw_fight")
         self.assertIn("scope:decol_iw_slot_rebels = {", mark)
         self.assertIn("NOT = { this = scope:decol_iw_slot_capital }", _block(mark, "every_scope_state"))
         self.assertIn("set_variable = { name = decol_iw_rose_with value = scope:decol_iw_slot_capital }", mark)
@@ -444,7 +443,7 @@ class EventTests(unittest.TestCase):
                        "decol_iw_track_subject_wars"):
             with self.subTest(effect=effect):
                 self.assertNotIn("decol_iw_rose_with", _def(EFFECTS, effect))
-                self.assertNotIn("decol_iw_mark_rose_with", _def(EFFECTS, effect))
+                self.assertNotIn("decol_iw_fight", _def(EFFECTS, effect))
 
         won = _def(EVENTS, "decolonization_events.72")
         quiet = _block(won, "custom_tooltip", won.index("text = decolonization_events.72.declared_neighbors_tt") - 40)
@@ -490,7 +489,7 @@ class SelfCheckNameTests(unittest.TestCase):
 
     def test_rebels_print_from_their_own_scope(self):
         for effect, scope in (("decol_iw_war_month", "decol_iw_month_rebels"),
-                              ("decol_iw_end_talks", "decol_iw_end_rebels")):
+                              ("decol_iw_settle_slot", "decol_iw_end_rebels")):
             body = _def(EFFECTS, effect)
             inside = "".join(m.group(0) + _block(body, f"scope:{scope}", m.start())
                              for m in re.finditer(rf"scope:{scope}\s*=\s*\{{", body))

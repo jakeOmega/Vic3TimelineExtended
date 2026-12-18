@@ -6,7 +6,7 @@
 Needs the game (``path_constants.base_game_path``); not in CI. Exits 0 when the count gives
 ``assimilation_cultures_config.COUNTED``'s languages, 1 with the difference when it does not.
 
-THE COUNT (docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md § The cultures). From the pops of
+THE COUNT (docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md § The cultures). From the pops of
 ``game/common/history/pops`` (every country, the decentralized nations among them) and the primary cultures of
 ``game/common/country_definitions``:
 

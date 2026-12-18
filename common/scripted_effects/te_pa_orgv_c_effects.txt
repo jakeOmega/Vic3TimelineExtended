@@ -18,14 +18,16 @@
 #   te_pa_st_cboy_until, te_pa_st_csab_until    a Boycott's and a Sabotage's end month at a concession's state, which
 #                                its Trouble reads (te_pa_cn_trouble_value); te_pa_st_cn_org_by their country
 #
-# Ledger verbs (the National organization's block, 436-449 of the verbs' 400-449, § 21.20), each a predicate after the
-# organization's name, in its country's ledger (Attack, Sabotage of infrastructure and Assassinate write slice B1's
-# 419-432):
+# Ledger verbs (the National organization's block, 436-443 of the verbs' 400-449, § 21.20; the Reform league's, slice D,
+# 444 and 445), each a predicate after the organization's name, in its country's ledger (Attack, Sabotage of
+# infrastructure and Assassinate write slice B1's 419-432):
 #   436 leads a refusal of taxes in <state>                   437 the same, its author unknown (KNOWN 0)
 #   438 sets up its own courts and tax collectors in <state>  439 the same, its author unknown (KNOWN 0)
 #   440 calls a boycott of the foreign concession in <state>
 #   441 sabotages the foreign concession in <state>           442 the same, its author unknown (KNOWN 0)
 #   443 has its parallel administration in <state> broken up by a Sweep
+#   444 calls a boycott of <firm>, which spends against the law it demands (te_pa_orgv_effects.txt's Boycott)
+#   445 leads a tax strike in <the capital> (the Reform league's Disobedience)
 # The size is the Funds spent; te_pa_l_rv_p the Trouble a Boycott adds (440) or the strength a Sabotage takes (441,
 # 442). An exposure of its network names it as the author of 437 and 439, of its armed wing 442
 # (te_pa_orgv_reveal_cell, te_pa_orgv_reveal_arm).
@@ -37,25 +39,55 @@
 # The National organization's own readings at its turn: Autonomy's band (te_pa_orgv_c_auton_read), and its Parallel
 # Administration's income where one stands.
 te_pa_orgv_c_turn = {
-	te_pa_orgv_c_auton_read = yes
-	if = {
-		limit = { te_pa_orgv_c_parallel_on = yes }
-		te_pa_orgv_c_parallel_pay = yes
-	}
-}
-
-# 307 Autonomy (§ 10.6, § 21.4): the local te_pa_orgv_af, its pressure (te_pa_p_o_auton_value), the highest band any of
-# its states reads: a people's organization in its people's homeland states by its culture's acceptance, a faith's in
-# the three incorporated states with most turmoil by its religion's; a cause's reads 0. Set first at every National
-# turn, so no reading of another's is left in it.
-te_pa_orgv_c_auton_read = {
+	# 307 Autonomy (§ 10.6, § 21.4): the local te_pa_orgv_af, its pressure (te_pa_p_o_auton_value), the highest band any of
+	# its states reads: a people's organization in its people's homeland states by its culture's acceptance, a faith's in
+	# the three incorporated states with most turmoil by its religion's (the Faith flavor's, slice E, in the three where its
+	# faith is 10% of the pops: its states); a cause's reads 0. Set first at every National turn, so no reading of another's
+	# is left in it.
 	set_local_variable = { name = te_pa_orgv_af value = 0 }
 	if = {
 		limit = { te_pa_gen_org_people = 1 }
 		owner = {
 			every_scope_state = {
 				limit = { state_region = { is_homeland = scope:te_pa_orgv_mv.culture } }
-				te_pa_orgv_c_auton_culture = yes
+				# State scope: the band its people's acceptance here reads (below 40, 60, 80), where it is above the highest so far.
+				if = {
+					limit = {
+						local_var:te_pa_orgv_af < te_pa_p_o_auton_hi
+						state_cultural_acceptance = { target = scope:te_pa_orgv_mv.culture value < 40 }
+					}
+					set_local_variable = { name = te_pa_orgv_af value = te_pa_p_o_auton_hi }
+				}
+				else_if = {
+					limit = {
+						local_var:te_pa_orgv_af < te_pa_p_o_auton_mid
+						state_cultural_acceptance = { target = scope:te_pa_orgv_mv.culture value < 60 }
+					}
+					set_local_variable = { name = te_pa_orgv_af value = te_pa_p_o_auton_mid }
+				}
+				else_if = {
+					limit = {
+						local_var:te_pa_orgv_af < te_pa_p_o_auton_lo
+						state_cultural_acceptance = { target = scope:te_pa_orgv_mv.culture value < 80 }
+					}
+					set_local_variable = { name = te_pa_orgv_af value = te_pa_p_o_auton_lo }
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_flavor = 4 }
+		owner = {
+			ordered_scope_state = {
+				limit = {
+					is_incorporated = yes
+					religion_percent_state = { target = scope:te_pa_orgv_mv.religion value >= 0.1 }
+				}
+				order_by = te_pa_orgv_st_turmoil
+				min = 0
+				max = 3
+				check_range_bounds = no
+				te_pa_orgv_c_auton_faith = yes
 			}
 		}
 	}
@@ -72,31 +104,59 @@ te_pa_orgv_c_auton_read = {
 			}
 		}
 	}
-}
-# State scope: the band its people's acceptance here reads (below 40, 60, 80), where it is above the highest so far.
-te_pa_orgv_c_auton_culture = {
+	# The colonial hooks (te_pa_ce_effects.txt): a people's organization whose people's homeland takes in a colony of its
+	# country (te_jmap_ce_colony: the Colonial Empire entry counted it this month or last) is an independence organization,
+	# marked for the quarter's reading (te_pa_ce_is_independence) until its next turn. Its people are read only as the
+	# test's value, as Autonomy's are.
 	if = {
 		limit = {
-			local_var:te_pa_orgv_af < te_pa_p_o_auton_hi
-			state_cultural_acceptance = { target = scope:te_pa_orgv_mv.culture value < 40 }
+			te_pa_gen_org_people = 1
+			owner = {
+				any_scope_state = {
+					te_jmap_ce_colony = yes
+					state_region = { is_homeland = scope:te_pa_orgv_mv.culture }
+				}
+			}
 		}
-		set_local_variable = { name = te_pa_orgv_af value = te_pa_p_o_auton_hi }
+		set_variable = { name = te_pa_ce_col_people value = 1 }
+		# Colonial step 3b: an Armed one's colonies rise first (decol_iw_rise_order reads the mark, which lapses a
+		# little after its next turn unless written again).
+		if = {
+			limit = { te_pa_v_stage >= 4 }
+			owner = {
+				every_scope_state = {
+					limit = {
+						te_jmap_ce_colony = yes
+						state_region = { is_homeland = scope:te_pa_orgv_mv.culture }
+					}
+					set_variable = { name = te_pa_ce_armed_home days = 400 }
+				}
+			}
+		}
 	}
-	else_if = {
-		limit = {
-			local_var:te_pa_orgv_af < te_pa_p_o_auton_mid
-			state_cultural_acceptance = { target = scope:te_pa_orgv_mv.culture value < 60 }
-		}
-		set_local_variable = { name = te_pa_orgv_af value = te_pa_p_o_auton_mid }
+	else = {
+		remove_variable = te_pa_ce_col_people
 	}
-	else_if = {
-		limit = {
-			local_var:te_pa_orgv_af < te_pa_p_o_auton_lo
-			state_cultural_acceptance = { target = scope:te_pa_orgv_mv.culture value < 80 }
+	if = {
+		limit = { te_pa_orgv_c_parallel_on = yes }
+		# At its turn while it stands: half a year's dues into its Funds, where the state is still its country's and still
+		# carries its mark (the quarter drops it otherwise). The mark is the state's owner field (te_pa_st_parallel_by), which
+		# every end of the modifier drops with it (the Sweep, the teardown, the state pulse at a change of hands or once it has
+		# run out): a variable is read at once where it is set, which a modifier added in the same pulse may not be. Its first
+		# half-year's comes at its setting up (te_pa_orgv_c_parallel_take), so its two years pay twice.
+		if = {
+			limit = {
+				exists = var:te_pa_org_parallel_at
+				var:te_pa_org_parallel_at = {
+					owner ?= scope:te_pa_home
+					has_variable = te_pa_st_parallel_by
+				}
+			}
+			te_pa_orgv_c_parallel_take = yes
 		}
-		set_local_variable = { name = te_pa_orgv_af value = te_pa_p_o_auton_lo }
 	}
 }
+
 te_pa_orgv_c_auton_faith = {
 	if = {
 		limit = {
@@ -125,12 +185,25 @@ te_pa_orgv_c_auton_faith = {
 # Its states (§ 21.10): the target a verb lands on
 # ---------------------------------------------------------------------------
 
-# scope:te_pa_orgv_st_tgt, the state verb V lands on (te_pa_orgv_c_tgt_<V>'s test): for a people's organization the
-# state of its people's homeland with most turmoil that passes; for a faith's or a cause's the first that passes of the
-# three incorporated states with most turmoil. None where none passes: the verb spends nothing.
+# scope:te_pa_orgv_st_tgt, the state verb V lands on (te_pa_orgv_c_tgt_<V>'s test): for the Reform league (slice D)
+# its country's capital; for a people's organization the state of its people's homeland with most turmoil that
+# passes; for the Faith flavor (slice E, § 7.5) the first that passes of the three incorporated states with most turmoil
+# where its faith is 10% of the pops; for any other faith's or a cause's the first that passes of the three incorporated
+# states with most turmoil. None where none passes: the verb spends nothing.
 te_pa_orgv_c_pick = {
 	clear_saved_scope = te_pa_orgv_st_tgt
 	if = {
+		limit = { te_pa_gen_org_arch = 4 }
+		owner = {
+			capital ?= {
+				if = {
+					limit = { te_pa_orgv_c_tgt_$V$ = yes }
+					save_scope_as = te_pa_orgv_st_tgt
+				}
+			}
+		}
+	}
+	else_if = {
 		limit = { te_pa_gen_org_people = 1 }
 		owner = {
 			ordered_scope_state = {
@@ -142,6 +215,28 @@ te_pa_orgv_c_pick = {
 				position = 0
 				check_range_bounds = no
 				save_scope_as = te_pa_orgv_st_tgt
+			}
+		}
+	}
+	else_if = {
+		limit = { te_pa_gen_org_flavor = 4 }
+		owner = {
+			ordered_scope_state = {
+				limit = {
+					is_incorporated = yes
+					religion_percent_state = { target = scope:te_pa_orgv_mv.religion value >= 0.1 }
+				}
+				order_by = te_pa_orgv_st_turmoil
+				min = 0
+				max = 3
+				check_range_bounds = no
+				if = {
+					limit = {
+						NOT = { exists = scope:te_pa_orgv_st_tgt }
+						te_pa_orgv_c_tgt_$V$ = yes
+					}
+					save_scope_as = te_pa_orgv_st_tgt
+				}
 			}
 		}
 	}
@@ -171,14 +266,18 @@ te_pa_orgv_c_pick = {
 
 # Its state with most turmoil not already refusing takes te_pa_org_disobey for a year (tax collection -15% at the open
 # body's reach, the network's at Underground: te_pa_orgv_reach_now), its last month stamped (once in two years); a
-# quarter's dues, secret at Underground. Its line (436 in the open, 437 with its author unknown while its network is
+# quarter's dues, secret while its author is unknown. Its line (436 in the open, 437 with its author unknown while its network is
 # unexposed) and a notice to a player.
 te_pa_orgv_do_disobey = {
 	te_pa_orgv_c_pick = { V = disobey }
 	if = {
 		limit = { exists = scope:te_pa_orgv_st_tgt }
+		# secret while its line hides its author (te_pa_orgv_c_line's gate, HIDDEN = cell; Actionable Secrecy)
 		if = {
-			limit = { te_pa_osa_hidden_stage = yes }
+			limit = {
+				te_pa_osa_hidden_stage = yes
+				te_pa_org_unloc_cell = yes
+			}
 			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
 		}
 		else = {
@@ -194,6 +293,27 @@ te_pa_orgv_do_disobey = {
 			set_variable = { name = te_pa_org_disobey_month value = te_history_month_index }
 			te_pa_orgv_c_line = { OPEN = 436 SECRET = 437 HIDDEN = cell }
 			te_pa_orgv_c_notice = { KNOWN = te_pa_org_disobey_known UNKNOWN = te_pa_org_disobey_unknown HIDDEN = cell }
+		}
+	}
+	clear_saved_scope = te_pa_orgv_st_tgt
+}
+# The Reform league's Disobedience (slice D, § 10.3: "Reform league (the capital)"): the same mark in its country's
+# capital, at Militant alone, so always in the open; its own line (445: a tax strike, not "its people") and notice.
+te_pa_orgv_do_disobey_rl = {
+	te_pa_orgv_c_pick = { V = disobey }
+	if = {
+		limit = { exists = scope:te_pa_orgv_st_tgt }
+		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_local_variable = { name = te_pa_orgv_sm value = te_pa_orgv_reach_now }
+			scope:te_pa_orgv_st_tgt = {
+				set_variable = { name = te_pa_st_disobey_by value = scope:te_pa_home }
+				te_pa_orgv_mark_disobey = yes
+			}
+			set_variable = { name = te_pa_org_disobey_month value = te_history_month_index }
+			te_pa_orgv_c_line = { OPEN = 445 SECRET = 445 HIDDEN = org }
+			te_pa_orgv_c_notice = { KNOWN = te_pa_org_rl_disobey UNKNOWN = te_pa_org_rl_disobey HIDDEN = org }
 		}
 	}
 	clear_saved_scope = te_pa_orgv_st_tgt
@@ -226,6 +346,8 @@ te_pa_orgv_mark_disobey = {
 	else = {
 		add_modifier = { name = te_pa_org_disobey days = 365 multiplier = 0.25 }
 	}
+	# the share of the state's taxes it withholds, for the Year in Brief's revenue lost (te_pa_brief_month)
+	te_pa_brief_tax_mark = { VAR = te_pa_st_br_disobey BASE = 0.15 }
 }
 
 # ---------------------------------------------------------------------------
@@ -233,15 +355,23 @@ te_pa_orgv_mark_disobey = {
 # ---------------------------------------------------------------------------
 
 # Its state with most turmoil takes te_pa_org_parallel for two years at its network's reach (tax collection -25%, the
-# state's bureaucracy cost +10%), the state and the end kept on its record (one at a time); a quarter's dues, secret.
+# state's bureaucracy cost +10%), the state and the end kept on its record (one at a time); a quarter's dues, secret
+# while its author is unknown.
 # Its Funds gain half a year's dues at its next turn while it stands (te_pa_orgv_c_parallel_pay); a Sweep of it ends
-# it (te_pa_orgv_c_parallel_end). Its line (438 with its network known, 439 with its author unknown) and a notice. Its
+# it (te_pa_orgv_c_parallel_break). Its line (438 with its network known, 439 with its author unknown) and a notice. Its
 # Funds gain its first half-year's dues at once (te_pa_orgv_c_parallel_take), so its two years pay twice.
 te_pa_orgv_do_parallel = {
 	te_pa_orgv_c_pick = { V = parallel }
 	if = {
 		limit = { exists = scope:te_pa_orgv_st_tgt }
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		# secret while its line hides its author (te_pa_orgv_c_line's gate, HIDDEN = cell; Actionable Secrecy)
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes te_pa_org_unloc_cell = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_local_variable = { name = te_pa_orgv_sm value = te_pa_org_reach_cell }
@@ -284,23 +414,8 @@ te_pa_orgv_mark_parallel = {
 	else = {
 		add_modifier = { name = te_pa_org_parallel days = 730 multiplier = 0.25 }
 	}
-}
-# At its turn while it stands: half a year's dues into its Funds, where the state is still its country's and still
-# carries its mark (the quarter drops it otherwise). The mark is the state's owner field (te_pa_st_parallel_by), which
-# every end of the modifier drops with it (the Sweep, the teardown, the state pulse at a change of hands or once it has
-# run out): a variable is read at once where it is set, which a modifier added in the same pulse may not be. Its first
-# half-year's comes at its setting up (te_pa_orgv_c_parallel_take), so its two years pay twice.
-te_pa_orgv_c_parallel_pay = {
-	if = {
-		limit = {
-			exists = var:te_pa_org_parallel_at
-			var:te_pa_org_parallel_at = {
-				owner ?= scope:te_pa_home
-				has_variable = te_pa_st_parallel_by
-			}
-		}
-		te_pa_orgv_c_parallel_take = yes
-	}
+	# the share of the state's taxes it withholds, for the Year in Brief's revenue lost (te_pa_brief_month)
+	te_pa_brief_tax_mark = { VAR = te_pa_st_br_parallel BASE = 0.25 }
 }
 # Half a year's dues held to the room under the Funds' cap (te_pa_orgv_c_parallel_income), into its Funds through
 # te_pa_income, source other (the state does not count it among the dues it sees, as Expropriate's take).
@@ -309,28 +424,6 @@ te_pa_orgv_c_parallel_take = {
 	if = {
 		limit = { local_var:te_pa_orgv_take > 0 }
 		te_pa_income = { AMOUNT = local_var:te_pa_orgv_take SRC = other }
-	}
-}
-# A Sweep of the organization (te_pa_osa_sweep, after its own line) breaks up its Parallel Administration: the modifier
-# off its state, the state's mark and the record's fields gone, and its line (443, the state named).
-te_pa_orgv_c_parallel_end = {
-	if = {
-		limit = { has_variable = te_pa_org_parallel_at }
-		if = {
-			limit = {
-				exists = var:te_pa_org_parallel_at
-				var:te_pa_org_parallel_at = { has_variable = te_pa_st_parallel_by }
-			}
-			var:te_pa_org_parallel_at = {
-				save_scope_as = te_pa_l_target
-				remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_parallel }
-				te_pa_drop = { VAR = te_pa_st_parallel_by }
-			}
-			te_pa_ledger_firm = { VERB = 443 }
-			clear_saved_scope = te_pa_l_target
-		}
-		remove_variable = te_pa_org_parallel_at
-		te_pa_drop = { VAR = te_pa_org_parallel_until }
 	}
 }
 
@@ -361,38 +454,53 @@ te_pa_orgv_do_boycott_cn = {
 }
 # Sabotage: Armed. A concession in its state with most turmoil that holds one and no Sabotage of the last year: the
 # stronger slot loses 20 times the armed wing's reach (never below 0: one at 0 is abandoned at its quarter), and
-# Trouble +20 for a year (te_pa_st_csab_until); a quarter's dues, secret; its attack's month (Political Violence, § 9.3).
+# Trouble +20 for a year (te_pa_st_csab_until); a quarter's dues, secret while its author is unknown; its attack's month
+# (Political Violence, § 9.3).
 # Its line (441 with its wing known, 442 with its author unknown) and a notice.
 te_pa_orgv_do_sabotage_cn = {
 	te_pa_orgv_c_pick = { V = sabotage_cn }
 	if = {
 		limit = { exists = scope:te_pa_orgv_st_tgt }
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		# secret while its line hides its author (te_pa_orgv_c_line's gate, HIDDEN = arm), else pressing a rival's
+		# holding (Actionable Secrecy)
+		if = {
+			limit = { te_pa_osa_hidden_stage = yes te_pa_org_unloc_arm = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = rival }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
-			set_local_variable = { name = te_pa_orgv_cut value = te_pa_orgv_c_csab_cut_value }
-			scope:te_pa_orgv_st_tgt = {
-				if = {
-					limit = {
-						te_pa_orgv_c_cn_on = { N = 1 }
-						te_pa_orgv_c_cn_str_1 >= te_pa_orgv_c_cn_str_2
-					}
-					te_pa_orgv_c_cn_cut = { N = 1 }
-				}
-				else_if = {
-					limit = { te_pa_orgv_c_cn_on = { N = 2 } }
-					te_pa_orgv_c_cn_cut = { N = 2 }
-				}
-				set_variable = { name = te_pa_st_csab_until value = te_pa_orgv_c_cn_end }
-				set_variable = { name = te_pa_st_cn_org_by value = scope:te_pa_home }
-			}
+			te_pa_orgv_c_cn_strike = yes
 			set_variable = { name = te_pa_org_attack_month value = te_history_month_index }
-			te_pa_orgv_c_line = { OPEN = 441 SECRET = 442 HIDDEN = arm }
-			scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rv_p value = local_var:te_pa_orgv_cut } }
 			te_pa_orgv_c_notice = { KNOWN = te_pa_org_csab_known UNKNOWN = te_pa_org_csab_unknown HIDDEN = arm }
 		}
 	}
 	clear_saved_scope = te_pa_orgv_st_tgt
+}
+# The strike at a concession, its Funds spent (the Sabotage's, and the Faith flavor's reach at an Attack, slice E,
+# te_pa_orgv_hit_state): the stronger slot at scope:te_pa_orgv_st_tgt loses the cut (local te_pa_orgv_cut), the state
+# takes the Sabotage's year of Trouble, and the line (441 or 442) records the strength taken.
+te_pa_orgv_c_cn_strike = {
+	set_local_variable = { name = te_pa_orgv_cut value = te_pa_orgv_c_csab_cut_value }
+	scope:te_pa_orgv_st_tgt = {
+		if = {
+			limit = {
+				te_pa_orgv_c_cn_on = { N = 1 }
+				te_pa_orgv_c_cn_str_1 >= te_pa_orgv_c_cn_str_2
+			}
+			te_pa_orgv_c_cn_cut = { N = 1 }
+		}
+		else_if = {
+			limit = { te_pa_orgv_c_cn_on = { N = 2 } }
+			te_pa_orgv_c_cn_cut = { N = 2 }
+		}
+		set_variable = { name = te_pa_st_csab_until value = te_pa_orgv_c_cn_end }
+		set_variable = { name = te_pa_st_cn_org_by value = scope:te_pa_home }
+	}
+	te_pa_orgv_c_line = { OPEN = 441 SECRET = 442 HIDDEN = arm }
+	scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rv_p value = local_var:te_pa_orgv_cut } }
 }
 # State scope: slot N's strength less the cut (local te_pa_orgv_cut), never below 0.
 te_pa_orgv_c_cn_cut = {
@@ -411,8 +519,8 @@ te_pa_orgv_c_cn_cut = {
 # ---------------------------------------------------------------------------
 
 # A verb's line at its target state (scope:te_pa_orgv_st_tgt), the Funds spent its size: SECRET with its author unknown
-# where it acts in secret (Underground or Armed) and its holding HIDDEN (cell or arm) is unexposed, else OPEN; the line
-# left as scope:te_pa_l_new.
+# where it acts in secret (Underground or Armed) and its holding HIDDEN (cell or arm) is Unlocated, the sole suspect
+# marked, else OPEN; the line left as scope:te_pa_l_new.
 te_pa_orgv_c_line = {
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_orgv_st_tgt = { save_scope_as = te_pa_l_target }
@@ -420,9 +528,10 @@ te_pa_orgv_c_line = {
 	if = {
 		limit = {
 			te_pa_osa_hidden_stage = yes
-			te_pa_st_hidden_$HIDDEN$ = yes
+			te_pa_org_unloc_$HIDDEN$ = yes
 		}
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = $SECRET$ KNOWN = 0 } }
+		te_pa_org_suspect_line = { H = $HIDDEN$ }
 	}
 	else = {
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = $OPEN$ KNOWN = 1 } }
@@ -444,35 +553,6 @@ te_pa_orgv_c_notice = {
 # Keeping: the quarter, the state pulse, the rule's return and its teardown
 # ---------------------------------------------------------------------------
 
-# Movement scope, te_pa_org_quarter: its Parallel Administration's state let go once its two years are past, the state
-# gone or another's, or its mark gone (te_pa_st_parallel_by: a Sweep, the rule switched off, the state pulse's end at a
-# change of hands);
-# its end stamped now where it ended early, so the next may be set up.
-te_pa_orgv_c_quarter = {
-	if = {
-		limit = {
-			has_variable = te_pa_org_parallel_at
-			OR = {
-				te_pa_orgv_c_v_parallel <= te_history_month_index
-				NOT = { exists = var:te_pa_org_parallel_at }
-				AND = {
-					exists = var:te_pa_org_parallel_at
-					var:te_pa_org_parallel_at = {
-						OR = {
-							NOT = { owner ?= scope:te_pa_home }
-							NOT = { has_variable = te_pa_st_parallel_by }
-						}
-					}
-				}
-			}
-		}
-		remove_variable = te_pa_org_parallel_at
-		if = {
-			limit = { te_pa_orgv_c_v_parallel > te_history_month_index }
-			set_variable = { name = te_pa_org_parallel_until value = te_history_month_index }
-		}
-	}
-}
 # State scope, te_pa_state_monthly where a mark of slice C's is kept: Disobedience's and Parallel Administration's end
 # where the state is no longer the marking country's (te_pa_orgv_mark_end, slice B1's), and their owner fields go once
 # the timed modifier has run out by itself; a concession's Boycott and Sabotage marks go once both are past or the state
@@ -508,26 +588,41 @@ te_pa_orgv_c_cn_mark_drop = {
 	te_pa_drop = { VAR = te_pa_st_cboy_until }
 	te_pa_drop = { VAR = te_pa_st_csab_until }
 }
-# State scope, te_pa_orgv_state_resume (the rule on again): a concession's Boycott and Sabotage marks move on by the
-# months the rule was off.
-te_pa_orgv_c_state_resume = {
-	te_pa_month_shift_state = { VAR = te_pa_st_cboy_until }
-	te_pa_month_shift_state = { VAR = te_pa_st_csab_until }
-}
-# Country scope, te_pa_orgv_teardown (the rule switched off): Disobedience's and Parallel Administration's modifiers go,
-# not given back, with their owner fields (an organization's record lets its Parallel Administration go at its quarter
-# back). A concession's Boycott and Sabotage marks keep their months (te_pa_orgv_c_state_resume moves them).
-te_pa_orgv_c_teardown = {
-	every_scope_state = {
+
+# ---------------------------------------------------------------------------
+# Colonial step 3b: an Armed independence organization and the war of independence (te_pa_ce_effects.txt's
+# header has the rest of the colonial hooks)
+# ---------------------------------------------------------------------------
+# On the organization (ORG_RECORD_LASTING, mirrored, as te_pa_org_cw is):
+#   te_pa_ce_iw_rebels   the rebels whose war it joined, while it fights beside them (with te_pa_org_cw 1, which freezes
+#                        its stage and pauses its upkeep and buying, as in its movement's uprising)
+# On the rebels: te_pa_ce_iw_wing, the joined organizations' armed wings (te_pa_ce_iw_wing_part each), which their
+# te_pa_ce_iw_wing_modifier reads at decol_iw_refresh_fighters (its one refresh site); decol_iw_clear_slot drops both.
+
+# Political movement scope, as above: record N's rebels, alive, of its people, and it not joined yet.
+te_pa_orgv_c_iw_join = {
+	if = {
 		limit = {
-			OR = {
-				has_variable = te_pa_st_disobey_by
-				has_variable = te_pa_st_parallel_by
+			NOT = { has_variable = te_pa_ce_iw_rebels }
+			scope:te_pa_home = {
+				var:decol_iw_rebels_$N$ ?= {
+					is_country_alive = yes
+					country_has_primary_culture = scope:te_pa_org_mv.culture
+				}
 			}
 		}
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_disobey }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_parallel }
-		te_pa_drop = { VAR = te_pa_st_disobey_by }
-		te_pa_drop = { VAR = te_pa_st_parallel_by }
+		set_variable = { name = te_pa_ce_iw_rebels value = scope:te_pa_home.var:decol_iw_rebels_$N$ }
+		set_variable = { name = te_pa_org_cw value = 1 }
+		save_scope_value_as = { name = te_pa_ce_iw_w value = te_pa_ce_iw_wing_part }
+		var:te_pa_ce_iw_rebels = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_ce_iw_wing } }
+				set_variable = { name = te_pa_ce_iw_wing value = 0 }
+			}
+			change_variable = { name = te_pa_ce_iw_wing add = scope:te_pa_ce_iw_w }
+		}
+		te_pa_ledger_firm = { VERB = 446 }
+		te_pa_row_sync = yes
 	}
 }
+

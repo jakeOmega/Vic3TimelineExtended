@@ -199,20 +199,6 @@ sr_cf_fill_slot = {
 	change_variable = { name = sr_cf_in_flight add = 1 }
 }
 
-sr_cf_clear_slot = {
-	if = { limit = { has_variable = sr_cf_$N$_site } remove_variable = sr_cf_$N$_site }
-	if = { limit = { has_variable = sr_cf_$N$_depart } remove_variable = sr_cf_$N$_depart }
-	if = { limit = { has_variable = sr_cf_$N$_arrive } remove_variable = sr_cf_$N$_arrive }
-	if = {
-		limit = { has_variable = sr_cf_in_flight }
-		change_variable = { name = sr_cf_in_flight subtract = 1 }
-		if = {
-			limit = { var:sr_cf_in_flight <= 0 }
-			remove_variable = sr_cf_in_flight
-		}
-	}
-}
-
 # ---- Arrival (the global monthly step) ---------------------------------------------
 # Global scope (no ROOT), simple and full: every fleet whose month has come
 # lands, before the per-world step; then every world's inbound record is
@@ -262,14 +248,48 @@ sr_cf_arrive_slot = {
 				}
 			}
 		}
-		sr_cf_clear_slot = { N = $N$ }
-		sr_cf_arrival_self_check = yes
+		if = { limit = { has_variable = sr_cf_$N$_site } remove_variable = sr_cf_$N$_site }
+		if = { limit = { has_variable = sr_cf_$N$_depart } remove_variable = sr_cf_$N$_depart }
+		if = { limit = { has_variable = sr_cf_$N$_arrive } remove_variable = sr_cf_$N$_arrive }
+		if = {
+			limit = { has_variable = sr_cf_in_flight }
+			change_variable = { name = sr_cf_in_flight subtract = 1 }
+			if = {
+				limit = { var:sr_cf_in_flight <= 0 }
+				remove_variable = sr_cf_in_flight
+			}
+		}
+		# Country scope, from sr_cf_arrive_slot with local_var:sr_cf_late (months
+		# past its arrival month) and local_var:sr_cf_flown (months since it left).
+		# OK once a game, on the first fleet that lands in its month: the months it
+		# flew, against the transit the table gave it at departure. BROKEN once a
+		# game if a fleet lands two or more months late (the step missed it). The
+		# figures go through globals: a debug line reads no local variable.
+		set_global_variable = { name = sr_cf_log_site_now value = local_var:sr_cf_site_now }
+		set_global_variable = { name = sr_cf_log_flown_now value = local_var:sr_cf_flown }
+		set_global_variable = { name = sr_cf_log_late_now value = local_var:sr_cf_late }
+		if = {
+			limit = {
+				local_var:sr_cf_late >= 2
+				NOT = { has_global_variable = sr_cf_arrival_broken_logged }
+			}
+			set_global_variable = { name = sr_cf_arrival_broken_logged value = yes }
+			debug_log = "TE_SELF_CHECK BROKEN colony_fleet_arrival world=[GetGlobalVariable('sr_cf_log_site_now').GetValue|0] late=[GetGlobalVariable('sr_cf_log_late_now').GetValue|0] flown=[GetGlobalVariable('sr_cf_log_flown_now').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a colony fleet landed months after its arrival month: the global step missed it; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = {
+				local_var:sr_cf_late < 1
+				NOT = { has_global_variable = sr_cf_arrival_ok_logged }
+			}
+			set_global_variable = { name = sr_cf_arrival_ok_logged value = yes }
+			debug_log = "TE_SELF_CHECK OK colony_fleet_arrival world=[GetGlobalVariable('sr_cf_log_site_now').GetValue|0] flown=[GetGlobalVariable('sr_cf_log_flown_now').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a colony fleet landed in its arrival month; flown should be the transit its drive bought: docs/engine/launch_windows_report.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 		sr_cf_arrive_by_index = yes
 	}
 }
 
 # Country scope: the world THIS founded on landing (sr_cf_arrive_<key>, after
-# sr_site_found_<key>). The first-colony charter, as the draw's trailer has
+# sr_site_found). The first-colony charter, as the draw's trailer has
 # it; the stage; every player's Solar System rows.
 sr_cf_after_found = {
 	if = {
@@ -387,33 +407,6 @@ sr_cf_note_slot = {
 }
 
 # ---- Self-check: colony_fleet_arrival (design § 12) ---------------------------------
-# Country scope, from sr_cf_arrive_slot with local_var:sr_cf_late (months
-# past its arrival month) and local_var:sr_cf_flown (months since it left).
-# OK once a game, on the first fleet that lands in its month: the months it
-# flew, against the transit the table gave it at departure. BROKEN once a
-# game if a fleet lands two or more months late (the step missed it). The
-# figures go through globals: a debug line reads no local variable.
-sr_cf_arrival_self_check = {
-	set_global_variable = { name = sr_cf_log_site_now value = local_var:sr_cf_site_now }
-	set_global_variable = { name = sr_cf_log_flown_now value = local_var:sr_cf_flown }
-	set_global_variable = { name = sr_cf_log_late_now value = local_var:sr_cf_late }
-	if = {
-		limit = {
-			local_var:sr_cf_late >= 2
-			NOT = { has_global_variable = sr_cf_arrival_broken_logged }
-		}
-		set_global_variable = { name = sr_cf_arrival_broken_logged value = yes }
-		debug_log = "TE_SELF_CHECK BROKEN colony_fleet_arrival world=[GetGlobalVariable('sr_cf_log_site_now').GetValue|0] late=[GetGlobalVariable('sr_cf_log_late_now').GetValue|0] flown=[GetGlobalVariable('sr_cf_log_flown_now').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a colony fleet landed months after its arrival month: the global step missed it; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-	else_if = {
-		limit = {
-			local_var:sr_cf_late < 1
-			NOT = { has_global_variable = sr_cf_arrival_ok_logged }
-		}
-		set_global_variable = { name = sr_cf_arrival_ok_logged value = yes }
-		debug_log = "TE_SELF_CHECK OK colony_fleet_arrival world=[GetGlobalVariable('sr_cf_log_site_now').GetValue|0] flown=[GetGlobalVariable('sr_cf_log_flown_now').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a colony fleet landed in its arrival month; flown should be the transit its drive bought: docs/engine/launch_windows_report.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-}
 
 # ---- The stage after a claim ------------------------------------------------------
 # Any scope. Races only steps the stage when its worlds are all claimed (the

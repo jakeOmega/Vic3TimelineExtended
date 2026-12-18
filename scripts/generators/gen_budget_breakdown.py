@@ -51,7 +51,7 @@ SOURCES = {
         # The security state built after a terrorist attack
         # (society_technology_events.11) is the intelligence ministry's work.
         "covert": ("Covert Actions", ("covert_operation_funding_cost", "ste_terror_security_state_cost")),
-        "culture": ("Cultural Hegemony", ("ch_cultural_program_funding_cost", "ch_world_exposition_cost")),
+        "culture": ("Cultural Hegemony", ("ch_cultural_program_funding_cost", "ch_world_exposition_cost", "ch_sponsor_orgs_cost")),
         # Support Colonial Empire's upkeep (decol_support_modifiers.txt) is an
         # overlord's colonial spending beside its own programmes'.
         "colonial": ("Colonial Development", ("colonial_development_investment_expense_modifier",
@@ -98,6 +98,10 @@ SOURCES = {
             # (Private Actors, the Concessions track's C3), one line for all.
             "te_pa_cn_host_privileges",
         )),
+        # The upkeep of the grants the government holds out to private actors
+        # (Private Actors, the privileges spec § 5.1), a line of its own beside
+        # the concessions' subsidies.
+        "privileges": ("Privileges", ("te_pa_pv_exp",)),
     },
     "income": {
         "un": ("United Nations", ("un_dev_fund_treasury_grant_modifier",)),

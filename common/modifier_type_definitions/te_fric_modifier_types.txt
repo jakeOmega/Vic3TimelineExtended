@@ -1,0 +1,12 @@
+﻿# Cultural Friction (docs/systems/mod_systems/cultural_friction.md): script-only types its arithmetic reads.
+
+# Added to the heritage part's era factor (te_fric_heritage_factor, 1 less 0.25 at each of the two social
+# technologies, held to 0 or more): how much a newcomer's heritage counts toward their distance from the primary
+# cultures. Negative makes friction less about heritage. Cultural Plurality carries -0.25 at every tier (the owner,
+# 2026-12-07); anything else that should lower the weight of heritage can carry it too.
+country_friction_heritage_weight_add = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}

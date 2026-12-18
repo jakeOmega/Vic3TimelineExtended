@@ -139,13 +139,13 @@
   "en": "Antimatter Facility Construction Site",
   "es": "Instalación de antimateria en construcción"
  },
- "building_antimatter_sub_any_slot_tt": {
-  "en": "An [concept_antimatter_facility] slot that no built Antimatter Engine or Antimatter Warhead Plant takes: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! free across the country once levels [concept_under_construction] count as taken",
-  "es": "Una plaza de [concept_antimatter_facility|l] que no ocupa ningún Motor de antimateria ni Planta de ojivas de antimateria construidos: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! libres en todo el país una vez que los niveles [concept_under_construction|l] se cuentan como ocupados"
+ "building_antimatter_facility_throughput_add": {
+  "en": "Antimatter Containment Facility [concept_throughput]",
+  "es": "[concept_throughput] de la instalación de contención de antimateria"
  },
- "building_antimatter_sub_slots_tt": {
-  "en": "A free [concept_antimatter_facility] slot: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! free across the country (levels [concept_under_construction] count as taken)",
-  "es": "Un espacio libre de [concept_antimatter_facility|l]: #v [GetPlayer.MakeScope.ScriptValue('antimatter_sub_building_slots_remaining')|0]#! libres en todo el país (los niveles [concept_under_construction|l] cuentan como ocupados)"
+ "building_antimatter_facility_throughput_add_desc": {
+  "en": "A bonus or penalty to both input and output of Antimatter Containment Facility buildings",
+  "es": "Una bonificación o penalización tanto a los insumos como a la producción de los edificios Instalación de contención de antimateria"
  },
  "building_antimatter_warhead_plant": {
   "en": "Antimatter Warhead Plant",
@@ -928,16 +928,16 @@
   "es": "Gran monumento"
  },
  "building_grand_monument_desc": {
-  "en": "A monument a government raises to what it stands for: its crown, its republic, its revolution, its leader, its faith or the nation. It is built as a $building_grand_monument_site$ and finished when dedicated, at the [concept_grandeur] of the levels built. It lends prestige, and legitimacy and the favor of like-minded interest groups while what it honors still stands. When that falls, the next government must decide what to do with it. See the Grand Monuments tab of the Timeline Extended window.",
-  "es": "Un monumento que un gobierno levanta a aquello que representa: su corona, su república, su revolución, su líder, su fe o la nación. Se construye como $building_grand_monument_site$ y se termina al inaugurarse, con la [concept_grandeur|l] de los niveles construidos. Aporta prestigio, además de legitimidad y el favor de los grupos de interés afines, mientras siga en pie aquello a lo que rinde homenaje. Cuando eso cae, el siguiente gobierno debe decidir qué hacer con él. Consulta la pestaña Grandes monumentos de la ventana de Timeline Extended."
+  "en": "A monument a government raises to what the government stands for: its crown, republic, revolution, leader, faith or the nation. The monument is built as a $building_grand_monument_site$ and finished when dedicated, at the [concept_grandeur] of the levels built. The monument lends prestige, and lends legitimacy and the favor of like-minded interest groups while what it honors still stands. When that falls, the next government must decide what to do with the monument. See the Grand Monuments tab of the Timeline Extended window.",
+  "es": "Un monumento que un gobierno levanta a aquello que representa: su corona, su república, su revolución, su líder, su fe o la nación. El monumento se construye como $building_grand_monument_site$ y se termina al inaugurarse, con la [concept_grandeur|l] de los niveles construidos. Aporta prestigio, y también legitimidad y el favor de los grupos de interés afines, mientras siga en pie aquello a lo que rinde homenaje. Cuando eso cae, el siguiente gobierno debe decidir qué hacer con el monumento. Consulta la pestaña Grandes monumentos de la ventana de Timeline Extended."
  },
  "building_grand_monument_site": {
   "en": "Grand Monument (Under Construction)",
   "es": "Gran monumento (en construcción)"
  },
  "building_grand_monument_site_desc": {
-  "en": "A Grand Monument being built. Each level adds to the monument it will be; it has no effects until it is dedicated, from its card in the state view or the Grand Monuments tab, once nothing more is being built here. The dedication finishes the monument at the levels built.",
-  "es": "Un Gran monumento en construcción. Cada nivel suma al monumento que llegará a ser; no tiene efectos hasta que se inaugura, desde su tarjeta en la vista del Estado o desde la pestaña Grandes monumentos, una vez que ya no se construye nada más aquí. La inauguración termina el monumento con los niveles construidos."
+  "en": "A Grand Monument being built. Each level adds to the monument the site will become. The site has no effects until it is dedicated. Dedication happens from its card in the state view or the Grand Monuments tab, once nothing more is being built here. The dedication finishes the monument at the levels built.",
+  "es": "Un Gran monumento en construcción. Cada nivel suma al monumento en que se convertirá el solar. El solar no tiene efectos hasta que se inaugura. La inauguración se hace desde su tarjeta en la vista del estado o desde la pestaña Grandes monumentos, una vez que ya no se construye nada más aquí. La inauguración termina el monumento con los niveles construidos."
  },
  "building_graphite_mine": {
   "en": "Graphite Mine",
@@ -960,16 +960,16 @@
   "es": "Interconector submarino HVDC"
  },
  "building_grid_hvdc_interconnector_desc": {
-  "en": "Lays a high-voltage direct-current cable across the sea from this state's $building_grid_transfer_station$. It joins the station's [concept_power_grid] to that of any station with a cable of its own within reach, counted in [Concept('concept_sea_node', '$concept_sea_nodes|q$')] by its $building_grid_undersea_cable_range_add$: one of ours, or one of a country we have a $grid_interconnection_agreement$ with or share a [concept_power_bloc] with that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V. Two cables join when either one's range reaches the other. Needs a $building_grid_transfer_station$ in the state, and joins nothing without one. One per state, on a coast.",
-  "es": "Tiende un cable de corriente continua de alta tensión a través del mar desde la $building_grid_transfer_station$ de este estado. Une la [concept_power_grid|l] de la estación con la de cualquier estación que tenga un cable propio a su alcance, medido en [Concept('concept_sea_node', '$concept_sea_nodes|q$')|l] por su $building_grid_undersea_cable_range_add$: una nuestra o una de un país con el que tengamos un $grid_interconnection_agreement$ o con el que compartamos un [concept_power_bloc|l] que tenga $principle_group_market_unification$ o $principle_group_internal_trade$ IV o V. Dos cables se unen cuando el alcance de cualquiera de los dos llega al otro. Necesita una $building_grid_transfer_station$ en el estado, y sin ella no une nada. Uno por estado, en la costa."
+  "en": "Lays a high-voltage direct-current cable across the sea from this state's $building_grid_transfer_station$. The cable joins the station's [concept_power_grid] to that of any other station with a cable of its own within reach. Reach is counted in [Concept('concept_sea_node', '$concept_sea_nodes|q$')] by the cable's $building_grid_undersea_cable_range_add$. The other station is one of ours or a foreign country's. A foreign country's station counts if we have a $grid_interconnection_agreement$ with that country. It also counts if we share a [concept_power_bloc] with that country and the bloc holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V. Two cables join when either one's range reaches the other. The cable needs a $building_grid_transfer_station$ in the state and joins nothing without one. One per state, on a coast.",
+  "es": "Tiende un cable de corriente continua de alta tensión a través del mar desde la $building_grid_transfer_station$ de este estado. El cable une la [concept_power_grid|l] de la estación con la de cualquier otra estación que tenga un cable propio a su alcance. El alcance se mide en [Concept('concept_sea_node', '$concept_sea_nodes|q$')|l] por el $building_grid_undersea_cable_range_add$ del cable. La otra estación puede ser nuestra o de un país extranjero. La estación de un país extranjero cuenta si tenemos un $grid_interconnection_agreement$ con ese país. También cuenta si compartimos un [concept_power_bloc|l] con ese país y el bloque tiene $principle_group_market_unification$ o $principle_group_internal_trade$ IV o V. Dos cables se unen cuando el alcance de cualquiera de los dos llega al otro. El cable necesita una $building_grid_transfer_station$ en el estado y, sin ella, no une nada. Uno por estado, en la costa."
  },
  "building_grid_transfer_station": {
   "en": "Grid Transfer Station",
   "es": "Estación de transferencia de red"
  },
  "building_grid_transfer_station_desc": {
-  "en": "Joins this state to its [concept_power_grid]: our other stations in the same [concept_market_area], and the stations they reach by undersea cable ($building_grid_hvdc_interconnector$) or through a $grid_interconnection_agreement$ or a [concept_power_bloc] that joins its members' grids. Each month the grid moves $electricity$ from states where it is cheap to states where it is expensive, until it sells at one price where it is sent and at that price over the #b Grid Transmission Efficiency#! where it is received. A station that sends $electricity$ is paid for it in @grid_power! $grid_power$ and one that receives pays in $grid_power$, each at the grid's price, so a station about covers what its goods cost. Some power is lost on the way. A grid takes out what it puts in. One per state. Our first station in a market area can go in any of our states there; every later one must border a state of ours that has one. Always subsidized.",
-  "es": "Conecta este Estado con su [concept_power_grid|l]: nuestras demás estaciones en la misma [concept_market_area|l] y las estaciones a las que llegan por cable submarino ($building_grid_hvdc_interconnector$), mediante un $grid_interconnection_agreement$ o a través de un [concept_power_bloc|l] que una las redes de sus miembros. Cada mes la red traslada $electricity$ de los Estados donde es barata a los Estados donde es cara, hasta que se vende a un mismo precio donde se envía y a ese precio dividido entre la #b Eficiencia de transmisión de la red#! donde se recibe. Una estación que envía $electricity$ cobra por ella en @grid_power! $grid_power$ y una que recibe paga en $grid_power$, cada una al precio de la red, de modo que una estación cubre más o menos lo que cuestan sus bienes. Se pierde algo de energía por el camino. Una red no saca más de lo que mete. Una por Estado. Nuestra primera estación en un área de mercado puede ir en cualquiera de nuestros Estados de allí; cada una de las siguientes debe limitar con un Estado nuestro que ya tenga una. Siempre subvencionada."
+  "en": "Joins this state to its [concept_power_grid]. The grid holds our other stations in the same [concept_market_area], and the stations they reach by undersea cable ($building_grid_hvdc_interconnector$), through a $grid_interconnection_agreement$, or through a [concept_power_bloc] that joins its members' grids. Each month the grid moves $electricity$ from states where it is cheap to states where it is expensive. The moving stops when $electricity$ sells at one price where it is sent, and at that price divided by the #b Grid Transmission Efficiency#! where it is received. A station that sends $electricity$ is paid for it in @grid_power! $grid_power$. A station that receives pays in $grid_power$. Each trades at the grid's price, so a station about covers what its goods cost. Some power is lost on the way. Otherwise the grid's receiving stations take out just what its sending stations put in. One per state. Our first station in a market area can go in any of our states there. Every later one must border a state of ours that has one. Always subsidized.",
+  "es": "Conecta este estado con su [concept_power_grid|l]. La red incluye nuestras demás estaciones en la misma [concept_market_area|l] y las estaciones a las que llegan por cable submarino ($building_grid_hvdc_interconnector$), mediante un $grid_interconnection_agreement$ o a través de un [concept_power_bloc|l] que una las redes de sus miembros. Cada mes la red traslada $electricity$ de los estados donde es barata a los estados donde es cara. El traslado se detiene cuando la $electricity$ se vende a un mismo precio donde se envía y a ese precio dividido entre la #b Eficiencia de transmisión de la red#! donde se recibe. Una estación que envía $electricity$ cobra por ella en @grid_power! $grid_power$. Una estación que recibe paga en $grid_power$. Cada una comercia al precio de la red, de modo que una estación cubre más o menos lo que cuestan sus bienes. Se pierde algo de energía por el camino. Por lo demás, las estaciones receptoras de la red sacan justo lo que meten las emisoras. Una por estado. Nuestra primera estación en un área de mercado puede ir en cualquiera de nuestros estados de allí. Cada una de las siguientes debe limitar con un estado nuestro que ya tenga una. Siempre subvencionada."
  },
  "building_grid_undersea_cable_range_add": {
   "en": "Undersea Cable Range",
@@ -1108,8 +1108,8 @@
   "es": "Casa de agencia Guthrie Singapur"
  },
  "building_guthrie_singapore_agency_desc": {
-  "en": "The Singapore head office of Guthrie & Co., founded in 1821 and the oldest of the Straits agency houses, which traded British cloth and machinery for the produce of the region and went on to manage plantation estates across Malaya.",
-  "es": "La sede de Guthrie & Co. en Singapur, fundada en 1821 y la más antigua de las agencias comerciales de los Estrechos, que cambiaba tejidos y maquinaria británicos por los productos de la región y acabó administrando plantaciones por toda Malaya."
+  "en": "The Singapore head office of Guthrie & Co., founded in 1821 and the oldest of the Straits agency houses. The firm traded British cloth and machinery for the produce of the region and went on to manage plantation estates across Malaya.",
+  "es": "La sede de Guthrie & Co. en Singapur, fundada en 1821 y la más antigua de las agencias comerciales de los Estrechos. La empresa cambiaba tejidos y maquinaria británicos por los productos de la región y acabó administrando plantaciones por toda Malaya."
  },
  "building_gwr_swindon_works": {
   "en": "GWR Swindon Works",
@@ -1660,8 +1660,8 @@
   "es": "Batería tierra-órbita"
  },
  "building_orbital_defense_battery_desc": {
-  "en": "Interceptor silos, and later lasers, aimed at the sky over our own territory. Each level fires on every enemy fleet in Earth orbit every month, by its production method, from states we control. Ground lasers also sweep small debris out of low orbit while we are at peace.",
-  "es": "Silos de interceptores y, más adelante, láseres, apuntados al cielo sobre nuestro propio territorio. Cada nivel dispara cada mes contra todas las flotas enemigas en órbita terrestre, según su método de producción, desde Estados que controlamos. Los láseres terrestres también barren los restos pequeños de la órbita baja mientras estemos en paz."
+  "en": "Interceptor silos, and later lasers, aimed at the sky over our own territory. One battery can stand in each state. Each fires on every enemy fleet in Earth orbit every month, by its production method, from states we control. Ground lasers also sweep small debris out of low orbit while we are at peace. Either method adds to its state's defense against a [concept_nuclear_strike], scaled by staffing.",
+  "es": "Silos de interceptores y, más adelante, láseres, apuntados al cielo sobre nuestro propio territorio. Cada estado puede tener una batería. Cada una dispara cada mes contra todas las flotas enemigas en órbita terrestre, según su método de producción, desde estados que controlamos. Los láseres terrestres también barren los restos pequeños de la órbita baja mientras estemos en paz. Cualquiera de los dos métodos refuerza la defensa de su estado contra un [concept_nuclear_strike|l], en proporción al personal."
  },
  "building_orient_express_sirkeci_terminal": {
   "en": "Orient Express Sirkeci Terminal",
@@ -1872,8 +1872,8 @@
   "es": "Autoridad de asentamiento"
  },
  "building_resettlement_colony_desc": {
-  "en": "A [concept_internal_resettlement] office that recruits settlers across the country and brings them to this frontier. Its program decides who is recruited and how; its settlement plan decides what they build here. It can be founded only on an open frontier and closes when the region fills up; its build requirements show the numbers.",
-  "es": "Una oficina de [concept_internal_resettlement|l] que recluta colonos por todo el país y los lleva a esta frontera. Su programa decide a quién se recluta y cómo; su plan de asentamiento decide qué construyen aquí. Solo puede fundarse en una frontera abierta y se cierra cuando la región se llena; sus requisitos de construcción muestran las cifras."
+  "en": "A [concept_internal_resettlement] office that recruits settlers across the country and brings them to this frontier. Its program decides who is recruited and how. Its settlement plan decides what they build here. It can be founded only on an open frontier and closes when the region fills up. Its build requirements show the numbers.",
+  "es": "Una oficina de [concept_internal_resettlement|l] que recluta colonos por todo el país y los lleva a esta frontera. Su programa decide a quién se recluta y cómo. Su plan de asentamiento decide qué construyen aquí. Solo puede fundarse en una frontera abierta y se cierra cuando la región se llena. Sus requisitos de construcción muestran las cifras."
  },
  "building_resettlement_transit_deaths_add": {
   "en": "Died in transit last month",
@@ -2008,8 +2008,8 @@
   "es": "Minas de carbón SFCT Hòn Gai"
  },
  "building_sfct_hon_gai_collieries_desc": {
-  "en": "The anthracite pits of the Hòn Gai concession on Hạ Long Bay, worked by the Société française des charbonnages du Tonkin from 1889 and linked by rail to the company's own coaling port.",
-  "es": "Las minas de antracita de la concesión de Hòn Gai, en la bahía de Ha Long, explotadas por la Société française des charbonnages du Tonkin desde 1889 y unidas por ferrocarril al puerto carbonero de la propia empresa."
+  "en": "The anthracite pits of the Hòn Gai concession on Hạ Long Bay. The Société française des charbonnages du Tonkin worked them from 1889 and linked them by rail to the company's own coaling port.",
+  "es": "Las minas de antracita de la concesión de Hòn Gai, en la bahía de Hạ Long. La Société française des charbonnages du Tonkin las explotó desde 1889 y las unió por ferrocarril al puerto carbonero de la propia empresa."
  },
  "building_shell_pernis_refinery": {
   "en": "Shell Pernis Refinery",
@@ -2520,8 +2520,8 @@
   "es": "Centro de reserva estratégica"
  },
  "building_strategic_reserve_hub_desc": {
-  "en": "A national stockpile facility for grain, ammunition, oil, small arms, artillery, aeroplanes, tanks, chemicals, and conductive metals. Each level provides +5000 capacity per reserve good and lets each good move up to 1000 units a week into or out of the reserve, set separately for each good on the Reserve tab of the Market panel. It cannot be demolished and always stands in the capital: if the capital moves, the hub is rebuilt there for free. A foreign power that takes its state destroys it.",
-  "es": "Una instalación nacional de reservas de grano, munición, petróleo, armas pequeñas, artillería, aviones, tanques, productos químicos y metales conductores. Cada nivel aporta +5000 de capacidad por bien de reserva y permite que cada bien entre en la reserva o salga de ella hasta 1000 unidades a la semana, ajustadas por separado para cada bien en la pestaña Reserva del panel Mercado. No se puede demoler y siempre se encuentra en la capital: si la capital cambia, el centro se reconstruye allí gratis. Una potencia extranjera que tome el Estado donde se encuentra lo destruye."
+  "en": "A national stockpile facility for grain, ammunition, oil, small arms, artillery, aeroplanes, tanks, chemicals, and conductive metals. Each level provides +5000 capacity per reserve good. Each level also lets each good move up to 1000 units a week into or out of the reserve. The rate is set separately for each good on the Reserve tab of the Market panel. It cannot be demolished and always stands in the capital: if the capital moves, the hub is rebuilt there for free. A foreign power that takes its state destroys it.",
+  "es": "Una instalación nacional de reservas de grano, munición, petróleo, armas pequeñas, artillería, aviones, tanques, productos químicos y metales conductores. Cada nivel aporta +5000 de capacidad por bien de reserva. Cada nivel también permite que cada bien entre en la reserva o salga de ella hasta 1000 unidades a la semana. El ritmo se ajusta por separado para cada bien en la pestaña Reserva del panel Mercado. No se puede demoler y siempre se encuentra en la capital: si la capital cambia, el centro se reconstruye allí gratis. Una potencia extranjera que tome el estado donde se encuentra lo destruye."
  },
  "building_strategic_reserve_silo": {
   "en": "Strategic Reserve Silo",
@@ -3004,8 +3004,8 @@
   "es": "Mina de azufre Yasuda Atosanupuri"
  },
  "building_yasuda_atosanupuri_mine_desc": {
-  "en": "The sulfur mine on the slopes of Mount Atosanupuri in eastern Hokkaido, bought by Yasuda Zenjirō in 1887 and served by the Kushiro Railway he built that year to carry its sulfur to the refinery at Shibecha.",
-  "es": "La mina de azufre en las laderas del monte Atosanupuri, en el este de Hokkaidō, comprada por Yasuda Zenjirō en 1887 y servida por el ferrocarril de Kushiro que él construyó ese año para llevar el azufre a la refinería de Shibecha."
+  "en": "The sulfur mine on the slopes of Mount Atosanupuri in eastern Hokkaido. Yasuda Zenjirō bought it in 1887. The Kushiro Railway, which he built that year, carried its sulfur to the refinery at Shibecha.",
+  "es": "La mina de azufre en las laderas del monte Atosanupuri, en el este de Hokkaidō. Yasuda Zenjirō la compró en 1887. El ferrocarril de Kushiro, que él construyó ese año, llevaba su azufre a la refinería de Shibecha."
  },
  "building_ynchausti_manila_trading_house": {
   "en": "Ynchausti Manila Trading House",

@@ -31,6 +31,7 @@ import unittest
 from pathlib import Path
 
 import long_tooltip_audit
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 ACTIONS_VALUES = "common/script_values/te_pa_actions_values.txt"
@@ -38,7 +39,6 @@ WINDOW_VALUES = "common/script_values/te_pa_window_values.txt"
 ACTIONS_EFFECTS = "common/scripted_effects/te_pa_actions_effects.txt"
 ACTIONS_TRIGGERS = "common/scripted_triggers/te_pa_actions_triggers.txt"
 SGUIS = "common/scripted_guis/te_pa_sguis.txt"
-WIDGETS = "gui/te_pa_widgets.gui"
 MODIFIERS = "common/static_modifiers/te_pa_modifiers.txt"
 EVENTS = "events/te_pa_trust_events.txt"
 
@@ -71,7 +71,7 @@ def no_comments(body: str) -> str:
 
 def gui_type(name: str) -> str:
     """A GUI type's body, brace to brace, comments kept (a raw_text's "#R ...#!")."""
-    body = text(WIDGETS)
+    body = pa_gui(ROOT)
     start = body.index(f"\ttype {name} = ")
     i = body.index("{", start)
     depth = 0
@@ -152,6 +152,8 @@ class Engine:
         self.adds = []
         # the scope `this = root` compares with, where a test gives one
         self.root = None
+        # scripted effects a test leaves unrun (the steps of a caller beside the one it checks)
+        self.skip = set()
 
     # values -----------------------------------------------------------------
     def ev(self, arg, s):
@@ -317,6 +319,8 @@ class Engine:
                 self.adds.append((id(s), args["name"]))
             elif key.startswith("scope:"):
                 self.run(arg, self.saved[key[6:]])
+            elif key in self.skip:
+                continue
             elif arg == "yes" and key in self.EFFECTS:
                 self.run(self.EFFECTS[key], s)
             elif isinstance(arg, list) and key in self.EFFECTS:
@@ -696,7 +700,7 @@ class MinistryTest(unittest.TestCase):
         self.assertIn("add = te_pa_case_labor_ministry_term",
                       no_comments(block(ACTIONS_VALUES, "te_pa_case_chance_part")))
         # the ledger's line 72 prints the shown chance after the case's mark is set, so the term is in it
-        begin = no_comments(block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_labor_case_begin"))
+        begin = no_comments(block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_expose_sb"))
         self.assertLess(begin.index("name = te_pa_case_labor value = 1"), begin.index("te_pa_case_chance_shown_value"))
 
 
@@ -862,8 +866,10 @@ class ConnectionsTest(unittest.TestCase):
 
 class PressureTest(unittest.TestCase):
     def month(self, e, f):
-        """One month of a running case: te_pa_case_monthly's tally (the verdict's dispatch is not run here)."""
-        e.run(e.EFFECTS["te_pa_case_press_tally"], f)
+        """One month of a running case: te_pa_case_monthly, its tally (the verdict's dispatch and the row's sync are
+        not run here)."""
+        e.skip = {"te_pa_case_verdict", "te_pa_labor_case_verdict", "te_pa_pr_defy_verdict", "te_pa_row_sync"}
+        e.run(e.EFFECTS["te_pa_case_monthly"], f)
 
     def set_level(self, e, f, level):
         e.run(e.substitute(e.EFFECTS["te_pa_case_press_set"], {"LEVEL": str(level)}), f)
@@ -916,7 +922,7 @@ class PressureTest(unittest.TestCase):
         # Pressure chosen during the second month, raised to Heavy during the third: the second counts at none, the
         # third at Pressure, the fourth at Heavy
         self.assertEqual(case((None, 1), (None, None), (2, None), (None, None)), 0.0 + 0.0 + 100.0 + 200.0)
-        tally = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_press_tally"))
+        tally = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_monthly"))
         self.assertIn("add = te_pa_case_press_floor_auth_value", tally)
         self.assertNotIn("add = te_pa_case_press_auth_value", tally)
         self.assertLess(tally.index("te_pa_case_press_floor_auth_value"),
@@ -980,7 +986,7 @@ class PressureTest(unittest.TestCase):
 
     def test_the_tally_runs_before_any_verdict(self):
         monthly = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_monthly"))
-        tally = monthly.index("te_pa_case_press_tally = yes")
+        tally = monthly.index("set_variable = { name = te_pa_case_press_sum value = 0 }")
         for verdict in ("te_pa_labor_case_verdict = yes", "te_pa_pr_defy_verdict = yes", "te_pa_case_verdict = yes"):
             self.assertLess(tally, monthly.index(verdict))
         self.assertIn("te_pa_case_pressable = yes", monthly[:tally])
@@ -1060,7 +1066,7 @@ class PressureTest(unittest.TestCase):
         self.assertIn("te_pa_press_refresh = yes", block(ACTIONS_EFFECTS, "te_pa_press_month"))
         self.assertIn("te_pa_press_refresh = yes", block(ACTIONS_EFFECTS, "te_pa_case_press_end"))
         self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_suit_pressure }",
-                      block(ACTIONS_EFFECTS, "te_pa_actions_teardown"))
+                      block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         monthly = self.monthly()
         self.assertLess(monthly.index("te_pa_quarter = yes"), monthly.index("te_pa_press_month = yes"))
 
@@ -1120,7 +1126,7 @@ class PressureTest(unittest.TestCase):
         monthly = self.monthly()
         press = monthly.index("te_pa_press_month = yes")
         for step in ("te_pa_case_monthly = yes", "te_pa_quarter = yes", "te_pa_move_monthly = yes",
-                     "te_pa_move_settle = yes", "te_pa_relief_monthly = yes", "te_pa_pr_monthly = yes"):
+                     "te_pa_move_settle = yes", "has_variable = te_pa_move_firm", "te_pa_pr_monthly = yes"):
             with self.subTest(step=step):
                 self.assertLess(monthly.index(step), press)
 
@@ -1296,6 +1302,9 @@ class ResumeTest(unittest.TestCase):
                # issue #2202: a grandfathered charter's ten years, and the month grandfathering last earned its
                # government Favor (te_pa_trust_effects.txt)
                "te_pa_ch_until", "te_pa_ch_fv_month"}
+    # Not Now and No (2026-12-17): how long each kind's put-offs are remembered, written through te_pa_nn_actor's
+    # KIND (so the stamp search above, which reads literal names, does not see them) and moved with the firm's waits
+    PUTOFF = {f"te_pa_putoff_until_{k}" for k in ("charter", "suit", "law", "relief", "protection", "rights")}
     # issue #2202: grandfathering's legitimacy cost (te_pa_trust_effects.txt)
     ON_COUNTRY = {"te_pa_move_last", "te_pa_ch_legit_until"}
 
@@ -1317,19 +1326,24 @@ class ResumeTest(unittest.TestCase):
             for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+)", no_comments(text(rel))):
                 if value in months:
                     stamped.add(name)
-        # a petition's answer: the firm waits te_pa_move_again_until before asking again for a charter, a suit or a law
+        # a petition's answer: the firm waits te_pa_move_not_now_until or te_pa_move_no_until (Not Now and No,
+        # 2026-12-17) before asking again for a charter, a suit or a law
         for rel in ("common/scripted_effects/te_pa_trust_effects.txt", "common/scripted_effects/te_pa_politics_effects.txt"):
-            stamped |= {n for n in re.findall(r"set_variable = \{ name = (\w+) value = te_pa_move_again_until \}",
+            stamped |= {n for n in re.findall(r"set_variable = \{ name = (\w+) value = te_pa_move_(?:not_now|no)_until \}",
                                               no_comments(text(rel)))
                         if n in ("te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again")}
         # issue #2202: a law that forbids monopolies (te_pa_trust_effects.txt's te_pa_ch_ section)
         stamped |= {n for n, v in re.findall(r"set_variable = \{ name = (te_pa_ch_\w+) value = (\w+)",
                                              no_comments(text("common/scripted_effects/te_pa_trust_effects.txt")))
                     if v in months}
-        self.assertEqual(stamped - {"te_pa_suit_view"}, self.ON_FIRM | self.ON_COUNTRY)
+        # the privileges spec: the Levy's month, its tenure, is shifted with the grants' (te_pa_pv_resume)
+        pv_resume = re.sub(r"\s+", " ", no_comments(block("common/scripted_effects/te_pa_pv_effects.txt",
+                                                            "te_pa_pv_resume")))
+        self.assertIn("te_pa_month_shift = { VAR = te_pa_levy }", pv_resume)
+        self.assertEqual(stamped - {"te_pa_suit_view", "te_pa_levy"}, self.ON_FIRM | self.ON_COUNTRY)
         body = no_comments(block(ACTIONS_EFFECTS, "te_pa_actions_resume"))
         firms = body[body.index("every_company"):]
-        self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", firms)), self.ON_FIRM)
+        self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", firms)), self.ON_FIRM | self.PUTOFF)
         self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", body[:body.index("every_company")])),
                          self.ON_COUNTRY)
         for word in ("set_variable", "te_pa_drop", "remove_variable", "te_pa_case_press"):
@@ -1418,7 +1432,7 @@ class HoverTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_suit_view value = scope:te_pa_mv_target }", event)
         self.assertIn("after = {", event)
         self.assertIn("te_pa_drop = { VAR = te_pa_suit_view }", event[event.index("after = {"):])
-        self.assertIn("te_pa_drop = { VAR = te_pa_suit_view }", block(ACTIONS_EFFECTS, "te_pa_actions_teardown"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_suit_view }", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         self.assertIn("var:te_pa_suit_view = scope:te_pa_cleared_firm", block(ACTIONS_EFFECTS, "te_pa_actions_clear"))
 
     def test_the_figures_are_read_live(self):
@@ -1536,7 +1550,7 @@ class OutcomeTest(unittest.TestCase):
         verdict = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_verdict"))
         self.assertEqual(re.findall(r"limit = \{ is_ai = no \}\s*(\w+)", verdict), ["trigger_event"])
         self.assertEqual(verdict.count("is_ai"), 1)
-        for rel, name in ((ACTIONS_EFFECTS, "te_pa_case_press_tally"),
+        for rel, name in ((ACTIONS_EFFECTS, "te_pa_case_monthly"),
                           (ACTIONS_EFFECTS, "te_pa_press_refresh"), (ACTIONS_EFFECTS, "te_pa_case_press_end")):
             with self.subTest(effect=name):
                 self.assertNotIn("is_ai", no_comments(block(rel, name)))

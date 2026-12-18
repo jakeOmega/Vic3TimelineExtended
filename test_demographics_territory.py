@@ -69,6 +69,7 @@ class TestNoSizeTest(unittest.TestCase):
         """The 25% rule and its locals are gone, Internal Resettlement's exclusion with them; the hard necessities
         stay: a census more than a year old, an emptied ring with people, a seed made off the pulse."""
         code = re.sub(r"#[^\n]*", "", _block(_text(EFFECTS), "te_demog_state_census"))
+        code = code[code.index("OR = {"):]   # the reasons to seed again (the step's kill share reads te_dg_pop_last)
         for gone in ("te_dg_over", "te_dg_under", "te_dg_pop_last", "te_demog_rs_known_change", "multiply"):
             self.assertNotIn(gone, code)
         for kept in ("local_var:te_dg_gap > 1", "var:te_dg_raw < 1", "state_population > 0",

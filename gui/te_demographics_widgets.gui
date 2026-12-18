@@ -2884,6 +2884,17 @@ types te_demographics_widgets
 					}
 				}
 
+				### The Gini and Wealth Concentration read together: one of four
+				### descriptions, high or low on each. The Gini is high from 0.40,
+				### where te_demog_wc_t_ineq turns positive; Wealth Concentration
+				### above 50, where its modifiers change sides. Hidden while the
+				### Gini shows a dash.
+				te_demog_text = {
+					visible = "[GetScriptedGui('te_demog_gini_ready_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					tooltip = "te_demog_ineq_tt"
+					text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.Var('te_dg_gini').GetValue, '(CFixedPoint)0.4' ), SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_inh_concentration_display'), '(CFixedPoint)50' ), 'te_demog_ineq_hh', 'te_demog_ineq_hl' ), SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_inh_concentration_display'), '(CFixedPoint)50' ), 'te_demog_ineq_lh', 'te_demog_ineq_ll' ) )]"
+				}
+
 				te_demog_subheader = {
 					blockoverride "subheader_text" {
 						text = "te_demog_wc_terms_head"
@@ -3500,7 +3511,7 @@ types te_demographics_widgets
 						text = "te_hist_range_5y"
 					}
 					blockoverride "range_enabled" {
-						enabled = "[Not(GetVariableSystem.HasValue('te_demog_hist_range', '5'))]"
+						down = "[GetVariableSystem.HasValue('te_demog_hist_range', '5')]"
 					}
 					blockoverride "range_onclick" {
 						onclick = "[GetVariableSystem.Set('te_demog_hist_range', '5')]"
@@ -3512,7 +3523,7 @@ types te_demographics_widgets
 						text = "te_hist_range_20y"
 					}
 					blockoverride "range_enabled" {
-						enabled = "[Not(GetVariableSystem.HasValue('te_demog_hist_range', '20'))]"
+						down = "[GetVariableSystem.HasValue('te_demog_hist_range', '20')]"
 					}
 					blockoverride "range_onclick" {
 						onclick = "[GetVariableSystem.Set('te_demog_hist_range', '20')]"
@@ -3524,7 +3535,7 @@ types te_demographics_widgets
 						text = "te_demog_hist_range_100y"
 					}
 					blockoverride "range_enabled" {
-						enabled = "[Or(GetVariableSystem.HasValue('te_demog_hist_range', '5'), GetVariableSystem.HasValue('te_demog_hist_range', '20'))]"
+						down = "[Not( Or(GetVariableSystem.HasValue('te_demog_hist_range', '5'), GetVariableSystem.HasValue('te_demog_hist_range', '20')) )]"
 					}
 					blockoverride "range_onclick" {
 						onclick = "[GetVariableSystem.Set('te_demog_hist_range', '100')]"

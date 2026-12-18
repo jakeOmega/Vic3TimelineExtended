@@ -17,6 +17,88 @@ te_pa_charter_resented = {
 	interest_group_approval_add = -2
 }
 
+# On a country, from te_pa_pv_refresh_now only (te_pa_pv_effects.txt; the privileges spec § 5.1): the upkeep of every
+# grant its actors hold, one modifier an axis, each at a unit value with the summed upkeep as its multiplier. Named for
+# no actor; each actor's page shows its grants' share on its Privileges and Liabilities card.
+te_pa_pv_auth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
+te_pa_pv_bur = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_bureaucracy_cost_add = 1
+}
+# The bureaucracy the grants give back, where the sum is below 0: Regulatory Self-Governance's industry polices
+# itself and frees the state's officials (the owner, 2026-12-08), netted against the other grants' upkeep first, so a
+# country carries one of te_pa_pv_bur and this at most. Its multiplier is the sum's size (te_pa_pv_refresh_now).
+te_pa_pv_bur_back = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_bureaucracy_cost_add = -1
+}
+te_pa_pv_exp = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_privileges_add = 1
+}
+te_pa_pv_legit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -1
+}
+
+# On an interest group, from te_pa_pv_resent_ladder only (te_pa_pv_effects.txt; the privileges spec § 7): the group
+# resents grants the government holds out to some actors (the Petty Bourgeoisie a National Champion, as a charter; the
+# groups hostile to business a council seat; the governing groups opposed to an organization's Demand its patronage),
+# untimed while they stand, at the summed weight of those it resents.
+te_pa_pv_resented = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -1
+}
+
+# On an interest group, from te_pa_pv_patron_ladder only (te_pa_pv_effects.txt; the privileges spec § 7.2, grant 1): the
+# group's own organization holds patronage appointments, untimed while it does, one point a grant.
+te_pa_pv_patron = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 1
+}
+
+# On an interest group, untimed while an organization backing it holds Guaranteed Representation (te_pa_pv_rsv_refresh,
+# the one refresh site, from the country's; the organization privileges of 2026-12-09): its seats are the group's.
+# Once however many of the group's organizations hold it. Dropped when the rule is switched off (te_pa_pv_teardown).
+te_pa_pv_rsv_clout = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_pol_str_mult = 0.1
+}
+
+# On a movement, untimed while its organization holds patronage appointments (te_pa_pv_org_quarter, the one refresh
+# site; the privileges spec § 7.2, grant 1): its people in office calm it. Dropped when the movement dissolves
+# (te_pa_org_suspend) and when the rule is switched off (te_pa_pv_teardown).
+te_pa_pv_seat_calm = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = -0.1
+}
+
+# On a movement, untimed while its organization holds State Media Access, or Targeted Throttling
+# (te_pa_pv_org_quarter, the one refresh site, through te_pa_pv_media_apply: a literal rung, x1, x1.5 with Mass Media,
+# x2 with Social Media; the privileges spec § 7.2, grant 6). Rally's figure either way, the throttle's a negative unit
+# (the spec's U1). Dropped when the movement dissolves (te_pa_org_suspend), when the organization is banned
+# (te_pa_pv_media_lapse) and when the rule is switched off (te_pa_pv_teardown).
+# te_pa_pv_counter: counter-polarization (the privileges spec § 8.2), on a movement that stands against an overmighty
+# organization's Demand, at a multiplier of the summed Entrenchment past 2 of every such organization (te_pa_pv_counter_ladder's
+# literal rungs, 0.25 to 3), refreshed at the country's quarter (te_pa_pv_counter_quarter, its one site) and dropped when
+# the rule is switched off (te_pa_pv_teardown).
+te_pa_pv_counter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_radicalism_add = 0.05
+}
+te_pa_pv_media = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.10
+}
+te_pa_pv_throttle = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_pop_attraction_mult = -0.10
+}
+
 # On a country, from te_pa_press_refresh only (te_pa_actions_effects.txt): the government presses the courts in its
 # cartel suits, at a multiplier of all the authority its running suits are pressed with (Pressure 100, Heavy Pressure
 # 200 a suit; te_pa_actions_values.txt). A positive cost (CLAUDE.md's rule), paid for as long as it presses. One
@@ -105,6 +187,14 @@ te_pa_fv_scandal_limits = {
 te_pa_fv_scandal_public = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_legitimacy_base_add = -10
+}
+
+# On a country, from te_pa_pv_scandal_refresh only (te_pa_pv_effects.txt; the privileges spec § 6.2): a covert Special
+# Oversight of an organization has come out, under laws that guarantee its liberties or its privacy. Untimed with its
+# end month (te_pa_pv_scandal_until), five years, as Favor's scandals are; one copy, however many come out.
+te_pa_pv_scandal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
 }
 
 # On a country, from te_pa_ch_monthly's one refresh only (te_pa_trust_effects.txt; issue #2202): the government let its
@@ -210,6 +300,25 @@ te_pa_org_backlash = {
 	political_movement_radicalism_add = 0.05
 }
 
+# The movement link (the owner, 2026-12-17; te_pa_org_link_effects.txt, whose te_pa_org_link_quarter is the one refresh
+# site of all three, on the movement at the organization's quarter, dropped by te_pa_org_link_clear):
+# - te_pa_org_mobilize: its organization lifts the movement's activism toward its stage's floor, 1 point a unit, at a
+#   literal multiplier of 2 to 40 (te_pa_org_mob_apply's rungs).
+# - te_pa_org_restrain: an open organization holds back a movement past its stage's ceiling, 2 to 14 points.
+# - te_pa_org_drive: the recruitment drive, +2.5% attraction a unit, 1 to 9 units.
+te_pa_org_mobilize = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = 0.01
+}
+te_pa_org_restrain = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_radicalism_add = -0.01
+}
+te_pa_org_drive = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.025
+}
+
 # Organizations A2a (§ 10.3): a Union's strike at a firm's seat, on the state for six months (te_pa_st_strike_until), at
 # a multiplier of the Union's reach (0.2 to 1.5: -0.01 to -0.075 throughput), removed and re-added by the state pulse
 # (te_pa_orgv_strike_state_monthly, its one refresh site) and removed when its mark ends. Two copies of one effect, for
@@ -255,7 +364,7 @@ te_pa_org_sabotaged_infra = {
 # for two years, at its network's reach (days = 365 and 730, timed: the one copy at a state, removed before it is
 # added; te_pa_orgv_c_effects.txt's ladders, 0.25 to 1.5). Their descriptions name no author. The state changing hands,
 # a Sweep of the organization (Parallel Administration) or the rule switched off ends them (te_pa_orgv_mark_end,
-# te_pa_orgv_c_parallel_end, te_pa_orgv_c_teardown).
+# te_pa_orgv_c_parallel_break, te_pa_orgv_c_teardown).
 te_pa_org_disobey = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	state_tax_collection_mult = -0.15
@@ -266,11 +375,11 @@ te_pa_org_parallel = {
 	state_bureaucracy_population_base_cost_factor_mult = 0.1
 }
 # On a movement, untimed with a stamp (§ 21.9), kept by te_pa_orgv_b_quarter and dropped by te_pa_org_suspend:
-# - te_pa_org_march: the Paramilitary's March let through, its movement's attraction for a year (§ 10.9).
+# - te_pa_org_march: the Paramilitary's March let through, its movement's attraction for two years (§ 10.9).
 # - te_pa_org_revulsion: the revulsion after its organization killed the head of state, for two years (§ 10.10).
 te_pa_org_march = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	political_movement_pop_attraction_mult = 0.05
+	political_movement_pop_attraction_mult = 0.1
 }
 te_pa_org_revulsion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
@@ -283,15 +392,15 @@ te_pa_org_regicide_shock = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_authority_mult = -0.2
 }
-# On the country, timed (§ 10.9): Police the Route's cost in authority for six months, and Forbid It's cost in
-# legitimacy for a year under Protected Speech.
+# On the country, timed (§ 10.9): Police the Route's cost in authority for a year, and Forbid It's cost in
+# legitimacy for two years under Protected Speech.
 te_pa_org_march_policed = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_authority_cost_add = 25
+	country_authority_cost_add = 50
 }
 te_pa_org_march_forbidden = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_legitimacy_base_add = -3
+	country_legitimacy_base_add = -5
 }
 
 # Organizations B2 (§ 13.3's costs, D2 and D4, D5; § 10.5's Protect), violence against civilians:
@@ -321,4 +430,16 @@ te_pa_org_patron_blame = {
 te_pa_osa_protect_auth = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_authority_cost_add = 1
+}
+
+# Build Works (te_pa_wk_effects.txt): a firm's headquarters buys its works' construction good each week, and makes
+# works_investment, a good at a fixed price, that pays the purchase back. Per unit (te_pa_wk_in_units,
+# te_pa_wk_out_units), re-applied monthly from te_pa_wk_monthly alone.
+te_pa_wk_hq_input = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	goods_input_construction_add = 1
+}
+te_pa_wk_hq_output = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	goods_output_works_investment_add = 1
 }

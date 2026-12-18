@@ -75,11 +75,10 @@ te_pa_orgv_tgt_fight = {
 	}
 }
 
-# Street Fight's author unknown: at Underground or Armed, its network unexposed (the network does the street's work
+# Street Fight's author unknown: at Underground or Armed, its network Unlocated (the network does the street's work
 # whatever the holding whose reach it fights with; te_pa_orgv_reveal_cell names its secret fights, 417).
 te_pa_orgv_fight_hidden = {
-	te_pa_osa_hidden_stage = yes
-	te_pa_st_hidden_cell = yes
+	te_pa_org_covert_cell = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -106,12 +105,13 @@ te_pa_orgv_kit_expropriate = {
 	te_pa_gen_org_flavor = 1
 	te_pa_v_stage >= 3
 }
-# Attack: Armed, every flavor of the Vanguard or paramilitary and the National organization (slice C; "all but the
-# Union" among the archetypes built).
+# Attack: Armed, every flavor of the Vanguard or paramilitary, the National organization (slice C) and the Reform league
+# (slice D): "all but the Union".
 te_pa_orgv_kit_attack = {
 	OR = {
 		te_pa_gen_org_arch = 2
 		te_pa_gen_org_arch = 3
+		te_pa_gen_org_arch = 4
 	}
 	te_pa_v_stage = 4
 }
@@ -148,6 +148,8 @@ te_pa_orgv_kit_assn_leader = {
 te_pa_orgv_can_street_fight = {
 	te_pa_orgv_kit_street_fight = yes
 	te_pa_osa_holding_back = no
+	# Assembly and Uniform Restrictions (2026-12-09)
+	NOT = { has_variable = te_pa_pv_asm }
 	te_pa_osa_pledge_running = no
 	te_pa_orgv_affordable = yes
 	owner = { any_political_movement = { te_pa_orgv_tgt_fight = yes } }
@@ -275,12 +277,17 @@ te_pa_orgv_regicide_open = {
 # ---------------------------------------------------------------------------
 
 # At its turn, after its verb: the Paramilitary flavor at Militant, its verb this turn Rally or Street Fight (the turn's
-# locals, te_pa_orgv_try), not marched in three years (te_pa_org_march_month), not frozen.
+# locals, te_pa_orgv_try), not marched in six years (te_pa_org_march_month), its country past the month its next March
+# may come (te_pa_org_march_cn_next, 10 to 30 years after its last, whichever organization marched: the owner's
+# 2026-12-11 ask, after several paramilitaries each on their own three years marched about once a year), not frozen.
 te_pa_orgv_may_march = {
 	te_pa_orgv_right = yes
+	# Assembly and Uniform Restrictions (2026-12-09)
+	NOT = { has_variable = te_pa_pv_asm }
 	te_pa_v_stage = 2
 	te_pa_org_frozen = no
 	te_pa_orgv_v_march <= te_pa_orgv_march_since
+	owner = { te_pa_orgv_v_march_cn_next <= te_history_month_index }
 	OR = {
 		local_var:te_pa_orgv_did_rally ?= 1
 		local_var:te_pa_orgv_did_street_fight ?= 1

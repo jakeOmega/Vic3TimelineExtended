@@ -1,0 +1,31 @@
+﻿# Climate Dislocation's pulses (climate_dislocation_values.txt explains the system).
+#   on_yearly_pulse_country   the adapted temperature's yearly step, every country
+#   on_monthly_pulse_country  the seed, on a country with no gw_t_adapted yet (a new game's first month, a save
+#                             from before this, a released or formed country)
+
+on_yearly_pulse_country = {
+	on_actions = {
+		gw_dislocation_yearly_on_action
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		gw_dislocation_seed_on_action
+	}
+}
+
+gw_dislocation_yearly_on_action = {
+	effect = {
+		gw_dislocation_yearly_effect = yes
+	}
+}
+
+gw_dislocation_seed_on_action = {
+	trigger = {
+		NOT = { has_variable = gw_t_adapted }
+	}
+	effect = {
+		gw_dislocation_seed_effect = yes
+	}
+}

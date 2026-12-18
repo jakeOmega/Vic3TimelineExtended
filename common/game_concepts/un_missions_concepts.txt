@@ -8,3 +8,9 @@
 
 concept_un_mission_electoral = {}
 concept_un_standing_force = {}
+
+# What a member contributes to a mission, and what it costs. Added by #2459.
+concept_un_contingent = {}
+# The fallback when a peacekeeping request is vetoed or the UN is below
+# Established. Added by #2459.
+concept_un_observer_mission = {}

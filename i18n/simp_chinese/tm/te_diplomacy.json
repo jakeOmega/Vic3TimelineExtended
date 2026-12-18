@@ -1,0 +1,658 @@
+{
+ "annex_subject_peaceful": {
+  "en": "Peaceful Integration",
+  "zh": "和平并入"
+ },
+ "annex_subject_peaceful_action_name": {
+  "en": "Peaceful Integration",
+  "zh": "和平并入"
+ },
+ "annex_subject_peaceful_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has peacefully integrated [TARGET_COUNTRY.GetName].",
+  "zh": "[INITIATOR_COUNTRY.GetName]已和平并入[TARGET_COUNTRY.GetName]。"
+ },
+ "annex_subject_peaceful_action_notification_name": {
+  "en": "Peaceful Integration",
+  "zh": "和平并入"
+ },
+ "annex_subject_peaceful_action_propose_name": {
+  "en": "Propose Peaceful Integration",
+  "zh": "提议和平并入"
+ },
+ "annex_subject_peaceful_desc": {
+  "en": "Peaceful Integration is a [concept_diplomatic_action] that allows a country to peacefully annex a subject country.",
+  "zh": "和平并入是一项[concept_diplomatic_action]，允许一个国家和平吞并其附属国。"
+ },
+ "annex_subject_peaceful_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepted our proposal for Peaceful Integration.",
+  "zh": "[TARGET_COUNTRY.GetName]接受了我们的和平并入提议。"
+ },
+ "annex_subject_peaceful_proposal_accepted_name": {
+  "en": "Peaceful Integration Accepted",
+  "zh": "和平并入已接受"
+ },
+ "annex_subject_peaceful_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] declined our proposal for Peaceful Integration.",
+  "zh": "[TARGET_COUNTRY.GetName]拒绝了我们的和平并入提议。"
+ },
+ "annex_subject_peaceful_proposal_declined_name": {
+  "en": "Peaceful Integration Declined",
+  "zh": "和平并入已拒绝"
+ },
+ "annex_subject_peaceful_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] wishes to peacefully integrate with us.",
+  "zh": "[INITIATOR_COUNTRY.GetName]希望与我们和平并入。"
+ },
+ "annex_subject_peaceful_proposal_notification_name": {
+  "en": "Proposal for Peaceful Integration",
+  "zh": "和平并入提议"
+ },
+ "colonial_collapse_subject_unrest_modifier": {
+  "en": "Imperial Collapse Aftershock",
+  "zh": "帝国崩溃余波"
+ },
+ "colonial_collapse_subject_unrest_modifier_desc": {
+  "en": "The colonial empire this country belonged to has collapsed: its [concept_colonial_stability] ran out.",
+  "zh": "该国原属的殖民帝国已经崩溃：其[concept_colonial_stability]已耗尽。"
+ },
+ "colonial_overlord_collapsing_subject_ld_modifier": {
+  "en": "Subject on the Brink",
+  "zh": "濒临崩溃的附属国"
+ },
+ "colonial_overlord_collapsing_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Collapsing: its [concept_colonial_stability] is below 20. This lasts while it stays there.",
+  "zh": "该国所属的殖民帝国处于“崩溃”状态：其[concept_colonial_stability]低于20。只要其维持在该水平，此效果就会持续。"
+ },
+ "colonial_overlord_crumbling_subject_ld_modifier": {
+  "en": "Defiant Colonial Subject",
+  "zh": "桀骜的殖民附属国"
+ },
+ "colonial_overlord_crumbling_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Crumbling: its [concept_colonial_stability] is below 40. This lasts while it stays there.",
+  "zh": "该国所属的殖民帝国处于“瓦解”状态：其[concept_colonial_stability]低于40。只要其维持在该水平，此效果就会持续。"
+ },
+ "colonial_overlord_strained_subject_ld_modifier": {
+  "en": "Restless Colonial Subject",
+  "zh": "躁动的殖民附属国"
+ },
+ "colonial_overlord_strained_subject_ld_modifier_desc": {
+  "en": "The colonial empire this country belongs to is Strained: its [concept_colonial_stability] is below 65. This lasts while it stays there.",
+  "zh": "该国所属的殖民帝国处于“紧张”状态：其[concept_colonial_stability]低于65。只要其维持在该水平，此效果就会持续。"
+ },
+ "concept_colonial_subject_desc": {
+  "en": "A [concept_subject] of ours, or of one of our subjects, that counts as colonial: every colony and chartered company, and a protectorate separated from its overlord's capital by sea whose people share no [concept_heritage_trait] with ours. Each one keeps the Colonial Empire [concept_journal_entry] running. A colony raised to a dominion no longer counts.",
+  "zh": "属于我们、或属于我们某个附属国的[concept_subject]国，若具有殖民性质则计入：所有殖民地和特许公司，以及与其宗主国首都隔海相望、且其人民与我们没有共同[concept_heritage_trait]的受保护国。每一个都会使殖民帝国[concept_journal_entry]持续运行。已升格为自治领的殖民地不再计入。"
+ },
+ "covert_comms_disruption_action_pact_desc": {
+  "en": "We are disrupting military communications of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], degrading their combat effectiveness.",
+  "zh": "我们正在干扰[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的军事通信，削弱其作战效能。"
+ },
+ "covert_counterintel_support_action_pact_desc": {
+  "en": "We are supporting the counterintelligence services of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在支持[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的反间谍机构。"
+ },
+ "covert_cultivate_assets_action_pact_desc": {
+  "en": "We are cultivating intelligence assets in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]培植情报资源。"
+ },
+ "covert_destabilization_action_pact_desc": {
+  "en": "We are conducting a destabilization campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], fueling political unrest and separatism.",
+  "zh": "我们正在对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]开展动摇政局的行动，煽动政治动荡与分裂主义。"
+ },
+ "covert_election_interference_action_pact_desc": {
+  "en": "We are running a covert election interference campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], undermining their political [concept_legitimacy].",
+  "zh": "我们正在对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]开展秘密干预选举的行动，破坏其政治[concept_legitimacy]。"
+ },
+ "covert_financial_subversion_action_pact_desc": {
+  "en": "We are conducting covert financial subversion against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], destabilizing their financial markets.",
+  "zh": "我们正在对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]开展秘密金融颠覆，扰乱其金融市场。"
+ },
+ "covert_fund_org_action_pact_desc": {
+  "en": "We are paying an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在资助[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]境内的一个组织。"
+ },
+ "covert_ideological_subversion_action_pact_desc": {
+  "en": "We are covertly promoting our ideology within [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], supporting sympathetic [Concept('concept_political_movement', 'political movements')].",
+  "zh": "我们正在[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]境内秘密宣扬我们的意识形态，支持同情我们的[Concept('concept_political_movement', '政治运动')]。"
+ },
+ "covert_incite_autonomy_action_pact_desc": {
+  "en": "We are inciting autonomy in the colonies of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在煽动[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]各殖民地谋求自治。"
+ },
+ "covert_industrial_espionage_action_pact_desc": {
+  "en": "We are conducting industrial espionage against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], stealing their production secrets.",
+  "zh": "我们正在对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]开展工业间谍活动，窃取其生产机密。"
+ },
+ "covert_influence_campaign_action_pact_desc": {
+  "en": "We are conducting an influence campaign against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], weakening their resistance to our [concept_power_bloc] pressure.",
+  "zh": "我们正在对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]开展影响力行动，削弱其对我们[concept_power_bloc]压力的抵抗。"
+ },
+ "covert_infrastructure_sabotage_action_pact_desc": {
+  "en": "We are conducting covert sabotage operations against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], disrupting their [concept_infrastructure].",
+  "zh": "我们正在对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]开展秘密破坏行动，扰乱其[concept_infrastructure]。"
+ },
+ "covert_military_espionage_action_pact_desc": {
+  "en": "We are conducting military espionage against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], gathering intelligence on their armed forces.",
+  "zh": "我们正在对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]开展军事间谍活动，搜集其军队情报。"
+ },
+ "covert_nuclear_sabotage_action_pact_desc": {
+  "en": "We are sabotaging the nuclear weapons program of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在破坏[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的核武器计划。"
+ },
+ "covert_regime_change_action_pact_desc": {
+  "en": "We are bankrolling a change of government in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在资助[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的政府更迭。"
+ },
+ "covert_sabotage_colony_action_pact_desc": {
+  "en": "We are sabotaging the most populous colony of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在破坏[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]人口最多的殖民地。"
+ },
+ "covert_secure_material_action_pact_desc": {
+  "en": "We are searching for loose nuclear material in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]搜寻流失的核材料。"
+ },
+ "covert_space_espionage_action_pact_desc": {
+  "en": "We are stealing space program designs from [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在窃取[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的太空计划设计。"
+ },
+ "covert_survey_defences_action_pact_desc": {
+  "en": "We are surveying the colony defenses of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在勘察[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的殖民地防御。"
+ },
+ "covert_undermine_org_action_pact_desc": {
+  "en": "We are working against an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "我们正在对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]境内的一个组织展开打击。"
+ },
+ "decol_support_colonial_empire_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] supports the colonial empire of [SCOPE.sCountry('target_country').GetName].",
+  "zh": "[SCOPE.sCountry('country').GetName]支持[SCOPE.sCountry('target_country').GetName]的殖民帝国。"
+ },
+ "decol_support_colonial_empire_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] accepted our offer to support its colonial empire.",
+  "zh": "[TARGET_COUNTRY.GetName]接受了我们支持其殖民帝国的提议。"
+ },
+ "decol_support_colonial_empire_proposal_accepted_name": {
+  "en": "Colonial support accepted",
+  "zh": "殖民支持已接受"
+ },
+ "decol_support_colonial_empire_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] declined our offer to support its colonial empire.",
+  "zh": "[TARGET_COUNTRY.GetName]拒绝了我们支持其殖民帝国的提议。"
+ },
+ "decol_support_colonial_empire_proposal_declined_name": {
+  "en": "Colonial support declined",
+  "zh": "殖民支持已拒绝"
+ },
+ "decol_support_colonial_empire_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] offers to support our colonial empire. While the support lasts, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls. [INITIATOR_COUNTRY.GetName] bears the cost.",
+  "zh": "[INITIATOR_COUNTRY.GetName]提出支持我们的殖民帝国。在支持持续期间，我们的[concept_colonial_stability]每月都会上升，我们的[concept_liberty_desire]下降。成本由[INITIATOR_COUNTRY.GetName]承担。"
+ },
+ "decol_support_colonial_empire_proposal_notification_effects_desc": {
+  "en": "If we accept, our [concept_colonial_stability] rises each month and our [concept_liberty_desire] falls while the support lasts. [INITIATOR_COUNTRY.GetName] pays for the support with money and with slower [concept_infamy] decay.",
+  "zh": "若我们接受，在支持持续期间，我们的[concept_colonial_stability]每月上升，我们的[concept_liberty_desire]下降。[INITIATOR_COUNTRY.GetName]以金钱和更慢的[concept_infamy]衰减来支付这项支持。"
+ },
+ "decol_support_colonial_empire_proposal_notification_name": {
+  "en": "Offer of Colonial Support",
+  "zh": "殖民支持提议"
+ },
+ "decol_support_requires_subject_tt": {
+  "en": "[SCOPE.sCountry('target_country').GetName] is our direct [concept_subject]",
+  "zh": "[SCOPE.sCountry('target_country').GetName]是我们的直接[concept_subject]国"
+ },
+ "decol_support_terms_subject_tt": {
+  "en": "The [concept_colonial_stability] of [SCOPE.sCountry('target_country').GetName] rises by up to #P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#! a month. The support grows to this figure over #V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#! months. A [concept_great_power] gives the full #P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!. A major power gives #V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#! of it. Any other overlord gives #V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#! of it. The [concept_liberty_desire] of [SCOPE.sCountry('target_country').GetName] falls by #P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#! a week from the first month, whatever the overlord's rank.",
+  "zh": "[SCOPE.sCountry('target_country').GetName]的[concept_colonial_stability]每月最多提高#P [SCOPE.ScriptValue('decol_support_offer_full_term')|=+2]#!。支持力度在#V [SCOPE.ScriptValue('decol_support_ramp_months')|0]#!个月内逐步增长至该数值。[concept_great_power]给出完整的#P [SCOPE.ScriptValue('decol_support_full_term')|=+2]#!。主要政权给出其中的#V [SCOPE.ScriptValue('decol_support_rank_factor_major')|%0]#!。其他任何宗主国给出其中的#V [SCOPE.ScriptValue('decol_support_rank_factor_minor')|%0]#!。[SCOPE.sCountry('target_country').GetName]的[concept_liberty_desire]自第一个月起每周下降#P [SCOPE.ScriptValue('decol_support_liberty_desire_weekly')|1]#!，无论宗主国的国际地位如何。"
+ },
+ "decolonize_diplo_action": {
+  "en": "Decolonize",
+  "zh": "去殖民化"
+ },
+ "decolonize_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has initiated [concept_decolonization_system] of [TARGET_COUNTRY.GetName].",
+  "zh": "[INITIATOR_COUNTRY.GetName]已对[TARGET_COUNTRY.GetName]发起[concept_decolonization_system]。"
+ },
+ "decolonize_diplo_action_action_notification_name": {
+  "en": "Decolonization",
+  "zh": "去殖民化"
+ },
+ "decolonize_diplo_action_desc": {
+  "en": "Release a colonial territory as an independent nation.",
+  "zh": "将一块殖民领地释放为独立国家。"
+ },
+ "diplomatic_alignment": {
+  "en": "Diplomatic Alignment",
+  "zh": "外交对齐"
+ },
+ "diplomatic_alignment_action_break_name": {
+  "en": "End Diplomatic Alignment",
+  "zh": "终止外交对齐"
+ },
+ "diplomatic_alignment_action_name": {
+  "en": "Diplomatic Alignment",
+  "zh": "外交对齐"
+ },
+ "diplomatic_alignment_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has ended their alignment of [TARGET_COUNTRY.GetName]'s foreign policy with their own.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已终止其与[TARGET_COUNTRY.GetName]外交政策的对齐。"
+ },
+ "diplomatic_alignment_action_notification_break_name": {
+  "en": "Diplomatic Alignment Ended",
+  "zh": "外交对齐已终止"
+ },
+ "diplomatic_alignment_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has aligned [TARGET_COUNTRY.GetName]'s foreign policy with their own.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已使[TARGET_COUNTRY.GetName]的外交政策与自身对齐。"
+ },
+ "diplomatic_alignment_action_notification_name": {
+  "en": "Diplomatic Alignment",
+  "zh": "外交对齐"
+ },
+ "diplomatic_alignment_action_propose_name": {
+  "en": "Diplomatic Alignment",
+  "zh": "外交对齐"
+ },
+ "diplomatic_alignment_desc": {
+  "en": "Diplomatic Alignment is a [concept_diplomatic_action] that allows a country to influence the foreign policy of another country.",
+  "zh": "外交对齐是一项[concept_diplomatic_action]，允许一个国家影响另一个国家的外交政策。"
+ },
+ "diplomatic_alignment_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] is aligning its foreign policy with [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName].",
+  "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]正使其外交政策与[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]对齐。"
+ },
+ "diplomatic_overture_modifier": {
+  "en": "Diplomatic Overture",
+  "zh": "外交示好"
+ },
+ "diplomatic_overture_modifier_desc": {
+  "en": "Our diplomats are pursuing negotiations and diplomatic engagement to resolve international tensions.",
+  "zh": "我们的外交官正在展开谈判与外交接触，以化解国际紧张局势。"
+ },
+ "diplomatic_overture_rebuffed_modifier": {
+  "en": "Diplomatic Overture Rebuffed",
+  "zh": "外交示好遭拒"
+ },
+ "diplomatic_overture_rebuffed_modifier_desc": {
+  "en": "Our diplomatic overture was rejected, resulting in a humiliating loss of face on the international stage.",
+  "zh": "我们的外交示好被拒绝，在国际舞台上颜面扫地。"
+ },
+ "foreign_terror_diplomacy_modifier": {
+  "en": "Intelligence Cooperation",
+  "zh": "情报合作"
+ },
+ "foreign_terror_diplomacy_modifier_desc": {
+  "en": "Quiet intelligence-sharing agreements help prevent future attacks while maintaining diplomatic channels.",
+  "zh": "隐秘的情报共享协议有助于防止未来的袭击，同时保持外交渠道畅通。"
+ },
+ "humanitarian_aid_pact_desc": {
+  "en": "Gives money to the poor in another country, increasing influence and relations.",
+  "zh": "向另一国的穷人提供资金，提高影响力和关系。"
+ },
+ "identity_diplomatic": {
+  "en": "Diplomatic Framework",
+  "zh": "外交框架"
+ },
+ "identity_diplomatic_desc": {
+  "en": "This Identity is founded on [Concept('concept_power_bloc_principle', 'principles')] of collective security, shared prosperity, and respect for international law.",
+  "zh": "该认同建立在集体安全、共同繁荣和尊重国际法的[Concept('concept_power_bloc_principle', '原则')]之上。"
+ },
+ "intelligence_sharing_pact": {
+  "en": "Intelligence Sharing Pact",
+  "zh": "情报共享条约"
+ },
+ "intelligence_sharing_pact_article_short_desc": {
+  "en": "Both countries will share intelligence",
+  "zh": "两国将共享情报"
+ },
+ "intelligence_sharing_pact_desc": {
+  "en": "An agreement between two countries to share intelligence information.",
+  "zh": "两国之间共享情报信息的协议。"
+ },
+ "intelligence_sharing_pact_effects_desc": {
+  "en": "• +5% intelligence [concept_institution] effectiveness for both countries.\\n• +3 [concept_intelligence_capacity] for both.\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +10% intelligence institution costs for both.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (max +60).",
+  "zh": "• 双方的情报[concept_institution]效能+5%。\\n• 双方[concept_intelligence_capacity]+3。\\n• 每年一次，隐蔽防御较弱的一方会得到较强一方情报力量的庇护，其经济、军事和意识形态隐蔽防御将按双方差距提升。\\n• 双方情报机构成本+10%。\\n• 双方[concept_treaty]筹码产生+300。\\n• 签署时双方各获得1点[concept_infamy]。\\n• 随时间推移改善关系（最高+60）。"
+ },
+ "iw_target_not_our_subject_tt": {
+  "en": "Cannot target our own subjects",
+  "zh": "不能以我们自己的附属国为目标"
+ },
+ "ministry_fa_diplomacy_advance": {
+  "en": "Foreign Affairs Ministry: Diplomacy Advance",
+  "zh": "外交事务部：外交推进"
+ },
+ "ministry_fa_diplomacy_advance_desc": {
+  "en": "A strong positive boost to ministry law enactment progress from a recent event.",
+  "zh": "近期事件大幅加快了部委法律的颁布进度。"
+ },
+ "ministry_fa_diplomacy_cautious": {
+  "en": "Foreign Affairs Ministry: Diplomacy Cautious Advance",
+  "zh": "外交事务部：外交谨慎推进"
+ },
+ "ministry_fa_diplomacy_cautious_desc": {
+  "en": "A smaller positive boost to ministry law enactment progress from a recent event.",
+  "zh": "近期事件小幅加快了部委法律的颁布进度。"
+ },
+ "ministry_fa_diplomacy_stall": {
+  "en": "Foreign Affairs Ministry: Diplomacy Stall",
+  "zh": "外交事务部：外交停滞"
+ },
+ "mutual_assistance_pact": {
+  "en": "Mutual Assistance Pact",
+  "zh": "互助条约"
+ },
+ "nd_withdraw_umbrella_action_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has withdrawn its nuclear umbrella from [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]已撤回对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的核保护伞。"
+ },
+ "nuke_diplo_action": {
+  "en": "Nuclear Weapon Industrial Strike",
+  "zh": "核武器工业打击"
+ },
+ "nuke_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has launched a Nuclear Weapon Industrial Strike.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已发动核武器工业打击。"
+ },
+ "nuke_diplo_action_action_notification_name": {
+  "en": "Nuclear Weapon Industrial Strike Launched",
+  "zh": "核武器工业打击已发动"
+ },
+ "nuke_diplo_action_desc": {
+  "en": "Launch a [concept_nuclear_strike] on an industrial center.",
+  "zh": "对一处工业中心发动[concept_nuclear_strike]。"
+ },
+ "pacific_rim_pact": {
+  "en": "Pacific Rim Pact",
+  "zh": "环太平洋条约"
+ },
+ "peace_rally_diplomatic_leverage_modifier": {
+  "en": "Peace Rally Diplomatic Leverage",
+  "zh": "和平集会外交筹码"
+ },
+ "peace_rally_diplomatic_leverage_modifier_desc": {
+  "en": "The massive peace rally has been leveraged as evidence of popular mandate for diplomacy, boosting our international influence.",
+  "zh": "声势浩大的和平集会被用作外交上获得民意授权的证据，提升了我们的国际影响力。"
+ },
+ "power_bloc_can_use_diplomatic_alignment_bool": {
+  "en": "Leader Can Use Diplomatic Alignment [concept_diplomatic_action]",
+  "zh": "领袖可使用外交对齐[concept_diplomatic_action]"
+ },
+ "power_bloc_can_use_diplomatic_alignment_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can use the Diplomatic Alignment [concept_diplomatic_action] to align the foreign policy of a [concept_country] with the [concept_power_bloc].",
+  "zh": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]可使用外交对齐[concept_diplomatic_action]，使一个[concept_country]的外交政策与[concept_power_bloc]保持一致。"
+ },
+ "principle_diplomacy_1_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "zh": "[concept_power_bloc]鼓励外交，主张和平解决冲突。"
+ },
+ "principle_diplomacy_2_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "zh": "[concept_power_bloc]鼓励外交，主张和平解决冲突。"
+ },
+ "principle_diplomacy_3_desc": {
+  "en": "The [concept_power_bloc] encourages diplomacy and peaceful resolution of conflicts.",
+  "zh": "[concept_power_bloc]鼓励外交，主张和平解决冲突。"
+ },
+ "principle_group_diplomacy": {
+  "en": "Foreign Service",
+  "zh": "外交系统"
+ },
+ "principle_group_diplomacy_desc": {
+  "en": "The [concept_power_bloc] maintains a professional foreign service, projecting influence through bilateral diplomacy and peaceful resolution of conflicts.",
+  "zh": "[concept_power_bloc]维持专业的外交系统，通过双边外交和平解决冲突，以此投射影响力。"
+ },
+ "ruler_average_diplomat": {
+  "en": "Average Diplomat",
+  "zh": "平庸的外交家"
+ },
+ "ruler_average_diplomat_desc": {
+  "en": "A ruler of unremarkable diplomatic skill. They manage foreign affairs competently but without particular distinction.",
+  "zh": "外交才能平平的统治者。他们能称职地处理外交事务，但并无特别出众之处。"
+ },
+ "ruler_exceptional_diplomat": {
+  "en": "Master Diplomat",
+  "zh": "外交大师"
+ },
+ "ruler_exceptional_diplomat_desc": {
+  "en": "A diplomat of legendary skill whose charm and cunning elevate the nation's standing on the world stage. Foreign courts hang upon their every word.",
+  "zh": "拥有传奇才能的外交家，其魅力与机智提升了国家在世界舞台上的地位。外国宫廷对其言语无不倾听。"
+ },
+ "ruler_poor_diplomat": {
+  "en": "Inept Diplomat",
+  "zh": "笨拙的外交家"
+ },
+ "ruler_poor_diplomat_desc": {
+  "en": "A ruler whose social graces and diplomatic instincts leave much to be desired. Foreign envoys are unimpressed, and the nation's voice carries little weight abroad.",
+  "zh": "社交礼仪和外交直觉都差强人意的统治者。外国使节毫无好感，国家在海外的话语权微不足道。"
+ },
+ "ruler_skilled_diplomat": {
+  "en": "Skilled Diplomat",
+  "zh": "娴熟的外交家"
+ },
+ "ruler_skilled_diplomat_desc": {
+  "en": "A ruler with natural charm and a talent for negotiation. The nation enjoys enhanced [concept_prestige] and a more favorable reputation in foreign courts.",
+  "zh": "天生富有魅力、善于谈判的统治者。国家享有更高的[concept_prestige]，在外国宫廷中也有更好的声誉。"
+ },
+ "ruler_terrible_diplomat": {
+  "en": "Terrible Diplomat",
+  "zh": "糟糕的外交家"
+ },
+ "ruler_terrible_diplomat_desc": {
+  "en": "A ruler spectacularly unsuited for diplomacy. Foreign envoys leave insulted, alliances crumble, and the nation's reputation suffers at every turn.",
+  "zh": "极不适合从事外交的统治者。外国使节愤然离去，联盟土崩瓦解，国家声誉处处受损。"
+ },
+ "ste_telepathic_diplomacy": {
+  "en": "Telepathic Diplomacy",
+  "zh": "心灵感应外交"
+ },
+ "ste_telepathic_diplomacy_desc": {
+  "en": "A direct mind-to-mind diplomatic channel has opened new possibilities for cooperation.",
+  "zh": "直接的心灵外交渠道为合作开辟了新的可能。"
+ },
+ "ste_telepathic_diplomacy_rejected": {
+  "en": "Telepathic Diplomacy Rejected",
+  "zh": "心灵外交被拒绝"
+ },
+ "ste_telepathic_diplomacy_rejected_desc": {
+  "en": "Telepathic diplomacy was deemed too risky to pursue.",
+  "zh": "心灵外交被认为风险过大，不宜推行。"
+ },
+ "suppress_subject_liberty": {
+  "en": "Reduce Subject Liberty",
+  "zh": "压制附属国自由"
+ },
+ "suppress_subject_liberty_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] will accept tighter control from [TARGET_COUNTRY.GetNameNoFormatting]",
+  "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]将接受[TARGET_COUNTRY.GetNameNoFormatting]更严格的控制"
+ },
+ "suppress_subject_liberty_desc": {
+  "en": "Reduce Subject Liberty that allows a country to decrease the autonomy of a subject nation.",
+  "zh": "压制附属国自由是一项允许国家削减附属国自主权的外交行动。"
+ },
+ "suppress_subject_liberty_effects_desc": {
+  "en": "• Reduces [concept_liberty_desire] in the source (subject) country.",
+  "zh": "• 降低来源（附属）国的[concept_liberty_desire]。"
+ },
+ "tactical_nuke_diplo_action": {
+  "en": "Tactical [concept_nuclear_strike]",
+  "zh": "战术[concept_nuclear_strike]"
+ },
+ "tactical_nuke_diplo_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has launched a Tactical [concept_nuclear_strike].",
+  "zh": "[INITIATOR_COUNTRY.GetName]已发动战术[concept_nuclear_strike]。"
+ },
+ "tactical_nuke_diplo_action_action_notification_name": {
+  "en": "Tactical [concept_nuclear_strike] Launched",
+  "zh": "战术[concept_nuclear_strike]已发动"
+ },
+ "tactical_nuke_diplo_action_desc": {
+  "en": "Launch a tactical [concept_nuclear_strike] on a military target.",
+  "zh": "对一处军事目标发动战术[concept_nuclear_strike]。"
+ },
+ "te_diplomacy_tab_un": {
+  "en": "UN",
+  "zh": "联合国"
+ },
+ "te_diplomacy_tab_un_locked_tt": {
+  "en": "#b $te_diplomacy_tab_un$#!\\nNot open yet. It opens once:\\n",
+  "zh": "#b $te_diplomacy_tab_un$#!\\n尚未开放。满足以下条件后开放：\\n"
+ },
+ "te_diplomacy_tab_un_tt": {
+  "en": "The General Assembly, your standing and the UN's authority, with every action the journal entry offers.",
+  "zh": "联合国大会、你的声望与联合国的权威，以及日志条目提供的所有行动。"
+ },
+ "te_diplomacy_un_open_journal_tt": {
+  "en": "Opens $je_united_nations$ in the journal, which shows these same panels.",
+  "zh": "在日志中打开$je_united_nations$，其中显示相同的面板。"
+ },
+ "te_diplomacy_un_tab_status_header": {
+  "en": "Status",
+  "zh": "状态"
+ },
+ "te_diplomatic_relations_boost": {
+  "en": "Diplomatic Goodwill",
+  "zh": "外交善意"
+ },
+ "te_diplomatic_relations_drain": {
+  "en": "Diplomatic Friction",
+  "zh": "外交摩擦"
+ },
+ "te_jmap_tt_reach_bombers_subject_next": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n在你的轰炸机航程内：它与你的附属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!相邻。"
+ },
+ "te_jmap_tt_reach_bombers_subject_region": {
+  "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n在你的轰炸机航程内：你的附属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!在其所在战略区域#v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!内拥有一个地区。"
+ },
+ "te_rc_technology_embargo_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
+  "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]已对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]实施科技禁运。"
+ },
+ "te_seabed_administer_claims_pact_desc": {
+  "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]",
+  "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]管理[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]的海床主张"
+ },
+ "te_seabed_administer_subject_claimant_tt": {
+  "en": "The subject has researched $abyssal_plain_mining$ and has a coastal state",
+  "zh": "该附属国已研究$abyssal_plain_mining$，并拥有一个沿海地区"
+ },
+ "te_seabed_administer_subject_tt": {
+  "en": "The country is still our direct subject",
+  "zh": "该国仍是我们的直接附属国"
+ },
+ "trade_diplomacy_modifier": {
+  "en": "Trade Diplomacy",
+  "zh": "贸易外交"
+ },
+ "trade_diplomacy_modifier_desc": {
+  "en": "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival.",
+  "zh": "我们选择了外交而非制裁，维持了贸易往来，但显得不愿与对手正面交锋。"
+ },
+ "treaty_name_education_and_training_pact": {
+  "en": "Education and Training Pact",
+  "zh": "教育与培训条约"
+ },
+ "un_lobby_against_action_pact_desc": {
+  "en": "Our delegation is pressing [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] to vote #R against#! the resolution before the [concept_un_general_assembly].",
+  "zh": "我们的代表团正在向[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]施压，要求其在[concept_un_general_assembly]对该决议投#R 反对票#!。"
+ },
+ "un_lobby_for_action_pact_desc": {
+  "en": "Our delegation is pressing [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] to vote #G in favor#! of the resolution before the [concept_un_general_assembly].",
+  "zh": "我们的代表团正在向[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]施压，要求其在[concept_un_general_assembly]对该决议投#G 赞成票#!。"
+ },
+ "un_refuse_aid_diplomatic_penalty_tt": {
+  "en": "As a #bold [concept_major_power]#! refusing aid with [concept_un_authority] above 40, we will suffer #R diplomatic penalties#! ([concept_prestige] and relations).",
+  "zh": "作为拒绝援助的#bold [concept_major_power]#!，在[concept_un_authority]高于40时，我们将承受#R 外交惩罚#!（[concept_prestige]与关系）。"
+ },
+ "un_secure_commitment_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has undertaken to vote in favor of the resolution before the [concept_un_general_assembly]. We owe them an [concept_obligation] for it.",
+  "zh": "[TARGET_COUNTRY.GetName]已承诺在[concept_un_general_assembly]对该决议投赞成票。为此我们欠他们一项[concept_obligation]。"
+ },
+ "un_secure_commitment_action_proposal_accepted_name": {
+  "en": "A vote pledged to us",
+  "zh": "承诺投给我们的一票"
+ },
+ "un_secure_commitment_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not pledge their vote in favor of the resolution.",
+  "zh": "[TARGET_COUNTRY.GetName]不会承诺对该决议投赞成票。"
+ },
+ "un_secure_commitment_action_proposal_declined_name": {
+  "en": "Our approach was refused",
+  "zh": "我们的请求被拒绝"
+ },
+ "un_secure_commitment_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote in favor of the resolution before the [concept_un_general_assembly].",
+  "zh": "[INITIATOR_COUNTRY.GetName]请求我们在[concept_un_general_assembly]对该决议投赞成票。"
+ },
+ "un_secure_commitment_action_proposal_notification_name": {
+  "en": "A request for our vote at the United Nations",
+  "zh": "在联合国请求我们投票"
+ },
+ "un_secure_commitment_against_action_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has undertaken to vote against the resolution before the [concept_un_general_assembly]. We owe them an [concept_obligation] for it.",
+  "zh": "[TARGET_COUNTRY.GetName]已承诺在[concept_un_general_assembly]对该决议投反对票。为此我们欠他们一项[concept_obligation]。"
+ },
+ "un_secure_commitment_against_action_proposal_accepted_name": {
+  "en": "A vote pledged against",
+  "zh": "承诺投反对票"
+ },
+ "un_secure_commitment_against_action_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] will not pledge their vote against the resolution.",
+  "zh": "[TARGET_COUNTRY.GetName]不会承诺对该决议投反对票。"
+ },
+ "un_secure_commitment_against_action_proposal_declined_name": {
+  "en": "Our approach was refused",
+  "zh": "我们的请求被拒绝"
+ },
+ "un_secure_commitment_against_action_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] asks us to vote against the resolution before the [concept_un_general_assembly].",
+  "zh": "[INITIATOR_COUNTRY.GetName]请求我们在[concept_un_general_assembly]对该决议投反对票。"
+ },
+ "un_secure_commitment_against_action_proposal_notification_name": {
+  "en": "A request for our vote at the United Nations",
+  "zh": "在联合国请求我们投票"
+ },
+ "voluntary_union_proposal_accepted_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has accepted our proposal of voluntary union.",
+  "zh": "[TARGET_COUNTRY.GetName]接受了我们的自愿联合提议。"
+ },
+ "voluntary_union_proposal_accepted_name": {
+  "en": "Voluntary Union Accepted",
+  "zh": "自愿联合已接受"
+ },
+ "voluntary_union_proposal_declined_desc": {
+  "en": "[TARGET_COUNTRY.GetName] has declined our proposal of voluntary union.",
+  "zh": "[TARGET_COUNTRY.GetName]拒绝了我们的自愿联合提议。"
+ },
+ "voluntary_union_proposal_declined_name": {
+  "en": "Voluntary Union Declined",
+  "zh": "自愿联合已拒绝"
+ },
+ "voluntary_union_proposal_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is offering [TARGET_COUNTRY.GetName] a voluntary union.",
+  "zh": "[INITIATOR_COUNTRY.GetName]正向[TARGET_COUNTRY.GetName]提出自愿联合。"
+ },
+ "voluntary_union_proposal_notification_effects_desc": {
+  "en": "On acceptance, [TARGET_COUNTRY.GetName] will be peacefully annexed by [INITIATOR_COUNTRY.GetName].",
+  "zh": "一经接受，[TARGET_COUNTRY.GetName]将被[INITIATOR_COUNTRY.GetName]和平吞并。"
+ },
+ "voluntary_union_proposal_notification_name": {
+  "en": "Voluntary Union Proposed",
+  "zh": "自愿联合提议"
+ },
+ "we_am_diplomacy_arsenal": {
+  "en": "Antimatter Arsenal Prestige",
+  "zh": "反物质武库威望"
+ },
+ "we_am_diplomacy_arsenal_desc": {
+  "en": "The antimatter arsenal commands deference from rival nations and strengthens sovereign authority.",
+  "zh": "反物质武库令敌对国家有所忌惮，并巩固主权权威。"
+ },
+ "we_am_diplomacy_olive": {
+  "en": "Antimatter Diplomacy",
+  "zh": "反物质外交"
+ },
+ "we_am_diplomacy_olive_desc": {
+  "en": "Diplomatic outreach balances antimatter capability with international cooperation.",
+  "zh": "外交斡旋在反物质能力与国际合作之间取得平衡。"
+ }
+}

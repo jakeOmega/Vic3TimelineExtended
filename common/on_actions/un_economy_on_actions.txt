@@ -26,7 +26,41 @@ un_food_reserve_state_on_action = {
 					has_variable = un_fr_relief_power
 				}
 			}
-			un_food_reserve_state_refresh = yes
+			# One state's relief, from its own monthly pulse (un_economy_on_actions.txt):
+			# the single refresh site for un_food_reserve_relief_state_modifier. Applied
+			# while pulses of relief are left, then removed with its variables.
+			# Scope: state (and ROOT)
+			if = {
+				limit = {
+					has_variable = un_fr_relief_power
+					has_variable = un_fr_relief_months
+					var:un_fr_relief_months > 0
+				}
+				if = {
+					limit = { has_modifier = un_food_reserve_relief_state_modifier }
+					remove_modifier = un_food_reserve_relief_state_modifier
+				}
+				add_modifier = {
+					name = un_food_reserve_relief_state_modifier
+					multiplier = var:un_fr_relief_power
+				}
+				change_variable = { name = un_fr_relief_months subtract = 1 }
+			}
+			else = {
+				# The modifier goes before the variable its multiplier reads.
+				if = {
+					limit = { has_modifier = un_food_reserve_relief_state_modifier }
+					remove_modifier = un_food_reserve_relief_state_modifier
+				}
+				if = {
+					limit = { has_variable = un_fr_relief_power }
+					remove_variable = un_fr_relief_power
+				}
+				if = {
+					limit = { has_variable = un_fr_relief_months }
+					remove_variable = un_fr_relief_months
+				}
+			}
 		}
 	}
 }

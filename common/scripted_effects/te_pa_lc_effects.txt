@@ -45,17 +45,6 @@
 # The quarter (te_pa_org_quarter, not frozen, after its three holdings' steps)
 # ---------------------------------------------------------------------------
 
-# Its locals' step: counted first (the span reads the count), then each takes the strength module's step on its own
-# figures (its ceiling, its upkeep from the organization's Funds, a local above its ceiling worn down toward it, the next
-# point's price) and is saved back onto its state; a local worn or unpaid to 0 ends. Nothing for a type that holds no
-# locals.
-te_pa_lc_quarter = {
-	if = {
-		limit = { te_pa_gen_lc_keyed = yes }
-		set_variable = { name = te_pa_lc_cap value = te_pa_lc_cap_value }
-		te_pa_gen_lc_do = { DO = te_pa_lc_quarter_mv }
-	}
-}
 te_pa_lc_quarter_mv = {
 	scope:te_pa_home ?= { te_pa_lc_prune = yes }
 	te_pa_lc_count = { MV = $MV$ }
@@ -147,21 +136,6 @@ te_pa_lc_step_one = {
 # Buying (te_pa_org_buy at the open stages, after its three holdings; the turn's roll-over too)
 # ---------------------------------------------------------------------------
 
-# Up to N points a local, in the order they opened, within the quarter's budget and above the reserve, as each holding
-# buys (te_pa_strength_buy); then each local's trend (te_pa_strength_trend: from its strength at the step, so only at the
-# quarter: at the turn's roll-over no step's start is kept and the trend is left as it was). N is staged on the
-# organization for the walk (te_pa_lc_buy_n).
-te_pa_lc_buy = {
-	if = {
-		limit = {
-			te_pa_gen_lc_keyed = yes
-			te_pa_v_lc_n > 0
-		}
-		set_variable = { name = te_pa_lc_buy_n value = $N$ }
-		te_pa_gen_lc_do = { DO = te_pa_lc_buy_mv }
-		remove_variable = te_pa_lc_buy_n
-	}
-}
 te_pa_lc_buy_mv = {
 	te_pa_lc_walk = { MV = $MV$ DO = te_pa_lc_buy_one }
 }
@@ -242,10 +216,14 @@ te_pa_lc_end = {
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ct_body }
 	te_pa_drop = { VAR = te_pa_st_lc_$MV$_ct_rivals }
 	# The self-check's arm on this state goes with it (the review's L4): a local ended outside the state pulse leaves no
-	# local here for the pulse to read, so the arm would stand and the check never speak.
+	# local here for the pulse to read, so the arm would stand and the check never speak. Only this key's arm (slice D:
+	# another organization's local here may have armed it).
 	if = {
-		limit = { global_var:te_pa_sc_lc_st ?= this }
-		te_pa_lc_sc_clear = yes
+		limit = {
+			global_var:te_pa_sc_lc_st ?= this
+			has_global_variable = te_pa_sc_lc_key_$MV$
+		}
+		te_pa_lc_sc_clear = { MV = $MV$ }
 	}
 	# Off the index once no local of the country stands here (another organization's may, under another key).
 	if = {
@@ -316,16 +294,6 @@ te_pa_lc_prune = {
 # The state modifier (State scope, ROOT the state: the state pulse, te_pa_state_monthly, its one refresh site)
 # ---------------------------------------------------------------------------
 
-# Each key's local here that no longer stands in its holder's state ends (its holder's organization cannot reach it),
-# unless the state is held in a civil war by the uprising against its holder (te_pa_lc_held_in_war): it waits, its
-# modifier off, for the war's end (te_pa_lc_cw_take where the uprising won). A local whose holder is gone ends. Then each
-# key's modifier is removed and re-added at its local's multiplier while the local stands in its holder's state and its
-# organization is open (te_pa_gen_lc_refresh, the one refresh site; te_pa_lc_on).
-te_pa_lc_state_monthly = {
-	te_pa_gen_lc_each = { DO = te_pa_lc_state_one }
-	te_pa_gen_lc_each = { DO = te_pa_lc_sc_one }
-	te_pa_gen_lc_refresh = yes
-}
 te_pa_lc_state_one = {
 	if = {
 		limit = {
@@ -426,31 +394,7 @@ te_pa_lc_fall_one = {
 		te_pa_lc_line = { VERB = 473 }
 	}
 }
-# Political movement scope, A1b's Ban (te_pa_osa_ban): the fall behind a click-only marker, as te_pa_osa_stage_click is
-# (a button's hover walks its effect writing nothing, so the walk would read the index unset every frame). Where the
-# ban's stage change has already ended them, it finds none and does nothing.
-te_pa_lc_fall_click = {
-	set_variable = te_pa_lc_click
-	if = {
-		limit = { has_variable = te_pa_lc_click }
-		remove_variable = te_pa_lc_click
-		te_pa_lc_fall = yes
-	}
-}
 
-# Political movement scope, its stage set (te_pa_org_stage_set, after its holdings move): each local's multiplier
-# re-saved for the new stage. Since the fall ends every local (te_pa_lc_fall), a stage change finds locals only
-# between the open stages, where the multiplier stays as it was; the re-save is the guard that a local found at a
-# closed stage takes no modifier past the state's next pulse.
-te_pa_lc_restage = {
-	if = {
-		limit = {
-			te_pa_gen_lc_keyed = yes
-			te_pa_v_lc_n > 0
-		}
-		te_pa_gen_lc_do = { DO = te_pa_lc_restage_mv }
-	}
-}
 te_pa_lc_restage_mv = {
 	te_pa_lc_walk = { MV = $MV$ DO = te_pa_lc_restage_one }
 }
@@ -460,15 +404,6 @@ te_pa_lc_restage_one = {
 	te_pa_lc_unload = yes
 }
 
-# Political movement scope, its suspend (te_pa_org_suspend: the movement gone, its record kept): each local's multiplier
-# 0, so its modifier comes off at the state's next pulse; the local stands, unstepped, and its first quarter back writes
-# the multiplier again.
-te_pa_lc_suspend = {
-	if = {
-		limit = { te_pa_gen_lc_keyed = yes }
-		te_pa_gen_lc_do = { DO = te_pa_lc_suspend_mv }
-	}
-}
 te_pa_lc_suspend_mv = {
 	te_pa_lc_walk = { MV = $MV$ DO = te_pa_lc_mute_one }
 }
@@ -480,37 +415,6 @@ te_pa_lc_mute_one = {
 # The rule off and back on; a revolution
 # ---------------------------------------------------------------------------
 
-# Country scope, te_pa_osa_teardown (the rule switched off): every local's modifier off the states of its index (the
-# state pulse applies nothing with the rule off); the locals stay, so the rule back on re-applies them at each state's
-# next pulse.
-te_pa_lc_teardown = {
-	if = {
-		limit = { has_variable_list = te_pa_lc_states }
-		every_in_list = {
-			variable = te_pa_lc_states
-			limit = { exists = this }
-			te_pa_gen_lc_remove_all = yes
-		}
-	}
-	# The organization page's rows (te_pa_k_lc_mv): their lines go with every state card (te_pa_cards_teardown).
-	if = {
-		limit = { has_variable_list = te_pa_lc_rows }
-		clear_variable_list = te_pa_lc_rows
-	}
-	te_pa_drop = { VAR = te_pa_lc_cards_due }
-}
-
-# Country scope, te_pa_repair_after_civil_war where the uprising won (scope:te_cw_loser the old government): the winner
-# continues the nation, so a local the loser held in a state the winner now holds is the winner's, and on its index (a
-# winner inherits no list). A local in a state the uprising held in the war waited for this (te_pa_lc_held_in_war).
-te_pa_lc_cw_take = {
-	save_scope_as = te_pa_lc_win
-	every_scope_state = {
-		limit = { te_pa_gen_lc_any_here = yes }
-		save_scope_as = te_pa_lc_one
-		te_pa_gen_lc_each = { DO = te_pa_lc_cw_take_one }
-	}
-}
 te_pa_lc_cw_take_one = {
 	if = {
 		limit = { var:te_pa_st_lc_$MV$_by ?= scope:te_cw_loser }
@@ -556,31 +460,6 @@ te_pa_lc_stage_at_mv = {
 	}
 }
 
-# Political movement scope, te_pa_orgv_sb_hit while its open body is open (scope:te_pa_hit_firm the firm that broke a
-# strike, KNOWN 1 open, 0 secret): its own local at the firm's seat takes the press, 5 (te_pa_orgv_sb_step), while its
-# pressure is below te_pa_rv_cap (the review's L2, the coordinator's decision): the local takes what it has room for,
-# and the rest of the step spills onto the open body (te_pa_lc_sb_spill), so no press is lost and a local at the cap is
-# no shield. Each press writes its record as the open body's does: the local's author and knownness
-# (te_pa_st_lc_<MV>_rv_by, _rv_known) and the organization's year's tally of pressure taken (te_pa_rv_org_in_acc, the
-# open body's, which the locals' presses join: a local is its open body in one state). te_pa_lc_sb_done tells the hook
-# a local took the press; te_pa_lc_sb_rest, the step left for the open body (0 where the local took it all).
-te_pa_lc_sb_press = {
-	if = {
-		limit = {
-			te_pa_gen_lc_keyed = yes
-			scope:te_pa_hit_firm ?= { exists = var:te_pa_seat }
-		}
-		clear_saved_scope = te_pa_lc_at
-		clear_saved_scope = te_pa_lc_sb_home
-		scope:te_pa_hit_firm = {
-			var:te_pa_seat ?= { save_scope_as = te_pa_lc_at }
-			owner ?= { save_scope_as = te_pa_lc_sb_home }
-		}
-		set_variable = { name = te_pa_lc_sb_known value = $KNOWN$ }
-		te_pa_gen_lc_do = { DO = te_pa_lc_sb_mv }
-		remove_variable = te_pa_lc_sb_known
-	}
-}
 te_pa_lc_sb_mv = {
 	if = {
 		limit = {
@@ -627,25 +506,7 @@ te_pa_lc_sb_mv = {
 		set_variable = { name = te_pa_lc_sb_done value = 1 }
 	}
 }
-# Political movement scope, the hook, where a local took part of a press (te_pa_lc_sb_rest above 0): the rest presses
-# its open body through the one writer, its author and knownness with it, as te_pa_orgv_sb_press does with the whole.
-te_pa_lc_sb_spill = {
-	te_pa_rv_set = { H = org TO = te_pa_lc_rv_after_spill WHY = in }
-	set_variable = { name = te_pa_rv_org_by value = scope:te_pa_hit_firm }
-	set_variable = { name = te_pa_rv_org_known value = $KNOWN$ }
-}
 
-# Political movement scope, its turn (te_pa_orgv_rv_turn, scope:te_pa_home its country): each local's own pressure fades
-# by te_pa_rv_fade, as its open body's does, and goes at 0.
-te_pa_lc_rv_turn = {
-	if = {
-		limit = {
-			te_pa_gen_lc_keyed = yes
-			te_pa_v_lc_n > 0
-		}
-		te_pa_gen_lc_do = { DO = te_pa_lc_rv_turn_mv }
-	}
-}
 te_pa_lc_rv_turn_mv = {
 	te_pa_lc_walk = { MV = $MV$ DO = te_pa_lc_rv_fade_one }
 }
@@ -664,19 +525,6 @@ te_pa_lc_rv_fade_one = {
 	}
 }
 
-# Country scope, te_pa_orgv_unname (a firm dissolved: scope:te_pa_rv_gone, still live): a local whose pressure that firm
-# pressed no longer names it (its author is always a firm: only strikebreaking presses a local), so nothing holds a
-# company the engine has deleted.
-te_pa_lc_unname = {
-	if = {
-		limit = { has_variable_list = te_pa_lc_states }
-		every_in_list = {
-			variable = te_pa_lc_states
-			limit = { exists = this }
-			te_pa_gen_lc_each = { DO = te_pa_lc_unname_one }
-		}
-	}
-}
 te_pa_lc_unname_one = {
 	if = {
 		limit = { var:te_pa_st_lc_$MV$_rv_by ?= scope:te_pa_rv_gone }
@@ -688,20 +536,6 @@ te_pa_lc_unname_one = {
 # Its own verb (§ 4.6, "Its own verb"): at its turn, after its verb (te_pa_orgv_turn; scope:te_pa_home its country)
 # ---------------------------------------------------------------------------
 
-# While its open body is open, under its cap (te_pa_lc_cap_value), with half a year's dues in Funds, and its locals built
-# up (te_pa_lc_built_up: its first full before its second, then fewer than te_pa_rec_build_at_once still building), it
-# opens a local in the state its archetype picks (te_pa_lc_pick), for a quarter's dues. A local ends at its
-# organization's fall to Underground or Armed or a ban (te_pa_lc_fall, its line 473 or 474), in a state another
-# country takes (te_pa_lc_state_one), or worn to 0, unpaid or above a lowered ceiling (te_pa_lc_step_one, its line 471).
-te_pa_lc_turn = {
-	if = {
-		limit = {
-			te_pa_gen_lc_keyed = yes
-			te_pa_org_h_open = { H = org }
-		}
-		te_pa_gen_lc_do = { DO = te_pa_lc_turn_mv }
-	}
-}
 te_pa_lc_turn_mv = {
 	te_pa_lc_count = { MV = $MV$ }
 	if = {
@@ -717,7 +551,13 @@ te_pa_lc_turn_mv = {
 			if = {
 				limit = { var:te_pa_spent ?= 1 }
 				scope:te_pa_lc_pick = { te_pa_lc_open_at = { MV = $MV$ } }
-				te_pa_lc_line_at = { VERB = 470 }
+				# Political movement scope: a local's line, the organization its actor. te_pa_lc_line_at: at the state just picked
+				# (scope:te_pa_lc_pick), with what it paid (470, 472); te_pa_lc_line: at the local loaded in a walk (scope:te_pa_lc_st;
+				# 471, it closes; 473 and 474, it closes at the fall).
+				save_scope_as = te_pa_l_actor
+				scope:te_pa_lc_pick = { save_scope_as = te_pa_l_target }
+				save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
+				scope:te_pa_home = { te_pa_ledger_add = { VERB = 470 KNOWN = 1 } }
 			}
 		}
 	}
@@ -799,15 +639,6 @@ te_pa_lc_open_at = {
 	scope:te_pa_home = { set_variable = te_pa_lc_cards_due }
 }
 
-# Political movement scope: a local's line, the organization its actor. te_pa_lc_line_at: at the state just picked
-# (scope:te_pa_lc_pick), with what it paid (470, 472); te_pa_lc_line: at the local loaded in a walk (scope:te_pa_lc_st;
-# 471, it closes; 473 and 474, it closes at the fall).
-te_pa_lc_line_at = {
-	save_scope_as = te_pa_l_actor
-	scope:te_pa_lc_pick = { save_scope_as = te_pa_l_target }
-	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
-	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
-}
 te_pa_lc_line = {
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_lc_st = { save_scope_as = te_pa_l_target }
@@ -829,12 +660,15 @@ te_pa_lc_line = {
 # (te_pa_sc_lc_miss); the next local to take its modifier arms it again, and BROKEN is logged only on a second miss in a
 # row (an OK in between clears the mark). A copy gone in between (the organization closed, the local ended) lets the arm
 # go, and a local that ends outside the state pulse clears an arm on its state (te_pa_lc_end), so the next local to take
-# its modifier arms it again. Degenerate inputs never arm: a multiplier of 0 is no modifier.
+# its modifier arms it again. Degenerate inputs never arm: a multiplier of 0 is no modifier. The arm names its key
+# (te_pa_sc_lc_key_<key>): slice D's Reform leagues hold locals too, so another key's local may stand in the armed state,
+# and only the key that armed it reads it or lets it go.
 te_pa_lc_sc_one = {
 	if = {
 		limit = {
 			has_global_variable = te_pa_sc_lc_st
 			global_var:te_pa_sc_lc_st ?= this
+			has_global_variable = te_pa_sc_lc_key_$MV$
 			NOT = { has_global_variable = te_pa_sc_lc_done }
 		}
 		if = {
@@ -870,10 +704,10 @@ te_pa_lc_sc_one = {
 					debug_log = "TE_SELF_CHECK BROKEN org_local_modifier country=[THIS.GetCountry.GetTagName] mult=[GetGlobalVariable('te_pa_sc_lc_mult').GetValue|2] radicals=[GetGlobalVariable('te_pa_sc_lc_before_r').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_r').GetValue|3] support=[GetGlobalVariable('te_pa_sc_lc_before_s').GetValue|3]>[GetGlobalVariable('te_pa_sc_lc_after_s').GetValue|3] (a second miss in a row; expected -0.1 and +0.2 times the multiplier; fallback: the movement's support through its country-wide money modifier, te_pa_mvmoney_<type>, and no radicals line) date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
 			}
-			te_pa_lc_sc_clear = yes
+			te_pa_lc_sc_clear = { MV = $MV$ }
 		}
 		else = {
-			te_pa_lc_sc_clear = yes
+			te_pa_lc_sc_clear = { MV = $MV$ }
 		}
 	}
 	else_if = {
@@ -884,6 +718,7 @@ te_pa_lc_sc_one = {
 			NOT = { has_modifier = te_pa_local_$MV$ }
 		}
 		set_global_variable = { name = te_pa_sc_lc_st value = this }
+		set_global_variable = { name = te_pa_sc_lc_key_$MV$ value = 1 }
 		set_global_variable = { name = te_pa_sc_lc_mult value = var:te_pa_st_lc_$MV$_mult }
 		set_global_variable = { name = te_pa_sc_lc_before_r value = modifier:state_radicals_from_political_movements_mult }
 		set_global_variable = { name = te_pa_sc_lc_before_s value = modifier:state_pop_support_$MV$_mult }
@@ -891,6 +726,7 @@ te_pa_lc_sc_one = {
 }
 te_pa_lc_sc_clear = {
 	remove_global_variable = te_pa_sc_lc_st
+	remove_global_variable = te_pa_sc_lc_key_$MV$
 	remove_global_variable = te_pa_sc_lc_mult
 	remove_global_variable = te_pa_sc_lc_before_r
 	remove_global_variable = te_pa_sc_lc_before_s
@@ -905,16 +741,6 @@ te_pa_lc_sc_clear = {
 # Open a Local Here (§ 4.6, "On request"): the state card's request, paid in the organization's Favor
 # ---------------------------------------------------------------------------
 
-# Political movement scope, the organization asked (scope:te_pa_home its country, scope:te_pa_lc_rq_st the state; the
-# button's click runs it only while te_pa_lc_rq_can holds): it pays the price in Favor (te_pa_lc_rq_price) and opens a
-# local there at once, as its own verb does (te_pa_lc_open_at), its line 472. It spends no Funds: the government asked.
-# No request names a culture or a religion: the government names a state, and the organization is the one it already
-# is. Its hover is the button's own (te_pa_lc_rq_pay_c_tt, te_pa_lc_rq_does_tt): the click is hidden.
-te_pa_lc_rq = {
-	save_scope_value_as = { name = te_pa_lc_rq_paid value = te_pa_lc_rq_price }
-	te_pa_favor_set = { BY = te_pa_fv_by_lc_rq WHY = spent }
-	te_pa_gen_lc_do = { DO = te_pa_lc_rq_mv }
-}
 te_pa_lc_rq_mv = {
 	te_pa_lc_count = { MV = $MV$ }
 	scope:te_pa_lc_rq_st = {
@@ -925,15 +751,6 @@ te_pa_lc_rq_mv = {
 	scope:te_pa_lc_pick = { save_scope_as = te_pa_l_target }
 	save_scope_value_as = { name = te_pa_l_size value = scope:te_pa_lc_rq_paid }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 472 KNOWN = 1 } }
-}
-# Country scope, the button (te_pa_lc_rq_sgui): its organization of the archetype asked (scope:te_pa_lc_rq_arch), saved as
-# scope:te_pa_lc_rq_mv.
-te_pa_lc_rq_find = {
-	clear_saved_scope = te_pa_lc_rq_mv
-	random_political_movement = {
-		limit = { te_pa_lc_rq_is = yes }
-		save_scope_as = te_pa_lc_rq_mv
-	}
 }
 
 # ---------------------------------------------------------------------------
@@ -969,35 +786,3 @@ te_pa_lc_row_copy = {
 	}
 }
 
-# Political movement scope, te_pa_k_lc_mv at the card refresh, before its rows are listed: the Locals card's head on
-# its row set to none (the interface review's F). The head's count, strongest and its state are taken where the rows
-# are made, from the rows (te_pa_lc_head_add), so the head and the rows come from the same moment, even when both lag
-# (a local ended at the state pulse keeps its row and its count until the country's next refresh, at most the next
-# monthly pulse: te_pa_lc_cards_due). The row's other copies are its sync's (te_pa_lc_row_copy).
-te_pa_lc_head_zero = {
-	clear_saved_scope = te_pa_lc_rc_row
-	var:te_pa_row ?= {
-		save_scope_as = te_pa_lc_rc_row
-		set_variable = { name = te_pa_r_lc_n value = 0 }
-		te_pa_drop = { VAR = te_pa_r_lc_top }
-		te_pa_drop = { VAR = te_pa_r_lc_top_st }
-	}
-}
-
-# Any scope, te_pa_k_lc_mv where a row joins te_pa_lc_rows (scope:te_pa_lc_rc_st its state, scope:te_pa_lc_rc_row the
-# organization's row, if it has one): the head counts it, and keeps the strongest.
-te_pa_lc_head_add = {
-	scope:te_pa_lc_rc_row ?= {
-		change_variable = { name = te_pa_r_lc_n add = 1 }
-		if = {
-			limit = {
-				OR = {
-					NOT = { has_variable = te_pa_r_lc_top }
-					var:te_pa_r_lc_top < scope:te_pa_lc_rc_st.var:te_pa_st_lc_$MV$_str
-				}
-			}
-			set_variable = { name = te_pa_r_lc_top value = scope:te_pa_lc_rc_st.var:te_pa_st_lc_$MV$_str }
-			set_variable = { name = te_pa_r_lc_top_st value = scope:te_pa_lc_rc_st }
-		}
-	}
-}

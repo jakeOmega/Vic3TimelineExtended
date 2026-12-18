@@ -106,8 +106,7 @@ EXEMPT_FILES: set[str] = set()
 # purpose.
 EXEMPT_DEFINITIONS = {
     "un_state_restore_all": "adds only what its mirror already records",
-    "te_debug_un_wipe_entry": "does what a revolution does: modifiers go, mirrors stay",
-    "te_debug_un_drop": "the wipe's helper",
+    "te_debug_un_drop": "the helper of te_debug_un.1 option w, the revolution wipe",
 }
 # Blocks whose effects are never run: an outcome's event_outcome_effect_desc and
 # a map mode's map_tooltip (both 1.15) only describe.
@@ -125,6 +124,14 @@ _TOKEN = re.compile(
     r"(?P<open>(?P<key>[A-Za-z0-9_:.@$\-]+)\s*\??=\s*\{)|(?P<anon>\{)|(?P<close>\})"
 )
 _TOP = re.compile(r"^([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*\{", re.M)
+
+
+def _debug_wipe():
+    """te_debug_un.1's option w, which does to our journal entry what a won
+    revolution does to the winner's (modifiers go, mirrors stay)."""
+    event = _block(_read(_path("events", "te_debug_un_events.txt")), "te_debug_un.1")
+    option = event[event.index("name = te_debug_un.1.w"):]
+    return option[:option.index("\n\t}\n")]
 
 
 def _blocks(text):
@@ -270,13 +277,23 @@ class WriteSiteTests(unittest.TestCase):
                          ["t:8 remove_modifier un_champion_order_cost (in y)"])
 
 
+def _pulse_heal():
+    """The body of the monthly pulse's heal branch in the journal entry: the
+    rebuild from the mirrors, which forgets what it cannot honour."""
+    body = _block(_read(JE), "je_united_nations")
+    m = re.search(r"^\ton_monthly_pulse\s*=\s*\{\s*effect\s*=\s*(\{)", body, re.M)
+    effect, _ = _body_at(body, m.start(1))
+    m_if = re.match(r"\s*if\s*=\s*(\{)", effect)
+    return _body_at(effect, m_if.start(1))[0]
+
+
 class RebuildTests(unittest.TestCase):
     def setUp(self):
         self.effects = _read(STATE_EFFECTS)
         self.triggers = _read(STATE_TRIGGERS)
 
     def test_rebuild_restores_every_mirror(self):
-        self.assertIn("un_state_restore_all = yes", _block(self.effects, "un_state_rebuild"))
+        self.assertIn("un_state_restore_all = yes", _pulse_heal())
         body = _block(self.effects, "un_state_restore_all")
         for name in MIRRORED:
             with self.subTest(modifier=name):
@@ -326,7 +343,7 @@ class RebuildTests(unittest.TestCase):
                 self.assertIn("MODIFIER = " + name + " }", forgotten)
         self.assertIn("un_programmes_end = yes", _block(self.effects, "un_state_forget_representation"))
         # A rebuild that finds us no member ends our conventions too.
-        rebuild = _block(self.effects, "un_state_rebuild")
+        rebuild = _pulse_heal()
         self.assertIn("un_conventions_end = yes", rebuild[rebuild.index("else = {"):])
 
     def test_conventions_end_clears_every_convention(self):
@@ -362,20 +379,16 @@ class RebuildTests(unittest.TestCase):
         """A declared modifier is not added, so has_modifier never sees it: a
         restore would stack it on the declaration, a reconcile would forget
         its mirror, and the heal would wait for it for ever."""
-        bodies = {name: _block(self.effects, name) for name in
-                  ("un_state_restore_all", "un_state_reconcile", "te_debug_un_wipe_entry")
-                  if name != "te_debug_un_wipe_entry"}
+        bodies = {name: _block(self.effects, name) for name in ("un_state_restore_all", "un_state_reconcile")}
         bodies["un_state_heal_needed"] = _block(self.triggers, "un_state_heal_needed")
-        bodies["te_debug_un_wipe_entry"] = _block(
-            _read(_path("common", "scripted_effects", "te_debug_un_effects.txt")), "te_debug_un_wipe_entry")
+        bodies["te_debug_un.1.w"] = _debug_wipe()
         for site, body in bodies.items():
             for name in DECLARED:
                 with self.subTest(site=site, modifier=name):
                     self.assertNotRegex(body, r"\b" + name + r"\b")
 
     def test_debug_wipe_strips_every_rebuilt_modifier(self):
-        body = _block(_read(_path("common", "scripted_effects", "te_debug_un_effects.txt")),
-                      "te_debug_un_wipe_entry")
+        body = _debug_wipe()
         for name in MIRRORED:
             with self.subTest(modifier=name):
                 self.assertRegex(body, r"(MODIFIER = |remove_modifier = )" + name + r"\b")
@@ -399,8 +412,8 @@ class JournalEntryTests(unittest.TestCase):
         self.assertIn("set_variable = un_state_rebuild_pending", immediate)
         # Restore only: the forgetting rebuild belongs to the pulse.
         self.assertIn("un_state_restore_all = yes", immediate)
-        self.assertNotIn("un_state_rebuild = yes", immediate)
-        self.assertNotIn("un_state_rebuild = yes",
+        self.assertNotIn("un_state_forget", immediate)
+        self.assertNotIn("un_state_forget",
                          _block(self.je, "je_united_nations").split("on_monthly_pulse")[0])
 
     def test_pulse_heals_first_and_otherwise_runs_as_usual(self):
@@ -410,17 +423,26 @@ class JournalEntryTests(unittest.TestCase):
         m_if = re.match(r"\s*if\s*=\s*(\{)", effect)
         self.assertIsNotNone(m_if, "the pulse must open with the heal")
         heal, end_if = _body_at(effect, m_if.start(1))
-        self.assertRegex(heal, r"^\s*limit\s*=\s*\{\s*un_state_heal_needed = yes\s*\}\s*"
-                               r"un_state_heal = yes\s*$")
+        self.assertRegex(heal, r"^\s*limit\s*=\s*\{\s*un_state_heal_needed = yes\s*\}")
+        self.assertIn("un_state_restore_all = yes", heal)
+        self.assertIn("remove_variable = un_state_rebuild_pending", heal)
         m_else = re.match(r"\s*else\s*=\s*(\{)", effect[end_if + 1:])
         self.assertIsNotNone(m_else, "the heal must have an else")
         rest, end_else = _body_at(effect, end_if + 1 + m_else.start(1))
         self.assertRegex(rest, r"^\s*un_state_reconcile = yes\b")
         self.assertEqual(effect[end_else + 1:].strip(), "", "nothing may follow the else")
-        for call in ("un_standing_country_pulse = yes", "un_regime_country_pulse = yes",
+        for call in ("un_standing_country_pulse = yes", "has_global_variable = un_regime_epoch",
                      "un_join_organisation = yes", "un_representation_monthly_update = yes"):
             with self.subTest(call=call):
                 self.assertIn(call, rest)
+
+
+def _hq_month():
+    """The headquarters section of the global monthly pulse."""
+    pulse = _block(_read(_path("common", "on_actions", "un_on_actions.txt")), "un_global_authority_on_action")
+    start = pulse.index("un_hq_adopt_as_successor = yes")
+    start = pulse.rindex("every_country", 0, start)
+    return pulse[start:pulse.index("un_hq_enforce_single_building = yes", start)]
 
 
 class GlobalPulseTests(unittest.TestCase):
@@ -435,7 +457,7 @@ class GlobalPulseTests(unittest.TestCase):
                       "un_hq_is_host")
         self.assertIn("has_variable = un_headquarters_modifier_on", host)
         hq = _read(_path("common", "scripted_effects", "un_hq_effects.txt"))
-        self.assertIn("un_member_represented_by_record = yes", _block(hq, "un_hq_monthly_update"))
+        self.assertIn("un_member_represented_by_record = yes", _hq_month())
         enforce = _block(hq, "un_hq_enforce_single_building")
         self.assertEqual(enforce.count("NOT = { un_hq_is_host = yes }"), 2)
 
@@ -444,10 +466,10 @@ class GlobalPulseTests(unittest.TestCase):
         civil-war hook of its own and keeps no which-side-won pointer."""
         shared = _block(_read(_path("common", "on_actions", "te_civil_war_on_actions.txt")),
                         "te_civil_war_on_won")
-        self.assertIn("un_repair_after_civil_war = yes", shared)
+        self.assertIn("has_variable = te_cw_rebels_won", shared)
         self.assertLess(shared.index("te_civil_war_resolve_sides = yes"),
-                        shared.index("un_repair_after_civil_war = yes"))
-        self.assertLess(shared.index("un_repair_after_civil_war = yes"),
+                        shared.index("has_variable = te_cw_rebels_won"))
+        self.assertLess(shared.index("has_variable = te_cw_rebels_won"),
                         shared.index("te_civil_war_clear = yes"))
         un = _read(_path("common", "on_actions", "un_on_actions.txt"))
         for hook in ("on_revolution_start", "on_secession_start", "on_civil_war_won",
@@ -458,14 +480,13 @@ class GlobalPulseTests(unittest.TestCase):
             with self.subTest(path=os.path.relpath(path, REPO)):
                 self.assertNotRegex(_read(path), r"\bun_cw_rebel\b")
 
-        repair = _block(_read(STATE_EFFECTS), "un_repair_after_civil_war")
+        repair = shared[shared.index("has_variable = te_cw_rebels_won"):shared.index("te_civil_war_clear = yes")]
         # The rebels' win marks the entry; the headquarters is handed on.
         self.assertRegex(repair, r"has_variable = te_cw_rebels_won\s*var:te_cw_rebels_won = 1")
         self.assertIn("set_variable = un_state_rebuild_pending", repair)
         self.assertIn("un_hq_adopt_as_successor = yes", repair)
         # Nothing on the journal entry is rebuilt from the hook: its order
         # against the inherited entry's `immediate` is unknown.
-        self.assertNotIn("un_state_rebuild = yes", repair)
         self.assertNotIn("un_state_restore_all = yes", repair)
         self.assertNotIn("add_modifier", repair)
 
@@ -486,8 +507,7 @@ class GlobalPulseTests(unittest.TestCase):
     def test_the_successor_claims_the_headquarters_every_month(self):
         """The hook alone relies on the loser reading as dead at the win; the
         global pulse asks every mirror holder before it can reassign."""
-        hq = _read(_path("common", "scripted_effects", "un_hq_effects.txt"))
-        body = _block(hq, "un_hq_monthly_update")
+        body = _hq_month()
         net = re.search(
             r"every_country\s*=\s*\{\s*limit\s*=\s*\{\s*has_variable = un_headquarters_modifier_on"
             r"\s*\}\s*un_hq_adopt_as_successor = yes\s*\}", body)

@@ -257,7 +257,7 @@ STATE_DISTRICT_OF_COLUMBIA,Washington,27,2,2,0,1,39,36.8,29.9,4.4,KDCA:6km,Humid
 STATE_LOUISIANA,New Orleans,28,3,12,0,2,30,35.1,29.8,4.8,KNEW:9km,Hot oppressively humid delta endemic malaria
 STATE_NEW_YORK,New York,25,2,1,0,1,41,35.9,28.8,4.0,KLGA:10km,Humid continental coast seasonal upstate ague
 STATE_VIRGINIA,Richmond,27,2,4,0,2,38,36.8,29.7,4.7,KRIC:14km,Humid subtropical tidewater endemic malaria
-STATE_ALASKA,Sitka,14,1,1,0,0,57,23.1,18.4,1.3,PASI:11km,Cool wet maritime rainforest coast
+STATE_ALASKA,Fairbanks,17,0,-22,0,0,65,30.4,22,2.3,analog:STATE_YUKON_TERRITORY,Subarctic interior valley extreme winters
 STATE_WASHINGTON,Seattle,19,1,5,0,0,48,32.9,24.2,2.2,KBFI:9km,Mild marine with dry summers
 STATE_OREGON,Portland,21,1,5,0,1,46,37,26.9,2.4,KPDX:7km,Mild marine Willamette valley ague
 STATE_IDAHO,Boise,25,0,0,1,0,44,40.4,26.5,3.7,KBOI:4km,Semi-arid valley hot dry summers

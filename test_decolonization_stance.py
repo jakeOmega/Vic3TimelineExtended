@@ -142,7 +142,8 @@ class WritersTest(unittest.TestCase):
         effects = _read(EFFECTS)
         for side, mine, other in (("anti", "gp_anti_colonial_policy_modifier", "gp_pro_colonial_policy_modifier"),
                                   ("pro", "gp_pro_colonial_policy_modifier", "gp_anti_colonial_policy_modifier")):
-            core = _block(effects, f"decol_stance_core_{side}")
+            # The pro core is written in its take (it had no other caller).
+            core = _block(effects, "decol_stance_core_anti" if side == "anti" else "decol_stance_take_pro")
             with self.subTest(side=side):
                 self.assertIn("decol_stance_start_cooldown = yes", core)
                 self.assertIn(f"remove_modifier = {other}", core)
@@ -159,7 +160,10 @@ class WritersTest(unittest.TestCase):
             take = _block(effects, f"decol_stance_take_{side}")
             with self.subTest(side=side):
                 self.assertIn(f"custom_tooltip = decol_stance_take_{side}_tt", take)
-                self.assertIn(f"decol_stance_core_{side} = yes", take)
+                if side == "pro":      # the pro core is written in its take (it had no other caller)
+                    self.assertIn("decol_stance_start_cooldown = yes", take)
+                else:
+                    self.assertIn(f"decol_stance_core_{side} = yes", take)
 
     def test_the_refresh_follows_the_variables_and_the_rank(self):
         triggers = _read(TRIGGERS)

@@ -438,8 +438,9 @@ class OneCopyTests(unittest.TestCase):
     """#1811: a second press before the first one lands must not add a second copy of a tool's modifier.
 
     Both enable buttons hide while the tool is on, but their gates read the points through a modifier sum that takes
-    in the first copy's cost only after the effect has ended, so a second press passed and the copies stacked (three
-    copies of Moral Suasion in a 1957 save). Every switch-on marks the tool for a week in a variable, which the next
+    in the first copy's cost only once a day or two has passed, so a second press passed and the copies stacked (three
+    copies of Moral Suasion in a 1957 save). A player's gates count what is on since 2026-12-11 (banking_points_free);
+    the AI's still read the sum. Every switch-on marks the tool for a week in a variable, which the next
     press sees at once, and the tool's banking_possible_* (the dashboard's is_valid, the AI button's possible, the
     events' enact tests) refuses while the mark is there; a copy has_modifier can see comes off before the add."""
 

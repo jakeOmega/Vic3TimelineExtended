@@ -68,3 +68,16 @@ panel's links to it; the key `enforce_emissions_reduction` is unchanged. German 
 |---|---|---|
 | **The war goal's name.** Past 0.5 °C, with Intergovernmental Organizations, open a play against a country the article can bind (it holds Global Warming and has Clean Energy Technologies, Pollution Control and Modern Urban Planning) and add the goal. | The goal reads Enforce Emissions Reduction, and the treaty designer lists the article as Emissions Reduction. | Enforce Enforce Emissions Reduction: another loc file still defines `enforce_emissions_reduction` with the old text, and the later file wins (CLAUDE.md, "Editing conventions"). |
 | **German and Spanish.** The same, with the game in German, then Spanish. | Vanilla's enforce wording around *Emissionsreduktion* or *Reducción de emisiones* reads as a sentence. | Vanilla's wording wants a verb or an article: change the two name records (`enforce_emissions_reduction`, `concept_emissions_reduction_treaty`) in `i18n/<language>/tm/`. |
+
+## The treaty-article play's name and the goal's company (2026-12-15)
+
+The report: a Corporate Concessions demand pressed by Private Actors (`te_pa_gp_press`) opened a play whose notice read
+"France started a war_goal_treaty_article_type_name Diplomatic Play against Lucca", and the goal's tooltip named no
+company. The play's name is vanilla's, pointing at a key vanilla never defines; the mod defines it ("Treaty
+Enforcement"). The tooltip's subheader now adds a "Company:" line for a goal whose article names one, read through
+`WarGoal.GetArticleDraft` (1.15.3 data types), a promote no vanilla text uses.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Play name.** Any Corporate Concessions demand pressed for a pledged firm (`private_actors.md` § "The protection pledge"), or a UN force option. | The notice reads "started a Treaty Enforcement Diplomatic Play". | The engine reads another key for the play's name: find it in `debug.log`'s missing-key lines. |
+| **Company line.** Hover the play's Corporate Concessions goal, and a Seize Company or Company Monopoly goal. | "France targeting Lucca", then "Company: <the firm>". A goal with no company input (Treaty Port, a conquest) shows no extra line. | Empty after "Company:": the war goal holds no company (the input was dropped: a functional bug in `te_pa_gp_press`). No line at all, or an error in `error.log` on hover: `GetArticleDraft` doesn't resolve on a held goal; drop the line from `WARGOAL_SUBHEADER_HOLDER_AND_TARGET`. |

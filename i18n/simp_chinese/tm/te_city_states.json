@@ -1,0 +1,178 @@
+{
+ "ADN": {
+  "en": "Aden",
+  "zh": "亚丁"
+ },
+ "ADN_ADJ": {
+  "en": "Adeni",
+  "zh": "亚丁"
+ },
+ "BOM": {
+  "en": "Bombay",
+  "zh": "孟买"
+ },
+ "BOM_ADJ": {
+  "en": "Bombay",
+  "zh": "孟买"
+ },
+ "BUE": {
+  "en": "Buenos Aires",
+  "zh": "布宜诺斯艾利斯"
+ },
+ "BUE_ADJ": {
+  "en": "Porteño",
+  "zh": "布宜诺斯艾利斯"
+ },
+ "CST": {
+  "en": "Constantinople",
+  "zh": "君士坦丁堡"
+ },
+ "CST_ADJ": {
+  "en": "Constantinopolitan",
+  "zh": "君士坦丁堡"
+ },
+ "CTG": {
+  "en": "Cartagena",
+  "zh": "卡塔赫纳"
+ },
+ "CTG_ADJ": {
+  "en": "Cartagenero",
+  "zh": "卡塔赫纳"
+ },
+ "DJI": {
+  "en": "Djibouti",
+  "zh": "吉布提"
+ },
+ "DJI_ADJ": {
+  "en": "Djiboutian",
+  "zh": "吉布提"
+ },
+ "DKR": {
+  "en": "Dakar",
+  "zh": "达喀尔"
+ },
+ "DKR_ADJ": {
+  "en": "Dakarois",
+  "zh": "达喀尔"
+ },
+ "DXB": {
+  "en": "Dubai",
+  "zh": "迪拜"
+ },
+ "DXB_ADJ": {
+  "en": "Dubai",
+  "zh": "迪拜"
+ },
+ "FIU": {
+  "en": "Fiume",
+  "zh": "阜姆"
+ },
+ "FIU_ADJ": {
+  "en": "Fiuman",
+  "zh": "阜姆"
+ },
+ "GOA": {
+  "en": "Goa",
+  "zh": "果阿"
+ },
+ "GOA_ADJ": {
+  "en": "Goan",
+  "zh": "果阿"
+ },
+ "GYE": {
+  "en": "Guayaquil",
+  "zh": "瓜亚基尔"
+ },
+ "GYE_ADJ": {
+  "en": "Guayaquileño",
+  "zh": "瓜亚基尔"
+ },
+ "HKG": {
+  "en": "Hong Kong",
+  "zh": "香港"
+ },
+ "HKG_ADJ": {
+  "en": "Hong Kong",
+  "zh": "香港"
+ },
+ "KUW": {
+  "en": "Kuwait",
+  "zh": "科威特"
+ },
+ "KUW_ADJ": {
+  "en": "Kuwaiti",
+  "zh": "科威特"
+ },
+ "LAG": {
+  "en": "Lagos",
+  "zh": "拉各斯"
+ },
+ "LAG_ADJ": {
+  "en": "Lagosian",
+  "zh": "拉各斯"
+ },
+ "MCU": {
+  "en": "Macau",
+  "zh": "澳门"
+ },
+ "MCU_ADJ": {
+  "en": "Macanese",
+  "zh": "澳门"
+ },
+ "NYC": {
+  "en": "New York",
+  "zh": "纽约"
+ },
+ "NYC_ADJ": {
+  "en": "New York",
+  "zh": "纽约"
+ },
+ "OCL": {
+  "en": "Calabar",
+  "zh": "卡拉巴尔"
+ },
+ "OCL_ADJ": {
+  "en": "Calabar",
+  "zh": "卡拉巴尔"
+ },
+ "PDY": {
+  "en": "Pondicherry",
+  "zh": "本地治里"
+ },
+ "PDY_ADJ": {
+  "en": "Pondicherrian",
+  "zh": "本地治里"
+ },
+ "SFO": {
+  "en": "San Francisco",
+  "zh": "旧金山"
+ },
+ "SFO_ADJ": {
+  "en": "San Franciscan",
+  "zh": "旧金山"
+ },
+ "SGP": {
+  "en": "Singapore",
+  "zh": "新加坡"
+ },
+ "SGP_ADJ": {
+  "en": "Singaporean",
+  "zh": "新加坡"
+ },
+ "SHG": {
+  "en": "Shanghai",
+  "zh": "上海"
+ },
+ "SHG_ADJ": {
+  "en": "Shanghainese",
+  "zh": "上海"
+ },
+ "TAN": {
+  "en": "Tangier",
+  "zh": "丹吉尔"
+ },
+ "TAN_ADJ": {
+  "en": "Tangerine",
+  "zh": "丹吉尔"
+ }
+}

@@ -7,8 +7,9 @@
 # - Border / geopolitical hooks fan out a recalc to every affected country so
 #   sector placement can re-converge on the new map.
 # - Building lifecycle hooks add/remove the construction-site building when
-#   work in a state starts or finishes, and remove pm_retooling where it is
-#   waived (te_remove_waived_pm_retooling).
+#   work in a state starts or finishes, and put the retooling cost on a
+#   building that switches production methods where the rule charges it
+#   (te_apply_pm_retooling).
 
 # ============================================================================
 # GAME START
@@ -37,6 +38,10 @@ te_construction_market_on_game_started_after_lobby = {
 		# The setting's methods from the first day, not the first weekly tick
 		# (te_construction_rule_set_methods).
 		te_construction_rule_set_methods = yes
+		# After the methods above, which are script's switches and mark
+		# themselves: the retooling window and the record that says the game
+		# has started (te_pm_retooling_follow_rule).
+		te_pm_retooling_follow_rule = yes
 	}
 }
 
@@ -345,52 +350,98 @@ te_construction_market_on_war_end = {
 # ============================================================================
 # BUILDING LIFECYCLE
 # ============================================================================
-# This system also co-hooks on_start_expanding_building with PM-retooling
-# cleanup (te_on_building_retooling_cleanup, defined here because it shares
-# the same hook surface).
-
-te_on_building_retooling_cleanup = {
-	effect = {
-		te_remove_waived_pm_retooling = yes
-	}
-}
+# The retooling cost is not a building lifecycle matter: see
+# on_production_method_changed below.
 
 on_start_expanding_building = {
-	on_actions = {
-		te_on_building_retooling_cleanup
-	}
 	events = {
 		te_construction_market_building_events.1
 	}
 }
 
-# free_market_construction_rule no_retooling / no_maintenance, or
-# no_ai_retooling for an AI-owned building: the engine puts pm_retooling on a
-# building that switches production methods; take it off
-# again (root = the building). Whether the engine applies the modifier before
-# or after this hook fires is unverified, so the building also re-checks a day
-# later (te_construction_market_building_events.3); the weekly sweep
-# (minor_events_timelineextended.100) catches anything else under the rule.
-# For the railway waiver the sweep is a fallback only when this hook missed the
-# swap (the record is then stale and the sweep sees it). If the hook fired and
-# the engine applied pm_retooling more than a day later, the record is already
-# current and only the day-later re-check, inside the two-day marker, helps.
+# Retooling, the cost of a building switching production methods
+# (te_pm_retooling, extra_modifiers.txt), is the mod's own since 2026-12-08:
+# the engine puts nothing on the building (NEconomy.RETOOLING_WEEKS = 0, and its
+# pm_retooling is empty), and this hook decides whether the change is charged
+# (te_building_retooling_charged) and puts te_pm_retooling on it (root = the
+# building). Until then the engine applied pm_retooling after this hook had
+# fired (the owner's observation), so script could only take it off a day
+# later, from a hidden event and a weekly sweep over every building.
+#
+# The hook fires for every change, switches script made included, and the
+# engine charged only some of them (te_building_retooling_charged says which
+# are left out and how: the script wrappers' two-day marker, and the ten-day
+# window after the rule changes). Whether the hook fires for a rule's weekly
+# tick move is not read: the window covers it either way.
+#
 # Railways also get the waiver, in any game, for the automatic Transport
 # principle tier 3 swap only (te_railway_note_train_method records the train
 # method and decides; te_building_retooling_waived reads its marker). It runs
-# first, so the marker is in place before the removal below.
+# first, so the marker is in place before the charge is decided.
+#
+# A day later the self-checks read what the engine and this hook did, until each
+# has given its verdict: whether the engine put pm_retooling on a change somebody
+# chose (te_construction_market_building_events.3) and whether a charged
+# building carries te_pm_retooling (.4). The day's wait is on the owner country,
+# with the building saved: a building event queued with a delay never runs (read
+# live, 2026-12-08).
 te_on_production_method_changed_retooling = {
 	effect = {
+		# An empty pm_retooling an earlier version left (an engine copy from a
+		# save made before 2026-12-08): off, so the self-check's read a day later
+		# sees only what the engine put there since.
 		if = {
-			limit = { is_building_type = building_railway }
-			te_railway_note_train_method = yes
+			limit = { has_modifier = pm_retooling }
+			remove_modifier = pm_retooling
 		}
 		if = {
-			limit = { te_building_retooling_waived = yes }
-			te_remove_waived_pm_retooling = yes
-			trigger_event = {
-				id = te_construction_market_building_events.3
-				days = 1
+			limit = { is_building_type = building_railway }
+			# Building scope (the railway), from on_production_method_changed.
+			state = {
+				# Railway train-method record (state scope): if the railway's last change is
+				# only the Transport principle swap (te_state_railway_tier3_swap), mark the
+				# state for two days so te_building_retooling_waived keeps the retooling cost off
+				# the switch; then record the current train method. Owner ruling 2026-09-26: an
+				# automatic switch the player did not choose should not cost five years of
+				# retooling. Called from on_production_method_changed through
+				# te_railway_note_train_method, which runs before the charge is decided. The
+				# record is the hook's alone since 2026-12-08, so a change the hook missed is
+				# neither recorded nor charged.
+				if = {
+					limit = { te_state_railway_tier3_swap = yes }
+					set_variable = { name = te_rail_retool_waive days = 2 }
+				}
+				set_variable = { name = te_rail_train_code value = te_state_railway_train_code }
+			}
+		}
+		if = {
+			limit = { te_building_retooling_charged = yes }
+			te_apply_pm_retooling = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pm_retool_check_engine }
+				te_building_pm_switch_chosen = yes
+			}
+			save_scope_as = te_pm_retool_building
+			owner = {
+				trigger_event = {
+					id = te_construction_market_building_events.3
+					days = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pm_retool_check_cost }
+				te_building_retooling_charged = yes
+			}
+			save_scope_as = te_pm_retool_building
+			owner = {
+				trigger_event = {
+					id = te_construction_market_building_events.4
+					days = 1
+				}
 			}
 		}
 	}
@@ -437,6 +488,62 @@ te_construction_market_on_state_owner_change = {
 		exists = owner
 	}
 	effect = {
-		te_construction_market_site_arrived = yes
+		# State scope, market games (te_construction_market_on_state_owner_change): the
+		# state has just changed hands, by any path, with a Construction Site in it.
+		# The site arrives with its laborer, its crew's mark and the old owner's
+		# throughput, which the engine reads from now on off its new owner's variable:
+		# with n sites of its own and k arrived ones the new owner would get
+		# (n + k) / n times its purchase until its next weekly sizing. So the site is
+		# taken out of the count here, at once: it goes if nothing is being built in
+		# the state and the state is not the new owner's capital, and otherwise it
+		# settles, at no throughput, until the new owner's next weekly pass counts it
+		# (te_construction_market_site_crew). Nothing is sized here: one peace deal
+		# changes many states' owners, and the sizing has one place.
+		te_construction_market_state_on_end_market = yes
+		if = {
+			limit = {
+				has_building = te_construction_market_site
+			}
+			# With its cut (the state kept its modifier and variables): settling,
+			# so the next weekly pass counts it if it is at 105% staffed or less.
+			if = {
+				limit = {
+					has_variable = te_cm_site_crew_cut
+				}
+				if = {
+					limit = {
+						has_variable = te_cm_site_crew
+					}
+					remove_variable = te_cm_site_crew
+				}
+				if = {
+					limit = {
+						has_variable = te_cm_site_standby
+					}
+					remove_variable = te_cm_site_standby
+				}
+				set_variable = {
+					name = te_cm_site_crew_settling
+					value = 3
+				}
+			}
+			# Without it (whether a state keeps them through a transfer is not
+			# known): a site with no crew, which the next pass cuts like any other.
+			else = {
+				te_construction_market_clear_crew = yes
+			}
+			b:te_construction_market_site = {
+				if = {
+					limit = {
+						has_modifier = te_construction_market_capacity_modifier
+					}
+					remove_modifier = te_construction_market_capacity_modifier
+				}
+				add_modifier = {
+					name = te_construction_market_capacity_modifier
+					multiplier = -1
+				}
+			}
+		}
 	}
 }

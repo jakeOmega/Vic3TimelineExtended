@@ -6,6 +6,8 @@ Existing tests move onto it only when they are next touched, not in a sweep.
 
 - _read, _strip_comments, _close, _block_at, _type_body, _children and
   _instances read Paradox GUI markup.
+- PA_GUI_FILES and pa_gui give the Private Actors GUI library, one file an
+  area, read as one text.
 - assert_wide_matches_narrow checks a wide composer against its narrow ones.
 - history_charts gives the history charts a section instances, from the
   generated wrappers (scripts/generators/gen_te_history_charts.py).
@@ -31,6 +33,20 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 def _read(path):
     with open(path, encoding="utf-8-sig") as f:
         return f.read()
+
+
+# The Private Actors GUI library, one file an area since 2026-12-09 (gui/te_pa_widgets.gui's header says what each
+# holds): the shared templates and small types, the tab, the window, the holding cards, the grant picker's shapes and
+# the movement actors' types, and (Phase 1's container host) the container actors' types. Not the generated
+# te_pa_grants_generated.gui. A test reads the library whole, so a type may move between these files without a test
+# noticing; test_gui_test_helpers.py fails on a te_pa_*.gui left out.
+PA_GUI_FILES = tuple(f"gui/te_pa_{area}.gui" for area in ("widgets", "tab", "window", "cards", "grants", "movement",
+                                                           "ca"))
+
+
+def pa_gui(root=REPO):
+    """The Private Actors GUI library's files joined in PA_GUI_FILES' order, each without its BOM."""
+    return "\n".join(_read(os.path.join(root, rel)) for rel in PA_GUI_FILES)
 
 
 def _strip_comments(text):
@@ -1072,7 +1088,11 @@ def type_closure(names, types):
 
 
 GUARD = "te_own_country_only"
-_GUARD_USING = re.compile(rf"\busing\s*=\s*{GUARD}\b")
+# The player's own move on another country (gui/te_system_tab_widgets.gui; owner, 2026-12-13): shown only on another
+# country's panel, acting as the player. Read as a guard like GUARD: what it holds is not the shown country's.
+ABROAD_GUARD = "te_player_acts_abroad"
+GUARDS = (GUARD, ABROAD_GUARD)
+_GUARD_USING = re.compile(rf"\busing\s*=\s*(?:{GUARD}|{ABROAD_GUARD})\b")
 
 
 def enclosing_block(body, pos):
@@ -1235,12 +1255,12 @@ def _view_walk(names, types, dead, templates, filled=None):
             todo.append((base, bool(_OWN_VISIBLE.search(own))))
     used, stack = set(), []
     for name in seen:
-        stack += [u for u in _USING.findall(unguarded(types[name].body, skip[name])) if u != GUARD]
+        stack += [u for u in _USING.findall(unguarded(types[name].body, skip[name])) if u not in GUARDS]
     while stack:
         t = stack.pop()
         if t in templates and t not in used:
             used.add(t)
-            stack += [u for u in _USING.findall(templates[t].body) if u != GUARD]
+            stack += [u for u in _USING.findall(templates[t].body) if u not in GUARDS]
     return View(set(seen), skip, used, dict(filled or {})), sites
 
 
@@ -1734,7 +1754,7 @@ def _landing(text):
     itself is no other `visible`."""
     flat = _lands(text)
     why = [reason for found, reason in ((_OWN_VISIBLE.search(flat), "sets a visible"),
-                                        (any(t != GUARD for t in _USING.findall(flat)),
+                                        (any(t not in GUARDS for t in _USING.findall(flat)),
                                          "uses a template, which may set a visible"),
                                         (_OVERRIDE.search(flat), "holds a blockoverride, which may set a visible"))
            if found]

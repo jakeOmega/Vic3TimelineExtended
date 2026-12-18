@@ -36,7 +36,7 @@ with it Anarchy, Collectivized Agriculture and Possession by Use.
 | Criminal Justice | Penal Labor Camps, Punishment-Focused Criminal Justice, Restorative Justice, Rehabilitation-Focused Criminal Justice | Prisons, sentencing and reintegration; who polices is the base-game Policing group (see [Who polices](#who-polices)). |
 | Privacy Rights | Intrusive Surveillance System, Minimal Privacy Protection, Moderate Data Privacy, Strong Privacy Rights | Surveillance against technology spread and tourism. Intrusive Surveillance System needs Social Media or Automated Surveillance. |
 | Family & Reproductive Policy | Traditional Family Structure, Pro-Natalist Policy, State-Sponsored Family Planning, Population Control Measures, Communal Child-Rearing | Birth rates, dependents and the working-age share. |
-| Language Policy | Local Vernacular, Civic Monolingualism, Multilingual Federalism, Linguistic Purity, State-Led Language Reform, Ubiquitous Translation | Assimilation, separatism and acceptance by language. |
+| Language Policy | Local Vernacular, Civic Monolingualism, Multilingual Federalism, Linguistic Purity, State-Led Language Reform, Ubiquitous Translation | Assimilation, separatism and acceptance by language. Multilingual Federalism halves what other cultures add to [Regional Diversity](03-economy.md#regional-blocs). |
 | Human Augmentation | No Augmentation, Human Purity, Medical Augmentation Only, Unrestricted Augmentation, Regulated Augmentation Market, Mandatory Augmentation | Cybernetic and genetic implants, from Brain-Computer Interfaces on. |
 | Bodily Autonomy | Natural Form, Licensed Modification, Morphological Freedom, Clade Citizenship, Prescribed Form | Changing how your body looks (skin, sex characteristics, fur, tails), from Morphological Freedom (era 12) on, and from Self-Directed Evolution (era 13) whether a change may be passed on to children who are born citizens; or a standard body the state imposes on everyone. |
 
@@ -169,7 +169,13 @@ In State Power, Unitary State gives 200 authority and faster incorporation.
 Federal System makes decrees 25% cheaper and calms movements but lowers tax
 capacity by 10%. Devolved Administration cuts the bureaucracy cost of
 institutions by 20%, slows assimilation and resists separatism and coups.
-Traditional Vassalage strengthens the aristocrats and costs authority.
+Traditional Vassalage strengthens the aristocrats and costs authority. With
+Private Actors on, the State Power law also sets how much of your **Regional
+Diversity**'s effect you take, its drag above 50 or its cohesion below: all of
+it under Unitary State, half under Federal System, 35% under Devolved
+Administration, where cooperative regional blocs can relieve most of a drag,
+and none under Traditional Vassalage (see [Regional
+blocs](03-economy.md#regional-blocs)).
 
 In Judiciary, each law sets a ceiling for **Judicial Independence**, a score
 from 0 to 100: 10 for Executive Tribunals, 40 for Religious Courts, 60 for
@@ -185,9 +191,10 @@ the enactment success of the constitutional law groups by 10% and 15%, and
 Judicial Supremacy that of the rights laws too; each law's tooltip lists what
 it does. Cutting the courts to a ceiling 20 or more below the score raises your
 risk premium and costs legitimacy for five years, and from a gap of 40 lawyers
-take to the streets. Religious Courts need an established religion. The [Nation
-tab](01-introduction.md#the-nation-tab) shows the score heading for its ceiling,
-and what the courts give you now.
+take to the streets. Religious Courts need an established religion. The
+[National Politics tab](01-introduction.md#the-national-politics-tab) of the
+Politics panel shows the score heading for its ceiling, and what the courts give
+you now.
 
 Under Constitutional Review and Judicial Supremacy a law you force through goes
 to the courts once it passes (see [Forceful Legislation](#forceful-legislation)),
@@ -285,7 +292,7 @@ or subjugate it, and back to another law once it is at peace.
 | Law group | Laws | What it governs |
 |---|---|---|
 | Antitrust & Market Structure | Guilds and Chartered Monopolies, Freedom of Contract, Antitrust Enforcement, Regulated Utilities, Dirigiste Policy, Command/Cooperative Economy | Companies and monopolies. |
-| Intellectual Property | No IP Protection, Creative Commons, Traditional IP Protection, Strict IP Protection, Open Source Innovation, State Intellectual Property | Innovation and technology spread against capitalist investment. |
+| Intellectual Property | Minimal IP Protection, Creative Commons, Traditional IP Protection, Strict IP Protection, Open Source Innovation, State Intellectual Property | Innovation and technology spread against capitalist investment. Creative Commons opens copyright, Open Source Innovation opens patents. |
 | Genetic Rights | Traditional Heredity, Ban on Genetic Modification, Corporate Genetic Licensing, Open-Source Genetics, State Eugenics Program | Biotechnology output and companies ([Companies added by the mod](02-timeline.md#companies-added-by-the-mod)), birth rate, authority and minority acceptance. |
 | Monetary Policy | Commodity Money, Gold Standard, Fiat Money, Digital Currency, Decentralized Cryptocurrency | Currency regime. |
 | Financial Regulation | Unregulated Banking, Free & Mutual Banking, Universal Banking (Light Prudence), Prudential / Narrow Banking, Directed Credit & Development Banks, State-Owned Banking, Central Bank Independence | How banks are supervised. |
@@ -592,10 +599,11 @@ Division under Forced Heirship (one answer attaches Undivided Farm Succession)
 The Founder's Will under Freedom of Testation, The Hidden Estates under State
 as Universal Heir and The Empty Holding under Possession by Use. The Great
 Estates for Sale comes after 15 years of an estate duty, and The First Cohort
-once, five years after you attach the Birthright Endowment. Their answers move
-the score, a pop group or a modifier for up to ten years.
+once, five years after you attach the Birthright Endowment. At most one of
+them comes in a year. Their answers move the score, a pop group or a modifier
+for up to ten years.
 
-With Mind Backups or Biological Immortality, Posthumous Title asks whether a
+With Biological Immortality, Posthumous Title asks whether a
 person can outlive their estate. Recognizing continuity of title freezes
 Dynastic Wealth where it stands, at a cost of 10% innovation and 10%
 qualifications, and five years later the young who will never inherit
@@ -915,6 +923,7 @@ amendments; the AI keeps it.
 | Anti-War Movement | Anti-War Movement technology | Pacifist policy; its leaders may be Anti-Colonialist | Grows with casualties and while at war; never starts a revolution or secession, and never disbands |
 | Transhumanist Movement | Brain-Computer Interfaces researched, without Unrestricted Augmentation | Unrestricted Augmentation | Radicalized by Human Purity and bans on genetic modification; never disbands |
 | Technocratic Movement | Central Archives researched, without Technocracy or Algorithmic Governance | Technocracy | Less likely to form unless the Technocratic political model holds a large share of world culture or the leading cultural power runs it (see [Political models of the world](11-influence.md#political-models-of-the-world)); disbands once either law passes |
+| Pan-Religious Movement | Pan-Nationalism researched, and a faith is at least a tenth of your people and of two other countries' people (one movement for each such faith, the state religion included) | State Religion, Religious Schools and Theocracy | Grows among the faith's poor and clergy and where the faith is discriminated against, and by half again while a country with the faith as its state religion is at war with you or is your subject; disbands below 5% of your people or once the faith is no longer spread. Its organization is described in [The National organization](07-social-movements.md#the-national-organization) |
 
 The Anti-War and Transhumanist Movements bring events of their own. The Anti-War
 Movement's come mostly in wartime: Draft Resistance, Veterans Speak Against the

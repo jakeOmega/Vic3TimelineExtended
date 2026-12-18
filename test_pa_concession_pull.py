@@ -3,11 +3,11 @@ docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.5, "
 2026-11-29: "could we read/parse the vanilla ai value section, add our section, and write that automatically, so a
 patch just requires running the script again? ... I would lean towards doing all though, for consistency").
 
-scripts/generators/gen_pa_concession_pull.py gives each of the 93 building types a firm's sector runs (Sector.plain:
+scripts/generators/gen_pa_concession_pull.py gives each of the 94 building types a firm's sector runs (Sector.plain:
 the company flagships left out) an ai_value term that reads its building group's te_pa_pull_<group>, which the state
 pulse writes where a concession draws. What is pinned here:
 
-- every one of the 93 has one ai_value after the mod's files load, holding the pull of its group, or is listed as
+- every one of the 94 has one ai_value after the mod's files load, holding the pull of its group, or is listed as
   having no group (NO_GROUP); the 44 vanilla buildings the mod neither redefines nor scores get theirs from the
   generated INJECT file, the rest name te_pa_gen_ai_pull_<building> as their definition's last step; no flagship gets
   one;
@@ -45,7 +45,7 @@ import gen_private_actors as pa  # noqa: E402
 # and the Tourism Industry sit under bg_arts and bg_urban_facilities (the arts firms'), the Antimatter Engine under
 # bg_megastructure_capped_private alone.
 NO_GROUP = {"building_antimatter_engine", "building_art_academy", "building_tourism_industry"}
-# The vanilla buildings among the 93 that the mod already redefines (REPLACE:) or scores (an INJECTed ai_value): their
+# The vanilla buildings among the 94 that the mod already redefines (REPLACE:) or scores (an INJECTed ai_value): their
 # own definition names the pull, since a REPLACE applies after every INJECT and would wipe the generated one.
 MOD_SCORED_VANILLA = {"building_automotive_industry", "building_construction_sector", "building_electrics_industry",
                       "building_power_plant", "building_synthetics_plant"}
@@ -100,9 +100,10 @@ class Inventory(unittest.TestCase):
         cls.b, cls.state = build()
         cls.items = {e.building: e for e in cls.b.items}
 
-    def test_the_93(self):
-        self.assertEqual(len(self.items), 93)
-        self.assertEqual(Counter(e.building in self.b.vanilla for e in self.b.items), Counter({True: 50, False: 43}))
+    def test_the_94(self):
+        # 94 since antimatter phase 2 (2026-12-17): Yoyodyne Propulsion lists the Antimatter Containment Facility
+        self.assertEqual(len(self.items), 94)
+        self.assertEqual(Counter(e.building in self.b.vanilla for e in self.b.items), Counter({True: 50, False: 44}))
         self.assertEqual({b for b, e in self.items.items() if e.group is None}, NO_GROUP)
         self.assertEqual({b for b, e in self.items.items() if e.owner == "mod" and b in self.b.vanilla},
                          MOD_SCORED_VANILLA)
@@ -394,7 +395,7 @@ class ThePull(unittest.TestCase):
         lines = [line for line in (text(gen.INJECTS_OUT) + text(gen.VALUES_OUT)).splitlines()
                  if "te_pa_pull_" in line and not line.lstrip().startswith("#")
                  and "te_pa_sc_fv_inv_type" not in line]
-        self.assertEqual(len(lines), 44 + 46)
+        self.assertEqual(len(lines), 44 + 47)  # 47 since antimatter phase 2 (the Facility)
         for line in lines:
             with self.subTest(line=line.strip()):
                 self.assertRegex(line, r"^\t+if = \{ limit = \{ has_variable = (te_pa_pull_\w+) \} add = var:\1 \}$")

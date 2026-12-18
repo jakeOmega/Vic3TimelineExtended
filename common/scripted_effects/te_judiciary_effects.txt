@@ -7,20 +7,6 @@
 #  the modifiers.
 # ======================================================================
 
-# An unset score starts at half the ceiling (spec § 5); history sets some
-# first. Called from the monthly pulse only, where the laws' modifier sums
-# are in place.
-te_jud_seed_score = {
-	if = {
-		limit = { NOT = { has_variable = te_judicial_independence } }
-		set_variable = {
-			name = te_judicial_independence
-			value = te_jud_seed_value
-		}
-	}
-	set_variable = te_jud_seeded
-}
-
 # The yearly step toward the ceiling (spec § 3.1): +4 below it, -10 above it,
 # stopping at it either way.
 te_jud_yearly_update = {
@@ -214,42 +200,6 @@ te_jud_amendment_upkeep = {
 	}
 }
 
-# The starting court by rule (spec § 5), run by history. activate_law ignores
-# unlock technologies, as history does.
-te_jud_assign_court_by_rule = {
-	if = {
-		limit = {
-			OR = {
-				has_law = law_type:law_theocracy
-				AND = {
-					te_jud_is_islamic_state = yes
-					OR = {
-						has_law_or_variant = law_type:law_state_religion
-						has_law = law_type:law_freedom_of_conscience
-					}
-				}
-			}
-		}
-		activate_law = law_type:law_religious_courts
-	}
-	else_if = {
-		limit = {
-			OR = {
-				has_law = law_type:law_landed_voting
-				has_law = law_type:law_wealth_voting
-				has_law = law_type:law_census_voting
-				has_law = law_type:law_universal_suffrage
-				has_law = law_type:law_liquid_democracy
-				has_law = law_type:law_labour_suffrage
-			}
-		}
-		activate_law = law_type:law_statutory_courts
-	}
-	else = {
-		activate_law = law_type:law_executive_tribunals
-	}
-}
-
 # Once a game (spec § 9; CLAUDE.md "In-game checks"): does
 # currently_enacting_law resolve at on_law_enactment_started? Only a country
 # whose court challenges, and only while an enactment runs, so a missing link
@@ -333,30 +283,26 @@ te_jud_open_challenge = {
 			value = $TIER$
 		}
 		set_variable = te_jud_challenge_pending
-		te_jud_selfcheck_law_type_variable = yes
-	}
-}
-
-# Once a game (CLAUDE.md "In-game checks"): can a country variable hold a law
-# type? The challenge files only when has_law reads the stored type, and
-# compliance restores the replaced law from one. Only where the forced law's
-# type was found, so a missing scope can't read as OK.
-te_jud_selfcheck_law_type_variable = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_jud_selfcheck_law_type_done }
-			exists = scope:te_jud_forced_type
-		}
-		set_global_variable = te_jud_selfcheck_law_type_done
+		# Once a game (CLAUDE.md "In-game checks"): can a country variable hold a law
+		# type? The challenge files only when has_law reads the stored type, and
+		# compliance restores the replaced law from one. Only where the forced law's
+		# type was found, so a missing scope can't read as OK.
 		if = {
 			limit = {
-				has_variable = te_jud_challenge_law
-				var:te_jud_challenge_law ?= { is_same_law_group_as = scope:te_jud_forced_type }
+				NOT = { has_global_variable = te_jud_selfcheck_law_type_done }
+				exists = scope:te_jud_forced_type
 			}
-			debug_log = "TE_SELF_CHECK OK judiciary_law_type_variable country=[THIS.GetCountry.GetNameNoFormatting]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN judiciary_law_type_variable country=[THIS.GetCountry.GetNameNoFormatting] a variable set to a law type does not read back as one"
+			set_global_variable = te_jud_selfcheck_law_type_done
+			if = {
+				limit = {
+					has_variable = te_jud_challenge_law
+					var:te_jud_challenge_law ?= { is_same_law_group_as = scope:te_jud_forced_type }
+				}
+				debug_log = "TE_SELF_CHECK OK judiciary_law_type_variable country=[THIS.GetCountry.GetNameNoFormatting]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN judiciary_law_type_variable country=[THIS.GetCountry.GetNameNoFormatting] a variable set to a law type does not read back as one"
+			}
 		}
 	}
 }

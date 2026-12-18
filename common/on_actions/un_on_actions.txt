@@ -135,22 +135,263 @@ un_global_authority_on_action = {
 			# mission's contributors, strength, progress and outcome. The
 			# state's modifier is refreshed from the state pulse
 			# (un_mission_on_actions.txt).
-			un_missions_monthly_update = yes
+			# Global monthly upkeep (no-country scope; from un_global_authority_on_action,
+			# UN founded). NOT IDEMPOTENT WITHIN A MONTH: the months and progress advance.
+			if = {
+				limit = { has_global_variable_list = un_mission_registry }
+				every_in_global_list = {
+					variable = un_mission_registry
+					limit = { has_tag = un_msn_active }
+					un_mission_monthly = yes
+				}
+			}
+			# After the month's prunes (un_mission_prune_contributors): the rows' flags.
+			un_mission_mirror_flags = yes
 
 			# The charter's new business (redesign phase 7, §0.12,
 			# un_charter_effects.txt): credentials, court rulings, ceasefire
 			# orders, referendums, the Development Fund's grants and the World
 			# Food Reserve's pledges.
-			un_charter_monthly_update = yes
+			# Once a month, from un_global_authority_on_action (no-country scope, the UN
+			# founded), after the missions' month: each owner's upkeep.
+			# Scope: none
+			# Once a month, from un_charter_monthly_update (no-country scope, the UN
+			# founded). The embargoes count down (the entry declares their modifiers
+			# from the variables, which a revolution's winner inherits); suspended
+			# credentials count down and end early once
+			# the member's case falls below 30. The member's restoration is announced by
+			# un_representation_monthly_update, which notices the change. The court's
+			# records on the parties are timed variables and lapse by themselves. A
+			# referral before the Assembly whose state has merged away is pointed at a
+			# living state of its region (un_court_referral_restate). Every sanctions
+			# regime is kept to its record (un_sanctions_regime_monthly_update).
+			# Scope: none
+			# Once a month, from un_justice_monthly_update: every sanctions regime is kept
+			# to its record, un_sanctions_enforced_by on the target.
+			# - A regime whose enforcer no longer enforces it (un_sanctions_regime_orphaned:
+			#   it left the UN, ceased to exist, or won or lost a revolution) lapses, and
+			#   a human target is told. Before 2026-10-16 such a regime stood until some
+			#   other enforcer pressed Lift Sanctions, which might never happen.
+			# - The regime itself is a variable (un_sanctions_target_on), which a
+			#   revolution's winner inherits, and the entry declares its modifier from it
+			#   (#1404). The embargoes the Assembly imposed are a list, which the winner
+			#   does not inherit, and are not rebuilt.
+			# - Each regime counts its months in force (un_sanctions_months), which the
+			#   lean on a petition reads (un_lean_lift_sanctions_fresh).
+			# - An enforcer that no regime names any more (its target was annexed) is
+			#   released, so it may table sanctions again without paying credibility to
+			#   lift nothing. Not while a regime from an older save names no one, which
+			#   may be its own.
+			# Scope: none
+			every_country = {
+				limit = { un_sanctions_regime_orphaned = yes }
+				if = {
+					limit = {
+						un_sanctions_regime_on = yes
+						is_ai = no
+					}
+					post_notification = un_sanctions_lapsed_notice
+				}
+				un_sanctions_lift_regime = yes
+			}
+			every_country = {
+				limit = { un_sanctions_regime_on = yes }
+				if = {
+					limit = { has_variable = un_sanctions_months }
+					change_variable = { name = un_sanctions_months add = 1 }
+				}
+				else = {
+					set_variable = { name = un_sanctions_months value = 0 }
+				}
+			}
+			if = {
+				limit = { NOT = { un_sanctions_regime_unrecorded = yes } }
+				every_country = {
+					limit = { has_modifier = un_sanctions_enforcer_modifier }
+					save_temporary_scope_as = un_sanctions_enforcer_check
+					if = {
+						limit = { un_sanctions_enforcer_idle = yes }
+						remove_modifier = un_sanctions_enforcer_modifier
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_global_variable = un_active_resolution
+					global_var:un_active_resolution ?= {
+						has_tag = un_topic_court_referral
+						has_tag = un_res_voting
+						has_variable = un_res_court_region
+						NOT = { exists = var:un_res_court_state }
+					}
+				}
+				global_var:un_active_resolution = { un_court_referral_restate = yes }
+			}
+			every_country = {
+				limit = { has_variable = un_arms_embargo_months }
+				change_variable = { name = un_arms_embargo_months add = -1 }
+				if = {
+					limit = { var:un_arms_embargo_months <= 0 }
+					un_arms_embargo_clear = yes
+					if = {
+						limit = { is_ai = no }
+						post_notification = un_arms_embargo_lifted_notice
+					}
+				}
+			}
+			every_country = {
+				limit = { has_variable = un_credentials_months }
+				change_variable = { name = un_credentials_months add = -1 }
+				if = {
+					limit = {
+						OR = {
+							var:un_credentials_months <= 0
+							un_case_strength < un_credentials_restore_case
+						}
+					}
+					remove_variable = un_credentials_months
+				}
+			}
+			# Once a month, from un_charter_monthly_update (no-country scope, the UN
+			# founded): every ceasefire order runs its month. A referendum keeps no
+			# running state.
+			# Scope: none
+			every_country = {
+				limit = { has_variable = un_cf_order_months }
+				un_ceasefire_order_month = yes
+			}
+			# Once a month, from un_charter_monthly_update (un_global_authority_on_action,
+			# the UN founded), after the authority update has snapshotted the budget.
+			# Scope: none
+			un_dev_fund_monthly_update = yes
+			# The Reserve's month: pledges that no longer qualify lapse, and the chamber's
+			# figures for the pledgers and for everyone holding grain.
+			# Scope: none
+			every_country = {
+				limit = {
+					has_variable = un_fr_pledged
+					NOT = { un_food_reserve_can_pledge = yes }
+				}
+				remove_variable = un_fr_pledged
+			}
+			set_global_variable = { name = un_fr_pledgers value = 0 }
+			set_global_variable = { name = un_fr_pledged_grain value = 0 }
+			set_global_variable = { name = un_fr_holders value = 0 }
+			set_global_variable = { name = un_fr_holders_grain value = 0 }
+			every_country = {
+				limit = {
+					un_member_represented = yes
+					un_food_reserve_can_store_grain = yes
+					un_food_reserve_holds_grain = yes
+				}
+				change_global_variable = { name = un_fr_holders add = 1 }
+				change_global_variable = { name = un_fr_holders_grain add = var:st_res_grain_stored }
+				if = {
+					limit = { has_variable = un_fr_pledged }
+					change_global_variable = { name = un_fr_pledgers add = 1 }
+					change_global_variable = { name = un_fr_pledged_grain add = var:st_res_grain_stored }
+				}
+			}
 
 			# Headquarters upkeep: a live member hosts, and exactly one HQ
 			# building stands, in the host's territory (un_hq_effects.txt).
-			un_hq_monthly_update = yes
+			# Scope: none (global monthly pulse, UN founded). Re-seats the host when there
+			# is none, when it no longer exists, or when it is no longer a member (saves
+			# from before withdrawal handed the HQ on reliably), strips the host modifier
+			# from anyone else, then enforces the single building.
+			# Membership is read by the record (un_member_represented_by_record): this
+			# pulse may run before a revolution's winner has had its journal entry
+			# rebuilt, and the winner must not lose the headquarters in that month.
+			# First, a revolution's winner claims the headquarters its predecessor
+			# hosted (§0.9, un_hq_adopt_as_successor). un_repair_after_civil_war does
+			# this at the win, but only if the loser already reads as dead or gone
+			# there, which is untested; this is the monthly net, before anything below
+			# can hand the headquarters to someone else once the loser is deleted. Every holder of
+			# the headquarters mirror is asked, not a random one: the lingering loser
+			# holds it too. It is one filtered pass a month over countries that hold a
+			# variable only a host or its successor carries, and the adopt is a no-op
+			# for the living named host and for the dead loser.
+			every_country = {
+				limit = { has_variable = un_headquarters_modifier_on }
+				un_hq_adopt_as_successor = yes
+			}
+			if = {
+				limit = { NOT = { has_global_variable = un_hq_country } }
+				un_hq_assign_host = yes
+			}
+			else_if = {
+				limit = { NOT = { exists = global_var:un_hq_country } }
+				un_hq_assign_host = yes
+			}
+			else_if = {
+				limit = {
+					global_var:un_hq_country = {
+						NOT = { un_member_represented_by_record = yes }
+					}
+				}
+				un_hq_assign_host = yes
+			}
+			if = {
+				limit = {
+					has_global_variable = un_hq_country
+					exists = global_var:un_hq_country
+				}
+				every_country = {
+					limit = {
+						NOT = { un_hq_is_host = yes }
+						je:je_united_nations ?= { has_modifier = un_headquarters_modifier }
+					}
+					un_state_off = { MODIFIER = un_headquarters_modifier }
+				}
+			}
+			un_hq_enforce_single_building = yes
+
+			# Where the building stands, for the journal entry's status line.
+			un_hq_refresh_state = yes
 
 			# Permanent seats (un_seat_effects.txt): count down the signing
 			# period after a founding, then give every open seat to the
 			# great-power member with the most prestige that holds none.
-			un_seat_monthly_update = yes
+			# Scope: none (the global monthly pulse, UN founded). NOT IDEMPOTENT WITHIN A
+			# MONTH: the signing period counts down on every call. Call it from nowhere
+			# else.
+			if = {
+				limit = { has_global_variable = un_seat_signing_months_left }
+				change_global_variable = { name = un_seat_signing_months_left add = -1 }
+				if = {
+					limit = { global_var:un_seat_signing_months_left <= 0 }
+					remove_global_variable = un_seat_signing_months_left
+				}
+			}
+			# A separate block from the countdown above on purpose: the seats open the
+			# month the period ends, not a month later. has_global_variable reads the
+			# removal at once; only modifier changes lag within one effect block.
+			if = {
+				limit = {
+					un_seat_filling_open = yes
+					un_permanent_seats_vacant > 0
+					any_country = { un_permanent_seat_candidate = yes }
+				}
+				# Counted once, up front: a seat granted below is a modifier, and a
+				# modifier added in this effect block is not visible to the checks
+				# that follow it (so is_un_permanent_member cannot be re-read, and
+				# each pick marks itself with a variable instead; the count itself
+				# would move, as it also counts the mirror each grant writes, §0.9,
+				# but one figure taken up front is simpler to follow). A global rather
+				# than a local variable: this runs in the no-country scope of the
+				# global pulse, where the mod has never exercised local variables.
+				set_global_variable = { name = un_seats_to_fill value = un_permanent_seats_vacant }
+				un_seat_fill_one = yes
+				un_seat_fill_one = yes
+				un_seat_fill_one = yes
+				un_seat_fill_one = yes
+				un_seat_fill_one = yes
+				remove_global_variable = un_seats_to_fill
+				every_country = {
+					limit = { has_variable = un_seat_picked }
+					remove_variable = un_seat_picked
+				}
+			}
 
 			# Resolutions with teeth (redesign phase 5, un_teeth_effects.txt):
 			# sanctions busting, and the mandate holder's war support.
@@ -159,13 +400,38 @@ un_global_authority_on_action = {
 			# The convention regimes (redesign phase 5, un_regime_effects.txt):
 			# every country re-reads its terms when the tier changes and once a
 			# year, at its own monthly pulse.
-			un_regime_monthly_update = yes
+			# Global monthly upkeep (no-country scope, UN founded). Every country re-reads
+			# its terms when the tier changes and once a year.
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_global_variable = un_regime_epoch }
+						NOT = { has_global_variable = un_regime_tier }
+						NOT = { global_var:un_regime_tier = un_disp_tier }
+						global_var:un_regime_months >= un_regime_refresh_months
+					}
+				}
+				un_regime_bump = yes
+			}
+			else = {
+				change_global_variable = { name = un_regime_months add = 1 }
+			}
 
 			# Last: at 0, during a crisis, the UN dissolves (un_ladder_effects.txt).
 			# After the upkeep above on purpose — that upkeep assumes a UN that
 			# still exists, and a remove_modifier made by the dissolution would not
 			# be visible to it within this same effect block.
-			un_ladder_dissolution_check = yes
+			# At 0, during a crisis, the UN dissolves. Called last in the founded block of
+			# un_global_authority_on_action.
+			# Scope: none
+			if = {
+				limit = {
+					has_global_variable = un_founded
+					has_global_variable = un_crisis_active
+					global_var:un_authority <= 0
+				}
+				un_dissolve = yes
+			}
 		}
 
 		# Founded or not (un_ladder_effects.txt): power blocs fill the vacuum
@@ -173,8 +439,69 @@ un_global_authority_on_action = {
 		# new UN ages toward its founding. Only with the rule.
 		if = {
 			limit = { te_united_nations_on = yes }
-			un_ladder_bloc_vacuum_update = yes
-			un_conference_monthly_update = yes
+			# Power blocs fill the vacuum while the UN is Moribund, and while no UN
+			# exists after a dissolution: every bloc carries un_bloc_vacuum_modifier.
+			# The single refresh site for that modifier. The leader is told when its bloc
+			# gains it (un_bloc_vacuum_notice): a bloc leader need not be a member or a
+			# great power, so no UN event is sure to reach it.
+			# Scope: none (every month, founded or not)
+			if = {
+				limit = { un_bloc_vacuum_active = yes }
+				every_country = {
+					limit = {
+						is_power_bloc_leader = yes
+						power_bloc ?= { NOT = { has_modifier = un_bloc_vacuum_modifier } }
+					}
+					power_bloc ?= { add_modifier = { name = un_bloc_vacuum_modifier } }
+					post_notification = un_bloc_vacuum_notice
+				}
+			}
+			else = {
+				every_country = {
+					limit = { is_power_bloc_leader = yes }
+					power_bloc ?= {
+						if = {
+							limit = { has_modifier = un_bloc_vacuum_modifier }
+							remove_modifier = un_bloc_vacuum_modifier
+						}
+					}
+				}
+			}
+			# Scope: none (every month, founded or not)
+			if = {
+				limit = { has_global_variable = un_founding_conference }
+				if = {
+					limit = { NOT = { exists = global_var:un_founding_conference } }
+					# The convener is gone: the conference simply breaks up. No new
+					# cooldown — nobody wrecked it.
+					un_conference_clear = yes
+				}
+				else = {
+					change_global_variable = { name = un_conference_months add = 1 }
+					if = {
+						limit = { global_var:un_conference_months >= un_conference_months_needed }
+						global_var:un_founding_conference = {
+							# The conference ends in a founding: a new, weak UN under the founding
+							# charter, with the leading power in it if it chose to join.
+							# Scope: the convening country
+							un_found_organisation = { AUTHORITY = un_refounding_authority }
+							if = {
+								limit = {
+									has_global_variable = un_conference_top_power_joins
+									has_global_variable = un_conference_top_power
+									exists = global_var:un_conference_top_power
+									global_var:un_conference_top_power = { is_revolutionary = no }	# as the Join button
+								}
+								global_var:un_conference_top_power = {
+									un_join_organisation = yes
+								}
+							}
+							un_conference_clear = yes
+							un_charter_invitations = yes
+						}
+					}
+				}
+			}
 
 			# The overview's Security Council flags (un_overview_display_effects.txt),
 			# last: after un_seat_monthly_update has filled or emptied this month's

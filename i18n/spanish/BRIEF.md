@@ -132,6 +132,15 @@ Earlier passes settled these words too, which are too short or too common for th
 | a colony ship / a fleet's leg / a colony site's stage | nave colonial / tramo / fase |
 | dispatch (sending colony ships out) and its settings / disband a fleet | envío, «Automático», «Manual» / disolver |
 | an organization's local ("a Local") / secret cells | sección local / células secretas |
+| Private Actors: a privilege / a liability, Imposed or Negotiated / the Burden of liabilities | privilegio / restricción («impuesta», «pactada»; never *gravamen*, which the memory uses for a levy) / carga |
+| Entrenchment / Tenure / Entitled | afianzamiento (never *atrincheramiento*, the military option) / antigüedad / derechos adquiridos: «se considera con derechos adquiridos» |
+| an organization's three parts: open body / secret network / armed wing | cuerpo abierto / red secreta / brazo armado, never *parte visible* |
+| Proscription / Golden Share / Monopoly Charter / National Champion | proscripción / acción de oro (*Mantenimiento de la acción de oro*, singular) / carta de monopolio / campeón nacional |
+| an organization's Demand | demanda, as the label *Su demanda* reads, never *exigencia* |
+| Boldness / Turf War / Fiscal Share / a crime cartel | audacia, never *osadía* / guerra territorial, never *guerra de territorios* / reparto fiscal / cártel, since *cartel* is a poster |
+| the World Court | Tribunal Mundial, a proper name: the link takes no `\|l` |
+| a law named in prose | the law's own name from the memory: a `$law_*$` reference where the English has one, else Administración descentralizada (once Devolution in the English prose), Vasallaje tradicional (once Feudal Contracts), Justicia penal centrada en la rehabilitación |
+| a regional bloc's name | body first, then unit and an invariant descriptor: *Coalición* + *de estados* + *del norte*; *de mayoría urbana* for Urban; a faith or culture follows the body, a seat takes *de* |
 
 Names and titles take a capital on the first word only, as the official Spanish writes them: «Libre comercio», «Bloque de poder», «Industrias de armamento», «Anotación en el diario». Don't copy English Title Case. Proper names of real organisations keep their capitals («Naciones Unidas», «Banco Mundial»).
 

@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent
 
 B_EFFECTS = "common/scripted_effects/te_pa_orgv_b_effects.txt"
 B_VALUES = "common/script_values/te_pa_orgv_b_values.txt"
+B_TRIGGERS = "common/scripted_triggers/te_pa_orgv_b_triggers.txt"
 
 
 def text(rel: str) -> str:
@@ -159,8 +160,28 @@ class MarchTest(unittest.TestCase):
                 got = tuple(ev.value(f"te_pa_org_march_ai_{n}") for n in ("let", "police", "forbid"))
                 self.assertEqual(got, march_model(gov, posture))
 
-    def test_once_in_three_years(self):
-        self.assertEqual(OsaEval({"te_history_month_index": 1000}).value("te_pa_orgv_march_since"), 964)
+    def test_once_in_six_years_an_organization(self):
+        self.assertEqual(OsaEval({"te_history_month_index": 1000}).value("te_pa_orgv_march_since"), 928)
+
+    def test_once_in_10_to_30_years_a_country(self):
+        # the owner's 2026-12-11 ask: a country's March once in 10 to 30 years, whichever organization marches
+        may = block(B_TRIGGERS, "te_pa_orgv_may_march")
+        self.assertIn("owner = { te_pa_orgv_v_march_cn_next <= te_history_month_index }", may)
+        turn = block(B_EFFECTS, "te_pa_orgv_march_turn")
+        self.assertIn("set_variable = { name = te_pa_org_march_cn_next value = te_history_month_index }", turn)
+        gaps = [int(n) for n in re.findall(r"name = te_pa_org_march_cn_next add = (\d+)", turn)]
+        self.assertEqual(gaps, [120, 180, 240, 300, 360])
+        self.assertEqual(OsaEval({}).value("te_pa_orgv_v_march_cn_next"), -1000)
+
+    def test_the_answers_weigh_more(self):
+        # the same ask: rarer, so each answer counts for more
+        ev = OsaEval({})
+        got = {n: ev.value(n) for n in ("te_pa_org_march_months", "te_pa_org_march_outrage", "te_pa_org_march_griev",
+                                        "te_pa_org_march_fv", "te_pa_org_march_repress")}
+        self.assertEqual(got, {"te_pa_org_march_months": 24, "te_pa_org_march_outrage": 10,
+                               "te_pa_org_march_griev": 2, "te_pa_org_march_fv": 10, "te_pa_org_march_repress": 10})
+        self.assertIn("days = 365", block(B_EFFECTS, "te_pa_org_march_police"))
+        self.assertIn("days = 730", block(B_EFFECTS, "te_pa_org_march_forbid"))
 
     def test_the_ai_draws_by_the_weights(self):
         turn = block(B_EFFECTS, "te_pa_orgv_march_turn")
@@ -202,13 +223,13 @@ class FormTest(unittest.TestCase):
         self.assertLess(last_drop, kill.index("kill_character = { hidden = yes }"))
 
     def test_the_self_check_can_fail(self):
-        read = block(B_EFFECTS, "te_pa_orgv_selfcheck_regicide_read")
+        read = block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_monthly")
         self.assertIn("TE_SELF_CHECK OK org_regicide_succession", read)
         self.assertIn("TE_SELF_CHECK BROKEN org_regicide_succession", read)
         self.assertIn("te_pa_orgv_victim", read)
 
     def test_an_ai_governments_answer_takes_each_action_behind_its_test(self):
-        ai = block(B_EFFECTS, "te_pa_org_regicide_ai")
+        ai = block(B_EFFECTS, "te_pa_org_regicide_answer")
         for test, act in (("te_pa_osa_can_prosecute", "te_pa_osa_prosecute = yes"),
                           ("te_pa_osa_can_ban", "te_pa_osa_ban = yes"),
                           ("te_pa_osa_can_sweep", "te_pa_osa_sweep = yes"),

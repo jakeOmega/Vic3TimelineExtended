@@ -73,3 +73,32 @@ te_grid_build_station_sgui = {
 		}
 	}
 }
+
+# Country scope, the local player's own Power Grids tab (Next Steps, which
+# only the player's own tab shows). Renationalize Stations (owner,
+# 2026-12-15): while any station in its states is privately held and the
+# economy isn't Laissez-Faire, rebuild each as the government's
+# (te_grid_renationalize_effect). The count is the stored one
+# (te_grid_tab_private_disp), so the button reads no states a frame.
+te_grid_renationalize_sgui = {
+	scope = country
+
+	is_shown = {
+		te_grid_tab_private_disp > 0
+		NOT = { has_law = law_type:law_laissez_faire }
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_grid_renationalize_valid_tt
+			te_grid_tab_private_disp > 0
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_grid_renationalize_effect_tt
+			te_grid_renationalize_effect = yes
+		}
+	}
+}

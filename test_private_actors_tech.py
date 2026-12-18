@@ -10,9 +10,14 @@ What is pinned here:
 - the laboratory: one modifier for every firm type, carrying exactly its building types' throughput; applied from the
   quarter only; removed by the teardown (every type's) and the clear (its own);
 - espionage, research and the laboratory spend only through te_pa_spend_funds (Review Focus 4);
-- the gate (§ 13): every per-technology rule is reached only from A Technical Lead's branch, behind te_pa_tech_worth;
+- the gate (§ 13): every per-technology rule is reached only from A Technical Lead's branch or the laboratory's quarter
+  grant, behind te_pa_tech_worth;
+- F6 of the 2026-12-07 play-test feedback: a firm with a laboratory funds a quarter grant at every turn whose goal is not
+  A Technical Lead, paid by a year of its upkeep with Funds making up the rest, with no theft; what a firm last funded
+  is recorded, cleared, copied to the row and shown on the laboratory's card, the page's research hover and the
+  overview's total;
 - secrecy (§ 4.6): an unexposed theft's lines carry KNOWN 0 and nothing of a theft is copied to the row;
-- § 10.3: A Technical Lead's weight halves under No IP Protection and State Intellectual Property, still clamped;
+- § 10.3: A Technical Lead's weight halves under Minimal IP Protection and State Intellectual Property, still clamped;
   Task 4a's patent pool reads the laboratory this task writes;
 - the ledger codes sit in Task 7's block, 80-99; the self-check has its play-test row; the generator's --check passes.
 
@@ -26,6 +31,7 @@ from decimal import ROUND_FLOOR, Decimal
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -97,7 +103,7 @@ def cap(era: int, *, lab: bool, open_ip: bool) -> Decimal:
 
 class ResearchLadderTest(unittest.TestCase):
     """add_technology_progress takes a literal: the generated ladders (§ 10.2: at most 5% of a technology's cost a year,
-    double with a laboratory, a quarter more under Creative Commons and Open-Source Innovation)."""
+    double with a laboratory, a quarter more under Open-Source Innovation)."""
 
     @classmethod
     def setUpClass(cls):
@@ -237,7 +243,7 @@ class LaboratoryModifiersTest(unittest.TestCase):
     def test_a_laboratory_robbed_to_nothing_ends_and_the_clear_reads_the_record(self):
         # Review B2: the robbery's own 0 ends it at once (line 83, the wait, the modifier off), not only upkeep's
         source = (ROOT / TECH_EFFECTS).read_text(encoding="utf-8-sig")
-        exposed = block(source, "te_pa_spy_exposed")
+        exposed = block((ROOT / "common/scripted_effects/te_pa_tech_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_act_tech")
         robbed = exposed.index("value = te_pa_lab_after_robbery")
         self.assertLess(robbed, exposed.index("te_pa_v_lab <= 0", robbed))
         self.assertLess(exposed.index("te_pa_v_lab <= 0", robbed), exposed.index("te_pa_lab_end = yes", robbed))
@@ -248,7 +254,7 @@ class LaboratoryModifiersTest(unittest.TestCase):
         # a record left at 0 ends at its quarter; the clear removes the modifier whenever a record exists
         quarter = block(source, "te_pa_lab_quarter")
         self.assertIn("limit = { has_variable = te_pa_lab }\n\t\tte_pa_lab_end = yes", quarter)
-        clear = block(source, "te_pa_tech_clear")
+        clear = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_clear_firm")
         self.assertIn("limit = { has_variable = te_pa_lab }\n\t\tte_pa_gen_lab_remove = yes", clear)
 
     def test_a_retrenching_firm_founds_no_laboratory(self):
@@ -307,7 +313,7 @@ class SpendAndGateTest(unittest.TestCase):
         spends = re.findall(r"te_pa_spend_funds = \{ AMOUNT = (\w+) USE = \w+ \}", text)
         # second pass § 6.3: the laboratory's upkeep is spent by its strength step (te_pa_strength_effects.txt)
         self.assertEqual(set(spends), {"te_pa_research_cost_value", "te_pa_research_half_value",
-                                       "te_pa_spy_cost_value", "te_pa_lab_cost_value"})
+                                       "te_pa_research_lab_due_value", "te_pa_spy_cost_value", "te_pa_lab_cost_value"})
         for name, (_op, body) in parse(TECH_EFFECTS).items():
             for key, value in walk(body):
                 if key in ("set_variable", "change_variable") and isinstance(value, (dict, list)):
@@ -316,16 +322,22 @@ class SpendAndGateTest(unittest.TestCase):
                     self.fail(f"{name} moves money itself")
 
     def test_espionage_spends_before_it_steals(self):
-        body = [k for k, _ in items(self.effects["te_pa_do_steal"][1])]
+        # te_pa_do_steal's body, written into the list's espionage branch
+        steal = next(v for k, v in items(self.effects["te_pa_act_tech"][1])
+                     if k in ("if", "else_if") and dict(items(dict(items(v))["limit"])).get("te_pa_can_steal") == "yes")
+        body = [k for k, _ in items(steal) if k != "limit"]
         self.assertEqual(body[0], "te_pa_spend_funds")
-        spent = next(v for k, v in items(self.effects["te_pa_do_steal"][1]) if k == "if")
+        spent = next(v for k, v in items(steal) if k == "if")
         self.assertIn(("te_pa_gen_steal_grant", "yes"), list(walk(spent)))
 
     def test_a_technical_lead_dispatches_after_the_pick(self):
         act = self.effects["te_pa_act"][1]
         branch = next(v for k, v in items(act) if k == "else_if"
                       and dict(items(dict(items(v))["limit"])).get("var:te_pa_goal") == "7")
-        self.assertEqual([k for k, _ in items(branch)], ["limit", "te_pa_tech_pick", "te_pa_act_tech"])
+        # the pick (te_pa_tech_pick's body, written into the branch: the research pick, the theft's target) first
+        keys = [k for k, _ in items(branch)]
+        self.assertEqual((keys[0], keys[1], keys[-1]), ("limit", "te_pa_rs_pick", "te_pa_act_tech"))
+        self.assertNotIn("te_pa_act_tech", keys[:-1])
         self.assertIn(("te_pa_can_found_lab", "yes"), list(walk(act)))
         lists = [k for k, _ in items(self.effects["te_pa_act_tech"][1])]
         # second pass § 6.3: its paid move notes a shortage of Funds first (te_pa_note_short)
@@ -340,15 +352,23 @@ class SpendAndGateTest(unittest.TestCase):
         return found
 
     def test_the_per_technology_rules_sit_behind_the_gate(self):
-        self.assertEqual(self.callers("te_pa_gen_research_grant"), {"te_pa_do_research"})
-        self.assertEqual(self.callers("te_pa_gen_steal_grant"), {"te_pa_do_steal"})
+        self.assertEqual(self.callers("te_pa_gen_research_grant"), {"te_pa_rs_grant"})
+        self.assertEqual(self.callers("te_pa_rs_grant"), {"te_pa_act_tech", "te_pa_lab_research_turn"})
+        self.assertEqual(self.callers("te_pa_gen_steal_grant"), {"te_pa_act_tech"})
         self.assertEqual(self.callers("te_pa_gen_steal_find"), {"te_pa_steal_try"})
-        self.assertEqual(self.callers("te_pa_steal_try"), {"te_pa_tech_pick"})
-        self.assertEqual(self.callers("te_pa_tech_pick"), {"te_pa_act"})
+        self.assertEqual(self.callers("te_pa_steal_try"), {"te_pa_act"})       # te_pa_tech_pick's body
+        # F6: the research pick serves A Technical Lead's turn and the laboratory's quarter grant
+        self.assertEqual(self.callers("te_pa_rs_pick"), {"te_pa_act", "te_pa_lab_research_turn"})
+        self.assertEqual(self.callers("te_pa_lab_research_turn"), {"te_pa_act"})
         self.assertEqual(self.callers("te_pa_firm_research_now"), set())  # a value, read in the pick
-        pick = self.effects["te_pa_tech_pick"][1]
+        pick = self.effects["te_pa_rs_pick"][1]
         gated = next(v for k, v in items(pick) if k == "if")
         self.assertEqual(dict(items(dict(items(gated))["limit"])), {"te_pa_tech_worth": "yes"})
+        act = self.effects["te_pa_act"][1]
+        lead = next(v for k, v in items(act) if k == "else_if"
+                    and dict(items(dict(items(v))["limit"])).get("var:te_pa_goal") == "7")
+        theft = next(v for k, v in items(lead) if k == "if")
+        self.assertEqual(dict(items(dict(items(theft))["limit"])), {"te_pa_tech_worth": "yes", "te_pa_spy_willing": "yes"})
         for trigger in ("te_pa_can_research_but_money", "te_pa_spy_willing"):
             self.assertIn(("te_pa_tech_worth", "yes"), list(items(self.triggers[trigger][1])))
         self.assertIn(("te_pa_spy_willing", "yes"), list(items(self.triggers["te_pa_can_steal"][1])))
@@ -361,7 +381,169 @@ class SpendAndGateTest(unittest.TestCase):
         self.assertIn("OR", rival)
         users = {name for name, (_op, body) in self.effects.items()
                  if any(k == "te_pa_rival_firm" for k, _ in walk(body))}
-        self.assertEqual(users, {"te_pa_steal_find", "te_pa_spy_exposed"})
+        self.assertEqual(users, {"te_pa_steal_find", "te_pa_act_tech"})    # te_pa_spy_exposed's body, in the list
+
+
+class LabResearchTest(unittest.TestCase):
+    """F6 of the 2026-12-07 play-test feedback (the owner: "any firm that has a laboratory contributes at least a small
+    amount to research regardless of their goal. It should be significantly larger under the technical lead goal";
+    "A quarter seems good"; paid "out of upkeep but maybe plus funds if it is insufficient"; the last funded on "both"
+    the card and the page; "a total in the private actor page would be nice"; in raw points)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = te_pa("common/scripted_effects")
+        cls.triggers = te_pa("common/scripted_triggers")
+        cls.values = parse(TECH_VALUES)
+        cls.text = (ROOT / TECH_EFFECTS).read_text(encoding="utf-8-sig")
+        cls.values_text = (ROOT / TECH_VALUES).read_text(encoding="utf-8-sig")
+        cls.loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization" / "english").glob("*.yml"))
+        cls.gui = pa_gui(ROOT)
+
+    def value_body(self, name: str) -> str:
+        body = self.values_text[self.values_text.index(f"\n{name} = {{") + 1:]
+        return body[:body.index("\n}\n")]
+
+    def test_a_quarter_of_the_grant_at_a_quarter_of_the_price(self):
+        self.assertEqual(self.values["te_pa_research_lab_share"][1], "0.25")
+        cost = self.value_body("te_pa_research_lab_cost_value")
+        self.assertIn("value = te_pa_research_cost_value", cost)
+        self.assertIn("multiply = te_pa_research_lab_share", cost)
+        # a year of the upkeep its strength step last wrote pays for it; Funds pay the rest, never below 0
+        credit = self.value_body("te_pa_research_lab_credit_value")
+        self.assertIn("value = var:te_pa_lab_upk", credit)
+        self.assertIn("multiply = te_pa_quarters_a_year", credit)
+        due = self.value_body("te_pa_research_lab_due_value")
+        self.assertIn("subtract = te_pa_research_lab_credit_value", due)
+        self.assertIn("min = 0", due)
+
+    def test_a_new_laboratory_reaches_a_rung(self):
+        # the step at strength 5 with no open law: floor(steps x share x (1 + 5/100 x the lab's extra))
+        steps = int(Decimal(cfg.NUMBERS["research_steps"]) * Decimal("0.25")
+                    * (1 + Decimal(5) / 100 * Decimal(str(cfg.NUMBERS["research_lab_extra"]))))
+        self.assertGreaterEqual(steps, 1)
+        text = generated_text()
+        for era in sorted({t.era for t in plan().research}):
+            with self.subTest(era=era):
+                body = block(text, f"te_pa_gen_research_era_{era}")
+                lowest = min(int(n) for n in re.findall(r"var:te_pa_rs_steps >= (\d+)", body))
+                self.assertLessEqual(lowest, steps)
+
+    def test_the_trigger(self):
+        body = (ROOT / TECH_TRIGGERS).read_text(encoding="utf-8-sig")
+        body = body[body.index("te_pa_can_lab_research_but_money = {"):]
+        body = body[:body.index("\n}\n")]
+        for line in ("NOT = { var:te_pa_goal ?= 7 }", "te_pa_v_lab > 0", "NOT = { var:te_pa_lab_st ?= 1 }",
+                     "te_pa_retrenching = no", "owner = { te_pa_private_ownership_ended = no }",
+                     "var:te_pa_rs_tech > 0"):
+            self.assertIn(line, body)
+        money = dict(items(self.triggers["te_pa_can_lab_research"][1]))
+        self.assertEqual(money["te_pa_can_lab_research_but_money"], "yes")
+
+    def test_a_laboratory_with_none_of_its_own_works_on_the_countrys(self):
+        pick = self.text[self.text.index("te_pa_rs_pick = {"):]
+        pick = pick[:pick.index("\n}\n")]
+        last = pick[pick.rindex("if = {"):]
+        self.assertIn("var:te_pa_rs_tech ?= 0", last)
+        self.assertIn("te_pa_v_lab > 0", last)
+        self.assertIn("set_variable = { name = te_pa_rs_tech value = te_pa_firm_research_now }", last)
+        # after the firm's own candidates
+        self.assertGreater(pick.rindex("te_pa_firm_research_now"), pick.index("te_pa_v_tech_c1"))
+
+    def test_the_turn_picks_then_funds_with_no_theft(self):
+        turn = self.text[self.text.index("te_pa_lab_research_turn = {"):]
+        turn = turn[:turn.index("\n}\n")]
+        self.assertIn("NOT = { var:te_pa_goal ?= 7 }", turn)
+        self.assertLess(turn.index("te_pa_rs_pick = yes"), turn.index("te_pa_can_lab_research = yes"))
+        self.assertIn("set_variable = { name = te_pa_rs_size value = te_pa_research_lab_share }", turn)
+        for name in ("te_pa_lab_research_turn", "te_pa_lab_research_turn", "te_pa_rs_pick", "te_pa_rs_grant"):
+            calls = {k for k, _ in walk(self.effects[name][1])}
+            with self.subTest(effect=name):
+                self.assertFalse(calls & {"te_pa_steal_try", "te_pa_act_tech", "te_pa_gen_steal_grant"})
+        act = self.effects["te_pa_act"][1]
+        keys = [k for k, _ in items(act)]
+        self.assertIn("te_pa_lab_research_turn", keys)
+        trust = (ROOT / "common/scripted_effects/te_pa_trust_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertLess(trust.index("te_pa_do_found_lab = yes"), trust.index("te_pa_lab_research_turn = yes"))
+
+    def test_the_price_is_paid_before_the_grant(self):
+        # te_pa_do_lab_research's body, written into the laboratory's turn
+        body = self.text[self.text.index("te_pa_lab_research_turn = {"):]
+        body = body[:body.index("\n}\n")]
+        self.assertIn("set_variable = { name = te_pa_rs_size value = te_pa_research_lab_share }", body)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_research_lab_due_value USE = tech }", body)
+        self.assertLess(body.index("te_pa_spend_funds"), body.index("te_pa_rs_grant = yes"))
+        self.assertIn("te_pa_research_lab_due_value <= 0", body)
+        self.assertIn("var:te_pa_spent ?= 1", body)
+
+    def test_the_record_is_written_cleared_and_copied(self):
+        grant = self.text[self.text.index("te_pa_rs_grant = {"):]
+        grant = grant[:grant.index("\n}\n")]
+        core = (ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig")
+        # te_pa_tech_clear's body, written into the chassis's te_pa_clear_firm
+        clear = core[core.index("\nte_pa_clear_firm = {"):]
+        clear = clear[:clear.index("\n}\n")]
+        for var, source in (("te_pa_rs_last_tech", "var:te_pa_rs_tech"), ("te_pa_rs_last_amt", "var:te_pa_rs_amt"),
+                            ("te_pa_rs_last_month", "te_history_month_index")):
+            with self.subTest(var=var):
+                self.assertIn(f"set_variable = {{ name = {var} value = {source} }}", grant)
+                self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", clear)
+                row = var.replace("te_pa_rs_", "te_pa_r_rs_")
+                self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = {var} TO = {row} }}", core)
+        # written only once a rung gave progress
+        self.assertLess(grant.index("var:te_pa_rs_amt > 0"), grant.index("te_pa_rs_last_tech"))
+        self.assertIn(gen.cfg.NameLoc("te_pa_rs_last_tech_name", "tech", "te_pa_r_rs_last_tech"), cfg.NAME_LOCS)
+
+    def test_the_country_total_counts_one_turn(self):
+        self.assertEqual(self.values["te_pa_rs_recent_months"][1], "12")
+        core = parse("common/script_values/te_pa_core_values.txt")
+        self.assertEqual(core["te_pa_turn_months"][1], "12")
+        for name in ("te_pa_rs_country_year_value", "te_pa_rs_country_firms_value"):
+            with self.subTest(value=name):
+                self.assertIn("limit = { te_pa_rs_recent = yes }", self.value_body(name))
+        recent = (ROOT / TECH_TRIGGERS).read_text(encoding="utf-8-sig")
+        self.assertIn("var:te_pa_rs_last_month > te_pa_rs_recent_cut", recent)
+
+    def test_the_surfaces(self):
+        # the laboratory's card and the page's research hover name what it last funded; the overview gives the total
+        self.assertIn('text = "te_pa_aw_rs_last"', self.gui)
+        self.assertIn('text = "te_pa_ov_rs"', self.gui)
+        self.assertRegex(self.loc, r"(?m)^ te_pa_aw_out_tech_tt:0 .*\$te_pa_aw_rs_last\$")
+        self.assertRegex(self.loc, r"(?m)^ te_pa_aw_rs_last_some:0 .*GetCustom\('te_pa_rs_last_tech_name'\)")
+        self.assertRegex(self.loc, r"(?m)^ te_pa_ov_rs_some:0 .*\$te_pa_ov_rs_amt\$")
+        self.assertRegex(self.loc, r"(?m)^ te_pa_ov_rs_amt_k:0 .*te_pa_rs_country_year_value'\)\|K\]")
+        for key in ("te_pa_aw_lab_research_tt", "te_pa_chip_lab_tt", "te_pa_aw_out_tech_tt", "te_pa_ov_rs_some",
+                    "concept_te_pa_goal_tech_desc"):
+            with self.subTest(key=key):
+                self.assertRegex(self.loc, rf"(?m)^ {key}:0 .*\[concept_te_pa_firm_research\]")
+
+
+    def test_research_reads_against_a_year_of_innovation(self):
+        """The play-test notes of 2026-12-08 (the owner: "Firm research - display relative to a year at current
+        innovation, display with K/M when large enough"): the overview and the firm's page give the progress as a
+        share of a year of the country's innovation now, and every progress figure past 999 prints with |K."""
+        year = " ".join(self.value_body("te_pa_rs_year_innovation_value").split())
+        self.assertIn("value = country_innovation multiply = te_pa_weeks_a_year min = 1", year)
+        self.assertIn("divide = te_pa_rs_year_innovation_value", self.value_body("te_pa_rs_country_year_share"))
+        self.assertIn("divide = owner.te_pa_rs_year_innovation_value",
+                      self.value_body("te_pa_rs_last_share_value"))
+        core = (ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("set_variable = { name = te_pa_r_rs_last_share value = "
+                      "scope:te_pa_sync_firm.te_pa_rs_last_share_value }", core)
+        self.assertRegex(self.loc, r"(?m)^ te_pa_ov_rs_some:0 .*te_pa_rs_country_year_share'\)\|%1\]")
+        self.assertRegex(self.loc, r"(?m)^ te_pa_aw_rs_last_some:0 .*te_pa_r_rs_last_share'\)\|%1\]")
+        # the switch: below 1,000 whole, from 1,000 with |K (gui_modding_guide.md § Format Specifiers)
+        for fig, read in (("te_pa_ov_rs_amt", "te_pa_rs_country_year_value"),
+                          ("te_pa_aw_rs_last_amt", "te_pa_r_rs_last_amt"),
+                          ("te_pa_ledger_progress", "te_pa_l_size"),
+                          ("te_pa_ov_rs_year", "te_pa_rs_year_innovation_value")):
+            with self.subTest(fig=fig):
+                self.assertRegex(self.loc, rf"(?m)^ {fig}:0 .*'\(CFixedPoint\)1000' \), '{fig}_n', '{fig}_k'")
+                self.assertRegex(self.loc, rf"(?m)^ {fig}_k:0 .*{read}'\)\|K\]")
+                self.assertRegex(self.loc, rf"(?m)^ {fig}_n:0 .*{read}'\)\|0\]")
+        for verb in (80, 84, 85):
+            with self.subTest(verb=verb):
+                self.assertRegex(self.loc, rf"(?m)^ te_pa_ledger_verb_{verb}:0 .*\$te_pa_ledger_progress\$#! progress")
 
 
 class SecrecyAndLedgerTest(unittest.TestCase):

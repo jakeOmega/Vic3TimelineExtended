@@ -77,6 +77,27 @@ te_construction_market_display_public_cost = {
 	multiply = te_construction_market_price
 }
 
+# What the treasury pays for construction a week: the budget panel's
+# Construction Goods line (the bill less what the investment pool repays).
+# Unlike te_construction_market_display_public_cost it is the bill itself, so
+# it counts construction the private queue could not use, which goes to the
+# government queue, and the price paid where it was built.
+te_construction_market_display_treasury_bill = {
+	value = te_construction_market_bill_government
+}
+
+# The points the government queue used, read off the bill
+# (te_construction_market_government_points_used).
+te_construction_market_display_government_points_used = {
+	value = te_construction_market_government_points_used
+}
+
+# What the private queue can take in a week, in points
+# (te_construction_market_private_queue_cap).
+te_construction_market_display_private_queue_cap = {
+	value = te_construction_market_private_queue_cap
+}
+
 # Share of the country's construction allocated to private projects (0-100),
 # derived each week from the two purchases above.
 te_construction_market_display_private_share = {

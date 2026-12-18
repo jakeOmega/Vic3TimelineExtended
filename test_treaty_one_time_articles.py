@@ -6,6 +6,11 @@ AI then withdraws once the binding period ends from a treaty that mostly gave it
 nothing. None of vanilla's also carries `can_be_renegotiated`, which would re-run the hook on a renegotiation
 (scripting_best_practices.md § "1.15: renegotiation re-runs on_entry_into_force").
 
+An ongoing article takes `can_be_renegotiated`. The engine counts every article without it as one-time when a treaty
+is renegotiated: the AI then refuses with "-1000 from refusing to renegotiate a Treaty with one-time Articles", as a
+lone Reduce Subject Liberty did until 2026-12-12. Only an article whose `on_entry_into_force` must not run twice may
+stay locked (LOCKED_ONGOING), as vanilla's law commitment does.
+
     python3 test_treaty_one_time_articles.py
 """
 import unittest
@@ -19,6 +24,10 @@ ONE_OFFS = {
     "disband_company", "seize_company", "return_cultural_property", "surrender_monument", "te_cede_colony",
     "population_transfer", "te_reparations",
 }
+
+# Ongoing articles kept out of renegotiation on purpose: each has an on_entry_into_force that a renegotiation would
+# re-run (scripting_best_practices.md § "1.15: renegotiation re-runs on_entry_into_force").
+LOCKED_ONGOING = {"nuclear_disarmament", "nuclear_program_pause", "forced_disarmament"}
 
 
 def unwrap(value):
@@ -36,6 +45,18 @@ def articles():
             body = unwrap(body)
             if isinstance(body, dict):
                 out[name] = [str(f) for f in unwrap(body.get("flags")) or []]
+    return out
+
+
+def entry_hooks():
+    out = set()
+    for path in sorted((ROOT / "common" / "treaty_articles").glob("*.txt")):
+        parser = ParadoxFileParser()
+        parser.parse_file(str(path), apply_directives=False)
+        for name, body in parser.data.items():
+            body = unwrap(body)
+            if isinstance(body, dict) and "on_entry_into_force" in body:
+                out.add(name)
     return out
 
 
@@ -57,6 +78,15 @@ class OneTimeArticles(unittest.TestCase):
     def test_one_time_articles_are_the_listed_ones(self):
         """A new one-off joins ONE_OFFS; an article that takes the flag without being one is a mistake."""
         self.assertEqual(sorted(n for n, f in self.flags.items() if "is_one_time" in f), sorted(ONE_OFFS))
+
+    def test_ongoing_articles_are_renegotiable(self):
+        """An article that is not one-time is renegotiable, or listed in LOCKED_ONGOING with an entry hook."""
+        locked = sorted(n for n, f in self.flags.items() if "is_one_time" not in f and "can_be_renegotiated" not in f)
+        self.assertEqual(locked, sorted(LOCKED_ONGOING))
+        hooks = entry_hooks()
+        for name in sorted(LOCKED_ONGOING):
+            with self.subTest(article=name):
+                self.assertIn(name, hooks, "no entry hook left to protect: give it can_be_renegotiated")
 
 
 if __name__ == "__main__":

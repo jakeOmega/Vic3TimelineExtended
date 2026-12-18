@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# DRUGS WEALTH PROBE — read only by te_debug_drugs_measure (console-only)
+# DRUGS WEALTH PROBE — read only by te_debug_drugs.1 (console-only)
 # ============================================================================
 # Measures for drugs phase 2 (docs/superpowers/archive/plans/2026-10-02-drugs-phase-2-
 # healthcare-demand.md § 1): how many people live in pops at each wealth level,
@@ -272,7 +272,7 @@ te_dbg_drugs_world_sell_orders = {
 # ---- debug.log readout (evaluated against ROOT) -----------------------------
 # A debug_log `[SCOPE.ScriptValue('x')|N]` evaluates against ROOT, and it cannot
 # read variables directly (scripting_best_practices.md § "`debug_log` Loc-String
-# Templating Limitations"). te_debug_drugs_measure copies each country's numbers
+# Templating Limitations"). te_debug_drugs.1 copies each country's numbers
 # onto ROOT as te_dbg_drugs_cur_* before logging them through these wrappers.
 # -1 means the variable was missing.
 te_dbg_drugs_log_cur_pop = {

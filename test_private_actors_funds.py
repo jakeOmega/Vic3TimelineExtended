@@ -38,8 +38,9 @@ STRENGTH_VALUES = "common/script_values/te_pa_strength_values.txt"
 DEBUG_EFFECTS = "common/scripted_effects/te_pa_debug_effects.txt"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 
-# "dues": a movement actor's, new money (the chassis S2, te_pa_ma_quarter_one; tallied on its record alone).
-SOURCES = ("ret", "rent", "conc", "relief", "other", "trade", "dues")
+# "dues": a movement actor's, new money (the chassis S2, te_pa_ma_quarter_one; tallied on its record alone). "ca": a
+# container actor's own income by its type, new money too (Phase 1's container host, te_pa_ca_quarter_one).
+SOURCES = ("ret", "rent", "conc", "relief", "other", "trade", "dues", "ca")
 # "rival": what a firm spends pressing its rivals openly (issue #2160, test_private_actors_rivals.py).
 USES = ("points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other", "rival")
 
@@ -128,6 +129,8 @@ class IncomeTest(unittest.TestCase):
             # when its movement went: a restore, not income.
             ("te_pa_ma_attach", "set_variable", "0"),
             ("te_pa_gen_ma_mirror_read", "set_variable", "scope:te_pa_home.var:te_pa_mam_funds_$MV$"),
+            # Phase 1's container host: a container actor's record starts as a firm's does (te_pa_ca_effects.txt).
+            ("te_pa_ca_make", "set_variable", "0"),
         })
         after = dict(items(parse(CORE_VALUES)["te_pa_funds_after_income"][1]))
         self.assertEqual((after["value"], after["add"]), ("te_pa_v_funds", "var:te_pa_inc_amt"))
@@ -218,22 +221,22 @@ class RetainTest(unittest.TestCase):
 class OutsideMoneyTest(unittest.TestCase):
     def test_relief_and_compensation_skip_the_pool(self):
         for rel, name, src in ((RELIEF_EFFECTS, "te_pa_relief_credit", "relief"),
-                               (PROTECT_EFFECTS, "te_pa_pp_comp_credit", "other")):
+                               (PROTECT_EFFECTS, "te_pa_pp_compensated", "other")):
             body = code(block(rel, name))
             self.assertNotIn("add_investment_pool", body, name)
             self.assertRegex(body, r"te_pa_income = \{ AMOUNT = \S+ SRC = %s \}" % src, name)
         self.assertNotIn("add_investment_pool", code(read(RELIEF_EFFECTS)))
         self.assertNotIn("add_investment_pool", code(read(PROTECT_EFFECTS)))
         # the treasury still pays: a panic's two years at once, and a compensation
-        self.assertIn("add_treasury = te_pa_rl_treasury_hit", block(RELIEF_EFFECTS, "te_pa_relief_prepay"))
-        self.assertIn("add_treasury = te_pa_pp_comp_treasury", block(PROTECT_EFFECTS, "te_pa_pp_comp_credit"))
+        self.assertIn("add_treasury = te_pa_rl_treasury_hit", block(RELIEF_EFFECTS, "te_pa_relief_line_grant"))
+        self.assertIn("add_treasury = te_pa_pp_comp_treasury", block(PROTECT_EFFECTS, "te_pa_pp_compensated"))
         # and the relief line's payment still raises the cap for the quarter after (te_pa_rl_cap_due)
         credit = code(block(RELIEF_EFFECTS, "te_pa_relief_credit"))
         self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_rl_credit }", credit)
         self.assertIn("add = te_pa_rl_cap_raise_value", block(CORE_VALUES, "te_pa_funds_cap"))
 
     def test_the_levy_goes_to_the_treasury(self):
-        levy = code(block(ACTIONS_EFFECTS, "te_pa_levy_quarter"))
+        levy = code(block(CORE_EFFECTS, "te_pa_quarter"))
         spend = levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }")
         stage = levy.index("set_variable = { name = te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt }")
         pay = levy.index("add_treasury = var:te_pa_levy_take")
@@ -243,8 +246,12 @@ class OutsideMoneyTest(unittest.TestCase):
         values = read(ACTIONS_VALUES)
         self.assertNotIn("te_pa_levy_take_value", values)
         quarter = code(block(ACTIONS_VALUES, "te_pa_levy_quarter_value"))
-        self.assertIn("value = te_pa_v_rent_q", quarter)
+        # the privileges spec (§ 4.4, call 28): the share of a quarter's rents at the firm's rate, held to its Funds,
+        # so a firm at its Funds capacity, which keeps nothing back, still pays
+        self.assertIn("value = te_pa_funds_quarter multiply = { value = te_pa_cartel_funds_factor subtract = 1 "
+                      "divide = te_pa_cartel_funds_factor }", re.sub(r"\s+", " ", quarter))
         self.assertIn("multiply = te_pa_levy_share", quarter)
+        self.assertIn("max = te_pa_v_funds", quarter)
         self.assertIn("set_variable = { name = te_pa_rent_q value = te_pa_ret_rent_value }",
                       code(block(CORE_EFFECTS, "te_pa_retain_quarter")))
 
@@ -254,7 +261,7 @@ class TallyTest(unittest.TestCase):
         turn = code(block(CORE_EFFECTS, "te_pa_turn"))
         self.assertIn("te_pa_tally_year = yes", turn)
         self.assertLess(turn.index("te_pa_strength_rollover = yes"), turn.index("te_pa_tally_year = yes"))
-        self.assertLess(turn.index("te_pa_tally_year = yes"), turn.index("te_pa_row_sync = yes"))
+        self.assertLess(turn.index("te_pa_tally_year = yes"), turn.rindex("te_pa_row_sync = yes"))
         tally = code(block(CORE_EFFECTS, "te_pa_tally_year"))
         for src in SOURCES:
             self.assertIn(f"te_pa_tally_move = {{ K = inc_{src} }}", tally)
@@ -266,10 +273,13 @@ class TallyTest(unittest.TestCase):
 
     def test_the_row_carries_the_year(self):
         sync = code(block(CORE_EFFECTS, "te_pa_row_sync"))
+        # Phase 1's container host: a container actor's own income is copied in its own branch (te_pa_ca_row_copy)
+        ca_copy = code(block("common/scripted_effects/te_pa_ca_effects.txt", "te_pa_ca_row_copy"))
         for src in SOURCES:
             # A secret cartel's rents show as retained earnings (test_private_actors_scales.py, the row's secrecy).
             frm = f"te_pa_inc_{src}_shown" if src in ("ret", "rent", "conc") else f"te_pa_inc_{src}_y"
-            self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = {frm} TO = te_pa_r_inc_{src} }}", sync)
+            self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = {frm} TO = te_pa_r_inc_{src} }}",
+                          ca_copy if src == "ca" else sync)
         for use in USES:
             self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = te_pa_out_{use}_y TO = te_pa_r_out_{use} }}",
                           sync)
@@ -301,15 +311,15 @@ class TextTest(unittest.TestCase):
 class SelfCheckTest(unittest.TestCase):
     def test_funds_retained_reads_the_pool_around_the_debit(self):
         retain = code(block(CORE_EFFECTS, "te_pa_retain_quarter"))
-        arm, debit, check = (retain.index("te_pa_debug_retain_arm = yes"),
+        arm, debit, check = (retain.index("NOT = { has_global_variable = te_pa_sc_fr_done }"),
                              retain.index("add_investment_pool = te_pa_retain_pool_hit"),
-                             retain.index("te_pa_debug_retain_read = yes"))
+                             retain.index("remove_variable = te_pa_sc_fr_armed"))
         self.assertLess(arm, debit)
         self.assertLess(debit, check)
-        debug = read(DEBUG_EFFECTS)
+        debug = read(DEBUG_EFFECTS) + read(CORE_EFFECTS)  # the read sits in the quarter, beside its debit
         self.assertIn("TE_SELF_CHECK OK funds_retained", debug)
         self.assertIn("TE_SELF_CHECK BROKEN funds_retained", debug)
-        armed = code(block(DEBUG_EFFECTS, "te_pa_debug_retain_arm"))
+        armed = code(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_retain_quarter"))
         self.assertIn("te_pa_sc_retain_min", armed)
         self.assertIn("NOT = { has_global_variable = te_pa_sc_fr_done }", armed)
         self.assertIn("funds_retained", read(PLAYTEST))

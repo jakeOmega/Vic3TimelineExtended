@@ -71,16 +71,6 @@ sr_emig_month_batches = {
 	value = sr_emig_batches_now
 	max = sr_emig_people_batches
 }
-# The share of every state's people the month takes (sr_emig_month).
-sr_emig_share = {
-	value = 0
-	if = {
-		limit = { total_population > 0 }
-		value = sr_emig_month_batches
-		multiply = sr_emig_batch_people
-		divide = total_population
-	}
-}
 # State scope: what the state owes this month (sr_emig_month's two passes).
 sr_emig_due_value = {
 	value = 0

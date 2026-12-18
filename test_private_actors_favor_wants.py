@@ -22,7 +22,8 @@ import re
 import unittest
 from pathlib import Path
 
-from test_private_actors_favor import FX, GUI, TR, VA, block, blocks, code, flat, loc, numbers, read
+from gui_test_helpers import pa_gui
+from test_private_actors_favor import FX, TR, VA, block, blocks, code, flat, loc, numbers, read
 
 ROOT = Path(__file__).resolve().parent
 ABROAD_FX = "common/scripted_effects/te_pa_abroad_effects.txt"
@@ -42,7 +43,7 @@ def p2(rel: str) -> str:
 
 
 def gui_type(name: str) -> str:
-    text = read(GUI)
+    text = pa_gui(ROOT)
     m = re.search(rf"^\ttype {name} = \w+ \{{", text, re.M)
     assert m, f"no type {name}"
     depth, i = 0, m.end() - 1
@@ -151,7 +152,7 @@ class MarketTest(unittest.TestCase):
         # the list goes only with the firm
         fx = code(read(FX))
         self.assertEqual(fx.count("clear_variable_list = te_pa_fv_mk_seen"), 1)
-        self.assertIn("clear_variable_list = te_pa_fv_mk_seen", block(FX, "te_pa_fv_p2_clear"))
+        self.assertIn("clear_variable_list = te_pa_fv_mk_seen", block(FX, "te_pa_favor_clear"))
 
     def test_a_treaty_that_stood_before_the_firm_never_pays(self):
         monthly = flat(block(FX, "te_pa_fv_mk_monthly"))
@@ -170,7 +171,7 @@ class MarketTest(unittest.TestCase):
         self.assertIn("save_scope_value_as = { name = te_pa_l_size value = var:te_pa_fv_mk_n }", monthly)
         self.assertIn("name = te_pa_l_host value = scope:te_pa_fv_mk_top.var:te_pa_fv_mk_paid_p", monthly)
         self.assertIn("name = te_pa_l_good value = scope:te_pa_fv_mk_top.var:te_pa_g_out_good", monthly)
-        self.assertIn("te_pa_fv_mk_monthly = yes", flat(block(FX, "te_pa_fv_monthly")))
+        self.assertIn("te_pa_fv_mk_monthly = yes", flat(block(CORE_FX, "te_pa_monthly")))
 
     def test_the_market_is_the_granting_countrys(self):
         walk = flat(block(FX, "te_pa_fv_mk_walk"))
@@ -251,7 +252,7 @@ class TechTest(unittest.TestCase):
         self.assertRegex(on, r"on_acquired_technology = \{\s*on_actions = \{\s*te_pa_fv_tech_on_action\s*\}\s*\}")
         hook = flat(block(ON_ACTIONS, "te_pa_fv_tech_on_action"))
         self.assertEqual(hook, "trigger = { te_pa_on = yes } effect = { te_pa_fv_tech_settle = yes }")
-        self.assertIn("te_pa_fv_tech_settle = yes", flat(block(FX, "te_pa_fv_monthly")))
+        self.assertIn("te_pa_fv_tech_settle = yes", flat(block(CORE_FX, "te_pa_monthly")))
         # the turn pays one researched already before it names the next
         turn = flat(block(FX, "te_pa_fv_wants_turn"))
         self.assertLess(turn.index("te_pa_gen_fv_tech_held = yes"), turn.index("te_pa_drop = { VAR = te_pa_fv_tw }"))
@@ -269,7 +270,7 @@ class RightsTest(unittest.TestCase):
     """A legal basis that licenses investment where the firm holds a concession on a weaker one (ledger 462)."""
 
     def test_the_hook_reads_the_basis_before_it_is_saved(self):
-        read_ = flat(block(ABROAD_FX, "te_pa_cn_basis_read"))
+        read_ = flat(block(ABROAD_FX, "te_pa_cn_slot_quarter"))
         self.assertEqual(read_.count("te_pa_fv_rights_read = { N = $N$ }"), 1)
         # after the new basis is written (te_pa_cn_basis_now), before it replaces the old (te_pa_cn_w_basis)
         self.assertLess(read_.index("te_pa_cn_basis_write = yes"), read_.index("te_pa_fv_rights_read"))
@@ -299,7 +300,7 @@ class RightsTest(unittest.TestCase):
         self.assertIn("order_by = te_pa_v_power", line)
         self.assertIn("save_scope_value_as = { name = te_pa_l_size value = var:te_pa_fv_rt_n }", line)
         self.assertIn("te_pa_drop = { VAR = te_pa_fv_rt_n }", line)
-        self.assertIn("te_pa_fv_rights_line = yes", flat(block(FX, "te_pa_fv_monthly")))
+        self.assertIn("te_pa_fv_rights_line = yes", flat(block(CORE_FX, "te_pa_monthly")))
         # no line where the earners have gone, so another line's actor is never reused
         guard = line[line.index("exists = scope:te_pa_fv_rt_top"):line.index("te_pa_ledger_add")]
         self.assertIn("save_scope_as = te_pa_l_actor", guard)
@@ -330,8 +331,8 @@ class SharedMechanicsTest(unittest.TestCase):
         self.assertNotIn("is_ai", flat(block(ON_ACTIONS, "te_pa_fv_tech_on_action")))
 
     def test_the_records_go_with_the_firm_and_the_span_waits_out_the_rule(self):
-        self.assertIn("te_pa_fv_p2_clear = yes", flat(block(FX, "te_pa_favor_clear")))
-        clear = flat(block(FX, "te_pa_fv_p2_clear"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_fv_wl_law }", flat(block(FX, "te_pa_favor_clear")))
+        clear = flat(block(FX, "te_pa_favor_clear"))
         for var in ("te_pa_fv_wl_law", "te_pa_fv_wl_pts", "te_pa_fv_wl_g", "te_pa_fv_tw", "te_pa_fv_tw_month",
                     "te_pa_fv_mk_seeded", "te_pa_fv_mk_month", "te_pa_fv_rw_state", "te_pa_fv_rw_host",
                     "te_pa_fv_rt_paid", "te_pa_fv_rt_paid_h"):
@@ -383,25 +384,46 @@ class BlockTest(unittest.TestCase):
         self.assertIn("GetVariableSystem.Toggle('te_pa_fw_open')", panel)
         self.assertIn("size = { 520 38 }", panel)
         inner = panel[panel.index("te_pa_panel = {"):]
-        self.assertIn("visible = \"[GetVariableSystem.Exists('te_pa_fw_open')]\"", inner[:200])
+        # the polish brief of 2026-12-12: What Our Actors Want, gated on the firms, organizations and blocs together
+        self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_fw_open'), "
+                      "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_aw_n'), '(CFixedPoint)0' ) )]\"",
+                      inner[:300])
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ma_rows')]\"", inner)
+        self.assertIn("ScriptValue('te_pa_ov_row_aw_org'), '(CFixedPoint)0'", inner)
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\"", inner)
+        self.assertIn("ScriptValue('te_pa_ov_row_aw_bloc'), '(CFixedPoint)0'", inner)
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", inner)
         self.assertIn("ScriptValue('te_pa_fw_n'), '(CFixedPoint)0'", inner)
-        # the header's count describes, so it is stored once a month rather than walked every frame
-        self.assertIn("Country.MakeScope.Var('te_pa_fw_firms').GetValue", self.loc["te_pa_fw_count"])
-        self.assertNotIn("te_pa_fw_firms_n", read(GUI))
+        # the header's count: the firms' stored once a month rather than walked every frame, with the organizations'
+        # and the blocs' read from their rows (te_pa_ov_aw_n)
+        self.assertIn("ScriptValue('te_pa_ov_aw_n')", self.loc["te_pa_fw_count"])
+        self.assertEqual(self.loc["te_pa_fw_header"], "What Our Actors Want")
+        self.assertNotIn("te_pa_fw_firms_n", pa_gui(ROOT))
         self.assertIn("set_variable = { name = te_pa_fw_firms value = te_pa_fw_firms_n }",
-                      flat(block(FX, "te_pa_fv_monthly")))
-        # the note that says there is none shows only open, as the list
-        self.assertIn('text = "te_pa_fw_none"', inner)
+                      flat(block(CORE_FX, "te_pa_monthly")))
+        # the whole section hides while no firm wants anything (the owner's brief of 2026-12-12: a section at 0
+        # fragments the column), so it has no note that there is none
+        header = panel[panel.index("section_header_button = {"):panel.index("te_pa_panel = {")]
+        self.assertIn("visible = \"[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_aw_n'), "
+                      "'(CFixedPoint)0' )]\"", header)
+        self.assertNotIn("te_pa_fw_none", panel)
 
-    def test_a_firms_line_keeps_a_slot_for_a_request(self):
+    def test_each_actors_line_has_its_icon_and_arrow_alone(self):
+        # the owner's final polish of 2026-12-13: no Ask button (it opened the works' state, not an ask), and each
+        # actor's small icon beside its name, so the kinds tell apart in the one list
         line = gui_type("te_pa_fw_firm_line")
         self.assertIn("size = { 480 26 }", line)
-        self.assertIn("maximumsize = { 380 26 }", line)
-        self.assertIn('block "fw_actions"', line)
+        self.assertIn("maximumsize = { 352 26 }", line)
+        self.assertIn('texture = "[Company.GetCompanyType.GetIcon]"', line)
         slot = line[line.index('block "fw_actions"'):]
         self.assertIn("te_pa_firm_link = {", slot)
+        self.assertNotIn("te_pa_fw_ask_works", line)
+        self.assertNotIn("OpenStatePanel", line)
         self.assertIn("raw_text = \"[Company.GetNameNoFormatting]\"", line)
+        self.assertIn('block "aw_icon"', gui_type("te_pa_aw_name_line"))
+        panel = gui_type("te_pa_wants_panel")
+        self.assertIn('texture = "[PoliticalMovement.GetTexture]"', panel)
+        self.assertEqual(panel.count('blockoverride "aw_icon"'), 2)
 
     def test_a_line_a_want_each_read_live(self):
         lines = gui_type("te_pa_fw_lines")
@@ -420,12 +442,15 @@ class BlockTest(unittest.TestCase):
                 self.assertIn(f"te_pa_fw_{want}_tt", self.loc)
         self.assertEqual(values["te_pa_fw_n"], "value = 0 var:te_pa_r_firm ?= { add = te_pa_fw_firm_n }")
 
-    def test_the_layouts_place_it_under_standing_orders(self):
+    def test_the_layouts_place_it_last_in_column_1(self):
+        # the owner's final polish of 2026-12-13: after the Year in Brief and Standing Orders, so expanding a long
+        # list never pushes them off the bottom of the screen
         for name in ("te_pa_tab_body", "te_pa_wide_sections"):
             body = gui_type(name)
             with self.subTest(layout=name):
+                self.assertLess(body.index("te_pa_petition_panel = {}"), body.index("te_pa_wants_panel = {}"))
+                self.assertLess(body.index("te_pa_brief_panel = {}"), body.index("te_pa_wants_panel = {}"))
                 self.assertLess(body.index("te_pa_orders_panel = {}"), body.index("te_pa_wants_panel = {}"))
-                self.assertLess(body.index("te_pa_wants_panel = {}"), body.index("te_pa_ma_roster_panel = {}"))
 
     def test_the_favors_card_shows_its_own_firms_wants(self):
         card = gui_type("te_pa_page_favors")
@@ -436,8 +461,8 @@ class BlockTest(unittest.TestCase):
         self.assertLess(card.index("te_pa_fw_lines = {}"), card.index("te_pa_fv_ease_sgui"))
 
     def test_the_names_are_the_rows_copies(self):
-        self.assertIn("te_pa_fw_row_sync = yes", flat(block(CORE_FX, "te_pa_row_sync")))
-        sync = flat(block(FX, "te_pa_fw_row_sync"))
+        self.assertIn("te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_wl_law TO = te_pa_r_fw_law }", flat(block(CORE_FX, "te_pa_row_sync")))
+        sync = flat(block(CORE_FX, "te_pa_row_sync"))
         for src, dst in (("te_pa_fv_wl_law", "te_pa_r_fw_law"), ("te_pa_fv_tw", "te_pa_r_fw_tech"),
                          ("te_pa_g_out_good", "te_pa_r_fw_good")):
             self.assertIn(f"FROM = {src} TO = {dst}", sync)
@@ -470,7 +495,7 @@ class BlockTest(unittest.TestCase):
             with self.subTest(verb=code_):
                 self.assertIn(f"var:te_pa_l_verb ?= {code_} }}", read(CUSTOM))
                 self.assertIn(f"te_pa_ledger_verb_{code_}", self.loc)
-        for key in ("te_pa_fw_header", "te_pa_fw_header_tt", "te_pa_fw_none", "te_pa_fw_card_head",
+        for key in ("te_pa_fw_header", "te_pa_fw_header_tt", "te_pa_fw_card_head",
                     "te_pa_fw_card_head_tt"):
             self.assertIn(key, self.loc)
 

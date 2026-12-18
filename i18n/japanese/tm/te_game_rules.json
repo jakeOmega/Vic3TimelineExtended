@@ -1,0 +1,646 @@
+{
+ "rule_assimilation_cultures_rule": {
+  "en": "Assimilation Across Heritages",
+  "ja": "系統をまたぐ同化"
+ },
+ "rule_banking_system_rule": {
+  "en": "Banking System",
+  "ja": "銀行制度"
+ },
+ "rule_covert_warfare_rule": {
+  "en": "Covert Warfare",
+  "ja": "秘密戦"
+ },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "ja": "文化的摩擦"
+ },
+ "rule_cultural_hegemony_rule": {
+  "en": "Cultural Hegemony",
+  "ja": "文化的覇権"
+ },
+ "rule_culture_merges_cross_family_rule": {
+  "en": "Cross-Family Culture Merges",
+  "ja": "語族をまたぐ文化統合"
+ },
+ "rule_culture_merges_rule": {
+  "en": "Culture Merges",
+  "ja": "文化統合"
+ },
+ "rule_custom_religions_allowed_rule": {
+  "en": "Custom Religion Allowed",
+  "ja": "独自宗教の許可"
+ },
+ "rule_decolonization_rule": {
+  "en": "Decolonization",
+  "ja": "脱植民地化"
+ },
+ "rule_demographics_rule": {
+  "en": "Demographics",
+  "ja": "人口統計"
+ },
+ "rule_free_market_construction_rule": {
+  "en": "Free Market Construction",
+  "ja": "自由市場建設"
+ },
+ "rule_global_commons_rule": {
+  "en": "Global Commons",
+  "ja": "グローバル・コモンズ"
+ },
+ "rule_global_warming_rule": {
+  "en": "Global Warming",
+  "ja": "地球温暖化"
+ },
+ "rule_grand_monuments_rule": {
+  "en": "Grand Monuments",
+  "ja": "大記念碑"
+ },
+ "rule_heir_education_rule": {
+  "en": "Heir Education",
+  "ja": "後継者の教育"
+ },
+ "rule_internal_resettlement_rule": {
+  "en": "Internal Resettlement",
+  "ja": "国内再定住"
+ },
+ "rule_nuclear_weapons_rule": {
+  "en": "Nuclear Weapons",
+  "ja": "核兵器"
+ },
+ "rule_social_movements_rule": {
+  "en": "Social Movements",
+  "ja": "社会運動"
+ },
+ "rule_space_race_rule": {
+  "en": "Space Race",
+  "ja": "宇宙開発競争"
+ },
+ "rule_te_batch_investment_rule": {
+  "en": "Batched Private Investment",
+  "ja": "民間投資の一括処理"
+ },
+ "rule_te_principle_slots_rule": {
+  "en": "Power Bloc Principle Slots",
+  "ja": "勢力ブロック原則の枠数"
+ },
+ "rule_te_small_economy_construction_rule": {
+  "en": "Small-Economy Construction",
+  "ja": "小規模経済の建設"
+ },
+ "rule_united_nations_rule": {
+  "en": "United Nations",
+  "ja": "国際連合"
+ },
+ "rule_universal_aptitude_traits_rule": {
+  "en": "Universal Aptitude Traits",
+  "ja": "普遍的な適性特性"
+ },
+ "rule_world_war_rule": {
+  "en": "World War",
+  "ja": "世界大戦"
+ },
+ "setting_assimilation_cultures_hybrid": {
+  "en": "Hybrid Cultures",
+  "ja": "混成文化"
+ },
+ "setting_assimilation_cultures_hybrid_desc": {
+  "en": "A [concept_pop] of another heritage group takes up the majority's language and keeps its heritage, in a hybrid culture such as $hc_anglophone_african$. It joins the majority only if a $lawgroup_bodily_autonomy$ law allows it, or if its [concept_culture] shares a homeland you hold with a primary culture of a neighboring heritage group.",
+  "ja": "別の系統グループの[concept_pop]が、$hc_anglophone_african$のような混成文化の中で、多数派の言語を取り入れつつ自らの系統を保ちます。$lawgroup_bodily_autonomy$の法律が許可する場合、または、その[concept_culture]が、隣接する系統グループの主要文化と、あなたが保有する母国を共有している場合にのみ、多数派に加わります。"
+ },
+ "setting_assimilation_cultures_none": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "setting_assimilation_cultures_none_desc": {
+  "en": "No hybrid cultures form, and no [concept_pop] joins a [concept_culture] of another heritage group unless a $lawgroup_bodily_autonomy$ law allows it or the two are of neighboring heritage groups and share a homeland you hold. Within a heritage group pops assimilate as before. Hybrid pops from another setting stay as they are.",
+  "ja": "混成文化は生じず、$lawgroup_bodily_autonomy$の法律が許可するか、両者が隣接する系統グループで、あなたが保有する母国を共有していない限り、[concept_pop]は別の系統グループの[concept_culture]に加わりません。系統グループ内では、これまでどおりPOPが同化します。別の設定で生じた混成POPは、そのまま残ります。"
+ },
+ "setting_assimilation_cultures_unrestricted": {
+  "en": "Unrestricted",
+  "ja": "制限なし"
+ },
+ "setting_assimilation_cultures_unrestricted_desc": {
+  "en": "A [concept_pop] can join the largest primary [concept_culture] in its state whatever its heritage, as in the base game. For a pop of another heritage group the mod does this once a year, so the pop's panel does not show it. Hybrid pops from another setting join the majority at the usual rate.",
+  "ja": "[concept_pop]は、系統にかかわらず、基本ゲームと同様に、その州で最大の主要[concept_culture]に加わることができます。別の系統グループのPOPについては、MODが年に一度これを処理するため、POPのパネルには表示されません。別の設定で生じた混成POPは、通常の速度で多数派に加わります。"
+ },
+ "setting_banking_system_disabled": {
+  "en": "Banking System Disabled",
+  "ja": "銀行制度を無効"
+ },
+ "setting_banking_system_disabled_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is disabled. [concept_financial_regulation] laws keep their general economic effects, such as Urban Center [concept_throughput], [concept_investment_pool] contributions, innovation, and government [concept_dividends], but banking-specific modifiers are inactive.",
+  "ja": "[concept_banking_cycle]の[concept_journal_entry]は無効になります。[concept_financial_regulation]の法律は、市街地の[concept_throughput]、[concept_investment_pool]への拠出、革新、政府の[concept_dividends]といった一般的な経済効果を維持しますが、銀行特有の補正は無効になります。"
+ },
+ "setting_banking_system_enabled": {
+  "en": "Banking System Enabled",
+  "ja": "銀行制度を有効"
+ },
+ "setting_banking_system_enabled_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is active. [concept_financial_regulation] laws provide banking intervention tools, momentum effects, and crash chance modifiers that interact with the banking cycle system.",
+  "ja": "[concept_banking_cycle]の[concept_journal_entry]が有効になります。[concept_financial_regulation]の法律は、銀行介入の手段、勢いの効果、暴落確率の補正を提供し、銀行業の循環の仕組みと相互作用します。"
+ },
+ "setting_banking_system_simplified": {
+  "en": "Banking System Simplified",
+  "ja": "銀行制度を簡易化"
+ },
+ "setting_banking_system_simplified_desc": {
+  "en": "The [concept_banking_cycle] [concept_journal_entry] is active, without monetary policy: no policy rate to set, no inflation, no exchange rate, and no currency pegs, swap lines or shared currency. Your government still borrows at the world reference rate plus its own risk premium.",
+  "ja": "[concept_banking_cycle]の[concept_journal_entry]は有効ですが、金融政策はありません。設定すべき政策金利、インフレ、為替レート、通貨ペッグ、スワップライン、共通通貨はありません。政府は引き続き、世界の基準金利に自国のリスクプレミアムを加えた利率で借り入れます。"
+ },
+ "setting_covert_warfare_disabled": {
+  "en": "Covert Warfare Disabled",
+  "ja": "秘密戦を無効"
+ },
+ "setting_covert_warfare_disabled_desc": {
+  "en": "The covert warfare [concept_journal_entry] is disabled. [concept_intelligence_capacity] modifiers from technologies still appear but [concept_covert_operations] are unavailable.",
+  "ja": "秘密戦の[concept_journal_entry]は無効になります。技術による[concept_intelligence_capacity]の補正は引き続き表示されますが、[concept_covert_operations]は利用できません。"
+ },
+ "setting_covert_warfare_early_unlock": {
+  "en": "Covert Warfare: Early Unlock",
+  "ja": "秘密戦：早期解禁"
+ },
+ "setting_covert_warfare_early_unlock_desc": {
+  "en": "The [concept_covert_warfare_system] [concept_journal_entry] opens with $central_archives$. Funding above Professional needs what opens it under Late Unlock, and only operations whose technology you have can be launched: espionage and wartime sabotage at first.",
+  "ja": "[concept_covert_warfare_system]の[concept_journal_entry]は、$central_archives$で開始します。専門職を超える資金供給には、後期解禁で開始に必要となる条件が必要で、発動できるのは、あなたが技術を持つ工作のみです。当初はスパイ活動と戦時の破壊工作になります。"
+ },
+ "setting_covert_warfare_enabled": {
+  "en": "Covert Warfare: Late Unlock",
+  "ja": "秘密戦：後期解禁"
+ },
+ "setting_covert_warfare_enabled_desc": {
+  "en": "The [concept_covert_warfare_system] [concept_journal_entry] opens with $mainframe_computers$, $computer_networks$, $cyber_warfare$, $quantum_computing$ or $law_ministry_of_intelligence_and_security$. Nations build [concept_intelligence_capacity] through technology and [concept_literacy], and launch [concept_covert_operations] against rivals.",
+  "ja": "[concept_covert_warfare_system]の[concept_journal_entry]は、$mainframe_computers$、$computer_networks$、$cyber_warfare$、$quantum_computing$、または$law_ministry_of_intelligence_and_security$で開始します。各国は技術と[concept_literacy]を通じて[concept_intelligence_capacity]を築き、ライバルに対して[concept_covert_operations]を実行します。"
+ },
+ "setting_cultural_hegemony_disabled": {
+  "en": "Cultural Hegemony Disabled",
+  "ja": "文化的覇権を無効"
+ },
+ "setting_cultural_hegemony_disabled_desc": {
+  "en": "The cultural hegemony [concept_journal_entry] is disabled. [concept_cultural_pull] modifiers from technologies and events still apply to tooltips but have no gameplay effect.",
+  "ja": "文化的覇権の[concept_journal_entry]は無効になります。技術やイベントによる[concept_cultural_pull]の補正は、ツールチップには引き続き表示されますが、ゲームプレイへの効果はありません。"
+ },
+ "setting_cultural_hegemony_early_unlock": {
+  "en": "Cultural Hegemony: Early Unlock",
+  "ja": "文化的覇権：早期解禁"
+ },
+ "setting_cultural_hegemony_early_unlock_desc": {
+  "en": "As Late Unlock, but the [concept_journal_entry] opens once any country has the $electric_telegraph$, and International Cultural Outreach needs the telegraph rather than $mass_media$. The Global Media Campaign and the events about broadcast media still wait for $mass_media$.",
+  "ja": "後期解禁と同じですが、いずれかの国が$electric_telegraph$を獲得した時点で[concept_journal_entry]が開始し、国際文化交流事業には$mass_media$ではなく電信が必要になります。世界メディアキャンペーンと放送メディアに関するイベントは、引き続き$mass_media$を待ちます。"
+ },
+ "setting_cultural_hegemony_enabled": {
+  "en": "Cultural Hegemony: Late Unlock",
+  "ja": "文化的覇権：後期解禁"
+ },
+ "setting_cultural_hegemony_enabled_desc": {
+  "en": "The [concept_cultural_hegemony_system] [concept_journal_entry] opens once any country has $mass_media$. Nations compete for global cultural influence through art, [concept_prestige], living standards, and technology, and the dominant cultural power attracts migrants.",
+  "ja": "[concept_cultural_hegemony_system]の[concept_journal_entry]は、いずれかの国が$mass_media$を獲得した時点で開始します。各国は芸術、[concept_prestige]、生活水準、技術を通じて世界的な文化的影響力を競い合い、支配的な文化大国は移住者を引きつけます。"
+ },
+ "setting_culture_merges_cross_family_disabled": {
+  "en": "Cross-Family Culture Merges Disabled",
+  "ja": "語族を超えた文化統合を無効"
+ },
+ "setting_culture_merges_cross_family_disabled_desc": {
+  "en": "Only related cultures merge. The merges across language families, such as $flemish$ and $wallonian$ into Belgian, never start. Turned off mid-game, a running one takes in no culture that needs $universal_translation$, and the cultures already joined finish converting.",
+  "ja": "関連する文化のみが統合します。$flemish$と$wallonian$がベルギー人になるような、語族を超えた統合は始まりません。ゲーム途中でオフにした場合、進行中の統合は$universal_translation$を必要とする文化を取り込まず、すでに合流した文化は変換を完了します。"
+ },
+ "setting_culture_merges_cross_family_enabled": {
+  "en": "Cross-Family Culture Merges Enabled",
+  "ja": "語族を超えた文化統合を有効"
+ },
+ "setting_culture_merges_cross_family_enabled_desc": {
+  "en": "Once $universal_translation$ is researched, cultures that speak unrelated languages can merge too, such as $flemish$ and $wallonian$ into Belgian. They need everything a merge of related cultures needs, and fifty years held and accepted together. Needs the $rule_culture_merges_rule$ rule on.",
+  "ja": "$universal_translation$が研究されると、$flemish$と$wallonian$がベルギー人になるように、無関係な言語を話す文化も統合できるようになります。関連する文化の統合に必要なすべての条件に加え、50年間の共同保有と受容が必要です。$rule_culture_merges_rule$ルールがオンである必要があります。"
+ },
+ "setting_culture_merges_disabled": {
+  "en": "Culture Merges Disabled",
+  "ja": "文化統合を無効"
+ },
+ "setting_culture_merges_disabled_desc": {
+  "en": "Related cultures stay separate and no merge starts. Turned off mid-game, a running merge pauses where it stands: pops that have converted keep their new culture, and the merge resumes if the rule is turned back on. The laws, technologies and institutions that speed merges keep their other effects.",
+  "ja": "関連する文化は別々のままで、統合は始まりません。ゲーム途中でオフにした場合、進行中の統合はその時点で一時停止します。すでに変換したPOPは新しい文化を保ち、ルールをオンに戻すと統合が再開します。統合を早める法律、技術、制度は、その他の効果を維持します。"
+ },
+ "setting_culture_merges_enabled": {
+  "en": "Culture Merges Enabled",
+  "ja": "文化統合を有効化"
+ },
+ "setting_culture_merges_enabled_desc": {
+  "en": "Related cultures can merge into one national culture. A country that holds most of a set of closely related cultures, such as $north_german$ and $south_german$, treats them as equals and has the right technology can start a merge, which takes a few decades.",
+  "ja": "近縁の文化は一つの国民文化に統合できます。$north_german$と$south_german$のように、近縁の文化の大半を擁し、それらを対等に扱い、必要な技術を持つ国は、数十年かけて統合を開始できます。"
+ },
+ "setting_custom_religions_allowed": {
+  "en": "Custom Religions Allowed",
+  "ja": "独自宗教を許可"
+ },
+ "setting_custom_religions_allowed_desc": {
+  "en": "Custom religions are allowed in this game. You will receive a [concept_journal_entry] allowing you to select the ideology and name of your religion.",
+  "ja": "このゲームでは独自宗教が許可されます。イデオロギーと宗教名を選択する[concept_journal_entry]が表示されます。"
+ },
+ "setting_custom_religions_not_allowed": {
+  "en": "Custom Religions Not Allowed",
+  "ja": "独自宗教を不許可"
+ },
+ "setting_custom_religions_not_allowed_desc": {
+  "en": "Custom religions are not allowed in this game.",
+  "ja": "このゲームでは独自宗教は許可されません。"
+ },
+ "setting_decolonization_disabled": {
+  "en": "Decolonization Disabled",
+  "ja": "脱植民地化を無効"
+ },
+ "setting_decolonization_disabled_desc": {
+  "en": "The colonial empire [concept_journal_entry] is disabled. [concept_decolonization_system] technology effects still apply but the decolonization event chain and [concept_colonial_stability] tracking are inactive.",
+  "ja": "植民地帝国の[concept_journal_entry]は無効です。[concept_decolonization_system]技術の効果は引き続き適用されますが、脱植民地化の一連のイベントと[concept_colonial_stability]の追跡は機能しません。"
+ },
+ "setting_decolonization_enabled": {
+  "en": "Decolonization Enabled",
+  "ja": "脱植民地化を有効"
+ },
+ "setting_decolonization_enabled_desc": {
+  "en": "The colonial empire [concept_journal_entry] is active. Nations with overseas colonies face [concept_decolonization_system] pressures, [concept_colonial_stability] tracking, and related events after researching decolonization technology.",
+  "ja": "植民地帝国の[concept_journal_entry]は有効です。海外植民地を持つ国は、脱植民地化技術の研究後に、[concept_decolonization_system]の圧力、[concept_colonial_stability]の追跡、関連イベントに直面します。"
+ },
+ "setting_demographics_disabled": {
+  "en": "Disabled",
+  "ja": "無効"
+ },
+ "setting_demographics_disabled_desc": {
+  "en": "No census and no Demographics panel. [concept_inheritance_concentration] still works.",
+  "ja": "国勢調査も人口統計パネルもありません。[concept_inheritance_concentration]は引き続き機能します。"
+ },
+ "setting_demographics_display_only": {
+  "en": "Display only",
+  "ja": "表示のみ"
+ },
+ "setting_demographics_display_only_desc": {
+  "en": "Experimental. The census and its panel only: births and deaths follow the game's own rules.",
+  "ja": "実験的機能。国勢調査とそのパネルのみで、出生と死亡はゲーム本来のルールに従います。"
+ },
+ "setting_demographics_full": {
+  "en": "Full",
+  "ja": "完全"
+ },
+ "setting_demographics_full_desc": {
+  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them. Severe starvation, war and other shocks still apply.",
+  "ja": "実験的機能。各州が住民の年齢別・性別の国勢調査を保持し、人口統計パネルに表示されます。国勢調査が出生、死亡、労働力を決定し、それらに対する法律や技術の大半の効果に代わります。深刻な飢餓、戦争、その他の衝撃は引き続き適用されます。"
+ },
+ "setting_free_market_construction_disabled": {
+  "en": "Free Market Construction Disabled",
+  "ja": "自由市場建設を無効"
+ },
+ "setting_free_market_construction_disabled_desc": {
+  "en": "Construction works as in the base game, with the $te_construction_market_site$ as the construction sector. There is no construction good and no construction maintenance, and your economic-system law sets the private share. If the rule is changed in a running game, sectors and sites are converted within a day.",
+  "ja": "建設はベースゲームどおりに機能し、建設局として$te_construction_market_site$を使います。建設商品も建設の維持費もなく、民間の割合は経済体制の法律によって決まります。ゲーム進行中にルールを変更すると、建設局と建設現場は1日以内に変換されます。"
+ },
+ "setting_free_market_construction_enabled": {
+  "en": "Free Market Construction Enabled",
+  "ja": "自由市場建設を有効"
+ },
+ "setting_free_market_construction_enabled_desc": {
+  "en": "[concept_construction] is a traded good. $building_construction_sector$ buildings sell it, the government buys what you set in the construction panel, and investors buy from the [concept_investment_pool]. Industry and infrastructure use some as maintenance, and more after changing production methods. See [concept_te_construction_market].",
+  "ja": "[concept_construction]は取引される商品です。$building_construction_sector$の施設がこれを販売し、政府は建設パネルで設定した分を購入し、投資家は[concept_investment_pool]から購入します。工業とインフラは維持費としていくらか消費し、方式を変更した後はさらに多く消費します。[concept_te_construction_market]を参照。"
+ },
+ "setting_free_market_construction_no_ai_retooling": {
+  "en": "Free Market Construction without AI Retooling Costs",
+  "ja": "AIの設備転換費用なしの自由市場建設"
+ },
+ "setting_free_market_construction_no_ai_retooling_desc": {
+  "en": "As Free Market Construction Enabled, but AI countries pay no retooling costs: switching production methods does not raise the construction their buildings use as maintenance. Players still pay them. See [concept_te_construction_market].",
+  "ja": "「自由市場建設を有効」と同様ですが、AI国は設備転換費用を支払いません。方式を切り替えても、施設が維持費として消費する建設力は増えません。プレイヤーは引き続き支払います。[concept_te_construction_market]を参照。"
+ },
+ "setting_free_market_construction_no_maintenance": {
+  "en": "Free Market Construction without Maintenance",
+  "ja": "維持費なしの自由市場建設"
+ },
+ "setting_free_market_construction_no_maintenance_desc": {
+  "en": "As Free Market Construction Enabled, but buildings use no construction as maintenance, so switching production methods costs none either. [concept_construction] is still traded, and a few company buildings use it in production. See [concept_te_construction_market].",
+  "ja": "「自由市場建設を有効」と同様ですが、施設は維持費として建設力を消費せず、方式の切り替えにも費用がかかりません。[concept_construction]は引き続き取引され、一部の企業施設は生産に使用します。[concept_te_construction_market]を参照。"
+ },
+ "setting_free_market_construction_no_retooling": {
+  "en": "Free Market Construction without Retooling Costs",
+  "ja": "設備転換費用なしの自由市場建設"
+ },
+ "setting_free_market_construction_no_retooling_desc": {
+  "en": "As Free Market Construction Enabled, but buildings do not retool: switching production methods does not raise the construction a building uses as maintenance. See [concept_te_construction_market].",
+  "ja": "「自由市場建設を有効」と同様ですが、施設は設備転換されません。方式を切り替えても、施設が維持費として消費する建設力は増えません。[concept_te_construction_market]を参照。"
+ },
+ "setting_global_commons_disabled": {
+  "en": "Global Commons Disabled",
+  "ja": "グローバル・コモンズを無効"
+ },
+ "setting_global_commons_disabled_desc": {
+  "en": "The $building_ocean_mine$ is uncapped: any coastal state can build it without limit. The Law of the Sea has no seabed terms, and there are no Antarctic research stations and no Antarctic Treaty. Launch windows and orbital debris follow the Space Race rule.",
+  "ja": "$building_ocean_mine$に上限はなく、沿岸の州ならどこでも制限なく建設できます。海洋法に海底に関する規定はなく、南極の研究基地も南極条約もありません。打ち上げウィンドウと軌道上のデブリは宇宙開発競争のルールに従います。"
+ },
+ "setting_global_commons_enabled": {
+  "en": "Global Commons Enabled",
+  "ja": "グローバル・コモンズを有効"
+ },
+ "setting_global_commons_enabled_desc": {
+  "en": "The seabed is a commons. Each of five ocean basins holds a fixed pool of seabed licenses, shared out yearly among coastal countries by claim weight, and every $building_ocean_mine$ level needs one. The UN can regulate the seabed, and an Antarctic Treaty can close the Southern basin.",
+  "ja": "海底は共有地です。五つの海盆はそれぞれ固定数の海底ライセンスを保有し、毎年、権利主張の重みに応じて沿岸国に配分されます。$building_ocean_mine$は1レベルごとにライセンスを1つ必要とします。国連は海底を規制でき、南極条約によって南極海の海盆を閉鎖できます。"
+ },
+ "setting_global_warming_disabled": {
+  "en": "Global Warming Disabled",
+  "ja": "地球温暖化を無効"
+ },
+ "setting_global_warming_disabled_desc": {
+  "en": "The global warming [concept_journal_entry] is disabled. There is no climate change: greenhouse gas emissions are not tracked, the world does not warm, and no climate events occur. Policies and technologies that reduce [concept_pollution_system] still do so.",
+  "ja": "地球温暖化の[concept_journal_entry]は無効です。気候変動は起こりません。温室効果ガス排出は追跡されず、世界は温暖化せず、気候イベントも発生しません。[concept_pollution_system]を減らす政策と技術は引き続き効果を発揮します。"
+ },
+ "setting_global_warming_enabled": {
+  "en": "Global Warming Enabled",
+  "ja": "地球温暖化を有効"
+ },
+ "setting_global_warming_enabled_desc": {
+  "en": "The global warming [concept_journal_entry] is active. Greenhouse gas emissions are tracked and climate policies affect global temperature rise. Environmental modifiers provide both emissions reduction and [concept_pollution_system] reduction effects.",
+  "ja": "地球温暖化の[concept_journal_entry]は有効です。温室効果ガス排出が追跡され、気候政策が世界の気温上昇に影響します。環境関連の補正は、排出削減と[concept_pollution_system]削減の両方の効果をもたらします。"
+ },
+ "setting_grand_monuments_disabled": {
+  "en": "Grand Monuments Disabled",
+  "ja": "大記念碑を無効"
+ },
+ "setting_grand_monuments_disabled_desc": {
+  "en": "The Grand Monument cannot be built, and no monument ceremony, contest, trophy or journal entry runs.",
+  "ja": "大記念碑は建設できず、記念式典、コンテスト、戦利品、ジャーナル記事も発生しません。"
+ },
+ "setting_grand_monuments_enabled": {
+  "en": "Grand Monuments Enabled",
+  "ja": "大記念碑を有効"
+ },
+ "setting_grand_monuments_enabled_desc": {
+  "en": "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy.",
+  "ja": "各国は、王冠、共和国、革命、指導者、信仰、あるいは国家のために大記念碑を建立できます。記念碑が称えるものは、それを建てた体制とともに失われることがあり、次の政府は、取り壊すか、再献呈するか、遺産として残すかを決めます。占領軍は戦利品として記念碑を持ち去ることもあります。"
+ },
+ "setting_grand_monuments_historical": {
+  "en": "Grand Monuments: Historical Only",
+  "ja": "大記念碑：史実のみ"
+ },
+ "setting_grand_monuments_historical_desc": {
+  "en": "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies.",
+  "ja": "1836年に存在した大記念碑はそのまま残り、考古学で埋もれた記念碑を発掘することもできますが、新たに建立できる国はなく、建立を求められることもありません。体制は引き続き倒れ、記念碑は再献呈、取り壊し、戦利品としての持ち去りの対象となります。"
+ },
+ "setting_heir_education_disabled": {
+  "en": "Heir Education Disabled",
+  "ja": "後継者の教育を無効"
+ },
+ "setting_heir_education_disabled_desc": {
+  "en": "The [concept_heir] education [concept_journal_entry] is disabled. Heirs do not receive education investments and their future capabilities are unaffected by this system. Characters only have administrative, diplomatic, and military aptitude traits if Universal Aptitude Traits is enabled.",
+  "ja": "[concept_heir]教育の[concept_journal_entry]は無効です。後継者は教育投資を受けられず、将来の能力はこのシステムの影響を受けません。キャラクターが行政、外交、軍事の適性特性を持つのは、「全員の適性特性」が有効な場合のみです。"
+ },
+ "setting_heir_education_enabled": {
+  "en": "Heir Education Enabled",
+  "ja": "後継者の教育を有効"
+ },
+ "setting_heir_education_enabled_desc": {
+  "en": "The [concept_heir] education [concept_journal_entry] is active. Nations can invest in the education of their heirs, affecting their future capabilities and governance.",
+  "ja": "[concept_heir]教育の[concept_journal_entry]は有効です。各国は後継者の教育に投資でき、将来の能力と統治に影響を与えます。"
+ },
+ "setting_internal_resettlement_ai_voluntary": {
+  "en": "Internal Resettlement: AI Voluntary Only",
+  "ja": "国内再定住：AIは自発的のみ"
+ },
+ "setting_internal_resettlement_ai_voluntary_desc": {
+  "en": "As enabled, but AI countries run only voluntary programs. Penal Transportation, Special Settlements and Rustication remain open to players.",
+  "ja": "有効の場合と同様ですが、AI国は自発的な計画のみ実施します。流刑、特別入植地、地方追放はプレイヤーには引き続き利用できます。"
+ },
+ "setting_internal_resettlement_disabled": {
+  "en": "Internal Resettlement Disabled",
+  "ja": "国内再定住を無効"
+ },
+ "setting_internal_resettlement_disabled_desc": {
+  "en": "The Settlement Authority cannot be built and no resettlement programs run.",
+  "ja": "入植局は建設できず、再定住計画も実施されません。"
+ },
+ "setting_internal_resettlement_enabled": {
+  "en": "Internal Resettlement Enabled",
+  "ja": "国内再定住を有効"
+ },
+ "setting_internal_resettlement_enabled_desc": {
+  "en": "Countries may build a Settlement Authority on a thinly populated frontier and run government resettlement programs into it, from land grants to penal transportation, as their laws allow.",
+  "ja": "各国は人口の少ない辺境に入植局を建設し、土地の下付から流刑まで、法律が許す範囲で政府による再定住計画をそこに実施できます。"
+ },
+ "setting_nuclear_weapons_disabled": {
+  "en": "Nuclear Weapons Disabled",
+  "ja": "核兵器を無効"
+ },
+ "setting_nuclear_weapons_disabled_desc": {
+  "en": "The nuclear weapons [concept_journal_entry] is disabled. Nuclear weapons technology can still be researched but the [concept_nuclear_program] progression, stockpile tracking, and related events are inactive.",
+  "ja": "核兵器の[concept_journal_entry]は無効です。核兵器技術は引き続き研究できますが、[concept_nuclear_program]の進行、備蓄の追跡、関連イベントは機能しません。"
+ },
+ "setting_nuclear_weapons_enabled": {
+  "en": "Nuclear Weapons Enabled",
+  "ja": "核兵器を有効"
+ },
+ "setting_nuclear_weapons_enabled_desc": {
+  "en": "The nuclear weapons [concept_journal_entry] is active. [Concept('concept_great_power', 'Great powers')] and eligible [Concept('concept_major_power', 'major powers')] can pursue nuclear weapons programs with funding levels, stockpile tracking, and related diplomatic consequences.",
+  "ja": "核兵器の[concept_journal_entry]は有効です。[Concept('concept_great_power', '列強')]と資格のある[Concept('concept_major_power', '大国')]は、資金レベル、備蓄の追跡、関連する外交上の影響を伴う核兵器計画を進められます。"
+ },
+ "setting_social_movements_disabled": {
+  "en": "Social Movements Disabled",
+  "ja": "社会運動を無効"
+ },
+ "setting_social_movements_disabled_desc": {
+  "en": "The social movement journal entries are disabled: civil rights, human augmentation, morphological freedom, digital rights and surveillance, the post-scarcity transition, and mental health, with the events they fire. Related technologies and laws still exist.",
+  "ja": "社会運動のジャーナル記事は無効です。対象は、公民権、人間拡張、形態の自由、デジタルの権利と監視、脱希少性への移行、精神衛生で、それらが発生させるイベントも含みます。関連する技術と法律は引き続き存在します。"
+ },
+ "setting_social_movements_enabled": {
+  "en": "Social Movements Enabled",
+  "ja": "社会運動を有効"
+ },
+ "setting_social_movements_enabled_desc": {
+  "en": "The social movement journal entries are active. As nations research the relevant technologies, they work through civil rights, the human augmentation and morphological freedom debates, digital rights and surveillance, the post-scarcity transition, and mental health awareness.",
+  "ja": "社会運動のジャーナル記事は有効です。関連技術を研究するにつれ、各国は公民権、人間拡張と形態の自由をめぐる議論、デジタルの権利と監視、脱希少性への移行、精神衛生への意識に取り組みます。"
+ },
+ "setting_space_race_colonies_full": {
+  "en": "[concept_space_race]: Full Colonies",
+  "ja": "[concept_space_race]：完全植民地"
+ },
+ "setting_space_race_colonies_full_desc": {
+  "en": "As Simple Colonies, and wars reach space. Space Command builds warships that fight between the planets and blockade, seize or destroy colonies, and marines garrison them. An enemy fleet in Earth orbit can stop your launches, and holding Earth orbit supports your troops on the ground.",
+  "ja": "「簡易植民地」と同様で、戦争は宇宙に及びます。宇宙軍司令部は惑星間で戦う軍艦を建造し、植民地を封鎖、占拠、破壊し、海兵隊がそれらを守備します。地球軌道上の敵艦隊はあなたの打ち上げを阻止でき、地球軌道を押さえれば地上の部隊を支援できます。"
+ },
+ "setting_space_race_colonies_simple": {
+  "en": "[concept_space_race]: Simple Colonies",
+  "ja": "[concept_space_race]：簡易植民地"
+ },
+ "setting_space_race_colonies_simple_desc": {
+  "en": "As Races Only, and colonies are built up, held and lost. A colony fleet claims the site you choose when it lands, and settlers and modules fill the colony. A colony can be ceded by treaty or taken in war, and as it grows it can break away and live on as a free colony.",
+  "ja": "「競争のみ」と同様で、さらに植民地を築き、維持し、失うことになります。植民船団は着陸した時点で選んだ地点を確保し、入植者とモジュールが植民地を満たします。植民地は条約で割譲され、戦争で奪われることもあり、成長すると独立して自由コロニーとなる場合があります。"
+ },
+ "setting_space_race_disabled": {
+  "en": "[concept_space_race] Disabled",
+  "ja": "[concept_space_race]を無効"
+ },
+ "setting_space_race_disabled_desc": {
+  "en": "The [concept_space_race] journal entries are disabled. Space-related technologies can still be researched but the milestone competition system, funding programs, and space race events are inactive.",
+  "ja": "[concept_space_race]のジャーナル記事は無効です。宇宙関連技術は引き続き研究できますが、マイルストーン競争のシステム、資金計画、宇宙開発競争イベントは機能しません。"
+ },
+ "setting_space_race_enabled": {
+  "en": "[concept_space_race]: Races Only",
+  "ja": "[concept_space_race]：競争のみ"
+ },
+ "setting_space_race_enabled_desc": {
+  "en": "The [concept_space_race] journal entries are active. [Concept('concept_great_power', 'Great powers')] and [Concept('concept_major_power', 'major powers')] race through milestones from suborbital flight to interstellar probes, at a pace their funding sets. A colony stays with the power that founded it.",
+  "ja": "[concept_space_race]のジャーナル記事は有効です。[Concept('concept_great_power', '列強')]と[Concept('concept_major_power', '大国')]が、資金に応じた速度で、サブオービタル飛行から恒星間探査機までのマイルストーンを競います。植民地は、それを築いた国のもとに留まります。"
+ },
+ "setting_te_batch_investment_disabled": {
+  "en": "Batched Investment Disabled",
+  "ja": "一括投資を無効"
+ },
+ "setting_te_batch_investment_disabled_desc": {
+  "en": "Investors always queue one building level at a time, as in the base game. In a very large late-game economy each week then takes longer to work out. Turned off mid-game, it applies at once.",
+  "ja": "投資家は、ベースゲームと同様に、常に1施設レベルずつキューに入れます。経済が非常に大きい終盤では、そのぶん週ごとの計算に時間がかかります。ゲーム中にオフにすると、即座に適用されます。"
+ },
+ "setting_te_batch_investment_enabled": {
+  "en": "Batched Investment Enabled",
+  "ja": "一括投資を有効"
+ },
+ "setting_te_batch_investment_enabled_desc": {
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to 10% of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "ja": "終盤を高速化します。国の投資家が週に数百の施設レベルをキューに入れるようになると、自国内で選ばれた各施設は、1レベルではなく規模の最大10%ずつ一度に拡大します。海外への投資は引き続き1レベルずつ行われるため、そちらに回る資金は減ります。"
+ },
+ "setting_te_cultural_friction_disabled": {
+  "en": "Cultural Friction Disabled",
+  "ja": "文化的摩擦を無効"
+ },
+ "setting_te_cultural_friction_disabled_desc": {
+  "en": "Newcomers cost a country nothing politically beyond what the base game gives. The national mood and hard times do not move the cultural majority and fascist movements either. Turned off mid-game, it applies within a year.",
+  "ja": "新参者は、ベースゲームが定める以上の政治的負担を国に課しません。国民の気分や困難な時代も、文化的多数派やファシスト運動を動かしません。ゲーム中にオフにすると、1年以内に適用されます。"
+ },
+ "setting_te_cultural_friction_enabled": {
+  "en": "Cultural Friction Enabled",
+  "ja": "文化的摩擦を有効"
+ },
+ "setting_te_cultural_friction_enabled_desc": {
+  "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
+  "ja": "毎年、各国は、主要文化とは異なる新参者がどれだけ到着し定住したかを測定します。この摩擦は、文化的多数派とファシスト運動への支持と、それらの組織の過激度を高めます。急進的な気分と困難な時代もその支持を高めます。"
+ },
+ "setting_te_principle_slots_eight": {
+  "en": "Up to Eight",
+  "ja": "最大8"
+ },
+ "setting_te_principle_slots_eight_desc": {
+  "en": "A [concept_power_bloc] can hold up to #v 8#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]. On top of the base game's slots from [concept_power_bloc_rank] and members, each of $intergovernmental_organizations$, $containerization$, $globalization$ and $universal_digital_identity$ the leader has researched adds a slot.",
+  "ja": "[concept_power_bloc]は最大#v 8#!の[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]を保持できます。ベースゲームにおける[concept_power_bloc_rank]とメンバーによる枠に加え、リーダーが$intergovernmental_organizations$、$containerization$、$globalization$、$universal_digital_identity$のそれぞれを研究するごとに、枠が1つ増えます。"
+ },
+ "setting_te_principle_slots_four": {
+  "en": "Four (Base Game)",
+  "ja": "4枠（基本ゲーム）"
+ },
+ "setting_te_principle_slots_four_desc": {
+  "en": "A [concept_power_bloc] holds up to #v 4#! [Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')], opened by [concept_power_bloc_rank] and members as in the base game. Technologies add no slots.",
+  "ja": "[concept_power_bloc]は最大#v 4#!の[Concept('concept_power_bloc_principle', '$concept_power_bloc_principles|q$')]を保持し、枠はベースゲームと同様に[concept_power_bloc_rank]とメンバーによって開放されます。技術によって枠が増えることはありません。"
+ },
+ "setting_te_private_actors_disabled": {
+  "en": "$te_pa_system_name$ Disabled",
+  "ja": "$te_pa_system_name$を無効"
+ },
+ "setting_te_private_actors_disabled_desc": {
+  "en": "Companies take no part of their own, as in the base game.",
+  "ja": "企業は、ベースゲームと同様に、独自の役割を担いません。"
+ },
+ "setting_te_private_actors_enabled": {
+  "en": "$te_pa_system_name$ Enabled",
+  "ja": "$te_pa_system_name$を有効"
+ },
+ "setting_te_private_actors_enabled_desc": {
+  "en": "Experimental. Every company becomes a firm with an aim of its own, read each year from its markets, the laws and its workers. AI countries' firms play the same way. Switched off in a running game, the firms stop and pick up again when it is switched back on.",
+  "ja": "実験的機能。すべての企業が、市場、法律、労働者から毎年読み取られる独自の目的を持つ会社になります。AI国の会社も同じように行動します。ゲーム進行中にオフにすると会社は活動を停止し、再びオンにすると再開します。"
+ },
+ "setting_te_small_economy_construction_disabled": {
+  "en": "Full Cost for Every Country",
+  "ja": "すべての国に満額の費用"
+ },
+ "setting_te_small_economy_construction_disabled_desc": {
+  "en": "Every country pays the same price for construction, raised only by $construction_cost_scaling$ for rich countries with few idle workers.",
+  "ja": "すべての国が同じ建設価格を支払います。上昇するのは、遊休労働者が少ない豊かな国に対する$construction_cost_scaling$のみです。"
+ },
+ "setting_te_small_economy_construction_enabled": {
+  "en": "A Tenth of the Cost for Small Economies",
+  "ja": "小規模経済には10分の1の費用"
+ },
+ "setting_te_small_economy_construction_enabled_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 10% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ja": "実験的機能。[concept_gdp]がほぼない国では、建設と建設の維持費が価格の10%となり、GDPが1,000万に達するまで直線的に上昇して満額になります。AI国にも同じ扱いが適用されます。ゲーム進行中に変更すると、各国に次の年次更新で反映されます。"
+ },
+ "setting_te_small_economy_construction_mild": {
+  "en": "Half the Cost for Small Economies",
+  "ja": "小規模経済には半額の費用"
+ },
+ "setting_te_small_economy_construction_mild_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] half the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ja": "実験的機能。[concept_gdp]がほぼない国では、建設と建設の維持費が価格の半分となり、GDPが1,000万に達するまで直線的に上昇して満額になります。AI国にも同じ扱いが適用されます。ゲーム進行中に変更すると、各国に次の年次更新で反映されます。"
+ },
+ "setting_te_small_economy_construction_standard": {
+  "en": "A Fifth of the Cost for Small Economies",
+  "ja": "小規模経済には5分の1の費用"
+ },
+ "setting_te_small_economy_construction_standard_desc": {
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 20% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ja": "実験的機能。[concept_gdp]がほぼない国では、建設と建設の維持費が価格の20%となり、GDPが1,000万に達するまで直線的に上昇して満額になります。AI国にも同じ扱いが適用されます。ゲーム進行中に変更すると、各国に次の年次更新で反映されます。"
+ },
+ "setting_united_nations_disabled": {
+  "en": "United Nations Disabled",
+  "ja": "国際連合を無効"
+ },
+ "setting_united_nations_disabled_desc": {
+  "en": "The United Nations [concept_journal_entry] is disabled. Intergovernmental organization technology can still be researched but the UN founding, membership, voting, and related diplomatic events are inactive.",
+  "ja": "国際連合の[concept_journal_entry]は無効です。政府間組織の技術は引き続き研究できますが、国連の創設、加盟、投票、関連する外交イベントは機能しません。"
+ },
+ "setting_united_nations_early_unlock": {
+  "en": "United Nations: Early Unlock",
+  "ja": "国際連合：早期解禁"
+ },
+ "setting_united_nations_early_unlock_desc": {
+  "en": "As Late Unlock, but a great power can found the organization with $multilateral_alliances$, as the League of Nations. Until some country has $intergovernmental_organizations$, it keeps that name and its charter can't be reformed, which holds it at Established or below.",
+  "ja": "「後期解禁」と同様ですが、列強は$multilateral_alliances$で国際連盟として同組織を設立できます。いずれかの国が$intergovernmental_organizations$を得るまでは、その名称のままで憲章も改正できないため、確立以下に留まります。"
+ },
+ "setting_united_nations_enabled": {
+  "en": "United Nations: Late Unlock",
+  "ja": "国際連合：後期解禁"
+ },
+ "setting_united_nations_enabled_desc": {
+  "en": "The United Nations [concept_journal_entry] opens with $intergovernmental_organizations$. Nations can found and join the UN, vote in the General Assembly, contribute to peacekeeping, and engage with UN-related diplomatic events.",
+  "ja": "国際連合の[concept_journal_entry]は$intergovernmental_organizations$で開始します。各国は国連を設立して加盟し、総会で投票し、平和維持活動に貢献し、国連関連の外交イベントに関与できます。"
+ },
+ "setting_universal_aptitude_traits_disabled": {
+  "en": "Universal Aptitude Traits Disabled",
+  "ja": "全員の適性特性を無効"
+ },
+ "setting_universal_aptitude_traits_disabled_desc": {
+  "en": "Administrative, diplomatic and military aptitude traits exist only with Heir Education enabled, and only rulers and heirs have them. A ruler who leaves the throne loses them, and regains the same ones on returning to power.",
+  "ja": "行政、外交、軍事の適性特性は「後継者の教育」が有効な場合にのみ存在し、持つのは支配者と後継者だけです。玉座を去った支配者はそれらを失い、復帰すると同じ特性を取り戻します。"
+ },
+ "setting_universal_aptitude_traits_enabled": {
+  "en": "Universal Aptitude Traits Enabled",
+  "ja": "全員の適性特性を有効"
+ },
+ "setting_universal_aptitude_traits_enabled_desc": {
+  "en": "Every adult character is assigned administrative, diplomatic, and military aptitude traits, even with Heir Education disabled (the traits simply cannot be shaped through education). Useful for total conversions where any character might gain a political role.",
+  "ja": "成人のキャラクターは全員、「後継者の教育」が無効でも、行政、外交、軍事の適性特性を割り当てられます（特性を教育によって形成することはできません）。どのキャラクターも政治的役割を得うる全面改造に便利です。"
+ },
+ "setting_world_war_disabled": {
+  "en": "World War Disabled",
+  "ja": "世界大戦を無効"
+ },
+ "setting_world_war_disabled_desc": {
+  "en": "The world war [concept_journal_entry] is disabled. Ideological tensions and world war events will not occur.",
+  "ja": "世界大戦の[concept_journal_entry]は無効です。イデオロギー対立と世界大戦のイベントは発生しません。"
+ },
+ "setting_world_war_early_unlock": {
+  "en": "World War: Early Unlock",
+  "ja": "世界大戦：早期解禁"
+ },
+ "setting_world_war_early_unlock_desc": {
+  "en": "As Late Unlock, but the [concept_journal_entry] opens with $trench_works$, and until $combined_arms$ a liberal great power and an autocratic one count as opposed, as in 1914. A world war begun before $combined_arms$ leaves room for another once a great power has it.",
+  "ja": "「後期解禁」と同様ですが、[concept_journal_entry]は$trench_works$で開始し、$combined_arms$までは、1914年のように、自由主義の列強と専制の列強が対立関係にあるとみなされます。$combined_arms$より前に始まった世界大戦は、列強がそれを得れば、もう一度起こる余地を残します。"
+ },
+ "setting_world_war_enabled": {
+  "en": "World War: Late Unlock",
+  "ja": "世界大戦：後期解禁"
+ },
+ "setting_world_war_enabled_desc": {
+  "en": "The world war [concept_journal_entry] opens for [Concept('concept_great_power', 'great powers')] with $combined_arms$. Ideological tensions between great powers can escalate into a global conflict with leadup, active war, and post-war phases.",
+  "ja": "世界大戦の[concept_journal_entry]は、[Concept('concept_great_power', '列強')]が$combined_arms$を得ると開始します。列強間のイデオロギー対立は、準備期、交戦期、戦後期を経て世界的な紛争へとエスカレートしかねません。"
+ }
+}

@@ -68,27 +68,6 @@ decol_stance_core_anti = {
 	}
 }
 
-# Country scope. Back the colonial powers (or keep backing them).
-decol_stance_core_pro = {
-	set_variable = gp_pro_colonial_stance
-	if = {
-		limit = { has_variable = gp_anti_colonial_stance }
-		remove_variable = gp_anti_colonial_stance
-	}
-	decol_stance_start_cooldown = yes
-	if = {
-		limit = { has_modifier = gp_anti_colonial_policy_modifier }
-		remove_modifier = gp_anti_colonial_policy_modifier
-	}
-	if = {
-		limit = {
-			country_rank >= rank_value:great_power
-			NOT = { has_modifier = gp_pro_colonial_policy_modifier }
-		}
-		add_modifier = { name = gp_pro_colonial_policy_modifier }
-	}
-}
-
 # Country scope. Stand aside: no stance, no cost.
 decol_stance_core_neutral = {
 	if = {
@@ -125,7 +104,24 @@ decol_stance_take_anti = {
 
 decol_stance_take_pro = {
 	custom_tooltip = decol_stance_take_pro_tt
-	decol_stance_core_pro = yes
+	# Country scope. Back the colonial powers (or keep backing them).
+	set_variable = gp_pro_colonial_stance
+	if = {
+		limit = { has_variable = gp_anti_colonial_stance }
+		remove_variable = gp_anti_colonial_stance
+	}
+	decol_stance_start_cooldown = yes
+	if = {
+		limit = { has_modifier = gp_anti_colonial_policy_modifier }
+		remove_modifier = gp_anti_colonial_policy_modifier
+	}
+	if = {
+		limit = {
+			country_rank >= rank_value:great_power
+			NOT = { has_modifier = gp_pro_colonial_policy_modifier }
+		}
+		add_modifier = { name = gp_pro_colonial_policy_modifier }
+	}
 	ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 	ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
@@ -284,7 +280,21 @@ decol_selfcheck_empire_declined = {
 # ---------------------------------------------------------------------------
 decol_world_refresh_display = {
 	hidden_effect = {
-		decol_world_clear_rows = yes
+		# Country scope. The rows and their containers go.
+		hidden_effect = {
+			if = {
+				limit = { has_variable_list = decol_world_rows }
+				every_in_list = {
+					variable = decol_world_rows
+					add_to_temporary_list = ce_pw_old_rows
+				}
+				clear_variable_list = decol_world_rows
+				every_in_list = {
+					list = ce_pw_old_rows
+					destroy_container = yes
+				}
+			}
+		}
 		set_variable = decol_world_rows_built
 		if = {
 			limit = { is_player = yes }
@@ -301,24 +311,6 @@ decol_world_refresh_display = {
 				max = 8
 				check_range_bounds = no
 				decol_world_power_row = yes
-			}
-		}
-	}
-}
-
-# Country scope. The rows and their containers go.
-decol_world_clear_rows = {
-	hidden_effect = {
-		if = {
-			limit = { has_variable_list = decol_world_rows }
-			every_in_list = {
-				variable = decol_world_rows
-				add_to_temporary_list = ce_pw_old_rows
-			}
-			clear_variable_list = decol_world_rows
-			every_in_list = {
-				list = ce_pw_old_rows
-				destroy_container = yes
 			}
 		}
 	}

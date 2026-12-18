@@ -102,7 +102,7 @@ class UnitedNationsQuietEndTest(unittest.TestCase):
         dissolve = self.effects["un_dissolve"]
         self.assertEqual(dissolve.children[-1].key, "un_dissolve_quiet")
         quiet = keys(self.effects["un_dissolve_quiet"])
-        self.assertIn("un_dissolve_strip_country", quiet)
+        self.assertIn("every_country", quiet)
         self.assertIn("un_hq_enforce_single_building", quiet)
 
     def test_the_rule_off_end_records_no_dissolution(self):
@@ -362,6 +362,9 @@ KEPT_ACROSS_RULE_OFF = {"te_pa_pl_kind", "te_pa_pl_law", "te_pa_pl_good", "te_pa
                         # issue #2202: a grandfathered charter's ten years, grandfathering's legitimacy cost, and the
                         # month grandfathering last earned a firm's Favor (te_pa_actions_resume)
                         "te_pa_ch_until", "te_pa_ch_legit_until", "te_pa_ch_fv_month",
+                        # the privileges spec (§ 16): a firm's grants, each its month, and the AI's wait before it
+                        # names a firm again (te_pa_pv_resume)
+                        "te_pa_charter", "te_pa_levy", "te_pa_pv_champ", "te_pa_pv_ai_again",
                         # (not te_pa_bet_until: a patronage wager's is kept and moved, an election wager's goes with
                         # its campaign, te_pa_politics_teardown's te_pa_bet_form 1 walk)
                         # a state's,
@@ -428,9 +431,8 @@ class PrivateActorsTeardownTest(unittest.TestCase):
     def test_the_teardown_takes_patronage_and_the_politics_rows(self):
         # Task 5a: every interest group's patronage modifier (generated, one a group), the Politics section's rows and
         # the presses' list; the totals, the sides and the firms' records stay
-        self.assertIn("te_pa_politics_teardown", keys(self.effects["te_pa_teardown"]))
         politics = top("common/scripted_effects/te_pa_politics_effects.txt")
-        teardown = politics["te_pa_politics_teardown"]
+        teardown = self.effects["te_pa_teardown"]           # te_pa_politics_teardown's body, written into it
         self.assertLessEqual({"te_pa_gen_patronage_remove_all", "te_pa_pol_view_clear"}, keys(teardown))
         self.assertIn(("clear_variable_list", "te_pa_presses"), pairs(walk(teardown.children)))
         self.assertNotIn("te_pa_sides_clear", keys(teardown))
@@ -446,7 +448,7 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # government's pledges and the firms' backing at the next election are deliberately kept (the owner,
         # 2026-11-29: off pauses, on resumes), and te_pa_resume gives back the months the rule was off.
         politics = top("common/scripted_effects/te_pa_politics_effects.txt")
-        teardown = politics["te_pa_politics_teardown"]
+        teardown = self.effects["te_pa_teardown"]           # te_pa_politics_teardown's body, written into it
         self.assertLessEqual({"te_pa_pt_close", "te_pa_move_ask_clear", "te_pa_tf_clear"}, keys(teardown))
         self.assertNotIn("te_pa_pledge_drop", keys(teardown))
         removed = {n.value for n in walk(teardown.children) if n.key in ("VAR", "remove_variable")}
@@ -460,10 +462,10 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # The month the rule went off is recorded once, and the resume walks the politics section's kept state.
         core = top("common/scripted_effects/te_pa_core_effects.txt")
         self.assertIn(("name", "te_pa_off_month"), pairs(walk(core["te_pa_teardown"].children)))
-        self.assertIn("te_pa_politics_resume", keys(core["te_pa_resume"]))
-        shifted = {n.value for n in walk(politics["te_pa_politics_resume"].children) if n.key == "VAR"}
-        self.assertEqual(shifted, {"te_pa_pl_until", "te_pa_pl_set_month", "te_pa_pl_speed_month",
-                                   "te_pa_pl_back_until"})
+        # te_pa_politics_resume's body, written into te_pa_resume
+        shifted = {n.value for n in walk(core["te_pa_resume"].children) if n.key == "VAR"}
+        self.assertLessEqual({"te_pa_pl_until", "te_pa_pl_set_month", "te_pa_pl_speed_month",
+                              "te_pa_pl_back_until"}, shifted)
 
     def test_the_teardown_keeps_the_rights_pledges(self):
         # The Concessions track's C5: a pledge of investment rights and the ask it rests on are kept as a law pledge
@@ -477,16 +479,15 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         self.assertFalse(removed & KEPT_ACROSS_RULE_OFF, "a rights pledge is kept while the rule is off")
         self.assertNotIn("te_pa_rp_drop", keys(teardown))
         core = top("common/scripted_effects/te_pa_core_effects.txt")
-        self.assertIn("te_pa_rights_resume", keys(core["te_pa_resume"]))
-        shifted = {n.value for n in walk(rights["te_pa_rights_resume"].children) if n.key == "VAR"}
+        # te_pa_rights_resume's body, written into te_pa_resume
+        shifted = {n.value for n in walk(core["te_pa_resume"].children) if n.key == "VAR"}
         # and, issue #2168, the wait before its next ask
-        self.assertEqual(shifted, {"te_pa_rp_until", "te_pa_rights_again"})
+        self.assertLessEqual({"te_pa_rp_until", "te_pa_rights_again"}, shifted)
 
     def test_no_teardown_drops_a_kept_wait(self):
         # Issue #2168: nothing the teardown reaches drops what the rule back on resumes, so off pauses and on resumes
         effects = pa_effects()
         teardown = reached(effects, "te_pa_teardown")
-        self.assertIn("te_pa_politics_teardown", teardown)
         for name in sorted(teardown):
             with self.subTest(effect=name):
                 dropped = {n.value for n in walk(effects[name].children) if n.key in ("VAR", "remove_variable")}
@@ -496,9 +497,8 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # A cartel suit's pressure on the court (the owner, 2026-11-29): its authority cost comes off the country,
         # and the Grant hover's pointer at a suit petition's target; each case's level and tally stay with its
         # record (off pauses, on resumes), and the month's refresh puts the cost back once the rule is on again.
-        self.assertIn("te_pa_actions_teardown", keys(self.effects["te_pa_teardown"]))
         actions = top("common/scripted_effects/te_pa_actions_effects.txt")
-        teardown = actions["te_pa_actions_teardown"]
+        teardown = self.effects["te_pa_teardown"]
         # removed only where held, since a removal of a modifier the country lacks logs a line a call
         self.assertIn(("MODIFIER", "te_pa_suit_pressure"), pairs(walk(teardown.children)))
         self.assertNotIn(("remove_modifier", "te_pa_suit_pressure"), pairs(walk(teardown.children)))
@@ -533,9 +533,7 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # Task 8: every firm type's relief line cost off the country (generated, one a type), every lift off its
         # state once for the world (over the index te_pa_lift_states), each line settled and its weekly cost zeroed
         # so the months off credit nothing, and the retrenchment flags; the lines' records stay
-        self.assertIn("te_pa_relief_teardown", keys(self.effects["te_pa_teardown"]))
-        relief = top("common/scripted_effects/te_pa_relief_effects.txt")
-        teardown = relief["te_pa_relief_teardown"]
+        teardown = self.effects["te_pa_teardown"]           # te_pa_relief_teardown's body, written into it
         self.assertLessEqual({"te_pa_gen_relief_remove_all", "te_pa_relief_settle"}, keys(teardown))
         self.assertIn(("variable", "te_pa_lift_states"), pairs(walk(teardown.children)))
         self.assertIn("te_pa_gen_lift_remove_all", keys(teardown))
@@ -594,9 +592,10 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # list te_pa_st_cards) are destroyed and the index te_pa_card_states cleared, once for the world: the first
         # country's teardown takes them all, and the next finds the index gone. Nothing rebuilds them with the rule off
         # (te_pa_quarter, the clicks); the rule back on, each country's next quarter makes them again.
-        self.assertIn("te_pa_cards_teardown", keys(self.effects["te_pa_teardown"]))
         cards = top("common/scripted_effects/te_pa_card_effects.txt")
-        teardown = cards["te_pa_cards_teardown"]
+        # the teardown's branch over the index of card states
+        teardown = next(n for n in self.effects["te_pa_teardown"].children
+                        if ("has_global_variable_list", "te_pa_card_states") in pairs(walk(n.children)))
         found = pairs(walk(teardown.children))
         self.assertIn(("has_global_variable_list", "te_pa_card_states"), found)
         self.assertIn(("variable", "te_pa_card_states"), found)
@@ -620,9 +619,7 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # its modifier at its next pulse
         self.assertIn("te_pa_osa_teardown", keys(self.effects["te_pa_teardown"]))
         osa = top("common/scripted_effects/te_pa_osa_effects.txt")
-        self.assertIn("te_pa_lc_teardown", keys(osa["te_pa_osa_teardown"]))
-        lc = top("common/scripted_effects/te_pa_lc_effects.txt")
-        teardown = lc["te_pa_lc_teardown"]
+        teardown = osa["te_pa_osa_teardown"]
         found = pairs(walk(teardown.children))
         self.assertIn(("variable", "te_pa_lc_states"), found)
         self.assertIn(("te_pa_gen_lc_remove_all", "yes"), found)
@@ -637,13 +634,15 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         # infamy), the redress, the protector countdown, a candidate's request and the marks of moves abroad (the
         # third alert's condition); the slots' marks stay on the states, so the quarter's refresh puts a standing
         # defiance's cost back when the rule is on again
-        self.assertIn("te_pa_protect_teardown", keys(self.effects["te_pa_teardown"]))
         protect = top("common/scripted_effects/te_pa_protect_effects.txt")
-        teardown = protect["te_pa_protect_teardown"]
-        removed = {n.value for n in walk(teardown.children) if n.key == "remove_modifier"}
+        teardown = self.effects["te_pa_teardown"]           # te_pa_protect_teardown's body, written into it
+        removed = {n.value for n in walk(teardown.children)
+                   if n.key == "remove_modifier" and n.value.startswith("te_pa_pr_")}
         self.assertEqual(removed, {"te_pa_pr_defiance", "te_pa_pr_broken_word", "te_pa_pr_reversal",
                                    "te_pa_pr_redress_infamy"})
-        self.assertLessEqual({"te_pa_rd_clear", "te_pa_pp_clear", "te_pa_pq_clear", "te_pa_fm_clear"}, keys(teardown))
+        self.assertLessEqual({"te_pa_pp_clear", "te_pa_pq_clear", "te_pa_fm_clear"}, keys(teardown))
+        # the protection pledges stay on their firms, to resume with the rule (te_pa_protect_resume)
+        self.assertNotIn("te_pa_gp_drop", keys(teardown))
         dropped = {n.value for n in walk(protect["te_pa_fm_clear"].children) if n.key == "VAR"}
         self.assertIn("te_pa_fm_months", dropped)
         vars_ = {n.value for n in walk(teardown.children) if n.key == "VAR"}

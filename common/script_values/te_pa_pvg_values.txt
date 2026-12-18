@@ -1,0 +1,36 @@
+﻿# The grant picker's law rows (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md § 6; the owner, 2026-12-08:
+# "Laws in force"): country scope, the player's, 1 where the law that changes a grant is in force and 0 where it isn't.
+# The popup reads them on GetPlayer (its pages are our own country's). Each restates the trigger the script itself
+# tests, so a row says what the grant will do under our laws.
+
+# National Champion (te_pa_pv_champ_law): under Dirigisme its cartel is lawful, under the amendment it can't be sued.
+te_pa_pvg_dirig = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_dirigisme }
+		value = 1
+	}
+}
+te_pa_pvg_exempt = {
+	value = 0
+	if = {
+		limit = { active_law:lawgroup_antitrust ?= { has_amendment = amendment_type:amendment_national_champion_exemption } }
+		value = 1
+	}
+}
+# Special Oversight of an organization and Targeted Throttling are covert under these laws (te_pa_pv_ovo_covert_law,
+# te_pa_pv_thr_covert_law).
+te_pa_pvg_ovo_cov = {
+	value = 0
+	if = {
+		limit = { te_pa_pv_ovo_covert_law = yes }
+		value = 1
+	}
+}
+te_pa_pvg_thr_cov = {
+	value = 0
+	if = {
+		limit = { te_pa_pv_thr_covert_law = yes }
+		value = 1
+	}
+}

@@ -7,13 +7,13 @@ import re
 import subprocess
 import sys
 import unittest
+from gui_test_helpers import pa_gui
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "image_pipeline"))
 import icon_prompts as ip  # noqa: E402
 
 PA = "gfx/interface/icons/private_actors_icons/"
-WIDGETS = os.path.join(ROOT, "gui", "te_pa_widgets.gui")
 STATE = os.path.join(ROOT, "gui", "te_state_panel_widgets.gui")
 ALERTS = os.path.join(ROOT, "common", "alert_types", "te_pa_alerts.txt")
 
@@ -66,7 +66,7 @@ class PrivateActorsIconsTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.raw = _read(WIDGETS)
+        cls.raw = pa_gui(ROOT)
         cls.gui = _no_comments(cls.raw)
         cls.state = _no_comments(_read(STATE))
         cls.card = _type_body(cls.state, "te_state_pa_line")
@@ -102,9 +102,19 @@ class PrivateActorsIconsTest(unittest.TestCase):
         panel = _type_body(self.gui, "te_pa_overview_panel")
         # the Condition box's word and figure carry the direction: no trend arrow in its place
         self.assertNotIn("trend_", panel)
-        for icon in ("ov_firms", "ov_condition", "ov_largest", "ov_goal"):
+        # the final polish of 2026-12-13: a box an actor type, the organizations' and the blocs' painted the same day
+        # (they borrowed ohold_org and pv_seat until then); the Condition and Common Goal icons are kept for reuse
+        for icon in ("ov_firms", "ov_largest", "ov_orgs", "ov_blocs"):
             with self.subTest(icon=icon):
                 self.assertEqual(panel.count(f'texture = "{PA}{icon}.dds"'), 1)
+        for borrowed in ("ohold_org", "pv_seat"):
+            with self.subTest(borrowed=borrowed):
+                self.assertNotIn(f'"{PA}{borrowed}.dds"', panel)
+
+    def test_a_blocs_line_in_what_our_actors_want_draws_the_blocs_icon(self):
+        line = self.gui[self.gui.index("te_pa_ov_row_aw_bloc"):]
+        line = line[:line.index('blockoverride "aw_name"')]
+        self.assertIn(f'texture = "{PA}ov_blocs.dds"', line)
 
     def test_each_holding_draws_its_own_icon_on_its_chip_its_line_and_its_card(self):
         chips = _type_body(self.gui, "te_pa_holding_chips")
@@ -120,13 +130,17 @@ class PrivateActorsIconsTest(unittest.TestCase):
         harsh = "GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_harsh'), '(CFixedPoint)0' )"
         for where in (_type_body(self.gui, "te_pa_holding_chips"), _type_body(self.gui, "te_pa_rx_chips"),
                       _type_body(self.gui, "te_pa_card_town")):
-            pairs = re.findall(r'visible = "\[([^"]+)\]"\s*size = \{ \d+ \d+ \}\s*(?:parentanchor = [\w|]+\s*)?'
+            # the card's head sets its icon at a position of its own (the drop-down sits to its left)
+            pairs = re.findall(r'visible = "\[([^"]+)\]"\s*(?:position = \{ -?\d+ -?\d+ \}\s*)?'
+                               r'size = \{ \d+ \d+ \}\s*(?:parentanchor = [\w|]+\s*)?'
                                rf'texture = "{re.escape(PA)}(hold_town\w*)\.dds"', where)
             self.assertEqual(dict((icon, shown) for shown, icon in pairs),
                              {"hold_town": f"Not( {harsh} )", "hold_town_harsh": harsh})
 
     def test_the_marks(self):
-        self.assertEqual(self.gui.count(f'texture = "{PA}petition.dds"'), 3)
+        # the firm's compact and expanded rows and its list row in the window, and an organization's tab row and list
+        # row (2026-12-11), and an organization's expanded card (2026-12-12)
+        self.assertEqual(self.gui.count(f'texture = "{PA}petition.dds"'), 6)
         # Reach's largest part: vanilla's tick, the goal list's "the one that counts", not a trend arrow
         power = _type_body(self.gui, "te_pa_page_power")
         self.assertEqual(power.count('texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"'), 3)
@@ -194,6 +208,37 @@ class PrivateActorsIconsTest(unittest.TestCase):
         for alert in ("move_pending", "move_due", "move_abroad"):
             with self.subTest(alert=alert):
                 self.assertIn(f'texture = "{PA}{alert}.dds"', self.alerts)
+
+
+
+# The grants whose icon awaits a paint run (the image pipeline runs on the owner's machine): each draws a byte copy of a
+# Private Actors icon of its theme at its own path, and its prompt has no seed yet. A grant leaves the set when its
+# painted pick is committed.
+# A grant added before a paint run draws a byte copy of a themed icon at its own pv_<id> path, its registry seed None,
+# and is named here until its pick is committed. Empty since the paint run of 2026-12-13.
+AWAITING_PAINT: set[str] = set()
+
+
+class GrantPickerIconsTest(unittest.TestCase):
+    """The grant picker (2026-12-08): each grant's tile and popup head draw its painted icon, pv_<id>, set in
+    private_actors_config.PV_PICKER; none of the vanilla placeholders the doc listed is left."""
+
+    def test_each_grant_draws_its_own_painted_icon(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts", "generators"))
+        import private_actors_config as cfg
+        generated = _read(os.path.join(ROOT, "gui", "te_pa_grants_generated.gui"))
+        for pick in cfg.PV_PICKER:
+            with self.subTest(grant=pick.id):
+                path = f"{PA}pv_{pick.id}.dds"
+                self.assertEqual(pick.icon, path)
+                self.assertTrue(_tracked(path), f"{path} is not in the repository")
+                if pick.id in AWAITING_PAINT:
+                    self.assertIsNone(ip.ICONS["pa"][f"pv_{pick.id}"]["seed"], f"pv_{pick.id} is painted: drop it from AWAITING_PAINT")
+                else:
+                    self.assertIsInstance(ip.ICONS["pa"][f"pv_{pick.id}"]["seed"], int, f"pv_{pick.id} has no pick")
+                self.assertIn(f'"{path}"', generated)
+                placeholder = ip.ICONS["pa"][f"pv_{pick.id}"]["now"]
+                self.assertNotIn(f'"{placeholder}"', generated)
 
 
 if __name__ == "__main__":

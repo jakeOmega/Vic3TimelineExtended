@@ -69,5 +69,7 @@
  ideology_multicultural_inclusive_desc:0 "Inclusive Multiculturalists champion diversity across all dimensions — cultural, ethnic, and LGBTQ+ — believing that true equality must be intersectional."
  ideology_optimist_transhumanist:0 "Optimist Transhumanist"
  ideology_optimist_transhumanist_desc:0 "Optimist Transhumanists believe that technology can be used to improve the human condition and that the future is bright."
+ ideology_pan_religious_movement:0 "Pan-Religious"
+ ideology_pan_religious_movement_desc:0 "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home."
  ideology_technocratic_movement:0 "$ideology_technocratic$"
  ideology_technocratic_movement_desc:0 "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections."

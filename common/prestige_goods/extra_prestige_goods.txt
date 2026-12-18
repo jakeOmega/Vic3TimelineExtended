@@ -58,6 +58,12 @@ prestige_good_heavy_lift_launch = {
 	texture = "gfx/interface/icons/goods_icons/prestige_goods/prestige_good_heavy_lift_launch.dds"
 }
 
+prestige_good_containment_grade_antimatter = {
+	base_good = antimatter
+	prestige_bonus = 0.2
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/prestige_good_containment_grade_antimatter.dds"
+}
+
 prestige_good_refined_petrochemicals = {
 	base_good = oil
 	prestige_bonus = 0.1

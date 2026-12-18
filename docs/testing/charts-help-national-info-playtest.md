@@ -427,3 +427,59 @@ the foot of the Politics tab stays: it is in `country_politics_panel.gui`, which
 | **1. On every tab.** Open another country's panel and go through Information, Politics, Diplomacy and Interactions, at the top and scrolled to the bottom. | "French National Info" (the country's adjective) above Draft a Treaty in the footer on each, a plain button under the treaty's gold one; a click opens that country's National Info on the tab last chosen. | No button and `gui.log` says `Type 'country_panel' already registered at 'gui/country_panel.gui…'`: vanilla's definition won; the fallback is a full-file `gui/country_panel.gui`. No button and no such line: `Not(GetMetaPlayer.IsPlayedOrObservedCountry(Country.Self))` reads false here; take the Politics tab's test, `Country.IsAIOrOtherPlayer`. |
 | **2. Your own country.** Open your own panel. | No National Info button; National Cast as before. The Population panel's button opens your own. | A button: the test above. |
 | **3. The rest of the panel.** On another country, the header, pin, map-mode button, zoom-to-capital, the five tabs and Draft a Treaty's tooltip and greying. | As in the base game. | A part missing or changed: the fixture is out of date with the game; replace it from the game's `gui/country_panel.gui` and rerun `gen_nation_tab.py`. |
+
+## Draggable popups (the Private Actors window's PR, 2026-12-08)
+
+`te_ui_popup`'s body is a `window` now (`movable = yes`, `allow_outside = yes`, `layer = popups`, as vanilla's
+`default_popup`), so every popup in `te_popups` should drag by its header or a bare part of its body, with the dim and
+the click-outside button staying where they are. Nothing about a `window` nested in a widget has been seen in game. The
+Private Actors window's own items are 907 to 912 in `private-actors-playtest.md`.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **1. A Help page drags.** Open a "?" page and drag its header. | The page moves with the mouse; the dim behind it does not; it keeps its size and its scrolling. | Nothing moves: the engine does not drag a nested `window`. Put the body back to `widget` and drop the `layer` line and the `popup_movable` block in `te_ui_popup` (the comment there), and say so; the Private Actors window then stays fixed at 1840. |
+| **2. Where it sits.** With a page open, look at the screen. | The body is centered and over the dim, as before the change, not under it and not at a corner. | Under the dim or at a corner: a nested `window` takes its own layer or ignores `parentanchor`. Try dropping `layer = popups`, then the `parentanchor`, in that order. |
+| **3. Escape and the click outside.** Drag a page aside, then press Escape; open it and drag again, then click the dimmed area. | Both close the page and leave what was under it open. | A drag that ends over the click-outside button closes the page: the button takes the release; say so. |
+| **4. The wheel and right-click.** Scroll the page's text and right-click on it. | The text scrolls; nothing on the map or panel behind reacts. | The shell's `filter_mouse` sits on the widget around the window: say which input reaches the screen behind. |
+| **5. A chart viewer and the Fleets window.** Drag a full-screen chart's viewer; drag the Fleets window, open a picker from it, close the picker. | Both move; the picker draws over the Fleets window and closes alone, and the Fleets window is where it was left. | A moved window is raised or lowered under its sibling picker: note the order of the instances in `te_popups.gui`. |
+| **6. Off the screen.** Drag a popup mostly off an edge, release, close it and open it again. | It stays where it is let go; on reopening it is either there or centered. Say which. | Lost off the screen with its header out of reach: take `allow_outside = yes` out of `popup_movable`, so it stays inside the screen. |
+
+## Chart viewers at 1680, with the odd range padded (2026-12-08)
+
+The owner, 2026-12-08: "Can't we just pad? I.e. if we make it 1900 wide but a given range is only divisible by 1800, we
+pad 50 on each side." The full-screen viewers' plot is 1680 wide (was 1200, which every range's samples divide; owner
+call 7) in a popup of 1800 (monthly charts) or 1840 (annual ones), sized for a 1920 × 1080 screen
+(`gen_te_history_charts.py`, `LARGE` and `pads`; `history_charts.md` § The two sizes). Only the 100-year range of the
+Demographics charts and the Cultural Hegemony model chart leaves a pad: bars of 16 px, 1600 of the 1680, 40 px either
+side. The panels' own charts are unchanged. None of it has been seen in game.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **1. Monthly viewer.** Open a Banking or Monetary chart's viewer at 1920 × 1080 and press 1, 5 and 20 Years. | A popup about 1800 wide inside the screen; the plot fills the frame at each range, bars of 140, 28 and 7 px, the newest at the right, nothing cut at either edge. | A gap at the left or right at a range that has no pad: the frame is `left + plot + 8`, so a range whose bars are less than the plot is the one at fault; say which. |
+| **2. Annual viewer, 5 and 20 years.** Open a Demographics chart's viewer on 5 and 20 Years. | Bars of 336 and 84 px, filling the frame; the axis labels at its left edge. | As item 1. |
+| **3. The padded range.** The same on 100 Years. | Bars of 16 px with the same blank, about 40 px, at each side of the bars, the axis labels at the frame's left edge clear of the bars, the newest bar 40 px in from the right edge. | The bars flush right with 80 px of blank at the left: the instance's `margin_right = 48` did not take (a plot overriding a block in the type); say so. Bars flush left: the anchor is not right. |
+| **4. A short history.** Open a chart for a country with a few years of history on 100 Years. | The bars gather at the right of the padded plot, as before, the blank at the left. | |
+| **5. Pips and markers.** On Demographics' pip charts and Banking's, with its marker key under the chart. | Pips sit over their bars, the key's row is under the frame and not wider than it. | Pips off their bars: they are placed at fixed offsets above each bar's top, which the pad does not move; say which chart. |
+| **6. Legend and empty state.** A chart with a long legend, and one for a country that keeps no history. | The legend wraps at about the frame's width; the empty-state line is centered in the frame. | |
+| **7. The panels.** The same charts in their panels, side panel and full screen. | As before: 480 and 400 px plots, the open button, no padding. | A change: `plot_margin`'s default is 8, as the plot's own margin was. |
+| **8. Fits the screen.** The tallest viewer (Cultural Hegemony's, with its key) at 1920 × 1080. | Inside the screen, with no scrollbar. | |
+
+## The slow series' 100-year charts (2026-12-15)
+
+The owner, 2026-12-15: "Can we have the global warming have 100 year graphs like the demographics, rather than the 20
+year max now?", then yes to UN Authority and the Nuclear Taboo too. Six charts (Global Warming's temperature and emission
+share, UN Authority and its target, the Nuclear Taboo and its target) moved from the shared monthly store (240 months) to
+a shared yearly store, `te_yhist`, one container a year, at most 100 (`te_history_yearly_effects.txt`), with 5 / 20 /
+100 Years buttons (`te_yhist_range`, default 100, one variable for all three sections). The taboo keeps the year's
+lowest month; every other series the year's last. The panel keeps the monthly charts' 496 × 96 frame (kind
+`annual_flat`): 96 / 24 / 4 px bars, the 100 years' 400 px padded 40 px to either side. An old save builds the yearly
+store from its monthly samples once. None of it has been seen in game.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **1. A new game.** Play past the Global Warming entry's activation, the UN's founding and the first warhead (or use the console). | Each History section's buttons read 5 / 20 / 100 Years, 100 greyed; one bar a year at the right, this year's at the edge; a hover's title is the year alone. | No bars: the series' monthly call (`te_history_record_yearly`) or its gate. Bars of a month: the chart still reads `te_hist`. |
+| **2. An old save.** Load a save from before this change with some years of history in each. | Each chart shows a bar for each past year the old chart held, plus this year's, from the next monthly tick. | Only this year's bar: `te_history_yearly_take_monthly` found no samples; check `te_hist_y` on the old samples. |
+| **3. The taboo's dip.** Use a nuclear weapon (console) and let a few months pass. | That year's taboo bar sits at the month's low, not the year's end; its hover ends "the year's lowest". | The bar follows the latest month: `te_history_record_yearly_min`'s comparison. |
+| **4. The ranges.** Press 5, 20 and 100 Years in a panel and in a full-screen viewer; the other two sections follow. | Bars of 96, 24 and 4 px in the panel (336, 84 and 16 in the viewer), the 100-year bars centered with blank at both sides. | The bars flush right with 80 px blank at the left: the plot's `plot_margin`. |
+| **5. National Info.** Open the Nuclear tab of another tracked country. | The taboo's charts as the player's. | Empty: that country's store; it is per country. |
+| **6. Speed.** With a section open on 100 Years and 80 or more years stored, watch the frame rate. | No worse than Demographics' History on 100 Years (eight charts of 100 bars; each of these sections is two). | A slow tab: default `te_yhist_range` to 20 (`RANGES` in the generator, and the sections' buttons). |

@@ -289,7 +289,8 @@ class ModifierTests(unittest.TestCase):
 
     def test_every_modifier_key_is_a_type(self):
         known = self._known_types()
-        for name in ("decol_support_upkeep_modifier", "decol_support_reputation_modifier"):
+        for name in ("decol_support_upkeep_modifier", "decol_support_reputation_modifier",
+                     "decol_support_loyalty_modifier"):
             body = _def(MODIFIERS, name)
             keys = [k for k in re.findall(r"(?m)^\s*(\w+)\s*=", body) if k != "icon"]
             self.assertTrue(keys, name)
@@ -379,6 +380,41 @@ class RefreshTests(unittest.TestCase):
                       body)
 
 
+class LibertyDesireTests(unittest.TestCase):
+    """The subject's lower liberty desire (owner, 2026-12-15): "Can we make 'Support Colonial
+    Empire' reduce liberty desire of your subject?" At vanilla Support Regime's -0.1 a week."""
+
+    def test_the_modifier_lowers_liberty_desire(self):
+        self.assertIn("country_liberty_desire_add = -0.01",
+                      _norm(_def(MODIFIERS, "decol_support_loyalty_modifier")))
+
+    def test_the_weekly_figure_matches_vanillas_support_regime(self):
+        values = _read("common", "script_values", "decol_support_values.txt")
+        self.assertRegex(values, r"(?m)^decol_support_liberty_desire_weekly = 0\.1$")
+        vanilla = json.dumps(json.loads(_raw("vanilla_parsed", "common", "diplomatic_actions.json")))
+        self.assertIn('"country_liberty_desire_add": ["=", "-0.1"]', vanilla)
+
+    def test_each_counted_subject_gets_it_for_a_limited_time(self):
+        body = _norm(_def(EFFECTS, "decol_support_refresh"))
+        loop = body[body.index("every_direct_subject = { limit = { decol_support_received = yes }"):]
+        removed = loop.index("MODIFIER = decol_support_loyalty_modifier")
+        added = loop.index("add_modifier = { name = decol_support_loyalty_modifier "
+                           "multiplier = decol_support_liberty_desire_multiplier days = 45 }")
+        self.assertLess(removed, added)
+
+    def test_a_subject_whose_support_stops_counting_loses_it(self):
+        body = _norm(_def(EFFECTS, "decol_support_refresh"))
+        self.assertIn("limit = { has_modifier = decol_support_loyalty_modifier "
+                      "decol_support_received = no } remove_modifier = decol_support_loyalty_modifier",
+                      body)
+
+    def test_the_tooltip_states_it(self):
+        loc = _raw("localization", "english", "te_diplomacy_l_english.yml")
+        line = next(ln for ln in loc.splitlines() if ln.startswith(" decol_support_terms_subject_tt:"))
+        self.assertIn("decol_support_liberty_desire_weekly", line)
+        self.assertIn("concept_liberty_desire", line)
+
+
 class TeardownTests(unittest.TestCase):
     def test_the_support_counts_only_with_the_rule_the_entry_the_overlord_and_peace(self):
         body = _norm(_def(TRIGGERS, "decol_support_received"))
@@ -405,7 +441,7 @@ class TeardownTests(unittest.TestCase):
         self.assertFalse(_trigger(gate, {}, {c: False for c in self.GATE_CLAUSES}))
 
     def test_the_self_check_reads_the_mark_the_gate_admits(self):
-        self.assertIn("var:decol_support_signed ?= prev", _norm(_def(EFFECTS, "decol_support_selfcheck")))
+        self.assertIn("var:decol_support_signed ?= prev", _norm(_def(EFFECTS, "decol_support_refresh")))
         self.assertIn("set_variable = { name = decol_support_signed value = root days = 62 }",
                       _norm(_block(ACTION, "accept_effect")))
 
@@ -582,11 +618,11 @@ class ArithmeticTests(unittest.TestCase):
 
 class SelfCheckTests(unittest.TestCase):
     def test_once_a_game_with_both_verdicts(self):
-        body = _def(EFFECTS, "decol_support_selfcheck")
+        body = _def(EFFECTS, "decol_support_refresh")
         self.assertIn("set_global_variable = te_sc_decol_support_pact", body)
         self.assertIn("TE_SELF_CHECK OK decol_support_pact", body)
         self.assertIn("TE_SELF_CHECK BROKEN decol_support_pact", body)
-        self.assertIn("decol_support_selfcheck = yes", _def(EFFECTS, "decol_support_refresh"))
+        self.assertIn("has_variable = decol_support_signed", _def(EFFECTS, "decol_support_refresh"))
 
     def test_listed_on_the_play_test_list(self):
         self.assertIn("decol_support_pact", _raw("docs", "testing", "colonial-holdings-playtest.md"))

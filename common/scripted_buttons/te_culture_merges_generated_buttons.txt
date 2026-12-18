@@ -20,7 +20,7 @@ te_cmg_start_german_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_german_effect_tt
-			te_cmg_start_gated = { MERGE = german RESULT = cm_german }
+			te_cmg_start_switchable_gated = { MERGE = german RESULT = cm_german }
 		}
 	}
 }
@@ -64,7 +64,7 @@ te_cmg_start_scandinavian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_scandinavian_effect_tt
-			te_cmg_start_gated = { MERGE = scandinavian RESULT = cm_scandinavian }
+			te_cmg_start_switchable_gated = { MERGE = scandinavian RESULT = cm_scandinavian }
 		}
 	}
 }
@@ -152,7 +152,7 @@ te_cmg_start_hungarian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_hungarian_effect_tt
-			te_cmg_start = { MERGE = hungarian RESULT = hungarian }
+			te_cmg_start_switchable = { MERGE = hungarian RESULT = hungarian }
 		}
 	}
 }
@@ -174,7 +174,7 @@ te_cmg_start_dutch_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_dutch_effect_tt
-			te_cmg_start = { MERGE = dutch RESULT = dutch }
+			te_cmg_start_switchable = { MERGE = dutch RESULT = dutch }
 		}
 	}
 }
@@ -196,7 +196,7 @@ te_cmg_start_finnish_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_finnish_effect_tt
-			te_cmg_start = { MERGE = finnish RESULT = finnish }
+			te_cmg_start_switchable = { MERGE = finnish RESULT = finnish }
 		}
 	}
 }
@@ -284,7 +284,7 @@ te_cmg_start_anglophone_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_anglophone_effect_tt
-			te_cmg_start = { MERGE = anglophone RESULT = cm_anglophone }
+			te_cmg_start_switchable = { MERGE = anglophone RESULT = cm_anglophone }
 		}
 	}
 }
@@ -306,7 +306,7 @@ te_cmg_start_brazilian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_brazilian_effect_tt
-			te_cmg_start = { MERGE = brazilian RESULT = brazilian }
+			te_cmg_start_switchable = { MERGE = brazilian RESULT = brazilian }
 		}
 	}
 }
@@ -350,7 +350,7 @@ te_cmg_start_andean_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_andean_effect_tt
-			te_cmg_start_gated = { MERGE = andean RESULT = cm_andean }
+			te_cmg_start_switchable_gated = { MERGE = andean RESULT = cm_andean }
 		}
 	}
 }
@@ -372,7 +372,7 @@ te_cmg_start_gran_colombian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_gran_colombian_effect_tt
-			te_cmg_start_gated = { MERGE = gran_colombian RESULT = cm_gran_colombian }
+			te_cmg_start_switchable_gated = { MERGE = gran_colombian RESULT = cm_gran_colombian }
 		}
 	}
 }
@@ -394,7 +394,7 @@ te_cmg_start_chinese_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_chinese_effect_tt
-			te_cmg_start = { MERGE = chinese RESULT = han }
+			te_cmg_start_switchable = { MERGE = chinese RESULT = han }
 		}
 	}
 }
@@ -416,7 +416,7 @@ te_cmg_start_japanese_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_japanese_effect_tt
-			te_cmg_start_gated = { MERGE = japanese RESULT = japanese }
+			te_cmg_start_switchable_gated = { MERGE = japanese RESULT = japanese }
 		}
 	}
 }
@@ -438,7 +438,7 @@ te_cmg_start_arab_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_arab_effect_tt
-			te_cmg_start = { MERGE = arab RESULT = cm_arab }
+			te_cmg_start_switchable = { MERGE = arab RESULT = cm_arab }
 		}
 	}
 }
@@ -460,7 +460,7 @@ te_cmg_start_persian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_persian_effect_tt
-			te_cmg_start = { MERGE = persian RESULT = persian }
+			te_cmg_start_switchable = { MERGE = persian RESULT = persian }
 		}
 	}
 }
@@ -504,7 +504,7 @@ te_cmg_start_hindustani_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_hindustani_effect_tt
-			te_cmg_start = { MERGE = hindustani RESULT = hindustani }
+			te_cmg_start_switchable = { MERGE = hindustani RESULT = hindustani }
 		}
 	}
 }
@@ -526,7 +526,7 @@ te_cmg_start_dravidian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_dravidian_effect_tt
-			te_cmg_start_gated = { MERGE = dravidian RESULT = cm_dravidian }
+			te_cmg_start_switchable_gated = { MERGE = dravidian RESULT = cm_dravidian }
 		}
 	}
 }
@@ -592,7 +592,7 @@ te_cmg_start_nguni_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_nguni_effect_tt
-			te_cmg_start = { MERGE = nguni RESULT = cm_nguni }
+			te_cmg_start_switchable = { MERGE = nguni RESULT = cm_nguni }
 		}
 	}
 }
@@ -614,7 +614,7 @@ te_cmg_start_latin_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_latin_effect_tt
-			te_cmg_start = { MERGE = latin RESULT = cm_latin }
+			te_cmg_start_switchable = { MERGE = latin RESULT = cm_latin }
 		}
 	}
 }
@@ -636,7 +636,7 @@ te_cmg_start_pan_slavic_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_pan_slavic_effect_tt
-			te_cmg_start = { MERGE = pan_slavic RESULT = cm_pan_slavic }
+			te_cmg_start_switchable = { MERGE = pan_slavic RESULT = cm_pan_slavic }
 		}
 	}
 }
@@ -658,7 +658,7 @@ te_cmg_start_pan_turkic_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_pan_turkic_effect_tt
-			te_cmg_start = { MERGE = pan_turkic RESULT = cm_pan_turkic }
+			te_cmg_start_switchable = { MERGE = pan_turkic RESULT = cm_pan_turkic }
 		}
 	}
 }
@@ -680,7 +680,7 @@ te_cmg_start_pan_malay_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_pan_malay_effect_tt
-			te_cmg_start = { MERGE = pan_malay RESULT = cm_pan_malay }
+			te_cmg_start_switchable = { MERGE = pan_malay RESULT = cm_pan_malay }
 		}
 	}
 }
@@ -702,7 +702,559 @@ te_cmg_start_east_african_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_east_african_effect_tt
-			te_cmg_start = { MERGE = east_african RESULT = cm_east_african }
+			te_cmg_start_switchable = { MERGE = east_african RESULT = cm_east_african }
+		}
+	}
+}
+
+te_cmg_start_mongol_button = {
+	name = "te_cmg_start_mongol_button"
+	desc = "te_cmg_start_mongol_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_mongol ?= 1 global_var:te_cm_state_mongol ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_mongol_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_mongol_effect_tt
+			te_cmg_start = { MERGE = mongol RESULT = mongol }
+		}
+	}
+}
+
+te_cmg_start_polynesian_button = {
+	name = "te_cmg_start_polynesian_button"
+	desc = "te_cmg_start_polynesian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_polynesian ?= 1 global_var:te_cm_state_polynesian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_polynesian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_polynesian_effect_tt
+			te_cmg_start = { MERGE = polynesian RESULT = polynesian }
+		}
+	}
+}
+
+te_cmg_start_canadian_button = {
+	name = "te_cmg_start_canadian_button"
+	desc = "te_cmg_start_canadian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_canadian ?= 1 global_var:te_cm_state_canadian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_canadian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_canadian_effect_tt
+			te_cmg_start_switchable = { MERGE = canadian RESULT = cm_canadian }
+		}
+	}
+}
+
+te_cmg_start_belgian_button = {
+	name = "te_cmg_start_belgian_button"
+	desc = "te_cmg_start_belgian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_belgian ?= 1 global_var:te_cm_state_belgian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_belgian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_belgian_effect_tt
+			te_cmg_start_switchable = { MERGE = belgian RESULT = cm_belgian }
+		}
+	}
+}
+
+te_cmg_start_swiss_button = {
+	name = "te_cmg_start_swiss_button"
+	desc = "te_cmg_start_swiss_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_swiss ?= 1 global_var:te_cm_state_swiss ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_swiss_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_swiss_effect_tt
+			te_cmg_start_switchable = { MERGE = swiss RESULT = cm_swiss }
+		}
+	}
+}
+
+te_cmg_start_south_african_button = {
+	name = "te_cmg_start_south_african_button"
+	desc = "te_cmg_start_south_african_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_south_african ?= 1 global_var:te_cm_state_south_african ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_south_african_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_south_african_effect_tt
+			te_cmg_start = { MERGE = south_african RESULT = cm_south_african }
+		}
+	}
+}
+
+te_cmg_start_indic_button = {
+	name = "te_cmg_start_indic_button"
+	desc = "te_cmg_start_indic_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_indic ?= 1 global_var:te_cm_state_indic ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_indic_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_indic_effect_tt
+			te_cmg_start_switchable = { MERGE = indic RESULT = cm_indic }
+		}
+	}
+}
+
+te_cmg_start_latin_american_button = {
+	name = "te_cmg_start_latin_american_button"
+	desc = "te_cmg_start_latin_american_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_latin_american ?= 1 global_var:te_cm_state_latin_american ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_latin_american_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_latin_american_effect_tt
+			te_cmg_start_switchable = { MERGE = latin_american RESULT = cm_latin_american }
+		}
+	}
+}
+
+te_cmg_start_pan_bantu_button = {
+	name = "te_cmg_start_pan_bantu_button"
+	desc = "te_cmg_start_pan_bantu_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_pan_bantu ?= 1 global_var:te_cm_state_pan_bantu ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_pan_bantu_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_pan_bantu_effect_tt
+			te_cmg_start = { MERGE = pan_bantu RESULT = cm_pan_bantu }
+		}
+	}
+}
+
+te_cmg_start_european_button = {
+	name = "te_cmg_start_european_button"
+	desc = "te_cmg_start_european_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_european ?= 1 global_var:te_cm_state_european ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_european_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_european_effect_tt
+			te_cmg_start = { MERGE = european RESULT = cm_european }
+		}
+	}
+}
+
+te_cmg_start_indian_button = {
+	name = "te_cmg_start_indian_button"
+	desc = "te_cmg_start_indian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_indian ?= 1 global_var:te_cm_state_indian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_indian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_indian_effect_tt
+			te_cmg_start = { MERGE = indian RESULT = cm_indian }
+		}
+	}
+}
+
+te_cmg_start_middle_eastern_button = {
+	name = "te_cmg_start_middle_eastern_button"
+	desc = "te_cmg_start_middle_eastern_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_middle_eastern ?= 1 global_var:te_cm_state_middle_eastern ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_middle_eastern_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_middle_eastern_effect_tt
+			te_cmg_start = { MERGE = middle_eastern RESULT = cm_middle_eastern }
+		}
+	}
+}
+
+te_cmg_start_ethiopian_button = {
+	name = "te_cmg_start_ethiopian_button"
+	desc = "te_cmg_start_ethiopian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_ethiopian ?= 1 global_var:te_cm_state_ethiopian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_ethiopian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_ethiopian_effect_tt
+			te_cmg_start = { MERGE = ethiopian RESULT = cm_ethiopian }
+		}
+	}
+}
+
+te_cmg_start_pan_american_button = {
+	name = "te_cmg_start_pan_american_button"
+	desc = "te_cmg_start_pan_american_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_pan_american ?= 1 global_var:te_cm_state_pan_american ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_pan_american_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_pan_american_effect_tt
+			te_cmg_start = { MERGE = pan_american RESULT = cm_pan_american }
+		}
+	}
+}
+
+te_cmg_start_east_asian_button = {
+	name = "te_cmg_start_east_asian_button"
+	desc = "te_cmg_start_east_asian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_east_asian ?= 1 global_var:te_cm_state_east_asian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_east_asian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_east_asian_effect_tt
+			te_cmg_start_switchable = { MERGE = east_asian RESULT = cm_east_asian }
+		}
+	}
+}
+
+te_cmg_start_southeast_asian_button = {
+	name = "te_cmg_start_southeast_asian_button"
+	desc = "te_cmg_start_southeast_asian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_southeast_asian ?= 1 global_var:te_cm_state_southeast_asian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_southeast_asian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_southeast_asian_effect_tt
+			te_cmg_start_switchable = { MERGE = southeast_asian RESULT = cm_southeast_asian }
+		}
+	}
+}
+
+te_cmg_start_west_african_button = {
+	name = "te_cmg_start_west_african_button"
+	desc = "te_cmg_start_west_african_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_west_african ?= 1 global_var:te_cm_state_west_african ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_west_african_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_west_african_effect_tt
+			te_cmg_start = { MERGE = west_african RESULT = cm_west_african }
+		}
+	}
+}
+
+te_cmg_start_native_american_button = {
+	name = "te_cmg_start_native_american_button"
+	desc = "te_cmg_start_native_american_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_native_american ?= 1 global_var:te_cm_state_native_american ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_native_american_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_native_american_effect_tt
+			te_cmg_start = { MERGE = native_american RESULT = cm_native_american }
+		}
+	}
+}
+
+te_cmg_start_mesoamerican_button = {
+	name = "te_cmg_start_mesoamerican_button"
+	desc = "te_cmg_start_mesoamerican_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_mesoamerican ?= 1 global_var:te_cm_state_mesoamerican ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_mesoamerican_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_mesoamerican_effect_tt
+			te_cmg_start = { MERGE = mesoamerican RESULT = cm_mesoamerican }
+		}
+	}
+}
+
+te_cmg_start_native_south_american_button = {
+	name = "te_cmg_start_native_south_american_button"
+	desc = "te_cmg_start_native_south_american_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_native_south_american ?= 1 global_var:te_cm_state_native_south_american ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_native_south_american_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_native_south_american_effect_tt
+			te_cmg_start = { MERGE = native_south_american RESULT = cm_native_south_american }
+		}
+	}
+}
+
+te_cmg_start_siberian_button = {
+	name = "te_cmg_start_siberian_button"
+	desc = "te_cmg_start_siberian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_siberian ?= 1 global_var:te_cm_state_siberian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_siberian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_siberian_effect_tt
+			te_cmg_start = { MERGE = siberian RESULT = cm_siberian }
+		}
+	}
+}
+
+te_cmg_start_pan_asian_button = {
+	name = "te_cmg_start_pan_asian_button"
+	desc = "te_cmg_start_pan_asian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_pan_asian ?= 1 global_var:te_cm_state_pan_asian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_pan_asian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_pan_asian_effect_tt
+			te_cmg_start_gated = { MERGE = pan_asian RESULT = cm_pan_asian }
 		}
 	}
 }

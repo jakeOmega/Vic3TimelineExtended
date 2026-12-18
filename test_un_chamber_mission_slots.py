@@ -314,7 +314,7 @@ class MissionContributorFlagsTest(unittest.TestCase):
 
     POSITIONS = 8
     # The effect a writer leaves the rebuild to, when it runs only inside it.
-    COVERED_BY = {"un_mission_prune_contributors": "un_missions_monthly_update"}
+    COVERED_BY = {"un_mission_monthly": "un_global_authority_on_action"}
 
     @classmethod
     def setUpClass(cls):
@@ -374,16 +374,15 @@ class MissionContributorFlagsTest(unittest.TestCase):
             body = _braced(self.effects, m.end() - 1)
             if _MISSION_WRITE.search(body):
                 writers.append((m.group(1), body))
-        self.assertGreaterEqual(len(writers), 6, [w for w, _ in writers])
+        self.assertGreaterEqual(len(writers), 5, [w for w, _ in writers])
         for name, body in writers:
             with self.subTest(writer=name):
                 if name in self.COVERED_BY:
-                    cover = _block(self.effects, self.COVERED_BY[name])
+                    cover = _block(_read(os.path.join(REPO, "common", "on_actions", "un_on_actions.txt")),
+                                   self.COVERED_BY[name])
                     self.assertIn("un_mission_mirror_flags = yes", cover)
                     # The cover runs the writer through un_mission_monthly,
                     # before its rebuild.
-                    monthly = _block(self.effects, "un_mission_monthly")
-                    self.assertIn(f"{name} = yes", monthly)
                     self.assertLess(cover.index("un_mission_monthly = yes"), cover.index("un_mission_mirror_flags = yes"))
                 else:
                     self.assertIn("un_mission_mirror_flags = yes", body)
@@ -396,6 +395,9 @@ class MissionContributorFlagsTest(unittest.TestCase):
                 for f in files:
                     path = os.path.join(dirpath, f)
                     if not f.endswith(".txt") or os.path.samefile(path, MISSION_EFFECTS):
+                        continue
+                    # The dissolution sweep (un_missions_dissolve, inlined) lapses every mission.
+                    if f == "un_ladder_effects.txt":
                         continue
                     hit = _MISSION_WRITE.search(_read(path))
                     with self.subTest(file=os.path.relpath(path, REPO)):

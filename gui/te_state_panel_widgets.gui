@@ -271,6 +271,46 @@ types te_state_panel_widget_types
 		}
 	}
 
+	### A tile's header buttons (owner's brief, 2026-12-13), at its top right as
+	### Local Climate's map button (te_jmap_climate_map_button) sits: the map
+	### button at its corner, 8 in, and an arrow to the system's own page left
+	### of it, 41 in. Each stands over the caption's 170 column, whose words end
+	### well short of them (Migration Crowding, the longest caption with one,
+	### ends about 140 in at the panel's size).
+	###
+	### The map button: vanilla's States map mode icon on the round button,
+	### opening the Map Room on the instance's map ("map_tooltip", "map_pick":
+	### its pick's scripted GUI), as te_map_widgets.gui's buttons do. Hidden for
+	### an observer, who has no player to pick for.
+	type te_state_tile_map_button = widget {
+		size = { 29 29 }
+		parentanchor = top|right
+		position = { -8 8 }
+		visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+		te_map_button = {
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			block "map_tooltip" {}
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			block "map_pick" {}
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+		}
+	}
+
+	### The arrow: vanilla's goto, 25 square, as the Grand Monument card's. The
+	### instance gives its visible and the button's tooltip and clicks ("goto").
+	type te_state_tile_goto = widget {
+		size = { 25 25 }
+		parentanchor = top|right
+		position = { -41 10 }
+
+		button_icon_goto = {
+			size = { 25 25 }
+			block "goto" {}
+		}
+	}
+
 	### A row with no icon whose label takes the icon's place, so it spans the
 	### full 250 px column — column headers and the card's footer.
 	type te_state_wide_row = te_state_stat_row {
@@ -712,7 +752,7 @@ types te_state_panel_widget_types
 
 	### GRAND MONUMENT
 	###
-	### A full-width card under the tourism card, shown only while a Grand
+	### A full-width card in Local Affairs' Grand Monuments section, shown only while a Grand
 	### Monument stands in the state (gm_status_code, 0 without one), in any
 	### country's state. One per state: the building is one per state, levels
 	### uncapped. Left, its status as the journal entry's row shows it
@@ -735,8 +775,8 @@ types te_state_panel_widget_types
 	###
 	### Under the picture and details, full width, the monuments that stand beside
 	### this one (te_state_gm_beside, gui/gm_trophy_widgets.gui): a row each, only
-	### while one does, in the Full, Short and Collapsed views the Trophies on
-	### Display card has. This card is the state's whole: its Grandeur, tourism and
+	### while one does, in the Full and Short views the Trophies on Display card
+	### has (the section header above folds the whole). This card is the state's whole: its Grandeur, tourism and
 	### local effect are the building's, at every monument's levels together.
 	###
 	### Columns: 120 picture + 10 + 380 = 510, the tourism card's inner width.
@@ -1181,7 +1221,9 @@ types te_state_panel_widget_types
 	### Task W3; spec § 6.6, "The state card"; the owner approved the sketch):
 	### what the state holds of the firms, a line a holding, each holding's
 	### effect on this state in figures. Shown while the state's list holds a
-	### line and the rule is on, under the tourism card, at the Grand Monument
+	### line and the rule is on, first on the Local Affairs tab, whose section
+	### carries the same visible for its header (te_state_local_affairs_content;
+	### test_state_local_affairs.py holds the two equal), at the Grand Monument
 	### cards' width (530 outside, 510 inside). Lines are script containers on
 	### the state's list te_pa_st_cards, rebuilt by its owner's quarter and
 	### after Expel, Inquire and Break the Town (te_pa_card_effects.txt), which
@@ -1190,11 +1232,11 @@ types te_state_panel_widget_types
 	### firm's concession in the player's state.
 	### pa4's Invest Here (te_pa_favor_effects.txt; design 2026-11-30 § 1)
 	### shows the card on the player's own state too, with or without a line,
-	### for its own section at the foot (te_state_pa_inv); since P3 (holdings
+	### for its own section, now at its head (te_state_pa_inv); since P3 (holdings
 	### on request, te_pa_hreq_effects.txt) also on a foreign state where our
 	### home holds a legal basis for some firm (te_pa_hr_section_shown).
 	type te_state_pa_card = flowcontainer {
-		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( Not( GetMetaPlayer.IsObserver ), Or( GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Or( GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) ) ) ) )]"
+		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( Not( GetMetaPlayer.IsObserver ), Or( GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).End ) ) ) ) )]"
 		direction = vertical
 		parentanchor = hcenter
 		margin_top = 10
@@ -1211,14 +1253,11 @@ types te_state_panel_widget_types
 					using = entry_bg_simple
 				}
 
-				textbox = {
-					autoresize = yes
-					maximumsize = { 510 -1 }
-					align = left|nobaseline
-					using = te_pa_fontsize_heading
-					text = "te_state_pa_card_title"
-					tooltip = "te_state_pa_card_title_tt"
-				}
+				### Action first (owner's brief, 2026-12-13): Ask a Firm, then
+				### the organizations' locals folded to a line, then what the
+				### state holds. The card's name is its Local Affairs header's.
+				te_state_pa_inv = {}
+				te_state_pa_lc_section = {}
 
 				flowcontainer = {
 					datamodel = "[State.MakeScope.GetList('te_pa_st_cards')]"
@@ -1231,57 +1270,84 @@ types te_state_panel_widget_types
 						te_state_pa_line = { datacontext = "[Scope.GetScriptContainer]" }
 					}
 				}
-
-				te_state_pa_inv = {}
-				te_state_pa_lc = {}
 			}
+		}
+	}
+
+	### Open a Local Here, folded (owner's brief, 2026-12-13): one header line,
+	### "Ask an Organization to Open a Local" with how many may be asked
+	### (te_la_lc_rq_n, the rows te_pa_lc_rq_sgui shows a line for), the lines
+	### under it once opened (te_la_pa_lc_open, unset is folded). Hidden where
+	### te_state_pa_lc would show no line.
+	type te_state_pa_lc_section = flowcontainer {
+		visible = "[And( And( Not( GetMetaPlayer.IsObserver ), ObjectsEqual( State.GetOwner, GetPlayer.Self ) ), GetScriptedGui('te_pa_lc_rq_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).End ) )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_la_sub_header = {
+			tooltip = "te_state_pa_lc_head_tt"
+			blockoverride "left_text" {
+				text = "te_state_pa_lc_head"
+			}
+			blockoverride "right_text" {
+				section_header_right_text = {
+					text = "te_state_pa_lc_count"
+				}
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_la_pa_lc_open')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[Not( GetVariableSystem.Exists('te_la_pa_lc_open') )]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[GetVariableSystem.Exists('te_la_pa_lc_open')]"
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('te_la_pa_lc_open')]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			te_state_pa_lc = {}
 		}
 	}
 
 	### Open a Local Here (holding requests step 5: te_pa_lc_rq_sgui,
 	### te_pa_lc_effects.txt; private_actors.md § Organizations, "Locals"). On
-	### the player's own state, not to an observer: a line for each archetype
-	### whose organization the government may ask for a local
-	### (private_actors_config.LC_REQUEST_ARCHETYPES: 1 the Union, 4 the Reform
-	### league), shown while the country has that organization (the scripted
-	### GUI's is_shown). The button greys with its reasons (IsValidTooltip);
-	### its hover prices the request, read live as a call to action, the line
-	### at most ten times a second. The chip 28, 6, the name 236, 4, the button
-	### 236: 510. Hidden where no line shows (a country with no Union), so the
+	### the player's own state, not to an observer: a line for each
+	### organization the government may ask for a local (a type of
+	### private_actors_config.LC_REQUEST_ARCHETYPES: the Union, the Reform
+	### leagues), one a movement actor's row on the country's te_pa_ma_rows,
+	### so the player chooses which organization opens it: a country may hold
+	### several Reform leagues (the interface review's I; the owner,
+	### 2026-12-11). Each line shows while its row's organization may be asked
+	### (the scripted GUI's is_shown), with the movement's icon and the
+	### organization's name, the movement's on the hover. The button greys with
+	### its reasons (IsValidTooltip); its hover prices the request, read live
+	### as a call to action, the lines at most ten times a second. The icon 28,
+	### 6, the name 236, 4, the button 236: 510. Hidden where no line could show
+	### (te_pa_lc_rq_any_sgui: a country with no such organization), so the
 	### card's foot keeps no empty gap (the second review's I).
 	type te_state_pa_lc = flowcontainer {
-		visible = "[And( And( Not( GetMetaPlayer.IsObserver ), ObjectsEqual( State.GetOwner, GetPlayer.Self ) ), Or( GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+		visible = "[And( And( Not( GetMetaPlayer.IsObserver ), ObjectsEqual( State.GetOwner, GetPlayer.Self ) ), GetScriptedGui('te_pa_lc_rq_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).End ) )]"
+		datamodel = "[GetPlayer.MakeScope.GetList('te_pa_ma_rows')]"
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 4
 		minimumsize = { 510 -1 }
 		max_update_rate = 10
 
-		te_state_pa_lc_line = {
-			visible = "[GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-			blockoverride "lc_who" {
-				text = "te_state_pa_lc_who_1"
-			}
-			blockoverride "lc_button" {
-				enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				tooltip = "te_state_pa_lc_btn_1_tt"
-			}
-		}
-		te_state_pa_lc_line = {
-			visible = "[GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-			blockoverride "lc_who" {
-				text = "te_state_pa_lc_who_4"
-			}
-			blockoverride "lc_button" {
-				enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-				onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-				tooltip = "te_state_pa_lc_btn_4_tt"
+		item = {
+			te_state_pa_lc_line = {
+				datacontext = "[Scope.GetScriptContainer]"
 			}
 		}
 	}
 
 	type te_state_pa_lc_line = flowcontainer {
+		visible = "[GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 		direction = horizontal
 		ignoreinvisible = yes
 
@@ -1289,9 +1355,10 @@ types te_state_panel_widget_types
 			size = { 28 28 }
 
 			icon = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
 				size = { 26 26 }
 				parentanchor = center
-				texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+				texture = "[PoliticalMovement.GetTexture]"
 			}
 		}
 		widget = {
@@ -1302,14 +1369,16 @@ types te_state_panel_widget_types
 			align = left|vcenter|nobaseline
 			using = te_pa_fontsize_row
 			elide = right
+			text = "te_state_pa_lc_who"
 			tooltip = "te_state_pa_lc_who_tt"
-			block "lc_who" {}
 		}
 		widget = {
 			size = { 4 28 }
 		}
 		te_pa_action_button = {
-			block "lc_button" {}
+			enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_state_pa_lc_btn_tt"
 			blockoverride "action_text" {
 				text = "te_state_pa_lc_btn"
 			}
@@ -1658,7 +1727,7 @@ types te_state_panel_widget_types
 				icon = {
 					size = { 26 26 }
 					parentanchor = center
-					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ) ) ) )]"
+					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)10' ) ) ) ) ) )]"
 					texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				}
 				### An organization's local (9): the organization's chip, as on
@@ -1668,6 +1737,14 @@ types te_state_panel_widget_types
 					parentanchor = center
 					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' )]"
 					texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+				}
+				### A criminal network's rackets (10): the cell's chip, as for
+				### an Unlocated holding.
+				icon = {
+					size = { 26 26 }
+					parentanchor = center
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)10' )]"
+					texture = "gfx/interface/icons/private_actors_icons/ohold_cell.dds"
 				}
 			}
 			widget = {
@@ -1816,8 +1893,10 @@ types te_state_panel_widget_types
 				size = { 34 22 }
 			}
 			te_pa_page_kv = {
+				### A laboratory's throughput is a country modifier's: its
+				### hover says so, once, rather than a line under every lab.
 				blockoverride "kv_tooltip" {
-					tooltip = "te_pa_k_v1_tt"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)5' ), 'te_pa_k_v1_lab_tt', 'te_pa_k_v1_tt' )]"
 				}
 				blockoverride "kv_label" {
 					text = "[ScriptContainer.GetCustom('te_pa_k_v1_label')]"
@@ -1832,7 +1911,7 @@ types te_state_panel_widget_types
 			te_pa_page_kv = {
 				visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v2'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ) )]"
 				blockoverride "kv_tooltip" {
-					tooltip = "te_pa_k_v2_tt"
+					tooltip = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)5' ), 'te_pa_k_v2_lab_tt', 'te_pa_k_v2_tt' )]"
 				}
 				blockoverride "kv_label" {
 					text = "[ScriptContainer.GetCustom('te_pa_k_v2_label')]"
@@ -1894,27 +1973,6 @@ types te_state_panel_widget_types
 				blockoverride "kv_value" {
 					text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), 'te_pa_k_cost_no_basis', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)1' ), 'te_pa_k_cost_unpaid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_cost'), '(CFixedPoint)0' ), 'te_pa_k_cost_value', 'te_pa_aw_cn_pay_none' ) ) )]"
 				}
-			}
-		}
-
-		### The laboratory's throughput is a country modifier's.
-		flowcontainer = {
-			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)5' )]"
-			direction = horizontal
-
-			widget = {
-				size = { 34 22 }
-			}
-			textbox = {
-				autoresize = yes
-				multiline = yes
-				minimumsize = { 476 -1 }
-				maximumsize = { 476 -1 }
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				default_format = "#lore"
-				text = "te_pa_k_lab_note"
-				tooltip = "te_pa_k_lab_note_tt"
 			}
 		}
 
@@ -2169,8 +2227,9 @@ types te_state_panel_widget_types
 		}
 
 		# Comfort: what local_climate_discomfort or local_climate_amenity applies, from the last yearly refresh.
-		# One of four rows shows: the red cost, the green bonus of a mild winter (spec § 12), None when the
-		# climate does neither, or Pending before the first monthly application.
+		# One of three rows shows: the red cost, the green bonus of a mild winter (spec § 12), or Pending before
+		# the first monthly application. Where the climate does neither, no row shows and the tile's hover says
+		# None (owner's brief, 2026-12-13: a None row only lengthened the tile).
 		te_state_tile_row = {
 			blockoverride "row_visible" {
 				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5'))]"
@@ -2203,21 +2262,6 @@ types te_state_panel_widget_types
 
 		te_state_tile_row = {
 			blockoverride "row_visible" {
-				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')), And(Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5'))))]"
-			}
-			blockoverride "row_tooltip" {
-				tooltip = "te_state_climate_comfort_none_tt"
-			}
-			blockoverride "row_label" {
-				text = "TE_STATE_CLIMATE_ROW_COMFORT"
-			}
-			blockoverride "row_value" {
-				text = "te_state_climate_comfort_none"
-			}
-		}
-
-		te_state_tile_row = {
-			blockoverride "row_visible" {
 				visible = "[And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')))]"
 			}
 			blockoverride "row_tooltip" {
@@ -2228,6 +2272,54 @@ types te_state_panel_widget_types
 			}
 			blockoverride "row_value" {
 				text = "te_state_climate_pending"
+			}
+		}
+
+		# Harshness (plan 2026-12-09, Task 4): what local_climate_works, _farming and _heat_stress apply, from the
+		# last refresh. Each shows only past its modifier's gate, a red figure; under it the tile's hover says
+		# None (TE_STATE_CLIMATE_TT). All three wait for the state's first Harshness refresh.
+		te_state_tile_row = {
+			blockoverride "row_visible" {
+				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5'))]"
+			}
+			blockoverride "row_tooltip" {
+				tooltip = "te_state_climate_works_tt"
+			}
+			blockoverride "row_label" {
+				text = "TE_STATE_CLIMATE_ROW_WORKS"
+			}
+			blockoverride "row_value" {
+				text = "te_state_climate_works_value"
+			}
+		}
+
+		te_state_tile_row = {
+			blockoverride "row_visible" {
+				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5'))]"
+			}
+			blockoverride "row_tooltip" {
+				tooltip = "te_state_climate_farm_tt"
+			}
+			blockoverride "row_label" {
+				text = "TE_STATE_CLIMATE_ROW_FARM"
+			}
+			blockoverride "row_value" {
+				text = "te_state_climate_farm_value"
+			}
+		}
+
+		te_state_tile_row = {
+			blockoverride "row_visible" {
+				visible = "[And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_stress_now'), '(CFixedPoint)0.35'))]"
+			}
+			blockoverride "row_tooltip" {
+				tooltip = "te_state_climate_heat_stress_tt"
+			}
+			blockoverride "row_label" {
+				text = "TE_STATE_CLIMATE_ROW_HEAT_STRESS"
+			}
+			blockoverride "row_value" {
+				text = "te_state_climate_heat_stress_value"
 			}
 		}
 		te_state_tile_line = {
@@ -2301,6 +2393,69 @@ types te_state_panel_widget_types
 		}
 	}
 
+	### REGIONAL BLOC (Private Actors, § Regional Blocs)
+	###
+	### The Regional Bloc tile's rows: the bloc the state belongs to, then
+	### the state modifiers the blocs and Regional Diversity give it, each with
+	### its own tooltip. The tile shows while the state is in a bloc or carries
+	### any of them (gui_state_rb_tile_shown), and both modifier rows in
+	### states_panel.gui leave the same ones out
+	### (test_hidden_state_modifiers.py's SHOWN_ON_THE_RB_TILE_NAMES): a new
+	### bloc modifier on a state goes in this list, in the rows' filter and in
+	### gui_state_rb_modifier_count. The bloc's name is read only behind
+	### te_rb_gui_st_in_bloc, so a state in no bloc reads no missing variable.
+	type te_state_rb_tile = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		### The bloc's name (te_state_rb_name, te_pa_custom_loc.txt, from the
+		### monthly copies te_rb_st_name_copy writes on each member), its seat
+		### on hover.
+		te_state_tile_line = {
+			visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_rb_gui_st_in_bloc'), '(CFixedPoint)0')]"
+			text = "TE_STATE_RB_NAME"
+			tooltip = "TE_STATE_RB_SEAT_TT"
+		}
+
+		te_state_tile_line = {
+			visible = "[Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_rb_gui_st_in_bloc'), '(CFixedPoint)0'))]"
+			text = "TE_STATE_RB_NO_BLOC"
+		}
+
+		### Names wrap rather than elide (rule 3), as the Dynastic Wealth
+		### tile's do: 20 + 4 + 146, the text column.
+		flowcontainer = {
+			datamodel = "[State.GetTimedModifiers]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			item = {
+				flowcontainer = {
+					visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dev_board')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_com_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_dev_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_gar_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_fiscal_compact')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_lb_rcl_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_member_relief')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_noncompliance')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_outlier')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_fis_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_sez_states')), EqualTo_string(TimedModifier.GetName, Localize('te_rb_state_guard')))))))))))))]"
+					spacing = 4
+					tooltip = "[TimedModifier.GetTooltip]"
+
+					icon = {
+						texture = "[TimedModifier.GetIcon]"
+						size = { 20 20 }
+						parentanchor = vcenter
+					}
+					textbox = {
+						text = "[TimedModifier.GetName]"
+						autoresize = yes
+						multiline = yes
+						maximumsize = { 146 -1 }
+						align = nobaseline
+						parentanchor = vcenter
+						using = fontsize_medium
+					}
+				}
+			}
+		}
+	}
+
 	### THE MOD'S TILES ON THE OVERVIEW
 	###
 	### After vanilla's whole Overview (its status grid with the state's traits,
@@ -2311,16 +2466,16 @@ types te_state_panel_widget_types
 	### a two-line tile beside a seven-line one with a hole under it. The engine
 	### has no layout that packs; two flows are the nearest.
 	###
-	### Each column opens with its always-shown tile, so Arable Land and Local
-	### Climate stand at the same place in every state, then the tiles that show
-	### only in some states, most often acted on first. Left: the land and what
-	### can be built on it (farmland, inheritance of land, seabed, the orbital
-	### slots, a UN mission's ground). Right: the people and the networks they
-	### live in (climate and crowding both move migration pull, the power grid,
-	### homelands). The split keeps the columns within one short tile of each
-	### other in the common states; the heights per state are in the pull
-	### request (gui/state-tiles). Each column is fixed at 260, so the right one
-	### keeps its x whatever the left shows.
+	### The split (owner's brief, 2026-12-13): the left column opens with the
+	### two tiles every state shows, Local Climate and Arable Land, then
+	### Dynastic Wealth and the tiles of later eras (the seabed, the orbital
+	### slots, a UN mission's ground); the right holds the four that show in
+	### many states, Regional Bloc, Power Grid, Migration Crowding and Homeland
+	### Dynamics. Before it the left held two short always-shown tiles beside
+	### five on the right, and a hole the height of three tiles stood under the
+	### left. Each column is fixed at 260, so the right one keeps its x
+	### whatever the left shows. The Overview ends here: the tall cards are on
+	### the Local Affairs tab (te_state_local_affairs_content).
 	type te_state_tiles = flowcontainer {
 		parentanchor = hcenter
 		margin = { 10 0 }
@@ -2333,7 +2488,29 @@ types te_state_panel_widget_types
 			spacing = 10
 			minimumsize = { 260 -1 }
 
-			### ARABLE LAND: always shown, so it heads the left column.
+			### LOCAL CLIMATE: the climate where most of the state's people live
+			### (te_state_climate_tile, above). Always shown, so it heads the
+			### left column.
+			te_state_tile = {
+				tooltip = "TE_STATE_CLIMATE_TT"
+
+				blockoverride "texture" {
+					texture = "gfx/interface/icons/state_status_icons/local_climate.dds"
+				}
+
+				blockoverride "name" {
+					text = "TE_STATE_CLIMATE_STATUS"
+				}
+
+				blockoverride "rows" {
+					te_state_climate_tile = {}
+				}
+
+				### Farming Harshness in the Map Room (te_map_widgets.gui).
+				te_jmap_climate_map_button = {}
+			}
+
+			### ARABLE LAND: always shown, under Local Climate.
 			te_state_tile = {
 				tooltip = "TE_STATE_ARABLE_TT"
 
@@ -2383,6 +2560,7 @@ types te_state_panel_widget_types
 			### (where the plan first put this list) is gone, so the list lives
 			### here. Its rows: te_state_wealth_tile, above. Under Arable Land, as
 			### most of what it lists is about how farmland passes to heirs.
+			### Its map: Dynastic Wealth in the Map Room.
 			te_state_tile = {
 				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('gui_state_wealth_modifier_count'), '(CFixedPoint)0')]"
 				tooltip = "TE_STATE_WEALTH_TT"
@@ -2397,6 +2575,15 @@ types te_state_panel_widget_types
 
 				blockoverride "rows" {
 					te_state_wealth_tile = {}
+				}
+
+				te_state_tile_map_button = {
+					blockoverride "map_tooltip" {
+						tooltip = "te_jmap_tile_wealth_tt"
+					}
+					blockoverride "map_pick" {
+						onclick = "[GetScriptedGui('te_jmap_pick_dynastic_wealth_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					}
 				}
 			}
 
@@ -2567,45 +2754,6 @@ types te_state_panel_widget_types
 				}
 			}
 
-			### ANTIMATTER FACILITY POINTS: the country's Antimatter Facility slots,
-			### shown only in a state that holds the Facility, an Antimatter Engine or
-			### a Warhead Plant (te_state_antimatter_tile_shown), as the solar tile.
-			te_state_tile = {
-				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_state_antimatter_tile_shown'), '(CFixedPoint)0')]"
-				tooltip = "TE_STATE_ANTIMATTER_TT"
-
-				blockoverride "texture" {
-					texture = "gfx/interface/icons/building_icons/power_plant.dds"
-				}
-
-				blockoverride "name" {
-					text = "TE_STATE_ANTIMATTER_STATUS"
-				}
-
-				blockoverride "rows" {
-					te_state_tile_row = {
-						blockoverride "row_label" {
-							text = "TE_STATE_POINTS_ROW_AVAILABLE"
-						}
-						### TIMELINE EXTENDED: a figure by its sign (TE_STATE_ANTIMATTER_AVAILABLE). The slots
-						### are a sum of fractions (a part-staffed level gives part of its
-						### slots), and "|0" printed a remainder of -0.2 as a green "-0".
-						blockoverride "row_value" {
-							text = "TE_STATE_ANTIMATTER_AVAILABLE"
-						}
-					}
-
-					te_state_tile_row = {
-						blockoverride "row_label" {
-							text = "TE_STATE_POINTS_ROW_GENERATED"
-						}
-						blockoverride "row_value" {
-							raw_text = "#v [State.GetOwner.MakeScope.ScriptValue('antimatter_total_generated_points')|0]#!"
-						}
-					}
-				}
-			}
-
 			### UN MISSION (UN redesign phase 6; phase 7 added the electoral
 			### kind and the Standing UN Force's line in the tooltip)
 			### One tile while an active UN mission works in this state: its
@@ -2678,84 +2826,46 @@ types te_state_panel_widget_types
 			spacing = 10
 			minimumsize = { 260 -1 }
 
-			### LOCAL CLIMATE: the climate where most of the state's people live
-			### (te_state_climate_tile, above). Always shown, so it heads the
-			### right column, level with Arable Land.
+			### REGIONAL BLOC (Private Actors, § Regional Blocs): the state's
+			### bloc and what the blocs and Regional Diversity do to the state,
+			### while it is in one or carries one of their modifiers
+			### (gui_state_rb_tile_shown). Its rows: te_state_rb_tile, above.
+			### Both modifier rows leave them out, as this tile lists them. It
+			### heads the right column (owner's brief, 2026-12-13); in its
+			### header, the Regional Blocs map and, on our own member state, the
+			### arrow to the bloc's page in the Private Actors window.
 			te_state_tile = {
-				tooltip = "TE_STATE_CLIMATE_TT"
-
+				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('gui_state_rb_tile_shown'), '(CFixedPoint)0')]"
+				tooltip = "TE_STATE_RB_TT"
 				blockoverride "texture" {
-					texture = "gfx/interface/icons/state_status_icons/local_climate.dds"
+					texture = "gfx/interface/icons/law_icons/law_federal_system.dds"
 				}
-
 				blockoverride "name" {
-					text = "TE_STATE_CLIMATE_STATUS"
+					text = "TE_STATE_RB_STATUS"
 				}
-
 				blockoverride "rows" {
-					te_state_climate_tile = {}
-				}
-			}
-
-			### MIGRATION CROWDING: under Local Climate, as both move the
-			### state's migration pull.
-			te_state_tile = {
-				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('migration_crowding_mult'), '(CFixedPoint)0')]"
-				tooltip = "TE_STATE_CROWDING_TT"
-
-				blockoverride "texture" {
-					texture = "gfx/interface/icons/generic_icons/population.dds"
+					te_state_rb_tile = {}
 				}
 
-				blockoverride "name" {
-					text = "TE_STATE_CROWDING_STATUS"
+				te_state_tile_map_button = {
+					blockoverride "map_tooltip" {
+						tooltip = "te_jmap_rb_button_tt"
+					}
+					blockoverride "map_pick" {
+						onclick = "[GetScriptedGui('te_jmap_pick_regional_blocs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					}
 				}
-
-				blockoverride "rows" {
-					te_state_tile_row = {
-						blockoverride "row_label" {
-							text = "TE_STATE_CROWDING_ROW_POP"
-						}
-						blockoverride "row_value" {
-							raw_text = "#v [State.GetPopulationSize|Kv]#!"
-						}
-					}
-
-					te_state_tile_row = {
-						blockoverride "row_label" {
-							text = "TE_STATE_CROWDING_ROW_THRESHOLD"
-						}
-						blockoverride "row_value" {
-							raw_text = "#v [State.MakeScope.ScriptValue('migration_crowding_threshold_pop')|Kv]#!"
-						}
-					}
-
-					te_state_tile_row = {
-						blockoverride "row_label" {
-							text = "TE_STATE_CROWDING_ROW_RATIO"
-						}
-						blockoverride "row_value" {
-							raw_text = "#v [State.MakeScope.ScriptValue('migration_crowding_ratio')|%0]#!"
-						}
-					}
-
-					### The ratio against the 10x knee; full from the knee on.
-					te_state_tile_bar = {
-						blockoverride "bar_value" {
-							value = "[FixedPointToFloat(State.MakeScope.ScriptValue('migration_crowding_fill_pct'))]"
-						}
-						blockoverride "bar_color" {
-							color = { 0.82 0.38 0.34 1.0 }
-						}
-					}
-
-					te_state_tile_row = {
-						blockoverride "row_label" {
-							text = "TE_STATE_CROWDING_ROW_PULL"
-						}
-						blockoverride "row_value" {
-							raw_text = "#R -[State.MakeScope.ScriptValue('migration_crowding_pull_pct')|%0]#!"
-						}
+				### The bloc's page: the window's focus key for a bloc,
+				### 'te_pa_ca:' and its seat's name (gui/te_pa_ca.gui), the seat
+				### read from the member state's te_rb_anchor_st.
+				te_state_tile_goto = {
+					visible = "[And( Not( GetMetaPlayer.IsObserver ), And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), GreaterThan_CFixedPoint( State.MakeScope.ScriptValue('te_rb_gui_st_in_bloc'), '(CFixedPoint)0' ) ) )]"
+					blockoverride "goto" {
+						tooltip = "te_state_rb_open_tt"
+						onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+						onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', State.MakeScope.Var('te_rb_anchor_st').GetState.GetNameNoFormatting ) )]"
+						onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
+						onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 					}
 				}
 			}
@@ -2765,7 +2875,9 @@ types te_state_panel_widget_types
 			### the Electricity it moves a week, its grid's size, its undersea
 			### cable's links and the owner's transmission efficiency; the
 			### tile's hover explains them and gives the grid's supply against
-			### its demand.
+			### its demand. In its header, the Power Grids map and, on our own
+			### station, the arrow to the Power Grids tab (as the station
+			### building's View Power Grids does).
 			te_state_tile = {
 				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_grid_tile_shown'), '(CFixedPoint)0')]"
 				tooltip = "TE_STATE_GRID_TT"
@@ -2905,6 +3017,95 @@ types te_state_panel_widget_types
 						}
 					}
 				}
+
+				te_state_tile_map_button = {
+					blockoverride "map_tooltip" {
+						tooltip = "te_jmap_grid_button_tt"
+					}
+					blockoverride "map_pick" {
+						onclick = "[GetScriptedGui('te_jmap_pick_power_grids_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					}
+				}
+				te_state_tile_goto = {
+					visible = "[And( Not( GetMetaPlayer.IsObserver ), And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), GetScriptedGui('te_window_power_grids_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+					blockoverride "goto" {
+						tooltip = "te_state_grid_open_tab_tt"
+						onclick = "[GetVariableSystem.Set('te_systems_window_tab', 'power_grids')]"
+						onclick = "[GetVariableSystem.Set('com_open_window', 'te_systems_window')]"
+					}
+				}
+			}
+
+			### MIGRATION CROWDING: under Power Grid. Its map: Crowding in the
+			### Map Room.
+			te_state_tile = {
+				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('migration_crowding_mult'), '(CFixedPoint)0')]"
+				tooltip = "TE_STATE_CROWDING_TT"
+
+				blockoverride "texture" {
+					texture = "gfx/interface/icons/generic_icons/population.dds"
+				}
+
+				blockoverride "name" {
+					text = "TE_STATE_CROWDING_STATUS"
+				}
+
+				blockoverride "rows" {
+					te_state_tile_row = {
+						blockoverride "row_label" {
+							text = "TE_STATE_CROWDING_ROW_POP"
+						}
+						blockoverride "row_value" {
+							raw_text = "#v [State.GetPopulationSize|Kv]#!"
+						}
+					}
+
+					te_state_tile_row = {
+						blockoverride "row_label" {
+							text = "TE_STATE_CROWDING_ROW_THRESHOLD"
+						}
+						blockoverride "row_value" {
+							raw_text = "#v [State.MakeScope.ScriptValue('migration_crowding_threshold_pop')|Kv]#!"
+						}
+					}
+
+					te_state_tile_row = {
+						blockoverride "row_label" {
+							text = "TE_STATE_CROWDING_ROW_RATIO"
+						}
+						blockoverride "row_value" {
+							raw_text = "#v [State.MakeScope.ScriptValue('migration_crowding_ratio')|%0]#!"
+						}
+					}
+
+					### The ratio against the 10x knee; full from the knee on.
+					te_state_tile_bar = {
+						blockoverride "bar_value" {
+							value = "[FixedPointToFloat(State.MakeScope.ScriptValue('migration_crowding_fill_pct'))]"
+						}
+						blockoverride "bar_color" {
+							color = { 0.82 0.38 0.34 1.0 }
+						}
+					}
+
+					te_state_tile_row = {
+						blockoverride "row_label" {
+							text = "TE_STATE_CROWDING_ROW_PULL"
+						}
+						blockoverride "row_value" {
+							raw_text = "#R -[State.MakeScope.ScriptValue('migration_crowding_pull_pct')|%0]#!"
+						}
+					}
+				}
+
+				te_state_tile_map_button = {
+					blockoverride "map_tooltip" {
+						tooltip = "te_jmap_tile_crowding_tt"
+					}
+					blockoverride "map_pick" {
+						onclick = "[GetScriptedGui('te_jmap_pick_crowding_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					}
+				}
 			}
 
 			### HOMELAND DYNAMICS — shown only where a homeland can change
@@ -2925,6 +3126,203 @@ types te_state_panel_widget_types
 				blockoverride "rows" {
 					te_state_homeland_tracks = {}
 				}
+			}
+		}
+	}
+
+	### LOCAL AFFAIRS: the state view's sixth tab (owner's brief, 2026-12-13;
+	### states_panel.gui mounts it on InformationPanel.IsTabSelected('te_local_affairs')).
+	### The Overview used to end with four tall full-width cards under the
+	### tiles; they are here, each under a header of vanilla's collapsible
+	### section_header_button (te_la_header: the one chevron, one line with a
+	### summary at its right), folded until opened. Each fold is a client-side
+	### flag named for its default (gui_style_guide.md rule 7: te_la_*_open,
+	### unset is folded), so a fold opened stays open from state to state.
+	### Order: Private Actors (where the player acts), Grand Monuments (the
+	### monument, its construction site and Also Standing Here), Trophies on
+	### Display, Tourism. Each section shows only while its card would.
+	type te_la_header = section_header_button {
+		blockoverride "layout" {
+			parentanchor = hcenter
+			size = { 530 38 }
+		}
+	}
+
+	### A fold inside a Local Affairs card, at the card's inner 510: vanilla's
+	### section header at the row's font, as the Private Actors window's
+	### te_pa_list_header is at its 480.
+	type te_la_sub_header = section_header_button {
+		blockoverride "layout" {
+			size = { 510 30 }
+		}
+		blockoverride "fontsize" {
+			using = te_pa_fontsize_row
+		}
+		blockoverride "arrow_size" {
+			size = { 20 20 }
+		}
+		blockoverride "left_textbox_margin_left" {
+			margin_left = 32
+		}
+	}
+
+	### One Local Affairs section: its header, then its cards while open. The
+	### instance gives visible, the header's blocks and "section_body".
+	type te_la_section = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		block "section_header" {}
+
+		flowcontainer = {
+			direction = vertical
+			parentanchor = hcenter
+			ignoreinvisible = yes
+			block "section_open" {}
+
+			block "section_body" {}
+		}
+	}
+
+	type te_state_local_affairs_content = flowcontainer {
+		ignoreinvisible = yes
+		direction = vertical
+		using = default_list_position
+		spacing = 10
+		margin_top = 10
+		margin_bottom = 10
+
+		### PRIVATE ACTORS: while the rule is on and the state holds a line,
+		### or the player may ask a firm or an organization for something here.
+		te_la_section = {
+			visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( Not( GetMetaPlayer.IsObserver ), Or( GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).End ) ) ) ) )]"
+			blockoverride "section_header" {
+				te_la_header = {
+					tooltip = "te_state_pa_card_title_tt"
+					blockoverride "left_text" {
+						text = "te_state_pa_card_title"
+					}
+					blockoverride "right_text" {
+						section_header_right_text = {
+							text = "te_la_pa_summary"
+						}
+					}
+					blockoverride "onclick" {
+						onclick = "[GetVariableSystem.Toggle('te_la_pa_open')]"
+					}
+					blockoverride "onclick_showmore" {
+						visible = "[Not( GetVariableSystem.Exists('te_la_pa_open') )]"
+					}
+					blockoverride "onclick_showless" {
+						visible = "[GetVariableSystem.Exists('te_la_pa_open')]"
+					}
+				}
+			}
+			blockoverride "section_open" {
+				visible = "[GetVariableSystem.Exists('te_la_pa_open')]"
+			}
+			blockoverride "section_body" {
+				te_state_pa_card = {}
+			}
+		}
+
+		### GRAND MONUMENTS: while one stands here or is being built.
+		te_la_section = {
+			visible = "[Or( NotEqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_status_code'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_state_disp_site'), '(CFixedPoint)1' ) )]"
+			blockoverride "section_header" {
+				te_la_header = {
+					tooltip = "te_la_gm_header_tt"
+					blockoverride "left_text" {
+						text = "te_la_gm_header"
+					}
+					blockoverride "right_text" {
+						section_header_right_text = {
+							text = "te_la_gm_summary"
+						}
+					}
+					blockoverride "onclick" {
+						onclick = "[GetVariableSystem.Toggle('te_la_gm_open')]"
+					}
+					blockoverride "onclick_showmore" {
+						visible = "[Not( GetVariableSystem.Exists('te_la_gm_open') )]"
+					}
+					blockoverride "onclick_showless" {
+						visible = "[GetVariableSystem.Exists('te_la_gm_open')]"
+					}
+				}
+			}
+			blockoverride "section_open" {
+				visible = "[GetVariableSystem.Exists('te_la_gm_open')]"
+			}
+			blockoverride "section_body" {
+				te_state_gm_card = {}
+				te_state_gm_site_card = {}
+			}
+		}
+
+		### TROPHIES ON DISPLAY: while trophies stand here.
+		te_la_section = {
+			visible = "[NotEqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_state_tr_disp_here'), '(CFixedPoint)0' )]"
+			blockoverride "section_header" {
+				te_la_header = {
+					tooltip = "gm_state_tr_header_tt"
+					blockoverride "left_text" {
+						text = "gm_state_tr_header"
+					}
+					blockoverride "right_text" {
+						section_header_right_text = {
+							text = "te_la_tr_summary"
+						}
+					}
+					blockoverride "onclick" {
+						onclick = "[GetVariableSystem.Toggle('te_la_tr_open')]"
+					}
+					blockoverride "onclick_showmore" {
+						visible = "[Not( GetVariableSystem.Exists('te_la_tr_open') )]"
+					}
+					blockoverride "onclick_showless" {
+						visible = "[GetVariableSystem.Exists('te_la_tr_open')]"
+					}
+				}
+			}
+			blockoverride "section_open" {
+				visible = "[GetVariableSystem.Exists('te_la_tr_open')]"
+			}
+			blockoverride "section_body" {
+				te_state_gm_trophy_card = {}
+			}
+		}
+
+		### TOURISM: in every state.
+		te_la_section = {
+			blockoverride "section_header" {
+				te_la_header = {
+					tooltip = "te_la_tour_header_tt"
+					blockoverride "left_text" {
+						text = "te_la_tour_header"
+					}
+					blockoverride "right_text" {
+						section_header_right_text = {
+							text = "te_la_tour_summary"
+						}
+					}
+					blockoverride "onclick" {
+						onclick = "[GetVariableSystem.Toggle('te_la_tour_open')]"
+					}
+					blockoverride "onclick_showmore" {
+						visible = "[Not( GetVariableSystem.Exists('te_la_tour_open') )]"
+					}
+					blockoverride "onclick_showless" {
+						visible = "[GetVariableSystem.Exists('te_la_tour_open')]"
+					}
+				}
+			}
+			blockoverride "section_open" {
+				visible = "[GetVariableSystem.Exists('te_la_tour_open')]"
+			}
+			blockoverride "section_body" {
+				te_state_tourism_card = {}
 			}
 		}
 	}

@@ -95,7 +95,63 @@ te_debug_covert.2 = { # REVIEWED 2026-09-18: console-only test event (`event te_
 				covert_action_valid_target = yes
 			}
 		}
-		te_debug_covert_seed_phases = yes
+		# Four operations against the same target, spanning every phase (two land in
+		# fully operational), each one month short of its next boundary so the
+		# countdown can be watched tipping over.
+		#   industrial espionage   month 5   preparatory, 1 month to establishing
+		#   influence campaign     month 11  establishing, 1 month to fully operational
+		#   military espionage     month 14  fully operational
+		#   destabilization        month 14  fully operational, severe tier — the only
+		#                           plant that can trigger the third-party blowback
+		#                           when caught, so that branch is reachable from
+		#                           the console without hand-building a save
+		# Scope: country
+		if = {
+			limit = { NOT = { has_variable = iw_funding_level } }
+			te_debug_covert_set_funding = { LEVEL = 2 }
+		}
+		else_if = {
+			limit = { var:iw_funding_level < 1 }
+			te_debug_covert_set_funding = { LEVEL = 2 }
+		}
+		random_country = {
+			limit = {
+				NOT = { this = ROOT }
+				covert_action_valid_target = yes
+			}
+			save_scope_as = te_debug_covert_target
+		}
+		if = {
+			limit = { exists = scope:te_debug_covert_target }
+			te_debug_covert_plant_op = {
+				TYPE = industrial_espionage
+				ACTION = covert_industrial_espionage_action
+				DEFENSE_MOD = country_covert_defense_economic_add
+				CODE = 4
+				MONTHS = 5
+			}
+			te_debug_covert_plant_op = {
+				TYPE = influence_campaign
+				ACTION = covert_influence_campaign_action
+				DEFENSE_MOD = country_covert_defense_ideological_add
+				CODE = 6
+				MONTHS = 11
+			}
+			te_debug_covert_plant_op = {
+				TYPE = military_espionage
+				ACTION = covert_military_espionage_action
+				DEFENSE_MOD = country_covert_defense_military_add
+				CODE = 5
+				MONTHS = 14
+			}
+			te_debug_covert_plant_op = {
+				TYPE = destabilization
+				ACTION = covert_destabilization_action
+				DEFENSE_MOD = country_covert_defense_ideological_add
+				CODE = 8
+				MONTHS = 14
+			}
+		}
 	}
 
 	# ---- Force the detection roll to land on one running operation, through the
@@ -105,7 +161,21 @@ te_debug_covert.2 = { # REVIEWED 2026-09-18: console-only test event (`event te_
 	option = {
 		name = te_debug_covert.2.b
 		trigger = { covert_operations_active >= 1 }
-		te_debug_covert_force_detection = yes
+		# Make the detection roll land on one specific operation: pin a random running
+		# operation's iw_detect to 100 and run the shipping roll effect, so the roll,
+		# the temporary-list pick and the scope hand-off to covert_warfare.1 are all
+		# exercised. The next monthly sync restores the honest figure. A hostile one:
+		# the roll never rolls Counterintelligence Support.
+		# Scope: country
+		if = {
+			limit = { has_variable_list = iw_ops }
+			random_in_list = {
+				variable = iw_ops
+				limit = { covert_op_is_hostile = yes }
+				set_variable = { name = iw_detect value = 100 }
+			}
+			covert_ops_roll_detection_all = yes
+		}
 	}
 
 	# ---- The cascade: drop funding to 0 with operations running, so every
@@ -119,14 +189,34 @@ te_debug_covert.2 = { # REVIEWED 2026-09-18: console-only test event (`event te_
 	option = {
 		name = te_debug_covert.2.e
 		trigger = { covert_operations_active >= 1 }
-		te_debug_covert_age_year = yes
+		# Age every running operation by a year and restate its phase.
+		# Scope: country
+		if = {
+			limit = { has_variable_list = iw_ops }
+			every_in_list = {
+				variable = iw_ops
+				change_variable = { name = iw_duration add = 12 }
+				covert_op_refresh_phase = yes
+			}
+		}
 	}
 
 	# ---- Close the old-save window on demand: re-derive iw_phase for every
 	#      container, which is what the first monthly pulse after loading does.
 	option = {
 		name = te_debug_covert.2.g
-		te_debug_covert_refresh_display = yes
+		# Re-derive every container's display state, which is what the first monthly
+		# pulse after loading an older save does. Use it to close the window in which
+		# covert_ops_phase_ready_sgui hides the phase lines.
+		# Scope: country
+		covert_ops_sync_all = yes
+		if = {
+			limit = { has_variable_list = iw_ops }
+			every_in_list = {
+				variable = iw_ops
+				covert_op_refresh_phase = yes
+			}
+		}
 	}
 
 	# ---- Max one operation's priority through the real step effect: upkeep
@@ -136,7 +226,31 @@ te_debug_covert.2 = { # REVIEWED 2026-09-18: console-only test event (`event te_
 	option = {
 		name = te_debug_covert.2.h
 		trigger = { covert_operations_active >= 1 }
-		te_debug_covert_max_priority = yes
+		# Raise one running operation to the top priority through the shipping step
+		# effect, twice — the same code the row stepper's scripted GUI runs, minus
+		# the GUI. Exercises the priority variable, upkeep and detection immediately;
+		# the scaled effect modifiers only pick up the new priority at the next
+		# monthly pulse (covert_apply_priority_change deliberately doesn't re-apply
+		# them on the click — see its own comment). Still works if the stepper's
+		# saved scope turns out not to arrive. It skips the stepper's gates
+		# (covert_possible_priority_up), so it can fill more operation slots than
+		# the country holds.
+		# The pick is held as scope:iw_debug_op and re-saved as scope:iw_op before
+		# each step: a step runs covert_refresh_funding_state -> covert_ops_sync_all,
+		# whose covert_op_refresh_detection re-saves scope:iw_op per container, so
+		# without the re-save the second step would move a different operation.
+		# Scope: country
+		if = {
+			limit = { has_variable_list = iw_ops }
+			random_in_list = {
+				variable = iw_ops
+				save_scope_as = iw_debug_op
+			}
+			scope:iw_debug_op = { save_scope_as = iw_op }
+			covert_effect_priority_up = yes
+			scope:iw_debug_op = { save_scope_as = iw_op }
+			covert_effect_priority_up = yes
+		}
 	}
 
 	# ---- Networks (slice 4): every network to full strength. Each row's
@@ -160,7 +274,11 @@ te_debug_covert.2 = { # REVIEWED 2026-09-18: console-only test event (`event te_
 		if = {
 			limit = { has_variable = te_dbg_click }
 			remove_variable = te_dbg_click
-			te_debug_covert_tick_nets = yes
+			# One month of network growth / decay without waiting for the pulse. Stand an
+			# operation down first to watch its network decay instead.
+			# Scope: country
+			covert_nets_sync = yes
+			covert_ops_sync_all = yes
 		}
 	}
 
@@ -171,7 +289,44 @@ te_debug_covert.2 = { # REVIEWED 2026-09-18: console-only test event (`event te_
 	option = {
 		name = te_debug_covert.2.k
 		trigger = { covert_operations_active >= 1 }
-		te_debug_covert_hostile_networks = { VALUE = 100 }
+		# Every country we run an operation against gets a network of 100 strength
+		# inside us (network counterintelligence), so each operation row's detection
+		# line rises at once by covert_net_catch_penalty (unless the row sits on the
+		# floor even then: at funding 5 with a full network of our own there, raw is
+		# -4 — step funding down first). Goes through the shipping covert_net_create
+		# in the target's own scope, like a retaliation seed. A target without the
+		# journal entry never ticks the network, so it neither decays nor is reaped.
+		# Then re-stages our detection.
+		# Scope: country
+		save_scope_as = te_debug_covert_victim
+		if = {
+			limit = { has_variable_list = iw_ops }
+			every_in_list = {
+				variable = iw_ops
+				# A friend we protect is not a hostile host.
+				limit = { covert_op_is_hostile = yes }
+				var:iw_target ?= {
+					if = {
+						limit = { is_country_alive = yes }
+						add_to_temporary_list = te_debug_covert_net_hosts
+					}
+				}
+			}
+			every_in_list = {
+				list = te_debug_covert_net_hosts
+				covert_net_create = { TARGET = scope:te_debug_covert_victim }
+				if = {
+					limit = { has_variable_list = iw_nets }
+					random_in_list = {
+						variable = iw_nets
+						limit = { var:iw_target ?= scope:te_debug_covert_victim }
+						set_variable = { name = iw_net_strength value = 100 }
+						covert_net_clamp = yes
+					}
+				}
+			}
+		}
+		covert_ops_sync_all = yes
 	}
 }
 
@@ -232,7 +387,99 @@ te_debug_covert.4 = { # REVIEWED 2026-09-23: console-only test event (`event te_
 	option = {
 		name = te_debug_covert.4.a
 		default_option = yes
-		te_debug_covert_seed_new_ops = yes
+		# Slice 6's four operations, each planted fully operational (month 14) so
+		# their effects land at the next monthly pulse. Each needs a target that meets
+		# its requirement_to_maintain, or the pact lapses at the next check:
+		#   regime change + cultivate assets  one valid target; a rivalry is declared
+		#                                      on it first (regime change needs one)
+		#   nuclear sabotage                   a country whose programme is funded and
+		#                                      running, if there is one
+		#   space espionage                    a country ahead of us in the space race,
+		#                                      if there is one
+		# Funding is floored at 2, like te_debug_covert.2's option a. Also sets
+		# Tradecraft to Seasoned (65), so both severe operations can be launched by
+		# hand from the diplomacy panel too.
+		# Scope: country
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = iw_funding_level }
+					var:iw_funding_level < 1
+				}
+			}
+			te_debug_covert_set_funding = { LEVEL = 2 }
+		}
+		te_debug_covert_set_tradecraft = { VALUE = 65 }
+		random_country = {
+			limit = {
+				NOT = { this = ROOT }
+				covert_action_valid_target = yes
+				NOT = { is_subject_of = ROOT }
+			}
+			save_scope_as = te_debug_covert_target
+		}
+		if = {
+			limit = { exists = scope:te_debug_covert_target }
+			if = {
+				limit = { NOT = { has_diplomatic_pact = { who = scope:te_debug_covert_target type = rivalry } } }
+				create_diplomatic_pact = {
+					country = scope:te_debug_covert_target
+					type = rivalry
+				}
+			}
+			te_debug_covert_plant_op = {
+				TYPE = regime_change
+				ACTION = covert_regime_change_action
+				DEFENSE_MOD = country_covert_defense_ideological_add
+				CODE = 9
+				MONTHS = 14
+			}
+			te_debug_covert_plant_op = {
+				TYPE = cultivate_assets
+				ACTION = covert_cultivate_assets_action
+				DEFENSE_MOD = country_covert_defense_ideological_add
+				CODE = 12
+				MONTHS = 14
+			}
+		}
+		random_country = {
+			limit = {
+				NOT = { this = ROOT }
+				covert_action_valid_target = yes
+				nuclear_program_is_proliferating = yes
+			}
+			save_scope_as = te_debug_covert_nuke_target
+		}
+		if = {
+			limit = { exists = scope:te_debug_covert_nuke_target }
+			scope:te_debug_covert_nuke_target = { save_scope_as = te_debug_covert_target }
+			te_debug_covert_plant_op = {
+				TYPE = nuclear_sabotage
+				ACTION = covert_nuclear_sabotage_action
+				DEFENSE_MOD = country_covert_defense_military_add
+				CODE = 10
+				MONTHS = 14
+			}
+		}
+		random_country = {
+			limit = {
+				NOT = { this = ROOT }
+				covert_action_valid_target = yes
+				ROOT = { covert_target_ahead_in_space = { TARGET = PREV } }
+			}
+			save_scope_as = te_debug_covert_space_target
+		}
+		if = {
+			limit = { exists = scope:te_debug_covert_space_target }
+			scope:te_debug_covert_space_target = { save_scope_as = te_debug_covert_target }
+			te_debug_covert_plant_op = {
+				TYPE = space_espionage
+				ACTION = covert_space_espionage_action
+				DEFENSE_MOD = country_covert_defense_economic_add
+				CODE = 11
+				MONTHS = 14
+			}
+		}
 	}
 
 	# ---- Tradecraft to Seasoned (65) only: the two severe operations become
@@ -290,7 +537,70 @@ te_debug_covert.5 = { # REVIEWED 2026-09-24: console-only test event (`event te_
 	option = {
 		name = te_debug_covert.5.c
 		trigger = { has_variable_list = iw_nets }
-		te_debug_covert_hostile_cultivate = yes
+		# Every network's target starts a cultivate-assets operation against us
+		# (slice 7), so a tier-2 network's "operations against us" line has something
+		# to count. Goes through te_debug_covert_plant_op in the target's own scope,
+		# like any operation it launched itself; funding is floored at 1 on the target
+		# (without touching its journal entry, which it may not have), or the pact's
+		# requirement_to_maintain ends it at the next check. Targets already running
+		# one against us are skipped (is_initiator, so our own cultivate-assets
+		# operation against them does not count). Then refreshes every network's
+		# report.
+		# Scope: country
+		save_scope_as = te_debug_covert_victim
+		if = {
+			limit = { has_variable_list = iw_nets }
+			every_in_list = {
+				variable = iw_nets
+				var:iw_target ?= {
+					if = {
+						limit = {
+							is_country_alive = yes
+							NOT = {
+								has_diplomatic_pact = {
+									who = scope:te_debug_covert_victim
+									type = covert_cultivate_assets_action
+									is_initiator = yes
+								}
+							}
+						}
+						add_to_temporary_list = te_debug_covert_hostiles
+					}
+				}
+			}
+			every_in_list = {
+				list = te_debug_covert_hostiles
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_variable = iw_funding_level }
+							var:iw_funding_level < 1
+						}
+					}
+					set_variable = { name = iw_funding_level value = 1 }
+				}
+				scope:te_debug_covert_victim = { save_scope_as = te_debug_covert_target }
+				te_debug_covert_plant_op = {
+					TYPE = cultivate_assets
+					ACTION = covert_cultivate_assets_action
+					DEFENSE_MOD = country_covert_defense_ideological_add
+					CODE = 12
+					MONTHS = 0
+				}
+			}
+		}
+		# Refresh every network's intelligence report now (slice 7), without a tick.
+		# Re-saves scope:iw_net_operator first: planting an operation from another
+		# country's scope (above) re-saves it as that country.
+		# Scope: country
+		save_scope_as = iw_net_operator
+		if = {
+			limit = { has_variable_list = iw_nets }
+			every_in_list = {
+				variable = iw_nets
+				covert_net_refresh_intel = yes
+			}
+		}
 	}
 }
 
@@ -340,25 +650,120 @@ te_debug_covert.7 = { # REVIEWED 2026-10-16: console-only test event (`event te_
 	option = {
 		name = te_debug_covert.7.a
 		default_option = yes
-		te_debug_covert_catch_foreign = yes
+		# Every country running a hostile operation against us that we don't already
+		# watch has those operations' detection set to 100 (its others to 0) and rolls
+		# at once, through the shipping roll. A player with a covert service gets
+		# covert_warfare.3 for each attacker's catch; one without, today's flow. An
+		# attacker whose exposure is already in flight rolls nothing. The detection
+		# figures are re-staged at the attacker's next sync.
+		# Scope: country (the defender)
+		save_scope_as = te_debug_covert_victim
+		every_country = {
+			limit = {
+				NOT = { this = scope:te_debug_covert_victim }
+				has_variable_list = iw_ops
+				any_in_list = {
+					variable = iw_ops
+					var:iw_target ?= scope:te_debug_covert_victim
+					covert_op_is_hostile = yes
+					NOT = { has_variable = iw_known }
+				}
+			}
+			every_in_list = {
+				variable = iw_ops
+				if = {
+					limit = {
+						var:iw_target ?= scope:te_debug_covert_victim
+						covert_op_is_hostile = yes
+						NOT = { has_variable = iw_known }
+					}
+					set_variable = { name = iw_detect value = 100 }
+				}
+				else = {
+					set_variable = { name = iw_detect value = 0 }
+				}
+			}
+			covert_ops_roll_detection_all = yes
+		}
 	}
 
 	# ---- Expose every operation we watch (as the panel's button does).
 	option = {
 		name = te_debug_covert.7.b
-		te_debug_covert_expose_watched = yes
+		# Order the exposure of every operation we watch, as the panel's Expose button
+		# does, then fire the hidden event that carries the orders out. Attackers whose
+		# exposure is already in flight wait for the monthly pass.
+		# Scope: country (the defender)
+		if = {
+			limit = { has_variable_list = iw_known_ops }
+			every_in_list = {
+				variable = iw_known_ops
+				set_variable = { name = iw_expose_ordered value = 1 }
+			}
+			trigger_event = { id = covert_warfare.4 }
+		}
 	}
 
 	# ---- Relations +60 with every country spying on us, so their catches
 	#      count as spying on a friend (the backlash).
 	option = {
 		name = te_debug_covert.7.c
-		te_debug_covert_befriend_attackers = yes
+		# Relations +60 with every country running a hostile operation against us, so
+		# a catch of theirs counts as spying on a friend (covert_is_friend: cordial
+		# with a tie, or amicable).
+		# Scope: country (the defender)
+		save_scope_as = te_debug_covert_victim
+		every_country = {
+			limit = {
+				NOT = { this = scope:te_debug_covert_victim }
+				has_variable_list = iw_ops
+				any_in_list = {
+					variable = iw_ops
+					var:iw_target ?= scope:te_debug_covert_victim
+					covert_op_is_hostile = yes
+				}
+			}
+			change_relations = { country = scope:te_debug_covert_victim value = 60 }
+		}
 	}
 
 	# ---- Start Counterintelligence Support from us on a friend.
 	option = {
 		name = te_debug_covert.7.d_opt
-		te_debug_covert_start_support = yes
+		# Start Counterintelligence Support from us on a friend that has no protector,
+		# six months in (establishing, so its defence boost applies at the next pulse).
+		# Funding is raised to 1 if it is lower, or the pact would lapse. The friend
+		# test is asked from the candidate's side: covert_is_friend's TARGET must be a
+		# scope: reference, since vanilla's alliance triggers read it inside a scope
+		# where prev is someone else.
+		# Scope: country (the protector)
+		save_scope_as = te_debug_covert_protector
+		random_country = {
+			limit = {
+				NOT = { this = scope:te_debug_covert_protector }
+				NOT = { has_variable = iw_cis_protector }
+				covert_is_friend = { TARGET = scope:te_debug_covert_protector }
+			}
+			save_scope_as = te_debug_covert_target
+		}
+		if = {
+			limit = { exists = scope:te_debug_covert_target }
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = iw_funding_level }
+						var:iw_funding_level < 1
+					}
+				}
+				te_debug_covert_set_funding = { LEVEL = 1 }
+			}
+			te_debug_covert_plant_op = {
+				TYPE = counterintel_support
+				ACTION = covert_counterintel_support_action
+				DEFENSE_MOD = country_covert_defense_ideological_add
+				CODE = 14
+				MONTHS = 6
+			}
+		}
 	}
 }

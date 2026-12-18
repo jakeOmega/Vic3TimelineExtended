@@ -14,10 +14,12 @@
 # the next closing brace (the modifier block) and logs "Failed to read key
 # reference" in debug.log; the module keeps its goods and loses its effects. Effects are percentages wherever every
 # ship that mounts the module has a proportional base; screening and detection
-# stay flat, because capitals carry 5-15 screening and escorts 140-390. The two
-# flat screening values (DEW Point Defense, Aegis Air Defense: 111) and Unmanned
-# Aerial Vehicles' +28 follow the light cruiser's 1.14.5 screening rescale
-# (270 -> 150) from their old 200 and 50 (#1625; header of extra_ship_types.txt).
+# stay flat, because capitals carry 5-15 screening and escorts 140-390. Aegis
+# Air Defense's flat 111 follows the light cruiser's 1.14.5 screening rescale
+# (270 -> 150) from its old 200 (#1625; header of extra_ship_types.txt). Since
+# 2026-12-15 (escort demand, same header) DEW Point Defense carries no
+# screening, Unmanned Aerial Vehicles gives +10% screening instead of a flat
+# +28 on every ship, and the two screening modules mount on escorts only.
 # The two vulnerability reducers are sized as a ship's share of vanilla's Torpedo
 # Nets ship: a capital with the Close-In Weapon System keeps 80% of the
 # vulnerability one with Torpedo Nets keeps, with DEW Point Defense 60%. Vanilla
@@ -157,7 +159,6 @@ utility_mod_dew_point_defense = {
 	modifier = {
 		ship_suffered_accuracy_mult = -0.35
 		ship_vulnerability_mult = -0.55
-		ship_screening_add = 111
 	}
 
 	construction_goods = {

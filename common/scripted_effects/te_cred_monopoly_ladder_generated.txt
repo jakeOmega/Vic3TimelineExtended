@@ -1966,6 +1966,7 @@ te_cred_monopoly_ladder_generated = {
 		limit = { scope:te_cred_mono_company = { is_company_type = company_type:company_yoyodyne_propulsion } }
 		te_cred_try_monopoly = { BT = building_aerospace_industry }
 		te_cred_try_monopoly = { BT = building_antimatter_engine }
+		te_cred_try_monopoly = { BT = building_antimatter_facility }
 		te_cred_try_monopoly = { BT = building_yoyodyne_propulsion_hq }
 	}
 	else_if = {

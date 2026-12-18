@@ -39,7 +39,8 @@ RATE_BLOCK = "te_cm_pop_rate"
 # Values that are computed per scope, not numbers: the pop-scope rate, the state-scope
 # Russification share (test_culture_merge_russification.py reads that one), the fervor read and
 # the state-scope community delta (test_culture_merge_lift.py runs that one).
-NON_NUMBER_BLOCKS = (RATE_BLOCK, "te_cm_russian_or_east_slavic_share", "te_cm_fervor_of_source", "te_cm_lift_delta")
+NON_NUMBER_BLOCKS = (RATE_BLOCK, "te_cm_russian_or_east_slavic_share", "te_cm_fervor_of_source", "te_cm_lift_delta",
+                     "te_cm_country_pop")
 
 
 def unwrap(value):
@@ -239,6 +240,16 @@ class TestThresholds(unittest.TestCase):
         self.assertEqual(v["te_cm_switch_share"], 0.60)
         self.assertEqual(v["te_cm_sphere_rate_factor"], 0.5)
         self.assertEqual(v["te_cm_wait_cap_years"], 20)
+
+    def test_threshold_merges_numbers_match_the_cross_family_spec(self):
+        # Section 7: start at half the roster with a quarter of each pillar, stall below 40%, and only a sphere of 30% of
+        # the roster's homeland population is a candidate (60% hold of a 50% share).
+        v = values()
+        self.assertEqual(v["te_cm_th_start_share"], 0.50)
+        self.assertEqual(v["te_cm_th_stall_share"], 0.40)
+        self.assertEqual(v["te_cm_th_pillar_share"], 0.25)
+        self.assertAlmostEqual(v["te_cm_th_reach_share"], v["te_cm_hold_open"] * v["te_cm_th_start_share"])
+        self.assertLess(v["te_cm_th_stall_share"], v["te_cm_th_start_share"])
 
     def test_plan_numbers(self):
         v = values()

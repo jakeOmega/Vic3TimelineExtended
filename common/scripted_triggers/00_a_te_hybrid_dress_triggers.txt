@@ -9,11 +9,11 @@
 # Generator: scripts/generators/assimilation_cultures_dress.py (through gen_assimilation_cultures.py);
 # docs/systems/mod_systems/assimilation_cultures.md § Dress.
 
-# te_hcg_is_hybrid (culture scope): the culture is one of the 584 hybrids. The 9
-# minted heritages are the hybrids' own. The 48 African hybrids share vanilla's
+# te_hcg_is_hybrid (culture scope): the culture is one of the 764 hybrids. The 9
+# minted heritages are the hybrids' own. The 64 African hybrids share vanilla's
 # heritage_african_diaspora with Afro-American and its kin, so behind that trait they are named.
 # A culture that is no hybrid costs 10 trait tests, and a vanilla diaspora culture
-# 48 comparisons more.
+# 64 comparisons more.
 te_hcg_is_hybrid = {
 	OR = {
 		has_discrimination_trait = heritage_hc_central_asian
@@ -76,6 +76,22 @@ te_hcg_is_hybrid = {
 				cu:hc_cm_pan_slavic_african ?= this
 				cu:hc_cm_pan_turkic_african ?= this
 				cu:hc_cm_pan_malay_african ?= this
+				cu:hc_cm_canadian_african ?= this
+				cu:hc_cm_belgian_african ?= this
+				cu:hc_cm_swiss_african ?= this
+				cu:hc_cm_indic_african ?= this
+				cu:hc_cm_latin_american_african ?= this
+				cu:hc_cm_european_african ?= this
+				cu:hc_cm_indian_african ?= this
+				cu:hc_cm_middle_eastern_african ?= this
+				cu:hc_cm_pan_american_african ?= this
+				cu:hc_cm_east_asian_african ?= this
+				cu:hc_cm_southeast_asian_african ?= this
+				cu:hc_cm_native_american_african ?= this
+				cu:hc_cm_mesoamerican_african ?= this
+				cu:hc_cm_native_south_american_african ?= this
+				cu:hc_cm_siberian_african ?= this
+				cu:hc_cm_pan_asian_african ?= this
 			}
 		}
 	}
@@ -96,6 +112,9 @@ native_american_clothes_trigger = {
 						has_discrimination_trait = language_quechuan
 						has_discrimination_trait = language_guarani
 						has_discrimination_trait = language_siouan
+						has_discrimination_trait = language_cm_native_american
+						has_discrimination_trait = language_cm_mesoamerican
+						has_discrimination_trait = language_cm_native_south_american
 					}
 					te_hcg_is_hybrid = yes
 				}
@@ -441,6 +460,10 @@ african_clothes_trigger = {
 						has_discrimination_trait = language_mande
 						has_discrimination_trait = language_manding
 						has_discrimination_trait = language_cm_east_african
+						has_discrimination_trait = language_cm_south_african
+						has_discrimination_trait = language_cm_pan_bantu
+						has_discrimination_trait = language_cm_ethiopian
+						has_discrimination_trait = language_cm_west_african
 					}
 				}
 			}
@@ -513,6 +536,7 @@ arabic_military_fez_pop_trigger = {
 								has_discrimination_trait = language_oghuz
 								has_discrimination_trait = language_persian
 								has_discrimination_trait = language_cm_pan_turkic
+								has_discrimination_trait = language_cm_middle_eastern
 							}
 							te_hcg_is_hybrid = yes
 						}
@@ -569,6 +593,7 @@ arabic_clothes_trigger = {
 							has_discrimination_trait = language_oghuz
 							has_discrimination_trait = language_persian
 							has_discrimination_trait = language_cm_pan_turkic
+							has_discrimination_trait = language_cm_middle_eastern
 						}
 						te_hcg_is_hybrid = yes
 					}
@@ -699,6 +724,12 @@ european_clothes_trigger = {
 								has_discrimination_trait = language_south_slavic
 								has_discrimination_trait = language_cm_latin
 								has_discrimination_trait = language_cm_pan_slavic
+								has_discrimination_trait = language_cm_canadian
+								has_discrimination_trait = language_cm_belgian
+								has_discrimination_trait = language_cm_swiss
+								has_discrimination_trait = language_cm_latin_american
+								has_discrimination_trait = language_cm_european
+								has_discrimination_trait = language_cm_pan_american
 							}
 						}
 					}
@@ -743,6 +774,7 @@ indian_clothes_trigger = {
 						te_hcg_is_hybrid = no
 					}
 					AND = {
+						te_hcg_is_hybrid = yes
 						OR = {
 							has_discrimination_trait = language_hindustani
 							has_discrimination_trait = language_magadhan
@@ -752,8 +784,9 @@ indian_clothes_trigger = {
 							has_discrimination_trait = language_southern_indic
 							has_discrimination_trait = language_tamil_tulu
 							has_discrimination_trait = language_western_indic
+							has_discrimination_trait = language_cm_indic
+							has_discrimination_trait = language_cm_indian
 						}
-						te_hcg_is_hybrid = yes
 					}
 				}
 			}
@@ -789,6 +822,7 @@ siamese_clothes_trigger = {
 						has_discrimination_trait = language_philippinic
 						has_discrimination_trait = language_burmic
 						has_discrimination_trait = language_cm_pan_malay
+						has_discrimination_trait = language_cm_southeast_asian
 					}
 					te_hcg_is_hybrid = yes
 				}
@@ -816,6 +850,7 @@ east_asian_clothes_pop_trigger = {
 					te_hcg_is_hybrid = no
 				}
 				AND = {
+					te_hcg_is_hybrid = yes
 					OR = {
 						has_discrimination_trait = language_hakka
 						has_discrimination_trait = language_japanese
@@ -825,8 +860,10 @@ east_asian_clothes_pop_trigger = {
 						has_discrimination_trait = language_min
 						has_discrimination_trait = language_tibetan
 						has_discrimination_trait = language_yue
+						has_discrimination_trait = language_cm_east_asian
+						has_discrimination_trait = language_cm_siberian
+						has_discrimination_trait = language_cm_pan_asian
 					}
-					te_hcg_is_hybrid = yes
 				}
 			}
 		}
@@ -875,6 +912,12 @@ european_clothes_pop_trigger = {
 						has_discrimination_trait = language_south_slavic
 						has_discrimination_trait = language_cm_latin
 						has_discrimination_trait = language_cm_pan_slavic
+						has_discrimination_trait = language_cm_canadian
+						has_discrimination_trait = language_cm_belgian
+						has_discrimination_trait = language_cm_swiss
+						has_discrimination_trait = language_cm_latin_american
+						has_discrimination_trait = language_cm_european
+						has_discrimination_trait = language_cm_pan_american
 					}
 				}
 			}
@@ -903,6 +946,7 @@ arabic_clothes_pop_trigger = {
 							has_discrimination_trait = language_oghuz
 							has_discrimination_trait = language_persian
 							has_discrimination_trait = language_cm_pan_turkic
+							has_discrimination_trait = language_cm_middle_eastern
 						}
 						te_hcg_is_hybrid = yes
 					}
@@ -938,6 +982,36 @@ indigenous_oceanic_clothes_trigger = {
 }
 
 # vanilla: common/scripted_triggers/00_clothes_triggers.txt; 1 test rewritten
+circumpolar_clothes_pop_trigger = {
+	exists = scope:pop
+	scope:pop = {
+		OR = {
+			culture = cu:inuit
+			culture = {
+				OR = {
+					has_discrimination_trait = heritage_siberian
+					AND = {
+						has_discrimination_trait = language_cm_siberian
+						te_hcg_is_hybrid = yes
+					}
+				}
+			}
+			AND = {
+				culture = cu:ainu
+				home_country ?= {
+					NOT = {
+						country_has_primary_culture = cu:japanese
+					}
+				}
+			}
+		}
+		NOT = {
+			is_pop_type = slaves
+		}
+	}
+}
+
+# vanilla: common/scripted_triggers/00_clothes_triggers.txt; 1 test rewritten
 african_clothes_pop_trigger = {
 	exists = scope:pop
 	scope:pop = {
@@ -966,6 +1040,10 @@ african_clothes_pop_trigger = {
 						has_discrimination_trait = language_mande
 						has_discrimination_trait = language_manding
 						has_discrimination_trait = language_cm_east_african
+						has_discrimination_trait = language_cm_south_african
+						has_discrimination_trait = language_cm_pan_bantu
+						has_discrimination_trait = language_cm_ethiopian
+						has_discrimination_trait = language_cm_west_african
 					}
 				}
 			}
@@ -988,6 +1066,9 @@ native_american_clothes_pop_trigger = {
 						has_discrimination_trait = language_quechuan
 						has_discrimination_trait = language_guarani
 						has_discrimination_trait = language_siouan
+						has_discrimination_trait = language_cm_native_american
+						has_discrimination_trait = language_cm_mesoamerican
+						has_discrimination_trait = language_cm_native_south_american
 					}
 					te_hcg_is_hybrid = yes
 				}
@@ -1014,6 +1095,7 @@ south_east_asia_clothes_pop_trigger = {
 						has_discrimination_trait = language_philippinic
 						has_discrimination_trait = language_burmic
 						has_discrimination_trait = language_cm_pan_malay
+						has_discrimination_trait = language_cm_southeast_asian
 					}
 					te_hcg_is_hybrid = yes
 				}
@@ -1083,6 +1165,7 @@ integrated_south_american_natives_pop_trigger = {
 					OR = {
 						has_discrimination_trait = language_quechuan
 						has_discrimination_trait = language_guarani
+						has_discrimination_trait = language_cm_mesoamerican
 					}
 					te_hcg_is_hybrid = yes
 				}
@@ -1149,6 +1232,7 @@ indian_clothes_pop_trigger = {
 						te_hcg_is_hybrid = no
 					}
 					AND = {
+						te_hcg_is_hybrid = yes
 						OR = {
 							has_discrimination_trait = language_hindustani
 							has_discrimination_trait = language_magadhan
@@ -1158,8 +1242,9 @@ indian_clothes_pop_trigger = {
 							has_discrimination_trait = language_southern_indic
 							has_discrimination_trait = language_tamil_tulu
 							has_discrimination_trait = language_western_indic
+							has_discrimination_trait = language_cm_indic
+							has_discrimination_trait = language_cm_indian
 						}
-						te_hcg_is_hybrid = yes
 					}
 				}
 			}
@@ -1294,6 +1379,20 @@ common_child_outfit_trigger = {
 								has_discrimination_trait = language_cm_pan_turkic
 								has_discrimination_trait = language_cm_pan_malay
 								has_discrimination_trait = language_cm_east_african
+								has_discrimination_trait = language_cm_south_african
+								has_discrimination_trait = language_cm_indic
+								has_discrimination_trait = language_cm_pan_bantu
+								has_discrimination_trait = language_cm_indian
+								has_discrimination_trait = language_cm_middle_eastern
+								has_discrimination_trait = language_cm_ethiopian
+								has_discrimination_trait = language_cm_east_asian
+								has_discrimination_trait = language_cm_southeast_asian
+								has_discrimination_trait = language_cm_west_african
+								has_discrimination_trait = language_cm_native_american
+								has_discrimination_trait = language_cm_mesoamerican
+								has_discrimination_trait = language_cm_native_south_american
+								has_discrimination_trait = language_cm_siberian
+								has_discrimination_trait = language_cm_pan_asian
 							}
 						}
 					}

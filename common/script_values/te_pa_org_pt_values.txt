@@ -27,11 +27,20 @@ te_pa_ofv_v_back_law = { value = 0 if = { limit = { has_variable = te_pa_org_bac
 # test_pa_org_pt.py holds this one to its pieces.
 te_pa_move_code_org = 7
 
-# Five years before it petitions again after a petition refused or left unanswered (the firms' te_pa_law_again).
-te_pa_org_pt_wait_months = 60
-te_pa_org_pt_again_end = {
-	value = te_history_month_index
-	add = te_pa_org_pt_wait_months
+# Before it petitions again: after a Not Now, te_pa_not_now_years; after a No, te_pa_no_years (the firms' waits,
+# te_pa_moves_values.txt; the owner, 2026-12-17).
+te_pa_org_pt_not_now_end = {
+	value = te_pa_not_now_years
+	multiply = te_pa_months_a_year
+	# Guaranteed Representation (2026-12-09): its seats bring its Demand back sooner.
+	if = { limit = { has_variable = te_pa_pv_rsv } multiply = te_pa_pv_rsv_wait_mult }
+	add = te_history_month_index
+}
+te_pa_org_pt_no_end = {
+	value = te_pa_no_years
+	multiply = te_pa_months_a_year
+	if = { limit = { has_variable = te_pa_pv_rsv } multiply = te_pa_pv_rsv_wait_mult }
+	add = te_history_month_index
 }
 # Its nomination's rank against the month's firm candidate (§ 21.5: "ranked by the same goal score"): the score of the
 # aim that declares it, the Demand's (301), Recognition's (302) or Resistance's (304), as te_pa_score_one wrote it.
@@ -115,8 +124,8 @@ te_pa_org_pt_demand_hostile_n = {
 # The law pledge (§ 10.4, § 10.7)
 # ---------------------------------------------------------------------------
 
-# Two years to keep it, as kind 3's (te_pa_pl_until's 24 months).
-te_pa_org_pl_months = 24
+# Five years to keep it: every actor's law pledge runs te_pa_pl_law_months (the owner, 2026-12-11: one rule).
+te_pa_org_pl_months = { value = te_pa_pl_law_months }
 te_pa_org_pl_end = {
 	value = te_history_month_index
 	add = te_pa_org_pl_months
@@ -126,6 +135,24 @@ te_pa_org_pl_end = {
 # read as a firm's is). Broken (the deadline passed with the law not in force or being enacted): § 10.7's "a broken
 # pledge 30", and Grievance +1, a refusal's (the firms' te_pa_pledge_break).
 te_pa_org_pl_kept_fv = 30
+# What keeping it pays, halved where the pledge's journal entry extended it (te_pa_pje_extend, te_pa_org_pl_ext).
+te_pa_org_pl_kept_fv_value = {
+	value = te_pa_org_pl_kept_fv
+	if = {
+		limit = { has_variable = te_pa_org_pl_ext }
+		multiply = te_pa_pl_ext_fv_mult
+	}
+}
+# Months left to its deadline, 0 for none (the journal entry's copy).
+te_pa_org_pl_left_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_pl_until }
+		value = var:te_pa_org_pl_until
+		subtract = te_history_month_index
+		min = 0
+	}
+}
 te_pa_org_pl_broke_fv = 30
 te_pa_org_pl_broke_griev = 1
 te_pa_fv_by_opl_broke = { value = te_pa_org_pl_broke_fv multiply = -1 }
@@ -194,6 +221,17 @@ te_pa_org_talks_answer_value = {
 	if = { limit = { has_variable = te_pa_org_talks_d1 } subtract = te_pa_org_talks_drop_cost }
 	if = { limit = { has_variable = te_pa_org_talks_d2 } subtract = te_pa_org_talks_drop_cost }
 	if = { limit = { has_variable = te_pa_org_talks_pen } subtract = var:te_pa_org_talks_pen }
+	# The privileges spec § 8.2: past the overmighty line it refuses any counter that drops its Demand (ask 1).
+	if = {
+		limit = {
+			te_pa_pv_overmighty = yes
+			OR = {
+				var:te_pa_org_talks_d1 ?= 1
+				var:te_pa_org_talks_d2 ?= 1
+			}
+		}
+		value = 0
+	}
 }
 # The government breaks off (§ 10.8): Grievance +1, outrage +5; no talks for two years (Offer Terms' own wait, te_pa_org_terms_month).
 te_pa_org_talks_break_griev = 1

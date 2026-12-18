@@ -450,16 +450,20 @@ class WorldPeopleTest(unittest.TestCase):
         self.assertIn("so any colony with people needs one", need)
 
     def test_the_marines_concept_explains_garrisons_and_holds(self):
+        # The garrison's rule moved into its own concept, which the marines concept links (#2459)
         text = self._loc(self.concepts, "concept_sr_marines_desc")
+        garrison = self._loc(self.concepts, "concept_sr_garrison_desc")
+        self.assertIn("[concept_sr_garrison]", text)
         hand = "".join(_read(os.path.join(REPO, "common", "script_values", f))
                        for f in ("sr_fleet_values.txt", "sr_colony_autonomy_values.txt"))
-        for name in ("sr_garrison_marines_needed", "sr_garrison_due_months", "sr_aut_garrison_cut",
-                     "sr_aut_break_level", "sr_hold_people_per_battalion"):
+        for name, where in (("sr_garrison_marines_needed", garrison), ("sr_garrison_due_months", garrison),
+                            ("sr_aut_garrison_cut", garrison), ("sr_aut_break_level", text),
+                            ("sr_hold_people_per_battalion", text)):
             with self.subTest(value=name):
-                self.assertIn(f"GetPlayer.MakeScope.ScriptValue('{name}')", text)
+                self.assertIn(f"GetPlayer.MakeScope.ScriptValue('{name}')", where)
                 self.assertRegex(hand, rf"(?m)^{name} = \{{ value = -?\d+ \}}")
-        self.assertIn("[concept_sr_colony_autonomy]", text)
-        self.assertNotIn("100,000", text)   # read from its value, not written in
+        self.assertIn("[concept_sr_colony_autonomy]", garrison)
+        self.assertNotIn("100,000", text + garrison)   # read from its value, not written in
 
 
 if __name__ == "__main__":

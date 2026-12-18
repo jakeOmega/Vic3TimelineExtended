@@ -1,6 +1,6 @@
 """The assimilation cultures' yearly rate: the engine's figures it restates, and the formula.
 
-Design: docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md, § The pass, step 5. The fraction of a taken
+Design: docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md, § The pass, step 5. The fraction of a taken
 pop that converts in a year is
 
     te_hc_monthly_rate x te_hc_months                      (the engine's ASSIMILATION_RATE, 0.002 a month, x 12)

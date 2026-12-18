@@ -1,0 +1,154 @@
+{
+ "ship_type_amphibious_assault_ship": {
+  "en": "Amphibious Assault Ship",
+  "zh": "两栖攻击舰"
+ },
+ "ship_type_amphibious_assault_ship_desc": {
+  "en": "A modern landing helicopter assault platform that can deploy a [concept_battalion] of marines onto a hostile coast in a single wave. Replaces wartime troop transports.",
+  "zh": "现代直升机登陆突击平台，可一次性将一个[concept_battalion]的海军陆战队投送到敌方海岸。取代战时运兵船。"
+ },
+ "ship_type_antimatter_battleship": {
+  "en": "Antimatter Battleship",
+  "zh": "反物质战列舰"
+ },
+ "ship_type_antimatter_battleship_desc": {
+  "en": "A fusion-driven capital ship armed with antimatter-tipped mass-driver projectiles. The terminal expression of surface naval firepower.",
+  "zh": "由聚变驱动的主力舰，装备弹头带有反物质的电磁加速弹丸。水面海军火力的终极形态。"
+ },
+ "ship_type_arsenal_ship": {
+  "en": "Arsenal Ship",
+  "zh": "武库舰"
+ },
+ "ship_type_arsenal_ship_desc": {
+  "en": "A capital-class missile platform packing hundreds of vertical-launch cells. Slow and lightly defended, but unmatched in sustained firepower.",
+  "zh": "搭载数百个垂直发射单元的主力级导弹平台。行动迟缓、防御薄弱，但持续火力无与伦比。"
+ },
+ "ship_type_asw_destroyer": {
+  "en": "ASW Destroyer",
+  "zh": "反潜驱逐舰"
+ },
+ "ship_type_asw_destroyer_desc": {
+  "en": "An anti-submarine specialist destroyer equipped with sonar arrays and depth charges. Outclasses earlier destroyers against subsurface threats.",
+  "zh": "配备声呐阵列和深水炸弹的反潜专用驱逐舰。对水下威胁的作战能力胜过早期驱逐舰。"
+ },
+ "ship_type_autonomous_swarm_submarine": {
+  "en": "Autonomous Swarm Submarine",
+  "zh": "自主蜂群潜艇"
+ },
+ "ship_type_autonomous_swarm_submarine_desc": {
+  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals, but vulnerable to dedicated point-defense escorts.",
+  "zh": "由舰载人工智能协调的无人狼群式攻击无人机群。对主力舰极具杀伤力，但易受专职点防御护航舰的克制。"
+ },
+ "ship_type_expeditionary_fast_transport": {
+  "en": "Expeditionary Fast Transport",
+  "zh": "远征快速运输舰"
+ },
+ "ship_type_expeditionary_fast_transport_desc": {
+  "en": "A high-speed catamaran troop transport that keeps pace with carrier strike groups. Trades capacity for speed — the inverse doctrine of the Expeditionary Sea Base.",
+  "zh": "能与航母打击群并肩航行的高速双体运兵船。以运载量换取速度，与远征海上基地的理念恰好相反。"
+ },
+ "ship_type_expeditionary_sea_base": {
+  "en": "Expeditionary Sea Base",
+  "zh": "远征海上基地"
+ },
+ "ship_type_expeditionary_sea_base_desc": {
+  "en": "A floating staging platform that supports rapid forward deployment of marines and supplies far from any friendly port.",
+  "zh": "浮动的前进集结平台，支持在远离任何友方港口的地方快速向前线部署海军陆战队和物资。"
+ },
+ "ship_type_fleet_carrier": {
+  "en": "Fleet Carrier",
+  "zh": "舰队航母"
+ },
+ "ship_type_fleet_carrier_desc": {
+  "en": "A heavy fleet carrier purpose-built around carrier aviation doctrine. Projects air power across a task force at long range while [concept_screening] capital ships from torpedo strikes.",
+  "zh": "围绕航母航空作战理论专门建造的重型舰队航母。可在远距离上向整个特遣舰队投送空中力量，同时为主力舰提供[concept_screening]，抵御鱼雷攻击。"
+ },
+ "ship_type_guided_missile_ship": {
+  "en": "Guided Missile Ship",
+  "zh": "导弹舰"
+ },
+ "ship_type_guided_missile_ship_desc": {
+  "en": "A destroyer-class warship armed with guided anti-ship missiles. Trades close-in armament for stand-off precision strike capability.",
+  "zh": "装备制导反舰导弹的驱逐舰级战舰。以近防火力换取防区外精确打击能力。"
+ },
+ "ship_type_hypersonic_missile_platform": {
+  "en": "Hypersonic Missile Platform",
+  "zh": "高超音速导弹平台"
+ },
+ "ship_type_hypersonic_missile_platform_desc": {
+  "en": "A capital warship optimized as a launch platform for hypersonic anti-ship missiles, capable of striking targets thousands of kilometers away in minutes.",
+  "zh": "专为发射高超音速反舰导弹而优化的主力战舰，可在数分钟内打击数千公里外的目标。"
+ },
+ "ship_type_marine_assault_ship": {
+  "en": "Marine Assault Ship",
+  "zh": "海军陆战队突击舰"
+ },
+ "ship_type_marine_assault_ship_desc": {
+  "en": "A Cold War-era helicopter-capable amphibious assault ship. Replaces wartime LHAs as the standard troop transport once precision-guided munitions doctrine matures.",
+  "zh": "冷战时代可搭载直升机的两栖突击舰。精确制导弹药理论成熟后，取代战时的两栖攻击舰，成为标准运兵船。"
+ },
+ "ship_type_networked_air_defense_cruiser": {
+  "en": "Networked Air Defense Cruiser",
+  "zh": "网络化防空巡洋舰"
+ },
+ "ship_type_networked_air_defense_cruiser_desc": {
+  "en": "An anti-air and anti-missile escort that pools tracking data with allied ships and aircraft. Excels at swatting incoming guided weapons before they reach the fleet.",
+  "zh": "与友方舰船和飞机共享追踪数据的防空与反导护航舰。擅长在来袭制导武器抵达舰队之前将其击落。"
+ },
+ "ship_type_nuclear_submarine": {
+  "en": "Nuclear Submarine",
+  "zh": "核潜艇"
+ },
+ "ship_type_nuclear_submarine_desc": {
+  "en": "A nuclear-powered attack submarine capable of patrolling the deep ocean for months without surfacing. Devastating against capital ships.",
+  "zh": "核动力攻击潜艇，可在深海巡航数月而无需上浮。对主力舰极具杀伤力。"
+ },
+ "ship_type_nuclear_supercarrier": {
+  "en": "Nuclear Supercarrier",
+  "zh": "核动力超级航母"
+ },
+ "ship_type_nuclear_supercarrier_desc": {
+  "en": "A massive nuclear-powered fleet carrier with virtually unlimited endurance, projecting overwhelming air power across the world's oceans.",
+  "zh": "庞大的核动力舰队航母，续航力几乎不受限制，在世界各大洋投送压倒性的空中力量。"
+ },
+ "ship_type_orbital_support_amphibious_mothership": {
+  "en": "Orbital Support Mothership",
+  "zh": "轨道支援母舰"
+ },
+ "ship_type_orbital_support_amphibious_mothership_desc": {
+  "en": "A sea-based mothership that calls in orbital drop pods for marine deployment. Carries a brigade of marines and weeks of independent supply.",
+  "zh": "呼叫轨道空降舱以部署海军陆战队的海基母舰。可搭载一个旅的海军陆战队，并携带数周的自主补给。"
+ },
+ "ship_type_pulsed_laser_escort": {
+  "en": "Pulsed Laser Escort",
+  "zh": "脉冲激光护卫舰"
+ },
+ "ship_type_pulsed_laser_escort_desc": {
+  "en": "A cruiser equipped with directed-energy weapons. Pinpoint accuracy makes it devastating against missiles, aircraft, and small craft.",
+  "zh": "装备定向能武器的巡洋舰。精准的命中使其对导弹、飞机和小型舰艇极具杀伤力。"
+ },
+ "ship_type_stealth_attack_submarine": {
+  "en": "Stealth Attack Submarine",
+  "zh": "隐身攻击潜艇"
+ },
+ "ship_type_stealth_attack_submarine_desc": {
+  "en": "An air-independent-propulsion boat with a near-silent acoustic signature. Carries a heavy torpedo and cruise-missile payload designed to gut capital ships.",
+  "zh": "采用不依赖空气推进系统、声学特征近乎无声的潜艇。携带重型鱼雷和巡航导弹，专为重创主力舰而设计。"
+ },
+ "ship_type_stealth_battlecruiser": {
+  "en": "Stealth Battlecruiser",
+  "zh": "隐身战列巡洋舰"
+ },
+ "ship_type_stealth_battlecruiser_desc": {
+  "en": "A network-linked capital ship with a radar-absorbent hull. Coordinates with offboard sensors to engage at extreme range while remaining hard to detect.",
+  "zh": "船体涂有雷达吸波材料的网络化主力舰。与舰外传感器协同，可在极远距离交战，同时难以被发现。"
+ },
+ "ship_type_swarm_coordination_vessel": {
+  "en": "Swarm Coordination Vessel",
+  "zh": "蜂群协调舰"
+ },
+ "ship_type_swarm_coordination_vessel_desc": {
+  "en": "Cruiser-sized command ship that coordinates large drone swarms, multiplying the effective firepower of every other ship in its fleet.",
+  "zh": "巡洋舰大小的指挥舰，负责协调大规模无人机蜂群，使舰队中其他每艘舰船的有效火力成倍增加。"
+ }
+}

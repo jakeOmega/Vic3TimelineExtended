@@ -33,7 +33,7 @@ from pathlib import Path
 import test_pa_osa as osa
 import test_pa_orgv as orgv
 from test_pa_org import Eval, block, items, parse
-from test_private_actors_window import OrgConceptTest, _all_loc
+from test_private_actors_window import CONCEPT_MAX_WORDS, OrgConceptTest, _all_loc
 
 ROOT = Path(__file__).resolve().parent
 
@@ -169,7 +169,10 @@ class BombingGateTest(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 def fallback() -> tuple:
-    body = flat(ORGV_EFFECTS, "te_pa_orgv_fallback")
+    act = flat(ORGV_EFFECTS, "te_pa_orgv_act")
+    # the turn's last step, written at the end of te_pa_orgv_act
+    body = act[act.rindex("if = { limit = { NOT = { local_var:te_pa_orgv_done ?= 1 } te_pa_osa_armed = yes "
+                          "te_pa_orgv_explosives = no"):]
     aims = {int(c) for c in re.findall(r"var:te_pa_goal \?= (\d+)", body)}
     verbs = re.findall(r"te_pa_orgv_try = \{ V = (\w+) \}", body)
     return aims, verbs, body
@@ -220,7 +223,7 @@ def readings():
 class FallbackTest(unittest.TestCase):
     def test_the_fallback_is_the_turns_last_step(self):
         act = flat(ORGV_EFFECTS, "te_pa_orgv_act")
-        self.assertTrue(act.rstrip(" }").endswith("te_pa_orgv_fallback = yes"))
+        self.assertTrue(act.rstrip(" }").endswith("te_pa_orgv_try = { V = terms"))
         aims, verbs, body = fallback()
         self.assertEqual(verbs, ["street_fight", "terms"])
         for line in ("NOT = { local_var:te_pa_orgv_done ?= 1 }", "te_pa_osa_armed = yes", "te_pa_orgv_explosives = no"):
@@ -323,7 +326,7 @@ class SweepTest(unittest.TestCase):
 
     def test_the_ai_reads_the_whole_test(self):
         for rel, name in (("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_ai_armed"),
-                          ("common/scripted_effects/te_pa_orgv_b_effects.txt", "te_pa_org_regicide_ai")):
+                          ("common/scripted_effects/te_pa_orgv_b_effects.txt", "te_pa_org_regicide_answer")):
             with self.subTest(name=name):
                 self.assertIn("te_pa_osa_can_sweep = yes", flat(rel, name))
 
@@ -405,21 +408,22 @@ def readers(name: str) -> set:
 class UnderWayTest(unittest.TestCase):
     def test_only_the_starts_read_a_gate(self):
         self.assertEqual(readers("te_pa_orgv_explosives"),
-                         {can(v) for v in BOMBINGS} | {"te_pa_orgv_fallback"})
+                         {can(v) for v in BOMBINGS} | {"te_pa_orgv_act"})
         self.assertEqual(readers("te_pa_osa_sweep_tech"),
                          {"te_pa_osa_can_sweep", "te_pa_osa_sweep_row", "te_pa_org.2", "te_pa_org.3", "te_pa_org.30",
                           "te_pa_org.31", "te_pa_org.32"})
         self.assertEqual(readers("te_pa_osa_can_sweep"),
-                         {"te_pa_org_ai_armed", "te_pa_org_regicide_ai", "te_pa_org.2", "te_pa_org.3",
+                         {"te_pa_org_ai_armed", "te_pa_org_regicide_answer", "te_pa_org.2", "te_pa_org.3",
                           "te_pa_org.30", "te_pa_org.31", "te_pa_org.32"})
         # the technology is read only through the gates (and Protect's figure), never by a running clock; the firms'
         # research and espionage read every technology by key from generated lists (te_pa_gen_*, te_pa_ledger_tech),
-        # as What Our Firms Want names one (te_pa_fw_tech_name, P2 of the play-test notes of 2026-12-03)
+        # as What Our Firms Want names one (te_pa_fw_tech_name, P2 of the play-test notes of 2026-12-03) and a firm's
+        # last research grant does (te_pa_rs_last_tech_name, F6 of the 2026-12-07 play-test feedback)
         for tech in (EXPLOSIVES, SWEEP_TECH, PROTECT_TECH):
             with self.subTest(tech=tech):
                 got = {r for r in readers(tech)
                        if r.startswith("te_pa_") and not r.startswith("te_pa_gen_")
-                       and r not in ("te_pa_ledger_tech", "te_pa_fw_tech_name")}
+                       and r not in ("te_pa_ledger_tech", "te_pa_fw_tech_name", "te_pa_rs_last_tech_name")}
                 self.assertEqual(got, {{EXPLOSIVES: "te_pa_orgv_explosives", SWEEP_TECH: "te_pa_osa_sweep_tech",
                                         PROTECT_TECH: "te_pa_osa_protect_tech"}[tech]})
 
@@ -428,7 +432,8 @@ class UnderWayTest(unittest.TestCase):
 # The text
 # ---------------------------------------------------------------------------
 
-LINKED = ("goal_power", "goal_resist", "goal_share", "goal_auton", "kind_union", "kind_vanguard", "kind_national")
+LINKED = ("goal_power", "goal_resist", "goal_share", "goal_auton", "kind_union", "kind_vanguard", "kind_national",
+          "kind_reform")
 
 
 class TextTest(unittest.TestCase):
@@ -443,15 +448,15 @@ class TextTest(unittest.TestCase):
         self.assertEqual(self.loc["concept_te_pa_org_bombing"], "Bombing")
         desc = self.loc["concept_te_pa_org_bombing_desc"]
         self.assertIn(f"${EXPLOSIVES}$", desc)
-        self.assertLessEqual(len(self.render.rendered(desc)), 500)
+        self.assertLessEqual(len(self.render.rendered(desc).split()), CONCEPT_MAX_WORDS)
 
     def test_the_aims_and_kinds_link_it(self):
         for name in LINKED:
             desc = self.loc[f"concept_te_pa_org_{name}_desc"]
             with self.subTest(concept=name):
                 self.assertIn("[Concept('concept_te_pa_org_bombing','", desc)
-                self.assertLessEqual(len(self.render.rendered(desc)), 500)
-                if name != "kind_vanguard":         # at 485 of the 500 characters: the link alone
+                self.assertLessEqual(len(self.render.rendered(desc).split()), CONCEPT_MAX_WORDS)
+                if name != "kind_vanguard":         # the link alone
                     self.assertIn(f"[concept_te_pa_org_bombing] needs ${EXPLOSIVES}$.", desc)
 
     def test_each_technology_spliced_by_its_key(self):

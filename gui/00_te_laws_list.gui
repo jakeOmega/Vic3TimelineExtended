@@ -1,0 +1,114 @@
+﻿### Timeline Extended: vanilla's list of active laws on the Politics panel's
+### Laws tab (game/gui/politics_panel_types.gui, type laws_list, vanilla
+### 1.15.x), redefined to leave out the law groups the mod sets elsewhere.
+###
+### WHY. The Laws tab's four columns list the country's active law in every
+### group of a category (AccessActiveEconomyLaws and its three siblings). A
+### law's `is_visible = { always = no }` hides it from the list of laws to
+### enact, but not the group's active law from this list, so the Capture
+### Standard, a law only because a production method can be forbidden by
+### nothing lighter (common/laws/te_capture_standard_laws.txt), showed as a
+### row in Economy that could not be changed there (owner, 2026-12-18). It is
+### set on the climate panel's Mitigation Policies, which also shows it.
+###
+### HOW. Vanilla's type, and one marked block: a `visible` on the row that is
+### false for a hidden group. A hidden child of a vbox takes no room.
+###
+### WHY A 00_ FILE. A type's name is global, and the engine keeps the first
+### definition it reads; a 00_ mod file is read before vanilla's (gotcha #30
+### in docs/guides/gui_modding_guide.md). Vanilla's file stays vanilla's.
+###
+### ADDING A GROUP. One more Not( EqualTo_string( ... ) ) term, And-ed two at
+### a time. Only a group whose every law is hidden and refuses enactment
+### belongs here (test_laws_list_hidden_groups.py checks it).
+###
+### A vanilla patch that changes laws_list: copy the new file to
+### test_fixtures/vanilla_gui/politics_panel_types.gui and the type here.
+
+types te_laws_list_types
+{
+	type laws_list = vbox {
+		layoutpolicy_horizontal = preferred
+		layoutpolicy_vertical = preferred
+		layoutstretchfactor_horizontal = 1
+
+		using = entry_bg_fancy
+
+		widget = {
+			layoutpolicy_horizontal = preferred
+			tooltip = "ACTIVE_LAWS_DESC"
+			size = { 0 38 }
+
+			background = {
+				using = default_header_bg
+				using = frame_small_mask_top
+			}
+
+			textbox = {
+				block "header" {
+					raw_text = "INSERT_HEADER"
+				}
+				size = { 100% 100% }
+				align = center|nobaseline
+				using = fontsize_large
+				default_format = "#title"
+				elide = right
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = preferred
+			layoutpolicy_vertical = preferred
+			margin_top = 5
+			block "law_datamodel" {
+			}
+
+			item = {
+				vbox = {
+					widgetid = "[Law.GetGroup.GetKey]"
+					margin = { 10 0 }
+					layoutpolicy_horizontal = preferred
+					layoutpolicy_vertical = expanding
+
+					### MOD: Hidden law groups
+					visible = "[Not( EqualTo_string( Law.GetGroup.GetKey, 'lawgroup_capture_standard' ) )]"
+					### END MOD ###
+
+					### HIGHLIGHTED BY LAWS SEARCH
+					background = {
+						visible = "[Law.GetGroup.IsHighlightedBySearch]"
+						using = highlighted_square_selection
+						margin = { -7 3 }
+					}
+
+					background = {
+						visible = "[Law.IsBeingEnacted]"
+						margin = { -10 0 }
+						margin_bottom = -4
+						using = fade_up_colored_black
+					}
+
+					background = {
+						visible = "[Law.IsBeingEnacted]"
+						using = highlighted_square_selection
+						margin = { -7 0 }
+						margin_top = 102
+					}
+
+					active_law = {
+						visible = "[And(Not(Law.IsBeingEnacted), Law.AppliesTo(GetPlayer.Self))]"
+					}
+
+					enacting_law = {
+						visible = "[Law.IsBeingEnacted]"
+					}
+				}
+			}
+		}
+
+		widget = {
+			layoutpolicy_horizontal = preferred
+			layoutpolicy_vertical = expanding
+		}
+	}
+}

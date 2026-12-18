@@ -22,6 +22,12 @@ docs/guides/tooltip_style_guide.md answers). The judgment in the guides (is this
 sentence particular, could a game make it false, does it end on a kicker) is not
 here and cannot be.
 
+Three more fail on a concept's shape and on a figure's spelling (the owner's note of 2026-12-08, after
+concept_te_pa_pv_entr_desc passed every rule above): a concept of more than 60 words in one block
+(`wall-of-text`), one that opens on a fragment and a colon (`colon-opener`: "What an actor's privileges have
+built: ..."), and a fraction written as a word ("a quarter of", "a third more": write 25%, 33%; only half and
+double stay words). Vanilla has next to none of them (docs/guides/tooltip_style_guide.md gives the rates).
+
 Four more rules never fail (REPORT_RULES: a long sentence, a semicolon, a pile of
 conjunctions or of pronouns in one sentence, each rare in vanilla's tooltips):
 `--check` lists their hits on the text a branch changed under "worth a look",
@@ -114,6 +120,13 @@ RULES = {
     "fronted-fragment": "a sentence in rules text opens on a bare word or list before its subject ('Moderate or Militant, "
                         "it rallies'): give the condition a verb and name the subject ('When at Moderate or Militant, "
                         "the organization rallies')",
+    "wall-of-text": "a concept of more than 60 words in one block: open with what it is, then split it into a "
+                    "sentence or two of formula, a list of effects under a lead-in that ends in a colon, and a "
+                    "threshold (tooltip_style_guide.md § 'A concept's layout')",
+    "colon-opener": "a concept that opens on a fragment and a colon ('What an actor's privileges have built: ...'): "
+                    "open with 'X is' or 'X measures' and a full sentence",
+    "spelled-fraction": "a fraction written as a word ('a quarter of', 'a third more'): write the figure (25%, 33%); "
+                        "only half and double stay words",
 }
 
 # Rules that never fail. Each is a habit vanilla's rules text almost never has, but a sentence may have it for a
@@ -190,6 +203,76 @@ class _FrontedFragment:
         return None
 
 
+class _Hit:
+    """A match-like result (`group`) for the rules below, which a regex can't express."""
+
+    def __init__(self, text: str):
+        self._text = text
+
+    def group(self, _n: int = 0) -> str:
+        return self._text
+
+
+# The concept rules of 2026-12-08 (docs/guides/tooltip_style_guide.md § "A concept's layout"). Each has a
+# vanilla rate beside it; test_check_loc_style.py holds the rates down, so a threshold cannot drift from vanilla.
+WALL_OF_TEXT_WORDS = 60    # vanilla: 12 of 627 concepts run longer in one block (1.9%), 2 over 70 words, none over 80
+COLON_OPENER_WORDS = 12    # vanilla: 0 of 627 concepts open on a fragment and a colon within this many words
+
+
+class _WallOfText:
+    """A concept of more than WALL_OF_TEXT_WORDS words with no line break: no formula, list or threshold to find."""
+
+    @staticmethod
+    def search(text: str):
+        count = len(words(text))
+        if count > WALL_OF_TEXT_WORDS and "\\n" not in text:
+            return _Hit(f"{count} words in one block")
+        return None
+
+
+_INTERROGATIVE = re.compile(r"^\W*(?:what|how|who|where|which|when|why)\b", re.IGNORECASE)
+# A clause before the colon ("Hold is a firm's share of what its home market consumes:") is a sentence that
+# runs on, not a headless fragment; so is a lead-in to a list ("depends on two main factors:").
+_FINITE = re.compile(r"\b(?:is|are|was|were|has|have|had|means|measures|gives|makes|can|may|must|will|does|do|"
+                     r"depends?|includes?|consists?|moves?)\b", re.IGNORECASE)
+_LEAD_IN = re.compile(r"\b(?:following|these|those|two|three|four|five|six|both|main|factors?|conditions?|areas?|ways|"
+                      r"types|kinds|reasons|steps|stages|components?|parts?|effects?|things)\b", re.IGNORECASE)
+
+
+class _ColonOpener:
+    """A concept whose first sentence is a fragment with a colon near its start, "What an actor's privileges have
+    built: each one's weight ...", "The yearly interest on your government's debt: the market yield ...". It passes
+    when the colon ends the line (a list follows), when the words before it hold a verb ("Hold is a firm's share of
+    what its home market consumes: ...") or lead in to a list, unless the sentence opens on What, How, Who ...
+    (a question's answer: "What your currency is worth to foreigners, in real terms: ...")."""
+
+    @staticmethod
+    def search(text: str):
+        found = sentences(text)
+        if not found or ":" not in " ".join(found[0].split()[:COLON_OPENER_WORDS]):
+            return None
+        first_line = re.sub(r"(?:\s*X)+\s*$", "", text.split("\\n")[0]).rstrip()   # `:#!` leaves a markup token
+        if first_line.endswith(":"):
+            return None
+        before = found[0].split(":")[0]
+        if _INTERROGATIVE.search(before) or not (_FINITE.search(before) or _LEAD_IN.search(before)):
+            return _Hit(found[0][:80].strip())
+        return None
+
+
+def _is_concept(key: str, file: str) -> bool:
+    return kind_of(key, file) == "concept_desc"
+
+
+# A fraction as a word. "a quarter" alone is a quarter of the year, so the pattern wants what a fraction takes after
+# it ("of", "more", "as much") and leaves "two quarters" (the firm's quarters) alone.
+_FRACTION = r"(?:quarter|third|fifth|sixth|seventh|eighth|ninth|tenth|twelfth|twentieth)"
+_FRACTION_PLURAL = r"(?:thirds|fifths|sixths|sevenths|eighths|ninths|tenths|twelfths|twentieths)"
+_SPELLED_FRACTION = re.compile(
+    r"\b(?:(?:a|one|two|three|four|five)\s+" + _FRACTION + r"s?\s+"
+    r"(?:more|less|higher|lower|faster|slower|harder|longer|shorter|fewer|larger|smaller|of|as\s+(?:much|many|fast|hard|long))\b"
+    r"|(?:two|three|four|five|six|seven|eight|nine)\s+" + _FRACTION_PLURAL + r"\b)", re.IGNORECASE)
+
 # Rules that hold for one kind of key only: rule -> (loc file, or None for any, key test (key, file), pattern).
 _SCOPED = {
     "tech-unlocks": ("te_technologies_l_english.yml", lambda key, file: key.endswith("_desc"),
@@ -213,6 +296,11 @@ _SCOPED = {
     # bare adjective, participle or list of them, then a comma and a pronoun subject. An adverb ("Politically, it"),
     # a transition word ("Otherwise, it") and an appositive ("Reach, its freedom from the world price, is") pass.
     "fronted-fragment": (None, _explaining_text, _FrontedFragment()),
+    "wall-of-text": (None, _is_concept, _WallOfText()),
+    "colon-opener": (None, _is_concept, _ColonOpener()),
+    # "a quarter of the firm's earnings", "a third more", "two thirds of": write 25%, 33%, 67%. Only half and double
+    # stay words (the owner, 2026-12-08). Vanilla: 1 text in 100,972.
+    "spelled-fraction": (None, _rules_text, _SPELLED_FRACTION),
 }
 
 

@@ -606,7 +606,7 @@ def audit(mod_state=None, mod_path: str | None = None) -> AuditResult:
         from path_constants import mod_path as _default
         mod_path = _default
     texts = {rel: _read(path) for path, rel in _script_files(mod_path)}
-    return judge(texts, links=load_scope_links(mod_path), vanilla=vanilla_sets(mod_path))
+    return judge(texts, links=load_scope_links(mod_path, objects_only=True), vanilla=vanilla_sets(mod_path))
 
 
 def render_report(result: AuditResult) -> str:

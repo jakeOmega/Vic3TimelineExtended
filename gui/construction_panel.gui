@@ -1429,6 +1429,18 @@ types construction_panel
 						}
 
 						te_cm_stat_row = {
+							blockoverride "row_tooltip" {
+								tooltip = "TE_CM_STAT_TREASURY_TT"
+							}
+							blockoverride "row_label" {
+								text = "TE_CM_STAT_TREASURY"
+							}
+							blockoverride "row_value" {
+								text = "TE_CM_STAT_TREASURY_VALUE"
+							}
+						}
+
+						te_cm_stat_row = {
 							blockoverride "row_visible" {
 								visible = "[GetScriptedGui('te_construction_market_budget_mode_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							}

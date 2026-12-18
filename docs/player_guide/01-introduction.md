@@ -15,9 +15,9 @@ The mod adds one button to the sidebar, under Map List, in every game. It opens
 the Timeline Extended window: first the [Nation tab](#the-nation-tab), then a
 tab each for the space race, your Grand Monuments and your colonial empire, the
 same panels as their journal entries, one for the seabed and one for your
-[power grids](03-economy.md#power-grids). Two more rows of
-tabs hold the mod's tabs in the Budget, Market, Population, Society, Diplomacy
-and Military panels, the same as there, so every system is in one place. Full Screen, at
+[power grids](03-economy.md#power-grids). More rows of
+tabs hold the mod's tabs in the Budget, Market, Population, Society, Diplomacy,
+Military and Politics panels, the same as there, so every system is in one place. Full Screen, at
 the window's top right, spreads it across the screen, each tab in columns; Side Panel, at its top
 left there, brings it back to the width of the other panels. The tab you chose
 stays chosen when you switch. Map Room, beside it, opens the Map Room (below).
@@ -31,7 +31,7 @@ A tab with a journal entry ends on the entry's modifier icons, the ones its
 journal page shows at the top right, above the Open Journal Entry button. Hover
 an icon for its effects.
 
-The Map Room is a page of world maps with a button for each, in eight
+The Map Room is a page of world maps with a button for each, in nine
 groups by theme. Click a group's header to open it or close it; every group
 starts closed, and one you open stays open as you switch maps. The census's
 maps show only while the Demographics census runs, and a system's map only
@@ -43,10 +43,11 @@ while its game rule is on; a group with none of its maps to show is hidden.
 | Families and Ages | Birth Rate, Death Rate, Natural Change, Fertility, Family Planning, Median Age, Aged 65 and Over, Sex Balance |
 | Living Conditions | Standard of Living, Wealth, SoL vs Wealth, SoL vs Expected, Below Expected SoL, Literacy, Life Expectancy, Infant Mortality, Leading Cause, Health Care |
 | Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
-| Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Power Grids, Grid Flows |
-| Politics | Turmoil, Radicals/Loyalists, Discrimination, Political Models, United Nations, Colonies |
+| Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Power Grids, Grid Flows |
+| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Illicit Activity, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
 | Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks |
-| Land and Environment | Base Comfort, Current Comfort, Tourism Appeal, Pollution, Emissions, Ocean Basins, Grandeur |
+| Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
+| Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
 
 Hover a state for its figure. Trade Capacity colors each state by its own
 Trade Capacity, what its Trade Center can carry. Investment colors it by what
@@ -134,6 +135,37 @@ Grid Flows colors each state with a station by what the station does this
 month: blue where it sends power to its grid, orange where it receives it, pale
 where it is on a grid but moves nothing, and gray where it is on no grid. Its
 hover gives the flow, or why the station moves nothing.
+Concessions and Firm Holdings show while Private Actors is on. Firm Holdings
+shows one firm's holdings: its headquarters and seat crimson, its concessions
+blue, laboratories teal, company towns ochre, foundations violet and regional
+headquarters gold, and the rest of its country pale green. A holding is paler
+the weaker it is, and stripes mark a state with two kinds. The map button on a
+firm's page in the Private Actors window chooses the firm and opens the map;
+the Map Room's button shows the last firm chosen and is grayed until then.
+Regional Blocs, also shown while Private Actors is on, colors each of your
+states by its [regional bloc](03-economy.md#regional-blocs), its anchor
+striped white. Bloc Status colors a bloc's states by what the bloc has won or
+done: Non-Compliance, a Revenue Clawback, a fiscal compact, Fiscal Autonomy or a
+Special Economic Zone, with a second striped. Regional Diversity colors each
+state by what sets it most apart from the rest of its country (farming,
+industry, town work, slaves, other cultures or other faiths), fuller the more it
+diverges. Locals colors a state where an organization keeps a local, the
+Union red and a Reform league teal, by the stronger, paler the weaker it is.
+Illicit Activity colors each state a criminal network works by the strength of
+its rackets, striped orange where a task force has located it. It never shows
+the officials a network has bought.
+Cultural Distance, while Cultural Friction is on, is the share of a state's
+people of no primary culture, each counted by how far their culture stands from
+the primary ones.
+
+Building Harshness, Farming Harshness and Extreme Heat show the state panel's
+Local Climate rows: what the climate costs construction and infrastructure,
+farm output, and the points of extreme heat warming has brought, on a fixed
+scale so early warming reads as mild. Farming Change and Comfort Change show
+what the climate's change since 1836 has done, green a gain and red a cost:
+farm output from frost and heat, with the owner's Climate Dislocation cut on
+top, and the comfort that draws or repels migrants, before any technology. The
+Local Climate tile's map button opens Farming Harshness.
 Colonies colors each colony by its empire's colonial stability. Leading Cause
 colors a state by what killed most of its people, in the colors of the Causes
 of Death chart, full where that cause took 90% of the deaths and paler as its
@@ -202,7 +234,8 @@ is the low end whatever you have set.
 The tabs of the nine systems with a map here (Emissions, Nuclear Weapons,
 Agent Networks, United Nations, Political Models, Ocean Basins, Grandeur,
 Colonies and Power Grids), and Demographics', have a map button left of the
-"?" that opens the Map Room on their map. Seven of the nine (all but Ocean
+"?" that opens the Map Room on their map, except that the Global Warming tab's
+opens Extreme Heat. Seven of the nine (all but Ocean
 Basins and Power Grids) also draw the same map in their own journal entry while its page is
 open. Banking's button opens its journal entry,
 which colors every country by the phase of its banking cycle. A journal
@@ -306,7 +339,7 @@ turn a default system off.
 | Rule | Default | Settings and what they control | Chapter |
 |---|---|---|---|
 | Banking System | Enabled | *Enabled*: the banking cycle with the full monetary-policy layer (policy rate, inflation, exchange rate, currency pegs and shared currencies). *Simplified*: the banking cycle only; you still borrow at your own interest rate but can't set it. *Disabled*: no banking cycle. | [Banking and monetary policy](04-banking.md) |
-| Free Market Construction | Enabled | *Enabled*: construction is a good bought on the market, and buildings use some as maintenance. *Without AI Retooling Costs*: as Enabled, but AI countries' buildings don't retool; players' still do. *Without Retooling Costs*: as Enabled, but switching production methods doesn't raise that maintenance. *Without Maintenance*: construction is still a market good, but buildings don't consume it. *Disabled*: base-game construction sectors. | [Economy and construction](03-economy.md) |
+| Free Market Construction | Without Retooling Costs | *Enabled*: construction is a good bought on the market, and buildings use some as maintenance, and more after switching production methods. *Without AI Retooling Costs*: as Enabled, but AI countries' buildings don't retool; players' still do. *Without Retooling Costs*: as Enabled, but switching production methods doesn't raise that maintenance. *Without Maintenance*: construction is still a market good, but buildings don't consume it. *Disabled*: base-game construction sectors. | [Economy and construction](03-economy.md) |
 | Global Warming | Enabled | Greenhouse emissions, rising temperatures, climate events and climate policies. | [Climate and pollution](15-climate.md) |
 | United Nations | Late Unlock | Founding and joining the UN, its votes, resolutions and agencies. *Late Unlock*: a great power founds it with Intergovernmental Organizations. *Early Unlock*: with Multilateral Alliances, and it can't reform its charter until some country has Intergovernmental Organizations. *Disabled*: no UN. | [The United Nations](10-united-nations.md) |
 | Nuclear Weapons | Enabled | Nuclear programs, arsenals, doctrine, crises, strikes and the nuclear taboo. | [Nuclear weapons](14-nuclear.md) |
@@ -316,12 +349,13 @@ turn a default system off.
 | Covert Warfare | Late Unlock | Intelligence agencies and covert operations against other countries. *Late Unlock*: the agency opens with Mainframe Computers, a later technology that adds an operation slot, or the Ministry of Intelligence and Security. *Early Unlock*: it opens with Central Archives, with funding and operations limited until then. *Disabled*: no covert operations. | [Cultural hegemony and covert warfare](11-influence.md) |
 | Social Movements | Enabled | The six social-movement journal entries (civil rights, human augmentation, morphological freedom, digital rights, mental health and post-scarcity) and their events. Feminism, LGBTQ+, religious, anti-war, transhumanist and environmental events fire either way. | [Social movements](07-social-movements.md) |
 | Internal Resettlement | Enabled | *Enabled*: the Settlement Authority and government resettlement programs. *AI Voluntary Only*: AI countries run only voluntary programs. *Disabled*: no resettlement. | [States and population](08-states.md) |
-| Grand Monuments | Enabled | Grand Monuments, their dedications, the Monuments journal entry and contested monuments. | [The extended timeline](02-timeline.md#grand-monuments) |
+| Grand Monuments | Enabled | Grand Monuments, their dedications, the Monuments journal entry and contested monuments. *Historical Only*: the monuments standing in 1836 and those archaeology digs up, with no new ones built and no opportunities. *Disabled*: no monuments. | [The extended timeline](02-timeline.md#grand-monuments) |
 | Demographics | Full | *Full*: every state keeps a census of its people by age and sex, shown in a Demographics tab in the Population panel and National Info and a subtab on the state panel, and the census sets each state's births and deaths. *Display only*: the same census and panels, with births and deaths left to the base game. *Disabled*: no census and no tabs. Dynastic Wealth keeps working. The census is experimental; a game saved before it was added keeps it off. | [States and population](08-states.md#demographics) |
 | Culture Merges | Enabled | Closely related cultures merging into one national culture. In a game saved before it was added, the merges that make a new culture never start. Turned off mid-game, every merge pauses where it stands and carries on when the rule is turned back on. | [States and population](08-states.md#culture-merges) |
 | Assimilation Across Heritages | Unrestricted | How pops assimilate when none of your primary cultures shares their heritage group. *Unrestricted*: they join your majority culture, as in the base game. *Hybrid Cultures*: they take up your majority's language and keep their heritage, in a hybrid culture such as Anglophone African, and join your majority culture only under a Bodily Autonomy law that allows it. *None*: no hybrid cultures; they stay as they are until such a law. Under both, a neighboring people that shares a homeland you hold with one of your primary cultures, such as Greeks under Turkey, joins it without one. Changed mid-game, hybrid pops keep their culture. A game begun before the rule was added has no hybrid cultures and plays as Unrestricted unless set to None. | [States and population](08-states.md#assimilation-across-heritage-groups) |
 | Small-Economy Construction | Full Cost for Every Country | Experimental. Construction and construction maintenance cost a small economy less, rising to the full price at a GDP of 10 million. *Half the Cost*, *A Fifth of the Cost* and *A Tenth of the Cost for Small Economies* set the price with almost no GDP. Switched in a running game, on, off or to another strength, it reaches each country within a year. | [Economy and construction](03-economy.md) |
 | Private Actors | Private Actors Disabled | Experimental. Every company becomes a firm with an aim of its own: each year it reads its markets, the laws and its workers, picks one of eight goals and keeps Funds, Connections and Standing. You are told when one of your firms starts failing or reaches Market Power 40, see them put money behind their side of your laws and into research, pay for their workers' welfare or break their strikes, open concessions abroad that can win you an interest in a region, and answer the petitions they bring, a failing firm's plea for rescue and a call to protect a concession abroad among them; a firm you order out of a concession may defy you or turn to another power. AI countries' firms play the same way. Switched off in a running game, the firms stop, and pick up where they were when it is switched back on. | [Private actors](03-economy.md#private-actors) |
+| Cultural Friction | Cultural Friction Enabled | A yearly measure of how strongly your primary cultures resent newcomers unlike them. It raises support for the cultural majority and fascist movements and the militancy of their organizations, and can bring on the nativist backlash event. A radical mood and hard times raise that support too. *Disabled*: none of it. Turned off in a running game, it ends within a year. | [Social movements](07-social-movements.md#cultural-friction) |
 | Batched Private Investment | Batched Investment Enabled | A late-game speed measure. *Enabled*: once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once. *Disabled*: one level at a time, as in the base game, and each late-game week takes longer to work out. Switched in a running game, it applies at once. | [Economy and construction](03-economy.md#excess-private-construction) |
 | Global Commons | Enabled | *Enabled*: seabed licenses that cap the Deep-Sea Mine, which only governments build, the Law of the Sea's seabed terms at the UN, Antarctic research stations and the Antarctic Treaty. *Disabled*: the Deep-Sea Mine has no cap, and private investors build it too. | [The extended timeline](02-timeline.md#seabed-licenses) |
 | Power Bloc Principle Slots | Up to Eight | *Up to Eight*: four technologies the bloc leader researches each add a principle slot, up to eight. *Four (Base Game)*: the base game's slots only. | [Diplomacy](09-diplomacy.md#principle-slots) |
@@ -386,7 +420,8 @@ is open in every game from the first day.
 
 At the top, five boxes: Legislative Override Capacity, Dynastic Wealth and
 the score it is heading for, Construction Cost, Global Technology, and Judicial
-Independence and its ceiling. The first names the strongest Forceful Legislation
+Independence and its ceiling, whose details are on the
+[National Politics tab](#the-national-politics-tab). The first names the strongest Forceful Legislation
 option open to you, which also depends on the authority you produce.
 
 Below them are five sections: Governance, Society, Economy, Science and Space,
@@ -439,6 +474,28 @@ country's Nation tab in National Info, which shows all of it: the scores, the
 rows, the permanent effects, All Modifiers and the UN lines. A system's weekly
 costs are in the Budget panel's Breakdown tab. Tooltips that break down a
 figure, such as legitimacy, still name every source.
+
+## The National Politics tab
+
+The Politics panel has a fifth tab, National Politics, also in the Timeline
+Extended window and, for any country, in National Info. It gives each of the
+country's national political systems a card: its score and where it is heading,
+what drives it, and what it does now. Two boxes at the top sum them up.
+
+The Judiciary card shows [Judicial Independence](06-politics.md#the-mods-new-laws) heading
+for its ceiling, with next year's change, where the ceiling comes from, whether
+the courts can strike down a law you force through, a challenge before them,
+and what the courts give you now. The Nation tab keeps its Judicial Independence
+box. The Cultural Friction card shows your
+[cultural friction](07-social-movements.md#cultural-friction), its three parts
+as bars, the standard-of-living factor, and what it gives: support for the
+cultural majority and fascist movements in each incorporated state, the
+militancy it adds to their organizations under Private Actors, and, from 1,
+nativist unrest. Under Private Actors, the Regional Diversity card shows your
+[Regional Diversity](03-economy.md#regional-blocs) with what each kind of
+difference adds, the states most unlike the rest and why, the drag or cohesion
+each state-power law would make of it, and what it does to you now, with any
+relief your cooperative regional blocs give.
 
 ## How the guide is organized
 

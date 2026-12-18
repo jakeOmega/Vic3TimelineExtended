@@ -127,6 +127,14 @@ class DuplicateKeyTests(unittest.TestCase):
         self.assertIn(":4:", problems[0])
         self.assertIn("line 2", problems[0])
 
+    def test_a_value_that_splices_its_own_key_is_flagged(self):
+        # te_pa_pvg_ban_lift_v:0 "$te_pa_pvg_ban_lift_v$" (2026-12-08, a rename's leftover): the row drew nothing
+        text = BOM + 'l_english:\n TE_ALPHA:0 "$TE_ALPHA$"\n TE_BETA:0 "x $TE_ALPHA$ y"\n'
+        problems = _check(text)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("'TE_ALPHA' splices itself", problems[0])
+        self.assertIn(":2:", problems[0])
+
     def test_duplicate_inside_a_comment_is_ignored(self):
         text = BOM + 'l_english:\n TE_ALPHA:0 "One"\n# TE_ALPHA:0 "One"\n'
         self.assertEqual(_check(text), [])

@@ -170,13 +170,13 @@ class ShareTest(unittest.TestCase):
         self.assertEqual(found, 9)  # seven milestones, the nuclear program, archaeology
 
     def test_institutes_left_behind_runs_ten_years(self):
-        self.assertIn("value = 120", entry(EFFECTS, "te_rc_start_institutes_left_behind"))
+        self.assertIn("value = 120", entry(EFFECTS, "te_rc_detect_leaver"))
         self.assertIn("divide = 120", entry(VALUES, "te_rc_ilb_fraction"))
         apply = entry(EFFECTS, "te_rc_ilb_apply")
         self.assertLess(apply.index("remove_modifier = te_rc_institutes_left_behind"), apply.index("add_modifier"))
         # one apply a day: the monthly step skips a penalty that began today (fix 3)
         self.assertIn("set_variable = { name = te_rc_ilb_new days = 1 }",
-                      entry(EFFECTS, "te_rc_start_institutes_left_behind"))
+                      entry(EFFECTS, "te_rc_detect_leaver"))
         monthly = entry(ON_ACTIONS, "te_rc_monthly_country")
         self.assertRegex(monthly, r"NOT = \{ has_variable = te_rc_ilb_new \}\s*\}\s*te_rc_ilb_refresh = yes")
 
@@ -228,7 +228,7 @@ class GrantTest(unittest.TestCase):
 
     def test_own_hook_does_not_recurse(self):
         hook = entry(ON_ACTIONS, "te_rc_on_acquired")
-        self.assertLess(hook.index("has_variable = te_rc_granting"), hook.index("te_rc_share_acquired = yes"))
+        self.assertLess(hook.index("has_variable = te_rc_granting"), hook.index("power_bloc = { te_rc_sync_pass = yes }"))
         self.assertIn("te_rc_monthly_country", entry(ON_ACTIONS, "on_monthly_pulse_country"))
         self.assertIn("te_rc_on_acquired", entry(ON_ACTIONS, "on_acquired_technology"))
         # a hook that fires after a grant runs no pass per grant (fix 6)

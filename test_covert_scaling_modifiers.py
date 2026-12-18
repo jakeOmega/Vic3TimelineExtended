@@ -20,6 +20,7 @@ JE = ROOT / "common/journal_entries/je_covert_warfare.txt"
 VALUES = ROOT / "common/script_values/covert_warfare_script_values.txt"
 EFFECTS = ROOT / "common/scripted_effects/covert_warfare_effects.txt"
 DEBUG_EFFECTS = ROOT / "common/scripted_effects/te_debug_covert_effects.txt"
+DEBUG_EVENTS = ROOT / "events/te_debug_covert_events.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/covert_warfare_triggers.txt"
 STATIC = ROOT / "common/static_modifiers/extra_modifiers.txt"
 LOC_DIR = ROOT / "localization/english"
@@ -122,21 +123,23 @@ class RefreshGoneTests(unittest.TestCase):
     MODIFIER_OP = re.compile(r"\b(add_modifier|remove_modifier|has_modifier)\b[^\n]*\b(%s)\b" % "|".join(KEYS))
 
     def test_no_add_remove_or_test_of_the_five(self):
-        for path in (JE, EFFECTS, DEBUG_EFFECTS):
+        for path in (JE, EFFECTS, DEBUG_EFFECTS, DEBUG_EVENTS):
             with self.subTest(path=path.name):
                 self.assertEqual(self.MODIFIER_OP.findall(_text(path)), [])
 
     def test_the_pulse_and_the_tradecraft_refresh_are_gone(self):
         self.assertNotIn("je:je_covert_warfare = {", _text(JE))
-        for path in (EFFECTS, DEBUG_EFFECTS):
+        for path in (EFFECTS, DEBUG_EFFECTS, DEBUG_EVENTS):
             self.assertNotIn("covert_tradecraft_refresh_bonus", _text(path), path.name)
 
     def test_funding_refresh_is_a_shell_that_still_syncs(self):
         # covert_apply_priority_change and the steppers still call it
-        # (test_covert_priority.py); what is left is the detection re-stage.
+        # (test_covert_priority.py); what is left is the detection re-stage and
+        # the Domestic Investigations' re-stage, whose figures read the funding level.
         block = _top_level_block(_text(EFFECTS), "covert_refresh_funding_state = {")
-        body = [line.strip() for line in block.splitlines()[1:-1] if line.strip()]
-        self.assertEqual(body, ["covert_ops_sync_all = yes"])
+        body = [line.strip() for line in block.splitlines()[1:-1]
+                if line.strip() and not line.strip().startswith("#")]
+        self.assertEqual(body, ["covert_ops_sync_all = yes", "te_pa_di_refresh = yes"])
 
     def test_steppers_keep_their_cost_preview(self):
         # The old add sat in hidden_effect, so a stepper's preview was always its

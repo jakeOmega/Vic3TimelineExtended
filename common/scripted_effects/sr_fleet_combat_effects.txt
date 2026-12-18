@@ -64,7 +64,7 @@ sr_combat_at = {
 	every_in_global_list = {
 		variable = sr_fleet_powers
 		limit = { is_country_alive = yes }
-		sr_cb_clear_$LOC$ = yes
+		sr_cb_clear = { LOC = $LOC$ }
 		if = {
 			limit = { has_variable = sr_fl_at_$LOC$ }
 			sr_fl_each_slot = { DO = gather }
@@ -75,7 +75,7 @@ sr_combat_at = {
 		}
 	}
 	# 1. Each world's closing-in strength.
-	sr_cb_world_sums_$LOC$ = yes
+	sr_cb_each_world_$LOC$ = { DO = sum }
 	# 2. The hostiles stationed against each power.
 	every_in_global_list = {
 		variable = sr_fleet_powers
@@ -87,10 +87,12 @@ sr_combat_at = {
 	every_in_global_list = {
 		variable = sr_fleet_powers
 		limit = { has_variable = sr_cb_present }
-		sr_cb_def_losses_$LOC$ = yes
+		sr_cb_each_world_$LOC$ = { DO = losses }
 		set_variable = { name = sr_cb_lost value = sr_cb_ld_total_$LOC$ }
 		if = {
-			limit = { var:sr_cb_lost > 0 }
+			# has_variable is always true here when this runs; a tooltip walk (a debug
+			# option that runs the month) writes nothing, so it keeps the read off then.
+			limit = { has_variable = sr_cb_lost var:sr_cb_lost > 0 }
 			sr_fl_each_slot = { DO = apply_losses }
 			if = {
 				limit = { local_var:sr_cb_code = 1 }
@@ -118,9 +120,9 @@ sr_combat_at = {
 	every_in_global_list = {
 		variable = sr_fleet_powers
 		limit = { has_variable = sr_cb_present }
-		sr_cb_clear_$LOC$ = yes
+		sr_cb_clear = { LOC = $LOC$ }
 	}
-	sr_cb_world_clear_$LOC$ = yes
+	sr_cb_each_world_$LOC$ = { DO = clear_sum }
 	sr_loc_rebuild = yes
 }
 
@@ -309,7 +311,24 @@ sr_battle_run = {
 		limit = { has_variable = sr_bt_present }
 		sr_fl_each_slot = { DO = bt_cf_loss }
 	}
-	sr_cf_caught_pass = { LOC = $LOC$ }
+	# 5b. Global scope, after the escorts' losses: every power with a fleet of
+	# colony ships alone at the location (sr_fl_cf_at_<loc>, the location records)
+	# has each such fleet tested against the enemy units still in the battle. Its
+	# fleets are tied there where it holds a colony, at Earth always
+	# (sr_loc_tied_<loc>, the battle's own test).
+	every_in_global_list = {
+		variable = sr_fleet_powers
+		limit = {
+			is_country_alive = yes
+			has_variable = sr_fl_cf_at_$LOC$
+		}
+		set_local_variable = { name = sr_cf_tied value = 0 }
+		if = {
+			limit = { sr_loc_tied_$LOC$ = yes }
+			set_local_variable = { name = sr_cf_tied value = 1 }
+		}
+		sr_fl_each_slot = { DO = cf_caught }
+	}
 	# 6. The records.
 	every_in_global_list = {
 		variable = sr_fleet_powers
@@ -1213,27 +1232,6 @@ sr_fl_bt_cf_loss_at = {
 	}
 }
 
-# 5b. Global scope, after the escorts' losses: every power with a fleet of
-# colony ships alone at the location (sr_fl_cf_at_<loc>, the location records)
-# has each such fleet tested against the enemy units still in the battle. Its
-# fleets are tied there where it holds a colony, at Earth always
-# (sr_loc_tied_<loc>, the battle's own test).
-sr_cf_caught_pass = {
-	every_in_global_list = {
-		variable = sr_fleet_powers
-		limit = {
-			is_country_alive = yes
-			has_variable = sr_fl_cf_at_$LOC$
-		}
-		set_local_variable = { name = sr_cf_tied value = 0 }
-		if = {
-			limit = { sr_loc_tied_$LOC$ = yes }
-			set_local_variable = { name = sr_cf_tied value = 1 }
-		}
-		sr_fl_each_slot = { DO = cf_caught }
-	}
-}
-
 # Slot N, a fleet of colony ships alone at the location (local_var:sr_cb_code):
 # it never fights (§ 3.5), so it is tested once, after the battle, as an Avoid
 # unit of the battle's pair rule (sr_bt_paired, through sr_bt_me's figures): it
@@ -1339,6 +1337,20 @@ sr_fl_toggle_pursue_at = {
 	}
 	else = {
 		set_variable = { name = sr_fl_$N$_pursue value = yes }
+	}
+}
+
+# Slot N's Leg Out order (#2419): Ordinary (sr_fl_<n>_slow) or Fast, a new
+# fleet's, turned over by the Fleets window's toggle (sr_fleet_slow_sgui). Kept
+# whatever the fleet's hulls, so a fleet that stops being rapid response alone
+# and becomes it again keeps the choice.
+sr_fl_toggle_slow_at = {
+	if = {
+		limit = { has_variable = sr_fl_$N$_slow }
+		remove_variable = sr_fl_$N$_slow
+	}
+	else = {
+		set_variable = { name = sr_fl_$N$_slow value = yes }
 	}
 }
 
@@ -1821,37 +1833,13 @@ sr_cb_battlestation_gather = {
 	}
 }
 
-# Country scope, the fleets' month: the battlestation regains strength while
-# its state is held; with none, its record goes.
-sr_cb_battlestation_month = {
-	if = {
-		limit = { sr_battlestation_held = yes }
-		set_variable = {
-			name = sr_battlestation_strength
-			value = {
-				value = sr_battlestation_full
-				multiply = sr_battlestation_regain
-				add = sr_battlestation_strength_value
-				max = sr_battlestation_full
-			}
-		}
-	}
-	else_if = {
-		limit = {
-			has_variable = sr_battlestation_strength
-			NOT = { sr_has_battlestation = yes }
-		}
-		remove_variable = sr_battlestation_strength
-	}
-}
-
 # ---- Ground-to-orbit batteries (design § 15, 6d) -----------------------------------------------
 # They fire once a tick in the battle at Earth (sr_bt_battery_fire, 2026-11-25
 # design § 2.5), from the states their owner controls (sr_battery_fire; § 5.1).
 # They are no fleet: no strength, so no losses, and they don't hold orbit (a
 # blockade of Earth stands while they fire on it).
 
-# ---- A world's month (global scope; KEY, INDEX; generated sr_cb_worlds_after_<loc>) --------------
+# ---- A world's month (global scope; KEY, INDEX, SHARE; generated sr_cb_worlds_after_<loc>) -------
 # Integrity falls by 100 x k x the defence fire aimed at it / its hardness; at
 # 0, the closing-in power with the most marines above its garrison and militia,
 # and no hostile fleet stationed against it, seizes it (§ 9.1); a power
@@ -1897,7 +1885,7 @@ sr_site_assault_step = {
 		}
 		change_global_variable = { name = sr_site_bombard_$KEY$ add = 1 }
 		if = {
-			limit = { global_var:sr_site_bombard_$KEY$ >= sr_destroy_months }
+			limit = { global_var:sr_site_bombard_$KEY$ >= sr_destroy_months } # REVIEWED 2026-12-11 (tooltip_walk): kept set, as before the fold of the per-world effects: sr_cb_worlds_after_<body> steps each world of a body in turn, and a later world's sr_site_destroy releases that world alone (sr_site_by_key's chain by index runs one branch), never this one; the audit reads the chain as releasing any world
 			scope:sr_cb_destroyer_$KEY$ = { sr_site_destroy = { KEY = $KEY$ INDEX = $INDEX$ } }
 		}
 	}
@@ -1923,7 +1911,7 @@ sr_site_assault_step = {
 			position = 0
 			save_temporary_scope_as = sr_cb_seizer_$KEY$
 		}
-		scope:sr_cb_seizer_$KEY$ = { sr_site_seize = { KEY = $KEY$ INDEX = $INDEX$ } }
+		scope:sr_cb_seizer_$KEY$ = { sr_site_seize = { KEY = $KEY$ INDEX = $INDEX$ SHARE = $SHARE$ } }
 	}
 }
 
@@ -2011,21 +1999,22 @@ sr_site_seize = {
 		sr_site_liberate = { KEY = $KEY$ INDEX = $INDEX$ }
 	}
 	else = {
-		sr_site_occupy = { KEY = $KEY$ INDEX = $INDEX$ }
+		sr_site_occupy = { KEY = $KEY$ INDEX = $INDEX$ SHARE = $SHARE$ }
 	}
 }
 
 # THIS occupies the world KEY: its landed marines are the garrison, the
 # holder's are lost (on the Moon and Mars, all its marines there, which
-# defended it: sr_site_lose_shared_marines_<key>, generated, before the
-# occupier is set); the world gives its modifiers to no one (the sync), and
-# counts in war support (§ 10).
+# defended it: sr_site_lose_shared_marines_<SHARE>, generated, before the
+# occupier is set; SHARE none where no other colony defends the world, else
+# its key); the world gives its modifiers to no one (the sync), and counts in
+# war support (§ 10).
 sr_site_occupy = {
 	# The battalions that defended it die (sr_site_shared_marines_<key>: on the
 	# Moon and Mars, its holder's there too, all of which the fall removes), and
 	# their owner keeps the figure for its notice (.102, sr_occ_dead).
 	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }
-	sr_site_lose_shared_marines_$KEY$ = yes
+	sr_site_lose_shared_marines_$SHARE$ = { KEY = $KEY$ }
 	set_global_variable = { name = sr_site_occupier_$KEY$ value = this }
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
 	if = { limit = { has_global_variable = sr_site_bombard_$KEY$ } remove_global_variable = sr_site_bombard_$KEY$ }
@@ -2123,7 +2112,7 @@ sr_site_destroy = {
 	# release removes this world's alone (review of #2020). No .102 follows, so
 	# no notice figure (the destruction has its own, .103).
 	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_marines_value_$KEY$ NOTICE = no }
-	sr_site_release_$KEY$ = yes
+	sr_site_by_key = { DO = release KEY = $KEY$ }
 	set_global_variable = { name = sr_site_ruined_$KEY$ value = yes days = 9125 }
 	sr_sites_recompute_stage = yes
 	sr_sites_refresh_players = yes
@@ -2175,28 +2164,24 @@ sr_site_occupation_step = {
 				}
 			}
 		}
-		sr_site_end_occupation = { KEY = $KEY$ INDEX = $INDEX$ KIND = 2 }
-	}
-}
-
-sr_site_end_occupation = {
-	sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = $KIND$ }
-	if = {
-		limit = {
-			has_global_variable = sr_site_marines_$KEY$
-			NOT = { global_var:sr_site_occupier_$KEY$ ?= global_var:sr_site_holder_$KEY$ }
-		}
-		global_var:sr_site_occupier_$KEY$ ?= {
-			if = {
-				limit = { is_country_alive = yes }
-				sr_fl_marines_home = { AMOUNT = sr_site_marines_value_$KEY$ }
+		sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = 2 }
+		if = {
+			limit = {
+				has_global_variable = sr_site_marines_$KEY$
+				NOT = { global_var:sr_site_occupier_$KEY$ ?= global_var:sr_site_holder_$KEY$ }
 			}
+			global_var:sr_site_occupier_$KEY$ ?= {
+				if = {
+					limit = { is_country_alive = yes }
+					sr_fl_marines_home = { AMOUNT = sr_site_marines_value_$KEY$ }
+				}
+			}
+			remove_global_variable = sr_site_marines_$KEY$
 		}
-		remove_global_variable = sr_site_marines_$KEY$
+		remove_global_variable = sr_site_occupier_$KEY$
+		sr_site_sync = { KEY = $KEY$ }
+		sr_sites_refresh_players = yes
 	}
-	remove_global_variable = sr_site_occupier_$KEY$
-	sr_site_sync = { KEY = $KEY$ }
-	sr_sites_refresh_players = yes
 }
 
 # From sr_site_transfer: a treaty ends an occupation, so a Cede Colony
@@ -2459,26 +2444,6 @@ sr_cb_charge_free = {
 }
 
 # ---- Alerts (design § 17) ---------------------------------------------------------------------------
-# Country scope, the fleet's owner, from sr_fl_dispatch: every player at war
-# with it that holds a colony at LOC hears it is coming (.100), with its
-# landing month.
-sr_fl_dispatch_alert = {
-	if = {
-		limit = { sr_colonies_full_enabled = yes }
-		every_country = {
-			limit = {
-				is_player = yes
-				has_war_with = prev
-				sr_loc_held_$LOC$ = yes
-			}
-			prev = { save_temporary_scope_as = sr_fl_alert_power }
-			set_variable = { name = sr_fl_alert_loc value = $CODE$ }
-			set_variable = { name = sr_fl_alert_arrive value = local_var:sr_fl_alert_arr }
-			set_variable = { name = sr_fl_alert_by value = scope:sr_fl_alert_power }
-			trigger_event = { id = space_race_events.100 days = 1 }
-		}
-	}
-}
 
 # ---- War support (design § 10) ------------------------------------------------------------------------
 # Country scope, the fleets' month: occupied colonies' row, one variable for the
@@ -2492,7 +2457,27 @@ sr_fl_ws_refresh = {
 		limit = { has_variable = sr_ws_colonies_net }
 		remove_variable = sr_ws_colonies_net
 	}
-	sr_cb_battlestation_month = yes
+	# Country scope, the fleets' month: the battlestation regains strength while
+	# its state is held; with none, its record goes.
+	if = {
+		limit = { sr_battlestation_held = yes }
+		set_variable = {
+			name = sr_battlestation_strength
+			value = {
+				value = sr_battlestation_full
+				multiply = sr_battlestation_regain
+				add = sr_battlestation_strength_value
+				max = sr_battlestation_full
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = sr_battlestation_strength
+			NOT = { sr_has_battlestation = yes }
+		}
+		remove_variable = sr_battlestation_strength
+	}
 }
 
 # ---- The AI's defence (design § 14, 6b) -------------------------------------------------------------
@@ -2505,7 +2490,7 @@ sr_fl_ws_refresh = {
 # location where it holds colonies and an enemy fleet is present or on its way
 # gets its strongest available fleet, stationed, if that fleet arrives within
 # six months or before the first hostile landing, and can come home again or
-# dock there (sr_fl_ai_defend_<loc>, generated). Every order passes the same
+# dock there (sr_fl_ai_defend_location, generated). Every order passes the same
 # sr_fl_<n>_may_depart_<loc> a player's does.
 sr_fl_ai_defend = {
 	if = {

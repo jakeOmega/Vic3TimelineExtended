@@ -1,0 +1,246 @@
+{
+ "INSTITUTION_FUNDING_LEVEL_ministry_of_foreign_affairs": {
+  "en": "Investment level for [GetInstitutionType('institution_ministry_of_foreign_affairs').GetName]",
+  "zh": "[GetInstitutionType('institution_ministry_of_foreign_affairs').GetName]投入等级"
+ },
+ "INSTITUTION_FUNDING_LEVEL_ministry_of_international_aid": {
+  "en": "Investment level for [GetInstitutionType('institution_ministry_of_international_aid').GetName]",
+  "zh": "[GetInstitutionType('institution_ministry_of_international_aid').GetName]投入等级"
+ },
+ "INSTITUTION_FUNDING_LEVEL_ministry_of_refugee_affairs": {
+  "en": "Investment level for [GetInstitutionType('institution_ministry_of_refugee_affairs').GetName]",
+  "zh": "[GetInstitutionType('institution_ministry_of_refugee_affairs').GetName]投入等级"
+ },
+ "INSTITUTION_FUNDING_LEVEL_ministry_of_the_environment": {
+  "en": "Investment level for [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
+  "zh": "[GetInstitutionType('institution_ministry_of_the_environment').GetName]投入等级"
+ },
+ "NO_INSTITUTION_ministry_of_foreign_affairs": {
+  "en": "No [GetInstitutionType('institution_ministry_of_foreign_affairs').GetName]",
+  "zh": "无[GetInstitutionType('institution_ministry_of_foreign_affairs').GetName]"
+ },
+ "NO_INSTITUTION_ministry_of_international_aid": {
+  "en": "No [GetInstitutionType('institution_ministry_of_international_aid').GetName]",
+  "zh": "无[GetInstitutionType('institution_ministry_of_international_aid').GetName]"
+ },
+ "NO_INSTITUTION_ministry_of_refugee_affairs": {
+  "en": "No [GetInstitutionType('institution_ministry_of_refugee_affairs').GetName]",
+  "zh": "无[GetInstitutionType('institution_ministry_of_refugee_affairs').GetName]"
+ },
+ "NO_INSTITUTION_ministry_of_the_environment": {
+  "en": "No [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
+  "zh": "无[GetInstitutionType('institution_ministry_of_the_environment').GetName]"
+ },
+ "institution_migration_controls": {
+  "en": "Migration Controls",
+  "zh": "移民控制"
+ },
+ "institution_migration_controls_desc": {
+  "en": "The border and immigration authorities deciding who may settle in the nation.",
+  "zh": "负责决定谁可以在本国定居的边境与移民管理部门。"
+ },
+ "institution_ministry_of_commerce": {
+  "en": "Ministry of Commerce",
+  "zh": "商务部"
+ },
+ "institution_ministry_of_commerce_desc": {
+  "en": "The ministry promoting the nation's trade and commercial interests at home and abroad.",
+  "zh": "在国内外促进国家贸易与商业利益的部门。"
+ },
+ "institution_ministry_of_consumer_protection": {
+  "en": "Ministry of Consumer Protection",
+  "zh": "消费者保护部"
+ },
+ "institution_ministry_of_consumer_protection_desc": {
+  "en": "Safeguarding the public from unsafe goods and unscrupulous sellers.",
+  "zh": "保护公众免受不安全商品和不良商家的侵害。"
+ },
+ "institution_ministry_of_culture": {
+  "en": "Ministry of Culture",
+  "zh": "文化部"
+ },
+ "institution_ministry_of_culture_desc": {
+  "en": "Fostering the national culture and spreading it at home and abroad.",
+  "zh": "培育民族文化，并在国内外加以传播。"
+ },
+ "institution_ministry_of_foreign_affairs": {
+  "en": "Ministry of Foreign Affairs",
+  "zh": "外交部"
+ },
+ "institution_ministry_of_foreign_affairs_desc": {
+  "en": "The diplomatic corps representing the nation's interests abroad.",
+  "zh": "在海外代表国家利益的外交使团。"
+ },
+ "institution_ministry_of_intelligence_and_security": {
+  "en": "Ministry of Intelligence and Security",
+  "zh": "情报与安全部"
+ },
+ "institution_ministry_of_intelligence_and_security_agency": {
+  "en": "National Intelligence Agency",
+  "zh": "国家情报局"
+ },
+ "institution_ministry_of_intelligence_and_security_committee": {
+  "en": "Committee for State Security",
+  "zh": "国家安全委员会"
+ },
+ "institution_ministry_of_intelligence_and_security_desc": {
+  "en": "The nation's intelligence services, gathering secrets and running covert operations.",
+  "zh": "国家的情报机构，负责搜集机密并开展隐秘行动。"
+ },
+ "institution_ministry_of_intelligence_and_security_directorate": {
+  "en": "Directorate of State Security",
+  "zh": "国家安全总局"
+ },
+ "institution_ministry_of_international_aid": {
+  "en": "Ministry of International Aid",
+  "zh": "国际援助部"
+ },
+ "institution_ministry_of_international_aid_desc": {
+  "en": "Channeling the nation's aid and development funds to other countries.",
+  "zh": "将国家的援助与发展资金输送给其他国家。"
+ },
+ "institution_ministry_of_labor": {
+  "en": "Ministry of Labor",
+  "zh": "劳动部"
+ },
+ "institution_ministry_of_labor_commissariat": {
+  "en": "People's Commissariat of Labor",
+  "zh": "劳动人民委员部"
+ },
+ "institution_ministry_of_labor_corporations": {
+  "en": "Ministry of Corporations",
+  "zh": "法团部"
+ },
+ "institution_ministry_of_labor_department": {
+  "en": "Department of Labor",
+  "zh": "劳工部"
+ },
+ "institution_ministry_of_labor_desc": {
+  "en": "The ministry mediating between workers and employers.",
+  "zh": "在工人与雇主之间调解的部门。"
+ },
+ "institution_ministry_of_propaganda": {
+  "en": "Ministry of Propaganda",
+  "zh": "宣传部"
+ },
+ "institution_ministry_of_propaganda_agitprop": {
+  "en": "Department of Agitation and Propaganda",
+  "zh": "煽动与宣传部"
+ },
+ "institution_ministry_of_propaganda_desc": {
+  "en": "Shaping public opinion in favor of the state and its policies.",
+  "zh": "引导舆论倒向国家及其政策。"
+ },
+ "institution_ministry_of_propaganda_guidance": {
+  "en": "Ministry of Guidance",
+  "zh": "指导部"
+ },
+ "institution_ministry_of_propaganda_information": {
+  "en": "Ministry of Information",
+  "zh": "新闻部"
+ },
+ "institution_ministry_of_propaganda_popular_culture": {
+  "en": "Ministry of Popular Culture",
+  "zh": "大众文化部"
+ },
+ "institution_ministry_of_refugee_affairs": {
+  "en": "Ministry of Refugee Affairs",
+  "zh": "难民事务部"
+ },
+ "institution_ministry_of_refugee_affairs_desc": {
+  "en": "Receiving and settling those who flee to the nation for safety.",
+  "zh": "接收并安置逃往本国寻求安全的人们。"
+ },
+ "institution_ministry_of_religion": {
+  "en": "Ministry of Religion",
+  "zh": "宗教部"
+ },
+ "institution_ministry_of_religion_desc": {
+  "en": "Overseeing the nation's religious life and upholding the state faith.",
+  "zh": "监管国家的宗教生活，维护国教。"
+ },
+ "institution_ministry_of_science": {
+  "en": "Ministry of Science",
+  "zh": "科学部"
+ },
+ "institution_ministry_of_science_desc": {
+  "en": "Funding and coordinating the nation's scientific research.",
+  "zh": "资助并协调国家的科学研究。"
+ },
+ "institution_ministry_of_the_environment": {
+  "en": "Ministry of the Environment",
+  "zh": "环境部"
+ },
+ "institution_ministry_of_the_environment_desc": {
+  "en": "Protecting the nation's land, air and water from the costs of industry.",
+  "zh": "保护国家的土地、空气和水源，使其免受工业代价的侵害。"
+ },
+ "institution_ministry_of_thought_control": {
+  "en": "Ministry of Thought Control",
+  "zh": "思想控制部"
+ },
+ "institution_ministry_of_thought_control_desc": {
+  "en": "Tasked with ensuring that no citizen thinks otherwise than the state.",
+  "zh": "负责确保没有任何公民的想法与国家相左。"
+ },
+ "institution_ministry_of_urban_planning": {
+  "en": "Ministry of Urban Planning",
+  "zh": "城市规划部"
+ },
+ "institution_ministry_of_urban_planning_desc": {
+  "en": "Directing the growth and rebuilding of the nation's cities.",
+  "zh": "指导国家城市的发展与重建。"
+ },
+ "institution_ministry_of_war": {
+  "en": "Ministry of War",
+  "zh": "战争部"
+ },
+ "institution_ministry_of_war_defense": {
+  "en": "Ministry of Defense",
+  "zh": "国防部"
+ },
+ "institution_ministry_of_war_department": {
+  "en": "Department of War",
+  "zh": "战争署"
+ },
+ "institution_ministry_of_war_department_of_defense": {
+  "en": "Department of Defense",
+  "zh": "国防署"
+ },
+ "institution_ministry_of_war_desc": {
+  "en": "The ministry commanding the nation's armed forces and overseeing their supply.",
+  "zh": "统领国家军队并监督其补给的部门。"
+ },
+ "institution_national_bank": {
+  "en": "National Bank",
+  "zh": "国家银行"
+ },
+ "institution_national_bank_bank_of_england": {
+  "en": "Bank of England",
+  "zh": "英格兰银行"
+ },
+ "institution_national_bank_bank_of_france": {
+  "en": "Bank of France",
+  "zh": "法兰西银行"
+ },
+ "institution_national_bank_bank_of_japan": {
+  "en": "Bank of Japan",
+  "zh": "日本银行"
+ },
+ "institution_national_bank_bank_of_the_united_states": {
+  "en": "Bank of the United States",
+  "zh": "合众国银行"
+ },
+ "institution_national_bank_desc": {
+  "en": "The central bank issuing the nation's currency and managing its reserves.",
+  "zh": "发行国家货币并管理其储备的中央银行。"
+ },
+ "institution_national_bank_federal_reserve": {
+  "en": "Federal Reserve",
+  "zh": "联邦储备系统"
+ },
+ "institution_national_bank_state_bank": {
+  "en": "State Bank",
+  "zh": "国营银行"
+ }
+}

@@ -931,8 +931,10 @@ movement_anti_war = {
 			limit = {
 				owner = { is_at_war = yes }
 			}
-			add = 20
-			desc = "AT_WAR"
+			add = {
+				value = 20
+				desc = "AT_WAR"
+			}
 		}
 
 		multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops

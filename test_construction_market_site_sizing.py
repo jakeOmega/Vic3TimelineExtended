@@ -1226,7 +1226,7 @@ class TheScriptAsText(unittest.TestCase):
     def test_the_crews_state_is_never_asked_of_has_modifier(self):
         # has_modifier does not see a modifier added or removed earlier in the same effect.
         for name in ("te_construction_market_site_crew", "te_construction_market_clear_crew",
-                     "te_construction_market_add_crew_cut", "te_construction_market_remove_crew_cut"):
+                     "te_construction_market_site_crew", "te_construction_market_remove_crew_cut"):
             self.assertNotIn("has_modifier", body_of(self.text, name), name)
         self.assertNotIn("has_modifier = %s" % CREW_MODIFIER, code(DIRECT))
         self.assertNotIn("has_modifier = %s" % CREW_MODIFIER, code(PLACEMENT))

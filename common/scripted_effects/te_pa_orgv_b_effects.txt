@@ -7,12 +7,13 @@
 # an acceptance (the identity bar, § 13.4 (b); pa_identity_audit reads every te_pa_orgv_ definition under its verb rule).
 #
 # On the organization (ORG_RECORD_B1, private_actors_config.py: mirrored, its month stamps moved at a resume):
-#   te_pa_org_march_month        its last March (once in three years)
+#   te_pa_org_march_month        its last March (once in six years)
 #   te_pa_org_march_until        Let It March's attraction runs until this month (te_pa_org_march, untimed, § 21.9)
 #   te_pa_org_revulsion_until    the revulsion after it killed a head of state runs until this month (te_pa_org_revulsion)
 #   te_pa_org_anger_until        the year of public anger against it, after an attempt on the head of state or the heir
 # On a struck state (state variables):
 #   te_pa_st_attacked_by, te_pa_st_sabotaged_infra_by   the struck country, so the mark ends where the state changes hands
+# On the country: te_pa_org_march_cn_next (the month its organizations' next March may come, 10 to 30 years on).
 # On the country: te_pa_org_note_ig (a notice's group, te_pa_org_note_ig_name), te_pa_org_note_aim (a failed attempt's
 # target for te_pa_org.32: 1 the head of state, 2 the heir). Globals: the org_regicide_succession self-check's.
 #
@@ -79,6 +80,7 @@ te_pa_orgv_do_street_fight = {
 			if = {
 				limit = { te_pa_orgv_fight_hidden = yes }
 				scope:te_pa_home = { te_pa_ledger_add = { VERB = 417 KNOWN = 0 } }
+				te_pa_org_suspect_line = { H = cell }
 			}
 			else = {
 				scope:te_pa_home = { te_pa_ledger_add = { VERB = 416 KNOWN = 1 } }
@@ -117,7 +119,7 @@ te_pa_orgv_line_other = {
 
 # Twice a year's dues (te_pa_orgv_expr_value) out of the treasury and into its Funds (te_pa_income, source expr: a
 # tally of its own, shown on no row, as the state does not know of it), its line 418 with its author unknown while its
-# network is unexposed (te_pa_st_hidden_cell; te_pa_orgv_reveal_cell names it later), and a notice to a player. It
+# network is Unlocated (te_pa_org_unloc_cell; te_pa_orgv_reveal_cell names it later; the sole suspect marked), and a notice to a player. It
 # spends nothing, so it marks the turn taken itself (te_pa_spent, te_pa_orgv_try's test).
 te_pa_orgv_do_expropriate = {
 	set_local_variable = { name = te_pa_orgv_take value = te_pa_orgv_expr_value }
@@ -128,14 +130,17 @@ te_pa_orgv_do_expropriate = {
 				value = local_var:te_pa_orgv_take
 				multiply = -1
 			}
+			# the amount, for the notice's text (te_pa_org_note_amt_sv)
+			set_variable = { name = te_pa_org_note_amt value = local_var:te_pa_orgv_take }
 		}
 		te_pa_income = { AMOUNT = local_var:te_pa_orgv_take SRC = other }
 		set_variable = { name = te_pa_spent value = 1 }
 		save_scope_as = te_pa_l_actor
 		save_scope_value_as = { name = te_pa_l_size value = local_var:te_pa_orgv_take }
 		if = {
-			limit = { te_pa_st_hidden_cell = yes }
+			limit = { te_pa_org_unloc_cell = yes }
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 418 KNOWN = 0 } }
+			te_pa_org_suspect_line = { H = cell }
 		}
 		else = {
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 418 KNOWN = 1 } }
@@ -150,7 +155,8 @@ te_pa_orgv_do_expropriate = {
 
 # Attack: the incorporated state with most turmoil (the National organization's: one of its states, slice C) takes
 # te_pa_org_attacked for a year at the armed wing's reach (tax collection -15%, construction -10%: te_pa_orgv_mark), the
-# attack's month for the Political Violence term (§ 9.1), a quarter's dues, secret; its line (419 with its wing known,
+# attack's month for the Political Violence term (§ 9.1), a quarter's dues (secret while its author is unknown); its line
+# (419 with its wing known,
 # 420 with its author unknown) and a notice.
 te_pa_orgv_do_attack = {
 	te_pa_orgv_hit_state = { M = attacked OPEN = 419 SECRET = 420 KNOWN = te_pa_org_attack_known UNKNOWN = te_pa_org_attack_unknown }
@@ -163,6 +169,7 @@ te_pa_orgv_do_sabotage_infra = {
 # The shared body: the target state (scope:te_pa_orgv_st_tgt), the spend, the mark, the stamp, the line and the notice.
 # The National organization's target is among its states, one not under the mark already (slice C, § 21.10:
 # te_pa_orgv_c_pick); every other archetype's the incorporated state with most turmoil (§ 21.18).
+# The Faith flavor's strike reaches a concession in the state as well (te_pa_orgv_c_cn_strike, slice E).
 te_pa_orgv_hit_state = {
 	clear_saved_scope = te_pa_orgv_st_tgt
 	if = {
@@ -182,7 +189,14 @@ te_pa_orgv_hit_state = {
 	}
 	if = {
 		limit = { exists = scope:te_pa_orgv_st_tgt }
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		# secret while its line hides its author (te_pa_org_unloc_arm, below; Actionable Secrecy)
+		if = {
+			limit = { te_pa_org_unloc_arm = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_local_variable = { name = te_pa_orgv_sm value = te_pa_org_reach_arm }
@@ -192,13 +206,22 @@ te_pa_orgv_hit_state = {
 			scope:te_pa_orgv_st_tgt = { save_scope_as = te_pa_l_target }
 			save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
 			if = {
-				limit = { te_pa_st_hidden_arm = yes }
+				limit = { te_pa_org_unloc_arm = yes }
 				scope:te_pa_home = { te_pa_ledger_add = { VERB = $SECRET$ KNOWN = 0 } }
+				te_pa_org_suspect_line = { H = arm }
 			}
 			else = {
 				scope:te_pa_home = { te_pa_ledger_add = { VERB = $OPEN$ KNOWN = 1 } }
 			}
 			te_pa_orgv_b_notice = { KNOWN = $KNOWN$ UNKNOWN = $UNKNOWN$ HIDDEN = arm }
+			# The Faith flavor's reach (slice E, § 7.5): foreign firms' holdings in the struck state, its concessions.
+			if = {
+				limit = {
+					te_pa_gen_org_flavor = 4
+					scope:te_pa_orgv_st_tgt = { te_pa_orgv_c_cn_any = yes }
+				}
+				te_pa_orgv_c_cn_strike = yes
+			}
 		}
 	}
 	clear_saved_scope = te_pa_orgv_st_tgt
@@ -240,6 +263,8 @@ te_pa_orgv_mark_attacked = {
 	else = {
 		add_modifier = { name = te_pa_org_attacked days = 365 multiplier = 0.25 }
 	}
+	# the share of the state's taxes it withholds, for the Year in Brief's revenue lost (te_pa_brief_month)
+	te_pa_brief_tax_mark = { VAR = te_pa_st_br_attacked BASE = 0.15 }
 }
 te_pa_orgv_mark_sabotaged_infra = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged_infra }
@@ -273,21 +298,6 @@ te_pa_orgv_mark_sabotaged_infra = {
 te_pa_orgv_mark_state_monthly = {
 	te_pa_orgv_mark_end = { VAR = te_pa_st_attacked_by MOD = te_pa_org_attacked }
 	te_pa_orgv_mark_end = { VAR = te_pa_st_sabotaged_infra_by MOD = te_pa_org_sabotaged_infra }
-}
-# Country scope, te_pa_orgv_teardown (the rule switched off): the marks go, not given back.
-te_pa_orgv_b_teardown = {
-	every_scope_state = {
-		limit = {
-			OR = {
-				has_variable = te_pa_st_attacked_by
-				has_variable = te_pa_st_sabotaged_infra_by
-			}
-		}
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_attacked }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged_infra }
-		te_pa_drop = { VAR = te_pa_st_attacked_by }
-		te_pa_drop = { VAR = te_pa_st_sabotaged_infra_by }
-	}
 }
 te_pa_orgv_mark_end = {
 	if = {
@@ -326,8 +336,8 @@ te_pa_orgv_do_assn_leader = {
 # The attempt, past the turn's roll (a harness setup calls it directly to force one). A carrier of § 10.10 aims at the
 # head of state 5% of the time and at the heir 5% where its chance there is above 0 (te_pa_orgv_regicide_open; the
 # weights are literals, as random_list takes no script value for one);
-# otherwise, and always for the rest, at its leader (te_pa_orgv_pick_leader). A quarter's dues, secret, its attack's
-# month and the attempt's month (the Union's once-in-five-years stamp).
+# otherwise, and always for the rest, at its leader (te_pa_orgv_pick_leader). A quarter's dues (secret while its author
+# can stay unknown: te_pa_orgv_assn_money_open), its attack's month and the attempt's month (the Union's once-in-five-years stamp).
 te_pa_orgv_assn_leader_attempt = {
 	set_local_variable = { name = te_pa_orgv_aim value = 0 }
 	if = {
@@ -346,7 +356,84 @@ te_pa_orgv_assn_leader_attempt = {
 	}
 	if = {
 		limit = { local_var:te_pa_orgv_aim ?= 0 }
-		te_pa_orgv_pick_leader = yes
+		# Its leader (§ 21.18), saved as scope:te_pa_orgv_victim: for the Paramilitary the Trade Unions' leader, or else the
+		# voice of the strongest left organization (scope:te_pa_orgv_foe_tgt); for the Vanguard and the Legitimist the leader of
+		# the governing group most hostile to it (te_pa_orgv_pick_gov_ig, scope:te_pa_orgv_ig_tgt).
+		clear_saved_scope = te_pa_orgv_victim
+		clear_saved_scope = te_pa_orgv_ig_tgt
+		clear_saved_scope = te_pa_orgv_foe_tgt
+		if = {
+			limit = { te_pa_orgv_right = yes }
+			owner = {
+				random_interest_group = {
+					limit = { te_pa_orgv_tgt_unions = yes }
+					save_scope_as = te_pa_orgv_ig_tgt
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
+				owner = {
+					ordered_political_movement = {
+						limit = { te_pa_orgv_tgt_voice = yes }
+						order_by = te_pa_orgv_fight_str
+						position = 0
+						check_range_bounds = no
+						save_scope_as = te_pa_orgv_foe_tgt
+					}
+				}
+			}
+		}
+		else = {
+			# The governing group most hostile to it (§ 21.18): strongly disapproving of its Demand, then disapproving, then any,
+			# each pass the group with most clout; its stance read in the group's own limit (te_pa_gen_od_ig_below).
+			owner = {
+				ordered_interest_group = {
+					limit = {
+						te_pa_orgv_tgt_gov_ig = yes
+						te_pa_gen_od_ig_below = { STANCE = disapprove }
+					}
+					order_by = ig_clout
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_orgv_ig_tgt
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
+				owner = {
+					ordered_interest_group = {
+						limit = {
+							te_pa_orgv_tgt_gov_ig = yes
+							te_pa_gen_od_ig_below = { STANCE = neutral }
+						}
+						order_by = ig_clout
+						position = 0
+						check_range_bounds = no
+						save_scope_as = te_pa_orgv_ig_tgt
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
+				owner = {
+					ordered_interest_group = {
+						limit = { te_pa_orgv_tgt_gov_ig = yes }
+						order_by = ig_clout
+						position = 0
+						check_range_bounds = no
+						save_scope_as = te_pa_orgv_ig_tgt
+					}
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:te_pa_orgv_ig_tgt }
+			scope:te_pa_orgv_ig_tgt = { leader = { save_scope_as = te_pa_orgv_victim } }
+		}
+		else_if = {
+			limit = { exists = scope:te_pa_orgv_foe_tgt }
+			scope:te_pa_orgv_foe_tgt = { var:te_pa_exec = { save_scope_as = te_pa_orgv_victim } }
+		}
 	}
 	if = {
 		limit = {
@@ -356,7 +443,15 @@ te_pa_orgv_assn_leader_attempt = {
 				exists = scope:te_pa_orgv_victim
 			}
 		}
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		# secret while its line can hide its author: an attempt on a leader with its wing Unlocated (a failure moves it
+		# to the open, te_pa_orgv_assn_leader_roll); one on the head of state or the heir always exposes the wing
+		if = {
+			limit = { local_var:te_pa_orgv_aim ?= 0 te_pa_org_unloc_arm = yes }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+		}
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_variable = { name = te_pa_org_assn_month value = te_history_month_index }
@@ -373,89 +468,6 @@ te_pa_orgv_assn_leader_attempt = {
 	clear_saved_scope = te_pa_orgv_victim
 	clear_saved_scope = te_pa_orgv_ig_tgt
 	clear_saved_scope = te_pa_orgv_foe_tgt
-}
-# Its leader (§ 21.18), saved as scope:te_pa_orgv_victim: for the Paramilitary the Trade Unions' leader, or else the
-# voice of the strongest left organization (scope:te_pa_orgv_foe_tgt); for the Vanguard and the Legitimist the leader of
-# the governing group most hostile to it (te_pa_orgv_pick_gov_ig, scope:te_pa_orgv_ig_tgt).
-te_pa_orgv_pick_leader = {
-	clear_saved_scope = te_pa_orgv_victim
-	clear_saved_scope = te_pa_orgv_ig_tgt
-	clear_saved_scope = te_pa_orgv_foe_tgt
-	if = {
-		limit = { te_pa_orgv_right = yes }
-		owner = {
-			random_interest_group = {
-				limit = { te_pa_orgv_tgt_unions = yes }
-				save_scope_as = te_pa_orgv_ig_tgt
-			}
-		}
-		if = {
-			limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
-			owner = {
-				ordered_political_movement = {
-					limit = { te_pa_orgv_tgt_voice = yes }
-					order_by = te_pa_orgv_fight_str
-					position = 0
-					check_range_bounds = no
-					save_scope_as = te_pa_orgv_foe_tgt
-				}
-			}
-		}
-	}
-	else = {
-		te_pa_orgv_pick_gov_ig = yes
-	}
-	if = {
-		limit = { exists = scope:te_pa_orgv_ig_tgt }
-		scope:te_pa_orgv_ig_tgt = { leader = { save_scope_as = te_pa_orgv_victim } }
-	}
-	else_if = {
-		limit = { exists = scope:te_pa_orgv_foe_tgt }
-		scope:te_pa_orgv_foe_tgt = { var:te_pa_exec = { save_scope_as = te_pa_orgv_victim } }
-	}
-}
-# The governing group most hostile to it (§ 21.18): strongly disapproving of its Demand, then disapproving, then any,
-# each pass the group with most clout; its stance read in the group's own limit (te_pa_gen_od_ig_below).
-te_pa_orgv_pick_gov_ig = {
-	owner = {
-		ordered_interest_group = {
-			limit = {
-				te_pa_orgv_tgt_gov_ig = yes
-				te_pa_gen_od_ig_below = { STANCE = disapprove }
-			}
-			order_by = ig_clout
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_orgv_ig_tgt
-		}
-	}
-	if = {
-		limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
-		owner = {
-			ordered_interest_group = {
-				limit = {
-					te_pa_orgv_tgt_gov_ig = yes
-					te_pa_gen_od_ig_below = { STANCE = neutral }
-				}
-				order_by = ig_clout
-				position = 0
-				check_range_bounds = no
-				save_scope_as = te_pa_orgv_ig_tgt
-			}
-		}
-	}
-	if = {
-		limit = { NOT = { exists = scope:te_pa_orgv_ig_tgt } }
-		owner = {
-			ordered_interest_group = {
-				limit = { te_pa_orgv_tgt_gov_ig = yes }
-				order_by = ig_clout
-				position = 0
-				check_range_bounds = no
-				save_scope_as = te_pa_orgv_ig_tgt
-			}
-		}
-	}
 }
 # The attempt on a leader: succeeds at te_pa_orgv_assn_chance (the Union's). A success kills him (te_pa_orgv_kill: the
 # references the mod keeps to him dropped first), its line 423 or 425 (424 or 426 with its author unknown) and a notice;
@@ -488,15 +500,25 @@ te_pa_orgv_assn_leader_roll = {
 			limit = { exists = scope:te_pa_orgv_ig_tgt }
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 427 KNOWN = 1 } }
 			te_pa_orgv_leader_lines = yes
+			te_pa_orgv_assn_money_open = yes
 			te_pa_orgv_expose_arm = yes
 			te_pa_orgv_b_notice = { KNOWN = te_pa_org_assn_lead_failed UNKNOWN = te_pa_org_assn_lead_failed HIDDEN = arm }
 		}
 		else = {
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 428 KNOWN = 1 } }
 			te_pa_orgv_leader_lines = yes
+			te_pa_orgv_assn_money_open = yes
 			te_pa_orgv_expose_arm = yes
 			te_pa_orgv_b_notice = { KNOWN = te_pa_org_assn_voice_failed UNKNOWN = te_pa_org_assn_voice_failed HIDDEN = arm }
 		}
+	}
+}
+# A failed attempt on a leader: its money, booked secret while its wing was Unlocated, moves to the open with the wing
+# it exposes (called before te_pa_orgv_expose_arm, while the wing is still Unlocated).
+te_pa_orgv_assn_money_open = {
+	if = {
+		limit = { te_pa_org_unloc_arm = yes }
+		te_pa_spend_reclass = { AMOUNT = var:te_pa_spend_amt FROM = secret TO = other }
 	}
 }
 # The line just written (scope:te_pa_l_new) names the group (te_pa_l_ig, its number) or the other organization.
@@ -512,22 +534,23 @@ te_pa_orgv_leader_lines = {
 		}
 	}
 }
-# An armed verb's line with no target scope (its scopes saved by the caller): OPEN with its wing known, SECRET while its
-# author is unknown (te_pa_st_hidden_arm).
+# An armed verb's line with no target scope (its scopes saved by the caller): OPEN with its wing Located, SECRET while
+# its wing is Unlocated (te_pa_org_unloc_arm), the sole suspect marked.
 te_pa_orgv_arm_ledger = {
 	if = {
-		limit = { te_pa_st_hidden_arm = yes }
+		limit = { te_pa_org_unloc_arm = yes }
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = $SECRET$ KNOWN = 0 } }
+		te_pa_org_suspect_line = { H = arm }
 	}
 	else = {
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = $OPEN$ KNOWN = 1 } }
 	}
 }
 # Its armed wing exposed at once (a failed attempt, an attempt on the head of state: § 10.3, § 10.10), as A2b's failed
-# attempt exposes the Union's: known for three years, the exposure's line (380), its secret armed lines named.
+# attempt exposes the Union's: Located for three years, the exposure's line (380), its secret armed lines named.
 te_pa_orgv_expose_arm = {
 	if = {
-		limit = { te_pa_st_hidden_arm = yes }
+		limit = { te_pa_org_unloc_arm = yes }
 		set_variable = { name = te_pa_org_arm_known value = te_history_month_index }
 		te_pa_ledger_firm = { VERB = 380 }
 		te_pa_orgv_reveal_arm = yes
@@ -603,7 +626,18 @@ te_pa_orgv_regicide_attempt = {
 				te_pa_ledger_add = { VERB = 429 KNOWN = 1 }
 				remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_regicide_shock }
 				add_modifier = { name = te_pa_org_regicide_shock days = normal_modifier_time }
-				te_pa_orgv_selfcheck_regicide = yes
+				# The design's in-game check (§ 10.10: "the engine's own succession follows, as for any death"; unread whether
+				# kill_character on a head of state takes and the engine names a successor): armed at the first head of state killed,
+				# the country kept in a global (te_pa_sc_org_regicide_country) and the victim marked (te_pa_orgv_victim, which the kill
+				# takes with him); read a month on (te_pa_orgv_selfcheck_regicide_read, te_pa_org_monthly): OK when the country has a
+				# ruler who is not the marked character, BROKEN when it has none or still the marked one. A country gone before the read
+				# leaves no verdict, and the next kill arms it again. Fallback: drop the head of state from the carriers' aims
+				# (te_pa_orgv_regicide_open: the heir alone, or neither).
+				if = {
+					limit = { NOT = { has_global_variable = te_pa_sc_org_regicide_month } }
+					set_global_variable = { name = te_pa_sc_org_regicide_month value = te_history_month_index }
+					set_global_variable = { name = te_pa_sc_org_regicide_country value = this }
+				}
 			}
 			te_pa_orgv_kill = yes
 			te_pa_org_regicide_answer = { EVENT = te_pa_org.30 }
@@ -644,7 +678,32 @@ te_pa_org_regicide_answer = {
 			trigger_event = { id = $EVENT$ popup = yes }
 		}
 		else = {
-			te_pa_org_regicide_ai = yes
+			# Country scope (scope:te_pa_org_ev_mv the organization): an AI government answers at once, each where it can (the
+			# A1b actions' own tests): it Prosecutes, Bans, Sweeps (its wing exposed by the attempt, so a Sweep is open where the
+			# police law allows one: te_pa_osa_police_can_sweep, the AI quarter's step 4) and, where an organization of the country
+			# is Armed, declares Emergency Measures. The year of public anger halves what the first three cost (§ 10.10).
+			scope:te_pa_org_ev_mv ?= {
+				if = {
+					limit = { te_pa_osa_can_prosecute = yes }
+					te_pa_osa_prosecute = yes
+				}
+				if = {
+					limit = { te_pa_osa_can_ban = yes }
+					te_pa_osa_ban = yes
+				}
+				if = {
+					limit = {
+						te_pa_osa_can_sweep = yes
+						owner = { te_pa_osa_police_can_sweep = yes }
+					}
+					te_pa_osa_sweep = yes
+				}
+			}
+			if = {
+				limit = { te_pa_osa_can_em_set = yes }
+				scope:te_pa_org_ev_mv ?= { save_scope_as = te_pa_act_firm }
+				te_pa_osa_em_on = yes
+			}
 		}
 	}
 }
@@ -653,8 +712,9 @@ te_pa_org_regicide_answer = {
 # Notices (a player's: the organization staged first, te_pa_org_ev_stage)
 # ---------------------------------------------------------------------------
 
-# KNOWN names the organization, UNKNOWN names no author while its holding HIDDEN (cell or arm) is unexposed
-# (te_pa_st_hidden_<HIDDEN>). The struck state is scope:te_pa_note_state where one is (te_pa_orgv_st_tgt), the group its
+# KNOWN names the organization, UNKNOWN names no author while its holding HIDDEN (cell or arm) is Unlocated
+# (te_pa_org_unloc_<HIDDEN>), but where it is the sole suspect says whom our intelligence officers believe it was
+# (te_pa_org_suspect_stage). The struck state is scope:te_pa_note_state where one is (te_pa_orgv_st_tgt), the group its
 # number on the country (te_pa_org_note_ig, te_pa_org_note_ig_name), the other organization scope:te_pa_note_tmv.
 te_pa_orgv_b_notice = {
 	save_scope_as = te_pa_note_mv
@@ -673,7 +733,8 @@ te_pa_orgv_b_notice = {
 				set_variable = { name = te_pa_org_note_ig value = scope:te_pa_org_note_ig_n }
 			}
 			if = {
-				limit = { scope:te_pa_note_mv = { te_pa_st_hidden_$HIDDEN$ = yes } }
+				limit = { scope:te_pa_note_mv = { te_pa_org_unloc_$HIDDEN$ = yes } }
+				te_pa_org_suspect_stage = { MV = te_pa_note_mv H = $HIDDEN$ }
 				post_notification = $UNKNOWN$
 			}
 			else = {
@@ -695,6 +756,15 @@ te_pa_orgv_march_turn = {
 		set_variable = { name = te_pa_org_march_month value = te_history_month_index }
 		save_scope_as = te_pa_org_ev_mv
 		scope:te_pa_home = {
+			# the country's next March no sooner than 10, 15, 20, 25 or 30 years on, one drawn (20 on average)
+			set_variable = { name = te_pa_org_march_cn_next value = te_history_month_index }
+			random_list = {
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 120 } }
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 180 } }
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 240 } }
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 300 } }
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 360 } }
+			}
 			if = {
 				limit = { is_ai = no }
 				te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }
@@ -723,8 +793,8 @@ te_pa_orgv_march_turn = {
 	}
 }
 # Movement scope, the marching organization (scope:te_pa_home its country). Let It March: its movement's attraction
-# +0.05 for a year (te_pa_org_march, untimed with its stamp, kept by te_pa_osa_quarter), the left's and the Union's
-# outrage +5; its line 433.
+# +0.10 for two years (te_pa_org_march, untimed with its stamp, kept by te_pa_osa_quarter), the left's and the Union's
+# outrage +10; its line 433.
 te_pa_org_march_let = {
 	set_variable = { name = te_pa_org_march_until value = te_pa_org_march_end }
 	remove_modifier = te_pa_org_march
@@ -742,16 +812,16 @@ te_pa_org_march_let = {
 	}
 	te_pa_org_march_line = { VERB = 433 }
 }
-# Police the Route: authority +25 for six months (te_pa_org_march_policed, a timed country modifier); its line 434.
+# Police the Route: authority +50 for a year (te_pa_org_march_policed, a timed country modifier); its line 434.
 te_pa_org_march_police = {
 	owner = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_march_policed }
-		add_modifier = { name = te_pa_org_march_policed days = 180 }
+		add_modifier = { name = te_pa_org_march_policed days = 365 }
 	}
 	te_pa_org_march_line = { VERB = 434 }
 }
 # Forbid It: a hostile act on it (Grievance +1, Favor -5, the fading part of its repress +5); under Protected Speech the
-# government's legitimacy -3 for a year (te_pa_org_march_forbidden, timed); its line 435.
+# government's legitimacy -5 for two years (te_pa_org_march_forbidden, timed); its line 435.
 te_pa_org_march_forbid = {
 	if = {
 		limit = { NOT = { has_variable = te_pa_griev } }
@@ -764,7 +834,7 @@ te_pa_org_march_forbid = {
 		if = {
 			limit = { has_law = law_type:law_protected_speech }
 			remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_march_forbidden }
-			add_modifier = { name = te_pa_org_march_forbidden days = 365 }
+			add_modifier = { name = te_pa_org_march_forbidden days = 730 }
 		}
 	}
 	te_pa_org_march_line = { VERB = 435 }
@@ -775,147 +845,18 @@ te_pa_org_march_line = {
 }
 
 # ---------------------------------------------------------------------------
-# The Favored rival rule by side (§ 10.1, § 11.2): a Favored organization's opposite organizations lose Standing
+# The Favored rival rule by side (§ 10.1, § 11.2): a Favored organization's opposite organizations lose Connections
 # ---------------------------------------------------------------------------
-
-# Movement scope, an organization at its quarter, not frozen: where the government Favors an organization of the other
-# side (te_pa_orgv_side_favored: the Union and the Vanguard flavor against the Paramilitary), its Standing falls by the
-# firms' te_pa_favored_rival_stand (2 a quarter), held at 0 or more; once a quarter whatever the number of Favored
-# rivals. The Legitimist has no side, so none.
-te_pa_orgv_favored_rival_quarter = {
-	if = {
-		limit = {
-			OR = {
-				AND = {
-					te_pa_orgv_left = yes
-					te_pa_orgv_side_favored = { SIDE = te_pa_orgv_right }
-				}
-				AND = {
-					te_pa_orgv_right = yes
-					te_pa_orgv_side_favored = { SIDE = te_pa_orgv_left }
-				}
-			}
-		}
-		te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }
-	}
-}
 
 # ---------------------------------------------------------------------------
 # Its untimed movement modifiers (§ 21.9): kept to their stamps at its quarter, their one refresh site
 # ---------------------------------------------------------------------------
 
-# Movement scope, te_pa_osa_quarter: te_pa_org_march while Let It March's year runs (te_pa_org_march_until), and
-# te_pa_org_revulsion while the revulsion's two years run (te_pa_org_revulsion_until); each stamp dropped once past.
-# A re-formed movement gets them back here while they run (the stamps wait in the mirror, te_pa_org_suspend).
-te_pa_orgv_b_quarter = {
-	if = {
-		limit = { te_pa_orgv_v_march_until > te_history_month_index }
-		if = {
-			limit = { NOT = { has_modifier = te_pa_org_march } }
-			add_modifier = { name = te_pa_org_march }
-		}
-	}
-	else = {
-		remove_modifier = te_pa_org_march
-		te_pa_drop = { VAR = te_pa_org_march_until }
-	}
-	if = {
-		limit = { te_pa_orgv_v_revulsion > te_history_month_index }
-		if = {
-			limit = { NOT = { has_modifier = te_pa_org_revulsion } }
-			add_modifier = { name = te_pa_org_revulsion }
-		}
-	}
-	else = {
-		remove_modifier = te_pa_org_revulsion
-		te_pa_drop = { VAR = te_pa_org_revulsion_until }
-	}
-	# te_pa_org_anger_until is kept past its year: a case opened in it reads it at its verdict (te_pa_osa_case_anger).
-}
-
 # ---------------------------------------------------------------------------
 # The government's answer to an attempt on the head of state or the heir (§ 10.10), an AI's
 # ---------------------------------------------------------------------------
-
-# Country scope (scope:te_pa_org_ev_mv the organization): an AI government answers at once, each where it can (the
-# A1b actions' own tests): it Prosecutes, Bans, Sweeps (its wing exposed by the attempt, so a Sweep is open where the
-# police law allows one: te_pa_osa_police_can_sweep, the AI quarter's step 4) and, where an organization of the country
-# is Armed, declares Emergency Measures. The year of public anger halves what the first three cost (§ 10.10).
-te_pa_org_regicide_ai = {
-	scope:te_pa_org_ev_mv ?= {
-		if = {
-			limit = { te_pa_osa_can_prosecute = yes }
-			te_pa_osa_prosecute = yes
-		}
-		if = {
-			limit = { te_pa_osa_can_ban = yes }
-			te_pa_osa_ban = yes
-		}
-		if = {
-			limit = {
-				te_pa_osa_can_sweep = yes
-				owner = { te_pa_osa_police_can_sweep = yes }
-			}
-			te_pa_osa_sweep = yes
-		}
-	}
-	if = {
-		limit = { te_pa_osa_can_em_set = yes }
-		scope:te_pa_org_ev_mv ?= { save_scope_as = te_pa_act_firm }
-		te_pa_osa_em_on = yes
-	}
-}
 
 # ---------------------------------------------------------------------------
 # Self-check org_regicide_succession (docs/testing/private-actors-playtest.md § Self-checks)
 # ---------------------------------------------------------------------------
 
-# The design's in-game check (§ 10.10: "the engine's own succession follows, as for any death"; unread whether
-# kill_character on a head of state takes and the engine names a successor): armed at the first head of state killed,
-# the country kept in a global (te_pa_sc_org_regicide_country) and the victim marked (te_pa_orgv_victim, which the kill
-# takes with him); read a month on (te_pa_orgv_selfcheck_regicide_read, te_pa_org_monthly): OK when the country has a
-# ruler who is not the marked character, BROKEN when it has none or still the marked one. A country gone before the read
-# leaves no verdict, and the next kill arms it again. Fallback: drop the head of state from the carriers' aims
-# (te_pa_orgv_regicide_open: the heir alone, or neither).
-te_pa_orgv_selfcheck_regicide = {
-	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_org_regicide_month } }
-		set_global_variable = { name = te_pa_sc_org_regicide_month value = te_history_month_index }
-		set_global_variable = { name = te_pa_sc_org_regicide_country value = this }
-	}
-}
-# Country scope, te_pa_org_monthly: the verdict, a month after the arm.
-te_pa_orgv_selfcheck_regicide_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_org_regicide_month
-			NOT = { has_global_variable = te_pa_sc_org_regicide_read }
-			global_var:te_pa_sc_org_regicide_month < te_history_month_index
-		}
-		if = {
-			limit = { exists = global_var:te_pa_sc_org_regicide_country }
-			set_global_variable = { name = te_pa_sc_org_regicide_read value = 1 }
-			global_var:te_pa_sc_org_regicide_country = { save_scope_as = te_pa_sc_regicide_country }
-			if = {
-				limit = {
-					scope:te_pa_sc_regicide_country = {
-						ruler ?= { NOT = { has_variable = te_pa_orgv_victim } }
-					}
-				}
-				debug_log = "TE_SELF_CHECK OK org_regicide_succession country=[SCOPE.sCountry('te_pa_sc_regicide_country').GetNameNoFormatting] (kill_character took the head of state and the engine named a successor) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN org_regicide_succession country=[SCOPE.sCountry('te_pa_sc_regicide_country').GetNameNoFormatting] (a month after the kill the country has no ruler, or still the marked one; fallback: drop the head of state from te_pa_orgv_regicide_open) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			remove_global_variable = te_pa_sc_org_regicide_country
-		}
-		else = {
-			# the country gone before the reading: the check waits for the next kill
-			remove_global_variable = te_pa_sc_org_regicide_month
-			if = {
-				limit = { has_global_variable = te_pa_sc_org_regicide_country }
-				remove_global_variable = te_pa_sc_org_regicide_country
-			}
-		}
-	}
-}

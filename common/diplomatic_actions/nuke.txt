@@ -76,7 +76,14 @@
 			custom_tooltip = nd_taboo_tt_strike_answer
 		}
 		else = {
-			custom_tooltip = nd_taboo_tt_strike_first_use
+			# A taboo-breaker pays by the taboo before its run (nd_taboo_price_value).
+			if = {
+				limit = { nd_taboo_breaker_priced = yes }
+				custom_tooltip = nd_taboo_tt_strike_first_use_breaker
+			}
+			else = {
+				custom_tooltip = nd_taboo_tt_strike_first_use
+			}
 		}
 		if = {
 			limit = { exists = scope:target_country }
@@ -309,7 +316,14 @@ tactical_nuke_diplo_action = {
 			custom_tooltip = nd_taboo_tt_strike_answer
 		}
 		else = {
-			custom_tooltip = nd_taboo_tt_tactical_first_use
+			# A taboo-breaker pays by the taboo before its run (nd_taboo_price_value).
+			if = {
+				limit = { nd_taboo_breaker_priced = yes }
+				custom_tooltip = nd_taboo_tt_tactical_first_use_breaker
+			}
+			else = {
+				custom_tooltip = nd_taboo_tt_tactical_first_use
+			}
 		}
 		if = {
 			limit = { exists = scope:second_state }

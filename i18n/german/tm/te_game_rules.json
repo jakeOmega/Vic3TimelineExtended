@@ -11,9 +11,17 @@
   "en": "Covert Warfare",
   "de": "Verdeckte Kriegsführung"
  },
+ "rule_cultural_friction_rule": {
+  "en": "Cultural Friction",
+  "de": "Kulturelle Reibung"
+ },
  "rule_cultural_hegemony_rule": {
   "en": "Cultural Hegemony",
   "de": "Kulturelle Hegemonie"
+ },
+ "rule_culture_merges_cross_family_rule": {
+  "en": "Cross-Family Culture Merges",
+  "de": "Sprachfamilienübergreifende Kulturverschmelzungen"
  },
  "rule_culture_merges_rule": {
   "en": "Culture Merges",
@@ -187,6 +195,22 @@
   "en": "The [concept_cultural_hegemony_system] [concept_journal_entry] opens once any country has $mass_media$. Nations compete for global cultural influence through art, [concept_prestige], living standards, and technology, and the dominant cultural power attracts migrants.",
   "de": "Der [concept_cultural_hegemony_system]-[concept_journal_entry] öffnet sich, sobald ein Land die Technologie $mass_media$ erforscht hat. Nationen konkurrieren durch Kunst, [concept_prestige], Lebensstandard und Technologie um globalen kulturellen Einfluss, und die dominante Kulturmacht zieht Migranten an."
  },
+ "setting_culture_merges_cross_family_disabled": {
+  "en": "Cross-Family Culture Merges Disabled",
+  "de": "Sprachfamilienübergreifende Kulturverschmelzungen deaktiviert"
+ },
+ "setting_culture_merges_cross_family_disabled_desc": {
+  "en": "Only related cultures merge. The merges across language families, such as $flemish$ and $wallonian$ into Belgian, never start. Turned off mid-game, a running one takes in no culture that needs $universal_translation$, and the cultures already joined finish converting.",
+  "de": "Nur verwandte Kulturen verschmelzen. Die Verschmelzungen über Sprachfamilien hinweg, etwa von $flemish$ und $wallonian$ zu Belgisch, beginnen nie. Wird die Regel während der Partie ausgeschaltet, nimmt eine laufende Verschmelzung keine Kultur mehr auf, die die Technologie $universal_translation$ benötigt, und die bereits beigetretenen Kulturen werden fertig umgewandelt."
+ },
+ "setting_culture_merges_cross_family_enabled": {
+  "en": "Cross-Family Culture Merges Enabled",
+  "de": "Sprachfamilienübergreifende Kulturverschmelzungen aktiviert"
+ },
+ "setting_culture_merges_cross_family_enabled_desc": {
+  "en": "Once $universal_translation$ is researched, cultures that speak unrelated languages can merge too, such as $flemish$ and $wallonian$ into Belgian. They need everything a merge of related cultures needs, and fifty years held and accepted together. Needs the $rule_culture_merges_rule$ rule on.",
+  "de": "Sobald die Technologie $universal_translation$ erforscht ist, können auch Kulturen verschmelzen, die nicht verwandte Sprachen sprechen, etwa $flemish$ und $wallonian$ zu Belgisch. Sie brauchen alles, was eine Verschmelzung verwandter Kulturen braucht, und fünfzig Jahre, in denen sie gemeinsam gehalten und akzeptiert werden. Erfordert, dass die Regel $rule_culture_merges_rule$ eingeschaltet ist."
+ },
  "setting_culture_merges_disabled": {
   "en": "Culture Merges Disabled",
   "de": "Kulturverschmelzungen deaktiviert"
@@ -256,8 +280,8 @@
   "de": "Voll"
  },
  "setting_demographics_full_desc": {
-  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them; severe starvation, war and other shocks still apply.",
-  "de": "Experimentell. Jeder Staat führt eine Volkszählung seiner Bevölkerung nach Alter und Geschlecht, die auf der Demografie-Tafel angezeigt wird. Sie bestimmt Geburten, Todesfälle und Arbeitskräfte anstelle der meisten Gesetzes- und Technologieeffekte darauf; schwerer Hunger, Krieg und andere Schocks wirken weiterhin."
+  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them. Severe starvation, war and other shocks still apply.",
+  "de": "Experimentell. Jeder Staat führt eine Volkszählung seiner Bevölkerung nach Alter und Geschlecht, die auf der Demografie-Tafel angezeigt wird. Die Volkszählung bestimmt Geburten, Todesfälle und Arbeitskräfte anstelle der meisten Gesetzes- und Technologieeffekte darauf. Schwerer Hunger, Krieg und andere Schocks wirken weiterhin."
  },
  "setting_free_market_construction_disabled": {
   "en": "Free Market Construction Disabled",
@@ -346,6 +370,14 @@
  "setting_grand_monuments_enabled_desc": {
   "en": "Countries may raise Grand Monuments to their crown, republic, revolution, leader, faith or nation. What a monument honors can fall with the regime that raised it, and the next government decides whether to pull it down, rededicate it or keep it as heritage. An occupying army can carry one off as a trophy.",
   "de": "Länder können Große Monumente zu Ehren ihrer Krone, Republik, Revolution, ihres Anführers, Glaubens oder ihrer Nation errichten. Was ein Monument ehrt, kann mit dem Regime fallen, das es errichtet hat, und die nächste Regierung entscheidet, ob sie es abreißt, umwidmet oder als Kulturerbe erhält. Eine Besatzungsarmee kann eines als Trophäe fortschaffen."
+ },
+ "setting_grand_monuments_historical": {
+  "en": "Grand Monuments: Historical Only",
+  "de": "Große Monumente: Nur historisch"
+ },
+ "setting_grand_monuments_historical_desc": {
+  "en": "The Grand Monuments that stood in 1836 stand, and archaeology can still dig up buried ones, but no country can build a new one and none is asked to. Regimes still fall, monuments are still rededicated, pulled down or carried off as trophies.",
+  "de": "Die Großen Monumente, die 1836 standen, stehen weiter, und die Archäologie kann noch vergrabene ausgraben, aber kein Land kann ein neues bauen, und keines wird dazu aufgefordert. Regime stürzen weiterhin, Monumente werden weiterhin umgewidmet, abgerissen oder als Trophäen davongetragen."
  },
  "setting_heir_education_disabled": {
   "en": "Heir Education Disabled",
@@ -464,8 +496,24 @@
   "de": "Gebündelte Investitionen aktiviert"
  },
  "setting_te_batch_investment_enabled_desc": {
-  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
-  "de": "Beschleunigt die späte Spielphase. Sobald die Investoren eines Landes pro Woche Hunderte von Gebäudestufen einreihen, wächst jedes Gebäude, das sie im Inland wählen, sofort um bis zu ein Zehntel seiner Größe statt um eine Stufe. Im Ausland investieren sie weiterhin Stufe für Stufe, daher fließt weniger ihres Geldes dorthin."
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to 10% of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "de": "Beschleunigt die späte Spielphase. Sobald die Investoren eines Landes pro Woche Hunderte von Gebäudestufen einreihen, wächst jedes Gebäude, das sie im Inland wählen, sofort um bis zu 10% seiner Größe statt um eine Stufe. Im Ausland investieren sie weiterhin Stufe für Stufe, daher fließt weniger ihres Geldes dorthin."
+ },
+ "setting_te_cultural_friction_disabled": {
+  "en": "Cultural Friction Disabled",
+  "de": "Kulturelle Reibung deaktiviert"
+ },
+ "setting_te_cultural_friction_disabled_desc": {
+  "en": "Newcomers cost a country nothing politically beyond what the base game gives. The national mood and hard times do not move the cultural majority and fascist movements either. Turned off mid-game, it applies within a year.",
+  "de": "Neuankömmlinge kosten ein Land politisch nichts über das hinaus, was das Basisspiel vorsieht. Auch die Stimmung im Land und schwere Zeiten bewegen die Bewegungen der kulturellen Mehrheit und der Faschisten nicht. Wird die Regel mitten im Spiel abgeschaltet, wirkt sich das innerhalb eines Jahres aus."
+ },
+ "setting_te_cultural_friction_enabled": {
+  "en": "Cultural Friction Enabled",
+  "de": "Kulturelle Reibung aktiviert"
+ },
+ "setting_te_cultural_friction_enabled_desc": {
+  "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
+  "de": "Jedes Jahr misst ein Land, wie viele Neuankömmlinge, die seinen Hauptkulturen nicht ähneln, ankommen und sich niederlassen. Diese Reibung erhöht die Unterstützung für die Bewegungen der kulturellen Mehrheit und der Faschisten sowie die Militanz ihrer Organisationen. Eine radikale Stimmung und schwere Zeiten erhöhen diese Unterstützung ebenfalls."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
@@ -512,8 +560,8 @@
   "de": "Ein Zehntel der Kosten für kleine Volkswirtschaften"
  },
  "setting_te_small_economy_construction_enabled_desc": {
-  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] a tenth of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
-  "de": "Experimentell. Bau und Bauunterhalt kosten ein Land mit fast keinem [concept_gdp] ein Zehntel des Preises, geradlinig steigend bis zum vollen Preis bei einem BIP von 10 Millionen. KI-Länder erhalten dasselbe. In einem laufenden Spiel geändert, erreicht es jedes Land bei seiner nächsten jährlichen Aktualisierung."
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 10% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "de": "Experimentell. Bau und Bauunterhalt kosten ein Land mit fast keinem [concept_gdp] 10% des Preises, geradlinig steigend bis zum vollen Preis bei einem BIP von 10 Millionen. KI-Länder erhalten dasselbe. In einem laufenden Spiel geändert, erreicht es jedes Land bei seiner nächsten jährlichen Aktualisierung."
  },
  "setting_te_small_economy_construction_mild": {
   "en": "Half the Cost for Small Economies",
@@ -528,8 +576,8 @@
   "de": "Ein Fünftel der Kosten für kleine Volkswirtschaften"
  },
  "setting_te_small_economy_construction_standard_desc": {
-  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] a fifth of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
-  "de": "Experimentell. Bau und Bauunterhalt kosten ein Land mit fast keinem [concept_gdp] ein Fünftel des Preises, geradlinig steigend bis zum vollen Preis bei einem BIP von 10 Millionen. KI-Länder erhalten dasselbe. In einem laufenden Spiel geändert, erreicht es jedes Land bei seiner nächsten jährlichen Aktualisierung."
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 20% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "de": "Experimentell. Bau und Bauunterhalt kosten ein Land mit fast keinem [concept_gdp] 20% des Preises, geradlinig steigend bis zum vollen Preis bei einem BIP von 10 Millionen. KI-Länder erhalten dasselbe. In einem laufenden Spiel geändert, erreicht es jedes Land bei seiner nächsten jährlichen Aktualisierung."
  },
  "setting_united_nations_disabled": {
   "en": "United Nations Disabled",

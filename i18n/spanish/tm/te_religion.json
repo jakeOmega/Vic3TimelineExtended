@@ -780,8 +780,8 @@
   "es": "Lealtad al Imperio"
  },
  "ig_trait_custom_religion_imperial_cult_loyal_desc": {
-  "en": "Our religious authorities have called for the faithful to pledge their loyalty to the empire and its ruler, believing that obedience and devotion to the state are essential for the prosperity and security of the realm.",
-  "es": "Nuestras autoridades religiosas han pedido a los fieles que juren lealtad al imperio y a su gobernante, convencidas de que la obediencia y la devoción al Estado son esenciales para la prosperidad y la seguridad del reino."
+  "en": "Our religious authorities have called for the faithful to pledge their loyalty to the empire and its ruler. They believe that obedience and devotion to the state are essential for the prosperity and security of the realm.",
+  "es": "Nuestras autoridades religiosas han pedido a los fieles que juren lealtad al imperio y a su gobernante. Creen que la obediencia y la devoción al Estado son esenciales para la prosperidad y la seguridad del reino."
  },
  "ig_trait_custom_religion_imperial_cult_unhappy": {
   "en": "Militarism and Conquest",
@@ -876,8 +876,8 @@
   "es": "Orden y obediencia"
  },
  "ig_trait_custom_religion_totalitarian_loyal_desc": {
-  "en": "Our religious authorities have called for the faithful to obey the state and its leaders without question, believing that order and obedience are essential for the maintenance of social stability and the preservation of divine authority.",
-  "es": "Nuestras autoridades religiosas han pedido a los fieles que obedezcan al Estado y a sus líderes sin cuestionarlos, convencidas de que el orden y la obediencia son esenciales para mantener la estabilidad social y preservar la autoridad divina."
+  "en": "Our religious authorities have called for the faithful to obey the state and its leaders without question. They believe that order and obedience are essential for the maintenance of social stability and the preservation of divine authority.",
+  "es": "Nuestras autoridades religiosas han pedido a los fieles que obedezcan al Estado y a sus líderes sin cuestionarlos. Creen que el orden y la obediencia son esenciales para mantener la estabilidad social y preservar la autoridad divina."
  },
  "ig_trait_custom_religion_totalitarian_unhappy": {
   "en": "Repression of Dissent",

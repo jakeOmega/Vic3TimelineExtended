@@ -36,8 +36,6 @@ TRUST_EFFECTS = "common/scripted_effects/te_pa_trust_effects.txt"
 
 # Month stamps no resume moves, each with its reason. A name here must be one the sweep finds.
 DROPPED_BY_TEARDOWN = {
-    # the redress goes with the rule (te_pa_rd_clear)
-    "te_pa_rd_until", "te_pa_rd_pressed",
     # retrenchment ends with the rule (te_pa_relief_teardown)
     "te_pa_retrench_month",
     # an election awaiting its settlement is let go (te_pa_politics_teardown)
@@ -48,9 +46,24 @@ DROPPED_BY_TEARDOWN = {
     "te_pa_st_cards_q",
 }
 NOT_MOVED = {
+    # foreign backing: the month the operation abroad last wrote its backing, rewritten each month while the operation
+    # runs; the rule off ends the operation (its pact needs te_pa_on), so the backing lapses rather than waits
+    "te_pa_fb_month": "rewritten each month by the operation abroad, which the rule off ends",
+    "te_pa_ub_month": "rewritten each month by the operation abroad, which the rule off ends",
+    # the operation's month write, shared by funding (K fb) and undermining (K ub): te_pa_fb_op_month
+    "te_pa_<P>_month": "te_pa_fb_month and te_pa_ub_month, written by one effect for both operations (above)",
     # a ledger entry's month, and the month a firm began to keep a concession quietly, which its exposure's ledger
     # line carries: dates in the record, not waits
     "te_pa_l_month": "a date in the record",
+    # Build Works: the yearly roll of the pool's spending through works (a roll due while the rule was off comes at the
+    # first quarter back), and a works' end month (the teardown stops every works, te_pa_wk_end_now)
+    "te_pa_wk_roll_at": "the yearly roll of a tally, taken at the first quarter back",
+    "te_pa_wk_end": "a works under way, which the teardown stops (te_pa_wk_end_now)",
+    # the Year in Brief's calendar (te_pa_brief_effects.txt): its period's first month, the span the brief on show
+    # covers, and the next roll. A brief due while the rule was off is drawn up at the first pulse after it, over the
+    # whole span, months off and all, and the next falls in January again: no wait to keep
+    "te_pa_br_from": "a date in the record", "te_pa_br_months": "a span, not a stamp",
+    "te_pa_br_next": "a calendar date, January",
     "te_pa_pr_quiet_since": "a date in the record",
     # the rule's own marks: the month it went off, for the gap
     "te_pa_off_month": "the rule's mark",
@@ -72,6 +85,15 @@ NOT_MOVED = {
     # Organizations C (§ 14): the ranking's copy of the challenged slot's month taken, set and dropped within
     # te_pa_org_slots_rank
     "te_pa_slot_tgt_since": "a work copy",
+    # F3 of the 2026-12-07 play-test feedback: a row's copy of the record's te_pa_fv_touch (which te_pa_favor_resume
+    # and te_pa_gen_ma_stamps_shift move), written afresh from the record at every sync of the row (te_pa_row_sync)
+    "te_pa_r_fv_touch": "the row's copy, written from the record at each sync",
+    # F6 of the 2026-12-07 play-test feedback: the month of a firm's last research grant, which its row copies for the
+    # card and the country's total reads: a date in the record
+    "te_pa_rs_last_month": "a date in the record",
+    # a Criminal Network's rare events (step 3b): the month each last fired, on the country, a once-in-ten-years guard
+    # against repeats; counting the months the rule was off toward it only lets an event come back sooner after them
+    **{f"te_crim_ev{n}_at": "a rare event's guard against repeats" for n in (1, 2, 3)},
     **{name: "dropped by the teardown" for name in DROPPED_BY_TEARDOWN},
 }
 # A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait. The movement host's mirror
@@ -82,11 +104,25 @@ NOT_MOVED_PREFIX = ("te_pa_sc_", "te_pa_mam_")
 # The actor chassis S4: the movement actors' stamps (private_actors_config.MA_MONTH_STAMPS), which te_pa_resume's
 # walk over the movement actors moves through the generated te_pa_gen_ma_stamps_shift.
 MA_STAMPS_SHIFT = "te_pa_gen_ma_stamps_shift"
+# The container host: a container type's own stamps (private_actors_config.CA_MONTH_STAMPS), which te_pa_ca_resume
+# moves through the generated te_pa_gen_ca_stamps_shift after the shared ones.
+CA_STAMPS_SHIFT = "te_pa_gen_ca_stamps_shift"
 
 # Each section's resume and what it moves (a slot's field as te_pa_c<N>_<field>).
 SECTIONS = {
     "te_pa_trust_resume": {"te_pa_stall_month", "te_pa_stall_law_month"},
     "te_pa_trust_state_resume": {"te_pa_st_found_q"},
+    # the privileges spec (§ 4.3): a firm's grants, each its month, and the AI's wait before it names a firm again;
+    # its package 3: the oversight and the golden share, each its month, and the end of a covert warrant's scandal;
+    # and, since #2455, the month each of the three grants that pay Favor last paid it
+    "te_pa_pv_resume": {"te_pa_charter", "te_pa_levy", "te_pa_pv_champ", "te_pa_pv_seat", "te_pa_pv_proc",
+                        "te_pa_pv_champ_fv_month", "te_pa_pv_seat_fv_month", "te_pa_pv_proc_fv_month",
+                        "te_pa_pv_proc_paid", "te_pa_pv_rsg", "te_pa_pv_ext", "te_pa_pv_tax", "te_pa_pv_llc",
+                        "te_pa_pv_rsg_fv_month", "te_pa_pv_ext_fv_month", "te_pa_pv_tax_fv_month",
+                        "te_pa_pv_llc_fv_month", "te_pa_pv_tax_paid", "te_pa_pv_ai_again", "te_pa_pv_ovs",
+                        "te_pa_pv_gold", "te_pa_pv_ip", "te_pa_pv_scandal_until",
+                        # the firm liabilities of 2026-12-08
+                        "te_pa_pv_scr", "te_pa_pv_util", "te_pa_pv_lcd", "te_pa_pv_pol"},
     "te_pa_workforce_resume": {"te_pa_arb_until", "te_pa_sb_barred_until", "te_pa_sb_secret_until"},
     "te_pa_workforce_state_resume": {"te_pa_st_sb_until", "te_pa_st_town_q"},
     "te_pa_tech_resume": {"te_pa_lab_again"},
@@ -94,25 +130,42 @@ SECTIONS = {
                             "te_pa_relief_again"},
     "te_pa_relief_state_resume": {"te_pa_st_lift_q"},
     "te_pa_abroad_resume": {"te_pa_ex_again", "te_pa_cn_again"},
+    # Build Works (te_pa_wk_effects.txt): the wait before a firm looks for another site
+    "te_pa_wk_resume": {"te_pa_wk_again"},
     "te_pa_abroad_state_resume": {"te_pa_c<N>_q", "te_pa_c<N>_bribe", "te_pa_c<N>_force", "te_pa_c<N>_nat",
                                   "te_pa_st_post_q", "te_pa_st_post_back"},
-    "te_pa_protect_resume": {"te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until", "te_pa_pr_again"},
+    "te_pa_protect_resume": {"te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until", "te_pa_pr_again",
+                             "te_pa_gp_until", "te_pa_gp_pressed"},
     "te_pa_protect_state_resume": {"te_pa_c<N>_back", "te_pa_c<N>_pledge", "te_pa_c<N>_cm", "te_pa_c<N>_cm_x",
                                    "te_pa_c<N>_inq"},
-    "te_pa_politics_waits_resume": {"te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",
+    "te_pa_politics_resume": {"te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",
                                     "te_pa_bet_until"},
     "te_pa_rights_resume": {"te_pa_rp_until", "te_pa_rights_again"},
     # Organizations A1b: Emergency Measures' month, the clock of their lapse, and the underground alert's month
     # B2 (§ 21.19): an attack on civilians' window, its end and its month (te_pa_org_deed_resume)
+    # B1 (§ 10.9): the country's last March, whichever organization marched
     "te_pa_osa_resume": {"te_pa_c_emergency", "te_pa_c_em_none_since", "te_pa_c_under_month", "te_pa_c_deed_until",
-                         "te_pa_c_deed_month"},
+                         "te_pa_c_deed_month", "te_pa_org_march_cn_next"},
     # Organizations C (§ 14): each identity slot's month taken, through te_pa_gen_ma_each_slot
     "te_pa_org_slots_resume": {"te_pa_mai<P>_since"},
 }
-COUNTRY_RESUMES = {"te_pa_trust_resume", "te_pa_workforce_resume", "te_pa_tech_resume", "te_pa_relief_resume",
-                   "te_pa_abroad_resume", "te_pa_protect_resume"}
+COUNTRY_RESUMES = {"te_pa_trust_resume", "te_pa_pv_resume", "te_pa_workforce_resume", "te_pa_tech_resume",
+                   "te_pa_relief_resume", "te_pa_abroad_resume", "te_pa_protect_resume", "te_pa_wk_resume"}
 STATE_RESUMES = {"te_pa_trust_state_resume", "te_pa_workforce_state_resume", "te_pa_relief_state_resume",
                  "te_pa_abroad_state_resume", "te_pa_protect_state_resume"}
+# The sections written into te_pa_resume and te_pa_resume_world's bodies, and what those two move of their own (the
+# rivals', the politics waits' and the organizations' strike and sabotage stamps, sections the list above never named)
+INLINED_INTO = {
+    "te_pa_trust_resume": "te_pa_resume", "te_pa_workforce_resume": "te_pa_resume", "te_pa_tech_resume": "te_pa_resume",
+    "te_pa_relief_resume": "te_pa_resume", "te_pa_protect_resume": "te_pa_resume",
+    "te_pa_politics_resume": "te_pa_resume", "te_pa_rights_resume": "te_pa_resume", "te_pa_osa_resume": "te_pa_resume",
+    "te_pa_workforce_state_resume": "te_pa_resume_world", "te_pa_protect_state_resume": "te_pa_resume_world",
+}
+HOST_OWN = {
+    "te_pa_resume": {"te_pa_pl_back_until", "te_pa_pl_set_month", "te_pa_pl_speed_month", "te_pa_pl_until",
+                     "te_pa_press_disc_month", "te_pa_rv_again"},
+    "te_pa_resume_world": {"te_pa_st_cboy_until", "te_pa_st_csab_until", "te_pa_st_strike_until"},
+}
 
 
 def text(rel) -> str:
@@ -142,8 +195,11 @@ def walk(node):
 
 
 def load(folder: str) -> dict:
+    # te_rb_: Phase 2's Regional Blocs, a container type whose stamps (private_actors_config.CA_MONTH_STAMPS) its own
+    # files write; te_crim_: Phase 3's Criminal Networks, whose privileges' stamps (step 4a) its own files write too
     out = {}
-    for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+    for path in sorted([*(ROOT / folder).glob("te_pa_*.txt"), *(ROOT / folder).glob("te_rb_*.txt"),
+                        *(ROOT / folder).glob("te_crim_*.txt")]):
         for key, (_op, value) in parse_path(path).items():
             out[key] = value
     return out
@@ -176,13 +232,17 @@ class Sweep:
         self.stamps = self._stamp_values()
         # every call of a scripted effect or trigger with its single-token arguments
         self.calls = {}
-        for body in bodies.values():
+        # and the effect each call sits in, so an argument that is itself a parameter ($VAR$ passed on) is followed up
+        # one more level (te_pa_pv_impose_neg passes its VAR to te_pa_pv_liab_set, which stamps it)
+        self.call_sites = {}
+        for name, body in bodies.items():
             if isinstance(body, str):
                 continue
             for key, _op, value in walk(body):
                 if (key in self.effects or key in self.triggers) and isinstance(value, (dict, list)):
                     args = {k: v for k, _o, v in items(value) if isinstance(v, str)}
                     self.calls.setdefault(key, []).append(args)
+                    self.call_sites.setdefault(key, []).append((args, name))
         self.written = self._written()
         self.read = self._read(bodies)
 
@@ -218,17 +278,20 @@ class Sweep:
                     grown = True
         return self.stamps
 
-    def _expand(self, name: str, caller: str) -> set:
+    def _expand(self, name: str, caller: str, depth: int = 0) -> set:
         params = re.findall(r"\$([A-Z_0-9]+)\$", name)
         if not params or name.startswith("te_pa_c$N$_"):
             return {norm(name)}
         out = set()
-        for args in self.calls.get(caller, []):
+        for args, site in self.call_sites.get(caller, []):
             expanded = name
             for param in params:
                 if param in args:
                     expanded = expanded.replace(f"${param}$", args[param])
-            out.add(norm(expanded))
+            if "$" in expanded and depth < 3 and not expanded.startswith("te_pa_c$N$_"):
+                out |= self._expand(expanded, site, depth + 1)
+            else:
+                out.add(norm(expanded))
         return out or {norm(name)}
 
     def _value_is_stamp(self, value, written: set) -> bool:
@@ -291,10 +354,11 @@ class Sweep:
         return self.written | self.read
 
 
-def ma_month_stamps() -> set:
+def ma_month_stamps(shift: str = MA_STAMPS_SHIFT) -> set:
     """The movement actors' month stamps (private_actors_config.MA_MONTH_STAMPS), as the generator writes them into
-    te_pa_gen_ma_stamps_shift: the variables its change_variable lines move."""
-    body = block("common/scripted_effects/te_pa_gen_effects.txt", MA_STAMPS_SHIFT)
+    te_pa_gen_ma_stamps_shift, or a container type's (CA_MONTH_STAMPS, te_pa_gen_ca_stamps_shift): the variables its
+    change_variable lines move."""
+    body = block("common/scripted_effects/te_pa_gen_effects.txt", shift)
     return set(re.findall(r"change_variable = \{ name = (\w+) add = scope:te_pa_home\.var:te_pa_ma_gap \}", body))
 
 
@@ -309,8 +373,8 @@ def shifted(effects: dict, start: str) -> set:
             continue
         seen.add(name)
         for key, _op, value in walk(effects[name]):
-            if key == MA_STAMPS_SHIFT:
-                out |= ma_month_stamps()
+            if key in (MA_STAMPS_SHIFT, CA_STAMPS_SHIFT):
+                out |= ma_month_stamps(key)
             if key in ("te_pa_month_shift", "te_pa_month_shift_state") and isinstance(value, (dict, list)):
                 out.add(norm(dict((k, v) for k, _o, v in items(value))["VAR"]))
             elif key == "te_pa_month_shift_slot" and isinstance(value, (dict, list)):
@@ -402,18 +466,28 @@ class SectionResumeTest(unittest.TestCase):
         cls.effects = load("common/scripted_effects")
 
     def test_each_section_moves_its_list(self):
+        merged = {}
         for name, expected in SECTIONS.items():
+            if name in INLINED_INTO:
+                merged.setdefault(INLINED_INTO[name], set()).update(expected)
+                continue
             with self.subTest(resume=name):
                 self.assertEqual(shifted(self.effects, name), expected)
+        # a section written into its resume's body moves its list there, beside the sections that resume still calls
+        for host, expected in merged.items():
+            calls = {k for k, _o, _v in walk(self.effects[host]) if k in self.effects}
+            for name in calls:
+                expected = expected | shifted(self.effects, name)
+            with self.subTest(resume=host):
+                self.assertEqual(shifted(self.effects, host), expected | HOST_OWN[host])
 
     def test_each_is_called_from_its_resume(self):
         country = {k for k, _o, _v in items(self.effects["te_pa_resume"])}
-        self.assertLessEqual(COUNTRY_RESUMES | {"te_pa_politics_resume", "te_pa_rights_resume",
-                                                "te_pa_actions_resume", "te_pa_favor_resume", "te_pa_camp_resume"},
+        self.assertLessEqual({n for n in COUNTRY_RESUMES | {"te_pa_actions_resume", "te_pa_favor_resume",
+                                                            "te_pa_camp_resume"} if n not in INLINED_INTO},
                              country)
         world = {k for k, _o, _v in walk(self.effects["te_pa_resume_world"])}
-        self.assertLessEqual(STATE_RESUMES, world)
-        self.assertIn("te_pa_politics_waits_resume", {k for k, _o, _v in items(self.effects["te_pa_politics_resume"])})
+        self.assertLessEqual(STATE_RESUMES - set(INLINED_INTO), world)
 
     def test_the_teardown_drops_nothing_a_resume_moves(self):
         gone = dropped(self.effects, "te_pa_teardown")
@@ -424,11 +498,11 @@ class SectionResumeTest(unittest.TestCase):
                 self.assertFalse(kept_whole & gone)
 
     def test_a_firms_resume_walks_firms_and_a_states_resume_names_no_firm(self):
-        for name in COUNTRY_RESUMES:
+        for name in {INLINED_INTO.get(n, n) for n in COUNTRY_RESUMES}:
             with self.subTest(resume=name):
                 self.assertIn("every_company", {k for k, _o, _v in walk(self.effects[name])})
                 self.assertNotIn("te_pa_month_shift_state", {k for k, _o, _v in walk(self.effects[name])})
-        for name in STATE_RESUMES:
+        for name in {INLINED_INTO.get(n, n) for n in STATE_RESUMES}:
             with self.subTest(resume=name):
                 keys = {k for k, _o, _v in walk(self.effects[name])}
                 self.assertNotIn("te_pa_month_shift", keys)
@@ -446,7 +520,7 @@ class SectionResumeTest(unittest.TestCase):
             for var in moved:
                 counts[var] = counts.get(var, 0) + 1
         # te_pa_politics_resume reaches te_pa_politics_waits_resume, so its waits count twice there
-        twice = {var for var, n in counts.items() if n > 1} - SECTIONS["te_pa_politics_waits_resume"]
+        twice = {var for var, n in counts.items() if n > 1} - SECTIONS["te_pa_politics_resume"]
         self.assertEqual(twice, set(), "a stamp moved by two resumes moves twice")
 
 

@@ -134,6 +134,14 @@ ch_policy_sgui = {
 			limit = { scope:op = 9 }
 			ch_possible_disable_cultural_protectionism = yes
 		}
+		trigger_else_if = {
+			limit = { scope:op = 10 }
+			ch_possible_sponsor_orgs = yes
+		}
+		trigger_else_if = {
+			limit = { scope:op = 11 }
+			ch_possible_disable_sponsor_orgs = yes
+		}
 		trigger_else = {
 			always = no
 		}
@@ -179,6 +187,14 @@ ch_policy_sgui = {
 		else_if = {
 			limit = { scope:op = 9 }
 			ch_effect_disable_cultural_protectionism = yes
+		}
+		else_if = {
+			limit = { scope:op = 10 }
+			ch_effect_sponsor_orgs = yes
+		}
+		else_if = {
+			limit = { scope:op = 11 }
+			ch_effect_disable_sponsor_orgs = yes
 		}
 	}
 }
@@ -370,6 +386,24 @@ ch_active_world_exposition_sgui = {
 
 	is_shown = {
 		ch_active_world_exposition = yes
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	effect = { }
+}
+
+ch_active_sponsor_orgs_sgui = {
+	scope = country
+
+	is_shown = {
+		ch_active_sponsor_orgs = yes
 	}
 
 	is_valid = {

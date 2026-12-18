@@ -23,73 +23,6 @@
 # conscription, the youth bulge; te_demog_consequence_effects.txt) read the structures these moves give.
 # ============================================================================
 
-# THIS = a source, in resettlement_take_from_source once a destination's walk has taken from it (var:rs_taken_now
-# above 0). scope:rs_destination saved; local rs_moved_now = the people moved (the survivors; the dead are booked by
-# te_demog_rs_note_dead). Books the move at both ends that have a census.
-te_demog_rs_note_move = {
-	if = {
-		limit = {
-			te_demog_cohorts_run = yes
-			local_var:rs_moved_now > 0
-			scope:rs_destination = { has_variable = rs_programme }
-		}
-		te_demog_rs_locals = { AMOUNT = rs_moved_now }
-		if = {
-			limit = { te_demog_has_census = yes }
-			te_demog_rs_add = { SIDE = o }
-			te_demog_rs_total = { NAME = te_dg_rs_out }
-		}
-		scope:rs_destination = {
-			if = {
-				limit = { te_demog_has_census = yes }
-				te_demog_rs_add = { SIDE = i }
-				te_demog_rs_total = { NAME = te_dg_rs_in }
-			}
-		}
-	}
-}
-
-# THIS = a state the settler programme took from this month (sr_emig_month), local sr_emig_took_now its people
-# (whole batches of 500). They leave for space, so there is no destination on the map: the census books the source
-# side only (te_dg_rs_out, te_dg_rs_o_*), as te_demog_rs_note_move books a source's, by Organized Colonization's
-# profile (code 3, RESETTLE_PROFILES: families; colony people design § 6.3), so its step takes them off the residual
-# as a count. The family profile reads no labour share: te_dg_rs_lf is set only so the helper reads no unset local.
-te_demog_sr_note_settlers = {
-	if = {
-		limit = {
-			te_demog_cohorts_run = yes
-			te_demog_has_census = yes
-			local_var:sr_emig_took_now > 0
-		}
-		set_local_variable = { name = te_dg_rs_code value = 3 }
-		set_local_variable = { name = te_dg_rs_amt value = local_var:sr_emig_took_now }
-		set_local_variable = { name = te_dg_rs_lf value = 0 }
-		te_demog_rs_add = { SIDE = o }
-		te_demog_rs_total = { NAME = te_dg_rs_out }
-	}
-}
-
-# THIS = a source, in resettlement_source_consequences after this month's transit dead are counted (local
-# rs_dead_people, a multiple of 100, killed below by the programme's kill_population_in_state). scope:rs_destination
-# saved. The census books them as known deaths here (te_demog_note_kills, as nuclear strikes and Violent Hostility do),
-# and by the programme's profile (the movers who died), not from every age.
-te_demog_rs_note_dead = {
-	if = {
-		limit = { local_var:rs_dead_people > 0 }
-		te_demog_note_kills = { VALUE = local_var:rs_dead_people }
-		if = {
-			limit = {
-				te_demog_cohorts_run = yes
-				te_demog_has_census = yes
-				scope:rs_destination = { has_variable = rs_programme }
-			}
-			te_demog_rs_locals = { AMOUNT = rs_dead_people }
-			te_demog_rs_add = { SIDE = o }
-			te_demog_rs_total = { NAME = te_dg_rs_dead }
-		}
-	}
-}
-
 # The locals te_demog_rs_add reads: the destination's programme, the people ($AMOUNT$, a local) and the destination's
 # jobs' women's share (the Development Program's labour kind; te_demog_rs_labour_f, read at the destination).
 te_demog_rs_locals = {
@@ -191,16 +124,3 @@ te_demog_rs_selfcheck = {
 # re-seeds it, te_dg_reseed) both do, and the second takes the mark off, so a later re-seed (a census gap, an emptied ring)
 # starts at the state's own equilibrium. Census off: te_demog_country_game_start takes the mark off at once.
 
-# THIS = a state at the start of te_demog_seed, before it removes te_dg_reseed. Sets local te_dg_fr_on and the ratios.
-te_demog_frontier_begin = {
-	set_local_variable = { name = te_dg_fr_on value = 0 }
-	if = {
-		limit = { has_variable = te_dg_frontier }
-		set_local_variable = { name = te_dg_fr_on value = 1 }
-		te_demog_frontier_ratios = yes
-		if = {
-			limit = { has_variable = te_dg_reseed }
-			remove_variable = te_dg_frontier
-		}
-	}
-}

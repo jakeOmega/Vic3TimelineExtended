@@ -636,6 +636,48 @@ covert_stand_down_survey_defences_sgui = {
 	}
 }
 
+covert_stand_down_fund_org_sgui = {
+	scope = country
+	saved_scopes = { iw_tgt }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		covert_possible_stand_down = { TYPE = fund_org }
+	}
+
+	effect = {
+		covert_effect_stand_down = { TYPE = fund_org ACTION = covert_fund_org_action }
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+covert_stand_down_undermine_org_sgui = {
+	scope = country
+	saved_scopes = { iw_tgt }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		covert_possible_stand_down = { TYPE = undermine_org }
+	}
+
+	effect = {
+		covert_effect_stand_down = { TYPE = undermine_org ACTION = covert_undermine_org_action }
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
 # ---- PRIORITY: the row stepper ----------------------------------------------
 # Two handlers, up and down, so the row's container can travel alone in a
 # SINGLE AddScope — the shape the stand-down handlers use. Both delegate to
@@ -676,7 +718,24 @@ covert_priority_down_sgui = {
 	}
 
 	effect = {
-		covert_effect_priority_down = yes
+		if = {
+			limit = { scope:iw_op ?= { covert_op_priority_at_least = { N = 3 } } }
+			custom_tooltip = iw_priority_to_2_tt
+		}
+		else = {
+			custom_tooltip = iw_priority_to_1_tt
+		}
+		hidden_effect = {
+			scope:iw_op ?= {
+				if = {
+					limit = { NOT = { has_variable = iw_priority } }
+					set_variable = { name = iw_priority value = 1 }
+				}
+				change_variable = { name = iw_priority subtract = 1 }
+				clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }
+			}
+			covert_apply_priority_change = yes
+		}
 	}
 
 	ai_is_valid = {
@@ -844,6 +903,127 @@ covert_catch_policy_sgui = {
 		else = {
 			set_variable = { name = iw_catch_policy value = 1 }
 		}
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+# Organizations Abroad (Private Actors' foreign backing, te_pa_fb_effects.txt;
+# Jake, 2026-12-13: support or combat a foreign organization from its own view,
+# and a picker, not a cycle). The popup (te_pa_fb_act_popup) lists one
+# country's organizations, each with Fund and Undermine. It opens from an
+# organization's row in that country's Private Actors tab (te_pa_fb_view_sgui,
+# scope:te_pa_row that row) or from a Fund or Undermine operation's row in the
+# Covert tab (te_pa_fb_view_op_sgui, scope:te_pa_fb_op the operation); either
+# remembers the country (te_pa_fb_view) before the button opens the popup.
+te_pa_fb_view_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+
+	is_shown = {
+		te_pa_on = yes
+		te_covert_warfare_on = yes
+		te_pa_fb_row_listed = yes
+	}
+
+	is_valid = {
+		always = yes
+	}
+
+	effect = {
+		te_pa_fb_view = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+te_pa_fb_view_op_sgui = {
+	scope = country
+	saved_scopes = { te_pa_fb_op }
+
+	is_shown = {
+		te_pa_on = yes
+		exists = scope:te_pa_fb_op
+	}
+
+	is_valid = {
+		always = yes
+	}
+
+	effect = {
+		te_pa_fb_view = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+# Our Fund (te_pa_fb_ours_sgui) or Undermine (te_pa_ub_ours_sgui) operation in
+# the popup's country names this row's organization: its line says so.
+te_pa_fb_ours_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_fb_op_names_row = { TYPE = fund_org } }
+	is_valid = { always = yes }
+	effect = { }
+	ai_is_valid = { always = no }
+}
+te_pa_ub_ours_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_fb_op_names_row = { TYPE = undermine_org } }
+	is_valid = { always = yes }
+	effect = { }
+	ai_is_valid = { always = no }
+}
+
+# Fund on an organization in the popup: start a Fund a Foreign Organization
+# operation in its country naming it, or turn ours there to it.
+te_pa_fb_launch_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+
+	is_shown = {
+		te_pa_on = yes
+		te_covert_warfare_on = yes
+		te_pa_fb_row_listed = yes
+	}
+
+	is_valid = {
+		te_pa_fb_launch_ready = { K = fb TYPE = fund_org ACTION = covert_fund_org_action CAP_TT = covert_op_capacity_fund_org_tt }
+	}
+
+	effect = {
+		te_pa_fb_launch = { K = fb TYPE = fund_org ACTION = covert_fund_org_action CODE = 18 }
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+# Undermine on an organization in the popup: the mirror.
+te_pa_ub_launch_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+
+	is_shown = {
+		te_pa_on = yes
+		te_covert_warfare_on = yes
+		te_pa_fb_row_listed = yes
+	}
+
+	is_valid = {
+		te_pa_fb_launch_ready = { K = ub TYPE = undermine_org ACTION = covert_undermine_org_action CAP_TT = covert_op_capacity_undermine_org_tt }
+	}
+
+	effect = {
+		te_pa_fb_launch = { K = ub TYPE = undermine_org ACTION = covert_undermine_org_action CODE = 19 }
 	}
 
 	ai_is_valid = {

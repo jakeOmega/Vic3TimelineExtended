@@ -205,7 +205,46 @@ te_pa_debug_ma_turn = {
 te_pa_debug_turn = {
 	te_pa_debug_share = yes
 	te_pa_debug_executive = yes
-	te_pa_debug_price = yes
+	# firm_price_read (Task 1's): among firms whose output is a traded good with a price read. OK: some reads off base.
+	# BROKEN: all read exactly 0, so the signed reading (te_pa_gen_firm_price_<good>, through the owner) fails; read the
+	# country-scope te_pa_gen_price_<good> from the owner directly.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_price_done }
+			var:te_pa_g_known ?= 1
+			NOT = { var:te_pa_g_out_local ?= 1 }
+			has_variable = te_pa_g_out_good
+			var:te_pa_g_out_good > 0
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_price_n } }
+			set_global_variable = { name = te_pa_sc_price_n value = 0 }
+			set_global_variable = { name = te_pa_sc_price_off value = 0 }
+		}
+		change_global_variable = { name = te_pa_sc_price_n add = 1 }
+		if = {
+			limit = {
+				OR = {
+					te_pa_v_out_pricier > 0
+					te_pa_v_out_pricier < 0
+				}
+			}
+			change_global_variable = { name = te_pa_sc_price_off add = 1 }
+		}
+		if = {
+			limit = { global_var:te_pa_sc_price_n >= te_pa_sc_sample }
+			set_global_variable = { name = te_pa_sc_price_done value = 1 }
+			if = {
+				limit = { global_var:te_pa_sc_price_off >= 1 }
+				debug_log = "TE_SELF_CHECK OK firm_price_read firms=[GetGlobalVariable('te_pa_sc_price_n').GetValue|0] off_base=[GetGlobalVariable('te_pa_sc_price_off').GetValue|0] (a firm's output price reads through its owner's market) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN firm_price_read firms=[GetGlobalVariable('te_pa_sc_price_n').GetValue|0] off_base=0 (every output reads exactly base: te_pa_gen_firm_price_<good> fails through the owner; read te_pa_gen_price_<good> in the owner's scope) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_price_n
+			remove_global_variable = te_pa_sc_price_off
+		}
+	}
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_pa_sc_lpc_done }
@@ -442,49 +481,6 @@ te_pa_debug_executive = {
 			remove_global_variable = te_pa_sc_exec_has
 			remove_global_variable = te_pa_sc_exec_traits
 			remove_global_variable = te_pa_sc_exec_ideology
-		}
-	}
-}
-
-# firm_price_read (Task 1's): among firms whose output is a traded good with a price read. OK: some reads off base.
-# BROKEN: all read exactly 0, so the signed reading (te_pa_gen_firm_price_<good>, through the owner) fails; read the
-# country-scope te_pa_gen_price_<good> from the owner directly.
-te_pa_debug_price = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_price_done }
-			var:te_pa_g_known ?= 1
-			NOT = { var:te_pa_g_out_local ?= 1 }
-			has_variable = te_pa_g_out_good
-			var:te_pa_g_out_good > 0
-		}
-		if = {
-			limit = { NOT = { has_global_variable = te_pa_sc_price_n } }
-			set_global_variable = { name = te_pa_sc_price_n value = 0 }
-			set_global_variable = { name = te_pa_sc_price_off value = 0 }
-		}
-		change_global_variable = { name = te_pa_sc_price_n add = 1 }
-		if = {
-			limit = {
-				OR = {
-					te_pa_v_out_pricier > 0
-					te_pa_v_out_pricier < 0
-				}
-			}
-			change_global_variable = { name = te_pa_sc_price_off add = 1 }
-		}
-		if = {
-			limit = { global_var:te_pa_sc_price_n >= te_pa_sc_sample }
-			set_global_variable = { name = te_pa_sc_price_done value = 1 }
-			if = {
-				limit = { global_var:te_pa_sc_price_off >= 1 }
-				debug_log = "TE_SELF_CHECK OK firm_price_read firms=[GetGlobalVariable('te_pa_sc_price_n').GetValue|0] off_base=[GetGlobalVariable('te_pa_sc_price_off').GetValue|0] (a firm's output price reads through its owner's market) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN firm_price_read firms=[GetGlobalVariable('te_pa_sc_price_n').GetValue|0] off_base=0 (every output reads exactly base: te_pa_gen_firm_price_<good> fails through the owner; read te_pa_gen_price_<good> in the owner's scope) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			remove_global_variable = te_pa_sc_price_n
-			remove_global_variable = te_pa_sc_price_off
 		}
 	}
 }
@@ -809,10 +805,78 @@ te_pa_debug_revolution_read = {
 
 # Country scope, each monthly pulse with the rule on.
 te_pa_debug_monthly = {
-	te_pa_debug_law_available = yes
+	# law_available (Task 1's te_pa_gen_law_selfcheck), in the first country with a covered law it could move to.
+	# OK: open >= 1 and untech = 0 (law_is_available reads a law's technology). BROKEN: untech > 0, so it doesn't;
+	# the open-law triggers already carry the technology and can_enact lines, so drop the any_law line and add the
+	# disallowing laws' lines (private_actors_config.CAN_ENACT_MIRROR's pattern).
+	if = {
+		limit = { NOT = { has_global_variable = te_pa_sc_law_done } }
+		te_pa_gen_law_selfcheck = yes
+		if = {
+			limit = { var:te_pa_sc_law_open >= 1 }
+			set_global_variable = { name = te_pa_sc_law_done value = 1 }
+			if = {
+				limit = { var:te_pa_sc_law_open_untech <= 0 }
+				debug_log = "TE_SELF_CHECK OK law_available open=[THIS.Var('te_pa_sc_law_open').GetValue|0] untech=[THIS.Var('te_pa_sc_law_open_untech').GetValue|0] country=[THIS.GetCountry.GetTagName] (law_is_available reads a law's unlocking technology) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN law_available open=[THIS.Var('te_pa_sc_law_open').GetValue|0] untech=[THIS.Var('te_pa_sc_law_open_untech').GetValue|0] country=[THIS.GetCountry.GetTagName] (law_is_available ignores the technology: keep te_pa_gen_law_open_<law>'s technology lines, and mirror the disallowing laws too) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		remove_variable = te_pa_sc_law_open
+		remove_variable = te_pa_sc_law_open_untech
+	}
 	# pa7: cartel_co_bonus, until a country qualifies.
 	te_pa_debug_co_bonus = yes
-	te_pa_debug_rents_read = yes
+	# Country scope, the armed country, at a monthly pulse a month or more after arming. OK: the country's sum of the
+	# type's throughput modifier fell by the want (to te_pa_sc_rents_tolerance), and so did the building's where a state
+	# held one (seat_has=1). BROKEN, country off: the multiplier didn't resolve (var:te_pa_cc_<type>, the cut in points,
+	# read against the wrong ROOT) or the type isn't registered; country right and building off: a country modifier's
+	# building_<type>_throughput_add doesn't reach the buildings. Fallback: a restricted production method switched in on
+	# the type's buildings by activate_production_method, in place of the throughput line. Disarmed for the next first cut
+	# where the type's cut has been applied again at another figure since (a quarter or a month's rebuild between), or
+	# the country is gone.
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_rents_armed
+			NOT = { has_global_variable = te_pa_sc_rents_done }
+		}
+		if = {
+			limit = {
+				NOT = { global_var:te_pa_sc_rents_country ?= { is_country_alive = yes } }
+			}
+			te_pa_debug_rents_disarm = yes
+		}
+		else_if = {
+			limit = {
+				global_var:te_pa_sc_rents_country = root
+				te_pa_sc_rents_age >= 1
+			}
+			if = {
+				limit = { te_pa_sc_rents_pts_moved >= te_pa_sc_rents_tolerance }
+				te_pa_debug_rents_disarm = yes
+			}
+			else = {
+				set_global_variable = { name = te_pa_sc_rents_c1 value = te_pa_gen_cut_tp }
+				set_global_variable = { name = te_pa_sc_rents_s1 value = te_pa_gen_cut_seat_tp }
+				set_global_variable = { name = te_pa_sc_rents_done value = 1 }
+				if = {
+					limit = {
+						te_pa_sc_rents_country_gap < te_pa_sc_rents_tolerance
+						trigger_if = {
+							limit = { global_var:te_pa_sc_rents_has >= 1 }
+							te_pa_sc_rents_seat_gap < te_pa_sc_rents_tolerance
+						}
+					}
+					debug_log = "TE_SELF_CHECK OK cartel_rents type=[GetGlobalVariable('te_pa_sc_rents_t').GetValue|0] want=[GetGlobalVariable('te_pa_sc_rents_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_rents_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_c1').GetValue|3] seat_has=[GetGlobalVariable('te_pa_sc_rents_has').GetValue|0] seat=[GetGlobalVariable('te_pa_sc_rents_s0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_s1').GetValue|3] country=[THIS.GetCountry.GetTagName] (the cartels' cut on a building type, a country modifier at the cut in points the quarter summed, cuts that type's throughput by the cut, in the country's sum and at a building) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN cartel_rents type=[GetGlobalVariable('te_pa_sc_rents_t').GetValue|0] want=[GetGlobalVariable('te_pa_sc_rents_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_rents_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_c1').GetValue|3] seat_has=[GetGlobalVariable('te_pa_sc_rents_has').GetValue|0] seat=[GetGlobalVariable('te_pa_sc_rents_s0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_s1').GetValue|3] country=[THIS.GetCountry.GetTagName] (country off by the want: the multiplier var:te_pa_cc_<type> did not resolve against the country, or another line of the type's throughput moved the sum; building off only: the country line does not reach the buildings. Fallback: a restricted production method switched in on the type's buildings) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				te_pa_debug_rents_disarm = yes
+			}
+		}
+	}
 	te_pa_debug_charter_read = yes
 	# The second pass's W1: spec § 7 fact 5's read.
 	te_pa_debug_early_read = yes
@@ -821,7 +885,48 @@ te_pa_debug_monthly = {
 	# The second pass's W3: spec § 7 fact 4's read.
 	te_pa_debug_card_read = yes
 	# The third pass's Favor: favor_cartel_eased's read (te_pa_favor_effects.txt).
-	te_pa_fv_debug_read = yes
+	# Country scope, the monthly pulse (te_pa_debug_monthly), a month or more after arming, before the next quarter: where
+	# the type's cut is now gone (te_pa_gen_cut_main_pts 0: no other cartel cuts it), OK, the country's sum for the type
+	# rose by the cut it held (to 0.002); BROKEN, it did not: the cut's modifier, taken off where its sum is 0, still cuts.
+	# Where another cartel still cuts the type the reads don't compare, and the check waits for the next eased cartel.
+	# Fallback: Ease the Cartel halves the cartel's strength for its term instead.
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_fv_ease_armed
+			NOT = { has_global_variable = te_pa_sc_fv_ease_done }
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { global_var:te_pa_sc_fv_ease_firm ?= { has_variable = te_pa_fv_ease_until } }
+					AND = {
+						global_var:te_pa_sc_fv_ease_firm ?= { owner = root }
+						te_pa_fv_sc_ease_age >= 1
+						global_var:te_pa_sc_fv_ease_firm ?= { te_pa_gen_cut_main_pts > 0 }
+					}
+				}
+			}
+			te_pa_fv_debug_disarm = yes
+		}
+		else_if = {
+			limit = {
+				global_var:te_pa_sc_fv_ease_firm = { owner = root }
+				te_pa_fv_sc_ease_age >= 1
+			}
+			global_var:te_pa_sc_fv_ease_firm = {
+				set_global_variable = { name = te_pa_sc_fv_ease_c1 value = te_pa_gen_cartel_tp_country }
+			}
+			set_global_variable = { name = te_pa_sc_fv_ease_done value = 1 }
+			if = {
+				limit = { te_pa_fv_sc_ease_gap < te_pa_sc_rents_tolerance }
+				debug_log = "TE_SELF_CHECK OK favor_cartel_eased want=[GetGlobalVariable('te_pa_sc_fv_ease_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_fv_ease_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_fv_ease_c1').GetValue|3] country=[THIS.GetCountry.GetTagName] (an eased cartel's part leaves its type's cut: with no other cartel on the type, its modifier goes and the throughput comes back) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN favor_cartel_eased want=[GetGlobalVariable('te_pa_sc_fv_ease_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_fv_ease_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_fv_ease_c1').GetValue|3] country=[THIS.GetCountry.GetTagName] (the country's sum for the type did not rise by the cut it held, though no cartel cuts it now: the modifier taken off still cuts, or another line of the type's throughput moved the sum. Fallback: Ease the Cartel halves the cartel's strength for its term) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			te_pa_fv_debug_disarm = yes
+		}
+	}
 	# pa4: favor_invest_pull's read (te_pa_favor_effects.txt).
 	te_pa_fv_debug_inv_read = yes
 	# pa5: court_cartel_ministry and court_labor_ministry, inline here (the scripted-effect ceiling). The court's chance
@@ -883,16 +988,6 @@ te_pa_debug_monthly = {
 	}
 }
 
-# Country scope, each monthly pulse with the rule on (te_pa_politics_monthly): Task 5a's reads.
-te_pa_debug_politics_monthly = {
-	te_pa_debug_progress_read = yes
-	te_pa_debug_momentum_read = yes
-	# The law tooltip's firms (2026-11-29).
-	te_pa_debug_lawtip_read = yes
-	# The third pass's laws track: law_camp_mv_modifier's read.
-	te_pa_debug_camp_mv_read = yes
-}
-
 # law_tooltip (the law tooltip's firms, gen_law_effects_gui.py's Private Actors firms block; play-test item 273).
 # Country scope, each monthly pulse with the rule on, once a game: the first country enacting a covered law on which
 # some firm stands (te_pa_gen_side_enacting not 0, its side: issue #2188; degenerate input left out: a law no firm
@@ -948,28 +1043,6 @@ te_pa_debug_lawtip_read = {
 		remove_variable = te_pa_sc_lt_against
 		remove_variable = te_pa_sc_lt_against_want
 		remove_variable = te_pa_sc_lt_shown
-	}
-}
-
-# law_progress (probe 10), armed in country scope inside te_pa_do_speed just before the first add_law_progress: the
-# law (the table's number), the enactment's phase and setbacks before it, and whether a firm set the same law back in
-# the last year (te_pa_stall_law_recent: "a setback and progress in one year"). Degenerate inputs left out: an
-# enactment one setback from failing, which a natural setback could end.
-te_pa_debug_progress_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_prog_done }
-			NOT = { has_global_variable = te_pa_sc_prog_armed }
-			te_pa_gen_enacting_law_index > 0
-			enactment_setback_count < max_setbacks_minus_one
-		}
-		set_global_variable = { name = te_pa_sc_prog_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_prog_country value = this }
-		set_global_variable = { name = te_pa_sc_prog_month value = te_history_month_index }
-		set_global_variable = { name = te_pa_sc_prog_phase0 value = te_pa_sc_phase_value }
-		set_global_variable = { name = te_pa_sc_prog_setbacks0 value = te_pa_sc_setbacks_value }
-		set_global_variable = { name = te_pa_sc_prog_with_setback value = te_pa_stall_law_recent }
-		set_variable = { name = te_pa_sc_prog_law value = te_pa_gen_enacting_law_index }
 	}
 }
 
@@ -1061,53 +1134,6 @@ te_pa_debug_momentum_arm = {
 	}
 }
 
-# Company scope, in te_pa_campaign_spend straight after the armed add_momentum: the party's momentum read at once.
-te_pa_debug_momentum_after = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_mom_armed
-			NOT = { has_global_variable = te_pa_sc_mom_now }
-		}
-		scope:te_pa_cm_party ?= {
-			set_global_variable = { name = te_pa_sc_mom_now value = te_pa_party_momentum }
-		}
-	}
-}
-
-# Country scope, the armed country, a month or more after arming. OK: the momentum read at once rose by half the
-# amount or more (te_pa_sc_mom_now_gap). BROKEN otherwise, with the month's reading beside it: a month's rise of the
-# amount with none at once means the effect waits for a tick (which works: move the OK to the month's read); none at
-# either means add_momentum from a pulse does nothing, and patronage is the fallback everywhere (te_pa_cm_momentum_form
-# = always = no). A party gone before the read disarms the check for the next.
-te_pa_debug_momentum_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_mom_armed
-			NOT = { has_global_variable = te_pa_sc_mom_done }
-			this = global_var:te_pa_sc_mom_country
-			te_history_month_index > global_var:te_pa_sc_mom_month
-		}
-		if = {
-			limit = { NOT = { global_var:te_pa_sc_mom_party ?= { any_member = { ig_clout >= 0 } } } }
-			te_pa_debug_momentum_disarm = yes
-		}
-		else = {
-			set_global_variable = { name = te_pa_sc_mom_done value = 1 }
-			global_var:te_pa_sc_mom_party = {
-				set_global_variable = { name = te_pa_sc_mom_later value = te_pa_party_momentum }
-			}
-			if = {
-				limit = { te_pa_sc_mom_now_gap >= te_pa_sc_mom_half }
-				debug_log = "TE_SELF_CHECK OK momentum_from_pulse want=[GetGlobalVariable('te_pa_sc_mom_want').GetValue|3] momentum=[GetGlobalVariable('te_pa_sc_mom_before').GetValue|3]>[GetGlobalVariable('te_pa_sc_mom_now').GetValue|3] month=[GetGlobalVariable('te_pa_sc_mom_later').GetValue|3] in_government=[GetGlobalVariable('te_pa_sc_mom_gov').GetValue|0] country=[THIS.GetCountry.GetTagName] (add_momentum from a pulse moves the party's momentum) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN momentum_from_pulse want=[GetGlobalVariable('te_pa_sc_mom_want').GetValue|3] momentum=[GetGlobalVariable('te_pa_sc_mom_before').GetValue|3]>[GetGlobalVariable('te_pa_sc_mom_now').GetValue|3] month=[GetGlobalVariable('te_pa_sc_mom_later').GetValue|3] in_government=[GetGlobalVariable('te_pa_sc_mom_gov').GetValue|0] country=[THIS.GetCountry.GetTagName] (no rise at once: if the month's reading rose by the amount, the effect waits for a tick and works; if not, add_momentum from a pulse does nothing. Fallback: patronage everywhere, te_pa_cm_momentum_form = always = no) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			te_pa_debug_momentum_disarm = yes
-		}
-	}
-}
-
 te_pa_debug_momentum_disarm = {
 	remove_global_variable = te_pa_sc_mom_armed
 	remove_global_variable = te_pa_sc_mom_party
@@ -1156,58 +1182,6 @@ te_pa_debug_tariff_arm = {
 		set_variable = { name = te_pa_tf_good value = var:te_pa_pt_good }
 		set_global_variable = { name = te_pa_sc_tariff_now value = te_pa_gen_tariff_n }
 		te_pa_drop = { VAR = te_pa_tf_good }
-	}
-}
-
-# Country scope, the armed country, a month or more after arming, before any pledge's re-assert
-# (te_pa_politics_monthly calls it first). OK: the good's import tariff reads the level set, or beyond it the way the
-# firm asked, which the pledge counts as kept (te_pa_pt_tariff_met; until 2026-11-29 the check asked for the level
-# itself, so a government that moved further the firm's way read BROKEN). BROKEN: it reads short of it (the set did
-# not take, or did not hold: by the tariff cooldown, the trade policy, or the government's own change since; now=
-# says whether it took at once). Fallback: the pledge is the player's to keep by hand (the event says so in
-# place of setting it), and the monthly check reads the level and counts a lapse as a refusal (built).
-te_pa_debug_tariff_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_tariff_armed
-			NOT = { has_global_variable = te_pa_sc_tariff_done }
-			this = global_var:te_pa_sc_tariff_country
-			te_history_month_index > global_var:te_pa_sc_tariff_month
-		}
-		set_global_variable = { name = te_pa_sc_tariff_done value = 1 }
-		set_variable = { name = te_pa_tf_good value = var:te_pa_sc_tariff_good }
-		set_global_variable = { name = te_pa_sc_tariff_later value = te_pa_gen_tariff_n }
-		te_pa_drop = { VAR = te_pa_tf_good }
-		if = {
-			limit = { te_pa_sc_tariff_short < te_pa_sc_size_tolerance }
-			debug_log = "TE_SELF_CHECK OK tariff_from_script ask=[GetGlobalVariable('te_pa_sc_tariff_ask').GetValue|0] want=[GetGlobalVariable('te_pa_sc_tariff_want').GetValue|0] now=[GetGlobalVariable('te_pa_sc_tariff_now').GetValue|0] month=[GetGlobalVariable('te_pa_sc_tariff_later').GetValue|0] ai=[GetGlobalVariable('te_pa_sc_tariff_ai').GetValue|0] country=[THIS.GetCountry.GetTagName] (the tariff set from script took and held a month, at the level asked or beyond it the way the firm asked) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN tariff_from_script ask=[GetGlobalVariable('te_pa_sc_tariff_ask').GetValue|0] want=[GetGlobalVariable('te_pa_sc_tariff_want').GetValue|0] now=[GetGlobalVariable('te_pa_sc_tariff_now').GetValue|0] month=[GetGlobalVariable('te_pa_sc_tariff_later').GetValue|0] ai=[GetGlobalVariable('te_pa_sc_tariff_ai').GetValue|0] country=[THIS.GetCountry.GetTagName] (the level did not take or did not hold, ask 2 a higher tariff and 3 a lower: now off the want, the set was refused, by the cooldown or the trade policy; now on it and month short of it, the government or the trade policy moved it back. Fallback: the pledge is the player's to keep by hand, and the monthly check counts a lapse as a refusal) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		remove_global_variable = te_pa_sc_tariff_armed
-		remove_global_variable = te_pa_sc_tariff_country
-		remove_global_variable = te_pa_sc_tariff_month
-		remove_global_variable = te_pa_sc_tariff_want
-		remove_global_variable = te_pa_sc_tariff_ask
-		remove_global_variable = te_pa_sc_tariff_ai
-		remove_global_variable = te_pa_sc_tariff_now
-		remove_global_variable = te_pa_sc_tariff_later
-		te_pa_drop = { VAR = te_pa_sc_tariff_good }
-	}
-}
-
-# charter_monopoly (Task 4b), armed in company scope inside te_pa_charter_grant, just after the first charter's
-# add_company_monopoly (an effect's result may not be read in the block that makes it, so the read waits a month).
-te_pa_debug_charter_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_charter_done }
-			NOT = { has_global_variable = te_pa_sc_charter_armed }
-		}
-		set_global_variable = { name = te_pa_sc_charter_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_charter_firm value = this }
-		set_global_variable = { name = te_pa_sc_charter_month value = te_history_month_index }
 	}
 }
 
@@ -1367,53 +1341,6 @@ te_pa_debug_early_disarm = {
 	if = {
 		limit = { has_global_variable = te_pa_sc_early_end }
 		remove_global_variable = te_pa_sc_early_end
-	}
-}
-
-# cartel_co_bonus (pa7), country scope, the monthly pulse (te_pa_debug_monthly). The engine fact: a country's
-# modifier:country_company_throughput_bonus_add carries the static base_values' 0.1 and prestige_ranking's part
-# (00_code_static_modifiers.txt), which the cut's size and the rents' ratio rest on. Judged once a game, at the first
-# country whose answer is known in advance (review, 2026-12-02: a floor alone passes a read that leaves a line out
-# wherever another line covers it): outside the top ten of the ranking (prestige_ranking's 0.1 times 1 - rank / count
-# there, under 0.1; the define TOP_PRESTIGE_RANK_BONUS_THRESHOLD), with none of the positive lines a cheap test rules
-# out. Its read must then lie in [0.1 + the antitrust law's term, that + 0.1) (te_pa_sc_cob_low_value, _high_value,
-# te_pa_debug_values.txt; the law's term -0.1 under Guilds and Chartered Monopolies, +0.1 under Antitrust Enforcement
-# or Regulated Utilities, 0 under the rest, Freedom of Contract among them since the pa7 follow-up). OK: in the range; BROKEN: outside it, with the three
-# numbers. Lines no cheap test rules out (the Devout's Work Ethic trait, the Infosys company and its campus method)
-# can only push the read over the range, so they can make it read BROKEN, never OK falsely. Stays armed until a
-# country qualifies. A law enacted within the last day may read BROKEN once (a modifier sum can lag a day). Fallback:
-# add base_values' 0.1 to te_pa_co_bonus_value by hand (te_pa_trust_values.txt) where the read falls under.
-# owners_read (pa7, inline in te_pa_own_read, the firm's turn; scope:te_pa_hq its headquarters): the first
-# headquarters at level 1 or more and half staffed or more is walked for the pops that work there. OK: some pop's
-# workplace compares equal to the building, so the owners' kinds are read (with the capitalists and aristocrats
-# found); BROKEN: none, so every firm's owners' group falls to its executive's.
-te_pa_debug_own_read = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_own_done }
-			scope:te_pa_hq ?= {
-				level >= 1
-				occupancy >= 0.5
-			}
-		}
-		set_global_variable = { name = te_pa_sc_own_done value = 1 }
-		set_global_variable = { name = te_pa_sc_own_pops value = te_pa_sc_own_pops_value }
-		set_global_variable = { name = te_pa_sc_own_occ value = te_pa_sc_own_occ_value }
-		set_global_variable = { name = te_pa_sc_own_cap value = var:te_pa_own_cap }
-		set_global_variable = { name = te_pa_sc_own_ari value = var:te_pa_own_ari }
-		owner = {
-			if = {
-				limit = { global_var:te_pa_sc_own_pops > 0 }
-				debug_log = "TE_SELF_CHECK OK owners_read pops=[GetGlobalVariable('te_pa_sc_own_pops').GetValue|0] capitalists=[GetGlobalVariable('te_pa_sc_own_cap').GetValue|0] aristocrats=[GetGlobalVariable('te_pa_sc_own_ari').GetValue|0] occupancy=[GetGlobalVariable('te_pa_sc_own_occ').GetValue|2] country=[THIS.GetCountry.GetTagName] (a pop's workplace compares equal to its headquarters, so the owners' kinds are read there) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN owners_read pops=[GetGlobalVariable('te_pa_sc_own_pops').GetValue|0] capitalists=[GetGlobalVariable('te_pa_sc_own_cap').GetValue|0] aristocrats=[GetGlobalVariable('te_pa_sc_own_ari').GetValue|0] occupancy=[GetGlobalVariable('te_pa_sc_own_occ').GetValue|2] country=[THIS.GetCountry.GetTagName] (a staffed headquarters reads no pops: workplace does not compare equal to the building, and every firm's owners' group falls to its executive's. Fallback: read pop_employment_building = its headquarters' building type in its state, generated per company type) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-		}
-		remove_global_variable = te_pa_sc_own_pops
-		remove_global_variable = te_pa_sc_own_occ
-		remove_global_variable = te_pa_sc_own_cap
-		remove_global_variable = te_pa_sc_own_ari
 	}
 }
 
@@ -1578,58 +1505,6 @@ te_pa_debug_cut_arm = {
 	}
 }
 
-# Country scope, the armed country, at a monthly pulse a month or more after arming. OK: the country's sum of the
-# type's throughput modifier fell by the want (to te_pa_sc_rents_tolerance), and so did the building's where a state
-# held one (seat_has=1). BROKEN, country off: the multiplier didn't resolve (var:te_pa_cc_<type>, the cut in points,
-# read against the wrong ROOT) or the type isn't registered; country right and building off: a country modifier's
-# building_<type>_throughput_add doesn't reach the buildings. Fallback: a restricted production method switched in on
-# the type's buildings by activate_production_method, in place of the throughput line. Disarmed for the next first cut
-# where the type's cut has been applied again at another figure since (a quarter or a month's rebuild between), or
-# the country is gone.
-te_pa_debug_rents_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_rents_armed
-			NOT = { has_global_variable = te_pa_sc_rents_done }
-		}
-		if = {
-			limit = {
-				NOT = { global_var:te_pa_sc_rents_country ?= { is_country_alive = yes } }
-			}
-			te_pa_debug_rents_disarm = yes
-		}
-		else_if = {
-			limit = {
-				global_var:te_pa_sc_rents_country = root
-				te_pa_sc_rents_age >= 1
-			}
-			if = {
-				limit = { te_pa_sc_rents_pts_moved >= te_pa_sc_rents_tolerance }
-				te_pa_debug_rents_disarm = yes
-			}
-			else = {
-				set_global_variable = { name = te_pa_sc_rents_c1 value = te_pa_gen_cut_tp }
-				set_global_variable = { name = te_pa_sc_rents_s1 value = te_pa_gen_cut_seat_tp }
-				set_global_variable = { name = te_pa_sc_rents_done value = 1 }
-				if = {
-					limit = {
-						te_pa_sc_rents_country_gap < te_pa_sc_rents_tolerance
-						trigger_if = {
-							limit = { global_var:te_pa_sc_rents_has >= 1 }
-							te_pa_sc_rents_seat_gap < te_pa_sc_rents_tolerance
-						}
-					}
-					debug_log = "TE_SELF_CHECK OK cartel_rents type=[GetGlobalVariable('te_pa_sc_rents_t').GetValue|0] want=[GetGlobalVariable('te_pa_sc_rents_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_rents_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_c1').GetValue|3] seat_has=[GetGlobalVariable('te_pa_sc_rents_has').GetValue|0] seat=[GetGlobalVariable('te_pa_sc_rents_s0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_s1').GetValue|3] country=[THIS.GetCountry.GetTagName] (the cartels' cut on a building type, a country modifier at the cut in points the quarter summed, cuts that type's throughput by the cut, in the country's sum and at a building) date=[TimeKeeper.GetCurrentDate.GetString]"
-				}
-				else = {
-					debug_log = "TE_SELF_CHECK BROKEN cartel_rents type=[GetGlobalVariable('te_pa_sc_rents_t').GetValue|0] want=[GetGlobalVariable('te_pa_sc_rents_want').GetValue|3] country=[GetGlobalVariable('te_pa_sc_rents_c0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_c1').GetValue|3] seat_has=[GetGlobalVariable('te_pa_sc_rents_has').GetValue|0] seat=[GetGlobalVariable('te_pa_sc_rents_s0').GetValue|3]>[GetGlobalVariable('te_pa_sc_rents_s1').GetValue|3] country=[THIS.GetCountry.GetTagName] (country off by the want: the multiplier var:te_pa_cc_<type> did not resolve against the country, or another line of the type's throughput moved the sum; building off only: the country line does not reach the buildings. Fallback: a restricted production method switched in on the type's buildings) date=[TimeKeeper.GetCurrentDate.GetString]"
-				}
-				te_pa_debug_rents_disarm = yes
-			}
-		}
-	}
-}
-
 te_pa_debug_rents_disarm = {
 	remove_global_variable = te_pa_sc_rents_armed
 	# #2288's three, each behind its test: a check armed before #2288 holds none of them (the review of #2285).
@@ -1658,30 +1533,6 @@ te_pa_debug_rents_disarm = {
 		limit = { has_global_variable = te_pa_sc_rents_c1 }
 		remove_global_variable = te_pa_sc_rents_c1
 		remove_global_variable = te_pa_sc_rents_s1
-	}
-}
-
-# law_available (Task 1's te_pa_gen_law_selfcheck), in the first country with a covered law it could move to.
-# OK: open >= 1 and untech = 0 (law_is_available reads a law's technology). BROKEN: untech > 0, so it doesn't;
-# the open-law triggers already carry the technology and can_enact lines, so drop the any_law line and add the
-# disallowing laws' lines (private_actors_config.CAN_ENACT_MIRROR's pattern).
-te_pa_debug_law_available = {
-	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_law_done } }
-		te_pa_gen_law_selfcheck = yes
-		if = {
-			limit = { var:te_pa_sc_law_open >= 1 }
-			set_global_variable = { name = te_pa_sc_law_done value = 1 }
-			if = {
-				limit = { var:te_pa_sc_law_open_untech <= 0 }
-				debug_log = "TE_SELF_CHECK OK law_available open=[THIS.Var('te_pa_sc_law_open').GetValue|0] untech=[THIS.Var('te_pa_sc_law_open_untech').GetValue|0] country=[THIS.GetCountry.GetTagName] (law_is_available reads a law's unlocking technology) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN law_available open=[THIS.Var('te_pa_sc_law_open').GetValue|0] untech=[THIS.Var('te_pa_sc_law_open_untech').GetValue|0] country=[THIS.GetCountry.GetTagName] (law_is_available ignores the technology: keep te_pa_gen_law_open_<law>'s technology lines, and mirror the disallowing laws too) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-		}
-		remove_variable = te_pa_sc_law_open
-		remove_variable = te_pa_sc_law_open_untech
 	}
 }
 
@@ -1741,37 +1592,6 @@ te_pa_debug_wage_share = {
 		remove_global_variable = te_pa_sc_wg_va
 		remove_global_variable = te_pa_sc_wg_pr
 		remove_global_variable = te_pa_sc_wg_share
-	}
-}
-
-# ledger_size, at the first Market Power notice (verb 11): the entry's te_pa_l_size, from the scope value
-# te_pa_notices saved, against the firm's Market Power it was saved from. OK: they agree. BROKEN: the size didn't arrive
-# (a saved scope value reads as nothing in set_variable); stage the size in a country variable for
-# te_pa_ledger_add instead, as un_ledger_log_add stages its amount.
-te_pa_debug_ledger_size = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_size_done }
-			exists = scope:te_pa_l_new
-		}
-		set_global_variable = { name = te_pa_sc_size_done value = 1 }
-		set_global_variable = { name = te_pa_sc_size_want value = te_pa_v_power }
-		set_global_variable = { name = te_pa_sc_size_got value = -1 }
-		scope:te_pa_l_new = {
-			if = {
-				limit = { has_variable = te_pa_l_size }
-				set_global_variable = { name = te_pa_sc_size_got value = var:te_pa_l_size }
-			}
-		}
-		if = {
-			limit = { te_pa_sc_size_gap < te_pa_sc_size_tolerance }
-			debug_log = "TE_SELF_CHECK OK ledger_size power=[GetGlobalVariable('te_pa_sc_size_want').GetValue|3] size=[GetGlobalVariable('te_pa_sc_size_got').GetValue|3] (a saved scope value reaches the ledger entry) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN ledger_size power=[GetGlobalVariable('te_pa_sc_size_want').GetValue|3] size=[GetGlobalVariable('te_pa_sc_size_got').GetValue|3] (te_pa_l_size didn't arrive: stage it in a country variable for te_pa_ledger_add) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		remove_global_variable = te_pa_sc_size_want
-		remove_global_variable = te_pa_sc_size_got
 	}
 }
 
@@ -1988,48 +1808,6 @@ te_pa_debug_reach_arm = {
 	}
 }
 
-# State scope, the armed state's pulse a month or more after arming, before its re-apply. OK: the building here rose by
-# want (to te_pa_sc_rents_tolerance) and, where another state has one (other_has=1), that one did not move. BROKEN,
-# here off: the state line doesn't reach the state's buildings (or the multiplier, var:te_pa_st_town_mult, didn't
-# resolve against the state); other moved: it reaches the type's buildings elsewhere too. Fallback (the spec's): the
-# harsh town pays its firm Funds and gives no throughput (one value in te_pa_town_quarter in place of the modifier's
-# throughput lines). A town turned mild or gone before the read disarms the check for the next one.
-te_pa_debug_reach_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_tr_armed
-			NOT = { has_global_variable = te_pa_sc_tr_done }
-			global_var:te_pa_sc_tr_state ?= this
-			te_pa_sc_tr_age >= 1
-		}
-		if = {
-			limit = { NOT = { var:te_pa_st_town_harsh ?= 1 } }
-			te_pa_debug_reach_disarm = yes
-		}
-		else = {
-			set_global_variable = { name = te_pa_sc_tr_h1 value = te_pa_gen_town_tp_read }
-			global_var:te_pa_sc_tr_other ?= {
-				set_global_variable = { name = te_pa_sc_tr_o1 value = te_pa_gen_town_tp_read }
-			}
-			set_global_variable = { name = te_pa_sc_tr_done value = 1 }
-			if = {
-				limit = {
-					te_pa_sc_tr_here_gap < te_pa_sc_rents_tolerance
-					trigger_if = {
-						limit = { global_var:te_pa_sc_tr_other_has >= 1 }
-						te_pa_sc_tr_other_gap < te_pa_sc_rents_tolerance
-					}
-				}
-				debug_log = "TE_SELF_CHECK OK state_throughput_reach want=[GetGlobalVariable('te_pa_sc_tr_want').GetValue|3] here=[GetGlobalVariable('te_pa_sc_tr_h0').GetValue|3]>[GetGlobalVariable('te_pa_sc_tr_h1').GetValue|3] other_has=[GetGlobalVariable('te_pa_sc_tr_other_has').GetValue|0] other=[GetGlobalVariable('te_pa_sc_tr_o0').GetValue|3]>[GetGlobalVariable('te_pa_sc_tr_o1').GetValue|3] (a state modifier's building throughput reaches that state's buildings of the type and no others) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN state_throughput_reach want=[GetGlobalVariable('te_pa_sc_tr_want').GetValue|3] here=[GetGlobalVariable('te_pa_sc_tr_h0').GetValue|3]>[GetGlobalVariable('te_pa_sc_tr_h1').GetValue|3] other_has=[GetGlobalVariable('te_pa_sc_tr_other_has').GetValue|0] other=[GetGlobalVariable('te_pa_sc_tr_o0').GetValue|3]>[GetGlobalVariable('te_pa_sc_tr_o1').GetValue|3] (here off by want: the state line doesn't reach the state's buildings, or its multiplier didn't resolve; other moved: it reaches the type elsewhere too, or another modifier moved it that month. Fallback: the harsh town pays its firm Funds and gives no throughput) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			te_pa_debug_reach_disarm = yes
-		}
-	}
-}
-
 te_pa_debug_reach_disarm = {
 	remove_global_variable = te_pa_sc_tr_armed
 	remove_global_variable = te_pa_sc_tr_state
@@ -2097,32 +1875,6 @@ te_pa_debug_strike_read = {
 		if = {
 			limit = { has_global_variable = te_pa_sc_strike_timer }
 			remove_global_variable = te_pa_sc_strike_timer
-		}
-	}
-}
-
-# state_card_list (the second pass's W3; spec § 7 fact 4), armed in state scope at the end of a country's
-# te_pa_cards_refresh (scope:te_pa_k_c), on a state that refresh gave lines: the state, the country, the month its lines
-# were made (te_pa_st_cards_q) and how many live lines its list holds now.
-te_pa_debug_card_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_card_done }
-			NOT = { has_global_variable = te_pa_sc_card_armed }
-			has_variable = te_pa_st_cards_q
-		}
-		set_global_variable = { name = te_pa_sc_card_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_card_state value = this }
-		set_global_variable = { name = te_pa_sc_card_country value = scope:te_pa_k_c }
-		set_global_variable = { name = te_pa_sc_card_month value = var:te_pa_st_cards_q }
-		set_global_variable = { name = te_pa_sc_card_n value = 0 }
-		every_in_list = {
-			variable = te_pa_st_cards
-			limit = {
-				has_tag = te_pa_card
-				has_variable = te_pa_k_kind
-			}
-			change_global_variable = { name = te_pa_sc_card_n add = 1 }
 		}
 	}
 }
@@ -2273,48 +2025,6 @@ te_pa_debug_strength = {
 			remove_global_variable = te_pa_sc_st_funds
 			remove_global_variable = te_pa_sc_st_price
 		}
-	}
-}
-
-# funds_retained (second pass § 6.1, spec § 7 fact 6), in te_pa_retain_quarter around the first debit of a retained
-# quarter of te_pa_sc_retain_min (£1) or more: the home's investment pool before the debit (armed), and after it in
-# the same effect (read). OK: the pool fell by the sum, within te_pa_sc_retain_tolerance (£1). BROKEN: it did not;
-# fell=0 says add_investment_pool did not land or the pool's figure does not move inside the effect that changes it
-# (read the budget panel's pool against the firm's Funds a quarter apart); another fall says the hit's cap or the
-# staged sum is wrong. Fallback (spec § 7 fact 6): the debit moves to the firm's turn, once a year, from a yearly
-# tally of what it kept back. A sum below £1 is left out, as a read could not tell it from nothing.
-te_pa_debug_retain_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_fr_done }
-			var:te_pa_ret_q >= te_pa_sc_retain_min
-		}
-		set_global_variable = { name = te_pa_sc_fr_done value = 1 }
-		set_global_variable = { name = te_pa_sc_fr_sum value = var:te_pa_ret_q }
-		set_global_variable = { name = te_pa_sc_fr_before value = te_pa_sc_retain_pool }
-		set_variable = { name = te_pa_sc_fr_armed value = 1 }
-	}
-}
-
-te_pa_debug_retain_read = {
-	if = {
-		limit = { has_variable = te_pa_sc_fr_armed }
-		remove_variable = te_pa_sc_fr_armed
-		set_global_variable = { name = te_pa_sc_fr_after value = te_pa_sc_retain_pool }
-		set_global_variable = { name = te_pa_sc_fr_fell value = global_var:te_pa_sc_fr_before }
-		change_global_variable = { name = te_pa_sc_fr_fell subtract = global_var:te_pa_sc_fr_after }
-		if = {
-			limit = { te_pa_sc_retain_gap < te_pa_sc_retain_tolerance }
-			debug_log = "TE_SELF_CHECK OK funds_retained sum=[GetGlobalVariable('te_pa_sc_fr_sum').GetValue|2] before=[GetGlobalVariable('te_pa_sc_fr_before').GetValue|0] after=[GetGlobalVariable('te_pa_sc_fr_after').GetValue|0] fell=[GetGlobalVariable('te_pa_sc_fr_fell').GetValue|2] (the sum a firm keeps back leaves the investment pool as it is kept) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN funds_retained sum=[GetGlobalVariable('te_pa_sc_fr_sum').GetValue|2] before=[GetGlobalVariable('te_pa_sc_fr_before').GetValue|0] after=[GetGlobalVariable('te_pa_sc_fr_after').GetValue|0] fell=[GetGlobalVariable('te_pa_sc_fr_fell').GetValue|2] (fell=0: the debit did not land, or the pool does not move inside the effect: compare the budget panel's pool a quarter apart; another fall: the hit's cap or the staged sum is wrong. Fallback: debit a yearly tally at the firm's turn) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		debug_log_scopes = yes
-		remove_global_variable = te_pa_sc_fr_sum
-		remove_global_variable = te_pa_sc_fr_before
-		remove_global_variable = te_pa_sc_fr_after
-		remove_global_variable = te_pa_sc_fr_fell
 	}
 }
 
@@ -2518,30 +2228,6 @@ te_pa_debug_camp_mv_arm = {
 		set_variable = { name = te_pa_sc_cmm_month value = te_history_month_index }
 	}
 	te_pa_drop = { VAR = te_pa_mvn_$MV$ }
-}
-
-te_pa_debug_camp_mv_read = {
-	if = {
-		limit = {
-			has_variable = te_pa_sc_cmm_month
-			te_history_month_index > var:te_pa_sc_cmm_month
-		}
-		remove_variable = te_pa_sc_cmm_month
-		set_global_variable = { name = te_pa_sc_cmm_done value = 1 }
-		set_global_variable = { name = te_pa_sc_cmm_after value = global_var:te_pa_sc_cmm_before }
-		capital ?= { set_global_variable = { name = te_pa_sc_cmm_after value = te_pa_gen_mv_state_support } }
-		if = {
-			limit = { te_pa_sc_cmm_gap < te_pa_sc_cmm_tolerance }
-			debug_log = "TE_SELF_CHECK OK law_camp_mv_modifier movement=[GetGlobalVariable('te_pa_sc_cmm_n').GetValue|0] multiplier=[GetGlobalVariable('te_pa_sc_cmm_mult').GetValue|2] before=[GetGlobalVariable('te_pa_sc_cmm_before').GetValue|3] after=[GetGlobalVariable('te_pa_sc_cmm_after').GetValue|3] country=[THIS.GetCountry.GetTagName] (a country modifier's pop-support line reaches its states) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN law_camp_mv_modifier movement=[GetGlobalVariable('te_pa_sc_cmm_n').GetValue|0] multiplier=[GetGlobalVariable('te_pa_sc_cmm_mult').GetValue|2] before=[GetGlobalVariable('te_pa_sc_cmm_before').GetValue|3] after=[GetGlobalVariable('te_pa_sc_cmm_after').GetValue|3] country=[THIS.GetCountry.GetTagName] (after=before: the country modifier's state line does not reach the state; fallback, movement money becomes patronage for the interest group the movement most influences) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		remove_global_variable = te_pa_sc_cmm_n
-		remove_global_variable = te_pa_sc_cmm_mult
-		remove_global_variable = te_pa_sc_cmm_before
-		remove_global_variable = te_pa_sc_cmm_after
-	}
 }
 
 # firm_size (P4 of the play-test notes of 2026-12-04; te_pa_size_read, the firm's turn). A firm's size reads its

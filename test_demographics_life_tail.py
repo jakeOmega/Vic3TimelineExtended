@@ -235,7 +235,7 @@ class TestE0ChartAxis(unittest.TestCase):
         # the five axes are set together (test_demographics_chart_axes.py runs them); life expectancy's alone has a top
         text = _text(HISTORY_EFFECTS)
         record = _block(text, "te_demog_history_record")
-        self.assertGreater(record.index("te_demog_history_axes = yes"), record.index("te_demog_history_markers = yes"))
+        self.assertGreater(record.index("te_demog_history_axes = yes"), record.index("has_variable = te_dg_war_mk_year"))
         axes = _block(text, "te_demog_history_axes")
         self.assertIn("set_local_variable = { name = te_dg_hax_e0 value = te_demog_k_e0_axis_min }", axes)
         self.assertIn("variable = te_dg_hist", axes)

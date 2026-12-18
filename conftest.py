@@ -12,6 +12,8 @@ this file: set the variables yourself there, or use `scripts/preflight.py`.
 """
 import functools
 import os
+import shutil
+import tempfile
 import time
 
 import pytest
@@ -102,7 +104,38 @@ _PASSED_SUBTEST = _PassedSubtest()
 _PLUGIN_MANAGERS = []   # the running session's, where the terminal reporter is found
 
 
+# --- what a test leaves in the temp folder goes with the run ------------------------------------------------------------
+#
+# Many tests write with `NamedTemporaryFile(delete=False)` or `mkdtemp()` and do not always remove what they wrote: one
+# run of the forty-odd files that do left about 400 folders and `.v3` saves in /tmp, and a machine that runs the suite
+# all day fills a disk that is nearly full (#1803). So each pytest process points `tempfile` (and, for the commands a
+# test starts, TMPDIR) at a folder of its own and removes it at the end. xdist's workers start after the controller's
+# configure, so theirs sit inside the controller's.
+
+_RUN_TMP: list = []     # (the folder, tempfile.tempdir and TMPDIR before it)
+
+
+def _run_tmp_start():
+    folder = tempfile.mkdtemp(prefix="te-pytest-")
+    _RUN_TMP.append((folder, tempfile.tempdir, os.environ.get("TMPDIR")))
+    tempfile.tempdir = folder
+    os.environ["TMPDIR"] = folder
+
+
+def _run_tmp_end():
+    if not _RUN_TMP:
+        return
+    folder, before_dir, before_env = _RUN_TMP.pop()
+    tempfile.tempdir = before_dir
+    if before_env is None:
+        os.environ.pop("TMPDIR", None)
+    else:
+        os.environ["TMPDIR"] = before_env
+    shutil.rmtree(folder, ignore_errors=True)
+
+
 def pytest_configure(config):
+    _run_tmp_start()
     _PLUGIN_MANAGERS.append(config.pluginmanager)
     if config.getoption("file_durations", 0) and not hasattr(config, "workerinput"):
         config.pluginmanager.register(_FileDurations(config.getoption("file_durations")), "te_file_durations")
@@ -111,6 +144,7 @@ def pytest_configure(config):
 def pytest_unconfigure(config):
     if config.pluginmanager in _PLUGIN_MANAGERS:
         _PLUGIN_MANAGERS.remove(config.pluginmanager)
+    _run_tmp_end()
 
 
 @pytest.hookimpl(wrapper=True)

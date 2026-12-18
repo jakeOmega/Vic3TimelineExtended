@@ -6,7 +6,7 @@
 #
 # Each world's people are on its global record (sr_site_pop_<key>), so a
 # cession or an heir takes them along; growth runs in the world's monthly step
-# (sr_site_monthly_<key>). The holder's emigration programme (sr_emig_level:
+# (sr_site_monthly). The holder's emigration programme (sr_emig_level:
 # 0 Off, 1 Low, 2 Steady, 3 High) takes people from the Space Program's state
 # each month and shares them by its priorities (sr_emig_prio_<key>: 0 Closed,
 # 1 Low, unset Normal, 3 High) times each colony's free room. The per-world
@@ -22,7 +22,8 @@
 # scripts/analysis/sr_settler_draw.py, and test_sr_settler_draw.py holds both to
 # one rule. In batches of sr_emig_batch_people (half middle strata, half lower;
 # kill_population_in_state takes a constant):
-#   1. each state's due is the share x its people + its carry (sr_emig_carry,
+#   1. each state's due is its people x the month's settlers / our people,
+#      multiplied first (a share keeps five decimals), + its carry (sr_emig_carry,
 #      what it owed and didn't give before), one pass reading only
 #      state_population, so no count of its pops;
 #   2. the floors, largest due first: each state gives its whole batches while
@@ -59,7 +60,23 @@ sr_emig_take_batches = {
 		kill_population_in_state = { value = 250 strata = lower }
 	}
 	change_local_variable = { name = sr_emig_fell_after add = state_population }
-	te_demog_sr_note_settlers = yes
+	# THIS = a state the settler programme took from this month (sr_emig_month), local sr_emig_took_now its people
+	# (whole batches of 500). They leave for space, so there is no destination on the map: the census books the source
+	# side only (te_dg_rs_out, te_dg_rs_o_*), as te_demog_rs_note_move books a source's, by Organized Colonization's
+	# profile (code 3, RESETTLE_PROFILES: families; colony people design § 6.3), so its step takes them off the residual
+	# as a count. The family profile reads no labour share: te_dg_rs_lf is set only so the helper reads no unset local.
+	if = {
+		limit = {
+			te_demog_cohorts_run = yes
+			te_demog_has_census = yes
+			local_var:sr_emig_took_now > 0
+		}
+		set_local_variable = { name = te_dg_rs_code value = 3 }
+		set_local_variable = { name = te_dg_rs_amt value = local_var:sr_emig_took_now }
+		set_local_variable = { name = te_dg_rs_lf value = 0 }
+		te_demog_rs_add = { SIDE = o }
+		te_demog_rs_total = { NAME = te_dg_rs_out }
+	}
 	change_variable = { name = sr_emig_due subtract = local_var:sr_emig_took_now }
 }
 
@@ -72,7 +89,14 @@ sr_emig_month = {
 			NOT = { sr_launches_barred = yes }
 		}
 		set_local_variable = { name = sr_emig_left value = sr_emig_month_batches }
-		set_local_variable = { name = sr_emig_share value = sr_emig_share }
+		# The month's batches and our people, not their quotient: a share is kept
+		# to five decimals, cut toward 0, so 4,000 of 500 million read 0.00000 and no
+		# state owed anything (the Ottoman Caliphate, 1992: months with the programme
+		# on and nobody sent). Each state's due multiplies first and divides last, in
+		# batches so the product stays under the ceiling (3e8 people x 32,768
+		# batches, the top step, is 1e13; in people it would pass 9.2e13).
+		set_local_variable = { name = sr_emig_month_n value = sr_emig_month_batches }
+		set_local_variable = { name = sr_emig_people_now value = total_population }
 		set_local_variable = { name = sr_emig_sent value = 0 }
 		set_local_variable = { name = sr_emig_fell_before value = 0 }
 		set_local_variable = { name = sr_emig_fell_after value = 0 }
@@ -82,7 +106,9 @@ sr_emig_month = {
 				name = sr_emig_due
 				value = {
 					value = state_population
-					multiply = local_var:sr_emig_share
+					multiply = local_var:sr_emig_month_n
+					divide = local_var:sr_emig_people_now
+					multiply = sr_emig_batch_people
 					if = { limit = { has_variable = sr_emig_carry } add = var:sr_emig_carry }
 				}
 			}
@@ -139,7 +165,26 @@ sr_emig_month = {
 			# 40 days, past a month's pulse: if the entry's pulse stops, the sent
 			# lapses and the always-on pulse takes the bill off (space_race_on_actions.txt).
 			set_variable = { name = sr_emig_last_sent value = local_var:sr_emig_sent days = 40 }
-			sr_emig_self_check = yes
+			# Country scope, after the first month's batches: OK when the states taken from
+			# lost at least 90% of what was sent between them (both read in the same run, so
+			# a month's births can't hide it); BROKEN otherwise, with the numbers: the strata
+			# filter removed less, or state_population reads the change only on the next
+			# tick, as it does after kill_population_percent_in_state (scripting_best_practices
+			# § "state_population Doesn't Fall Until the Next Tick").
+			if = {
+				limit = { NOT = { has_global_variable = sr_emig_batch_checked } }
+				set_global_variable = { name = sr_emig_batch_checked value = yes }
+				set_global_variable = { name = sr_emig_log_before_now value = local_var:sr_emig_fell_before }
+				set_global_variable = { name = sr_emig_log_after_now value = local_var:sr_emig_fell_after }
+				set_global_variable = { name = sr_emig_log_sent_now value = local_var:sr_emig_sent }
+				if = {
+					limit = { sr_emig_log_fell >= sr_emig_log_fell_needed }
+					debug_log = "TE_SELF_CHECK OK emigration_batch before=[GetGlobalVariable('sr_emig_log_before_now').GetValue|0] after=[GetGlobalVariable('sr_emig_log_after_now').GetValue|0] sent=[GetGlobalVariable('sr_emig_log_sent_now').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (the states taken from lost the batches sent) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN emigration_batch before=[GetGlobalVariable('sr_emig_log_before_now').GetValue|0] after=[GetGlobalVariable('sr_emig_log_after_now').GetValue|0] sent=[GetGlobalVariable('sr_emig_log_sent_now').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (the states taken from lost less than 90% of the settlers sent: the strata filter removed fewer, or state_population reads the change only on the next tick; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
 		}
 		else_if = {
 			limit = { has_variable = sr_emig_last_sent }
@@ -172,28 +217,6 @@ sr_emig_bill_refresh = {
 }
 
 # ---- Self-check: emigration_batch (design § 12; colony people design § 6.3) ---------
-# Country scope, after the first month's batches: OK when the states taken from
-# lost at least 90% of what was sent between them (both read in the same run, so
-# a month's births can't hide it); BROKEN otherwise, with the numbers: the strata
-# filter removed less, or state_population reads the change only on the next
-# tick, as it does after kill_population_percent_in_state (scripting_best_practices
-# § "state_population Doesn't Fall Until the Next Tick").
-sr_emig_self_check = {
-	if = {
-		limit = { NOT = { has_global_variable = sr_emig_batch_checked } }
-		set_global_variable = { name = sr_emig_batch_checked value = yes }
-		set_global_variable = { name = sr_emig_log_before_now value = local_var:sr_emig_fell_before }
-		set_global_variable = { name = sr_emig_log_after_now value = local_var:sr_emig_fell_after }
-		set_global_variable = { name = sr_emig_log_sent_now value = local_var:sr_emig_sent }
-		if = {
-			limit = { sr_emig_log_fell >= sr_emig_log_fell_needed }
-			debug_log = "TE_SELF_CHECK OK emigration_batch before=[GetGlobalVariable('sr_emig_log_before_now').GetValue|0] after=[GetGlobalVariable('sr_emig_log_after_now').GetValue|0] sent=[GetGlobalVariable('sr_emig_log_sent_now').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (the states taken from lost the batches sent) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN emigration_batch before=[GetGlobalVariable('sr_emig_log_before_now').GetValue|0] after=[GetGlobalVariable('sr_emig_log_after_now').GetValue|0] sent=[GetGlobalVariable('sr_emig_log_sent_now').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (the states taken from lost less than 90% of the settlers sent: the strata filter removed fewer, or state_population reads the change only on the next tick; docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-	}
-}
 
 # ---- The programme and the priorities --------------------------------------------------
 # Country scope. LEVEL a step, 0 Off. The month's settlers are billed on the

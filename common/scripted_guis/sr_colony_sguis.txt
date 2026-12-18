@@ -805,7 +805,7 @@ sr_ebase_auto_sgui = {
 # gen_solar_sites Site.index), scope:op 1 = +5, 2 = -5, 3 = +25, 4 = -25. A
 # click changes the site's assignment (sr_eb_target_<k>) and moves no level; with
 # the checkbox on it switches it off first. Minus stops at 0; plus at the site's
-# room while we hold it, and only while some built or queued levels are unassigned.
+# room while we hold it, and only while some built or queued levels are pending reassignment.
 sr_ebase_assign_sgui = {
 	scope = country
 	saved_scopes = { site op }

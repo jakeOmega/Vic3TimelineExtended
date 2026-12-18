@@ -183,6 +183,29 @@ def taken(body, env: dict):
     return None
 
 
+def basis_taken(effects: dict, env: dict):
+    """The quarter's read of a slot's basis in te_pa_cn_slot_quarter (its line on a loss or a return): the body of the
+    first branch of the if / else_if chain on te_pa_cn_basis_now whose limit holds, else None."""
+    def find(node):
+        found = []
+        for key, _op, value in items(node):
+            if key == "if" and "var:te_pa_cn_basis_now" in [k for k, _o, _v in items(get(value, "limit"))]:
+                found = [(get(value, "limit"), value)]
+            elif key == "else_if" and found:
+                found.append((get(value, "limit"), value))
+            elif found:
+                return found
+            elif isinstance(value, (dict, list)):
+                inner = find(value)
+                if inner:
+                    return inner
+        return found
+    for limit, branch in find(effects["te_pa_cn_slot_quarter"][1]):
+        if holds(limit, env):
+            return branch
+    return None
+
+
 def value_of(name: str, values: dict, env: dict) -> float:
     """A script value of the forms these files use: value = N or a named number, and one if / else_if chain."""
     _op, body = values[name]
@@ -324,11 +347,16 @@ class BasesTest(unittest.TestCase):
             self.assertRegex(principles, r"(?m)^(REPLACE:)?principle_foreign_investment_" + tier + r" = \{")
 
     def test_the_cc_basis_names_the_firm(self):
+        # the article is read through te_pa_cn_cc_held (the host's own grant, or its top overlord's: the 2026-12-13
+        # pledges design), with the slot's saved scopes
         body = block(self.triggers, "te_pa_cn_b_cc")
-        for needed in ("scope:te_pa_cn_bhost = {", "any_scope_treaty = {", "any_scope_article = {",
-                       "has_type = corporate_concessions", "source_country = scope:te_pa_cn_bhost",
-                       "target_country = scope:te_pa_home", "input_company ?= scope:te_pa_cn_firm"):
-            self.assertIn(needed, body)
+        self.assertIn("te_pa_cn_cc_held = { HOST = scope:te_pa_cn_bhost HOME = scope:te_pa_home "
+                      "FIRM = scope:te_pa_cn_firm }", body)
+        own = block(self.triggers, "te_pa_cn_cc_own")
+        for needed in ("$HOST$ = {", "any_scope_treaty = {", "any_scope_article = {",
+                       "has_type = corporate_concessions", "source_country = $HOST$",
+                       "target_country = $HOME$", "input_company ?= $FIRM$"):
+            self.assertIn(needed, own)
         article = text("common/treaty_articles/104_corporate_concessions.txt")
         self.assertRegex(article, r"(?m)^corporate_concessions = \{")
         self.assertRegex(article, r"required_inputs = \{\s*company\s*\}")
@@ -388,10 +416,10 @@ class ClosedTest(unittest.TestCase):
 
 
 def try_branch(effects: dict):
-    """The one branch of te_pa_cn_site_weigh that tries a site: (its limit, its body)."""
+    """The one branch of te_pa_cn_site_weigh that tries a site, keeping the best by its order: (its limit, its body)."""
     _op, body = effects["te_pa_cn_site_weigh"]
     found = [(limit, branch) for limit, branch in chain(body)
-             if any(k == "te_pa_cn_site_try" for k, _o, _v in walk(branch))]
+             if any(v == "te_pa_cn_site_order" for k, _o, v in walk(branch))]
     assert len(found) == 1, found
     return found[0]
 
@@ -407,13 +435,12 @@ class SearchAndQuarterTest(unittest.TestCase):
         search = block(self.text, "te_pa_cn_search_sites")
         # every walk weighs its candidates (the home's two, and C2's of the firm's own regional headquarters); none
         # is tried directly
-        self.assertNotIn("te_pa_cn_site_try", search)
+        self.assertNotIn("te_pa_cn_site_order", search)
         self.assertEqual(search.count("te_pa_cn_site_weigh = yes"), 3)
-        self.assertEqual(callers(self.all_effects, "te_pa_cn_site_try"), {"te_pa_cn_site_weigh"})
         self.assertEqual(callers(self.all_effects, "te_pa_cn_site_weigh"), {"te_pa_cn_search_sites"})
         weigh = block(self.text, "te_pa_cn_site_weigh")
         write = weigh.index("te_pa_cn_basis_write = yes")
-        tried = weigh.index("te_pa_cn_site_try = yes")
+        tried = weigh.index("set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }")
         self.assertLess(write, tried)
         self.assertLess(tried, weigh.index("remove_variable = te_pa_cn_basis_now"))
         limit, _branch = try_branch(self.effects)
@@ -433,7 +460,7 @@ class SearchAndQuarterTest(unittest.TestCase):
 
     def test_the_basis_is_read_every_quarter_before_the_strength_step(self):
         slot = block(self.text, "te_pa_cn_slot_quarter")
-        read = slot.index("te_pa_cn_basis_read = { N = $N$ }")
+        read = slot.index("te_pa_cn_basis_write = yes")
         step = slot.index("te_pa_cn_strength_step = { N = $N$ }")
         self.assertLess(slot.index("set_variable = { name = te_pa_cn_w_kind value = 2 }"), read)
         self.assertLess(read, step)
@@ -442,8 +469,7 @@ class SearchAndQuarterTest(unittest.TestCase):
         depth = depth_at(slot, read)
         self.assertEqual(depth_at(slot, step), depth)
         self.assertTrue(all(depth_at(slot, i) >= depth for i in range(read, step)))
-        self.assertEqual(callers(self.all_effects, "te_pa_cn_basis_read"), {"te_pa_cn_slot_quarter"})
-        body = block(self.text, "te_pa_cn_basis_read")
+        body = block(self.text, "te_pa_cn_slot_quarter")
         copied = body.index("set_variable = { name = te_pa_cn_w_basis value = var:te_pa_cn_basis_now }")
         self.assertLess(body.index("te_pa_cn_basis_write = yes"), copied)
         self.assertLess(copied, body.index("remove_variable = te_pa_cn_basis_now"))
@@ -501,7 +527,7 @@ class LostBasisTest(unittest.TestCase):
         env = {"te_pa_cn_basis_now": now}
         if before is not None:
             env["te_pa_cn_w_basis"] = before
-        branch = taken(self.effects["te_pa_cn_basis_read"][1], env)
+        branch = basis_taken(self.effects, env)
         if branch is None:
             return []
         return sorted(int(get(v, "VERB")) for k, _o, v in walk(branch) if k == "te_pa_cn_log_both")
@@ -524,17 +550,19 @@ class LostBasisTest(unittest.TestCase):
                 found += [path.name] * len(re.findall(rf"\bVERB = {verb}\b", path.read_text(encoding="utf-8-sig")))
             self.assertEqual(found, ["te_pa_abroad_effects.txt"], verb)
             self.assertIn(f"te_pa_cn_log_both = {{ N = $N$ VERB = {verb} KNOWN = 1 }}",
-                          block(self.text, "te_pa_cn_basis_read"))
-        self.assertIn("te_pa_cn_log_both = { N = 1 VERB = 120 KNOWN = 1 }", block(self.text, "te_pa_cn_open"))
+                          block(self.text, "te_pa_cn_slot_quarter"))
+        # an opening's line is te_pa_cn_open_log's: 120, or 122 for a holding kept at a colony's release
+        self.assertIn("te_pa_cn_open_log = { N = 1 }", block(self.text, "te_pa_cn_open"))
+        self.assertIn("te_pa_cn_log_both = { N = $N$ VERB = 120 KNOWN = 1 }", block(self.text, "te_pa_cn_open_log"))
 
     def test_the_home_is_told_of_a_loss(self):
         # P5: the notice on a loss alone, to a player home, never for a slot kept quietly (its home believes it closed)
-        lost = taken(self.effects["te_pa_cn_basis_read"][1], {"te_pa_cn_basis_now": 0, "te_pa_cn_w_basis": 2})
-        regained = taken(self.effects["te_pa_cn_basis_read"][1], {"te_pa_cn_basis_now": 2, "te_pa_cn_w_basis": 0})
+        lost = basis_taken(self.effects, {"te_pa_cn_basis_now": 0, "te_pa_cn_w_basis": 2})
+        regained = basis_taken(self.effects, {"te_pa_cn_basis_now": 2, "te_pa_cn_w_basis": 0})
         notices = [v for k, _o, v in walk(lost) if k == "post_notification"]
         self.assertEqual(notices, ["te_pa_cn_basis_lost"])
         self.assertFalse([v for k, _o, v in walk(regained) if k == "post_notification"])
-        body = block(self.text, "te_pa_cn_basis_read")
+        body = block(self.text, "te_pa_cn_slot_quarter")
         notice = body[:body.index("post_notification = te_pa_cn_basis_lost")]
         for needed in ("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", "scope:te_pa_home = { is_ai = no }",
                        "scope:te_pa_cn_firm = { save_scope_as = te_pa_note_firm }",
@@ -580,7 +608,7 @@ class WhatTheBasisLicensedTest(unittest.TestCase):
                 self.assertEqual(holds([{k: (o, v)} for k, o, v in items(limit) if k != "NOT"], quiet_off), want)
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.text, "te_pa_cn_involve"))
         quarter = block(self.text, "te_pa_cn_slot_quarter")
-        self.assertLess(quarter.index("te_pa_cn_basis_read = { N = $N$ }"), quarter.index("te_pa_cn_involve = { N = $N$ }"))
+        self.assertLess(quarter.index("te_pa_cn_basis_write = yes"), quarter.index("te_pa_cn_involve = { N = $N$ }"))
 
     def test_no_trading_post_without_a_basis(self):
         quarter = block(self.text, "te_pa_cn_slot_quarter")

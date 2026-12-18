@@ -1,0 +1,34 @@
+﻿# Build in Every State (common/scripted_effects/te_bulk_build_effects.txt): which
+# of the player's states a click queues a level of $BUILDING$ in.
+
+# State scope, under a scripted GUI or script value that carries the saved scope
+# te_bulk_build_mode (the build list's bar, gui/00_te_bulk_build.gui):
+#   0  Where Missing: the state has no level of it, built or queued (a queued
+#      new building is already a building of that type, at level 0).
+#   1  Everywhere: any state that can take one more level.
+# can_construct_building is the engine's own test for one more level (the
+# building's potential, possible and can_build_government, its level cap and
+# the state's resource potential), in the state-scope form vanilla's
+# india_values.txt and british_dictates.txt use. The bar also saves the player
+# as scope:investor_country, the constructing country that vanilla's
+# trade_center_construction_allowed (the Trade Center's can_build_*) reads.
+te_bulk_build_site = {
+	can_construct_building = $BUILDING$
+	trigger_if = {
+		limit = {
+			scope:te_bulk_build_mode = 0
+		}
+		NOT = {
+			any_scope_building = {
+				is_building_type = $BUILDING$
+			}
+		}
+	}
+}
+
+# Country scope: at least one of the country's states is a site.
+te_bulk_build_any_site = {
+	any_scope_state = {
+		te_bulk_build_site = { BUILDING = $BUILDING$ }
+	}
+}

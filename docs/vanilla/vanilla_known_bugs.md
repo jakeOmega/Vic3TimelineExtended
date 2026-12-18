@@ -41,6 +41,7 @@ Most bugs in this file are left to vanilla. A few hurt play enough that the mod 
 | Bug | Mod fix | Remove when | Test |
 |---|---|---|---|
 | Caesaropapism, a variant of State Religion, doesn't count as State Religion where vanilla lists only `law_state_religion`: the state-church Urban Center method (`unlocking_laws`), and the Free Churches, secular bureaucrats and secular academia methods and the Public and Private Schools laws (`disallowing_laws`). The engine doesn't read a variant as its parent there: a Caesaropapist Russia was kept on Free Churches and ran Public Schools (Workshop report, 2026-11-08). The mod fixes five of the six; Public Schools stays allowed under Caesaropapism by design (owner, 2026-11-08, on a second Workshop comment: the state that runs the church runs the schools too), and the test fails if vanilla starts disallowing it. Vanilla's other two variants, the Millet System and People of the Book, have the same gaps and are left as they are (tolerant variants, perhaps meant to allow these). The sweep that found these, every vanilla list naming a parent law without its variants, also turned up Manorialism, Bakufu, Neo-Absolutism, Sakoku, the Canton System, Homesteading and Colonial Administration; each may be intended, and none is fixed | `common/production_methods/te_vanilla_caesaropapism_fix.txt`, `common/laws/te_vanilla_caesaropapism_fix.txt` (Private Schools only): each list restated with `law_caesaropapism`; `gen_law_consistency.py` reads Private Schools' | Vanilla lists `law_caesaropapism` in them | `test_vanilla_caesaropapism_fix.py` |
+| Vanilla names its treaty-article play, `dp_default_treaty_article`, `$war_goal_treaty_article_type_name$`, a key it never defines, so the play's notice and its name read the raw key: "France started a war_goal_treaty_article_type_name Diplomatic Play against Lucca" when Private Actors pressed a Corporate Concessions demand (owner's game, 2026-12-15). Vanilla never starts the play itself (`possible = { always = no }`); the mod's `te_pa_gp_press` and the UN's force options do | `localization/english/replace/timeline_extended_override_l_english.yml` defines `war_goal_treaty_article_type_name` as "Treaty Enforcement" | Vanilla defines the key, or names the play otherwise | `test_vanilla_treaty_article_play_name.py` |
 
 ## Comparisons that can never pass, or always pass
 
@@ -186,7 +187,6 @@ Affected vanilla files (all share the same root cause):
 - `common/political_movements/02_cultural_movement.txt:1096`
 - `events/red_scare_events.txt:102, 125, 283, 306, 954`
 - `common/character_interactions/00_character_interactions.txt`
-- `common/political_lobbies/00_political_lobbies.txt:570` (the lobby's ideology terms, `:535` to `:570` in 1.15.2, read each governing group's leader; 2026-11-19, Croatia's Trade Unions, 40 mod-framed lines in one second from a UN ballot's diplomatic catalyst, un_vote_cast_effects.txt)
 - `common/journal_entries/00_fascism.txt`
 - `events/agitators_events/government_petition_events.txt`
 - `events/commander_events.txt`
@@ -209,6 +209,16 @@ Error: Invalid right side during comparison 'popularity'
 `je_vanguard`, the related communism-event option, most election-event branches, and the cultural-movement leader-recruitment path iterate `any_interest_group = { leader = { ... } }` without first checking `has_leader = yes`. Marginal IGs and IGs in newly-formed or recently-released countries can lack a leader for several months. Vanilla pattern across multiple content systems — affects every country running these JEs/events/movements while an IG is leaderless. The `popularity` comparisons are a character interaction reading the missing leader's popularity.
 
 Mod script reaches the same reads, through a vanilla trigger it calls on a leaderless interest group or a diplomatic catalyst it sets off; those stacks carry a mod frame and stay visible (`- stack: vanilla only`, #863). Across the 2026-10-10 and 2026-10-11 observer runs that was 410 lines (UN ballots 170, the nuclear crisis events 170, the nuclear custody events 70), against 3,732 with no mod frame. A country can also stay leaderless for good, which multiplies these lines: about 1,700 an hour from one country in 2026-10-07's France game. Vanilla's Indian-revolution hack (the `00_code_on_actions.txt:5440` entry below) retires the rebels' interest-group leaders and the engine fails to replace them, so the groups keep pointing at deleted characters and never get new ones. Count a country's lines per hour before blaming the scripts above. 2026-10-10: about 200 lines from the conservative and religious parties' scripts (`leader` read for party membership) for one revolt-born country, the Baluchistani Uprising.
+
+### `common/political_lobbies/00_political_lobbies.txt:536, 545, 554, 563, 572` — a lobby's ideology terms read each governing group's leader, with no guard
+- reviewed: mod frame, the mod frame is an effect that sets off the engine's lobby re-evaluation (a relations change, a diplomatic catalyst); the read is vanilla's lobby appeal on a governing group that has no leader
+
+```
+Could not get leader of interest group
+Event target link 'leader' returned an unset scope
+```
+
+The lobby appeal's ideology terms (`### Ideologies`) walk `scope:target_country`'s groups in government and call `interest_group_has_liberal_ideology` and its four siblings (vanilla's scripted triggers, plain path common/scripted_triggers/00_scripted_triggers.txt:1664 to :1688), each a bare `leader = { ... }`. A governing group with no leader logs both lines at each of the five, every time the engine scores a lobby for that country. The engine scores lobbies after a change of relations or a diplomatic catalyst, so the stack often carries the mod effect that made the change, which is why this entry reviews the mod frame instead of leaving it to the leader entry above (`- stack: vanilla only`). Seen: 2026-11-19, Croatia's Trade Unions, 40 lines in one second from a UN ballot's catalyst (un_vote_cast_effects.txt); 2026-12-13 (1961.1.1), Guatemala's Intelligentsia and Catholic Church, 60 lines in one second from the nuclear taboo event's Champion option (events/nuclear_taboo_events.txt, `nd_taboo_opt_champion`, whose only acts are a modifier and `change_relations` with the armed great powers). The mod writes no lobby script. A country whose groups stay leaderless for good logs these at every lobby scoring: count its lines per hour, and read the save, before blaming the effect in the frame (the leader entry above).
 
 ### `common/treaty_articles/18_acquire_monopoly_for_company.txt` — `Event target link 'type' returned an invalid object`
 
@@ -1232,6 +1242,15 @@ You cannot apply this effect when set_character_immortal is 'yes'
 
 `expedition_events.602.a` runs `set_as_expedition_leader` on `scope:expedition_leader_1`, and that effect (00_expedition_effects.txt, its first line) sets `set_character_busy_and_immortal = yes` on a character who can already be immortal; the engine ignores it. The same message as the two entries for `revolution_pulse2_events.1` and `marx_events.3.a`. Once, 2026-11-17 (1947.7.14), no mod frame; the mod sets no character immortal and doesn't override either file.
 
+### `events/resignation.txt:141` — a resigning ruler retired as a politician it is not
+- stack: vanilla only
+
+```
+remove_character_role effect [ Attempting to remove role that character does not have
+```
+
+`resignation.1`'s option retires `scope:resigning_politician`, the country's ruler, through vanilla's `resign_and_retire` (plain path common/scripted_effects/00_scripted_effects.txt:16), which removes the `politician` role and then the `ruler` role with no `has_role` check. A ruler who holds no politician role logs this line at the first. The mod has no file at either path and never calls `resign_and_retire`. One line, 2026-12-13 (1958.6.8, the owner's game, no mod frame). Vanilla bug; the ruler still resigns.
+
 ### `events/resignation.txt:414` — capitulating to a revolution that is no longer growing
 
 ```
@@ -1645,6 +1664,15 @@ Error: remove_variable effect [ This scope does not have variables ]
 ```
 
 `je_great_game_control`'s `outcome` block (line 325) ends with `je_great_game_control_cleanup = yes` (00_victoria_cleanup_scripted_effects.txt), whose `hidden_effect` removes `great_game_no_longer_power_bloc_leader_var` and `great_game_subjected_var` in whatever scope the outcome runs it in, and that scope holds no variables. Which scope that is wasn't checked. Two lines, one per variable, 1936.7.14 of a 1931–1938 game (2026-11-12), no mod frame; the two variables stay set wherever they were set.
+
+### `common/journal_entries/06_iberia.txt:296` — the Iberian entry's outcome runs its cleanup in a scope with no variables (1.15)
+- stack: vanilla only
+
+```
+Error: remove_variable effect [ This scope does not have variables ]
+```
+
+The same fault as the Great Game's above. `je_iberia`'s outcome for nobody caring about Iberia (`nobody_cares_about_iberia_tt`) runs `je_iberia_cleanup = yes` (00_victoria_cleanup_scripted_effects.txt), whose `hidden_effect` runs `remove_variable = esperanto_var` in a scope that holds no variables. One line, 1968.10.16 of the owner's game of 2026-12-13, no mod frame. The mod neither overrides nor injects into the entry; its only reads are the culture merges' `has_journal_entry = je_iberia`.
 
 ### `events/russia_events/ip5_favorites_events.txt:267, 268` — a favorite's dismissal adds loyalists in the capital of a country that has none
 - stack: vanilla only
@@ -2512,6 +2540,24 @@ Initializing portrait color palettes
 
 Startup trace. Not an error.
 
+### `portraitmanager.cpp:2198` — a portrait picks the same accessory twice
+- source: `portraitmanager.cpp:2198`
+
+```
+selected multiple times for portrait ID
+```
+
+`Portrait accessory 'male_beard_african_01' selected multiple times for portrait ID '201328666'`: two lines a draw, four in all, while the game was paused at 1967.10.8 of the owner's game of 2026-12-13. The mod defines no genes or portrait accessories (no `common/genes`, no `gfx/portraits`), so the pick is vanilla's own. Cosmetic.
+
+### `pdx_data_callstack.cpp:340` — a fleet's ship-count tooltip gets a const `MilitaryFormation`
+- source: `pdx_data_callstack.cpp:340`
+
+```
+New data types contain a 'MilitaryFormation' data context, but the provided one has the wrong constness
+```
+
+Each comes with `Data error in loc string 'MILITARY_FORMATION_SHIPS_TOOLTIP'` and `FetchData failed` lines for `MilitaryFormation.GetShipList.GetNumShips` and its `AddLocalizationIf(LessThan_int32(MilitaryFormation.GetCommandLimitRaw, …))`, which the cascade entries hide. The string is vanilla's (`ships_l_english.yml`), reached through `MILITARY_FORMATION_TOTAL_NUMBER_OF_UNITS_TOOLTIP` or `FLEET_ENTRY_FORMAT`. The mod overrides two of the files that set that tooltip, `panel_military.gui` and `military_formation_panel.gui`, and keeps vanilla's three widgets as they are (diffed against 1.15.3 on 2026-12-13); the others, `military_panel_formations.gui` and `outliner_pinnable_types.gui`, are vanilla's own, and the mod has no loc for any of the three keys. 33 lines in one second at 1967.6.12 of the owner's game of 2026-12-13, with the game running: a hover over a fleet's ship count. If a mod-only fleet panel turns up near one, read it first.
+
 ### `gui_search_bar.cpp:78` — vanilla search bar without a named edit box
 - source: `gui_search_bar.cpp:78`
 
@@ -2799,6 +2845,18 @@ Assertion failed: IsAllowedToAutoDownsize()
 ```
 
 The assert names no building, no state and no file. The engine auto-downsizes a building that has gone short of workers (the `AUTO_DOWNSIZE_BUILDING_*` defines), and this says it reached one it should not. Once, 2026-11-26, at 2049.12.19 of a 2045–2050 game, with no other line in that second of error.log and that launch's debug.log rotated out. On the watch list because a mod building that opts out of downsizing, or a mod effect that moves building levels, could reach it as well as vanilla's.
+
+### `pdx_data_callstack.cpp:24` — the power bloc sentence's country is a script container
+- source: `pdx_data_callstack.cpp:24`
+- source: `pdx_data_localize_helper.cpp:286`
+- check: hover-only (bursts of whole seconds, two or four lines a burst). Find which tooltip draws `POWER_BLOC_COUNTRIES_NOT_IN_THE_SAME_POWER_BLOC` in a script container's context: vanilla's when no Private Actors, Regional Blocs or covert window was open (the line names vanilla's own loc key, which the engine writes for a failed `is_in_same_power_bloc`); the mod's when the hover was on a row of the Private Actors window (whose rows are script containers) or a button whose `is_valid` reaches `is_in_same_power_bloc` (the protection candidates' weight `te_pa_pp_weight_value`, the bloc share terms in te_pa_abroad_values.txt and te_pa_rights_values.txt, `covert_is_friend`). Ask the owner which window was open, or read it from a screenshot of that minute.
+
+```
+wanted context of type 'Country' for 'Country.GetName', got context 'Container'
+FetchData failed for 'Country.GetName'
+```
+
+`Data error in loc string 'POWER_BLOC_COUNTRIES_NOT_IN_THE_SAME_POWER_BLOC'` (vanilla's interfaces loc: "[Country.GetName] is not in the same [concept_power_bloc] as [TARGET_COUNTRY.GetName]") comes with them. The second signature is as wide as any failed `Country.GetName`: read the line beside it, and a `FetchData` line with no `Container` line in its second is not this entry's. The sentence's `Country` was a script container, the type the mod's actors and blocs are. 2026-12-13, the owner's 1957 game: eight lines in three bursts (12:17:46, 12:17:47, 12:19:20), the game running, nothing else logged in those seconds. The mod's loc never names the key; which tooltip drew it was not found.
 
 ## How to triage a new error-log entry
 

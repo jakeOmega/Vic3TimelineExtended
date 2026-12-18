@@ -187,7 +187,7 @@ country that trails a leading cultural power running Technocracy.
 ### Cultural programs
 
 Every program needs the Ministry of Culture Established law (unlocked by Mass
-Propaganda). If you repeal it, funding drops to zero and all four programs stop
+Propaganda). If you repeal it, funding drops to zero and all five programs stop
 at the next monthly update.
 
 | Program | Controls | Effect | Cost |
@@ -197,9 +197,10 @@ at the next monthly update.
 | Cultural Institutes | Fund / End | +10% pull. | 150 influence. |
 | Global Media Campaign | Launch / End | +15% pull, +5% prestige. Needs Mass Media. | 200 influence. |
 | Cultural Protectionism | Enact / End | +10% pull, +100 authority. | −5% society research speed, −10% mass migration attraction. |
+| Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | The weekly cost of one funding step. |
 
 The funding cap is one step per level of the Ministry of Culture institution,
-plus one each from Mass Media and Television; the panel shows it. The four
+plus one each from Mass Media and Television; the panel shows it. The five
 programs run until you end them. Cultural Institutes and Global Media Campaign
 need their influence available to start. Global Media Campaign and Cultural
 Protectionism exclude each other: while one runs, the other's button is grayed
@@ -227,7 +228,9 @@ runs into deficit. An AI raises funding at a share of 10% or
 more, or below 5%, but only while it is out of default and its weekly surplus
 covers one more step; below 2% it is more likely to cut funding. Small
 countries under the benchmark enact Cultural Protectionism and end media
-campaigns, and drop protectionism once their share passes 10%.
+campaigns, and drop protectionism once their share passes 10%. The leading
+cultural power sponsors kindred organizations while its weekly surplus covers
+the cost, and stops once it loses first place or goes into default.
 
 ## The Covert Warfare journal entry
 
@@ -323,6 +326,13 @@ ten. You can run one operation of each type at first, and one
 more of each type with Mainframe Computers, with Cyber Warfare and with a
 [Veteran](#tradecraft) agency.
 
+Under the Private Actors rule, Domestic Investigations of your own firms,
+organizations or criminal networks also fill slots, one for each level of
+their priority, as an operation does. They show under your operations, where you can raise or
+lower each one's priority, call it off, or start one on any of your actors with
+Add an Investigation (see [Domestic
+investigation](03-economy.md#domestic-investigation)).
+
 ### Covert funding levels
 
 The Level stepper in the Funding section sets what the agency spends. Every
@@ -344,6 +354,9 @@ Stealth, so two services funded at the same level leave each other's risk at
 the base. Where your funding is higher than the operator's, your lead counts
 at half. The table gives the most your funding adds, against an operator at
 your level or higher. Against an operator at 0 or 1, it adds half as much.
+Funding also strengthens your [Domestic
+Investigations](03-economy.md#domestic-investigation), a tenth for each level
+above 1, and at 0 they work at half strength.
 
 | Level | Name | Funding Stealth | Against operations on you, at most | Counterintelligence |
 |---|---|---|---|---|
@@ -359,7 +372,7 @@ no longer drifts down while nothing runs.
 
 ### The covert operations
 
-There are seventeen operations: sixteen run against another country, and one,
+There are twenty operations: nineteen run against another country, and one,
 Counterintelligence Support, helps a friend. Every operation against another
 country needs a free slot, room under the per-type limit, no operation of the
 same type already running against that target, funding of at least 1, a target
@@ -403,6 +416,8 @@ have agencies of their own.
 | Incite Colonial Autonomy | Every colony of 1,000 people or more the target holds gains 0.5 autonomy a month; a colony that reaches 100 breaks away | Target holds a colony of 1,000 people or more; Simple or Full Colonies setting of the Space Race rule | 100 |
 | Sabotage Colony | The target's most populous colony loses 1% of its people a month and gains 0.25 autonomy | Target holds a colony; Simple or Full Colonies; Seasoned Tradecraft | 100 |
 | Survey Colony Defenses | Your fleets fire 20% harder on the defenses of the target's colonies, and your Fleets panel shows their Defenses, integrity and marines | Target holds a colony; Full Colonies setting | 50 |
+| Fund a Foreign Organization | One of the target's organizations, the one you are best aligned with, receives money from abroad each quarter (0.025% of the target's GDP a year, up to four times that), and its militancy rises by up to 12; Choose Organization on the row lists the target's organizations, and funding another switches to it and starts over. Exposed, it is marked foreign-backed for 10 years | Target has an organization no other country funds; Private Actors rule | 50 |
+| Undermine a Foreign Organization | One of the target's organizations, the one your political model stands against most (an independence organization in your own subject first), loses money each quarter (0.025% of the target's GDP a year, up to four times that, never more than it holds), its open body (or its network once underground) takes 5 pressure a quarter per step, and its chance of having its secrets uncovered rises by 5 per step, at most 20; Choose Organization on the row lists the target's organizations to switch to. Exposed, the organization's outrage rises by 10 and its grievance by 1 | Target has an organization you don't fund and no other country works against; Private Actors rule | 50 |
 | Counterintelligence Support | Target: +8 economic, military and ideological covert defense. You: nothing | Target is a friend and has no other protector | 25 |
 
 An operation uses its influence for as long as it runs, more the worse the
@@ -411,6 +426,16 @@ exposure](#detection-and-exposure)). As with any pact, a great power pays double
 and a major power 50% more, and you need the influence available to
 launch it. Like the base game's Fund Lobbies, every operation builds you up to
 1,000 Involvement in each strategic region where the target is local.
+
+You can also fund or undermine a particular organization from its own row:
+open another country's Private Actors tab in its National Info and press the
+covert icon at the end of an organization's row. Organizations Abroad lists
+that country's organizations with Fund and Undermine on each, and says which
+your operations already back or work against. Fund or Undermine starts the
+operation on that organization, under the same requirements as from the
+diplomacy lens; where yours of that kind already runs in the country, it turns
+the operation to the new organization and it starts over. The same list opens
+from Choose Organization on the operation's row in the Covert tab.
 
 Counterintelligence Support is open: it is never rolled for detection and never
 exposed, needs no technology, and an Intelligence Sharing Pact with the target
@@ -569,7 +594,7 @@ the establishing phase the costs are:
 | Exposure tier | Operations | Recall and apologize | Deny everything |
 |---|---|---|---|
 | Routine espionage | Industrial, Military and Space Program Espionage, Cultivate Assets, Secure Loose Material | +1 infamy, −5 relations | +0.5 infamy, −10 relations |
-| Interference in internal affairs | Election Interference, Financial Subversion, Influence Campaign, Survey Colony Defenses | +2 infamy, −10 relations | +1 infamy, −20 relations |
+| Interference in internal affairs | Election Interference, Financial Subversion, Influence Campaign, Survey Colony Defenses, Fund a Foreign Organization, Undermine a Foreign Organization | +2 infamy, −10 relations | +1 infamy, −20 relations |
 | Attempt to bring down a government | Ideological Subversion, Destabilization, Regime Change, Nuclear Program Sabotage, Incite Colonial Autonomy, Sabotage Colony | +4 infamy, −20 relations | +2 infamy, −40 relations |
 | Wartime sabotage, exposed during the war | Infrastructure Sabotage, Communications Disruption | Nothing | Nothing |
 | Wartime sabotage, exposed before the war | The same | +4 infamy, −10 relations | +2 infamy, −20 relations |
@@ -667,7 +692,7 @@ levels](#covert-funding-levels)). You also have three covert defenses, economic,
 ideological, each added to your capacity against operations of its kind. Strict
 IP Protection, Central Bank Independence and State Monopoly (Frontier AI
 Control) raise economic defense and Publicly Funded Elections ideological
-defense, by 10 each; No IP Protection, Unregulated Banking, Private Labs, Open
+defense, by 10 each; Minimal IP Protection, Unregulated Banking, Private Labs, Open
 Weights and No Campaign Finance Laws lower them. A friend's Counterintelligence
 Support raises all three at once, by 8 each at base strength and up to 32 fully
 operational at priority 3. Against an agency of about 100 capacity, 10 points

@@ -74,6 +74,9 @@ te_construction_market_pulse_events.1 = {
 		# when it was changed in a running game (the test is two reads on any
 		# other day).
 		te_construction_market_follow_rule = yes
+		# Retooling is not charged for what the engine's weekly tick moves after
+		# the rule changes (te_pm_retooling_follow_rule).
+		te_pm_retooling_follow_rule = yes
 		if = {
 			limit = {
 				te_construction_market_pulse_count_modulo_7 = 0

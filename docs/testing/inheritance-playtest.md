@@ -9,7 +9,8 @@ unverified engine fact, so there is no self-check.
 
 - **Deploy** per CLAUDE.md, "Play-testing unmerged work" (or from `main` once merged).
 - The events are rare: 10% a year after a generation under the law (`te_inh_law_recent` lapsed), or 25% a year once
-  the Endowment has been held five years. The console shows each: `event inheritance_events.14` (its trigger still
+  the Endowment has been held five years. They share one yearly pool (`te_inh_generation_events`), so when two or
+  three qualify at once each comes a little less often, and never two in one year. The console shows each: `event inheritance_events.14` (its trigger still
   applies).
 
 | # | Check | What to look for | If it fails |
@@ -18,6 +19,7 @@ unverified engine fact, so there is no self-check.
 | 2 | The Empty Holding | Under Possession by Use. The commune's answer shows Repartitioned Holdings (agriculture −3%), the family's Holdings Kept in the Family (+5%) and displeases anarchist-led groups. | |
 | 3 | The First Cohort | Five years after the Birthright Endowment is attached (`te_inh_endowment_years` counts the years). It comes once; repeal the Endowment and attach it again, and after five more years it can come again. | It comes twice in one tenure: `te_inh_first_cohort_paid` didn't hold. |
 | 4 | Tooltips | Every answer that moves Dynastic Wealth says by how much; no line shows a raw key. | |
+| 5 | One a year | Hold Freedom of Testation with Estate Duties for 25 years or more (or load the owner's 2002 Ottoman save, DAR). The Founder's Will and The Great Estates for Sale come in different years: in the save, the cooldown entries for `inheritance_events.4` and `.5` hold different day counts. | They still come the same day: the shared pool isn't the one rolling them (check `/on-actions/on_yearly_pulse_country`). |
 
 ## Harness run, 2026-11-11 (1.15.1)
 

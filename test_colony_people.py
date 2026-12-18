@@ -77,7 +77,7 @@ class CrewTest(unittest.TestCase):
             k = site.key
             with self.subTest(site=k):
                 self.assertNotIn("artificial_intelligence", _block(self.values, f"sr_site_staffing_{k}"))
-                self.assertNotIn("artificial_intelligence", _block(self.effects, f"sr_mod_ai_plan_{k}"))
+                self.assertNotIn("artificial_intelligence", gss.AI_PLAN.body_in(self.effects, k))
         self.assertNotIn("sr_disp_agi", self.gui)
         self.assertNotIn("je_space_race_widget_settlers_agi", self.gui)
         self.assertNotRegex(self.display, r"(?m)^sr_disp_agi = ")
@@ -140,17 +140,18 @@ class HabitatRoomTest(unittest.TestCase):
     def test_a_cession_keeps_the_room(self):
         """Review Focus 1: the record only rises. It is written only to the
         live share, which never falls below it, and cleared only on release."""
+        per_world = gss.per_world_text(self.effects)
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
                 writes = re.findall(rf"set_global_variable = \{{ name = sr_site_hab_share_{k} value = (\S+) \}}",
-                                    self.effects)
+                                    per_world)
                 self.assertEqual(writes, [f"sr_site_hab_share_value_{k}"])
                 self.assertIn(f"name = sr_site_hab_share_{k} value = sr_site_hab_share_value_{k}",
-                              _block(self.effects, f"sr_site_monthly_{k}"))
+                              gss.MONTHLY.body_in(self.effects, k))
                 self.assertIn(f"remove_global_variable = sr_site_hab_share_{k}",
-                              _block(self.effects, f"sr_site_release_{k}"))
-                self.assertEqual(len(re.findall(rf"remove_global_variable = sr_site_hab_share_{k}\b", self.effects)), 1)
+                              gss.RELEASE.body_in(self.effects, k))
+                self.assertEqual(len(re.findall(rf"remove_global_variable = sr_site_hab_share_{k}\b", per_world)), 1)
 
     def test_the_marker_self_check_reads_the_habitat_room(self):
         check = _block(self.modules, "sr_marker_self_check")
@@ -220,17 +221,18 @@ class BaseRoomTest(unittest.TestCase):
     def test_a_cession_keeps_the_base_room(self):
         """The record only rises: written only to the live factor, which never
         falls below it, and cleared only on release."""
+        per_world = gss.per_world_text(self.effects)
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
                 writes = re.findall(rf"set_global_variable = \{{ name = sr_site_room_mult_{k} value = (\S+) \}}",
-                                    self.effects)
+                                    per_world)
                 self.assertEqual(writes, [f"sr_site_room_mult_value_{k}"])
                 self.assertIn(f"name = sr_site_room_mult_{k} value = sr_site_room_mult_value_{k}",
-                              _block(self.effects, f"sr_site_monthly_{k}"))
+                              gss.MONTHLY.body_in(self.effects, k))
                 self.assertIn(f"remove_global_variable = sr_site_room_mult_{k}",
-                              _block(self.effects, f"sr_site_release_{k}"))
-                self.assertEqual(len(re.findall(rf"remove_global_variable = sr_site_room_mult_{k}\b", self.effects)), 1)
+                              gss.RELEASE.body_in(self.effects, k))
+                self.assertEqual(len(re.findall(rf"remove_global_variable = sr_site_room_mult_{k}\b", per_world)), 1)
 
 
 def _walk_text(*dirs, exts=(".txt", ".gui")):
@@ -288,7 +290,7 @@ class HabitatCapTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                install = _block(self.effects, f"sr_mod_install_{k}")
+                install = gss.INSTALL.body_in(self.effects, k)
                 for t in gss.generic_types(site):
                     if t == "terra":
                         continue
@@ -404,7 +406,7 @@ class ColonyAiTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                body = _block(self.effects, f"sr_mod_ai_plan_{k}")
+                body = gss.AI_PLAN.body_in(self.effects, k)
                 branches = self._branches(body)
                 self.assertTrue(branches)
                 for limit, _, t in branches:
@@ -768,6 +770,38 @@ class PeopleViewTest(unittest.TestCase):
                     self.assertIn(f'blockoverride "{block}" {{\n\t\t\t\tvisible = "[EqualTo_CFixedPoint( '
                                   f"JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_fit_{k}'), "
                                   f"'(CFixedPoint){value}' )]\"\n\t\t\t\traw_text = \"#{color} {used}#!\"", rows)
+
+    def test_each_colony_colors_its_people_by_how_full_its_room_is(self):
+        """The owner, 2026-12-08: people over room is green while the people fill
+        under 75% of the room (where the AI queues its Habitat), white to 95% and
+        yellow from there, so the colony that wants a Habitat next shows."""
+        self.assertEqual((gss.PEOPLE_ROOMY_BELOW, gss.PEOPLE_FULL_FROM), (0.75, 0.95))
+        for block in ("settler_people_roomy", "settler_people", "settler_people_full"):
+            # the list's cell and the colony page's People tile
+            self.assertEqual(self.gui.count(f'block "{block}" {{}}'), 2, f"{block} isn't in both cells")
+        rows = _raw(str(gss.GUI_OUT))  # unstripped: the figure's color code reads as a comment to _strip
+        for site in gss.SITES:
+            k = site.key
+            with self.subTest(site=k):
+                fill = _block(self.display, f"sr_disp_site_pop_fill_{k}")
+                self.assertIn("value = 0", fill)
+                self.assertIn(f"if = {{ limit = {{ sr_site_fill_{k} >= 0.95 }} value = 2 }}", fill)
+                self.assertIn(f"else_if = {{ limit = {{ sr_site_fill_{k} >= 0.75 }} value = 1 }}", fill)
+                people = (f"[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_{k}')|K] / "
+                          f"[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_{k}')|K]")
+                # `v` is the white a plain figure has had; `bold;yellow`, not `Y`, as the crews'.
+                for block, value, color in (("settler_people_roomy", 0, "G"), ("settler_people", 1, "v"),
+                                            ("settler_people_full", 2, "bold;yellow")):
+                    # a colony is in the list and on its page: two instances
+                    self.assertEqual(rows.count(
+                        f'blockoverride "{block}" {{\n\t\t\t\tvisible = "[EqualTo_CFixedPoint( '
+                        f"JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_{k}'), "
+                        f"'(CFixedPoint){value}' )]\"\n\t\t\t\traw_text = \"#{color} {people}#!\""), 2, f"{block} {k}")
+
+    def test_the_people_hover_explains_the_colors(self):
+        tip = re.search(r' je_space_race_widget_settlers_people_tt:0 "(.*)"', self.loc).group(1)
+        for part in ("#G Green#!", "#bold;yellow Yellow#!", "75%", "95%", "Habitat"):
+            self.assertIn(part, tip)
 
     def test_the_overview_counts_the_understaffed(self):
         count = _block(self.display, "sr_disp_understaffed_count")

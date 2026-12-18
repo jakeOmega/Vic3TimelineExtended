@@ -385,7 +385,7 @@ class MonetaryHooksTest(unittest.TestCase):
         discovery = strip_comments(entity(read("common/scripted_effects/te_monetary_arrangement_effects.txt"),
                                           "te_monetary_discover_arrangements"))
         receivership = discovery.index("has_type = debt_receivership")
-        direct = discovery.index("te_cred_discover_direct_receivership = yes")
+        direct = discovery.index("te_cred_end_direct_receivership = yes")
         costs = discovery.index("te_cred_discover_leader_costs = yes")
         self.assertLess(receivership, direct)
         self.assertLess(discovery.index("te_monetary_discover_union = yes"), costs)
@@ -467,7 +467,7 @@ class RescueTest(unittest.TestCase):
 
     def test_treaties_are_checked_before_made(self):
         effects = strip_comments(read(EFFECTS))
-        for helper in ("te_cred_make_receivership", "te_cred_grant_investment_rights", "te_cred_try_monopoly",
+        for helper in ("te_cred_make_receivership", "te_cred_apply_rescue", "te_cred_try_monopoly",
                        "te_cred_make_privatization"):
             with self.subTest(helper=helper):
                 body = entity(effects, helper)

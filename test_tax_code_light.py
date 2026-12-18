@@ -699,11 +699,11 @@ class SyncTest(unittest.TestCase):
                   "te_tax_light_gen_bands = yes"], at)
 
     def test_monthly_fades_then_syncs(self):
-        body = flat(block(self.text, "te_tax_light_process_month"))
+        body = flat(block(read(ROOT / "events/te_tax_light_events.txt"), "te_tax_light.1"))
         self.assertLess(body.index("te_tax_light_gen_decay = yes"), body.index("te_tax_light_sync = yes"))
 
     def test_migration_writes_the_uniform_code_then_syncs(self):
-        body = flat(block(self.text, "te_tax_light_migrate_country"))
+        body = flat(block(read(ROOT / "events/te_tax_light_events.txt"), "te_tax_light.2"))
         self.assertIn("te_tax_code_light_on = yes", body)
         order = ["te_tax_light_gen_init = yes", "te_tax_light_gen_reset = yes", "te_tax_light_gen_uniform = yes",
                  "set_variable = { name = te_tax_light_law value = te_tax_light_law_id }",
@@ -785,13 +785,11 @@ class HookTest(unittest.TestCase):
 
     def test_events_are_hidden_country_events_on_the_light_setting(self):
         text = read(EVENTS)
-        for n, effect in ((1, "te_tax_light_process_month"), (2, "te_tax_light_migrate_country"),
-                          (3, "te_tax_light_sync"), (4, "te_tax_light_adopt_copied_code")):
+        for n in (1, 2, 3, 4):
             body = flat(block(text, f"te_tax_light.{n}"))
             with self.subTest(event=n):
                 self.assertIn("type = country_event hidden = yes", body)
                 self.assertIn("trigger = { te_tax_code_light_on = yes }", body)
-                self.assertIn(f"immediate = {{ {effect} = yes }}", body)
 
     def test_the_probe_harness_refuses_every_enabled_setting(self):
         body = flat(block(read(PROBE_EVENTS), "te_debug_tax.1"))

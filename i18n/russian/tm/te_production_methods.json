@@ -260,8 +260,8 @@
   "ru": "Двигатель на антиматерии"
  },
  "pm_antimatter_facility": {
-  "en": "Antimatter Containment Facility",
-  "ru": "Хранилище антиматерии"
+  "en": "Accelerator Synthesis",
+  "ru": "Синтез в ускорителях"
  },
  "pm_antimatter_facility_construction_fast": {
   "en": "[concept_antimatter_facility] Construction (1 year)",
@@ -278,6 +278,34 @@
  "pm_antimatter_facility_construction_slow": {
   "en": "[concept_antimatter_facility] Construction (4 years)",
   "ru": "Строительство: [concept_antimatter_facility] (4 года)"
+ },
+ "pm_antimatter_facility_desc": {
+  "en": "Particle accelerators smash protons into targets, and magnetic traps catch the few antiprotons that come out. Nearly all the Electricity goes into the beam.",
+  "ru": "Ускорители разбивают протоны о мишени, а магнитные ловушки ловят немногие вылетающие антипротоны. Почти всё электричество уходит на пучок."
+ },
+ "pm_antimatter_facility_synthesis_rings": {
+  "en": "Orbital Synthesis Rings",
+  "ru": "Орбитальные кольца синтеза"
+ },
+ "pm_antimatter_facility_synthesis_rings_desc": {
+  "en": "Accelerator rings in orbit, lifted by the Space Elevator, run longer and hotter than any on the ground. A level makes 180 Antimatter a week, for more Electricity and some Launch Capacity.",
+  "ru": "Кольца ускорителей на орбите, поднятые Космическим лифтом, работают дольше и горячее любых наземных. Уровень производит 180 ед. антиматерии в неделю, потребляя больше электричества и некоторые пусковые мощности."
+ },
+ "pm_antimatter_tugs_building_space_mine": {
+  "en": "Antimatter Tugs",
+  "ru": "Антиматериальные буксиры"
+ },
+ "pm_antimatter_tugs_building_space_mine_desc": {
+  "en": "Antimatter-driven tugs make the same transfers on a sliver of the propellant, so even less of it has to be launched from Earth.",
+  "ru": "Буксиры на антиматерии выполняют те же перевозки на ничтожной доле топлива, поэтому с Земли нужно запускать ещё меньше его."
+ },
+ "pm_antimatter_upper_stages": {
+  "en": "Antimatter Upper Stages",
+  "ru": "Антиматериальные верхние ступени"
+ },
+ "pm_antimatter_upper_stages_desc": {
+  "en": "Fusion craft fitted with an antimatter upper stage carry far more to orbit on each flight, burning a milligram of Antimatter apiece.",
+  "ru": "Термоядерные аппараты с верхней ступенью на антиматерии выносят на орбиту гораздо больше за каждый полёт, сжигая по миллиграмму антиматерии."
  },
  "pm_antimatter_warhead_plant": {
   "en": "Antimatter Warhead Plant",
@@ -430,6 +458,14 @@
  "pm_base_building_aneutronic_fusion_power_desc": {
   "en": "Proton-boron reactors release charged particles instead of neutrons, and their current is drawn straight from the plasma. With no turbines to drive and almost nothing to shield, they need few engines, little lead and a smaller crew, and they leave no radioactive waste.",
   "ru": "Протон-борные реакторы выделяют заряженные частицы вместо нейтронов, а ток снимается прямо с плазмы. Не нужно вращать турбины, а защищать почти нечего, поэтому им требуется мало двигателей, мало свинца и меньший штат, и они не оставляют радиоактивных отходов."
+ },
+ "pm_base_building_antimatter_catalyzed_fusion_power": {
+  "en": "Antimatter-Catalyzed Fusion",
+  "ru": "Термоядерный синтез с антиматериальным катализом"
+ },
+ "pm_base_building_antimatter_catalyzed_fusion_power_desc": {
+  "en": "A few micrograms of antiprotons set off each pulse, so the aneutronic reactors burn hotter and denser. A level makes 20,000 Electricity a week for 4 Antimatter.",
+  "ru": "Несколько микрограммов антипротонов запускают каждый импульс, поэтому безнейтронные реакторы горят жарче и плотнее. Уровень производит 20 000 ед. электричества в неделю за 4 ед. антиматерии."
  },
  "pm_base_building_compact_modular_fusion_power": {
   "en": "Compact Fusion Power",
@@ -976,6 +1012,22 @@
   "ru": "Частичное улавливание углерода (уголь: 15)"
  },
  "pm_carbon_capture_1_electricidad_caracas_power_house_coal15_oil0_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Partial Carbon Capture (30 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 30)"
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Partial Carbon Capture (40 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 40)"
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -2259,6 +2311,22 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Carbon Capture and Storage (30 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 30)"
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Carbon Capture and Storage (40 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 40)"
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
  "pm_carbon_capture_2_explosives_building_chemical_plant_coal30_oil0": {
   "en": "Carbon Capture and Storage (30 Coal)",
   "ru": "Улавливание и хранение углерода (уголь: 30)"
@@ -3536,6 +3604,22 @@
   "ru": "Усовершенствованное улавливание углерода (уголь: 15)"
  },
  "pm_carbon_capture_3_electricidad_caracas_power_house_coal15_oil0_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Advanced Carbon Capture (30 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 30)"
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Advanced Carbon Capture (40 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 40)"
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -5407,6 +5491,10 @@
   "en": "Első Budapesti Steam Mill",
   "ru": "Паровая мельница Первого Будапештского общества"
  },
+ "pm_emulsion_explosives": {
+  "en": "Emulsion Explosives",
+  "ru": "Эмульсионная взрывчатка"
+ },
  "pm_engineered_yeast": {
   "en": "Engineered Yeast",
   "ru": "Сконструированные дрожжи"
@@ -6424,8 +6512,8 @@
   "ru": "Лёгкое обслуживание"
  },
  "pm_maintenance_graded_light_desc": {
-  "en": "Upkeep at half the standard rate of [concept_construction] per level, for railways on early or steam trains, small ports, and early and coal-fired power plants, whose levels carry little traffic or output. A later method moves the building to a higher rate.",
-  "ru": "Содержание обходится вдвое дешевле стандартной нормы [Concept('concept_construction','строительства')] на уровень: для железных дорог с ранними или паровыми поездами, малых портов, а также ранних и угольных электростанций, уровни которых несут мало трафика или мощности. Более поздний метод переводит здание на более высокую ставку."
+  "en": "Upkeep at half the standard rate of [concept_construction] per level. This covers railways on early or steam trains and small ports. It also covers early and coal-fired power plants. Their levels carry little traffic or output. A later method moves the building to a higher rate.",
+  "ru": "Содержание обходится вдвое дешевле стандартной нормы [Concept('concept_construction','строительства')] на уровень. Это касается железных дорог с ранними или паровыми поездами и малых портов. Это касается и ранних и угольных электростанций. Их уровни несут мало трафика или мощности. Более поздний метод переводит здание на более высокую ставку."
  },
  "pm_maintenance_graded_standard": {
   "en": "Standard Maintenance",
@@ -6892,8 +6980,8 @@
   "ru": "Без посвящения"
  },
  "pm_monument_undedicated_desc": {
-  "en": "The stone is up; the meaning is not yet settled. An undedicated monument gives prestige and draws visitors, nothing more. #R The dedication, once chosen, is permanent.#!",
-  "ru": "Камень стоит, но смысл ещё не определён. Монумент без посвящения даёт престиж и привлекает посетителей, не более. #R Выбранное посвящение необратимо.#!"
+  "en": "The stone is up. The meaning is not yet settled. An undedicated monument gives prestige and draws visitors, nothing more. #R The dedication, once chosen, is permanent.#!",
+  "ru": "Камень стоит. Смысл ещё не определён. Монумент без посвящения даёт престиж и привлекает посетителей, не более. #R Выбранное посвящение необратимо.#!"
  },
  "pm_monument_war_memorial": {
   "en": "War Memorial",
@@ -7583,6 +7671,14 @@
   "en": "Orbital Battlestation",
   "ru": "Орбитальная боевая станция"
  },
+ "pm_orbital_battlestation_antimatter_lance": {
+  "en": "Antimatter Lance",
+  "ru": "Антиматериальное копьё"
+ },
+ "pm_orbital_battlestation_antimatter_lance_desc": {
+  "en": "A beam of antiprotons fired from orbit. The Battlestation strikes harder and stops more warheads, and it burns Antimatter to do it.",
+  "ru": "Пучок антипротонов, выпущенный с орбиты. Боевая станция бьёт сильнее и перехватывает больше боеголовок, но на это сжигает антиматерию."
+ },
  "pm_orbital_battlestation_construction_fast": {
   "en": "Orbital Battlestation Construction (1 year)",
   "ru": "Строительство орбитальной боевой станции (1 год)"
@@ -7738,6 +7834,10 @@
  "pm_plain_feed_desc": {
   "en": "The herds graze and eat hay and grain with nothing mixed in.",
   "ru": "Стада пасутся и едят сено и зерно без каких-либо добавок."
+ },
+ "pm_plastic_explosives": {
+  "en": "Plastic Explosives",
+  "ru": "Пластиковая взрывчатка"
  },
  "pm_political_commissars": {
   "en": "Political Commissars",
@@ -8036,8 +8136,8 @@
   "ru": "Земельные наделы"
  },
  "pm_resettlement_land_grants_desc": {
-  "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens; peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
-  "ru": "Бесплатная земля для желающих её обрабатывать. Набирает безработных и крестьян низших слоёв, не ниже граждан второго сорта; при крепостном праве крестьяне уйти не могут.$resettlement_programme_bonus_pm_line$"
+  "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens. Peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
+  "ru": "Бесплатная земля для желающих её обрабатывать. Набирает безработных и крестьян низших слоёв, не ниже граждан второго сорта. При крепостном праве крестьяне уйти не могут.$resettlement_programme_bonus_pm_line$"
  },
  "pm_resettlement_managed_retreat": {
   "en": "Managed Retreat",
@@ -8116,8 +8216,8 @@
   "ru": "Спецпоселения"
  },
  "pm_resettlement_special_settlements_desc": {
-  "en": "Landholding farmers deported under collectivization. Recruits farmers wherever they are. Many die on the way; the farmers left behind turn radical.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$",
-  "ru": "Землевладельцы-фермеры, депортированные при коллективизации. Набирает фермеров, где бы они ни находились. Многие умирают в пути; оставшиеся фермеры становятся радикалами.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$"
+  "en": "Landholding farmers deported under collectivization. Recruits farmers wherever they are. Many die on the way. The farmers left behind turn radical.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$",
+  "ru": "Землевладельцы-фермеры, депортированные при коллективизации. Набирает фермеров, где бы они ни находились. Многие умирают в пути. Оставшиеся фермеры становятся радикалами.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$"
  },
  "pm_resettlement_work_settlements": {
   "en": "Work Settlements",

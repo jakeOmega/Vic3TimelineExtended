@@ -34,12 +34,11 @@ class TestCrisisTransit(unittest.TestCase):
         cls.effects = strip_comments(read(CRISIS_EFFECTS))
 
     def test_the_opening_threat_arrives_after_two_or_three_weeks(self):
-        sender = block(self.effects, "nd_crisis_send_event_in_transit")
+        sender = block(self.effects, "nd_crisis_open")
         self.assertEqual(sorted(int(d) for d in re.findall(r"days = (\d+)", sender)), [14, 17, 21])
         self.assertIn("random_list", sender)
         self.assertIn("nd_crisis_event_token", sender)
         opening = block(self.effects, "nd_crisis_open")
-        self.assertIn("nd_crisis_send_event_in_transit = { WHO = scope:nd_target EVENT = nuclear_crisis.1 }", opening)
         self.assertNotIn("nd_crisis_send_event = { WHO = scope:nd_target EVENT = nuclear_crisis.1 }", opening)
 
     def test_the_clock_waits_for_the_delivery(self):
@@ -61,11 +60,10 @@ class TestCrisisTransit(unittest.TestCase):
 class TestNuclearPowersNotice(unittest.TestCase):
     def test_every_other_armed_country_hears_of_it(self):
         effects = strip_comments(read(CRISIS_EFFECTS))
-        notice = block(effects, "nd_crisis_notify_nuclear_powers")
+        notice = block(effects, "nd_crisis_open")
         for needle in ("nd_is_armed = yes", "NOT = { this = scope:nd_issuer }", "NOT = { this = scope:nd_target }",
                        "post_notification = nd_crisis_ultimatum_issued", "post_notification = nd_crisis_warning_reported"):
             self.assertIn(needle, notice, needle)
-        self.assertIn("nd_crisis_notify_nuclear_powers = { PUBLIC = $PUBLIC$ }", block(effects, "nd_crisis_open"))
 
     def test_the_notices_are_defined_and_worded(self):
         messages = strip_comments(read(MESSAGES))
@@ -93,7 +91,9 @@ class TestTabooInThreats(unittest.TestCase):
         factors = [float(f) for f in re.findall(r"factor = ([\d.]+)", chance)]
         # The taboo rungs, falling from x1.8 below 10 to x0.75 from 50.
         self.assertEqual(factors[:5], [1.8, 1.6, 1.25, 0.92, 0.75])
-        self.assertIn("nd_taboo_value < 25", chance)
+        # At the AI's own price, so a run of its own first uses doesn't loosen it.
+        self.assertIn("nd_taboo_price_value < 25", chance)
+        self.assertNotIn("nd_taboo_value", chance)
         # An insurgency is a fifth as likely, and the justification still zeroes last.
         self.assertRegex(chance, r"is_revolutionary = yes\s*is_secessionist = yes\s*\}\s*\}\s*\}\s*factor = 0\.2")
         self.assertRegex(chance, r"nd_ai_nuclear_use_justified = \{ ENEMY = scope:nd_target \} \} \}\s*factor = 0\s*\}\s*$")

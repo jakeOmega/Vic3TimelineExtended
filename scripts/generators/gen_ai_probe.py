@@ -1,4 +1,4 @@
-"""Generate the AI telemetry probe: what every AI country has, does and decides, logged to debug.log.
+﻿"""Generate the AI telemetry probe: what every AI country has, does and decides, logged to debug.log.
 
 TEMPORARY (2026-11-15). The probe exists to show where the game's AI falls short in this mod, in the owner's order
 of importance: economic growth, technological advancement, legal modernization, military modernization, expansion.
@@ -236,14 +236,15 @@ BUDGET_INCOMES = ["pension_reform", "reserve", "tax_code", "un", "war_tax"]
 # carrying the retooling modifier). The same study read AI manufacturing at 48% staffed and 46% retooling in 1958.
 STAFFING_CLASSES = [("mfg", "bg_manufacturing"), ("infra", "bg_infrastructure"), ("power", "bg_power"),
                     ("mine", "bg_mining")]
-# The rt_* fields (levels carrying pm_retooling) read 0 by design under three of free_market_construction_rule's five
-# settings: no_retooling and no_maintenance remove the modifier from every building as the engine applies it, and
-# no_ai_retooling from every AI-owned one (te_remove_waived_pm_retooling: at the production-method change, a day
-# later, and in a sweep four times a month), so a yearly snapshot finds none. Every run before version 4 was made
+# The rt_* fields (levels carrying te_pm_retooling, the retooling script puts on a building) read 0 by design under
+# four of free_market_construction_rule's five settings: no_retooling, no_maintenance and disabled charge no
+# building, and no_ai_retooling no AI-owned one (te_building_retooling_waived, read by the production-method hook), so
+# a yearly snapshot finds none. Until 2026-12-08 the engine's own pm_retooling was the cost and script took it
+# off again a day later; runs before that read it. Every run before version 4 was made
 # under no_retooling (the owner's last lobby rules, 2026-11-16), which is why rt_* read 0 in all of them; the save
 # study's 36-52% retooling was of a game under `enabled`. Version 4 logs the setting on the W line (RULES).
 RETOOLING_WAIVED = ["free_market_construction_no_ai_retooling", "free_market_construction_no_retooling",
-                    "free_market_construction_no_maintenance"]
+                    "free_market_construction_no_maintenance", "free_market_construction_disabled"]
 
 # Production methods a modern economy should have left: (key, building type, method).
 STALE_METHODS = [
@@ -539,9 +540,11 @@ PA_LEDGER = {
     107: ("outcome", "dissolves its cartel, the term of its rescue"),
     108: ("outcome", "releases the regulator, the term of its rescue"),
     109: ("outcome", "is paid two years of its relief line at once, in a panic"),
-    # Task 9, concessions abroad (te_pa_abroad_effects.txt; 122 unused). A line written to both ledgers counts in each.
+    # Task 9, concessions abroad (te_pa_abroad_effects.txt). A line written to both ledgers counts in each.
     120: ("opportunistic", "opens a concession"),
     121: ("outcome", "no longer keeps a concession"),
+    # colonial step 3a (te_pa_ce_effects.txt): a holding kept as a concession at a colony's peaceful release
+    122: ("outcome", "keeps its property in a freed colony as a concession"),
     123: ("outcome", "contests a state with a firm of another country"),
     124: ("outcome", "is driven out of a concession by a rival"),
     125: ("outcome", "drives a rival out of a concession"),
@@ -554,6 +557,10 @@ PA_LEDGER = {
     132: ("outcome", "is no longer to be expelled"),
     133: ("state", "loses a concession to nationalization"),
     134: ("state", "has a concession troubled by nationalization"),
+    # the protection pledge (the 2026-12-13 pledges design, te_pa_protect_effects.txt): its endings
+    135: ("outcome", "has its government win it a Corporate Concessions treaty, as pledged"),
+    136: ("outcome", "has its government move against the country that took its concession, without a treaty"),
+    137: ("state", "loses its government's pledge of protection: the state changed hands"),
     # Task 10, pulled abroad (te_pa_protect_effects.txt). The petition itself is the frame's 30-33 (kind 5). The
     # ladder's open defiance and a turn to a protector are § 4.6's major tier, but they follow a Forbid rather than
     # being declared on the frame, so they count as outcomes: only 30 is a declaration (the reader matches pa_declare).
@@ -631,6 +638,14 @@ PA_LEDGER = {
     255: ("state", "loses its monopoly charter: a law forbids monopolies"),
     256: ("state", "keeps its monopoly charter ten more years under a law that forbids monopolies"),
     257: ("outcome", "loses its monopoly charter: its ten years under a law that forbids monopolies are out"),
+    # Directed Privatization (te_pa_pz_effects.txt; 260-262): the government sells, discounts or grants a firm its levels.
+    260: ("state", "buys government levels at the market rate"),
+    261: ("state", "buys government levels at a discount"),
+    262: ("state", "is granted government levels"),
+    # Build Works (te_pa_wk_effects.txt; 263-265): a firm's own works begin, stand, or stop.
+    263: ("routine", "begins works on a level it will own"),
+    264: ("outcome", "completes a level it owns"),
+    265: ("outcome", "stops its works, the unspent money refunded"),
     # The actor chassis S3, a movement actor's own lines (te_pa_ma_effects.txt; 340-359 the chassis's): its record
     # attached, re-formed and suspended (S4's), and a new voice, the record's own events; its condition weakening, a
     # threshold crossed. Its goals' (301-339, S5) are added when they land; the organizations' (360 and up) below.
@@ -741,12 +756,39 @@ PA_LEDGER = {
     441: ("routine", "sabotages a foreign concession"),
     442: ("routine", "sabotages a foreign concession through an armed cell"),
     443: ("state", "has its parallel administration broken up by a Sweep"),
+    # Organizations D (§ 10.3; te_pa_orgv_effects.txt, te_pa_orgv_c_effects.txt): the Reform league's Boycott of a firm
+    # spending against its Demand and its tax strike in the capital, routine as the others' verbs
+    444: ("routine", "calls a boycott of a firm spending against the law it demands"),
+    445: ("routine", "leads a tax strike in the capital"),
+    # colonial step 3b (te_pa_ce_effects.txt): an Armed independence organization and its people's war of independence
+    446: ("outcome", "joins its people's war of independence"),
+    447: ("outcome", "is defeated with its people's war of independence"),
+    448: ("outcome", "stands down: its people have won their independence"),
     # Organizations B2 (§ 13.3, § 10.5; te_pa_orgv_b2_effects.txt): the attack on civilians, routine as the others'
     # verbs; Protect, the state's; the window's verdict, an outcome
     450: ("routine", "attacks civilians in a state"),
     451: ("state", "has the state it attacked protected by the government"),
     452: ("outcome", "is let be: its attack on civilians goes unanswered"),
     453: ("outcome", "is answered for its attack on civilians"),
+    # The nuclear hooks (te_pa_nk_effects.txt): an Anti-War organization's reaction to its government's nuclear act,
+    # an outcome as a war of independence's lines are
+    454: ("outcome", "is outraged by its government's nuclear strike"),
+    455: ("outcome", "condemns its government's nuclear answer to a strike"),
+    456: ("outcome", "protests its government's nuclear ultimatum"),
+    # the UN votes (te_pa_un_effects.txt): a firm's or an organization's reaction to its government's vote
+    457: ("outcome", "welcomes its government's vote at the United Nations"),
+    458: ("outcome", "resents its government's vote at the United Nations"),
+    # UN sanctions on a host (te_pa_un_sanction_hit): a concession in the sanctioned country troubled, as 134 is
+    459: ("state", "has a concession troubled by UN sanctions"),
+    # loose-warhead plots (te_pa_nk_plot_log): the carrier's device detonated or seized
+    475: ("outcome", "sets off a stolen nuclear device"),
+    476: ("outcome", "has its stolen nuclear device seized"),
+    # foreign backing (te_pa_fb_effects.txt): a covert backer's money found out, burned or watched
+    477: ("outcome", "is exposed as funded from abroad"),
+    478: ("outcome", "is found to be funded from abroad"),
+    479: ("outcome", "catches a foreign government working against it"),
+    449: ("outcome", "finds a foreign government working against it"),
+    494: ("state", "is barred from foreign funding"),
     # P2 of the 2026-12-03 play-test notes (te_pa_favor_effects.txt § P2): Favor's three more routes, outcomes as the
     # Favor track's earns (200-205) are
     460: ("outcome", "counts a market opened to its output in its government's favor"),
@@ -768,6 +810,273 @@ PA_LEDGER = {
     # the owner's note of 2026-12-05 (te_pa_lc_fall_one): a local closed at its organization's fall, routine as 471 is
     473: ("routine", "closes a local as it goes underground"),
     474: ("routine", "folds a local into its secret cells as it goes underground"),
+    # The privileges spec (te_pa_pv_effects.txt, 480-489): National Champion and the charter's revocation
+    480: ("state", "is named a National Champion by its government"),
+    481: ("state", "is no longer a National Champion: its government revoked the grant"),
+    482: ("state", "has its monopoly charter revoked by its government"),
+    483: ("outcome", "is no longer a National Champion: no law in force names champions"),
+    484: ("outcome", "is named a National Champion under the old rules (a save's migration)"),
+    # The privileges spec's package 2 (te_pa_pv_effects.txt, 485-493): Council Seat, Guaranteed Procurement, Patronage
+    485: ("state", "is given a council seat by its government"),
+    486: ("state", "loses its council seat: its government revoked it"),
+    487: ("state", "is given a guaranteed procurement contract by its government"),
+    488: ("state", "loses its procurement contract: its government revoked it"),
+    489: ("outcome", "loses its council seat: no law in force allows one"),
+    490: ("outcome", "loses its procurement contract: no law in force allows one"),
+    491: ("state", "is given patronage appointments by its government"),
+    492: ("state", "loses its patronage appointments: its government revoked them"),
+    493: ("outcome", "loses its patronage appointments: the law no longer allows them, or it was banned"),
+    # The privileges spec's package 3 (te_pa_pv_effects.txt, 500-517): Special Oversight (a firm's 500-504, an
+    # organization's 510-514), Golden Share (505-509), a covert oversight exposed, the law and the ban's ends
+    500: ("state", "accepts special oversight by agreement with its government"),
+    501: ("state", "is put under special oversight by its government against its will"),
+    502: ("state", "is released from special oversight by its government"),
+    503: ("state", "stays under special oversight, now enforced against its will"),
+    504: ("state", "is released from special oversight: its government let the agreement lapse"),
+    505: ("state", "accepts a golden share for the state by agreement with its government"),
+    506: ("state", "has a golden share imposed by its government against its will"),
+    507: ("state", "is freed of the state's golden share by its government"),
+    508: ("state", "keeps the state's golden share, now enforced against its will"),
+    509: ("state", "is freed of the state's golden share: its government let the agreement lapse"),
+    510: ("state", "accepts special oversight by agreement with its government"),
+    511: ("state", "is put under special oversight by its government against its will"),
+    512: ("state", "is released from special oversight by its government"),
+    513: ("state", "stays under special oversight, now enforced against its will"),
+    514: ("state", "is released from special oversight: its government let the agreement lapse"),
+    515: ("outcome", "learns of the state's covert oversight of it, and the scandal breaks"),
+    516: ("outcome", "is freed of the state's golden share: no law in force allows one"),
+    517: ("outcome", "is released from special oversight as it is banned"),
+    # The privileges spec's package 4 (te_pa_pv_effects.txt, 520-532): Compulsory IP Licensing (520-525), State Media
+    # Access (526-528) and Throttling (529-532), a covert throttling exposed (531)
+    520: ("state", "agrees to license its patents to all comers, by agreement with its government"),
+    521: ("state", "has its patents licensed to all comers by its government against its will"),
+    522: ("state", "is freed of compulsory licensing by its government"),
+    523: ("state", "stays under compulsory licensing, now enforced against its will"),
+    524: ("state", "is freed of compulsory licensing: its government let the agreement lapse"),
+    525: ("outcome", "is freed of compulsory licensing: it holds no laboratory, or the law in force protects no patents"),
+    526: ("state", "is given access to the state's media by its government"),
+    527: ("state", "loses its access to the state's media: its government revoked it"),
+    528: ("outcome", "loses its access to the state's media as it is banned"),
+    529: ("state", "has its outlets throttled by its government"),
+    530: ("state", "is freed of its government's throttling"),
+    531: ("outcome", "learns of the state's covert throttling of it, and the scandal breaks"),
+    532: ("outcome", "is freed of throttling as it is banned"),
+    # The privileges spec's package 5 (te_pa_pv_effects.txt, 540-541): counter-polarization against an overmighty
+    # organization, on the rival organization's line (540) or the overmighty one's (541)
+    540: ("state", "turns toward revolt against the privileges its government gives a rival organization"),
+    541: ("state", "is so privileged by its government that a rival movement turns toward revolt against it"),
+    # The firm privileges of 2026-12-08 (te_pa_pv_effects.txt, 550-562): Regulatory Self-Governance, the
+    # Extraterritorial Charter, Tax Exemption, Limited Liability
+    550: ("state", "is given regulatory self-governance by its government"),
+    551: ("state", "loses its self-governance: its government revoked it"),
+    552: ("outcome", "loses its self-governance: the antitrust law in force has no regulator"),
+    553: ("state", "is given an extraterritorial charter by its government"),
+    554: ("state", "loses its charter abroad: its government revoked it"),
+    555: ("outcome", "loses its charter abroad: it holds no concession and no country"),
+    556: ("outcome", "governs abroad by its old charter (a firm that owns a country)"),
+    557: ("state", "is given a tax exemption by its government"),
+    558: ("state", "loses its tax exemption: its government revoked it"),
+    559: ("outcome", "loses its tax exemption: no law in force allows one"),
+    560: ("state", "is given a limited liability charter by its government"),
+    561: ("state", "loses its limited liability: its government revoked it"),
+    562: ("outcome", "loses its limited liability: no law in force allows one"),
+    # The firm liabilities of 2026-12-08 (te_pa_pv_effects.txt, 563-582): Investment Screening, Public Utility
+    # Designation, the Labor Consent Decree, the Political Activity Bar
+    563: ("state", "accepts investment screening by agreement with its government"),
+    564: ("state", "is put under investment screening by its government against its will"),
+    565: ("state", "is freed of investment screening by its government"),
+    566: ("state", "stays under investment screening, now enforced against its will"),
+    567: ("state", "is freed of investment screening: its government let the agreement lapse"),
+    568: ("state", "accepts designation as a public utility by agreement with its government"),
+    569: ("state", "is designated a public utility by its government against its will"),
+    570: ("state", "is released from its utility designation by its government"),
+    571: ("state", "stays designated a public utility, now enforced against its will"),
+    572: ("state", "is released from its utility designation: its government let the agreement lapse"),
+    573: ("outcome", "is released from its utility designation: no longer a utility, or under Laissez-Faire"),
+    574: ("state", "accepts a labor consent decree by agreement with its government"),
+    575: ("state", "is put under a labor consent decree by its government against its will"),
+    576: ("state", "is released from its labor consent decree by its government"),
+    577: ("state", "stays under its labor consent decree, now enforced against its will"),
+    578: ("state", "is released from its labor consent decree: its government let the agreement lapse"),
+    579: ("outcome", "is released from its labor consent decree: private ownership has ended"),
+    580: ("state", "is barred from political activity by its government"),
+    581: ("state", "is freed of the bar on its political activity by its government"),
+    582: ("outcome", "makes its company town mild, as its labor consent decree requires"),
+    # The organization privileges of 2026-12-09 (te_pa_pv_effects.txt, 583-597): Exclusive Representation, Public
+    # Funding, Auxiliary Deputization, Delegated Administration, Guaranteed Representation
+    583: ("state", "is made its group's one representative by its government"),
+    584: ("state", "loses its exclusive representation: its government revoked it"),
+    585: ("outcome", "loses its exclusive representation: it is no longer recognized"),
+    586: ("state", "is given public funding by its government"),
+    587: ("state", "loses its public funding: its government revoked it"),
+    588: ("outcome", "loses its public funding: it is banned or has gone underground"),
+    589: ("state", "is deputized as an auxiliary by its government"),
+    590: ("state", "is stood down as an auxiliary: its government revoked its deputization"),
+    591: ("outcome", "is stood down as an auxiliary: it is banned, underground, or under anarchy"),
+    592: ("state", "is given a share of administration by its government"),
+    593: ("state", "loses its share of administration: its government revoked it"),
+    594: ("outcome", "loses its share of administration: it is no longer recognized"),
+    595: ("state", "is guaranteed representation by its government"),
+    596: ("state", "loses its guaranteed representation: its government revoked it"),
+    597: ("outcome", "loses its guaranteed representation: it is banned, or under anarchy"),
+    # The organization liabilities of 2026-12-09 (te_pa_pv_effects.txt, 598-617): the Public-Office Ban, Assembly and
+    # Uniform Restrictions, the Asset Freeze, the Direct-Action Injunction, the Political Neutrality Covenant
+    598: ("state", "is barred from public office by its government"),
+    599: ("state", "is freed of the bar on public office by its government"),
+    600: ("outcome", "is freed of the bar on public office: it is banned"),
+    601: ("state", "has its assembly and uniforms restricted by its government"),
+    602: ("state", "is freed of the restrictions on its assembly by its government"),
+    603: ("outcome", "is freed of the restrictions on its assembly: it is banned"),
+    604: ("state", "has its assets frozen by its government"),
+    605: ("state", "has its assets unfrozen by its government"),
+    606: ("state", "accepts an injunction against direct action by agreement with its government"),
+    607: ("state", "is enjoined from direct action by its government against its will"),
+    608: ("state", "is freed of its injunction by its government"),
+    609: ("state", "stays enjoined from direct action, now enforced against its will"),
+    610: ("state", "is freed of its injunction: its government let the agreement lapse"),
+    611: ("outcome", "is freed of its injunction: it is banned"),
+    612: ("state", "accepts a covenant of political neutrality by agreement with its government"),
+    613: ("state", "is bound to political neutrality by its government against its will"),
+    614: ("state", "is freed of its neutrality covenant by its government"),
+    615: ("state", "stays bound to political neutrality, now enforced against its will"),
+    616: ("state", "is freed of its neutrality covenant: its government let the agreement lapse"),
+    617: ("outcome", "is freed of its neutrality covenant: it is banned"),
+    # Phase 1's container host (te_pa_ca_effects.txt): a container actor established and dissolved
+    700: ("chassis", "is established"), 701: ("chassis", "is dissolved"),
+    # Phase 2's Regional Blocs (te_rb_effects.txt): a bloc forms, gains or loses states, moves its seat, ends
+    720: ("chassis", "forms"), 721: ("routine", "gains member states"), 722: ("routine", "loses member states"),
+    723: ("threshold", "moves its seat"), 724: ("chassis", "dissolves, and its states join their neighbors"),
+    725: ("chassis", "is displaced by a larger region"),
+    # public money (te_rb_pm_react): the year's public building pleases or sours a bloc
+    726: ("routine", "welcomes new public building in its states"), 727: ("routine", "resents cuts to public building"),
+    728: ("threshold", "feels passed over by national building"),
+    729: ("routine", "is placed under Federal Patronage"), 730: ("routine", "is given Development Priority"),
+    731: ("routine", "receives a Regional Commissioner"), 732: ("threshold", "has a Federal Garrison posted to its seat"),
+    733: ("routine", "sees the capital's directive withdrawn"), 734: ("routine", "sees the capital's directive lapse"),
+    741: ("posture", "starts giving bureaucracy back"),
+    760: ("goal", "now presses for a larger fiscal share"),
+    761: ("goal", "now presses for regional development"),
+    762: ("goal", "now presses for jurisdictional autonomy"),
+    763: ("goal", "now presses for a national law its region wants"),
+    # a bloc's later grants (2026-12-11): privileges granted (764-766), revoked (767-769), the Special Economic
+    # Zone lapsed under a unitary state (770); liabilities imposed (773-776) and lifted (777-780)
+    764: ("state", "is granted a Home Rule Charter by its government"), 767: ("state", "loses its Home Rule Charter: its government revoked it"),
+    765: ("state", "is granted a Special Economic Zone by its government"), 768: ("state", "loses its Special Economic Zone: its government revoked it"),
+    766: ("state", "is granted a Regional Affairs Ministry by its government"), 769: ("state", "loses its Regional Affairs Ministry: its government revoked it"),
+    770: ("outcome", "loses its Special Economic Zone under a unitary state"),
+    773: ("state", "is put under Reapportionment by its government"),
+    774: ("state", "is put under Appointed Governors by its government"),
+    775: ("state", "is put under Guard Federalization by its government"),
+    776: ("state", "is put under Unfunded Mandates by its government"),
+    777: ("state", "has its Reapportionment lifted"),
+    778: ("state", "has its Appointed Governors lifted"),
+    779: ("state", "has its Guard Federalization lifted"),
+    780: ("state", "has its Unfunded Mandates lifted"),
+    800: ("declared", "begins Non-Compliance"), 801: ("outcome", "its Non-Compliance runs out"),
+    802: ("opportunistic", "joins an Interstate Compact"), 803: ("answer", "accepts a fiscal compact"),
+    804: ("state", "Federal Enforcement ends its Non-Compliance"), 805: ("state", "audited"),
+    806: ("outcome", "its fiscal compact lapses"),
+    # slice c3a: a bloc's privileges granted (830-834), revoked (835-839), lapsed under a unitary state (840-844)
+    830: ("state", "is granted Fiscal Autonomy by its government"), 835: ("state", "loses Fiscal Autonomy: its government revoked it"),
+    831: ("state", "is granted Block Grants by its government"), 836: ("state", "loses Block Grants: its government revoked it"),
+    832: ("state", "is granted a Regulatory Carve-Out by its government"), 837: ("state", "loses a Regulatory Carve-Out: its government revoked it"),
+    833: ("state", "is granted the Regional Veto by its government"), 838: ("state", "loses the Regional Veto: its government revoked it"),
+    834: ("state", "is granted Local Police Control by its government"), 839: ("state", "loses Local Police Control: its government revoked it"),
+    840: ("outcome", "loses Fiscal Autonomy under a unitary state"),
+    841: ("outcome", "loses Block Grants under a unitary state"),
+    842: ("outcome", "loses a Regulatory Carve-Out under a unitary state"),
+    844: ("outcome", "loses Local Police Control under a unitary state"),
+    # slice c3b: a bloc's liabilities imposed (845-848) and lifted (850-853)
+    845: ("state", "is put under Interstate Commerce Preemption by its government"),
+    846: ("state", "is put under a Revenue Clawback by its government"),
+    847: ("state", "is put under Conditional Grants by its government"),
+    848: ("state", "is put under Federal Receivership by its government"),
+    850: ("state", "has its Interstate Commerce Preemption lifted"),
+    851: ("state", "has its Revenue Clawback lifted"),
+    852: ("state", "has its Conditional Grants lifted"),
+    853: ("state", "comes out of Federal Receivership"),
+    # slice c3c: an Entitled bloc's demand for a permanent fiscal settlement (855), conceded (856) or refused (857)
+    855: ("state", "demands a permanent fiscal settlement"),
+    856: ("outcome", "wins a permanent fiscal settlement"),
+    857: ("outcome", "is refused a permanent fiscal settlement"),
+    # Phase 3's Criminal Network, step 1 (te_crim_effects.txt): a network forms, dissolves, changes flavor, moves its seat
+    860: ("chassis", "forms"),
+    861: ("chassis", "dissolves"),
+    862: ("threshold", "changes what it lives off"),
+    863: ("threshold", "moves its seat"),
+    864: ("threshold", "grows organized"),
+    865: ("threshold", "arms itself"),
+    866: ("threshold", "falls back to a loose ring"),
+    867: ("threshold", "lays down its guns"),
+    868: ("goal", "turns to expanding its market"),
+    869: ("goal", "turns to buying officials"),
+    870: ("goal", "turns to extortion"),
+    871: ("goal", "lies low"),
+    # step 3a: the state's actions against it (te_crim_sa_*), its Task Force closing, its Bought Officials found
+    872: ("state", "has a task force opened against it"),
+    873: ("state", "is no longer under a task force"),
+    874: ("state", "is prosecuted"),
+    875: ("state", "is raided"),
+    876: ("state", "loses officials to a purge"),
+    877: ("state", "is found to have bought officials"),
+    # step 3b: the network's own verbs (878 to 881; 879 and 881 secret) and declared moves (882, 883)
+    878: ("routine", "smuggles in a surge of contraband"),
+    879: ("routine", "buys more officials"),
+    880: ("routine", "skims money from firms in its states"),
+    881: ("routine", "launders its takings"),
+    882: ("declared", "intimidates the task force's investigators"),
+    883: ("declared", "murders a judge"),
+    # step 4a: its privileges granted (884-891), revoked (892-899), exposed (900-907); a Deniable Asset and Hired Muscle
+    # lapsing (908, 909)
+    884: ("state", "is granted an Informal Truce by its government"),
+    885: ("state", "is granted a Protected Smuggling Corridor by its government"),
+    886: ("state", "is granted an Informant Network by its government"),
+    887: ("state", "is granted a Political Machine Deal by its government"),
+    888: ("state", "is granted Tolerated Vice Districts by its government"),
+    889: ("state", "is granted Leniency for Cooperation by its government"),
+    890: ("state", "is granted Hired Muscle by its government"),
+    891: ("state", "is granted a Deniable Asset deal by its government"),
+    892: ("state", "loses an Informal Truce: its government revoked it"),
+    893: ("state", "loses a Protected Smuggling Corridor: its government revoked it"),
+    894: ("state", "loses an Informant Network: its government revoked it"),
+    895: ("state", "loses a Political Machine Deal: its government revoked it"),
+    896: ("state", "loses Tolerated Vice Districts: its government revoked it"),
+    897: ("state", "loses Leniency for Cooperation: its government revoked it"),
+    898: ("state", "loses Hired Muscle: its government revoked it"),
+    899: ("state", "loses a Deniable Asset deal: its government revoked it"),
+    900: ("outcome", "is exposed in a scandal over an Informal Truce"),
+    901: ("outcome", "is exposed in a scandal over a Protected Smuggling Corridor"),
+    902: ("outcome", "is exposed in a scandal over an Informant Network"),
+    903: ("outcome", "is exposed in a scandal over a Political Machine Deal"),
+    904: ("outcome", "is exposed in a scandal over Tolerated Vice Districts"),
+    905: ("outcome", "is exposed in a scandal over Leniency for Cooperation"),
+    906: ("outcome", "is exposed in a scandal over Hired Muscle"),
+    907: ("outcome", "is exposed in a scandal over a Deniable Asset deal"),
+    908: ("outcome", "loses its Deniable Asset deal with the Ministry of Intelligence"),
+    909: ("outcome", "loses its Hired Muscle contract below the Organized stage"),
+    # step 4b: its liabilities imposed (910-917) and lifted (918-925)
+    910: ("state", "is put under a Special Task Force by its government"),
+    911: ("state", "is put under Asset Forfeiture by its government"),
+    912: ("state", "is put under Witness Protection by its government"),
+    913: ("state", "is put under a Militarized Crackdown by its government"),
+    914: ("state", "is put under an Anti-Money-Laundering Mandate by its government"),
+    915: ("state", "is put under a Customs Inspection Regime by its government"),
+    916: ("state", "is put under a Conspiracy Statute by its government"),
+    917: ("state", "is put under an Anti-Corruption Commission by its government"),
+    918: ("state", "has a Special Task Force lifted by its government"),
+    919: ("state", "has Asset Forfeiture lifted by its government"),
+    920: ("state", "has Witness Protection lifted by its government"),
+    921: ("state", "has a Militarized Crackdown lifted by its government"),
+    922: ("state", "has an Anti-Money-Laundering Mandate lifted by its government"),
+    923: ("state", "has a Customs Inspection Regime lifted by its government"),
+    924: ("state", "has a Conspiracy Statute lifted by its government"),
+    925: ("state", "has an Anti-Corruption Commission lifted by its government"),
+    # step 4c: the stall and Entitled's demand
+    926: ("routine", "stalls a reform through its Bought Officials"),
+    927: ("state", "demands its Informal Truce be made permanent"),
+    928: ("outcome", "wins a permanent truce"),
+    929: ("outcome", "is refused a permanent truce"),
+    930: ("state", "has its permanent truce broken by a raid"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -811,6 +1120,9 @@ PA_ORG_COUNTERS = {
     # their own (its Attack, Sabotage of infrastructure and Assassinate count in Z7's, B1's lines)
     "disobey": 436, "disobey_s": 437, "parallel": 438, "parallel_s": 439, "cn_boycott": 440, "cn_sabotage": 441,
     "cn_sabotage_s": 442, "parallel_swept": 443,
+    # D: the Reform league's two verbs of its own (§ 10.3), in Z8 with the National organization's (its Attack and
+    # Sabotage count in Z6's and Z7's lines)
+    "rl_boycott": 444, "rl_disobey": 445,
     # B2: the attack on civilians, Protect and the window's verdict (§ 13.3, § 21.19), in Z9, a line of their own
     "deed": 450, "protect": 451, "deed_let": 452, "deed_answered": 453,
 }
@@ -1353,9 +1665,9 @@ def field_groups(cat: dict) -> list[tuple[str, list[Field]]]:
     )
     staffing = (
         [levels("low_" + name, f"is_building_group = {group} occupancy < 0.5") for name, group in STAFFING_CLASSES]
-        + [levels("rt_" + name, f"is_building_group = {group} has_modifier = pm_retooling")
+        + [levels("rt_" + name, f"is_building_group = {group} has_modifier = te_pm_retooling")
            for name, group in STAFFING_CLASSES]
-        + [levels("rt_all", "has_modifier = pm_retooling"), levels("sub_all", "is_subsidized = yes")]
+        + [levels("rt_all", "has_modifier = te_pm_retooling"), levels("sub_all", "is_subsidized = yes")]
         + [levels(key, f"is_building_type = {building} has_active_production_method = {method}")
            for key, building, method in STALE_METHODS if building in cat["building_types"]]
         # Version 2: manufacturing without the Construction Sector, which the mod puts under bg_heavy_industry
@@ -2191,8 +2503,8 @@ def pa_effects() -> str:
         "# end, the kind, the firm's te_pa_move_why, 1 for the posture's default), and any other answer is the state's own\n"
         "# act (a charter granted unasked, te_pa_sa_charter), counted with the state's actions (a pa_state line, as each\n"
         "# of those logs). Only a firm's line is held or compared as a move's (the actor chassis S4: a movement actor\n"
-        "# declares no move until S5, and comparing a movement with a company logs a script error), so each test of the\n"
-        "# line's author reads its kind first.\n"
+        "# declares no move until S5, and comparing a movement with a company logs a script error; nor a container\n"
+        "# actor's, Private Actors Phase 1), so each test of the line's author reads its kind first.\n"
         "te_aip_pa_ledger = {\n"
         "\tte_aip_ensure_id = yes\n"
         "\tset_variable = { name = te_aip_pa_verb value = $VERB$ }\n"
@@ -2205,7 +2517,7 @@ def pa_effects() -> str:
         "\t\t\t\thas_variable = te_aip_pa_mv_firm\n"
         "\t\t\t\tNOT = { has_variable = te_pa_move_firm }\n"
         "\t\t\t\texists = scope:te_pa_l_actor\n"
-        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
+        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }\n"
         "\t\t\t\tscope:te_pa_l_actor = var:te_aip_pa_mv_firm\n"
         "\t\t\t}\n"
         "\t\t\tset_variable = { name = te_aip_pa_why value = 0 }\n"
@@ -2238,7 +2550,7 @@ def pa_effects() -> str:
         "\t\tif = {\n"
         "\t\t\tlimit = {\n"
         "\t\t\t\texists = scope:te_pa_l_actor\n"
-        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
+        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no te_pa_is_ca = no }\n"
         "\t\t\t}\n"
         "\t\t\tset_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }\n"
         "\t\t\tif = {\n"

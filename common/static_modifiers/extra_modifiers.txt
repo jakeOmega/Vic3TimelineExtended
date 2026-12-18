@@ -10,6 +10,8 @@
 	# Electricity. Six technologies raise it to 1 (power_grid_values.txt).
 	country_grid_transmission_efficiency_add = 0.75
 	state_building_un_headquarters_max_level_add = 1
+	# Ground-to-Orbit Batteries: one level a state (05_zz_te_sr_orbital_defense_battery.txt).
+	state_building_orbital_defense_battery_max_level_add = 1
 
 	# Homeland creation/removal base thresholds (state-level; modified by laws, techs, decrees, buildings)
 	# Creation base 0.60 = "normal" 60% of state pop; citizenship + minority-rights laws push it
@@ -60,6 +62,10 @@
 	# stock does not decay (owner, 2026-11-05, #1405). The line stays so the
 	# decay modifier has a base like every other good's.
 	country_st_res_copper_decay_add = 0
+	# Antimatter: held in magnetic Penning traps, and every vacuum flaw or
+	# field fluctuation annihilates some of it, so it decays fastest of any
+	# good after grain (phase 2 of the antimatter good).
+	country_st_res_antimatter_decay_add = 0.05
 
 	# ------------------------------------------------------------------------
 	# Monetary Policy — cancel vanilla's flat base interest rate (§16.1)
@@ -411,18 +417,30 @@ overinvestment_modifier = {
 	state_soldiers_investment_pool_contribution_add = -1
 }
 
-# pm_retooling is auto-applied by the engine when a building changes PM. Vanilla
-# leaves the modifier empty (no penalty). This REPLACE imposes a 10× multiplier
-# on the building's construction-good consumption while retooling — representing
-# the real-world cost of switching how a factory operates. Construction is a
-# small input on most buildings via the maintenance PM, so 10× is a meaningful
-# but not crippling switching tax. INJECT would be cleaner but the rebalance
-# work is the same either way if vanilla ever sets this field. Keep as REPLACE.
-# free_market_construction_rule's no_retooling and no_maintenance settings
-# waive it globally; no_ai_retooling waives it only for AI-owned buildings.
-# Script removes the modifier as the engine applies it
-# (te_remove_waived_pm_retooling, extra_effects.txt).
+# Retooling: the cost of a building switching production methods.
+#
+# pm_retooling is the engine's own, put on a building that changes PM for
+# NEconomy.RETOOLING_WEEKS (0 here, as in vanilla, so the engine puts it on
+# nothing). It stays EMPTY, as vanilla's is: this REPLACE keeps it so should a
+# patch fill it, and a copy that does turn up (a save from before 2026-12-08
+# holds some) costs nothing. The engine applied it AFTER on_production_method_changed
+# fired (the owner's observation, 2026-12-08), so script could only take it off a
+# day later, and the engine could not be told to charge by rule.
+#
+# te_pm_retooling is the cost, put on the building by script from that hook
+# (te_apply_pm_retooling, extra_effects.txt) where free_market_construction_rule
+# charges it, so it is never there to remove: a 10x multiplier on the building's
+# construction-good consumption, representing the real-world cost of switching
+# how a factory operates, for five years and decaying (the engine's did). Construction
+# is a small input on most buildings via the maintenance PM, so 10x is a meaningful
+# but not crippling switching tax. The no_retooling and no_maintenance settings
+# charge nothing; no_ai_retooling charges only a building whose owner is a player.
+# Its name and description are vanilla's for pm_retooling.
 REPLACE:pm_retooling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+}
+
+te_pm_retooling = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	goods_input_construction_mult = 10
 }
@@ -1238,7 +1256,7 @@ banking_bail_in_regime = {
 # Applied by minor_events_timelineextended.6 (banking crash event).
 # Two modifiers are added per option chosen:
 #   1. banking_crash_response_cost (decaying, multiplier = banking_event_expense_X) — the GDP-scaled treasury hit
-#   2. banking_crash_intervention_<flavor> (long_modifier_time, ~3y) — IP burden + lingering trade-off
+#   2. banking_crash_intervention_<flavor> (365 days, one copy) — IP burden + lingering trade-off
 # The IP-burden modifiers are auto-removed by banking_crash_check_overdrawn_interventions
 # in je_banking's monthly pulse when total IP goes negative.
 # ============================================================
@@ -1340,16 +1358,15 @@ banking_crash_intervention_capital_controls = {
 
 # ----- Global Warming severity stage (a scaling modifier the World Climate entry declares for every country) -----
 # Per degree: the entry declares it at the felt temperature anomaly, floored at 0 (je_world_climate.txt).
-# A state in the tropics or the high latitudes also carries its band's modifier below (#1681).
+# Climate Warming keeps the weather: the harvest conditions, climate refugees and dearer upkeep. Each other field has
+# one owner per cause (Unified Local Climate, docs/superpowers/plans/2026-12-09-unified-local-climate.md § "Field
+# ownership"): a state's mortality, standard of living, farms and building are its Local Climate's
+# (local_climate_works, _farming, _heat_stress, local_climate_modifiers.txt), and the cost of a climate moving faster
+# than a country adapts is gw_climate_dislocation's.
 global_warming = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
-	state_mortality_mult = 0.05
-	state_death_cause_chr_mult = 0.05
-	state_standard_of_living_add = -1.0
-	building_group_bg_agriculture_throughput_add = -0.1
 	state_migration_quota_mult = 0.01                     # climate refugees; scales: mild=2.5, moderate=5, severe=10, catastrophic=20
 	goods_input_construction_mult = 0.05                  # increased maintenance costs
-	building_throughput_add = -0.025                      # general economic disruption
 	state_harvest_condition_flood_impact_mult = 0.25
 	state_harvest_condition_flood_duration_mult = 0.25
 	state_harvest_condition_drought_impact_mult = 0.25
@@ -1372,24 +1389,36 @@ global_warming = {
 
 }
 
-# ----- Regional Climate Warming (#1681) -----
-# docs/superpowers/specs/2026-11-13-regional-climate-warming-design.md § 4.
-# On top of global_warming, per degree of the felt anomaly, on a state between the
-# tropics or 55 degrees or more from the equator; a mid-latitude state carries
-# neither. State modifiers, refreshed from the monthly state pulse by
-# gw_regional_refresh_effect (global_warming_regional_effects.txt), their one
-# refresh site, at multiplier = var:gw_regional_applied, the anomaly Climate Warming
-# applies at. The self-check reads heatwave duration (global_warming 0.5 and a band's
-# 0.25 or -0.25; the termination shock the only other carrier). Each mortality line has its
-# Causes of Death tag beside it at the same value (demographics_params.DEATH_CAUSE_TAGS,
-# "chr", as global_warming's). test_gw_regional.py pins the lines.
+# ----- Climate Dislocation (Unified Local Climate, 2026-12-09, D6) -----
+# Per degree of the gap between the felt anomaly and the climate a country is adapted to, capped at 2 °C:
+# je_global_warming.txt declares it at gw_dislocation_scale (climate_dislocation_values.txt). The cost of a climate
+# moving faster than farms, towns and trades adjust; it fades as the country catches up, and Climate Adaptation
+# doubles the pace. test_climate_dislocation.py holds the lines to the model's EFFECTS.
+gw_climate_dislocation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_throughput_add = -0.04
+	building_group_bg_agriculture_throughput_add = -0.15
+	building_group_bg_plantations_throughput_add = -0.15
+	state_construction_mult = -0.05
+	state_infrastructure_mult = -0.05
+}
 
-# The tropics: heat already near what people and crops can bear.
+# ----- Regional Climate Warming (#1681), retired -----
+# PENDING REMOVAL at the next save-breaking vanilla patch: Unified Local Climate (2026-12-09) retired both bands, and
+# nothing adds them now. They stay defined only so te_update_local_climate_modifier can take them off a save from
+# before it (local_climate_effects.txt, at the head of the refresh); delete them, their loc and their registry and
+# census entries (gen_nation_tab.py, demographics_params.py) together.
+# docs/superpowers/archive/specs/2026-11-13-regional-climate-warming-design.md § 4 (superseded).
+# They applied on top of global_warming, per degree of the felt anomaly, to a state between
+# the tropics or 55 degrees or more from the equator. Each mortality line has its Causes of
+# Death tag beside it at the same value (demographics_params.DEATH_CAUSE_TAGS, "chr").
+
+# The tropics: heat already near what people and crops can bear. PENDING REMOVAL (above).
 global_warming_tropics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	state_mortality_mult = 0.025
 	state_death_cause_chr_mult = 0.025
-	state_standard_of_living_add = -0.5
+	state_standard_of_living_add = -0.5	# REVIEWED 2026-12-09: retired band (PENDING REMOVAL); nothing adds it now, so the audit no longer sees the felt-anomaly multiplier it was applied at
 	building_group_bg_agriculture_throughput_add = -0.05
 	building_group_bg_plantations_throughput_add = -0.05     # global_warming leaves plantations alone
 	state_harvest_condition_heatwave_impact_mult = 0.25
@@ -1398,12 +1427,12 @@ global_warming_tropics = {
 
 # The high latitudes: milder winters and a longer growing season, and more forest fire.
 # Totals with global_warming: mortality +2%, SoL -0.5, farms +2% a degree (its -10% farm
-# line and -2.5% on every building against +14.5% here).
+# line and -2.5% on every building against +14.5% here). PENDING REMOVAL (above).
 global_warming_high_latitudes = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_positive.dds
 	state_mortality_mult = -0.03
 	state_death_cause_chr_mult = -0.03
-	state_standard_of_living_add = 0.5
+	state_standard_of_living_add = 0.5	# REVIEWED 2026-12-09: retired band (PENDING REMOVAL); nothing adds it now, so the audit no longer sees the felt-anomaly multiplier it was applied at
 	building_group_bg_agriculture_throughput_add = 0.145
 	state_harvest_condition_frost_impact_mult = -0.15
 	state_harvest_condition_frost_duration_mult = -0.15
@@ -1447,11 +1476,14 @@ renewable_investment_cost_modifier = {
 	country_te_budget_expense_climate_add = 1
 }
 
+# Faster adaptation (Climate Dislocation's rate doubles, 0.05 to 0.10) and a quarter off the impact of the weather
+# warming brings (owner call 6, 2026-12-09): it no longer gives a flat mortality or standard-of-living buff.
 climate_adaptation_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	state_mortality_mult = -0.025
-	state_death_cause_chr_mult = -0.025
-	state_standard_of_living_add = 1
+	country_climate_adaptation_rate_add = 0.05
+	state_harvest_condition_drought_impact_mult = -0.25
+	state_harvest_condition_heatwave_impact_mult = -0.25
+	state_harvest_condition_flood_impact_mult = -0.25
 	country_authority_cost_add = 250
 	country_environmental_movement_radicalism_add = -0.10	# read by movement_environmental (GW-3)
 }
@@ -1501,8 +1533,9 @@ aerosol_injection_cost_modifier = {
 # The haze weakens the summer monsoons (Geoengineering). A scaling modifier on
 # the journal entry of a country whose capital lies in a monsoon region
 # (gw_country_in_monsoon_region), at the aerosol mask in degrees: per degree
-# masked, half the farm relief the mask brings back and none of its drought
-# relief (the global_warming modifier is -10% farms, +25% droughts a degree).
+# masked, -5% farms, part of the relief a cooler climate brings farms through
+# Local Climate's heat stress, and none of the mask's drought relief (the
+# global_warming modifier is +25% droughts a degree).
 gw_aerosol_monsoon_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
 	building_group_bg_agriculture_throughput_add = -0.05
@@ -2150,6 +2183,15 @@ decol_iw_foreign_arms_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_offense_mult = 0.10
 	unit_defense_mult = 0.10
+}
+
+# Private Actors, colonial step 3b: the armed wings of the metropole's independence organizations fighting beside the
+# rebels, times their sum (0.5 to 1 each, at most 2; te_pa_ce_iw_wing_mult), refreshed with the rebels' other packages
+# (decol_iw_refresh_fighters). Half a backer's arms a unit.
+te_pa_ce_iw_wing_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	unit_offense_mult = 0.05
+	unit_defense_mult = 0.05
 }
 
 # A pro-colonial great power's arms for the metropole (.79): the smaller package,
@@ -6901,7 +6943,7 @@ cultural_hegemony_effect = {
 	goods_trade_advantage_fine_art_mult = 0.01
 	country_loyalists_from_legitimacy_mult = 0.01
 	country_leverage_generation_mult = 0.01
-	country_diplomatic_reputation_add = 0.1  # REVIEWED 2026-05-06: Multiplied by cultural hegemony score - need 10% of global cultural influence to get to +1
+	country_diplomatic_reputation_add = 0.1  # multiplied by the cultural hegemony score: 10% of global cultural influence gives +1
 	country_infamy_decay_mult = 0.01  # REVIEWED 2026-05-13 (issue #18): structural — soft-power package, not contrition; no generation_mult pairing
 	state_assimilation_mult = 0.05
 }
@@ -7762,6 +7804,10 @@ st_res_copper_store_flow = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	goods_input_copper_mult = 1
 }
+st_res_antimatter_store_flow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	goods_input_antimatter_mult = 1
+}
 
 st_res_fertilizer_withdraw_flow = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
@@ -7771,6 +7817,10 @@ st_res_fertilizer_withdraw_flow = {
 st_res_copper_withdraw_flow = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	goods_output_copper_mult = 1
+}
+st_res_antimatter_withdraw_flow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	goods_output_antimatter_mult = 1
 }
 
 st_res_sell_profit_modifier = {
@@ -8860,4 +8910,217 @@ fossil_fuel_tariffs_modifier = {
 	country_oil_import_tariffs_rate_add = 0.10
 	country_oil_export_tariffs_rate_add = 0.10
 	country_authority_cost_add = 100
+}
+# A state a Criminal Network works (step 2; te_crim_state_pulse): its rackets skim the taxes, x the state's rackets'
+# strength over 100 (te_crim_st_rk_m).
+te_crim_racket = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.10
+}
+# Its turf war: turmoil hits harder, x Heat over 100 times the state's share (te_crim_st_turf_m).
+te_crim_turf = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.25
+}
+# A coastal state it works: smuggled imports dodge the tariff, x its Pipeline over 100 (te_crim_st_pl_m).
+te_crim_smuggling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tariff_import_add = -0.15
+}
+# Its Bought Officials (te_crim_mods_refresh, country): the administration leaks, x their strength over 100. Named for
+# what the country sees, since the holding is hidden until exposed.
+te_crim_leakage = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.05
+}
+# Step 3a: what the state's actions against a Criminal Network cost it (te_crim_sa_*, each timed). A Task Force's
+# authority for as long as it runs (36 months, 48 under Intrusive Surveillance; x te_crim_tf_price by the privacy law)
+te_crim_task_force = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 15
+}
+# A prosecution's, for a year
+te_crim_prosecution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 25
+}
+# A raid's, for six months
+te_crim_raid = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 50
+}
+# An Anti-Corruption Purge on each governing interest group, for a year
+te_crim_purge_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -2
+}
+# Step 3b, the rare events (events/te_crim_events.txt). Power Vacuum: police on the streets for a year
+te_crim_street_patrols = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 25
+}
+# Power Vacuum: rivals fight over what the network held, in its seat, for two years
+te_crim_vacuum_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.25
+}
+# The Ring Exposed, a buried report: the rot spreads, for five years
+te_crim_cover_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.03
+}
+# A Judge Killed, the case reopened: the court under guard, for a year
+te_crim_judge_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 25
+}
+# A Judge Killed, the case let rest: the courts seen to bow, for five years
+te_crim_courts_cowed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -5
+}
+# Step 4a: a Criminal Network's privileges on its country, each untimed with one refresh site (te_crim_pv_mods_refresh,
+# monthly). A Political Machine Deal: legitimacy, x te_crim_pv_mch_m (a point for each tenth of its Connections, at
+# most 10). Hired Muscle: the Trade Unions' clout, while it holds.
+te_crim_pv_mch = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 1
+}
+te_crim_pv_mus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.1
+}
+# Phase 3 step 4b, a Criminal Network's liabilities, each from te_crim_state_pulse on the states it works: a Militarized
+# Crackdown's turmoil, and a Customs Inspection Regime's slower ports in each coastal one.
+te_crim_lb_mcr = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.1
+}
+te_crim_lb_cus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_port_throughput_add = -0.1
+}
+
+# Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
+# its one refresh site with the multiplier. The drag (country, te_rb_drag_refresh, x te_rb_drag while above 0, up to
+# 2 under Unitary State): a one-size-fits-all administration over regions unlike each other. Its mirror, cohesion
+# (x minus te_rb_drag while below 0, at most 1): one administration over regions alike, the same values reversed, so
+# the two make one line through Regional Diversity's neutral point (te_rb_div_neutral).
+te_rb_unitary_drag = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_bureaucracy_mult = -0.10
+	political_movement_radicalism_add = 0.10
+}
+te_rb_cohesion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_bureaucracy_mult = 0.10
+	political_movement_radicalism_add = -0.10
+}
+# Regional Blocs, slice c3c: an Entitled bloc's Caucus blocks reforms in the legislature (country, te_rb_drag_refresh,
+# x the sum of its Entitled blocs' Caucus strengths over 100). Figure: te_rb_ent_law (test_rb_effects_card.py).
+te_rb_entitled_caucus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_law_enactment_success_add = -0.05
+	country_law_enactment_stall_mult = 0.10
+}
+# An outlier state (te_rb_state_pulse, x te_rb_out_now: how far its divergence is past te_rb_outlier_min, over it, x its
+# owner's law factor and relief; up to 2): ruled by rules made for another region.
+te_rb_outlier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.20
+	state_bureaucracy_population_base_cost_factor_mult = 0.20
+}
+# A member of a bloc that cooperates under Federal System or Devolution (te_rb_state_pulse, x the bloc's cooperation).
+# Figure: te_rb_rel_tax (test_rb_effects_card.py).
+te_rb_member_relief = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_tax_capacity_mult = 0.10
+}
+# A member of a Regional Bloc's Development Board (slice c1; te_rb_state_pulse, x the Board's strength over 100): the
+# bloc courts settlers and capital to its states. Figure: te_rb_dev_pull (test_rb_holdings.py holds the two equal).
+te_rb_dev_board = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_migration_pull_mult = 0.25
+}
+# A member of a cooperating Regional Bloc's State Guard (slice c1; te_rb_state_pulse, x the Guard's strength over
+# 100): a local force keeps order. Figure: te_rb_grd_turmoil.
+te_rb_state_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_turmoil_effects_mult = -0.3
+}
+# A member of a Regional Bloc in Non-Compliance (slice c2; te_rb_state_pulse): its officials drag their feet and
+# taxes go uncollected. Figure: te_rb_mr_tax.
+te_rb_noncompliance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_tax_capacity_mult = -0.15
+}
+# A member of a Regional Bloc under a fiscal compact (slice c2; te_rb_state_pulse): the region keeps part of its
+# taxes. Figure: te_rb_fc_tax.
+te_rb_fiscal_compact = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.1
+}
+# A member state of a Regional Bloc holding Fiscal Autonomy (slice c3a; te_rb_state_pulse). Figure: te_rb_pv_fis_tax.
+te_rb_pv_fis_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.1
+}
+# A member state of a Regional Bloc under a Revenue Clawback (slice c3b; te_rb_state_pulse). Figure: te_rb_lb_rcl_tax.
+te_rb_lb_rcl_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_tax_capacity_mult = 0.05
+}
+# A member state of a Regional Bloc that holds a Special Economic Zone (2026-12-11; te_rb_state_pulse). Figure:
+# te_rb_pv_sez_build.
+te_rb_pv_sez_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+}
+# On a country, from te_rb_dir_auth_refresh_now only (te_rb_effects.txt § Directives): the Authority its directives to
+# its regional blocs hold, at a unit value with their summed cost as its multiplier (te_rb_dir_auth_total). One
+# modifier for every bloc, named for none; each bloc's page shows its own directive's cost on the button that issued it.
+te_rb_dir_auth = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
+# A member state of a Regional Bloc under a directive (step 3; te_rb_state_pulse): Development Priority (figure
+# te_rb_dir_dev_build), a Regional Commissioner (te_rb_dir_com_tax), a Federal Garrison (te_rb_dir_gar_calm).
+te_rb_dir_dev_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+}
+te_rb_dir_com_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.05
+}
+te_rb_dir_gar_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_turmoil_effects_mult = -0.25
+}
+# The country audited a Regional Bloc's accounts (slice c2; te_rb_sa_audit, six months). Figure: te_rb_audit_auth.
+te_rb_audit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 25
+}
+# The country enforced federal law on a Regional Bloc in Non-Compliance (slice c2; te_rb_sa_enforce, a year, x 1 + its
+# State Guard's strength over 100). Figure: te_rb_enf_auth.
+te_rb_enforcement = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 100
+}
+
+
+# Private Actors' foreign backing (PR 3): Bar Foreign Funding against an organization the cultural hegemon backs
+# openly. Added for two years, decaying (te_pa_ob_bar, te_pa_fb_effects.txt).
+te_pa_ob_bar_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+# Cultural Hegemony: the running cost of Sponsor Kindred Organizations (Private Actors' foreign backing, PR 3), one
+# funding step's worth, as International Cultural Outreach's (je_cultural_hegemony declares it).
+ch_sponsor_orgs_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
 }

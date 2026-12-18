@@ -87,7 +87,6 @@ ai-word	law_humanitarian_regulations_desc
 ai-word	law_minimal_privacy_protection_desc
 ai-word	law_ministry_of_culture_desc
 ai-word	law_moderate_data_privacy_desc
-ai-word	law_open_source_innovation_desc
 ai-word	law_punishment_focused_criminal_justice_desc
 ai-word	law_rehabilitation_focused_criminal_justice_desc
 ai-word	law_state_sponsored_family_planning_desc
@@ -149,11 +148,8 @@ spaced-hyphen	amendment_langreform_revived_pali_desc
 spaced-hyphen	climate_adaptation_modifier_desc
 spaced-hyphen	gw_cond_share_tt_ours
 spaced-hyphen	gw_cond_share_tt_theirs
-spaced-hyphen	gw_hist_chart_share_legend
-spaced-hyphen	gw_hist_chart_temp_legend
 spaced-hyphen	je_colonial_empire_reason
 spaced-hyphen	je_global_warming_reason_climate
-spaced-hyphen	je_iw_net_header_tooltip
 spaced-hyphen	langreform_revived_pali_desc
 spaced-hyphen	law_prudential_narrow_banking_desc
 spaced-hyphen	law_unregulated_banking_desc
@@ -167,6 +163,16 @@ spaced-hyphen	treaty_name_country_adj_country_adj_power_pool
 spaced-hyphen	treaty_name_neocolonial_arrangement
 spaced-hyphen	un_observer_status_modifier_desc
 spaced-hyphen	un_refugee_closed_modifier
+spelled-fraction	CB_CAPITAL_CONTROLS_OUT_DESC
+spelled-fraction	banking_cycle_events.110.c
+spelled-fraction	banking_cycle_events.160.c
+spelled-fraction	decolonization_events.61.a_tt
+spelled-fraction	gm_arch_site_pompeii_found
+spelled-fraction	gm_arch_site_pompeii_history
+spelled-fraction	nd_w_survivability_tt
+spelled-fraction	setting_te_small_economy_construction_enabled
+spelled-fraction	setting_te_small_economy_construction_standard
+spelled-fraction	te_inflation.1.b.tt
 stock-metaphor	CR_SEGREGATIONIST_CONSOLIDATION_DESC
 stock-metaphor	banking_dash_how_stance
 stock-metaphor	banking_event_railway_fever_desc
@@ -222,9 +228,6 @@ vale:AiTells.CopulaInflation	notification_headlines_tech_space_exploration_desc
 vale:AiTells.EpigramContrast	augmentation_events.5.f
 vale:AiTells.EpigramContrast	banking_bank_holiday_cooldown_tt
 vale:AiTells.EpigramContrast	banking_mon_mandate_set_dual_tt
-vale:AiTells.EpigramContrast	concept_banking_bank_gold_desc
-vale:AiTells.EpigramContrast	concept_banking_borrowed_gold_desc
-vale:AiTells.EpigramContrast	concept_banking_inflation_desc
 vale:AiTells.EpigramContrast	country_te_mon_issuer_premium_add_desc
 vale:AiTells.EpigramContrast	cultural_hegemony.17.b
 vale:AiTells.EpigramContrast	decolonization_events.22.d_bloody
@@ -302,8 +305,6 @@ verdict-word	augmented_police_modifier_desc
 verdict-word	biotechnology_desc
 verdict-word	climate_crisis_emergency_modifier_desc
 verdict-word	climate_summit_leader_modifier_desc
-verdict-word	concept_banking_crash_desc
-verdict-word	concept_bubble_pressure_desc
 verdict-word	concept_foreign_cultural_benchmark_desc
 verdict-word	concept_nuclear_strike_desc
 verdict-word	concept_world_war_system_desc
@@ -389,3 +390,4 @@ verdict-word	we_ob_strike_project_desc
 verdict-word	we_sc_first_light_pride_desc
 verdict-word	we_se_trade_auction_desc
 verdict-word	ww_total_war_economy_modifier_desc
+wall-of-text	concept_st_res_rate_setting_desc

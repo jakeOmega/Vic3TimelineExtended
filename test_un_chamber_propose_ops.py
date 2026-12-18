@@ -102,8 +102,22 @@ def _row_call(branch, op):
     if re.search(r"\bun_chamber_propose_convention_row\s*=", branch):
         topic = _one(r"\bTOPIC\s*=\s*(\w+)", _sub_block(branch, "un_chamber_propose_convention_row"), "TOPIC", op)
         return topic, "un_chamber_propose_convention_row"
-    topic = _one(r"\bun_chamber_propose_(\w+?)_row\b", branch, "row renderer", op)
-    return topic, f"un_chamber_propose_{topic}_row"
+    own = set(re.findall(r"\bun_chamber_propose_(\w+?)_row\b", branch))
+    if own:
+        topic = _one(r"\bun_chamber_propose_(\w+?)_row\b", branch, "row renderer", op)
+        return topic, f"un_chamber_propose_{topic}_row"
+    # A renderer inlined into the switch: its title line names the topic.
+    # (the reform's two levels share one topic: reform_1, reform_2)
+    titles = {re.sub(r"_\d$", "", k) for k in re.findall(r"\bje_un_chamber_propose_topic_(?!cooldown)(\w+)", branch)}
+    if len(titles) != 1:
+        raise AssertionError(f"op {op}: expected one row title, found {sorted(titles)}")
+    return titles.pop(), None
+
+
+def _effect_topic(branch, op):
+    """The topic an effect-switch branch tables: through its own ``un_propose_<key>_effect``, or, with that
+    inlined, through the ``un_propose_<key>_table`` it calls."""
+    return _one(r"\bun_propose_(\w+?)_(?:effect|table)\b", branch, "effect", op)
 
 
 class ChamberProposeOpTableTest(unittest.TestCase):
@@ -172,19 +186,21 @@ class ChamberProposeOpTableTest(unittest.TestCase):
             with self.subTest(op=op):
                 available = _one(r"\bun_propose_(\w+?)_available\b", self.valid[op], "available gate", op)
                 possible = _one(r"\bun_propose_(\w+?)_possible\b", self.valid[op], "possible gate", op)
-                effect = _one(r"\bun_propose_(\w+?)_effect\b", self.effect[op], "effect", op)
+                effect = _effect_topic(self.effect[op], op)
                 row = _row_call(self.row[op], op)[0]
                 self.assertEqual({available, possible, effect, row}, {available}, f"op {op} disagrees")
 
     def test_every_name_the_switches_call_exists(self):
         for op in sorted(self.valid):
-            key = _one(r"\bun_propose_(\w+?)_effect\b", self.effect[op], "effect", op)
+            key = _effect_topic(self.effect[op], op)
             for name in (
                 f"un_propose_{key}_available",
                 f"un_propose_{key}_possible",
-                f"un_propose_{key}_effect",
+                f"un_propose_{key}_effect" if re.search(rf"\bun_propose_{key}_effect\b", self.effect[op]) else None,
                 _row_call(self.row[op], op)[1],
             ):
+                if name is None:  # inlined into the switch: nothing to define
+                    continue
                 with self.subTest(op=op, name=name):
                     self.assertIn(name, self.defined)
 

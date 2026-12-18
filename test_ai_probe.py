@@ -754,11 +754,13 @@ class VersionFourTest(unittest.TestCase):
 
     def test_the_waived_settings_are_the_ones_the_retooling_removal_reads(self):
         triggers = text(ROOT / "common/scripted_triggers/te_construction_market_triggers.txt")
-        named = set(re.findall(r"has_game_rule = (free_market_construction_[a-z_]+)", triggers))
-        named.discard("free_market_construction_disabled")
+        named = set()
+        for name in ("te_pm_retooling_waived", "te_building_retooling_waived"):
+            named |= set(re.findall(r"has_game_rule = (free_market_construction_[a-z_]+)", block(name, triggers)))
         self.assertEqual(named, set(gen_ai_probe.RETOOLING_WAIVED))
-        # The report's own copy, for a key from before version 4.
-        self.assertEqual(ai_probe_report.RETOOLING_WAIVED_BEFORE_V4, gen_ai_probe.RETOOLING_WAIVED)
+        # The report's own copy, for a key from before version 4: Disabled charged then.
+        self.assertEqual(set(ai_probe_report.RETOOLING_WAIVED_BEFORE_V4) | {"free_market_construction_disabled"},
+                         set(gen_ai_probe.RETOOLING_WAIVED))
 
     def test_the_street_lighting_fields_cover_the_group(self):
         groups = text(ROOT / "common/production_method_groups/extra_pm_groups.txt")
@@ -1140,9 +1142,9 @@ class PrivateActorsTest(unittest.TestCase):
         self.assertLess(branch.index("TE_AIP E pa_answer"), branch.index("else = {"))
         self.assertIn("set_variable = { name = te_aip_pa_kind value = var:te_pa_move_kind }", hook)
         self.assertIn("set_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }", hook)
-        # The state's own grant (te_pa_sa_charter) logs a line 31 with no move declared.
+        # The state's own grant (Grant a Charter's button) logs a line 31 with no move declared.
         self.assertIn("te_pa_move_log = { VERB = 31 KIND = charter }",
-                      text(ROOT / "common/scripted_effects/te_pa_actions_effects.txt"))
+                      text(ROOT / "common/scripted_guis/te_pa_sguis.txt"))
 
 
 def pa_log(countries: int = 25, years: range = range(1840, 1860)) -> list[str]:

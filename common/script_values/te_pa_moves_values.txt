@@ -23,6 +23,40 @@ te_pa_move_again_until = {
 	add = te_history_month_index
 }
 
+# Not Now and No (the owner, 2026-12-17: "Not now is just a delaying tactic - it needs to be worse if you keep doing it
+# for 20 years versus just saying no at the start (at least, usually), or the 'no' has no real niche"). Not Now leaves
+# the matter open: the actor may ask again in te_pa_not_now_years. No settles it: the actor waits te_pa_no_years, and
+# a No to a law bars that law from every actor's petition and campaign for as long (te_pa_said_no). First guesses:
+# the owner's 20 years for No, the coordinator's 2 for Not Now.
+te_pa_not_now_years = 2
+te_pa_no_years = 20
+
+# Any scope. The month an actor may ask again after a Not Now, or after a No; the month a No's bar on a law lifts.
+te_pa_move_not_now_until = {
+	value = te_pa_not_now_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+te_pa_move_no_until = {
+	value = te_pa_no_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# Putting the same thing off (te_pa_putoff_* on the country for a law, on the actor for any other ask; remembered for
+# te_pa_no_years after the last time): the first te_pa_nn_free cost nothing; each later one costs the petitioner
+# Grievance +1; from the put-off after te_pa_nn_backers_after, every other backer of the law takes Grievance +1 too. So
+# three put-offs of one law cost about what a No does, without settling it. First guesses, the coordinator's.
+te_pa_nn_free = 1
+te_pa_nn_backers_after = 2
+
+# A No to a law: the petitioner takes this much Grievance on top of the frame's 1 (the owner: "petitioner a bit
+# more"); each other actor backing the law takes te_pa_no_backer_griev; each actor against it gains te_pa_no_opp_favor
+# Favor with the government.
+te_pa_no_asker_extra_griev = 1
+te_pa_no_backer_griev = 1
+te_pa_no_opp_favor = 5
+
 # A refusal costs the petitioner this many Connections, whatever it asked for: one rule for every kind, so Refuse is
 # never Stand aside with a Grievance added. The owner, 2026-11-29: "Why should a player choose to refuse a petition
 # rather than stand aside? It seems it usually just adds greviance, which is typically bad. Should it reduce connections
@@ -146,11 +180,50 @@ te_pa_ai_lean_posture = {
 
 # A kind's withholding (te_pa_ai_withhold_<kind>, company scope): 0, or the reason's code (te_pa_move_why) while an
 # AI government won't grant what the weights say it would, so the Grant is Stand aside (te_pa_move_ai_answer). The
-# law's is te_pa_politics_values.txt's and rights' te_pa_rights_values.txt's; these four withhold nothing.
-te_pa_ai_withhold_charter = 0
+# law's is te_pa_politics_values.txt's and rights' te_pa_rights_values.txt's; the charter's is below; these three
+# withhold nothing.
+# The charter (the privileges spec § 10, call 17, as the owner's rule of 2026-12-08 has it): an AI government lets an
+# actor's privileges weigh at most te_pa_pv_ai_most_w, its answer to a charter petition included, so it won't charter
+# (weight 2) a firm whose privileges already weigh more than 1 (a National Champion, say), reason 23.
+te_pa_ai_withhold_charter = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_pv_priv_w > te_pa_pv_ai_room_2 }
+		value = 23
+	}
+}
 te_pa_ai_withhold_suit = 0
 te_pa_ai_withhold_relief = 0
-te_pa_ai_withhold_protection = 0
+# Protection (the 2026-12-13 pledges design § 11): an AI government Backs a concession in a country only where it can
+# deliver the Corporate Concessions treaty the pledge promises, as for rights. It needs Corporate Charters for the
+# article (reason 24); then it can sign the article itself with an AI grantor now (te_pa_cc_treaty_ok), or its rule for
+# pressing a play holds (te_pa_gp_ai_presses); otherwise it stands aside (reason 25). A pledge it would keep at once
+# (the host its subject, or the article already in force) and the frontier (no treaty) withhold nothing. Reads the
+# scopes te_pa_move_ai_stage saved (te_pa_cn_state, te_pa_cn_host, te_pa_gp_firm_now, te_pa_gp_other_now the grantor).
+te_pa_ai_withhold_protection = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:te_pa_cn_host
+			scope:te_pa_cn_host = { NOT = { is_country_type = decentralized } }
+			NOT = { scope:te_pa_cn_host = { is_subject_of = scope:te_pa_home } }
+			NOT = { te_pa_cn_cc_held = { HOST = scope:te_pa_cn_host HOME = scope:te_pa_home FIRM = scope:te_pa_gp_firm_now } }
+		}
+		if = {
+			limit = {
+				scope:te_pa_home = { NOT = { has_technology_researched = corporate_charters } }
+			}
+			value = 24
+		}
+		else_if = {
+			limit = {
+				te_pa_cc_treaty_ok = no
+				scope:te_pa_home = { te_pa_gp_ai_presses = no }
+			}
+			value = 25
+		}
+	}
+}
 
 # Why an answer was given (te_pa_move_why, onto the ledger entry as te_pa_l_why; te_pa_ledger_why names it):
 #   0 the player's own answer (nothing more is said)    1 the posture's default
@@ -187,4 +260,11 @@ te_pa_ai_withhold_protection = 0
 #   246 the largest employer in a state in turmoil, asked to keep the peace before any other labor action (pa4)
 #   463 the state in the deepest turmoil, a firm asked to found a mild company town there (P3, te_pa_hreq_effects.txt)
 #   464 the least literate state, a firm asked to endow a foundation there (P3)
-# Later tasks add theirs from 23. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).
+#   23 it holds another privilege, and an AI government gives one actor at most one (the privileges spec § 10):
+#      an AI government's Grant of a charter withheld (te_pa_ai_withhold_charter)
+#   24 no Corporate Charters, which the Corporate Concessions treaty a protection pledge promises needs: an AI
+#      government's Back withheld (te_pa_ai_withhold_protection; the 2026-12-13 pledges design § 11)
+#   25 no Corporate Concessions treaty it could sign with the grantor now, and no play it would press for one (the same)
+#   26 it had put the same thing off twice already, so a third Not Now would cost more than a No (Not Now and No,
+#      the owner, 2026-12-17: te_pa_move_ai_tired, te_pa_org_pt_ai_tired)
+# Later tasks add theirs from 27. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

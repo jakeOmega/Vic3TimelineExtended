@@ -1,0 +1,392 @@
+﻿# The National Politics tab (gui/te_national_politics_tab.gui; the spec
+# docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md
+# § 2.4): what its cards read beyond each system's own display values. Country
+# scope, the shown country (the tab is public: National Info shows any
+# country's). Display only: nothing in script reads these.
+
+# ---------------------------------------------------------------------------
+# The Judiciary card (te_judiciary_values.txt, te_jud_yearly_update): the
+# score's change at the next yearly update, +4 toward a higher ceiling and -10
+# toward a lower one, never past it. 0 while unseeded or settled.
+# ---------------------------------------------------------------------------
+te_np_jud_next = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_judicial_independence
+			var:te_judicial_independence < te_jud_ceiling
+		}
+		value = te_jud_ceiling
+		subtract = var:te_judicial_independence
+		max = 4
+	}
+	else_if = {
+		limit = {
+			has_variable = te_judicial_independence
+			var:te_judicial_independence > te_jud_ceiling
+		}
+		value = te_jud_ceiling
+		subtract = var:te_judicial_independence
+		min = -10
+	}
+}
+
+# 1 while the courts can strike down a forced law (te_jud_court_can_strike_laws:
+# Constitutional Review or Judicial Supremacy, not a paper or packed court).
+te_np_jud_strike = {
+	value = 0
+	if = {
+		limit = { te_jud_court_can_strike_laws = yes }
+		value = 1
+	}
+}
+
+# 1 while a forced law's challenge waits for the courts' ruling
+# (te_jud_open_challenge).
+te_np_jud_challenge = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_challenge_pending }
+		value = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Cultural Friction card (te_fric_values.txt). Its state: 0 with the rule
+# off, 1 with the rule on and no figure yet (before the first full year of
+# flows), 2 with the figure.
+# ---------------------------------------------------------------------------
+te_np_fric_state = {
+	value = 0
+	if = {
+		limit = {
+			te_fric_on = yes
+			has_variable = te_fr_xe
+		}
+		value = 2
+	}
+	else_if = {
+		limit = { te_fric_on = yes }
+		value = 1
+	}
+}
+
+# X's three parts, as te_fric_x_value adds them (before its cap of 3): the
+# arrivals, the arrivals above the usual level (te_fric_show_surprise, in the
+# system's own file: it asks whether B is set, and outside its files script
+# reads only te_fr_xe), the unsettled newcomers.
+te_np_fric_part_rate = {
+	value = te_fric_show_f
+	multiply = te_fric_rate_weight
+	divide = te_fric_rate_scale
+}
+te_np_fric_part_stock = {
+	value = te_fric_show_s
+	multiply = te_fric_stock_weight
+	divide = te_fric_stock_scale
+}
+
+# What the four state modifiers give in each incorporated state at the
+# country's figures now (te_fric_state_refresh, te_fric_modifiers.txt), as
+# support for the cultural majority movement; the fascists' is half the
+# friction line's and the same for the other three. The radicals' and
+# loyalists' shares are read live, where the refresh read them at the state's
+# last yearly pulse.
+te_np_fric_cm_friction = {
+	value = 0
+	if = {
+		limit = { te_fric_show_xe >= te_fric_show_min }
+		value = te_fric_show_xe
+		multiply = te_fric_cm_friction_unit
+	}
+}
+te_np_fric_fa_friction = {
+	value = te_np_fric_cm_friction
+	multiply = 0.5
+}
+# The mood: radicals less loyalists, either way, from 0.01, at most 0.5.
+# Positive is Radical Mood, negative Loyal Mood. The clamped difference is its
+# own value, te_np_fric_mood_raw, which the dead zone reads: a script value that
+# names itself recurses until the stack overflows (the National Politics tab's
+# crash, 2026-12-10; test_script_value_recursion.py).
+te_np_fric_mood_raw = {
+	value = 0
+	if = {
+		limit = { te_np_fric_state = 2 }
+		add = radical_fraction
+		subtract = loyalist_fraction
+		max = te_fric_mood_max
+		min = {
+			value = te_fric_mood_max
+			multiply = -1
+		}
+	}
+}
+te_np_fric_mood = {
+	value = te_np_fric_mood_raw
+	if = {
+		limit = {
+			te_np_fric_mood_raw < te_fric_mood_min
+			te_np_fric_mood_raw > { value = te_fric_mood_min multiply = -1 }
+		}
+		value = 0
+	}
+}
+te_np_fric_cm_mood = {
+	value = te_np_fric_mood
+	multiply = te_fric_cm_mood_unit
+}
+# Hard Times: the standard of living below its baseline, from 0.1, at most 5.
+te_np_fric_hard = {
+	value = 0
+	if = {
+		limit = {
+			te_np_fric_state = 2
+			te_fric_show_gap <= { value = te_fric_hard_min multiply = -1 }
+		}
+		value = te_fric_show_gap
+		multiply = -1
+		max = te_fric_hard_max
+	}
+}
+te_np_fric_cm_hard = {
+	value = te_np_fric_hard
+	multiply = te_fric_cm_hard_unit
+}
+# The four together: each incorporated state's support for the cultural
+# majority movement, and for the fascists.
+te_np_fric_cm_total = {
+	value = te_np_fric_cm_friction
+	add = te_np_fric_cm_mood
+	add = te_np_fric_cm_hard
+}
+te_np_fric_fa_total = {
+	value = te_np_fric_fa_friction
+	add = te_np_fric_cm_mood
+	add = te_np_fric_cm_hard
+}
+
+# The militancy term of a cultural majority or fascist movement's organization
+# (te_pa_ml_friction_value, without its kind check): 7 a point, at most 21.
+te_np_fric_militancy = {
+	value = te_fric_show_xe
+	multiply = te_pa_ml_friction_pts
+	max = te_pa_ml_friction_max
+	min = 0
+}
+
+# 1 at friction 1 or more: the nativist event's second path (te_fric_high).
+te_np_fric_high = {
+	value = 0
+	if = {
+		limit = { te_fric_high = yes }
+		value = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Regional Diversity card (Regional Blocs slice b: te_rb_div_store yearly,
+# te_rb_drag_refresh monthly, te_rb_state_pulse; te_rb_values.txt). Every
+# figure is a stored one or the weights table's; none reads itself. Its state:
+# 0 with Private Actors off, 1 on with fewer than te_rb_div_min_states
+# incorporated states and no figure, 2 on with enough and no figure yet (the
+# first count waits for the census), 3 with the figure.
+# ---------------------------------------------------------------------------
+te_np_div_state = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_variable = te_rb_div
+		}
+		value = 3
+	}
+	else_if = {
+		limit = { te_rb_div_runs = yes }
+		value = 2
+	}
+	else_if = {
+		limit = { te_pa_on = yes }
+		value = 1
+	}
+}
+
+# The figure (0 to 150, te_rb_div_neutral costing nothing) and the drag the
+# country bears now, signed: (te_rb_div - te_rb_div_neutral) / te_rb_div_neutral
+# x the law's factor, and above 0 x (1 - relief) too; below 0 a cohesion bonus.
+te_np_div_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_div }
+		value = var:te_rb_div
+	}
+}
+te_np_div_drag = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_drag }
+		value = var:te_rb_drag
+	}
+}
+# Its size either way, for a bar and for the cohesion's wording.
+te_np_div_drag_abs = {
+	value = te_np_div_drag
+	if = {
+		limit = { te_np_div_drag < 0 }
+		multiply = -1
+	}
+}
+# The figure's distance from the neutral point over it, before the law: the
+# drag's first factor, signed.
+te_np_div_press = {
+	value = te_np_div_value
+	subtract = te_rb_div_neutral
+	divide = te_rb_div_neutral
+}
+# The cooperative blocs' relief (0 to te_rb_relief_max, under Federal System
+# and Devolution only) and the bureaucracy their give-back returns.
+te_np_div_relief = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_relief }
+		value = var:te_rb_relief
+	}
+}
+te_np_div_giveback = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_giveback }
+		value = var:te_rb_giveback
+	}
+}
+# 1 under a law whose blocs can relieve the drag (te_rb_relief_law).
+te_np_div_relief_law = {
+	value = 0
+	if = {
+		limit = { te_rb_relief_law = yes }
+		value = 1
+	}
+}
+
+# The state-power law in force: 1 Unitary State, 2 Federal System, 3
+# Devolution, 4 Feudal Contracts (te_rb_law_factor's order).
+te_np_div_law_now = {
+	value = 1
+	if = {
+		limit = { has_law = law_type:law_federal_system }
+		value = 2
+	}
+	else_if = {
+		limit = { has_law = law_type:law_devolution }
+		value = 3
+	}
+	else_if = {
+		limit = { has_law = law_type:law_feudal_contracts }
+		value = 4
+	}
+}
+
+# What relief leaves of a drag (1 - relief), for the drag's sum.
+te_np_div_relief_left = {
+	value = 1
+	subtract = te_np_div_relief
+}
+# A state's own score past which it is an outlying state (te_rb_outlier_min x
+# 100, on the figure's scale).
+te_np_div_out_line = {
+	value = te_rb_outlier_min
+	multiply = 100
+}
+
+# The drag under each state-power law at today's figure, before any relief,
+# signed (below 0 a cohesion bonus): te_np_div_press x the law's factor (the
+# weights table's te_rb_law_*). Each one's size for its bar.
+te_np_div_under_unitary = {
+	value = te_np_div_press
+	multiply = te_rb_law_unitary
+}
+te_np_div_under_federal = {
+	value = te_np_div_press
+	multiply = te_rb_law_federal
+}
+te_np_div_under_devolution = {
+	value = te_np_div_press
+	multiply = te_rb_law_devolution
+}
+te_np_div_under_feudal = {
+	value = te_np_div_press
+	multiply = te_rb_law_feudal
+}
+te_np_div_press_abs = {
+	value = te_np_div_press
+	if = {
+		limit = { te_np_div_press < 0 }
+		multiply = -1
+	}
+}
+te_np_div_bar_unitary = { value = te_np_div_press_abs multiply = te_rb_law_unitary }
+te_np_div_bar_federal = { value = te_np_div_press_abs multiply = te_rb_law_federal }
+te_np_div_bar_devolution = { value = te_np_div_press_abs multiply = te_rb_law_devolution }
+te_np_div_bar_feudal = { value = te_np_div_press_abs multiply = te_rb_law_feudal }
+
+# What te_rb_unitary_drag gives at the drag now, or te_rb_cohesion below 0
+# (the same values reversed, so one line: its unit values in
+# extra_modifiers.txt; test_national_politics_tab.py holds them equal).
+te_np_div_bur_unit = -0.10
+te_np_div_rad_unit = 0.10
+te_np_div_bur = {
+	value = te_np_div_drag
+	multiply = te_np_div_bur_unit
+}
+te_np_div_rad = {
+	value = te_np_div_drag
+	multiply = te_np_div_rad_unit
+}
+
+# The outlying states: how many carry te_rb_outlier now, and what it gives the
+# most divergent (te_rb_dt1_v, its figure x 100, as te_rb_out_now reads it:
+# how far past te_rb_outlier_min over it, x te_rb_bear) at te_rb_outlier's
+# unit values.
+te_np_div_out_tax_unit = -0.20
+te_np_div_out_cost_unit = 0.20
+te_np_div_outliers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_modifier = te_rb_outlier }
+		add = 1
+	}
+}
+te_np_div_out_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_dt1_v
+			has_variable = te_rb_bear
+		}
+		value = var:te_rb_dt1_v
+		divide = 100
+		subtract = te_rb_outlier_min
+		divide = te_rb_outlier_min
+		multiply = var:te_rb_bear
+	}
+	min = 0
+}
+te_np_div_out_tax = {
+	value = te_np_div_out_top
+	multiply = te_np_div_out_tax_unit
+}
+te_np_div_out_cost = {
+	value = te_np_div_out_top
+	multiply = te_np_div_out_cost_unit
+}
+
+# The members of blocs that give back: how many carry te_rb_member_relief, up
+# to te_rb_member_relief's unit value of tax capacity each.
+te_np_div_rel_tax_unit = 0.10
+te_np_div_relieved = {
+	value = 0
+	every_scope_state = {
+		limit = { has_modifier = te_rb_member_relief }
+		add = 1
+	}
+}

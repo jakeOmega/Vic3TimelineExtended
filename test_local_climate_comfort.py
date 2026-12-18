@@ -165,7 +165,9 @@ class Formula(unittest.TestCase):
         self.assertFalse(raw[3:].startswith(b"\xef\xbb\xbf"), "doubled BOM")
 
     def test_constants_match_script(self):
-        self.assertEqual(cal.load_constants(VALUES), CONSTANTS)
+        # Harshness's constants share the file; test_local_climate_harshness.py pins them.
+        comfort = {k: v for k, v in cal.load_constants(VALUES).items() if k not in cal.HARSHNESS_CONSTANTS}
+        self.assertEqual(comfort, CONSTANTS)
 
     def test_penalty_body_names_every_term(self):
         body = values_body("te_climate_penalty")
@@ -447,6 +449,7 @@ class ScriptValues:
     TOKEN = re.compile(r"[{}]|[<>]=?|=|[^\s{}=<>]+")
 
     def __init__(self, path=VALUES):
+        self.path = path
         tokens = self.TOKEN.findall(re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig")))
         items, _ = self._parse(tokens, 0)
         self.defs = {key: value for key, _, value in items}
@@ -474,13 +477,14 @@ class ScriptValues:
         if value in env:
             return env[value]
         if value not in self.defs:
-            raise KeyError(f"{value}: neither a script value in {VALUES.name} nor stubbed")
+            raise KeyError(f"{value}: neither a script value in {self.path.name} nor stubbed")
         return self.read(self.defs[value], env)
 
     def _limit(self, items, env):
         compare = {"<": operator.lt, ">": operator.gt, "<=": operator.le, ">=": operator.ge, "=": operator.eq}
-        # has_variable = X holds when the env stubs var:X.
-        return all(f"var:{value}" in env if key == "has_variable" else
+        # has_variable = X holds when the env stubs var:X; has_game_rule = X when it stubs rule:X.
+        stubs = {"has_variable": "var:", "has_game_rule": "rule:"}
+        return all(f"{stubs[key]}{value}" in env if key in stubs else
                    compare[op](self.read(key, env), self.read(value, env)) for key, op, value in items)
 
     def _block(self, items, env, acc=0.0):
@@ -643,8 +647,11 @@ class Modifier(unittest.TestCase):
                          "state_migration_pull_mult = 0.01")
 
     def test_refresh_shape(self):
+        # Comfort's half opens the refresh, after the old-save strip; Harshness's follows
+        # (test_local_climate_harshness.py pins both).
         body = squash(top_block(EFFECTS.read_text(encoding="utf-8-sig"), EFFECT) or "")
-        self.assertEqual(body, "remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort } "
+        body = body[body.index("} remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort") + 2:]
+        self.assertStartsWith(body, "remove_modifier_if_exists_effect = { MODIFIER = local_climate_discomfort } "
                                "remove_modifier_if_exists_effect = { MODIFIER = local_climate_amenity } "
                                f"set_variable = {{ name = {APPLIED} value = te_climate_penalty }} "
                                # The bonus from the stored penalty, which is te_climate_bonus's own
@@ -655,7 +662,10 @@ class Modifier(unittest.TestCase):
                                f"if = {{ limit = {{ var:{APPLIED} > 0.5 }} "
                                f"add_modifier = {{ name = local_climate_discomfort multiplier = var:{APPLIED} }} }} "
                                f"else_if = {{ limit = {{ var:{BONUS} > 0.5 }} "
-                               f"add_modifier = {{ name = local_climate_amenity multiplier = var:{BONUS} }} }}")
+                               f"add_modifier = {{ name = local_climate_amenity multiplier = var:{BONUS} }} }} ")
+
+    def assertStartsWith(self, text, prefix):
+        self.assertEqual(text[:len(prefix)], prefix)
 
     def test_refresh_copies_the_bonus_formula(self):
         """The refresh writes the bonus from the stored penalty instead of evaluating te_climate_bonus, which
@@ -678,7 +688,10 @@ class Modifier(unittest.TestCase):
         self.assertEqual(squash(top_block(text, "local_climate_yearly_on_action") or ""),
                          f"effect = {{ {EFFECT} = yes }}")
         self.assertEqual(squash(top_block(text, "local_climate_first_on_action") or ""),
-                         f"trigger = {{ NOT = {{ has_variable = {BASE} }} }} effect = {{ {EFFECT} = yes }}")
+                         "trigger = { OR = { NOT = { has_variable = te_climate_warming_applied } "
+                         "NOT = { has_variable = te_climate_farm_change } "
+                         "te_climate_warming_drift >= te_climate_refresh_step } } "
+                         f"effect = {{ {EFFECT} = yes }}")
         # One refresh site plus the first application, and nothing else calls the effect.
         calls = [(path.name, n) for path, text in script_texts("common", "events")
                  for n in [len(re.findall(rf"\b{EFFECT}\s*=\s*yes\b", text))] if n]
@@ -750,6 +763,15 @@ SHOWN = "GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty
 HAS_RECORD = "GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0')"
 
 
+def tooltip_none_gate(key):
+    """The condition under which the tile's hover (TE_STATE_CLIMATE_TT) lists a reading as None: the None rows moved
+    there from the tile in the state panel redesign (2026-12-14), so the tile shows only readings that apply."""
+    for part in loc_value("TE_STATE_CLIMATE_TT").split("[SelectLocalization(")[1:]:
+        if f", '{key}', 'te_pa_empty')]" in part:
+            return part.split(f", '{key}'")[0]
+    return None
+
+
 def tile_rows():
     """The visible-condition part and the whole text of each row (te_state_tile_row) in the Local Climate tile."""
     text = WIDGETS.read_text(encoding="utf-8-sig")
@@ -784,23 +806,23 @@ class Tile(unittest.TestCase):
         self.assertEqual(loc_value("TE_STATE_CLIMATE_ROW_COMFORT"), "Comfort")
 
     def test_comfort_row_waits_for_first_application(self):
-        """Four Comfort rows, one shown at a time: the red cost, the green bonus, None when the climate does
-        neither, and Pending until the state's first monthly application."""
+        """Three Comfort rows, one shown at a time: the red cost, the green bonus, and Pending until the state's
+        first monthly application. When the climate does neither, the hover says None and the row stays hidden."""
         self.assertEqual(values_body("te_climate_penalty_shown"),
                          "value = 0 if = { limit = { has_variable = te_climate_penalty_applied } value = 1 }")
         comfort = [(gate, row) for gate, row in tile_rows() if "TE_STATE_CLIMATE_ROW_COMFORT" in row]
-        self.assertEqual(len(comfort), 4)
+        self.assertEqual(len(comfort), 3)
         # 0.5, the modifiers' own threshold: under it nothing applies, and a whole percent would print -0%.
         cost = "GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')"
         bonus = "GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5')"
         gates = {key: [g for g, r in comfort if f'"{key}"' in r] for key in
                  ("te_state_climate_comfort_value", "te_state_climate_comfort_bonus_value",
-                  "te_state_climate_comfort_none", "te_state_climate_pending")}
+                  "te_state_climate_pending")}
         self.assertEqual({k: len(v) for k, v in gates.items()}, dict.fromkeys(gates, 1))
         self.assertIn(f"And(And({HAS_RECORD}, {SHOWN}), {cost})", gates["te_state_climate_comfort_value"][0])
         self.assertIn(f"And(And({HAS_RECORD}, {SHOWN}), {bonus})", gates["te_state_climate_comfort_bonus_value"][0])
         self.assertIn(f"And(And({HAS_RECORD}, {SHOWN}), And(Not({cost}), Not({bonus})))",
-                      gates["te_state_climate_comfort_none"][0])
+                      tooltip_none_gate("TE_STATE_CLIMATE_TT_COMFORT_NONE"))
         self.assertIn(f"And({HAS_RECORD}, Not({SHOWN}))", gates["te_state_climate_pending"][0])
         for key in ("te_state_climate_comfort_none", "te_state_climate_pending"):
             self.assertIsNotNone(loc_value(key), key)
@@ -852,9 +874,59 @@ class Tile(unittest.TestCase):
 
     def test_rows_gate_on_the_record(self):
         rows = tile_rows()
-        self.assertEqual(len(rows), 10)
+        # Comfort's nine, then Harshness's three: Building, Farming and Extreme heat (None goes to the hover).
+        self.assertEqual(len(rows), 12)
         for gate, _ in rows:
             self.assertIn(HAS_RECORD, gate)
+
+
+GENERATED = ROOT / "common" / "script_values" / "local_climate_generated.txt"
+
+
+class ChangeSince1836(unittest.TestCase):
+    """The Map Room's Farming Change and Comfort Change (2026-12-11, journal_map_modes.md): 1836's comfort before relief
+    is generated per region, and 1836's frost cost to farms is worked in script, each at a felt anomaly of 0."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sv = ScriptValues()
+        cls.sums = carrier_sums(13)
+        text = GENERATED.read_text(encoding="utf-8-sig")
+        chain = re.search(r"^te_climate_comfort_raw_1836 = \{(.*?)^\}", text, re.S | re.M).group(1)
+        cls.chain = {region: float(v) for region, v in
+                     re.findall(r"state_region = s:(\w+) \} value = (-?[\d.]+) \}", chain)}
+
+    def test_the_1836_chain_is_the_raw_penalty_at_no_warming(self):
+        rows = gen.load_rows()
+        self.assertEqual(set(self.chain), {row.state for row in rows})
+        worst = (0.0, None)
+        for row in rows:
+            env = {**record_env(row), **self.sums, "temperature_anomaly_display": 0.0}
+            diff = abs(self.sv.read("te_climate_penalty_raw", env) - self.chain[row.state])
+            if diff > worst[0]:
+                worst = (diff, row.state)
+        self.assertLess(worst[0], 0.001, worst[1])
+
+    def test_1836_s_frost_cost_is_today_s_at_no_warming(self):
+        # whatever the world's warming now, te_climate_farm_cold_1836 reads what te_climate_farm_cold read at 0
+        for row in gen.load_rows():
+            then = self.sv.read("te_climate_farm_cold", {**record_env(row), "temperature_anomaly_display": 0.0})
+            for warming in (0.0, 1.5, 4.0):
+                env = {**record_env(row), "temperature_anomaly_display": warming}
+                self.assertAlmostEqual(self.sv.read("te_climate_farm_cold_1836", env), then, places=6,
+                                       msg=(row.state, warming))
+
+    def test_the_refresh_stores_both_changes(self):
+        body = squash(top_block(EFFECTS.read_text(encoding="utf-8-sig"), EFFECT) or "")
+        self.assertIn("if = { limit = { NOT = { has_variable = te_climate_comfort_1836 } } set_variable = "
+                      "{ name = te_climate_comfort_1836 value = te_climate_comfort_raw_1836 } }", body)
+        self.assertIn("set_variable = { name = te_climate_comfort_change value = { value = var:te_climate_base_penalty "
+                      "subtract = var:te_climate_comfort_1836 } }", body)
+        self.assertIn("add = te_climate_farm_cold subtract = te_climate_farm_cold_1836 add = { value = "
+                      "var:te_climate_stress_applied multiply = te_climate_stress_farm_per_point }", body)
+        # after Base Comfort and the heat stress they read are stored
+        for before in ("name = te_climate_base_penalty", "name = te_climate_stress_applied"):
+            self.assertLess(body.index(before), body.index("name = te_climate_comfort_change"), before)
 
 
 if __name__ == "__main__":

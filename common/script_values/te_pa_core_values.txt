@@ -134,11 +134,29 @@ te_pa_sn_price_dear_pts = 10
 te_pa_sn_price_cheap = 0.2
 te_pa_sn_price_cheap_pts = 5
 
-# Favored's third effect (§ 4.7: "rival actors' Standing with the state falls"): while another firm of its country in
-# its sector (the same main building type, te_pa_g_main) is Favored, a firm loses this much Standing a quarter, held
-# at 0 or more (te_pa_favored_rival_quarter). Against the drift toward 50, it settles 20 lower, about 30: where the
-# state's actions against it cost no approval (te_pa_sa_cost_line). A first guess.
-te_pa_favored_rival_stand = 2
+# Favored's third effect (§ 4.7): while another firm of its country in its sector (the same main building type,
+# te_pa_g_main) is Favored, a firm loses this much Connections a quarter, held at 0 or more
+# (te_pa_favored_rival_quarter). Standing until the privileges spec (§ 4.5, call 24): Standing is the public's regard,
+# which how the government treats a competitor doesn't move; as an attitude, the loss is in access, officials'
+# attention going to the favored rival. A first guess.
+te_pa_favored_rival_conn = 2
+
+# Issue #2490: a firm's main building type is the candidate (a building type of its company type's, a flagship aside,
+# that makes a good) its headquarters owns the most levels of, and it changes only when another's levels are more than
+# this times its own (te_pa_read_main): a clear lead, so a firm whose holdings are close to even keeps one main type
+# rather than trading it back and forth each turn. A first guess.
+te_pa_main_margin = 1.25
+# The same as the share more than its own that another must have, for the concept to print (0.25: 25%).
+te_pa_main_margin_more = { value = te_pa_main_margin subtract = 1 }
+# Company scope, inside te_pa_read_main: the levels another candidate must pass to become its main type.
+te_pa_main_bar = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_mp_cur }
+		value = var:te_pa_mp_cur
+		multiply = te_pa_main_margin
+	}
+}
 
 # Company scope, with scope:te_pa_fr_firm the firm whose rivals are looked for: its main building type's number.
 te_pa_fr_g_main = {
@@ -395,9 +413,10 @@ te_pa_hold_value = {
 }
 
 # Company scope. Reach's protection part: the import tariff on its main output a third a level, as the system reads it
-# (te_pa_v_out_tariff: 0 where the trade policy lets none collect), all of it under a closed trade policy.
+# (te_pa_v_main_tariff: 0 where the trade policy lets none collect; its main output now, issue #2490), all of it under a
+# closed trade policy.
 te_pa_reach_tariff_value = {
-	value = te_pa_v_out_tariff
+	value = te_pa_v_main_tariff
 	multiply = te_pa_reach_tariff_step
 	if = {
 		limit = { owner = { has_law_or_variant = law_type:law_isolationism } }
@@ -591,31 +610,49 @@ te_pa_funds_prosperity_factor = {
 }
 
 # Any actor's scope. A year's own income at today's rate, by the actor's kind (the chassis design § 7.2): a firm's
-# retained earnings (te_pa_funds_year_firm), a movement actor's dues (te_pa_ma_dues_year, te_pa_ma_values.txt). Every
-# reader of the Funds rate reads this one: the quarter's accrual, the cap and the room under it, the starting Funds,
-# and every price sized as a year's accrual.
+# retained earnings (te_pa_funds_year_firm), a movement actor's dues (te_pa_ma_dues_year, te_pa_ma_values.txt), a
+# container actor's income by its type (te_pa_ca_income_year, te_pa_ca_values.txt). Every reader of the Funds rate reads
+# this one: the quarter's accrual, the cap and the room under it, the starting Funds, and every price sized as a year's
+# accrual.
 te_pa_funds_year = {
 	if = {
 		limit = { te_pa_is_ma = yes }
 		value = te_pa_ma_dues_year
+	}
+	# Phase 1's container host: a container actor's income by its type (te_pa_ca_income_year, te_pa_ca_values.txt).
+	else_if = {
+		limit = { te_pa_is_ca = yes }
+		value = te_pa_ca_income_year
 	}
 	else = {
 		value = te_pa_funds_year_firm
 	}
 }
 
+# Company scope. Its levels for the Funds rate: its owned levels held to the country's building levels, the ceiling that
+# held te_pa_funds_level_share to 1 (a firm with much abroad can own more levels than its home country has).
+te_pa_funds_levels_value = {
+	value = te_pa_v_levels
+	min = 0
+	max = te_pa_home_levels_floor
+}
+
 # Company scope. A firm's year's accrual at today's rate: none under Command Economy or Cooperative Ownership, which
-# take the private investment it draws on (§ 8.1).
+# take the private investment it draws on (§ 8.1). Read as the pool's income over the country's levels (a large figure
+# per level that keeps its digits) times the firm's levels, not as the firm's share of the levels times the income:
+# values are stored in units of 1e-5, so a small firm's share (0.000004) was stored as 0 and its Funds never grew (the
+# procurement contract's year, te_pa_pv_values.txt, read 0 a week the same way).
 te_pa_funds_year_firm = {
-	value = te_pa_funds_level_share
-	multiply = te_pa_pool_income_year
+	value = te_pa_pool_income_year
+	divide = te_pa_home_levels_floor
+	multiply = te_pa_funds_levels_value
 	multiply = te_pa_funds_prosperity_factor
 	multiply = te_pa_funds_rate
 	if = { limit = { owner = { te_pa_banking_slump = yes } } multiply = te_pa_funds_slump_mult }
 	if = { limit = { var:te_pa_cond ?= -1 } multiply = te_pa_funds_failing_mult }
 	# A cartel's rents (§ 6.1 stage 4): at strength 100, 1 + its ratio, so up to five times (te_pa_trust_values.txt; the
 	# capacity below is this year's worth times five, so it grows with them). Its concessions abroad
-	# no longer raise it (the Concessions track, C3): their hosts pay their privilege at each concession's quarter.
+	# no longer raise it (the Concessions track, C3): their hosts pay their subsidy at each concession's quarter.
 	multiply = te_pa_cartel_funds_factor
 	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
 	min = 0
@@ -675,7 +712,7 @@ te_pa_v_rent_q = { value = 0 if = { limit = { has_variable = te_pa_rent_q } valu
 
 # The retained sum in two parts that add up to it, for the year's tallies (te_pa_inc_<src>_acc): the cartel's,
 # rent = q (c - 1) / c, and the rest, q / c, the firm's retained earnings as such (ret); the factor is 1 or more. A
-# concession's privilege is no part of it (the Concessions track, C3): its host pays it at the concession's quarter
+# concession's subsidy is no part of it (the Concessions track, C3): its host pays it at the concession's quarter
 # (te_pa_cn_pay, source conc), and a concession kept quietly's share joins te_pa_inc_conc_hid_acc there, so the row
 # shows it as retained earnings (te_pa_inc_ret_shown_value).
 te_pa_ret_rent_value = {
@@ -787,7 +824,8 @@ te_pa_age_years = {
 	divide = te_pa_quarters_a_year
 }
 
-# A year's inflow: age, the executive's interest group in government (te_pa_ig_gov), the posture.
+# A year's inflow: age, the executive's interest group in government (te_pa_ig_gov), the posture; then a council seat's
+# or patronage's (the privileges spec § 7.2, grant 1: te_pa_pv_conn_year_value), which the posture doesn't scale.
 te_pa_conn_inflow_year = {
 	value = te_pa_age_years
 	max = te_pa_conn_age_cap_years
@@ -795,6 +833,9 @@ te_pa_conn_inflow_year = {
 	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_conn_ig_gov_per_year }
 	if = { limit = { var:te_pa_posture ?= 1 } multiply = te_pa_conn_favored_mult }
 	else_if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_conn_restrained_mult }
+	add = te_pa_pv_conn_year_value
+	# A Public-Office Ban (2026-12-09): its people kept from office, its Connections grow far slower.
+	if = { limit = { has_variable = te_pa_pv_pob } multiply = te_pa_pv_pob_conn_mult }
 }
 
 te_pa_conn_after_quarter = {
@@ -852,10 +893,10 @@ te_pa_stand_d_ev = {
 		subtract = te_pa_v_stand
 	}
 }
-# Favored's third effect, the Standing it leaves (te_pa_favored_rival_quarter), held at 0 or more.
-te_pa_stand_after_favored_rival = {
-	value = te_pa_v_stand
-	subtract = te_pa_favored_rival_stand
+# Favored's third effect, the Connections it leaves (te_pa_favored_rival_quarter), held at 0 or more.
+te_pa_conn_after_favored_rival = {
+	value = te_pa_v_conn
+	subtract = te_pa_favored_rival_conn
 	min = 0
 	max = 100
 }
@@ -869,6 +910,11 @@ te_pa_stand_neutral_now = {
 	if = {
 		limit = { te_pa_is_ma = yes }
 		value = te_pa_ma_stand_neutral
+	}
+	# Phase 1's container host: a container actor's by its type (te_pa_ca_stand_neutral, te_pa_ca_values.txt).
+	else_if = {
+		limit = { te_pa_is_ca = yes }
+		value = te_pa_ca_stand_neutral
 	}
 	else = {
 		add = te_pa_v_sn_cartel
@@ -1087,7 +1133,7 @@ te_pa_cycle_value = {
 }
 
 # ---------------------------------------------------------------------------
-# The tab (Task 3, gui/te_pa_widgets.gui)
+# The tab (Task 3, gui/te_pa_tab.gui)
 # ---------------------------------------------------------------------------
 
 # Company scope. The Funds bar's fill: its Funds over its cap, five years' accrual at today's rate (te_pa_funds_cap),
@@ -1146,6 +1192,22 @@ te_pa_row_power_order = {
 	if = { limit = { has_variable = te_pa_r_power } value = var:te_pa_r_power }
 }
 
+# Container scope, a firm's row: the roster's order (te_pa_ov_rows_sort, the owner's brief of 2026-12-12: "Firms:
+# Market Power ..., tie-broken by Funds"), highest first. Market Power (0 to 1) in the high digits, Funds (held at
+# 9.9 billion) under them: 1e11 a point of Market Power's 0-to-1, so Funds never reaches the next step.
+te_pa_ov_row_firm_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_power } value = var:te_pa_r_power }
+	multiply = 100000000000
+	if = {
+		limit = { has_variable = te_pa_r_funds var:te_pa_r_funds > 0 }
+		add = {
+			value = var:te_pa_r_funds
+			max = 9900000000
+		}
+	}
+}
+
 # Country scope: the overview's stored figures as the tab reads them, 0 until the first monthly pulse with the rule
 # on has stored them (te_pa_ov_refresh).
 te_pa_tab_firms = { value = 0 if = { limit = { has_variable = te_pa_ov_firms } value = var:te_pa_ov_firms } }
@@ -1186,7 +1248,7 @@ te_pa_tab_steady = {
 
 # Container scope, a row: how many holdings its firm has (strength above 0). The firm detail's Holdings section
 # says "None" while this is 0. The six a company holds are here already, each 0 until its task builds it; Task 9's
-# Concession adds its line, beside its chip and its detail line (gui/te_pa_widgets.gui's header).
+# Concession adds its line, beside its chip and its detail line (gui/te_pa_tab.gui's header).
 te_pa_row_holdings_count = {
 	value = 0
 	if = { limit = { has_variable = te_pa_r_cartel var:te_pa_r_cartel > 0 } add = 1 }

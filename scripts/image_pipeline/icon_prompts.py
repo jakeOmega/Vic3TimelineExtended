@@ -245,17 +245,18 @@ _GUI_SYSTEMS = {
     "pa": "private_actors_icons",
 }
 _GUI_FILES = {
-    "banking": "gui/journal_entry_widgets/banking_dashboard_widget.gui",
-    "ch": "gui/journal_entry_widgets/cultural_hegemony_widget.gui",
-    "covert": "gui/journal_entry_widgets/covert_operations_widget.gui",
-    "gw": "gui/journal_entry_widgets/global_warming_widget.gui",
-    "gm": "gui/journal_entry_widgets/grand_monuments_widget.gui",
-    "st_res": "gui/journal_entry_widgets/strategic_reserve_widget.gui",
-    "nuclear": "gui/journal_entry_widgets/nuclear_overview_widget.gui",
-    "colonial": "gui/journal_entry_widgets/colonial_empire_widget.gui",
-    "space": "gui/journal_entry_widgets/space_race_widget.gui",
-    "demog": "gui/te_demographics_widgets.gui",
-    "pa": "gui/te_pa_widgets.gui",
+    "banking": ("gui/journal_entry_widgets/banking_dashboard_widget.gui",),
+    "ch": ("gui/journal_entry_widgets/cultural_hegemony_widget.gui",),
+    "covert": ("gui/journal_entry_widgets/covert_operations_widget.gui",),
+    "gw": ("gui/journal_entry_widgets/global_warming_widget.gui",),
+    "gm": ("gui/journal_entry_widgets/grand_monuments_widget.gui",),
+    "st_res": ("gui/journal_entry_widgets/strategic_reserve_widget.gui",),
+    "nuclear": ("gui/journal_entry_widgets/nuclear_overview_widget.gui",),
+    "colonial": ("gui/journal_entry_widgets/colonial_empire_widget.gui",),
+    "space": ("gui/journal_entry_widgets/space_race_widget.gui",),
+    "demog": ("gui/te_demographics_widgets.gui",),
+    # the Private Actors GUI library, by area (gui/te_pa_widgets.gui lists it)
+    "pa": tuple(f"gui/te_pa_{area}.gui" for area in ("widgets", "tab", "window", "cards", "grants", "movement")),
 }
 
 # folder/size/mode/fill/style drive rendering and composing. A category that
@@ -604,10 +605,10 @@ CATEGORIES = {
                             grade_folder="alert_icons", neighbours="alert_icons", gui=(), style=UN_STYLE)
        for sys_, folder in _GUI_SYSTEMS.items()},
     **{f"{sys_}_state": dict(folder=folder, size=150, mode="derived", grade_folder="alert_icons",
-                             neighbours="alert_icons", gui=(_GUI_FILES[sys_],))
+                             neighbours="alert_icons", gui=_GUI_FILES[sys_])
        for sys_, folder in _GUI_SYSTEMS.items()},
     **{sys_: dict(folder=folder, size=150, mode="cutout", fill=0.92, grade_strength=0.5,
-                  grade_folder="alert_icons", neighbours="alert_icons", gui=(_GUI_FILES[sys_],), style=UN_STYLE)
+                  grade_folder="alert_icons", neighbours="alert_icons", gui=_GUI_FILES[sys_], style=UN_STYLE)
        for sys_, folder in _GUI_SYSTEMS.items()},
     # Space Fleets' banner (space_race_gui_icons.md, "Space Fleets: the banner"): the picture that
     # heads the section, one per drive level, in te_sr_fleet_banner (480 x 110). Written at twice
@@ -912,6 +913,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "humanoid_robotics": {"subject": "a friendly white humanoid robot carrying a cardboard box in both arms", "seed": 1},
         "autonomous_weapons": {"subject": "a dark grey four-legged robot with a sensor turret and a red targeting light", "seed": 1},
         "ai_tutors": {"subject": "a small friendly white robot with a glowing blue screen for a face, pointing at a child's blank chalk slate", "seed": 3},
+        # a hand-drawn stand-in (two speech bubbles) until a render is picked (culture merges across families, 2026-12-14)
+        "universal_translation": {"subject": "a small white wireless earpiece with two speech bubbles above it, one blue with plain lines and one gold with foreign script", "seed": None},
         # eras 12 and 13 (era 13 split from era 12, 2026-10-31)
         "antimatter_production": {"subject": "a glowing magnetic containment bottle with a bright violet sphere suspended inside", "seed": 1},
         "compact_fusion_reactors": {"subject": "a compact barrel-sized cylindrical fusion reactor core glowing blue-white at its centre", "seed": 1},
@@ -1034,6 +1037,10 @@ ICONS: dict[str, dict[str, dict]] = {
         # Round 1's glass dome cut out as a birdcage on all four seeds: the air runs out of a tank instead.
         "covert_sabotage_colony_action": {"subject": "a black-gloved hand turning a big red valve wheel on top of a tall dented silver oxygen tank standing on a round grey moon rock", "seed": 2},
         "covert_survey_defences_action": {"subject": "a small brass spy camera on a tripod aimed at a squat grey domed fortress with two gun turrets, standing on a round grey moon rock", "seed": 1},
+        # Fund and Undermine a Foreign Organization: their DDS were byte copies of Financial Subversion's and
+        # Destabilization's under an accepted seed (#2590); git rm the four copies before write.
+        "covert_fund_org_action": {"subject": "a plain brown envelope stuffed with banknotes passed between two gloved hands, a small red protest banner behind", "seed": 3},
+        "covert_undermine_org_action": {"subject": "a black-gloved hand cutting the strings of a small red protest banner with silver scissors, a few coins spilling from a torn purse below", "seed": 0},
         # Not a covert operation: no glove. FLUX will not break things, so the strike is a burst.
         "te_asat_strike_action": {"subject": "a slim grey interceptor missile on a bright orange flame trail striking a small gold-foil satellite with blue solar panel wings, a burst of orange fire and flying metal shards where they meet", "seed": 3},
         # Global Commons, on vanilla's Raise Payments until now.
@@ -1561,8 +1568,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_primogeniture": {"subject": "one large ornate iron-bound treasure chest with a single big iron key in its lock", "seed": 1},
         # Intellectual Property
         "law_creative_commons": {"subject": "a painter's wooden easel with a blank canvas, a jar of brushes standing beside it", "seed": 1},
-        "law_no_ip_protection": {"from": "law/law_traditional_ip_protection", "base": {"scale": 0.78},
-            "marks": [{"draw": "prohibition", "at": (0.5, 0.5), "scale": 1.0}]},
+        # Minimal IP Protection since #2667 (was No IP Protection): Traditional's scroll, loosened rather than banned.
+        "law_no_ip_protection": {"subject": "a half-unrolled parchment scroll lying loose, its red ribbon untied and its wax seal cracked open, a glass light bulb standing beside it", "seed": 4},
         "law_open_source_innovation": {"subject": "three large interlocking jigsaw puzzle pieces fitted together, a fourth piece sliding into place", "seed": 2},
         "law_state_intellectual_property": {"subject": "a tall steel filing cabinet with its top drawer pulled open, rolled blueprints sticking out", "seed": 1},
         "law_strict_ip_protection": {"subject": "a glass light bulb wrapped tightly in heavy iron chains locked with a big padlock", "seed": 0},
@@ -1766,6 +1773,8 @@ ICONS: dict[str, dict[str, dict]] = {
         # "... with a plain dark grey body and four strap-on boosters, lifting off" a dark upright
         # sliver, lost on the dark UI at 32 px. Light, and at a slant to fill the square.
         "prestige_good_heavy_lift_launch": {"subject": "a huge realistic multi-stage heavy-lift rocket with a light silver-grey body, thin black bands and four strap-on boosters, climbing at a steep diagonal slant on a long plume of bright orange flame", "seed": 2},
+        # [antimatter] Containment-Grade Antimatter: Yoyodyne Propulsion (antimatter phase 2, 2026-12-17).
+        "prestige_good_containment_grade_antimatter": {"subject": "a sleek cylindrical gold-plated containment flask with a small round window glowing bright violet, banded by polished steel rings with thin copper coils, standing at a slight angle", "seed": 2},
         # [oil] Refined Petrochemicals: Aramco, Shell, BP, Petrobras.
         "prestige_good_refined_petrochemicals": {"subject": "a glossy dark-blue steel oil drum with polished brass bands, beside a tall glass laboratory flask of clear amber liquid", "seed": 2},
         # [merchant_marine] Integrated Logistics Solutions: Amazon (SAP and Shopify until #1050).
@@ -2045,6 +2054,12 @@ ICONS: dict[str, dict[str, dict]] = {
         # transformer (a box). s3 is the lattice-pylon version of this one.
         "grid_power": {"subject": "a chunky grey steel transmission pylon with thick legs and fat blue glass insulators on its arms, a big bright blue zigzag lightning bolt in front of it", "seed": 1,
                        "now": f"{_GI}/goods_icons/electricity.dds"},
+        # Antimatter (the antimatter good, 2026-12): a new good, no icon before. A trap, not a
+        # glow alone: a bright speck in a ring reads at 25 px where a cloud of light doesn't.
+        # Round 1 (a glowing sphere of light in the trap): the cut-out took the glow, leaving
+        # an empty ring on three seeds and lettering on the fourth. Now a solid sphere on spokes.
+        "antimatter": {"subject": "a solid glossy violet glass sphere held by three short steel spokes at the centre of a chunky polished steel ring with thick copper coil windings, seen at an angle from slightly above", "seed": 2,
+                       "now": f"{_GI}/goods_icons/antimatter.dds"},
     },
     # Batch 5: the two renamed prestige goods of the goods above, each a finer
     # version of its good's idea (bulk carboy -> small reagent vials).
@@ -2367,7 +2382,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "railing": {"subject": "a short low bronze railing of thick round posts joined by a thick rail", "seed": 0},
         # The stele (monument s2) reads as a gravestone at 36 px: an obelisk as the alternative.
         "obelisk": {"subject": "a tall slender grey stone obelisk with a pointed top on a stepped square stone "
-                               "plinth, a blank smooth panel on the plinth's face", "seed": None},
+                               "plinth, a blank smooth panel on the plinth's face", "seed": 1},
     },
     "gm": {
         # The first subject drew a mortar and pestle or a cleaver (its s2, bowl and tools
@@ -2736,6 +2751,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_polyisoprene_rubber": {"subject": "a thick coil of rubber hose beside a squat chemical flask", "seed": 3},
         "pm_styrene_butadiene_rubber": {"subject": "a stack of three thick rubber tires beside a tall chemical flask", "seed": 1},
         "pm_ammonium_nitrate_explosives": {"subject": "a tied sack of fertilizer granules beside a big spiky starburst explosion shape", "seed": 1},
+        "pm_plastic_explosives": {"subject": "a block of pale putty-like plastic explosive wrapped in olive film, with a detonator stuck in its top", "seed": 2},
+        "pm_emulsion_explosives": {"subject": "two fat sausage-shaped explosive cartridges in shiny plastic sleeves, each pinched shut with a metal clip at both ends, lying side by side", "seed": 1},
         "pm_catalytic_cracking": {"subject": "a tall refinery cracking tower joined by thick pipes to a round reactor sphere on legs", "seed": 2},
         "pm_centralized_traffic_control": {"subject": "a railway signal post with three big round lamps beside a short stretch of track", "seed": 1},
         "pm_electrified_rotary_drilling_rigs": {"subject": "a tall lattice oil derrick with a boxy electric motor and a thick cable at its foot", "seed": 2},
@@ -3153,6 +3170,13 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_antimatter_engine": {"subject": "a spacecraft engine with a ring-shaped magnetic nozzle and a glowing core", "seed": 0},
         "pm_antimatter_warhead_plant": {"subject": "a sleek missile warhead held in a ring-shaped magnetic containment cradle", "seed": 1},
         "pm_sr_space_command_antimatter_yards": {"subject": "a spacecraft with a glowing ring-shaped engine, in an orbital dock frame", "seed": 1},
+        # The antimatter good (2026-12): the Facility's two methods and its new buyers.
+        "pm_antimatter_facility": {"subject": "a big ring-shaped particle accelerator lying flat seen from above, one bright beam running round it", "seed": 3},
+        "pm_antimatter_facility_synthesis_rings": {"subject": "a big flat ring-shaped particle accelerator floating in orbit above a curved planet edge, a thin tether rising to it from below", "seed": 3},
+        "pm_base_building_antimatter_catalyzed_fusion_power": {"subject": "a fat ring-shaped donut reactor lying flat on a low square base, one small bright star glowing in its hole", "seed": 3},
+        "pm_antimatter_tugs_building_space_mine": {"subject": "a small boxy spacecraft with a ring-shaped glowing engine at its back pulling a big round cargo pod on a thick cable", "seed": 2},
+        "pm_antimatter_upper_stages": {"subject": "a rocket in flight with a ring-shaped glowing engine on its top stage, a long thick exhaust trail below it", "seed": 3},
+        "pm_orbital_battlestation_antimatter_lance": {"subject": "a chunky wheel-shaped space station firing one thick straight beam down from its hub", "seed": 1},
         "pm_chemical_launch_building_space_mine": {"subject": "a chemical rocket carrying a cargo pod lifting off from a cratered surface", "seed": 3, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_tethered_launch_building_space_mine": {"subject": "a cargo pod climbing a long straight cable rising from the ground into space", "seed": 2},
         "pm_interstellar_mission": {"subject": "a long slender starship with a huge glowing engine flying toward a bright star", "seed": 2},
@@ -3358,6 +3382,15 @@ ICONS: dict[str, dict[str, dict]] = {
         "ov_goal": {"subject": "a round archery target of tan coiled straw with a small red bullseye, one arrow with "
                                "red fletching stuck in its centre", "seed": 1,
                     "now": f"{_GI}/generic_icons/mandate.dds"},
+        # The final polish of 2026-12-13 made the four boxes one an actor type; the Organizations and Regional Blocs
+        # boxes borrowed an organization's meeting hall and a grant's council chair until these. A movement's voice,
+        # not a banner or placard (they get lettered); a bloc as states fitted together.
+        "ov_orgs": {"subject": "a large polished brass speaking trumpet with a wide flared mouth pointing up to the "
+                               "right and a dark wooden grip, a short red ribbon tied round its grip", "seed": 0,
+                    "now": f"{_GI}/private_actors_icons/ohold_org.dds"},
+        "ov_blocs": {"subject": "three chunky interlocking jigsaw puzzle pieces fitted together lying flat, one dark "
+                                "green, one tan and one dark blue, seen from slightly above", "seed": 0,
+                     "now": f"{_GI}/private_actors_icons/pv_seat.dds"},
         # Alerts and marks: a firm's petition before the government, the same petition falling due with no answer
         # chosen, a petition for protection abroad, and the petition alone as the mark beside a firm's name.
         "move_pending": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal, "
@@ -3436,6 +3469,218 @@ ICONS: dict[str, dict[str, dict]] = {
         "org_deed": {"from": "pa/org_armed", "base": {"scale": 0.78, "at": (0.6, 0.4)},
                      "marks": [{"part": "pa/move_due", "at": (0.34, 0.66), "scale": 0.62}],
                      "now": f"{_GI}/alert_icons/revolution.dds"},
+        # The grant picker (2026-12-08, private_actors_gui_icons.md § The grant picker): a tile a grant, 44 px in a 52 px
+        # box, and the popup's head at 64. None repeats the overview's or the holdings' objects (no crown, bulb, gavel,
+        # medal, strongbox, manacles, handshake, petition), and the two Special Oversights differ, an audit for a firm
+        # and watching for an organization. The Ban's doors are the open body's hall (ohold_org) shut. Seat s2, not s3:
+        # s3's carved crest read as the letters DMC when zoomed. Ban s2, not s1: s1's dark doors and bars read as a cage
+        # on the card's dark ground.
+        "pv_charter": {"subject": "a large ornate antique gold key with a round openwork bow, a red silk tassel tied "
+                                  "through the bow", "seed": 3,
+                       "now": f"{_GI}/company_charter_icons/monopoly_charter.dds"},
+        "pv_champ": {"subject": "a tall polished gold trophy cup with two big curved handles on a square dark wooden "
+                                "plinth", "seed": 3, "now": f"{_GI}/law_icons/state_capitalism.dds"},
+        "pv_seat": {"subject": "a tall-backed carved dark wooden council chair with deep red leather upholstery fixed "
+                               "with brass studs, seen from the front at a slight angle",
+                    "seed": 2, "now": f"{_GI}/law_icons/corporate_state.dds"},
+        "pv_proc": {"subject": "a closed wooden supply crate with dark iron corner bands, a neat stack of plain gold "
+                               "coins each stamped with a small star standing on its lid",
+                    "seed": 2, "now": f"{_GI}/law_icons/interventionism.dds"},
+        "pv_ovs": {"subject": "a large magnifying glass with a thick dark iron rim and a black wooden handle, tilted, "
+                              "a cold pale blue glint on its lens", "seed": 2,
+                   "now": f"{_GI}/law_icons/regulatory_bodies.dds"},
+        "pv_gold": {"subject": "a big round plain gold coin stamped with a small star, cut like a pie into slices, one "
+                               "slice pulled a little way out from the rest",
+                    "seed": 3, "now": f"{_GI}/company_charter_icons/investment_charter.dds"},
+        # Broken, not open: the IP grants are a liability (compulsory licensing), the invention forced open, and two
+        # rounds asking for an open padlock drew shut ones. s0 signed the lock's foot, painted out of the raw (untouched
+        # copy ~/flux_runs/originals/pa__pv_ip__s0.png).
+        "pv_ip": {"subject": "a heavy dark iron padlock broken apart, its U-shaped shackle snapped off and lying on "
+                             "its side beside the square lock body, a bright brass cogwheel standing in front of them",
+                  "seed": 0, "now": f"{_GI}/company_charter_icons/industry_charter.dds"},
+        "pv_levy": {"subject": "a squat dark iron money box with a slot in its lid, two plain gold coins each stamped "
+                               "with a small star dropping into the slot",
+                    "seed": 3, "now": f"{_GI}/law_icons/graduated_taxation.dds"},
+        "pv_recog": {"subject": "a kite-shaped knight's shield with a pointed bottom, painted deep green, a broad "
+                                "bright gold stripe running down its middle and a thick bronze rim", "seed": 0,
+                     "now": f"{_GI}/law_icons/right_to_associate.dds"},
+        "pv_pat": {"subject": "a heavy gold chain of office made of large flat links, a round red enamel medallion "
+                              "hanging at its centre", "seed": 1, "now": f"{_GI}/law_icons/appointed_bureaucrats.dds"},
+        "pv_media": {"subject": "a vintage chrome broadcast microphone with a round grille on a short black stand",
+                     "seed": 1, "now": f"{_GI}/law_icons/protected_speech.dds"},
+        "pv_ovo": {"subject": "a big ornate brass keyhole plate on a dark wooden door, a watchful human eye peering "
+                              "through the keyhole", "seed": 2, "now": f"{_GI}/law_icons/secret_police.dds"},
+        "pv_thr": {"subject": "a dented dark iron megaphone with its wide mouth bound shut by several tight loops of "
+                              "rusty barbed wire", "seed": 1, "now": f"{_GI}/law_icons/censorship.dds"},
+        "pv_ban": {"subject": "a pair of closed arched dark wooden double doors chained shut with a heavy rusty iron "
+                              "chain and a big black padlock", "seed": 2,
+                   "now": f"{_GI}/law_icons/outlawed_dissent.dds"},
+        # The firm privileges of 2026-12-08 (the owner's eight-a-side plan, PR 2): unpainted, each on a byte copy of a
+        # Private Actors icon of its theme until a paint run picks a seed (private_actors_gui_icons.md § The grant
+        # picker; test_private_actors_icons.py's AWAITING_PAINT).
+        "pv_rsg": {"subject": "a thick closed rulebook with a plain dark green leather cover and brass corners, a small "
+                              "brass hand bell resting on top of it", "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_regulator.dds"},
+        "pv_ext": {"subject": "a tall flagpole with a plain red-and-white striped company flag, planted in a small "
+                              "wooden stockade fort on a sandy island", "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_concession.dds"},
+        "pv_tax": {"subject": "a neat stack of plain gold coins each stamped with a small star, a dark wooden tax "
+                              "stamp lying beside it upside down", "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_llc": {"subject": "a round bronze shield with a raised rim standing in front of a small dark iron "
+                              "strongbox", "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/boldness.dds"},
+        # The firm liabilities of 2026-12-08 (PR 3), unpainted the same way.
+        "pv_scr": {"subject": "a small open wooden crate of gold coins on a dock, a large brass magnifying glass held "
+                              "over it", "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/move_abroad.dds"},
+        "pv_util": {"subject": "a dark steel electricity pylon with a plain brass price tag hanging from one of its "
+                               "arms on a short string", "seed": 3,
+                    "now": "gfx/interface/icons/private_actors_icons/power.dds"},
+        "pv_lcd": {"subject": "a factory worker's grey cloth cap resting on a brown leather clipboard with a white "
+                              "checklist and a pencil", "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_labor.dds"},
+        "pv_pol": {"subject": "a wooden ballot box with its slot sealed by a red wax seal and a strip of white tape, "
+                              "a small purse of coins beside it", "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
+        # The organization privileges of 2026-12-09 (PR 4), unpainted the same way.
+        "pv_excl": {"subject": "a single tall brass speaking trumpet standing upright on a dark wooden lectern, a "
+                               "plain green sash draped over the lectern", "seed": 2,
+                    "now": "gfx/interface/icons/private_actors_icons/ohold_org.dds"},
+        "pv_fund": {"subject": "a small dark leather purse tied with a green ribbon resting on a plain stone treasury "
+                               "step, gold coins spilling from its mouth", "seed": 2,
+                    "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_dep": {"subject": "a dark blue coat sleeve with a white cloth armband round it, a bright brass badge "
+                              "pinned on the armband, a short wooden baton lying beside the cuff", "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/ohold_arm.dds"},
+        "pv_adm": {"subject": "a brass rubber stamp on a neat stack of cream forms, a small green ledger beside them",
+                   "seed": 0,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_post.dds"},
+        "pv_rsv": {"subject": "a single dark wooden parliamentary bench seat with a green leather cushion and a small "
+                              "brass plate on its back", "seed": 0,
+                   "now": "gfx/interface/icons/private_actors_icons/petition.dds"},
+        # A Regional Bloc's privileges (Phase 2, slice c3a), unpainted the same way.
+        "pv_fis": {"subject": "a small dark iron treasury strongbox with its lid open and a provincial seal on its "
+                              "front, a stack of tax ledgers beside it", "seed": 0,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_post.dds"},
+        "pv_blk": {"subject": "a canvas money sack stamped with a gold crest being handed across a plain map of a "
+                              "region", "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_rco": {"subject": "a thick bound law book with one chapter cut out by scissors lying beside it",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
+        "pv_veto": {"subject": "a red wax VETO stamp pressed onto a rolled parliamentary bill tied with ribbon",
+                    "seed": 1,
+                    "now": "gfx/interface/icons/private_actors_icons/petition.dds"},
+        "pv_lpc": {"subject": "a dark blue provincial police helmet with a silver star badge resting on a truncheon",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/ohold_arm.dds"},
+        # A Regional Bloc's liabilities (Phase 2, slice c3b), unpainted the same way.
+        "pv_icp": {"subject": "a wooden toll barrier across a road at a regional border, a national seal nailed to it",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_market.dds"},
+        "pv_rcl": {"subject": "a brass hook pulling a stack of coins back across a desk toward a capital's seal",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_cgr": {"subject": "a bank draft held down by a padlocked law book, a ribbon tying the two together",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
+        "pv_rcv": {"subject": "a provincial governor's chair with a national flag draped over its back and a sealed "
+                              "order on the seat", "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/posture_restrained.dds"},
+        # A Regional Bloc's grants of 2026-12-11 (eight a side), unpainted the same way.
+        "pv_hrc": {"subject": "a rolled parchment charter with a regional seal of green wax, a small assembly bell beside it",
+                   "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/petition.dds"},
+        "pv_sez": {"subject": "a harbor crane over stacked crates behind an open customs gate with a striped barrier raised",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_market.dds"},
+        "pv_min": {"subject": "a cabinet table's leather chair with a brass nameplate, a ministry portfolio case on the seat",
+                   "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_post.dds"},
+        "pv_rap": {"subject": "a map of electoral districts with a red pencil redrawing one boundary line",
+                   "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
+        "pv_apg": {"subject": "a governor's commission scroll sealed with the national crest, a quill laid across it",
+                   "seed": 0,
+                   "now": "gfx/interface/icons/private_actors_icons/posture_restrained.dds"},
+        "pv_gfd": {"subject": "a state militia cap with a national cockade pinned over the regional badge",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/ohold_arm.dds"},
+        "pv_ufm": {"subject": "a stack of thick national decrees weighing down an open, nearly empty regional purse",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        # A Criminal Network's privileges (Phase 3, step 4a), unpainted the same way.
+        "pv_trc": {"subject": "a police officer's cap set face down on a café table beside two glasses of wine",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/posture_tolerated.dds"},
+        "pv_cor": {"subject": "an unopened wooden crate on a dock under a full moon, a customs officer's peaked cap "
+                              "resting on its lid beside a few gold coins",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_market.dds"},
+        "pv_inf": {"subject": "a plain dark blue wooden door with a blue glass lamp above it, a folded white note "
+                              "slipped under the door and a gold coin resting on the note",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/ohold_cell.dds"},
+        "pv_mch": {"subject": "a plain wooden ballot box, a thick bundle of green banknotes tied with string tucked "
+                              "behind it",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
+        "pv_vic": {"subject": "a red lantern hanging over a cobbled alley doorway, a tax receipt pinned beside it",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_town.dds"},
+        "pv_len": {"subject": "a judge's gavel resting on a signed confession, a key beside it",
+                   "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/petition.dds"},
+        "pv_mus": {"subject": "a brass knuckle duster lying on cobblestones beside a snapped wooden pole and a "
+                              "trampled grey worker's cloth cap",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/ohold_arm.dds"},
+        "pv_dna": {"subject": "a sealed diplomatic pouch on a smuggler's coil of rope, no markings on it",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/org_underground.dds"},
+        # A Criminal Network's liabilities (Phase 3 step 4b), unpainted the same way.
+        "pv_stf": {"subject": "a reel-to-reel wiretap recorder with headphones on a plain desk under a lamp",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/posture_restrained.dds"},
+        "pv_afo": {"subject": "a stack of banknotes and a gold watch in an evidence tray tagged with a seizure label",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_wit": {"subject": "an empty witness chair behind a pane of glass, a folded new identity card on its seat",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/org_deed.dds"},
+        "pv_mcr": {"subject": "an armored police vehicle at the mouth of a narrow tenement street at dusk",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/org_armed.dds"},
+        "pv_aml": {"subject": "a bank ledger with one column of entries circled in red ink beside a rubber stamp",
+                   "seed": 0,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_regulator.dds"},
+        "pv_cus": {"subject": "an opened shipping crate on a dock, its straw packing pulled out, a customs officer's lantern beside it",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_post.dds"},
+        "pv_csp": {"subject": "a thick closed book bound in dark red leather with brass corner caps, a heavy iron "
+                              "chain wrapped tightly round it and fastened with a padlock",
+                   "seed": 1,
+                   "now": "gfx/interface/icons/private_actors_icons/org_pt_pending.dds"},
+        "pv_acc": {"subject": "a magnifying glass over a row of official seals on a sheet of documents",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/posture_restrained.dds"},
+        # The organization liabilities of 2026-12-09 (PR 5), unpainted the same way.
+        "pv_pob": {"subject": "a dark wooden office door with a brass nameplate, a strip of red tape sealed across it",
+                   "seed": 3,
+                   "now": "gfx/interface/icons/private_actors_icons/posture_restrained.dds"},
+        "pv_asm": {"subject": "a furled banner on a wooden pole tied with red cord, a folded brown uniform cap beside "
+                              "it", "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/stage_militant.dds"},
+        "pv_frz": {"subject": "a dark iron strongbox wrapped in a heavy chain, a red wax court seal on its lock",
+                   "seed": 0,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_inj": {"subject": "a rolled court writ tied with red ribbon lying across a plain wooden picket sign",
+                   "seed": 2,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_labor.dds"},
+        "pv_neu": {"subject": "a plain white cloth draped over a wooden ballot box, a small brass plate on its front",
+                   "seed": 0,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
     },
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.
@@ -4815,6 +5060,10 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
                   category, a missing `now` placeholder; a malformed mark, or a
                   derived entry whose source is not a rendered entry
       missing_dds an accepted seed whose DDS is not committed (or on disk)
+      byte_copy   an accepted seed whose DDS is byte for byte another registry
+                  entry's, one with another prompt or seed: a placeholder
+                  copied in, never a render picked (#2590). `write` trusts an existing DDS, so nothing would
+                  ever paint it. Set the seed to None and remove the copy.
       bad_backdrop a category's shared `backdrop` with no prompt, a seed that is
                   not None or an int, or no seed while an icon over it is
                   accepted (its DDS could not be written); a drawn one missing
@@ -4837,7 +5086,9 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
         out = subprocess.run(["git", "-C", mod_root, "ls-files", "--", "gfx/interface"],
                              capture_output=True, text=True, check=True).stdout
         on_disk = set(out.splitlines())
-    report: dict = {"unknown": [], "bad_entry": [], "missing_dds": [], "bad_backdrop": [], "states": {}}
+    report: dict = {"unknown": [], "bad_entry": [], "missing_dds": [], "byte_copy": [], "bad_backdrop": [],
+                    "states": {}}
+    accepted: list[tuple[str, str]] = []
     # An entity's icon line belongs to one category: a building in both
     # `building` and `production_building` would be written twice.
     owners: dict[tuple, str] = {}
@@ -4901,6 +5152,8 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
                 states["kept"] += 1
             else:
                 states["accepted"] += 1
+                if not spec.get("part"):
+                    accepted.append((cat, key))
                 if not spec.get("part") and (icon_path(cat, key) not in on_disk
                                              or ("small" in spec and small_path(cat, key) not in on_disk)):
                     report["missing_dds"].append((cat, key))
@@ -4916,7 +5169,41 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
             picked = isinstance(seed, int) and not isinstance(seed, bool) and seed >= 0
             if not bd.get("prompt") or not (seed is None or picked) or (seed is None and states["accepted"]):
                 report["bad_backdrop"].append((cat, "_backdrop"))
+    report["byte_copy"] = _byte_copies(accepted, mod_root, on_disk)
     return report
+
+
+def _byte_copies(accepted: list[tuple[str, str]], mod_root: str, on_disk: set[str]) -> list[tuple[str, str]]:
+    """The accepted entries whose DDS has the same bytes as another registry entry's (#2590).
+
+    Entries of one category with the same prompt and seed render the same
+    picture (the five seabed lease articles share one key on nodules), so
+    they may match; a match with any other entry is a copy."""
+    import hashlib
+    import os
+
+    def render(cat: str, key: str) -> tuple:
+        return cat, repr(sorted(ICONS[cat][key].items()))
+
+    by_hash: dict[str, set[tuple]] = {}
+    digest_of: dict[str, str] = {}
+    for cat, entries in ICONS.items():
+        if CATEGORIES[cat].get("part"):
+            continue
+        for key, entry in entries.items():
+            path = icon_path(cat, key)
+            if "use" in entry or path not in on_disk:
+                continue
+            if path not in digest_of:
+                try:
+                    with open(os.path.join(mod_root, path), "rb") as fh:
+                        digest_of[path] = hashlib.sha256(fh.read()).hexdigest()
+                except OSError:
+                    continue
+            by_hash.setdefault(digest_of[path], set()).add(render(cat, key))
+    return [(cat, key) for cat, key in accepted
+            if icon_path(cat, key) in digest_of
+            and by_hash[digest_of[icon_path(cat, key)]] - {render(cat, key)}]
 
 
 TINTS = ("grey", "faint", "moss", "gold", "silver", "iron")
@@ -5110,14 +5397,14 @@ def _derived_ok(spec: dict, entry: dict) -> bool:
 
 def validate() -> bool:
     r = check()
-    for title in ("unknown", "bad_entry", "missing_dds", "bad_backdrop"):
+    for title in ("unknown", "bad_entry", "missing_dds", "byte_copy", "bad_backdrop"):
         if r[title]:
             print(f"{title.upper()} ({len(r[title])}):")
             for cat, key in r[title]:
                 print(f"  {cat}/{key}")
     for cat, states in r["states"].items():
         print(f"{cat}: " + ", ".join(f"{n} {s}" for s, n in states.items()))
-    errors = sum(len(r[t]) for t in ("unknown", "bad_entry", "missing_dds", "bad_backdrop"))
+    errors = sum(len(r[t]) for t in ("unknown", "bad_entry", "missing_dds", "byte_copy", "bad_backdrop"))
     print(f"Errors: {errors}")
     return errors == 0
 
