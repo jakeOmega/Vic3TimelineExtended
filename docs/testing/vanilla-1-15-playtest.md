@@ -745,6 +745,22 @@ treaty with an AI twice, at 5 years and at 15, and read the AI's acceptance brea
 | **A seabed lease.** Ask an AI with claims to spare to lease 50 of them, at 5 and at 15 years. | At 15 years the AI's binding-period line reads −20 (0.4 a claim); at 10 years −10. | No line: as the first row. A line that dwarfs the rest of the score: lower `te_seabed_ai_lease_length_give`. |
 | **A treaty in force.** Let a 15-year treaty of one of these articles run a year, then open it to renegotiate. | The binding-period line no longer counts against the articles already in force (`scope:is_treaty_active`). | A line on a treaty in force: the guard reads differently in `contextual_accept_score`; record it, as vanilla's terms carry the same guard. |
 
+## The other party in a directed article's acceptance (#2359, 2026-12-18)
+
+Eleven directed articles named their partner `scope:other_country` in `inherent_accept_score`: Education, Healthcare,
+Security, Development and the two science aids, Crisis Resolution, Extend Influence, Currency Peg, Swap Line and Lender
+of Last Resort. Vanilla's `treaty_articles.md` binds only `scope:source_country` and `scope:target_country` there, and
+no vanilla directed article reads the other name, so the terms are taken never to have applied. Each block now saves the
+other party as `scope:te_treaty_partner` and reads that. Nobody saw the old read fail in game: the evidence is the doc
+and vanilla's usage.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **A hostile donor.** As a country an AI great power is domineering, belligerent or antagonistic toward, in its power bloc, ask it for Education Aid. | The AI's breakdown carries "from hostile relations" at −1000 and it refuses. | No such line: the saved scope doesn't resolve in the score. Write the terms out per side under `scope:source_country ?= this` / `scope:target_country ?= this`, as vanilla's directed articles do. |
+| **A bloc partner.** Ask a friendly AI in your power bloc for the same aid. | A same-bloc line at +10, and no hostile line. | As above. |
+| **A rival's peg.** Offer a Currency Peg to an AI that has a rivalry with you. | "from their rivalry" at −1000. | As above. |
+| **`debug.log` after any of these drafts.** | No `Undefined event target` or `Invalid right side` line naming `te_treaty_partner`, `source_country` or `target_country` in a treaty article. | Record the line and the article; the per-side form above is the fallback. |
+
 ## Secular names for the Caliphate and Dar al-Islam (2026-12-17)
 
 `change_power_bloc_name` (1.15) has no use in vanilla, and script can't read a bloc's name back, so only the game shows whether it works.
