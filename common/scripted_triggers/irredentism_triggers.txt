@@ -103,14 +103,32 @@ is_irredentist_candidate_for = {
 
 	# Avoid degenerate same-country / shared-subject cases.
 	NOT = { THIS = scope:target_country }
-	NOR = {
+	scope:target_country = {
+		NOT = { irr_target_fellow_subject = yes }
+	}
+}
+
+# Target scope (THIS = a country the unifier might press); ROOT = the unifier.
+# True when the two are subjects of one overlord: the unifier is a subject and
+# the target sits under the unifier's overlord, or the target is a subject and
+# the unifier sits under the target's. Such a pair can't act on each other
+# directly, so neither is a candidate for the other. Read by
+# is_irredentist_candidate_for (the war goal, the actions, the AI strategy) and
+# by the events' own picks (irredentism.1 and .3), which iterate countries and
+# so have no scope:target_country yet: before #2358 The Diaspora Calls left
+# this test out, and two subjects of one overlord could demand states of each
+# other.
+irr_target_fellow_subject = {
+	OR = {
 		AND = {
-			is_subject = yes
-			scope:target_country = { is_subject_of = ROOT.overlord }
+			ROOT = { is_subject = yes }
+			is_subject_of = ROOT.overlord
 		}
 		AND = {
-			scope:target_country = { is_subject = yes }
-			is_subject_of = scope:target_country.overlord
+			is_subject = yes
+			overlord = {
+				ROOT = { is_subject_of = PREV } # REVIEWED 2026-12-18: PREV is the target's overlord, the scope before ROOT
+			}
 		}
 	}
 }
@@ -128,6 +146,32 @@ is_irredentist_candidate_for = {
 irr_demand_goes_to_overlord = {
 	is_subject = yes
 	NOT = { is_subject_of = scope:irr_unifier }
+}
+
+# Target scope (THIS = the country a state is demanded from); reads
+# scope:irr_unifier (the demander). True when the demander is the target's
+# overlord, at any depth. Vanilla opens no play between an overlord and its
+# subject, so the subject's refusal (irredentism.2.a) can't bring the
+# return-state play it brings from anyone else: before #2358 the refusal
+# promised a play and nothing happened. The refusal goes to the overlord
+# instead (irredentism.17), which compels the cession at a price in the
+# subject's liberty desire or lets the refusal stand.
+irr_demand_from_own_overlord = {
+	is_subject_of = scope:irr_unifier
+}
+
+# Country scope (ROOT = the overlord answering irredentism.17); reads
+# scope:target_country (its subject, which refused) and scope:irr_demanded_state.
+# The refused demand still stands when the overlord answers, up to three months
+# after the event arrived: the subject is alive and still under ROOT, and the
+# state still the subject's. Both of .17's options act only while it holds and
+# lapse otherwise.
+irr_own_subject_demand_stands = {
+	scope:target_country ?= {
+		is_country_alive = yes
+		is_subject_of = ROOT
+	}
+	scope:irr_demanded_state ?= { owner = scope:target_country }
 }
 
 # Country scope (ROOT = the overlord answering irredentism.14); reads
@@ -321,15 +365,26 @@ irredentist_bloc_check_peace = {
 # which does still require it.
 voluntary_union_eligible = {
 	scope:target_country = {
-		OR = {
-			is_subject = no
-			is_subject_of = ROOT
-		}
+		irr_union_offer_target = yes
 		is_diplomatic_play_committed_participant = no
 	}
 	is_diplomatic_play_committed_participant = no
 	scope:target_country.relations:root >= relations_threshold:amicable
-	# Unifier should be meaningfully larger / stronger -- avoids "small fry
-	# absorbs great power" absurdities.
-	country_rank > scope:target_country.country_rank
+}
+
+# Target scope (THIS = a country a union might be offered to); ROOT = the
+# proposer. The lasting half of voluntary_union_eligible, the part that a few
+# days' wait won't change: the target is independent or the proposer's own
+# subject (a peaceful union can't go around an overlord), and the proposer
+# outranks it (no minor power absorbing a great one). An Opportunity for Union
+# (irredentism.3) picks its country with this, so that the offer it makes can
+# be taken up: before #2358 it could offer a union to another country's
+# subject, or to a country of its own rank or above, which the Voluntary Union
+# action then refused for good.
+irr_union_offer_target = {
+	OR = {
+		is_subject = no
+		is_subject_of = ROOT
+	}
+	country_rank < ROOT.country_rank
 }

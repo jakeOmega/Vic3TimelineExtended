@@ -9,6 +9,8 @@ The events read scopes their senders save, so reach them through the real path, 
 | Check | How to reach it | Expected | If not |
 |---|---|---|---|
 | A play against a puppet opens at all | Have the subject be a puppet or colony, then refuse (`.2.a`) or forbid (`.14.b`). | Either a Return State play exists against the puppet (or against us in its place), or nothing opens. Record which. | Nothing opens: `create_diplomatic_play` with a puppet as `target_country` is refused (the old `.2.a` too); try `target_country` = the overlord, and change the tooltips that promise a play. |
+| **A demand on our own subject** comes back to us (`irredentism.17`, #2358, added 2026-12-18; rare in play, and its premise is unseen in game) | As an overlord with a subject that holds a claimed, populated homeland state of ours, take The Diaspora Calls' option C against it and have the subject refuse. | A day later [Subject] Refuses to Cede [State] opens on our country, and no diplomatic play opens. | No window: read `irr_demand_from_own_overlord` on the subject. If a play can in fact be opened against one's own subject by hand, the premise of #2358 (vanilla opens none between an overlord and its subject) is wrong; the new path still works, and the owner decides whether to keep it. |
+| An Opportunity for Union offers only what the action allows (#2358; a wrong pick shows nothing in the log) | When `irredentism.3` fires, read whom it names. | Never another country's subject, nor a country of our rank or above. | It names one: read `irr_union_offer_target` for that country; ROOT there must be the proposer. |
 
 ## Self-checks
 

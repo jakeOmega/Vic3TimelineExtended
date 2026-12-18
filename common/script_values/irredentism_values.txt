@@ -276,3 +276,16 @@ irr_demander_army_ratio = {
 irr_overlord_allow_relations = 10
 irr_overlord_forbid_relations = -20
 irr_overlord_forbid_unopposed_relations = -40
+
+# irredentism.2.a and .17: a demand an overlord makes of its own subject
+# (#2358). No play can open between the two, so a refusal is paid for in
+# liberty desire, on vanilla's 0-100 scale, as vanilla's Take State is (its
+# floor is 20 for a state taken unasked). The subject that refuses gains 10.
+# An overlord that then compels the cession adds 25, loses 20 relations with
+# the subject and takes 2 infamy (Take State's base is 5, scaled down for a
+# homeland state the taker claims, which every demanded state is).
+# Owner-tunable.
+irr_refuse_overlord_liberty_desire = 10
+irr_compel_cession_liberty_desire = 25
+irr_compel_cession_relations = -20
+irr_compel_cession_infamy = 2
