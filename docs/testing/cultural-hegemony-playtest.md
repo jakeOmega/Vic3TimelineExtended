@@ -46,3 +46,72 @@ The movement and its creation weight: `cultural_hegemony.md` § The Technocratic
 | Check | Expect | If it fails |
 |---|---|---|
 | **How rare without a technocratic power.** An observer run to 1950 in which no major power enacts Technocracy (read `global_var:ch_ideology_technocratic_share`, 5 or less throughout). Switch the movements probe on (`te_mv_probe_on = 1`, `docs/testing/movements-probe.md`) and count living `movement_technocratic` movements at 1900 and at 1950: the `TE_MV_LONG formed` lines with `type=46`, less the `disbanded` lines with `type=46`. | A handful at most in 1900 and few in 1950, fewer than the positivists in Catholic countries; the movement is a soft cap, so some may form. | Many in 1900: the cap is too soft. Lower `te_tcm_pop_floor` (0.6) first, then `te_tcm_base_weight`. None at all by 1950 even under a later technocratic power: raise them. |
+
+## Art exports, the Audience and reach (2026-12-18)
+
+Slice 1 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-design.md`. Built offline; none of it has
+been seen in game, and it has no self-check line yet.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Exports are read.** As a country that exports fine art, hover the Art row. | "Fine art made" and "Fine art exported" lines, the exports and the world's exports both above zero, and the two "This gives" figures adding up to the row's value before the art multiplier. | Exports at 0 for an exporter: `market_goods_exports` under `mg:fine_art` does not read from a script value; fall back to `market_goods_sell_orders` less consumption, or weight production alone. |
+| **How much art crosses borders.** In a late observer save, compare the world's fine art exports with its production (the same hover on a few countries). | Enough trade that the leading exporters' export term is limited by their share, not by the absolute figure. | Very little art traded: lower the export weight or give the export term a floor (spec § 9). |
+| **A shared market.** As a customs-union member that makes little of the market's art, hover Art. | Its exports are a small slice of the market's, not all of them. | |
+| **The Audience.** Hover the Pull Multiplier as Great Britain, as Spain and as Japan. | An Audience line: large for Britain and Spain once the Americas are independent, near zero for Japan. It changes only at a recount. | Zero everywhere: `ch_population_share` (`multiply = total_population_share`) read 0 inside `change_local_variable`; store the share in a variable first. |
+| **Reach.** As a country that shares its benchmark power's language, and as one with no ties, hover the Benchmark icon. | "Reach of that power here" near ×1.1 and ×0.6, and the legitimacy loss in the same proportion. | The same reach everywhere: one of the tie triggers does not take `global_var:ch_rank_1` as its target; save the leader as a scope in the pulse and read `scope:`. |
+| **The lingua franca.** Let ten years pass under one leader, then read `ch_lf_progress` (the Lingua Franca concept's figures; the Benchmark hover's reach rises with it). | About 10 points, +0.1 reach for that leader everywhere. | |
+| **Who leads.** In an observer game to 1936, note the leader's share and how many countries hold 10% or more, against a game from before this change. | The spec's § 12 targets: usually under 30%, three or more countries at 10%. | Tune the two art weights and the Audience's size first. |
+
+## Specialties (2026-12-18)
+
+Slice 2 of the same spec. Built offline; none of it has been seen in game, and it has no self-check line yet. Force a
+recount with `event te_debug_ch.1`, option F.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The section draws.** With the Ministry of Culture, open the Cultural Hegemony tab. | A Specialties section under Cultural Programs: a slots line, "Our Specialties" (empty at first) and "On Offer" with a "Would win" figure and a Choose button on each row. Without the Ministry, one line saying it is needed. | No rows on offer after a recount: `ch_sp_<k>_state` reads 0, so `ch_sp_<k>_would` was never set; check the census ran (`ch_sp_prize` in the slots line above 0). |
+| **Field figures read.** Hover each row on offer as a large industrial country. | "Our scale" above 0% for Art, Cuisine, Science, Finance, Commerce, Fashion, Industry, Martial, Prosperity, Sport, Language and Tourism. | A scale of 0% where the country plainly has the buildings or goods: that field's value (`ch_sp_<k>_field`) reads 0; `every_scope_building`'s `level` and `sg:<good>`'s `state_goods_production` are the two idioms used. |
+| **Choosing.** Choose a specialty, force a recount twice. | It moves to "Our Specialties" at once with "Wins 0.0"; after each recount the figure rises as establishment gains 10 points; the Specialties row in Where Our Pull Comes From and the raw score rise by the same amount; the country's modifiers list "Specialty: <name>". | |
+| **The prize's size.** Read the slots line in an early and a late save. | About 3% of the world total the Raw Score hover gives. | |
+| **Slots.** Research Film, Mass Media, Television. | The slots line's total rises by one each. | |
+| **Removing and re-choosing.** Remove a specialty after several recounts; choose it again two recounts later. | Its establishment in the hover has fallen by about 7 points, not to zero. | |
+| **The Signature.** As a country under 2% share with two specialties, hover a row's Signature button, then press it. | The hover compares what the specialties win now with what the Signature would; a red line if it is less. Pressed: the other specialty leaves, the row reads "Signature" with an End button, Choose and Cultural Protectionism are grayed out with the reason. | |
+| **Repeal.** Repeal the Ministry. | Every slot empties at the next monthly update. | |
+| **The AI.** In an observer game, ten years after the first Ministries, check several countries' tabs. | Slots filled, different countries holding different specialties, small countries with a Signature. | Everyone in the same few: the "would win" figure favors scale too much; raise the weight of specialization. |
+| **The leader's share.** Compare the leader's share before and after this slice in the same save. | Lower with specialties: the prizes it does not hold go to others. | Higher: the leader's six cuts outweigh the rest; lower `ch_sp_prize_share` or the slot count. |
+| **Cost of the census.** Watch for a hitch at a recount in a late save. | None noticeable. | Eighteen passes over the countries, some walking buildings: compute the field figures on a rotating subset each recount. |
+
+## Soft Power and placed institutes (2026-12-18)
+
+Slice 3 of the same spec. Built offline; none of it has been seen in game.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The stock.** With the Ministry of Culture, open the tab and let two months pass. | A Soft Power section: "Soft Power: N of M, +X a month", N rising by X each month and stopping at M. | Stuck at 0: `ch_soft_power_monthly` is not reached from `ch_monthly_country_update`. |
+| **Opening an institute.** Open another country's diplomatic actions. | "Open a Cultural Institute" with its conditions listed; on confirming, Soft Power falls by 100 / reach, influence in use rises by 50 (100 for a great power, as for every pact), the panel reads "Cultural Institutes abroad: 1 of 2", and the country's modifiers list "Cultural Institutes Abroad". | The count stays 0: `first_country = prev` does not hold in `ch_institute_count_value` where the panel reads it; cache the count in a variable from the monthly update. |
+| **Whose institute.** As the host of someone else's institute, read your own count and the cost of an act aimed at the opener. | Count 0, and no 25% discount. | A count or a discount: `has_diplomatic_pact` is true from the target's side too; add the first-country test to `ch_reach_into_target` and the cost values. |
+| **Closing.** Declare war on the host, or have the host enact Cultural Protectionism. | The pact breaks and the count falls. | |
+| **An act's cost.** Hover Charm Offensive on a country that shares your language and on one with no ties. | The gate line shows the stock; the act costs about 136 and 250 (150 / 1.1 and 150 / 0.6). | The same cost everywhere: `ch_reach_into_target`'s `root` is not the acting country in `possible`. |
+| **Acts.** Run each of the four acts abroad and the three at home. | Each takes its cost, shows as running in the panel (abroad: "Charm Offensive: France"), cannot be started again, and frees up after five years. Rehabilitation removes 10% of infamy at once. | An act that can be repeated at once: the timed `set_variable` with `days = ch_act_days` did not take a bare script value here; write 1825. |
+| **Champion a Movement.** Use it on a country with movements. | The movement your model raises there shows "Championed from Abroad" for five years. | No modifier: `scope:cultural_hegemon` saved in `accept_effect` did not reach the helper. |
+| **Court a Bloc Member.** As a bloc leader, use it on a country outside the bloc. | Leverage over it rises by 100 at once. | |
+| **The AI.** In an observer game, some years after the first Ministries. | Institutes among the pacts of the leading cultural powers, mostly in countries that share their language; no country with influence below zero because of them. | |
+| **Icons.** Look at the five new actions in the diplomatic lens bar. | Each has an icon. They are stand-ins copied from Humanitarian Aid, Diplomatic Alignment and Force Cultural Acceptance until an icon pass draws their own; the actions' own pictures are vanilla's. | |
+
+## The benchmark power and World Events (2026-12-18)
+
+Slices 4 and 5 of the same spec. Built offline; none of it has been seen in game.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The benchmark power.** In a game where two of the top five powers speak different languages (Britain and France, say), hover the Benchmark icon as a small country sharing the second power's language, and as one with no ties. | The first names the second power as its benchmark power with that power's share; the second names the leader. The world's leader shows no Benchmark icon. The line changes only at a recount. | No "Benchmark Power" line anywhere: `exists = var:ch_benchmark_power` or the country stored by `set_variable = { value = scope:ch_reach_src }` does not read back; store the candidate's rank (1 to 5) and read `global_var:ch_rank_N`. The same power for everyone: `scope:ch_reach_src` is not visible inside the script value; pass the reach through a local variable computed in the candidate's own `if`. |
+| **The benchmark power's model.** In that small country, open the political movements a year after the recount. | The movement matching the second power's model carries the weaker Hegemon Model Pressure; a country measured against the leader carries the leader's as before. | |
+| **World Events: the first call.** Start a game with the journal entry open and wait six months. | The World Events section shows the World's Fair counting down to its call, then "bids are open"; the Games and the Cup say which technology they wait for. With 100 Soft Power the call event arrives with a chance on each affordable bid. | No countdown: the monthly on-action never took `ch_we_tick_lock` (a timed global variable with `value = yes`); set it with a number. |
+| **The draw.** In an observer game, note the hosts of the first ten events. | Mostly large cultural powers, not always the same one, and no country twice within twenty years more often than chance allows. | The same host every time, or uniformly random hosts: `weight = { base = 1 modifier = { add = var:ch_we_<e>_w } }` does not read the variable; fall back to a ladder of `modifier = { trigger = { var:… >= N } add = N }` bands. |
+| **Winning.** Bid lavishly as the leader and win. | The treasury drops at once, "Building for the …" shows among the country's modifiers for 45 months with a weekly expense, the status line names the host and counts down. | Expense of 0: `add_modifier`'s `multiplier = ch_we_weekly_cost` read `gdp` as 0 in that scope. |
+| **Losing.** Lose a bid. | Half the Soft Power returns, and the award event says so. | |
+| **The year.** Reach the host's year. | One event (triumph, scandal, protest or empty stands); raw pull rises by the spike (the section's "from events hosted" line), "Host of a World Event" for twelve months, Soft Power income up by 2. The line falls by 2 at each recount. | The event's title reads "World's Fair" for the Games: `var:ch_we_event_code` was read after another event overwrote it. |
+| **The event's name.** Read the award and build events for the Games and the Cup. | Titles and text name the right event. | |
+| **A boycott.** As a rival of a host, press Call in the Call a Boycott row. | 10 Soft Power and 20 relations go; the status line says "(boycotted)"; bloc members on poor terms with the host follow; the host's spike is lower in its year. | The row never shows: `IsShown` with an `op` scope did not reach `is_shown`; give each event its own shown-gate scripted GUI. |
+| **Standing instruction.** Press Change on an event's row. | Ask Me, Modest Bid, Never in turn. Under Never no call event comes; under Modest Bid a bid is placed without one. | |
+| **Another country's tab.** Open the Cultural Hegemony tab of another country. | The World Events section shows its statuses with no buttons to press. | |

@@ -114,7 +114,6 @@ GATED_COSTS = (
     ("un_sponsor_cost_modifier", "un_sponsor_influence_cost", "un_sponsor_influence_tt", UN_VALUES),
     ("un_sponsor_punitive_cost_modifier", "un_sponsor_punitive_influence_cost",
      "un_sponsor_punitive_influence_tt", UN_VALUES),
-    ("ch_cultural_institutes_program", "ch_cultural_institutes_influence_cost", "CH_INSTITUTES_INFLUENCE_TT", CH_VALUES),
     ("ch_global_media_campaign", "ch_global_media_influence_cost", "CH_MEDIA_INFLUENCE_TT", CH_VALUES),
     # A great power's stance on colonialism, while it counts (owner, 2026-11-03)
     ("gp_anti_colonial_policy_modifier", "decol_stance_influence_cost", "decol_stance_influence_tt", STANCE_VALUES),
@@ -130,7 +129,6 @@ INFLUENCE_ONLY = (
     "un_peacekeeping_contributor_modifier",
     "un_human_rights_champion_modifier",
     "un_arms_control_participant_modifier",
-    "ch_cultural_institutes_program",
     "ch_global_media_campaign",
     "ch_model_champion",
     "gp_anti_colonial_policy_modifier",
@@ -303,10 +301,8 @@ class CulturalHegemonyGateTest(unittest.TestCase):
         # whose use the entry's declaration may not carry yet (#1404).
         values = _read(CH_VALUES)
         for gate, cost, possible in (
-                ("ch_cultural_institutes_influence_gate", "ch_cultural_institutes_influence_cost",
-                 "ch_possible_cultural_institutes"),
                 ("ch_global_media_influence_gate", "ch_global_media_influence_cost",
-                 "ch_possible_global_media_campaign")):
+                 "ch_possible_global_media_campaign"),):
             with self.subTest(gate=gate):
                 self.assertIn(f"influence >= {gate}", _block(triggers, possible))
                 body = _block(values, gate)
@@ -315,8 +311,7 @@ class CulturalHegemonyGateTest(unittest.TestCase):
 
     def test_ai_start_leaves_influence_to_spare(self):
         values = _read(CH_VALUES)
-        for cost, start in (("ch_cultural_institutes_influence_cost", "ch_cultural_institutes_ai_influence_start"),
-                            ("ch_global_media_influence_cost", "ch_global_media_ai_influence_start")):
+        for cost, start in (("ch_global_media_influence_cost", "ch_global_media_ai_influence_start"),):
             with self.subTest(cost=cost):
                 self.assertGreater(_value(values, start), _value(values, cost))
 

@@ -1,0 +1,495 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: WORLD EVENTS, the effects
+# The World's Fair (fair), the Olympic Games (games) and the World Cup (cup),
+# awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
+# ============================================================================
+
+# Once a month for the world, from the monthly country on-action behind the
+# lock ch_we_tick_lock. Founds each event when its condition first holds, then
+# moves each one on a month.
+ch_we_monthly = {
+	if = {
+		limit = { NOT = { has_global_variable = ch_we_fair_stage } }
+		set_global_variable = { name = ch_we_fair_stage value = 0 }
+		set_global_variable = { name = ch_we_fair_timer value = 6 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = ch_we_games_stage }
+			any_country = { ch_we_knows_mass_media = yes }
+		}
+		set_global_variable = { name = ch_we_games_stage value = 0 }
+		set_global_variable = { name = ch_we_games_timer value = 6 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = ch_we_cup_stage }
+			any_country = { has_technology_researched = television }
+		}
+		set_global_variable = { name = ch_we_cup_stage value = 0 }
+		# two years off the Games
+		set_global_variable = { name = ch_we_cup_timer value = 24 }
+		if = {
+			limit = {
+				has_global_variable = ch_we_games_stage
+				global_var:ch_we_games_stage = 2
+				global_var:ch_we_games_timer >= 24
+			}
+			set_global_variable = {
+				name = ch_we_cup_timer
+				value = {
+					value = global_var:ch_we_games_timer
+					subtract = 23
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_variable = ch_we_games_stage
+				global_var:ch_we_games_stage = 2
+			}
+			set_global_variable = {
+				name = ch_we_cup_timer
+				value = {
+					value = global_var:ch_we_games_timer
+					add = 25
+				}
+			}
+		}
+	}
+	ch_we_tick = { E = fair CODE = 1 CALL = ch_world_events.1 GAP = 12 }
+	ch_we_tick = { E = games CODE = 2 CALL = ch_world_events.2 GAP = 0 }
+	ch_we_tick = { E = cup CODE = 3 CALL = ch_world_events.3 GAP = 0 }
+}
+
+# One month of one event. $E$ fair, games or cup; $CODE$ 1 to 3, what the
+# events' text reads the event's name from (var:ch_we_event_code); $CALL$ the
+# call event; $GAP$ the months between its year and the next call.
+# Stages (global_var:ch_we_$E$_stage): 0 waiting for the call, 1 the call is
+# open, 2 a host is building. global_var:ch_we_$E$_timer counts the months
+# left in the stage.
+ch_we_tick = {
+	if = {
+		limit = { has_global_variable = ch_we_$E$_stage }
+		set_global_variable = { name = ch_we_code_now value = $CODE$ }
+		change_global_variable = { name = ch_we_$E$_timer subtract = 1 }
+
+		# ---- the call opens ----
+		if = {
+			limit = {
+				global_var:ch_we_$E$_stage = 0
+				global_var:ch_we_$E$_timer <= 0
+			}
+			set_global_variable = { name = ch_we_$E$_stage value = 1 }
+			set_global_variable = { name = ch_we_$E$_timer value = ch_we_call_months }
+			set_global_variable = { name = ch_we_$E$_wsum value = 0 }
+			# the AI answers first, so a player's event shows its chance
+			# against their bids
+			every_country = {
+				limit = {
+					is_ai = yes
+					has_journal_entry = je_cultural_hegemony
+					has_variable = ch_soft_power
+					is_at_war = no
+				}
+				if = {
+					limit = { var:ch_soft_power >= 600 }
+					ch_we_place_bid = { E = $E$ TIER = 3 }
+				}
+				else_if = {
+					limit = { var:ch_soft_power >= 350 }
+					ch_we_place_bid = { E = $E$ TIER = 2 }
+				}
+				else_if = {
+					limit = { var:ch_soft_power >= 200 }
+					ch_we_place_bid = { E = $E$ TIER = 1 }
+				}
+			}
+			# a player answers by its standing instruction: 1 never, 2 a
+			# modest bid, none set asks
+			every_country = {
+				limit = {
+					is_ai = no
+					has_journal_entry = je_cultural_hegemony
+					has_variable = ch_soft_power
+					var:ch_soft_power >= ch_we_bid_cost_1
+					NOT = { var:ch_we_$E$_standing ?= 1 }
+				}
+				if = {
+					limit = { var:ch_we_$E$_standing ?= 2 }
+					ch_we_place_bid = { E = $E$ TIER = 1 }
+				}
+				else = {
+					trigger_event = { id = $CALL$ }
+				}
+			}
+		}
+		# ---- the award ----
+		else_if = {
+			limit = {
+				global_var:ch_we_$E$_stage = 1
+				global_var:ch_we_$E$_timer <= 0
+			}
+			if = {
+				limit = {
+					any_country = { has_variable = ch_we_$E$_bid }
+				}
+				# a draw weighted by each bid's weight (var:ch_we_$E$_w)
+				random_country = {
+					limit = { has_variable = ch_we_$E$_bid }
+					weight = {
+						base = 1
+						modifier = {
+							add = var:ch_we_$E$_w
+						}
+					}
+					save_scope_as = ch_we_winner
+				}
+				scope:ch_we_winner = {
+					set_global_variable = { name = ch_we_$E$_host value = this }
+					set_variable = { name = ch_we_$E$_spike value = ch_we_spike_base }
+					if = {
+						limit = { var:ch_we_$E$_bid = 1 }
+						add_treasury = { value = ch_we_lump_1 multiply = -1 }
+					}
+					else_if = {
+						limit = { var:ch_we_$E$_bid = 2 }
+						add_treasury = { value = ch_we_lump_2 multiply = -1 }
+					}
+					else_if = {
+						limit = { var:ch_we_$E$_bid = 3 }
+						add_treasury = { value = ch_we_lump_3 multiply = -1 }
+					}
+					if = {
+						limit = { has_modifier = ch_we_$E$_building }
+						remove_modifier = ch_we_$E$_building
+					}
+					add_modifier = {
+						name = ch_we_$E$_building
+						months = 45
+						multiplier = ch_we_weekly_cost
+					}
+				}
+				every_country = {
+					limit = { has_variable = ch_we_$E$_bid }
+					if = {
+						limit = { NOT = { this = scope:ch_we_winner } }
+						if = {
+							limit = { var:ch_we_$E$_bid = 1 }
+							change_variable = { name = ch_soft_power add = ch_we_refund_1 }
+						}
+						else_if = {
+							limit = { var:ch_we_$E$_bid = 2 }
+							change_variable = { name = ch_soft_power add = ch_we_refund_2 }
+						}
+						else_if = {
+							limit = { var:ch_we_$E$_bid = 3 }
+							change_variable = { name = ch_soft_power add = ch_we_refund_3 }
+						}
+						set_variable = { name = ch_we_news_lost value = yes days = 30 }
+					}
+					remove_variable = ch_we_$E$_bid
+					remove_variable = ch_we_$E$_w
+				}
+				every_country = {
+					limit = {
+						is_ai = no
+						has_journal_entry = je_cultural_hegemony
+					}
+					set_variable = { name = ch_we_event_code value = $CODE$ }
+					trigger_event = { id = ch_world_events.5 }
+				}
+				set_global_variable = { name = ch_we_$E$_stage value = 2 }
+				set_global_variable = { name = ch_we_$E$_timer value = ch_we_build_months }
+				set_global_variable = { name = ch_we_$E$_boycotts value = 0 }
+			}
+			else = {
+				# nobody bid: the call comes round again
+				set_global_variable = { name = ch_we_$E$_stage value = 0 }
+				set_global_variable = { name = ch_we_$E$_timer value = ch_we_retry_months }
+			}
+		}
+		# ---- a host builds, then holds its year ----
+		else_if = {
+			limit = {
+				global_var:ch_we_$E$_stage = 2
+				has_global_variable = ch_we_$E$_host
+				exists = global_var:ch_we_$E$_host
+			}
+			global_var:ch_we_$E$_host = { save_scope_as = ch_we_host }
+			# halfway: about half of builds pass without incident. The rest
+			# draw one of five, never the one this host saw last.
+			if = {
+				limit = { global_var:ch_we_$E$_timer = 22 }
+				scope:ch_we_host = {
+					set_variable = { name = ch_we_event_code value = $CODE$ }
+					random = {
+						chance = 50
+						random_list = {
+							10 = {
+								trigger = { NOT = { var:ch_we_last_build ?= 1 } }
+								modifier = {
+									if = {
+										limit = { weekly_net_fixed_income < 0 }
+										add = 10
+									}
+								}
+								trigger_event = { id = ch_world_events.10 }
+							}
+							10 = {
+								trigger = { NOT = { var:ch_we_last_build ?= 2 } }
+								modifier = {
+									if = {
+										limit = { has_law = law_type:law_no_workers_rights }
+										add = 15
+									}
+								}
+								trigger_event = { id = ch_world_events.11 }
+							}
+							10 = {
+								trigger = { NOT = { var:ch_we_last_build ?= 3 } }
+								modifier = {
+									if = {
+										limit = { bureaucracy < 0 }
+										add = 10
+									}
+								}
+								trigger_event = { id = ch_world_events.12 }
+							}
+							8 = {
+								trigger = { NOT = { var:ch_we_last_build ?= 4 } }
+								trigger_event = { id = ch_world_events.13 }
+							}
+							8 = {
+								trigger = { NOT = { var:ch_we_last_build ?= 5 } }
+								modifier = {
+									if = {
+										limit = { has_variable = ch_sp_art_on }
+										add = 8
+									}
+								}
+								trigger_event = { id = ch_world_events.14 }
+							}
+						}
+					}
+				}
+			}
+			# a year out: the AI's boycotts
+			if = {
+				limit = { global_var:ch_we_$E$_timer = 12 }
+				every_country = {
+					limit = {
+						is_ai = yes
+						has_journal_entry = je_cultural_hegemony
+						NOT = { this = scope:ch_we_host }
+						NOT = { has_variable = ch_we_$E$_boycott }
+						OR = {
+							has_war_with = scope:ch_we_host
+							AND = {
+								has_diplomatic_pact = {
+									who = scope:ch_we_host
+									type = rivalry
+								}
+								scope:ch_we_host.relations:this <= -50
+							}
+						}
+					}
+					ch_we_boycott = { E = $E$ }
+				}
+			}
+			# the year itself
+			if = {
+				limit = { global_var:ch_we_$E$_timer <= 0 }
+				scope:ch_we_host = {
+					if = {
+						limit = { NOT = { has_variable = ch_we_pull } }
+						set_variable = { name = ch_we_pull value = 0 }
+					}
+					if = {
+						limit = { has_variable = ch_we_$E$_spike }
+						change_variable = { name = ch_we_pull add = var:ch_we_$E$_spike }
+						remove_variable = ch_we_$E$_spike
+					}
+					set_variable = { name = ch_we_$E$_hosted value = yes days = ch_we_hosted_days }
+					if = {
+						limit = { has_modifier = ch_we_$E$_building }
+						remove_modifier = ch_we_$E$_building
+					}
+					if = {
+						limit = { has_modifier = ch_we_hosting }
+						remove_modifier = ch_we_hosting
+					}
+					add_modifier = { name = ch_we_hosting months = 12 }
+					# what the year is remembered for: 1 a triumph, 2 a
+					# scandal, 3 a protest, 4 empty stands
+					random_list = {
+						50 = { set_variable = { name = ch_we_host_draw value = 1 } }
+						25 = { set_variable = { name = ch_we_host_draw value = 2 } }
+						25 = { set_variable = { name = ch_we_host_draw value = 3 } }
+					}
+					if = {
+						limit = { global_var:ch_we_$E$_boycotts >= ch_we_empty_stands_at }
+						random = {
+							chance = 50
+							set_variable = { name = ch_we_host_draw value = 4 }
+						}
+					}
+					set_variable = { name = ch_we_event_code value = $CODE$ }
+					trigger_event = { id = ch_world_events.20 }
+				}
+				# the Games and the Cup: every country that came
+				if = {
+					limit = { global_var:ch_we_code_now > 1 }
+					every_country = {
+						limit = {
+							has_journal_entry = je_cultural_hegemony
+							NOT = { has_variable = ch_we_$E$_boycott }
+						}
+						if = {
+							limit = { has_modifier = ch_we_took_part }
+							remove_modifier = ch_we_took_part
+						}
+						add_modifier = {
+							name = ch_we_took_part
+							years = 4
+							multiplier = ch_we_part_score
+						}
+					}
+				}
+				every_country = {
+					limit = { has_variable = ch_we_$E$_boycott }
+					remove_variable = ch_we_$E$_boycott
+				}
+				set_global_variable = { name = ch_we_$E$_last_host value = scope:ch_we_host }
+				remove_global_variable = ch_we_$E$_host
+				set_global_variable = { name = ch_we_$E$_stage value = 0 }
+				set_global_variable = { name = ch_we_$E$_timer value = $GAP$ }
+			}
+		}
+		# ---- the host is gone: the event is called again ----
+		else_if = {
+			limit = { global_var:ch_we_$E$_stage = 2 }
+			remove_global_variable = ch_we_$E$_host
+			every_country = {
+				limit = { has_variable = ch_we_$E$_boycott }
+				remove_variable = ch_we_$E$_boycott
+			}
+			set_global_variable = { name = ch_we_$E$_stage value = 0 }
+			set_global_variable = { name = ch_we_$E$_timer value = 1 }
+		}
+	}
+}
+
+# A country bids for $E$ at $TIER$ (1 modest, 2 serious, 3 lavish). It pays the
+# Soft Power now; the award (ch_we_tick) returns half to a loser and bills the
+# winner. The weight is written twice so that the tooltip's walk reads no
+# variable this body sets.
+ch_we_place_bid = {
+	custom_tooltip = {
+		text = ch_we_bid_$TIER$_tt
+		change_variable = { name = ch_soft_power subtract = ch_we_bid_cost_$TIER$ }
+		set_variable = { name = ch_we_$E$_bid value = $TIER$ }
+		set_variable = {
+			name = ch_we_$E$_w
+			value = {
+				value = ch_we_$E$_quality
+				multiply = ch_we_bid_weight_$TIER$
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = ch_we_$E$_wsum } }
+			set_global_variable = { name = ch_we_$E$_wsum value = 0 }
+		}
+		change_global_variable = {
+			name = ch_we_$E$_wsum
+			add = {
+				value = ch_we_$E$_quality
+				multiply = ch_we_bid_weight_$TIER$
+			}
+		}
+	}
+}
+
+# A country calls a boycott of $E$ (the panel's button, behind
+# ch_we_has_other_host and ch_we_can_boycott; the AI from ch_we_tick). Its
+# subjects and the members of its bloc on poor terms with the host follow.
+# Each boycotter takes 1 off the host's spike, down to ch_we_spike_floor.
+ch_we_boycott = {
+	custom_tooltip = {
+		text = ch_we_boycott_effect_tt
+		save_scope_as = ch_we_caller
+		global_var:ch_we_$E$_host = { save_scope_as = ch_we_boycotted }
+		set_variable = { name = ch_we_$E$_boycott value = yes }
+		if = {
+			limit = { has_variable = ch_soft_power }
+			change_variable = { name = ch_soft_power subtract = ch_we_boycott_cost }
+			clamp_variable = { name = ch_soft_power min = 0 max = 100000 }
+		}
+		change_relations = { country = scope:ch_we_boycotted value = -20 }
+		change_global_variable = { name = ch_we_$E$_boycotts add = 1 }
+		every_country = {
+			limit = {
+				NOT = { this = scope:ch_we_caller }
+				NOT = { this = scope:ch_we_boycotted }
+				has_journal_entry = je_cultural_hegemony
+				NOT = { has_variable = ch_we_$E$_boycott }
+				OR = {
+					is_subject_of = scope:ch_we_caller
+					is_in_same_power_bloc = scope:ch_we_caller
+				}
+				scope:ch_we_boycotted.relations:this < 0
+			}
+			set_variable = { name = ch_we_$E$_boycott value = yes }
+			change_global_variable = { name = ch_we_$E$_boycotts add = 1 }
+		}
+		scope:ch_we_boycotted = {
+			if = {
+				limit = {
+					has_variable = ch_we_$E$_spike
+					has_global_variable = ch_we_$E$_boycotts
+				}
+				set_variable = {
+					name = ch_we_$E$_spike
+					value = {
+						value = ch_we_spike_base
+						subtract = global_var:ch_we_$E$_boycotts
+						min = ch_we_spike_floor
+					}
+				}
+			}
+		}
+	}
+}
+
+# A build event's option moves the spike of the event the host is building.
+# Scope: the host; var:ch_we_event_code says which event. $BY$ a number, $KEY$
+# its tooltip (ch_we_spike_$KEY$_tt).
+ch_we_spike_change = {
+	custom_tooltip = {
+		text = ch_we_spike_$KEY$_tt
+		if = {
+			limit = {
+				var:ch_we_event_code ?= 1
+				has_variable = ch_we_fair_spike
+			}
+			change_variable = { name = ch_we_fair_spike add = $BY$ }
+			clamp_variable = { name = ch_we_fair_spike min = ch_we_spike_floor max = 30 }
+		}
+		else_if = {
+			limit = {
+				var:ch_we_event_code ?= 2
+				has_variable = ch_we_games_spike
+			}
+			change_variable = { name = ch_we_games_spike add = $BY$ }
+			clamp_variable = { name = ch_we_games_spike min = ch_we_spike_floor max = 30 }
+		}
+		else_if = {
+			limit = {
+				var:ch_we_event_code ?= 3
+				has_variable = ch_we_cup_spike
+			}
+			change_variable = { name = ch_we_cup_spike add = $BY$ }
+			clamp_variable = { name = ch_we_cup_spike min = ch_we_spike_floor max = 30 }
+		}
+	}
+}

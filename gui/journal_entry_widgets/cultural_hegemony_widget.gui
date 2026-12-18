@@ -18,6 +18,9 @@
 ###     te_ch_sec_board           the top ten cultural powers as a table (first:
 ###                               owner, 2026-09-29; a table: CH-2)
 ###     te_ch_sec_programmes      funding stepper and the four programs
+###     te_ch_sec_softpower       the Soft Power stock, institutes and acts
+###     te_ch_sec_specialties     slots, chosen specialties and those on offer
+###     te_ch_sec_worldevents     the Fair, the Games and the Cup: status, instruction, boycott
 ###     te_ch_sec_breakdown       where our pull comes from, a bar per component
 ###     te_ch_sec_models          political models of the world, pie and legend
 ###   te_ch_reference_sections
@@ -90,7 +93,8 @@
 ### ---- ch_policy_sgui op table (mirrored in the sgui file and the system doc) --
 ###   0 / 1   programme funding   decrease / increase
 ###   2 / 3   International Cultural Outreach   begin / end
-###   4 / 5   Cultural Institutes               fund  / end
+###   4 / 5   retired (the world-wide Cultural Institutes programme, removed
+###           2026-12-18); not reused, so the other numbers stand
 ###   6 / 7   Global Media Campaign             launch / end
 ###   8 / 9   Cultural Protectionism            enact / end
 ###
@@ -1819,37 +1823,6 @@ types cultural_hegemony_widget_types
 				}
 			}
 
-			### Cultural Institutes — ops 4 / 5
-			ch_programme_row = {
-				blockoverride "programme_label" {
-					text = "je_ch_widget_prog_institutes"
-					tooltip = "je_ch_prog_institutes_tt"
-				}
-				blockoverride "programme_status" { text = "je_ch_widget_prog_institutes_status" }
-				blockoverride "programme_controls" {
-					widget = {
-						size = { 112 28 }
-						parentanchor = vcenter
-						using = te_own_country_only
-
-						ch_action_button = {
-							visible = "[Not(GetScriptedGui('ch_active_cultural_institutes_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
-							text = "ch_policy_institutes_on"
-						}
-						ch_action_button = {
-							visible = "[GetScriptedGui('ch_active_cultural_institutes_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
-							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) )]"
-							text = "ch_policy_institutes_off"
-						}
-					}
-				}
-			}
-
 			### Global Media Campaign — ops 6 / 7. Mutually exclusive with Cultural
 			### Protectionism; the Enable control stays visible and greys out, and
 			### ch_possible_global_media_campaign carries the reason.
@@ -1949,6 +1922,2026 @@ types cultural_hegemony_widget_types
 	### Where our pull comes from: one row per component that adds anything, as
 	### the UN draws its authority pillars (owner, 2026-09-30): the name, a bar
 	### with zero at the centre line, the value. Then the totals under a rule.
+	### Soft Power: the stock against its cap with the month's income, the
+	### institutes standing, the acts running abroad (each launched from the
+	### target's diplomatic actions), and the three acts on ourselves
+	### (ch_soft_power_sgui: op 1 Cultural Renaissance, 2 Rehabilitation, 3
+	### Rally the Assembly). Design: docs/superpowers/specs/
+	### 2026-12-18-cultural-hegemony-specialties-design.md § 11.6.
+	type te_ch_sec_softpower = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		ch_section_header = {
+			blockoverride "left_text" {
+				text = "je_ch_widget_softpower_header"
+				using = elide_fontsize_min
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('ch_softpower_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('ch_softpower_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not(GetVariableSystem.Exists('ch_softpower_closed'))]"
+			}
+		}
+
+		ch_panel = {
+			visible = "[Not(GetVariableSystem.Exists('ch_softpower_closed'))]"
+
+			textbox = {
+				visible = "[GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = hcenter|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_needs_ministry"
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_stock"
+				tooltip = "je_ch_softpower_stock_tt"
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_institutes"
+				tooltip = "je_ch_softpower_institutes_tt"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('ch_act_charm_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_running_charm"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('ch_act_champion_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_running_champion"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('ch_act_scholarships_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_running_scholarships"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('ch_act_court_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_running_court"
+			}
+			ch_programme_row = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				blockoverride "programme_label" {
+					text = "je_ch_softpower_act_renaissance"
+					tooltip = "je_ch_softpower_act_renaissance_tt"
+				}
+				blockoverride "programme_status" { text = "je_ch_softpower_act_renaissance_status" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_soft_power_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+							text = "ch_act_btn_begin"
+						}
+					}
+				}
+			}
+			ch_programme_row = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				blockoverride "programme_label" {
+					text = "je_ch_softpower_act_rehabilitation"
+					tooltip = "je_ch_softpower_act_rehabilitation_tt"
+				}
+				blockoverride "programme_status" { text = "je_ch_softpower_act_rehabilitation_status" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_soft_power_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+							text = "ch_act_btn_begin"
+						}
+					}
+				}
+			}
+			ch_programme_row = {
+				visible = "[And( Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )), GetScriptedGui('ch_act_rally_shown_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+				blockoverride "programme_label" {
+					text = "je_ch_softpower_act_rally"
+					tooltip = "je_ch_softpower_act_rally_tt"
+				}
+				blockoverride "programme_status" { text = "je_ch_softpower_act_rally_status" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_soft_power_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+							text = "ch_act_btn_begin"
+						}
+					}
+				}
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_abroad_note"
+			}
+		}
+	}
+
+	### One specialty: its name, what it wins (or would), and its controls. Three
+	### columns (190 / 150 / the controls, at most 84 + 96), as ch_programme_row's
+	### are fixed, so the rows of both lists line up.
+	type ch_specialty_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 6
+		margin = { 6 3 }
+		parentanchor = hcenter
+		datacontext = "[GetScriptedGui('ch_specialty_sgui')]"
+
+		background = {
+			using = entry_bg_fancy_dark
+			alpha = 0.35
+		}
+
+		widget = {
+			size = { 130 26 }
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 130
+				elide = right
+				align = nobaseline
+				using = ch_fontsize_row
+				block "specialty_label" {}
+			}
+		}
+
+		widget = {
+			size = { 130 26 }
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 130
+				elide = right
+				align = nobaseline
+				using = ch_fontsize_row
+				block "specialty_figure" {}
+			}
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 6
+			minimumsize = { 186 28 }
+			parentanchor = vcenter
+			block "specialty_controls" {}
+		}
+	}
+
+	### Specialties: the slots line, the chosen specialties with what each wins,
+	### and those on offer with what each would win. The op of every control is
+	### the specialty's code times ten plus the action (ch_specialty_sgui). A row
+	### shows by the specialty's state (ch_sp_<k>_state: 1 on offer, 2 chosen, 3
+	### the Signature). Design: docs/superpowers/specs/
+	### 2026-12-18-cultural-hegemony-specialties-design.md § 11.
+	type te_ch_sec_specialties = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		ch_section_header = {
+			blockoverride "left_text" {
+				text = "je_ch_widget_specialties_header"
+				using = elide_fontsize_min
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('ch_specialties_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('ch_specialties_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not(GetVariableSystem.Exists('ch_specialties_closed'))]"
+			}
+		}
+
+		ch_panel = {
+			visible = "[Not(GetVariableSystem.Exists('ch_specialties_closed'))]"
+
+			textbox = {
+				visible = "[GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = hcenter|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_sp_needs_ministry"
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_sp_slots_line"
+				tooltip = "je_ch_sp_slots_line_tt"
+			}
+
+			ch_subheader = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				blockoverride "subheader_text" { text = "je_ch_sp_ours_header" }
+			}
+			textbox = {
+				visible = "[And( Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )), EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_slots_used'), '(CFixedPoint)0' ) )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_sp_none_yet"
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_art_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_art"
+					tooltip = "ch_sp_art_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_art_fig_on"
+					tooltip = "ch_sp_art_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_art_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_art_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_art_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_art_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_language_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_language"
+					tooltip = "ch_sp_language_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_language_fig_on"
+					tooltip = "ch_sp_language_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_language_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_language_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_language_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_language_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cuisine_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_cuisine"
+					tooltip = "ch_sp_cuisine_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_cuisine_fig_on"
+					tooltip = "ch_sp_cuisine_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_cuisine_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cuisine_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cuisine_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cuisine_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_tourism_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_tourism"
+					tooltip = "ch_sp_tourism_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_tourism_fig_on"
+					tooltip = "ch_sp_tourism_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)42' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)42' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_tourism_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)42' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)42' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_tourism_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_tourism_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)41' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)41' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)41' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)41' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_tourism_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_faith_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_faith"
+					tooltip = "ch_sp_faith_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_faith_fig_on"
+					tooltip = "ch_sp_faith_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_faith_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_faith_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_faith_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)51' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)51' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)51' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)51' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_faith_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_science_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_science"
+					tooltip = "ch_sp_science_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_science_fig_on"
+					tooltip = "ch_sp_science_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)62' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)62' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_science_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)62' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)62' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_science_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_science_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)61' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)61' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)61' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)61' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_science_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_finance_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_finance"
+					tooltip = "ch_sp_finance_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_finance_fig_on"
+					tooltip = "ch_sp_finance_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)72' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)72' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_finance_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)72' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)72' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_finance_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_finance_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)71' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)71' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)71' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)71' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_finance_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_commerce_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_commerce"
+					tooltip = "ch_sp_commerce_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_commerce_fig_on"
+					tooltip = "ch_sp_commerce_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)82' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)82' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_commerce_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)82' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)82' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_commerce_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_commerce_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)81' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)81' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)81' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)81' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_commerce_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_fashion_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_fashion"
+					tooltip = "ch_sp_fashion_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_fashion_fig_on"
+					tooltip = "ch_sp_fashion_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)92' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)92' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_fashion_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)92' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)92' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_fashion_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_fashion_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)91' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)91' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)91' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)91' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_fashion_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_industry_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_industry"
+					tooltip = "ch_sp_industry_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_industry_fig_on"
+					tooltip = "ch_sp_industry_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)102' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)102' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_industry_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)102' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)102' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_industry_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_industry_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)101' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)101' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)101' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)101' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_industry_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_martial_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_martial"
+					tooltip = "ch_sp_martial_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_martial_fig_on"
+					tooltip = "ch_sp_martial_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)112' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)112' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_martial_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)112' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)112' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_martial_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_martial_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)111' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)111' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)111' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)111' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_martial_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_ideology_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_ideology"
+					tooltip = "ch_sp_ideology_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_ideology_fig_on"
+					tooltip = "ch_sp_ideology_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)122' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)122' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_ideology_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)122' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)122' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_ideology_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_ideology_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)121' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)121' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)121' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)121' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_ideology_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_prosperity_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_prosperity"
+					tooltip = "ch_sp_prosperity_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_prosperity_fig_on"
+					tooltip = "ch_sp_prosperity_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)132' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)132' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_prosperity_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)132' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)132' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_prosperity_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_prosperity_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)131' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)131' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)131' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)131' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_prosperity_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_sport_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_sport"
+					tooltip = "ch_sp_sport_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_sport_fig_on"
+					tooltip = "ch_sp_sport_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)142' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)142' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_sport_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)142' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)142' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_sport_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_sport_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)141' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)141' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)141' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)141' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_sport_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cinema_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_cinema"
+					tooltip = "ch_sp_cinema_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_cinema_fig_on"
+					tooltip = "ch_sp_cinema_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)152' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)152' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_cinema_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)152' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)152' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cinema_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cinema_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)151' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)151' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)151' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)151' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cinema_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_music"
+					tooltip = "ch_sp_music_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_music_fig_on"
+					tooltip = "ch_sp_music_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)162' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)162' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_music_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)162' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)162' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)161' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)161' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)161' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)161' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_digital_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_digital"
+					tooltip = "ch_sp_digital_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_digital_fig_on"
+					tooltip = "ch_sp_digital_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)172' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)172' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_digital_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)172' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)172' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_digital_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_digital_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)171' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)171' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)171' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)171' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_digital_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_space_state'), '(CFixedPoint)2' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_space"
+					tooltip = "ch_sp_space_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_space_fig_on"
+					tooltip = "ch_sp_space_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 84 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 84 28 }
+							visible = "[Not(GetScriptedGui('ch_sp_has_signature_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)182' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)182' ) ).End )]"
+							tooltip = "[Concatenate( Localize( 'ch_sp_space_sig_tt' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)182' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)182' ) ).End ) ) ) ) )]"
+							text = "ch_sp_btn_signature"
+						}
+						textbox = {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_space_state'), '(CFixedPoint)3' )]"
+							parentanchor = left|vcenter
+							autoresize = yes
+							max_width = 84
+							elide = right
+							align = nobaseline
+							using = ch_fontsize_row
+							text = "ch_sp_sig_status"
+						}
+					}
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[Not(EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_space_state'), '(CFixedPoint)3' ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)181' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)181' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)181' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)181' ) ).End ) ) )]"
+							text = "ch_sp_btn_remove"
+						}
+						ch_action_button = {
+							size = { 96 28 }
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_space_state'), '(CFixedPoint)3' )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)999' ) ).End ) ) )]"
+							text = "ch_sp_btn_end_signature"
+						}
+					}
+				}
+			}
+
+			ch_subheader = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				blockoverride "subheader_text" { text = "je_ch_sp_offer_header" }
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_art_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_art"
+					tooltip = "ch_sp_art_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_art_fig_off"
+					tooltip = "ch_sp_art_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_language_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_language"
+					tooltip = "ch_sp_language_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_language_fig_off"
+					tooltip = "ch_sp_language_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)20' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)20' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cuisine_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_cuisine"
+					tooltip = "ch_sp_cuisine_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_cuisine_fig_off"
+					tooltip = "ch_sp_cuisine_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)30' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)30' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)30' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)30' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_tourism_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_tourism"
+					tooltip = "ch_sp_tourism_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_tourism_fig_off"
+					tooltip = "ch_sp_tourism_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)40' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)40' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_faith_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_faith"
+					tooltip = "ch_sp_faith_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_faith_fig_off"
+					tooltip = "ch_sp_faith_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)50' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)50' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)50' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)50' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_science_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_science"
+					tooltip = "ch_sp_science_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_science_fig_off"
+					tooltip = "ch_sp_science_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)60' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)60' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)60' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)60' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_finance_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_finance"
+					tooltip = "ch_sp_finance_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_finance_fig_off"
+					tooltip = "ch_sp_finance_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)70' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)70' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)70' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)70' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_commerce_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_commerce"
+					tooltip = "ch_sp_commerce_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_commerce_fig_off"
+					tooltip = "ch_sp_commerce_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)80' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)80' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)80' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)80' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_fashion_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_fashion"
+					tooltip = "ch_sp_fashion_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_fashion_fig_off"
+					tooltip = "ch_sp_fashion_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)90' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)90' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)90' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)90' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_industry_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_industry"
+					tooltip = "ch_sp_industry_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_industry_fig_off"
+					tooltip = "ch_sp_industry_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)100' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)100' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)100' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)100' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_martial_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_martial"
+					tooltip = "ch_sp_martial_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_martial_fig_off"
+					tooltip = "ch_sp_martial_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)110' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)110' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)110' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)110' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_ideology_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_ideology"
+					tooltip = "ch_sp_ideology_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_ideology_fig_off"
+					tooltip = "ch_sp_ideology_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)120' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)120' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)120' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)120' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_prosperity_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_prosperity"
+					tooltip = "ch_sp_prosperity_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_prosperity_fig_off"
+					tooltip = "ch_sp_prosperity_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)130' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)130' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)130' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)130' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_sport_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_sport"
+					tooltip = "ch_sp_sport_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_sport_fig_off"
+					tooltip = "ch_sp_sport_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)140' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)140' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)140' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)140' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_cinema_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_cinema"
+					tooltip = "ch_sp_cinema_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_cinema_fig_off"
+					tooltip = "ch_sp_cinema_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)150' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)150' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)150' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)150' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_music"
+					tooltip = "ch_sp_music_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_music_fig_off"
+					tooltip = "ch_sp_music_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)160' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)160' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)160' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)160' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_digital_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_digital"
+					tooltip = "ch_sp_digital_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_digital_fig_off"
+					tooltip = "ch_sp_digital_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)170' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)170' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)170' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)170' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			ch_specialty_row = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_space_state'), '(CFixedPoint)1' )]"
+				blockoverride "specialty_label" {
+					text = "ch_sp_space"
+					tooltip = "ch_sp_space_tt"
+				}
+				blockoverride "specialty_figure" {
+					text = "ch_sp_space_fig_off"
+					tooltip = "ch_sp_space_tt"
+				}
+				blockoverride "specialty_controls" {
+					widget = {
+						size = { 96 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						ch_action_button = {
+							size = { 96 28 }
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)180' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)180' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)180' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)180' ) ).End ) ) )]"
+							text = "ch_sp_btn_choose"
+						}
+					}
+				}
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_sp_recount_note"
+			}
+		}
+	}
+
+	### World Events: the World's Fair, the Olympic Games and the World Cup. Each
+	### has a status line (ch_we_<e>_status: waiting, call open, our bid, the
+	### host), the standing instruction for its call with a button that moves it
+	### on (ch_we_standing_sgui, op 1 to 3), and, while another country is
+	### building for it, a Call a Boycott row (ch_we_boycott_sgui).
+	type te_ch_sec_worldevents = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		ch_section_header = {
+			blockoverride "left_text" {
+				text = "je_ch_widget_worldevents_header"
+				using = elide_fontsize_min
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('ch_worldevents_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('ch_worldevents_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not(GetVariableSystem.Exists('ch_worldevents_closed'))]"
+			}
+		}
+
+		ch_panel = {
+			visible = "[Not(GetVariableSystem.Exists('ch_worldevents_closed'))]"
+
+			textbox = {
+				visible = "[GetScriptedGui('ch_we_pull_shown_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_we_pull_line"
+				tooltip = "je_ch_we_pull_line_tt"
+			}
+
+			textbox = {
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_we_fair_row"
+				tooltip = "je_ch_we_fair_row_tt"
+			}
+			ch_programme_row = {
+				blockoverride "programme_label" {
+					text = "je_ch_we_standing_label"
+					tooltip = "je_ch_we_standing_label_tt"
+				}
+				blockoverride "programme_status" { text = "[Country.GetCustom('ch_we_fair_standing_text')]" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_we_standing_sgui')]"
+
+						ch_action_button = {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							text = "ch_we_btn_change"
+						}
+					}
+				}
+			}
+			ch_programme_row = {
+				visible = "[GetScriptedGui('ch_we_boycott_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				blockoverride "programme_label" {
+					text = "je_ch_we_boycott_label"
+					tooltip = "je_ch_we_boycott_label_tt"
+				}
+				blockoverride "programme_status" { text = "" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+							text = "ch_we_btn_boycott"
+						}
+					}
+				}
+			}
+
+			textbox = {
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_we_games_row"
+				tooltip = "je_ch_we_games_row_tt"
+			}
+			ch_programme_row = {
+				blockoverride "programme_label" {
+					text = "je_ch_we_standing_label"
+					tooltip = "je_ch_we_standing_label_tt"
+				}
+				blockoverride "programme_status" { text = "[Country.GetCustom('ch_we_games_standing_text')]" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_we_standing_sgui')]"
+
+						ch_action_button = {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							text = "ch_we_btn_change"
+						}
+					}
+				}
+			}
+			ch_programme_row = {
+				visible = "[GetScriptedGui('ch_we_boycott_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				blockoverride "programme_label" {
+					text = "je_ch_we_boycott_label"
+					tooltip = "je_ch_we_boycott_label_tt"
+				}
+				blockoverride "programme_status" { text = "" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+							text = "ch_we_btn_boycott"
+						}
+					}
+				}
+			}
+
+			textbox = {
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_we_cup_row"
+				tooltip = "je_ch_we_cup_row_tt"
+			}
+			ch_programme_row = {
+				blockoverride "programme_label" {
+					text = "je_ch_we_standing_label"
+					tooltip = "je_ch_we_standing_label_tt"
+				}
+				blockoverride "programme_status" { text = "[Country.GetCustom('ch_we_cup_standing_text')]" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_we_standing_sgui')]"
+
+						ch_action_button = {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							text = "ch_we_btn_change"
+						}
+					}
+				}
+			}
+			ch_programme_row = {
+				visible = "[GetScriptedGui('ch_we_boycott_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				blockoverride "programme_label" {
+					text = "je_ch_we_boycott_label"
+					tooltip = "je_ch_we_boycott_label_tt"
+				}
+				blockoverride "programme_status" { text = "" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+							text = "ch_we_btn_boycott"
+						}
+					}
+				}
+			}
+		}
+	}
+
 	type te_ch_sec_breakdown = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -2161,6 +4154,14 @@ types cultural_hegemony_widget_types
 				}
 				blockoverride "row_label" { text = "je_ch_widget_bd_mult_label" }
 				blockoverride "row_value" { text = "je_ch_widget_bd_mult_value" }
+			}
+
+			### Specialties: the cuts of the world prizes, added after the
+			### multiplier (cultural_pull_raw). No bar.
+			ch_bar_row = {
+				tooltip = "je_ch_widget_bd_specialties_tt"
+				blockoverride "row_label" { text = "je_ch_widget_bd_specialties_label" }
+				blockoverride "row_value" { text = "je_ch_widget_bd_specialties_value" }
 			}
 
 			### The total under the rule, alone. It always shows.
@@ -2946,6 +4947,9 @@ types cultural_hegemony_widget_types
 
 		te_ch_sec_board = {}
 		te_ch_sec_programmes = {}
+		te_ch_sec_softpower = {}
+		te_ch_sec_specialties = {}
+		te_ch_sec_worldevents = {}
 		te_ch_sec_breakdown = {}
 		te_ch_sec_models = {}
 	}
@@ -3051,6 +5055,9 @@ types cultural_hegemony_widget_types
 				visible = "[GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 
 				te_ch_sec_programmes = {}
+				te_ch_sec_softpower = {}
+				te_ch_sec_specialties = {}
+				te_ch_sec_worldevents = {}
 				te_ch_sec_breakdown = {}
 				te_ch_sec_models = {}
 			}

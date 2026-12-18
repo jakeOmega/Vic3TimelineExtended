@@ -109,7 +109,9 @@ class ArtScopeTest(unittest.TestCase):
         self.assertEqual(on_actions.count("ch_yearly_global_update = yes"), 2)
         effects = read(EFFECTS)
         census = effects[effects.index("\nch_yearly_global_update = {"):]
-        self.assertRegex(census, r"every_country = \{\s*set_variable = \{ name = ch_raw_at_census value = cultural_pull_raw \}")
+        # the sweep counts each country's audience first, then stores its pull
+        self.assertRegex(census, r"(?s)every_country = \{.*?remove_local_variable = ch_aud_sum\s*"
+                                 r"set_variable = \{ name = ch_raw_at_census value = cultural_pull_raw \}")
         self.assertIn("order_by = cultural_pull_raw", census)
         self.assertIn("country_fine_art_production", closure(self.values, "cultural_pull_raw"))
 
