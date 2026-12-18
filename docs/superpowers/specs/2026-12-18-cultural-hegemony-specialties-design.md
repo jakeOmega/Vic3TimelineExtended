@@ -50,18 +50,28 @@ After reading the first draft, the same day:
     finance and commerce could be legitimately just split into those two" (§ 4.3).
 12. **No fine art trade advantage** from the system, "since exports are feeding into cultural hegemony" (§ 9, § 10).
 
+A third round, the same day:
+
+13. **Names.** Two words are fine; it was "thing and thing" that jarred. Martial (not Arms), Prosperity kept, Digital
+    Culture back to two words.
+14. **The interface** needs its own section: "A critical aspect for this is making sure the information is properly
+    conveyed to the player, ideally in a concise and crisp form" (§ 11).
+15. **The largest economy.** "I am a little bit worried about removing the main thing that you had holding the largest
+    economy back ... a 25% increase or decrease is not that much." The worry was right, and § 4.2 is rebuilt around a
+    contested prize for each specialty.
+
 Not chosen, and not in this spec: media-era resets of old pull, fading art and monument pull, bloc-pooled culture,
-backlash against a dominant power, the hypocrisy penalty, network-era blowback and the cultural cold war. Section 11
+backlash against a dominant power, the hypocrisy penalty, network-era blowback and the cultural cold war. Section 12
 says which of them this design leaves room for.
 
 ## 3. The design in one page
 
 - A country fills a few **slots** from a catalog of eighteen **specialties** (Cuisine, Cinema, Science, Finance and so on).
-  A specialty pays by how well the country's economy **fits** it, mostly its share of the world in that field, so
-  different countries are good at different ones and a rich country dominates the few it chooses. Each new medium
-  opens a slot.
-- A small country can instead declare one specialty its **Signature**: one slot, three times the yield, judged on how
-  specialized the country is and not on its size. The panel says plainly when declaring one would lose pull.
+  Each specialty carries a fixed world **prize** of cultural pull, split among the countries that slot it by their
+  share of the world in that field. A rich country takes most of the prize in the few it chooses and none of the
+  rest. Each new medium opens a slot.
+- A small country can instead declare one specialty its **Signature**: one slot, counted as a mid-sized producer whatever
+  its real size, judged on how specialized it is. The panel says plainly when declaring one would lose pull.
 - Cultural pull lands unevenly. **Reach** from one country to another rises with a shared language above all, then
   shared heritage and religion, bloc and subject ties, and a Cultural Institute. The power that presses on a country is
   the one with the most pull *there*, which need not be the world's leader.
@@ -76,9 +86,9 @@ What each pillar answers:
 | Complaint | Answered by |
 |---|---|
 | Nothing to choose between | Slots are scarce against the catalog; Soft Power is scarce against its uses; institutes are scarce against countries |
-| No reason to look again | A new medium opens a slot; fit moves as the economy changes; a focus country changes side; a bid comes up; a rival's reach overtakes yours somewhere |
+| No reason to look again | A new medium opens a slot; a rival moves into our specialty and our cut shrinks, or leaves one open; a focus country changes side; a bid comes up; a rival's reach overtakes yours somewhere |
 | The same play every game | Fit depends on what the country's economy is specialized in |
-| The player always leads | Exports and reach reward being heard abroad, not only being rich; a rich country dominates its six specialties and leaves twelve to others; regional leaders hold their own language sphere |
+| The player always leads | Exports and reach reward being heard abroad, not only being rich; a rich country can win at most six of the eighteen specialty prizes, a third of that pull, however rich it is; regional leaders hold their own language sphere |
 | Nothing to do when small | The Signature, and a regional benchmark a mid-sized power can hold |
 
 ## 4. Specialties and slots
@@ -100,38 +110,58 @@ Six slots against eighteen specialties (designer's call; the owner said "a handf
 keeps its own sources. Repealing the Ministry empties the slots at the next monthly update, as it stops the programs
 today, but establishment (below) is kept.
 
-### 4.2 Fit, establishment and yield
+### 4.2 Prizes, weight and establishment
 
-A slotted specialty pays `yield = fit × establishment`, both from 0 to 1.
+**Why a prize.** The first draft paid each specialty a flat amount by fit, half of it specialization. The owner asked
+that a rich country dominate what it chooses, and the second draft let scale lead. That removed the check on the
+largest economy and did worse: every country has six slots, the richest has the best fit in all six, so specialties
+widened its lead. Slots hold a country back only if what a slot can win is contested. So:
 
-- **Fit** is read from the economy at each cultural recount. **Scale** sets it and **specialization** adjusts it:
-  `fit = scale × (0.75 + 0.5 × specialization)`, so from 0 to 1.25.
-  - *Scale* is the country's share of the world's output in the specialty's field. A tenth of the world or more is
-    full marks.
-  - *Specialization* is a location quotient: the field as a share of the country's own output, against the same share
-    for the world. The world's average scores a half; twice it or more scores 1.
-
-  A rich country with a tenth of the world's output in a field gets full fit there without being specialized in it,
-  and a quarter more if it is. What holds it back is the slots: it dominates six fields and leaves twelve. A small
-  specialized country scores little on scale, and the Signature (§ 4.4) is for it. Specialties with no field of
-  output (Faith, Ideology, Arms) define the two parts in the table's terms.
-- **Foremost.** Among the countries that have a specialty slotted, the one with the largest share of the world in its
-  field is the world's foremost in it and gets a quarter more yield. The picker and the leaderboard's hover name each
-  specialty's foremost country and how far behind we are. Being overtaken is a reason to look again (designer's
-  addition, to give "dominate" a visible form; drop it if it is one thing too many).
+- **Each specialty has a world prize** of 30 raw cultural pull (first guess), the same for all eighteen.
+- **Weight.** A country that slots a specialty has a weight in it, read at each cultural recount:
+  `weight = scale × (0.5 + specialization) × establishment`.
+  - *Scale* is the country's share of the world's output in the specialty's field, uncapped.
+  - *Specialization* is a location quotient from 0 to 1: the field as a share of the country's own output, against
+    the same share for the world. The world's average scores a half (so ×1); twice it or more scores 1 (×1.5); a
+    field the country barely touches scores near 0 (×0.5).
+- **The cut.** A country's pull from a specialty is `prize × weight / total weight` of the countries that slot it. The
+  total counts as at least 0.10, so a lone small producer does not take a whole prize.
+- **Fit**, from 0 to 1, is `weight / 0.10`, capped at 1: a tenth of the world's output at average specialization is
+  full fit. The specialty's own modifier scales with fit, not with the cut, so rivals contest a country's pull and
+  never its perk.
+- **Foremost.** The country with the largest cut of a specialty is the world's foremost in it. It is a title the
+  panel shows, with no bonus of its own; the cut is the reward.
 - **Establishment** is per specialty and per country. It rises while the specialty is slotted, to full in about five
   years, and falls at a third of that speed while it is not. It is never reset, so swapping a specialty out and back
   loses little, and nothing is gained by toggling (the owner's micromanagement default, CLAUDE.md § Design defaults).
 
-At full yield a specialty gives +8 raw cultural pull (first guess: more than two monuments, less than the technology
-term's ceiling) and its own modifier, scaled the same way.
+Worked through, with the leader holding 30% of the world's film output at average specialization:
+
+| Who slots Cinema | The leader's cut | The others' |
+|---|---|---|
+| The leader alone | 30 of 30 | |
+| The leader, a rival with 10% and one with 5% | 20 | 6.7 and 3.3 |
+| Not the leader; powers with 6% and 4% | 0 | 18 and 12 |
+
+What this does:
+
+- **A rich country dominates what it chooses.** It takes most of each prize it enters.
+- **It cannot dominate everything.** Six slots are six prizes of eighteen. However rich the leader, two thirds of the
+  world's specialty pull is out of its reach, and what it does not slot counts for nothing there.
+- **Where to compete is a decision.** A mid-sized power does better in a field the giants ignored than as third in a
+  crowded one, and should look again when a giant moves in or out. That is the reason to reopen the panel.
+- **The size of the check is one number.** The eighteen prizes together (540) against the rest of the world's raw
+  pull set how far specialties level the table. If the leader holds 30% of the rest, specialties pull it toward a
+  third at most, and lower when rivals contest its six. The prize is tuned from the observer run (§ 12).
+
+Specialties with no field of output (Faith, Ideology, Martial) define scale and specialization in the table's terms.
 
 ### 4.3 The catalog
 
 A draft. The final list, each fit's exact inputs and each modifier's figures are settled at build, where the inputs
 can be checked against the goods and buildings the mod has.
 
-| Specialty | Needs | Fit is read from | At full yield, beyond pull |
+| Specialty | Needs | Weight is read from | At full fit, beyond pull |
 |---|---|---|---|
 | Art | | Fine art output | Prestige; Soft Power income |
 | Language | | Literacy, universities, the language's audience abroad (§ 5.1) | Stronger reach to countries that share the language; assimilation; faster lingua franca progress (§ 5.3) |
@@ -143,18 +173,18 @@ can be checked against the goods and buildings the mod has.
 | Commerce | | Trade volume | Soft Power actions cost less in trade partners; reach into them |
 | Fashion | | Luxury clothes, luxury furniture, porcelain | Trade advantage in them; prestige |
 | Industry | | Tools, engines, automobiles and other manufactured exports | Trade advantage in them; company prestige |
-| Arms | | Power projection, wars won in the last generation | Prestige; reach to subjects and allies. The infamy term counts double |
+| Martial | | Power projection, wars won in the last generation | Prestige; reach to subjects and allies. The infamy term counts double |
 | Ideology | | Our political model's share of world culture; legitimacy at home | The model's movement pressure abroad is stronger, and so is the resistance it meets |
 | Prosperity | | The standard-of-living lead, welfare institutions | Mass migration attraction; a heavier benchmark on those who trail |
 | Sport | | Population, standard of living, past hosts | Better odds and medals in the Games and the Cup (§ 8); loyalists |
 | Cinema | Film | Film output | Reach, less dependent on language |
 | Music | Mass Media | Broadcast output | Reach; mass migration attraction |
-| Games | Video Games | Digital asset and digital access output | Reach that ignores half the language gap |
+| Digital Culture | Video Games | Digital asset and digital access output | Reach that ignores half the language gap |
 | Space | The Space Race rule, a first | Space Race firsts | Prestige; military and society research |
 
-Every name is one word (the owner's call). Finance and Commerce are two specialties, since a country can be the
-world's banker without being its trader. Other pairs were one thing under two names and took the plainer one. Games
-could be Networks if it should cover platforms as much as play.
+No name joins two things with "and" (the owner's call; two-word names are fine). Finance and Commerce are two
+specialties, since a country can be the world's banker without being its trader. The other pairs were one thing under
+two names and took the plainer one.
 
 The owner's examples fall out of fit: France slots Art with Language, Italy Cuisine with Tourism, Britain Science
 with Finance.
@@ -163,11 +193,13 @@ with Finance.
 
 A country may declare one slotted specialty its Signature. It then uses that one slot only.
 
-- Its fit is **specialization alone**, from 0 to 1; scale is ignored. A small country that makes one thing well scores
-  full marks.
-- Its yield is multiplied: ×3 while the country's share is under 2%, falling in a straight line to ×1 at 10%. This is a
-  soft cap, not a gate: a large power may declare one, and § 4.5 makes sure it knows it would lose by it.
-- **Dependence.** A niche travels on the leading power's channels. The Signature's yield is scaled by the reach of the
+- **A seat at the table.** Its scale counts as 5% of the world's output in the field where its real share is lower,
+  so its weight rests on specialization: a small country that makes one thing well takes a real cut (22 of 30 alone
+  at full specialization, less against rivals).
+- The stand-in scale applies in full while the country's cultural share is under 2% and falls in a straight line to
+  nothing at 10%, where only real scale counts. This is a soft cap, not a gate: a large power may declare one, and
+  § 4.5 makes sure it knows it would lose by it.
+- **Dependence.** A niche travels on the leading power's channels. The Signature's cut is scaled by the reach of the
   country's benchmark power into it (half at no reach, full at full reach), the country's own benchmark penalty is a
   quarter heavier, and Cultural Protectionism and a Signature exclude each other. The player's choice is whether to
   ride the leader or resist it.
@@ -180,11 +212,11 @@ No choice in this section should be able to do nothing, or do harm, without the 
 - **Declaring a Signature** always shows the comparison: "Specialty pull now: +X from N specialties. With a Signature:
   +Y." When Y is lower the line is red, the button's label becomes "Declare Anyway" and a confirmation repeats the
   figures. The AI never declares one that loses.
-- **An outgrown Signature.** When a country's share has risen until its Signature yields less than its slots would,
+- **An outgrown Signature.** When a country's share has risen until its Signature wins less than its slots would,
   the overview shows an alert, "Signature outgrown", with the same comparison. Nothing is revoked for the player.
-- **A poor fit.** The picker lists candidates by the yield they would give here, each with its fit and the reason for
-  it ("3% of world output; a tenth is full marks"). A candidate under a quarter fit is marked Poor Fit in red, and a
-  slotted specialty that falls under it raises an alert.
+- **A poor fit.** The picker lists candidates by the pull they would win here, each with the reason ("3% of world
+  output; three rivals hold 40%"). A candidate under a quarter fit is marked Poor Fit in red, and a slotted specialty
+  that falls under it raises an alert.
 - **A specialty that can't work**, such as Faith without a state religion or Space with the rule off, is grayed with
   what is missing, not offered at zero.
 
@@ -295,7 +327,7 @@ Three recurring world events, awarded by bid and held four years after the award
   (100, 250 or 500 Soft Power, with a sum of money that grows with GDP). A **standing instruction** in the panel
   (never, modest when affordable, ask me) answers the call without the event, for players who don't want the prompt.
 - **The award.** A weighted draw among bidders. Weight comes from the bid, cultural share, the suited specialties'
-  yield, infrastructure in the host state and relations with the world; it falls with infamy and with having hosted
+  fit, infrastructure in the host state and relations with the world; it falls with infamy and with having hosted
   that event in the last twenty years, so the same country does not host every time. Anyone may bid: a small country's
   bid is a long shot, not a forbidden one.
 - **Losing.** Half the Soft Power and all the money come back.
@@ -307,7 +339,7 @@ Three recurring world events, awarded by bid and held four years after the award
 - **Boycotts.** A country with a truce, a rivalry or a war against the host may Call a Boycott. Countries in its bloc
   and its sphere of reach follow by relations. Each boycotter cuts the host's spike a little and loses a little itself.
 - **Taking part.** Countries that attend the Games or the Cup get a small prestige result from population, standard of
-  living and Sport's yield.
+  living and Sport's fit.
 
 The panel gains a World Events section: the next three events, their hosts or the date of their call, our standing
 instruction, and past hosts.
@@ -343,19 +375,156 @@ little does, the export term needs a floor or a lower bar for full marks.
   specialties are where a country's character comes from (designer's call). Both are balance changes for existing
   leaders.
 - **Events.** The trailing-side events read the benchmark power (§ 5.4). New events are the bid chain's.
-- **Panels.** Overview: Soft Power, and the benchmark power when it is not the leader. New sections: Specialties (the
-  slot row, a picker with each candidate's fit and what it would yield, and § 4.5's warnings), Focus Countries, World Events. Where Our Pull
-  Comes From gains Audience, Specialties and Art Exports rows. Another country's National Info tab shows its
-  specialties, its institutes and our reach into it.
+- **Panels.** § 11.
 - **State.** Slots, establishment, institutes, Soft Power and standing instructions are country variables, so a civil
   war's winner keeps them. The new standing modifiers are declared on the journal entry, as the current ones are.
-- **AI.** Picks the specialties with the best fit, re-picking only when a slot opens or another's fit passes a slotted
-  one by a margin; places institutes by reach gained; bids by a standing weight; declares a Signature under 2% share.
+- **AI.** Picks the specialties with the largest expected cut, re-picking only when a slot opens or another's expected
+  cut passes a slotted one's by a margin; places institutes by reach gained; bids by a standing weight; declares a Signature under 2% share.
 - **Game rule.** All of it sits under the existing Cultural Hegemony rule; no new rule (designer's call).
 - **Player guide.** `11-influence.md` gains Specialties, Reach, Focus Countries, Soft Power and World Events, each a
   system the player works through. The catalog is one table; the bid events go in the events appendix.
 
-## 11. Build order
+## 11. The interface
+
+The design adds four things to watch and a dozen things to decide. It only works if the panel shows, at a glance, what
+needs the player and what each choice would win. This section follows `docs/guides/gui_style_guide.md`; the rule
+numbers are that guide's.
+
+### 11.1 Principles
+
+1. **The panel tells the player when to look.** The whole design rests on choices that are worth revisiting only now
+   and then, so the panel has to say when "now" is. An **Attention** strip under the overview lists what waits, one
+   line each, and is absent when nothing does (§ 11.3).
+2. **Every choice shows its result before it is made**, as a figure: the pull a specialty would win here, our odds at
+   each bid, what an action costs in this country. No choice is made on a description alone.
+3. **One line, one figure, the working on hover** (rules 2 and 3). A row says "Cinema: +20"; its hover gives the five
+   lines that make 20.
+4. **Rivals are flags.** Who else slots a specialty, who is foremost, who a country's benchmark power is, who hosts:
+   each is a flag that names itself on hover and opens the country on click (rule 4).
+5. **Calls to action read live** (rule 5): an empty slot, an open bid, a full Soft Power stock. Weights and cuts are
+   stored at the recount, and their hover says "as of the last recount".
+6. **How it works is on the Help page** (rule 1), under new subheadings: Specialties and Prizes, The Signature, Reach,
+   Soft Power, World Events. The live sections carry no explanatory notes.
+7. **Each coined term is a concept**: Specialty, Prize, Fit, Foremost, Signature, Reach, Benchmark Power, Audience,
+   Soft Power.
+
+### 11.2 The tab, top to bottom
+
+The Hegemony tab of the Society panel and the journal entry keep composing the same section types.
+
+| Section | Starts | Shows |
+|---|---|---|
+| Overview | Always shown | Today's readings, plus three boxes (§ 11.3) |
+| Attention | Shown only when something waits | One line per call to action (§ 11.3) |
+| Specialties | Open | The slot row and, under it, World Specialties (§ 11.4) |
+| Soft Power and Programs | Open | The stock, the actions running, and today's Cultural Programs rows (§ 11.6) |
+| Focus Countries | Open | Our institutes and our sphere (§ 11.5) |
+| World Events | Open | The three events (§ 11.7) |
+| Top Cultural Powers | Open | As today, with each power's specialties as a row of small icons |
+| Where Our Pull Comes From | Open | As today, with new bars: Audience, Specialties (hover: each specialty's cut), and Art as two rows, Production and Exports |
+| Political Models of the World | Open | As today |
+| History | Open | As today |
+
+That is ten sections where there are five. Cultural Programs joins Soft Power so that everything the country spends on
+is in one place (designer's call). If the tab still scrolls too far in game, the fallback is two views behind a
+toggle in the header, Ours (through World Events) and The World (the rest).
+
+### 11.3 The overview and the Attention strip
+
+Three boxes join the overview's grid, each an icon with three short lines (rule 4):
+
+| Box | Lines | Hover |
+|---|---|---|
+| Specialties | Six small slot icons, lit, empty or locked; "+74 pull"; "Foremost in 2" | Each specialty's cut |
+| Soft Power | A bar of the stock against its cap, with next year's income as a pale segment; "212 / 430"; "+12 a month" | Where the income comes from |
+| Benchmark | The benchmark power's flag; "Reach into us: ×1.3"; the penalty | The ties that make the reach. Replaces today's red Benchmark icon, and shows "None" for a country with no benchmark power |
+
+The Attention strip's lines, each a click that opens its section:
+
+| Line | When |
+|---|---|
+| "A specialty slot is empty" | A slot is open and unfilled, including a new one from a medium just researched |
+| "Soft Power is nearly full" | The stock is within six months of its cap |
+| "The Olympic Games are open for bids" | A call is open and the standing instruction is Ask Me |
+| "Signature outgrown" | § 4.5 |
+| "Poor fit: Fashion" | § 4.5 |
+| "Italy has overtaken us in Cuisine" | We lost Foremost at the last recount; cleared at the next |
+| "Our institute in Brazil is closed" | Closed by the host or by war; cleared when the slot is used again |
+| "France is now our benchmark power" | It changed at the last recount |
+
+A new slot, a bid call and a lost Foremost also raise the mod's ordinary notification, so a player who never opens
+the tab still hears of them. Nothing else in the system interrupts.
+
+### 11.4 Specialties
+
+**The slot row.** Six tiles in a row of fixed width. A filled tile shows the specialty's icon, its name beneath, the
+cut as a figure ("+20"), a thin bar of establishment under the icon while it is below full, and a small laurel when we
+are Foremost. An empty tile reads "Choose". A locked tile shows its medium's technology icon, dimmed, and its hover
+says "Opens with Television". The Signature's tile is drawn larger with the other tiles dimmed behind it.
+
+**A filled tile's hover**, one "Label: value" line each (rule 3, the Workshop note on plain tooltips):
+
+- Our share of world film output: 30%
+- Specialization: ×1.0
+- Establishment: 80%
+- Also competing: France, Italy (flags)
+- Prize: 30
+- Our cut: 20
+- Then the specialty's modifier at our fit.
+
+**The picker** opens from a tile, as a popup. It is a table of the eighteen, sorted by the pull each would win here:
+
+| Column | Shows |
+|---|---|
+| Specialty | Icon and name; hover for its modifier at our fit |
+| Our share | A bar of our share of the world in its field, with a thin line at a tenth |
+| Rivals | The flags of the three largest weights among those who slot it, and "+4" for the rest |
+| Would win | The cut we would take at full establishment, and in brackets what we would take today from where our establishment stands |
+| | The Choose button, or Replace when the tile is filled. A specialty that cannot work is grayed with what is missing (rule 6); Poor Fit is a red tag |
+
+Under the table: Declare a Signature, with the comparison line from § 4.5 always shown.
+
+**World Specialties.** A grid of the eighteen icons, three rows of six, each with the flag of its Foremost country
+beneath and ours ringed. Hover one for its top three cuts and how much of the prize is unclaimed. This is the one
+place that shows which fields are crowded and which are open, in the space of a few lines.
+
+### 11.5 Focus Countries and reach
+
+**Our institutes**, a table: the host's flag and name; a reach bar from 0 to 2 with a thin line at 1; the ties as a
+row of small icons, each lit or dimmed (language, heritage, religion, bloc, subject, institute); the host's benchmark
+power as a flag; a status word (Building 60%, Standing, Shared with France); a Close button beside the row. A free
+slot is a row that reads "Institute available" and says on hover where to open one.
+
+**Our sphere**, one line: "We are the benchmark power of 14 countries", with the list on hover, and the change since
+the last recount as an arrow. If the mod's journal map coloring can carry it, a map mode colors each country by its
+benchmark power; that would be the clearest picture of the spheres, and is to be tried at build, not promised.
+
+**On another country.** Its National Info Cultural Hegemony tab gains one block: our reach into it with the ties,
+its benchmark power, the institutes it hosts, and its specialties. Each "Culture: ..." diplomatic action's tooltip
+gives the cost here and why ("150, less a quarter for our institute, ×0.8 for reach").
+
+### 11.6 Soft Power and Programs
+
+The stock as a bar against its cap, with next year's income as a pale segment (rule 5's translucent segment). Under
+it, **Running**: one row per action in force, with its target's flag and the date it ends. Then the actions aimed at
+ourselves or the world (Cultural Renaissance, Rally the Assembly), each with its cost and button. Actions aimed at a
+country are launched from that country and only listed here while they run. "Not enough Soft Power" is said once
+above the rows, not on each (rule 6). Today's Program Funding and program rows follow unchanged.
+
+### 11.7 World Events
+
+Three rows, one per event: its icon; the host's flag and the year, or "Call in 14 months"; our standing instruction
+as a three-way switch (Never, Modest, Ask Me); and, while a call is open, our chance as a bar. Past hosts are on the
+row's hover. The bid event itself lists each tier with its cost and our chance at that tier ("Serious: 250 Soft
+Power, about 18%"), so the choice is between figures.
+
+### 11.8 Art
+
+About thirty placeholders to start (rule 10): eighteen specialty icons, the slot tile's three states, three event
+icons, Soft Power, Foremost's laurel and the six tie icons. They are listed in a `cultural_hegemony_gui_icons.md` when
+the first of them is used.
+
+## 12. Build order
 
 Each slice ships on its own and leaves the system working.
 
@@ -376,18 +545,19 @@ it a fading bonus), backlash (a term in reach that falls as a power's share pass
 (an Audience bonus within a bloc), and the cultural cold war (two benchmark powers of different models contesting the
 same countries, which § 5.4 already produces).
 
-## 12. The designer's calls, for the owner to confirm or change
+## 13. The designer's calls, for the owner to confirm or change
 
 1. Six slots: the Ministry and five media (§ 4.1). Fewer makes the choice sharper; the Television slot is the one to
    drop.
-2. Fit is scale adjusted by specialization, from ×0.75 to ×1.25, and the foremost country in a specialty gets a
-   quarter more (§ 4.2). Scale leading is the owner's; the two figures and Foremost are the designer's.
+2. Each specialty is a contested world prize, split by weight; specialization moves weight from ×0.5 to ×1.5; the
+   modifier follows fit and is not contested; Foremost is a title with no bonus (§ 4.2).
 3. A Signature uses one slot only and excludes Cultural Protectionism (§ 4.4).
 4. The benchmark becomes local to each country (§ 5.4), with the world-leader fallback.
 5. Soft Power is separate from influence, and the programs stay on influence and money (§ 7).
 6. Losing a bid returns half the Soft Power and all the money (§ 8).
 7. The Cultural Hegemony modifier's tourism output and leverage are halved (§ 10).
 8. No new game rule (§ 10).
-9. Names: specialties, Signature, Foremost, Soft Power, benchmark power, Audience, and the catalog's one-word names
-   where the owner did not give one (§ 4.3).
+9. Names: specialties, prize, cut, Signature, Foremost, Soft Power, benchmark power, Audience, and the catalog's
+   names where the owner did not give one (§ 4.3).
 10. A losing Signature stays allowed behind a warning and a confirmation, not grayed out (§ 4.5).
+11. The tab's order, with Cultural Programs folded into one section with the Soft Power actions (§ 11.2).
