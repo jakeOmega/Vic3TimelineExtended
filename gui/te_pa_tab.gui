@@ -485,8 +485,8 @@ types te_pa_tab_types
 	### once and run each month, so a large economy's yearly round of suits,
 	### inquiries and audits runs itself (principle 10). A row an order, 480 x
 	### 30: its name and the setting in force at the left (188), then its
-	### buttons at the right, the setting in force grayed (the mode choice's
-	### "you are here"), own country only and not for an observer; another
+	### buttons at the right, the setting in force marked (te_pa_current_mark,
+	### the mode choice's "you are here"), own country only and not for an observer; another
 	### country's tab shows the words alone. Each button's hover gives why it
 	### is grayed and what it does (te_pa_ord_<x>_btn_tt: IsValidTooltip then
 	### ExecuteTooltip, as the state's actions' hovers are).
@@ -548,6 +548,13 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_off"
 							}
+							te_pa_current_mark = {
+								visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' ) )]"
+								blockoverride "mark_text" {
+									max_width = 84
+									text = "te_pa_ord_btn_off"
+								}
+							}
 						}
 						te_pa_ord_button = {
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_low_sgui')]"
@@ -557,6 +564,13 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_low"
 							}
+							te_pa_current_mark = {
+								visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_low') )]"
+								blockoverride "mark_text" {
+									max_width = 84
+									text = "te_pa_ord_btn_low"
+								}
+							}
 						}
 						te_pa_ord_button = {
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_high_sgui')]"
@@ -565,6 +579,13 @@ types te_pa_tab_types
 							tooltip = "te_pa_ord_suit_high_btn_tt"
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_high"
+							}
+							te_pa_current_mark = {
+								visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_high') )]"
+								blockoverride "mark_text" {
+									max_width = 84
+									text = "te_pa_ord_btn_high"
+								}
 							}
 						}
 					}
@@ -601,6 +622,13 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_off"
 							}
+							te_pa_current_mark = {
+								visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ) )]"
+								blockoverride "mark_text" {
+									max_width = 84
+									text = "te_pa_ord_btn_off"
+								}
+							}
 						}
 						te_pa_ord_button = {
 							datacontext = "[GetScriptedGui('te_pa_ord_watch_on_sgui')]"
@@ -609,6 +637,13 @@ types te_pa_tab_types
 							tooltip = "te_pa_ord_watch_on_btn_tt"
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_on"
+							}
+							te_pa_current_mark = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' )]"
+								blockoverride "mark_text" {
+									max_width = 84
+									text = "te_pa_ord_btn_on"
+								}
 							}
 						}
 					}
@@ -1708,7 +1743,7 @@ types te_pa_tab_types
 				te_pa_view_button = {
 					tooltip = "te_pa_roster_view_compact_tt"
 					blockoverride "view_button" {
-						enabled = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
+						down = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
 						onclick = "[GetVariableSystem.Set( 'te_pa_roster_view', 'compact' )]"
 					}
 					blockoverride "view_button_text" {
@@ -1718,7 +1753,7 @@ types te_pa_tab_types
 				te_pa_view_button = {
 					tooltip = "te_pa_roster_view_expanded_tt"
 					blockoverride "view_button" {
-						enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
+						down = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
 						onclick = "[GetVariableSystem.Set( 'te_pa_roster_view', 'expanded' )]"
 					}
 					blockoverride "view_button_text" {

@@ -7576,7 +7576,9 @@ def _pv_tile(g, pick) -> list:
         f'\t\t\t\tenabled = "[{mine}]"',
         f'\t\t\t\ttooltip = "te_pa_pvgen_{g.id}_tile_tt"',
         f'\t\t\t\tblockoverride "tile_icon" {{ texture = "{pick.icon}" }}',
-        f'\t\t\t\tblockoverride "tile_alpha" {{ alpha = "[Select_float( {held}, \'(float)1\', \'(float)0.45\' )]" }}',
+        # full brightness while held or while we may make it now; dimmed only where it is out of reach (the GUI pass
+        # of 2026-12-18: a dim tile read as disabled, and most of the grid is on offer)
+        f'\t\t\t\tblockoverride "tile_alpha" {{ alpha = "[Select_float( Or( {held}, And( {mine}, {valid_any} ) ), \'(float)1\', \'(float)0.45\' )]" }}',
         f'\t\t\t\tblockoverride "tile_held" {{ visible = "[{held}]" }}',
         # the grant's name in our era, as its popup's buttons give it (the owner, 2026-12-09: "Standing Procurement"
         # on the tile, not the concept's "Procurement Contract")

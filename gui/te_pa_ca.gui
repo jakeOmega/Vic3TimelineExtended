@@ -595,11 +595,17 @@ types te_pa_ca_types
 	### wraps and the row grows to it, as the others' do.
 	type te_pa_ca_switch_row = button {
 		using = clean_button
-		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_ca_switch_tt"
+
+		### The actor whose page is open: the selection's frame, and the row
+		### stays as bright as the others (a click on it changes nothing).
+		icon = {
+			using = highlighted_square_selection
+			visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
+		}
 
 		container = {
 			resizeparent = yes
@@ -1187,6 +1193,13 @@ types te_pa_ca_types
 						blockoverride "action_text" {
 							text = "te_pa_posture_favored_btn"
 						}
+						te_pa_current_mark = {
+							visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+							blockoverride "mark_text" {
+								max_width = 148
+								text = "te_pa_posture_favored_btn"
+							}
+						}
 					}
 					te_rb_act_button = {
 						datacontext = "[GetScriptedGui('te_crim_posture_tolerated_sgui')]"
@@ -1196,6 +1209,13 @@ types te_pa_ca_types
 						blockoverride "action_text" {
 							text = "te_pa_posture_tolerated_btn"
 						}
+						te_pa_current_mark = {
+							visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+							blockoverride "mark_text" {
+								max_width = 148
+								text = "te_pa_posture_tolerated_btn"
+							}
+						}
 					}
 					te_rb_act_button = {
 						datacontext = "[GetScriptedGui('te_crim_posture_restrained_sgui')]"
@@ -1204,6 +1224,13 @@ types te_pa_ca_types
 						tooltip = "te_crim_posture_restrained_btn_tt"
 						blockoverride "action_text" {
 							text = "te_pa_posture_restrained_btn"
+						}
+						te_pa_current_mark = {
+							visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+							blockoverride "mark_text" {
+								max_width = 148
+								text = "te_pa_posture_restrained_btn"
+							}
 						}
 					}
 				}
@@ -1909,6 +1936,13 @@ types te_pa_ca_types
 						using = te_pa_fontsize_row
 						text = "te_pa_posture_favored_btn"
 					}
+					te_pa_current_mark = {
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+						blockoverride "mark_text" {
+							max_width = 148
+							text = "te_pa_posture_favored_btn"
+						}
+					}
 				}
 				button = {
 					using = default_button_action
@@ -1926,6 +1960,13 @@ types te_pa_ca_types
 						using = te_pa_fontsize_row
 						text = "te_pa_posture_tolerated_btn"
 					}
+					te_pa_current_mark = {
+						visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+						blockoverride "mark_text" {
+							max_width = 148
+							text = "te_pa_posture_tolerated_btn"
+						}
+					}
 				}
 				button = {
 					using = default_button_action
@@ -1942,6 +1983,13 @@ types te_pa_ca_types
 						max_width = 148
 						using = te_pa_fontsize_row
 						text = "te_pa_posture_restrained_btn"
+					}
+					te_pa_current_mark = {
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+						blockoverride "mark_text" {
+							max_width = 148
+							text = "te_pa_posture_restrained_btn"
+						}
 					}
 				}
 			}

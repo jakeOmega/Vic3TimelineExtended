@@ -368,6 +368,36 @@ types te_pa_widget_types
 		}
 	}
 
+	### A mode choice's "you are here" (the GUI pass of 2026-12-17: the
+	### setting in force was the one grayed button among lit ones, which read
+	### as the one that can't be had; vanilla lights the value in force, as an
+	### interest group's Powerful / Influential / Marginalized ladder does).
+	### Drawn over the button of the setting in force, which stays disabled
+	### (its scripted GUI's is_valid fails on "already in force") and so
+	### unclickable: the same button pressed (down, the brighter frame),
+	### vanilla's selection frame as a held privilege's tile has it, and the
+	### button's text again, since this covers the button's own. See-through,
+	### so the hover is still the button's (why it is grayed, what it does).
+	### The instance gives its visible (the setting is in force) and, in
+	### "mark_text", the text and its max_width.
+	type te_pa_current_mark = button {
+		using = default_button_action
+		size = { 100% 100% }
+		alwaystransparent = yes
+		down = yes
+
+		icon = {
+			using = highlighted_square_selection
+		}
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			using = te_pa_fontsize_row
+			block "mark_text" {}
+		}
+	}
+
 	### The Domestic Investigation on an actor's page (te_pa_di_sguis.txt): its
 	### line while this actor is under it, then Investigate (or Call Off) and
 	### the two priority steps, two to a row as the state's other actions. The

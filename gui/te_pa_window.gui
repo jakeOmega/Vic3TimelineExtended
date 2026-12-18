@@ -378,11 +378,17 @@ types te_pa_window_types
 	### widget's visible sees the whole chain); its hover reads nothing.
 	type te_pa_actor_switch_row = button {
 		using = clean_button
-		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_aw_switch_tt"
+
+		### The actor whose page is open: the selection's frame, and the row
+		### stays as bright as the others (a click on it changes nothing).
+		icon = {
+			using = highlighted_square_selection
+			visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
+		}
 
 		container = {
 			resizeparent = yes
@@ -500,7 +506,8 @@ types te_pa_window_types
 	### about 215 at 17, so it shrinks toward 15 before it elides), read live
 	### from the record (te_pa_ord_row_exempt); then its two modes as buttons,
 	### Follow Orders and Exempt, 140 each (140 + 4 + 140 = 284, the
-	### posture's three buttons' width), the setting in force grayed, own
+	### posture's three buttons' width), the setting in force marked
+	### (te_pa_current_mark), own
 	### country only and not for an observer. The instance gives the label's
 	### hover and each button's scripted GUI and hover.
 	type te_pa_ord_row = flowcontainer {
@@ -545,6 +552,13 @@ types te_pa_window_types
 						using = te_pa_fontsize_row
 						text = "te_pa_ord_follow_btn"
 					}
+					te_pa_current_mark = {
+						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ) )]"
+						blockoverride "mark_text" {
+							max_width = 132
+							text = "te_pa_ord_follow_btn"
+						}
+					}
 				}
 				button = {
 					using = default_button_action
@@ -560,6 +574,13 @@ types te_pa_window_types
 						max_width = 132
 						using = te_pa_fontsize_row
 						text = "te_pa_ord_exempt_btn"
+					}
+					te_pa_current_mark = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' )]"
+						blockoverride "mark_text" {
+							max_width = 132
+							text = "te_pa_ord_exempt_btn"
+						}
 					}
 				}
 			}
@@ -692,6 +713,13 @@ types te_pa_window_types
 							using = te_pa_fontsize_row
 							text = "te_pa_posture_favored_btn"
 						}
+						te_pa_current_mark = {
+							visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_posture_favored_btn"
+							}
+						}
 					}
 					button = {
 						using = default_button_action
@@ -709,6 +737,13 @@ types te_pa_window_types
 							using = te_pa_fontsize_row
 							text = "te_pa_posture_tolerated_btn"
 						}
+						te_pa_current_mark = {
+							visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_posture_tolerated_btn"
+							}
+						}
 					}
 					button = {
 						using = default_button_action
@@ -725,6 +760,13 @@ types te_pa_window_types
 							max_width = 84
 							using = te_pa_fontsize_row
 							text = "te_pa_posture_restrained_btn"
+						}
+						te_pa_current_mark = {
+							visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_posture_restrained_btn"
+							}
 						}
 					}
 				}

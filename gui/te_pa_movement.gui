@@ -1013,11 +1013,17 @@ types te_pa_movement_types
 	### to it, as the firm's does.
 	type te_pa_ma_switch_row = button {
 		using = clean_button
-		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_ma_switch_tt"
+
+		### The actor whose page is open: the selection's frame, and the row
+		### stays as bright as the others (a click on it changes nothing).
+		icon = {
+			using = highlighted_square_selection
+			visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+		}
 
 		container = {
 			resizeparent = yes
@@ -2552,7 +2558,8 @@ types te_pa_movement_types
 	### Organizations A1b (§ 10.1, § 21.14): the posture's three buttons on
 	### an organization's page, the firms' size (92 each, as the firm's
 	### header has them), under the own-country guard; each sets the posture
-	### by hand (te_pa_osa_posture_<name>_sgui) and greys the one in force.
+	### by hand (te_pa_osa_posture_<name>_sgui) and marks the one in force
+	### (te_pa_current_mark).
 	type te_pa_org_posture_buttons = widget {
 		size = { 480 28 }
 
@@ -2581,6 +2588,13 @@ types te_pa_movement_types
 						using = te_pa_fontsize_row
 						text = "te_pa_posture_favored_btn"
 					}
+					te_pa_current_mark = {
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_favored_btn"
+						}
+					}
 				}
 
 				button = {
@@ -2599,6 +2613,13 @@ types te_pa_movement_types
 						using = te_pa_fontsize_row
 						text = "te_pa_posture_tolerated_btn"
 					}
+					te_pa_current_mark = {
+						visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_tolerated_btn"
+						}
+					}
 				}
 
 				button = {
@@ -2616,6 +2637,13 @@ types te_pa_movement_types
 						max_width = 84
 						using = te_pa_fontsize_row
 						text = "te_pa_posture_restrained_btn"
+					}
+					te_pa_current_mark = {
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_restrained_btn"
+						}
 					}
 				}
 			}
