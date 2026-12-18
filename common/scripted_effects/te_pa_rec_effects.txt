@@ -30,8 +30,9 @@
 #                              row
 # On the firm: te_pa_rec_list (its records, in founding order), te_pa_<h>_rec (the loaded record of kind h), te_pa_<h>_n
 # (its count of kind h, 0 or 1), te_pa_rec_walk (a copy of the list while it is walked, cleared after).
-# On the firm's country: te_pa_rec_rows (its firms' records, the Holdings cards' rows; each record notes the country
-# whose rows hold it, te_pa_rec_rows_of, so the sync scans them only when that changes). Global: te_pa_rec_all (every
+# On the firm's country: te_pa_rec_rows (its firms' records; each record notes the country whose rows hold it,
+# te_pa_rec_rows_of, so the sync scans them only when that changes). Since issue #2383 the Holdings cards' rows are the
+# firm's own te_pa_rec_list, read off the page's firm, and no panel reads the country's list. Global: te_pa_rec_all (every
 # record, for the yearly sweep). te_pa_rec_keep, on the firm or the country, holds a list's entries while the list is
 # rebuilt, cleared after (a record the engine removed leaves a dead entry no effect can name: te_pa_rec_prune).
 #

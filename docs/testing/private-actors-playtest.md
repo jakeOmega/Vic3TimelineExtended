@@ -4278,8 +4278,9 @@ serve; the figures below are read from them (the fixture save of July 1836 and `
      whose basis lapses may still be restored: its firm petitions for investment rights in that state though it is
      over its cap, and the right granted opens no new concession.
 666. **The cost, and the Involvement bound.** Over a decade on the 2020 save, the monthly pulse takes no visibly
-     longer as the concessions grow (the index of concession states, walked by each firm with a concession every
-     quarter and by every country's Abroad refresh, might grow from about 100 states toward 300). Then grep the
+     longer as the concessions grow (the index of concession states might grow from about 100 states toward 300;
+     since issue #2383 a firm's quarter walks its own list of them, and a country's Abroad refresh walks the index
+     once and its firms' lists for the rest). Then grep the
      session's `error.log` for `INTEREST_MAX_INVOLVEMENT`: none. A home now holds many concessions in one region, and
      each quarterly add is held to its share of the room its tier leaves below 10,000 (issue #2171); a line there
      means the shares are not enough, or Back's step met a quarter's adds in the same week.
@@ -7271,3 +7272,25 @@ pressed look on the charts' 1 / 5 / 20 year buttons and the Grand Monuments Full
 11. **Zero halves.** "Policies: +0.20 Grievance a year" where no Favor is earned; "Campaign Money: £1.87B in all"
     while it backs no side of a law being enacted.
 12. **Privatize.** The popup's rows end short of the scrollbar and "£1.25M a level" is whole.
+
+## A firm's own lists (issue #2383; 2026-12-18)
+
+A firm's page and quarter now read lists the firm keeps, where they read its country's or the world's. Nothing a
+player sees should differ; each item is a check that nothing did. Item 1 rests on a GUI read no panel of the mod made
+before (`ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList(...)`: a list read off a scope held in a variable); if
+a card's rows are missing, that read is the first suspect, and the fallback is the lists on the firm's row container.
+
+1. **The cards' rows.** Open the window on a firm with two or more of a kind (towns, foundations or laboratories) and
+   two or more concessions, on a save a quarter or more into this build. Each of the four cards lists a row for each
+   holding, as before: the same rows, figures and hovers, and none of another firm's. `error.log` and `debug.log`
+   hold no line naming `te_pa_rec_list`, `te_pa_ab_mine` or `GetList`.
+2. **An older save.** Load a save from before this build with concessions abroad. The Abroad section's two lists
+   read as they did at once (the first refresh reads the world's index); a quarter on, each firm's page's concessions
+   card lists its concessions (the card is empty until its country's first quarterly refresh), and each concession's
+   strength, Trouble and upkeep moved in that quarter as in any other.
+3. **A concession ends, another opens.** Follow a firm through an expulsion or an abandoned concession and a new
+   opening: the ended one leaves its card and the Abroad list within a quarter, the new one is on both at once (the
+   firm's row count) or at the next refresh (the rows), and its first quarter steps it (its strength rises from 10).
+4. **Frame rate and the pulse.** The window open on the country with the most firms (Byzantium in the 2020 save),
+   on the largest firm's page with every card expanded: no slower than before this build, and the monthly pulse over
+   a decade's run no longer (item 666).

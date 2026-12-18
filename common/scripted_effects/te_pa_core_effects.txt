@@ -4492,18 +4492,20 @@ te_pa_clear_firm = {
 			has_global_variable_list = te_pa_concession_states
 		}
 		save_scope_as = te_pa_cn_firm
-		every_in_global_list = {
-			variable = te_pa_concession_states
-			limit = { te_pa_cn_holds_firm = yes }
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 1 } }
-				te_pa_debug_shc_gone_arm = { N = 1 }
-				set_variable = { name = te_pa_c1_str value = 0 }
+		# Issue #2383: its own index of them where it is whole (te_pa_cn_is_listed), else the world's.
+		if = {
+			limit = { te_pa_cn_is_listed = yes }
+			every_in_list = {
+				variable = te_pa_cn_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_gone_here = yes
 			}
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 2 } }
-				te_pa_debug_shc_gone_arm = { N = 2 }
-				set_variable = { name = te_pa_c2_str value = 0 }
+		}
+		else = {
+			every_in_global_list = {
+				variable = te_pa_concession_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_gone_here = yes
 			}
 		}
 	}
