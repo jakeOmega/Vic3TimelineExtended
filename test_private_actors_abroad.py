@@ -365,7 +365,10 @@ class TiesTest(unittest.TestCase):
         self.assertIn("save_scope_as = te_pa_cn_firm", effect)
         upkeep = block(text(VALUES), "te_pa_cn_upkeep_value")
         self.assertIn("te_pa_retrench_cuts = { STAGE = te_pa_retrench_concession }", upkeep)
-        scale = block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_holdings_scale")
+        # issue #2383: the walk's body is te_pa_cn_scale_here, called from the firm's own index or the world's
+        self.assertEqual(block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_holdings_scale")
+                         .count("te_pa_cn_scale_here = { KEEP = $KEEP$ }"), 2)
+        scale = block(text(EFFECTS), "te_pa_cn_scale_here")
         for n in (1, 2):
             self.assertIn(f"set_variable = {{ name = te_pa_c{n}_str value = {{ value = var:te_pa_c{n}_str multiply = $KEEP$ }} }}",
                           scale)

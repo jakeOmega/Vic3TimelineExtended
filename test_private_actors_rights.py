@@ -209,7 +209,7 @@ class NoBasisTest(unittest.TestCase):
         # the quarter tallies it anew, under the slot's basis this quarter (saved before the tally)
         quarter = block(self.abroad, "te_pa_abroad_firm_quarter")
         self.assertLess(quarter.index("set_variable = { name = te_pa_cn_based_n value = 0 }"),
-                        quarter.index("every_in_global_list"))
+                        quarter.index("variable = te_pa_cn_states"))
         tally = block(self.abroad, "te_pa_cn_tally")
         self.assertRegex(tally, r"limit = \{ scope:te_pa_cn_tally_state = \{ te_pa_cn_has_basis = \{ N = \$N\$ \} \} \}"
                                 r"\s*change_variable = \{ name = te_pa_cn_based_n add = 1 \}")
@@ -235,7 +235,7 @@ class NoBasisTest(unittest.TestCase):
             self.assertIn(needed, limit)
         # the strongest, once the walk is done; staged before it, dropped after
         quarter = block(self.abroad, "te_pa_abroad_firm_quarter")
-        walk = quarter.index("every_in_global_list")
+        walk = quarter.index("variable = te_pa_cn_states")
         self.assertLess(quarter.index("set_variable = { name = te_pa_cn_hask_best value = 0 }"), walk)
         self.assertLess(quarter.index("clear_saved_scope = te_pa_cn_hask_pick"), walk)
         self.assertLess(walk, quarter.index("set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_hask_pick }"))

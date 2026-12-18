@@ -146,7 +146,17 @@ te_pa_retrench_step = {
 		owner = { save_scope_as = te_pa_home }
 		set_variable = { name = te_pa_cn_best value = 1000 }
 		clear_saved_scope = te_pa_cn_weak
+		# Issue #2383: its own index of them where it is whole (te_pa_cn_is_listed), else the world's.
 		if = {
+			limit = { te_pa_cn_is_listed = yes }
+			every_in_list = {
+				variable = te_pa_cn_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_weak_try = { N = 1 }
+				te_pa_cn_weak_try = { N = 2 }
+			}
+		}
+		else_if = {
 			limit = { has_global_variable_list = te_pa_concession_states }
 			every_in_global_list = {
 				variable = te_pa_concession_states
@@ -574,19 +584,21 @@ te_pa_holdings_scale = {
 	# Company scope (Task 8's te_pa_holdings_scale): each of its concessions keeps KEEP of its strength.
 	save_scope_as = te_pa_cn_firm
 	owner = { save_scope_as = te_pa_home }
+	# Issue #2383: its own index of them where it is whole (te_pa_cn_is_listed), else the world's.
 	if = {
+		limit = { te_pa_cn_is_listed = yes }
+		every_in_list = {
+			variable = te_pa_cn_states
+			limit = { te_pa_cn_holds_firm = yes }
+			te_pa_cn_scale_here = { KEEP = $KEEP$ }
+		}
+	}
+	else_if = {
 		limit = { has_global_variable_list = te_pa_concession_states }
 		every_in_global_list = {
 			variable = te_pa_concession_states
 			limit = { te_pa_cn_holds_firm = yes }
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 1 } }
-				set_variable = { name = te_pa_c1_str value = { value = var:te_pa_c1_str multiply = $KEEP$ } }
-			}
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 2 } }
-				set_variable = { name = te_pa_c2_str value = { value = var:te_pa_c2_str multiply = $KEEP$ } }
-			}
+			te_pa_cn_scale_here = { KEEP = $KEEP$ }
 		}
 	}
 	te_pa_holding_scale_one = { H = cartel KEEP = $KEEP$ }

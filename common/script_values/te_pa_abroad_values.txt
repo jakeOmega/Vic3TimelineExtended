@@ -1261,6 +1261,11 @@ te_pa_cn_ref_type = {
 	value = 0
 	scope:te_pa_cn_firm ?= { add = te_pa_v_g_type }
 }
+# The same for the firm the Abroad rows are being made for (scope:te_pa_ab_firm_now; te_pa_ab_out_firm).
+te_pa_ab_ref_type = {
+	value = 0
+	scope:te_pa_ab_firm_now ?= { add = te_pa_v_g_type }
+}
 te_pa_cn_ref_out = {
 	value = 0
 	scope:te_pa_cn_firm ?= { add = te_pa_v_out_good }

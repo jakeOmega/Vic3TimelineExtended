@@ -89,7 +89,23 @@ te_pa_do_works = {
 te_pa_wk_try = {
 	if = {
 		limit = { NOT = { exists = scope:te_pa_wk_s } }
+		# Issue #2383: its own index of its concessions where it is whole (te_pa_cn_is_listed), else the world's.
 		if = {
+			limit = {
+				te_pa_wk_abroad_ok = yes
+				te_pa_cn_is_listed = yes
+			}
+			random_in_list = {
+				variable = te_pa_cn_states
+				limit = {
+					te_pa_wk_cn_here = yes
+					NOT = { owner ?= scope:te_pa_home }
+					te_pa_wk_site_ok = { B = $B$ }
+				}
+				save_scope_as = te_pa_wk_s
+			}
+		}
+		else_if = {
 			limit = {
 				te_pa_wk_abroad_ok = yes
 				has_global_variable_list = te_pa_concession_states
