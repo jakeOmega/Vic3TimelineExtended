@@ -3,7 +3,9 @@
 # The World's Fair (fair), the Olympic Games (games) and the World Cup (cup),
 # awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
 # ============================================================================
-# op 1 the World's Fair, 2 the Olympic Games, 3 the World Cup.
+# op 1 the World's Fair, 2 the Olympic Games, 3 the World Cup. Every block
+# tests `exists = scope:op` before it reads op: the engine also runs is_shown
+# with no saved scope, and an unguarded read logs three errors each time (#2735).
 
 # The standing instruction for an event's call. Each press moves it on: ask
 # (no variable), a modest bid (2), never (1).
@@ -23,45 +25,48 @@ ch_we_standing_sgui = {
 		custom_tooltip = {
 			text = ch_we_standing_cycle_tt
 			if = {
-				limit = { exists = scope:op scope:op = 1 }
+				limit = { exists = scope:op }
 				if = {
-					limit = { NOT = { has_variable = ch_we_fair_standing } }
-					set_variable = { name = ch_we_fair_standing value = 2 }
+					limit = { scope:op = 1 }
+					if = {
+						limit = { NOT = { has_variable = ch_we_fair_standing } }
+						set_variable = { name = ch_we_fair_standing value = 2 }
+					}
+					else_if = {
+						limit = { var:ch_we_fair_standing = 2 }
+						set_variable = { name = ch_we_fair_standing value = 1 }
+					}
+					else = {
+						remove_variable = ch_we_fair_standing
+					}
 				}
 				else_if = {
-					limit = { var:ch_we_fair_standing = 2 }
-					set_variable = { name = ch_we_fair_standing value = 1 }
-				}
-				else = {
-					remove_variable = ch_we_fair_standing
-				}
-			}
-			else_if = {
-				limit = { scope:op = 2 }
-				if = {
-					limit = { NOT = { has_variable = ch_we_games_standing } }
-					set_variable = { name = ch_we_games_standing value = 2 }
-				}
-				else_if = {
-					limit = { var:ch_we_games_standing = 2 }
-					set_variable = { name = ch_we_games_standing value = 1 }
-				}
-				else = {
-					remove_variable = ch_we_games_standing
-				}
-			}
-			else_if = {
-				limit = { scope:op = 3 }
-				if = {
-					limit = { NOT = { has_variable = ch_we_cup_standing } }
-					set_variable = { name = ch_we_cup_standing value = 2 }
+					limit = { scope:op = 2 }
+					if = {
+						limit = { NOT = { has_variable = ch_we_games_standing } }
+						set_variable = { name = ch_we_games_standing value = 2 }
+					}
+					else_if = {
+						limit = { var:ch_we_games_standing = 2 }
+						set_variable = { name = ch_we_games_standing value = 1 }
+					}
+					else = {
+						remove_variable = ch_we_games_standing
+					}
 				}
 				else_if = {
-					limit = { var:ch_we_cup_standing = 2 }
-					set_variable = { name = ch_we_cup_standing value = 1 }
-				}
-				else = {
-					remove_variable = ch_we_cup_standing
+					limit = { scope:op = 3 }
+					if = {
+						limit = { NOT = { has_variable = ch_we_cup_standing } }
+						set_variable = { name = ch_we_cup_standing value = 2 }
+					}
+					else_if = {
+						limit = { var:ch_we_cup_standing = 2 }
+						set_variable = { name = ch_we_cup_standing value = 1 }
+					}
+					else = {
+						remove_variable = ch_we_cup_standing
+					}
 				}
 			}
 		}
@@ -75,8 +80,9 @@ ch_we_boycott_sgui = {
 
 	is_shown = {
 		has_journal_entry = je_cultural_hegemony
+		exists = scope:op
 		trigger_if = {
-			limit = { exists = scope:op scope:op = 1 }
+			limit = { scope:op = 1 }
 			ch_we_has_other_host = { E = fair }
 		}
 		trigger_else_if = {
@@ -97,8 +103,9 @@ ch_we_boycott_sgui = {
 	}
 
 	is_valid = {
+		exists = scope:op
 		trigger_if = {
-			limit = { exists = scope:op scope:op = 1 }
+			limit = { scope:op = 1 }
 			ch_we_can_boycott = { E = fair }
 		}
 		trigger_else_if = {
@@ -116,16 +123,19 @@ ch_we_boycott_sgui = {
 
 	effect = {
 		if = {
-			limit = { exists = scope:op scope:op = 1 }
-			ch_we_boycott = { E = fair }
-		}
-		else_if = {
-			limit = { scope:op = 2 }
-			ch_we_boycott = { E = games }
-		}
-		else_if = {
-			limit = { scope:op = 3 }
-			ch_we_boycott = { E = cup }
+			limit = { exists = scope:op }
+			if = {
+				limit = { scope:op = 1 }
+				ch_we_boycott = { E = fair }
+			}
+			else_if = {
+				limit = { scope:op = 2 }
+				ch_we_boycott = { E = games }
+			}
+			else_if = {
+				limit = { scope:op = 3 }
+				ch_we_boycott = { E = cup }
+			}
 		}
 	}
 }

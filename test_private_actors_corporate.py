@@ -372,7 +372,7 @@ class SelfCheckTest(unittest.TestCase):
 
     def test_it_finds_the_article_by_type_and_party_alone(self):
         limit = self.check[:self.check.index("random_scope_treaty")]
-        self.assertIn("NOT = { has_global_variable = te_pa_sc_cc_done }", limit)
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_ccn_done }", limit)
         self.assertIn("has_type = corporate_concessions", limit)
         self.assertIn("target_country = scope:te_pa_home", limit)
         self.assertNotIn("input_company", limit)
@@ -402,7 +402,7 @@ class SelfCheckTest(unittest.TestCase):
         ok = re.search(r'"TE_SELF_CHECK OK cc_names_firm input=1 named=1 other=0', self.effects)
         self.assertIsNotNone(ok)
         done = block(self.effects, "te_pa_debug_cc_done")
-        self.assertIn("set_global_variable = { name = te_pa_sc_cc_done value = 1 }", done)
+        self.assertIn("set_global_variable = { name = te_pa_sc_ccn_done value = 1 }", done)
         playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
         self.assertIn("| `cc_names_firm`", playtest)
 
