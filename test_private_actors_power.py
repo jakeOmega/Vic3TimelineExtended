@@ -228,13 +228,15 @@ class HeadquartersTest(unittest.TestCase):
             r' \} add = "country_has_building_type_levels\(bt:(\w+)\)" \} \} \}\n\t+'
             r'set_variable = \{ name = te_pa_ho value = \{ value = 0 scope:te_pa_hq = \{ add = '
             r'"num_building_assets_of_type\((\w+)\)" \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hc value = 0 \}\n\t+'
             r'set_variable = \{ name = te_pa_hi value = 0 \}\n\t+set_variable = \{ name = te_pa_hw value = 0 \}\n\t+'
             r'if = \{\n\t+limit = \{ var:te_pa_ho > 0 \}\n\t+'
-            r'set_variable = \{ name = te_pa_hi value = \{ value = 0 every_country = \{ limit = \{ ' + in_market + r' \} ' +
-            owned + r' \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hc value = \{ value = 0 scope:te_pa_home = \{ ' + owned + r' \} \} \}\n\t+'
+            r'set_variable = \{ name = te_pa_hi value = \{ value = var:te_pa_hc every_country = \{ limit = \{ ' + in_market +
+            r' NOT = \{ this = scope:te_pa_home \} \} ' + owned + r' \} \} \}\n\t+'
             r'set_variable = \{ name = te_pa_hw value = \{ value = var:te_pa_hi every_country = \{ limit = \{ NOT = \{ AND = '
             r'\{ ' + in_market + r' \} \} \} ' + owned + r' \} \} \}\n\t+\}\n\t+'
-            r'te_pa_hold_type = \{ HELD = te_pa_hh_(\w+) SUM = te_pa_hs_(\w+) \}')
+            r'te_pa_hold_type = \{ HELD = te_pa_hh_(\w+) SUM = te_pa_hs_(\w+) HOME = te_pa_hf_(\w+) \}')
         cleared = set(re.findall(r"te_pa_drop = \{ VAR = te_pa_hs_(\w+) \}", clear))
         for company, s in self.sectors.items():
             with self.subTest(company=company):

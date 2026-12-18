@@ -1410,7 +1410,8 @@ te_pa_debug_co_bonus = {
 # whose asset count of the firm's types, each held to the country's levels of it (te_pa_gen_held_levels, the read the
 # share and the cut use, #2288), read any (read), and, for the record only, those whose held count passes the
 # company's levels ladder (over: above its rung times te_pa_sc_ladder_top, company_owned_levels, which counts its
-# levels at home; the asset count is worldwide, #2289, so a firm with levels abroad passes it by right), with the
+# levels at home; the asset count is worldwide, taken times the part at home its last turn kept, #2289, so only a
+# firm with levels abroad and no turn since that build passes it by right), with the
 # first such firm's held, home and ladder figures and its share. OK: some headquarters found, some count read.
 # BROKEN names which: hq 0, the quarter does not find the headquarters the turn does; read 0,
 # num_building_assets_of_type reads nothing at the quarter. The fallback for either: the firm's share of all the
