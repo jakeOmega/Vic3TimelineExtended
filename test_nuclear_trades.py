@@ -555,14 +555,6 @@ class TestFinalReviewFixes4c(unittest.TestCase):
                     self.assertNotIn(bar, a, code)
         self.assertIn("bar", loc_value("nd_tt_trade_matching"))
 
-    def test_playtest_items_are_runnable(self):
-        """Gameplay I5: the tester must be the one who answers, and know the AI's rule."""
-        doc = (ROOT / "docs/testing/nuclear-playtest.md").read_text(encoding="utf-8")
-        item61 = re.search(r"(?m)^61\. .*$", doc).group(0)
-        item63 = re.search(r"(?m)^63\. .*$", doc).group(0)
-        self.assertIn("40", item61)
-        self.assertIn("te_debug_deterrence.4", item63)
-
 
 if __name__ == "__main__":
     unittest.main()

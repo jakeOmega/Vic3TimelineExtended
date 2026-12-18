@@ -91,6 +91,38 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "zh": "LGBTQ+人士享有基本的法律保护，例如同性关系不再入罪。然而，对[concept_lgbtq_rights_movement]的保护范围可能有限，也未必得到充分执行。"
  },
+ "law_capture_standard_1": {
+  "en": "Capture Standard I",
+  "zh": "碳捕集标准一级"
+ },
+ "law_capture_standard_1_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Partial Carbon Capture.",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须至少采用部分碳捕集。"
+ },
+ "law_capture_standard_2": {
+  "en": "Capture Standard II",
+  "zh": "碳捕集标准二级"
+ },
+ "law_capture_standard_2_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Carbon Capture and Storage.",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须至少采用碳捕集与封存。"
+ },
+ "law_capture_standard_3": {
+  "en": "Capture Standard III",
+  "zh": "碳捕集标准三级"
+ },
+ "law_capture_standard_3_desc": {
+  "en": "Every eligible coal- or oil-burning source must run Advanced Carbon Capture.",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须采用先进碳捕集。"
+ },
+ "law_capture_standard_none": {
+  "en": "No Capture Standard",
+  "zh": "无碳捕集标准"
+ },
+ "law_capture_standard_none_desc": {
+  "en": "Owners decide for themselves whether their furnaces and boilers capture any of the carbon they burn.",
+  "zh": "业主自行决定其炉窑和锅炉是否捕集所燃烧的碳。"
+ },
  "law_central_bank_independence": {
   "en": "Central Bank Independence",
   "zh": "央行独立"
@@ -1386,6 +1418,14 @@
  "lawgroup_bodily_autonomy_desc": {
   "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
   "zh": "人们可以在多大程度上改变自己身体的样貌，从皮肤和性征到毛发和尾巴。在最极端的情况下，问题在于这种改变能否遗传给子女，使他们生来就是拥有独特身躯的公民。身体能做什么则是另一个问题，由[concept_human_augmentation_system]法律规定。"
+ },
+ "lawgroup_capture_standard": {
+  "en": "Capture Standard",
+  "zh": "碳捕集标准"
+ },
+ "lawgroup_capture_standard_desc": {
+  "en": "How much of their carbon the country's coal- and oil-burning sources must capture. Set from the Mitigation Policies of the Global Warming journal entry.",
+  "zh": "国内燃煤和燃油排放源必须捕集多少所排放的碳。可在全球变暖日志条目的缓解政策中设定。"
  },
  "lawgroup_criminal_justice": {
   "en": "Criminal Justice",

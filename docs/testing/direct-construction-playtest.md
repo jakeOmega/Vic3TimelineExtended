@@ -209,21 +209,9 @@ earlier session). In the whole run, sampled every two seconds, the contents of `
 `logs/` and `mod/`, found `free_market_construction` in no other file. The variant below, which edits the file by
 hand, was not run.
 
-**A further check for the other direction**, about five minutes, if the owner wants it, on a build that still has the
-line (as above). Start a game from a lobby set to Enabled and save it. Start a game from a lobby set to Disabled and quit to the main menu. Then load the Enabled
-save from the main menu. Base Construction +5 listed there reads the gain direction at a main-menu load. Its last
-lobby is Disabled, as `presets.txt` was before this run, but compare the file with the copy all the same.
-
 After the run `presets.txt` was copied back from the copy taken at step 0, and `cmp` found the two byte-identical
 (sha256 `e0b4a91a…`). `te1767` was deleted, and the `save games/` listing (name, size, time) matched the one taken
 before the run; the autosaves matched their copies byte for byte. The Continue pointer was left naming `te1767`.
-
-**A further variant, to prove (1)**, if the owner wants it: with the game closed, copy
-`presets.txt` aside, change only the `free_market_construction_*` entry of `LastAppliedRules` by hand to the other
-setting, launch, load `te1767` from the main menu, read the tooltip, then put the copy back. Base Construction
-following the edit proves the file is the source. It is a write to the owner's own settings file, which the harness
-never makes; the risk is a mistake in the edit (what the game does with an entry it cannot read is not known), which
-putting the copy back undoes.
 
 ## Retooling, read live (2026-12-08)
 
@@ -257,15 +245,6 @@ that day (it multiplied nothing); the setting waives it now, from the script alo
 
 The harness reads values and takes screenshots; these need a player.
 
-1. **Queue a site from the lens.** Direct game: production lens, Development, Construction Site, click a state. The
-   level queues and builds; the state's site shows it. A state of a country without Urbanization can't take one.
-2. **Two texts changed and not yet seen in the game.** The Disabled setting's description in the Game Rules window
-   ends with "If the rule is changed in a running game, sectors and sites are converted within a day", whole inside
-   its four lines (`test_game_rule_desc_length.py`), where it used to tell the player to build from the state view. The
-   construction panel's Direct Construction intro says the sites are built "from the Development tab of the
-   Production Lens or from a state's view". A raw `$key$` or `[concept…]` in either is a splice that did not resolve.
-3. **The modifier a player sees.** The country's modifier list shows Base Construction (+10 construction), and the
-   Nation tab's Economy section has a Construction row whose hover lists it. Neither appears in a market game.
 4. **A market game switched to Disabled, as its player.** The day after: the construction panel shows the Direct
    Construction section, each state that had a Construction Sector has a Construction Site of the same level on the
    same tier, and the capital's site hires within a week. Construction Cost Scaling shows as Construction Goods
@@ -274,31 +253,8 @@ The harness reads values and takes screenshots; these need a player.
    one country's event, and until 2026-11-13 it set every country's modifier there, where the multiplier reads that
    one country; it now goes through a hidden event for each country (`te_construction_market_recalc_events.4`).
    Not run in the game.
-5. **Back to the market.** The sectors return at the same level and tier, owned by the government. On the way to
-   Disabled the opposite holds: a sector's levels become government Construction Site levels whoever owned them
-   (investors, a company, a foreign owner), with no payment. The runs here were AI games of three months, and who owned their
-   sectors was not read, so what a private owner loses in a late game has not been seen. Whether that needs a
-   compensation pass is the owner's call. The way back makes government-owned sectors, so a switch to Disabled and
-   back leaves every sector the government's, with its dividends (#1764; the player guide says so). The government
-   purchase starts at 0 for a player, as in a new market game: set it in the panel. Watch the construction price for
-   a year: the sites a direct game built beyond its sectors' old levels come back as extra supply.
-6. **A game that was already switched before the fix, with site levels its player built since.** After the first day
-   on this build: each state's site is its old sector's level plus the levels built on top of the market's own one.
-7. **A sector whose owner has no Urbanization, at a switch to Disabled.** The conversion removes the sector and makes
-   the site without testing the technology (the way back does test it). If `create_building` honours the site's
-   `possible`, which needs Urbanization in a direct game, those levels are lost and the switch's self-check reads
-   BROKEN with `sites` under `expected`. A sector can only reach such an owner by conquest. Not seen.
-8. **A late game.** A state with more than 200 sector levels becomes a 200-level site (the cap of
-   `te_construction_market_build_specified_level`), and a site of more than 100 levels becomes a 100-level sector on
-   the way back (`extended_timeline_build_specified_building_level`). Say so if a real game gets there.
 9. **Multiplayer.** Not run. Base Construction no longer depends on each machine's last lobby, which under the old
    line could have differed between host and client.
-10. **The base game's Base Construction Capacity rule, cut to one setting (#1768).** The copy won: the harness run of
-   2026-11-13 logged `Duplicated key free_construction will not be created from file:
-   common/game_rules/00_game_rules.txt:42`, and `has_game_rule = free_construction_scaled_player_exemption` read yes.
-   Still to see: in a New Game lobby the card reads No Effect, its arrows offer nothing else, and the text naming
-   Free Market Construction fits its four lines. And a save made under Scaled (All) or Maximum, if one exists: what
-   its rules screen shows.
 11. **The rule changed in the lobby, then a new game (2026-12-05).** Main menu, New Game, Game Rules: set Free
    Market Construction to Disabled when it was Enabled, start any country, and stay paused on the first day. Every
    factory, mine, port and railway should show no Construction among its inputs, and Construction should show no
@@ -309,8 +265,3 @@ The harness reads values and takes screenshots; these need a player.
    Disabled starts right without the fix (1,444 buildings on No Maintenance at `on_game_started_after_lobby`), and in
    a 1900 market game switched to Disabled the switch moved 3,318 of 3,483 buildings and left only the 165 still being
    built (`scripting_best_practices.md` § "A Rule's PM Flags Move a Building Only at the Weekly Tick").
-12. **The switch-all button on a uniform row (2026-12-05).** Direct game, two site tiers researched, every
-   Construction Site on the same tier: the construction panel's tier icon has its button and badge, and its menu
-   offers the other tier; picking it moves every site. Seen in the harness on a new French game (Iron-Frame to
-   Wooden, construction 21.0 to 15.3 a week). Not yet seen: the same button in the Buildings panel and the Building
-   Registry (Construction Site row, and the Deep-Sea Mine's, `global-commons-playtest.md` item 8).

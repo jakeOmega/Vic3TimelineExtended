@@ -362,7 +362,6 @@
  "Patronage Appointments": "Назначения по протекции",
  "Procurement Contract": "Государственный контракт",
  "Legal Recognition": "Правовое признание",
- "Targeted Throttling": "Точечное ограничение",
  "State Media Access": "Доступ к государственным СМИ",
  "Cartel Rent Levy": "Сбор с картельной ренты",
  "Compulsory IP Licensing": "Принудительное лицензирование интеллектуальной собственности",
@@ -385,5 +384,11 @@
  "Fiscal Share": "Доля бюджета",
  "Jurisdictional Autonomy": "Юрисдикционная автономия",
  "Policy Alignment": "Согласование политики",
- "Regional Audit": "Региональный аудит"
+ "Regional Audit": "Региональный аудит",
+ "Capture Standard": "Норматив улавливания",
+ "Development Grants": "Гранты на развитие",
+ "State Golden Share": "Золотая акция государства",
+ "Internal Market Preemption": "Приоритет внутреннего рынка",
+ "Political Neutrality Clause": "Оговорка о политическом нейтралитете",
+ "Media Blackout": "Информационная блокада"
 }
