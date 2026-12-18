@@ -3113,6 +3113,8 @@ ROUTES: dict[str, Route] = {
     "state-region": Route("_state_region", ("rest",)),
     # Who owns each state at game start (#901)
     "state-history": Route("_state_history", ("rest", "params")),
+    # State traits after the mod's INJECTs, and the regions carrying each (#2487)
+    "state-traits": Route("_state_traits", ("rest", "params")),
     # Each tag's starting laws, technologies and setup (#1628)
     "country-history": Route("_country_history", ("rest", "params")),
     # The engine defines, vanilla's value beside the mod's (#1879)
@@ -3439,6 +3441,7 @@ class ModStateHandler(
                 {"path": "/parties/<key?>?desc=<desc>", "desc": "Party types (mod ∪ vanilla, #1164): source vanilla|mod|both, defining files, the file whose join_weight the merged party carries (an injected join_weight replaces the field), and join_weight_terms, the desc of each term in source order (a desc-less term as `value = 0` / `if = {...}`). ?desc= keeps the parties naming it; /<key> adds per-term detail. Merged AST: /raw/Parties/<key>."},
                 {"path": "/strategic-regions/<name?>", "desc": "Strategic regions (mod ∪ vanilla, #917): the state regions each holds. /state-region/<STATE_X> is the inverse."},
                 {"path": "/state-region/<STATE_X>", "desc": "The strategic region a state region is in (#917)."},
+                {"path": "/state-traits/<trait?>?modifier=<name>", "desc": "A state trait after the mod's INJECTs and REPLACEs (#2487): its merged modifier, its technology_modifier blocks, vanilla's modifier when the mod changed it, and the state regions that carry it. ?modifier= lists every trait whose modifier, or a technology_modifier, carries that field, with the value. Works from vanilla_parsed/ with no game install."},
                 {"path": "/state-history/<STATE_X?>?country=<TAG>&provinces=true", "desc": "Who owns each state on the start date (#901): one part per owning country, with its province count and the hubs (city, port, farm, mine, wood) it holds, plus homelands and claims. ?country= lists what a tag starts with. Works from vanilla_parsed/ with no game install."},
                 {"path": "/country-history/<TAG?>", "desc": "What a country starts with (#1628), from vanilla common/history/countries: its laws, technologies, starting-technology tier and other scripted effects, tax level and taxed goods, institutions, ruling interest groups, journal entries, its `if` blocks (limit and effects as written) and every other effect as written. Bare: counts and the tags. The mod's GLOBAL history files (extra_history.txt) run after and are named, not folded in. Works from vanilla_parsed/ with no game install."},
                 {"path": "/defines/<namespace?>/<name?>", "desc": "The engine defines (#1879): vanilla's value of NAMESPACE.NAME beside the mod's (common/defines) and the file that sets it; with a namespace alone, all of its leaves; bare, the namespaces with counts. Values are the tokens as written. Works from vanilla_parsed/defines.json with no game install."},
