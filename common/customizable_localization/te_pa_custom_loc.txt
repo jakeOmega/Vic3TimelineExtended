@@ -416,6 +416,10 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_120
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 122 }
+		localization_key = te_pa_ledger_verb_122
+	}
+	text = {
 		trigger = { var:te_pa_l_verb ?= 121 }
 		localization_key = te_pa_ledger_verb_121
 	}
@@ -466,6 +470,18 @@ te_pa_ledger_line = {
 	text = {
 		trigger = { var:te_pa_l_verb ?= 134 }
 		localization_key = te_pa_ledger_verb_134
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 135 }
+		localization_key = te_pa_ledger_verb_135
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 136 }
+		localization_key = te_pa_ledger_verb_136
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 137 }
+		localization_key = te_pa_ledger_verb_137
 	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 140 }
@@ -739,6 +755,32 @@ te_pa_ledger_line = {
 	text = {
 		trigger = { var:te_pa_l_verb ?= 257 }
 		localization_key = te_pa_ledger_verb_257
+	}
+	# Directed Privatization (te_pa_pz_effects.txt): bought at the market rate, at a discount, granted.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 260 }
+		localization_key = te_pa_ledger_verb_260
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 261 }
+		localization_key = te_pa_ledger_verb_261
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 262 }
+		localization_key = te_pa_ledger_verb_262
+	}
+	# Build Works (te_pa_wk_effects.txt): the works begin, the level stands, the works stop.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 263 }
+		localization_key = te_pa_ledger_verb_263
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 264 }
+		localization_key = te_pa_ledger_verb_264
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 265 }
+		localization_key = te_pa_ledger_verb_265
 	}
 	# A movement actor's own lines (the chassis design § 7.6; te_pa_ledger_effects.txt lists them), written after the
 	# movement's name: 340-342 its host's (S4's attach and suspend), 343 and 344 its turn's (te_pa_ma_turn).
@@ -1102,6 +1144,79 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 443 }
 		localization_key = te_pa_ledger_verb_443
 	}
+	# Organizations D: the Reform league's Boycott of a firm spending against its Demand, and its tax strike in the capital.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 444 }
+		localization_key = te_pa_ledger_verb_444
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 445 }
+		localization_key = te_pa_ledger_verb_445
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 446 }
+		localization_key = te_pa_ledger_verb_446
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 447 }
+		localization_key = te_pa_ledger_verb_447
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 448 }
+		localization_key = te_pa_ledger_verb_448
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 454 }
+		localization_key = te_pa_ledger_verb_454
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 455 }
+		localization_key = te_pa_ledger_verb_455
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 456 }
+		localization_key = te_pa_ledger_verb_456
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 457 }
+		localization_key = te_pa_ledger_verb_457
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 458 }
+		localization_key = te_pa_ledger_verb_458
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 459 }
+		localization_key = te_pa_ledger_verb_459
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 475 }
+		localization_key = te_pa_ledger_verb_475
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 476 }
+		localization_key = te_pa_ledger_verb_476
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 477 }
+		localization_key = te_pa_ledger_verb_477
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 478 }
+		localization_key = te_pa_ledger_verb_478
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 479 }
+		localization_key = te_pa_ledger_verb_479
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 449 }
+		localization_key = te_pa_ledger_verb_449
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 494 }
+		localization_key = te_pa_ledger_verb_494
+	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 450 }
 		localization_key = te_pa_ledger_verb_450
@@ -1183,6 +1298,1051 @@ te_pa_ledger_line = {
 	text = {
 		trigger = { var:te_pa_l_verb ?= 474 }
 		localization_key = te_pa_ledger_verb_474
+	}
+	# The privileges spec (te_pa_pv_effects.txt, 480-489): a champion named, revoked, ended by law or by the save's
+	# migration, and a charter revoked.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 480 }
+		localization_key = te_pa_ledger_verb_480
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 481 }
+		localization_key = te_pa_ledger_verb_481
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 482 }
+		localization_key = te_pa_ledger_verb_482
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 483 }
+		localization_key = te_pa_ledger_verb_483
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 484 }
+		localization_key = te_pa_ledger_verb_484
+	}
+	# The privileges spec's package 2 (485-493): a council seat, a procurement contract and patronage given, revoked
+	# and ended by a law (patronage also by a ban).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 485 }
+		localization_key = te_pa_ledger_verb_485
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 486 }
+		localization_key = te_pa_ledger_verb_486
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 487 }
+		localization_key = te_pa_ledger_verb_487
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 488 }
+		localization_key = te_pa_ledger_verb_488
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 489 }
+		localization_key = te_pa_ledger_verb_489
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 490 }
+		localization_key = te_pa_ledger_verb_490
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 491 }
+		localization_key = te_pa_ledger_verb_491
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 492 }
+		localization_key = te_pa_ledger_verb_492
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 493 }
+		localization_key = te_pa_ledger_verb_493
+	}
+	# The privileges spec's package 3 (500-517): Special Oversight imposed by agreement or against its will, lifted,
+	# enforced and lapsed (a firm's 500-504, an organization's 510-514), a Golden Share the same (505-509), a covert
+	# oversight exposed (515), a Golden Share ended by the economic law (516) and an organization's oversight by its
+	# ban (517).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 500 }
+		localization_key = te_pa_ledger_verb_500
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 501 }
+		localization_key = te_pa_ledger_verb_501
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 502 }
+		localization_key = te_pa_ledger_verb_502
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 503 }
+		localization_key = te_pa_ledger_verb_503
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 504 }
+		localization_key = te_pa_ledger_verb_504
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 505 }
+		localization_key = te_pa_ledger_verb_505
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 506 }
+		localization_key = te_pa_ledger_verb_506
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 507 }
+		localization_key = te_pa_ledger_verb_507
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 508 }
+		localization_key = te_pa_ledger_verb_508
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 509 }
+		localization_key = te_pa_ledger_verb_509
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 510 }
+		localization_key = te_pa_ledger_verb_510
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 511 }
+		localization_key = te_pa_ledger_verb_511
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 512 }
+		localization_key = te_pa_ledger_verb_512
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 513 }
+		localization_key = te_pa_ledger_verb_513
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 514 }
+		localization_key = te_pa_ledger_verb_514
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 515 }
+		localization_key = te_pa_ledger_verb_515
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 516 }
+		localization_key = te_pa_ledger_verb_516
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 517 }
+		localization_key = te_pa_ledger_verb_517
+	}
+	# The privileges spec's package 4 (520-532): Compulsory IP Licensing imposed by agreement or against its will,
+	# lifted, enforced and lapsed (520-524) and ended by the law or the laboratory's loss (525); State Media Access given
+	# and revoked (526, 527) and Throttling imposed and lifted (529, 530), each ended by the ban (528, 532); a covert
+	# throttling exposed (531).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 520 }
+		localization_key = te_pa_ledger_verb_520
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 521 }
+		localization_key = te_pa_ledger_verb_521
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 522 }
+		localization_key = te_pa_ledger_verb_522
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 523 }
+		localization_key = te_pa_ledger_verb_523
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 524 }
+		localization_key = te_pa_ledger_verb_524
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 525 }
+		localization_key = te_pa_ledger_verb_525
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 526 }
+		localization_key = te_pa_ledger_verb_526
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 527 }
+		localization_key = te_pa_ledger_verb_527
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 528 }
+		localization_key = te_pa_ledger_verb_528
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 529 }
+		localization_key = te_pa_ledger_verb_529
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 530 }
+		localization_key = te_pa_ledger_verb_530
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 531 }
+		localization_key = te_pa_ledger_verb_531
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 532 }
+		localization_key = te_pa_ledger_verb_532
+	}
+	# The privileges spec's package 5 (540, 541): counter-polarization, on the rival's line when the rival is an
+	# organization (540) and else on the overmighty organization's (541), the other named by te_pa_l_rival.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 540 }
+		localization_key = te_pa_ledger_verb_540
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 541 }
+		localization_key = te_pa_ledger_verb_541
+	}
+	# The firm privileges of 2026-12-08 (550-562): self-governance, the charter abroad (556 its old charter, a firm that
+	# owns a country), the tax exemption and limited liability, each given, revoked and ended.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 550 }
+		localization_key = te_pa_ledger_verb_550
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 551 }
+		localization_key = te_pa_ledger_verb_551
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 552 }
+		localization_key = te_pa_ledger_verb_552
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 553 }
+		localization_key = te_pa_ledger_verb_553
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 554 }
+		localization_key = te_pa_ledger_verb_554
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 555 }
+		localization_key = te_pa_ledger_verb_555
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 556 }
+		localization_key = te_pa_ledger_verb_556
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 557 }
+		localization_key = te_pa_ledger_verb_557
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 558 }
+		localization_key = te_pa_ledger_verb_558
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 559 }
+		localization_key = te_pa_ledger_verb_559
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 560 }
+		localization_key = te_pa_ledger_verb_560
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 561 }
+		localization_key = te_pa_ledger_verb_561
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 562 }
+		localization_key = te_pa_ledger_verb_562
+	}
+	# The firm liabilities of 2026-12-08 (563-582): screening, a utility designation and a labor consent decree, each
+	# agreed, imposed, lifted, enforced and let lapse (573 and 579 their ends by a gate), the political bar imposed
+	# and lifted, and a harsh town made mild under a decree.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 563 }
+		localization_key = te_pa_ledger_verb_563
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 564 }
+		localization_key = te_pa_ledger_verb_564
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 565 }
+		localization_key = te_pa_ledger_verb_565
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 566 }
+		localization_key = te_pa_ledger_verb_566
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 567 }
+		localization_key = te_pa_ledger_verb_567
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 568 }
+		localization_key = te_pa_ledger_verb_568
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 569 }
+		localization_key = te_pa_ledger_verb_569
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 570 }
+		localization_key = te_pa_ledger_verb_570
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 571 }
+		localization_key = te_pa_ledger_verb_571
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 572 }
+		localization_key = te_pa_ledger_verb_572
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 573 }
+		localization_key = te_pa_ledger_verb_573
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 574 }
+		localization_key = te_pa_ledger_verb_574
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 575 }
+		localization_key = te_pa_ledger_verb_575
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 576 }
+		localization_key = te_pa_ledger_verb_576
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 577 }
+		localization_key = te_pa_ledger_verb_577
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 578 }
+		localization_key = te_pa_ledger_verb_578
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 579 }
+		localization_key = te_pa_ledger_verb_579
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 580 }
+		localization_key = te_pa_ledger_verb_580
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 581 }
+		localization_key = te_pa_ledger_verb_581
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 582 }
+		localization_key = te_pa_ledger_verb_582
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 583 }
+		localization_key = te_pa_ledger_verb_583
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 584 }
+		localization_key = te_pa_ledger_verb_584
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 585 }
+		localization_key = te_pa_ledger_verb_585
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 586 }
+		localization_key = te_pa_ledger_verb_586
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 587 }
+		localization_key = te_pa_ledger_verb_587
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 588 }
+		localization_key = te_pa_ledger_verb_588
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 589 }
+		localization_key = te_pa_ledger_verb_589
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 590 }
+		localization_key = te_pa_ledger_verb_590
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 591 }
+		localization_key = te_pa_ledger_verb_591
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 592 }
+		localization_key = te_pa_ledger_verb_592
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 593 }
+		localization_key = te_pa_ledger_verb_593
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 594 }
+		localization_key = te_pa_ledger_verb_594
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 595 }
+		localization_key = te_pa_ledger_verb_595
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 596 }
+		localization_key = te_pa_ledger_verb_596
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 597 }
+		localization_key = te_pa_ledger_verb_597
+	}
+	# The organization liabilities of 2026-12-09 (598-617): the office ban and the street's restrictions imposed, lifted
+	# and ended by a ban, the freeze imposed and lifted, the injunction and the covenant each agreed, imposed, lifted,
+	# enforced, let lapse and ended by a ban.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 598 }
+		localization_key = te_pa_ledger_verb_598
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 599 }
+		localization_key = te_pa_ledger_verb_599
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 600 }
+		localization_key = te_pa_ledger_verb_600
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 601 }
+		localization_key = te_pa_ledger_verb_601
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 602 }
+		localization_key = te_pa_ledger_verb_602
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 603 }
+		localization_key = te_pa_ledger_verb_603
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 604 }
+		localization_key = te_pa_ledger_verb_604
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 605 }
+		localization_key = te_pa_ledger_verb_605
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 606 }
+		localization_key = te_pa_ledger_verb_606
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 607 }
+		localization_key = te_pa_ledger_verb_607
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 608 }
+		localization_key = te_pa_ledger_verb_608
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 609 }
+		localization_key = te_pa_ledger_verb_609
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 610 }
+		localization_key = te_pa_ledger_verb_610
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 611 }
+		localization_key = te_pa_ledger_verb_611
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 612 }
+		localization_key = te_pa_ledger_verb_612
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 613 }
+		localization_key = te_pa_ledger_verb_613
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 614 }
+		localization_key = te_pa_ledger_verb_614
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 615 }
+		localization_key = te_pa_ledger_verb_615
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 616 }
+		localization_key = te_pa_ledger_verb_616
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 617 }
+		localization_key = te_pa_ledger_verb_617
+	}
+	# Phase 1's container host (700-719, te_pa_ca_effects.txt): a container actor established and dissolved.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 700 }
+		localization_key = te_pa_ledger_verb_700
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 701 }
+		localization_key = te_pa_ledger_verb_701
+	}
+	# Phase 2's Regional Blocs, slice a (te_rb_effects.txt).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 720 }
+		localization_key = te_pa_ledger_verb_720
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 721 }
+		localization_key = te_pa_ledger_verb_721
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 722 }
+		localization_key = te_pa_ledger_verb_722
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 723 }
+		localization_key = te_pa_ledger_verb_723
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 724 }
+		localization_key = te_pa_ledger_verb_724
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 725 }
+		localization_key = te_pa_ledger_verb_725
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 726 }
+		localization_key = te_pa_ledger_verb_726
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 727 }
+		localization_key = te_pa_ledger_verb_727
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 728 }
+		localization_key = te_pa_ledger_verb_728
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 729 }
+		localization_key = te_pa_ledger_verb_729
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 730 }
+		localization_key = te_pa_ledger_verb_730
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 731 }
+		localization_key = te_pa_ledger_verb_731
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 732 }
+		localization_key = te_pa_ledger_verb_732
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 733 }
+		localization_key = te_pa_ledger_verb_733
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 734 }
+		localization_key = te_pa_ledger_verb_734
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 741 }
+		localization_key = te_pa_ledger_verb_741
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 760 }
+		localization_key = te_pa_ledger_verb_760
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 761 }
+		localization_key = te_pa_ledger_verb_761
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 762 }
+		localization_key = te_pa_ledger_verb_762
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 763 }
+		localization_key = te_pa_ledger_verb_763
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 764 }
+		localization_key = te_pa_ledger_verb_764
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 765 }
+		localization_key = te_pa_ledger_verb_765
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 766 }
+		localization_key = te_pa_ledger_verb_766
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 767 }
+		localization_key = te_pa_ledger_verb_767
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 768 }
+		localization_key = te_pa_ledger_verb_768
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 769 }
+		localization_key = te_pa_ledger_verb_769
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 770 }
+		localization_key = te_pa_ledger_verb_770
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 773 }
+		localization_key = te_pa_ledger_verb_773
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 774 }
+		localization_key = te_pa_ledger_verb_774
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 775 }
+		localization_key = te_pa_ledger_verb_775
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 776 }
+		localization_key = te_pa_ledger_verb_776
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 777 }
+		localization_key = te_pa_ledger_verb_777
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 778 }
+		localization_key = te_pa_ledger_verb_778
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 779 }
+		localization_key = te_pa_ledger_verb_779
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 780 }
+		localization_key = te_pa_ledger_verb_780
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 800 }
+		localization_key = te_pa_ledger_verb_800
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 801 }
+		localization_key = te_pa_ledger_verb_801
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 802 }
+		localization_key = te_pa_ledger_verb_802
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 803 }
+		localization_key = te_pa_ledger_verb_803
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 804 }
+		localization_key = te_pa_ledger_verb_804
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 805 }
+		localization_key = te_pa_ledger_verb_805
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 806 }
+		localization_key = te_pa_ledger_verb_806
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 830 }
+		localization_key = te_pa_ledger_verb_830
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 831 }
+		localization_key = te_pa_ledger_verb_831
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 832 }
+		localization_key = te_pa_ledger_verb_832
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 833 }
+		localization_key = te_pa_ledger_verb_833
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 834 }
+		localization_key = te_pa_ledger_verb_834
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 835 }
+		localization_key = te_pa_ledger_verb_835
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 836 }
+		localization_key = te_pa_ledger_verb_836
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 837 }
+		localization_key = te_pa_ledger_verb_837
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 838 }
+		localization_key = te_pa_ledger_verb_838
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 839 }
+		localization_key = te_pa_ledger_verb_839
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 840 }
+		localization_key = te_pa_ledger_verb_840
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 841 }
+		localization_key = te_pa_ledger_verb_841
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 842 }
+		localization_key = te_pa_ledger_verb_842
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 844 }
+		localization_key = te_pa_ledger_verb_844
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 845 }
+		localization_key = te_pa_ledger_verb_845
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 846 }
+		localization_key = te_pa_ledger_verb_846
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 847 }
+		localization_key = te_pa_ledger_verb_847
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 848 }
+		localization_key = te_pa_ledger_verb_848
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 850 }
+		localization_key = te_pa_ledger_verb_850
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 851 }
+		localization_key = te_pa_ledger_verb_851
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 852 }
+		localization_key = te_pa_ledger_verb_852
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 853 }
+		localization_key = te_pa_ledger_verb_853
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 855 }
+		localization_key = te_pa_ledger_verb_855
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 856 }
+		localization_key = te_pa_ledger_verb_856
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 857 }
+		localization_key = te_pa_ledger_verb_857
+	}
+	# Phase 3's Criminal Network, step 1 (te_crim_effects.txt).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 860 }
+		localization_key = te_pa_ledger_verb_860
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 861 }
+		localization_key = te_pa_ledger_verb_861
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 862 }
+		localization_key = te_pa_ledger_verb_862
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 863 }
+		localization_key = te_pa_ledger_verb_863
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 864 }
+		localization_key = te_pa_ledger_verb_864
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 865 }
+		localization_key = te_pa_ledger_verb_865
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 866 }
+		localization_key = te_pa_ledger_verb_866
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 867 }
+		localization_key = te_pa_ledger_verb_867
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 868 }
+		localization_key = te_pa_ledger_verb_868
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 869 }
+		localization_key = te_pa_ledger_verb_869
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 870 }
+		localization_key = te_pa_ledger_verb_870
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 871 }
+		localization_key = te_pa_ledger_verb_871
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 872 }
+		localization_key = te_pa_ledger_verb_872
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 873 }
+		localization_key = te_pa_ledger_verb_873
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 874 }
+		localization_key = te_pa_ledger_verb_874
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 875 }
+		localization_key = te_pa_ledger_verb_875
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 876 }
+		localization_key = te_pa_ledger_verb_876
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 877 }
+		localization_key = te_pa_ledger_verb_877
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 878 }
+		localization_key = te_pa_ledger_verb_878
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 879 }
+		localization_key = te_pa_ledger_verb_879
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 880 }
+		localization_key = te_pa_ledger_verb_880
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 881 }
+		localization_key = te_pa_ledger_verb_881
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 882 }
+		localization_key = te_pa_ledger_verb_882
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 883 }
+		localization_key = te_pa_ledger_verb_883
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 884 }
+		localization_key = te_pa_ledger_verb_884
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 885 }
+		localization_key = te_pa_ledger_verb_885
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 886 }
+		localization_key = te_pa_ledger_verb_886
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 887 }
+		localization_key = te_pa_ledger_verb_887
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 888 }
+		localization_key = te_pa_ledger_verb_888
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 889 }
+		localization_key = te_pa_ledger_verb_889
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 890 }
+		localization_key = te_pa_ledger_verb_890
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 891 }
+		localization_key = te_pa_ledger_verb_891
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 892 }
+		localization_key = te_pa_ledger_verb_892
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 893 }
+		localization_key = te_pa_ledger_verb_893
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 894 }
+		localization_key = te_pa_ledger_verb_894
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 895 }
+		localization_key = te_pa_ledger_verb_895
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 896 }
+		localization_key = te_pa_ledger_verb_896
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 897 }
+		localization_key = te_pa_ledger_verb_897
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 898 }
+		localization_key = te_pa_ledger_verb_898
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 899 }
+		localization_key = te_pa_ledger_verb_899
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 900 }
+		localization_key = te_pa_ledger_verb_900
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 901 }
+		localization_key = te_pa_ledger_verb_901
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 902 }
+		localization_key = te_pa_ledger_verb_902
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 903 }
+		localization_key = te_pa_ledger_verb_903
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 904 }
+		localization_key = te_pa_ledger_verb_904
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 905 }
+		localization_key = te_pa_ledger_verb_905
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 906 }
+		localization_key = te_pa_ledger_verb_906
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 907 }
+		localization_key = te_pa_ledger_verb_907
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 908 }
+		localization_key = te_pa_ledger_verb_908
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 909 }
+		localization_key = te_pa_ledger_verb_909
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 910 }
+		localization_key = te_pa_ledger_verb_910
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 911 }
+		localization_key = te_pa_ledger_verb_911
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 912 }
+		localization_key = te_pa_ledger_verb_912
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 913 }
+		localization_key = te_pa_ledger_verb_913
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 914 }
+		localization_key = te_pa_ledger_verb_914
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 915 }
+		localization_key = te_pa_ledger_verb_915
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 916 }
+		localization_key = te_pa_ledger_verb_916
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 917 }
+		localization_key = te_pa_ledger_verb_917
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 918 }
+		localization_key = te_pa_ledger_verb_918
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 919 }
+		localization_key = te_pa_ledger_verb_919
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 920 }
+		localization_key = te_pa_ledger_verb_920
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 921 }
+		localization_key = te_pa_ledger_verb_921
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 922 }
+		localization_key = te_pa_ledger_verb_922
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 923 }
+		localization_key = te_pa_ledger_verb_923
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 924 }
+		localization_key = te_pa_ledger_verb_924
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 925 }
+		localization_key = te_pa_ledger_verb_925
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 926 }
+		localization_key = te_pa_ledger_verb_926
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 927 }
+		localization_key = te_pa_ledger_verb_927
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 928 }
+		localization_key = te_pa_ledger_verb_928
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 929 }
+		localization_key = te_pa_ledger_verb_929
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 930 }
+		localization_key = te_pa_ledger_verb_930
 	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
@@ -1883,6 +3043,26 @@ te_pa_cartel_pool_line = {
 		localization_key = te_pa_cartel_pool_none
 	}
 }
+# The furthest stage, its word as the rows print it.
+te_pa_ov_ma_stage = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_ov_org_stage >= 4 }
+		localization_key = te_pa_org_stage_4
+	}
+	text = {
+		trigger = { te_pa_ov_org_stage >= 3 }
+		localization_key = te_pa_org_stage_3
+	}
+	text = {
+		trigger = { te_pa_ov_org_stage >= 2 }
+		localization_key = te_pa_org_stage_2
+	}
+	text = {
+		localization_key = te_pa_org_stage_1
+	}
+}
 # The country's firms together, the overview's line.
 te_pa_ov_kb_line = {
 	type = country
@@ -1932,6 +3112,22 @@ te_pa_kb_concept_line = {
 	}
 	text = {
 		localization_key = te_pa_kb_concept_none
+	}
+}
+# Build Works: what the country's pool spent through its firms' works over the last year (te_pa_wk_pool_y), at the end
+# of the overview's Investment Reduction hover (te_pa_ov_kb_tt), while it spent any.
+te_pa_wk_concept_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_pa_wk_pool_y
+			var:te_pa_wk_pool_y > 0
+		}
+		localization_key = te_pa_wk_concept_some
+	}
+	text = {
+		localization_key = te_pa_empty
 	}
 }
 
@@ -2450,6 +3646,25 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 22 }
 		localization_key = te_pa_why_22
+	}
+	# The privileges spec § 10: an AI government's Grant of a charter withheld from a firm holding another privilege
+	text = {
+		trigger = { var:te_pa_l_why ?= 23 }
+		localization_key = te_pa_why_23
+	}
+	# The 2026-12-13 pledges design § 11: an AI government's Back of a concession withheld (te_pa_ai_withhold_protection)
+	text = {
+		trigger = { var:te_pa_l_why ?= 24 }
+		localization_key = te_pa_why_24
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 25 }
+		localization_key = te_pa_why_25
+	}
+	# Not Now and No (2026-12-17): an AI government's No to what it has put off twice already (te_pa_move_ai_tired)
+	text = {
+		trigger = { var:te_pa_l_why ?= 26 }
+		localization_key = te_pa_why_26
 	}
 	# The third pass's Favor: an AI government's request (te_pa_fv_ai_quarter, te_pa_fv_why 200 to 203)
 	text = {
@@ -4036,6 +5251,10 @@ te_pa_k_head = {
 		localization_key = te_pa_k_head_local
 	}
 	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_k_head_crim
+	}
+	text = {
 		trigger = {
 			var:te_pa_k_kind ?= 6
 			NOT = { has_variable = te_pa_k_firm }
@@ -4066,6 +5285,10 @@ te_pa_k_head_hover = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_k_head_local_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_k_head_crim_tt
 	}
 	text = {
 		trigger = {
@@ -4128,6 +5351,17 @@ te_pa_k_name = {
 		localization_key = te_pa_lc_word
 	}
 	text = {
+		trigger = {
+			var:te_pa_k_kind ?= 10
+			var:te_pa_l_crim_loc ?= 1
+		}
+		localization_key = te_pa_k_name_crim_loc
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_k_name_crim
+	}
+	text = {
 		localization_key = te_pa_empty
 	}
 }
@@ -4163,6 +5397,10 @@ te_pa_k_line_hover = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_k_local_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_k_crim_tt
 	}
 	text = {
 		localization_key = te_pa_empty
@@ -4213,6 +5451,11 @@ te_pa_k_v1_label = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_k_l_lc_radicals
 	}
+	# Criminal Networks step 2: a network's rackets show their figures in the line's hover, not as V1
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_empty
+	}
 	text = {
 		localization_key = te_pa_empty
 	}
@@ -4256,6 +5499,11 @@ te_pa_k_v1_hover = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_k_lc_radicals_tt
+	}
+	# Criminal Networks step 2: a network's rackets show their figures in the line's hover, not as V1
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_empty
 	}
 	text = {
 		localization_key = te_pa_empty
@@ -4940,7 +6188,7 @@ te_pa_ledger_rv_goal = {
 
 # ---------------------------------------------------------------------------
 # A movement actor's row (the chassis S3, design § 7.6; an entry of te_pa_ma_rows, drawn by the movement's own widgets
-# in gui/te_pa_widgets.gui). Its condition's word (te_pa_r_cond: 1 growing, -1 weakening, 0 steady; the firm's words
+# in gui/te_pa_movement.gui). Its condition's word (te_pa_r_cond: 1 growing, -1 weakening, 0 steady; the firm's words
 # are te_pa_cond_name's), and what its posture does to it (te_pa_r_posture), which is less than to a firm: it holds
 # no holding and makes no petition until a hosted type brings them.
 # ---------------------------------------------------------------------------
@@ -5003,7 +6251,7 @@ te_pa_ma_posture_does = {
 # An organization's name (te_pa_org_name_c, generated) is its part alone, with no country's adjective: text that custom
 # loc picks sees only the ScriptContainer it is called on, not the widget's Country (gui_modding_guide.md, "Text a
 # Custom Localization Picks Reads a Data Context Only When Called Directly on It"). A widget's own key puts the adjective first
-# (te_pa_org_row_name, te_pa_org_page_name, te_pa_org_row_name_tt); a ledger line names it with the article alone
+# (te_pa_org_row_name, te_pa_org_page_name); a hover, as a ledger line, names it with the article alone
 # (te_pa_ma_ledger_row_org), since a country's ledger holds only its own organizations.
 
 # The reason on a stage's ledger line (te_pa_l_why: 1 its militancy, 2 a ban, 5 a request of the government's).
@@ -5102,6 +6350,52 @@ te_pa_org_goal_link = {
 	}
 }
 
+# A movement actor's row (the compact row's aim cell, 90 wide; the owner's polish brief of 2026-12-12: "To Demand
+# (V..." → "Demand: <Law>", so the law is legible): te_pa_org_goal_link with its demand put as "Demand: <the law>".
+te_pa_org_goal_row = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_r_ogoal ?= 301
+			has_variable = te_pa_r_odemand
+			var:te_pa_r_odemand > 0
+		}
+		localization_key = te_pa_org_goal_row_demand_law
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 301 }
+		localization_key = te_pa_org_goal_link_demand
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 302 }
+		localization_key = te_pa_org_goal_link_recog
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 303 }
+		localization_key = te_pa_org_goal_link_growth
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 304 }
+		localization_key = te_pa_org_goal_link_resist
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 305 }
+		localization_key = te_pa_org_goal_link_power
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 306 }
+		localization_key = te_pa_org_goal_link_share
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 307 }
+		localization_key = te_pa_org_goal_link_auton
+	}
+	text = {
+		localization_key = te_pa_org_goal_link_defend
+	}
+}
+
 # Its archetype's word in the kind hover's heading (te_pa_r_oarch, read live from its type at the sync:
 # te_pa_gen_org_arch).
 te_pa_org_arch_c = {
@@ -5142,6 +6436,10 @@ te_pa_org_kind_link = {
 		localization_key = te_pa_org_kind_link_national
 	}
 	text = {
+		trigger = { var:te_pa_r_oarch ?= 4 }
+		localization_key = te_pa_org_kind_link_reform
+	}
+	text = {
 		localization_key = te_pa_org_arch_4
 	}
 }
@@ -5154,6 +6452,10 @@ te_pa_org_h_org_c = {
 	text = {
 		trigger = { var:te_pa_r_oarch ?= 1 }
 		localization_key = te_pa_org_h_org_1
+	}
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 4 }
+		localization_key = te_pa_org_h_org_4
 	}
 	text = {
 		localization_key = te_pa_org_h_org
@@ -5222,6 +6524,9 @@ te_pa_ofv_hold_name_c = {
 }
 
 # The row's chips (§ 16), in the stage cell's second line after its militancy: banned, recognized, a pledge running.
+# Actionable Secrecy adds Unlocated (te_pa_r_ounloc) after Banned, Recognized or Pledge: a recognized organization can
+# still hold a network left from Underground, which wears down over years. The slot holds two words, so with three the
+# first two show (Banned or Recognized, then Pledge) and the page gives the rest.
 te_pa_org_chips_c = {
 	type = container
 	random_valid = no
@@ -5231,6 +6536,13 @@ te_pa_org_chips_c = {
 			var:te_pa_r_opledge ?= 1
 		}
 		localization_key = te_pa_org_chips_banned_pledge
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_obanned ?= 1
+			var:te_pa_r_ounloc ?= 1
+		}
+		localization_key = te_pa_org_chips_banned_unloc
 	}
 	text = {
 		trigger = { var:te_pa_r_obanned ?= 1 }
@@ -5244,12 +6556,84 @@ te_pa_org_chips_c = {
 		localization_key = te_pa_org_chips_recog_pledge
 	}
 	text = {
+		trigger = {
+			var:te_pa_r_orecog ?= 1
+			var:te_pa_r_ounloc ?= 1
+		}
+		localization_key = te_pa_org_chips_recog_unloc
+	}
+	text = {
 		trigger = { var:te_pa_r_orecog ?= 1 }
 		localization_key = te_pa_org_chips_recog
 	}
 	text = {
+		trigger = {
+			var:te_pa_r_opledge ?= 1
+			var:te_pa_r_ounloc ?= 1
+		}
+		localization_key = te_pa_org_chips_pledge_unloc
+	}
+	text = {
 		trigger = { var:te_pa_r_opledge ?= 1 }
 		localization_key = te_pa_org_chips_pledge
+	}
+	text = {
+		trigger = { var:te_pa_r_ounloc ?= 1 }
+		localization_key = te_pa_org_chips_unloc
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1): what the state knows of where
+# an organization's network (cell) or armed wing (arm) is, after its figures on the page (te_pa_org_page_h_<h>):
+# Unlocated (te_pa_r_<h>_unloc), Located with the months the exposure has left (te_pa_r_<h>_loc_left), or Located with
+# no term, for a wing that marches in the open or a deputized auxiliary.
+te_pa_org_loc_cell_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_cell_unloc ?= 1 }
+		localization_key = te_pa_org_page_unloc
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_cell_loc_left
+			var:te_pa_r_cell_loc_left > 0
+		}
+		localization_key = te_pa_org_page_loc_cell
+	}
+	text = {
+		localization_key = te_pa_org_page_loc
+	}
+}
+te_pa_org_loc_arm_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_arm_unloc ?= 1 }
+		localization_key = te_pa_org_page_unloc
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_arm_loc_left
+			var:te_pa_r_arm_loc_left > 0
+		}
+		localization_key = te_pa_org_page_loc_arm
+	}
+	text = {
+		localization_key = te_pa_org_page_loc
+	}
+}
+# A notice that names no author (te_pa_orgv_b_notice, te_pa_orgv_arm_notice): the sentence naming the sole suspect where
+# te_pa_org_suspect_stage found one, else nothing.
+te_pa_org_suspect_cn = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_org_note_suspect ?= 1 }
+		localization_key = te_pa_org_suspect_note
 	}
 	text = {
 		localization_key = te_pa_empty
@@ -5436,3 +6820,1369 @@ te_pa_ties_why_3 = {
 		localization_key = te_pa_ties_why_old
 	}
 }
+
+# The movement page's Political Ties (the owner, 2026-12-08: "Movements should probably get a political ties and
+# patronage section to match firms"): why an organization's money reached place K (te_pa_r_tie_w<K>, te_pa_ties_rank):
+# the marks of its last patronage spend, which goes whole to one group (16 the group it speaks for, 8 the government's
+# side, 1 the side of the law being enacted, at a request of the government's), or earlier money, fading, with none.
+te_pa_oties_why_1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 16 }
+		localization_key = te_pa_oties_why_own
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 8 }
+		localization_key = te_pa_oties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w1 ?= 1 }
+		localization_key = te_pa_oties_why_law
+	}
+	text = {
+		localization_key = te_pa_oties_why_old
+	}
+}
+te_pa_oties_why_2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 16 }
+		localization_key = te_pa_oties_why_own
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 8 }
+		localization_key = te_pa_oties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w2 ?= 1 }
+		localization_key = te_pa_oties_why_law
+	}
+	text = {
+		localization_key = te_pa_oties_why_old
+	}
+}
+te_pa_oties_why_3 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 16 }
+		localization_key = te_pa_oties_why_own
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 8 }
+		localization_key = te_pa_oties_why_gov
+	}
+	text = {
+		trigger = { var:te_pa_r_tie_w3 ?= 1 }
+		localization_key = te_pa_oties_why_law
+	}
+	text = {
+		localization_key = te_pa_oties_why_old
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A container actor (Phase 1's container host, te_pa_ca_effects.txt; drawn by its own widgets in gui/te_pa_ca.gui)
+# ---------------------------------------------------------------------------
+
+# A container actor's name, by its type, from whichever container it is evaluated on: its row (te_pa_r_ca_type, the
+# tab's row, the window's list and its page), a ledger entry (te_pa_l_ca_type, so a line still reads after its actor
+# has gone) or the actor itself (te_pa_ca_type). The window's focus key is not this name but the actor's seat's name
+# (te_pa_r_seat on a row, te_pa_l_ca_key on an entry; gui/te_pa_ca.gui's contract): keyed on the name, every bloc's
+# key came out the same (2026-12-10). The text is plain: no figure, no data context (it is picked through
+# GetCustom on a datamodel item, gui_modding_guide.md, "Text a Custom Localization Picks Reads a Data Context Only When
+# Called Directly on It").
+te_pa_ca_name = {
+	type = container
+	random_valid = no
+	# Type 1, the debug actor (te_pa_ca_debug_on, 0 on main, so no player sees it).
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_ca_type ?= 1
+				var:te_pa_l_ca_type ?= 1
+				var:te_pa_ca_type ?= 1
+			}
+		}
+		localization_key = te_pa_ca_name_1
+	}
+	# Phase 2's Regional Blocs (type 2): its name (te_rb_name_all), "The Industrial State Coalition": what it is named
+	# for (te_rb_nm_desc), its country's word for its units where that names it (te_rb_nm_unit) and its body
+	# (te_rb_nm_body), each read from whichever of the three it is called on carries the name (a row's te_pa_r_rb_nm*,
+	# a ledger line's te_pa_l_rb_nm*, the bloc's own te_rb_nm*). Before its first naming, "The <anchor> Bloc".
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_ca_type ?= 2
+					has_variable = te_pa_r_rb_nm_b
+					var:te_pa_r_rb_nm_b > 0
+				}
+				AND = {
+					var:te_pa_l_ca_type ?= 2
+					has_variable = te_pa_l_rb_nm_b
+					var:te_pa_l_rb_nm_b > 0
+				}
+				AND = {
+					var:te_pa_ca_type ?= 2
+					has_variable = te_rb_nm_b
+					var:te_rb_nm_b > 0
+				}
+			}
+		}
+		localization_key = te_pa_ca_name_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_ca_type ?= 2
+			has_variable = te_pa_r_rb_anchor
+		}
+		localization_key = te_pa_ca_name_2_row
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_ca_type ?= 2
+			has_variable = te_pa_l_rb_anchor
+		}
+		localization_key = te_pa_ca_name_2_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_ca_type ?= 2
+			has_variable = te_rb_anchor
+		}
+		localization_key = te_pa_ca_name_2_actor
+	}
+	# Phase 3's Criminal Network (type 3): "The <seat> <flavor>", the seat and the flavor read from whichever of the
+	# three it is called on carries them (a row's te_pa_r_seat and te_pa_r_crim_kind, a ledger line's te_pa_l_ca_key
+	# and te_pa_l_crim_kind, the network's own te_pa_seat and te_crim_kind; te_crim_kind_name names the flavor).
+	text = {
+		trigger = {
+			var:te_pa_r_ca_type ?= 3
+			has_variable = te_pa_r_seat
+		}
+		localization_key = te_pa_ca_name_3_row
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_ca_type ?= 3
+			has_variable = te_pa_l_ca_key
+		}
+		localization_key = te_pa_ca_name_3_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_ca_type ?= 3
+			has_variable = te_pa_seat
+		}
+		localization_key = te_pa_ca_name_3_actor
+	}
+	text = {
+		localization_key = te_pa_ca_name_unknown
+	}
+}
+
+# What a container actor's posture (te_pa_r_posture) does to it: the chassis's shared effects alone, Connections' pace,
+# Favored's Favor and Restrained's Grievance, until a type brings its own (te_pa_ca_page_posture_tt).
+te_pa_ca_posture_does = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_posture ?= 1 }
+		localization_key = te_pa_ca_posture_favored_does_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_posture ?= -1 }
+		localization_key = te_pa_ca_posture_restrained_does_tt
+	}
+	text = {
+		localization_key = te_pa_ca_posture_tolerated_does_tt
+	}
+}
+
+# A Regional Bloc's defining traits (te_rb_pol_traits), on its row: te_pa_r_rb_tr1 and _tr2, 1 to 4 a share above
+# the nation's (farming, industry, towns, slaves), 5 to 8 the same below. Generic words, never a culture's name.
+te_rb_trait1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 1 }
+		localization_key = te_pa_ca_rb_trait_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 2 }
+		localization_key = te_pa_ca_rb_trait_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 3 }
+		localization_key = te_pa_ca_rb_trait_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 4 }
+		localization_key = te_pa_ca_rb_trait_4
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 5 }
+		localization_key = te_pa_ca_rb_trait_5
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 6 }
+		localization_key = te_pa_ca_rb_trait_6
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 7 }
+		localization_key = te_pa_ca_rb_trait_7
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 8 }
+		localization_key = te_pa_ca_rb_trait_8
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+te_rb_trait2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 1 }
+		localization_key = te_pa_ca_rb_trait_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 2 }
+		localization_key = te_pa_ca_rb_trait_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 3 }
+		localization_key = te_pa_ca_rb_trait_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 4 }
+		localization_key = te_pa_ca_rb_trait_4
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 5 }
+		localization_key = te_pa_ca_rb_trait_5
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 6 }
+		localization_key = te_pa_ca_rb_trait_6
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 7 }
+		localization_key = te_pa_ca_rb_trait_7
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 8 }
+		localization_key = te_pa_ca_rb_trait_8
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# A Regional Bloc's aim (slice c1, te_rb_aim_pick), on its row: te_pa_r_rb_aim 1 Fiscal Share, 2 Regional Development,
+# 3 Jurisdictional Autonomy, 4 Policy Alignment; none otherwise.
+# A Regional Bloc's directive (step 3; te_pa_r_rb_dir, 1 to 4), its name and what it does.
+te_rb_dir_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 1 }
+		localization_key = te_rb_dir_pat_name
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 2 }
+		localization_key = te_rb_dir_dev_name
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 3 }
+		localization_key = te_rb_dir_com_name
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 4 }
+		localization_key = te_rb_dir_gar_name
+	}
+}
+# The Authority it holds (te_rb_dir_auth's share), on the card's hover.
+te_rb_dir_cost = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 1 }
+		localization_key = te_rb_dir_pat_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 2 }
+		localization_key = te_rb_dir_dev_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 3 }
+		localization_key = te_rb_dir_com_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 4 }
+		localization_key = te_rb_dir_gar_cost_tt
+	}
+}
+te_rb_dir_does = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 1 }
+		localization_key = te_rb_dir_pat_effects
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 2 }
+		localization_key = te_rb_dir_dev_effects
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 3 }
+		localization_key = te_rb_dir_com_effects
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 4 }
+		localization_key = te_rb_dir_gar_effects
+	}
+}
+
+te_rb_aim_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 1 }
+		localization_key = te_pa_ca_rb_aim_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 2 }
+		localization_key = te_pa_ca_rb_aim_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 3 }
+		localization_key = te_pa_ca_rb_aim_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 4 }
+		localization_key = te_pa_ca_rb_aim_4
+	}
+	text = {
+		localization_key = te_pa_ca_rb_aim_0
+	}
+}
+
+# A bloc's aim in a roster row's 106, its short form (the owner's final polish of 2026-12-13: "Autonomy" over the law,
+# never "Jurisdictional Auto..."); the page and the hovers keep the full name (te_rb_aim_name).
+te_rb_aim_short = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 1 }
+		localization_key = te_pa_ca_rb_aim_short_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 2 }
+		localization_key = te_pa_ca_rb_aim_short_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 3 }
+		localization_key = te_pa_ca_rb_aim_short_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 4 }
+		localization_key = te_pa_ca_rb_aim_short_4
+	}
+	text = {
+		localization_key = te_pa_ca_rb_aim_short_0
+	}
+}
+
+# Its Policy Alignment's law (te_rb_aim_law_value), on its row: 1 slavery kept, 2 Protectionism, 3 Free Trade, 4 Worker
+# Protections; none otherwise.
+te_rb_aim_law_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 1 }
+		localization_key = te_pa_ca_rb_aim_law_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 2 }
+		localization_key = te_pa_ca_rb_aim_law_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 3 }
+		localization_key = te_pa_ca_rb_aim_law_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 4 }
+		localization_key = te_pa_ca_rb_aim_law_4
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# A bloc row (the tab's Regional Blocs row, the polish brief of 2026-12-12): the law its aim names, bare, for the
+# line under the aim; nothing while it names none.
+te_rb_aim_law_short = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 1 }
+		localization_key = te_pa_ca_rb_aim_law_short_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 2 }
+		localization_key = te_pa_ca_rb_aim_law_short_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 3 }
+		localization_key = te_pa_ca_rb_aim_law_short_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 4 }
+		localization_key = te_pa_ca_rb_aim_law_short_4
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# A Regional Bloc's name, its parts (te_pa_ca_name's bloc branch; te_rb_name_all in te_rb_effects.txt). Each is read on
+# a bloc's row (te_pa_r_rb_nm*), a ledger line (te_pa_l_rb_nm*) or the bloc itself (te_rb_nm*), whichever it is called
+# on. What it is named for: a defining trait, a compass point, its faith, its people (the stored faith and culture
+# alone, as the page's heritage label names them: test_rb_politics.py) or its seat.
+te_rb_nm_desc = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 1
+				var:te_pa_l_rb_nm ?= 1
+				var:te_rb_nm ?= 1
+			}
+		}
+		localization_key = te_rb_nm_d_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 2
+				var:te_pa_l_rb_nm ?= 2
+				var:te_rb_nm ?= 2
+			}
+		}
+		localization_key = te_rb_nm_d_2
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 3
+				var:te_pa_l_rb_nm ?= 3
+				var:te_rb_nm ?= 3
+			}
+		}
+		localization_key = te_rb_nm_d_3
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 4
+				var:te_pa_l_rb_nm ?= 4
+				var:te_rb_nm ?= 4
+			}
+		}
+		localization_key = te_rb_nm_d_4
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 7
+				var:te_pa_l_rb_nm ?= 7
+				var:te_rb_nm ?= 7
+			}
+		}
+		localization_key = te_rb_nm_d_7
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 8
+				var:te_pa_l_rb_nm ?= 8
+				var:te_rb_nm ?= 8
+			}
+		}
+		localization_key = te_rb_nm_d_8
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 11
+				var:te_pa_l_rb_nm ?= 11
+				var:te_rb_nm ?= 11
+			}
+		}
+		localization_key = te_rb_nm_d_11
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 12
+				var:te_pa_l_rb_nm ?= 12
+				var:te_rb_nm ?= 12
+			}
+		}
+		localization_key = te_rb_nm_d_12
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 13
+				var:te_pa_l_rb_nm ?= 13
+				var:te_rb_nm ?= 13
+			}
+		}
+		localization_key = te_rb_nm_d_13
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 14
+				var:te_pa_l_rb_nm ?= 14
+				var:te_rb_nm ?= 14
+			}
+		}
+		localization_key = te_rb_nm_d_14
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 15
+				var:te_pa_l_rb_nm ?= 15
+				var:te_rb_nm ?= 15
+			}
+		}
+		localization_key = te_rb_nm_d_15
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 16
+				var:te_pa_l_rb_nm ?= 16
+				var:te_rb_nm ?= 16
+			}
+		}
+		localization_key = te_rb_nm_d_16
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 17
+				var:te_pa_l_rb_nm ?= 17
+				var:te_rb_nm ?= 17
+			}
+		}
+		localization_key = te_rb_nm_d_17
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 18
+				var:te_pa_l_rb_nm ?= 18
+				var:te_rb_nm ?= 18
+			}
+		}
+		localization_key = te_rb_nm_d_18
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 19
+				var:te_pa_l_rb_nm ?= 19
+				var:te_rb_nm ?= 19
+			}
+		}
+		localization_key = te_rb_nm_d_19
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_rb_nm ?= 21
+			has_variable = te_pa_r_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_faith_row
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_rb_nm ?= 22
+			has_variable = te_pa_r_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_people_row
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_rb_nm ?= 21
+			has_variable = te_pa_l_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_faith_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_rb_nm ?= 22
+			has_variable = te_pa_l_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_people_line
+	}
+	text = {
+		trigger = {
+			var:te_rb_nm ?= 21
+			has_variable = te_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_faith_actor
+	}
+	text = {
+		trigger = {
+			var:te_rb_nm ?= 22
+			has_variable = te_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_people_actor
+	}
+	text = {
+		trigger = { has_variable = te_pa_r_rb_anchor }
+		localization_key = te_rb_nm_d_seat_row
+	}
+	text = {
+		trigger = { has_variable = te_pa_l_rb_anchor }
+		localization_key = te_rb_nm_d_seat_line
+	}
+	text = {
+		trigger = { has_variable = te_rb_anchor }
+		localization_key = te_rb_nm_d_seat_actor
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its units' word, " State", where its name is a trait or a compass point (1-19); none for a faith, a people or a seat.
+te_rb_nm_unit = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 1
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 1
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 1
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 2
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 2
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 2
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_2
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 3
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 3
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 3
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_3
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 4
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 4
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 4
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_4
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 5
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 5
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 5
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_5
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 6
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 6
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 6
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_6
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 7
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 7
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 7
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_7
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 8
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 8
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 8
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_8
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 9
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 9
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 9
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_9
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 10
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 10
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 10
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_10
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 11
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 11
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 11
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_11
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its body, by the state-power law: 1 League (a unitary lobby), 2 Coalition (Federal System), 3 Congress (Devolution),
+# 4 Assembly (Feudal Contracts).
+te_rb_nm_body = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm_b ?= 1
+				var:te_pa_l_rb_nm_b ?= 1
+				var:te_rb_nm_b ?= 1
+			}
+		}
+		localization_key = te_rb_nm_b_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm_b ?= 2
+				var:te_pa_l_rb_nm_b ?= 2
+				var:te_rb_nm_b ?= 2
+			}
+		}
+		localization_key = te_rb_nm_b_2
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm_b ?= 3
+				var:te_pa_l_rb_nm_b ?= 3
+				var:te_rb_nm_b ?= 3
+			}
+		}
+		localization_key = te_rb_nm_b_3
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm_b ?= 4
+				var:te_pa_l_rb_nm_b ?= 4
+				var:te_rb_nm_b ?= 4
+			}
+		}
+		localization_key = te_rb_nm_b_4
+	}
+	text = {
+		localization_key = te_rb_nm_b_0
+	}
+}
+
+# A Regional Bloc's name read from a member state, for the Regional Blocs and Bloc Status maps' hover (te_jmap_tt_rb_nm,
+# te_journal_maps.txt): the copies of its bloc's te_rb_nm* that te_rb_st_name_copy writes monthly (te_rb_effects.txt).
+# Plain words only: a key custom loc picks can't read THIS in the map's hover (seen 2026-12-13), so a name for a faith,
+# a people or the seat is a hover key of its own (te_jmap_tt_rb_nm_faith, _people, _seat), and this covers the
+# trait and compass names (1-19).
+te_rb_st_nm_desc = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 1 }
+		localization_key = te_rb_nm_d_1
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 2 }
+		localization_key = te_rb_nm_d_2
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 3 }
+		localization_key = te_rb_nm_d_3
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 4 }
+		localization_key = te_rb_nm_d_4
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 7 }
+		localization_key = te_rb_nm_d_7
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 8 }
+		localization_key = te_rb_nm_d_8
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 11 }
+		localization_key = te_rb_nm_d_11
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 12 }
+		localization_key = te_rb_nm_d_12
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 13 }
+		localization_key = te_rb_nm_d_13
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 14 }
+		localization_key = te_rb_nm_d_14
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 15 }
+		localization_key = te_rb_nm_d_15
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 16 }
+		localization_key = te_rb_nm_d_16
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 17 }
+		localization_key = te_rb_nm_d_17
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 18 }
+		localization_key = te_rb_nm_d_18
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 19 }
+		localization_key = te_rb_nm_d_19
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its units' word, " State", where its name is a trait or a compass point (1-19).
+te_rb_st_nm_unit = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 1 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_1
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 2 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_2
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 3 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_3
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 4 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_4
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 5 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_5
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 6 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_6
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 7 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_7
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 8 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_8
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 9 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_9
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 10 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_10
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 11 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_11
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its body, by the state-power law (te_rb_nm_body); "Bloc" before its first naming.
+te_rb_st_nm_body = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { var:te_rb_st_nm_b ?= 1 }
+		localization_key = te_rb_nm_b_1
+	}
+	text = {
+		trigger = { var:te_rb_st_nm_b ?= 2 }
+		localization_key = te_rb_nm_b_2
+	}
+	text = {
+		trigger = { var:te_rb_st_nm_b ?= 3 }
+		localization_key = te_rb_nm_b_3
+	}
+	text = {
+		trigger = { var:te_rb_st_nm_b ?= 4 }
+		localization_key = te_rb_nm_b_4
+	}
+	text = {
+		localization_key = te_rb_nm_b_0
+	}
+}
+
+# A Regional Bloc's whole name on a member state's Regional Bloc tile (TE_STATE_RB_NAME,
+# gui/te_state_panel_widgets.gui), read from the same copies as the map hover's and chosen by the same tests
+# (te_journal_maps.txt): a faith's or a people's name, a trait or compass name, else its seat's. The state view calls it
+# on its own State, so each picked key reads State (unlike the map's hover, which cannot read THIS).
+te_state_rb_name = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			var:te_rb_st_nm ?= 21
+			has_variable = te_rb_st_nm_s
+		}
+		localization_key = te_state_rb_nm_faith
+	}
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			var:te_rb_st_nm ?= 22
+			has_variable = te_rb_st_nm_s
+		}
+		localization_key = te_state_rb_nm_people
+	}
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			OR = { var:te_rb_st_nm ?= 1 var:te_rb_st_nm ?= 2 var:te_rb_st_nm ?= 3 var:te_rb_st_nm ?= 4 var:te_rb_st_nm ?= 7 var:te_rb_st_nm ?= 8 var:te_rb_st_nm ?= 11 var:te_rb_st_nm ?= 12 var:te_rb_st_nm ?= 13 var:te_rb_st_nm ?= 14 var:te_rb_st_nm ?= 15 var:te_rb_st_nm ?= 16 var:te_rb_st_nm ?= 17 var:te_rb_st_nm ?= 18 var:te_rb_st_nm ?= 19 }
+		}
+		localization_key = te_state_rb_nm_trait
+	}
+	text = {
+		localization_key = te_state_rb_nm_seat
+	}
+}
+
+# A Criminal Network's flavor (te_crim_kind, te_crim_kind_check): read off a row (te_pa_r_crim_kind), a ledger line
+# (te_pa_l_crim_kind) or the network itself (te_crim_kind). A Syndicate where none is read.
+te_crim_kind_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_crim_kind ?= 1
+				var:te_pa_l_crim_kind ?= 1
+				var:te_crim_kind ?= 1
+			}
+		}
+		localization_key = te_crim_kind_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_crim_kind ?= 3
+				var:te_pa_l_crim_kind ?= 3
+				var:te_crim_kind ?= 3
+			}
+		}
+		localization_key = te_crim_kind_3
+	}
+	text = {
+		localization_key = te_crim_kind_2
+	}
+}
+
+# A Criminal Network's stage by its row's te_pa_r_crim_stage (step 2; te_pa_ca_page_crim_ring).
+te_crim_stage_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_crim_stage ?= 1 }
+		localization_key = te_crim_stage_1
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_stage ?= 2 }
+		localization_key = te_crim_stage_2
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_stage ?= 3 }
+		localization_key = te_crim_stage_3
+	}
+}
+
+# A Criminal Network's aim by its row's te_pa_r_crim_aim (step 2; te_pa_ca_page_crim_ring).
+te_crim_aim_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_crim_aim ?= 1 }
+		localization_key = te_crim_aim_1
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_aim ?= 2 }
+		localization_key = te_crim_aim_2
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_aim ?= 3 }
+		localization_key = te_crim_aim_3
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_aim ?= 4 }
+		localization_key = te_crim_aim_4
+	}
+	# before its first turn
+	text = {
+		localization_key = te_crim_aim_0
+	}
+}
+# The Year in Brief (te_pa_brief_effects.txt): an entry's line by its kind's table code (te_pa_br_k), its leader's
+# clause and its unknown authors' clause; a money kind (7, 8) words both in money.
+te_pa_brief_line = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_br_k ?= 1 }
+		localization_key = te_pa_brief_line_attack
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 2 }
+		localization_key = te_pa_brief_line_kill
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 3 }
+		localization_key = te_pa_brief_line_fight
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 4 }
+		localization_key = te_pa_brief_line_tax
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 5 }
+		localization_key = te_pa_brief_line_strike
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 6 }
+		localization_key = te_pa_brief_line_boycott
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 7 }
+		localization_key = te_pa_brief_line_rob
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 8 }
+		localization_key = te_pa_brief_line_pol
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 9 }
+		localization_key = te_pa_brief_line_defy
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 10 }
+		localization_key = te_pa_brief_line_nuke
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 11 }
+		localization_key = te_pa_brief_line_un
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 12 }
+		localization_key = te_pa_brief_line_sanct
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 13 }
+		localization_key = te_pa_brief_line_plot
+	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 14 }
+		localization_key = te_pa_brief_line_fb
+	}
+}
+te_pa_brief_lead = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = te_pa_br_top } }
+		localization_key = te_pa_empty
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_br_k ?= 7
+				var:te_pa_br_k ?= 8
+			}
+		}
+		localization_key = te_pa_brief_lead_money
+	}
+	text = {
+		trigger = {
+			var:te_pa_br_authors ?= 1
+			var:te_pa_br_u ?= 0
+		}
+		localization_key = te_pa_brief_lead_alone
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_pa_brief_lead_count
+	}
+}
+te_pa_brief_unknown = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_br_u ?= 0 }
+		localization_key = te_pa_empty
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_br_k ?= 7
+				var:te_pa_br_k ?= 8
+			}
+		}
+		localization_key = te_pa_brief_unknown_money
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_pa_brief_unknown_count
+	}
+}
+te_pa_brief_tt = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_br_k ?= 4 }
+		localization_key = te_pa_brief_tax_tt
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_pa_brief_row_tt
+	}
+}
+

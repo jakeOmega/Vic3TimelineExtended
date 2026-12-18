@@ -2040,7 +2040,7 @@ cultural_hegemony.17 = {
 	duration = 3
 	cooldown = { days = very_long_modifier_time }
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): te_debug_ch_stage_hegemon_event sets every condition before the call (console only)
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): te_debug_ch.1 option h sets every condition before the call (console only)
 		has_journal_entry = je_cultural_hegemony
 		has_technology_researched = mass_media
 		exists = global_var:ch_rank_1
@@ -2163,7 +2163,7 @@ cultural_hegemony.18 = {
 	duration = 3
 	cooldown = { days = very_long_modifier_time }
 
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): te_debug_ch_stage_follower_events sets every condition before the call (console only)
+	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): te_debug_ch.1 option i sets every condition before the call (console only)
 		has_journal_entry = je_cultural_hegemony
 		has_technology_researched = mass_media
 		ch_trails_hegemon = yes

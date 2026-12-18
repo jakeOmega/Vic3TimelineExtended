@@ -1,0 +1,98 @@
+{
+ "movement_anti_war": {
+  "en": "Anti-War Movement",
+  "ja": "反戦運動"
+ },
+ "movement_anti_war_short": {
+  "en": "Anti-War",
+  "ja": "反戦"
+ },
+ "movement_civil_rights": {
+  "en": "Civil Rights Movement",
+  "ja": "公民権運動"
+ },
+ "movement_civil_rights_short": {
+  "en": "Civil Rights",
+  "ja": "公民権"
+ },
+ "movement_crushed_assimilation_drive_modifier": {
+  "en": "Assimilation Drive",
+  "ja": "同化政策"
+ },
+ "movement_crushed_assimilation_drive_modifier_desc": {
+  "en": "With the civil rights movement defeated, the state has accelerated its cultural [concept_assimilation] program.",
+  "ja": "公民権運動が敗北したため、国家は文化的[concept_assimilation]政策を加速させています。"
+ },
+ "movement_crushed_expulsion_modifier": {
+  "en": "Minority Expulsion Program",
+  "ja": "少数派追放計画"
+ },
+ "movement_crushed_expulsion_modifier_desc": {
+  "en": "The state is actively driving out unwanted minorities, encouraging or forcing their emigration.",
+  "ja": "国家は望ましくない少数派を積極的に追い出し、その国外移住を促し、あるいは強制しています。"
+ },
+ "movement_crushed_order_restored_modifier": {
+  "en": "Order Restored",
+  "ja": "秩序の回復"
+ },
+ "movement_crushed_order_restored_modifier_desc": {
+  "en": "The civil rights movement has been crushed. Social order is restored, though at the cost of international standing.",
+  "ja": "公民権運動は鎮圧されました。社会秩序は回復しましたが、国際的地位を代償としています。"
+ },
+ "movement_crushed_political_suppression_modifier": {
+  "en": "Political Suppression of Minorities",
+  "ja": "少数派への政治的弾圧"
+ },
+ "movement_crushed_political_suppression_modifier_desc": {
+  "en": "Discriminated communities have been stripped of what little political voice they had.",
+  "ja": "差別された共同体は、わずかに残っていた政治的な発言権さえ奪われました。"
+ },
+ "movement_crushed_segregation_enforced_modifier": {
+  "en": "Segregation Enforced",
+  "ja": "人種隔離の強制"
+ },
+ "movement_crushed_segregation_enforced_modifier_desc": {
+  "en": "With dissent silenced, the regime has tightened racial and cultural segregation under the full force of law.",
+  "ja": "反対の声が封じられ、体制は法の全力で人種的・文化的な隔離を強化しました。"
+ },
+ "movement_environmental": {
+  "en": "Environmental Movement",
+  "ja": "環境運動"
+ },
+ "movement_environmental_name": {
+  "en": "Environmental Movement",
+  "ja": "環境運動"
+ },
+ "movement_environmental_short": {
+  "en": "Environmentalist",
+  "ja": "環境保護派"
+ },
+ "movement_pan_religious": {
+  "en": "Pan-Religious Movement",
+  "ja": "汎宗教運動"
+ },
+ "movement_pan_religious_name": {
+  "en": "Pan-[RELIGION.GetNameNoFormatting] Movement",
+  "ja": "汎[RELIGION.GetNameNoFormatting]運動"
+ },
+ "movement_pan_religious_short": {
+  "en": "Pan-Religious",
+  "ja": "汎宗教"
+ },
+ "movement_technocratic": {
+  "en": "Technocratic Movement",
+  "ja": "技術家政治主義運動"
+ },
+ "movement_technocratic_short": {
+  "en": "Technocratic",
+  "ja": "技術家政治主義"
+ },
+ "movement_transhumanist": {
+  "en": "Transhumanist Movement",
+  "ja": "トランスヒューマニスト運動"
+ },
+ "movement_transhumanist_short": {
+  "en": "Transhumanist",
+  "ja": "トランスヒューマニスト"
+ }
+}

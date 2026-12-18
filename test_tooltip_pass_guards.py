@@ -59,7 +59,7 @@ class TestTooltipPassGuards(unittest.TestCase):
         self.assertRegex(text, r"has_variable = un_dos_\$RECORD\$\s*var:un_dos_\$RECORD\$ > un_dossier_record_cap")
 
     def test_the_monument_ruler_compare_needs_a_living_ruler(self):
-        text = _strip((ROOT / "common/scripted_effects/gm_commission_effects.txt").read_text(encoding="utf-8-sig"))
+        text = _strip((ROOT / "common/on_actions/monument_events_on_actions.txt").read_text(encoding="utf-8-sig"))
         self.assertRegex(text, r"has_variable = gm_ruler\s*exists = var:gm_ruler\s*var:gm_ruler = scope:gm_com_tracked_ruler")
 
 

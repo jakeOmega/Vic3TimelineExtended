@@ -45,6 +45,15 @@ gm_system_enabled = {
 	NOT = { has_game_rule = grand_monuments_disabled }
 }
 
+# Any scope. A new monument may be raised: the system runs and the rule is not
+# Historical Only, under which the monuments that stand in 1836 and those dug up
+# are all there will be. The construction site's `possible` and every
+# opportunity's offer (gm_com_can_offer) read it.
+gm_new_monuments_allowed = {
+	gm_system_enabled = yes
+	NOT = { has_game_rule = grand_monuments_historical }
+}
+
 # Country scope. The Timeline Extended window's Grand Monuments tab checklist
 # (te_window_grand_monuments_tab_unlock_sgui's is_valid, rendered by
 # IsValidTooltip on the greyed tab): je_grand_monuments' `possible` less the

@@ -145,7 +145,7 @@ class CopyTest(unittest.TestCase):
         self.assertEqual(
             squash(block(text, "te_cm_fervor_on_action")),
             "effect = { te_cm_chk_fervor_monthly = yes te_cmg_copy_fervor_all = yes te_cmg_carry_traditions = yes "
-            "te_cm_chk_definition_inject = yes te_cm_chk_lift = yes te_cm_lift_marked = yes }",
+            "te_cm_chk_definition_inject = yes te_cm_chk_own_family = yes te_cm_chk_lift = yes te_cm_lift_marked = yes }",
         )
         # Once a month for the world, so no lock: the country pulse keeps only the rule's upkeep.
         self.assertEqual(

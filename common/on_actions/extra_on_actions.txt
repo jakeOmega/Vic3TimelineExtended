@@ -352,7 +352,6 @@ on_monthly_pulse_country = {
 		society_technology_events_on_action
 		world_war_events_on_action
 		overbuild_protection_on_action
-		te_pm_retooling_weekly_schedule
 		st_dp_escalation_weekly_schedule
 		te_fix_inconsistent_laws_country_pulse
 		te_collective_governance_country_pulse
@@ -406,28 +405,6 @@ te_nation_source_flags_seed_on_action = {
 te_fix_inconsistent_laws_country_pulse = {
 	effect = {
 		te_fix_inconsistent_laws = yes
-	}
-}
-
-# PM RETOOLING - schedule country events at day 0/7/14/21 from the monthly
-# country pulse. Each event iterates all states and removes pm_retooling where
-# it is waived: level-0 building sites, every building in games whose
-# free_market_construction_rule setting waives retooling globally, AI-owned
-# buildings under no_ai_retooling, and a railway just
-# through the Transport principle swap (te_remove_waived_pm_retooling). It
-# first records each state's railway train method
-# (te_state_note_railway_train_method), which catches a swap the
-# production-method hook missed. The on_start_expanding_building and
-# on_production_method_changed hooks in te_construction_market_on_actions.txt
-# handle single-building cleanup immediately; this sweep catches the rest,
-# except a railway whose hook fired but whose pm_retooling arrived more than a
-# day later (the record is current by then).
-te_pm_retooling_weekly_schedule = {
-	effect = {
-		trigger_event = { id = minor_events_timelineextended.100 }
-		trigger_event = { id = minor_events_timelineextended.100 days = 7 }
-		trigger_event = { id = minor_events_timelineextended.100 days = 14 }
-		trigger_event = { id = minor_events_timelineextended.100 days = 21 }
 	}
 }
 
@@ -510,7 +487,52 @@ te_ai_decentralized_absorption_on_action = {
 # common/scripted_effects/extra_effects.txt (te_ai_seed_trade_center_effect).
 te_ai_seed_trade_center_on_action = {
 	effect = {
-		te_ai_seed_trade_center_effect = yes
+		# AI-side Trade Center seed. Runs from on_yearly_pulse_country
+		# (ROOT = the pulsing country).
+		# A market with no Trade Center can neither import nor export, so its prices
+		# run to the ends of PRICE_RANGE (0.999 in extra_defines.txt): a good it lacks
+		# costs twice base, a good it has in surplus sells for a thousandth of base.
+		# A port takes both ends at once: it cannot import its Steamers and Coal, whose
+		# shortage cuts its output, or export the Merchant Marine it makes.
+		# AI Jamaica in 1969 paid £22.5K a week in port subsidies on £1.8K of income.
+		# The construction AI does not reliably build a market's first Trade Center,
+		# so an AI country that leads a market with none gets a government-owned
+		# level-1 Trade Center: in its market capital, or else its most populous state
+		# that may host one. trade_center_construction_allowed keeps the trade laws in
+		# force (Isolationism allows none; the Canton System and Sakoku allow one
+		# state). A junior customs-union member trades through its leader's market.
+		# Players build their own. That trigger reads scope:investor_country, which
+		# only a construction sets, so the country saves itself as the investor first.
+		if = {
+			limit = {
+				is_ai = yes
+				NOT = { is_country_type = decentralized }
+				is_junior_in_customs_union = no
+				market ?= {
+					NOT = { has_building = building_trade_center }
+				}
+			}
+			save_scope_as = investor_country
+			if = {
+				limit = {
+					market_capital ?= {
+						owner ?= ROOT	# a dead country's market capital has no valid owner (observer run, 2026-10-12)
+						trade_center_construction_allowed = yes
+					}
+				}
+				market_capital = {
+					te_create_seed_trade_center = yes
+				}
+			}
+			else = {
+				ordered_scope_state = {
+					limit = { trade_center_construction_allowed = yes }
+					order_by = state_population
+					max = 1
+					te_create_seed_trade_center = yes
+				}
+			}
+		}
 	}
 }
 
@@ -648,12 +670,26 @@ te_banking_economy_law_cleanup = {
 				# Not (or no longer) a command economy → remove all planning_* modifiers
 				if = {
 					limit = { NOT = { has_law = law_type:law_command_economy } }
-					remove_banking_planning_modifiers_effect = yes
+					banking_strip_tool = { MODIFIER = planning_plan_revision          MARK = off_ce_plan_revision }
+					banking_strip_tool = { MODIFIER = planning_emergency_allocation   MARK = off_ce_emergency_allocation }
+					banking_strip_tool = { MODIFIER = planning_target_reduction       MARK = off_ce_target_reduction }
+					banking_strip_tool = { MODIFIER = planning_strategic_stockpile    MARK = off_ce_strategic_stockpile }
+					banking_strip_tool = { MODIFIER = planning_distribution_upgrade   MARK = off_ce_distribution_upgrade }
+					banking_strip_tool = { MODIFIER = planning_admin_campaign         MARK = off_ce_admin_campaign }
+					banking_strip_tool = { MODIFIER = planning_coordination_protocol  MARK = off_ce_coordination_protocol }
+					banking_strip_tool = { MODIFIER = planning_consolidation_order    MARK = off_ce_consolidation_order }
 				}
 				# Not (or no longer) cooperative ownership → remove all cooperative_* modifiers
 				if = {
 					limit = { NOT = { has_law = law_type:law_cooperative_ownership } }
-					remove_banking_cooperative_modifiers_effect = yes
+					banking_strip_tool = { MODIFIER = cooperative_dividend_restraint   MARK = off_cw_dividend_restraint }
+					banking_strip_tool = { MODIFIER = cooperative_mutual_aid           MARK = off_cw_mutual_aid_fund }
+					banking_strip_tool = { MODIFIER = cooperative_capital_plan         MARK = off_cw_capital_plan }
+					banking_strip_tool = { MODIFIER = cooperative_solidarity_campaign  MARK = off_cw_solidarity_campaign }
+					banking_strip_tool = { MODIFIER = cooperative_credit_expansion     MARK = off_cw_credit_expansion }
+					banking_strip_tool = { MODIFIER = cooperative_consumption_ceiling  MARK = off_cw_consumption_ceiling }
+					banking_strip_tool = { MODIFIER = cooperative_council_directive    MARK = off_cw_council_directive }
+					banking_strip_tool = { MODIFIER = cooperative_worker_buyout        MARK = off_cw_worker_buyout }
 				}
 				# Command economy or cooperative → remove all market CB-tool modifiers
 				if = {
@@ -847,6 +883,15 @@ te_on_state_owner_change = {
 			}
 			remove_building = building_space_program
 		}
+		# Private Actors' Regional Blocs: the state names no bloc of its old owner (te_rb_effects.txt; plan
+		# docs/superpowers/plans/2026-12-10-pa-regional-blocs.md, Review Focus 2)
+		te_rb_state_clear = yes
+		# Private Actors' Criminal Network: the state is worked by no network of its old owner (te_crim_effects.txt)
+		# State scope: it is worked by no network of its old owner; its new owner's next refresh reads it.
+		te_pa_drop = { VAR = te_crim_in }
+		te_pa_drop = { VAR = te_crim_rk_f }
+		te_pa_drop = { VAR = te_crim_so }
+		te_pa_drop = { VAR = te_crim_pick }
 		# the late-marriage plan's owner-change probe (te_debug_demog.1 option q): console only, off in play
 		if = {
 			limit = { has_global_variable = te_probe_owner_on }
@@ -872,7 +917,40 @@ language_reform_law_on_action = {
 					NOT = { has_law = law_type:law_state_led_language_reform }
 					has_any_langreform_modifier = yes
 				}
-				remove_all_langreform_modifiers = yes
+				# Remove all language reform modifiers and variables.
+				# Called when the country no longer has the state-led language reform law.
+				# Amendments are automatically removed when the law changes;
+				# this only cleans up transition cost modifiers and legacy variables.
+				remove_modifier = langreform_transition_cost
+				remove_modifier = langreform_intensive_transition_cost
+				remove_modifier = langreform_minimal_transition_cost
+				remove_modifier = langreform_ministry_transition_cost
+				# Legacy modifier cleanup (for saves that still have the old modifiers)
+				remove_modifier = langreform_revival
+				remove_modifier = langreform_revived_latin
+				remove_modifier = langreform_revived_hebrew
+				remove_modifier = langreform_revived_sanskrit
+				remove_modifier = langreform_revived_geez
+				remove_modifier = langreform_revived_slavonic
+				remove_modifier = langreform_revived_pali
+				remove_modifier = langreform_revived_avestan
+				remove_modifier = langreform_revived_arabic
+				remove_modifier = langreform_revived_chinese
+				remove_modifier = langreform_revived_greek
+				remove_modifier = langreform_revived_irish
+				remove_modifier = langreform_revived_coptic
+				remove_modifier = langreform_revived_nahuatl
+				remove_modifier = langreform_revived_norse
+				remove_modifier = langreform_revived_gothic
+				remove_modifier = langreform_revived_mayan
+				remove_modifier = langreform_revived_prussian
+				remove_modifier = langreform_revived_aramaic
+				remove_modifier = langreform_constructed
+				remove_modifier = langreform_simplification
+				remove_modifier = langreform_powerful_academy
+				remove_modifier = langreform_advisory_panel
+				remove_modifier = langreform_minority_protection
+				remove_modifier = langreform_national_focus
 			}
 		}
 	}
@@ -1007,7 +1085,19 @@ combined_arms_update_on_action = {
 # per state.
 ministry_of_thought_control_on_action = {
 	effect = {
-		thought_control_loyalists_update = yes
+		# State scope, from on_monthly_pulse_state (ROOT is the state). Reads the
+		# state's own value, so the national grants (the Ministry of Thought Control)
+		# reach every incorporated state and a building's state_modifiers grant only
+		# its own.
+		if = {
+			limit = {
+				is_incorporated = yes
+				modifier:state_monthly_loyalists_add > 0
+			}
+			add_loyalists_in_state = {
+				value = modifier:state_monthly_loyalists_add
+			}
+		}
 	}
 }
 
@@ -1075,7 +1165,22 @@ cheaty_on_action = {
 
 pollution_on_action = {
 	effect = {
-		te_update_pollution_modifier = yes
+		# Refreshes the pollution_generation_mult_effect modifier.
+		if = {
+			limit = { exists = owner }
+			if = {
+				limit = { has_modifier = pollution_generation_mult_effect }
+				remove_modifier = pollution_generation_mult_effect
+			}
+			add_modifier = {
+				name = pollution_generation_mult_effect
+				multiplier = institution_ministry_of_the_environment_pollution_generation
+			}
+			set_variable = {
+				name = prior_pollution_reduction
+				value = institution_ministry_of_the_environment_pollution_generation
+			}
+		}
 	}
 }
 
@@ -1122,32 +1227,50 @@ global_warming_events_on_action = {
 		# Tariff maintenance also runs with the rule off to restore prior settings.
 		# Emissions and threshold events remain gated on the climate rule.
 		gw_refresh_tariff_policies_effect = yes
+		# Lifts a held Capture Standard with the rule off (global_warming_effects.txt).
+		gw_refresh_capture_standard_effect = yes
 		if = {
 			limit = { has_game_rule = global_warming_enabled }
-			gw_rebase_annual_emissions_effect = yes
+			# Re-base the annual world emissions figure each January, as the change in the
+			# cumulative global variable since last January. O(1), and more truthful than
+			# re-summing every market: it reports what actually accumulated rather than
+			# re-estimating the current rate.
+			#
+			# `month = 0` is January (te_history_values.txt documents Jan = 0 ... Dec = 11).
+			# Scope: any (called from the global monthly pulse)
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_global_variable = gw_g_emis_prev } }
+					set_global_variable = {
+						name = gw_g_emis_prev
+						value = 0
+					}
+				}
+				if = {
+					limit = {
+						month = 0
+						has_global_variable = greenhouse_gas_emissions
+					}
+					set_global_variable = {
+						name = gw_g_global_emis
+						value = global_var:greenhouse_gas_emissions
+					}
+					change_global_variable = {
+						name = gw_g_global_emis
+						subtract = global_var:gw_g_emis_prev
+					}
+					set_global_variable = {
+						name = gw_g_emis_prev
+						value = global_var:greenhouse_gas_emissions
+					}
+				}
+			}
 			gw_refresh_global_counts_effect = yes
 			# The aerosol mask (Geoengineering) reads the counts just taken.
 			gw_aerosol_update_mask_effect = yes
 			# TEMPORARY (#1448): does the World Climate entry's Climate Warming
 			# reach a country? Once a game; TE_SELF_CHECK gw_world_climate.
 			gw_world_climate_selfcheck_effect = yes
-			# Regional warming (#1681) applies once the World Climate entry has
-			# opened, at its 0.1 C, and stays on as the entry does
-			# (gw_regional_target). The unmasked warming, so that a save from
-			# before this, its entry open and a haze holding the felt anomaly
-			# under 0.1, sets it too: Aerosol Injection needs 1 C of felt
-			# warming to start, so a haze implies the entry opened.
-			if = {
-				limit = {
-					NOT = { has_global_variable = gw_g_world_climate_open }
-					gw_unmasked_temperature >= 0.1
-				}
-				set_global_variable = gw_g_world_climate_open
-			}
-			# TEMPORARY (#1681): do the tropics' and high latitudes' states carry
-			# their band's modifier at the right scale? Once a game; TE_SELF_CHECK
-			# gw_regional.
-			gw_regional_selfcheck_effect = yes
 
 			# Fire warming-threshold environmentalism events exactly once globally when
 			# temperature_anomaly_display crosses each threshold upward. Runs in the
@@ -1179,6 +1302,14 @@ global_warming_events_on_action = {
 				value = 0
 			}
 			gw_aerosol_clear_mask_effect = yes
+			# Climate Dislocation: every country adapted to the 0 the warming now
+			# restarts from, in the same block, so switching the rule back on
+			# starts with no gap. Left to each country's yearly step, one whose
+			# pulse hadn't come round took a cooling gap of the whole old anomaly
+			# (climate_dislocation_effects.txt; test_climate_dislocation.py).
+			every_country = {
+				gw_dislocation_seed_effect = yes
+			}
 		}
 
 		# Recurring random events for countries experiencing global warming.
@@ -1900,7 +2031,7 @@ fix_incompatible_laws = {
 }
 
 # Wrapper for on_law_activated (root = law scope) → owner-scope dispatch into
-# the mod's per-lawgroup consistency helpers. The te_fix_inconsistent_laws
+# the mod's law-consistency sweep, one section per law group. The te_fix_inconsistent_laws
 # scripted_effect lives in common/scripted_effects/extra_law_consistency_generated.txt
 # (auto-generated by gen_law_consistency.py).
 #
@@ -2233,12 +2364,68 @@ decolonization_events_on_action = {
 				}
 			}
 			decol_iw_track_subject_wars = yes
-			decol_iw_monthly = yes
+			save_scope_as = decol_iw_self
+			set_variable = { name = decol_iw_running value = 0 }
+			set_variable = { name = decol_iw_running_talks value = 0 }
+			set_variable = { name = decol_iw_total_months value = 0 }
+			decol_iw_settle_slot = { N = 1 }
+			decol_iw_settle_slot = { N = 2 }
+			decol_iw_settle_slot = { N = 3 }
+			decol_iw_refresh_home_front = yes
+			if = {
+				limit = { var:decol_iw_running > 0 }
+				# The world's condemnation, for the war-support line (which may not walk
+				# every country each beat).
+				set_variable = { name = decol_iw_condemner_share value = colonial_gp_condemner_prestige_share }
+				if = {
+					limit = {
+						NOT = { has_variable = decol_iw_crisis_cooldown }
+						OR = {
+							decol_iw_slot_in_crisis = { N = 1 }
+							decol_iw_slot_in_crisis = { N = 2 }
+							decol_iw_slot_in_crisis = { N = 3 }
+						}
+					}
+					set_variable = { name = decol_iw_crisis_cooldown days = 365 }
+					trigger_event = { id = decolonization_events.75 }
+				}
+			}
+			else = {
+				remove_variable = decol_iw_running
+				remove_variable = decol_iw_running_talks
+				remove_variable = decol_iw_total_months
+				remove_variable = decol_iw_condemner_share
+			}
 		}
 		# A great power arming a colony's rebels pays them each month.
 		if = {
 			limit = { has_variable = decol_iw_arming }
-			decol_iw_backer_monthly = yes
+			# A backer's monthly payment to the rebels it arms, while they fight: out of
+			# its treasury, into theirs (the swap-settle shape of .6.a). It stops, and the
+			# backer's mark goes, when they stop. Scope: the backer, from the monthly
+			# on_action.
+			if = {
+				limit = {
+					var:decol_iw_arming ?= {
+						is_country_alive = yes
+						save_temporary_scope_as = decol_iw_armed_check
+						var:decol_iw_metropole ?= { has_war_with = scope:decol_iw_armed_check }
+					}
+				}
+				save_scope_as = decol_iw_backer
+				set_variable = { name = decol_iw_arms_sum value = decol_iw_arms_monthly }
+				add_treasury = {
+					value = var:decol_iw_arms_sum
+					multiply = -1
+				}
+				var:decol_iw_arming = {
+					add_treasury = scope:decol_iw_backer.var:decol_iw_arms_sum
+				}
+			}
+			else = {
+				remove_variable = decol_iw_arming
+				remove_variable = decol_iw_arms_sum
+			}
 		}
 		# A great power arming a colonial power: a month of its arms gone.
 		if = {
@@ -2471,6 +2658,8 @@ decolonization_events_on_action = {
 							limit = { decol_iw_bar_crumbling = yes }
 							add = 20
 						}
+						# Private Actors, colonial step 3b: Armed independence organizations (te_pa_ce_values.txt)
+						add = te_pa_ce_iw_pool_add
 					}
 					trigger_event = { id = decolonization_events.70 }
 				}
@@ -3301,7 +3490,32 @@ te_state_treaty_article_owner_change_on_action = {
 # ensuring tariffs never go negative even when laws or other modifiers change.
 free_port_tariff_update_on_action = {
 	effect = {
-		te_update_free_port_tariff = yes
+		# Refreshes the free port tariff reduction modifiers.
+		# Removes then re-applies so the multiplier reads the tariff rate
+		# WITHOUT our own contribution, preventing negative tariffs.
+		# has_free_port is kept in step with the treaty by
+		# te_sync_state_treaty_articles (treaty_article_effects.txt), monthly.
+		remove_modifier = free_port_tariff_import_modifier
+		remove_modifier = free_port_tariff_export_modifier
+		remove_modifier = free_port_state_modifier
+		if = {
+			limit = { has_variable = has_free_port }
+			add_modifier = free_port_state_modifier
+			if = {
+				limit = { free_port_tariff_import_cap > 0 }
+				add_modifier = { name = free_port_tariff_import_modifier multiplier = free_port_tariff_import_cap }
+			}
+			set_variable = { name = prior_free_port_import_cap value = free_port_tariff_import_cap }
+			if = {
+				limit = { free_port_tariff_export_cap > 0 }
+				add_modifier = { name = free_port_tariff_export_modifier multiplier = free_port_tariff_export_cap }
+			}
+			set_variable = { name = prior_free_port_export_cap value = free_port_tariff_export_cap }
+		}
+		else = {
+			remove_variable = prior_free_port_import_cap
+			remove_variable = prior_free_port_export_cap
+		}
 	}
 }
 
@@ -3462,7 +3676,7 @@ antimatter_facility_on_action = {
 			limit = {
 				has_building = building_antimatter_facility_construction_site
 			}
-			generic_wonder_construction_base = { WONDER = antimatter_facility MAX_LEVEL = 10 REBUILD = no }
+			generic_wonder_construction_base = { WONDER = antimatter_facility MAX_LEVEL = 10 REBUILD = yes }
 			every_scope_building = {
 				limit = {
 					is_building_type = building_antimatter_facility_construction_site
@@ -3527,66 +3741,6 @@ overbuild_protection_on_action = {
 		}
 		else = {
 			remove_variable = overbuild_solar_receiver_months
-		}
-
-		# --- Antimatter sub-buildings ---
-		if = {
-			limit = { modifier:country_antimatter_facility_max_level_add < 0 }
-			# Increment grace counter
-			if = {
-				limit = { NOT = { has_variable = overbuild_antimatter_months } }
-				set_variable = { name = overbuild_antimatter_months value = 1 }
-			}
-			else = {
-				change_variable = { name = overbuild_antimatter_months add = 1 }
-			}
-			# After 6 months, start removing 1 excess level per month
-			if = {
-				limit = { var:overbuild_antimatter_months >= 6 }
-				random_scope_state = {
-					limit = { has_building = building_antimatter_engine }
-					set_variable = {
-						name = lvl_tmp
-						value = b:building_antimatter_engine.level
-					}
-					change_variable = {
-						name = lvl_tmp
-						add = -1
-					}
-					remove_building = building_antimatter_engine
-					if = {
-						limit = { var:lvl_tmp > 0 }
-						te_construction_market_add_specified_level = {
-							ADD_LEVEL = var:lvl_tmp
-							SPEC_TYPE = building_antimatter_engine
-						}
-					}
-					remove_variable = lvl_tmp
-				}
-				random_scope_state = {
-					limit = { has_building = building_antimatter_warhead_plant }
-					set_variable = {
-						name = lvl_tmp
-						value = b:building_antimatter_warhead_plant.level
-					}
-					change_variable = {
-						name = lvl_tmp
-						add = -1
-					}
-					remove_building = building_antimatter_warhead_plant
-					if = {
-						limit = { var:lvl_tmp > 0 }
-						te_construction_market_add_specified_level = {
-							ADD_LEVEL = var:lvl_tmp
-							SPEC_TYPE = building_antimatter_warhead_plant
-						}
-					}
-					remove_variable = lvl_tmp
-				}
-			}
-		}
-		else = {
-			remove_variable = overbuild_antimatter_months
 		}
 	}
 }

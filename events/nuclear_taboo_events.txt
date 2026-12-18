@@ -890,6 +890,38 @@ nuclear_taboo.20 = {
 	option = {
 		name = nuclear_taboo.20.a
 		default_option = yes
-		nd_taboo_renunciation_rewards = yes
+		# nuclear_taboo.20's option: what the world gives a country that gave the bomb
+		# up of its own accord — more the more it has come to fear the weapon.
+		# nd_taboo_renounce_mult is set by the event's immediate, so the option's
+		# preview shows the right prestige.
+		add_modifier = {
+			name = nd_taboo_renunciation_prestige
+			years = 20
+			is_decaying = yes
+			multiplier = root.var:nd_taboo_renounce_mult
+		}
+		custom_tooltip = {
+			text = nd_taboo_tt_renounce_relations
+			every_country = {
+				limit = { NOT = { this = ROOT } }
+				change_relations = { country = ROOT value = nd_taboo_renounce_relations_value }
+			}
+		}
+		every_interest_group = {
+			limit = { nd_ig_is_restraint = yes }
+			add_modifier = {
+				name = ig_approval_positive_modifier
+				days = normal_modifier_time
+				is_decaying = yes
+			}
+		}
+		every_interest_group = {
+			limit = { nd_ig_is_hawk = yes }
+			add_modifier = {
+				name = ig_approval_negative_modifier
+				days = normal_modifier_time
+				is_decaying = yes
+			}
+		}
 	}
 }

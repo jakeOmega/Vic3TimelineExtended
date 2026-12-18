@@ -5,3 +5,12 @@
 movement_support_high_pollution = {
 	name = POP_HIGH_POLLUTION
 }
+
+## COUNTRY FACTORS ##
+
+# The pan-religious movement's (te_pan_religious_movement.txt): x1.5 while a
+# country where the faith is the state religion is at war with the owner or is
+# its subject.
+movement_support_te_country_of_the_faith = {
+	name = POP_TE_COUNTRY_OF_THE_FAITH
+}

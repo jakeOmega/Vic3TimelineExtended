@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # ASSIMILATION CULTURES: triggers
 # (docs/systems/mod_systems/assimilation_cultures.md;
-#  docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md)
+#  docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md)
 # ============================================================================
 
 # ---- The rule ----
@@ -106,6 +106,24 @@ te_hc_pop_status_allowed = {
 # Pop scope; reads scope:te_hc_host. The pop's culture has the host's language.
 te_hc_speaks_host = {
 	culture = { shares_language_trait_with_culture = scope:te_hc_host }
+}
+
+# Pop scope; reads scope:te_hc_state and the locals of te_hc_find_receivers.
+# The pop is of a receiver of heritage group $G$ under Unrestricted (#2591): its
+# culture is of the group, one of the state's candidate receivers (the state's
+# list te_hc_rcands: living here, none of its pops here assimilating), and reads
+# the group's highest acceptance among them. At or above, not equal: a read made
+# again later in the same effect is not assumed to match to the last digit.
+te_hc_pop_receives = {
+	culture = {
+		has_discrimination_trait_group = heritage_group_$G$
+		save_temporary_scope_as = te_hc_rcand
+	}
+	scope:te_hc_state = {
+		has_variable_list = te_hc_rcands
+		is_target_in_variable_list = { name = te_hc_rcands target = scope:te_hc_rcand }
+		te_hc_rcand_acceptance >= local_var:te_hc_r_acc_$G$
+	}
 }
 
 # ---- The bridges (owner, 2026-11-29) ----

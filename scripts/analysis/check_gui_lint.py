@@ -134,6 +134,28 @@ def const_movement_message(chain, step):
             f"of a Variable Is Const\")")
 
 
+
+# Other steps seen refused at load on an object read out of a variable, with the same "requires non const promote"
+# (error.log, 2026-12-11): State.GetIDString (#2513 keyed the Private Actors window's bloc pages on it; every binding
+# was dropped, each page's visible fell back to shown and the window stacked every bloc) and InterestGroup.GetParty
+# (the bloc page's party line). GetNameNoFormatting, GetName and GetCountry read from a variable's state are fine.
+CONST_VAR_STEPS = ("GetState.GetIDString", "GetInterestGroup.GetParty")
+CONST_VAR_STEP = re.compile(r"\b(?:Var|GetGlobalVariable)\(\s*'[^']*'\s*\)\.(" + "|".join(re.escape(x) for x in CONST_VAR_STEPS)
+                            + r")\b")
+
+
+def const_var_step(text):
+    """Chains that read an object out of a variable and go on to a step seen refused there, as (line, step)."""
+    return [(text.count("\n", 0, m.start()) + 1, m.group(1)) for m in CONST_VAR_STEP.finditer(text)]
+
+
+def const_var_step_message(step):
+    alt = {"GetState.GetIDString": "key on Var('x').GetState.GetNameNoFormatting",
+           "GetInterestGroup.GetParty": "store the party itself in script and read Var('x').GetParty"}[step]
+    return (f"Var(...).{step}: the engine refused this at load (\"Invalid promote 'Var'(1) ... requires non const "
+            f"promote\") and dropped the property; a dropped visible shows the widget. Instead, {alt} (GUI guide, "
+            f"\"A Movement Read Out of a Variable Is Const\")")
+
 # Text a customizable_localization entry picks reads a data context only when the GetCustom call is made directly on
 # that context, as Country.GetCustom('x') on a widget whose data holds a Country. Through anything else (a promote, a
 # scope or a global: JournalEntry.GetCountry.GetCustom, GetPlayer.GetCustom, ROOT.GetCountry.GetCustom) it has none,
@@ -523,6 +545,8 @@ class Linter:
                         f"datacontext and pass the type's .AccessSelf (gotcha #29)")
         for _, chain, step in const_movement_promote(expr):
             self.report("ERROR", path, ln, const_movement_message(chain, step))
+        for _, step in const_var_step(expr):
+            self.report("ERROR", path, ln, const_var_step_message(step))
         for k in re.findall(r"Concept\(\s*'(\w+)'", expr):
             if k not in self.concepts:
                 self.report("ERROR", path, ln, f"concept {k} is not defined")
@@ -673,6 +697,8 @@ class Linter:
                 self.report("ERROR", "loc", 0, f"{key}: unbalanced [ ]")
             for _, chain, step in const_movement_promote(value):
                 self.report("ERROR", "loc", 0, f"{key}: {const_movement_message(chain, step)}")
+            for _, step in const_var_step(value):
+                self.report("ERROR", "loc", 0, f"{key}: {const_var_step_message(step)}")
             for c in re.findall(r"\[(concept_\w+)\]", value):
                 if c not in self.concepts:
                     self.report("ERROR", "loc", 0, f"{key}: concept {c} is not defined")

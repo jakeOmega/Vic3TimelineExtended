@@ -4180,7 +4180,14 @@ space_race_events.76 = {
 
 	trigger = { }
 	immediate = {
-		sr_take_program_losses = yes
+		sr_take_program_loss_base = { MILESTONE = suborbital         }
+		sr_take_program_loss_base = { MILESTONE = orbital            }
+		sr_take_program_loss_base = { MILESTONE = moon_landing       }
+		sr_take_program_loss_base = { MILESTONE = probe              }
+		sr_take_program_loss_base = { MILESTONE = mars_landing       }
+		sr_take_program_loss_base = { MILESTONE = interstellar_probe }
+		sr_take_program_loss_base = { MILESTONE = solar_colonization }
+		if = { limit = { has_variable = sr_program_loss_report_queued } remove_variable = sr_program_loss_report_queued }
 		if = {
 			limit = { sr_has_space_program = yes }
 			save_scope_as = sr_program_refitted
@@ -4572,7 +4579,12 @@ space_race_events.90 = {
 	}
 
 	after = {
-		sr_site_clear_notice = yes
+		# Clear the notices' variables once each event has shown them (its after block).
+		if = { limit = { has_variable = sr_site_notice_gained } remove_variable = sr_site_notice_gained }
+		if = { limit = { has_variable = sr_site_notice_gained_more } remove_variable = sr_site_notice_gained_more }
+		if = { limit = { has_variable = sr_site_notice_lost } remove_variable = sr_site_notice_lost }
+		if = { limit = { has_variable = sr_site_notice_lost_more } remove_variable = sr_site_notice_lost_more }
+		if = { limit = { has_variable = sr_site_treaty_notice_queued } remove_variable = sr_site_treaty_notice_queued }
 	}
 }
 
@@ -4600,7 +4612,9 @@ space_race_events.91 = {
 	}
 
 	after = {
-		sr_site_clear_heir_notice = yes
+		if = { limit = { has_variable = sr_site_notice_heir } remove_variable = sr_site_notice_heir }
+		if = { limit = { has_variable = sr_site_notice_heir_more } remove_variable = sr_site_notice_heir_more }
+		if = { limit = { has_variable = sr_site_heir_notice_queued } remove_variable = sr_site_heir_notice_queued }
 	}
 }
 
@@ -4993,7 +5007,7 @@ space_race_events.96 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_vesta.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_workers_strike.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -5112,7 +5126,7 @@ space_race_events.98 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_olympus_mons.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_council_secession.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 
@@ -5412,7 +5426,7 @@ space_race_events.104 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_deep_kuiper.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_marines_retake.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
@@ -5813,5 +5827,402 @@ space_race_events.140 = {
 
 	immediate = {
 		sr_pers_kill_self_check = yes
+	}
+}
+
+# ===== Colony sets and free colony confederations =====
+# .150 to .158: a country holding every world of a set for the first time
+# (gen_solar_sites.COLONY_SETS; sr_world_groups_monthly sets sr_set_done_<set>
+# before it fires the event, once a country). Flavor, with a choice of a
+# ten-year modifier (twenty for the whole system's), removed before each add so
+# that a second set renews the term.
+# .160 and .161: the free colonies of the Moon or Mars form a confederation
+# (#2061), a notice to every player in the race.
+
+space_race_events.150 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/lunar_base_dome.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.150.t
+	desc = space_race_events.150.d
+	flavor = space_race_events.150.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_moon = yes }
+
+	option = {
+		name = space_race_events.150.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 120 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.150.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 120 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.151 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_valles_marineris.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.151.t
+	desc = space_race_events.151.d
+	flavor = space_race_events.151.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_mars = yes }
+
+	option = {
+		name = space_race_events.151.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 120 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.151.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 120 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.152 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_ceres.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.152.t
+	desc = space_race_events.152.d
+	flavor = space_race_events.152.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_belt = yes }
+
+	option = {
+		name = space_race_events.152.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 120 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.152.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 120 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.153 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_ganymede.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.153.t
+	desc = space_race_events.153.d
+	flavor = space_race_events.153.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_jupiter = yes }
+
+	option = {
+		name = space_race_events.153.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 120 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.153.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 120 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.154 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_titan.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.154.t
+	desc = space_race_events.154.d
+	flavor = space_race_events.154.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_saturn = yes }
+
+	option = {
+		name = space_race_events.154.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 120 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.154.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 120 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.155 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_uranus_moon.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.155.t
+	desc = space_race_events.155.d
+	flavor = space_race_events.155.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_uranus = yes }
+
+	option = {
+		name = space_race_events.155.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 120 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.155.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 120 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.156 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_triton.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.156.t
+	desc = space_race_events.156.d
+	flavor = space_race_events.156.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_neptune = yes }
+
+	option = {
+		name = space_race_events.156.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 120 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.156.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 120 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.157 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_pluto_charon.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.157.t
+	desc = space_race_events.157.d
+	flavor = space_race_events.157.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_kuiper = yes }
+
+	option = {
+		name = space_race_events.157.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 120 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.157.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 120 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.158 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/international_station_construction.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.158.t
+	desc = space_race_events.158.d
+	flavor = space_race_events.158.f
+
+	duration = 3
+
+	trigger = { sr_holds_set_system = yes }
+
+	option = {
+		name = space_race_events.158.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = sr_set_celebration }
+			remove_modifier = sr_set_celebration
+		}
+		add_modifier = { name = sr_set_celebration months = 240 }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = space_race_events.158.b
+		if = {
+			limit = { has_modifier = sr_set_network }
+			remove_modifier = sr_set_network
+		}
+		add_modifier = { name = sr_set_network months = 240 }
+		ai_chance = { base = 50 }
+	}
+}
+
+space_race_events.160 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_council_secession.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.160.t
+	desc = space_race_events.160.d
+	flavor = space_race_events.160.f
+
+	duration = 3
+
+	trigger = { has_global_variable = sr_confed_moon }
+
+	option = {
+		name = space_race_events.160.a
+		default_option = yes
+		custom_tooltip = sr_confed_formed_moon_tt
+	}
+}
+
+space_race_events.161 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_council_secession.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	title = space_race_events.161.t
+	desc = space_race_events.161.d
+	flavor = space_race_events.161.f
+
+	duration = 3
+
+	trigger = { has_global_variable = sr_confed_mars }
+
+	option = {
+		name = space_race_events.161.a
+		default_option = yes
+		custom_tooltip = sr_confed_formed_mars_tt
 	}
 }

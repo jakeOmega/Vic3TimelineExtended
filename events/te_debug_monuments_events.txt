@@ -615,7 +615,27 @@ te_debug_monuments.7 = { # REVIEWED 2026-10-14: console-only test event (`event 
 				if = {
 					limit = { exists = scope:gm_arch_debug_pick }
 					scope:gm_arch_debug_pick = {
-						gm_arch_start_best = { WHO = root }
+						# Container scope. $WHO$ digs the site by the best method its technology
+						# allows: Forensic, then Systematic, then Antiquarian, if it may dig it at all,
+						# whatever the innovation (the debug events, te_debug_monuments_events.txt).
+						if = {
+							limit = { root = { gm_arch_method_forensic_ok = yes } }
+							set_variable = { name = gm_site_order_method value = flag:forensic }
+						}
+						else_if = {
+							limit = { root = { gm_arch_method_systematic_ok = yes } }
+							set_variable = { name = gm_site_order_method value = flag:systematic }
+						}
+						else = {
+							set_variable = { name = gm_site_order_method value = flag:antiquarian }
+						}
+						if = {
+							limit = { gm_arch_can_dig = { WHO = root } }
+							gm_arch_start_dig = { WHO = root }
+						}
+						else = {
+							remove_variable = gm_site_order_method
+						}
 					}
 				}
 				gm_arch_pass = yes
@@ -658,7 +678,22 @@ te_debug_monuments.7 = { # REVIEWED 2026-10-14: console-only test event (`event 
 				limit = { has_variable = gm_arch_debug_click }
 				remove_variable = gm_arch_debug_click
 				gm_arch_monthly = yes
-				gm_arch_debug_log = yes
+				# No scope. One TE_MONUMENTS: line a site that has moved from buried, and a summary.
+				# Only the working debug_log form ([SCOPE.ScriptValue('...')|N]: no names).
+				if = {
+					limit = { has_global_variable_list = gm_arch_sites }
+					every_in_global_list = {
+						variable = gm_arch_sites
+						limit = {
+							has_variable = gm_site_status
+							var:gm_site_status > 1
+						}
+						debug_log = "TE_MONUMENTS: site status [SCOPE.ScriptValue('gm_arch_disp_status')|0], progress [SCOPE.ScriptValue('gm_arch_disp_progress')|0], method [SCOPE.ScriptValue('gm_arch_disp_method')|0], levels [SCOPE.ScriptValue('gm_arch_disp_levels')|0]"
+					}
+				}
+				else = {
+					debug_log = "TE_MONUMENTS: no archaeological sites yet"
+				}
 			}
 		}
 	}
@@ -740,6 +775,45 @@ te_debug_monuments.8 = { # REVIEWED 2026-10-16: console-only test event (`event 
 	option = {
 		name = te_debug_monuments.8.d
 		default_option = yes
-		gm_sig_debug_log = yes
+		# Country scope. TE_MONUMENTS: lines (gm_debug_log's form): each signature's
+		# grandeur, steps' effect and monuments; then every monument's signature code,
+		# parent code, whether it counts (gm_disp_sig_counts: 1 nationally, 2 locally
+		# only, 3 dormant) and grandeur, and the specials held.
+		debug_log = "TE_MONUMENTS: signature antiquity: grandeur [SCOPE.ScriptValue('gm_display_g_sig_antiquity')|1] from [SCOPE.ScriptValue('gm_display_c_sig_antiquity')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_antiquity')|3]"
+		debug_log = "TE_MONUMENTS: signature archive: grandeur [SCOPE.ScriptValue('gm_display_g_sig_archive')|1] from [SCOPE.ScriptValue('gm_display_c_sig_archive')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_archive')|3]"
+		debug_log = "TE_MONUMENTS: signature throne: grandeur [SCOPE.ScriptValue('gm_display_g_sig_throne')|1] from [SCOPE.ScriptValue('gm_display_c_sig_throne')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_throne')|3]"
+		debug_log = "TE_MONUMENTS: signature royal_pantheon: grandeur [SCOPE.ScriptValue('gm_display_g_sig_royal_pantheon')|1] from [SCOPE.ScriptValue('gm_display_c_sig_royal_pantheon')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_royal_pantheon')|3]"
+		debug_log = "TE_MONUMENTS: signature martial_glory: grandeur [SCOPE.ScriptValue('gm_display_g_sig_martial_glory')|1] from [SCOPE.ScriptValue('gm_display_c_sig_martial_glory')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_martial_glory')|3]"
+		debug_log = "TE_MONUMENTS: signature liberty: grandeur [SCOPE.ScriptValue('gm_display_g_sig_liberty')|1] from [SCOPE.ScriptValue('gm_display_c_sig_liberty')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_liberty')|3]"
+		debug_log = "TE_MONUMENTS: signature grande_armee: grandeur [SCOPE.ScriptValue('gm_display_g_sig_grande_armee')|1] from [SCOPE.ScriptValue('gm_display_c_sig_grande_armee')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_grande_armee')|3]"
+		debug_log = "TE_MONUMENTS: signature mandate_of_heaven: grandeur [SCOPE.ScriptValue('gm_display_g_sig_mandate_of_heaven')|1] from [SCOPE.ScriptValue('gm_display_c_sig_mandate_of_heaven')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_mandate_of_heaven')|3]"
+		debug_log = "TE_MONUMENTS: signature glory_of_athens: grandeur [SCOPE.ScriptValue('gm_display_g_sig_glory_of_athens')|1] from [SCOPE.ScriptValue('gm_display_c_sig_glory_of_athens')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_glory_of_athens')|3]"
+		debug_log = "TE_MONUMENTS: signature to_victory: grandeur [SCOPE.ScriptValue('gm_display_g_sig_to_victory')|1] from [SCOPE.ScriptValue('gm_display_c_sig_to_victory')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_to_victory')|3]"
+		debug_log = "TE_MONUMENTS: signature unknown_soldier: grandeur [SCOPE.ScriptValue('gm_display_g_sig_unknown_soldier')|1] from [SCOPE.ScriptValue('gm_display_c_sig_unknown_soldier')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_unknown_soldier')|3]"
+		debug_log = "TE_MONUMENTS: signature concert_of_nations: grandeur [SCOPE.ScriptValue('gm_display_g_sig_concert_of_nations')|1] from [SCOPE.ScriptValue('gm_display_c_sig_concert_of_nations')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_concert_of_nations')|3]"
+		debug_log = "TE_MONUMENTS: signature conquerors_of_space: grandeur [SCOPE.ScriptValue('gm_display_g_sig_conquerors_of_space')|1] from [SCOPE.ScriptValue('gm_display_c_sig_conquerors_of_space')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_conquerors_of_space')|3]"
+		debug_log = "TE_MONUMENTS: signature olympic: grandeur [SCOPE.ScriptValue('gm_display_g_sig_olympic')|1] from [SCOPE.ScriptValue('gm_display_c_sig_olympic')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_olympic')|3]"
+		debug_log = "TE_MONUMENTS: signature heroes: grandeur [SCOPE.ScriptValue('gm_display_g_sig_heroes')|1] from [SCOPE.ScriptValue('gm_display_c_sig_heroes')|0] monuments and trophies, effect [SCOPE.ScriptValue('gm_display_sig_heroes')|3]"
+		every_scope_state = {
+			limit = { has_variable = gm_signature }
+			debug_log = "TE_MONUMENTS: primary signature [SCOPE.ScriptValue('gm_disp_sig_code')|0] parent [SCOPE.ScriptValue('gm_disp_sig_parent_code')|0] counts [SCOPE.ScriptValue('gm_disp_sig_counts')|0] grandeur [SCOPE.ScriptValue('gm_state_primary_grandeur')|1]"
+		}
+		if = {
+			limit = { has_variable_list = gm_monuments_held }
+			every_in_list = {
+				variable = gm_monuments_held
+				limit = { has_variable = gm_tr_signature }
+				debug_log = "TE_MONUMENTS: beside signature [SCOPE.ScriptValue('gm_tr_disp_sig_code')|0] parent [SCOPE.ScriptValue('gm_tr_disp_sig_parent_code')|0] counts [SCOPE.ScriptValue('gm_tr_disp_sig_counts')|0] grandeur [SCOPE.ScriptValue('gm_mon_grandeur')|1]"
+			}
+		}
+		if = {
+			limit = { has_variable_list = gm_trophies_held }
+			every_in_list = {
+				variable = gm_trophies_held
+				limit = { has_variable = gm_tr_signature }
+				debug_log = "TE_MONUMENTS: trophy signature [SCOPE.ScriptValue('gm_tr_disp_sig_code')|0] parent [SCOPE.ScriptValue('gm_tr_disp_sig_parent_code')|0] counts [SCOPE.ScriptValue('gm_tr_disp_sig_counts')|0] grandeur [SCOPE.ScriptValue('gm_tr_disp_grandeur')|0]"
+			}
+		}
+		debug_log = "TE_MONUMENTS: specials held: to_victory [SCOPE.ScriptValue('gm_disp_sig_held_to_victory')|0], unknown_soldier [SCOPE.ScriptValue('gm_disp_sig_held_unknown_soldier')|0], concert_of_nations [SCOPE.ScriptValue('gm_disp_sig_held_concert_of_nations')|0], conquerors_of_space [SCOPE.ScriptValue('gm_disp_sig_held_conquerors_of_space')|0], olympic [SCOPE.ScriptValue('gm_disp_sig_held_olympic')|0]"
 	}
 }

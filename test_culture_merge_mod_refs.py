@@ -1,6 +1,6 @@
 """Mod content that tests a part culture also names the culture it merges into.
 
-A culture merge (docs/superpowers/specs/2026-11-07-culture-merges-design.md)
+A culture merge (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md)
 converts every pop of a part to the result when the part switches: North and
 South German become ``cm_german``. A test that names only the part then stops
 matching those pops and, for a country that holds only the result, stops
@@ -312,7 +312,8 @@ class ScannerTest(unittest.TestCase):
         problems, _ = self.scan(
             "x = { OR = {\n country_has_primary_culture = cu:north_german\n"
             " country_has_primary_culture = cu:south_german\n"
-            " country_has_primary_culture = cu:cm_german\n } }\n"
+            " country_has_primary_culture = cu:cm_german\n"
+            " country_has_primary_culture = cu:cm_european\n } }\n"
         )
         self.assertEqual(problems, [])
 
@@ -340,7 +341,8 @@ class ScannerTest(unittest.TestCase):
     def test_nor_and_not_count_as_alternatives(self):
         for key in ("NOR", "NOT"):
             problems, _ = self.scan(
-                "x = { %s = {\n has_pop_culture = north_german\n has_pop_culture = cm_german\n } }\n" % key
+                "x = { %s = {\n has_pop_culture = north_german\n has_pop_culture = cm_german\n"
+                " has_pop_culture = cm_european\n } }\n" % key
             )
             self.assertEqual(problems, [], key)
 
@@ -352,7 +354,7 @@ class ScannerTest(unittest.TestCase):
     def test_a_bare_culture_list_is_checked(self):
         bad, _ = self.scan("x = { cultures = {\n north_german south_german\n } }\n")
         self.assertEqual(len(bad), 2)
-        good, _ = self.scan("x = { cultures = {\n north_german south_german cm_german\n } }\n")
+        good, _ = self.scan("x = { cultures = {\n north_german south_german cm_german cm_european\n } }\n")
         self.assertEqual(good, [])
 
     def test_a_bare_word_outside_a_culture_context_is_not_a_hit(self):
@@ -402,7 +404,7 @@ class ScannerTest(unittest.TestCase):
         text = (
             "x = { OR = {\n country_has_primary_culture = cu:north_german"
             " # REVIEWED 2026-11-07 (culture_merge_ref): old\n"
-            " country_has_primary_culture = cu:cm_german\n } }\n"
+            " country_has_primary_culture = cu:cm_german\n country_has_primary_culture = cu:cm_european\n } }\n"
         )
         problems, used = self.scan(text)
         self.assertEqual(problems, [])
@@ -418,8 +420,11 @@ class ScannerTest(unittest.TestCase):
         for result in {m.result for m in cfg.MERGES}:
             for part in cfg.parts_of(result):
                 self.assertIn(part, parts, "%s -> %s" % (part, result))
-        self.assertNotIn("han", parts)
-        self.assertNotIn("hungarian", parts)
+        # An absorb result no higher merge takes (Mongol, Polynesian) never moves; Han and Hungarian now do, into East
+        # Asian and European (cross-family spec section 9.1).
+        self.assertNotIn("mongol", parts)
+        self.assertNotIn("polynesian", parts)
+        self.assertIn("han", parts)
         self.assertIn("french", parts)
         self.assertIn("cm_italian", parts)
 

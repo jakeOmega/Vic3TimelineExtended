@@ -39,6 +39,10 @@ te_pa_gen_ai_pull_building_airport = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pull_bg_infrastructure } add = var:te_pa_pull_bg_infrastructure }
 }
+te_pa_gen_ai_pull_building_antimatter_facility = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pull_bg_infrastructure } add = var:te_pa_pull_bg_infrastructure }
+}
 te_pa_gen_ai_pull_building_automotive_industry = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pull_bg_heavy_industry } add = var:te_pa_pull_bg_heavy_industry }

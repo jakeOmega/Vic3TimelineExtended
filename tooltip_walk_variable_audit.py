@@ -562,6 +562,7 @@ class Keepers:
             else:
                 self._writes_by_name.setdefault((w.prefix, w.name), []).append(w)
         self._entity_calls: dict[str, list] = {}
+        self._callers_by_effect: dict[str, list] | None = None
         for e in cg.edges:
             if e.kind == "call" and e.src.kind != scg.EFFECT:
                 self._entity_calls.setdefault(e.src.name, []).append(e)
@@ -687,27 +688,54 @@ class Keepers:
 
     def _removed_after(self, w: Site) -> bool:
         """The same body removes the name after the write, on a path the
-        write runs on: not in a sibling branch, not in another option."""
-        var = (w.prefix, w.name)
-        for r in self._removes_by_body.get(w.body, []):
-            if r.file == w.file and r.line > w.line and (r.prefix, r.name) == var \
-                    and not self._exclusive(w.file, w.line, r.line):
+        write runs on: not in a sibling branch, not in another option. Or the
+        write sits in a scripted effect whose every caller removes the name
+        after its call."""
+        return self._removed_after_at(w.body, w.file, w.line, (w.prefix, w.name), 0)
+
+    def _removed_after_at(self, body: tuple, file: str, line: int, var: tuple[str, str], depth: int) -> bool:
+        for r in self._removes_by_body.get(body, []):
+            if r.file == file and r.line > line and (r.prefix, r.name) == var \
+                    and not self._exclusive(file, line, r.line):
                 return True
         # A call later in the same body to an effect that removes it.
         import script_call_graph as scg
 
-        if w.body[0] == "effect":
-            src = scg.Node(scg.EFFECT, w.body[1])
+        if body[0] == "effect":
+            src = scg.Node(scg.EFFECT, body[1])
             edges = self.cg.edges_from(src, lambda x: x.kind == "call")
         else:
-            rel, entity, top = w.body
+            rel, entity, top = body
             edges = [x for x in self._entity_calls.get(entity, ())
                      if x.file == rel and (x.path[:1] == (top,) if top else True)]
         for e in edges:
-            if e.file == w.file and e.line > w.line and var in self._effect_removes(e.dst.name) \
-                    and not self._exclusive(w.file, w.line, e.line):
+            if e.file == file and e.line > line and var in self._effect_removes(e.dst.name) \
+                    and not self._exclusive(file, line, e.line):
+                return True
+        # A write in a scripted effect that every caller, each itself a
+        # scripted effect, removes after its call: te_pa_org_row_top_one's two
+        # figures, which te_pa_org_row_top_terms sets, walks and removes
+        # (2026-12-13: a read of one, kept by this callee's write in the
+        # audit's eyes, logged 5,766 lines from the organization page's
+        # buttons' tooltips).
+        if body[0] == "effect" and depth < 3:
+            callers = self._callers().get(body[1], ())
+            if callers and all(
+                    e.src.kind == scg.EFFECT
+                    and self._removed_after_at(("effect", e.src.name), e.file, e.line, var, depth + 1)
+                    for e in callers):
                 return True
         return False
+
+    def _callers(self) -> dict[str, list]:
+        """{effect: the call edges into it}."""
+        if self._callers_by_effect is None:
+            out: dict[str, list] = {}
+            for e in self.cg.edges:
+                if e.kind == "call":
+                    out.setdefault(e.dst.name, []).append(e)
+            self._callers_by_effect = out
+        return self._callers_by_effect
 
     def fits_volatile(self, template: str, written: bool = False) -> bool:
         """Does a name with `$PARAM$`s left in it fit a volatile name (with

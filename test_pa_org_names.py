@@ -32,13 +32,16 @@ from unittest import mock
 
 from test_pa_org import (DENYLIST, ROOT, block, cfg, denied, gen, generic_words, norm, people_names, plan,
                          rendered, text)
+from gui_test_helpers import pa_gui
 
 ORG_EFFECTS = "common/scripted_effects/te_pa_org_effects.txt"
 PT_EFFECTS = "common/scripted_effects/te_pa_org_pt_effects.txt"
-WIDGETS = "gui/te_pa_widgets.gui"
 MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 CULTURE = ("movement_cultural_minority", "movement_slave_revolt")
-RELIGION = ("movement_religious_minority", "movement_muslim_nationalist")
+RELIGION = ("movement_religious_minority", "movement_muslim_nationalist", "movement_pan_religious")
+# The plain National organization's faiths (slice C): the pan-religious type (slice E) is its Faith flavor, which draws
+# parts of its own
+RELIGION_C = RELIGION[:2]
 NAMED = ("movement_hindu_nationalist", "movement_india_pan_national", "movement_german_national",
          "movement_italian_national", "movement_yugoslav_national", "movement_dominican_national", "movement_cossack")
 
@@ -163,7 +166,7 @@ class GeneratedKeysTest(unittest.TestCase):
     def test_a_notice_reads_the_staged_copy_by_its_type(self):
         cn = texts(entry(self.custom, "te_pa_org_name_cn"))
         for n in self.parts[:5]:
-            for letter, types, link in (("c", CULTURE, "GetCulture"), ("r", RELIGION, "GetReligion")):
+            for letter, types, link in (("c", CULTURE, "GetCulture"), ("r", RELIGION_C, "GetReligion")):
                 trigger = dict((k, t) for t, k in cn)[f"te_pa_oname_f{letter}_{n}"]
                 self.assertIn(f"var:te_pa_org_name_stage ?= {n} ", trigger)
                 self.assertEqual(sorted(int(x) for x in re.findall(r"var:te_pa_org_mvn_stage \?= (\d+)", trigger)),
@@ -199,14 +202,16 @@ class GeneratedKeysTest(unittest.TestCase):
 class DenyListTest(unittest.TestCase):
     def test_no_national_part_lands_on_a_real_organization(self):
         """§ 12.4, with every culture's and faith's name and every cause's word (the review's fix: change the part,
-        never leave a people out)."""
+        never leave a people out); the Faith flavor's parts with every faith's name, its [Who]'s only words."""
         deny = [norm(ln) for ln in text(DENYLIST).splitlines() if ln.strip() and not ln.startswith("#")]
         generic = generic_words()
         words = people_names("culture") | people_names("religion") | {
             rendered(gen.org_who_text(plan(), m)) for m in NAMED}
+        faiths = people_names("religion")
         hits = []
         for part in (p for p in cfg.ORG_NAME_PARTS if p.archetype == "national"):
-            for word in words:
+            # the Faith flavor's [Who] is its faith alone (slice E, § 7.5): its parts render with every religion's name
+            for word in (faiths if part.flavor == "faith" else words):
                 name = f"{word} {part.text}"
                 hits += [(name, " ".join(d)) for d in deny if denied(norm(name), d, generic)]
         self.assertEqual(sorted(set(hits)), [], "a National part lands on a real organization: change the part")
@@ -221,16 +226,34 @@ class WidgetTest(unittest.TestCase):
     ARCH = f"EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), " \
            f"'(CFixedPoint){cfg.ORG_ARCHETYPE_N[gen.ORG_NO_ADJ_ARCH]}' )"
 
-    def test_the_row_hover_and_the_page_name_leave_the_adjective_out(self):
-        gui = text(WIDGETS)
-        self.assertIn(f"tooltip = \"[SelectLocalization( {self.ARCH}, 'te_pa_org_page_name_tt', "
-                      "'te_pa_org_row_name_tt' )]\"", gui)
-        self.assertIn(f"text = \"[SelectLocalization( {self.ARCH}, 'te_pa_org_page_name_who', "
-                      "'te_pa_org_page_name' )]\"", gui)
+    def test_the_row_hover_reads_no_country(self):
+        # a hover on an item of the country's list sees the item's own context alone (GUI guide gotcha #24): the
+        # row's te_pa_org_row_name_tt read the adjective and drew "The  Labor Assembly", logging 616 lines in a few
+        # seconds of hover (2026-12-08, in game). The row takes the page's hover, the name with the article alone.
+        gui = pa_gui(ROOT)
+        self.assertNotIn("te_pa_org_row_name_tt", gui)
+        self.assertNotRegex(text(MISC_LOC), r"(?m)^ te_pa_org_row_name_tt:")
+        self.assertRegex(gui, r'tooltip = "te_pa_org_page_name_tt"\s*text = "te_pa_org_row_name"')
+
+    def test_the_page_name_names_its_key_directly(self):
+        # the page is an item of the country's list: a key SelectLocalization picks there loses the widget's Country
+        # ("New data types does not contain a 'Country' data context"), and te_pa_org_page_name's adjective failed
+        # every frame the page was open (2026-12-08, in game); a key the widget's text names reads it (#2249). Since
+        # the polish brief of 2026-12-12 the page's header names the organization as the row and the window's list do
+        # (te_pa_org_row_name), with one "Movement: X" line under it, and the Organization section no longer repeats it
+        gui = pa_gui(ROOT)
+        self.assertNotIn("'te_pa_org_page_name' )]", gui)
+        self.assertNotIn('text = "te_pa_org_page_name"', gui)
+        self.assertNotIn('text = "te_pa_org_page_name_who"', gui)
+        head = gui[gui.index("type te_pa_ma_page_header = "):]
+        head = head[:head.index("\n\ttype ")]
+        self.assertRegex(head, r'tooltip = "te_pa_org_page_name_tt"\s*text = "te_pa_org_row_name"')
+        self.assertIn('text = "te_pa_org_page_movement"', head)
+        self.assertIn("OpenPoliticalMovementPanel", head)
 
     def test_the_keys_without_the_adjective(self):
         loc = text(MISC_LOC)
-        for key in ("te_pa_org_page_name_who", "te_pa_org_page_name_tt"):
+        for key in ("te_pa_org_row_name", "te_pa_org_page_name_tt"):
             value = re.search(rf"^ {key}:0 \"(.*)\"$", loc, re.M).group(1)
             self.assertNotIn("Country", value, key)
             self.assertIn("ScriptContainer.GetCustom('te_pa_org_name_c')", value, key)

@@ -754,7 +754,12 @@ arch_events.11 = {
 
 	immediate = {
 		scope:gm_arch_pick = {
-			gm_arch_stop_dig = yes
+			# Container scope, from arch_events.11: the dig stops and its progress stays.
+			gm_arch_suspend = yes
+			if = {
+				limit = { has_variable = gm_site_order_method }
+				remove_variable = gm_site_order_method
+			}
 		}
 		gm_arch_pass = yes
 		trigger_event = { id = monument_events.20 }

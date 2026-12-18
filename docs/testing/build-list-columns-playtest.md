@@ -26,3 +26,23 @@ crowding for Public Housing and the price of Electricity for Carbon Conversion W
 | 6 | Vanilla unchanged | Government Administration still shows Tax under its own header; Trade Center its trade capacity; one factory (a Textile Mill) its productivity under the productivity icon, and sorting by it still works; one military building (Barracks) its units columns. | A building showing two figures in one slot, or none: a `visible` test in the file is wrong; `test_build_list_columns.py` should have caught it, so add the case there. |
 | 7 | Frame rate | With Public Housing's list open on a large country (fifty or more states), the game is no slower than with a factory's list open. Each row reads one script value; the hover reads three more. | If it is slower: show the penalty the yearly crowding refresh stored instead (`migration_crowding_mult_applied` × 0.1, a variable read, no script value). |
 | 8 | With CMF | Optional, if a playset with the Community Mod Framework is at hand: with it enabled, checks 2, 3 and 3a still hold. CMF redefines the list's row but keeps instancing the cell. | The column shows productivity: CMF's row no longer uses the cell type; note it in the GUI guide's compatibility notes. |
+
+## Build in Every State
+
+The bar under the list's filters for National Park, Network Infrastructure, State Youth Centers, Airport, Highway,
+Railway, Port, Government Administration, University, Public Housing, Grid Transfer Station, the five power plants
+(Power Plant, Hydro, Nuclear, Renewable, Fusion), Trade Center and Power Bloc Statue
+(`gui/00_te_bulk_build.gui`, `state_and_nation_panels.md` § Build in Every State; Jake, 2026-12-14 and 2026-12-15). Offline gate
+only: `test_bulk_build.py` and the GUI lint. `gui.log` should have one more line,
+`Type 'build_building_map_list_panel' already registered at 'gui/00_te_bulk_build.gui:<n>'`. Use a save with
+Highways and many states, and one you don't mind filling the queue of.
+
+| # | Check | What to look for | If it fails |
+|---|---|---|---|
+| B1 | The bar shows | Pick Highway: under Filters, "Build in every state:" with Where Missing and Everywhere. Pick a Textile Mill: no bar. | No bar for any building: the redefinition lost (the `gui.log` line is missing), or `MapListBuildingPanel` isn't reachable from the headers block. |
+| B2 | Where Missing counts | Click Where Missing: the row turns into a question, a count and Confirm / Cancel. The count is the number of your states with no highway, built or queued, that can take one. Cancel puts the buttons back and queues nothing. | Count 0 with eligible states: the saved scope doesn't reach the script value (`GuiScope...AddScope(...).ScriptValue`); check the `te_bulk_build_mode` scope in `error.log`. |
+| B3 | Confirm queues | Confirm: the government queue gains that many highways, one in each such state, and the bar goes back to its buttons. Click Where Missing again: the count is 0 and the buttons are greyed with the reason on hover. | Nothing queued: `start_building_construction` refused inside `every_scope_state`, or `can_construct_building` reads false; read `error.log`. |
+| B4 | Everywhere | Pick Railway, Everywhere, Confirm: one more railway level in every state that can take one, including states that had none. | States at their level cap get a level that never starts: `can_construct_building` doesn't check the cap; add `any_scope_building = { can_queue_building_levels = 1 }` to `te_bulk_build_site`. |
+| B5 | Gated buildings | Pick University in a country whose laws or rules forbid one somewhere (or Port: inland states): no level lands where the build list shows the state as unavailable. | A level in a forbidden state: `can_construct_building` skips the building's `possible`; copy the gate into `te_bulk_build_site` as the AI pass does. |
+| B5a | Trade Center, Statue | Pick Trade Center under Free Trade: Where Missing counts the states with none; no `scope:investor_country` line in `error.log` while the bar is open. Under the Canton System only Guangdong counts. Pick Power Bloc Statue in a bloc: Everywhere's count equals Where Missing's (one level at most). | A Trade Center in a state the build list greys out, or an `investor_country` error: `can_construct_building` doesn't see the bar's saved `investor_country`; copy `trade_center_construction_allowed` into `te_bulk_build_site` for it. |
+| B6 | Frame rate | With the confirmation row open on a large country (two hundred states or more), the game is no slower than with the buttons showing. | Slower: the count runs every frame; show it only on the Confirm button's hover. |

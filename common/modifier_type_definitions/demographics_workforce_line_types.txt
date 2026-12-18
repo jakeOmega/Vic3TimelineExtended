@@ -7,6 +7,10 @@
 # and census terms replace the other (the pension age; call 3's participation inputs). Each copies
 # state_working_adult_ratio_add's format (mod_entity_modifier_types.txt) with ai_value 0, so AI choices don't move. A
 # release keeps these.
+#
+# The replaced family's value is neutral, not green (owner, 2026-12-16): under Full, the
+# default, it does nothing, and its name turns grey (te_demog_wf_replaced_name). A value's
+# colour comes only from this field, so it stays plain under Display only and Disabled too.
 state_demog_womens_work_ratio_add = {
 	decimals = 1
 	color = good
@@ -18,7 +22,7 @@ state_demog_womens_work_ratio_add = {
 }
 state_demog_replaced_ratio_add = {
 	decimals = 1
-	color = good
+	color = neutral
 	percent = yes
 	game_data = {
 		ai_value = 0

@@ -14,8 +14,8 @@ Several mod systems use a common pattern for continuously-scaling modifiers:
 7. A country modifier with no duration needs a line in the Nation tab's registry (`scripts/generators/gen_nation_tab.py`; § Nation Tab), which decides where the Nation tab shows it: a section's list, a score row, or All Modifiers alone, which shows every modifier.
 
 Systems using this pattern:
-- **Global Warming** — `global_warming` modifier × `temperature_anomaly_display` (applied from JE `on_monthly_pulse`)
-- **Regional Climate Warming** — `global_warming_tropics` / `global_warming_high_latitudes` state modifiers × the felt anomaly, Climate Warming's own scale (`gw_regional_refresh_effect`, from `on_monthly_pulse_state` when the stored scale differs, with a `root ?= this` self-healing marker; #1681)
+- **Global Warming** — `global_warming` × `temperature_anomaly_display`, and `gw_climate_dislocation` × `gw_dislocation_scale`: journal entries' `scaling_modifiers_while_active` (`je_world_climate` and `je_global_warming`) rather than an `add_modifier` refresh (`global_warming.md`). The latitude bands that refreshed from `on_monthly_pulse_state` (#1681) retired on 2026-12-09.
+- **Local Climate** — five state modifiers, each × a variable its one refresh stores: `local_climate_discomfort` or `local_climate_amenity` (Comfort), and `local_climate_works`, `local_climate_farming` and `local_climate_heat_stress` (Harshness), from `te_update_local_climate_modifier` on `on_yearly_pulse_state`, with a monthly pass for a state never refreshed or whose felt warming has moved 0.25 °C (`local_climate.md`)
 - **Construction Cost Scaling** — `construction_cost_scaling` modifier × `construction_cost_scaling_mult` (applied yearly, country scope; GDP part × the share that applies, from slack)
 - **Migration Crowding** — `migration_crowding` modifier × `migration_crowding_mult` (applied yearly, state scope)
 - **Excess Private Construction** — `too_much_private_construction` modifier × `var:too_much_private_construction_cached`, set yearly from `too_much_private_construction_script_value` (country scope; § Excess Private Construction)

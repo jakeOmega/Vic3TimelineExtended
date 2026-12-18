@@ -22,6 +22,7 @@ JE = ROOT / "common/journal_entries/je_cultural_hegemony.txt"
 VALUES = ROOT / "common/script_values/cultural_hegemony_script_values.txt"
 EFFECTS = ROOT / "common/scripted_effects/cultural_hegemony_effects.txt"
 DEBUG_EFFECTS = ROOT / "common/scripted_effects/te_debug_ch_effects.txt"
+DEBUG_EVENTS = ROOT / "events/te_debug_ch_events.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/cultural_hegemony_triggers.txt"
 BUTTONS = ROOT / "common/scripted_buttons/cultural_hegemony_buttons.txt"
 SGUIS = ROOT / "common/scripted_guis/cultural_hegemony_sguis.txt"
@@ -45,6 +46,8 @@ KEYS = {
     "ch_cultural_program_funding": ("ch_program_funding_in_force", "ch_program_funding_level_value"),
     "ch_cultural_program_funding_cost": ("ch_program_funding_in_force", "ch_program_funding_total_cost_mult"),
     "ch_world_exposition_cost": ("ch_active_world_exposition", "ch_program_funding_cost_mult"),
+    # Sponsor Kindred Organizations has no modifier of its own, only its running cost.
+    "ch_sponsor_orgs_cost": ("ch_active_sponsor_orgs", "ch_program_funding_cost_mult"),
 }
 KEYS.update({modifier: (f"ch_active_{prog}", "1") for prog, (modifier, _, _) in PROGRAMMES.items()})
 
@@ -61,6 +64,14 @@ def _top_level_block(body, header):
     unindented closing brace (nested braces are always tab-indented)."""
     block = body[body.index("\n" + header) + 1:]
     return block[: block.index("\n}\n") + 3]
+
+
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
 
 
 def _entry():
@@ -88,7 +99,7 @@ def _pulse():
 
 
 class DeclarationTests(unittest.TestCase):
-    def test_the_entry_declares_exactly_the_nine_once_each(self):
+    def test_the_entry_declares_exactly_the_ten_once_each(self):
         declared = _declarations()
         self.assertEqual(set(declared), set(KEYS))
         for modifier, values in declared.items():
@@ -169,7 +180,7 @@ class ProgrammeVariableTests(unittest.TestCase):
                 self.assertEqual(self.REMOVE.findall(off), [variable])
                 self.assertEqual(self.SET.findall(off), [])
 
-    def test_losing_the_ministry_ends_all_four(self):
+    def test_losing_the_ministry_ends_all_five(self):
         pulse = _pulse()
         strip = pulse[pulse.index("limit = { NOT = { has_law = law_type:law_ministry_of_culture } }"):]
         strip = strip[: strip.index("\n\t\t\t}\n")]
@@ -177,7 +188,8 @@ class ProgrammeVariableTests(unittest.TestCase):
         self.assertIn("ch_shut_down_programmes = yes", strip)
         shut = _top_level_block(_text(EFFECTS), "ch_shut_down_programmes = {")
         self.assertIn("set_variable = { name = ch_program_funding_level value = 0 }", shut)
-        self.assertEqual(sorted(self.REMOVE.findall(shut)), sorted(v for _, v, _ in PROGRAMMES.values()))
+        self.assertEqual(sorted(self.REMOVE.findall(shut)),
+                         sorted([v for _, v, _ in PROGRAMMES.values()] + ["ch_sponsor_orgs_on"]))
         self.assertEqual(_text(JE).count("ch_shut_down_programmes = yes"), 2, "the pulse and the invalid outcome")
 
     def test_nothing_else_writes_them(self):
@@ -260,7 +272,7 @@ class ReaderTests(unittest.TestCase):
                 self.assertEqual(_text(path).count("ch_trails_hegemon = yes"), count)
 
     def test_the_debug_harness_sets_the_variable(self):
-        block = _top_level_block(_text(DEBUG_EFFECTS), "te_debug_ch_stage_follower_events = {")
+        block = _option_block(_text(DEBUG_EVENTS), "te_debug_ch.1.i")  # stages the follower events
         self.assertIn("set_variable = { name = ch_benchmark_applied value = 1 }", block)
 
 
@@ -268,12 +280,12 @@ class RefreshGoneTests(unittest.TestCase):
     MODIFIER_OP = re.compile(r"\b(add_modifier|remove_modifier|has_modifier)\b[^\n]*\b(%s)\b" % "|".join(KEYS))
 
     def test_no_add_remove_or_test_outside_a_preview(self):
-        for path in (JE, TRIGGERS, BUTTONS, SGUIS, DEBUG_EFFECTS, EVENTS):
+        for path in (JE, TRIGGERS, BUTTONS, SGUIS, DEBUG_EFFECTS, DEBUG_EVENTS, EVENTS):
             with self.subTest(path=path.name):
                 self.assertEqual(self.MODIFIER_OP.findall(_text(path)), [])
         # The effects file only previews (show_as_tooltip) the programmes it starts.
         effects = _text(EFFECTS)
-        for prog in PROGRAMMES:
+        for prog in [*PROGRAMMES, "sponsor_orgs"]:
             block = _top_level_block(effects, f"ch_effect_{prog} = {{")
             effects = effects.replace(block[block.index("show_as_tooltip = {"):block.index("hidden_effect = {")], "")
         self.assertEqual(self.MODIFIER_OP.findall(effects), [])

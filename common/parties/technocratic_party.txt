@@ -39,6 +39,8 @@ technocratic_party = {
 						country_has_primary_culture = cu:hindustani
 						country_has_primary_culture = cu:avadhi
 						country_has_primary_culture = cu:panjabi
+						country_has_primary_culture = cu:cm_indic
+						country_has_primary_culture = cu:cm_indian
 					}
 				}
 			}

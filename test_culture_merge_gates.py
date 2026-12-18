@@ -27,7 +27,7 @@ import gen_culture_merges as gen  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
 from test_culture_merge_census import block, call_body, squash, text_of  # noqa: E402
 from test_culture_merge_entries import child, definitions  # noqa: E402
-from test_culture_merge_switch import Sim, french_world, merge_section_node  # noqa: E402
+from test_culture_merge_switch import Sim, french_world, merge_section_nodes  # noqa: E402
 
 GATES = ROOT / "common/scripted_triggers/te_culture_merge_gate_triggers.txt"
 GEN_TRIGGERS = ROOT / "common/scripted_triggers/te_culture_merges_generated_triggers.txt"
@@ -57,12 +57,14 @@ EXPECTED_MERGE_GATES = {
     "chinese": "te_cm_gate_schooling",
     "arab": "te_cm_gate_schooling",
     "east_african": "te_cm_gate_schooling",
+    # The capstone (cross-family spec section 8): one of its peer merges complete.
+    "pan_asian": "te_cm_gate_asian_peer_complete",
 }
 EXPECTED_PART_GATES = {
     ("american", "afro_american"): "te_cm_gate_slavery_banned",
     ("brazilian", "afro_brazilian"): "te_cm_gate_slavery_banned",
 }
-MILESTONES = {"te_cm_gate_meiji"} | {g for g in EXPECTED_MERGE_GATES.values() if g.startswith("te_cm_gate_formed_")}
+MILESTONES = {"te_cm_gate_meiji", "te_cm_gate_asian_peer_complete"} | {g for g in EXPECTED_MERGE_GATES.values() if g.startswith("te_cm_gate_formed_")}
 
 
 def gate_definitions():
@@ -88,9 +90,10 @@ def loc():
 class Country:
     """What the gate triggers read of one country."""
 
-    def __init__(self, tag="USA", laws=(), entries=(), variables=(), subject=False, literacy=0.0):
+    def __init__(self, tag="USA", laws=(), entries=(), variables=(), subject=False, literacy=0.0, globals_=None):
         self.tag, self.laws, self.entries, self.variables, self.subject = tag, set(laws), set(entries), set(variables), subject
         self.literacy = literacy
+        self.globals = dict(globals_ or {})  # global variables, read with ?= (unset is false)
 
 
 def evaluate(nodes, country):
@@ -122,6 +125,8 @@ def _one(n, country):
         return country.tag == k[2:]
     if k == "literacy_rate":
         return country.literacy >= script_value(v)
+    if k.startswith("global_var:"):
+        return country.globals.get(k.removeprefix("global_var:")) == float(v)
     if k.startswith("te_cm_gate_") and v == "yes":
         return gate(k, country)
     raise KeyError("the gate evaluator does not know %s" % k)
@@ -202,6 +207,13 @@ class TriggerFileTest(unittest.TestCase):
     def test_the_meiji_gate_opens_after_the_restoration(self):
         self.assertFalse(gate("te_cm_gate_meiji", Country("JAP", laws=["law_bakufu"])))
         self.assertTrue(gate("te_cm_gate_meiji", Country("JAP", laws=["law_bakufu"], variables=["japan_restoration_complete"])))
+
+    def test_the_capstone_waits_for_one_peer_merge_to_be_complete(self):
+        gate_name = "te_cm_gate_asian_peer_complete"
+        self.assertFalse(gate(gate_name, Country("CHI")))
+        self.assertFalse(gate(gate_name, Country("CHI", globals_={"te_cm_state_east_asian": 1})))
+        self.assertTrue(gate(gate_name, Country("CHI", globals_={"te_cm_state_east_asian": 2})))
+        self.assertTrue(gate(gate_name, Country("SIA", globals_={"te_cm_state_southeast_asian": 2})))
         self.assertFalse(gate("te_cm_gate_meiji", Country("JAP", entries=["je_meiji_restoration"])))
         self.assertTrue(gate("te_cm_gate_meiji", Country("JAP")))
 
@@ -285,7 +297,7 @@ class GeneratedTest(unittest.TestCase):
         yearly = definitions(GEN_EFFECTS)["te_cmg_yearly_country"]
         for merge in cfg.MERGES:
             join_ready = squash(block(self.effects, "te_cmg_%s_join_ready" % merge.key))
-            limit = squash(" ".join(_lines(child(merge_section_node("te_cmg_yearly_country", merge.key), "if"))))
+            limit = squash(" ".join(_lines(child(merge_section_nodes("te_cmg_yearly_country", merge.key)[0], "if"))))
             reads = "te_cmg_%s_gate_ok = yes" % merge.key
             self.assertEqual(reads in join_ready, gen.standing_gate(merge), merge.key)
             self.assertEqual("scope:te_cm_starter = { %s }" % reads in limit, gen.standing_gate(merge), merge.key)
@@ -338,7 +350,7 @@ class ScenarioTest(unittest.TestCase):
     """The generated effects run against a small world (test_culture_merge_switch's interpreter)."""
 
     def converted(self, sim, key):
-        sim.run([merge_section_node("te_cmg_yearly_country", key)])
+        sim.run(merge_section_nodes("te_cmg_yearly_country", key))
         return {a["CULTURE"] for k, a in sim.calls if k == "te_cm_convert_part"}
 
     def test_a_complete_merge_converts_no_late_culture_while_its_standing_gate_fails(self):

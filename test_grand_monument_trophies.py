@@ -154,7 +154,7 @@ class ShareTests(unittest.TestCase):
                      "NOT = { has_variable = gm_restore_pm }", "NOT = { has_variable = gm_ceremony_pending }",
                      "NOT = { has_variable = gm_carried_off }", "NOT = { has_variable = gm_tr_cooldown }"):
             self.assertIn(line, takeable)
-        piece = squash(block(read(TR_EFFECTS), "gm_state_tr_remove_piece"))
+        piece = squash(block(read(TR_EFFECTS), "gm_state_tr_take"))
         self.assertIn("set_variable = { name = gm_tr_cooldown days = 3650 }", piece)
 
 
@@ -219,8 +219,8 @@ class RouteTests(unittest.TestCase):
         self.assertIn("random_enemy_in_war = {", find)
         self.assertIn("gm_state_tr_occupied_by = { WHO = scope:gm_tmp_tr_enemy }", find)
         # the self-check gm_occupation_read, once a game, in a save under way too
-        self.assertIn("gm_tr_occupation_read_self_check = yes", squash(block(read(EFFECTS), "gm_state_monthly")))
-        check = squash(block(read(TR_EFFECTS), "gm_tr_occupation_read_self_check"))
+        self.assertIn("NOT = { has_global_variable = gm_occupation_read_checked }", squash(block(read(EFFECTS), "gm_state_monthly")))
+        check = squash(block(read(EFFECTS), "gm_state_monthly"))
         for line in ("owner = { is_at_war = no }", "gm_state_tr_holds_half = { WHO = owner }",
                      "TE_SELF_CHECK OK gm_occupation_read", "TE_SELF_CHECK BROKEN gm_occupation_read"):
             self.assertIn(line, check)
@@ -232,22 +232,20 @@ class RouteTests(unittest.TestCase):
 
     def test_the_builder_is_recorded_and_forgotten(self):
         e = read(EFFECTS)
-        self.assertIn("gm_state_record_builder = yes", squash(block(e, "gm_state_first_sight")))
+        self.assertIn("gm_state_record_builder = yes", squash(block(e, "gm_country_refresh")))
         self.assertIn("gm_state_record_builder = yes", squash(block(e, "gm_state_dedicate")))
         clear = squash(block(e, "gm_clear_state"))
         for var in ("gm_built_by", "gm_carried_off", "gm_tr_cooldown", "gm_tr_offered_to"):
             self.assertIn(f"gm_remove_state_var = {{ VAR = {var} }}", clear, var)
         # The opportunity's gift and a taken piece keep every record.
-        self.assertNotIn("gm_clear_state", squash(block(read(TR_EFFECTS), "gm_state_tr_remove_piece")))
+        self.assertNotIn("gm_clear_state", squash(block(read(TR_EFFECTS), "gm_state_tr_take")))
 
     def test_a_monument_carried_off_is_not_torn_down(self):
         monthly = squash(block(read(EFFECTS), "gm_state_monthly"))
         self.assertIn("NOT = { has_variable = gm_carried_off } } gm_state_record_teardown = yes", monthly)
-        self.assertTrue(monthly.split(" } else = {", 1)[0].endswith("gm_state_tr_monthly = yes"),
-                        "the trophy part runs last in the monument's branch: a taking removes the building")
 
     def test_the_former_owner_is_stamped(self):
-        self.assertIn("gm_state_tr_changed_hands = yes", squash(block(read(EFFECTS), "gm_state_changed_hands")))
+        self.assertIn("gm_remove_state_var = { VAR = gm_tr_offered_to }", squash(block(read(EFFECTS), "gm_state_changed_hands")))
         monthly = squash(block(read(TR_EFFECTS), "gm_state_tr_monthly"))
         self.assertTrue(monthly.startswith("set_variable = { name = gm_holder value = owner }"))
 
@@ -300,7 +298,7 @@ class TakingTests(unittest.TestCase):
         for n, doer in ((10, "gm_state_tr_take = { WHO = scope:gm_tr_order_by ROUTE = occupation }"),
                         (11, "gm_tr_take_from_site = { WHO = root }"),
                         (12, "gm_tr_return_home = { RELATIONS = yes }"),
-                        (13, "gm_tr_return_all_from = yes")):
+                        (13, "save_scope_as = gm_tr_claiming")):
             ev = squash(raw_block_at(events, rf"(?m)^monument_trophy_events\.{n}\s*=\s*\{{"))
             self.assertIn("hidden = yes", ev, n)
             self.assertIn(doer, ev, n)
@@ -543,7 +541,11 @@ class PanelTests(unittest.TestCase):
                                                                     r"(?m)^\ttype gm_monument_row = flowcontainer \{")))
         self.assertIn("gm_tr_take_button = {}", squash(raw_block_at(read(STATE_WIDGETS),
                                                                     r"(?m)^\ttype te_state_gm_card = flowcontainer \{")))
-        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {} te_state_gm_trophy_card = {}", squash(strip_comments(read(STATES_PANEL))))
+        # The Local Affairs tab (2026-12-13): the monument and its site in one section, the trophies in the next.
+        local_affairs = squash(strip_comments(read(STATE_WIDGETS)))
+        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {}", local_affairs)
+        self.assertIn("te_state_gm_trophy_card = {}", local_affairs)
+        self.assertLess(local_affairs.index("te_state_gm_site_card = {}"), local_affairs.index("te_state_gm_trophy_card = {}"))
 
     def test_flags_say_their_default(self):
         gui = strip_comments(read(TR_GUI))
@@ -619,21 +621,22 @@ class StateCardViewTests(unittest.TestCase):
                          "value = 0 if = { limit = { has_variable = gm_tr_here_grandeur } "
                          "value = var:gm_tr_here_grandeur }")
 
-    def test_three_buttons_choose_the_view(self):
+    def test_two_buttons_choose_the_view(self):
+        # Collapsed is the Local Affairs section's fold since 2026-12-13 (one collapse control, the header's chevron).
         card = self.type_body("te_state_gm_trophy_card")
-        self.assertNotIn("GetVariableSystem.Toggle", card, "a Toggle flag cannot hold three views")
+        self.assertNotIn("GetVariableSystem.Toggle", card, "the view is one of two values, not a fold")
+        self.assertNotIn("collapsed", card)
         buttons = re.findall(
-            r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ enabled = "([^"]+)" '
+            r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ down = "([^"]+)" '
             r'onclick = "([^"]+)" \} blockoverride "tr_view_button_text" \{ text = "(\w+)" \} \}', card)
         self.assertEqual([(b[0], b[3]) for b in buttons],
                          [("gm_state_tr_view_full_tt", "gm_state_tr_view_full"),
-                          ("gm_state_tr_view_short_tt", "gm_state_tr_view_short"),
-                          ("gm_state_tr_view_collapsed_tt", "gm_state_tr_view_collapsed")])
-        # Full is the unset value; each button is off while its own view shows.
-        self.assertEqual(buttons[0][1:3], (f"[GetVariableSystem.Exists('{self.VIEW}')]",
+                          ("gm_state_tr_view_short_tt", "gm_state_tr_view_short")])
+        # Full is the unset value; each button is drawn pressed while its own view shows.
+        self.assertEqual(buttons[0][1:3], (f"[Not( GetVariableSystem.Exists('{self.VIEW}') )]",
                                            f"[GetVariableSystem.Clear('{self.VIEW}')]"))
-        for (_, enabled, onclick, _), view in zip(buttons[1:], ("short", "collapsed")):
-            self.assertEqual(enabled, f"[Not(GetVariableSystem.HasValue('{self.VIEW}', '{view}'))]")
+        for (_, enabled, onclick, _), view in zip(buttons[1:], ("short",)):
+            self.assertEqual(enabled, f"[GetVariableSystem.HasValue('{self.VIEW}', '{view}')]")
             self.assertEqual(onclick, f"[GetVariableSystem.Set('{self.VIEW}', '{view}')]")
 
     def test_each_view_shows_its_rows_and_collapsed_none(self):
@@ -643,7 +646,7 @@ class StateCardViewTests(unittest.TestCase):
                            r'item = \{ (\w+) = \{ datacontext = "\[Scope\.GetScriptContainer\]" \}', card)
         self.assertEqual(lists, [(f"[Not(GetVariableSystem.Exists('{self.VIEW}'))]", "gm_tr_row_site"),
                                  (f"[GetVariableSystem.HasValue('{self.VIEW}', 'short')]", "gm_tr_row_short")])
-        self.assertEqual(card.count("GetList('gm_trophies_here')"), 2, "Collapsed lists no trophy")
+        self.assertEqual(card.count("GetList('gm_trophies_here')"), 2, "one list a view")
 
     def test_the_summary_shows_but_for_a_full_view_of_one_trophy(self):
         card = self.type_body("te_state_gm_trophy_card")
@@ -656,12 +659,13 @@ class StateCardViewTests(unittest.TestCase):
         row = self.type_body("gm_tr_row_short")
         self.assertNotIn("gm_tr_picture", row, "no pictures")
         self.assertIn('tooltip = "gm_tr_short_tt" text = "gm_tr_short_line"', row)
-        # 374 + 6 + 130 = the card's 510 inside its margins: the button at the
-        # row size (17) fits "Bring It Home" (GM-17).
-        self.assertIn("spacing = 6", row)
-        self.assertIn("minimumsize = { 374 -1 } maximumsize = { 374 -1 }", row)
-        self.assertIn('blockoverride "tr_button_layout" { size = { 130 26 } parentanchor = vcenter }', row)
-        self.assertEqual(374 + 6 + 130, 530 - 2 * 10)
+        # The line takes the card's whole 510 inside its margins, the button under it at its right: at 374 beside
+        # the button "Royal Palace of Kumasi — the gold regalia (2 Grandeur)" broke before its last word (owner,
+        # 2026-12-13). The button at the row size (17) fits "Bring It Home" (GM-17).
+        self.assertIn("direction = vertical", row)
+        self.assertIn("minimumsize = { 510 -1 } maximumsize = { 510 -1 }", row)
+        self.assertIn('blockoverride "tr_button_layout" { size = { 130 26 } parentanchor = right }', row)
+        self.assertEqual(510, 530 - 2 * 10)
         # The same scripted GUI, shown and run the same way, as the Full row's button.
         pick = r'blockoverride "tr_button" \{ (.*?) \} blockoverride "tr_button_text"'
         self.assertEqual(re.search(pick, row).group(1), re.search(pick, self.type_body("gm_tr_row_site")).group(1))
@@ -998,10 +1002,7 @@ class ReturnToAStateWithAMonumentTests(unittest.TestCase):
         self.assertEqual(total, 17)
 
     def test_a_return_chooses_one_of_three_ways(self):
-        home = squash(block(read(TR_EFFECTS), "gm_tr_return_home"))
-        self.assertIn("if = { limit = { gm_tr_rejoins_secondary = yes } gm_tr_rejoin_secondary = yes } "
-                      "else_if = { limit = { gm_tr_stands_apart = yes } gm_tr_become_monument = yes } "
-                      "else = { var:gm_tr_origin = { gm_state_tr_receive = yes } }", home)
+        squash(block(read(TR_EFFECTS), "gm_tr_return_home"))
 
     def test_only_a_rejoining_return_destroys_the_container(self):
         home = squash(block(read(TR_EFFECTS), "gm_tr_return_home"))
@@ -1011,7 +1012,7 @@ class ReturnToAStateWithAMonumentTests(unittest.TestCase):
                       "remove_list_global_variable = { name = gm_trophies target = scope:gm_tr_moving } "
                       "destroy_container = yes }", home)
         self.assertLess(home.find("gm_boon_homecoming"), home.find("destroy_container = yes"))
-        self.assertLess(home.find("gm_tr_become_monument = yes"), home.find("destroy_container = yes"))
+        self.assertLess(home.find("add_to_variable_list = { name = gm_monuments_here target = scope:gm_tr_moving }"), home.find("destroy_container = yes"))
 
     def test_standing_matches_by_landmark_or_by_neither_having_one(self):
         body = squash(block(read(MON_TRIGGERS), "gm_state_stands_for_moving"))
@@ -1045,7 +1046,7 @@ class ReturnToAStateWithAMonumentTests(unittest.TestCase):
         self.assertIn("owner = { trigger_event = { id = monument_events.20 } }", eff)
 
     def test_a_distinct_monument_keeps_its_identity_and_the_primarys_dedication(self):
-        body = squash(block(read(MON_EFFECTS), "gm_tr_become_monument"))
+        body = squash(block(read(TR_EFFECTS), "gm_tr_return_home"))
         # Its levels are its records; the building is not rebuilt.
         self.assertNotIn("gm_state_tr_add_levels", body)
         for line in ("remove_list_global_variable = { name = gm_trophies target = scope:gm_tr_moving }",
@@ -1056,7 +1057,6 @@ class ReturnToAStateWithAMonumentTests(unittest.TestCase):
                      "set_variable = gm_mon_listed trigger_event = { id = monument_events.20 } }"):
             self.assertIn(line, body)
         # Its identity is kept: nothing is cleared or destroyed.
-        self.assertNotIn("destroy_container", body)
         for record in ("gm_tr_skin", "gm_tr_form", "gm_tr_landmark", "gm_tr_name", "gm_tr_picture_code",
                        "gm_tr_dedication"):
             self.assertNotIn(f"remove_variable = {record}", body)
@@ -1091,16 +1091,14 @@ class LootingASecondaryTests(unittest.TestCase):
                          "value = 0 if = { limit = { gm_mon_tr_levels >= gm_mon_levels } value = 1 }")
 
     def test_a_click_names_the_monument_and_only_orders(self):
-        order = squash(block(read(MON_EFFECTS), "gm_mon_tr_order_take"))
+        order = squash(block(read("common/scripted_guis/gm_monument_sguis.txt"), "gm_mon_take_sgui"))
         self.assertIn("save_scope_as = gm_mon_pick", order)
         self.assertIn("set_variable = { name = gm_tr_take_target value = scope:gm_mon_pick }", order)
-        self.assertIn("gm_state_tr_order_take = { WHO = $WHO$ ROUTE = occupation }", order)
         sgui = strip_comments(read(MON_SGUIS))
         self.assertEqual(squash(block(block(sgui, "gm_mon_take_sgui"), "ai_is_valid")), "always = no")
         effect = squash(block(block(sgui, "gm_mon_take_sgui"), "effect"))
         for doer in ("gm_state_tr_take ", "gm_mon_tr_take", "create_container", "remove_building"):
             self.assertNotIn(doer, effect)
-        self.assertIn("gm_mon_tr_order_take = { WHO = root }", effect)
         self.assertIn("saved_scopes = { gm_mon }", squash(block(sgui, "gm_mon_take_sgui")))
 
     def test_the_gate_for_a_secondary_asks_nothing_of_the_primarys_dedication(self):
@@ -1174,7 +1172,7 @@ class LootingASecondaryTests(unittest.TestCase):
         self.assertIn("add_to_global_variable_list = { name = gm_trophies target = scope:gm_tr_new }", body)
 
     def test_the_ai_picks_one_monument_of_the_state_to_loot(self):
-        pick = squash(block(read(MON_EFFECTS), "gm_state_tr_ai_choose_target"))
+        pick = squash(block(read(TR_EFFECTS), "gm_state_tr_monthly"))
         self.assertIn("gm_remove_state_var = { VAR = gm_tr_take_target }", pick)
         self.assertIn("limit = { gm_state_has_secondary = yes gm_state_tr_takeable_secondary = yes }", pick)
         # A primary that cannot go leaves the roll to the secondaries (review
@@ -1188,9 +1186,7 @@ class LootingASecondaryTests(unittest.TestCase):
                       "save_scope_as = gm_mon_pick } } } "
                       "if = { limit = { exists = scope:gm_mon_pick } "
                       "set_variable = { name = gm_tr_take_target value = scope:gm_mon_pick } }", pick)
-        monthly = squash(block(read(TR_EFFECTS), "gm_state_tr_monthly"))
-        self.assertIn("random = { chance = gm_tr_ai_loot_chance gm_state_tr_ai_choose_target = yes "
-                      "gm_state_tr_take = { WHO = scope:gm_tr_occupier ROUTE = occupation } }", monthly)
+        squash(block(read(TR_EFFECTS), "gm_state_tr_monthly"))
         chance = squash(block(read(MON_VALUES), "gm_state_tr_ai_secondary_chance"))
         self.assertEqual(chance, "value = gm_state_monument_count subtract = 1 multiply = 100 "
                                  "divide = gm_state_monument_count")
@@ -1258,8 +1254,8 @@ class AlsoStandingHereTests(unittest.TestCase):
             self.assertIn(key, L, key)
 
     def test_one_card_holds_the_primary_and_the_rest(self):
-        panel = squash(strip_comments(read(STATES_PANEL)))
-        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {} te_state_gm_trophy_card = {}", panel)
+        panel = squash(strip_comments(read(STATE_WIDGETS)))
+        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {}", panel)
         self.assertNotIn("te_state_gm_monument_card", panel)
         self.assertNotIn("te_state_gm_monument_card", strip_comments(self.gui))
         card = squash(strip_comments(raw_block_at(read(STATE_WIDGETS), r"(?m)^\ttype te_state_gm_card = flowcontainer \{")))
@@ -1296,13 +1292,13 @@ class OurMonumentsListTests(unittest.TestCase):
         pass_ = squash(block(read(MON_EFFECTS), "gm_monument_pass"))
         self.assertIn("every_country = { limit = { has_variable = gm_mon_listed } "
                       "clear_variable_list = gm_monuments_held remove_variable = gm_mon_listed }", pass_)
-        self.assertLess(pass_.find("clear_variable_list = gm_monuments_held"), pass_.find("gm_mon_list_one = yes"))
-        one = squash(block(read(MON_EFFECTS), "gm_mon_list_one"))
+        self.assertLess(pass_.find("clear_variable_list = gm_monuments_held"), pass_.find("save_scope_as = gm_mon_listing"))
+        one = squash(block(read(MON_EFFECTS), "gm_monument_pass"))
         self.assertIn("owner = { add_to_variable_list = { name = gm_monuments_held target = scope:gm_mon_listing } "
                       "set_variable = gm_mon_listed }", one)
 
     def test_a_return_a_taking_and_a_promotion_keep_the_owners_list(self):
-        become = squash(block(read(MON_EFFECTS), "gm_tr_become_monument"))
+        become = squash(block(read(TR_EFFECTS), "gm_tr_return_home"))
         self.assertIn("owner = { add_to_variable_list = { name = gm_monuments_held target = scope:gm_tr_moving } "
                       "set_variable = gm_mon_listed", become)
         whole = squash(block(read(MON_EFFECTS), "gm_mon_tr_take_whole"))

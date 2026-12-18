@@ -54,6 +54,8 @@ nd_loose_foil_chance = {
 		limit = { has_technology_researched = nuclear_weapons }
 		add = 15
 	}
+	# Private Actors (te_pa_nk_values.txt): its carrier watched.
+	add = te_pa_nk_foil_term
 	max = 75
 }
 

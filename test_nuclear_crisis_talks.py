@@ -18,6 +18,7 @@ from pathlib import Path
 from test_nuclear_deterrence import (
     CRISIS_EFFECTS,
     INCIDENT_EVENTS,
+    SGUIS,
     TRIGGERS,
     VALUES,
     block,
@@ -126,7 +127,7 @@ class TestNoticeTalks(unittest.TestCase):
         self.assertIn("remove_variable = nd_crisis_talks_weeks", block(self.effects, "nd_crisis_clear_vars"))
 
     def test_world_crises_name_notice_talks(self):
-        body = squash(block(self.effects, "nd_world_crisis_detail_lines"))
+        body = squash(block(strip_comments(read(SGUIS)), "nd_world_crisis_item_detail_sgui"))
         self.assertIn("else_if = { limit = { nd_crisis_talks_open = yes } "
                       "custom_tooltip_no_bullet = nd_wc_detail_talks_notice }", body)
         self.assertIn("exercise", loc_value("nd_wc_detail_talks_notice"))

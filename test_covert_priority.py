@@ -41,6 +41,14 @@ def _top_level_block(body, header):
     return block[: block.index("\n}\n") + 3]
 
 
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
+
+
 def _all_loc():
     return "".join(p.read_text(encoding="utf-8-sig") for p in LOC_DIR.rglob("*.yml"))
 
@@ -273,7 +281,11 @@ class StepperTests(unittest.TestCase):
             block = _top_level_block(body, "covert_priority_%s_sgui = {" % direction)
             self.assertIn("saved_scopes = { iw_op }", block)
             self.assertIn("covert_possible_priority_%s = yes" % direction, block)
-            self.assertIn("covert_effect_priority_%s = yes" % direction, block)
+            if direction == "up":
+                self.assertIn("covert_effect_priority_up = yes", block)
+            else:
+                self.assertIn("clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }", block)
+                self.assertIn("covert_apply_priority_change = yes", block)
             self.assertRegex(block, r"ai_is_valid = \{\s*always = no\s*\}")
 
     def test_step_refreshes_cost_but_leaves_effects_to_the_pulse(self):
@@ -283,9 +295,10 @@ class StepperTests(unittest.TestCase):
         self.assertNotIn("covert_ops_apply_all_phase_effects", block)
 
     def test_step_clamps_to_the_bounds(self):
-        body = _text(EFFECTS)
         for direction in ("up", "down"):
-            block = _top_level_block(body, "covert_effect_priority_%s = {" % direction)
+            body = _text(EFFECTS if direction == "up" else SGUIS)
+            block = _top_level_block(body, "covert_effect_priority_up = {" if direction == "up"
+                                     else "covert_priority_down_sgui = {")
             self.assertIn("clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }", block)
             self.assertIn("covert_apply_priority_change = yes", block)
 
@@ -396,14 +409,14 @@ class HarnessTests(unittest.TestCase):
         # Each step runs covert_ops_sync_all, whose detection refresh re-saves
         # scope:iw_op per container, so the pick is held under its own name
         # and re-saved before every step.
-        block = _top_level_block(_text(DEBUG_EFFECTS), "te_debug_covert_max_priority = {")
+        block = _option_block(_text(DEBUG_EVENTS), "te_debug_covert.2.h")
         self.assertIn("save_scope_as = iw_debug_op", block)
         self.assertEqual(block.count("scope:iw_debug_op = { save_scope_as = iw_op }"), 2)
         self.assertEqual(block.count("covert_effect_priority_up = yes"), 2)
 
     def test_the_operations_console_offers_it(self):
         block = _top_level_block(_text(DEBUG_EVENTS), "te_debug_covert.2 = {")
-        self.assertIn("te_debug_covert_max_priority = yes", block)
+        self.assertIn("name = te_debug_covert.2.h", block)
         self.assertIn(" te_debug_covert.2.h:", _all_loc())
 
 

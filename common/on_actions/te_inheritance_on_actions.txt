@@ -29,18 +29,12 @@ te_inh_on_game_started = {
 
 # Root = Country. The yearly upkeep (the score's own drift only for a
 # country with no scored state: te_demog_country_yearly refreshes every
-# other country's from its states); then the generation events and
-# Posthumous Title each roll.
+# other country's from its states); then the generation events' one roll,
+# and Posthumous Title's.
 on_yearly_pulse_country = {
 	on_actions = {
 		te_inh_yearly_on_action
-		te_inh_generation_primogeniture
-		te_inh_generation_forced_heirship
-		te_inh_generation_free_testation
-		te_inh_generation_estate_duties
-		te_inh_generation_universal_heir
-		te_inh_generation_possession_by_use
-		te_inh_first_cohort
+		te_inh_generation_events
 		te_inh_posthumous_title
 	}
 }
@@ -54,66 +48,46 @@ te_inh_yearly_on_action = {
 # The rural-scaled birth and migration modifiers refresh from te_demog_state_yearly
 # (te_demog_on_actions.txt), after the walk that sets the agrarian share they scale by.
 
-# Generation events: each rolls 10% a year once its law has been held for a
-# generation (te_inh_generation_due), with a 25-year cooldown of its own.
-# The no-event weight is the amendment-petition idiom
-# (amendment_petition_on_actions.txt).
-
-# The Cadet Sons (Primogeniture & Entail).
-te_inh_generation_primogeniture = {
+# Generation events: one pool, so at most one comes in a year. Each had a
+# pool of its own on this pulse, and a country holding Freedom of
+# Testation and an estate duty had The Founder's Will and The Great
+# Estates for Sale on the same day, every time (the owner's Ottoman save,
+# 2002: both 25-year cooldowns 6,839 days from their end). Sibling pools
+# with the same weights seem to draw the same number, so two 10% rolls
+# hit together instead of 1% of the time.
+#
+# The engine drops an event whose trigger fails before the pick
+# (vanilla _on_actions.md), so the no-event weight is what keeps them
+# rare. An event alone in the pool keeps its old chance: 100 against 900
+# is 10% a year, The First Cohort's 300 against 900 is 25%. Two or three
+# at once each come a little less often. At most three qualify together:
+# the law's own event, The Great Estates for Sale (an estate duty, which
+# only the private-estate laws carry) and The First Cohort (the Birthright
+# Endowment, which levies that duty too): 7%, 7% and 21%.
+#
+#   .2  The Cadet Sons (Primogeniture & Entail)
+#   .3  The Last Division (Forced Heirship)
+#   .4  The Founder's Will (Freedom of Testation)
+#   .5  The Great Estates for Sale (Estate Duties, or the Birthright
+#       Endowment's duty, in force for 15 years)
+#   .14 The Hidden Estates (State as Universal Heir)
+#   .15 The Empty Holding (Possession by Use)
+#   .16 The First Cohort (the Birthright Endowment in force for 5 years,
+#       once a tenure), 25% so the first stakes are seldom a decade old
+#
+# The law events wait a generation (te_inh_generation_due); every event
+# but .16 has a 25-year cooldown of its own. The no-event weight is the
+# amendment-petition idiom (amendment_petition_on_actions.txt).
+te_inh_generation_events = {
 	random_events = {
 		900 = 0
 		100 = inheritance_events.2
-	}
-}
-
-# The Last Division (Forced Heirship).
-te_inh_generation_forced_heirship = {
-	random_events = {
-		900 = 0
 		100 = inheritance_events.3
-	}
-}
-
-# The Founder's Will (Freedom of Testation).
-te_inh_generation_free_testation = {
-	random_events = {
-		900 = 0
 		100 = inheritance_events.4
-	}
-}
-
-# The Great Estates for Sale (Estate Duties, or the Birthright Endowment's
-# duty, in force for 15 years).
-te_inh_generation_estate_duties = {
-	random_events = {
-		900 = 0
 		100 = inheritance_events.5
-	}
-}
-
-# The Hidden Estates (State as Universal Heir).
-te_inh_generation_universal_heir = {
-	random_events = {
-		900 = 0
 		100 = inheritance_events.14
-	}
-}
-
-# The Empty Holding (Possession by Use).
-te_inh_generation_possession_by_use = {
-	random_events = {
-		900 = 0
 		100 = inheritance_events.15
-	}
-}
-
-# The First Cohort (the Birthright Endowment, in force for 5 years, once a
-# tenure): 25% a year, so the first stakes are seldom a decade old.
-te_inh_first_cohort = {
-	random_events = {
-		750 = 0
-		250 = inheritance_events.16
+		300 = inheritance_events.16
 	}
 }
 

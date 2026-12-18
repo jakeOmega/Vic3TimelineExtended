@@ -31,7 +31,36 @@ un_authority_summary_sgui = {
 	scope = country
 
 	effect = {
-		un_authority_summary_block = yes
+		# The empty states only: the UN not founded (never, or since a dissolution,
+		# or while a founding conference sits), or founded but not yet through its
+		# first monthly update. Once the pillars exist the widget draws them as a GUI
+		# table instead (gated by un_authority_ready_sgui), so this prints nothing.
+		# Scope: country (the viewer)
+		if = {
+			limit = {
+				has_global_variable = un_founded
+				NOT = { has_global_variable = un_authority_target }
+			}
+			custom_tooltip_no_bullet = je_un_auth_pending
+		}
+		else_if = {
+			limit = { un_conference_in_session = yes }
+			custom_tooltip_no_bullet = je_un_auth_conference
+		}
+		else_if = {
+			limit = { un_founding_is_refounding = yes }
+			if = {
+				limit = { has_global_variable = un_refounding_cooldown }
+				custom_tooltip_no_bullet = je_un_auth_dissolved_cooldown
+			}
+			else = {
+				custom_tooltip_no_bullet = je_un_auth_dissolved_open
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_global_variable = un_founded } }
+			custom_tooltip_no_bullet = je_un_auth_not_founded
+		}
 	}
 }
 
@@ -55,7 +84,48 @@ un_authority_crisis_sgui = {
 	ai_is_valid = { always = no }
 
 	effect = {
-		un_authority_crisis_block = yes
+		# Redesign phase 2: the crisis — its clock, and every great power that could
+		# save the organisation, with what its act would add to the target. Shown only
+		# while the crisis is open (un_authority_crisis_sgui's is_shown). The clock
+		# line is root-level and prints first; the powers are nested, each line
+		# self-describing.
+		# Scope: country (the viewer)
+		if = {
+			limit = { un_crisis_is_open = yes }
+			if = {
+				limit = { un_crisis_clock_running = yes }
+				custom_tooltip_no_bullet = je_un_auth_crisis_clock
+			}
+			else = {
+				custom_tooltip_no_bullet = je_un_auth_crisis_linger
+			}
+			every_country = {
+				limit = {
+					country_rank >= rank_value:great_power
+					is_subject = no
+					NOT = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
+					has_variable = un_power_share
+				}
+				custom_tooltip = je_un_auth_saviour_join
+			}
+			every_country = {
+				limit = {
+					un_undermines_the_order = yes
+					has_variable = un_power_share
+				}
+				custom_tooltip = je_un_auth_saviour_stop_undermining
+			}
+			every_country = {
+				limit = {
+					country_rank >= rank_value:great_power
+					je:je_united_nations ?= { has_modifier = un_member_modifier }
+					NOT = { has_variable = un_champion_order_cost_on }
+					NOT = { un_undermines_the_order = yes }
+					has_variable = un_power_share
+				}
+				custom_tooltip = je_un_auth_saviour_champion
+			}
+		}
 	}
 }
 
@@ -64,7 +134,27 @@ un_authority_powers_sgui = {
 	scope = country
 
 	effect = {
-		un_authority_powers_block = yes
+		# The empty state under the heading: nobody champions or undermines the order,
+		# and every great power is a member. Prints nothing otherwise.
+		# Scope: country (the viewer)
+		if = {
+			limit = {
+				has_global_variable = un_founded
+				NOT = {
+					any_country = {
+						OR = {
+							has_variable = un_champion_order_cost_on
+							un_undermines_the_order = yes
+							AND = {
+								country_rank >= rank_value:great_power
+								NOT = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip_no_bullet = je_un_auth_powers_none
+		}
 	}
 }
 
@@ -80,7 +170,18 @@ un_authority_champions_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { always = no }
 	effect = {
-		un_authority_champions_block = yes
+		# Who is driving the commitment and participation pillars, in three groups:
+		# the champions, the underminers, and the great powers outside the UN. Each
+		# group is its own builder under its own GUI heading (un_authority_widget.gui),
+		# because one builder prints every root-level line before any nested scope's,
+		# so headings between script-built lists would all land on top
+		# (gui_modding_guide.md gotcha #18). A line names the country and its share of
+		# world power; the heading says which group it is in.
+		# Scope: country (the viewer)
+		every_country = {
+			limit = { has_variable = un_champion_order_cost_on }
+			custom_tooltip = je_un_auth_power_line
+		}
 	}
 }
 
@@ -93,7 +194,10 @@ un_authority_underminers_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { always = no }
 	effect = {
-		un_authority_underminers_block = yes
+		every_country = {
+			limit = { un_undermines_the_order = yes }
+			custom_tooltip = je_un_auth_power_line
+		}
 	}
 }
 
@@ -109,7 +213,13 @@ un_authority_outsiders_sgui = {
 	ai_is_valid = { always = no }
 	is_valid = { always = no }
 	effect = {
-		un_authority_outsiders_block = yes
+		every_country = {
+			limit = {
+				country_rank >= rank_value:great_power
+				NOT = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
+			}
+			custom_tooltip = je_un_auth_power_line
+		}
 	}
 }
 
@@ -118,7 +228,19 @@ un_authority_log_sgui = {
 	scope = country
 
 	effect = {
-		un_authority_log_block = yes
+		# The recent ledger entries, newest first, two lines each. Scope: country
+		if = {
+			limit = { has_global_variable_list = un_ledger_log }
+			ordered_in_global_list = {
+				variable = un_ledger_log
+				order_by = un_ledger_log_recency_order
+				max = 12
+				un_authority_log_entry = yes
+			}
+		}
+		else = {
+			custom_tooltip_no_bullet = je_un_auth_log_empty
+		}
 	}
 }
 

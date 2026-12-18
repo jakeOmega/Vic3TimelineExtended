@@ -70,24 +70,20 @@ te_construction_market_state_on_start = {
 		limit = {
 			te_free_market_construction_on = yes
 		}
-		te_construction_market_state_on_start_market = yes
-	}
-}
-
-te_construction_market_state_on_start_market = {
-	if = {
-		limit = {
-			NOT = {
-				any_scope_building = {
-					is_building_type = te_construction_market_site
+		if = {
+			limit = {
+				NOT = {
+					any_scope_building = {
+						is_building_type = te_construction_market_site
+					}
 				}
 			}
+			te_construction_market_place_site = yes
 		}
-		te_construction_market_place_site = yes
+		# The capital's site stays when construction starts elsewhere. Until
+		# 2026-11-14 it was removed here, and the country then built nothing until
+		# the new state's site had hired.
 	}
-	# The capital's site stays when construction starts elsewhere. Until
-	# 2026-11-14 it was removed here, and the country then built nothing until
-	# the new state's site had hired.
 }
 
 te_construction_market_state_on_end = {
@@ -119,66 +115,6 @@ te_construction_market_state_on_end_market = {
 	}
 	owner = {
 		te_construction_market_ensure_site = yes
-	}
-}
-
-# State scope, market games (te_construction_market_on_state_owner_change): the
-# state has just changed hands, by any path, with a Construction Site in it.
-# The site arrives with its laborer, its crew's mark and the old owner's
-# throughput, which the engine reads from now on off its new owner's variable:
-# with n sites of its own and k arrived ones the new owner would get
-# (n + k) / n times its purchase until its next weekly sizing. So the site is
-# taken out of the count here, at once: it goes if nothing is being built in
-# the state and the state is not the new owner's capital, and otherwise it
-# settles, at no throughput, until the new owner's next weekly pass counts it
-# (te_construction_market_site_crew). Nothing is sized here: one peace deal
-# changes many states' owners, and the sizing has one place.
-te_construction_market_site_arrived = {
-	te_construction_market_state_on_end_market = yes
-	if = {
-		limit = {
-			has_building = te_construction_market_site
-		}
-		# With its cut (the state kept its modifier and variables): settling,
-		# so the next weekly pass counts it if it is at 105% staffed or less.
-		if = {
-			limit = {
-				has_variable = te_cm_site_crew_cut
-			}
-			if = {
-				limit = {
-					has_variable = te_cm_site_crew
-				}
-				remove_variable = te_cm_site_crew
-			}
-			if = {
-				limit = {
-					has_variable = te_cm_site_standby
-				}
-				remove_variable = te_cm_site_standby
-			}
-			set_variable = {
-				name = te_cm_site_crew_settling
-				value = 3
-			}
-		}
-		# Without it (whether a state keeps them through a transfer is not
-		# known): a site with no crew, which the next pass cuts like any other.
-		else = {
-			te_construction_market_clear_crew = yes
-		}
-		b:te_construction_market_site = {
-			if = {
-				limit = {
-					has_modifier = te_construction_market_capacity_modifier
-				}
-				remove_modifier = te_construction_market_capacity_modifier
-			}
-			add_modifier = {
-				name = te_construction_market_capacity_modifier
-				multiplier = -1
-			}
-		}
 	}
 }
 

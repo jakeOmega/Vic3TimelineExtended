@@ -25,12 +25,16 @@ EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_inheritance_effec
 TRIGGERS = os.path.join(REPO, "common", "scripted_triggers", "te_inheritance_triggers.txt")
 MODIFIERS = os.path.join(REPO, "common", "static_modifiers", "te_inheritance_modifiers.txt")
 
-# event: (the law or amendment trigger, its sub-action)
+# event: (the law or amendment trigger, its weight in the shared pool)
 SECOND_WAVE = {
-    14: ("has_law = law_type:law_state_universal_heir", "te_inh_generation_universal_heir"),
-    15: ("has_law = law_type:law_non_inheritable_usage_rights", "te_inh_generation_possession_by_use"),
-    16: ("te_inh_has_birthright_endowment = yes", "te_inh_first_cohort"),
+    14: ("has_law = law_type:law_state_universal_heir", 100),
+    15: ("has_law = law_type:law_non_inheritable_usage_rights", 100),
+    16: ("te_inh_has_birthright_endowment = yes", 300),
 }
+# The one yearly pool every generation event rolls from: separate pools on
+# the same pulse drew the same number and fired together.
+POOL = "te_inh_generation_events"
+GENERATION_EVENTS = {2: 100, 3: 100, 4: 100, 5: 100, 14: 100, 15: 100, 16: 300}
 MODIFIERS_ADDED = ("inh_estates_audited", "inh_estates_overlooked", "inh_commune_repartition",
                    "inh_holding_continuity", "inh_cohort_schooled", "inh_cohort_enterprise", "inh_cohort_spent")
 
@@ -81,13 +85,29 @@ class SecondWaveTest(unittest.TestCase):
         end = event.index("\timmediate = {") if "\timmediate = {" in event else event.index("\toption = {")
         return event[start:end]
 
-    def test_each_event_rolls_from_its_own_sub_action(self):
+    def test_every_generation_event_rolls_from_one_pool(self):
         on_actions = _read(ON_ACTIONS)
         pulse = _block(on_actions, "on_yearly_pulse_country")
-        for n, (_, sub_action) in SECOND_WAVE.items():
+        self.assertIn(POOL, pulse)
+        pool = _block(on_actions, POOL)
+        weights = {int(n): int(w) for w, n in re.findall(r"^\s*(\d+) = inheritance_events\.(\d+)\s*$", pool, re.M)}
+        self.assertEqual(weights, GENERATION_EVENTS)
+        self.assertRegex(pool, r"(?m)^\s*900 = 0\s*$")
+        for n, (_, weight) in SECOND_WAVE.items():
+            self.assertEqual(weights[n], weight)
+        # No other pool on the pulse rolls one of them (two pools drew alike).
+        others = on_actions.replace(pool, "")
+        for n in GENERATION_EVENTS:
             with self.subTest(event=n):
-                self.assertIn(sub_action, pulse)
-                self.assertIn("inheritance_events.%d" % n, _block(on_actions, sub_action))
+                self.assertNotRegex(others, r"(?m)= inheritance_events\.%d\s*$" % n)
+
+    def test_an_event_alone_keeps_its_chance(self):
+        # The engine drops an event whose trigger fails before the pick, so
+        # one event alone in the pool rolls against the no-event weight.
+        for n, weight in GENERATION_EVENTS.items():
+            with self.subTest(event=n):
+                chance = weight / (900 + weight)
+                self.assertAlmostEqual(chance, 0.25 if n == 16 else 0.1, places=2)
 
     def test_the_laws_events_wait_a_generation(self):
         for n in (14, 15):
@@ -103,11 +123,11 @@ class SecondWaveTest(unittest.TestCase):
         self.assertIn("var:te_inh_endowment_years >= 5", trigger)
         self.assertIn("NOT = { has_variable = te_inh_first_cohort_paid }", trigger)
         self.assertIn("set_variable = te_inh_first_cohort_paid", self._event(16))
-        counter = _block(_read(EFFECTS), "te_inh_count_endowment_years")
+        counter = _block(_read(EFFECTS), "te_inh_yearly_update")
         lapsed = counter[counter.index("\telse = {"):]
         self.assertIn("remove_variable = te_inh_first_cohort_paid", lapsed)
         self.assertIn("remove_variable = te_inh_endowment_years", lapsed)
-        self.assertIn("te_inh_count_endowment_years = yes", _block(_read(EFFECTS), "te_inh_yearly_update"))
+        self.assertIn("change_variable = { name = te_inh_endowment_years add = 1 }", _block(_read(EFFECTS), "te_inh_yearly_update"))
         self.assertIn("amendment_type:amendment_birthright_endowment",
                       _block(_read(TRIGGERS), "te_inh_has_birthright_endowment"))
 

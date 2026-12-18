@@ -58,6 +58,14 @@ def _top_level_block(body, header):
     return block[: block.index("\n}\n") + 3]
 
 
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
+
+
 class RollEffectTests(unittest.TestCase):
     def test_roll_effect_is_defined_and_rolls_per_container(self):
         data = _parse(EFFECTS)
@@ -223,12 +231,11 @@ class DebugHarnessTests(unittest.TestCase):
         self.assertNotIn("trigger_event = { id = covert_warfare.1 }", body)
 
     def test_force_detection_calls_the_shipping_roll_effect(self):
-        body = _text(TE_DEBUG_EFFECTS)
+        body = _option_block(_text(TE_DEBUG_EVENTS), "te_debug_covert.2.b")
         self.assertIn("covert_ops_roll_detection_all = yes", body)
 
     def test_plant_op_calls_pass_the_pinned_code(self):
-        body = _text(TE_DEBUG_EFFECTS)
-        seed = _top_level_block(body, "te_debug_covert_seed_phases = {")
+        seed = _option_block(_text(TE_DEBUG_EVENTS), "te_debug_covert.2.a")
         for op_type, code in {
             "industrial_espionage": 4,
             "influence_campaign": 6,
@@ -240,7 +247,7 @@ class DebugHarnessTests(unittest.TestCase):
             )
             self.assertIsNotNone(
                 pattern.search(seed),
-                f"te_debug_covert_seed_phases does not pass CODE = {code} for {op_type}",
+                f"te_debug_covert.2's option a does not pass CODE = {code} for {op_type}",
             )
             self.assertEqual(CODES[op_type], code)
 

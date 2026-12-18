@@ -7,18 +7,16 @@
 
 # The country uses orbit, so debris costs it (spec § 6.2): it has a Space
 # Program, an orbital megaproject (Space Elevator, Orbital Solar Collector,
-# Orbital Battlestation) or an Extraplanetary Base. The technology tests are
-# cheap and come first: each of those buildings needs one of them, and most
-# countries hold none, so the building walk runs only for the few that might.
+# Orbital Battlestation) or an Extraplanetary Base. The technology test is
+# cheap and comes first, and most countries lack it, so the building walk runs
+# only for the few that might. Guided Missiles (era 7) is the Space Program's,
+# a prerequisite of the other buildings' technologies (In Situ Resource
+# Utilization, Space Elevator, Space-Based Solar Power, Orbital Weapon
+# Platforms) and five eras before the Resort Colony's Space Colonization
+# (either_tech_audit).
 # Scope: country
 te_debris_uses_orbit = {
-	OR = {
-		has_technology_researched = guided_missiles
-		has_technology_researched = in_situ_resource_utilization
-		has_technology_researched = space_elevator
-		has_technology_researched = space_based_solar_power
-		has_technology_researched = orbital_weapon_platforms
-	}
+	has_technology_researched = guided_missiles
 	any_scope_building = {
 		OR = {
 			is_building_type = building_space_program

@@ -124,6 +124,19 @@ te_pa_v_out_tariff = {
 	}
 }
 te_pa_v_out_tariff_level = { value = 0 if = { limit = { has_variable = te_pa_g_out_tariff } value = var:te_pa_g_out_tariff } }
+# Issue #2490: the same for its main output now (slot main: what its main type in force makes), which Reach reads. The
+# out slot is its goals' output, which a Protected Market under way keeps to the main type it was set with.
+te_pa_v_main_tariff = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_g_main_tariff
+			var:te_pa_g_main_tariff > 0
+			owner = { te_pa_tariffs_bite = yes }
+		}
+		value = var:te_pa_g_main_tariff
+	}
+}
 
 # ---------------------------------------------------------------------------
 # 1. Cheaper inputs: the home market's price of its inputs above base (te_pa_g_in1_pricier, _in2_). The second
@@ -154,11 +167,12 @@ te_pa_p_inputs_tariff_in2 = {
 	}
 }
 
-# The larger of the two, 0-30.
+# The larger of the two, 0-30; none for a firm under Tax Exemption, which pays no duty on them (te_pa_pv_values.txt).
 te_pa_p_inputs_tariff = {
 	value = te_pa_p_inputs_tariff_in1
 	min = te_pa_p_inputs_tariff_in2
 	min = 0
+	if = { limit = { has_variable = te_pa_pv_tax } value = 0 }
 }
 
 te_pa_p_inputs_in1 = {
@@ -215,6 +229,8 @@ te_pa_p_market_value = {
 		multiply = te_pa_p_market_scale
 	}
 	add = te_pa_p_market_tariff
+	# The privileges spec § 7.2, grant 3: an assured buyer, x0.5 under Guaranteed Procurement.
+	multiply = te_pa_pv_proc_press_value
 	min = 0
 	max = te_pa_pressure_max
 }
@@ -227,6 +243,8 @@ te_pa_p_market_value = {
 
 te_pa_p_abroad_value = {
 	value = te_pa_v_cn_press
+	# Investment Screening (2026-12-08): x0.5.
+	multiply = te_pa_pv_scr_press_value
 	min = 0
 	max = te_pa_pressure_max
 }
@@ -302,11 +320,12 @@ te_pa_p_law_tariff_want = {
 	max = te_pa_p_law_tariff_max
 }
 
-# The larger tariff level, 0-3, on an input the market imports.
+# The larger tariff level, 0-3, on an input the market imports; none under Tax Exemption, as Cheaper Inputs reads.
 te_pa_tariff_on_inputs = {
 	value = 0
 	if = { limit = { var:te_pa_g_in1_imported ?= 1 } value = te_pa_v_in1_tariff }
 	if = { limit = { var:te_pa_g_in2_imported ?= 1 } min = te_pa_v_in2_tariff }
+	if = { limit = { has_variable = te_pa_pv_tax } value = 0 }
 }
 
 te_pa_p_law_value = {
@@ -316,6 +335,8 @@ te_pa_p_law_value = {
 	min = te_pa_p_law_enacting_for
 	min = te_pa_p_law_open
 	add = te_pa_p_law_tariff_want
+	# The privileges spec § 7.2, grant 1: a voice where laws are made, x0.75 with a council seat.
+	multiply = te_pa_pv_law_press_mult
 	min = 0
 	max = te_pa_pressure_max
 }
@@ -379,6 +400,8 @@ te_pa_p_dominance_value = {
 	value = te_pa_p_dom_power
 	add = te_pa_p_dom_rival
 	multiply = te_pa_p_dom_cartel_factor
+	# Public Utility Designation (2026-12-08): x0.5.
+	multiply = te_pa_pv_util_dom_value
 	if = { limit = { owner = { te_pa_dominance_illegal = yes } } value = 0 }
 	min = 0
 	max = te_pa_pressure_max
@@ -522,6 +545,10 @@ te_pa_p_survival_value = {
 		if = { limit = { owner = { te_pa_banking_slump = yes } } add = te_pa_p_surv_slump }
 		if = { limit = { te_pa_existential_law = yes } add = te_pa_p_surv_law }
 	}
+	# The privileges spec § 7.2, grant 3: an assured buyer, x0.5 under Guaranteed Procurement.
+	multiply = te_pa_pv_proc_press_value
+	# Public Utility Designation by agreement, the regulated return (2026-12-08): x0.5.
+	multiply = te_pa_pv_util_surv_value
 	min = 0
 	max = te_pa_pressure_max
 }
@@ -655,7 +682,7 @@ te_pa_w_labor_value = {
 	max = te_pa_weight_max
 }
 
-# A technical lead: prosperous (§ 5.4), bold, in a boom; at half under No IP Protection and State Intellectual Property
+# A technical lead: prosperous (§ 5.4), bold, in a boom; at half under Minimal IP Protection and State Intellectual Property
 # (Task 7, § 10.3; te_pa_tech_values.txt), still within 0.5-1.5.
 te_pa_w_tech_value = {
 	value = 1
@@ -663,6 +690,8 @@ te_pa_w_tech_value = {
 	add = { value = te_pa_v_bold multiply = te_pa_w_tech_bold }
 	if = { limit = { var:te_pa_cycle ?= 1 } add = te_pa_w_tech_boom }
 	if = { limit = { owner = { te_pa_ip_tech_half = yes } } multiply = te_pa_w_tech_ip_half }
+	# the privileges spec (§ 7.2, grant 4): its patents licensed to all comers, a lead is worth less to it
+	if = { limit = { has_variable = te_pa_pv_ip } multiply = te_pa_pv_ip_tech_weight }
 	min = te_pa_weight_min
 	max = te_pa_weight_max
 }

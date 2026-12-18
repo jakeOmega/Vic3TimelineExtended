@@ -35,6 +35,9 @@ LOC_DIR = os.path.join(REPO, "localization", "english")
 NUMBER = "9999"
 KILO = "99.9K"
 SHARE = "100%"
+# Money at |D: abbreviated, as "99.9M"; signed (|D+=) as "+99.9M".
+MONEY = "99.9M"
+SIGNED_MONEY = "+99.9M"
 # The longest state name a cell is held to: vanilla's longest English ones run
 # about 20 characters ("North Rhine-Westphalia" is 22, and wraps: the State and
 # Grid columns are multiline).
@@ -73,6 +76,7 @@ class _Budget:
         v = re.sub(r"\$(\w+)\$", lambda m: self.shown(m.group(1), number, depth + 1), v)
         v = re.sub(r"\[(concept_\w+)\]", lambda m: self.shown(m.group(1), number, depth + 1), v)
         v = re.sub(r"\[[^\[\]]*\]", number, v)
+        v = v.replace("@money!", "\u00a3")
         v = re.sub(r"#[A-Za-z_]+(?:;\S*)? ", "", v).replace("#!", "")
         return v.replace("\\n", "")
 
@@ -113,11 +117,12 @@ class WidthTest(_Budget, unittest.TestCase):
         for block in ("caption", "word", "fig"):
             self.assertEqual(self.type_box("te_grid_ov_cell", block), (column, "overview"))
         keys = sorted(set(re.findall(r"['\"](te_grid_ov_\w+_(?:cap|word|fig)\w*)['\"]", self.gui)))
-        self.assertEqual(len([k for k in keys if k.endswith("_cap")]), 6)
+        self.assertEqual(len([k for k in keys if k.endswith("_cap")]), 8)
         for key in keys:
             with self.subTest(key=key):
                 number = KILO if key in ("te_grid_ov_sent_fig", "te_grid_ov_received_fig") else (
-                    SHARE if key.startswith("te_grid_ov_efficiency") else NUMBER)
+                    SHARE if key.startswith("te_grid_ov_efficiency") else (
+                        MONEY if key in ("te_grid_ov_cost_fig", "te_grid_ov_profit_fig") else NUMBER))
                 self.fits(key, (column, "overview"), number)
 
     def test_headings(self):
@@ -212,17 +217,18 @@ class WidthTest(_Budget, unittest.TestCase):
                 self.fits(f"te_grid_card_mix_{src}_share", share, SHARE)
 
     def test_station_columns(self):
-        """State, Mode (an icon in a fixed cell), Flow, a gutter, Grid and Staff fill the 480 row
-        (2026-11-24: Flow and Grid were one column, "9.97K New York")."""
+        """State, Mode (an icon in a fixed cell), Flow, a gutter, Grid, Balance and Staff fill the
+        480 row (2026-11-24: Flow and Grid were one column, "9.97K New York"; 2026-12-15: Balance)."""
         cells = _type_body(self.gui, "te_grid_station_cells")
         widths = [int(w) for w in re.findall(r"maximumsize = \{ (\d+) -1 \}", cells)]
         fixed = [int(w) for w in re.findall(r"widget = \{\s*size = \{ (\d+) \d+ \}", cells)]
         spacing = int(re.search(r"spacing = (\d+)", cells).group(1))
-        self.assertEqual(len(widths) + len(fixed), 6)
-        self.assertEqual(sum(widths) + sum(fixed) + spacing * 5, 480)
+        self.assertEqual(len(widths) + len(fixed), 7)
+        self.assertEqual(sum(widths) + sum(fixed) + spacing * 6, 480)
         mode, gutter = fixed
         head = {"state": "te_grid_st_col_state", "flow": "te_grid_st_col_flow",
-                "grid": "te_grid_st_col_grid", "staff": "te_grid_st_col_staff"}
+                "grid": "te_grid_st_col_grid", "balance": "te_grid_st_col_balance",
+                "staff": "te_grid_st_col_staff"}
         for col, key in head.items():
             with self.subTest(head=col):
                 self.fits(key, self.type_box("te_grid_station_cells", f"cell_{col}"))
@@ -235,6 +241,7 @@ class WidthTest(_Budget, unittest.TestCase):
         flow = self.type_box("te_grid_station_cells", "cell_flow")
         self.fits("te_grid_st_flow", flow, KILO)
         self.fits("te_grid_st_flow_small", flow, "999")
+        self.fits("te_grid_st_balance", self.type_box("te_grid_station_cells", "cell_balance"), SIGNED_MONEY)
         staff = self.type_box("te_grid_station_cells", "cell_staff")
         for key in ("te_grid_st_staff_full", "te_grid_st_staff_short"):
             self.fits(key, staff, SHARE)
@@ -243,7 +250,7 @@ class WidthTest(_Budget, unittest.TestCase):
         # left-aligned past a gutter, so the two never run together.
         def box(col):
             return _block_from(cells, cells.rindex("textbox = {", 0, cells.index(f'block "cell_{col}"')) + len("textbox = "))
-        for col in ("flow", "staff"):
+        for col in ("flow", "balance", "staff"):
             self.assertIn("align = right|nobaseline", box(col))
         for col in ("state", "grid"):
             self.assertIn("align = left|nobaseline", box(col))
@@ -639,7 +646,7 @@ class StoredFlowsTest(unittest.TestCase):
     for (no station, or a save from before the store until its first run)
     reads the live one, as before."""
 
-    FLOWS = ("sent", "senders", "received", "receivers")
+    FLOWS = ("sent", "senders", "received", "receivers", "cost", "costly", "profit", "profitable", "private")
 
     def setUp(self):
         self.values = _no_comments(_read(VALUES))
@@ -922,7 +929,9 @@ class GridGenerationTest(unittest.TestCase):
 
     def test_split_at_the_balancing(self):
         balance = self.block("te_grid_balance_region_effect")
-        first = _block_from(balance, balance.index("every_in_global_list = {") + len("every_in_global_list = "))
+        # the member loop that reads the production (the first loops only count the grid's members)
+        loop = balance.rindex("every_in_global_list = {", 0, balance.index("set_variable = { name = te_grid_local_production value"))
+        first = _block_from(balance, loop + len("every_in_global_list = "))
         self.assertIn("variable = te_grid_region", first)
         self.assertEqual(balance.count("te_grid_mix_store_state_effect = yes"), 1)
         # After the production is read, in the first member loop, so before the orders
@@ -1240,6 +1249,50 @@ class IdleReasonTest(unittest.TestCase):
         self.assertIn("ScriptValue('te_grid_idle_reason_disp'), '(CFixedPoint)0' )", section)
         # The table's header keeps the legend alone: it has no State.
         self.assertNotIn("te_grid_why", self.loc["TE_STATE_GRID_ROW_MODE_TT"])
+
+
+class RenationalizeTest(unittest.TestCase):
+    """Renationalize Stations (owner, 2026-12-15): the engine won't nationalize a station, so a
+    button in Next Steps rebuilds each privately held one as the government's, shown only while
+    there is one and the economy isn't Laissez-Faire."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _read(GUI)
+        cls.loc = _all_loc()
+        cls.effects = _read(EFFECTS)
+        cls.sgui = _read(os.path.join(REPO, "common", "scripted_guis", "te_grid_sguis.txt"))
+        cls.triggers = _read(os.path.join(REPO, "common", "scripted_triggers", "power_grid_triggers.txt"))
+
+    @staticmethod
+    def _squash(text):
+        return re.sub(r"\s+", " ", re.sub(r"#[^\n]*", "", text))
+
+    def test_the_button_is_the_players_own(self):
+        panel = _type_body(self.gui, "te_grid_next_panel")
+        self.assertIn("using = te_own_country_only", panel)
+        self.assertIn("GetScriptedGui('te_grid_renationalize_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )", panel)
+        self.assertIn('visible = "[GetScriptedGui(\'te_grid_renationalize_sgui\').IsShown(', panel)
+        for key in ("te_grid_private_header", "te_grid_private_count", "te_grid_private_line",
+                    "te_grid_private_button", "te_grid_renationalize_effect_tt"):
+            self.assertIn(key, self.loc)
+
+    def test_shown_while_a_station_is_private_and_not_laissez_faire(self):
+        sgui = self._squash(_txt_block(self.sgui, "te_grid_renationalize_sgui"))
+        self.assertIn("is_shown = { te_grid_tab_private_disp > 0 NOT = { has_law = law_type:law_laissez_faire } }", sgui)
+        self.assertIn("custom_tooltip = { text = te_grid_renationalize_effect_tt te_grid_renationalize_effect = yes }", sgui)
+        trig = self._squash(_txt_block(self.triggers, "te_grid_state_has_private_station"))
+        self.assertIn("country_ownership_fraction < 0.995", trig)
+
+    def test_each_is_rebuilt_as_the_governments_with_its_order(self):
+        eff = self._squash(_txt_block(self.effects, "te_grid_renationalize_effect"))
+        self.assertIn("limit = { te_grid_state_has_private_station = yes } remove_building = building_grid_transfer_station "
+                      "create_building = { building = building_grid_transfer_station "
+                      "add_ownership = { country = { country = owner levels = 1 } } } te_grid_set_order_again_effect = yes", eff)
+        self.assertIn("set_variable = { name = te_grid_tab_private value = te_grid_tab_private_live }", eff)
+        again = self._squash(_txt_block(self.effects, "te_grid_set_order_again_effect"))
+        self.assertIn("te_grid_apply_station_modifiers_effect = yes", again)
+        self.assertNotIn("te_grid_power_rate value", again)
 
 
 if __name__ == "__main__":

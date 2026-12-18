@@ -1,0 +1,142 @@
+{
+ "decree_antiterrorism_campaign": {
+  "en": "Anti-Terrorism Campaign",
+  "ja": "テロ対策キャンペーン"
+ },
+ "decree_antiterrorism_campaign_desc": {
+  "en": "Anti-Terrorism Campaign allows the government to increase security measures and reduce the risk of terrorist attacks.",
+  "ja": "テロ対策キャンペーンにより、政府は治安対策を強化し、テロ攻撃の危険を減らすことができます。"
+ },
+ "decree_bureaucracy_reform": {
+  "en": "Bureaucratic Reform",
+  "ja": "官僚改革"
+ },
+ "decree_bureaucracy_reform_desc": {
+  "en": "Bureaucratic Reform allows the government to streamline the [concept_bureaucracy] and reduce corruption.",
+  "ja": "官僚改革により、政府は[concept_bureaucracy]を合理化し、汚職を減らすことができます。"
+ },
+ "decree_cultural_emigration_initiative": {
+  "en": "Cultural Emigration Initiative",
+  "ja": "文化的移住推進策"
+ },
+ "decree_cultural_emigration_initiative_desc": {
+  "en": "Cultural Emigration Initiative allows the government to encourage citizens to emigrate to other countries.",
+  "ja": "文化的移住推進策により、政府は国民に他国への移住を奨励できます。"
+ },
+ "decree_cultural_integration": {
+  "en": "Cultural Integration",
+  "ja": "文化的統合"
+ },
+ "decree_cultural_integration_desc": {
+  "en": "Cultural Integration speeds up the process of integrating cultures, increasing cultural acceptance.",
+  "ja": "文化的統合は文化の統合過程を加速させ、文化の受容を高めます。"
+ },
+ "decree_encourage_emigration": {
+  "en": "Encourage Emigration",
+  "ja": "移民の奨励"
+ },
+ "decree_encourage_emigration_desc": {
+  "en": "Promote emigration to reduce population pressure through media campaigns and incentives.",
+  "ja": "メディアキャンペーンと優遇措置を通じて移住を促し、人口圧力を緩和します。"
+ },
+ "decree_greenest_grass_campaign": {
+  "en": "Greenest Grass Campaign",
+  "ja": "隣の芝生は青いキャンペーン"
+ },
+ "decree_greenest_grass_campaign_desc": {
+  "en": "A highly effective campaign to encourage migration to a region.",
+  "ja": "ある地域への移住を促す、非常に効果的なキャンペーンです。"
+ },
+ "decree_medical_outreach": {
+  "en": "Medical Outreach",
+  "ja": "医療支援活動"
+ },
+ "decree_medical_outreach_behind_tt": {
+  "en": "This state's medicine is still behind what our technology and laws allow, and the next yearly count won't close the gap on its own",
+  "ja": "この州の医療は、我が国の技術と法律が可能とする水準にまだ追いついておらず、次回の年次集計だけでは差は埋まりません"
+ },
+ "decree_medical_outreach_desc": {
+  "en": "Doctors and nurses go out to train this state's practitioners and staff its clinics, so the newest treatments and the reach of our health system arrive here years sooner.",
+  "ja": "医師や看護師が出向いて現地の医療従事者を養成し、診療所の人員を支えることで、最新の治療法と我が国の医療制度の恩恵が、何年も早くこの地に届きます。"
+ },
+ "decree_migration_invalid_tooltip": {
+  "en": "In a [concept_power_bloc] allowing forced migration.",
+  "ja": "強制移住を認める[concept_power_bloc]に所属していること。"
+ },
+ "decree_natalism_initiative": {
+  "en": "Natalism Initiative",
+  "ja": "出産奨励策"
+ },
+ "decree_natalism_initiative_desc": {
+  "en": "Natalism Initiative allows the government to encourage citizens to have more children.",
+  "ja": "出産奨励策により、政府は国民にもっと子どもを持つよう奨励できます。"
+ },
+ "decree_political_patronage": {
+  "en": "Political Patronage",
+  "ja": "政治的援助"
+ },
+ "decree_political_patronage_desc": {
+  "en": "Political Patronage allows the government to appoint political allies to key positions in the government.",
+  "ja": "政治的援助により、政府は政治的な盟友を政府の要職に任命できます。"
+ },
+ "decree_pollution_control": {
+  "en": "Pollution Control",
+  "ja": "汚染対策"
+ },
+ "decree_pollution_control_desc": {
+  "en": "[concept_pollution_system] Control reduces pollution generation in a state.",
+  "ja": "[concept_pollution_system]対策は、州の汚染の発生を抑えます。"
+ },
+ "decree_promote_tourism": {
+  "en": "Promote Tourism",
+  "ja": "観光振興"
+ },
+ "decree_promote_tourism_desc": {
+  "en": "Through advertising and investment in [concept_infrastructure], we can increase the number of tourists visiting our [concept_state].",
+  "ja": "広告と[concept_infrastructure]への投資を通じて、我が国の[concept_state]を訪れる観光客を増やせます。"
+ },
+ "decree_resettlement_recruitment_drive": {
+  "en": "Resettlement Recruitment Drive",
+  "ja": "再定住者募集運動"
+ },
+ "decree_resettlement_recruitment_drive_desc": {
+  "en": "Recruiters for our Settlement Authorities concentrate here. Every Settlement Authority recruits from this state before any other, and may take twice as many of its eligible people each month.",
+  "ja": "入植局の募集担当者がこの州に集結します。すべての入植局は他のどの州よりも先にこの州から人員を募り、対象となる住民を毎月2倍まで受け入れることができます。"
+ },
+ "decree_resettlement_recruitment_drive_needs_authority_tt": {
+  "en": "We run at least one Settlement Authority",
+  "ja": "入植局を少なくとも1つ運営していること"
+ },
+ "decree_subsidize_immigration": {
+  "en": "Subsidize Immigration",
+  "ja": "移民への補助金"
+ },
+ "decree_subsidize_immigration_desc": {
+  "en": "Subsidize Immigration provides financial assistance to immigrants, encouraging them to settle in our [concept_state].",
+  "ja": "移民への補助金は移民に経済的支援を与え、我が国の[concept_state]への定住を促します。"
+ },
+ "decree_tax_breaks": {
+  "en": "Tax Breaks",
+  "ja": "税制優遇"
+ },
+ "decree_tax_breaks_desc": {
+  "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
+  "ja": "税制優遇により、政府は地方の税を引き下げ、支持を高めることができます。"
+ },
+ "decree_trade_reform": {
+  "en": "Trade Reform",
+  "ja": "貿易改革"
+ },
+ "decree_trade_reform_desc": {
+  "en": "Trade Reform allows the government to reduce [concept_tariffs] and increase trade with other countries.",
+  "ja": "貿易改革により、政府は[concept_tariffs]を引き下げ、他国との貿易を拡大できます。"
+ },
+ "decree_war_propaganda": {
+  "en": "War Propaganda",
+  "ja": "戦争プロパガンダ"
+ },
+ "decree_war_propaganda_desc": {
+  "en": "War Propaganda allows the government to increase [concept_war_support].",
+  "ja": "戦争プロパガンダにより、政府は[concept_war_support]を高めることができます。"
+ }
+}

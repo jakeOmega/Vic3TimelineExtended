@@ -1195,7 +1195,7 @@ class RegulatorTest(unittest.TestCase):
         self.assertEqual(budget, 2)
         bail_in = definitions("common/scripted_triggers/banking_policy_triggers.txt")["banking_possible_cb_bail_in_regime"]
         cost = next(float(v) for key, _, block in bail_in if key == "custom_tooltip"
-                    for k, op, v in block if k == f"modifier:{POINTS}" and op == ">=")
+                    for k, op, v in block if k == "banking_points_free" and op == ">=")
         self.assertEqual(cost, 3)
         self.assertLess(budget, cost)
         # What reopened it: one grant on top is the cost exactly.

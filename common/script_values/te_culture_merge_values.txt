@@ -1,5 +1,5 @@
 ﻿# Culture Merges: every number the system reads, and the per-pop conversion rate
-# (docs/superpowers/specs/2026-11-07-culture-merges-design.md; plan Task 3).
+# (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md; plan Task 3).
 # Mirrored in test_culture_merge_values.py, which reads this file for its coefficients.
 #
 # One hysteresis convention: a gate first opens, and reopens, at its spec value,
@@ -39,6 +39,25 @@ te_cm_sol_gap_open = 3
 te_cm_meaningful_share = 0.10
 te_cm_switch_share = 0.60
 
+# ---- The threshold merges (cross-family spec section 7: Latin American, Pan-Bantu) ----
+# A threshold merge has no core. It starts once the cultures that qualify hold half
+# of its roster's homeland population and a quarter of each pillar's; a running one
+# stalls while the cultures that joined and are held or switched fall below 40%, or
+# a pillar below a quarter, and resumes at the start's figures. Only a country whose
+# sphere's population is 30% of the roster's homeland population is a candidate:
+# 60% of a 50% share is the least a sphere that could start holds.
+te_cm_th_start_share = 0.50
+te_cm_th_stall_share = 0.40
+te_cm_th_pillar_share = 0.25
+# A capstone's pillar is a whole peer merge: half of its homeland population (cross-family spec section 8).
+te_cm_th_capstone_pillar_share = 0.50
+te_cm_th_reach_share = 0.30
+# Country scope: the country's population, for the reach test's sum over a sphere
+# (total_population is a trigger, read as a bareword value here).
+te_cm_country_pop = {
+	value = total_population
+}
+
 # ---- The schooling gate (te_cm_gate_schooling, French, Chinese, Arab, East African) ----
 # Its way in under any school law: the country's literacy (owner, 2026-11-23), the
 # bar vanilla's je_filipino_ethnogenesis sets for the Filipino nation. Public
@@ -53,6 +72,10 @@ te_cm_gate_literacy = 0.60
 te_cm_years_tier2 = 30
 te_cm_years_tier3 = 50
 te_cm_wait_cap_years = 20
+# A part joined into a complete merge whose country converts none of it for this
+# many years in a row leaves the merge, so another country can bring it in
+# (owner, 2026-12-12: "a pretty long time but not forever").
+te_cm_idle_years = 20
 
 # A subject or bloc member converts at half the starter's rate.
 te_cm_sphere_rate_factor = 0.5

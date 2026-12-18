@@ -56,32 +56,6 @@ te_pa_org_found = {
 # The quarter (§ 5): militancy, the stage, then the holdings
 # ---------------------------------------------------------------------------
 
-# Political movement scope, te_pa_org_quarter before militancy is written (the owner, 2026-12-02: a large organization
-# shut out for long enough counts as shut out of power, its lockout's size discount fading, te_pa_ml_lockout_fade).
-# The month it has been shut out since (te_pa_org_shut_since, a lasting stamp: mirrored, and moved on by the months
-# its record waited for its movement to re-form and by a rule-off, so neither counts as years shut out) is set to the
-# present at any quarter it is not shut out (te_pa_org_not_shut), and at a record's first quarter where it has none (a
-# record from before the stamp). A quarter in its movement's uprising (frozen) moves it on by the quarter, so the
-# uprising does not count either.
-te_pa_org_shut_quarter = {
-	if = {
-		limit = {
-			te_pa_org_frozen = yes
-			has_variable = te_pa_org_shut_since
-		}
-		change_variable = { name = te_pa_org_shut_since add = te_pa_org_shut_quarter_months }
-	}
-	else_if = {
-		limit = {
-			OR = {
-				NOT = { has_variable = te_pa_org_shut_since }
-				te_pa_org_not_shut = yes
-			}
-		}
-		set_variable = { name = te_pa_org_shut_since value = te_history_month_index }
-	}
-}
-
 # Law scope, on_law_activated (te_pa_on_actions.txt: ROOT the law that has just passed, owner its country). Each
 # organization of the country whose movement stands for that law (its base stance above neutral, law_stance, as
 # vanilla's tsarpoints read a law's) has got a law passed it wants, so it is not shut out of power from this month
@@ -125,11 +99,80 @@ te_pa_org_quarter = {
 			te_pa_drop = { VAR = te_pa_org_outrage_month }
 		}
 	}
-	te_pa_org_shut_quarter = yes
+	# Political movement scope, te_pa_org_quarter before militancy is written (the owner, 2026-12-02: a large organization
+	# shut out for long enough counts as shut out of power, its lockout's size discount fading, te_pa_ml_lockout_fade).
+	# The month it has been shut out since (te_pa_org_shut_since, a lasting stamp: mirrored, and moved on by the months
+	# its record waited for its movement to re-form and by a rule-off, so neither counts as years shut out) is set to the
+	# present at any quarter it is not shut out (te_pa_org_not_shut), and at a record's first quarter where it has none (a
+	# record from before the stamp). A quarter in its movement's uprising (frozen) moves it on by the quarter, so the
+	# uprising does not count either.
+	if = {
+		limit = {
+			te_pa_org_frozen = yes
+			has_variable = te_pa_org_shut_since
+		}
+		change_variable = { name = te_pa_org_shut_since add = te_pa_org_shut_quarter_months }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = te_pa_org_shut_since }
+				te_pa_org_not_shut = yes
+			}
+		}
+		set_variable = { name = te_pa_org_shut_since value = te_history_month_index }
+	}
 	# A2a's review: the state its strike was at let go once the strike is over (te_pa_orgv_effects.txt).
-	te_pa_orgv_strike_quarter = yes
+	# Political movement scope, its quarter (te_pa_org_quarter; scope:te_pa_home its country). The state its strike is at
+	# (te_pa_org_strike_at, for slice A2b's Call Off the Strike) is let go once the strike's end has passed, or the state is
+	# gone or another country's (the state pulse ends the mark there; the strike ends for the Union too, so it may strike
+	# again): the record's mirror copies the field at every sync and must never read a state the engine has deleted.
+	if = {
+		limit = {
+			has_variable = te_pa_org_strike_at
+			OR = {
+				te_pa_orgv_v_strike <= te_history_month_index
+				NOT = { exists = var:te_pa_org_strike_at }
+				AND = {
+					exists = var:te_pa_org_strike_at
+					var:te_pa_org_strike_at = { NOT = { owner ?= scope:te_pa_home } }
+				}
+			}
+		}
+		remove_variable = te_pa_org_strike_at
+		if = {
+			limit = { te_pa_orgv_v_strike > te_history_month_index }
+			set_variable = { name = te_pa_org_strike_until value = te_history_month_index }
+		}
+	}
 	# Slice C: the state its Parallel Administration stood in let go once it no longer stands (te_pa_orgv_c_effects.txt).
-	te_pa_orgv_c_quarter = yes
+	# Movement scope, te_pa_org_quarter: its Parallel Administration's state let go once its two years are past, the state
+	# gone or another's, or its mark gone (te_pa_st_parallel_by: a Sweep, the rule switched off, the state pulse's end at a
+	# change of hands);
+	# its end stamped now where it ended early, so the next may be set up.
+	if = {
+		limit = {
+			has_variable = te_pa_org_parallel_at
+			OR = {
+				te_pa_orgv_c_v_parallel <= te_history_month_index
+				NOT = { exists = var:te_pa_org_parallel_at }
+				AND = {
+					exists = var:te_pa_org_parallel_at
+					var:te_pa_org_parallel_at = {
+						OR = {
+							NOT = { owner ?= scope:te_pa_home }
+							NOT = { has_variable = te_pa_st_parallel_by }
+						}
+					}
+				}
+			}
+		}
+		remove_variable = te_pa_org_parallel_at
+		if = {
+			limit = { te_pa_orgv_c_v_parallel > te_history_month_index }
+			set_variable = { name = te_pa_org_parallel_until value = te_history_month_index }
+		}
+	}
 	te_pa_org_mil_write = yes
 	if = {
 		limit = { te_pa_org_frozen = no }
@@ -137,14 +180,87 @@ te_pa_org_quarter = {
 		te_pa_org_h_quarter = { H = org }
 		te_pa_org_h_quarter = { H = cell }
 		te_pa_org_h_quarter = { H = arm }
+		# Slice D: the Reform league's press (te_pa_org_press_quarter, below).
+		# Political movement scope, te_pa_org_quarter (not frozen, its stage read). The Reform league's press (slice D, § 10.7:
+		# "a society for a law: lectures, petitions, the press"; the chassis's `press` holding, design § 6.3): open while it
+		# may hold one (te_pa_org_press_open: a Reform league, Moderate or Militant, not banned, and a speech law that allows a
+		# press, the firms' te_pa_press_allowed), it is seeded at te_pa_press_start, free, the first quarter it may, and joins
+		# its country's list of presses (te_pa_presses, which the firms' exposure hook walks: te_pa_press_hits); then the
+		# strength module's step, as a firm's press takes (its ceiling the firms', te_pa_press_ceiling_value, its law at stake
+		# its Demand: te_pa_press_stake_weight). It closes where it may no longer hold one, or at 0. A press closed waits
+		# te_pa_press_again_months before it is seeded again, as a firm's does. Its fall to Underground closes it in
+		# te_pa_org_holdings_move. What it does: its campaign money counts more (te_pa_press_cm_factor, read on any spender),
+		# and the firms spending against its Demand while its country enacts it are likelier exposed (te_pa_press_hits).
+		if = {
+			limit = { te_pa_v_press > 0 }
+			if = {
+				limit = { te_pa_org_press_open = no }
+				te_pa_org_press_end = yes
+			}
+			else = {
+				te_pa_strength_step = { H = press }
+				if = {
+					limit = { te_pa_v_press <= 0 }
+					te_pa_org_press_end = yes
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				te_pa_org_press_open = yes
+				te_pa_wait_over = { VAR = te_pa_press_again }
+			}
+			te_pa_drop = { VAR = te_pa_press_again }
+			set_variable = { name = te_pa_press value = te_pa_press_start }
+			save_scope_as = te_pa_press_new
+			owner = {
+				if = {
+					limit = {
+						NOT = { is_target_in_variable_list = { name = te_pa_presses target = scope:te_pa_press_new } }
+					}
+					add_to_variable_list = { name = te_pa_presses target = scope:te_pa_press_new }
+				}
+			}
+			te_pa_strength_step = { H = press }
+		}
 		# Holding requests step 4: its locals' steps, each on its state (te_pa_lc_effects.txt).
-		te_pa_lc_quarter = yes
+		# Its locals' step: counted first (the span reads the count), then each takes the strength module's step on its own
+		# figures (its ceiling, its upkeep from the organization's Funds, a local above its ceiling worn down toward it, the next
+		# point's price) and is saved back onto its state; a local worn or unpaid to 0 ends. Nothing for a type that holds no
+		# locals.
+		if = {
+			limit = { te_pa_gen_lc_keyed = yes }
+			set_variable = { name = te_pa_lc_cap value = te_pa_lc_cap_value }
+			te_pa_gen_lc_do = { DO = te_pa_lc_quarter_mv }
+		}
 		# slice B1 (§ 10.1, § 11.2): a Favored organization of the other side costs it Standing, as a Favored rival
 		# costs a firm (te_pa_orgv_b_effects.txt)
-		te_pa_orgv_favored_rival_quarter = yes
+		# Movement scope, an organization at its quarter, not frozen: where the government Favors an organization of the other
+		# side (te_pa_orgv_side_favored: the Union and the Vanguard flavor against the Paramilitary), its Connections fall by the
+		# firms' te_pa_favored_rival_conn (2 a quarter), held at 0 or more; once a quarter whatever the number of Favored
+		# rivals. The Legitimist has no side, so none. Standing until the privileges spec (§ 4.5, call 24): access, not the
+		# public's regard.
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						te_pa_orgv_left = yes
+						te_pa_orgv_side_favored = { SIDE = te_pa_orgv_right }
+					}
+					AND = {
+						te_pa_orgv_right = yes
+						te_pa_orgv_side_favored = { SIDE = te_pa_orgv_left }
+					}
+				}
+			}
+			te_pa_conn_set = { TO = te_pa_conn_after_favored_rival WHY = ev }
+		}
 	}
 	# A1b (§ 21.9): the movement's untimed modifiers kept to their stamps, their one refresh site (te_pa_osa_quarter).
 	te_pa_osa_quarter = yes
+	# The movement link (2026-12-17): its mobilization of its movement's activism and its recruitment drive
+	# (te_pa_org_link_effects.txt).
+	te_pa_org_link_quarter = yes
 }
 
 # Political movement scope, an organization. Militancy (§ 8.1): each term from its value onto the record, in
@@ -157,6 +273,8 @@ te_pa_org_mil_write = {
 	set_variable = { name = te_pa_ml_griev value = te_pa_ml_griev_value }
 	set_variable = { name = te_pa_ml_lockout value = te_pa_ml_lockout_value }
 	set_variable = { name = te_pa_ml_activism value = te_pa_ml_activism_value }
+	set_variable = { name = te_pa_ml_loyalty value = te_pa_ml_loyalty_value }
+	set_variable = { name = te_pa_ml_friction value = te_pa_ml_friction_value }
 	set_variable = { name = te_pa_ml_enacting value = te_pa_ml_enacting_value }
 	set_variable = { name = te_pa_ml_repress value = te_pa_ml_repress_value }
 	set_variable = { name = te_pa_ml_outrage value = te_pa_ml_outrage_value }
@@ -164,11 +282,15 @@ te_pa_org_mil_write = {
 	set_variable = { name = te_pa_ml_share value = te_pa_ml_share_value }
 	set_variable = { name = te_pa_ml_demand value = te_pa_ml_demand_value }
 	set_variable = { name = te_pa_ml_recog value = te_pa_ml_recog_value }
+	set_variable = { name = te_pa_ml_burden value = te_pa_ml_burden_value }
+	set_variable = { name = te_pa_ml_grant value = te_pa_ml_grant_value }
 	set_variable = { name = te_pa_ml_deal value = te_pa_ml_deal_value }
 	set_variable = { name = te_pa_ml_favor value = te_pa_ml_favor_value }
 	set_variable = { name = te_pa_ml_posture value = te_pa_ml_posture_value }
 	set_variable = { name = te_pa_ml_defeat value = te_pa_ml_defeat_value }
 	set_variable = { name = te_pa_ml_convict value = te_pa_ml_convict_value }
+	set_variable = { name = te_pa_ml_warming value = te_pa_ml_warming_value }
+	set_variable = { name = te_pa_ml_foreign value = te_pa_ml_foreign_value }
 	set_variable = { name = te_pa_mil value = te_pa_org_mil_value }
 }
 
@@ -270,10 +392,28 @@ te_pa_org_stage_set = {
 			set_variable = { name = te_pa_stage_month value = te_history_month_index }
 			te_pa_org_holdings_move = yes
 			# Holding requests step 4: its locals' modifiers follow the stage within the month (te_pa_lc_effects.txt).
-			te_pa_lc_restage = yes
+			# Political movement scope, its stage set (te_pa_org_stage_set, after its holdings move): each local's multiplier
+			# re-saved for the new stage. Since the fall ends every local (te_pa_lc_fall), a stage change finds locals only
+			# between the open stages, where the multiplier stays as it was; the re-save is the guard that a local found at a
+			# closed stage takes no modifier past the state's next pulse.
+			if = {
+				limit = {
+					te_pa_gen_lc_keyed = yes
+					te_pa_v_lc_n > 0
+				}
+				te_pa_gen_lc_do = { DO = te_pa_lc_restage_mv }
+			}
 			te_pa_org_stage_log = yes
 			# A1b (§ 21.17): at Underground or Armed its recognition lapses and Hold Back ends (te_pa_osa_stage_after).
-			te_pa_osa_stage_after = yes
+			# Political movement scope, inside te_pa_org_stage_set after a change (te_pa_org_to its new stage): at Underground or
+			# Armed its recognition lapses (§ 21.17, a line, no Revoke cost) and Hold Back ends with no breach on either side.
+			if = {
+				limit = { var:te_pa_org_to >= 3 }
+				te_pa_osa_recog_lapse = yes
+				te_pa_drop = { VAR = te_pa_org_hold_until }
+				# Public Funding and Deputization need it open (te_pa_pv_org_fit_ends)
+				te_pa_pv_org_fit_ends = yes
+			}
 			if = {
 				limit = {
 					OR = {
@@ -365,6 +505,11 @@ te_pa_org_holdings_move = {
 		te_pa_org_h_zero = { H = org }
 		# Holding requests step 4 (the review's F1): its locals end with its open body (te_pa_lc_effects.txt).
 		te_pa_lc_fall = yes
+		# Slice D: a Reform league's press closes with its open body (§ 10.7: Underground, its press is abroad).
+		if = {
+			limit = { te_pa_v_press > 0 }
+			te_pa_org_press_end = yes
+		}
 	}
 	else_if = {
 		limit = {
@@ -435,8 +580,8 @@ te_pa_org_cell_take_local = {
 # ---------------------------------------------------------------------------
 
 # Political movement scope, te_pa_org_quarter. Holding H (org, cell, arm), while it holds it: the strength module's step
-# (its ceiling, te_pa_<h>_ceiling_value, 0 outside its open stages; its upkeep in Funds, as secret spending while
-# te_pa_st_hidden holds it; a holding above its ceiling worn toward it; the next point's price). Worn or unpaid to 0, it
+# (its ceiling, te_pa_<h>_ceiling_value, 0 outside its open stages; its upkeep in Funds, open spending since
+# Actionable Secrecy, te_pa_st_hidden_<h> being always no; a holding above its ceiling worn toward it; the next point's price). Worn or unpaid to 0, it
 # ends (te_pa_org_h_zero). The floor (the review of PR #2249): the organization's floored holding (te_pa_org_h_floored:
 # org while its open body is open, else cell, open at every stage where org is closed) never ends and never stands
 # below te_pa_org_h_floor (half org's seed, 5), before the step and after it, so no stage leaves an organization with
@@ -489,6 +634,23 @@ te_pa_org_rv_drop_cell = {
 }
 te_pa_org_rv_drop_arm = {
 }
+# Slice D: no firm presses an organization's press (the press war picks among firms, te_pa_rv_pick), so none to drop.
+te_pa_org_rv_drop_press = {
+}
+
+# Political movement scope. Its press ends: its strength and the strength module's figures go (te_pa_org_h_zero), it
+# leaves its country's list, and it is not seeded again for te_pa_press_again_months.
+te_pa_org_press_end = {
+	te_pa_org_h_zero = { H = press }
+	set_variable = { name = te_pa_press_again value = te_pa_press_again_value }
+	save_scope_as = te_pa_press_gone
+	owner = {
+		if = {
+			limit = { has_variable_list = te_pa_presses }
+			remove_list_variable = { name = te_pa_presses target = scope:te_pa_press_gone }
+		}
+	}
+}
 
 # Political movement scope, an organization, te_pa_strength_buy_order's movement branch (N points a holding at most):
 # its holdings in the order its stage wants them (§ 21.1). Moderate and Militant the open body first, then the
@@ -514,10 +676,24 @@ te_pa_org_buy = {
 		}
 		else = {
 			te_pa_strength_buy = { H = org N = $N$ }
+			# Slice D: the Reform league's press after its open body (none for the other kinds: it holds none)
+			te_pa_strength_buy = { H = press N = $N$ }
 			te_pa_strength_buy = { H = cell N = $N$ }
 			te_pa_strength_buy = { H = arm N = $N$ }
 			# Holding requests step 4: its locals after its three, at the open stages (closed, their ceiling is 0)
-			te_pa_lc_buy = { N = $N$ }
+			# Up to N points a local, in the order they opened, within the quarter's budget and above the reserve, as each holding
+			# buys (te_pa_strength_buy); then each local's trend (te_pa_strength_trend: from its strength at the step, so only at the
+			# quarter: at the turn's roll-over no step's start is kept and the trend is left as it was). N is staged on the
+			# organization for the walk (te_pa_lc_buy_n).
+			if = {
+				limit = {
+					te_pa_gen_lc_keyed = yes
+					te_pa_v_lc_n > 0
+				}
+				set_variable = { name = te_pa_lc_buy_n value = $N$ }
+				te_pa_gen_lc_do = { DO = te_pa_lc_buy_mv }
+				remove_variable = te_pa_lc_buy_n
+			}
 		}
 	}
 }
@@ -541,9 +717,73 @@ te_pa_org_monthly = {
 		te_pa_drop = { VAR = te_pa_sc_org_cw_month }
 	}
 	# Slice A2b: the org_assassin_exec self-check's verdict, a month after its first kill (te_pa_orgv_effects.txt).
-	te_pa_orgv_selfcheck_assn_read = yes
+	# Country scope, te_pa_org_monthly: the verdict, a month after the arm.
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_org_assn_month
+			NOT = { has_global_variable = te_pa_sc_org_assn_read }
+			global_var:te_pa_sc_org_assn_month < te_history_month_index
+		}
+		if = {
+			limit = { exists = global_var:te_pa_sc_org_assn_firm }
+			set_global_variable = { name = te_pa_sc_org_assn_read value = 1 }
+			global_var:te_pa_sc_org_assn_firm = { save_scope_as = te_pa_sc_assn_firm }
+			if = {
+				limit = {
+					scope:te_pa_sc_assn_firm = {
+						executive ?= { NOT = { has_variable = te_pa_orgv_victim } }
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK org_assassin_exec firm=[SCOPE.sCompany('te_pa_sc_assn_firm').GetNameNoFormatting] (kill_character took the executive and the engine named another) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN org_assassin_exec firm=[SCOPE.sCompany('te_pa_sc_assn_firm').GetNameNoFormatting] (a month after the kill the firm has no executive, or still the marked one; fallback: drop the Union's Assassinate, te_pa_orgv_act) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_org_assn_firm
+		}
+		else = {
+			# the firm gone before the reading: the check waits for the next kill
+			remove_global_variable = te_pa_sc_org_assn_month
+			if = {
+				limit = { has_global_variable = te_pa_sc_org_assn_firm }
+				remove_global_variable = te_pa_sc_org_assn_firm
+			}
+		}
+	}
 	# Slice B1: the org_regicide_succession self-check's verdict, a month after its first kill (te_pa_orgv_b_effects.txt).
-	te_pa_orgv_selfcheck_regicide_read = yes
+	# Country scope, te_pa_org_monthly: the verdict, a month after the arm.
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_org_regicide_month
+			NOT = { has_global_variable = te_pa_sc_org_regicide_read }
+			global_var:te_pa_sc_org_regicide_month < te_history_month_index
+		}
+		if = {
+			limit = { exists = global_var:te_pa_sc_org_regicide_country }
+			set_global_variable = { name = te_pa_sc_org_regicide_read value = 1 }
+			global_var:te_pa_sc_org_regicide_country = { save_scope_as = te_pa_sc_regicide_country }
+			if = {
+				limit = {
+					scope:te_pa_sc_regicide_country = {
+						ruler ?= { NOT = { has_variable = te_pa_orgv_victim } }
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK org_regicide_succession country=[SCOPE.sCountry('te_pa_sc_regicide_country').GetNameNoFormatting] (kill_character took the head of state and the engine named a successor) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN org_regicide_succession country=[SCOPE.sCountry('te_pa_sc_regicide_country').GetNameNoFormatting] (a month after the kill the country has no ruler, or still the marked one; fallback: drop the head of state from te_pa_orgv_regicide_open) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_org_regicide_country
+		}
+		else = {
+			# the country gone before the reading: the check waits for the next kill
+			remove_global_variable = te_pa_sc_org_regicide_month
+			if = {
+				limit = { has_global_variable = te_pa_sc_org_regicide_country }
+				remove_global_variable = te_pa_sc_org_regicide_country
+			}
+		}
+	}
 	every_political_movement = {
 		limit = {
 			has_variable = te_pa_init
@@ -564,8 +804,51 @@ te_pa_org_monthly = {
 # that has begun keeps reading so in the months after the join (te_pa_org_selfcheck_war).
 te_pa_org_month = {
 	save_scope_as = te_pa_org_mv
+	# Colonial step 3b: an Armed independence organization joins its people's war of independence, and leaves it at
+	# its end (te_pa_ce_effects.txt); while it fights there its uprising is that war, not a civil war.
+	# Political movement scope, te_pa_org_month (scope:te_pa_org_mv, scope:te_pa_home). A joined organization whose war has
+	# ended leaves it: its people free (the rebels live, no longer at war with us: a war lost, the accords, a war never
+	# begun) it stands down (te_pa_orgv_c_iw_stand_down); the rebels gone (annexed back) it is defeated with them
+	# (te_pa_org_uprising_lost). An Armed independence organization not yet in a war joins the first of its country's
+	# wars of independence whose rebels are its people (te_pa_orgv_c_iw_join).
 	if = {
-		limit = { te_pa_org_in_uprising = yes }
+		limit = {
+			has_variable = te_pa_ce_iw_rebels
+			NOT = { te_pa_ce_iw_fighting = yes }
+		}
+		if = {
+			limit = { var:te_pa_ce_iw_rebels ?= { is_country_alive = yes } }
+			# Political movement scope: its people won their freedom. It stands down: Moderate (a reason that moves a frozen
+			# stage, as taking power does), its armed wing ended, its Grievance 0; ledger 448. Its next turn reads whether a colony
+			# of its people is still ours (te_pa_orgv_c_colony_read); if none is, it is no independence organization.
+			remove_variable = te_pa_ce_iw_rebels
+			remove_variable = te_pa_org_cw
+			te_pa_org_stage_set = { TO = 1 WHY = 4 }
+			te_pa_org_h_zero = { H = arm }
+			set_variable = { name = te_pa_griev value = 0 }
+			te_pa_ledger_firm = { VERB = 448 }
+		}
+		else = {
+			te_pa_org_uprising_lost = yes
+		}
+		te_pa_row_sync = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_pa_ce_iw_rebels }
+			NOT = { var:te_pa_org_cw ?= 1 }
+			var:te_pa_ce_side ?= 1
+			te_pa_v_stage >= 4
+		}
+		te_pa_orgv_c_iw_join = { N = 1 }
+		te_pa_orgv_c_iw_join = { N = 2 }
+		te_pa_orgv_c_iw_join = { N = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_pa_ce_iw_rebels }
+			te_pa_org_in_uprising = yes
+		}
 		if = {
 			limit = { NOT = { var:te_pa_org_cw ?= 1 } }
 			set_variable = { name = te_pa_org_cw value = 1 }
@@ -578,7 +861,10 @@ te_pa_org_month = {
 		}
 	}
 	else_if = {
-		limit = { var:te_pa_org_cw ?= 1 }
+		limit = {
+			NOT = { has_variable = te_pa_ce_iw_rebels }
+			var:te_pa_org_cw ?= 1
+		}
 		if = {
 			limit = { te_pa_org_cw_linked = yes }
 			te_pa_org_selfcheck_war = { OK = no }
@@ -609,7 +895,15 @@ te_pa_org_uprising_lost = {
 	change_variable = { name = te_pa_griev add = te_pa_org_defeat_griev }
 	set_variable = { name = te_pa_org_defeat_month value = te_history_month_index }
 	set_variable = { name = te_pa_org_free_ban_until value = { value = te_history_month_index add = te_pa_org_free_ban_months } }
-	te_pa_ledger_firm = { VERB = 367 }
+	# colonial step 3b: defeated with its people's war of independence (te_pa_orgv_c_iw_month), its own line
+	if = {
+		limit = { has_variable = te_pa_ce_iw_rebels }
+		remove_variable = te_pa_ce_iw_rebels
+		te_pa_ledger_firm = { VERB = 447 }
+	}
+	else = {
+		te_pa_ledger_firm = { VERB = 367 }
+	}
 }
 
 # Country scope, a revolution's winner (te_pa_repair_after_civil_war, after te_pa_gen_ma_cw_restore has copied the
@@ -701,7 +995,25 @@ te_pa_org_took_power_read = {
 			if = {
 				limit = { scope:te_pa_home = { var:te_pa_mam_took_power_$MV$ > te_pa_org_took_power_late } }
 				te_pa_ledger_firm = { VERB = 368 }
-				te_pa_org_selfcheck_took = yes
+				# Political movement scope, te_pa_org_took_power_read, the record of the type that won a revolution restored on the
+				# winner. org_took_power, once a game: OK when the restored record is Moderate (the winner's var:te_cw_type read a type
+				# at on_civil_war_won, and the mark reached the record). Armed only for a win of a type in ORG_BUILT, since only such a
+				# type's record is read here; a win whose type was not kept is a TE_ORG cw_won line (te_pa_org_took_power_note), and
+				# whether the start kept it is org_cw_type's (te_pa_org_cw_start_read).
+				if = {
+					limit = { NOT = { has_global_variable = te_pa_sc_org_took_done } }
+					set_global_variable = { name = te_pa_sc_org_took_done value = 1 }
+					set_global_variable = { name = te_pa_sc_org_took_stage value = te_pa_v_stage }
+					if = {
+						limit = { te_pa_v_stage = 1 }
+						debug_log = "TE_SELF_CHECK OK org_took_power stage=[GetGlobalVariable('te_pa_sc_org_took_stage').GetValue|0] (the winning type was read off var:te_cw_type and its organization came back Moderate) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN org_took_power stage=[GetGlobalVariable('te_pa_sc_org_took_stage').GetValue|0] (the record restored is not Moderate: the mirror's stage was not the one the mark wrote; fallback: set the stage at the attach from the mark) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					debug_log_scopes = yes
+					remove_global_variable = te_pa_sc_org_took_stage
+				}
 			}
 		}
 		scope:te_pa_home = {
@@ -750,11 +1062,20 @@ te_pa_org_ledger_fields = {
 	}
 }
 
+# Row (container) scope, te_pa_org_row_copy's: one aim's four figures (te_pa_score_one's te_pa_p_, _w_, _s_ and _n_ of
+# goal G) onto the row as te_pa_r_p_<G> and the rest, 0 for an organization that has not scored it yet.
+te_pa_org_aim_copy = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_$G$ TO = te_pa_r_p_$G$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_$G$ TO = te_pa_r_w_$G$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_$G$ TO = te_pa_r_s_$G$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_$G$ TO = te_pa_r_n_$G$ }
+}
+
 # Row (container) scope, te_pa_row_sync's movement branch for an organization (scope:te_pa_sync_firm the movement):
 # what the row and the page show (§ 16). Its name's pieces, its archetype, its stage, its militancy and every term
 # (the hover adds them up), whether it is in its movement's uprising, the lines to its next stage and back, and its
-# holdings' figures; a secret holding (te_pa_st_hidden) is copied as 0 with te_pa_r_<h>_hid 1, as a firm's secret
-# cartel is.
+# holdings' figures, the network's and wing's as they stand with whether each is Unlocated and for how long it stays
+# Located (te_pa_org_row_hold, Actionable Secrecy).
 te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_name TO = te_pa_r_oname }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_wing TO = te_pa_r_owing }
@@ -764,7 +1085,19 @@ te_pa_org_row_copy = {
 		save_scope_value_as = { name = te_pa_r_line_up_now value = te_pa_org_line_up_value }
 		save_scope_value_as = { name = te_pa_r_line_down_now value = te_pa_org_line_down_value }
 		save_scope_value_as = { name = te_pa_r_mil_raw_now value = te_pa_org_mil_raw }
+		# the movement link (te_pa_org_link_values.txt): its movement's activism now, the band its stage pulls it into,
+		# and what its open body's next point costs by it
+		save_scope_value_as = { name = te_pa_r_mv_act_now value = te_pa_org_link_act_value }
+		save_scope_value_as = { name = te_pa_r_mob_floor_now value = te_pa_org_mob_floor_value }
+		save_scope_value_as = { name = te_pa_r_mob_ceil_now value = te_pa_org_mob_ceil_value }
+		save_scope_value_as = { name = te_pa_r_vol_now value = te_pa_org_vol_value }
 	}
+	set_variable = { name = te_pa_r_mv_act value = scope:te_pa_r_mv_act_now }
+	set_variable = { name = te_pa_r_mob_floor value = scope:te_pa_r_mob_floor_now }
+	set_variable = { name = te_pa_r_mob_ceil value = scope:te_pa_r_mob_ceil_now }
+	set_variable = { name = te_pa_r_vol value = scope:te_pa_r_vol_now }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_mob_m TO = te_pa_r_mob }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_drive_m TO = te_pa_r_drive }
 	set_variable = { name = te_pa_r_mvn value = scope:te_pa_r_mvn_now }
 	set_variable = { name = te_pa_r_oarch value = scope:te_pa_r_oarch_now }
 	# Slice C (§ 12.2, § 21.10): a National organization's people, its movement's own culture or religion, copied for
@@ -792,6 +1125,8 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_griev TO = te_pa_r_ml_griev }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_lockout TO = te_pa_r_ml_lockout }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_activism TO = te_pa_r_ml_activism }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_loyalty TO = te_pa_r_ml_loyalty }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_friction TO = te_pa_r_ml_friction }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_enacting TO = te_pa_r_ml_enacting }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_repress TO = te_pa_r_ml_repress }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_outrage TO = te_pa_r_ml_outrage }
@@ -799,19 +1134,93 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_share TO = te_pa_r_ml_share }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_demand TO = te_pa_r_ml_demand }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_recog TO = te_pa_r_ml_recog }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_burden TO = te_pa_r_ml_burden }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_grant TO = te_pa_r_ml_grant }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_deal TO = te_pa_r_ml_deal }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_favor TO = te_pa_r_ml_favor }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_posture TO = te_pa_r_ml_posture }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_defeat TO = te_pa_r_ml_defeat }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_convict TO = te_pa_r_ml_convict }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_warming TO = te_pa_r_ml_warming }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_foreign TO = te_pa_r_ml_foreign }
+	# Foreign backing (§ Foreign Backing): its Funds from abroad a year, whether its government knows who pays and who,
+	# and the months it stays marked foreign-backed.
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fb_year TO = te_pa_r_fb_year }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fb_known TO = te_pa_r_fb_known }
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_fb_current = yes } }
+		set_variable = { name = te_pa_r_fb_by value = scope:te_pa_sync_firm.var:te_pa_fb_by }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_fb_by }
+		set_variable = { name = te_pa_r_fb_year value = 0 }
+	}
+	scope:te_pa_sync_firm = { save_scope_value_as = { name = te_pa_r_fb_marked_now value = te_pa_fb_marked_left } }
+	set_variable = { name = te_pa_r_fb_marked value = scope:te_pa_r_fb_marked_now }
+	# PR 2: the Funds an undermining abroad drains a year, whether its government knows who and who.
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ub_year TO = te_pa_r_ub_year }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ub_known TO = te_pa_r_ub_known }
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_ub_current = yes } }
+		set_variable = { name = te_pa_r_ub_by value = scope:te_pa_sync_firm.var:te_pa_ub_by }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_ub_by }
+		set_variable = { name = te_pa_r_ub_year value = 0 }
+	}
+	# PR 3: the cultural hegemon's open backing (te_pa_ob_by, te_pa_ob_year: set while it reaches the organization) and
+	# the months its government has barred foreign funding of it.
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ob_year TO = te_pa_r_ob_year }
+	if = {
+		limit = { scope:te_pa_sync_firm = { has_variable = te_pa_ob_by } }
+		set_variable = { name = te_pa_r_ob_by value = scope:te_pa_sync_firm.var:te_pa_ob_by }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_ob_by }
+		set_variable = { name = te_pa_r_ob_year value = 0 }
+	}
+	scope:te_pa_sync_firm = { save_scope_value_as = { name = te_pa_r_ob_barred_now value = te_pa_ob_barred_left } }
+	set_variable = { name = te_pa_r_ob_barred value = scope:te_pa_r_ob_barred_now }
+	# The Byzantium feedback's F7.2: the two terms that raise it most, for the page's sentence.
+	te_pa_org_row_top_terms = yes
+	# Its aims' breakdown (the owner, 2026-12-08: "Movements should probably get a aim breakdown similar to the goal
+	# breakdown of firms"): each aim's pressure, weight, score and this turn's chance as its last turn scored them
+	# (te_pa_orgv_choose_goal's te_pa_score_one), for the page's bars and their hovers.
+	te_pa_org_aim_copy = { G = o_demand }
+	te_pa_org_aim_copy = { G = o_recog }
+	te_pa_org_aim_copy = { G = o_growth }
+	te_pa_org_aim_copy = { G = o_resist }
+	te_pa_org_aim_copy = { G = o_power }
+	te_pa_org_aim_copy = { G = o_share }
+	te_pa_org_aim_copy = { G = o_auton }
+	te_pa_org_aim_copy = { G = o_defend }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org TO = te_pa_r_org }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_ceil TO = te_pa_r_org_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_upk TO = te_pa_r_org_upk }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_org_dy TO = te_pa_r_org_dy }
-	# U3: its ceiling's terms (te_pa_strength_effects.txt § Ceiling terms); the secret two's in te_pa_org_row_secret.
+	# U3: its ceiling's terms (te_pa_strength_effects.txt § Ceiling terms); the network's and the wing's in
+	# te_pa_org_row_hold.
 	te_pa_ct_terms_org = { DO = copy }
-	te_pa_org_row_secret = { H = cell }
-	te_pa_org_row_secret = { H = arm }
+	# Slice D: a Reform league's press (te_pa_org_press_quarter), its strength, ceiling, upkeep and trend, and its
+	# ceiling's terms, for its line on the page.
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press TO = te_pa_r_press }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_ceil TO = te_pa_r_press_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_upk TO = te_pa_r_press_upk }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_dy TO = te_pa_r_press_dy }
+	te_pa_ct_terms_press = { DO = copy }
+	te_pa_org_row_hold = { H = cell }
+	te_pa_org_row_hold = { H = arm }
+	# Actionable Secrecy: the roster row's Unlocated chip, while either is held and Unlocated (te_pa_osa_chips_value)
+	set_variable = { name = te_pa_r_ounloc value = 0 }
+	if = {
+		limit = {
+			OR = {
+				var:te_pa_r_cell_unloc ?= 1
+				var:te_pa_r_arm_unloc ?= 1
+			}
+		}
+		set_variable = { name = te_pa_r_ounloc value = 1 }
+	}
 	# A1b (§ 16): its flavor (Hold Back's name), the chips (banned, recognized, a pledge running), its movement's
 	# bolstering and suppression (read only beside the posture), the requests' prices, and the state's actions' figures
 	# (its exposure chance, a case's chance, the months left of a case, a Sweep, an inquiry, Hold Back, a pledge and an
@@ -856,6 +1265,11 @@ te_pa_org_row_copy = {
 	set_variable = { name = te_pa_r_oimmune_left value = scope:te_pa_r_oimmune_left_now }
 	set_variable = { name = te_pa_r_oterms value = scope:te_pa_r_oterms_now }
 	set_variable = { name = te_pa_r_oban_legit value = scope:te_pa_r_oban_legit_now }
+	# Its page's Political Ties (the owner, 2026-12-08: "Movements should probably get a political ties and patronage
+	# section to match firms"): up to three groups its open money gave patronage that still counts, largest first, each
+	# with its part of the strength patronage gives the group and why its last spend went there, from its own records
+	# by group as a firm's are (te_pa_ties_rank, te_pa_politics_effects.txt; te_pa_pu_<group>, te_pa_pat_part_one).
+	te_pa_ties_rank = yes
 	# A2a: its goal, and the years it has been shut out of power once its lockout's size discount has begun to fade
 	# (te_pa_orgv_effects.txt).
 	# Holding requests step 5: the Locals card's head (te_pa_lc_effects.txt).
@@ -863,26 +1277,98 @@ te_pa_org_row_copy = {
 	te_pa_orgv_row_copy = yes
 }
 
-# Row (container) scope, te_pa_org_row_copy: holding H's strength, ceiling, upkeep and trend as the state knows them,
-# 0 with te_pa_r_<h>_hid 1 while it is a secret (te_pa_st_hidden_<h> on the movement).
-te_pa_org_row_secret = {
+# Row (container) scope, te_pa_org_row_copy, its militancy's terms just copied (F7.2 of the Byzantium play-test feedback,
+# 2026-12-07): the two largest terms that raise its militancy, by their places in private_actors_config.ORG_MIL_TERMS
+# from 1 (te_pa_r_ml_top1, te_pa_r_ml_top2; 0 where fewer raise it), for the page's sentence (te_pa_org_page_why, which
+# the generated te_pa_org_ml_top1_c and te_pa_org_ml_top2_c name). Its kind is left out: every organization of its type
+# has it, and the sentence says what moves this one. A tie goes to the earlier term; te_pa_r_ml_top1_v and
+# te_pa_r_ml_top2_v hold the two figures while the walk runs.
+te_pa_org_row_top_terms = {
+	set_variable = { name = te_pa_r_ml_top1 value = 0 }
+	set_variable = { name = te_pa_r_ml_top2 value = 0 }
+	set_variable = { name = te_pa_r_ml_top1_v value = 0 }
+	set_variable = { name = te_pa_r_ml_top2_v value = 0 }
+	# has_variable: the organization page's buttons' tooltips, and the options of te_pa_org_events.txt's Inquiry, Terms
+	# and Ban, walk this body (te_pa_row_sync) and write nothing, so the two figures just set, removed below, are unset
+	# there; unguarded, a hover logged two lines a term every frame (5,766 lines in the owner's session of 2026-12-13,
+	# and 5,994 in the next, 4,936 of them from the events' options). Always true when it runs.
 	if = {
-		limit = { scope:te_pa_sync_firm = { te_pa_st_hidden = { H = $H$ } } }
-		set_variable = { name = te_pa_r_$H$_hid value = 1 }
-		set_variable = { name = te_pa_r_$H$ value = 0 }
-		set_variable = { name = te_pa_r_$H$_ceil value = 0 }
-		set_variable = { name = te_pa_r_$H$_upk value = 0 }
-		set_variable = { name = te_pa_r_$H$_dy value = 0 }
-		# U3: its ceiling's terms read 0 too, as its ceiling does.
-		te_pa_ct_terms_$H$ = { DO = zero }
+		limit = { has_variable = te_pa_r_ml_top1_v }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_temper CODE = 2 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_voice_ideo CODE = 3 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_griev CODE = 4 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_lockout CODE = 5 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_activism CODE = 6 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_loyalty CODE = 7 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_friction CODE = 8 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_enacting CODE = 9 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_repress CODE = 10 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_outrage CODE = 11 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_hardship CODE = 12 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_share CODE = 13 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_demand CODE = 14 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_recog CODE = 15 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_burden CODE = 16 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_grant CODE = 17 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_deal CODE = 18 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_favor CODE = 19 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_posture CODE = 20 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 21 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 22 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_warming CODE = 23 }
+		te_pa_org_row_top_one = { V = te_pa_r_ml_foreign CODE = 24 }
 	}
-	else = {
-		set_variable = { name = te_pa_r_$H$_hid value = 0 }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$ TO = te_pa_r_$H$ }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_ceil TO = te_pa_r_$H$_ceil }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_upk TO = te_pa_r_$H$_upk }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_dy TO = te_pa_r_$H$_dy }
-		te_pa_ct_terms_$H$ = { DO = copy }
+	remove_variable = te_pa_r_ml_top1_v
+	remove_variable = te_pa_r_ml_top2_v
+}
+
+# Row (container) scope, te_pa_org_row_top_terms: a term's row copy (V, te_pa_r_ml_<term>, its place CODE) against the
+# two largest so far.
+te_pa_org_row_top_one = {
+	if = {
+		limit = { var:$V$ > var:te_pa_r_ml_top1_v }
+		set_variable = { name = te_pa_r_ml_top2 value = var:te_pa_r_ml_top1 }
+		set_variable = { name = te_pa_r_ml_top2_v value = var:te_pa_r_ml_top1_v }
+		set_variable = { name = te_pa_r_ml_top1 value = $CODE$ }
+		set_variable = { name = te_pa_r_ml_top1_v value = var:$V$ }
+	}
+	else_if = {
+		limit = { var:$V$ > var:te_pa_r_ml_top2_v }
+		set_variable = { name = te_pa_r_ml_top2 value = $CODE$ }
+		set_variable = { name = te_pa_r_ml_top2_v value = var:$V$ }
+	}
+}
+
+# Row (container) scope, te_pa_org_row_copy: holding H's (cell, arm) strength, ceiling, upkeep and trend and its
+# ceiling's terms as they stand, since Actionable Secrecy keeps none of an organization's secret
+# (te_pa_st_hidden_<h>, spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1), and what the state knows of
+# where it is: te_pa_r_<h>_unloc 1 while it holds some and it is Unlocated (te_pa_org_unloc_<h>), and
+# te_pa_r_<h>_loc_left the months left of the three years an exposure Locates it for (te_pa_org_loc_left_<h>; 0 outside
+# them, as for a wing that marches in the open).
+te_pa_org_row_hold = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$ TO = te_pa_r_$H$ }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_ceil TO = te_pa_r_$H$_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_upk TO = te_pa_r_$H$_upk }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_$H$_dy TO = te_pa_r_$H$_dy }
+	te_pa_ct_terms_$H$ = { DO = copy }
+	set_variable = { name = te_pa_r_$H$_unloc value = 0 }
+	if = {
+		limit = {
+			scope:te_pa_sync_firm = {
+				te_pa_v_$H$ > 0
+				te_pa_org_unloc_$H$ = yes
+			}
+		}
+		set_variable = { name = te_pa_r_$H$_unloc value = 1 }
+	}
+	# the months it stays Located, 0 for a wing in the open (te_pa_org_hides_arm), which the page calls open
+	set_variable = { name = te_pa_r_$H$_loc_left value = 0 }
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_org_hides_$H$ = yes } }
+		scope:te_pa_sync_firm = {
+			save_scope_value_as = { name = te_pa_r_loc_left_now value = te_pa_org_loc_left_$H$ }
+		}
+		set_variable = { name = te_pa_r_$H$_loc_left value = scope:te_pa_r_loc_left_now }
 	}
 }
 
@@ -1018,28 +1504,6 @@ te_pa_org_selfcheck_war = {
 		}
 		debug_log = "TE_SELF_CHECK BROKEN org_war_reads_started link=[GetGlobalVariable('te_pa_sc_org_war_broken').GetValue|0] (a joined organization is defeated while a civil war below progress 1 still names its movement: either its war's progress fell below 1 while it ran, a defeat in mid-war, or a revolution brews again at once after the defeat, which is right; the next lines and the war's end in the log say which; fallback: stay joined while either link holds at any progress, te_pa_org_cw_linked) date=[TimeKeeper.GetCurrentDate.GetString]"
 		debug_log_scopes = yes
-	}
-}
-
-# Political movement scope, te_pa_org_took_power_read, the record of the type that won a revolution restored on the
-# winner. org_took_power, once a game: OK when the restored record is Moderate (the winner's var:te_cw_type read a type
-# at on_civil_war_won, and the mark reached the record). Armed only for a win of a type in ORG_BUILT, since only such a
-# type's record is read here; a win whose type was not kept is a TE_ORG cw_won line (te_pa_org_took_power_note), and
-# whether the start kept it is org_cw_type's (te_pa_org_cw_start_read).
-te_pa_org_selfcheck_took = {
-	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_org_took_done } }
-		set_global_variable = { name = te_pa_sc_org_took_done value = 1 }
-		set_global_variable = { name = te_pa_sc_org_took_stage value = te_pa_v_stage }
-		if = {
-			limit = { te_pa_v_stage = 1 }
-			debug_log = "TE_SELF_CHECK OK org_took_power stage=[GetGlobalVariable('te_pa_sc_org_took_stage').GetValue|0] (the winning type was read off var:te_cw_type and its organization came back Moderate) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN org_took_power stage=[GetGlobalVariable('te_pa_sc_org_took_stage').GetValue|0] (the record restored is not Moderate: the mirror's stage was not the one the mark wrote; fallback: set the stage at the attach from the mark) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		debug_log_scopes = yes
-		remove_global_variable = te_pa_sc_org_took_stage
 	}
 }
 

@@ -73,3 +73,16 @@ eras; only the game shows how the designer, the AI and old designs take a gate.
 | **Old designs.** Load a save with a mod ship designed with heavy modules before this change, in a country without the gate technology. | The ships keep fighting. Note whether the design is flagged, can be built again, or asks for a retrofit. | A ship that lost its modules or a broken template: note which ship and module. |
 | **AI.** Watch an AI at war in the 1990s or later. | Its late ships carry medium modules until it has the gate technology, high after. No error lines for its designs. | AI ships stuck on light modules, or an AI that stops building a ship type: note the type and the technology it lacks. |
 | **Logs.** Read debug.log after loading. | No unknown-technology line naming `extra_ship_modifications.txt`. | A key the snapshot has and the game lacks: compare with the 1.15.3 technology files. |
+
+## Escort demand (2026-12-15)
+
+Capitals and carriers carry much more vulnerability (Arsenal Ship 575 to Antimatter Battleship 800, carriers 280 / 320),
+the cruiser escorts three quarters of their screening, and the screening utilities are escort-only (header of
+`common/ship_types/extra_ship_types.txt`). The engine decides the AI's mix of battle line, screens and carriers; script
+only picks the ship type within a category.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Ratio.** Design a fleet of one Arsenal Ship and three Networked Air Defense Cruisers; read the fleet's screening ratio tooltip. | About 100%: (3 × 209 + 5) / (575 + 3 × 25). | A ratio well off: the engine sums the stats another way; re-derive `ESCORTS_NEEDED` in `test_ship_modules.py`. |
+| **Unscreened damage.** Fight a lone Arsenal Ship against an escorted fleet; compare the hull damage it takes per hit with an escorted one. | Up to about 6.75x (1 + 575 / 100). | Much less: the extra damage is capped somewhere; the escort demand then rests on targeting alone. |
+| **AI.** Watch an AI great power at war in the 2000s or later; count screens per battle-line ship and carrier in its main fleet. | About 2 or more. | Mostly capitals with one or no escort: AI fleets will melt. Fall back to lower vulnerability (the first proposal, 380-530) or raise the escorts' screening. |

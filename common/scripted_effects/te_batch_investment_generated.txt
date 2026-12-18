@@ -23,6 +23,10 @@ te_bi_queue_batch = {
 		state = { te_bi_queue_in_state = { B = building_airport } }
 	}
 	else_if = {
+		limit = { is_building_type = building_antimatter_facility }
+		state = { te_bi_queue_in_state = { B = building_antimatter_facility } }
+	}
+	else_if = {
 		limit = { is_building_type = building_arms_industry }
 		state = { te_bi_queue_in_state = { B = building_arms_industry } }
 	}

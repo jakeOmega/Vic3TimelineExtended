@@ -63,6 +63,12 @@ decol_iw_rise_order = {
 		value = state_population
 		divide = 100000000
 	}
+	# Private Actors, colonial step 3b: a colony in an Armed independence organization's homeland rises sooner
+	# (te_pa_ce_armed_home, written at its quarter; te_pa_ce_values.txt)
+	if = {
+		limit = { has_variable = te_pa_ce_armed_home }
+		add = te_pa_ce_iw_rise_add
+	}
 }
 
 # ---- The negotiated release (.70.b) ----

@@ -8,7 +8,7 @@ above it, repeal only a band below it. That only works while each button pair
 reads the SAME threshold, and nothing in the engine notices when a pair drifts
 apart -- a repeal gate above its adopt gate flips a policy every roll, and an
 adopt with no repeal is the old ratchet again. Each policy's will is a shared
-core plus the same five signals under per-policy weights; the weights are a
+core plus the same seven signals under per-policy weights; the weights are a
 table in the values file's header, checked here against the code so the table
 a reader edits is the one the game runs. Everything is derived from the
 journal entry's `scripted_button = gw_*` lines.
@@ -28,10 +28,10 @@ VALUES = ROOT / "common/script_values/global_warming_ai_values.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/global_warming_triggers.txt"
 MODIFIERS = ROOT / "common/static_modifiers/extra_modifiers.txt"
 
-# The five signals every policy's will weighs, in the header table's column
+# The seven signals every policy's will weighs, in the header table's column
 # order. Industrialists is the one that flips on its own (at elections) and is
 # yes/no, so its weight must stay inside the repeal band in every row.
-SIGNALS = ("laissez_faire", "industrialists", "movement", "wealth", "fossil")
+SIGNALS = ("laissez_faire", "industrialists", "movement", "wealth", "fossil", "dislocation", "actors")
 ELECTION_SIGNALS = ("industrialists",)
 
 
@@ -95,6 +95,9 @@ def _code_weights(values, policy):
     for term in _items(will["add"]):
         block = _body(term)
         signal = block["value"][1].removeprefix("gw_ai_sig_")
+        # the private actors' signal is one per policy (gw_ai_sig_actors_<p>, the policy-stance table's sum)
+        if signal == f"actors_{policy}":
+            signal = "actors"
         order.append(signal)
         weights[signal] = int(block["multiply"][1])
     return will["value"][1], weights, order
@@ -105,6 +108,10 @@ def _authority_cost(policy):
     shared `gw_policy_<p>_active` trigger (the button's key and the modifier's
     name differ for reforestation)."""
     trigger = _top_level_block(_text(TRIGGERS), f"gw_policy_{policy}_active")
+    # The Capture Standard is a law, not a variable, and carries no modifier: its
+    # cost is the capture methods' inputs (te_capture_standard_laws.txt).
+    if "law_type:law_capture_standard" in trigger:
+        return 0
     # Tariffs follow the market leader: its own policy is gw_runs_fossil_fuel_tariffs.
     own = re.search(r"\b(gw_runs_\w+) = yes", trigger)
     if own:
@@ -123,9 +130,10 @@ class GwAiPolicyTableTest(unittest.TestCase):
     def setUp(self):
         self.values = _parse(VALUES)
 
-    def test_eleven_policies_each_with_a_repeal_button(self):
+    def test_twelve_policies_each_with_a_repeal_button(self):
+        # Eleven national and market policies and the Capture Standard (2026-12-17).
         policies = _policies()
-        self.assertEqual(len(policies), 11, policies)
+        self.assertEqual(len(policies), 12, policies)
         registered = set(re.findall(r"(?m)^\s*scripted_button = (gw_\w+)", _text(JE)))
         for p in policies:
             self.assertIn(f"gw_remove_{p}_button", registered)
@@ -159,6 +167,8 @@ class GwAiPolicyTableTest(unittest.TestCase):
         wants = set(re.findall(r"(?m)^gw_ai_movement_answer_points_(\w+) = \{", _text(VALUES)))
         self.assertEqual(len(wants), 7, wants)
         for p in _policies():
+            if p == "capture_standard":
+                continue   # a tier ladder: test_capture_standard_climbs_one_threshold
             with self.subTest(policy=p):
                 margin = f"gw_ai_base_margin_{p}" if p in wants else f"gw_ai_adopt_margin_{p}"
                 threshold = _body(self.values[margin])
@@ -177,6 +187,27 @@ class GwAiPolicyTableTest(unittest.TestCase):
                 else:
                     self.assertEqual(subtracted, [margin, "gw_ai_repeal_band"])
 
+    def test_capture_standard_climbs_one_threshold(self):
+        """The Capture Standard's tiers share one threshold, written once in its
+        base margin with the free-rider stake; each tier held asks 15 more, and
+        the repeal steps down from the tier in force, a band below it."""
+        base = _body(self.values["gw_ai_base_margin_capture_standard"])
+        self.assertEqual(base["value"][1], "gw_ai_will_capture_standard")
+        self.assertEqual(int(base["subtract"][1]), 55)
+        self.assertEqual(base["add"][1], "gw_ai_capture_standard_stake")
+        adopt = _body(self.values["gw_ai_adopt_margin_capture_standard"])
+        self.assertEqual(adopt["value"][1], "gw_ai_base_margin_capture_standard")
+        repeal = _body(self.values["gw_ai_repeal_margin_capture_standard"])
+        self.assertEqual(repeal["value"][1], "0")
+        self.assertEqual([s[1] for s in _items(repeal["subtract"])],
+                         ["gw_ai_base_margin_capture_standard", "gw_ai_repeal_band"])
+        text = _text(VALUES)
+        step = r"value = gw_ai_capture_standard_held{} multiply = 15"
+        self.assertRegex(_top_level_block(text, "gw_ai_adopt_margin_capture_standard"),
+                         r"subtract = \{ " + step.format("") + r" \}")
+        self.assertRegex(_top_level_block(text, "gw_ai_repeal_margin_capture_standard"),
+                         r"add = \{ " + step.format(" subtract = 1") + r" \}")
+
     def test_each_will_is_the_shared_core_plus_every_signal(self):
         for p in _policies():
             with self.subTest(policy=p):
@@ -186,7 +217,8 @@ class GwAiPolicyTableTest(unittest.TestCase):
                 # would otherwise be indistinguishable from a zero weight.
                 self.assertEqual(sorted(order), sorted(SIGNALS))
                 for signal in SIGNALS:
-                    self.assertIn(f"gw_ai_sig_{signal}", self.values)
+                    name = f"gw_ai_sig_actors_{p}" if signal == "actors" else f"gw_ai_sig_{signal}"
+                    self.assertIn(name, self.values)
 
     def test_header_table_matches_the_code(self):
         table = _header_table()
@@ -195,6 +227,16 @@ class GwAiPolicyTableTest(unittest.TestCase):
             with self.subTest(policy=p):
                 _, weights, _ = _code_weights(self.values, p)
                 self.assertEqual(weights, table[p])
+
+    def test_dislocation_weighs_only_on_adaptation(self):
+        """Unified Local Climate D8: Climate Dislocation is the one condition Climate Adaptation answers directly,
+        full at a 1 °C gap; no other policy weighs it."""
+        table = _header_table()
+        for p in _policies():
+            with self.subTest(policy=p):
+                self.assertEqual(table[p]["dislocation"], 15 if p == "climate_adaptation" else 0)
+        body = " ".join(_top_level_block(_text(VALUES), "gw_ai_sig_dislocation").split())
+        self.assertEqual(body, "gw_ai_sig_dislocation = { value = gw_dislocation_gap max = 1 }")
 
     def test_band_is_wider_than_any_election_driven_term(self):
         band = int(self.values["gw_ai_repeal_band"][1])

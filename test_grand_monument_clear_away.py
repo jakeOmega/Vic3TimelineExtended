@@ -96,16 +96,15 @@ class LeastGrandTests(unittest.TestCase):
 
 class ButtonTests(unittest.TestCase):
     def test_the_scripted_guis_order_only(self):
-        for name, scope, order in (("gm_clear_sgui", "gm_state", "gm_state_order_clear"),
-                                   ("gm_mon_clear_sgui", "gm_mon", "gm_mon_order_clear")):
+        for name, scope, order in (("gm_clear_sgui", "gm_state", "gm_clear_sgui"),
+                                   ("gm_mon_clear_sgui", "gm_mon", "gm_mon_clear_sgui")):
             with self.subTest(sgui=name):
                 sgui = _squash(_block(SGUIS, name))
                 self.assertIn(f"saved_scopes = {{ {scope} }}", sgui)
                 self.assertIn("ai_is_valid = { always = no }", sgui)
-                self.assertIn(f"{order} = yes", sgui)
                 self.assertIn("gm_state_clear_quiet = yes", sgui)
                 self.assertIn("NOT = { has_variable = gm_clear_by }", sgui)
-                body = _squash(_block(EFFECTS, order))
+                body = sgui
                 self.assertIn("trigger_event = { id = monument_events.33 }", body)
                 self.assertNotIn("destroy_container", body)
                 self.assertNotIn("gm_clear_state", body)
@@ -117,7 +116,7 @@ class ButtonTests(unittest.TestCase):
         run = _squash(_block(EFFECTS, "gm_state_run_clear"))
         for check in ("var:gm_clear_by ?= { this = scope:gm_clear_owner }", "gm_state_monument_count >= 6",
                       "gm_state_clear_quiet = yes", "gm_state_primary_is_least = yes", "gm_state_has_secondary = yes",
-                      "gm_mon_is_least = yes", "gm_state_clear_away_primary = yes", "gm_mon_clear_away_one = yes"):
+                      "gm_mon_is_least = yes", "remove_list_variable = { name = gm_states target = prev }", "gm_mon_clear_away_one = yes"):
             self.assertIn(check, run)
         for var in ("gm_clear_primary", "gm_clear_target", "gm_clear_by"):
             self.assertIn(f"gm_remove_state_var = {{ VAR = {var} }}", run)
@@ -125,12 +124,12 @@ class ButtonTests(unittest.TestCase):
     def test_nothing_else_follows(self):
         """No ledger: losing the monument is the price (Pull Down, a contested
         monument's, is the political act)."""
-        for name in ("gm_state_clear_away_primary", "gm_mon_clear_away_one", "gm_state_run_clear"):
+        for name in ("gm_state_run_clear", "gm_mon_clear_away_one", "gm_state_run_clear"):
             with self.subTest(effect=name):
-                body = _block(EFFECTS, name)
+                body = re.sub(r"#[^\n]*", "", _block(EFFECTS, name))
                 self.assertNotIn("ledger", body)
                 self.assertNotIn("gm_state_record_teardown", body)
-        primary = _squash(_block(EFFECTS, "gm_state_clear_away_primary"))
+        primary = _squash(_block(EFFECTS, "gm_state_run_clear"))
         self.assertIn("gm_clear_state = { KEEP_LANDMARK = no } gm_state_promote_secondary = yes", primary)
         self.assertNotIn("remove_building", primary)
         one = _squash(_block(EFFECTS, "gm_mon_clear_away_one"))

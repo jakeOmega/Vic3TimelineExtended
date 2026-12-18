@@ -1,4 +1,4 @@
-"""The hand-set inputs of the Private Actors sector generator: features, the law table and its numbers.
+﻿"""The hand-set inputs of the Private Actors sector generator: features, the law table and its numbers.
 
 ``gen_private_actors.py`` reads every company type's building types and production methods and writes each
 firm's **sector** as generated script (docs/superpowers/specs/2026-11-28-actors-firms-design.md § 5.1; the
@@ -83,7 +83,7 @@ NUMBERS = {
     "patronage_cap": 0.2,
     # Technology (Task 7, § 10.2): a firm's research adds at most research_share of a technology's cost a year (its
     # era's cost, common/technology/eras/00_eras.txt), at strength 100 its laboratory makes it count
-    # research_lab_extra more (double, in proportion below), and Creative Commons and Open-Source Innovation
+    # research_lab_extra more (double, in proportion below), and Open-Source Innovation
     # research_open_ip_extra more (§ 10.3). add_technology_progress takes a literal, so the grant is a ladder of
     # literal rungs, each research_steps-th of the base grant: the firm's multipliers are rounded down to a rung,
     # never up past the cap (te_pa_rs_steps_value, te_pa_tech_values.txt).
@@ -174,7 +174,7 @@ MOVEMENT_MONEY_EXCLUDED = (
 # docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
 # Private Actors record of its own (S4's attach). movement_labor since the organizations' slice A2b (the owner,
 # 2026-12-02: "Let's do it!"): a labor movement is represented by its Union in every country where it has formed; the
-# types of ORG_VANGUARD_B1 since slice B1, ORG_VANGUARD_B2's since B2. The
+# types of ORG_VANGUARD_B1 since slice B1, ORG_VANGUARD_B2's since B2, ORG_NATIONAL_C's since C, ORG_REFORM_D's since D. The
 # generated trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1
 # it takes every type the generator knows as well. Never a type of MA_NEVER_HOSTED (the state church's) or MA_HOST_WAITS
 # (empty since slice B2), in play or in debug: the organizations design § 21.3 made MA_NEVER_HOSTED the
@@ -207,25 +207,46 @@ ORG_NATIONAL_C: tuple = (
     "movement_india_pan_national", "movement_german_national", "movement_italian_national",
     "movement_yugoslav_national", "movement_dominican_national", "movement_cossack",
 )
-MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C)
+# Slice D (the organizations design § 18 D): the Reform league's types (§ 7.3), the design's fifteen and the Technocratic
+# Movement the mod added on 2026-12-04, which the default rule maps to the league. Each is one a country (none picks a
+# culture or a religion for each movement), so each is hosted by its type key.
+ORG_REFORM_D: tuple = (
+    "movement_anti_slavery", "movement_royalist_constitutional", "movement_liberal", "movement_radical",
+    "movement_positivist", "movement_utilitarian", "movement_land_reform", "movement_feminist",
+    "movement_modernizer", "movement_corporatist", "movement_minority_rights", "movement_environmental",
+    "movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_technocratic",
+)
+# Slice E (the organizations design § 7.5, § 18 E): the pan-religious type the mod adds
+# (common/political_movements/te_pan_religious_movement.txt), a National organization of the Faith flavor. It picks a
+# religion for each movement (Plan.ma_keyed), so a country can hold one a faith, and it is hosted through the identity
+# slots (§ 14, ORG_SLOT_N) beside slice C's.
+ORG_FAITH_E: tuple = ("movement_pan_religious",)
+MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C, *ORG_REFORM_D,
+                    *ORG_FAITH_E)
 # Organizations' local branches (the holding requests' step 4 and 5, docs/superpowers/specs/2026-12-04-pa-holding-
 # requests-design.md § 4.6; common/scripted_effects/te_pa_lc_effects.txt): the archetypes whose organizations hold
 # locals, each keyed as its mirror is (the hosted type's key), and may be asked for one by Open a Local Here. The owner,
 # 2026-12-04, on § 9 decision 13 ("as recommended seems fine"): the Union and the Reform league on request, the others
-# by their own verbs only. The league has no organization yet (no "reform" type in ORG_BUILT or MA_HOSTED), so it joins
-# with one line here, "reform", once it is built: the generator then writes its keys, its state modifier and its
-# request (test_pa_locals.py's StandInTest builds a hosted reform type to show it). The Vanguard, Paramilitary and
-# National organizations' locals by their own verbs are later work, as are secret locals and the identity slots' keys.
-LC_ARCHETYPES: tuple = ("union",)
+# by their own verbs only. Slice D builds the league and adds it here, so the generator writes its types' keys, state
+# modifiers and requests, fifteen of its sixteen (LC_NO_LOCALS below; a local's modifier raises its own movement's
+# attraction, a modifier type each type must have registered: slice D registers the environmental and technocratic
+# types', which neither vanilla nor the mod had; test_pa_locals.py's StandInTest). The Vanguard, Paramilitary and National organizations' locals by
+# their own verbs are later work, as are secret locals and the identity slots' keys.
+LC_ARCHETYPES: tuple = ("union", "reform")
+# The types of those archetypes that hold no locals all the same. The minority rights league: a local raises its own
+# movement's attraction, and the minority rights movement's (`state_pop_support_movement_minority_rights_mult`, whose
+# pops are the minorities by their standing) is a modifier type that acts by kind of people (pa_identity_audit.py,
+# pinned in test_pa_identity_audit.py's KIND_TYPES). A state action that closes a local, or the rule's teardown, would
+# remove it, which the identity bar's rule (b) forbids, and a verb that ends one, rule (c). Giving the league locals
+# needs another modifier for them or the owner's ruling on that flag (the audit's OWNER_ALLOWED); later work.
+LC_NO_LOCALS: tuple = ("movement_minority_rights",)
 # Open a Local Here (§ 4.6, § 9 decision 13): the archetypes whose locals the government may ask for, priced in the
 # organization's Favor (te_pa_lc_rq). The Union and the Reform league; the Vanguard, Paramilitary and National
 # organizations open locals only by their own verb. A type gets the request only once its archetype holds locals at all
-# (LC_ARCHETYPES), so the league, once built and hosted, needs only "reform" added there (test_pa_locals.py's
-# StandInTest builds the keys with a stand-in league). Before "reform" is added to LC_ARCHETYPES, the button must be
-# keyed by organization (the interface review's I): archetype 4 covers about 16 movement types, so a country may have
-# several Reform leagues, and the button's wrappers (te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c sum every organization of
-# the archetype; te_pa_lc_rq_find_can's any_ clauses and te_pa_lc_rq_find's random_ may each find a different one)
-# assume there is one.
+# (LC_ARCHETYPES). The state card's button is keyed by organization, not by archetype (the interface review's I; built
+# 2026-12-11 after the owner found that a player could not choose which Reform league opened a local): archetype 4 covers about
+# 16 movement types, so a country may have several Reform leagues, and the card draws a line for each movement actor's
+# row whose organization the request keys (te_pa_lc_rq_sgui, scope:te_pa_row).
 LC_REQUEST_ARCHETYPES: tuple = ("union", "reform")
 # The identity slots a country holds (§ 14; the owner, 2026-12-01: "Good, as long as it is the 4 largest, I think this
 # works"): the four largest movements of the slot types (those whose definition picks a culture or a religion for each
@@ -250,7 +271,7 @@ ORG_SLOT_N: int = 4
 # among them (te_pa_fv_tally_year).
 MA_TALLIES: tuple = (
     "inc_ret", "inc_rent", "inc_conc", "inc_relief", "inc_other", "inc_trade", "inc_dues", "inc_conc_hid",
-    "out_points", "out_upkeep", "out_found", "out_camp", "out_tech", "out_labor", "out_abroad", "out_other",
+    "out_points", "out_upkeep", "out_found", "out_camp", "out_tech", "out_labor", "out_abroad", "out_other", "out_works",
     "out_rival", "out_secret",
     "conn_in", "conn_out", "conn_spent", "conn_ev", "conn_secret", "stand_ev",
     "fv_earned", "fv_petition", "fv_spent", "fv_lost", "fv_fade",
@@ -267,6 +288,8 @@ ORG_RECORD_LASTING: tuple = (
     "te_pa_org_name", "te_pa_org_wing", "te_pa_org_outrage", "te_pa_org_outrage_month",
     "te_pa_org", "te_pa_cell", "te_pa_arm",
     "te_pa_org_defeat_month", "te_pa_org_free_ban_until", "te_pa_org_cw",
+    # colonial step 3b: the rebels whose war of independence it joined (te_pa_ce_iw_month), kept as te_pa_org_cw is
+    "te_pa_ce_iw_rebels",
 )
 # Read by A1a's militancy terms and ceilings, written by A1b's actions (§ 10.5): mirrored, and the stamps among them
 # moved, from the slice that first reads them, so a wait holds across a disbanding and a rule-off (the ban's month,
@@ -276,6 +299,26 @@ ORG_RECORD_READ: tuple = (
     "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_deal_until", "te_pa_org_convict_month",
     "te_pa_org_repress_pts", "te_pa_org_immune_until", "te_pa_org_cell_known", "te_pa_org_arm_known",
 )
+# The privileges spec (§ 4.3, § 16): an organization's own grants, each the month it began, mirrored so they survive a
+# disbanding the record outlives and a civil war, and moved at the rule's return (MA_MONTH_STAMPS), with an AI
+# government's ten years before it grants the organization anything again. Recognition and the ban are
+# ORG_RECORD_READ's. The test holds every organization grant of PV_GRANTS to the mirror.
+ORG_RECORD_PV: tuple = ("te_pa_pv_pat", "te_pa_pv_ovo", "te_pa_pv_media", "te_pa_pv_thr", "te_pa_pv_ai_again",
+                        # the month each of its privileges last paid its Favor (te_pa_pv_grant_pay, issue #2455)
+                        "te_pa_pv_pat_fv_month", "te_pa_pv_media_fv_month",
+                        # the organization privileges of 2026-12-09, their Favor's months, and Public Funding's
+                        # payments' month (te_pa_pv_fund_paid)
+                        "te_pa_pv_excl", "te_pa_pv_fund", "te_pa_pv_dep", "te_pa_pv_adm", "te_pa_pv_rsv",
+                        "te_pa_pv_excl_fv_month", "te_pa_pv_fund_fv_month", "te_pa_pv_dep_fv_month",
+                        "te_pa_pv_adm_fv_month", "te_pa_pv_rsv_fv_month", "te_pa_pv_fund_paid",
+                        # the organization liabilities of 2026-12-09
+                        "te_pa_pv_pob", "te_pa_pv_asm", "te_pa_pv_frz", "te_pa_pv_inj", "te_pa_pv_neu")
+# Its grants' flags, mirrored but no month (package 3): a negotiated Special Oversight (te_pa_pv_ovo_neg), one whose
+# Favor ran out and waits on the government's answer (te_pa_pv_ovo_ask), and a covert one exposed (te_pa_pv_ovo_out);
+# package 4's covert throttling exposed (te_pa_pv_thr_out).
+ORG_RECORD_PV_FLAGS: tuple = ("te_pa_pv_ovo_neg", "te_pa_pv_ovo_ask", "te_pa_pv_ovo_out", "te_pa_pv_thr_out",
+                              # the two-mode organization liabilities of 2026-12-09, as Special Oversight's
+                              "te_pa_pv_inj_neg", "te_pa_pv_inj_ask", "te_pa_pv_neu_neg", "te_pa_pv_neu_ask")
 # Organizations A1b (the organizations design § 10.2, § 10.3, § 10.5, § 21.2): the state's actions' and the requests'
 # own marks on the record. Month stamps all but the free ban's flag: an inquiry's end, a case's end (§ 21.6: a month
 # stamp, never a `days =` variable, which a movement keeps for ever), a Sweep's end, Hold Back's end, the last time
@@ -328,9 +371,16 @@ ORG_RECORD_A2B_STAMPS: tuple = (
     "te_pa_org_calloff_month", "te_pa_org_assn_month",
     # Back the Groups in Government's year (te_pa_ofv_gov)
     "te_pa_org_gov_month",
+    # Not Now and No (the owner, 2026-12-17): how long its put-offs of recognition and of terms are remembered
+    # (te_pa_nn_actor)
+    "te_pa_putoff_until_org_recog", "te_pa_putoff_until_org_terms",
 )
 ORG_RECORD_A2B: tuple = (
     *ORG_RECORD_A2B_STAMPS, "te_pa_org_pt_ask", "te_pa_org_pt_law", "te_pa_org_pl_law",
+    # Not Now and No: the put-offs' counts (te_pa_nn_actor)
+    "te_pa_putoff_org_recog", "te_pa_putoff_org_terms",
+    # the law pledge extended once by its journal entry (te_pa_pledge_je_effects.txt; its keeping pays half)
+    "te_pa_org_pl_ext",
     "te_pa_org_talks_round", "te_pa_org_talks_a1", "te_pa_org_talks_a2", "te_pa_org_talks_a3",
     "te_pa_org_talks_d1", "te_pa_org_talks_d2", "te_pa_org_talks_pen",
     # its secret campaign money at risk, pounds (§ 21.7; te_pa_org_cm_secret_add, faded at its quarter), and the
@@ -359,8 +409,9 @@ ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 # (common/script_values/te_pa_org_values.txt), written to the record as te_pa_ml_<term> at each quarter and copied to the
 # row as te_pa_r_ml_<term>, so the hover adds up to te_pa_mil before its 0-100 clamp.
 ORG_MIL_TERMS: tuple = (
-    "base", "temper", "voice_ideo", "griev", "lockout", "activism", "enacting", "repress", "outrage", "hardship",
-    "share", "demand", "recog", "deal", "favor", "posture", "defeat", "convict",
+    "base", "temper", "voice_ideo", "griev", "lockout", "activism", "loyalty", "friction", "enacting", "repress",
+    "outrage", "hardship", "share", "demand", "recog", "burden", "grant", "deal", "favor", "posture", "defeat",
+    "convict", "warming", "foreign",
 )
 # An organization's holdings' ceiling terms (the play-test notes' U3), in the order of their lists te_pa_ct_terms_<h>
 # in common/scripted_effects/te_pa_strength_effects.txt § Ceiling terms: the strength step writes each on the record
@@ -368,10 +419,14 @@ ORG_MIL_TERMS: tuple = (
 # (test_private_actors_ceiling_terms.py holds the two to each other).
 ORG_CEILING_TERMS: dict = {
     "org": ("base", "posture", "protected", "assembly", "censorship", "outlawed", "assoc_free", "assoc_corp",
-            "assoc_strike", "assoc_banned", "recog", "stage", "held", "rivals"),
-    "cell": ("base", "posture", "mil", "police", "home", "stage", "held", "rivals"),
-    "arm": ("base", "posture", "mil", "police", "stage", "held"),
+            "assoc_strike", "assoc_banned", "recog", "pv", "stage", "held", "rivals"),
+    "cell": ("base", "posture", "mil", "police", "home", "pv", "stage", "held", "rivals"),
+    "arm": ("base", "posture", "mil", "police", "pv", "stage", "held"),
 }
+# The Reform league's press (slice D): the firms' press holding and its ceiling's terms (te_pa_ct_terms_press), written
+# on the organization by the same step as a firm's press takes.
+ORG_PRESS_CEILING_TERMS: tuple = ("base", "posture", "protected", "assembly", "censorship", "stake", "pv", "held",
+                                  "rivals")
 # A local's ceiling terms (te_pa_ct_terms_lc): the open body's ceiling before pressure, which a local shares (the same
 # laws, 0 outside the open stages), and the rivals' pressure on that local alone.
 LC_CEILING_TERMS: tuple = ("body", "rivals")
@@ -379,6 +434,8 @@ LC_CEILING_TERMS: tuple = ("body", "rivals")
 # mirror, never copied, and a field the mirror lacks is removed from the record it restores, so the record comes back
 # as it was.
 MA_MIRROR_FIELDS: tuple = (
+    # the colonial hooks: its people's homeland takes in a colony, as its last turn found it (te_pa_orgv_c_colony_read)
+    "te_pa_ce_col_people",
     # the marker, the record's kind and the turn's countdown; the month the record was made (never shifted)
     "te_pa_init", "te_pa_kind", "te_pa_turn_in", "te_pa_ma_born",
     # turns taken, its age in quarters
@@ -388,6 +445,9 @@ MA_MIRROR_FIELDS: tuple = (
     # the three currencies, Grievance and the Restrained count, the posture and the player's hand on it, Favor
     "te_pa_funds", "te_pa_conn", "te_pa_stand", "te_pa_griev", "te_pa_restrained_q", "te_pa_posture",
     "te_pa_posture_hand", "te_pa_fv",
+    # the month the government last earned or spent Favor with it, for the fade's grace (F3 of the 2026-12-07
+    # play-test feedback; a month stamp, MA_MONTH_STAMPS)
+    "te_pa_fv_touch",
     *(f"te_pa_{k}_{end}" for k in MA_TALLIES for end in ("acc", "y")),
     # the holdings' strengths (none until S5)
     "te_pa_cartel", "te_pa_reg", "te_pa_press", "te_pa_found", "te_pa_town", "te_pa_lab",
@@ -397,6 +457,8 @@ MA_MIRROR_FIELDS: tuple = (
     "te_pa_ma_sc_month", "te_pa_ma_sc_funds", "te_pa_ma_sc_turns", "te_pa_ma_sc_n",
     # organizations (A1a): ORG_RECORD_LASTING below, and the stamps A1a's terms read that A1b's actions write
     *ORG_RECORD_LASTING, *ORG_RECORD_READ,
+    # the privileges spec: an organization's own grants, and their flags
+    *ORG_RECORD_PV, *ORG_RECORD_PV_FLAGS,
     # organizations (A1b): the state's actions' and the requests' marks, and the two stamps of slice B's it reads
     *ORG_RECORD_STATE, *ORG_RECORD_READ_B,
     # organizations (A2a): the Union's turn's and the firms' hooks' marks
@@ -407,9 +469,15 @@ MA_MIRROR_FIELDS: tuple = (
     *ORG_RECORD_B1,
     # organizations (slice C): the National organization's Disobedience's and Parallel Administration's
     *ORG_RECORD_C,
+    # organizations (slice D): the month a Reform league's closed press may be seeded again (a month stamp)
+    "te_pa_press_again",
     # the standing orders' exemption the government set on its page (playtest notes P6, the second step), so it waits
     # with a disbanded organization and passes to a revolution's winner
     "te_pa_ord_exempt",
+    # foreign backing (private_actors.md § Foreign Backing): the month until which it counts as foreign-backed, ten
+    # years from its backing's exposure (a month stamp)
+    "te_pa_fb_marked",
+    "te_pa_ob_barred",
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -418,6 +486,8 @@ MA_MIRROR_FIELDS: tuple = (
 # stamp is the one entry until S5 brings a module's.
 MA_MONTH_STAMPS: tuple = (
     "te_pa_ma_sc_month",
+    # Favor's grace (F3 of the 2026-12-07 play-test feedback): the month Favor was last earned or spent
+    "te_pa_fv_touch",
     # organizations (A1a): the stage's month (a stage is held a year before it falls), the defeat's and the year after
     # it; and the stamps A1a's terms and ceilings compare with the month that A1b's actions write (an amnesty's
     # pledge's end, a conviction's month, the months a network and a wing were exposed)
@@ -437,7 +507,45 @@ MA_MONTH_STAMPS: tuple = (
     *ORG_RECORD_B1,
     # organizations (slice C): the last Disobedience's month and the Parallel Administration's end
     *ORG_RECORD_C_STAMPS,
+    # organizations (slice D): its closed press's wait
+    "te_pa_press_again",
+    # the privileges spec: each of its grants' months, so tenure pauses while it waits
+    *ORG_RECORD_PV,
+    # foreign backing: the mark's end
+    "te_pa_fb_marked",
+    "te_pa_ob_barred",
 )
+# Phase 3's Criminal Network's privileges (step 4a; PV_GRANTS kind "crim"), in their order: Informal Truce, Protected
+# Smuggling Corridor, Informant Network, Political Machine Deal, Tolerated Vice Districts, Leniency for Cooperation,
+# Hired Muscle, Deniable Asset. Its ledger: 884 + i granted, 892 + i revoked, 900 + i exposed.
+CRIM_PRIVILEGES: tuple = ("trc", "cor", "inf", "mch", "vic", "len", "mus", "dna")
+# its liabilities (step 4b), imposed only: each its month, no Favor month
+CRIM_LIABILITIES: tuple = ("stf", "afo", "wit", "mcr", "aml", "cus", "csp", "acc")
+# The container host (Phase 1 of docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md;
+# private_actors.md § The Container Host): the month stamps a container actor's type keeps of its own, beyond the shared
+# modules' (MA_MONTH_STAMPS, which te_pa_ca_resume moves on a container actor too). The generated
+# te_pa_gen_ca_stamps_shift moves them at the rule's return; a container actor waits for no host, so the resume is the
+# one place they move. Every stamp of a container grant (PvGrant kind "ca") belongs here, as an organization's belong to
+# MA_MONTH_STAMPS. Phase 2's and Phase 3's types add theirs. Phase 2's Regional Blocs (slice c2, te_rb_triggers.txt):
+# a bloc's Non-Compliance, fiscal compact and last audit.
+CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", "te_pa_rb_pvai_m",
+                          # a bloc's grants (PV_GRANTS kind "bloc"): each its month and its Favor's month
+                          *(f"te_pa_pv_{g}{s}" for g in ("fis", "blk", "rco", "veto", "lpc", "hrc", "sez", "min")
+                            for s in ("", "_fv_month")),
+                          # its liabilities (slice c3b; eight a side 2026-12-11), imposed only, so no mode and no Favor
+                          # month
+                          *(f"te_pa_pv_{g}" for g in ("icp", "rcl", "cgr", "rcv", "rap", "apg", "gfd", "ufm")),
+                          # its last demand for a permanent fiscal settlement while Entitled (slice c3c)
+                          "te_pa_rb_ent_m",
+                          # Phase 3's Criminal Network (step 4a): its privileges, each its month and its Favor's month,
+                          # and an AI government's last grant to it
+                          *(f"te_pa_pv_{g}{s}" for g in CRIM_PRIVILEGES for s in ("", "_fv_month")),
+                          "te_pa_crim_pvai_m",
+                          # its liabilities' months (step 4b, imposed only)
+                          *(f"te_pa_pv_{g}" for g in CRIM_LIABILITIES),
+                          # its last demand for a permanent truce while Entitled (step 4c)
+                          "te_pa_crim_ent_m")
+# (its own waits from steps 3a and 3b, te_crim_*, are moved by te_crim_resume, which te_pa_ca_resume calls)
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
@@ -448,6 +556,12 @@ MA_MONTH_STAMPS: tuple = (
 # and temperaments of 0 until its first turn. A new voice writes no ledger line (344 is kept reserved: the soak of
 # 2026-12-02 found its lines crowding the firms' out of the ledger's 20), so no last voice is kept to compare with.
 MA_DERIVED_FIELDS: tuple = (
+    # the colonial hooks' side and share of the Colonial Empire's bar, written at every quarter (te_pa_ce_org_add)
+    "te_pa_ce_term", "te_pa_ce_side",
+    # the Year in Brief (te_pa_brief_effects.txt): an author's part of each kind this period, and the period it was
+    # listed in; dropped and begun afresh at its first deed of each period (te_pa_brief_add), so nothing needs keeping
+    "te_pa_br_seen", "te_pa_br_ord",
+    *(f"te_pa_br_{k}_a" for k in ("attack", "kill", "fight", "tax", "strike", "boycott", "rob", "pol", "defy", "nuke", "un", "sanct", "plot", "fb")),
     "te_pa_cond", "te_pa_ma_sup_last", "te_pa_cycle", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
     "te_pa_exec",
     "te_pa_bold_t", "te_pa_force", "te_pa_patern", "te_pa_attach", "te_pa_seat", "te_pa_seat_fallback",
@@ -459,10 +573,17 @@ MA_DERIVED_FIELDS: tuple = (
     # its holdings' ceiling, upkeep, state, price, starting strength and trend (the strength module's step and trend,
     # at each quarter)
     "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
+    # the movement link (2026-12-17): its mobilization's term and its drive's rung, placed afresh at each quarter
+    # (te_pa_org_link_quarter; dropped at its suspend, so a re-formed movement reads its activism without them)
+    "te_pa_org_mob_m", "te_pa_org_drive_m",
     *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
     # the play-test notes' U3: its holdings' ceiling terms, written with the ceiling by the strength step at each
     # quarter (ORG_CEILING_TERMS)
     *(f"te_pa_ct_{h}_{t}" for h, terms in ORG_CEILING_TERMS.items() for t in terms),
+    # organizations (slice D): the Reform league's press, its ceiling, upkeep, state and starting strength (its price and
+    # trend are above, with the firms' holdings'), and its ceiling's terms
+    *(f"te_pa_press_{part}" for part in ("ceil", "upk", "st", "q0")),
+    *(f"te_pa_ct_press_{t}" for t in ORG_PRESS_CEILING_TERMS),
     # organizations (A2a): its goals' pressure, weight, score and chance this turn (te_pa_score_one's, for its goals,
     # § 10.6; slice C's Autonomy among them), and a campaign's staging, the firms' shared spender's (its sum wanted, open and secret parts, paid, units
     # and momentum; and its open money since its last turn, dropped at each turn, Donation Limits' year)
@@ -494,11 +615,33 @@ MA_DERIVED_FIELDS: tuple = (
     # by both margins (te_pa_org_slot_challenge), on a movement with no record, dropped at a reading it fails and when it
     # takes a slot
     "te_pa_org_slot", "te_pa_mv_slot_chal_n",
+    # the privileges spec (package 4): the media pair's rung and Rally's, each written where its modifier is applied
+    # (te_pa_pv_media_apply, te_pa_orgv_rally_apply) and dropped where it goes; a movement restored without the
+    # modifier has it applied again at its quarter before anything reads the rung (the card; a save's reading by hand)
+    "te_pa_pv_media_m", "te_pa_org_rally_m",
+    # the movement page's Political Ties (the owner, 2026-12-08: "Movements should probably get a political ties and
+    # patronage section to match firms"): what its open money gave each group (te_pa_pu_<group>, one an interest group
+    # type, the firms' name; "*" classes every group's), added at each patronage spend and faded at the country's
+    # quarter, and its last patronage spend's group, share and marks (te_pa_cmx_a, _sh_a, _why_a, written afresh at
+    # each). Not mirrored: the tally fades on its country while a record waits, so te_pa_ma_suspend drops all four and
+    # a re-formed organization starts with none (its patronage stays in its country's te_pa_pom_<group>)
+    "te_pa_pu_ig_*", "te_pa_cmx_a", "te_pa_cmx_sh_a", "te_pa_cmx_why_a",
+    # foreign backing (§ Foreign Backing): the backer, its multiplier and month, written each month by the operation
+    # abroad (te_pa_fb_op_month), and the year's Funds and whether its government knows, kept while the backing is
+    # current and dropped when it lapses (te_pa_fb_quarter); a re-formed organization starts unbacked, and the
+    # operation names it again at its next month
+    "te_pa_fb_by", "te_pa_fb_mult", "te_pa_fb_month", "te_pa_fb_year", "te_pa_fb_known",
+    # PR 2: an Undermine a Foreign Organization operation's record, written and dropped the same way
+    "te_pa_ub_by", "te_pa_ub_mult", "te_pa_ub_month", "te_pa_ub_year", "te_pa_ub_known",
+    # PR 3: the cultural hegemon's open backing, read afresh at each quarter (te_pa_fb_quarter)
+    "te_pa_ob_by", "te_pa_ob_year",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
 MA_STAGED_FIELDS: tuple = (
     "te_pa_conn_new", "te_pa_fv_new", "te_pa_inc_amt", "te_pa_st_q0",
+    # Favor's grace (F3 of the 2026-12-07 play-test feedback): Favored's point, which doesn't restart it (te_pa_fv_turn)
+    "te_pa_fv_quiet",
     # organizations (A1a): the stage a change moves from and to, its reason and its ledger line's code, while
     # te_pa_org_stage_set runs
     "te_pa_org_from", "te_pa_org_to", "te_pa_org_why", "te_pa_org_verb",
@@ -526,6 +669,8 @@ MA_STAGED_FIELDS: tuple = (
     # organizations (C): the challenger's own mark while the org_slots_largest self-check counts the other movements
     # that beat the slot (te_pa_org_selfcheck_slots_largest_arm)
     "te_pa_mv_slot_sc",
+    # Public Funding (2026-12-09): the quarter's credit while te_pa_pv_fund_settle pays it
+    "te_pa_pv_fund_credit",
 )
 
 # ---------------------------------------------------------------------------
@@ -539,9 +684,11 @@ MA_STAGED_FIELDS: tuple = (
 
 # The archetypes (§ 7.2) and their numbers in script (te_pa_gen_org_arch; 0 for a type with no organization).
 ORG_ARCHETYPE_N = {"union": 1, "vanguard": 2, "national": 3, "reform": 4}
-# The flavors of the Vanguard or paramilitary (§ 7.2) and their numbers in script (te_pa_gen_org_flavor; 0 for the other
-# archetypes). The pan-religious type of slice E adds the National organization's flavor "faith" here (§ 7.5).
-ORG_FLAVOR_N = {"vanguard": 1, "paramilitary": 2, "legitimist": 3}
+# The flavors of the Vanguard or paramilitary (§ 7.2) and their numbers in script (te_pa_gen_org_flavor; 0 for an
+# archetype's unflavored kind). Slice E's pan-religious type adds the National organization's second flavor, "faith"
+# (§ 7.5): its states are those where its faith is 10% (te_pa_orgv_c_has_tgt), and its Attack reaches a foreign
+# concession in the state struck (te_pa_orgv_hit_state). The plain National organization stays flavor 0.
+ORG_FLAVOR_N = {"vanguard": 1, "paramilitary": 2, "legitimist": 3, "faith": 4}
 
 
 @dataclass(frozen=True)
@@ -562,6 +709,9 @@ ORG_FLAVOR = {
     "paramilitary": OrgFlavor(cell_from=3, arm_from=2, arm_open=True,
                               strikes="the Union and the left's organizations, their leaders"),
     "legitimist": OrgFlavor(cell_from=3, arm_from=4, arm_open=False, strikes="the state's presence"),
+    # the National organization's default columns; whom it strikes beyond the state, foreign firms' holdings in its
+    # states, which are their concessions there (a firm's own works, seat and towns are in its own country's states)
+    "faith": OrgFlavor(cell_from=3, arm_from=4, arm_open=False, strikes="the state's presence, foreign concessions"),
 }
 
 # The mapping's rule (§ 7.1), as data the generator reads. Step 4's ideology sets: the type's own ideology key
@@ -570,6 +720,9 @@ ORG_RULE_REVOLUTIONARY = ("ideology_socialist_movement", "ideology_communist_mov
                           "ideology_nihilist_movement")
 ORG_RULE_RIGHT = ("ideology_fascist_movement", "ideology_anti_communist_movement", "ideology_reactionary_movement",
                   "ideology_pro_slavery_movement")
+# Slice E (§ 7.5): a religious type whose ideology is a faith's cause across borders is the National organization's Faith
+# flavor; every other religious type not of the state church is the plain National organization.
+ORG_RULE_FAITH = ("ideology_pan_religious_movement",)
 
 # Every movement type the generator knows, with its archetype and flavor (None for an archetype with none), or None for
 # a type with no organization. test_gen_private_actors.py holds it to gen_private_actors.org_archetype_by_rule: a type
@@ -608,6 +761,8 @@ ORG_ARCHETYPE: dict = {
     "movement_yugoslav_national": ("national", None),
     "movement_dominican_national": ("national", None),
     "movement_cossack": ("national", None),
+    # National organization, flavor Faith (slice E, § 7.5)
+    "movement_pan_religious": ("national", "faith"),
     # Reform league
     "movement_anti_slavery": ("reform", None),
     "movement_royalist_constitutional": ("reform", None),
@@ -656,9 +811,10 @@ ORG_ARCHETYPE_NOTED = {
 # The base militancy by type (§ 8.1, the owner's change of 2026-12-01: "perhaps different ideologies get a minor boost
 # to militancy, so vanguardist or fascists are more likely to be militant, all else equal, versus socialists?"), within
 # 10 points of the flavor's one figure before (ORG_BASE_WAS), each archetype's order the design's, held by a test. The
-# pan-religious type of slice E takes 17.
+# pan-religious type of slice E takes 17, within 10 of the National organization's 15, which its Faith flavor shares.
 ORG_BASE_WAS = {("union", None): 10, ("vanguard", "vanguard"): 30, ("vanguard", "paramilitary"): 25,
-                ("vanguard", "legitimist"): 20, ("national", None): 15, ("reform", None): 5}
+                ("vanguard", "legitimist"): 20, ("national", None): 15, ("national", "faith"): 15,
+                ("reform", None): 5}
 ORG_BASE = {
     "movement_labor": 10,
     "movement_nihilist": 34, "movement_anarchist": 32, "movement_communist": 30, "movement_socialist": 22,
@@ -671,6 +827,7 @@ ORG_BASE = {
     "movement_dominican_national": 15, "movement_cossack": 15, "movement_hindu_nationalist": 15,
     "movement_muslim_nationalist": 15, "movement_italian_national": 14, "movement_india_pan_national": 12,
     "movement_german_national": 10, "movement_religious_minority": 10,
+    "movement_pan_religious": 17,
     "movement_land_reform": 9, "movement_anti_slavery": 8, "movement_radical": 8, "movement_corporatist": 7,
     "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
     "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3, "movement_positivist": 3,
@@ -700,6 +857,7 @@ ORG_LINES = {
     ("vanguard", "paramilitary"): (25, 50, 70),
     ("vanguard", "legitimist"): (30, 50, 75),
     ("national", None): (30, 55, 75),
+    ("national", "faith"): (30, 55, 75),
     ("reform", None): (35, 60, 85),
 }
 
@@ -717,13 +875,17 @@ ORG_REGICIDE = (
     "movement_muslim_nationalist", "movement_hindu_nationalist", "movement_india_pan_national",
     "movement_german_national", "movement_italian_national", "movement_yugoslav_national",
     "movement_dominican_national", "movement_cossack",
+    "movement_pan_religious",
 )
 
 # The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
 # Vanguard or paramilitary's 17 (B1's sixteen, ORG_VANGUARD_B1; B2's the cultural majority's, ORG_VANGUARD_B2); C the National
-# organization's 11 (ORG_NATIONAL_C); D the Reform league's 15; E the pan-religious type. A type hosted outside it
-# (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy, stage, holding or name.
-ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C)
+# organization's 11 (ORG_NATIONAL_C); D the Reform league's 16 (ORG_REFORM_D); E the pan-religious type (ORG_FAITH_E,
+# the National organization's Faith flavor). A type hosted
+# outside it (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy, stage,
+# holding or name.
+ORG_BUILT: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_NATIONAL_C, *ORG_REFORM_D,
+                   *ORG_FAITH_E)
 # The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
 # list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
 # movement has no organization (§ 7.3).
@@ -803,6 +965,7 @@ MOVEMENT_NUMBER_ORDER: tuple = (
     "movement_utilitarian",  # 44
     "movement_yugoslav_national",  # 45
     "movement_technocratic",  # 46, 2026-12-04
+    "movement_pan_religious",  # 47, 2026-12-09 (slice E)
 )
 
 
@@ -873,6 +1036,14 @@ ORG_NAME_PARTS: tuple = (
     OrgNamePart("Association", "reform", None, "adj_short"),
     OrgNamePart("Union", "reform", None, "adj_short"),
     OrgNamePart("Defense Corps", "reform", None, "adj_short", wing=True),
+    # 42-46 the National organization's Faith flavor (slice E, § 7.5): [Who] the faith. The design's "Unity League"
+    # rendered "Catholic Unity League" and "Muslim Unity League", the Catholic League's and the Muslim League's words
+    # and one more (the deny-list test with every religion's name): changed before any save stored a number
+    OrgNamePart("Unity Congress", "national", "faith", "who"),
+    OrgNamePart("Solidarity Union", "national", "faith", "who"),
+    OrgNamePart("Assembly of the Faithful", "national", "faith", "who"),
+    OrgNamePart("Volunteers", "national", "faith", "who", wing=True),
+    OrgNamePart("Fighters", "national", "faith", "who", wing=True, from_year=1945),
 )
 # A movement type with no short name in vanilla (§ 21.13): the generator writes te_pa_org_short_<type> from its own key
 # where vanilla has one ($movement_<type>_short$), and from these where it has none.
@@ -990,6 +1161,20 @@ ORG_DEMAND_LAWS: tuple = (
     # (common/laws/modified.txt: "Inherits ideological stances from parent"), so a movement that approves Subjecthood
     # may most desire it where it is open.
     "law_official_nationality",
+    # Slice D's (the Reform league's sixteen types), by slice B's rule in ORG_REFORM_D's order, each type's strongly
+    # approved laws before its approved ones, in its cause's groups (ORG_DEMAND_GROUPS), less the laws already listed.
+    "law_constitutional_review", "law_central_bank_independence", "law_trust_busting",
+    "law_prudential_narrow_banking", "law_commercialized_agriculture", "law_no_ministry_of_intelligence_and_security",
+    "law_algorithmic_governance", "law_technocracy", "law_automated_bureaucracy", "law_ministry_of_science",
+    "law_protected_class", "law_womens_suffrage", "law_women_in_the_workplace", "law_full_equality_and_protection",
+    "law_licensed_modification", "law_comprehensive_rights", "law_national_bank", "law_per_capita_based_taxation",
+    "law_ministry_of_the_environment", "law_managed_fossil_phaseout", "law_fossil_expansion_moratorium",
+    "law_ban_on_genetic_modification", "law_judicial_supremacy", "law_limited_war",
+    "law_ministry_of_international_aid", "law_humanitarian_regulations", "law_no_ministry_of_war",
+    "law_no_colonial_affairs", "law_unrestricted_augmentation", "law_regulated_augmentation_market",
+    "law_creative_commons", "law_corporate_genetic_licensing", "law_unrestricted_automation",
+    # Slice E's (the pan-religious type), by slice B's rule, less the laws already listed.
+    "law_religious_schools",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
@@ -1025,8 +1210,22 @@ ORG_DEMAND_LADDERS: dict = {
 # te_pa_gen_od_best, which on a ladder takes any law the type's way its ideology does not oppose: the follow-up of
 # 2026-12-04). test_pa_org_pt.py derives
 # each type's direction from its ideologies' stances and holds these two lists to it.
-ORG_DEMAND_WIDENS: tuple = ("movement_cultural_minority", "movement_religious_minority")
+# Slice D: the minority-rights and civil-rights leagues widen too. Their ideologies (pluralist 3, multicultural) lean
+# wider on both ladders, but the minority-rights league's approves Indifference as it approves Protection, so ungated it
+# could ask a country at Protection to step back to Indifference.
+ORG_DEMAND_WIDENS: tuple = ("movement_cultural_minority", "movement_religious_minority", "movement_minority_rights",
+                            "movement_civil_rights")
 ORG_DEMAND_NARROWS: tuple = ORG_CIVILIAN_VIOLENCE
+# Slice D (the organizations design § 10.10's last paragraph, "The Civil Rights entry"): while a journal entry runs that
+# settles some laws itself, through its buttons and outcomes, the organization of the type it speaks for leaves those
+# laws out of its Demand: its movement's most desired law is dropped if it is one of them, te_pa_gen_od_best passes
+# them over for the next of its cause, a Demand moved to a ladder's far end stays where it was (te_pa_orgv_turn, the
+# generated te_pa_gen_od_entry_barred), and its Rally is closed, since the entry's own bar is that movement's pull
+# already (te_pa_gen_od_entry_on). Type: (the entry, the laws it settles).
+ORG_DEMAND_ENTRY_EXCLUDES: dict = {
+    "movement_civil_rights": ("je_civil_rights", ("law_multicultural", "law_minority_rights_protection",
+                                                  "law_minority_rights_affirmative_action")),
+}
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
 # replace it (docs/testing/private-actors-playtest.md). The mod's own buildings keep their pull either way.
@@ -1037,6 +1236,20 @@ CONCESSION_PULL_VANILLA = True
 # the logging camp, which makes most of it, and the whole of the late synthetics plant's.
 INPUT_MAKER_OVERRIDES = {
     "hardwood": "building_logging_camp",
+}
+
+# Issue #2490: a firm's two inputs, those Cheaper Inputs reads, are its main building type's (the base methods' two
+# largest by value: gen_private_actors.main_reading). Where a type's base method is the 1836 one and nobody runs it
+# past the first decades, its inputs mislead for most of a game, so the type's two are named here: the inputs of the
+# methods most of its levels run (the wood of the first tooling workshops, the hardwood of muskets and of the first
+# aeroplanes). Each good must be one the type's methods take; test_gen_private_actors.py holds them to it.
+MAIN_INPUT_OVERRIDES = {
+    "building_tooling_workshop": ("steel", "rubber"),
+    "building_shipyard": ("steel", "engines"),
+    "building_construction_sector": ("steel", "glass"),
+    "building_arms_industry": ("steel", "tools"),
+    "building_artillery_foundry": ("steel", "tools"),
+    "building_aerospace_industry": ("engines", "tech_metals"),
 }
 
 # ---------------------------------------------------------------------------
@@ -1122,6 +1335,12 @@ FEATURES = {
         why="bg_manufacturing and below (light, heavy, military and high-tech industry, shipyards, construction).",
         groups=("bg_manufacturing",),
     ),
+    "military": Feature(
+        why="bg_military_industry and bg_ship_construction and below (arms, munitions, ordnance, shipyards): the war "
+            "industry an AI government gives Guaranteed Procurement at war or under a Ministry of War (the privileges "
+            "spec § 10).",
+        groups=("bg_military_industry", "bg_ship_construction"),
+    ),
     "extraction": Feature(
         why="bg_extraction and below (mines, logging, rubber, whaling, fishing, oil): what Extraction Economy names.",
         groups=("bg_extraction",),
@@ -1136,6 +1355,15 @@ FEATURES = {
             "plantation sits under bg_extraction in vanilla and counts as extraction."
         ),
         groups=("bg_plantations",),
+    ),
+    "creative": Feature(
+        why=(
+            "Art academies and media headquarters: the studios, publishers and broadcasters whose income is a "
+            "catalogue of copyrighted works (Disney, Universal, Netflix, Ricordi and every other company "
+            "that lists either). The Intellectual Property laws set their throughput (the owner, "
+            "2026-12-16: creative firms lobbied for stricter copyright, as Disney did)."
+        ),
+        buildings=("building_art_academy", "building_generic_media_hq"),
     ),
     "infrastructure": Feature(
         why="bg_infrastructure and below (ports, railways, highways, airports, networks, trade centers, canals).",
@@ -1187,6 +1415,10 @@ CONDITIONS = {
     "utility": "OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 }",
     "favored": "var:te_pa_posture ?= 1",
     "not_favored": "NOT = { var:te_pa_posture ?= 1 }",
+    # the privileges spec § 4.5: the Dirigiste stance row counts a National Champion as Favored, so a Restrained
+    # champion still supports the law that makes its cartel lawful
+    "favored_or_champ": "OR = { var:te_pa_posture ?= 1 has_variable = te_pa_pv_champ }",
+    "neither_favored_nor_champ": "NOT = { var:te_pa_posture ?= 1 } NOT = { has_variable = te_pa_pv_champ }",
     "lab": "has_variable = te_pa_lab var:te_pa_lab > 0",
     "patent_pool": "has_variable = te_pa_lab var:te_pa_lab >= te_pa_gen_patent_pool_lab",
     "behind_no_lab": (
@@ -1197,6 +1429,8 @@ CONDITIONS = {
     # Labor Peace held labor_held_years turns running (te_pa_labor_years, te_pa_workforce_effects.txt).
     "automatable_firm": "var:te_pa_g_f_automatable ?= 1",
     "labor_held": "has_variable = te_pa_labor_years var:te_pa_labor_years >= te_pa_gen_labor_held_years",
+    # colonial step 2b: based in a colony, as its last quarter read (te_pa_ce_firm_add)
+    "colonial_firm": "var:te_pa_ce_side ?= 3",
 }
 
 # ---------------------------------------------------------------------------
@@ -1400,6 +1634,12 @@ ORG_DEMAND_GROUPS: dict = {
                                     "lawgroup_education_system", "lawgroup_state_power"),
                                    "a Hindu order: the faith's place in the state, its caste law, who belongs, its "
                                    "schools and self-rule"),
+    # order (slice E): the faith's place in the law first (its ideology's State Religion, and against Total Separation and
+    # State Atheism), then its schools, then government by the faith
+    "movement_pan_religious": (("lawgroup_church_and_state", "lawgroup_education_system",
+                                "lawgroup_governance_principles"),
+                               "a faith across borders: its place in the law, its schools and, at its furthest, "
+                               "government by the faith"),
     # order: one India of all its peoples first (who belongs and the minorities' rights), then its tongues and
     # schools, the vote, voice and liberties, and how its provinces are joined
     "movement_india_pan_national": (("lawgroup_citizenship", "lawgroup_minority_rights", *_OD_NATION[1:]),
@@ -1418,6 +1658,85 @@ ORG_DEMAND_GROUPS: dict = {
                           "lawgroup_land_reform", "lawgroup_army_model"),
                          "a host's self-rule, land and service: its autonomy, the Orthodox faith, the frontier it "
                          "settles and the army it rides for"),
+    # Slice D, the Reform leagues (§ 7.3): each a society for a law, so each asks for the laws of its own cause.
+    # order: abolition is the whole cause
+    "movement_anti_slavery": (("lawgroup_slavery",), "the abolition of slavery, the one law the society exists to win"),
+    # order: the crown under a charter first, then the franchise that checks it
+    "movement_royalist_constitutional": (_OD_THRONE, "a monarchy under a constitution: the form of government and the "
+                                                     "franchise beside the throne"),
+    # order: the vote and representative government first, then the liberties and the courts that guard them, then
+    # officials, free markets and free property
+    "movement_liberal": (("lawgroup_distribution_of_power", "lawgroup_governance_principles", "lawgroup_free_speech",
+                          "lawgroup_internal_security", "lawgroup_judiciary", "lawgroup_criminal_justice",
+                          "lawgroup_bureaucracy", "lawgroup_antitrust", "lawgroup_financial_regulation",
+                          "lawgroup_land_reform", "lawgroup_inheritance"),
+                         "constitutional government: the vote, representation, civil liberties and the courts, and "
+                         "free markets and property"),
+    # order: the vote and the republic first, then the liberties, then elected officials, public schools, equal rights
+    # and the end of privilege
+    "movement_radical": (("lawgroup_distribution_of_power", "lawgroup_governance_principles", "lawgroup_free_speech",
+                          "lawgroup_internal_security", "lawgroup_criminal_justice",
+                          "lawgroup_ministry_of_thought_control", "lawgroup_ministry_of_propaganda",
+                          "lawgroup_ministry_of_intelligence_and_security", "lawgroup_bureaucracy",
+                          "lawgroup_education_system", "lawgroup_minority_rights", "lawgroup_inheritance",
+                          "lawgroup_antitrust"),
+                         "democracy without privilege: the vote, the republic, the liberties against the censor and "
+                         "the police, elected officials, public schools and equal rights"),
+    # order: rule by expertise first, then a state free of the church, then science
+    "movement_positivist": (("lawgroup_distribution_of_power", "lawgroup_bureaucracy", "lawgroup_governance_principles",
+                             "lawgroup_church_and_state", "lawgroup_ministry_of_religion",
+                             "lawgroup_ministry_of_science"),
+                            "order and progress: rule by expertise, a trained civil service, a secular state and "
+                            "science"),
+    # order: the schools first, then fair taxes, then women's and minorities' equal standing
+    "movement_utilitarian": (("lawgroup_childrens_rights", "lawgroup_education_system", "lawgroup_taxation",
+                              "lawgroup_rights_of_women", "lawgroup_minority_rights"),
+                             "the greatest good of the greatest number: schooling, fair taxes and equal standing for "
+                             "women and minorities"),
+    # order: the land to those who work it first, then how it passes to their heirs
+    "movement_land_reform": (("lawgroup_land_reform", "lawgroup_inheritance"),
+                             "land to those who work it, and its passing to all their heirs"),
+    # order: women's rights first, then their say over family and body, then equality for all
+    "movement_feminist": (("lawgroup_rights_of_women", "lawgroup_family_reproductive_policy", "lawgroup_LGBTQ_rights",
+                           "lawgroup_bodily_autonomy"),
+                          "women's rights: the vote, the workplace and the law's protection, their say over family "
+                          "and body, and equality for all"),
+    # order: an army on the modern model first, then schools and science, then the bank and the taxes that pay for it
+    "movement_modernizer": (("lawgroup_army_model", "lawgroup_education_system", "lawgroup_childrens_rights",
+                             "lawgroup_ministry_of_science", "lawgroup_national_bank", "lawgroup_taxation",
+                             "lawgroup_economic_system", "lawgroup_land_reform"),
+                            "a state on the modern model: its army, schools and science, a national bank and the taxes "
+                            "and economy that pay for them"),
+    # order: the unions joined to the state first, then the corporate constitution, then the standards and support of
+    # the corporations
+    "movement_corporatist": (("lawgroup_labour_associations", "lawgroup_governance_principles", "lawgroup_labor_rights",
+                              "lawgroup_welfare"),
+                             "the corporate state: employers and workers bound together in state corporations, with "
+                             "their standards and support"),
+    # order: as the cultural minority's, the minorities' treatment first, then their acceptance, then the refugees'
+    "movement_minority_rights": ((*_OD_BELONGING_MINORITY, "lawgroup_ministry_of_refugee_affairs"),
+                                 "the minorities' rights: their protection and acceptance, and a home for refugees"),
+    # order: the ministry that guards the environment first, then the end of fossil fuels, then limits on genetics
+    "movement_environmental": (("lawgroup_ministry_of_the_environment", "lawgroup_resource_transition",
+                                "lawgroup_genetic_rights"),
+                               "the environment: a ministry to guard it, the end of fossil fuels, and limits on "
+                               "tampering with life"),
+    # order: equal treatment first, then equal citizenship, then the courts that enforce them
+    "movement_civil_rights": (("lawgroup_minority_rights", "lawgroup_citizenship", "lawgroup_judiciary"),
+                              "civil rights: equal treatment, equal citizenship and the courts that enforce them"),
+    # order: the limits on war first, then a defensive army and navy, then the end of the war ministry and the
+    # colonies, then aid abroad
+    "movement_anti_war": (("lawgroup_rules_of_war", "lawgroup_army_model", "lawgroup_navy_model",
+                           "lawgroup_ministry_of_war", "lawgroup_colonization", "lawgroup_ministry_of_international_aid"),
+                          "peace: limits on war, a force for defense alone, no war ministry and no colonies, and aid "
+                          "in their place"),
+    # order: freedom to improve the body first, then the genome, then the machines and the plenty they bring
+    "movement_transhumanist": (("lawgroup_human_augmentation", "lawgroup_bodily_autonomy", "lawgroup_genetic_rights",
+                                "lawgroup_automation_policy", "lawgroup_intellectual_property", "lawgroup_welfare"),
+                               "freedom to remake the body and mind: augmentation, gene work, open knowledge, and the "
+                               "machines' plenty shared"),
+    # order: rule by experts is the whole cause
+    "movement_technocratic": (("lawgroup_distribution_of_power",), "rule by experts and by the systems they design"),
 }
 
 LAW_TABLE = {
@@ -1578,18 +1897,19 @@ LAW_TABLE = {
             ),
         ),
         "law_regulated_utilities": row(
-            when("big", -1), when(("big", "utility"), -1), when("small", 1),
+            when("big", -2), when("small", 1),
             why=(
-                "A cartel illegal in infrastructure and utilities and capped at 40 elsewhere (§ 6.2); company "
-                "throughput +10%, government dividends +10%."
+                "A cartel illegal in every sector (the owner, 2026-12-16; until then legal outside infrastructure "
+                "and power, capped at 40); company throughput +10%, government dividends +10%."
             ),
         ),
         "law_dirigisme": row(
-            when(("big", "favored"), 2), when(("small", "favored"), 1),
-            when(("big", "not_favored"), -2), when(("small", "not_favored"), -1),
+            when(("big", "favored_or_champ"), 2), when(("small", "favored_or_champ"), 1),
+            when(("big", "neither_favored_nor_champ"), -2), when(("small", "neither_favored_nor_champ"), -1),
             why=(
-                "A cartel legal for a Favored firm only, others as under Antitrust Enforcement (§ 6.2); government "
-                "dividends +10% taken from every company, export advantage +10%."
+                "A cartel legal for a National Champion only, others as under Antitrust Enforcement (§ 6.2; the "
+                "privileges spec § 4.5); a Favored firm counts on being named one. Government dividends +10% taken "
+                "from every company, export advantage +10%."
             ),
         ),
         "law_command_cooperative_economy": row(
@@ -1643,31 +1963,44 @@ LAW_TABLE = {
     },
     "lawgroup_intellectual_property": {
         "law_no_ip_protection": row(
-            when("lab", -1), when("behind_no_lab", 1),
+            when("lab", -1), when("behind_no_lab", 1), feature("creative", -2),
             why=(
                 "Innovation +5%, economic covert defense -10: what a firm invents, its neighbors copy (§ 10.3). "
-                "The firm with a laboratory loses its edge; the firm behind with none copies freely."
+                "The firm with a laboratory loses its edge; the firm behind with none copies freely. Art academies "
+                "and media headquarters -10% throughput: a creative firm's catalogue is pirated."
             ),
         ),
         "law_creative_commons": row(
-            when("lab", -1), when("behind_no_lab", 1),
-            why="Research counts a quarter more, no throughput edge (§ 10.3); art academies +10%.",
+            feature("creative", -1),
+            why=(
+                "Open copyright, patents as usual (the owner, 2026-12-16): a laboratory keeps its edge and its "
+                "research counts as under Traditional IP Protection, so no laboratory term. Art academies and "
+                "media headquarters -5% throughput: works reach the public domain sooner."
+            ),
         ),
         "law_traditional_ip_protection": row(
-            when("lab", 1),
-            why="Innovation -10%, tech spread -10%, capitalists' investment contribution +5%: inventions are kept.",
+            when("lab", 1), feature("creative", 1),
+            why=(
+                "Innovation -10%, tech spread -10%, capitalists' investment contribution +5%: inventions are kept. "
+                "Art academies and media headquarters +5% throughput: copyright pays a creative firm."
+            ),
         ),
         "law_strict_ip_protection": row(
-            when("lab", 1), when("patent_pool", 1), when("behind_no_lab", -1),
+            when("lab", 1), when("patent_pool", 1), when("behind_no_lab", -1), feature("creative", 2),
             why=(
                 "Tech spread -10%, economic covert defense +10, capitalists' contribution +10%; the throughput edge "
                 "doubles and a laboratory at 80 may form a patent pool (§ 10.3). The firm behind with no "
-                "laboratory is locked out."
+                "laboratory is locked out. Art academies and media headquarters +10% throughput: long copyright "
+                "terms are a creative firm's licensing rents."
             ),
         ),
         "law_open_source_innovation": row(
             when("lab", -1), when("behind_no_lab", 1),
-            why="Innovation and tech spread +10%, worker dividends +5%: no throughput edge (§ 10.3).",
+            why=(
+                "Open patents, copyright as usual (the owner, 2026-12-16). Innovation and tech spread +10%, worker "
+                "dividends +5%: research counts a quarter more and no throughput edge (§ 10.3). A creative firm's "
+                "copyright is untouched, so no creative term."
+            ),
         ),
         "law_state_intellectual_property": row(
             every(-1), when("lab", -1),
@@ -1724,7 +2057,44 @@ LAW_TABLE = {
             why="Political strength from wealth -25%: private campaign money counts for least.",
         ),
     },
+    # Colonial step 2b (the scoping doc's colonial point 2, the owner's go-ahead 2026-12-11): only a colonial firm (one
+    # based in a colony, te_pa_ce_side 3, the "colonial_firm" condition) takes a side, for the laws that keep the
+    # colonies worked for the metropole and its firms. Numbered after the trade policies (LAW_GROUPS_AFTER_TRADE).
+    "lawgroup_colonization": {
+        "law_no_colonial_affairs": row(
+            when("colonial_firm", -1),
+            why=(
+                "No colonial institution: the state stops running the colonies the firm works in. Opposed, not hard: "
+                "what it defends is its property, not the flag."
+            ),
+        ),
+        "law_internal_colonization": none(
+            "Settling the country's own unincorporated land: nothing for a firm based overseas."
+        ),
+        "law_frontier_colonization": none(
+            "Pushing into neighboring decentralized land: nothing for a firm based overseas."
+        ),
+        "law_colonial_resettlement": row(
+            when("colonial_firm", 1),
+            why="Settlers and colonial institutions: a larger, steadier market where the firm is based.",
+        ),
+        "law_colonial_exploitation": row(
+            when("colonial_firm", 2),
+            why="The colonies run for extraction: cheap land, labor and concessions for the firms based there.",
+        ),
+        "law_neocolonialism": row(
+            when("colonial_firm", 1),
+            why=(
+                "Independence on terms that keep foreign property (Investment effectiveness +0.25, the releases' "
+                "neocolonial terms): the owner's reading, a colonial firm accepts an exit that keeps its holdings."
+            ),
+        ),
+    },
 }
+
+# The law groups numbered after the trade policies, in LAW_TABLE's order, so a group added after the trade candidates
+# were numbered moves no number a save holds (each one needs a COMPATIBLE_VERSIONS entry for the numbering before it).
+LAW_GROUPS_AFTER_TRADE: tuple = ("lawgroup_colonization",)
 
 # ---------------------------------------------------------------------------
 # Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds or take its monopoly charter (§ 6.4's stall),
@@ -1740,8 +2110,8 @@ LAW_TABLE = {
 #              lawful under every law but the bans (te_pa_cartel_lawful's charter clause; te_pa_cartel_quarter never
 #              ends a chartered cartel), so a chartered cartel is never this kind's: its threat is the charter's own,
 #              the monopoly kind below;
-#   utility    the same, only in infrastructure and utilities (te_pa_cartel_utility);
-#   unfavored  the same, only for a firm not Favored (te_pa_posture 1);
+#   unchampioned  the same, only for a firm that is not a National Champion (te_pa_pv_champ: the privileges spec
+#              § 4.5, which moved the lawful cartel under Dirigiste Policy from the Favored posture to the grant);
 #   monopoly   a law that forbids monopolies (country_forbid_monopoly_bool, MONOPOLY_FORBIDDING) takes a chartered
 #              firm's charter, which is the engine's own monopoly on its building type (add_company_monopoly,
 #              te_pa_gen_charter_grant). A law can be of two kinds (Antitrust Enforcement: lawful and monopoly).
@@ -1754,8 +2124,8 @@ CARTEL_OUTLAWING = {
     "law_command_economy": "any",
     "law_cooperative_ownership": "any",
     "law_trust_busting": "lawful",
-    "law_regulated_utilities": "utility",
-    "law_dirigisme": "unfavored",
+    "law_regulated_utilities": "lawful",
+    "law_dirigisme": "unchampioned",
 }
 # The laws whose modifier carries country_forbid_monopoly_bool: the mod's Antitrust Enforcement (common/laws/
 # extra_laws.txt) and vanilla's Laissez-Faire. test_pa_cartel_side.py holds this to the laws that carry it, read from
@@ -1764,9 +2134,8 @@ MONOPOLY_FORBIDDING = ("law_trust_busting", "law_laissez_faire")
 CARTEL_OUTLAWING_TESTS = {
     "any": (),
     "lawful": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }"),
-    "utility": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }", "te_pa_cartel_utility = yes"),
-    "unfavored": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
-                  "NOT = { var:te_pa_posture ?= 1 }"),
+    "unchampioned": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
+                     "NOT = { has_variable = te_pa_pv_champ }"),
     "monopoly": ("has_variable = te_pa_charter",),
 }
 
@@ -1855,6 +2224,16 @@ CAN_ENACT_MIRROR = {
     "law_command_economy": "te_cred_leads_consortium = no",
     "law_factory_councils": "is_revolutionary = yes",
     "law_managed_fossil_phaseout": "rt_ministry_funded_for_phaseout = yes",
+    # colonial step 2b: the Colonization group's three gated laws, as vanilla writes them, but for the scope ROOT names
+    # there (the country enacting): in a scripted trigger ROOT is the caller's, so the country is reached as prev (the
+    # decentralized country's) and owner (the state's)
+    "law_no_colonial_affairs": "modifier:country_disallow_law_no_colonial_affairs_bool = no",
+    "law_internal_colonization": "OR = { is_country_type = colonial any_scope_state = { is_incorporated = no } }",
+    "law_frontier_colonization": (
+        "OR = { AND = { country_is_colonial_or_company = yes any_decentralized_country = { is_adjacent_to_country = "
+        "prev } } any_scope_state = { is_homeland_of_country_cultures = owner any_neighbouring_state = { owner = { "
+        "is_country_type = decentralized } } } }"
+    ),
 }
 
 # An AI country enacts a law only while the law's ai_will_do holds (vanilla's common/laws/readme.md: the AI may not
@@ -1896,6 +2275,31 @@ AI_WILL_DO_MIRROR = {
     "law_mercantilism": (
         "NOR = { has_law_or_variant = law_type:law_protectionism has_law_or_variant = law_type:law_free_trade }"
     ),
+    # colonial step 2b: the Colonization group
+    "law_no_colonial_affairs": (
+        "has_law_or_variant = law_type:law_council_republic trigger_if = { limit = { c:RUS ?= this "
+        "has_law_or_variant = law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_internal_colonization": (
+        "OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 "
+        "has_journal_entry = je_tp_pool_develop_frontier }"
+    ),
+    "law_frontier_colonization": (
+        "NOR = { has_law_or_variant = law_type:law_colonial_exploitation has_law_or_variant = "
+        "law_type:law_colonial_resettlement } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_colonial_resettlement": (
+        "OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 has_journal_entry = "
+        "je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_colonial_exploitation": (
+        "OR = { has_law_or_variant = law_type:law_colonial_resettlement navy_size >= 50 has_journal_entry = "
+        "je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_neocolonialism": "has_ruling_interest_group = ig_industrialists",
 }
 
 # ---------------------------------------------------------------------------
@@ -1915,7 +2319,57 @@ AI_WILL_DO_MIRROR = {
 # losing every pledge to an update that renumbers nothing would go against that.
 COMPATIBLE_VERSIONS = {
     77877: 53,  # laws 54 to 56 (Free Trade, Protectionism, Mercantilism) appended on 2026-11-29; 1 to 53 unchanged
+    44548: 56,  # laws 57 to 62 (the Colonization group, LAW_GROUPS_AFTER_TRADE) appended on 2026-12-11; 1 to 56 unchanged
+    74687: 62,  # Universal Translation appended to the researchable technologies on 2026-12-14 (RESEARCH_APPENDED)
+    90111: 62,  # Antimatter appended to the goods on 2026-12-16 (GOODS_APPENDED)
+    35226: 62,  # the Antimatter Containment Facility appended to the building types on 2026-12-17 (BUILDINGS_APPENDED)
 }
+
+# Goods left out of the numbered goods list, so adding them renumbers nothing a save holds (the generator's version
+# hashes the list): a good no firm makes, buys or is sized by.
+GOODS_NOT_NUMBERED = frozenset({
+    # Build Works' fixed-price good, made only by a headquarters while its firm's works run (te_pa_wk_effects.txt)
+    "works_investment",
+})
+
+# The goods added after the alphabetical numbering was first saved, numbered after every other in this order, so a
+# new good moves no number a save holds (as RESEARCH_APPENDED for technologies). A new one goes at the end, and the
+# version before it gets a COMPATIBLE_VERSIONS entry.
+GOODS_APPENDED = (
+    "antimatter",  # 2026-12-16, the antimatter good (era 13); firms' Fusion Plants and Aerospace Industries buy it
+)
+
+# How many of GOODS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
+COMPATIBLE_GOODS_APPENDED: dict[int, int] = {35226: 1}
+
+# The sector technologies (the technologies that unlock a sector's buildings' methods) added after the alphabetical
+# numbering was first saved, numbered after every other in this order, as GOODS_APPENDED.
+SECTOR_TECHS_APPENDED = (
+    "antimatter_production",  # 2026-12-16: Antimatter-Catalyzed Fusion and Antimatter Upper Stages need it
+)
+
+# How many of SECTOR_TECHS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
+COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {35226: 1}
+
+# The building types added to a sector after the alphabetical numbering was first saved, numbered after every other
+# in this order, as GOODS_APPENDED (gen_pa_privatize numbers its building types the same way, so a works under way
+# keeps its building).
+BUILDINGS_APPENDED = (
+    "building_antimatter_facility",  # 2026-12-17, Yoyodyne Propulsion's roster: Containment-Grade Antimatter
+)
+
+# How many of BUILDINGS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
+COMPATIBLE_BUILDINGS_APPENDED: dict[int, int] = {}
+
+# The researchable technologies added after the alphabetical numbering was first saved, numbered after every other
+# in this order (research_catalog), so a new technology moves no number a save holds. A new one goes at the end, and
+# the version before it gets a COMPATIBLE_VERSIONS entry.
+RESEARCH_APPENDED = (
+    "universal_translation",  # 2026-12-14, culture merges across language families
+)
+
+# How many of RESEARCH_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
+COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1, 35226: 1}
 
 # ---------------------------------------------------------------------------
 # Temperament (§ 5.3): what the executive's personality traits and ideology say about the firm
@@ -2135,10 +2589,22 @@ IDEOLOGY_BUSINESS = {
 class NameLoc:
     key: str        # the customizable localization's key
     kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1), "tech" (a
-                    # researchable technology, numbered by key from 1: Plan.research) or "movement" (a political
-                    # movement type, numbered by key from 1: Plan.movements)
+                    # researchable technology, numbered by key from 1: Plan.research), "movement" (a political
+                    # movement type, numbered by key from 1: Plan.movements) or "building" (a sector building type,
+                    # numbered by key from 1: Plan.buildings, te_pa_g_main's numbering)
     variable: str   # the variable holding the index
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
+
+
+# The pledges' journal entries (the owner, 2026-12-11: "tracking for the pledges via the same mechanism as vanilla
+# law enactment promises (a journal entry)"; 2026-12-13, every pledge: a law, investment rights, a protected
+# concession). Vanilla gives each promise an entry of its own and keeps two types of it so two can run at once
+# (je_government_petition_negotiation_version and _b); a country holds one entry of a type at a time, so the mod keeps
+# this many, je_te_pa_pledge_<N>, each tracking one pledge (a firm's or an organization's law, a firm's investment
+# rights or protection). A pledge past the last slot waits for one to free; the firm's or the organization's page shows
+# it meanwhile. A government answers at most one petition a year, so six covers what can run (the 2026-12-13 pledges
+# design § 9). test_private_actors_pledge_je.py holds the entries, the buttons and the generated keys to this figure.
+PLEDGE_JE_SLOTS = 6
 
 
 # A good's or a law's name from the index a firm's readings carry (te_pa_g_*_good, te_pa_g_law_*_law), read
@@ -2192,6 +2658,15 @@ NAME_LOCS = (
     NameLoc("te_pa_fw_law_name", "law", "te_pa_r_fw_law"),
     NameLoc("te_pa_fw_tech_name", "tech", "te_pa_r_fw_tech"),
     NameLoc("te_pa_fw_good_name", "good", "te_pa_r_fw_good"),
+    # F6 of the 2026-12-07 play-test feedback: the technology a firm's last research grant went to, from its row (its
+    # laboratory's card, its page's research hover)
+    NameLoc("te_pa_rs_last_tech_name", "tech", "te_pa_r_rs_last_tech"),
+    # Issue #2490: the firm's main building type and the good it makes, from its row (its page's Market Power section)
+    NameLoc("te_pa_row_main_name", "building", "te_pa_r_main"),
+    NameLoc("te_pa_row_main_good", "good", "te_pa_r_main_good"),
+    # The law pledges' journal entries (the owner, 2026-12-11; te_pa_pledge_je_effects.txt): the law a firm's pledge
+    # names, copied onto the country for the entry's slot (te_pa_pje_flaw_<N>), one key a slot
+    *(NameLoc(f"te_pa_pje_law_{n}", "law", f"te_pa_pje_flaw_{n}", "country") for n in range(1, PLEDGE_JE_SLOTS + 1)),
 )
 
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at
@@ -2219,3 +2694,946 @@ LAW_PICK_BY_CHANCE = True
 # logging, rubber, whaling, fishing, oil) or land_usage = rural (agriculture, ranching, plantations: arable land);
 # test_private_actors_favor_requests.py holds the list to vanilla's building groups.
 RESOURCE_GROUPS = ("bg_agriculture", "bg_extraction", "bg_plantations", "bg_ranching")
+
+
+# ---------------------------------------------------------------------------
+# Privileges and Liabilities (docs/superpowers/specs/2026-12-07-pa-privileges-design.md; private_actors.md
+# § Privileges and Liabilities): one row a grant, from which gen_private_actors.py writes the grants' dispatch
+# (te_pa_gen_pv_*: tenure, Entrenchment, Burden, upkeep, the revocation multiple, the era names). A grant held is a
+# variable on the actor whose value is the month it began (§ 4.3). A folded grant keeps its own variable, and the frame
+# keeps no second record of it (§ 4.4). test_pa_privileges.py holds the table to the script.
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class PvGrant:
+    id: str             # the short token: te_pa_pv_<id> for a new grant's variable, its loc and its values
+    kind: str           # "firm" (a company's variable), "org" (an organization's, on its movement), "ca" (a
+    #                     container actor's of any type, on its script container) or "bloc" (a Regional Bloc's, a
+    #                     container actor of type 2: Phase 2)
+    side: str           # "privilege" or "liability"
+    var: str            # the variable that holds it, the month it began
+    weight: int         # its size, read by Entrenchment (a privilege) or Burden (a coerced liability): 1 or 2
+    # (axis, base) pairs: auth, bur (bureaucracy), exp (pounds a week), legit; summed by country. A base is a number, or
+    # the name of a script value in the actor's scope (a sum that follows the actor, as Guaranteed Procurement's). A
+    # bureaucracy base is a share of one institution level in the actor's country, which the generator multiplies by
+    # te_pa_pv_bur_scale_value: the level there (1 a 100,000 incorporated people, at least 10) times the actor's size,
+    # 0.5 to 2 (the owner, 2026-12-08: bureaucracy "is a capacity that scales with population")
+    upkeep: tuple = ()
+    modes: tuple = ()   # a liability's: ("coerced",), ("negotiated", "coerced"); a privilege's is ()
+    revoke: tuple = (0, 0, 0)  # (Grievance, Favor, approval) at tenure 0: a privilege's revocation cost (§ 5.5)
+    # Who resents it (te_pa_pv_resented): an interest group type (ig_*), an interest group trigger's name (true for
+    # each group that resents it), or "demand_hostile" (the governing groups whose stance on the organization's Demand
+    # is below neutral, Recognize's rule: te_pa_gen_od_ig_hostile); "" for none
+    resented_by: str = ""
+    # A two-mode liability whose resentment comes only while it is coerced (te_pa_pv_<id>_neg absent): Compulsory IP
+    # Licensing's Industrialists, who resent an order but not a firm's own agreement
+    resent_coerced: bool = False
+    # A privilege that pays its government Favor when it is made (te_pa_pv_grant_pay, te_pa_gen_pv_gfv_<id>: its weight x
+    # te_pa_pv_grant_favor, once in ten years a grant an actor, issue #2455). The charter and Recognize pay by rules of
+    # their own (te_pa_favor_charter, te_pa_osa_recog_fv) and leave it False.
+    pays_favor: bool = False
+    law_priced: bool = False   # a script-only type country_pv_<id>_cost_mult moves its upkeep (§ 6.1)
+    law_axes: tuple = ()       # the upkeep axes that law price moves; () every axis
+    law_legit: bool = False    # a script-only type country_pv_<id>_legit_add charges legitimacy under some laws (§ 6.1)
+    # A liability with both modes (§ 5.6): the upkeep axes charged only while it is coerced (te_pa_pv_<id>_neg absent),
+    # and the Favor a negotiated one costs the government each year at the actor's turn
+    coerced_axes: tuple = ()
+    neg_favor: int = 0
+    # A country-scope trigger under which the grant is covert (§ 6.2): it rolls for exposure each year and hides from
+    # other countries' pages; "" for none
+    covert_law: str = ""
+    names: tuple = ()   # three loc keys, by era (PV_ERA_TECHS): te_pa_gen_pv_name_<id> picks one; a key repeats
+    # where a name serves more than one era (most grants have one name, a few two: the owner, 2026-12-17)
+    why: str = ""
+
+
+# The technologies that move a grant's name to its next era (§ 6.3, E7: the engine has no era trigger): the second
+# name from the first, the third from the second.
+PV_ERA_TECHS: tuple = ("corporate_management", "computer_networks")
+PV_GRANTS: tuple = (
+    PvGrant("charter", "firm", "privilege", "te_pa_charter", 2, revoke=(3, -30, -3),
+            names=("te_pa_pv_name_charter",) * 3,
+            why="Grant a Charter (§ 4.4): its grandfathering and the Petty Bourgeoisie's resentment stay its own"),
+    PvGrant("champ", "firm", "privilege", "te_pa_pv_champ", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3), pays_favor=True,
+            resented_by="ig_petty_bourgeoisie", law_priced=True,
+            names=("te_pa_pv_name_champ",) * 3,
+            why="National Champion (§ 7.2, grant 7): the lawful cartel under Dirigiste Policy and the immunity under "
+                "National Champion Exemption, which the Favored posture gave until the spec"),
+    PvGrant("seat", "firm", "privilege", "te_pa_pv_seat", 1, upkeep=(("auth", 75),), revoke=(2, -20, -2), pays_favor=True,
+            resented_by="te_pa_gen_ig_business_hostile", law_priced=True,
+            names=("te_pa_pv_name_seat",) * 3,
+            why="Council Seat (§ 7.2, grant 1): a voice where laws are made. A Friendly Law's pressure x0.75, the press's "
+                "and the foundation's ceilings higher, Connections faster; the groups hostile to business resent it"),
+    PvGrant("proc", "firm", "privilege", "te_pa_pv_proc", 1,
+            upkeep=(("exp", "te_pa_pv_proc_week_value"), ("auth", 25)), revoke=(2, -20, -2), pays_favor=True,
+            law_priced=True, law_axes=("auth",),
+            names=("te_pa_pv_name_proc",) * 3,
+            why="Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the "
+                "firm's share of the country's building levels and is paid into its Funds; a law prices its authority, "
+                "not the contract. Weight 1 (the owner, 2026-12-08), 2 until then; its revocation a weight-1 grant's since"),
+    # The firm privileges of 2026-12-08 (PR 2 of the owner's eight-a-side plan): the owner's choices of that day.
+    PvGrant("rsg", "firm", "privilege", "te_pa_pv_rsg", 1, upkeep=(("bur", -0.5),), revoke=(2, -20, -2),
+            pays_favor=True, resented_by="te_pa_gen_ig_business_hostile",
+            names=("te_pa_pv_name_rsg",) * 3,
+            why="Regulatory Self-Governance: the industry writes and polices its own rules. Its captured regulator's "
+                "ceiling +20 and no audit of it; it gives the state's bureaucracy back, half an institution level "
+                "for a firm of middling size (a tenth until the owner's 5x of every grant's bureaucracy, 2026-12-09), a "
+                "negative upkeep; never beside Special Oversight; "
+                "the groups hostile to business resent it"),
+    PvGrant("ext", "firm", "privilege", "te_pa_pv_ext", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
+            pays_favor=True,
+            names=("te_pa_pv_name_ext",) * 3,
+            why="Extraterritorial Administrative Charter: the firm governs where it trades. Its concessions' ceilings "
+                "+20, their Trouble halved, one concession more than its size allows, Boldness +10; only for a firm "
+                "with a concession abroad or a country of its own, which holds it from the start (the East India "
+                "Company, the Hudson's Bay Company: the owner, 2026-12-08)"),
+    PvGrant("tax", "firm", "privilege", "te_pa_pv_tax", 1, upkeep=(("exp", "te_pa_pv_tax_week_value"),),
+            revoke=(2, -20, -2), pays_favor=True, resented_by="ig_petty_bourgeoisie",
+            names=("te_pa_pv_name_tax",) * 3,
+            why="Tax Exemption: its Funds grow half again as fast, the treasury paying the extra each week, and Cheaper "
+                "Inputs ignores the import tariffs on its inputs (the owner: \"money is the central motivator of "
+                "firms\"); not under Command Economy or Cooperative Ownership; the Petty Bourgeoisie resent it"),
+    PvGrant("llc", "firm", "privilege", "te_pa_pv_llc", 1, upkeep=(("auth", 25),), revoke=(2, -20, -2),
+            pays_favor=True,
+            names=("te_pa_pv_name_llc_1", "te_pa_pv_name_llc_2", "te_pa_pv_name_llc_2"),
+            why="Limited Liability Charter: its owners risk only what they put in. Boldness +20, half the wait between "
+                "its looks for a new concession, half as fast a retreat when it fails (the owner asked for more "
+                "Boldness or shorter waits in place of a shield from the courts); not under Command Economy or "
+                "Cooperative Ownership"),
+    PvGrant("ovs", "firm", "liability", "te_pa_pv_ovs", 1, upkeep=(("bur", 1.0), ("auth", 50)),
+            modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_ovs",) * 3,
+            why="Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year (the "
+                "larger of it and an inquiry's), its captured regulator's ceiling -15, its open campaign money's cap "
+                "halved"),
+    PvGrant("gold", "firm", "liability", "te_pa_pv_gold", 1, upkeep=(("bur", 0.5),), modes=("negotiated", "coerced"),
+            law_priced=True, neg_favor=8,
+            names=("te_pa_pv_name_gold",) * 3,
+            why="Golden Share (§ 7.2, grant 5): a fifth of a quarter's earnings outside its cartel's rents to the "
+                "treasury each quarter, by the Levy's route; Boldness -5"),
+    PvGrant("ip", "firm", "liability", "te_pa_pv_ip", 1, upkeep=(("auth", "te_pa_pv_ip_auth_value"),),
+            modes=("negotiated", "coerced"), law_priced=True, coerced_axes=("auth",), neg_favor=8,
+            resented_by="ig_industrialists", resent_coerced=True,
+            names=("te_pa_pv_name_ip",) * 3,
+            why="Compulsory IP Licensing (§ 7.2, grant 4): its laboratory works where the state researches, its research "
+                "x1.25, its laboratory's edge halved, its laboratory's and cartel's ceilings -10, A Technical Lead "
+                "x0.75; the Industrialists resent it imposed"),
+    PvGrant("levy", "firm", "liability", "te_pa_levy", 1, modes=("coerced",),
+            names=("te_pa_pv_name_levy",) * 3,
+            why="Levy on Rents (§ 4.4): lifting it costs nothing; its base is the firm's rate (call 28)"),
+    # The firm liabilities of 2026-12-08 (PR 3 of the owner's eight-a-side plan): what nothing else restrains, the
+    # firm's reach abroad, its pricing as a utility, its workforce and its politics.
+    PvGrant("scr", "firm", "liability", "te_pa_pv_scr", 1, upkeep=(("bur", 0.5), ("auth", 50)),
+            modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_scr",) * 3,
+            why="Investment Screening: the state vets what the firm takes abroad. No new concession, its concessions' "
+                "ceilings -15, Security Abroad's pressure halved, no petition for protection abroad; never beside an "
+                "Extraterritorial Charter (the owner: \"Investment Screening for this last one\")"),
+    PvGrant("util", "firm", "liability", "te_pa_pv_util", 1, upkeep=(("bur", 0.5), ("auth", 50)),
+            modes=("negotiated", "coerced"), law_priced=True, coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_util",) * 3,
+            why="Public Utility Designation: a utility's prices are set for it. Only a firm of the infrastructure or "
+                "power sectors, not under Laissez-Faire; its cartel's ceiling held to 20, Dominance's pressure "
+                "halved, and by agreement a regulated return, Survival's pressure halved; cheaper under Regulated "
+                "Utilities and Interventionism"),
+    PvGrant("lcd", "firm", "liability", "te_pa_pv_lcd", 1, upkeep=(("bur", 0.5), ("auth", 50)),
+            modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
+            resented_by="ig_industrialists", resent_coerced=True,
+            names=("te_pa_pv_name_lcd",) * 3,
+            why="Labor Consent Decree: the firm answers to inspectors for how it treats its workers. Its company "
+                "towns can't be harsh (a harsh one turns mild at its quarter) and it can't break strikes; not under "
+                "Command Economy or Cooperative Ownership; the Industrialists resent it imposed (the owner: \"Great "
+                "ideas!\", the workforce being what no other grant restrained)"),
+    PvGrant("pol", "firm", "liability", "te_pa_pv_pol", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_pol",) * 3,
+            why="Political Activity Bar: the firm keeps out of politics. No campaign money, no petition and no "
+                "campaign for a law, A Friendly Law's pressure halved; never beside a Council Seat; imposed only"),
+    PvGrant("recog", "org", "privilege", "te_pa_org_recog", 1, revoke=(2, -30, 0),
+            names=("te_pa_pv_name_recog",) * 3,
+            why="Recognize (§ 4.4): Revoke's cost today is the base"),
+    PvGrant("pat", "org", "privilege", "te_pa_pv_pat", 1, upkeep=(("bur", 1.0), ("auth", 50)), revoke=(2, -20, -2),
+            pays_favor=True,
+            resented_by="demand_hostile", law_priced=True, law_legit=True,
+            names=("te_pa_pv_name_pat",) * 3,
+            why="Patronage Appointments (§ 7.2, grant 1, the organizations' Council Seat: call 6): its people in office. "
+                "Militancy -15, Connections faster, the open body's ceiling higher and the cells' and wing's lower, its "
+                "movement calmer and its group pleased; legitimacy under the laws of a merit bureaucracy"),
+    PvGrant("media", "org", "privilege", "te_pa_pv_media", 1, upkeep=(("auth", 50),), revoke=(2, -20, -2),
+            pays_favor=True,
+            law_priced=True, law_legit=True,
+            names=("te_pa_pv_name_media_1", "te_pa_pv_name_media_2", "te_pa_pv_name_media_2"),
+            why="State Media Access (§ 7.2, grant 6): its movement's attraction +0.10, more with Mass Media and Social "
+                "Media, Standing's anchor +10; dearer, and legitimacy, under the laws that protect speech"),
+    # The organization privileges of 2026-12-09 (PR 4 of the owner's eight-a-side plan): a monopoly of
+    # representation, money, a policing role, a share of administration and a guaranteed voice. The owner's answers:
+    # Deputization's cuts fall on every other organization, Exclusive Representation's rivals are the organizations
+    # backing the same group, Delegated Administration gives bureaucracy and Guaranteed Representation counts as in
+    # government.
+    PvGrant("excl", "org", "privilege", "te_pa_pv_excl", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
+            pays_favor=True, resented_by="demand_hostile", law_priced=True,
+            names=("te_pa_pv_name_excl",) * 3,
+            why="Exclusive Representation: the one body the state deals with for its group. Its open body's ceiling "
+                "+20, its dues x1.5, militancy -5; every other organization backing its group has its open body's "
+                "ceiling -15 and can't be recognized. Only for a recognized organization whose group no other "
+                "recognized organization backs; cheaper under Corporatized Unions"),
+    PvGrant("fund", "org", "privilege", "te_pa_pv_fund", 1, upkeep=(("exp", "te_pa_pv_fund_week_value"),),
+            revoke=(2, -20, -2), pays_favor=True, resented_by="demand_hostile",
+            names=("te_pa_pv_name_fund",) * 3,
+            why="Public Funding: the treasury pays it half its dues again each year, credited at its quarter, and "
+                "militancy -5; only at Moderate or Militant"),
+    PvGrant("dep", "org", "privilege", "te_pa_pv_dep", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
+            pays_favor=True, resented_by="demand_hostile",
+            names=("te_pa_pv_name_dep",) * 3,
+            why="Auxiliary Deputization: its armed wing a lawful auxiliary. The wing is open at any stage and never "
+                "secret, its ceiling +20, and its leaders can't be prosecuted; every other organization's cells and "
+                "armed wing have their ceilings -10. Only at Moderate or Militant, not under Anarchy"),
+    PvGrant("adm", "org", "privilege", "te_pa_pv_adm", 2, upkeep=(("bur", -0.75),), revoke=(3, -30, -3),
+            pays_favor=True, resented_by="demand_hostile",
+            names=("te_pa_pv_name_adm",) * 3,
+            why="Delegated Administration: it runs services for its members. It gives bureaucracy back, its open "
+                "body's ceiling +15, Connections faster, Standing +10, militancy -10; only for a recognized "
+                "organization"),
+    PvGrant("rsv", "org", "privilege", "te_pa_pv_rsv", 2, upkeep=(("auth", 75),), revoke=(3, -30, -3),
+            pays_favor=True, resented_by="demand_hostile",
+            names=("te_pa_pv_name_rsv",) * 3,
+            why="Guaranteed Representation: seats of its own. It counts as in government for its militancy and its "
+                "Standing, its group's clout +10%, and half the wait after a refused Demand; not under Anarchy"),
+    PvGrant("ovo", "org", "liability", "te_pa_pv_ovo", 1, upkeep=(("bur", 1.0), ("auth", 50)),
+            modes=("negotiated", "coerced"), law_priced=True, law_axes=("bur",), coerced_axes=("auth",), neg_favor=8,
+            covert_law="te_pa_pv_ovo_covert_law",
+            names=("te_pa_pv_name_ovo",) * 3,
+            why="Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year (the "
+                "larger of it and an inquiry's), its cells' ceiling -10; covert under Guaranteed Liberties or Strong "
+                "Privacy Rights"),
+    PvGrant("thr", "org", "liability", "te_pa_pv_thr", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            law_priced=True, covert_law="te_pa_pv_thr_covert_law",
+            names=("te_pa_pv_name_thr_1", "te_pa_pv_name_thr_2", "te_pa_pv_name_thr_2"),
+            why="Targeted Throttling (§ 7.2, grant 6): its movement's attraction -0.10, more with Mass Media and Social "
+                "Media, its open body's ceiling -10; covert under Protected Speech, Right of Assembly, Open Government "
+                "or Net Neutrality"),
+    # The organization liabilities of 2026-12-09 (PR 5 of the owner's eight-a-side plan): what nothing else restrains,
+    # its people's office, the street, its money, direct action and its politics. Names: the owner's set B for the
+    # street ("let's do this"); a Public-Office Ban cuts Connections hard (the owner: "much lower, not just a little").
+    PvGrant("pob", "org", "liability", "te_pa_pv_pob", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_pob",) * 3,
+            why="Public-Office Ban: its people may hold no office. It counts as shut out of government even while its "
+                "group governs, and its Connections grow a quarter as fast; never beside Patronage Appointments or "
+                "Guaranteed Representation"),
+    PvGrant("asm", "org", "liability", "te_pa_pv_asm", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            law_priced=True,
+            names=("te_pa_pv_name_asm",) * 3,
+            why="Assembly and Uniform Restrictions: no Rally, March or Street Fight, a paramilitary's armed wing hidden "
+                "until it is Armed, its open body's ceiling -10; never beside Auxiliary Deputization; dearer under "
+                "Right of Assembly"),
+    PvGrant("frz", "org", "liability", "te_pa_pv_frz", 1, upkeep=(("bur", 0.5),), modes=("coerced",),
+            names=("te_pa_pv_name_frz",) * 3,
+            why="Asset Freeze: half its dues are withheld, and its holdings cost 50% more to build; never beside "
+                "Public Funding. A ban leaves it in force"),
+    PvGrant("inj", "org", "liability", "te_pa_pv_inj", 1, upkeep=(("bur", 0.5), ("auth", 50)),
+            modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_inj",) * 3,
+            why="Direct-Action Injunction: no Strike, Boycott, Disobedience or Parallel Administration; by agreement, "
+                "a no-strike pledge"),
+    PvGrant("neu", "org", "liability", "te_pa_pv_neu", 1, upkeep=(("bur", 0.5), ("auth", 50)),
+            modes=("negotiated", "coerced"), coerced_axes=("auth",), neg_favor=8,
+            names=("te_pa_pv_name_neu",) * 3,
+            why="Political Neutrality Covenant: no petition for its Demand or recognition, no campaign money; imposed, "
+                "its Standing rests 10 lower, which an agreement spares it; never beside Guaranteed Representation"),
+    PvGrant("ban", "org", "liability", "te_pa_org_banned", 2, modes=("coerced",),
+            names=("te_pa_pv_name_ban",) * 3,
+            why="Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years"),
+    # Phase 2's Regional Blocs (plan docs/superpowers/plans/2026-12-10-pa-regional-blocs.md, slice c3a): a bloc's
+    # privileges, on its script container (te_rb_effects.txt § Grants). Each answers one of its aims (te_rb_aim 1-4), so
+    # while it holds that aim adds no Leverage, and raises a holding's ceiling. A bloc has no interest group of its own,
+    # so revoking one costs no approval. A unitary country's provincial lobby may hold only the Regional Veto (the
+    # Caucus's grant: the owner, 2026-12-10).
+    PvGrant("fis", "bloc", "privilege", "te_pa_pv_fis", 2, upkeep=(("auth", 50),), revoke=(3, -30, 0), pays_favor=True,
+            names=("te_pa_pv_name_fis",) * 3,
+            why="Fiscal Autonomy: its states keep more of what they raise. Their tax capacity -10%, its Fiscal Share aim "
+                "met, its Regional Administration's ceiling +15"),
+    PvGrant("blk", "bloc", "privilege", "te_pa_pv_blk", 1, upkeep=(("exp", "te_pa_pv_blk_week_value"),),
+            revoke=(2, -20, 0), pays_favor=True,
+            names=("te_pa_pv_name_blk",) * 3,
+            why="Block Grants: the treasury pays the region a share of its own output each year (a hundredth of its "
+                "states' GDP), its Regional Development aim met, its Development Board's ceiling +20"),
+    PvGrant("rco", "bloc", "privilege", "te_pa_pv_rco", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            names=("te_pa_pv_name_rco",) * 3,
+            why="Regulatory Carve-Out: the region opts out of the national law it most dislikes. Its Policy Alignment "
+                "aim met, its Regional Administration's ceiling +10"),
+    PvGrant("veto", "bloc", "privilege", "te_pa_pv_veto", 2, upkeep=(("auth", 75),), revoke=(3, -30, 0),
+            pays_favor=True,
+            names=("te_pa_pv_name_veto",) * 3,
+            why="Upper-House / Regional Veto: the region's seats can stop a national law. Its Jurisdictional Autonomy "
+                "aim met, its Regional Caucus's ceiling +20, Leverage +10; the one grant a unitary country's lobby "
+                "may hold"),
+    PvGrant("lpc", "bloc", "privilege", "te_pa_pv_lpc", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            names=("te_pa_pv_name_lpc",) * 3,
+            why="Local Police Control: the region's own police keep order in its states. Its State Guard's ceiling "
+                "+20 and its calm half again as strong; Phase 3's criminal networks read it"),
+    # A bloc's liabilities (slice c3b): each imposed on it (no agreement: a bloc has no board to sign one), Grievance +1
+    # and Favor's hostile action when imposed, its weight on Burden, whose Grievance comes at its turn. A unitary
+    # country's lobby may bear any of them (the owner, 2026-12-10: "the Caucus-related grant and liabilities").
+    PvGrant("icp", "bloc", "liability", "te_pa_pv_icp", 1, upkeep=(("bur", 0.5),), modes=("coerced",),
+            names=("te_pa_pv_name_icp",) * 3,
+            why="Interstate Commerce Preemption: national rules for trade across the region's borders. Its Development "
+                "Board's ceiling -15; never beside a Regulatory Carve-Out"),
+    PvGrant("rcl", "bloc", "liability", "te_pa_pv_rcl", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_rcl",) * 3,
+            why="Revenue Clawback: the capital takes back revenue the region raised. Its states' tax capacity +5%, its "
+                "Regional Administration's ceiling -15; never beside Fiscal Autonomy"),
+    PvGrant("cgr", "bloc", "liability", "te_pa_pv_cgr", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_cgr",) * 3,
+            why="Conditional Grants: the region's funds hang on its compliance with national law. No Non-Compliance "
+                "may begin, Leverage -10"),
+    PvGrant("rcv", "bloc", "liability", "te_pa_pv_rcv", 2, upkeep=(("bur", 1.0), ("auth", 75)), modes=("coerced",),
+            names=("te_pa_pv_name_rcv",) * 3,
+            why="Federal Receivership / Direct Rule: the capital runs the region. Every holding's ceiling is 0 and the "
+                "Board and Guard act on no state, a Non-Compliance ends and none may begin"),
+    # The bloc's privileges of 2026-12-11 (eight a side, docs/superpowers/specs/2026-12-11-rb-grants-eight-design.md):
+    # a way in for a unitary country's lobby, the region's economy and its place in government.
+    PvGrant("hrc", "bloc", "privilege", "te_pa_pv_hrc", 2, upkeep=(("auth", 50),), revoke=(3, -30, 0), pays_favor=True,
+            names=("te_pa_pv_name_hrc",) * 3,
+            why="Home Rule Charter: an elected assembly of the region's own. A unitary country's lobby may hold it, and "
+                "with it its Regional Administration (at the unitary third) and a share of the drag's relief, as a "
+                "federal bloc's; elsewhere its Regional Administration's ceiling +10. Its Jurisdictional Autonomy aim "
+                "met; never beside Appointed Governors"),
+    PvGrant("sez", "bloc", "privilege", "te_pa_pv_sez", 1, upkeep=(("auth", 25), ("bur", 0.5)), revoke=(2, -20, 0),
+            pays_favor=True,
+            names=("te_pa_pv_name_sez_1", "te_pa_pv_name_sez_1", "te_pa_pv_name_sez_2"),
+            why="Special Economic Zone: investment on easier terms. Construction +10% in its states, its Development "
+                "Board's ceiling +10, its Regional Development aim met"),
+    PvGrant("min", "bloc", "privilege", "te_pa_pv_min", 1, upkeep=(("auth", 50),), revoke=(2, -20, 0), pays_favor=True,
+            names=("te_pa_pv_name_min",) * 3,
+            why="Regional Affairs Ministry: a cabinet seat for the region. Its cooperation +0.15, its Standing rests 10 "
+                "higher, its Regional Caucus's ceiling +5; a unitary country's lobby may hold it"),
+    # The bloc's liabilities of 2026-12-11 (eight a side): the Caucus, the Administration, the Guard and the cost of
+    # national programs, each the counter of a privilege.
+    PvGrant("rap", "bloc", "liability", "te_pa_pv_rap", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_rap",) * 3,
+            why="Reapportionment: the region's seats are redrawn. Its Regional Caucus's ceiling -20, Regional Leverage "
+                "-5; never beside the Regional Veto"),
+    PvGrant("apg", "bloc", "liability", "te_pa_pv_apg", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_apg",) * 3,
+            why="Appointed Governors: the capital names the region's governors. Its Regional Administration's ceiling "
+                "-15 and no part of its cooperation, Regional Leverage -10; never beside a Home Rule Charter"),
+    PvGrant("gfd", "bloc", "liability", "te_pa_pv_gfd", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_gfd_1", "te_pa_pv_name_gfd_2", "te_pa_pv_name_gfd_2"),
+            why="Guard Federalization: the State Guard answers to the capital. Its ceiling -20, and Federal "
+                "Enforcement costs no more for it; never beside Local Police Control"),
+    PvGrant("ufm", "bloc", "liability", "te_pa_pv_ufm", 1, upkeep=(("auth", 25), ("bur", -0.5)), modes=("coerced",),
+            names=("te_pa_pv_name_ufm",) * 3,
+            why="Unfunded Mandates: national programs the region must pay for. Its income halved, and the country "
+                "gets half an institution level's bureaucracy back"),
+    # Phase 3's Criminal Network (plan docs/superpowers/plans/2026-12-11-pa-criminal-networks.md step 4a; the agreed
+    # design, spec Appendix B item 6): its privileges, informal toleration on its script container (te_crim_effects.txt
+    # § Step 4a). Each is covert for as long as it holds (te_crim_pv_covert_law): a roll at its turn, at a chance the
+    # Right to Information law sets, exposes it as a scandal (an Informant Network's lighter). A network has no interest
+    # group of its own, so revoking one costs no approval.
+    PvGrant("trc", "crim", "privilege", "te_pa_pv_trc", 2, upkeep=(("auth", 50),), revoke=(3, -30, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_trc",) * 3,
+            why="Informal Truce: the police look the other way. Heat's target -20 and the turf war in its states halved, "
+                "its Rackets' ceiling +10, so more tax lost"),
+    PvGrant("cor", "crim", "privilege", "te_pa_pv_cor", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_cor",) * 3,
+            why="Protected Smuggling Corridor: goods through embargoes and wars. Its Pipeline's ceiling +20"),
+    PvGrant("inf", "crim", "privilege", "te_pa_pv_inf", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_inf",) * 3,
+            why="Informant Network: its people inform on armed organizations, for leniency. Every organization's chance "
+                "of exposure +10, +20 with a Ministry of Intelligence; the network's Exposure -10; each organization "
+                "with an armed wing or a network Grievance +1 when made; its scandal half as long"),
+    PvGrant("mch", "crim", "privilege", "te_pa_pv_mch", 2, upkeep=(("auth", 25),), revoke=(3, -30, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_mch",) * 3,
+            why="Political Machine Deal: its fixers bring out the vote for the government. Legitimacy up to +10 by its "
+                "Connections, its Bought Officials' ceiling +15"),
+    PvGrant("vic", "crim", "privilege", "te_pa_pv_vic", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_vic",) * 3,
+            why="Tolerated Vice Districts: rackets taxed as semi-legal trade. Heat's target -10, the Rackets' tax loss "
+                "in its states halved, its income -20%"),
+    PvGrant("len", "crim", "privilege", "te_pa_pv_len", 1, upkeep=(("auth", "te_pa_pv_len_auth_value"),),
+            revoke=(2, -20, 0), pays_favor=True, covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_len",) * 3,
+            why="Leniency for Cooperation: plea deals. Heat's target -10, its Exposure +15, its Standing -3 a year; "
+                "half the upkeep under Rehabilitation or Restorative Justice"),
+    PvGrant("mus", "crim", "privilege", "te_pa_pv_mus", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_mus",) * 3,
+            why="Hired Muscle: the state hires its toughs to break strikes. The Trade Unions' clout -10%, Heat's "
+                "target +10, its income +10%; only from the Organized stage"),
+    PvGrant("dna", "crim", "privilege", "te_pa_pv_dna", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_dna",) * 3,
+            why="Deniable Asset: its smugglers run errands abroad for the intelligence service. Connections +3 a year, "
+                "its Exposure -5; only under the Ministry of Intelligence, and it lapses when the Ministry goes"),
+    # its liabilities (step 4b): enforcement regimes, imposed only, as a bloc's (a network has no board to sign
+    # anything); what each does is read where it acts (te_crim_pv_values.txt)
+    PvGrant("stf", "crim", "liability", "te_pa_pv_stf", 1, upkeep=(("auth", "te_pa_pv_stf_auth_value"),),
+            modes=("coerced",),
+            names=("te_pa_pv_name_stf",) * 3,
+            why="Special Task Force: a standing unit with wiretaps on the network. Its Exposure +15; upkeep 50 "
+                "authority, 25 under Intrusive Surveillance and 75 under Strong Privacy Rights"),
+    PvGrant("afo", "crim", "liability", "te_pa_pv_afo", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_afo",) * 3,
+            why="Asset Forfeiture: the state seizes what crime buys. Its income x0.75, and Money Laundering earns half "
+                "the Connections"),
+    PvGrant("wit", "crim", "liability", "te_pa_pv_wit", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_wit",) * 3,
+            why="Witness Protection: the state hides those who testify. No Intimidate, and Prosecute takes x1.25"),
+    PvGrant("mcr", "crim", "liability", "te_pa_pv_mcr", 2, upkeep=(("auth", 100),), modes=("coerced",),
+            names=("te_pa_pv_name_mcr",) * 3,
+            why="Militarized Crackdown: troops on the streets. Its Enforcers' ceiling -25, its Heat's target +10, "
+                "turmoil hits its states 10% harder; never beside an Informal Truce"),
+    PvGrant("aml", "crim", "liability", "te_pa_pv_aml", 1, upkeep=(("bur", 0.5),), modes=("coerced",),
+            names=("te_pa_pv_name_aml_1", "te_pa_pv_name_aml_1", "te_pa_pv_name_aml_2"),
+            why="Anti-Money-Laundering Mandate: banks must report where money comes from. Its Pipeline's ceiling -10, "
+                "its income x0.85, and Money Laundering earns no Connections"),
+    PvGrant("cus", "crim", "liability", "te_pa_pv_cus", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_cus",) * 3,
+            why="Customs Inspection Regime: every cargo searched. Its Pipeline's ceiling -25, and the ports in its "
+                "coastal states work 10% slower; never beside a Protected Smuggling Corridor"),
+    PvGrant("csp", "crim", "liability", "te_pa_pv_csp", 2, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_csp",) * 3,
+            why="Conspiracy Statute: membership itself is a crime. Prosecute also takes its known Bought Officials, "
+                "and its Bought Officials and Connections shield it half as much"),
+    PvGrant("acc", "crim", "liability", "te_pa_pv_acc", 1, upkeep=(("bur", 1.0),), modes=("coerced",),
+            names=("te_pa_pv_name_acc",) * 3,
+            why="Anti-Corruption Commission: a standing Purge. Its Bought Officials' ceiling -20 and its Exposure +5"),
+)
+# The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): how each grant shows on the actor's
+# page, one row a grant in PV_GRANTS' order (test_pa_privileges.py's PickerTableTest). gen_private_actors.py writes from
+# both tables the tiles and the popup's sections (gui/te_pa_grants_generated.gui), their figure strings and the "with
+# it" values. A row of the popup is a loc key te_pa_pvg_<id>_<row> (its label), <key>_v (its figure) and, where the
+# row's flag is True, <key>_tt (its hover), hand-written in te_miscellaneous_l_english.yml.
+
+
+@dataclass(frozen=True)
+class PvPick:
+    id: str             # the grant's id in PV_GRANTS
+    icon: str           # the tile's and the popup's texture, pv_<id> of the icon pipeline's pa category (private_actors_gui_icons.md)
+    # The buttons, in order: (role, scripted GUI, button text key, button hover key). A privilege's roles are grant and
+    # revoke; a two-mode liability's neg, imp and lift; a one-mode liability's imp and lift. Each is the scripted GUI the
+    # card's button was, with its hover.
+    actions: tuple
+    now_rows: tuple = ()    # (row, has hover): the grant's own rows under On Granting (On Imposing)
+    year_rows: tuple = ()   # under While in Force, after the upkeep
+    age_rows: tuple = ()    # under Over Time
+    # The Favor a grant pays when made, where it pays by a rule of its own (the charter's and Recognize's, PvGrant's
+    # pays_favor False): (its amount, the actor-scope trigger under which it pays now). None: none, or the frame's.
+    favor: tuple = None
+    # A liability's Imposed column names the group whose approval imposing it costs, and the points (te_pa_sa_cost's
+    # full size: te_pa_sa_backers_pts). False where imposing it costs approval by a rule of its own (the ban's).
+    imp_appr: bool = True
+
+
+_ICONS = "gfx/interface/icons/"
+PV_PICKER: tuple = (
+    PvPick("charter", _ICONS + "private_actors_icons/pv_charter.dds",
+           (("grant", "te_pa_sa_charter_sgui", "te_pa_sa_charter_btn", "te_pa_sa_charter_btn_tt"),
+            ("revoke", "te_pa_pv_charter_revoke_sgui", "te_pa_pv_charter_revoke_btn", "te_pa_pv_charter_revoke_btn_tt")),
+           now_rows=(("conn", False), ("resent", True)), year_rows=(("mono", True), ("cartel", True)),
+           favor=("te_pa_favor_charter", "OR = { NOT = { has_variable = te_pa_fv_charter_month } "
+                                         "var:te_pa_fv_charter_month <= te_pa_fv_again_cut }")),
+    PvPick("champ", _ICONS + "private_actors_icons/pv_champ.dds",
+           (("grant", "te_pa_pv_champ_grant_sgui", "te_pa_pv_champ_grant_btn", "te_pa_pv_champ_grant_btn_tt"),
+            ("revoke", "te_pa_pv_champ_revoke_sgui", "te_pa_pv_champ_revoke_btn", "te_pa_pv_champ_revoke_btn_tt")),
+           year_rows=(("lawful", True), ("immune", True))),
+    PvPick("seat", _ICONS + "private_actors_icons/pv_seat.dds",
+           (("grant", "te_pa_pv_seat_grant_sgui", "te_pa_pv_seat_grant_btn", "te_pa_pv_seat_grant_btn_tt"),
+            ("revoke", "te_pa_pv_seat_revoke_sgui", "te_pa_pv_seat_revoke_btn", "te_pa_pv_seat_revoke_btn_tt")),
+           year_rows=(("goal_law", True), ("ceil_press", True), ("ceil_found", False), ("conn", False))),
+    PvPick("proc", _ICONS + "private_actors_icons/pv_proc.dds",
+           (("grant", "te_pa_pv_proc_grant_sgui", "te_pa_pv_proc_grant_btn", "te_pa_pv_proc_grant_btn_tt"),
+            ("revoke", "te_pa_pv_proc_revoke_sgui", "te_pa_pv_proc_revoke_btn", "te_pa_pv_proc_revoke_btn_tt")),
+           year_rows=(("goal_surv", True), ("goal_market", False))),
+    PvPick("rsg", _ICONS + "private_actors_icons/pv_rsg.dds",
+           (("grant", "te_pa_pv_rsg_grant_sgui", "te_pa_pv_rsg_grant_btn", "te_pa_pv_rsg_grant_btn_tt"),
+            ("revoke", "te_pa_pv_rsg_revoke_sgui", "te_pa_pv_rsg_revoke_btn", "te_pa_pv_rsg_revoke_btn_tt")),
+           year_rows=(("ceil", True), ("audit", False))),
+    PvPick("ext", _ICONS + "private_actors_icons/pv_ext.dds",
+           (("grant", "te_pa_pv_ext_grant_sgui", "te_pa_pv_ext_grant_btn", "te_pa_pv_ext_grant_btn_tt"),
+            ("revoke", "te_pa_pv_ext_revoke_sgui", "te_pa_pv_ext_revoke_btn", "te_pa_pv_ext_revoke_btn_tt")),
+           year_rows=(("ceil", True), ("trouble", False), ("cap", False), ("bold", False))),
+    PvPick("tax", _ICONS + "private_actors_icons/pv_tax.dds",
+           (("grant", "te_pa_pv_tax_grant_sgui", "te_pa_pv_tax_grant_btn", "te_pa_pv_tax_grant_btn_tt"),
+            ("revoke", "te_pa_pv_tax_revoke_sgui", "te_pa_pv_tax_revoke_btn", "te_pa_pv_tax_revoke_btn_tt")),
+           year_rows=(("funds", True), ("inputs", True))),
+    PvPick("llc", _ICONS + "private_actors_icons/pv_llc.dds",
+           (("grant", "te_pa_pv_llc_grant_sgui", "te_pa_pv_llc_grant_btn", "te_pa_pv_llc_grant_btn_tt"),
+            ("revoke", "te_pa_pv_llc_revoke_sgui", "te_pa_pv_llc_revoke_btn", "te_pa_pv_llc_revoke_btn_tt")),
+           year_rows=(("bold", False), ("again", True), ("retrench", True))),
+    PvPick("ovs", _ICONS + "private_actors_icons/pv_ovs.dds",
+           (("neg", "te_pa_pv_ovs_neg_sgui", "te_pa_pv_ovs_neg_btn", "te_pa_pv_ovs_neg_btn_tt"),
+            ("imp", "te_pa_pv_ovs_imp_sgui", "te_pa_pv_ovs_imp_btn", "te_pa_pv_ovs_imp_btn_tt"),
+            ("lift", "te_pa_pv_ovs_lift_sgui", "te_pa_pv_ovs_lift_btn", "te_pa_pv_ovs_lift_btn_tt")),
+           year_rows=(("expose", True), ("ceil", False), ("money", False)), age_rows=(("ramp", False),)),
+    PvPick("gold", _ICONS + "private_actors_icons/pv_gold.dds",
+           (("neg", "te_pa_pv_gold_neg_sgui", "te_pa_pv_gold_neg_btn", "te_pa_pv_gold_neg_btn_tt"),
+            ("imp", "te_pa_pv_gold_imp_sgui", "te_pa_pv_gold_imp_btn", "te_pa_pv_gold_imp_btn_tt"),
+            ("lift", "te_pa_pv_gold_lift_sgui", "te_pa_pv_gold_lift_btn", "te_pa_pv_gold_lift_btn_tt")),
+           year_rows=(("take", True), ("bold", False))),
+    PvPick("ip", _ICONS + "private_actors_icons/pv_ip.dds",
+           (("neg", "te_pa_pv_ip_neg_sgui", "te_pa_pv_ip_neg_btn", "te_pa_pv_ip_neg_btn_tt"),
+            ("imp", "te_pa_pv_ip_imp_sgui", "te_pa_pv_ip_imp_btn", "te_pa_pv_ip_imp_btn_tt"),
+            ("lift", "te_pa_pv_ip_lift_sgui", "te_pa_pv_ip_lift_btn", "te_pa_pv_ip_lift_btn_tt")),
+           year_rows=(("lab", True), ("research", False), ("ceil_lab", False), ("ceil_cartel", False))),
+    PvPick("levy", _ICONS + "private_actors_icons/pv_levy.dds",
+           (("imp", "te_pa_sa_levy_sgui", "te_pa_sa_levy_btn", "te_pa_sa_levy_btn_tt"),
+            ("lift", "te_pa_sa_lift_sgui", "te_pa_sa_lift_btn", "te_pa_sa_lift_btn_tt")),
+           now_rows=(("now", True),), year_rows=(("take", True),)),
+    PvPick("scr", _ICONS + "private_actors_icons/pv_scr.dds",
+           (("neg", "te_pa_pv_scr_neg_sgui", "te_pa_pv_scr_neg_btn", "te_pa_pv_scr_neg_btn_tt"),
+            ("imp", "te_pa_pv_scr_imp_sgui", "te_pa_pv_scr_imp_btn", "te_pa_pv_scr_imp_btn_tt"),
+            ("lift", "te_pa_pv_scr_lift_sgui", "te_pa_pv_scr_lift_btn", "te_pa_pv_scr_lift_btn_tt")),
+           year_rows=(("look", True), ("ceil", False), ("goal_abroad", False))),
+    PvPick("util", _ICONS + "private_actors_icons/pv_util.dds",
+           (("neg", "te_pa_pv_util_neg_sgui", "te_pa_pv_util_neg_btn", "te_pa_pv_util_neg_btn_tt"),
+            ("imp", "te_pa_pv_util_imp_sgui", "te_pa_pv_util_imp_btn", "te_pa_pv_util_imp_btn_tt"),
+            ("lift", "te_pa_pv_util_lift_sgui", "te_pa_pv_util_lift_btn", "te_pa_pv_util_lift_btn_tt")),
+           year_rows=(("ceil", True), ("goal_dom", False), ("goal_surv", True))),
+    PvPick("lcd", _ICONS + "private_actors_icons/pv_lcd.dds",
+           (("neg", "te_pa_pv_lcd_neg_sgui", "te_pa_pv_lcd_neg_btn", "te_pa_pv_lcd_neg_btn_tt"),
+            ("imp", "te_pa_pv_lcd_imp_sgui", "te_pa_pv_lcd_imp_btn", "te_pa_pv_lcd_imp_btn_tt"),
+            ("lift", "te_pa_pv_lcd_lift_sgui", "te_pa_pv_lcd_lift_btn", "te_pa_pv_lcd_lift_btn_tt")),
+           year_rows=(("town", True), ("strike", False))),
+    PvPick("pol", _ICONS + "private_actors_icons/pv_pol.dds",
+           (("imp", "te_pa_pv_pol_imp_sgui", "te_pa_pv_pol_imp_btn", "te_pa_pv_pol_imp_btn_tt"),
+            ("lift", "te_pa_pv_pol_lift_sgui", "te_pa_pv_pol_lift_btn", "te_pa_pv_pol_lift_btn_tt")),
+           year_rows=(("money", False), ("petition", True), ("goal_law", False))),
+    PvPick("recog", _ICONS + "private_actors_icons/pv_recog.dds",
+           (("grant", "te_pa_osa_recognize_sgui", "te_pa_osa_recognize_btn", "te_pa_osa_recognize_btn_tt"),
+            ("revoke", "te_pa_osa_revoke_sgui", "te_pa_osa_revoke_btn", "te_pa_osa_revoke_btn_tt")),
+           now_rows=(("conn", False),), year_rows=(("mil", False), ("ceil", False), ("stand", False)),
+           favor=("te_pa_osa_recog_fv", "te_pa_osa_v_recog_fv <= te_pa_osa_since_120")),
+    PvPick("pat", _ICONS + "private_actors_icons/pv_pat.dds",
+           (("grant", "te_pa_pv_pat_grant_sgui", "te_pa_pv_pat_grant_btn", "te_pa_pv_pat_grant_btn_tt"),
+            ("revoke", "te_pa_pv_pat_revoke_sgui", "te_pa_pv_pat_revoke_btn", "te_pa_pv_pat_revoke_btn_tt")),
+           year_rows=(("mil", True), ("ceil_open", True), ("ceil_cells", False), ("ceil_arm", False), ("conn", False))),
+    PvPick("media", _ICONS + "private_actors_icons/pv_media.dds",
+           (("grant", "te_pa_pv_media_grant_sgui", "te_pa_pv_media_grant_btn", "te_pa_pv_media_grant_btn_tt"),
+            ("revoke", "te_pa_pv_media_revoke_sgui", "te_pa_pv_media_revoke_btn", "te_pa_pv_media_revoke_btn_tt")),
+           year_rows=(("attract", True), ("stand", False))),
+    PvPick("excl", _ICONS + "private_actors_icons/pv_excl.dds",
+           (("grant", "te_pa_pv_excl_grant_sgui", "te_pa_pv_excl_grant_btn", "te_pa_pv_excl_grant_btn_tt"),
+            ("revoke", "te_pa_pv_excl_revoke_sgui", "te_pa_pv_excl_revoke_btn", "te_pa_pv_excl_revoke_btn_tt")),
+           year_rows=(("ceil", True), ("dues", False), ("mil", False), ("rceil", True), ("rrecog", False))),
+    PvPick("fund", _ICONS + "private_actors_icons/pv_fund.dds",
+           (("grant", "te_pa_pv_fund_grant_sgui", "te_pa_pv_fund_grant_btn", "te_pa_pv_fund_grant_btn_tt"),
+            ("revoke", "te_pa_pv_fund_revoke_sgui", "te_pa_pv_fund_revoke_btn", "te_pa_pv_fund_revoke_btn_tt")),
+           year_rows=(("pay", True), ("mil", False))),
+    PvPick("dep", _ICONS + "private_actors_icons/pv_dep.dds",
+           (("grant", "te_pa_pv_dep_grant_sgui", "te_pa_pv_dep_grant_btn", "te_pa_pv_dep_grant_btn_tt"),
+            ("revoke", "te_pa_pv_dep_revoke_sgui", "te_pa_pv_dep_revoke_btn", "te_pa_pv_dep_revoke_btn_tt")),
+           year_rows=(("arm", True), ("ceil", False), ("immune", False), ("oceil_cells", True), ("oceil_arm", False))),
+    PvPick("adm", _ICONS + "private_actors_icons/pv_adm.dds",
+           (("grant", "te_pa_pv_adm_grant_sgui", "te_pa_pv_adm_grant_btn", "te_pa_pv_adm_grant_btn_tt"),
+            ("revoke", "te_pa_pv_adm_revoke_sgui", "te_pa_pv_adm_revoke_btn", "te_pa_pv_adm_revoke_btn_tt")),
+           year_rows=(("ceil", False), ("conn", False), ("stand", False), ("mil", False))),
+    PvPick("rsv", _ICONS + "private_actors_icons/pv_rsv.dds",
+           (("grant", "te_pa_pv_rsv_grant_sgui", "te_pa_pv_rsv_grant_btn", "te_pa_pv_rsv_grant_btn_tt"),
+            ("revoke", "te_pa_pv_rsv_revoke_sgui", "te_pa_pv_rsv_revoke_btn", "te_pa_pv_rsv_revoke_btn_tt")),
+           year_rows=(("gov", True), ("clout", False), ("wait", False))),
+    PvPick("ovo", _ICONS + "private_actors_icons/pv_ovo.dds",
+           (("neg", "te_pa_pv_ovo_neg_sgui", "te_pa_pv_ovo_neg_btn", "te_pa_pv_ovo_neg_btn_tt"),
+            ("imp", "te_pa_pv_ovo_imp_sgui", "te_pa_pv_ovo_imp_btn", "te_pa_pv_ovo_imp_btn_tt"),
+            ("lift", "te_pa_pv_ovo_lift_sgui", "te_pa_pv_ovo_lift_btn", "te_pa_pv_ovo_lift_btn_tt")),
+           year_rows=(("expose", True), ("ceil", False), ("covert", True)), age_rows=(("ramp", False),)),
+    PvPick("thr", _ICONS + "private_actors_icons/pv_thr.dds",
+           (("imp", "te_pa_pv_thr_imp_sgui", "te_pa_pv_thr_imp_btn", "te_pa_pv_thr_imp_btn_tt"),
+            ("lift", "te_pa_pv_thr_lift_sgui", "te_pa_pv_thr_lift_btn", "te_pa_pv_thr_lift_btn_tt")),
+           year_rows=(("attract", True), ("ceil", False), ("covert", True))),
+    PvPick("pob", _ICONS + "private_actors_icons/pv_pob.dds",
+           (("imp", "te_pa_pv_pob_imp_sgui", "te_pa_pv_pob_imp_btn", "te_pa_pv_pob_imp_btn_tt"),
+            ("lift", "te_pa_pv_pob_lift_sgui", "te_pa_pv_pob_lift_btn", "te_pa_pv_pob_lift_btn_tt")),
+           year_rows=(("gov", True), ("conn", False))),
+    PvPick("asm", _ICONS + "private_actors_icons/pv_asm.dds",
+           (("imp", "te_pa_pv_asm_imp_sgui", "te_pa_pv_asm_imp_btn", "te_pa_pv_asm_imp_btn_tt"),
+            ("lift", "te_pa_pv_asm_lift_sgui", "te_pa_pv_asm_lift_btn", "te_pa_pv_asm_lift_btn_tt")),
+           year_rows=(("street", True), ("arm", True), ("ceil", False))),
+    PvPick("frz", _ICONS + "private_actors_icons/pv_frz.dds",
+           (("imp", "te_pa_pv_frz_imp_sgui", "te_pa_pv_frz_imp_btn", "te_pa_pv_frz_imp_btn_tt"),
+            ("lift", "te_pa_pv_frz_lift_sgui", "te_pa_pv_frz_lift_btn", "te_pa_pv_frz_lift_btn_tt")),
+           year_rows=(("dues", False), ("price", True))),
+    PvPick("inj", _ICONS + "private_actors_icons/pv_inj.dds",
+           (("neg", "te_pa_pv_inj_neg_sgui", "te_pa_pv_inj_neg_btn", "te_pa_pv_inj_neg_btn_tt"),
+            ("imp", "te_pa_pv_inj_imp_sgui", "te_pa_pv_inj_imp_btn", "te_pa_pv_inj_imp_btn_tt"),
+            ("lift", "te_pa_pv_inj_lift_sgui", "te_pa_pv_inj_lift_btn", "te_pa_pv_inj_lift_btn_tt")),
+           year_rows=(("action", True),)),
+    PvPick("neu", _ICONS + "private_actors_icons/pv_neu.dds",
+           (("neg", "te_pa_pv_neu_neg_sgui", "te_pa_pv_neu_neg_btn", "te_pa_pv_neu_neg_btn_tt"),
+            ("imp", "te_pa_pv_neu_imp_sgui", "te_pa_pv_neu_imp_btn", "te_pa_pv_neu_imp_btn_tt"),
+            ("lift", "te_pa_pv_neu_lift_sgui", "te_pa_pv_neu_lift_btn", "te_pa_pv_neu_lift_btn_tt")),
+           year_rows=(("petition", True), ("money", False), ("stand", True))),
+    PvPick("ban", _ICONS + "private_actors_icons/pv_ban.dds",
+           (("imp", "te_pa_osa_ban_sgui", "te_pa_osa_ban_btn", "te_pa_osa_ban_btn_tt"),
+            ("lift", "te_pa_osa_lift_sgui", "te_pa_osa_lift_btn", "te_pa_osa_lift_btn_tt")),
+           now_rows=(("now", True),), year_rows=(("under", True), ("mil", False), ("dues", False)), imp_appr=False),
+    # a bloc's (slice c3a)
+    PvPick("fis", _ICONS + "private_actors_icons/pv_fis.dds",
+           (("grant", "te_rb_pv_fis_grant_sgui", "te_rb_pv_fis_grant_btn", "te_rb_pv_fis_grant_btn_tt"),
+            ("revoke", "te_rb_pv_fis_revoke_sgui", "te_rb_pv_fis_revoke_btn", "te_rb_pv_fis_revoke_btn_tt")),
+           year_rows=(("tax", True), ("aim", False), ("ceil", False))),
+    PvPick("blk", _ICONS + "private_actors_icons/pv_blk.dds",
+           (("grant", "te_rb_pv_blk_grant_sgui", "te_rb_pv_blk_grant_btn", "te_rb_pv_blk_grant_btn_tt"),
+            ("revoke", "te_rb_pv_blk_revoke_sgui", "te_rb_pv_blk_revoke_btn", "te_rb_pv_blk_revoke_btn_tt")),
+           year_rows=(("aim", False), ("ceil", False))),
+    PvPick("rco", _ICONS + "private_actors_icons/pv_rco.dds",
+           (("grant", "te_rb_pv_rco_grant_sgui", "te_rb_pv_rco_grant_btn", "te_rb_pv_rco_grant_btn_tt"),
+            ("revoke", "te_rb_pv_rco_revoke_sgui", "te_rb_pv_rco_revoke_btn", "te_rb_pv_rco_revoke_btn_tt")),
+           year_rows=(("aim", False), ("ceil", False))),
+    PvPick("veto", _ICONS + "private_actors_icons/pv_veto.dds",
+           (("grant", "te_rb_pv_veto_grant_sgui", "te_rb_pv_veto_grant_btn", "te_rb_pv_veto_grant_btn_tt"),
+            ("revoke", "te_rb_pv_veto_revoke_sgui", "te_rb_pv_veto_revoke_btn", "te_rb_pv_veto_revoke_btn_tt")),
+           year_rows=(("aim", False), ("ceil", False), ("lev", True))),
+    PvPick("lpc", _ICONS + "private_actors_icons/pv_lpc.dds",
+           (("grant", "te_rb_pv_lpc_grant_sgui", "te_rb_pv_lpc_grant_btn", "te_rb_pv_lpc_grant_btn_tt"),
+            ("revoke", "te_rb_pv_lpc_revoke_sgui", "te_rb_pv_lpc_revoke_btn", "te_rb_pv_lpc_revoke_btn_tt")),
+           year_rows=(("ceil", False), ("calm", True))),
+    # a bloc's liabilities (slice c3b): imposed only; the imposing costs no group's approval (a bloc has none)
+    PvPick("icp", _ICONS + "private_actors_icons/pv_icp.dds",
+           (("imp", "te_rb_lb_icp_imp_sgui", "te_rb_lb_icp_imp_btn", "te_rb_lb_icp_imp_btn_tt"),
+            ("lift", "te_rb_lb_icp_lift_sgui", "te_rb_lb_icp_lift_btn", "te_rb_lb_icp_lift_btn_tt")),
+           year_rows=(("ceil", False),), imp_appr=False),
+    PvPick("rcl", _ICONS + "private_actors_icons/pv_rcl.dds",
+           (("imp", "te_rb_lb_rcl_imp_sgui", "te_rb_lb_rcl_imp_btn", "te_rb_lb_rcl_imp_btn_tt"),
+            ("lift", "te_rb_lb_rcl_lift_sgui", "te_rb_lb_rcl_lift_btn", "te_rb_lb_rcl_lift_btn_tt")),
+           year_rows=(("tax", True), ("ceil", False)), imp_appr=False),
+    PvPick("cgr", _ICONS + "private_actors_icons/pv_cgr.dds",
+           (("imp", "te_rb_lb_cgr_imp_sgui", "te_rb_lb_cgr_imp_btn", "te_rb_lb_cgr_imp_btn_tt"),
+            ("lift", "te_rb_lb_cgr_lift_sgui", "te_rb_lb_cgr_lift_btn", "te_rb_lb_cgr_lift_btn_tt")),
+           year_rows=(("mr", True), ("lev", True)), imp_appr=False),
+    PvPick("rcv", _ICONS + "private_actors_icons/pv_rcv.dds",
+           (("imp", "te_rb_lb_rcv_imp_sgui", "te_rb_lb_rcv_imp_btn", "te_rb_lb_rcv_imp_btn_tt"),
+            ("lift", "te_rb_lb_rcv_lift_sgui", "te_rb_lb_rcv_lift_btn", "te_rb_lb_rcv_lift_btn_tt")),
+           year_rows=(("hold", True), ("mr", True)), imp_appr=False),
+    # the eight-a-side grants of 2026-12-11
+    PvPick("hrc", _ICONS + "private_actors_icons/pv_hrc.dds",
+           (("grant", "te_rb_pv_hrc_grant_sgui", "te_rb_pv_hrc_grant_btn", "te_rb_pv_hrc_grant_btn_tt"),
+            ("revoke", "te_rb_pv_hrc_revoke_sgui", "te_rb_pv_hrc_revoke_btn", "te_rb_pv_hrc_revoke_btn_tt")),
+           year_rows=(("lobby", True), ("aim", False), ("ceil", False))),
+    PvPick("sez", _ICONS + "private_actors_icons/pv_sez.dds",
+           (("grant", "te_rb_pv_sez_grant_sgui", "te_rb_pv_sez_grant_btn", "te_rb_pv_sez_grant_btn_tt"),
+            ("revoke", "te_rb_pv_sez_revoke_sgui", "te_rb_pv_sez_revoke_btn", "te_rb_pv_sez_revoke_btn_tt")),
+           year_rows=(("build", True), ("aim", False), ("ceil", False))),
+    PvPick("min", _ICONS + "private_actors_icons/pv_min.dds",
+           (("grant", "te_rb_pv_min_grant_sgui", "te_rb_pv_min_grant_btn", "te_rb_pv_min_grant_btn_tt"),
+            ("revoke", "te_rb_pv_min_revoke_sgui", "te_rb_pv_min_revoke_btn", "te_rb_pv_min_revoke_btn_tt")),
+           year_rows=(("coop", True), ("stand", False), ("ceil", False))),
+    PvPick("rap", _ICONS + "private_actors_icons/pv_rap.dds",
+           (("imp", "te_rb_lb_rap_imp_sgui", "te_rb_lb_rap_imp_btn", "te_rb_lb_rap_imp_btn_tt"),
+            ("lift", "te_rb_lb_rap_lift_sgui", "te_rb_lb_rap_lift_btn", "te_rb_lb_rap_lift_btn_tt")),
+           year_rows=(("ceil", False), ("lev", True)), imp_appr=False),
+    PvPick("apg", _ICONS + "private_actors_icons/pv_apg.dds",
+           (("imp", "te_rb_lb_apg_imp_sgui", "te_rb_lb_apg_imp_btn", "te_rb_lb_apg_imp_btn_tt"),
+            ("lift", "te_rb_lb_apg_lift_sgui", "te_rb_lb_apg_lift_btn", "te_rb_lb_apg_lift_btn_tt")),
+           year_rows=(("ceil", False), ("coop", True), ("lev", True)), imp_appr=False),
+    PvPick("gfd", _ICONS + "private_actors_icons/pv_gfd.dds",
+           (("imp", "te_rb_lb_gfd_imp_sgui", "te_rb_lb_gfd_imp_btn", "te_rb_lb_gfd_imp_btn_tt"),
+            ("lift", "te_rb_lb_gfd_lift_sgui", "te_rb_lb_gfd_lift_btn", "te_rb_lb_gfd_lift_btn_tt")),
+           year_rows=(("ceil", False), ("enf", True)), imp_appr=False),
+    PvPick("ufm", _ICONS + "private_actors_icons/pv_ufm.dds",
+           (("imp", "te_rb_lb_ufm_imp_sgui", "te_rb_lb_ufm_imp_btn", "te_rb_lb_ufm_imp_btn_tt"),
+            ("lift", "te_rb_lb_ufm_lift_sgui", "te_rb_lb_ufm_lift_btn", "te_rb_lb_ufm_lift_btn_tt")),
+           year_rows=(("income", True),), imp_appr=False),
+    # a Criminal Network's privileges (Phase 3, step 4a)
+    PvPick("trc", _ICONS + "private_actors_icons/pv_trc.dds",
+           (("grant", "te_crim_pv_trc_grant_sgui", "te_crim_pv_trc_grant_btn", "te_crim_pv_trc_grant_btn_tt"),
+            ("revoke", "te_crim_pv_trc_revoke_sgui", "te_crim_pv_trc_revoke_btn", "te_crim_pv_trc_revoke_btn_tt")),
+           year_rows=(("heat", True), ("turf", True), ("ceil", False))),
+    PvPick("cor", _ICONS + "private_actors_icons/pv_cor.dds",
+           (("grant", "te_crim_pv_cor_grant_sgui", "te_crim_pv_cor_grant_btn", "te_crim_pv_cor_grant_btn_tt"),
+            ("revoke", "te_crim_pv_cor_revoke_sgui", "te_crim_pv_cor_revoke_btn", "te_crim_pv_cor_revoke_btn_tt")),
+           year_rows=(("ceil", False),)),
+    PvPick("inf", _ICONS + "private_actors_icons/pv_inf.dds",
+           (("grant", "te_crim_pv_inf_grant_sgui", "te_crim_pv_inf_grant_btn", "te_crim_pv_inf_grant_btn_tt"),
+            ("revoke", "te_crim_pv_inf_revoke_sgui", "te_crim_pv_inf_revoke_btn", "te_crim_pv_inf_revoke_btn_tt")),
+           now_rows=(("griev", True),), year_rows=(("orgs", True), ("ex", False))),
+    PvPick("mch", _ICONS + "private_actors_icons/pv_mch.dds",
+           (("grant", "te_crim_pv_mch_grant_sgui", "te_crim_pv_mch_grant_btn", "te_crim_pv_mch_grant_btn_tt"),
+            ("revoke", "te_crim_pv_mch_revoke_sgui", "te_crim_pv_mch_revoke_btn", "te_crim_pv_mch_revoke_btn_tt")),
+           year_rows=(("legit", True), ("ceil", False))),
+    PvPick("vic", _ICONS + "private_actors_icons/pv_vic.dds",
+           (("grant", "te_crim_pv_vic_grant_sgui", "te_crim_pv_vic_grant_btn", "te_crim_pv_vic_grant_btn_tt"),
+            ("revoke", "te_crim_pv_vic_revoke_sgui", "te_crim_pv_vic_revoke_btn", "te_crim_pv_vic_revoke_btn_tt")),
+           year_rows=(("heat", False), ("tax", True), ("income", False))),
+    PvPick("len", _ICONS + "private_actors_icons/pv_len.dds",
+           (("grant", "te_crim_pv_len_grant_sgui", "te_crim_pv_len_grant_btn", "te_crim_pv_len_grant_btn_tt"),
+            ("revoke", "te_crim_pv_len_revoke_sgui", "te_crim_pv_len_revoke_btn", "te_crim_pv_len_revoke_btn_tt")),
+           year_rows=(("heat", False), ("ex", False), ("stand", False))),
+    PvPick("mus", _ICONS + "private_actors_icons/pv_mus.dds",
+           (("grant", "te_crim_pv_mus_grant_sgui", "te_crim_pv_mus_grant_btn", "te_crim_pv_mus_grant_btn_tt"),
+            ("revoke", "te_crim_pv_mus_revoke_sgui", "te_crim_pv_mus_revoke_btn", "te_crim_pv_mus_revoke_btn_tt")),
+           year_rows=(("unions", True), ("heat", False), ("income", False))),
+    PvPick("dna", _ICONS + "private_actors_icons/pv_dna.dds",
+           (("grant", "te_crim_pv_dna_grant_sgui", "te_crim_pv_dna_grant_btn", "te_crim_pv_dna_grant_btn_tt"),
+            ("revoke", "te_crim_pv_dna_revoke_sgui", "te_crim_pv_dna_revoke_btn", "te_crim_pv_dna_revoke_btn_tt")),
+           year_rows=(("conn", False), ("ex", False))),
+    # a Criminal Network's liabilities (Phase 3, step 4b)
+    PvPick("stf", _ICONS + "private_actors_icons/pv_stf.dds",
+           (("imp", "te_crim_lb_stf_imp_sgui", "te_crim_lb_stf_imp_btn", "te_crim_lb_stf_imp_btn_tt"),
+            ("lift", "te_crim_lb_stf_lift_sgui", "te_crim_lb_stf_lift_btn", "te_crim_lb_stf_lift_btn_tt")),
+           year_rows=(("ex", False),), imp_appr=False),
+    PvPick("afo", _ICONS + "private_actors_icons/pv_afo.dds",
+           (("imp", "te_crim_lb_afo_imp_sgui", "te_crim_lb_afo_imp_btn", "te_crim_lb_afo_imp_btn_tt"),
+            ("lift", "te_crim_lb_afo_lift_sgui", "te_crim_lb_afo_lift_btn", "te_crim_lb_afo_lift_btn_tt")),
+           year_rows=(("income", True), ("launder", True)), imp_appr=False),
+    PvPick("wit", _ICONS + "private_actors_icons/pv_wit.dds",
+           (("imp", "te_crim_lb_wit_imp_sgui", "te_crim_lb_wit_imp_btn", "te_crim_lb_wit_imp_btn_tt"),
+            ("lift", "te_crim_lb_wit_lift_sgui", "te_crim_lb_wit_lift_btn", "te_crim_lb_wit_lift_btn_tt")),
+           year_rows=(("intim", True), ("pros", True)), imp_appr=False),
+    PvPick("mcr", _ICONS + "private_actors_icons/pv_mcr.dds",
+           (("imp", "te_crim_lb_mcr_imp_sgui", "te_crim_lb_mcr_imp_btn", "te_crim_lb_mcr_imp_btn_tt"),
+            ("lift", "te_crim_lb_mcr_lift_sgui", "te_crim_lb_mcr_lift_btn", "te_crim_lb_mcr_lift_btn_tt")),
+           year_rows=(("ceil", False), ("heat", True), ("turmoil", True)), imp_appr=False),
+    PvPick("aml", _ICONS + "private_actors_icons/pv_aml.dds",
+           (("imp", "te_crim_lb_aml_imp_sgui", "te_crim_lb_aml_imp_btn", "te_crim_lb_aml_imp_btn_tt"),
+            ("lift", "te_crim_lb_aml_lift_sgui", "te_crim_lb_aml_lift_btn", "te_crim_lb_aml_lift_btn_tt")),
+           year_rows=(("ceil", False), ("income", True), ("launder", True)), imp_appr=False),
+    PvPick("cus", _ICONS + "private_actors_icons/pv_cus.dds",
+           (("imp", "te_crim_lb_cus_imp_sgui", "te_crim_lb_cus_imp_btn", "te_crim_lb_cus_imp_btn_tt"),
+            ("lift", "te_crim_lb_cus_lift_sgui", "te_crim_lb_cus_lift_btn", "te_crim_lb_cus_lift_btn_tt")),
+           year_rows=(("ceil", False), ("ports", True)), imp_appr=False),
+    PvPick("csp", _ICONS + "private_actors_icons/pv_csp.dds",
+           (("imp", "te_crim_lb_csp_imp_sgui", "te_crim_lb_csp_imp_btn", "te_crim_lb_csp_imp_btn_tt"),
+            ("lift", "te_crim_lb_csp_lift_sgui", "te_crim_lb_csp_lift_btn", "te_crim_lb_csp_lift_btn_tt")),
+           year_rows=(("pros", True), ("shield", True)), imp_appr=False),
+    PvPick("acc", _ICONS + "private_actors_icons/pv_acc.dds",
+           (("imp", "te_crim_lb_acc_imp_sgui", "te_crim_lb_acc_imp_btn", "te_crim_lb_acc_imp_btn_tt"),
+            ("lift", "te_crim_lb_acc_lift_sgui", "te_crim_lb_acc_lift_btn", "te_crim_lb_acc_lift_btn_tt")),
+           year_rows=(("ceil", False), ("ex", False)), imp_appr=False),
+)
+
+# The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.
+PV_AXES: tuple = ("auth", "bur", "exp", "legit")
+
+# ---------------------------------------------------------------------------
+# The policy-stance table (the systems integration's shared piece 1, 2026-12-11)
+# ---------------------------------------------------------------------------
+# Firms take sides on laws through LAW_TABLE, and organizations Demand laws; many of the government's choices in other
+# systems are not laws (the climate policies, and later nuclear posture, the colonial programmes, banking tools, UN
+# standing votes). Each row here is one such policy: the country-scope trigger that says it is in force, the loc key
+# naming it, and a stance of -2 to +2 for each kind of actor it touches. The stance is summed from the row's terms and
+# clamped, as the law table's is. While the policy is in force in an actor's home country, its stance feeds the
+# actor's standing currencies once a year (te_pa_fv_turn, every kind alike): each point for it earns Favor while Favor
+# is under its resting level, quietly, like the Favored posture's point; each point against it adds Grievance. The
+# points counted are capped (NUMBERS ps_points_cap below), so a country's whole policy suite weighs no more than one
+# standing posture. No events: a reaction is standing policy, not a pulse (the owner's rule).
+#
+# A term picks actors by kind:
+#   ("firm", <FEATURES key>, w)         a firm whose sector has the feature
+#   ("org", <movement type>, w)         an organization of that political movement type
+#   ("archetype", <ORG_ARCHETYPE_N key>, w)  every organization of that archetype
+#   ("ca", <te_pa_ca_type number>, w)   a container actor of that type (2: a regional bloc)
+#   ("flag", <PS_FLAGS key>, w)         an actor a standing reading marks (PS_FLAGS: its kind, its test, its label),
+#                                       for a side that is not a fixed kind (the colonial hooks: a firm based in a
+#                                       colony, an independence organization, both read off te_pa_ce_side)
+# A new system adds rows, not code: gen_private_actors writes the stance values, the yearly totals, the row's fields,
+# the page's hover lines and the system-side tooltip line (te_pa_gen_ps_sys_<id>, which the policy's own tooltip
+# splices in as $te_pa_gen_ps_sys_<id>$; test_pa_policy_stances.py checks each row has its splice).
+
+NUMBERS.update({
+    # Favor a stance point for a policy in force earns a year, while Favor is under its resting level (the Favored
+    # posture's point is 1, so four points of support weigh as much as Favored).
+    "ps_fv_per_point": 0.25,
+    # Grievance a stance point against a policy in force adds a year (Restrained's is 0.2, one every five years, so
+    # four points of opposition weigh as much as Restrained).
+    "ps_griev_per_point": 0.05,
+    # The points of support, and separately of opposition, counted at most.
+    "ps_points_cap": 4,
+    # A UN vote's row (topic): the Favor a point of stance earns when the government votes the actor's way, and the
+    # Grievance a point adds when it votes against it (once, at the vote; a veto counts as against); and the lean the
+    # member's quarterly sum (-1..1) is worth (un_lean_domestic, beside un_lean_interests' 15 to 50 a reason).
+    "un_fv_per_point": 3,
+    "un_griev_per_point": 0.25,
+    "un_lean_scale": 20,
+})
+
+
+@dataclass(frozen=True)
+class PolicyStance:
+    id: str          # short id: te_pa_gen_ps_<id>, te_pa_r_ps_<id>
+    system: str      # the system the policy belongs to (docs, tests)
+    active: str      # country-scope trigger: the policy in force
+    name: str        # loc key naming the policy (the system's own row label)
+    terms: tuple     # (kind, key, weight) as above
+    why: str         # what the signs rest on
+    # loc keys that splice in $te_pa_gen_ps_sys_<id>$, the system side's line (the policy's adopt and repeal hovers)
+    splices: tuple
+    # A policy that runs at a level, not on or off: a script value of the country, 0 to 1, that the stance is
+    # multiplied by while in force (the colonial programmes: their level / 3). Empty: the whole stance.
+    scale: str = ""
+    # A UN vote's row (the UN step): the resolution's topic tag. Such a row has no `active` and no `splices`: it is
+    # never in force, so it adds nothing to the yearly step; its stance moves the actors once, when their country
+    # votes (te_pa_un_vote), feeds the member's lean (un_lean_domestic, from the quarter's AI sum) and is named on
+    # the ballot's hover (te_pa_gen_un_tt_<id>).
+    topic: str = ""
+
+
+# The colonial hooks (the scoping doc's colonial points 1, 2 and 5; the owner's go-ahead, 2026-12-11): an organization
+# whose type's ideologies or leaders approve one of these laws is the imperial side (te_pa_gen_org_imperial)
+CE_IMPERIAL_LAWS: tuple = ("law_colonial_exploitation", "law_colonial_resettlement")
+
+_ENV = "movement_environmental"
+_AW = "movement_anti_war"
+# Who a term names, in the system side's line (te_pa_gen_ps_sys_<id>): a firm feature's and an archetype's and a
+# container type's plural; an organization's reads its movement's name.
+PS_FIRM_LABELS = {"fossil": "fossil-fuel firms", "military": "arms firms"}
+PS_ARCHETYPE_LABELS = {"union": "unions", "vanguard": "vanguards", "national": "national organizations",
+                       "reform": "reform leagues"}
+PS_CA_LABELS = {2: "regional blocs", 3: "criminal networks"}
+# The "flag" terms: (the actor kind the test runs in, the actor-scope test, the plural the system side's line names).
+# Each reads a field the actor's quarter writes, so the stance holds wherever it is read (the turn, the row's sync, the
+# AI's sum) without a saved scope. The colonial hooks' (the scoping doc's colonial points 2 and 3, step 2): the side
+# te_pa_ce_firm_add / te_pa_ce_org_add wrote (1 an independence organization, 3 a colonial firm), and for the
+# Garrison's mixed stance whether an Underground or Armed independence organization stands in the firm's country
+# (te_pa_ce_ind_hid_n, the country's count at its last quarter).
+_CE_THREAT = "owner ?= { has_variable = te_pa_ce_ind_hid_n var:te_pa_ce_ind_hid_n > 0 }"
+PS_FLAGS = {
+    "independence": ("org", "var:te_pa_ce_side ?= 1", "independence organizations"),
+    "colonial_firm": ("firm", "var:te_pa_ce_side ?= 3", "colonial firms"),
+    "colonial_firm_threatened": ("firm", f"var:te_pa_ce_side ?= 3 {_CE_THREAT}",
+                                 "colonial firms while an independence organization is Underground or Armed"),
+    "colonial_firm_safe": ("firm", f"var:te_pa_ce_side ?= 3 NOT = {{ {_CE_THREAT} }}",
+                           "colonial firms while no independence organization is Underground or Armed"),
+}
+POLICY_STANCES: tuple = (
+    PolicyStance("carbon_tax", "global_warming", "gw_policy_carbon_tax_active = yes", "GW_CARBON_TAX_ROW",
+                 (("org", _ENV, 2), ("firm", "fossil", -2)),
+                 "A levy on coal and oil: the movement's first ask, and a direct cost to fossil firms' output.",
+                 splices=("GW_CARBON_TAX_DESC", "GW_REMOVE_CARBON_TAX_DESC")),
+    PolicyStance("renewable_investment", "global_warming", "gw_policy_renewable_investment_active = yes",
+                 "GW_RENEWABLE_INVESTMENT_ROW", (("org", _ENV, 1),),
+                 "Public money for clean power: welcome, but it taxes no polluter.",
+                 splices=("GW_RENEWABLE_INVESTMENT_DESC", "GW_REMOVE_RENEWABLE_INVESTMENT_DESC")),
+    PolicyStance("emission_standards", "global_warming", "gw_policy_emission_standards_active = yes",
+                 "GW_EMISSION_STANDARDS_ROW", (("org", _ENV, 2), ("firm", "fossil", -1)),
+                 "Binding limits on industry: what the movement campaigns for; a compliance cost to fossil firms.",
+                 splices=("GW_EMISSION_STANDARDS_DESC", "GW_REMOVE_EMISSION_STANDARDS_DESC")),
+    PolicyStance("climate_adaptation", "global_warming", "gw_policy_climate_adaptation_active = yes",
+                 "GW_CLIMATE_ADAPTATION_ROW", (("org", _ENV, 1),),
+                 "Resilience spending: sensible, but it treats the symptom.",
+                 splices=("GW_CLIMATE_ADAPTATION_DESC", "GW_REMOVE_CLIMATE_ADAPTATION_DESC")),
+    PolicyStance("reforestation", "global_warming", "gw_policy_reforestation_active = yes",
+                 "GW_REFORESTATION_ROW", (("org", _ENV, 2),),
+                 "Replanting forests: a conservation cause as old as the movement.",
+                 splices=("GW_REFORESTATION_DESC", "GW_REMOVE_REFORESTATION_DESC")),
+    PolicyStance("public_transit", "global_warming", "gw_policy_public_transit_active = yes",
+                 "GW_PUBLIC_TRANSIT_ROW", (("org", _ENV, 1),),
+                 "Fewer cars, cleaner cities: welcome, a modest step.",
+                 splices=("GW_PUBLIC_TRANSIT_DESC", "GW_REMOVE_PUBLIC_TRANSIT_DESC")),
+    PolicyStance("fossil_fuel_divestment", "global_warming", "gw_policy_fossil_fuel_divestment_active = yes",
+                 "GW_FOSSIL_FUEL_DIVESTMENT_ROW", (("org", _ENV, 2), ("firm", "fossil", -2)),
+                 "Capital forced out of coal and oil: the movement's campaign, and fossil firms' financing cut.",
+                 splices=("GW_FOSSIL_FUEL_DIVESTMENT_DESC", "GW_REMOVE_FOSSIL_FUEL_DIVESTMENT_DESC")),
+    PolicyStance("green_building_codes", "global_warming", "gw_policy_green_building_codes_active = yes",
+                 "GW_GREEN_BUILDING_CODES_ROW", (("org", _ENV, 1),),
+                 "Efficient new buildings: welcome, a modest step.",
+                 splices=("GW_GREEN_BUILDING_CODES_DESC", "GW_REMOVE_GREEN_BUILDING_CODES_DESC")),
+    PolicyStance("carbon_removal", "global_warming", "gw_policy_carbon_removal_active = yes",
+                 "GW_CARBON_REMOVAL_ROW", (("org", _ENV, 1),),
+                 "Pulling carbon from the air: welcome, though no substitute for cutting it.",
+                 splices=("GW_CARBON_REMOVAL_DESC", "GW_REMOVE_CARBON_REMOVAL_DESC")),
+    PolicyStance("capture_standard", "global_warming", "gw_policy_capture_standard_active = yes",
+                 "GW_CAPTURE_STANDARD_ROW", (("org", _ENV, 1), ("firm", "fossil", -1)),
+                 "Mandatory capture on every furnace and boiler: a real cut, but it keeps the fuel burning; a "
+                 "running cost on the firms that burn it.",
+                 splices=("GW_CAPTURE_STANDARD_1_DESC", "GW_CAPTURE_STANDARD_2_DESC", "GW_CAPTURE_STANDARD_3_DESC",
+                          "GW_REMOVE_CAPTURE_STANDARD_DESC")),
+    # The tariff is the market leader's to set (gw_runs_fossil_fuel_tariffs), so its stance reads the country's own
+    # choice, not a leader's tariff it is subject to.
+    PolicyStance("fossil_fuel_tariffs", "global_warming", "gw_runs_fossil_fuel_tariffs = yes",
+                 "GW_FOSSIL_FUEL_TARIFFS_ROW", (("org", _ENV, 1), ("firm", "fossil", -1)),
+                 "Dearer coal and oil across the market: the movement approves; fossil firms lose trade.",
+                 splices=("GW_FOSSIL_FUEL_TARIFFS_DESC", "GW_REMOVE_FOSSIL_FUEL_TARIFFS_DESC")),
+    PolicyStance("aerosol_injection", "global_warming", "gw_policy_aerosol_injection_active = yes",
+                 "GW_AEROSOL_INJECTION_ROW", (("org", _ENV, -2),),
+                 "Geoengineering that masks warming while emissions go on: the movement calls it a license to pollute.",
+                 splices=("GW_AEROSOL_INJECTION_DESC", "GW_REMOVE_AEROSOL_INJECTION_DESC")),
+    # The colonial programmes (the scoping doc's colonial points 2 and 3, the owner's go-ahead 2026-12-11), each at
+    # its level / 3 (colonial_<p>_strength): standing policy toward the actors with a stake in the colonies. The
+    # programmes' other two hooks are not stances: the Garrison's Exposure (te_pa_osa_expose_garrison_term) and the
+    # Investment's faster Grievance fade (te_pa_ce_turn), both on independence organizations.
+    PolicyStance("colonial_investment", "colonial_empire", "te_pa_ce_invest_on = yes", "je_colonial_empire_row_invest",
+                 (("flag", "colonial_firm", 2),),
+                 "Public money for roads, ports and offices in the colonies: contracts and a richer market for the "
+                 "firms based there.",
+                 splices=("je_colonial_empire_tt_invest",), scale="colonial_invest_strength"),
+    PolicyStance("colonial_assimilation", "colonial_empire", "te_pa_ce_assim_on = yes",
+                 "je_colonial_empire_row_assimilation", (("flag", "independence", -2),),
+                 "Schools, language and offices made the metropole's: an attack on the people an independence "
+                 "organization speaks for. The firms are neutral.",
+                 splices=("je_colonial_empire_tt_assimilation",), scale="colonial_assim_strength"),
+    PolicyStance("colonial_garrison", "colonial_empire", "te_pa_ce_garrison_on = yes", "je_colonial_empire_row_garrison",
+                 (("flag", "colonial_firm_threatened", 1), ("flag", "colonial_firm_safe", -1),
+                  ("flag", "independence", -1)),
+                 "Troops in the colonies: protection the colonial firms want while an independence organization has "
+                 "gone underground or armed, and martial law, levies and infamy they would rather do without when "
+                 "none has. An independence organization resents the occupation (the owner, 2026-12-11), beside the "
+                 "Exposure it adds.",
+                 splices=("je_colonial_empire_tt_garrison",), scale="colonial_garrison_strength"),
+    # Nuclear weapons (the scoping doc's nukes point 1; the owner, 2026-12-11: arms firms as a funding interest are a
+    # nice-to-have, here as one term since the military feature already names them). The Anti-War Movement's
+    # organization is the restraint side: against a funded programme, against holding warheads at all, most of all
+    # against High Alert; for No First Use, a frozen or capped programme, disarmament and the UN's ban. Each test is a
+    # te_pa_nk_* trigger (te_pa_nk_triggers.txt), all off with the nuclear rule. The ban is the UN resolution that
+    # bears most directly on an actor, so it alone keeps a standing term (the owner, 2026-12-11: a vote otherwise moves
+    # actors once, at the vote).
+    PolicyStance("nuclear_programme", "nuclear", "te_pa_nk_programme_on = yes", "nuclear_weapon_program_funding",
+                 (("org", _AW, -1), ("firm", "military", 1)),
+                 "Money for warheads: the movement's oldest target, and procurement for the arms makers.",
+                 splices=("INCREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING_DESC",
+                          "DECREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING_DESC")),
+    PolicyStance("nuclear_arsenal", "nuclear", "nd_is_armed = yes", "te_pa_nk_row_arsenal", (("org", _AW, -1),),
+                 "Holding the bomb at all: the movement asks for none.",
+                 splices=("nd_home_row_possession_tt",)),
+    PolicyStance("nuclear_high_alert", "nuclear", "te_pa_nk_alert_on = yes", "nd_readiness_mod_3",
+                 (("org", _AW, -2),),
+                 "Forces ready to fire within minutes: the danger of an accident the movement campaigns against.",
+                 splices=("nd_tt_readiness_target_3",)),
+    PolicyStance("nuclear_no_first_use", "nuclear", "te_pa_nk_nfu_on = yes", "te_pa_nk_row_nfu", (("org", _AW, 1),),
+                 "A pledge never to strike first: welcome, though the warheads stay.",
+                 splices=("nd_tt_doctrine_adopted_1",)),
+    PolicyStance("nuclear_freeze", "nuclear", "te_pa_nk_freeze_on = yes", "country_nuclear_program_pause_bool",
+                 (("org", _AW, 2),),
+                 "A programme frozen by treaty or held at a ceiling: what the movement asks of every government.",
+                 splices=("nuclear_program_pause_effects_desc",)),
+    PolicyStance("nuclear_disarmament", "nuclear", "te_pa_nk_disarm_on = yes", "te_pa_nk_row_disarm",
+                 (("org", _AW, 2),),
+                 "Warheads taken apart, or given up for good: the movement's goal reached.",
+                 splices=("nd_taboo_tt_dismantle_start",)),
+    PolicyStance("nuclear_ban", "nuclear", "nd_taboo_is_ban_party = yes", "je_un_conv_name_nuclear_ban",
+                 (("org", _AW, 2),),
+                 "A party to the UN's Treaty on the Prohibition of Nuclear Weapons: the movement's cause made law.",
+                 splices=("je_un_terms_nuclear_ban",)),
+    # The UN votes (the scoping doc's UN points 1 and 2; the owner, 2026-12-11: a vote moves actors once, at the vote).
+    # Each resolution topic an actor kind cares about: how its government votes earns Favor from those for it and
+    # Grievance from those against, and the actors' weighted stance pushes the member's lean (domestic pressure).
+    # Sanctions are firm by firm (their concessions in the target), not a stance, and come with their own hook.
+    *(PolicyStance(f"un_{t}", "un", "", f"te_pa_un_name_{t}", terms, why, splices=(), topic=f"un_topic_{t}")
+      for t, terms, why in (
+          ("ceasefire", (("org", _AW, 2),), "A ceasefire: what the movement asks of every war."),
+          ("arms_embargo", (("org", _AW, 2), ("firm", "military", -1)),
+           "An arms embargo: fewer guns in a war, and lost orders for the arms makers."),
+          ("military_mandate", (("org", _AW, -2), ("firm", "military", 1)),
+           "Authorizing a war: the movement's opposite, and orders for the arms makers."),
+          ("npt", (("org", _AW, 2),), "The Non-Proliferation Treaty: fewer bombs in the world."),
+          ("nuclear_ban", (("org", _AW, 2),), "The ban on nuclear weapons: the movement's cause."),
+          ("physical_protection", (("org", _AW, 1),), "Securing nuclear material: welcome, a modest step."),
+          ("human_rights", (("org", "movement_civil_rights", 2), ("org", "movement_minority_rights", 1)),
+           "A declaration of rights: the civil-rights cause, and protection for minorities."),
+          ("credentials", (("org", "movement_civil_rights", 1),),
+           "Refusing a regime's credentials: a stand for legitimate government."),
+          ("cultural_diversity", (("org", "movement_minority_rights", 2), ("archetype", "national", 1)),
+           "Protecting cultures from a hegemon's pull: the minorities' and the peoples' cause."),
+          ("refugee", (("org", "movement_minority_rights", 1),), "Shelter for refugees: welcome to the rights leagues."),
+          ("referendum", (("archetype", "national", 2),), "A vote on self-determination: what a people's cause asks."),
+          ("decolonization", (("flag", "independence", 2), ("flag", "colonial_firm", -2)),
+           "Ending empire: the independence organizations' cause, and a threat to the colonial firms."),
+          ("climate", (("org", _ENV, 2), ("firm", "fossil", -2)),
+           "A climate accord: the movement's cause, and a cost to coal and oil."),
+      )),
+)

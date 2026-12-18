@@ -190,21 +190,6 @@ te_demog_ms_press = {
 	}
 }
 
-# Birth Limit's one button: off, two children, one child, off.
-te_demog_ms_press_birth_limit = {
-	if = {
-		limit = { NOT = { has_variable = te_dg_ms_birth_limit } }
-		te_demog_ms_start = { M = birth_limit }
-	}
-	else_if = {
-		limit = { NOT = { has_variable = te_dg_ms_birth_limit_one } }
-		te_demog_ms_birth_limit_tighten = yes
-	}
-	else = {
-		te_demog_ms_end = { M = birth_limit }
-	}
-}
-
 # ---- Notices -------------------------------------------------------------------------------------------------------
 # Country: post notice $NOTICE$ (common/messages/te_demog_messages.txt). Only the player sees one.
 te_demog_ms_notice = {
@@ -218,25 +203,6 @@ te_demog_ms_end_notice = {
 }
 
 # ---- Leaving the law (§3.3) -----------------------------------------------------------------------------------------
-# Country (te_demog_ms_law_on_action, the activated law's owner), Full only: a measure the law in force doesn't allow
-# switches off at once, with a notice, and its term resets. Birth Limit comes before the Rural Exemption, which it
-# takes along.
-te_demog_ms_law_check = {
-	if = {
-		limit = { te_demog_effects_run = yes }
-		te_demog_ms_law_check_one = { M = child_allowance }
-		te_demog_ms_law_check_one = { M = family_housing }
-		te_demog_ms_law_check_one = { M = honours }
-		te_demog_ms_law_check_one = { M = restricted_contraception }
-		te_demog_ms_law_check_one = { M = parental_leave }
-		te_demog_ms_law_check_one = { M = free_contraception }
-		te_demog_ms_law_check_one = { M = sex_education }
-		te_demog_ms_law_check_one = { M = later_longer_fewer }
-		te_demog_ms_law_check_one = { M = birth_limit }
-		te_demog_ms_law_check_one = { M = rural_exemption }
-		te_demog_ms_law_check_one = { M = crash_campaign }
-	}
-}
 
 te_demog_ms_law_check_one = {
 	if = {
@@ -283,63 +249,6 @@ te_demog_ms_keep = {
 		else = {
 			te_demog_ms_end_notice = { M = $M$ }
 		}
-	}
-}
-
-# Country, ROOT = the country, at its yearly pulse (te_demog_country_yearly, after its census), Full only: the measures
-# kept and costed, then the AI's choices.
-te_demog_ms_yearly = {
-	if = {
-		limit = { te_demog_effects_run = yes }
-		te_demog_ms_keep_all = yes
-		te_demog_ms_ai_choose = yes
-	}
-}
-
-# Country, monthly (te_demog_country_monthly), Full only: the Crash Campaign ends itself once its five years have run,
-# to the month, and its ten-year bar starts.
-te_demog_ms_monthly = {
-	if = {
-		limit = {
-			has_variable = te_dg_ms_crash_campaign
-			te_demog_effects_run = yes
-			te_demog_ms_term_run = { M = crash_campaign }
-		}
-		te_demog_ms_end = { M = crash_campaign }
-		te_demog_ms_notice = { NOTICE = te_demog_ms_crash_campaign_over }
-	}
-}
-
-# THIS = ROOT = a civil war's winner (te_civil_war_on_won, which reads var:te_cw_rebels_won and scope:te_cw_loser from
-# te_civil_war_resolve_sides), Full only. A revolution that won continues the nation (owner, 2026-09-26): the winner
-# takes the old government's measures from scope:te_cw_loser explicitly, as inh_repair_after_civil_war does, rather than
-# trusting the engine to have copied the variables by this hook; its own value wins where both hold one. Then the
-# measures are back on at once, where the winner's law allows them, and the rest end with a notice; the yearly census
-# does the same. A loyalist winner keeps its own modifiers and needs nothing.
-te_demog_ms_repair_after_civil_war = {
-	if = {
-		limit = { te_demog_effects_run = yes }
-		if = {
-			limit = {
-				has_variable = te_cw_rebels_won
-				var:te_cw_rebels_won = 1
-				exists = scope:te_cw_loser
-			}
-			te_demog_ms_inherit = { NAME = te_dg_ms_child_allowance }
-			te_demog_ms_inherit = { NAME = te_dg_ms_family_housing }
-			te_demog_ms_inherit = { NAME = te_dg_ms_honours }
-			te_demog_ms_inherit = { NAME = te_dg_ms_restricted_contraception }
-			te_demog_ms_inherit = { NAME = te_dg_ms_parental_leave }
-			te_demog_ms_inherit = { NAME = te_dg_ms_free_contraception }
-			te_demog_ms_inherit = { NAME = te_dg_ms_sex_education }
-			te_demog_ms_inherit = { NAME = te_dg_ms_later_longer_fewer }
-			te_demog_ms_inherit = { NAME = te_dg_ms_birth_limit }
-			te_demog_ms_inherit = { NAME = te_dg_ms_rural_exemption }
-			te_demog_ms_inherit = { NAME = te_dg_ms_crash_campaign }
-			te_demog_ms_inherit = { NAME = te_dg_ms_birth_limit_one }
-			te_demog_ms_inherit = { NAME = te_dg_ms_crash_campaign_end }
-		}
-		te_demog_ms_keep_all = yes
 	}
 }
 

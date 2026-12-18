@@ -75,6 +75,8 @@ SPEC_LAWS = {
             "country_production_tech_research_speed_mult": "0.05",
             "country_covert_defense_economic_add": "5",
             "country_intelligence_capacity_add": "1",
+            # Private Actors' privileges: Compulsory IP Licensing's authority (te_pa_pv_modifier_types.txt)
+            "country_pv_ip_cost_mult": "-0.25",
         },
     },
     "law_state_ai_monopoly": {

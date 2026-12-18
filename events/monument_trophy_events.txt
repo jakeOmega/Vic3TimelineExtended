@@ -179,7 +179,25 @@ monument_trophy_events.13 = {
 	}
 
 	immediate = {
-		gm_tr_return_all_from = yes
+		# Country scope (the receiver), from monument_trophy_events.13: Return
+		# Cultural Property, every trophy scope:gm_tr_giver holds whose origin this
+		# country owns.
+		save_scope_as = gm_tr_claiming
+		if = {
+			limit = { has_global_variable_list = gm_trophies }
+			every_in_global_list = {
+				variable = gm_trophies
+				limit = {
+					gm_tr_held_by = { WHO = scope:gm_tr_giver_treaty }
+					gm_tr_claimed_by = { WHO = scope:gm_tr_claiming }
+				}
+				add_to_temporary_list = gm_tr_returning
+			}
+			every_in_list = {
+				list = gm_tr_returning
+				gm_tr_return_home = { RELATIONS = yes }
+			}
+		}
 		gm_tr_finish = yes
 	}
 }

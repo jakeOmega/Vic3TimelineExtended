@@ -1,7 +1,7 @@
 """The roster of culture merges: which cultures merge into which, and how closely.
 
 A merge turns a set of closely related cultures (North and South German) into
-one national culture (docs/superpowers/specs/2026-11-07-culture-merges-design.md).
+one national culture (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md).
 This module is the single source the generator and the dispatch script read.
 
 Conventions
@@ -40,15 +40,29 @@ Conventions
   join only once slavery is banned). See ``Gate``.
 * **Tiers** are numbers: 1 = same language and heritage, 2 = same language
   across heritages (the spec's "1b"), 3 = same language family only (the spec's
-  "tier 2"). A part's tier is **derived** from vanilla's traits (``derive_tier``)
+  "tier 2"), 4 = the same heritage group with no shared language family, opened by
+  Universal Translation (docs/superpowers/specs/2026-12-14-culture-merges-cross-family-design.md).
+  A part's tier is **derived** from vanilla's traits (``derive_tier``)
   unless the roster sets it by hand where history disagrees with the traits.
+* **Peers** (cross-family spec section 8): two merges that share a culture are a lower
+  and a higher one, or declared peers on both sides (``Merge.peers``): then the first
+  merge to join the shared culture keeps it, and neither's result stands in for it.
+* **Threshold** merges (cross-family spec section 7, ``Merge.threshold``) have no core: every roster culture is an
+  optional part, one culture to a part, with a lower merge's result as a part of its own (Latin American lists
+  ``cm_platine`` beside Platinean, Argentine and Uruguayan). The merge starts once the cultures that qualify hold half
+  the roster's homeland population and every pillar (a language, heritage or language family) is met; the cultures
+  that qualify then are its founders, and it is complete once they have all switched. ``Threshold.lead`` supplies what
+  one culture must (religion, graphics, name format), and every part of a threshold merge has the merge's tier.
 
 Hand-set tiers (spec section 3: vanilla's traits sometimes disagree with history):
 * tier 1: Occitan, Walloon (heritage Netherlandish, not Gallic), French (which
   Walloon's heritage would otherwise put at tier 2), Han with Yue, Hakka and Min
   (four vanilla languages, one Han identity), Japanese with Ryukyuan, Kannada
-  (heritage Deccani, not Carnatic), and Mazanderani (Tabari, its own language);
-* tier 3: Catalan, which shares Occitan's language but stays a later join.
+  (heritage Deccani, not Carnatic), Mazanderani (Tabari, its own language), and
+  Mongol with Buryat (its own language in vanilla, often counted a dialect of
+  Mongolian);
+* tier 3: Catalan, which shares Occitan's language but stays a later join;
+* tier 4: Boer in South African (European heritage group, its homeland African).
 """
 
 from __future__ import annotations
@@ -99,6 +113,27 @@ class NewCulture:
 
 
 @dataclass(frozen=True)
+class Threshold:
+    """A threshold merge's shape (cross-family spec section 7): no core, a population threshold and pillars.
+
+    ``lead`` is the roster culture that supplies what one culture must: religion, graphics, name format, seal and
+    assimilation rate (and the minted heritage's group). ``pillars`` are trait keys, each a language
+    (``language_hispanophone``), a heritage (``heritage_congolese``) or a language family (``language_group_romance``):
+    a part belongs to the pillars its traits name (a result part counts as its first culture's traits). Every pillar
+    must be met to start: its qualifying cultures hold a quarter of its homeland population. ``tier`` is every part's,
+    unless the roster sets a part's by hand.
+
+    A **capstone** (cross-family spec section 8) has two peer merges as its pillars, each written ``merge:<key>``: a
+    part belongs to it when it is in that merge's roster or is its result. ``pillar_share`` names the script value a
+    pillar's qualifying cultures must hold: the quarter every threshold merge asks, or the capstone's half."""
+
+    lead: str
+    pillars: tuple[str, ...]
+    tier: int
+    pillar_share: str = "te_cm_th_pillar_share"
+
+
+@dataclass(frozen=True)
 class Merge:
     key: str
     result: str
@@ -108,6 +143,24 @@ class Merge:
     components: tuple[str, ...] = ()
     skip_if_dlc: str | None = None
     gate: Gate | None = None
+    # Paused, with the rest of the system, by the Cross-Family Culture Merges rule as well (cross-family spec section 6):
+    # true exactly for a merge that starts at tier 4. ``validate`` holds the two together.
+    cross_family: bool = False
+    # Merges this one shares a culture with where neither is above the other (cross-family spec section 8): the first to
+    # join the shared culture keeps it, and neither's result stands in for it in the other. Declared on both sides.
+    peers: tuple[str, ...] = ()
+    # A threshold merge (cross-family spec section 7): no core, a roster of optional parts, a population threshold and
+    # pillars. None for a merge with a core.
+    threshold: Threshold | None = None
+    # The tier whose technology and years every part takes where its own tier is higher (cross-family spec section 9.5:
+    # the indigenous merges take tier 4's rules with tier 2's technology, Mass Media, and its 30 years). Acceptance and
+    # the Cross-Family Culture Merges rule stay the part's own tier's. None for every other merge.
+    tech_tier: int | None = None
+
+
+def first_culture(merge: "Merge") -> str:
+    """The culture a merge's result takes its traits from: its first core part, or a threshold merge's lead."""
+    return merge.threshold.lead if merge.threshold is not None else merge.core[0].cultures[0]
 
 
 def _p(*cultures: str, tier: int | None = None, wait_for: tuple[str, ...] = (), gate: Gate | None = None) -> Part:
@@ -225,6 +278,12 @@ GATE_SCHOOLING_STANDARD = Gate(
     GATE_SCHOOLING.clause,
     "The shared standard language spread through the schools, whoever ran them, and through national broadcasts. The "
     "merge begins once the $law_public_schools$ law is in force or our literacy is at least %s." % _LITERACY_BAR)
+# Pan-Asian (cross-family spec section 8): the capstone begins once one of its two peer merges is complete.
+GATE_ASIAN_PEER_COMPLETE = Gate(
+    "te_cm_gate_asian_peer_complete", True,
+    "the $cm_east_asian$ or the $cm_southeast_asian$ merge is complete",
+    "A people spanning East and Southeast Asia could form only once one side had become one. The merge begins once the "
+    "$cm_east_asian$ or the $cm_southeast_asian$ merge is complete.")
 
 
 MERGES: tuple[Merge, ...] = (
@@ -236,6 +295,7 @@ MERGES: tuple[Merge, ...] = (
         core=(_p("north_german"), _p("south_german")),
         optional=(_p("alemannic"), _p("east_german")),
         gate=GATE_FORMED_GERMANY,
+        peers=("swiss",),
     ),
     Merge(
         "italian", "cm_italian", _new("Italian", 40, 140, 90),
@@ -273,7 +333,7 @@ MERGES: tuple[Merge, ...] = (
         gate=GATE_FORMED_CZECHOSLOVAKIA,
     ),
     Merge("hungarian", "hungarian", None, core=(_p("hungarian"), _p("szekely"))),
-    Merge("dutch", "dutch", None, core=(_p("dutch"), _p("flemish"))),
+    Merge("dutch", "dutch", None, core=(_p("dutch"), _p("flemish")), peers=("belgian",)),
     Merge("finnish", "finnish", None, core=(_p("finnish"), _p("karelian"))),
     Merge(
         "french", "french", None,
@@ -286,6 +346,7 @@ MERGES: tuple[Merge, ...] = (
         core=(_p("french", tier=1), _p("occitan", tier=1)),
         optional=(_p("wallonian", tier=1), _p("catalan", tier=3)),
         gate=GATE_SCHOOLING,
+        peers=("belgian",),
     ),
     Merge("british", "british", None, core=(_p("british"), _p("scottish"))),
     Merge(
@@ -305,6 +366,7 @@ MERGES: tuple[Merge, ...] = (
             _p("afro_american", wait_for=("je_acw_equality",)),
         ),
         gate=GATE_SLAVERY_BANNED,
+        peers=("canadian",),
     ),
     Merge(
         "brazilian", "brazilian", None,
@@ -385,11 +447,9 @@ MERGES: tuple[Merge, ...] = (
     Merge(
         "latin", "cm_latin", _new("Latin", 170, 110, 200),
         core=(_p("french"), _p("cm_italian"), _p("spanish"), _p("portuguese")),
-        # cm_platine stands for Platinean, Argentine and Uruguayan once the Platine merge has switched them
-        # (spec section 3); a culture fills one slot, so it sits in the first of the three.
-        optional=(
-            _p("romanian"), _p("platinean", "cm_platine"), _p("argentine"), _p("uruguayan"), _p("chilean"),
-        ),
+        # Latin is Europe's Romance cultures and Romanian: the Americas' go through Latin American (cross-family spec
+        # section 9.3, Q8), which took Platinean (with cm_platine), Argentine, Uruguayan and Chilean from here.
+        optional=(_p("romanian"),),
         components=("french", "italian"),
     ),
     Merge(
@@ -415,6 +475,381 @@ MERGES: tuple[Merge, ...] = (
         core=(_p("swahili"), _p("nyamwezi"), _p("sukuma")),
         optional=(_p("yao"), _p("makua"), _p("lacustrine_bantu"), _p("kikuyu")),
         gate=GATE_SCHOOLING_STANDARD,
+    ),
+    # New merges go at the end: a merge's 1-based place in this tuple is the index te_cm_in_<c> stores in a save.
+    # Two revival merges for challenge runs (cross-family spec section 9.4). Pan-Mongol is the Pan-Mongolist programme of
+    # 1911: Buryat's homeland is Russia's, so Mongolia starts it only once its sphere holds Buryatia. Buryat is its own
+    # language in vanilla (tier 3 by its traits) and is set to tier 1 by hand, as Mazanderani is, since it is often
+    # counted a dialect of Mongolian. Polynesian, Hawaiian and Maori share a language and a heritage.
+    Merge(
+        "mongol", "mongol", None,
+        core=(_p("mongol", tier=1), _p("buryat", tier=1)),
+        optional=(_p("kalmyk"),),
+    ),
+    Merge(
+        "polynesian", "polynesian", None,
+        core=(_p("polynesian"), _p("hawaiian")),
+        optional=(_p("maori"),),
+    ),
+    # Tier 4, core and optional (cross-family spec section 9.2): merges across language families inside one heritage
+    # group, opened by Universal Translation.
+    Merge(
+        "canadian", "cm_canadian", _new("Canadian", 200, 30, 45),
+        core=(_p("anglo_canadian"), _p("franco_canadian")),
+        cross_family=True,
+        peers=("anglophone",),
+    ),
+    Merge(
+        "belgian", "cm_belgian", _new("Belgian", 230, 190, 20),
+        # Flemish is a core culture of Dutch and Wallonian an optional one of French: whichever merge joins it first
+        # keeps it (peers), and Dutch then ends with its core gone (te_cmg_dutch_core_left).
+        core=(_p("flemish"), _p("wallonian")),
+        cross_family=True,
+        peers=("dutch", "french"),
+    ),
+    Merge(
+        "swiss", "cm_swiss", _new("Swiss", 230, 70, 90),
+        # Both carry vanilla's Helvetic tradition, so the result does (R13).
+        core=(_p("alemannic"), _p("francoprovencal")),
+        cross_family=True,
+        peers=("german",),
+    ),
+    Merge(
+        "south_african", "cm_south_african", _new("South African", 0, 122, 77),
+        # Zulu's slot takes the Greater Nguni result, as Anglophone's Yankee slot takes American's; Xhosa and Nguni are
+        # optional, since once Greater Nguni has switched them only its result is left. Boer is set to tier 4 by hand
+        # (European heritage group): its gate, a Boer-led country fully accepting Black South Africans, is the
+        # post-apartheid settlement itself.
+        core=(_p("zulu", "cm_nguni"), _p("sotho"), _p("tswana"), _p("boer", tier=4)),
+        optional=(_p("xhosa"), _p("nguni"), _p("griqua"), _p("khoisan")),
+        cross_family=True,
+        peers=("pan_bantu",),
+    ),
+    # Tier 3 (cross-family spec section 9.3): the Indo-Aryan peoples of India around Hindustani, a new culture rather
+    # than Hindustani absorbing the rest (after the Bengali Language Movement and the anti-Hindi agitations, that would
+    # read as Hindi imposition). Bengali, Panjabi and Sindhi are optional: partition puts most of their people outside
+    # India, so as core cultures they would hold up a post-partition India, as Walloon held up France.
+    Merge(
+        "indic", "cm_indic", _new("Indic", 250, 120, 0),
+        core=(_p("hindustani"), _p("bihari"), _p("marathi"), _p("gujarati"), _p("rajput"), _p("oriya")),
+        optional=(
+            _p("bengali"), _p("panjabi"), _p("sindi"), _p("assamese"), _p("kashmiri"), _p("kho"), _p("nepali"),
+            _p("pahari"), _p("sinhala"), _p("deccani"), _p("pathan"),
+        ),
+        components=("hindustani",),
+    ),
+    # Tier 3 threshold merges (cross-family spec sections 7 and 9.3): no core, one part per roster culture, a lower
+    # merge's result a part of its own. Latin American is the Latin American settler heritage, 15 Hispanophone and 5
+    # Lusophone cultures, with the Platine, Andean and Gran Colombian results and Brazilian (an absorb result, already a
+    # roster culture); its pillars are the two languages. Mexican leads: the largest Hispanophone people.
+    Merge(
+        "latin_american", "cm_latin_american", _new("Latin American", 200, 60, 60),
+        core=(),
+        optional=(
+            _p("mexican"), _p("central_american"), _p("caribeno"), _p("colombian"), _p("venezuelan"), _p("ecuadorian"),
+            _p("north_andean"), _p("south_andean"), _p("peruvian"), _p("bolivian"), _p("chilean"), _p("platinean"),
+            _p("argentine"), _p("uruguayan"), _p("paraguayan"),
+            _p("brazilian"), _p("nordestino"), _p("paulista"), _p("amazonic"), _p("sulista"),
+            _p("cm_platine"), _p("cm_andean"), _p("cm_gran_colombian"),
+        ),
+        threshold=Threshold("mexican", ("language_hispanophone", "language_lusophone"), 3),
+    ),
+    # Every culture speaking a Bantu language: four Bantu heritages as pillars, and Tiv and Fang (Guinean heritage)
+    # besides. The East African and Greater Nguni results are parts of their own. Peer of South African, which shares the
+    # Nguni cultures, Sotho and Tswana. Bakongo leads: the old kingdom at the centre of the Bantu world.
+    Merge(
+        "pan_bantu", "cm_pan_bantu", _new("Pan-Bantu", 135, 85, 10),
+        core=(),
+        optional=(
+            _p("bakongo"), _p("luba"), _p("lunda"), _p("mongo"), _p("equatorial_bantu"), _p("fluvian_bantu"),
+            _p("swahili"), _p("nyamwezi"), _p("sukuma"), _p("baganda"), _p("kikuyu"), _p("ruanda"), _p("rundi"),
+            _p("lacustrine_bantu"), _p("chewa"), _p("lomwe"), _p("makua"), _p("yao"),
+            _p("nguni"), _p("zulu"), _p("xhosa"), _p("sotho"), _p("tswana"), _p("shona"), _p("sena"), _p("tonga"),
+            _p("herero"), _p("ovimbundu"), _p("kavango_bantu"),
+            _p("tiv"), _p("fang"),
+            _p("cm_east_african"), _p("cm_nguni"),
+        ),
+        threshold=Threshold(
+            "bakongo", ("heritage_congolese", "heritage_eastern_bantu", "heritage_southern_bantu", "heritage_southwest_bantu"), 3),
+        peers=("south_african", "west_african"),
+    ),
+    # Tier 4 threshold merges (cross-family spec sections 6, 7 and 9.1): one part per roster culture, a lower merge's
+    # result a part of its own, pillars that are language families, and a part outside the lead's heritage group set to
+    # tier 4 by hand, each with its reason. Every one makes a language in a family of its own.
+    # European: the European heritage group without its settler heritages, Australian (both through Anglophone, a part
+    # here and of Pan-American), Boer, and the four Pan-Turkic cultures of European heritage, which go with Middle
+    # Eastern. French leads: the founding language of the European institutions. Peer of Middle Eastern (Armenian) and
+    # of Pan-American (the Anglophone result).
+    Merge(
+        "european", "cm_european", _new("European", 30, 60, 170),
+        core=(),
+        optional=(
+            # Romance
+            _p("french"), _p("occitan"), _p("francoprovencal"), _p("wallonian"), _p("catalan"), _p("spanish"),
+            _p("portuguese"), _p("galician"), _p("aragonese"), _p("asturleonese"), _p("iberian"), _p("north_italian"),
+            _p("south_italian"), _p("corsican"), _p("romanian"),
+            # Germanic
+            _p("north_german"), _p("south_german"), _p("east_german"), _p("alemannic"), _p("dutch"), _p("flemish"),
+            _p("british"), _p("scottish"), _p("danish"), _p("swedish"), _p("norwegian"), _p("icelandic"), _p("ashkenazi"),
+            # Slavic
+            _p("russian"), _p("ukrainian"), _p("byelorussian"), _p("polish"), _p("czech"), _p("slovak"), _p("sorb"),
+            _p("serb"), _p("croat"), _p("bosniak"), _p("slovene"), _p("bulgarian"),
+            # Uralic, Celtic, Baltic, the Caucasus and the rest
+            _p("finnish"), _p("karelian"), _p("estonian"), _p("hungarian"), _p("szekely"), _p("sami"), _p("mari"),
+            _p("mordvin"), _p("udmurt"),
+            _p("irish"), _p("welsh"), _p("scottish_gaelic"), _p("breton"),
+            _p("latvian"), _p("lithuanian"),
+            _p("georgian"), _p("armenian"), _p("ossetian"), _p("dagestani"), _p("chechen"), _p("abkhazian"),
+            _p("circassian"),
+            _p("albanian"), _p("greek"), _p("maltese"), _p("basque"), _p("chuvash"),
+            # Lower results
+            _p("cm_german"), _p("cm_italian"), _p("cm_latin"), _p("cm_scandinavian"), _p("cm_east_slavic"),
+            _p("cm_czechoslovak"), _p("cm_yugoslav"), _p("cm_pan_slavic"), _p("cm_anglophone"), _p("cm_belgian"),
+            _p("cm_swiss"),
+        ),
+        threshold=Threshold("french", ("language_group_romance", "language_group_germanic", "language_group_slavic"), 4),
+        cross_family=True,
+        peers=("middle_eastern", "pan_american"),
+    ),
+    # Indian: the South Asian heritage group, with Pathan (Iranian heritage, an Indo-Aryan language, its homeland in
+    # India) and the three Tibeto-Burman peoples of India's northeast (Southeast Asian heritage) by hand. Hindustani
+    # leads. Peer of Southeast Asian (Manipuri, Lushai, Naga).
+    Merge(
+        "indian", "cm_indian", _new("Indian", 250, 200, 120),
+        core=(),
+        optional=(
+            _p("hindustani"), _p("avadhi"), _p("bundeli"), _p("chhattisgarhi"), _p("bageli"), _p("bihari"),
+            _p("bengali"), _p("oriya"), _p("assamese"), _p("marathi"), _p("deccani"), _p("gujarati"), _p("rajput"),
+            _p("panjabi"), _p("sindi"), _p("kashmiri"), _p("kho"), _p("nepali"), _p("pahari"), _p("sinhala"),
+            _p("pathan", tier=4),  # Iranian heritage; Hindustani-speaking, its homeland in India
+            _p("tamil"), _p("telegu"), _p("kannada"), _p("malayalam"), _p("gondi"),
+            # Southeast Asian heritage, homelands in India's northeast
+            _p("manipuri", tier=4), _p("lushai", tier=4), _p("naga", tier=4),
+            _p("cm_indic"), _p("cm_dravidian"),
+        ),
+        threshold=Threshold("hindustani", ("language_group_indo_aryan", "language_group_dravidian"), 4),
+        cross_family=True,
+        peers=("southeast_asian", "pan_asian"),
+    ),
+    # Middle Eastern: the Middle Eastern and Central Asian heritage groups without Pathan, with Armenian (the
+    # Persianate tradition), Sudanese and Haratin (Arabic-speaking, already in the Arab merge) and the four Pan-Turkic
+    # cultures of European heritage. The Central Asian peoples are set to tier 4 too: another heritage group, though
+    # Turkic and Iranic as two of the pillars. Mashriqi leads: Baghdad's House of Wisdom, the translation movement this
+    # merge's technology recalls. Peer of European (Armenian).
+    Merge(
+        "middle_eastern", "cm_middle_eastern", _new("Middle Eastern", 0, 100, 60),
+        core=(),
+        optional=(
+            # Semitic
+            _p("mashriqi"), _p("misri"), _p("maghrebi"), _p("bedouin"), _p("yemenite"), _p("bidan"), _p("assyrian"),
+            _p("sudanese", tier=4), _p("haratin", tier=4),  # Afro-Arab heritage, Arabic-speaking, in the Arab merge
+            # Iranic
+            _p("persian"), _p("luri"), _p("kurdish"), _p("baluchi"), _p("mazanderani"), _p("pashtun"), _p("tajik"),
+            _p("hazara", tier=4),  # Central Asian heritage group
+            # Turkic
+            _p("turkish"), _p("azerbaijani"),
+            _p("turkmen", tier=4), _p("uzbek", tier=4), _p("kazak", tier=4), _p("kirgiz", tier=4),
+            _p("uighur", tier=4),  # Central Asian heritage group
+            # European heritage, in the Pan-Turkic merge
+            _p("tatar", tier=4), _p("bashkir", tier=4), _p("crimean_tatar", tier=4), _p("caucasian_turk", tier=4),
+            # The rest
+            _p("berber"), _p("tuareg"), _p("sephardic"),
+            _p("armenian", tier=4),  # European heritage; the Persianate tradition
+            # Lower results
+            _p("cm_arab"), _p("cm_oghuz_turkic"), _p("cm_pan_turkic"),
+        ),
+        threshold=Threshold("mashriqi", ("language_group_semitic", "language_group_iranic", "language_group_turkic"), 4),
+        cross_family=True,
+        peers=("european",),
+    ),
+    # Ethiopian (the Horn of Africa): the Abyssinian heritage and Somali, Semitic and Kushitic. Amhara leads.
+    Merge(
+        "ethiopian", "cm_ethiopian", _new("Ethiopian", 80, 30, 90),
+        core=(),
+        optional=(
+            _p("amhara"), _p("tigray"), _p("oromo"), _p("afar"), _p("sidama"), _p("beja"), _p("somali"),
+        ),
+        threshold=Threshold("amhara", ("language_group_semitic", "language_group_kushitic"), 4),
+        cross_family=True,
+    ),
+    # Pan-American: the Latin American and North American settler heritages, with the five Afro-American cultures
+    # (African diaspora heritage) by hand, and the results of the American merges, Anglophone among them. Yankee leads.
+    # Peer of European (the Anglophone result, whose homelands span the Atlantic).
+    Merge(
+        "pan_american", "cm_pan_american", _new("Pan-American", 120, 30, 150),
+        core=(),
+        optional=(
+            # Germanic
+            _p("yankee"), _p("dixie"), _p("anglo_canadian"),
+            # Romance
+            _p("franco_canadian"), _p("cajun"), _p("mexican"), _p("central_american"), _p("caribeno"), _p("colombian"),
+            _p("venezuelan"), _p("ecuadorian"), _p("north_andean"), _p("south_andean"), _p("peruvian"), _p("bolivian"),
+            _p("chilean"), _p("platinean"), _p("argentine"), _p("uruguayan"), _p("paraguayan"), _p("brazilian"),
+            _p("nordestino"), _p("paulista"), _p("amazonic"), _p("sulista"),
+            # African diaspora heritage: the Americas are their homeland
+            _p("afro_american", tier=4), _p("afro_caribbean", tier=4), _p("afro_caribeno", tier=4),
+            _p("afro_brazilian", tier=4), _p("afro_antillean", tier=4),
+            # Lower results
+            _p("cm_american"), _p("cm_anglophone"), _p("cm_canadian"), _p("cm_platine"), _p("cm_andean"),
+            _p("cm_gran_colombian"), _p("cm_latin_american"),
+        ),
+        threshold=Threshold("yankee", ("language_group_germanic", "language_group_romance"), 4),
+        cross_family=True,
+        peers=("european",),
+    ),
+    # East Asian: the Sinitic, Japonic and Koreanic peoples, Miao and Yi, with Vietnamese, Zhuang and Manchu (the
+    # Sinosphere tradition) by hand. Tibetan is left out (spec section 10, Q9). Han leads. Peer of Southeast Asian
+    # (Vietnamese, Zhuang).
+    Merge(
+        "east_asian", "cm_east_asian", _new("East Asian", 230, 0, 110),
+        core=(),
+        optional=(
+            _p("han"), _p("yue"), _p("min"), _p("hakka"), _p("japanese"), _p("ryukyuan"), _p("korean"), _p("miao"),
+            _p("yi"),
+            # The Sinosphere tradition: another heritage group
+            _p("vietnamese", tier=4), _p("zhuang", tier=4), _p("manchu", tier=4),
+        ),
+        threshold=Threshold("han", ("language_group_sinitic", "language_group_japonic", "language_group_koreanic"), 4),
+        cross_family=True,
+        peers=("southeast_asian",),
+    ),
+    # Southeast Asian: the Southeast Asian heritage group, Austronesian, Daic and Austroasiatic (and Tibeto-Burman, and
+    # the two Hispanophone Filipino cultures). Javan leads: Indonesia, the largest people. Peer of East Asian
+    # (Vietnamese, Zhuang) and Indian (Manipuri, Lushai, Naga).
+    Merge(
+        "southeast_asian", "cm_southeast_asian", _new("Southeast Asian", 30, 150, 150),
+        core=(),
+        optional=(
+            # Austronesian
+            _p("javan"), _p("malay"), _p("sumatran"), _p("bornean"), _p("balinese"), _p("batak"), _p("dayak"),
+            _p("moluccan"), _p("champa"), _p("filipino"), _p("tagalog"), _p("visayan"), _p("ilocano"), _p("moro"),
+            _p("lumad"),
+            # Daic
+            _p("thai"), _p("lao"), _p("shan"), _p("zhuang"),
+            # Austroasiatic
+            _p("vietnamese"), _p("khmer"), _p("mon"), _p("khmu"),
+            # Tibeto-Burman
+            _p("burmese"), _p("karen"), _p("kachin"), _p("manipuri"), _p("lushai"), _p("naga"),
+            # Hispanophone
+            _p("filipino_hispanophone"), _p("filipino_mestizo"),
+            # Lower results
+            _p("cm_indonesian"), _p("cm_pan_malay"),
+        ),
+        threshold=Threshold("javan", ("language_group_austronesian", "language_group_daic", "language_group_austroasiatic"), 4),
+        cross_family=True,
+        peers=("east_asian", "indian"),
+    ),
+    # West African: the Guinean and Sahelian heritages. Hausa leads: the Sahel's trade language. Peer of Pan-Bantu
+    # (Tiv, Fang).
+    Merge(
+        "west_african", "cm_west_african", _new("West African", 170, 120, 0),
+        core=(),
+        optional=(
+            # Volta-Niger
+            _p("yoruba"), _p("ibo"), _p("edo"), _p("ewe"), _p("fon"),
+            # Mande
+            _p("mande"), _p("bambara"), _p("dyula"),
+            # Chadic
+            _p("hausa"),
+            # The rest
+            _p("akan"), _p("kru"), _p("bassa"), _p("mossi"), _p("fulbe"), _p("wolof"), _p("senufo"), _p("songhai"),
+            _p("kanuri"), _p("teda"), _p("baguirmi"), _p("sara"), _p("ibibio"), _p("kissi"), _p("tiv"), _p("fang"),
+        ),
+        threshold=Threshold("hausa", ("language_group_volta_niger", "language_group_mande", "language_group_chadic"), 4),
+        cross_family=True,
+        peers=("pan_bantu",),
+    ),
+    # The indigenous merges (cross-family spec section 9.5): tier 4's rules with tier 2's technology and years
+    # (tech_tier=2), since their shared identities formed in the 20th century through a colonial common language and
+    # shared struggle, not through translation. Only a country with one of their cultures as a primary culture starts
+    # one, so never a settler state. Every culture shares the lead's heritage group, so none is set by hand.
+    # Native American: the nine North American heritages. Algonquian leads: the language family of Tecumseh's
+    # confederacy, which the pillars follow (Algic, Siouan, Iroquoian). Metis (a Romance language, Subarctic heritage)
+    # is in by heritage.
+    Merge(
+        "native_american", "cm_native_american", _new("Native American", 190, 80, 30),
+        core=(),
+        optional=(
+            # Algic
+            _p("algonquian"), _p("cree"),
+            # Siouan
+            _p("siouan"), _p("dakota"),
+            # Iroquoian
+            _p("iroquoian"), _p("cherokee"),
+            # The rest
+            _p("muskogean"), _p("caddoan"), _p("comanche"), _p("apache"), _p("navajo"), _p("pueblo"), _p("oodham"),
+            _p("paiute"), _p("nez_perce"), _p("salish"), _p("hokan"), _p("athabaskan"), _p("inuit"), _p("metis"),
+        ),
+        threshold=Threshold("algonquian", ("language_group_algic", "language_group_siouan", "language_group_iroquoian"), 4),
+        cross_family=True,
+        tech_tier=2,
+    ),
+    # Mesoamerican: the Mesoamerican heritage, Uto-Aztecan, Mayan and Oto-Manguean. Nahua leads. The Pan-Maya movement
+    # is the nearest modern parallel.
+    Merge(
+        "mesoamerican", "cm_mesoamerican", _new("Mesoamerican", 150, 200, 80),
+        core=(),
+        optional=(_p("nahua"), _p("mayan"), _p("zapotec"), _p("mixtec"), _p("tarascan")),
+        threshold=Threshold("nahua", ("language_group_uto_aztecan", "language_group_mayan", "language_group_oto_manguean"), 4),
+        cross_family=True,
+        tech_tier=2,
+    ),
+    # Native South American: the Andean, Amazonian, Atlantic, Guarani, Patagonian and Caribbean heritages, Quechuan and
+    # Tupian (the designer's pillars). Quechua leads.
+    Merge(
+        "native_south_american", "cm_native_south_american", _new("Native South American", 140, 60, 20),
+        core=(),
+        optional=(
+            _p("quechua"), _p("aimara"), _p("muisca"), _p("amazonian"), _p("tupinamba"), _p("guarani"),
+            _p("patagonian"), _p("guajiro"), _p("miskito"), _p("cariban"),
+        ),
+        threshold=Threshold("quechua", ("language_group_quechuan", "language_group_tupian"), 4),
+        cross_family=True,
+        tech_tier=2,
+    ),
+    # Siberian: the Siberian heritage, Turkic and Tungusic. Yakut leads. Russia cannot start it, since no Siberian
+    # culture is a Russian primary culture; the nearest modern parallel is the association of the small-numbered
+    # indigenous peoples of the North (1990).
+    Merge(
+        "siberian", "cm_siberian", _new("Siberian", 60, 200, 230),
+        core=(),
+        optional=(_p("yakut"), _p("tuvan"), _p("evenki"), _p("chukchi"), _p("ugrian")),
+        threshold=Threshold("yakut", ("language_group_turkic", "language_group_tungusic"), 4),
+        cross_family=True,
+        tech_tier=2,
+    ),
+    # Pan-Asian, the capstone (cross-family spec section 8): East Asian and Southeast Asian are its two pillars
+    # (Threshold pillars "merge:<key>"), each met when the cultures of that merge's roster and its result that qualify
+    # hold half its homeland population (te_cm_th_capstone_pillar_share), and it waits until one of the two is complete
+    # (the milestone gate). While the other runs, its cultures are taken and the capstone waits. Han leads; every
+    # culture outside the East Asian heritage group is tier 4 by hand (Southeast Asian heritage, and Manchu). Chains
+    # reach depth four here (Javan, Indonesian, Pan-Malay, Southeast Asian, Pan-Asian). Peer of Indian (Manipuri,
+    # Lushai, Naga, through Southeast Asian's roster).
+    Merge(
+        "pan_asian", "cm_pan_asian", _new("Pan-Asian", 200, 60, 200),
+        core=(),
+        optional=(
+            # East Asian
+            _p("han"), _p("yue"), _p("min"), _p("hakka"), _p("japanese"), _p("ryukyuan"), _p("korean"), _p("miao"),
+            _p("yi"),
+            _p("vietnamese", tier=4), _p("zhuang", tier=4), _p("manchu", tier=4),
+            # Southeast Asian
+            _p("javan", tier=4), _p("malay", tier=4), _p("sumatran", tier=4), _p("bornean", tier=4),
+            _p("balinese", tier=4), _p("batak", tier=4), _p("dayak", tier=4), _p("moluccan", tier=4),
+            _p("champa", tier=4), _p("filipino", tier=4), _p("tagalog", tier=4), _p("visayan", tier=4),
+            _p("ilocano", tier=4), _p("moro", tier=4), _p("lumad", tier=4), _p("thai", tier=4), _p("lao", tier=4),
+            _p("shan", tier=4), _p("khmer", tier=4), _p("mon", tier=4), _p("khmu", tier=4), _p("burmese", tier=4),
+            _p("karen", tier=4), _p("kachin", tier=4), _p("manipuri", tier=4), _p("lushai", tier=4),
+            _p("naga", tier=4), _p("filipino_hispanophone", tier=4), _p("filipino_mestizo", tier=4),
+            # Lower results
+            _p("cm_indonesian", tier=4), _p("cm_pan_malay", tier=4), _p("cm_east_asian"),
+            _p("cm_southeast_asian", tier=4),
+        ),
+        gate=GATE_ASIAN_PEER_COMPLETE,
+        threshold=Threshold("han", ("merge:east_asian", "merge:southeast_asian"), 4,
+                            pillar_share="te_cm_th_capstone_pillar_share"),
+        cross_family=True,
+        peers=("indian",),
     ),
 )
 
@@ -512,7 +947,7 @@ def culture_traits(culture, cultures, merges, depth=0):
     if depth < _MAX_RESULT_CHAIN:
         for m in merges:
             if m.new is not None and m.result == culture:
-                return culture_traits(m.core[0].cultures[0], cultures, merges, depth + 1)
+                return culture_traits(first_culture(m), cultures, merges, depth + 1)
     return None
 
 
@@ -543,21 +978,28 @@ def derive_tier(merge: Merge, culture: str, cultures: dict, merges: tuple[Merge,
 
     * 1: shares a language with a core part that also shares its heritage;
     * 2: shares a language, but no such core part has its heritage;
-    * 3: shares only a language group.
+    * 3: shares only a language group;
+    * 4: shares no language group, but the heritage group of a core part
+      (cross-family spec section 6).
 
-    Raises ValueError for a culture outside the merge, or one sharing no
-    language group with any core part (``validate`` reports the latter).
+    Raises ValueError for a culture outside the merge, or one sharing neither
+    with any core part (``validate`` reports the latter).
     """
     merges = MERGES if merges is None else merges
     slot = _slot_of(merge, culture)
     if slot.tier is not None:
         return slot.tier
+    if merge.threshold is not None:
+        # Every part of a threshold merge has the merge's tier (cross-family spec section 7): its cultures qualify on
+        # one rule, as one roster, and a part's closeness to some other part means nothing without a core.
+        return merge.threshold.tier
     refs = [c for p in merge.core if p is not slot for c in p.cultures]
     mine = culture_traits(culture, cultures, merges)
     if mine is None:
         raise ValueError("%s: no traits for %s" % (merge.key, culture))
     heritage, language = mine
     group = trait_group(language, cultures)
+    heritage_group = trait_group(heritage, cultures)
     tier = None
     for ref in refs:
         theirs = culture_traits(ref, cultures, merges)
@@ -567,11 +1009,26 @@ def derive_tier(merge: Merge, culture: str, cultures: dict, merges: tuple[Merge,
             if theirs[0] == heritage:
                 return 1
             tier = 2
-        elif tier is None and group is not None and trait_group(theirs[1], cultures) == group:
+        elif (tier is None or tier > 3) and group is not None and trait_group(theirs[1], cultures) == group:
             tier = 3
+        elif tier is None and heritage_group is not None and trait_group(theirs[0], cultures) == heritage_group:
+            tier = 4
     if tier is None:
-        raise ValueError("%s: %s shares no language group with the core parts" % (merge.key, culture))
+        raise ValueError("%s: %s shares no language group or heritage group with the core parts" % (merge.key, culture))
     return tier
+
+
+def pillars_of(culture: str, cultures: dict, merges: tuple[Merge, ...] | None = None) -> set[str]:
+    """The trait keys a culture can stand for as a threshold merge's pillar: its language, its heritage and its
+    language family (a result counts as its first culture, ``culture_traits``)."""
+    merges = MERGES if merges is None else merges
+    traits = culture_traits(culture, cultures, merges)
+    if traits is None:
+        return set()
+    heritage, language = traits
+    peers = {"merge:%s" % m.key for m in merges
+             if m.result == culture or any(culture in p.cultures for p in m.core + m.optional)}
+    return {t for t in (heritage, language, trait_group(language, cultures)) if t} | peers
 
 
 # ---------------------------------------------------------------------------
@@ -597,7 +1054,28 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
 
     for m in merges:
         where = m.key
-        if not m.core or any(not p.cultures for p in m.core + m.optional):
+        if m.threshold is not None:
+            th = m.threshold
+            if m.core or not m.optional or m.new is None:
+                errors.append("%s: a threshold merge makes a new culture from optional parts alone, with no core" % where)
+                continue
+            if th.lead not in {c for p in m.optional for c in p.cultures}:
+                errors.append("%s: lead %s is not a part of the merge" % (where, th.lead))
+            if th.tier not in (3, 4) or not th.pillars:
+                errors.append("%s: a threshold merge needs tier 3 or 4 and at least one pillar" % where)
+            if any(len(p.cultures) != 1 for p in m.optional):
+                errors.append("%s: a threshold merge's part is one culture; a lower result is a part of its own" % where)
+            if m.components or any(p.wait_for for p in m.optional):
+                errors.append("%s: a threshold merge has no components and no waits" % where)
+            if m.tech_tier is not None and (th.tier != 4 or m.tech_tier not in (1, 2, 3)):
+                errors.append("%s: tech_tier lowers a tier 4 threshold merge's technology to tier 1, 2 or 3" % where)
+            for pillar in th.pillars:
+                if not any(pillar in pillars_of(c, cultures, merges) for p in m.optional for c in p.cultures):
+                    errors.append("%s: no part belongs to pillar %s" % (where, pillar))
+        elif m.tech_tier is not None:
+            errors.append("%s: only a threshold merge takes a tech_tier" % where)
+            continue
+        elif not m.core or any(not p.cultures for p in m.core + m.optional):
             errors.append("%s: core parts, and every part's cultures, must not be empty" % where)
             continue
 
@@ -617,8 +1095,8 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
 
         seen: set[str] = set()
         for part in m.core + m.optional:
-            if part.tier not in (None, 1, 2, 3):
-                errors.append("%s: tier %r on %s is not 1, 2 or 3" % (where, part.tier, "/".join(part.cultures)))
+            if part.tier not in (None, 1, 2, 3, 4):
+                errors.append("%s: tier %r on %s is not 1, 2, 3 or 4" % (where, part.tier, "/".join(part.cultures)))
             for c in part.cultures:
                 if c in seen:
                     errors.append("%s: %s is in two slots" % (where, c))
@@ -648,17 +1126,31 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
             elif comp == m.key:
                 errors.append("%s: a merge can't be its own component" % where)
 
-        # A part with no language group in common with a core part is cross-family.
+        # A threshold merge's parts share the lead's language family at tier 3, its heritage group at tier 4.
+        if m.threshold is not None:
+            lead = culture_traits(m.threshold.lead, cultures, merges)
+            for part in m.optional:
+                for c in part.cultures:
+                    traits = culture_traits(c, cultures, merges)
+                    if lead is None or traits is None or part.tier == 4:
+                        continue
+                    index = 1 if m.threshold.tier == 3 else 0
+                    if trait_group(traits[index], cultures) != trait_group(lead[index], cultures):
+                        errors.append("%s: %s shares no %s with the lead %s" % (
+                            where, c, "language family" if index else "heritage group", m.threshold.lead))
+        # A part with no language group in common with a core part is cross-family: tier 4 when it shares a heritage
+        # group with one, or is set to tier 4 by hand; an error otherwise.
         for part in m.core + m.optional:
-            ref_groups = {
-                trait_group(t[1], cultures)
+            ref_traits = [
+                t
                 for p in m.core
                 if p is not part
                 for c in p.cultures
                 for t in [culture_traits(c, cultures, merges)]
                 if t is not None
-            }
-            ref_groups.discard(None)
+            ]
+            ref_groups = {trait_group(t[1], cultures) for t in ref_traits} - {None}
+            ref_heritage_groups = {trait_group(t[0], cultures) for t in ref_traits} - {None}
             for c in part.cultures:
                 traits = culture_traits(c, cultures, merges)
                 if traits is None or not ref_groups:
@@ -666,6 +1158,52 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
                 group = trait_group(traits[1], cultures)
                 if group is None:
                     errors.append("%s: %s has no language group" % (where, c))
-                elif group not in ref_groups:
-                    errors.append("%s: %s shares no language group with the core parts (cross-family)" % (where, c))
+                elif group not in ref_groups and part.tier != 4 \
+                        and trait_group(traits[0], cultures) not in ref_heritage_groups:
+                    errors.append("%s: %s shares no language group or heritage group with the core parts, and is not set "
+                                  "to tier 4 by hand" % (where, c))
+
+        # The second rule pauses exactly the merges that start at tier 4.
+        try:
+            starts = m.threshold.tier if m.threshold else max(derive_tier(m, p.cultures[0], cultures, merges) for p in m.core)
+        except ValueError:
+            starts = None  # reported above
+        if starts is not None and m.cross_family != (starts == 4):
+            if m.cross_family:
+                errors.append("%s: marked cross_family but the merge starts at tier %d" % (where, starts))
+        # A cross-family part (tier 4) belongs only in a cross-family merge, which the second rule pauses.
+        if not m.cross_family:
+            for part in m.core + m.optional:
+                for c in part.cultures:
+                    try:
+                        tier = derive_tier(m, c, cultures, merges)
+                    except ValueError:
+                        continue  # reported above
+                    if tier == 4:
+                        errors.append("%s: %s is cross-family (tier 4), but the merge is not marked cross_family"
+                                      % (where, c))
+
+    # Two merges that share a culture: a lower and a higher one (one lists the other's result), or declared peers on
+    # both sides (cross-family spec section 8).
+    by_key = {m.key: m for m in merges}
+    for m in merges:
+        for peer in m.peers:
+            other = by_key.get(peer)
+            if other is None:
+                errors.append("%s: peer %s is not a merge key" % (m.key, peer))
+            elif m.key not in other.peers:
+                errors.append("%s: peer %s does not name %s back" % (m.key, peer, m.key))
+    for i, a in enumerate(merges):
+        for b in merges[i + 1:]:
+            common = {c for p in a.core + a.optional for c in p.cultures} & {c for p in b.core + b.optional for c in p.cultures}
+            if not common:
+                continue
+            a_in_b = any(a.result in p.cultures for p in b.core + b.optional)
+            b_in_a = any(b.result in p.cultures for p in a.core + a.optional)
+            peers = b.key in a.peers
+            if peers and (a_in_b or b_in_a):
+                errors.append("%s and %s are declared peers, but one lists the other's result" % (a.key, b.key))
+            elif not peers and not (a_in_b or b_in_a):
+                errors.append("%s and %s share %s but are neither a lower and a higher merge nor declared peers"
+                              % (a.key, b.key, ", ".join(sorted(common))))
     return errors

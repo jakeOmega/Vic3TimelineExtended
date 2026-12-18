@@ -30,7 +30,7 @@ ZHO = { # China (major formation): vanilla CHI's flags, kept in step by hand
 		priority = 5
 		trigger = {
 			scope:actor ?= {
-				NOT = { country_has_primary_culture = cu:manchu }
+				NOT = { country_has_primary_culture = cu:manchu } # REVIEWED 2026-12-14 (culture_merge_ref): cm_east_asian left out: an East Asian China is no Manchu dynasty, so the Han flag fits
 				country_has_monarchy_law = yes
 			}
 		}

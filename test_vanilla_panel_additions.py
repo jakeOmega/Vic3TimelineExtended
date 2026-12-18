@@ -112,7 +112,7 @@ class ConstructionMarketTableTest(unittest.TestCase):
 
     def test_rows_are_the_table(self):
         rows = _instances(self.text, ["te_cm_stat_row"])
-        self.assertEqual(len(rows), 6)
+        self.assertEqual(len(rows), 7)
         self.assertNotRegex(self.text, r'text = "TE_CM_STAT_\w+"\s*tooltip')
         # The panel's own body font: the row type sets no fontsize template.
         self.assertRegex(self.row_type, r'blockoverride "row_font" \{\}')

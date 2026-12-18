@@ -123,7 +123,9 @@ je_strategic_reserve = {
 	# Weekly bookkeeping lives on country vars; the JE only provides the pulse.
 	on_weekly_pulse = {
 		effect = {
-			st_res_je_weekly_pulse_effect = yes
+			te_scaling_live_selfcheck = yes		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
+			st_res_weekly_update_effect = yes
+			te_scaling_live_selfcheck_book = yes		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
 		}
 	}
 

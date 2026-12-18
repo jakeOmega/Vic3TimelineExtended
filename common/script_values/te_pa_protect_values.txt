@@ -42,21 +42,69 @@ te_pa_pr_back_again_until = {
 te_pa_pr_back_inv = 1500
 # The firm's Connections rise.
 te_pa_pr_back_conn = 15
-# Against a country: the guarantee (Trouble -30 while the pledge holds, relations with the host -20) and a pledge for
-# ten years; a concession lost while pledged gives the state two years to act (a play) before the pledge is broken.
+# Against a country: the guarantee (Trouble -30 while the pledge holds, relations with the host -20) and the pledge
+# (the 2026-12-13 pledges design § 5): five years to win the firm a Corporate Concessions article (the treaty clock),
+# then, or once the concession is lost, two years to move against the country that took it (the avenge clock) before
+# the pledge is broken. te_pa_pr_pledge_years is the frontier's term alone now (its colonization rights' ten-year
+# truce, a literal 120 months in te_pa_pr_col_rights).
 te_pa_pr_guard_cut = 30
 te_pa_pr_guard_relations = -20
 te_pa_pr_pledge_years = 10
+te_pa_gp_treaty_months = 60
 te_pa_pr_redress_months = 24
+# A player's government is reminded this many months before the treaty clock runs out.
+te_pa_gp_due_months = 6
+# What a Corporate Concessions war goal's infamy is multiplied by when the article names a firm its holder pledged
+# protection against the target (te_pa_gp_pledged_against): the owner's "at reduced infamy", the old redress's halving kept.
+te_pa_gp_infamy_mult = 0.5
+# An AI home whose grantor is a player's (no script can negotiate with a player) presses Demand the Treaty in the
+# treaty clock's last this many months, where its rule for pressing holds (the 2026-12-13 pledges design § 11).
+te_pa_gp_ai_press_months = 12
+# Kept: the firm gains this many Connections (the rights pledge's te_pa_rp_kept_conn, a first guess).
+te_pa_gp_kept_conn = 10
 # Against a decentralized nation: while the pledge holds and the home holds no colonization rights over the host (the
 # fallback, te_pa_cn_post_write), the home's trading post in the state region speeds its colony this many times the
 # post's own (te_pa_cn_post_mult).
 te_pa_pr_back_post_mult = 2
 
+# Any scope. The treaty clock in years, for the text that states Back's terms (te_pa.140, te_pa_pr_back_tt).
+te_pa_gp_treaty_years = {
+	value = te_pa_gp_treaty_months
+	divide = te_pa_months_a_year
+}
+
 te_pa_pr_pledge_until = {
 	value = te_pa_pr_pledge_years
 	multiply = te_pa_months_a_year
 	add = te_history_month_index
+}
+
+# Any scope. The month the treaty clock of a pledge given now runs out.
+te_pa_gp_until_value = {
+	value = te_pa_gp_treaty_months
+	add = te_history_month_index
+}
+
+# Company scope. Months left to its protection pledge's current clock, 0 for none.
+te_pa_gp_left_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_gp_until }
+		value = var:te_pa_gp_until
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+# Company scope. Its Connections once its protection pledge is kept.
+te_pa_conn_after_gp_kept = {
+	value = te_pa_gp_kept_conn
+	if = {
+		limit = { has_variable = te_pa_gp_ext }
+		multiply = te_pa_pl_ext_fv_mult
+	}
+	add = te_pa_v_conn
+	max = 100
 }
 
 te_pa_pr_redress_until = {
@@ -243,12 +291,16 @@ te_pa_ladder_bold_value = {
 	add = te_pa_bd_attach_value
 	add = te_pa_bd_cn_value
 	add = te_pa_bd_reach_value
+	add = te_pa_bd_entr_value
+	add = te_pa_bd_favor_value
+	add = te_pa_bd_gold_value
+	add = te_pa_bd_pv_value
 	min = 0
 	max = 100
 }
 
 # Company scope. Boldness as the state can know it, for the row (te_pa_bd_write, te_pa_r_ladder_bold): the row's
-# nine terms (te_pa_bd_<term> on the firm, the cn term as its home sees it, te_pa_bd_cn_shown), summed and held to
+# twelve terms (te_pa_bd_<term> on the firm, the cn term as its home sees it, te_pa_bd_cn_shown), summed and held to
 # 0-100, so the row's terms add up to the row's total. Nothing the firm does reads it.
 te_pa_ladder_bold_shown_value = {
 	value = 0
@@ -261,6 +313,10 @@ te_pa_ladder_bold_shown_value = {
 	if = { limit = { has_variable = te_pa_bd_attach } add = var:te_pa_bd_attach }
 	if = { limit = { has_variable = te_pa_bd_cn_shown } add = var:te_pa_bd_cn_shown }
 	if = { limit = { has_variable = te_pa_bd_reach } add = var:te_pa_bd_reach }
+	if = { limit = { has_variable = te_pa_bd_entr } add = var:te_pa_bd_entr }
+	if = { limit = { has_variable = te_pa_bd_favor } add = var:te_pa_bd_favor }
+	if = { limit = { has_variable = te_pa_bd_gold } add = var:te_pa_bd_gold }
+	if = { limit = { has_variable = te_pa_bd_pv } add = var:te_pa_bd_pv }
 	min = 0
 	max = 100
 }
@@ -392,16 +448,6 @@ te_pa_conn_after_broken = {
 	min = 0
 }
 
-# Country scope: months left of the redress (a concession lost while pledged), 0 while none.
-te_pa_rd_months_left = {
-	value = 0
-	if = {
-		limit = { has_variable = te_pa_rd_until }
-		value = var:te_pa_rd_until
-		subtract = te_history_month_index
-		min = 0
-	}
-}
 
 # ---------------------------------------------------------------------------
 # Campaign money abroad (§ 8.6): a friendlier government
@@ -699,7 +745,8 @@ te_pa_v_fm_months = {
 
 # colonization_rights_pact (probe 5's answer): read this many months after the first rights created.
 te_pa_sc_col_months = 1
-# play_from_script (probe 6) and involvement_taken_back (probe 1's negative half): read the month after.
+# cc_demand_play (the 2026-12-13 pledges design § 12) and involvement_taken_back (probe 1's negative half): read the
+# month after.
 # involvement_taken_back arms only where the Involvement taken back is at least this much. Issue #2171: what is taken
 # back is now what could still remain of a concession's adds, at most a quarter's add (125 at strength 100) above what
 # the fade has left, so the check arms only where much more remains than that reading allows (never, while the adds

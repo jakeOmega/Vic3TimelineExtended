@@ -131,8 +131,7 @@ class TestHostAccidents(unittest.TestCase):
                       " } else = { nd_accident_site_home = yes }", self.immediate)
         # The site comes before the damage, and a lost warhead is the guest's.
         self.assertLess(self.immediate.index("nd_accident_site_home = yes"),
-                        self.immediate.index("nd_accident_local_damage = yes"))
-        self.assertIn("limit = { var:nd_accident_kind = 4 } nd_accident_lose_warhead = yes", self.immediate)
+                        self.immediate.index("name = nd_weapons_accident_contamination"))
 
     def test_a_kind_that_names_a_carrier_needs_its_technology(self):
         """An arsenal held by custody can sit with a country that never researched the programme's

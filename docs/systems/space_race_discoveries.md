@@ -66,7 +66,7 @@ puts it to use and boosts the module its text names. The table is
   hover the outcome's tooltip: `te_sr_page_boon_line` instances in
   `te_sr_page_mod_row`'s `row_boons` block, measured by
   `test_space_race_labels.py`. The list's Modules view shows nothing extra.
-- **AI:** the options keep `ai_chance` 5 each. `sr_mod_ai_plan_<key>` builds an
+- **AI:** the options keep `ai_chance` 5 each. `sr_mod_ai_plan` (its `_boon` shapes) builds an
   Orbital Yard, Cultural Center, Black Site, Training Ground or Materials
   Foundry that a boon there doubles before its fallback Research Station
   (`AI_BOON_ALWAYS`); the other boons work through the needs the plan already

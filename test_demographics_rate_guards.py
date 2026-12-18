@@ -330,10 +330,10 @@ class TestTheBirthsCeiling(unittest.TestCase):
 
     def test_births_only(self):
         body = _block(_text(RATE_EFFECTS), "te_demog_rates_refresh")
-        self.assertEqual(body.count("te_demog_rate_ceiling = yes"), 1)
+        self.assertEqual(body.count("set_local_variable = { name = te_dg_rate_m value = te_demog_k_rate_births_ceiling }"), 1)
         births = body.index("set_variable = { name = te_dg_mb ")
-        self.assertLess(body.index("te_demog_rate_ceiling = yes"), births)
-        self.assertLess(body.index("te_demog_rate_clamp = yes"), body.index("te_demog_rate_ceiling = yes"))
+        self.assertLess(body.index("set_local_variable = { name = te_dg_rate_m value = te_demog_k_rate_births_ceiling }"), births)
+        self.assertLess(body.index("te_demog_rate_clamp = yes"), body.index("set_local_variable = { name = te_dg_rate_m value = te_demog_k_rate_births_ceiling }"))
 
 
 class TestTheTripwireSeesAGuardedState(unittest.TestCase):
@@ -397,7 +397,8 @@ class TestTheTripwireSeesAGuardedState(unittest.TestCase):
         self.assertIn("4 known kills of a third or more of its people in the step's window", lines[0])
 
     def test_an_unguarded_state_keeps_its_line(self):
-        eng, lines = self.tripwire({**SANE, "te_dg_rate_clamp_d": 1.0})
+        # sign 5 (#1500): a window that ran at the deaths floor and killed under 5 per 1,000
+        eng, lines = self.tripwire({**SANE, "te_dg_rate_clamp_d": 1.0, "te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 2.0})
         self.assertEqual(eng.vars["te_dg_chk_runaway"], 5)
         self.assertNotIn("guard=", lines[0])
         self.assertIn("te_dg_mb", lines[0])
@@ -463,14 +464,10 @@ class TestTheKillsGuard(unittest.TestCase):
         for kills, pop_last in ((3.7e6, 3_995_846.0), (10e6, 3_995_846.0), (300.0, 1000.0), (0.0, 1000.0),
                                 (50.0, 0.0)):
             with self.subTest(kills=kills, pop_last=pop_last):
-                eng = _Engine({})
-                eng.vars.update(te_dg_kills_in=kills, te_dg_pop_last=pop_last)
-                eng.call("te_demog_kill_share_store")
+                eng = self.census(kills=kills, pop_last=pop_last)
                 self.assertAlmostEqual(eng.locals["te_dg_kill_share"], M.kill_share(kills, pop_last), places=9)
-        eng = _Engine({})
-        eng.vars["te_dg_pop_last"] = 1000.0
-        eng.call("te_demog_kill_share_store")
-        self.assertNotIn("te_dg_kill_share", eng.locals, "no kills noted, no share")
+        eng = self.census()
+        self.assertEqual(eng.locals["te_dg_kill_share"], 0, "no kills noted, no share")
 
     def test_a_third_seeds_in_place_of_the_step(self):
         for kills, did in ((333.34, 1), (900.0, 1), (2500.0, 1), (333.0, 2), (100.0, 2), (0.0, 2), (None, 2)):
@@ -513,18 +510,20 @@ class TestTheKillsGuard(unittest.TestCase):
     def test_the_census_keeps_no_size_test(self):
         """The owner's 2026-10-20 rule stands: known kills are not a move, and the share is read in its own effect."""
         body = re.sub(r"#[^\n]*", "", _block(_text(R.EFFECTS), "te_demog_state_census"))
-        self.assertIn("te_demog_kill_share_store = yes", body)
-        self.assertIn("te_demog_census_kills_out_of_range = yes", body)
-        self.assertNotIn("te_dg_pop_last", body)
-        self.assertNotIn("te_dg_kills_in", body)
+        self.assertIn("has_variable = te_dg_kills_in", body)
+        # the reasons to seed again: the kills' guard, and no size test
+        branch = body[body.index("OR = {"):body.index("te_demog_step = yes")]
+        self.assertIn("te_demog_census_kills_out_of_range = yes", branch)
+        self.assertNotIn("te_dg_pop_last", branch)
+        self.assertNotIn("te_dg_kills_in", branch)
 
     # -- through the yearly pulse (TestRatesScript's, its walks stubbed) --------------------------------------------------
 
     def pulse(self):
         eng = R.TestRatesScript._pulse(self)
-        eng.call("te_demog_state_yearly")            # 1836: no census, a seed
+        eng.call("te_demog_state_yearly_on_action")            # 1836: no census, a seed
         eng.fixtures["year"] = 1837.0
-        eng.call("te_demog_state_yearly")            # 1837: a step, and M
+        eng.call("te_demog_state_yearly_on_action")            # 1837: a step, and M
         self.assertEqual(eng.vars["te_dg_stepped"], 1)
         self.assertIn("te_dg_mb", eng.vars)
         self.assertTrue(self.census_mods(eng))
@@ -545,7 +544,7 @@ class TestTheKillsGuard(unittest.TestCase):
                 eng = self.pulse()
                 eng.vars["te_dg_kills_in"] = share * eng.vars["te_dg_pop_last"]
                 eng.fixtures["year"] = 1838.0
-                eng.call("te_demog_state_yearly")
+                eng.call("te_demog_state_yearly_on_action")
                 self.assertEqual(eng.vars["te_dg_rate_guard"], 4)
                 self.assertEqual(eng.vars["te_dg_stepped"], 0, "a seed, not a step")
                 self.assertEqual(eng.vars["te_dg_year"], 1838.0)
@@ -556,7 +555,7 @@ class TestTheKillsGuard(unittest.TestCase):
                 self.assertEqual(self.census_mods(eng), {})
                 self.assertEqual((eng.locals["te_dg_rate_new_b"], eng.locals["te_dg_rate_new_d"]), (0.0, 0.0))
                 eng.fixtures["year"] = 1839.0
-                eng.call("te_demog_state_yearly")
+                eng.call("te_demog_state_yearly_on_action")
                 self.assertNotIn("te_dg_rate_guard", eng.vars)
                 self.assertEqual(eng.vars["te_dg_stepped"], 1)
                 self.assertIn("te_dg_mb", eng.vars)
@@ -566,7 +565,7 @@ class TestTheKillsGuard(unittest.TestCase):
         eng = self.pulse()
         eng.vars["te_dg_kills_in"] = 0.3 * eng.vars["te_dg_pop_last"]
         eng.fixtures["year"] = 1838.0
-        eng.call("te_demog_state_yearly")
+        eng.call("te_demog_state_yearly_on_action")
         self.assertNotIn("te_dg_rate_guard", eng.vars)
         self.assertEqual(eng.vars["te_dg_stepped"], 1)
         self.assertIn("te_dg_mb", eng.vars)

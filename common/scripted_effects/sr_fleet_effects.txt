@@ -321,7 +321,24 @@ sr_fl_dispatch = {
 	# A fleet of colony ships alone alerts no one (colony ships design § 3.6).
 	if = {
 		limit = { local_var:sr_fl_alert_quiet = 0 }
-		sr_fl_dispatch_alert = { LOC = $LOC$ CODE = $CODE$ }
+		# Country scope, the fleet's owner, from sr_fl_dispatch: every player at war
+		# with it that holds a colony at LOC hears it is coming (.100), with its
+		# landing month.
+		if = {
+			limit = { sr_colonies_full_enabled = yes }
+			every_country = {
+				limit = {
+					is_player = yes
+					has_war_with = prev
+					sr_loc_held_$LOC$ = yes
+				}
+				prev = { save_temporary_scope_as = sr_fl_alert_power }
+				set_variable = { name = sr_fl_alert_loc value = $CODE$ }
+				set_variable = { name = sr_fl_alert_arrive value = local_var:sr_fl_alert_arr }
+				set_variable = { name = sr_fl_alert_by value = scope:sr_fl_alert_power }
+				trigger_event = { id = space_race_events.100 days = 1 }
+			}
+		}
 	}
 	sr_loc_rebuild = yes
 }
@@ -1705,40 +1722,4 @@ sr_site_debug_occupy_at = {
 }
 
 # ---- Survey Colony Defences (covert operation 17; design § 11) ----------------------------------
-# Called from covert_ops_apply_all_phase_effects (ROOT = the operator), which
-# runs monthly while the operator's covert funding is above zero. The reset
-# comes first; then, for each established survey, the target's scope calls
-# sr_cov_survey_defences, reading local_var:sr_cov_mult (the operation's
-# covert_op_effect_mult, 1 to 4). The operator keeps the list of countries it
-# surveys, the strongest operation's multiplier, and a 35-day marker, so a
-# survey whose funding stops lapses within the month after. The fleets read it
-# through sr_cov_surveys_<key> (sr_fleets_generated.txt): +20% x the multiplier
-# on our fire at the target's defences (sr_cb_edge_<key>), and the target's
-# Defences, integrity and marines exactly in the Fleets row's target hover.
-sr_cov_survey_reset = {
-	if = {
-		limit = { has_variable_list = sr_cov_survey_targets }
-		clear_variable_list = sr_cov_survey_targets
-	}
-	if = {
-		limit = { has_variable = sr_cov_survey_mult }
-		remove_variable = sr_cov_survey_mult
-	}
-}
 
-sr_cov_survey_defences = {
-	save_temporary_scope_as = sr_cov_survey_target
-	ROOT = {
-		add_to_variable_list = { name = sr_cov_survey_targets target = scope:sr_cov_survey_target }
-		set_variable = { name = sr_cov_survey_live value = yes days = 35 }
-		if = {
-			limit = {
-				OR = {
-					NOT = { has_variable = sr_cov_survey_mult }
-					var:sr_cov_survey_mult < local_var:sr_cov_mult
-				}
-			}
-			set_variable = { name = sr_cov_survey_mult value = local_var:sr_cov_mult }
-		}
-	}
-}

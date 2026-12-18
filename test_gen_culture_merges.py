@@ -3,6 +3,7 @@
 Run: /home/jakef/src/Vic3TimelineExtended/.venv/bin/python -m pytest test_gen_culture_merges.py -q
 """
 
+import dataclasses
 import os
 import re
 import sys
@@ -71,13 +72,21 @@ def _vanilla_fields(body):
 
 
 def core_heritages(merge):
-    """The heritage traits of the merge's core parts."""
-    return {cfg.culture_traits(part.cultures[0], vanilla(), cfg.MERGES)[0] for part in merge.core}
+    """The heritage traits of the merge's core parts (a threshold merge's every part)."""
+    return {cfg.culture_traits(part.cultures[0], vanilla(), cfg.MERGES)[0] for part in gen.lead_parts(merge)}
 
 
 def start_tier(merge):
+    if merge.threshold is not None:
+        return merge.threshold.tier
     return max(cfg.derive_tier(merge, part.cultures[0], vanilla()) for part in merge.core)
 
+
+
+# The merges that start at tier 4 and mint a language family of their own (gen_culture_merges.own_family).
+OWN_FAMILY_MERGES = ("canadian", "belgian", "swiss", "south_african", "european", "indian", "middle_eastern", "ethiopian",
+                     "pan_american", "east_asian", "southeast_asian", "west_african", "native_american", "mesoamerican",
+                     "native_south_american", "siberian", "pan_asian")
 
 class CommittedFilesTest(unittest.TestCase):
     def test_the_committed_files_are_current(self):
@@ -174,7 +183,7 @@ class CultureTest(unittest.TestCase):
     def test_gendered_surnames_only_where_a_part_has_them(self):
         # Only the East Slavic cultures (and what is built on them) have gendered surnames.
         with_female = {c for c, body in self.cultures.items() if field(body, "female_common_last_names")}
-        self.assertEqual(with_female, {"cm_east_slavic", "cm_pan_slavic"})
+        self.assertEqual(with_female, {"cm_east_slavic", "cm_pan_slavic", "cm_european"})
         # Pan-Slavic's women draw on the Czech, Slovak, Serb ... surnames too (those
         # cultures name their women from the plain list), and on Russian women's own.
         female = field(self.cultures["cm_pan_slavic"], "female_common_last_names")
@@ -193,7 +202,7 @@ class CultureTest(unittest.TestCase):
         seal = field(unwrap(self.vanilla["french"]), "seal_and_signature_texture")
         self.assertEqual(field(self.cultures["cm_latin"], "seal_and_signature_texture"), seal)
         for result, body in self.cultures.items():
-            first = cfg.merge_by_key(result.removeprefix("cm_")).core[0].cultures[0]
+            first = cfg.first_culture(cfg.merge_by_key(result.removeprefix("cm_")))
             first_body = unwrap(self.vanilla[first]) if first in self.vanilla else self.cultures[first]
             self.assertEqual("name_format" in body, "name_format" in first_body, result)
             self.assertEqual("seal_and_signature_texture" in body, "seal_and_signature_texture" in first_body, result)
@@ -223,10 +232,14 @@ class TraitTest(unittest.TestCase):
         self.assertEqual(field(heritage, "trait_group"), "heritage_group_european")
 
     def test_a_language_trait_goes_to_every_merge_that_starts_at_tier_3(self):
-        starts = [m for m in cfg.MERGES if m.new is not None and start_tier(m) == 3]
+        # and at tier 4 (cross-family spec section 6), in a family of its own
+        starts = [m for m in cfg.MERGES if m.new is not None and start_tier(m) >= 3]
         self.assertEqual(
             sorted(m.key for m in starts),
-            ["east_african", "latin", "pan_malay", "pan_slavic", "pan_turkic"],
+            ["belgian", "canadian", "east_african", "east_asian", "ethiopian", "european", "indian", "indic", "latin",
+             "latin_american", "mesoamerican", "middle_eastern", "native_american", "native_south_american",
+             "pan_american", "pan_asian", "pan_bantu", "pan_malay", "pan_slavic", "pan_turkic", "siberian", "south_african",
+             "southeast_asian", "swiss", "west_african"],
         )
         languages = {key for key in self.traits if key.startswith("language_")}
         self.assertEqual(languages, {f"language_cm_{m.key}" for m in starts})
@@ -252,12 +265,14 @@ class TraitTest(unittest.TestCase):
     def test_the_traits_are_exactly_the_minted_ones(self):
         expected = set()
         for merge in cfg.MERGES:
-            if merge.new is not None and start_tier(merge) == 3:
+            if merge.new is not None and start_tier(merge) >= 3:
                 expected.add(f"language_cm_{merge.key}")
                 if len(core_heritages(merge)) > 1:
                     expected.add(f"heritage_cm_{merge.key}")
         self.assertEqual(set(self.traits), expected)
-        self.assertEqual(len(expected), 8)
+        # Swiss, South African, Indic, Pan-Bantu, the eight tier 4 threshold merges, Native American and Native South
+        # American mint a heritage; Canadian, Belgian, Latin American, Mesoamerican and Siberian share theirs
+        self.assertEqual(len(expected), 43)
 
     def test_a_culture_below_tier_3_uses_no_minted_trait(self):
         for merge in cfg.MERGES:
@@ -286,7 +301,19 @@ class TraitTest(unittest.TestCase):
         }
         for key, body in self.traits.items():
             kind = field(body, "type")
+            if key.removeprefix("language_cm_") in OWN_FAMILY_MERGES:
+                # a tier 4 result's language: a family of its own, defined beside the traits
+                self.assertEqual(field(body, "trait_group"), "language_group_cm_" + key.removeprefix("language_cm_"))
+                continue
             self.assertIn(field(body, "trait_group"), groups[kind], key)
+
+    def test_a_tier_4_results_family_is_defined_and_named(self):
+        text = (ROOT / gen.TRAIT_GROUPS_OUT).read_text(encoding="utf-8-sig")
+        defined = re.findall(r"^(\w+) = \{\n\ttype = language\n\}", text, re.M)
+        self.assertEqual(sorted(defined), sorted("language_group_cm_" + key for key in OWN_FAMILY_MERGES))
+        loc = (ROOT / gen.LOC_OUT).read_text(encoding="utf-8-sig")
+        for group in defined:
+            self.assertIn(" %s:0 " % group, loc)
 
     def test_the_new_traits_do_not_clash_with_vanilla(self):
         self.assertFalse(set(self.traits) & set(vanilla()["__traits__"]))
@@ -309,7 +336,7 @@ class StaticModifierTest(unittest.TestCase):
 
     def test_every_new_result_has_the_six_in_vanillas_shape(self):
         news = [merge.result for merge in cfg.MERGES if merge.new is not None]
-        self.assertEqual(len(news), 21)
+        self.assertEqual(len(news), 41)
         expected = {key for culture in news for key in gen.culture_static_modifier_keys(culture)}
         self.assertEqual(set(self.mods), expected)
         for culture in news:
@@ -446,7 +473,7 @@ class EthnicitiesTest(unittest.TestCase):
 
     def test_each_result_keeps_its_first_core_parts_ethnicities_repeats_included(self):
         for merge in cfg.MERGES:
-            if merge.new is not None:
+            if merge.new is not None and merge.threshold is None:
                 self.assertEqual(
                     flat_ethnicities(self.cultures[merge.result]),
                     flat_ethnicities(self.first_core_body(merge)),
@@ -530,7 +557,8 @@ class EthnicitiesTest(unittest.TestCase):
 class TraditionsTest(unittest.TestCase):
     """A result keeps the traditions every core part has."""
 
-    GERMAN = (cfg.merge_by_key("german"),)
+    # alone, without its peer Swiss (cross-family spec section 8), which a roster of one does not hold
+    GERMAN = (dataclasses.replace(cfg.merge_by_key("german"), peers=()),)
     SCANDINAVIAN = (cfg.merge_by_key("scandinavian"),)
 
     def plan(self, merges, traditions):
@@ -576,7 +604,7 @@ class TraditionsTest(unittest.TestCase):
         for merge in cfg.MERGES:
             if merge.new is None:
                 continue
-            core = [unwrap(vanilla()[p.cultures[0]]) if p.cultures[0] in vanilla() else None for p in merge.core]
+            core = [unwrap(vanilla()[p.cultures[0]]) if p.cultures[0] in vanilla() else None for p in gen.lead_parts(merge)]
             if None in core:
                 continue  # a core part that is itself a result: covered by the build
             shared = set.intersection(*(set(unwrap(c.get("traditions")) or []) for c in core))

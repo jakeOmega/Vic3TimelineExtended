@@ -383,7 +383,7 @@ class EmploymentCommentTest(unittest.TestCase):
             pm_x = {
             \tcountry_modifiers = {
             \t\tlevel_scaled = {
-            \t\t\tcountry_antimatter_facility_max_level_add = -1
+            \t\t\tcountry_solar_receiver_max_level_add = -1
             \t\t}
             \t}
             \tbuilding_modifiers = {

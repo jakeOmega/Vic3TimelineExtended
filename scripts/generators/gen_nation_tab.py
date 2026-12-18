@@ -250,6 +250,38 @@ KEEP_IN_LIST = {
                            "cartel suits, one modifier for all of them that the system's own refresh adds and removes "
                            "as levels change and cases end; the cartel's card on each firm's page shows the case's "
                            "level and chance, and All Modifiers the modifier",
+    "te_pa_pv_auth": "Private Actors' privileges: the authority the grants to private actors take, one modifier for "
+                     "all of them that the system's own monthly refresh adds and removes; each actor's Privileges and "
+                     "Liabilities card shows its grants' upkeep, and All Modifiers the modifier",
+    "te_pa_pv_bur": "Private Actors' privileges: the bureaucracy the grants to private actors take, as te_pa_pv_auth",
+    "te_rb_unitary_drag": "Regional Blocs: Regional Diversity's drag on a country whose state-power law bears it, at a "
+                          "multiplier of its diversity, relief and give-back, which the system's own monthly refresh "
+                          "(te_rb_drag_refresh) re-adds; the Private Actors tab's Regional Diversity card shows the "
+                          "figures, the National Politics tab's card the figures and the modifier, and All "
+                          "Modifiers the modifier",
+    "te_rb_cohesion": "Regional Blocs: Regional Diversity's cohesion bonus, te_rb_unitary_drag's mirror below the "
+                      "neutral point, re-added by the same monthly refresh (te_rb_drag_refresh); shown where the "
+                      "drag is",
+    "te_crim_leakage": "Criminal Networks: the bureaucracy a network's Bought Officials drain, at a multiplier of "
+                       "their strength, which the system's own monthly refresh (te_crim_mods_refresh) re-adds; the "
+                       "modifier names no network, since the holding is hidden until exposed, and All Modifiers shows "
+                       "it",
+    "te_crim_pv_mch": "Criminal Networks: a Political Machine Deal's legitimacy, at a multiplier of the network's "
+                      "Connections, which the system's own monthly refresh (te_crim_pv_mods_refresh) re-adds; the "
+                      "deal is covert, so the modifier names no network, and All Modifiers shows it",
+    "te_crim_pv_mus": "Criminal Networks: Hired Muscle's cut to the Trade Unions' clout, re-added by the same monthly "
+                      "refresh while the deal holds; covert like the other deals, so All Modifiers alone shows it",
+    "te_rb_entitled_caucus": "Regional Blocs: an Entitled bloc's Caucus blocking reforms, at a multiplier of its "
+                             "Entitled blocs' Caucus strengths, which the system's own monthly refresh "
+                             "(te_rb_drag_refresh) re-adds; each bloc's page shows Entitled and its Caucus, and All "
+                             "Modifiers the modifier",
+    "te_pa_pv_bur_back": "Private Actors' privileges: the bureaucracy the grants to private actors give back where "
+                         "they give back more than they take (Regulatory Self-Governance), as te_pa_pv_auth",
+    "te_pa_pv_legit": "Private Actors' privileges: the legitimacy the grants cost under the laws in force, as "
+                      "te_pa_pv_auth",
+    "te_pa_pv_scandal": "Private Actors' privileges: the legitimacy a government loses for five years when a covert "
+                        "grant against an organization comes out, which the system's own monthly refresh adds and "
+                        "removes; the Private Actors ledger names the organization, and All Modifiers the modifier",
     "te_pa_ch_grandfathered": "Private Actors (issue #2202): the legitimacy the government loses for five years for "
                               "letting its firms' monopoly charters stand under a law that forbids monopolies, which "
                               "the system's own monthly refresh adds and removes; the Private Actors ledger names the "
@@ -261,8 +293,14 @@ KEEP_IN_LIST = {
                           "ledger name them, and All Modifiers the modifier",
     "te_pa_osa_ban_legit": "Private Actors' organizations: the legitimacy the bans in force cost by the speech law; "
                            "each banned organization's row and hover say so, and All Modifiers the modifier",
+    "te_rb_dir_auth": "Regional Blocs' directives: the authority the directives on the country's blocs hold, one "
+                      "modifier for all of them; each bloc's page gives its own directive and its cost",
     "te_pa_osa_sweep_auth": "Private Actors' organizations: the authority the Sweeps in progress cost; each swept "
                             "organization's page gives the months left, and All Modifiers the modifier",
+    "te_pa_wk_hq_input": "Private Actors' Build Works: a headquarters' purchase of construction while its firm's works "
+                         "run (building scope); the firm's page shows the works, and the building's modifiers this",
+    "te_pa_wk_hq_output": "Private Actors' Build Works: the fixed-price output that pays a headquarters' construction "
+                          "back (building scope); the building's modifiers show it",
     "te_pa_osa_protect_auth": "Private Actors' organizations: the authority the states under Protect hold, two "
                               "years each after an attack on civilians; the attack's event and the ledger name the "
                               "states, and All Modifiers the modifier",
@@ -345,7 +383,7 @@ NOT_ON_COUNTRY = {
     "demilitarized_zone_state_modifier": "states", "free_port_*": "states", "migration_crowding": "states",
     "local_climate_discomfort": "states",
     "local_climate_amenity": "states",
-    "global_warming_tropics": "states", "global_warming_high_latitudes": "states",
+    "local_climate_works": "states", "local_climate_farming": "states", "local_climate_heat_stress": "states",
     "minority_protection_state_modifier": "states", "pollution_generation_mult_effect": "states",
     "religious_mission_state_modifier": "states", "tourism_*": "states",
     "inh_concentrated_property": "states", "inh_dispersed_property": "states", "inh_land_hunger": "states",
@@ -364,7 +402,32 @@ NOT_ON_COUNTRY = {
     # Private Actors' organizations (slice A1b): a Rally's and a ban's backlash on the organization's movement, and
     # Emergency Measures' approval on each group hostile to them
     "te_pa_org_rally": "political movements", "te_pa_org_backlash": "political movements",
+    # the movement link (2026-12-17): mobilization, restraint and the recruitment drive on the organization's movement
+    "te_pa_org_mobilize": "political movements", "te_pa_org_restrain": "political movements",
+    "te_pa_org_drive": "political movements",
     "te_pa_osa_em_ig": "interest groups",
+    # Private Actors' privileges: a group's resentment of the grants (te_pa_pv_resent_ladder)
+    "te_pa_pv_resented": "interest groups",
+    # Regional Blocs (slice b): an outlier state's unrest and a cooperating bloc's member states' tax relief, state
+    # modifiers from the state pulse (te_rb_state_pulse)
+    "te_rb_outlier": "states", "te_rb_member_relief": "states",
+    # slice c1: a bloc's Development Board and its cooperative State Guard on its member states
+    "te_rb_dev_board": "states", "te_rb_state_guard": "states",
+    # slice c2: a bloc's Non-Compliance and its fiscal compact on its member states
+    "te_rb_noncompliance": "states", "te_rb_fiscal_compact": "states", "te_rb_pv_fis_states": "states", "te_rb_lb_rcl_states": "states", "te_rb_pv_sez_states": "states",
+    # step 3: a directive's members (Development Priority, a Regional Commissioner, a Federal Garrison)
+    "te_rb_dir_dev_states": "states", "te_rb_dir_com_states": "states", "te_rb_dir_gar_states": "states",
+    # Criminal Networks (step 2): its rackets, turf war and smuggling on the states it works (te_crim_state_pulse)
+    "te_crim_racket": "states", "te_crim_turf": "states", "te_crim_smuggling": "states",
+    # step 4b: a Militarized Crackdown's turmoil and a Customs Inspection Regime's slower ports on the states it works
+    "te_crim_lb_mcr": "states", "te_crim_lb_cus": "states",
+    "te_pa_pv_patron": "interest groups",
+    "te_pa_pv_rsv_clout": "interest groups",
+    "te_pa_pv_seat_calm": "political movements",
+    # Private Actors' privileges (packages 4 and 5): State Media Access's and Targeted Throttling's attraction, and
+    # counter-polarization's radicalism, on the movement
+    "te_pa_pv_media": "political movements", "te_pa_pv_throttle": "political movements",
+    "te_pa_pv_counter": "political movements",
     # Private Actors' organizations (slice A2a): a Union's strike on the struck firm's seat, from the state pulse
     "te_pa_org_strike": "states",
     "te_pa_org_strike_secret": "states",
@@ -373,6 +436,8 @@ NOT_ON_COUNTRY = {
     # Private Actors' organizations (slice B1): a March let through and the revulsion after a head of state's killing,
     # on the organization's movement
     "te_pa_org_march": "political movements", "te_pa_org_revulsion": "political movements",
+    # Cultural Friction's four, state modifiers from the state pulse (te_fric_state_refresh)
+    "te_fric_*": "states",
     "te_reserve_cadre_*": "states",
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",

@@ -42,28 +42,6 @@ nd_exchange_open = {
 	}
 }
 
-# Every dispatched launch, including a response salvo, restarts the quiet
-# clock and invalidates BOTH earlier decisions. It is called once per salvo
-# by nd_record_nuclear_use, not once per warhead. A war already requested
-# stays requested.
-nd_exchange_note_launch = {
-	if = {
-		limit = { nd_in_peacetime_exchange_with = { ENEMY = $ENEMY$ } }
-		change_variable = { name = nd_exchange_revision add = 1 }
-		change_variable = { name = nd_exchange_salvos add = 1 }
-		set_variable = { name = nd_exchange_last_launch value = game_date }
-		set_variable = { name = nd_exchange_answer value = 0 }
-		if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
-		save_scope_as = nd_exchange_launching
-		$ENEMY$ = {
-			set_variable = { name = nd_exchange_revision value = scope:nd_exchange_launching.var:nd_exchange_revision }
-			set_variable = { name = nd_exchange_last_launch value = game_date }
-			set_variable = { name = nd_exchange_answer value = 0 }
-			if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
-		}
-	}
-}
-
 # Only the initial launcher's weekly pulse sends the two offers. It does not
 # depend on an arsenal remaining: the last warhead can start an exchange.
 # While a requested war has not begun, the side that refused asks for it
@@ -142,7 +120,10 @@ nd_exchange_choose = {
 	if = {
 		limit = { nd_exchange_offer_valid = yes }
 		set_variable = { name = nd_exchange_answer value = $ANSWER$ }
-		nd_log_exchange_answer = yes
+		# nd_exchange_choose, after it recorded this side's answer.
+		nd_log_context = yes
+		if = { limit = { var:nd_exchange_answer = 1 } debug_log = "TE_NUCLEAR: type=action; action=exchange_answer_1; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+		else_if = { limit = { var:nd_exchange_answer = 2 } debug_log = "TE_NUCLEAR: type=action; action=exchange_answer_2; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
 		var:nd_exchange_opponent = { save_scope_as = nd_exchange_enemy }
 		if = {
 			limit = { scope:nd_exchange_enemy = { var:nd_exchange_answer > 0 } }

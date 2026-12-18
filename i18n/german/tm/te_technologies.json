@@ -1467,6 +1467,14 @@
   "en": "State-issued digital identity becomes the substrate for voting, banking, healthcare, and movement. Privacy collapses into a binary: state-trusted or state-suspect.",
   "de": "Staatlich ausgestellte digitale Identität wird zur Grundlage für Wahlen, Bankgeschäfte, Gesundheitsversorgung und Bewegungsfreiheit. Privatsphäre schrumpft auf ein binäres Entweder-Oder: vom Staat für vertrauenswürdig oder für verdächtig befunden."
  },
+ "universal_translation": {
+  "en": "Universal Translation",
+  "de": "Universelle Übersetzung"
+ },
+ "universal_translation_desc": {
+  "en": "Real-time translation in every earpiece and on every screen, cheap enough that the language a person was raised in no longer decides whom they can work, study or argue with. A farmer in Anatolia reads the Basque press, and a nurse from Kerala takes a shift in Tamil Nadu without learning a word of Tamil. Peoples kept apart for centuries by grammar can now meet as neighbors.",
+  "de": "Echtzeitübersetzung in jedem Ohrhörer und auf jedem Bildschirm, so billig, dass die Sprache, mit der jemand aufgewachsen ist, nicht mehr darüber entscheidet, mit wem er arbeiten, lernen oder streiten kann. Ein Bauer in Anatolien liest die baskische Presse, und eine Krankenschwester aus Kerala übernimmt eine Schicht in Tamil Nadu, ohne ein Wort Tamil zu lernen. Völker, die die Grammatik jahrhundertelang getrennt hielt, können sich nun als Nachbarn begegnen."
+ },
  "unmanned_aerial_vehicles": {
   "en": "Unmanned Aerial Vehicles",
   "de": "Unbemannte Luftfahrzeuge"

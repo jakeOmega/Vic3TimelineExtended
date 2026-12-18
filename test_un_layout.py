@@ -358,7 +358,7 @@ class ProposeTextTest(unittest.TestCase):
             self.assertNotIn(key, self.effects, key)
             self.assertIsNone(_loc_or_none(key), key)
         self.assertNotIn("POSSIBLE", self.rows)
-        self.assertIn("je_un_auth_reform_clock", _block(self.effects, "un_chamber_propose_reform_row"))
+        self.assertIn("je_un_auth_reform_clock", _block(_read(CHAMBER_SGUIS), "un_chamber_propose_row_sgui"))
 
     def test_a_held_floor_is_said_once_above_the_rows(self):
         self.assertNotIn("je_un_chamber_propose_blocked_", self.rows)
@@ -495,8 +495,8 @@ class ObligationsTest(unittest.TestCase):
                     self.assertTrue(head < m.start() < nxt, f"{mod} is not under {key}")
                     self.assertModifierHover(m.group(1), mod)
         # Decolonization's term stands alone among the conventions; intelligence
-        # sharing is the reach group's (un_chamber_reach_lines).
-        reach = _block(_read(CHAMBER_EFFECTS), "un_chamber_reach_lines")
+        # sharing is the reach group's (un_chamber_reach_sgui).
+        reach = _block(_read(CHAMBER_SGUIS), "un_chamber_reach_sgui")
         for mod, block in zip(OTHER_TERMS, (self.regimes, reach)):
             with self.subTest(term=mod):
                 m = re.search(rf"un_chamber_regime_line = \{{ TERM = {_term(mod)} LINE = (\w+) \}}", block)
@@ -554,7 +554,7 @@ class RowsNotParagraphsTest(unittest.TestCase):
         # One subject, or several: the count's own word.
         self.assertIn("'je_un_dues_carried_one', 'je_un_dues_carried_many'", dues)
         self.assertNotIn("subjects", _loc("je_un_dues_carried_one"))
-        lines = _block(_read(CHAMBER_EFFECTS), "un_chamber_dues_lines")
+        lines = _block(_read(CHAMBER_SGUIS), "un_chamber_dues_sgui")
         self.assertIn("je_un_chamber_dues_carried_one", lines)
         self.assertIn("subject with", _loc("je_un_chamber_dues_carried_one"))
         # Withhold / Pay sit under the rows they act on, over the budget.
@@ -590,12 +590,11 @@ class RowsNotParagraphsTest(unittest.TestCase):
             self.assertIn(f"GetScriptedGui('{sgui}')", table[:table.index("je_un_dev_fund_line_label")], sgui)
         # Our GDP per head sits over the cutoff it is held against.
         self.assertIn("un_disp_dev_fund_our_gdp_ph", _row_values(table[:table.index("je_un_dev_fund_line_label")]))
-        effects = _read(ECONOMY_EFFECTS)
-        receipt = _block(effects, "un_dev_fund_receipt_lines")
+        receipt = _block(_read(CHAMBER_SGUIS), "un_chamber_dev_fund_receipt_sgui")
         for reason in ("moribund", "pool", "treasury", "no_contributors", "next_month", "withholding",
                        "above_line", "none"):
             self.assertIn(f"je_un_chamber_dev_fund_{reason}\n", receipt, reason)
-        contribution = _block(effects, "un_dev_fund_contribution_lines")
+        contribution = _block(_read(CHAMBER_SGUIS), "un_chamber_dev_fund_contribution_sgui")
         for line in ("contributor_not_counted", "could_contribute", "no_contribution"):
             self.assertIn(f"je_un_chamber_dev_fund_{line}", contribution)
 
@@ -815,7 +814,7 @@ class ReviewRound2Test(unittest.TestCase):
         self.assertIn("warming", _loc("je_un_chamber_regime_climate_adaptation_tt"))
 
     def test_the_reach_of_a_strong_un_is_its_own_group(self):
-        reach = _block(self.effects, "un_chamber_reach_lines")
+        reach = _block(_read(CHAMBER_SGUIS), "un_chamber_reach_sgui")
         for key in ("je_un_chamber_regime_shared_intelligence", "je_un_chamber_sovereignty_resent",
                     "je_un_chamber_sovereignty_welcome"):
             self.assertIn(key, reach, key)

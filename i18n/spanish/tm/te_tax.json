@@ -48,8 +48,8 @@
   "es": "Código fiscal y aduanas activados"
  },
  "setting_te_tax_code_enabled_customs_desc": {
-  "en": "Experimental. As Tax Code Enabled, and tariffs and subsidies are set by legislation as well: a country that owns its market legislates its import and export levels like any tax. AI countries legislate their taxes through the same bills; their tariffs still follow the base game's trade decisions.",
-  "es": "Experimental. Como Código fiscal activado, y además los aranceles y las subvenciones se fijan por ley: un país que posee su mercado legisla sus niveles de importación y exportación como cualquier impuesto. Los países de la IA legislan sus impuestos mediante los mismos proyectos de ley; sus aranceles siguen las decisiones comerciales del juego base."
+  "en": "Experimental. Works as Tax Code Enabled, and tariffs and subsidies are set by legislation as well. A country that owns its market legislates its import and export levels like any tax. AI countries legislate their taxes through the same bills, and their tariffs still follow the base game's trade decisions.",
+  "es": "Experimental. Funciona como Código fiscal activado, y además los aranceles y las subvenciones se fijan por ley. Un país que posee su mercado legisla sus niveles de importación y exportación como cualquier impuesto. Los países de la IA legislan sus impuestos mediante los mismos proyectos de ley, y sus aranceles siguen las decisiones comerciales del juego base."
  },
  "setting_te_tax_code_enabled_desc": {
   "en": "Experimental. Every country holds the Legislated Tax Code in place of a taxation law. To change a tax, draft a reform on the Budget panel's Tax Code tab and pass it as a bill. Tariffs and subsidies stay as in the base game. AI countries legislate through the same bills.",
@@ -176,8 +176,8 @@
   "es": "Código promulgado"
  },
  "te_tax_est_agrel": {
-  "en": "Agricultural relief: reduces collections from agricultural wages, the wage tax of workers in agricultural buildings; not estimated.",
-  "es": "Desgravación agraria: reduce la recaudación de los salarios agrícolas, el impuesto sobre salarios de los trabajadores de edificios agrícolas; no se estima."
+  "en": "Agricultural relief reduces collections from agricultural wages, the wage tax of workers in agricultural buildings. This effect is not estimated.",
+  "es": "La desgravación agraria reduce la recaudación de los salarios agrícolas, el impuesto sobre salarios de los trabajadores de edificios agrícolas. Este efecto no se estima."
  },
  "te_tax_est_ch_consumption": {
   "en": "Consumption",
@@ -304,8 +304,8 @@
   "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_hist_8_inst')|0]#! niveles de arancel que un tratado o el periodo de enfriamiento arancelario mantuvo durante [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] meses se incorporaron al código fiscal."
  },
  "te_tax_hist_kind_customs_dropped": {
-  "en": "Customs changes dropped from the open draft or the bill under debate, whichever had them; a bill opened a new revision. The country no longer owns its market.",
-  "es": "Se eliminaron los cambios de aduanas del borrador abierto o del proyecto de ley en debate, el que los tuviera; el proyecto de ley abrió una nueva revisión. El país ya no posee su mercado."
+  "en": "Customs changes were dropped from the open draft or the bill under debate, whichever had them. When a bill lost them, it opened a new revision. The country no longer owns its market.",
+  "es": "Se eliminaron los cambios de aduanas del borrador abierto o del proyecto de ley en debate, el que los tuviera. Cuando un proyecto de ley los perdió, abrió una nueva revisión. El país ya no posee su mercado."
  },
  "te_tax_hist_kind_customs_dropped_withdrawn": {
   "en": "Customs changes dropped and the bill withdrawn: the country no longer owns its market, and the bill changed nothing else.",
@@ -400,12 +400,12 @@
   "es": "Historial"
  },
  "te_tax_how_commencement": {
-  "en": "A passed bill takes effect on the 1st of its month, all at once, and collections change then, or on the 2nd if the code was already updated once on the 1st, never before. A bill passed later that takes effect no later replaces whatever the two change in common. At most two passed bills can wait to take effect at once.",
-  "es": "Un proyecto de ley aprobado entra en vigor el día 1 de su mes, todo a la vez, y la recaudación cambia entonces, o el día 2 si el código ya se actualizó una vez el día 1, nunca antes. Un proyecto de ley aprobado más tarde que no entre en vigor después sustituye lo que ambos cambian en común. Como máximo dos proyectos de ley aprobados pueden esperar a la vez para entrar en vigor."
+  "en": "A passed bill takes effect all at once on the 1st of its month, and collections change then, never before. If the code was already updated once on the 1st, the bill takes effect on the 2nd instead. A bill passed later replaces whatever it has in common with an earlier bill, as long as the later bill takes effect no later than the earlier one. At most two passed bills can wait to take effect at once.",
+  "es": "Un proyecto de ley aprobado entra en vigor todo a la vez el día 1 de su mes, y la recaudación cambia entonces, nunca antes. Si el código ya se actualizó una vez el día 1, el proyecto entra en vigor en cambio el día 2. Un proyecto de ley aprobado más tarde sustituye lo que tiene en común con uno anterior, siempre que el posterior entre en vigor a más tardar cuando el anterior. Como máximo dos proyectos de ley aprobados pueden esperar a la vez para entrar en vigor."
  },
  "te_tax_how_commencement_held": {
-  "en": "A passed bill is held back whole, changing nothing, if a change made outside legislation reached a provision it changes before it took effect; it can then only be dropped. One whose month goes by is held back too. If it is at most #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, it can be moved to next month.",
-  "es": "Un proyecto de ley aprobado queda retenido por completo, sin cambiar nada, si un cambio hecho al margen de la legislación alcanzó una disposición que modifica antes de que entrara en vigor; entonces solo se puede descartar. También queda retenido uno cuyo mes pasa sin entrar en vigor. Si lleva como mucho #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! meses de retraso y ningún proyecto de ley posterior ha cambiado lo que él cambia, se puede pasar al mes siguiente."
+  "en": "A passed bill is held back whole and changes nothing if a change made outside legislation reached one of its provisions before the bill took effect. The government can then only drop the bill. A bill whose month goes by is held back too. If that bill is at most #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, the government can move it to next month.",
+  "es": "Un proyecto de ley aprobado queda retenido por completo y no cambia nada si un cambio hecho al margen de la legislación alcanzó una de sus disposiciones antes de que el proyecto entrara en vigor. Entonces el gobierno solo puede descartarlo. También queda retenido un proyecto cuyo mes pasa sin entrar en vigor. Si ese proyecto lleva como mucho #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! meses de retraso y ningún proyecto de ley posterior ha cambiado lo que él cambia, el gobierno puede pasarlo al mes siguiente."
  },
  "te_tax_how_commencement_sunset": {
   "en": "A temporary rate expires on the 1st of its month, and the rate beneath it returns. A later bill that changes the same tax replaces the expiry: a permanent change clears it, and a temporary one keeps the rate that was due to return.",
@@ -416,12 +416,12 @@
   "es": "Con esta regla el código fiscal también fija los [concept_tariffs|l] y las [concept_subventions|l]. Cada bien comerciable tiene un nivel de importación y otro de exportación, que se cambia mediante un proyecto de ley como cualquier impuesto. Solo el país que posee un mercado fija sus niveles: el que comercia en el mercado de otro los ve fijados por el propietario de ese mercado, y sus proyectos de ley no pueden cambiarlos. Un país que pasa a poseer su mercado incorpora sus niveles al código el mes siguiente."
  },
  "te_tax_how_customs_sync": {
-  "en": "On the 1st of every month the code sets each level back. A level that does not take, because a treaty forbids it or the tariff cooldown refuses it, is tried again each month; after #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! months in a row the code takes the market's level instead, and the review marks the good as blocked. Losing the market keeps the code's levels on record, drops the customs changes of the open draft and bill, and holds back a passed bill that changes customs.",
-  "es": "El día 1 de cada mes el código vuelve a fijar cada nivel. Un nivel que no se aplica, porque un tratado lo prohíbe o el periodo de enfriamiento arancelario lo rechaza, se intenta de nuevo cada mes; tras #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! meses seguidos el código adopta en su lugar el nivel del mercado, y el repaso marca el bien como bloqueado. Perder el mercado conserva en registro los niveles del código, elimina los cambios de aduanas del borrador abierto y del proyecto de ley, y retiene un proyecto de ley aprobado que cambie las aduanas."
+  "en": "On the 1st of every month the code sets each level back. If a level does not take, because a treaty forbids it or the tariff cooldown refuses it, the code tries again each month. After #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! months in a row, the code takes the market's level instead, and the review marks the good as blocked. When the country loses its market, the code keeps its levels on record. The customs changes of the open draft and bill are dropped, and a passed bill that changes customs is held back.",
+  "es": "El día 1 de cada mes el código vuelve a fijar cada nivel. Si un nivel no se aplica, porque un tratado lo prohíbe o el periodo de enfriamiento arancelario lo rechaza, el código lo intenta de nuevo cada mes. Tras #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! meses seguidos, el código adopta en su lugar el nivel del mercado, y el repaso marca el bien como bloqueado. Cuando el país pierde su mercado, el código conserva en registro sus niveles. Los cambios de aduanas del borrador abierto y del proyecto de ley se eliminan, y se retiene un proyecto de ley aprobado que cambie las aduanas."
  },
  "te_tax_how_drafting": {
-  "en": "A reform starts as a draft, and a draft changes nothing. Each tax moves in fixed steps. The draft names the month it takes effect, from next month to #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months ahead, #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! by default. A change can be permanent, or expire after 6, 12, 24, 36 or 60 months, when the rate beneath it returns. Agricultural and regional relief move in bands of 25%, up to 50%, and regional relief names up to three of the country's incorporated states, each only while it stays the country's own; Choose States lists them. A draft opened while a bill is under debate starts from that bill.",
-  "es": "Una reforma empieza como borrador, y un borrador no cambia nada. Cada impuesto se mueve en pasos fijos. El borrador indica el mes en que entra en vigor, desde el mes siguiente hasta dentro de #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! meses, #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! por defecto. Un cambio puede ser permanente o expirar a los 6, 12, 24, 36 o 60 meses, cuando vuelve el tipo que había debajo. La desgravación agraria y la regional se mueven en tramos del 25%, hasta el 50%, y la desgravación regional designa hasta tres de los estados incorporados del país, cada uno solo mientras siga siendo del país; «Elegir estados» los enumera. Un borrador abierto mientras hay un proyecto de ley en debate parte de ese proyecto."
+  "en": "A reform starts as a draft, and a draft changes nothing. Each tax moves in fixed steps. The draft names the month it takes effect, from next month to #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months ahead, with #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! months as the default. A change can be permanent, or it can expire after 6, 12, 24, 36 or 60 months. When it expires, the rate beneath it returns. Agricultural and regional relief move in bands of 25%, up to 50%. Regional relief names up to three of the country's incorporated states, each only while it stays the country's own. Choose States lists them. A draft opened while a bill is under debate starts from that bill.",
+  "es": "Una reforma empieza como borrador, y un borrador no cambia nada. Cada impuesto se mueve en pasos fijos. El borrador indica el mes en que entra en vigor, desde el mes siguiente hasta dentro de #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! meses, con #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! meses por defecto. Un cambio puede ser permanente o expirar a los 6, 12, 24, 36 o 60 meses. Cuando expira, vuelve el tipo que había debajo. La desgravación agraria y la regional se mueven en tramos del 25%, hasta el 50%. La desgravación regional designa hasta tres de los estados incorporados del país, cada uno solo mientras siga siendo del país. «Elegir estados» los enumera. Un borrador abierto mientras hay un proyecto de ley en debate parte de ese proyecto."
  },
  "te_tax_how_drafting_baseline": {
   "en": "If a passed bill or a change made outside legislation alters a tax after the draft changed it, the draft must accept the new baseline before it can be introduced. It keeps its own value.",
@@ -432,32 +432,32 @@
   "es": "Cómo funciona la legislación fiscal"
  },
  "te_tax_how_passage": {
-  "en": "Introducing the draft makes it a [concept_tax_bill] and opens debate. Each [concept_interest_group] weighs what the bill costs its members (its taxes, taxed goods and relief), its view of the taxation laws, the state of the budget on the 1st of the month and whether it is in government. One that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! or more commits to the bill's current revision, and one at #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below draws a red line.",
-  "es": "Al presentar el borrador, este se convierte en un [concept_tax_bill|l] y se abre el debate. Cada [concept_interest_group|l] sopesa lo que el proyecto cuesta a sus miembros (sus impuestos, bienes gravados y desgravaciones), su opinión sobre las leyes de tributación, el estado del presupuesto el día 1 del mes y si está en el gobierno. Uno que puntúe #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! o más se compromete con la revisión actual del proyecto, y uno con #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! o menos traza una línea roja."
+  "en": "Introducing the draft makes it a [concept_tax_bill] and opens debate. Each [concept_interest_group] weighs what the bill costs its members (its taxes, taxed goods and relief). The group also weighs its view of the taxation laws, the state of the budget on the 1st of the month, and whether the group is in government. A group that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! or more commits to the bill's current revision. A group that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below draws a red line.",
+  "es": "Al presentar el borrador, este se convierte en un [concept_tax_bill|l] y se abre el debate. Cada [concept_interest_group|l] sopesa lo que el proyecto cuesta a sus miembros (sus impuestos, bienes gravados y desgravaciones). El grupo también sopesa su opinión sobre las leyes de tributación, el estado del presupuesto el día 1 del mes y si está en el gobierno. Un grupo que puntúe #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! o más se compromete con la revisión actual del proyecto. Un grupo con #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! o menos traza una línea roja."
  },
  "te_tax_how_passage_force": {
   "en": "A bill short of a majority can be forced through by [concept_legislative_override_capacity] of at least 2, once committed groups hold #v [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]#! of the clout and every other condition is met. It costs [concept_authority] and [concept_legitimacy], angers the opposition and spends override capacity, as forcing a law through does, and lowers [concept_judicial_independence] by 10.",
   "es": "Un proyecto de ley sin mayoría se puede imponer con una [concept_legislative_override_capacity|l] de al menos 2, cuando los grupos comprometidos suman #v [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]#! del peso y se cumplen todas las demás condiciones. Cuesta [concept_authority|l] y [concept_legitimacy|l], enfurece a la oposición y gasta capacidad de anulación, como imponer una ley, y reduce la [concept_judicial_independence|l] en 10."
  },
  "te_tax_how_passage_offers": {
-  "en": "A group that has not committed may make one offer a revision: a promise, a band of agricultural relief, or a change that softens what the bill raises, never below existing law. Accepting any offer makes a new revision, so debate starts again and every group reconsiders. A group that is persuadable when you accept commits for it; an opposed group, or one at its red line, only opposes the bill less, and commits only if its new score reaches the threshold. Promises accepted under a bill stay on each new revision until the bill passes, is withdrawn or is revised from the draft. A group never gains the same change twice in one bill, and a promise already pending or binding cannot be made again.",
-  "es": "Un grupo que no se ha comprometido puede hacer una oferta por revisión: una promesa, un tramo de desgravación agraria o un cambio que suavice las subidas del proyecto, nunca por debajo de la ley vigente. Aceptar cualquier oferta crea una nueva revisión, así que el debate empieza de nuevo y todos los grupos lo reconsideran. Un grupo persuasible cuando aceptas se compromete por ello; un grupo opositor, o uno en su línea roja, solo se opone menos al proyecto, y se compromete únicamente si su nueva puntuación alcanza el umbral. Las promesas aceptadas en un proyecto de ley permanecen en cada nueva revisión hasta que el proyecto se aprueba, se retira o se revisa a partir del borrador. Un grupo nunca obtiene el mismo cambio dos veces en un mismo proyecto, y una promesa ya pendiente o vinculante no se puede hacer de nuevo."
+  "en": "A group that has not committed may make one offer for each revision. The offer is a promise, a band of agricultural relief, or a change that softens what the bill raises, though never below existing law. Accepting any offer makes a new revision. Therefore, debate starts again and every group reconsiders. A group that is persuadable when we accept commits to the new revision. An opposed group, or one at its red line, only opposes the bill less. It commits only if its new score reaches the threshold. Promises accepted under a bill stay on each new revision until the bill passes, is withdrawn or is revised from the draft. A group never gains the same change twice in one bill. A promise already pending or binding cannot be made again.",
+  "es": "Un grupo que no se ha comprometido puede hacer una oferta por revisión. La oferta es una promesa, un tramo de desgravación agraria o un cambio que suavice las subidas del proyecto, aunque nunca por debajo de la ley vigente. Aceptar cualquier oferta crea una nueva revisión. Por eso el debate empieza de nuevo y todos los grupos lo reconsideran. Un grupo persuasible cuando aceptamos se compromete con la nueva revisión. Un grupo opositor, o uno en su línea roja, solo se opone menos al proyecto. Se compromete únicamente si su nueva puntuación alcanza el umbral. Las promesas aceptadas en un proyecto de ley permanecen en cada nueva revisión hasta que el proyecto se aprueba, se retira o se revisa a partir del borrador. Un grupo nunca obtiene el mismo cambio dos veces en un mismo proyecto. Una promesa ya pendiente o vinculante no se puede hacer de nuevo."
  },
  "te_tax_how_passage_rule": {
   "en": "The bill can pass once committed groups hold more than #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]#! of the [concept_clout] of every group that is not marginal, [concept_legitimacy] is at least #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!, and it has been debated for #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! days since its last revision. A minor bill, which moves at most two taxes by at most two steps each and no goods or relief, needs #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! days. Revising the bill releases every commitment and starts the debate again. Groups that opposed a bill that passes disapprove of the government, fading over #v [GetPlayer.MakeScope.ScriptValue('te_tax_opposed_approval_days')|0]#! days.",
   "es": "El proyecto de ley puede aprobarse cuando los grupos comprometidos suman más de #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]#! del [concept_clout|l] de todos los grupos que no son marginales, la [concept_legitimacy|l] es de al menos #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#! y lleva #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! días en debate desde su última revisión. Un proyecto menor, que mueve como mucho dos impuestos en como mucho dos pasos cada uno y ningún bien ni desgravación, necesita #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! días. Revisar el proyecto libera todos los compromisos y reinicia el debate. Los grupos que se opusieron a un proyecto que se aprueba desaprueban al gobierno, y el efecto se desvanece en #v [GetPlayer.MakeScope.ScriptValue('te_tax_opposed_approval_days')|0]#! días."
  },
  "te_tax_how_promises": {
-  "en": "To win an [concept_interest_group]'s commitment the government can promise it something besides the bill's own terms. A promise is recorded on the bill under debate and binds only if that revision passes: a revision or a withdrawn bill releases it. It starts when its bill takes effect, and lapses without penalty if that bill is dropped or replaced before then. A promise does nothing by itself; it records what the government must bring about.",
-  "es": "Para ganarse el compromiso de un [concept_interest_group|l], el gobierno puede prometerle algo además de las condiciones del propio proyecto. Una promesa se registra en el proyecto en debate y solo vincula si esa revisión se aprueba: una revisión o un proyecto retirado la libera. Empieza cuando entra en vigor su proyecto, y caduca sin penalización si ese proyecto se descarta o se sustituye antes. Una promesa no hace nada por sí sola; registra lo que el gobierno debe lograr."
+  "en": "To win an [concept_interest_group]'s commitment, the government can promise the group something besides the bill's own terms. The promise is recorded on the bill under debate. The promise binds only if that revision passes. A new revision or a withdrawn bill releases it. The promise starts when its bill takes effect, and it lapses without penalty if that bill is dropped or replaced before then. A promise does nothing by itself. It records what the government must bring about.",
+  "es": "Para ganarse el compromiso de un [concept_interest_group|l], el gobierno puede prometerle algo además de las condiciones del propio proyecto. La promesa se registra en el proyecto en debate. La promesa vincula solo si esa revisión se aprueba. Una nueva revisión o un proyecto retirado la libera. La promesa empieza cuando entra en vigor su proyecto, y caduca sin penalización si ese proyecto se descarta o se sustituye antes. Una promesa no hace nada por sí sola. Registra lo que el gobierno debe lograr."
  },
  "te_tax_how_promises_kinds": {
-  "en": "An institution at a level: reached within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! months a level from where it stands, plus #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#!, then kept for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! months while the country has it. The level counted is the one reached, not the one it is growing to. A [concept_bureaucracy] deficit never breaks it: each month of deficit moves its deadline a month later, as the institution cannot grow meanwhile. No bureaucracy deficit within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! months, kept for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. [concept_budget_military_wages] at a level or lower within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! month, kept for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!; only one such promise at a time. Fixed income above fixed expenses for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months running within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, kept for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!. A promise of something the country already has is one to maintain it; the budget and the bureaucracy count as they stood on the 1st of the month.",
-  "es": "Una institución a un nivel: alcanzarlo en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! meses por nivel desde donde está, más #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#!, y mantenerlo luego durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! meses mientras el país lo tenga. Cuenta el nivel alcanzado, no aquel al que está creciendo. Un déficit de [concept_bureaucracy|l] nunca la incumple: cada mes de déficit retrasa un mes su plazo, ya que mientras tanto la institución no puede crecer. Sin déficit de burocracia en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! meses, y mantenerlo durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. [concept_budget_military_wages|U] en un nivel igual o inferior en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! mes, y mantenerlos durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!; solo una promesa de este tipo a la vez. Ingresos fijos por encima de los gastos fijos durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! meses seguidos en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, y mantenerlos durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!. Una promesa de algo que el país ya tiene es una promesa de conservarlo; el presupuesto y la burocracia cuentan tal como estaban el día 1 del mes."
+  "en": "A promise is one of four kinds:\\n• An institution at a level. We must reach the level within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! months a level from where the institution stands, plus #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#! months, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! months while the country has the institution. The level counted is the one reached, not the one the institution is growing to. A [concept_bureaucracy] deficit never breaks this promise. Instead, each month of deficit moves its deadline a month later, because the institution cannot grow meanwhile.\\n• No bureaucracy deficit. We must have none within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! months, and then keep it that way for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!.\\n• [concept_budget_military_wages] at a level or lower. We must reach the level within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! month, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. Only one such promise can run at a time.\\n• Fixed income above fixed expenses. We must hold it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months running within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!.\\n\\nA promise of something the country already has is a promise to maintain it. The budget and the bureaucracy count as they stood on the 1st of the month.",
+  "es": "Una promesa es de uno de cuatro tipos:\\n• Una institución a un nivel. Debemos alcanzar el nivel en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! meses por nivel desde donde está la institución, más #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#! meses, y mantenerlo luego durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! meses mientras el país tenga la institución. Cuenta el nivel alcanzado, no aquel al que la institución está creciendo. Un déficit de [concept_bureaucracy|l] nunca incumple esta promesa. En cambio, cada mes de déficit retrasa un mes su plazo, porque mientras tanto la institución no puede crecer.\\n• Sin déficit de burocracia. No debemos tener ninguno en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! meses, y mantenerlo así durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!.\\n• [concept_budget_military_wages|U] en un nivel igual o inferior. Debemos alcanzar el nivel en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! mes, y mantenerlo durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. Solo puede haber una promesa de este tipo a la vez.\\n• Ingresos fijos por encima de los gastos fijos. Debemos mantenerlos durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! meses seguidos en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, y mantenerlos luego durante #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!.\\n\\nUna promesa de algo que el país ya tiene es una promesa de conservarlo. El presupuesto y la burocracia cuentan tal como estaban el día 1 del mes."
  },
  "te_tax_how_promises_outcomes": {
-  "en": "A promise kept for its whole term wins the group's approval and raises its trust in the government, unless it only maintained what the group already had. Missing the deadline breaks it. During its term an institution level or a wage level must hold every month; a bureaucracy or budget promise breaks only once it has failed #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! months running. A broken promise costs the group's approval and its trust. A promise already in force can be renegotiated instead; it costs that group's trust, and less approval than breaking it. Each reaction fades over #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! days, and trust fades a step back toward neutral after #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! months without a kept, broken or renegotiated promise. Trust counts in the group's support for every later bill. Breaking a promise never repeals a tax bill.",
-  "es": "Una promesa cumplida durante todo su plazo gana la aprobación del grupo y aumenta su confianza en el gobierno, salvo que solo mantuviera lo que el grupo ya tenía. Incumplir el plazo la rompe. Durante su vigencia, el nivel de una institución o el nivel de salarios debe mantenerse cada mes; una promesa de burocracia o de presupuesto solo se rompe cuando ha fallado #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! meses seguidos. Una promesa rota cuesta la aprobación del grupo y su confianza. Una promesa ya vigente puede renegociarse en su lugar; cuesta la confianza de ese grupo, y menos aprobación que romperla. Cada reacción se desvanece en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! días, y la confianza vuelve un paso hacia la neutralidad tras #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! meses sin una promesa cumplida, rota o renegociada. La confianza cuenta en el apoyo del grupo a todo proyecto posterior. Romper una promesa nunca deroga un proyecto de ley fiscal."
+  "en": "A promise kept for its whole term wins the group's approval and raises the group's trust in the government. A promise that only maintained what the group already had does neither. Missing the deadline breaks the promise. During its term, an institution level or a wage level must hold every month. A bureaucracy or budget promise breaks only once it has failed #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! months running. A broken promise costs the group's approval and its trust. Instead of breaking a promise already in force, the government can renegotiate it. Renegotiating costs that group's trust, and less approval than breaking the promise would. Each reaction fades over #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! days. Trust fades a step back toward neutral after #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! months without a kept, broken or renegotiated promise. Trust counts in the group's support for every later bill. Breaking a promise never repeals a tax bill.",
+  "es": "Una promesa cumplida durante todo su plazo gana la aprobación del grupo y aumenta su confianza en el gobierno. Una promesa que solo mantuvo lo que el grupo ya tenía no logra ninguna de las dos cosas. Incumplir el plazo rompe la promesa. Durante su vigencia, el nivel de una institución o el nivel de salarios debe mantenerse cada mes. Una promesa de burocracia o de presupuesto solo se rompe cuando ha fallado #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! meses seguidos. Una promesa rota cuesta la aprobación del grupo y su confianza. En lugar de romper una promesa ya vigente, el gobierno puede renegociarla. Renegociar cuesta la confianza de ese grupo, y menos aprobación que romperla. Cada reacción se desvanece en #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! días. La confianza vuelve un paso hacia la neutralidad tras #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! meses sin una promesa cumplida, rota o renegociada. La confianza cuenta en el apoyo del grupo a todo proyecto posterior. Romper una promesa nunca deroga un proyecto de ley fiscal."
  },
  "te_tax_how_replaces": {
   "en": "The five taxation laws cannot be enacted under the tax code. The country holds the $law_te_tax_code$ instead, and each rate is an amendment to it. The tax level stays at Medium, because the code's rates are the whole tax, and the list of taxed goods is the code's.",
@@ -468,12 +468,12 @@
   "es": "El día 1 de cada mes el código restablece sus tipos, bienes gravados y desgravaciones, así que un cambio hecho de otro modo dura como mucho hasta entonces. Los aranceles y las subvenciones no forman parte de estos tipos."
  },
  "te_tax_how_replaces_monthly_customs": {
-  "en": "On the 1st of every month the code puts its rates, taxed goods and relief back in place, and, for a country that owns its market, its tariffs and subsidies, so a change made any other way lasts at most until then.",
-  "es": "El día 1 de cada mes el código restablece sus tipos, bienes gravados y desgravaciones y, en un país que posee su mercado, sus aranceles y subvenciones, así que un cambio hecho de otro modo dura como mucho hasta entonces."
+  "en": "On the 1st of every month the code puts its rates, taxed goods and relief back in place. For a country that owns its market, the code also puts its tariffs and subsidies back in place. Therefore, a change made any other way lasts at most until then.",
+  "es": "El día 1 de cada mes el código restablece sus tipos, bienes gravados y desgravaciones. En un país que posee su mercado, el código restablece también sus aranceles y subvenciones. Por eso un cambio hecho de otro modo dura como mucho hasta entonces."
  },
  "te_tax_how_replaces_views": {
-  "en": "No group takes a stance on the tax code law itself. Instead each judges the code as the taxation law it comes closest to: $law_graduated_taxation$ if it taxes wages at 10% or more and dividends at least as heavily, $law_proportional_taxation$ if it taxes wages at 10% or more and dividends at all, $law_per_capita_based_taxation$ if it levies a wage tax and a head tax, $law_land_based_taxation$ if it levies a rural assessment, $law_consumption_based_taxation$ otherwise. Its approval then counts as it would for that law, so the change to the code leaves it as it was. The judgment is renewed on the 1st of every month.",
-  "es": "Ningún grupo toma postura sobre la propia ley del código fiscal. En cambio, cada uno juzga el código como la ley de tributación a la que más se parece: $law_graduated_taxation$ si grava los salarios al 10% o más y los dividendos al menos con la misma dureza, $law_proportional_taxation$ si grava los salarios al 10% o más y grava los dividendos en alguna medida, $law_per_capita_based_taxation$ si cobra un impuesto sobre salarios y un impuesto de capitación, $law_land_based_taxation$ si cobra una contribución rural, $law_consumption_based_taxation$ en cualquier otro caso. Su aprobación cuenta entonces como contaría para esa ley, de modo que el cambio al código la deja como estaba. El juicio se renueva el día 1 de cada mes."
+  "en": "No group takes a stance on the tax code law itself. Instead, each group judges the code as the taxation law it comes closest to, taking the first of these that fits:\\n• $law_graduated_taxation$ if the code taxes wages at 10% or more and dividends at least as heavily\\n• $law_proportional_taxation$ if the code taxes wages at 10% or more and dividends at all\\n• $law_per_capita_based_taxation$ if the code levies a wage tax and a head tax\\n• $law_land_based_taxation$ if the code levies a rural assessment\\n• $law_consumption_based_taxation$ otherwise\\n\\nThe group's approval then counts as it would for that law, so the change to the code leaves the approval as it was. The judgment is renewed on the 1st of every month.",
+  "es": "Ningún grupo toma postura sobre la propia ley del código fiscal. En cambio, cada grupo juzga el código como la ley de tributación a la que más se parece, y toma la primera de estas que encaje:\\n• $law_graduated_taxation$ si el código grava los salarios al 10% o más y los dividendos al menos con la misma dureza\\n• $law_proportional_taxation$ si el código grava los salarios al 10% o más y grava los dividendos en alguna medida\\n• $law_per_capita_based_taxation$ si el código cobra un impuesto sobre salarios y un impuesto de capitación\\n• $law_land_based_taxation$ si el código cobra una contribución rural\\n• $law_consumption_based_taxation$ en cualquier otro caso\\n\\nLa aprobación del grupo cuenta entonces como contaría para esa ley, de modo que el cambio al código deja la aprobación como estaba. El juicio se renueva el día 1 de cada mes."
  },
  "te_tax_how_sub_commencement": {
   "en": "Commencement",
@@ -536,16 +536,16 @@
   "es": "Coste para los miembros"
  },
  "te_tax_ig_mat_tt": {
-  "en": "What the bill's changes cost the group's members, weighted by how much of each tax they pay. Taxing a good counts as a higher consumption tax, staples most and luxuries least; relief the bill grants counts for those it relieves (agricultural relief for rural folk and landowners, regional relief for every group, less for industrialists and the petty bourgeoisie).",
-  "es": "Lo que cuestan a los miembros del grupo los cambios del proyecto, ponderado según cuánto paguen de cada impuesto. Gravar un bien cuenta como un impuesto al consumo más alto, más para los bienes básicos y menos para los de lujo; la desgravación que concede el proyecto cuenta para quienes la reciben (la desgravación agraria para la población rural y los terratenientes, la regional para todos los grupos, menos para los industrialistas y la pequeña burguesía)."
+  "en": "The score counts what the bill's changes cost the group's members, weighted by how much of each tax they pay. Taxing a good counts as a higher consumption tax. Staples count most and luxuries least. Relief the bill grants counts for the members it relieves: agricultural relief for rural folk and landowners, and regional relief for every group, though less for industrialists and the petty bourgeoisie.",
+  "es": "La puntuación cuenta lo que cuestan a los miembros del grupo los cambios del proyecto, ponderado según cuánto paguen de cada impuesto. Gravar un bien cuenta como un impuesto al consumo más alto. Los bienes básicos cuentan más y los de lujo menos. La desgravación que concede el proyecto cuenta para los miembros a quienes alivia: la desgravación agraria para la población rural y los terratenientes, y la regional para todos los grupos, aunque menos para los industrialistas y la pequeña burguesía."
  },
  "te_tax_ig_offer_commits": {
   "en": "In return it commits to the bill.",
   "es": "A cambio se compromete con el proyecto."
  },
  "te_tax_ig_offer_est_agrel": {
-  "en": "Revenue: reduces collections from agricultural wages; not estimated.",
-  "es": "Ingresos: reduce la recaudación de los salarios agrícolas; no se estima."
+  "en": "Revenue: reduces collections from agricultural wages. This is not estimated.",
+  "es": "Ingresos: reduce la recaudación de los salarios agrícolas. Esto no se estima."
  },
  "te_tax_ig_offer_est_cons": {
   "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.PredictConsumptionTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_cons') )|+K]#! a week against the bill.",
@@ -576,20 +576,20 @@
   "es": "Ingresos: sin base actual — estimación no disponible."
  },
  "te_tax_ig_offer_est_untax": {
-  "en": "Revenue: the effect depends on how much pops buy of this good; not estimated.",
-  "es": "Ingresos: el efecto depende de cuánto compren los colectivos de este bien; no se estima."
+  "en": "Revenue: the effect depends on how much pops buy of this good. This is not estimated.",
+  "es": "Ingresos: el efecto depende de cuánto compren los colectivos de este bien. Esto no se estima."
  },
  "te_tax_ig_offer_est_wage": {
   "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.GetIncomeTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_wage') )|+K]#! a week against the bill.",
   "es": "Ingresos: unos @money!#v [Multiply_CFixedPoint( Country.GetIncomeTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_wage') )|+K]#! a la semana frente al proyecto."
  },
  "te_tax_ig_offer_less": {
-  "en": "In return it will oppose the bill less; it commits only if its score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
-  "es": "A cambio se opondrá menos al proyecto; solo se compromete si su puntuación alcanza #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!."
+  "en": "In return, the group will oppose the bill less. It commits only if its score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "es": "A cambio, el grupo se opondrá menos al proyecto. Solo se compromete si su puntuación alcanza #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!."
  },
  "te_tax_ig_offer_lifts": {
-  "en": "In return its score rises; it commits only if that reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
-  "es": "A cambio su puntuación sube; solo se compromete si alcanza #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!."
+  "en": "In return, the group's score rises. The group commits only if the score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "es": "A cambio, la puntuación del grupo sube. El grupo solo se compromete si la puntuación alcanza #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!."
  },
  "te_tax_ig_offer_tt": {
   "en": "What the group asks for its support. Accepting makes a new revision: debate starts again and every group weighs it afresh, so a concession to one group can cost another's commitment. A group makes one offer a revision, never the same change twice in one bill and one promise a bill. A promise binds only if the bill passes.",
@@ -628,8 +628,8 @@
   "es": "Marginal"
  },
  "te_tax_ig_stance_tt": {
-  "en": "Committed: counts toward passage for this revision. Persuadable: scores 0 or more, short of the #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! that commits. Opposed: scores below 0. Red line: scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below. Marginal: too little clout to count either way. Scores are weighed again every month; if the bill passes, every group scoring below 0 that has not committed disapproves of the government for a while.",
-  "es": "Comprometido: cuenta para la aprobación en esta revisión. Persuasible: puntúa 0 o más, sin llegar a los #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! con los que se compromete. Opuesto: puntúa por debajo de 0. Línea roja: puntúa #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! o menos. Marginal: tiene demasiado poco peso para contar en uno u otro sentido. Las puntuaciones se vuelven a sopesar cada mes; si el proyecto se aprueba, todo grupo que puntúe por debajo de 0 y no se haya comprometido desaprueba al gobierno durante un tiempo."
+  "en": "Committed: counts toward passage for this revision. Persuadable: scores 0 or more, short of the #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! that commits. Opposed: scores below 0. Red line: scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below. Marginal: too little clout to count either way. Scores are weighed again every month. If the bill passes, every group scoring below 0 that has not committed disapproves of the government for a while.",
+  "es": "Comprometido: cuenta para la aprobación en esta revisión. Persuasible: puntúa 0 o más, sin llegar a los #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! con los que se compromete. Opuesto: puntúa por debajo de 0. Línea roja: puntúa #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! o menos. Marginal: tiene demasiado poco peso para contar en uno u otro sentido. Las puntuaciones se vuelven a sopesar cada mes. Si el proyecto se aprueba, todo grupo que puntúe por debajo de 0 y no se haya comprometido desaprueba al gobierno durante un tiempo."
  },
  "te_tax_ig_trust": {
   "en": "Trust",
@@ -732,8 +732,8 @@
   "es": "Cada impuesto que grava tu ley de tributación tiene un rango, desde ningún impuesto hasta el tipo que fija la ley con un nivel de impuestos muy alto. Mueves cada impuesto por pasos dentro de ese rango, y la recaudación sigue a un cambio en cuestión de días. No hay proyectos de ley ni debate.\\n\\nUna ley que no grava el impuesto sobre dividendos ($law_consumption_based_taxation$, $law_land_based_taxation$ o $law_per_capita_based_taxation$) te permite gravar uno bajo, de cero hasta $te_tax_lt_extra_cap_div$, salvo que esté en vigor $law_traditionalism$. Empieza en cero, y sus pasos son los de $law_proportional_taxation$."
  },
  "te_tax_lt_how_relief": {
-  "en": "Groups also judge whom you spare. A group whose members pay taxes you keep below your tax level approves of the code for as long as you do: +1 at about one tax level of relief on the taxes it pays, +2 at about two. Each group still judges your taxation law itself as in the base game.",
-  "es": "Los grupos también juzgan a quién proteges. Un grupo cuyos miembros pagan impuestos que mantienes por debajo de tu nivel de impuestos aprueba el código mientras lo hagas: +1 con cerca de un nivel de impuestos de desgravación en los impuestos que paga, +2 con cerca de dos. Cada grupo sigue juzgando tu propia ley de tributación como en el juego base."
+  "en": "Groups also judge whom we spare. A group whose members pay taxes we keep below our tax level approves of the code for as long as we do. The approval is +1 at about one tax level of relief on the taxes the group pays, and +2 at about two. Each group still judges our taxation law itself as in the base game.",
+  "es": "Los grupos también juzgan a quién protegemos. Un grupo cuyos miembros pagan impuestos que mantenemos por debajo de nuestro nivel de impuestos aprueba el código mientras lo hagamos. La aprobación es de +1 con cerca de un nivel de impuestos de desgravación en los impuestos que paga el grupo, y de +2 con cerca de dos. Cada grupo sigue juzgando nuestra propia ley de tributación como en el juego base."
  },
  "te_tax_lt_how_sub_groups": {
   "en": "Interest Groups",
@@ -792,8 +792,8 @@
   "es": "Ley de tributación"
  },
  "te_tax_lt_ov_law_tt": {
-  "en": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nThe taxation law in force. Each tax it levies may be set anywhere from zero up to the law's rate at a Very High tax level, and collections follow a change within days; a tax it does not levy stays at zero, except a low dividend tax of up to $te_tax_lt_extra_cap_div$ under a law that levies none. Enacting another taxation law moves every rate into the new law's range.",
-  "es": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nLa ley de tributación en vigor. Cada impuesto que grava puede fijarse en cualquier valor desde cero hasta el tipo de la ley con un nivel de impuestos muy alto, y la recaudación sigue a un cambio en cuestión de días; un impuesto que no grava se queda en cero, salvo un impuesto sobre dividendos bajo, de hasta $te_tax_lt_extra_cap_div$, con una ley que no grava ninguno. Promulgar otra ley de tributación mueve todos los tipos al rango de la nueva ley."
+  "en": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nThe taxation law in force. Each tax the law levies may be set anywhere from zero up to the law's rate at a Very High tax level. Collections follow a change within days. A tax the law does not levy stays at zero. The one exception is a low dividend tax of up to $te_tax_lt_extra_cap_div$ under a law that levies no dividend tax, unless $law_traditionalism$ is in force. Enacting another taxation law moves every rate into the new law's range.",
+  "es": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nLa ley de tributación en vigor. Cada impuesto que grava la ley puede fijarse en cualquier valor desde cero hasta el tipo de la ley con un nivel de impuestos muy alto. La recaudación sigue a un cambio en cuestión de días. Un impuesto que la ley no grava se queda en cero. La única excepción es un impuesto sobre dividendos bajo, de hasta $te_tax_lt_extra_cap_div$, con una ley que no grava los dividendos, salvo que esté en vigor $law_traditionalism$. Promulgar otra ley de tributación mueve todos los tipos al rango de la nueva ley."
  },
  "te_tax_lt_ov_level": {
   "en": "Tax Level",
@@ -932,20 +932,20 @@
   "es": "Cumplir antes de #v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!"
  },
  "te_tax_obl_st_failing_1": {
-  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
-  "es": "#R Incumpliendo#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! de #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! meses; mantener hasta #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!"
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
+  "es": "#R Incumpliendo#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! de #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! meses. Mantener hasta #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_failing_2": {
-  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
-  "es": "#R Incumpliendo#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! de #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! meses; mantener hasta #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!"
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
+  "es": "#R Incumpliendo#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! de #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! meses. Mantener hasta #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_failing_3": {
-  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!",
-  "es": "#R Incumpliendo#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! de #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! meses; mantener hasta #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!"
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!",
+  "es": "#R Incumpliendo#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! de #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! meses. Mantener hasta #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_failing_4": {
-  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!",
-  "es": "#R Incumpliendo#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! de #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! meses; mantener hasta #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!"
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!",
+  "es": "#R Incumpliendo#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! de #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! meses. Mantener hasta #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_maint_1": {
   "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
@@ -1280,8 +1280,12 @@
   "es": "Promesas"
  },
  "te_tax_ov_obligations_tt": {
-  "en": "Promises the government made to [Concept('concept_interest_group','$concept_interest_groups|q$')] to pass its tax bills. A pending one binds only if its bill passes; a binding one is checked on the 1st of every month until it is kept or broken.\\n\\nBinding: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pending: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Failing a check: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!.",
-  "es": "Promesas que el gobierno hizo a los [Concept('concept_interest_group','$concept_interest_groups|q$')|l] para aprobar sus proyectos de ley fiscales. Una pendiente vincula solo si se aprueba su proyecto; una vinculante se comprueba el día 1 de cada mes hasta que se cumple o se rompe.\\n\\nVinculantes: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pendientes: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Incumplen la comprobación: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!."
+  "en": "The government made these promises to [Concept('concept_interest_group','$concept_interest_groups|q$')] to pass its tax bills. A pending promise binds only if its bill passes. A binding promise is checked on the 1st of every month until it is kept or broken.\\n\\nBinding: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pending: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Failing a check: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!.",
+  "es": "El gobierno hizo estas promesas a los [Concept('concept_interest_group','$concept_interest_groups|q$')|l] para aprobar sus proyectos de ley fiscales. Una promesa pendiente vincula solo si se aprueba su proyecto. Una promesa vinculante se comprueba el día 1 de cada mes hasta que se cumple o se rompe.\\n\\nVinculantes: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pendientes: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Incumplen la comprobación: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!."
+ },
+ "te_tax_ov_package": {
+  "en": "[Concept('concept_tax_bill','Passed Bill')]",
+  "es": "[Concept('concept_tax_bill','Proyecto aprobado')]"
  },
  "te_tax_ov_package_a_awaiting": {
   "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, awaiting",
@@ -1312,12 +1316,12 @@
   "es": "Desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, #R retenido: vencido#!"
  },
  "te_tax_ov_package_conflict_tt": {
-  "en": "Held back, and none of it applied: before it could take effect, a change made outside legislation reached a provision it changes. It can only be dropped; to enact its terms, pass them again as a new bill.",
-  "es": "Retenido, y no se ha aplicado nada: antes de que pudiera entrar en vigor, un cambio hecho al margen de la legislación alcanzó una disposición que modifica. Solo se puede descartar; para promulgar sus términos, apruébalos de nuevo en un proyecto nuevo."
+  "en": "The passed bill is held back, and none of it applied. Before the bill could take effect, a change made outside legislation reached a provision it changes. The bill can only be dropped. To enact its terms, pass them again as a new bill.",
+  "es": "El proyecto de ley aprobado queda retenido, y no se ha aplicado nada. Antes de que el proyecto pudiera entrar en vigor, un cambio hecho al margen de la legislación alcanzó una disposición que modifica. El proyecto solo se puede descartar. Para promulgar sus términos, apruébalos de nuevo en un proyecto nuevo."
  },
  "te_tax_ov_package_missed_tt": {
-  "en": "Held back, and none of it applied: its month went by before it could take effect. If it is at most #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, it can be moved to next month; otherwise it can only be dropped.",
-  "es": "Retenido, y no se ha aplicado nada: su mes pasó antes de que pudiera entrar en vigor. Si lleva como mucho #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! meses de retraso y ningún proyecto de ley posterior ha cambiado lo que él cambia, se puede pasar al mes siguiente; si no, solo se puede descartar."
+  "en": "The passed bill is held back, and none of it applied. Its month went by before the bill could take effect. If the bill is at most #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, it can be moved to next month. Otherwise it can only be dropped.",
+  "es": "El proyecto de ley aprobado queda retenido, y no se ha aplicado nada. Su mes pasó antes de que el proyecto pudiera entrar en vigor. Si el proyecto lleva como mucho #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! meses de retraso y ningún proyecto de ley posterior ha cambiado lo que él cambia, se puede pasar al mes siguiente. Si no, solo se puede descartar."
  },
  "te_tax_ov_passed": {
   "en": "Passed Bills",
@@ -1368,8 +1372,8 @@
   "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_cons_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_a_cons_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1388,8 +1392,8 @@
   "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_div_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_a_div_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1408,8 +1412,8 @@
   "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_head_conflict": {
-  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_a_head_missed": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1424,8 +1428,8 @@
   "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_land_conflict": {
-  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_a_land_missed": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1448,8 +1452,8 @@
   "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_wage_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_a_wage_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1468,8 +1472,8 @@
   "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_cons_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_b_cons_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1488,8 +1492,8 @@
   "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_div_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_b_div_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1508,8 +1512,8 @@
   "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_head_conflict": {
-  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_b_head_missed": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1524,8 +1528,8 @@
   "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_land_conflict": {
-  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_b_land_missed": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1548,8 +1552,8 @@
   "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_wage_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor; descártalo#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "es": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! desde #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R retenido: conflicto, no entrará en vigor. Descártalo#!"
  },
  "te_tax_pk_b_wage_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1820,8 +1824,8 @@
   "es": "Expira en #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!, y luego vuelve a #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_succ_rate')|%1]#!"
  },
  "te_tax_rv_bill_tt": {
-  "en": "What the bill would make of the tax, from the month it takes effect; until then it changes nothing. A temporary change reverts to the rate beneath it: the rate existing law would then have.",
-  "es": "Lo que el proyecto haría del impuesto, desde el mes en que entra en vigor; hasta entonces no cambia nada. Un cambio temporal vuelve al tipo que había debajo: el tipo que tendría entonces la ley vigente."
+  "en": "This value is what the bill would make of the tax from the month it takes effect, and until then it changes nothing. A temporary change reverts to the rate beneath it. That rate is the one existing law would then have.",
+  "es": "Este valor es lo que el proyecto haría del impuesto desde el mes en que entra en vigor, y hasta entonces no cambia nada. Un cambio temporal vuelve al tipo que había debajo. Ese tipo es el que tendría entonces la ley vigente."
  },
  "te_tax_rv_bill_wage": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
@@ -1864,8 +1868,8 @@
   "es": "Exento desde #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!"
  },
  "te_tax_rv_goods_benefit": {
-  "en": "Pops who buy a good the bill stops taxing pay less for it; those who buy one it starts taxing pay more. Staples weigh most with the interest groups, luxuries least.",
-  "es": "Los colectivos que compran un bien que el proyecto deja de gravar pagan menos por él; los que compran uno que empieza a gravar pagan más. Los bienes básicos pesan más ante los grupos de interés, y los de lujo menos."
+  "en": "Pops who buy a good the bill stops taxing pay less for it. Pops who buy a good the bill starts taxing pay more for it. Staples weigh most with the interest groups, and luxuries weigh least.",
+  "es": "Los colectivos que compran un bien que el proyecto deja de gravar pagan menos por él. Los colectivos que compran un bien que el proyecto empieza a gravar pagan más por él. Los bienes básicos pesan más ante los grupos de interés, y los de lujo pesan menos."
  },
  "te_tax_rv_goods_bill": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_count')|0]#! goods taxed from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
@@ -1924,40 +1928,40 @@
   "es": "Un proyecto aprobado. A menos que su línea diga que está retenido, entra en vigor el día 1 de su mes. Uno que entra en vigor en el mes de este proyecto o después pierde su cambio a este impuesto en favor de este proyecto cuando este se aprueba."
  },
  "te_tax_rv_rebase_cons": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_cons$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_cons$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador; el borrador conserva su propio tipo."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_cons$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_cons$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador. El borrador conserva su propio tipo."
  },
  "te_tax_rv_rebase_customs": {
   "en": "A passed bill or a market change moved the customs levels this draft changes.",
   "es": "Un proyecto aprobado o un cambio del mercado movió los niveles de aduanas que cambia este borrador."
  },
  "te_tax_rv_rebase_div": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_div$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_div$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador; el borrador conserva su propio tipo."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_div$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_div$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador. El borrador conserva su propio tipo."
  },
  "te_tax_rv_rebase_goods": {
-  "en": "A passed bill or a change made outside legislation has altered the taxed goods since the draft changed them. Accept the new baseline to introduce the draft; the draft keeps its own goods.",
-  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado los bienes gravados desde que el borrador los cambió. Acepta la nueva base de partida para presentar el borrador; el borrador conserva sus propios bienes."
+  "en": "A passed bill or a change made outside legislation has altered the taxed goods since the draft changed them. Accept the new baseline to introduce the draft. The draft keeps its own goods.",
+  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado los bienes gravados desde que el borrador los cambió. Acepta la nueva base de partida para presentar el borrador. El borrador conserva sus propios bienes."
  },
  "te_tax_rv_rebase_head": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_head$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_head$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador; el borrador conserva su propio tipo."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_head$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_head$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador. El borrador conserva su propio tipo."
  },
  "te_tax_rv_rebase_header": {
   "en": "Changed Since Drafted",
   "es": "Cambiado desde que se redactó"
  },
  "te_tax_rv_rebase_land": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_land$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_land$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador; el borrador conserva su propio tipo."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_land$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_land$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador. El borrador conserva su propio tipo."
  },
  "te_tax_rv_rebase_relief": {
-  "en": "A passed bill or a change made outside legislation has altered relief since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own relief.",
-  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado la desgravación desde que el borrador la cambió. Acepta la nueva base de partida para presentar el borrador; el borrador conserva su propia desgravación."
+  "en": "A passed bill or a change made outside legislation has altered relief since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own relief.",
+  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado la desgravación desde que el borrador la cambió. Acepta la nueva base de partida para presentar el borrador. El borrador conserva su propia desgravación."
  },
  "te_tax_rv_rebase_wage": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_wage$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_wage$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador; el borrador conserva su propio tipo."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_wage$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "es": "Un proyecto aprobado o un cambio hecho al margen de la legislación ha alterado «$te_tax_inst_wage$» desde que el borrador lo cambió. Acepta la nueva base de partida para presentar el borrador. El borrador conserva su propio tipo."
  },
  "te_tax_rv_regrel": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
@@ -2008,8 +2012,8 @@
   "es": "Cambios por aceptar"
  },
  "te_tax_sum_accept_tt": {
-  "en": "A passed bill or a change made outside legislation moved these provisions since the draft changed them. Accept each under Changed Since Drafted, at the top of Draft Reform, before the draft can be introduced; the draft keeps its own values.",
-  "es": "Un proyecto aprobado o un cambio hecho fuera de la legislación modificó estas disposiciones desde que el borrador las cambió. Acepta cada una en Cambiado desde que se redactó, en la parte superior de Borrador de reforma, antes de poder presentar el borrador; el borrador conserva sus propios valores."
+  "en": "A passed bill or a change made outside legislation moved these provisions since the draft changed them. Accept each under Changed Since Drafted, at the top of Draft Reform, before the draft can be introduced. The draft keeps its own values.",
+  "es": "Un proyecto aprobado o un cambio hecho fuera de la legislación modificó estas disposiciones desde que el borrador las cambió. Acepta cada una en Cambiado desde que se redactó, en la parte superior de Borrador de reforma, antes de poder presentar el borrador. El borrador conserva sus propios valores."
  },
  "te_tax_sum_changes": {
   "en": "Changes",
@@ -2244,8 +2248,8 @@
   "es": "Presenta el borrador como proyecto de ley fiscal. Empieza el debate, y cada grupo de interés decide si se compromete con él. Ningún impuesto cambia hasta que el proyecto se aprueba y entra en vigor."
  },
  "te_tax_tt_cmd_obl_renegotiate": {
-  "en": "Releases the government from the promise. The group trusts the government a step less; nothing already done is undone.",
-  "es": "Libera al gobierno de la promesa. El grupo confía un paso menos en el gobierno; nada de lo ya hecho se deshace."
+  "en": "Releases the government from the promise. The group trusts the government a step less. Nothing already done is undone.",
+  "es": "Libera al gobierno de la promesa. El grupo confía un paso menos en el gobierno. Nada de lo ya hecho se deshace."
  },
  "te_tax_tt_cmd_package_release": {
   "en": "Drops the passed bill, making room for another to wait. Nothing it would have changed takes effect. To enact its terms, pass them again as a new bill.",
@@ -2268,8 +2272,8 @@
   "es": "Sustituye el proyecto por el borrador. El compromiso de cada grupo de interés se libera y el debate empieza de nuevo."
  },
  "te_tax_tt_cmd_withdraw": {
-  "en": "Withdraws the bill. Every interest group's commitment to it and every day of its debate are lost; a bill introduced later starts over. An open draft is kept. The tax code and the bills already passed stay as they are.",
-  "es": "Retira el proyecto. Se pierden el compromiso de cada grupo de interés con él y cada día de su debate; un proyecto presentado después empieza de cero. Un borrador abierto se conserva. El código fiscal y los proyectos ya aprobados se quedan como están."
+  "en": "Withdraws the bill. Every interest group's commitment to it and every day of its debate are lost. A bill introduced later starts over. An open draft is kept. The tax code and the bills already passed stay as they are.",
+  "es": "Retira el proyecto. Se pierden el compromiso de cada grupo de interés con él y cada día de su debate. Un proyecto presentado después empieza de cero. Un borrador abierto se conserva. El código fiscal y los proyectos ya aprobados se quedan como están."
  },
  "te_tax_tt_code_in_force": {
   "en": "The tax code is in force.",
@@ -2656,12 +2660,12 @@
   "es": "El nivel de importación del bien: [concept_tariffs|l] por encima de ninguno, [concept_subventions|l] por debajo."
  },
  "te_tax_wb_customs_intro": {
-  "en": "Each good has an import and an export level, [concept_subventions] below none and [concept_tariffs] above. Click a step; right-click to take a level out of the draft.",
-  "es": "Cada bien tiene un nivel de importación y otro de exportación, [concept_subventions|l] por debajo de ninguno y [concept_tariffs|l] por encima. Haz clic en un paso; clic derecho para sacar un nivel del borrador."
+  "en": "Each good has an import and an export level, [concept_subventions] below none and [concept_tariffs] above. Click minus or plus to move a level one step. Right-click either to take the level out of the draft.",
+  "es": "Cada bien tiene un nivel de importación y otro de exportación, [concept_subventions|l] por debajo de ninguno y [concept_tariffs|l] por encima. Haz clic en menos o más para mover un nivel un paso. Haz clic derecho en cualquiera de los dos para sacar el nivel del borrador."
  },
  "te_tax_wb_customs_member": {
-  "en": "Set by [Country.GetMarket.GetOwner.GetName]: this country trades in a market it does not own, and only the market's owner sets its tariffs and subsidies. The levels below are the market's; a bill here cannot change them.",
-  "es": "Fijado por [Country.GetMarket.GetOwner.GetName]: este país comercia en un mercado que no posee, y solo el propietario del mercado fija sus aranceles y subvenciones. Los niveles de abajo son los del mercado; un proyecto de ley aquí no puede cambiarlos."
+  "en": "Set by [Country.GetMarket.GetOwner.GetName]: this country trades in a market it does not own, and only the market's owner sets its tariffs and subsidies. The levels below are the market's. A bill here cannot change them.",
+  "es": "Fijado por [Country.GetMarket.GetOwner.GetName]: este país comercia en un mercado que no posee, y solo el propietario del mercado fija sus aranceles y subvenciones. Los niveles de abajo son los del mercado. Un proyecto de ley aquí no puede cambiarlos."
  },
  "te_tax_wb_customs_native": {
   "en": "Under this rule tariffs and subsidies are set in the Market panel, not by the tax code.",

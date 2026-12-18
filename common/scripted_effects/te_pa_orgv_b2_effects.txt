@@ -53,37 +53,52 @@
 te_pa_orgv_do_deed = {
 	random = {
 		chance = te_pa_orgv_d_roll
-		te_pa_orgv_deed = yes
-	}
-}
-# The deed, past the turn's roll (a harness setup calls it directly to force one). The state: the country's incorporated
-# state, not under Protect, with the most people below the victims' line, at least 5% of its population
-# (te_pa_orgv_d_state_ok, § 13.3 condition 2). A quarter's dues, open (its wing marches in the open: the author is known
-# at once); its deed's month and its attack's month; then the deed, the window and the line.
-te_pa_orgv_deed = {
-	clear_saved_scope = te_pa_orgv_d_st
-	owner = {
-		ordered_scope_state = {
-			limit = { te_pa_orgv_d_state_ok = yes }
-			order_by = te_pa_orgv_d_victims
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_orgv_d_st
+		# The deed, past the turn's roll (a harness setup calls it directly to force one). The state: the country's incorporated
+		# state, not under Protect, with the most people below the victims' line, at least 5% of its population
+		# (te_pa_orgv_d_state_ok, § 13.3 condition 2). A quarter's dues, open (its wing marches in the open: the author is known
+		# at once); its deed's month and its attack's month; then the deed, the window and the line.
+		clear_saved_scope = te_pa_orgv_d_st
+		owner = {
+			ordered_scope_state = {
+				limit = { te_pa_orgv_d_state_ok = yes }
+				order_by = te_pa_orgv_d_victims
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_orgv_d_st
+			}
 		}
-	}
-	if = {
-		limit = { exists = scope:te_pa_orgv_d_st }
-		te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
 		if = {
-			limit = { var:te_pa_spent ?= 1 }
-			set_variable = { name = te_pa_org_deed_month value = te_history_month_index }
-			set_variable = { name = te_pa_org_attack_month value = te_history_month_index }
-			scope:te_pa_orgv_d_st = { te_pa_orgv_d_strike = yes }
-			te_pa_orgv_d_open = yes
-			te_pa_orgv_d_line = yes
+			limit = { exists = scope:te_pa_orgv_d_st }
+			te_pa_spend_funds = { AMOUNT = te_pa_orgv_price_value USE = other }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				set_variable = { name = te_pa_org_deed_month value = te_history_month_index }
+				set_variable = { name = te_pa_org_attack_month value = te_history_month_index }
+				scope:te_pa_orgv_d_st = { te_pa_orgv_d_strike = yes }
+				te_pa_orgv_d_open = yes
+				# Its line (450, known: the deaths its size, the flight its second figure), and a player government's event (the
+				# organization staged first, te_pa_org_ev_stage; the state and the figures saved for the text). An AI government
+				# answers at its quarter (te_pa_org_ai_deed, § 15 step 3).
+				save_scope_as = te_pa_l_actor
+				scope:te_pa_orgv_d_st = { save_scope_as = te_pa_l_target }
+				save_scope_value_as = { name = te_pa_l_size value = scope:te_pa_home.var:te_pa_c_deed_dead }
+				scope:te_pa_home = { te_pa_ledger_add = { VERB = 450 KNOWN = 1 } }
+				scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rv_p value = scope:te_pa_home.var:te_pa_c_deed_fled } }
+				save_scope_as = te_pa_org_ev_mv
+				scope:te_pa_orgv_d_st = { save_scope_as = te_pa_org_ev_state }
+				scope:te_pa_home = {
+					if = {
+						limit = { is_ai = no }
+						te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }
+						trigger_event = { id = te_pa_org.3 popup = yes }
+					}
+				}
+				clear_saved_scope = te_pa_org_ev_mv
+				clear_saved_scope = te_pa_org_ev_state
+			}
 		}
+		clear_saved_scope = te_pa_orgv_d_st
 	}
-	clear_saved_scope = te_pa_orgv_d_st
 }
 
 # State scope, the state struck (scope:te_pa_home the country). The census told of the deaths first; then, a pair at a
@@ -149,7 +164,45 @@ te_pa_orgv_d_strike = {
 		}
 		if = {
 			limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
-			te_pa_orgv_d_neighbor = yes
+			# Pop scope, a victim with no kin country (§ 21.18): the neighboring country whose citizenship law is most open
+			# (Multicultural, then Cultural Exclusion, then the rest), ties to population, saved as scope:te_pa_orgv_d_dest; it
+			# joins the kin list (it received the emigrants: D1) with D1's -5, once. Read by law, never by a people.
+			ordered_country = {
+				limit = {
+					te_pa_orgv_d_neighbor_ok = yes
+					has_law = law_type:law_multicultural
+				}
+				order_by = te_pa_orgv_d_country_pop
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_orgv_d_dest
+				te_pa_orgv_d_receiver = yes
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
+				ordered_country = {
+					limit = {
+						te_pa_orgv_d_neighbor_ok = yes
+						has_law = law_type:law_cultural_exclusion
+					}
+					order_by = te_pa_orgv_d_country_pop
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_orgv_d_dest
+					te_pa_orgv_d_receiver = yes
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
+				ordered_country = {
+					limit = { te_pa_orgv_d_neighbor_ok = yes }
+					order_by = te_pa_orgv_d_country_pop
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_orgv_d_dest
+					te_pa_orgv_d_receiver = yes
+				}
+			}
 		}
 		# slaves stay (move_partial_pop would free them)
 		if = {
@@ -172,47 +225,6 @@ te_pa_orgv_d_strike = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_unrest }
 	add_modifier = { name = te_pa_org_unrest days = short_modifier_time }
 	te_pa_orgv_selfcheck_deed = yes
-}
-# Pop scope, a victim with no kin country (§ 21.18): the neighboring country whose citizenship law is most open
-# (Multicultural, then Cultural Exclusion, then the rest), ties to population, saved as scope:te_pa_orgv_d_dest; it
-# joins the kin list (it received the emigrants: D1) with D1's -5, once. Read by law, never by a people.
-te_pa_orgv_d_neighbor = {
-	ordered_country = {
-		limit = {
-			te_pa_orgv_d_neighbor_ok = yes
-			has_law = law_type:law_multicultural
-		}
-		order_by = te_pa_orgv_d_country_pop
-		position = 0
-		check_range_bounds = no
-		save_scope_as = te_pa_orgv_d_dest
-		te_pa_orgv_d_receiver = yes
-	}
-	if = {
-		limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
-		ordered_country = {
-			limit = {
-				te_pa_orgv_d_neighbor_ok = yes
-				has_law = law_type:law_cultural_exclusion
-			}
-			order_by = te_pa_orgv_d_country_pop
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_orgv_d_dest
-			te_pa_orgv_d_receiver = yes
-		}
-	}
-	if = {
-		limit = { NOT = { exists = scope:te_pa_orgv_d_dest } }
-		ordered_country = {
-			limit = { te_pa_orgv_d_neighbor_ok = yes }
-			order_by = te_pa_orgv_d_country_pop
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_orgv_d_dest
-			te_pa_orgv_d_receiver = yes
-		}
-	}
 }
 # Country scope, a receiving neighbor (scope:te_pa_home the deed's country): kept on the kin list once, with D1's -5
 # unless two tolerated deeds have counted it already.
@@ -269,27 +281,6 @@ te_pa_orgv_d_open = {
 	}
 	clear_saved_scope = te_pa_orgv_d_ig
 }
-# Its line (450, known: the deaths its size, the flight its second figure), and a player government's event (the
-# organization staged first, te_pa_org_ev_stage; the state and the figures saved for the text). An AI government
-# answers at its quarter (te_pa_org_ai_deed, § 15 step 3).
-te_pa_orgv_d_line = {
-	save_scope_as = te_pa_l_actor
-	scope:te_pa_orgv_d_st = { save_scope_as = te_pa_l_target }
-	save_scope_value_as = { name = te_pa_l_size value = scope:te_pa_home.var:te_pa_c_deed_dead }
-	scope:te_pa_home = { te_pa_ledger_add = { VERB = 450 KNOWN = 1 } }
-	scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_rv_p value = scope:te_pa_home.var:te_pa_c_deed_fled } }
-	save_scope_as = te_pa_org_ev_mv
-	scope:te_pa_orgv_d_st = { save_scope_as = te_pa_org_ev_state }
-	scope:te_pa_home = {
-		if = {
-			limit = { is_ai = no }
-			te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }
-			trigger_event = { id = te_pa_org.3 popup = yes }
-		}
-	}
-	clear_saved_scope = te_pa_org_ev_mv
-	clear_saved_scope = te_pa_org_ev_state
-}
 
 # ---------------------------------------------------------------------------
 # The window's month and its verdict (§ 21.19), country scope
@@ -341,7 +332,22 @@ te_pa_org_deed_verdict = {
 				limit = { var:te_pa_c_deed_favored ?= 1 }
 				save_scope_as = te_pa_org_ev_favored
 			}
-			te_pa_org_deed_stage = yes
+			# The six months' notice (te_pa_org.4) names the author from the country's own copy of its name and type (the author
+			# may have disbanded): te_pa_org_ev_stage's stage variables, filled from te_pa_c_deed_name and te_pa_c_deed_by (the
+			# Paramilitary flavor's types carry no people's name, so te_pa_l_who stays unset).
+			te_pa_drop = { VAR = te_pa_od_stage }
+			te_pa_drop = { VAR = te_pa_org_ask_stage }
+			te_pa_drop = { VAR = te_pa_l_who }
+			te_pa_drop = { VAR = te_pa_org_name_stage }
+			te_pa_drop = { VAR = te_pa_org_mvn_stage }
+			if = {
+				limit = { has_variable = te_pa_c_deed_name }
+				set_variable = { name = te_pa_org_name_stage value = var:te_pa_c_deed_name }
+			}
+			if = {
+				limit = { has_variable = te_pa_c_deed_by }
+				set_variable = { name = te_pa_org_mvn_stage value = var:te_pa_c_deed_by }
+			}
 			trigger_event = { id = te_pa_org.4 popup = yes }
 			clear_saved_scope = te_pa_org_ev_region
 			clear_saved_scope = te_pa_org_ev_favored
@@ -351,27 +357,25 @@ te_pa_org_deed_verdict = {
 		te_pa_org_d6 = yes
 		te_pa_org_d_verdict_line = { VERB = 453 }
 	}
-	te_pa_org_deed_close = yes
+	# The window closes: its variables and its kin list go (the kin's own counts stay: D1's cap).
+	if = {
+		limit = { has_variable_list = te_pa_c_deed_kin }
+		clear_variable_list = te_pa_c_deed_kin
+	}
+	te_pa_drop = { VAR = te_pa_c_deed_until }
+	te_pa_drop = { VAR = te_pa_c_deed_month }
+	te_pa_drop = { VAR = te_pa_c_deed_state }
+	te_pa_drop = { VAR = te_pa_c_deed_region }
+	te_pa_drop = { VAR = te_pa_c_deed_name }
+	te_pa_drop = { VAR = te_pa_c_deed_by }
+	te_pa_drop = { VAR = te_pa_c_deed_acted }
+	te_pa_drop = { VAR = te_pa_c_deed_favored }
+	te_pa_drop = { VAR = te_pa_c_deed_ig }
+	te_pa_drop = { VAR = te_pa_c_deed_dead }
+	te_pa_drop = { VAR = te_pa_c_deed_fled }
+	te_pa_drop = { VAR = te_pa_c_deed_dest }
 	clear_saved_scope = te_pa_org_d_st
 	clear_saved_scope = te_pa_org_d_author
-}
-# The six months' notice (te_pa_org.4) names the author from the country's own copy of its name and type (the author
-# may have disbanded): te_pa_org_ev_stage's stage variables, filled from te_pa_c_deed_name and te_pa_c_deed_by (the
-# Paramilitary flavor's types carry no people's name, so te_pa_l_who stays unset).
-te_pa_org_deed_stage = {
-	te_pa_drop = { VAR = te_pa_od_stage }
-	te_pa_drop = { VAR = te_pa_org_ask_stage }
-	te_pa_drop = { VAR = te_pa_l_who }
-	te_pa_drop = { VAR = te_pa_org_name_stage }
-	te_pa_drop = { VAR = te_pa_org_mvn_stage }
-	if = {
-		limit = { has_variable = te_pa_c_deed_name }
-		set_variable = { name = te_pa_org_name_stage value = var:te_pa_c_deed_name }
-	}
-	if = {
-		limit = { has_variable = te_pa_c_deed_by }
-		set_variable = { name = te_pa_org_mvn_stage value = var:te_pa_c_deed_by }
-	}
 }
 # Tolerated (§ 13.3's table, § 21.19's remainder): D1 infamy +5 and relations -15 more with each kin and receiving
 # country, at most -40 in all from these (a country counted twice takes no more); D2 re-added for five years from the
@@ -459,25 +463,22 @@ te_pa_org_d6 = {
 						}
 					}
 					add_to_temporary_list = te_pa_org_d6_seen
-					te_pa_org_d6_one = yes
+					# Political movement scope, a victims' National organization: D6 by the window's verdict.
+					if = {
+						limit = { scope:te_pa_home = { te_pa_org_deed_tolerated = yes } }
+						if = {
+							limit = { NOT = { has_variable = te_pa_griev } }
+							set_variable = { name = te_pa_griev value = 0 }
+						}
+						change_variable = { name = te_pa_griev add = te_pa_org_d6_griev }
+						te_pa_orgv_outrage = { TO = te_pa_org_d6_outrage_after }
+					}
+					else = {
+						te_pa_favor_set = { BY = te_pa_org_d6_favor WHY = earned }
+					}
 				}
 			}
 		}
-	}
-}
-# Political movement scope, a victims' National organization: D6 by the window's verdict.
-te_pa_org_d6_one = {
-	if = {
-		limit = { scope:te_pa_home = { te_pa_org_deed_tolerated = yes } }
-		if = {
-			limit = { NOT = { has_variable = te_pa_griev } }
-			set_variable = { name = te_pa_griev value = 0 }
-		}
-		change_variable = { name = te_pa_griev add = te_pa_org_d6_griev }
-		te_pa_orgv_outrage = { TO = te_pa_org_d6_outrage_after }
-	}
-	else = {
-		te_pa_favor_set = { BY = te_pa_org_d6_favor WHY = earned }
 	}
 }
 # The author's line at the verdict (452 tolerated, 453 acted), where it still exists.
@@ -486,25 +487,6 @@ te_pa_org_d_verdict_line = {
 		scope:te_pa_home = { var:te_pa_c_deed_state ?= { save_scope_as = te_pa_l_target } }
 		te_pa_ledger_firm = { VERB = $VERB$ }
 	}
-}
-# The window closes: its variables and its kin list go (the kin's own counts stay: D1's cap).
-te_pa_org_deed_close = {
-	if = {
-		limit = { has_variable_list = te_pa_c_deed_kin }
-		clear_variable_list = te_pa_c_deed_kin
-	}
-	te_pa_drop = { VAR = te_pa_c_deed_until }
-	te_pa_drop = { VAR = te_pa_c_deed_month }
-	te_pa_drop = { VAR = te_pa_c_deed_state }
-	te_pa_drop = { VAR = te_pa_c_deed_region }
-	te_pa_drop = { VAR = te_pa_c_deed_name }
-	te_pa_drop = { VAR = te_pa_c_deed_by }
-	te_pa_drop = { VAR = te_pa_c_deed_acted }
-	te_pa_drop = { VAR = te_pa_c_deed_favored }
-	te_pa_drop = { VAR = te_pa_c_deed_ig }
-	te_pa_drop = { VAR = te_pa_c_deed_dead }
-	te_pa_drop = { VAR = te_pa_c_deed_fled }
-	te_pa_drop = { VAR = te_pa_c_deed_dest }
 }
 
 # ---------------------------------------------------------------------------
@@ -646,25 +628,6 @@ te_pa_org_ai_deed = {
 			set_variable = { name = te_pa_osa_ai_done value = 1 }
 		}
 	}
-}
-
-# Country scope, te_pa_osa_teardown (the rule switched off): the deed's modifiers go, not given back: the patron's
-# blame, the groups' approval, the states' unrest (Protect's authority is te_pa_osa_teardown's with the other costs). The
-# window's variables stay, and te_pa_org_deed_resume moves its months on.
-te_pa_org_deed_teardown = {
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_patron_blame }
-	every_interest_group = {
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_deed_ig_cost }
-	}
-	every_scope_state = {
-		limit = { has_modifier = te_pa_org_unrest }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_unrest }
-	}
-}
-# Country scope, te_pa_osa_resume: the window's months move on by the months off.
-te_pa_org_deed_resume = {
-	te_pa_month_shift = { VAR = te_pa_c_deed_until }
-	te_pa_month_shift = { VAR = te_pa_c_deed_month }
 }
 
 # ---------------------------------------------------------------------------

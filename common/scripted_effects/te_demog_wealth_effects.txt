@@ -63,46 +63,6 @@ te_demog_state_gini = {
 # (te_demog_wc_ownership_shock). Nothing here depends on the demographics rule.
 # ============================================================================
 
-# THIS = a state at game start, after its walk (te_inh_game_start): the score
-# starts at its own target, so nothing drifts in 1836.
-te_demog_wc_seed_state = {
-	set_variable = { name = te_dg_wc value = te_demog_wc_target }
-	set_variable = { name = te_dg_wc_target value = var:te_dg_wc }
-}
-
-# THIS = a state, on its yearly pulse after the walk (te_demog_state_yearly). A
-# state without a score (an old save, a state new to the game) starts at its
-# owner's current figure; otherwise it closes 3% of the gap to its target.
-# Then the ownership shock (te_demog_wc_ownership_shock). Devastation destroys
-# local capital: the read is a 0-1 share, so a fully devastated state (1)
-# loses 10 a year.
-te_demog_wc_state_yearly = {
-	set_variable = { name = te_dg_wc_target value = te_demog_wc_target }
-	if = {
-		limit = { NOT = { has_variable = te_dg_wc } }
-		if = {
-			limit = { owner = { has_variable = te_inh_concentration } }
-			set_variable = { name = te_dg_wc value = owner.var:te_inh_concentration }
-		}
-		else = {
-			set_variable = { name = te_dg_wc value = var:te_dg_wc_target }
-		}
-	}
-	else = {
-		change_variable = {
-			name = te_dg_wc
-			add = { value = var:te_dg_wc_target subtract = var:te_dg_wc multiply = 0.03 }
-		}
-	}
-	# who owns the state's capital, against last year (the ownership shock, below)
-	te_demog_wc_ownership_shock = yes
-	if = {
-		limit = { devastation > 0 }
-		change_variable = { name = te_dg_wc add = { value = devastation multiply = -10 } }
-	}
-	clamp_variable = { name = te_dg_wc min = 0 max = 100 }
-}
-
 # THIS = a country: every scored state's score jumps by $AMOUNT$, clamped to
 # 0-100. The national figure is the caller's to refresh.
 te_demog_wc_jump = {
@@ -132,59 +92,6 @@ te_demog_wc_shock = {
 		clamp_variable = { name = te_inh_concentration min = 0 max = 100 }
 	}
 	te_demog_wc_national = yes
-}
-
-# THIS = a country at its yearly pulse (te_demog_country_yearly, before the year's
-# war dead are shared out or cleared), whatever the rule. A year at war whose
-# dead (te_dg_war_year, the monthly snapshot's) pass 0.2% of the people levels
-# every state by 1: mass mobilisation. At most 10 such years count until a
-# yearly pulse finds the country at peace. That pulse's national figure follows.
-te_demog_wc_war_shock = {
-	if = {
-		limit = { is_at_war = yes }
-		if = {
-			limit = { NOT = { has_variable = te_dg_war_shock } }
-			set_variable = { name = te_dg_war_shock value = 0 }
-		}
-		set_local_variable = { name = te_dg_wc_war_floor value = { value = total_population multiply = 0.002 } }
-		if = {
-			limit = {
-				has_variable = te_dg_war_year
-				var:te_dg_war_year > local_var:te_dg_wc_war_floor
-				var:te_dg_war_shock < 10
-			}
-			te_demog_wc_jump = { AMOUNT = -1 }
-			change_variable = { name = te_dg_war_shock add = 1 }
-		}
-	}
-	else_if = {
-		limit = { has_variable = te_dg_war_shock }
-		remove_variable = te_dg_war_shock
-	}
-}
-
-# THIS = ROOT = the winner of a civil war, from inh_repair_after_civil_war (in
-# te_civil_war_on_won, between te_civil_war_resolve_sides and
-# te_civil_war_clear). A left revolution that wins levels the great fortunes:
-# -20 to every state. It reads te_cw_rebels_won, not te_cw_origin:
-# te_civil_war_clear removes te_cw_origin, the order of two files'
-# on_civil_war_won entries is undefined, and a loyalist winner can carry the
-# rebels' te_cw_origin after the merge. The caller's national figure follows.
-te_demog_wc_civil_war_won = {
-	if = {
-		limit = {
-			has_variable = te_cw_rebels_won
-			var:te_cw_rebels_won = 1
-			OR = {
-				has_law = law_type:law_council_republic
-				any_interest_group = {
-					is_in_government = yes
-					is_interest_group_type = ig_trade_unions
-				}
-			}
-		}
-		te_demog_wc_jump = { AMOUNT = -20 }
-	}
 }
 
 # THIS = ROOT = a country (te_inh_apply_concentration_modifiers needs ROOT to
@@ -328,63 +235,6 @@ te_demog_wc_national = {
 # others they run whatever the Demographics rule: Wealth Concentration is the
 # Inheritance system's (#822).
 # ============================================================================
-
-# THIS = a state, on its yearly pulse inside te_demog_wc_state_yearly, after its walk.
-# Ownership shocks, whatever the cause (a law, the building panel's nationalise or
-# privatise, decolonisation's nationalisations, a war goal): when the state-owned share
-# of the state's capital levels (te_demog_wc_state_owned_share, the ownership term's
-# walk and capital filter) moves 10 points or more since the last pulse, the score jumps
-# half a point per point moved, at most 10: a privatisation raises it, a nationalisation
-# lowers it. It measures the share (the owner's rule), so state or private capital
-# growing faster than the other moves it too. te_dg_wc_sown keeps last year's share. No shock in the first year a share is
-# stored; after a change of owner, which removes it (te_demog_wc_owner_change, on
-# on_state_owner_change); or while the state holds under 20 capital levels, which also
-# removes it: in 1849 most states held under 10, where one state-owned level is 10 points
-# or more (kept on the owner's call, 2026-10-20). A move of the state's people skips
-# nothing (owner, 2026-10-20): capital levels don't move with people, so a migration jump
-# makes no share change spurious. Until then a move of more than a quarter in the year
-# skipped it, the census's old re-seed rule.
-te_demog_wc_ownership_shock = {
-	if = {
-		limit = { has_variable = te_dg_lv_ctry }
-		if = {
-			limit = { te_demog_wc_capital_levels >= 20 }
-			set_local_variable = { name = te_dg_wc_so value = te_demog_wc_state_owned_share }
-			if = {
-				limit = { has_variable = te_dg_wc_sown }
-				set_local_variable = { name = te_dg_wc_so_move value = { value = local_var:te_dg_wc_so subtract = var:te_dg_wc_sown } }
-				if = {
-					limit = {
-						OR = {
-							local_var:te_dg_wc_so_move >= 0.1
-							local_var:te_dg_wc_so_move <= -0.1
-						}
-					}
-					change_variable = {
-						name = te_dg_wc
-						add = { value = local_var:te_dg_wc_so_move multiply = -50 min = -10 max = 10 }
-					}
-					clamp_variable = { name = te_dg_wc min = 0 max = 100 }
-				}
-			}
-			set_variable = { name = te_dg_wc_sown value = local_var:te_dg_wc_so }
-		}
-		else_if = {
-			limit = { has_variable = te_dg_wc_sown }
-			remove_variable = te_dg_wc_sown
-		}
-	}
-}
-
-# THIS = ROOT = a state that changed hands (on_state_owner_change: conquest, cession,
-# release, annexation, a revolution's sides): its share is the old owner's, so the next
-# pulse stores the new owner's without a shock.
-te_demog_wc_owner_change = {
-	if = {
-		limit = { has_variable = te_dg_wc_sown }
-		remove_variable = te_dg_wc_sown
-	}
-}
 
 # ============================================================================
 # The Scale of Fortunes term (2026-11-28; docs/superpowers/specs/2026-11-28-ownership-concentration-scope.md § 5).
@@ -547,65 +397,6 @@ te_demog_wc_fortunes_selfchecks = {
 			}
 		}
 	}
-}
-
-# THIS = ROOT = a country, monthly (te_demog_country_monthly_on_action), as
-# te_demog_wc_shock needs. The financial boom: +5 to every state once its banking cycle
-# reaches Frenzy, once a cycle. te_dg_wc_boom marks it taken and goes when the cycle falls
-# below Boom. Every crash lowers the cycle to 40 or less (banking_crash_lower_cycle_to)
-# once its event's option lands, so a crash re-arms it then; it isn't re-armed at the
-# crash itself, when the cycle can still read Frenzy until the option.
-te_demog_wc_boom_check = {
-	if = {
-		limit = { te_banking_cycle_running = yes }
-		if = {
-			limit = {
-				has_variable = te_dg_wc_boom
-				NOT = { banking_cycle_is_boom = yes }
-				NOT = { banking_cycle_is_frenzy = yes }
-			}
-			remove_variable = te_dg_wc_boom
-		}
-		else_if = {
-			limit = {
-				NOT = { has_variable = te_dg_wc_boom }
-				banking_cycle_is_frenzy = yes
-			}
-			set_variable = { name = te_dg_wc_boom value = 1 }
-			te_demog_wc_shock = { AMOUNT = 5 }
-		}
-	}
-}
-
-# THIS = ROOT = a country, monthly (te_demog_country_monthly_on_action). Land reform:
-# enacting Peasant Proprietorship or Collectivized Agriculture from Serfdom or Tenant
-# Farmers (each with its variants: te_demog_wc_land_code) jumps every scored state's score
-# by -10 x its agrarian share, and the national figure follows. The law is compared with
-# last month's (te_dg_wc_land), so every way a law changes counts (enactment, an event's
-# activate_law, a won revolution: te_demog_wc_civil_war_inherit gives the winner the old
-# government's role, so the next month compares it with the rebels' law) and no vanilla
-# law needs an on_activate. The first month only stores it. A move by way of Commercialized Agriculture is no land reform, and
-# a country with no scored state takes none: the jump is by each state's farmers.
-te_demog_wc_land_reform_check = {
-	set_local_variable = { name = te_dg_wc_land_now value = te_demog_wc_land_code }
-	if = {
-		limit = {
-			has_variable = te_dg_wc_land
-			var:te_dg_wc_land >= 1
-			var:te_dg_wc_land <= 2
-			local_var:te_dg_wc_land_now >= 4
-		}
-		every_scope_state = {
-			limit = {
-				has_variable = te_dg_wc
-				has_variable = te_dg_agr_share
-			}
-			change_variable = { name = te_dg_wc add = { value = var:te_dg_agr_share multiply = -10 } }
-			clamp_variable = { name = te_dg_wc min = 0 max = 100 }
-		}
-		te_demog_wc_national = yes
-	}
-	set_variable = { name = te_dg_wc_land value = local_var:te_dg_wc_land_now }
 }
 
 # THIS = ROOT = the winner of a civil war the rebels won, from inh_repair_after_civil_war
@@ -781,28 +572,3 @@ te_demog_wc_growth_update = {
 # and the youth bulge carry.
 # ============================================================================
 
-# THIS = ROOT = a state, on its yearly pulse (te_demog_state_yearly, after Wealth
-# Concentration's refresh), so the multiplier reads the state's own variable: the one
-# refresh site, removed and re-applied by the dynamic-modifier pattern. Outside Full the
-# modifier and te_dg_ineq (its multiplier) go.
-te_demog_inequality_refresh = {
-	if = {
-		limit = { has_modifier = te_demog_census_inequality }
-		remove_modifier = te_demog_census_inequality
-	}
-	if = {
-		limit = {
-			te_demog_effects_run = yes
-			has_variable = te_dg_gini
-		}
-		set_variable = { name = te_dg_ineq value = { value = var:te_dg_gini subtract = 0.45 multiply = 5 min = 0 add = { value = var:te_dg_gini subtract = 0.70 multiply = 5 min = 0 } } }
-		if = {
-			limit = { var:te_dg_ineq > 0.01 }
-			add_modifier = { name = te_demog_census_inequality multiplier = var:te_dg_ineq }
-		}
-	}
-	else_if = {
-		limit = { has_variable = te_dg_ineq }
-		remove_variable = te_dg_ineq # REVIEWED 2026-10-19: outside Full only, after the modifier came off at the top of this effect; nothing applies it there
-	}
-}

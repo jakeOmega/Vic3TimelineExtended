@@ -791,7 +791,14 @@
 
 			# Sample the month for the history charts. Runs after the refresh
 			# so the stability bucket and the drift total are this month's.
-			te_history_record_colonial_samples = yes
+			if = {
+				limit = {
+					has_game_rule = decolonization_enabled
+					has_journal_entry = je_colonial_empire
+				}
+				te_history_record_sample = { METRIC = colonial_stability VALUE = var:colonial_empire_bar_bucket }
+				te_history_record_sample = { METRIC = colonial_drift     VALUE = var:colonial_empire_d_total }
+			}
 		}
 	}
 

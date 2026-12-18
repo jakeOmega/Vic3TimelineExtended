@@ -12,8 +12,7 @@ te_history_chart = {
 	blockoverride "chart_legend" {
 		text = "un_hist_chart_auth_legend"
 	}
-	# The store's marker pips belong to the banking system; the UN
-	# series has none of its own.
+	# This series records no markers.
 	blockoverride "marker_pips" {}
 	blockoverride "bar_tooltip" {
 		tooltip = "un_hist_tt_auth"
@@ -46,8 +45,7 @@ te_history_chart = {
 	blockoverride "chart_legend" {
 		text = "un_hist_chart_target_legend"
 	}
-	# The store's marker pips belong to the banking system; the UN
-	# series has none of its own.
+	# This series records no markers.
 	blockoverride "marker_pips" {}
 	blockoverride "bar_tooltip" {
 		tooltip = "un_hist_tt_target"

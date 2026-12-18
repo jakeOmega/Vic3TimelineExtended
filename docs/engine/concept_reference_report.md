@@ -22,6 +22,11 @@ A **glossary** flag is a 1.15 glossary link, `[glossary_X]` or
 `glossary_X` / `glossary_X_desc` loc. A glossary entry is never
 linked through `Concept()`, which looks up game concepts only.
 
+A **plural** flag is `[concept_X]s` on a concept whose English name
+doesn't take a bare `s` ("Free Colonys"): the link renders the name
+and the `s` follows it. Write `[Concept('concept_X','<plural>')]`,
+which shows its second argument, with the plural the flag names.
+
 Suppress an intentional unregistered reference with a trailing
 comment on the loc line:
 `my_loc_key:0 "... [concept_X] ..." # REVIEWED YYYY-MM-DD: rationale`

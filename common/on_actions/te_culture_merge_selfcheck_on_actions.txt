@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # CULTURE MERGES: TEMPORARY self-checks (delete after the 1.3.x play-test)
 # ============================================================================
-# Delete this file, common/scripted_effects/te_culture_merge_selfcheck_effects.txt, and the sixteen hook lines below, then
+# Delete this file, common/scripted_effects/te_culture_merge_selfcheck_effects.txt, and the seventeen hook lines below, then
 # the play-test list's "Self-checks" rows (docs/testing/culture-merges-playtest.md) and test_culture_merge_selfchecks.py.
 #
 # The play-test rows (docs/testing/culture-merges-playtest.md, "Self-checks"), one `TE_SELF_CHECK OK|BROKEN <name>` line each,
@@ -19,9 +19,10 @@
 #   cm_untouched_stripped       a merged culture a formation gave a country with no claim to it is taken off again
 #   cm_tradition_carried        add_tradition_trait gives a merged culture a part's tradition, and it stays
 #   cm_definition_inject        an INJECTed `cultures` list reaches a vanilla country definition beside vanilla's own
+#   cm_own_family               a cross-family result's language family is its own (language_group_cm_canadian)
 #   cm_community_lift           add_acceptance lifts a new community's penalty to 0, and whether it lowered a primary's acceptance
 #
-# The sixteen hook lines (each one call; the helper does all the work and guards itself):
+# The seventeen hook lines (each one call; the helper does all the work and guards itself):
 #   te_culture_merge_effects.txt
 #     te_cm_census_part     te_cm_chk_census = { MERGE = $MERGE$ CULTURE = $CULTURE$ }
 #     te_cm_convert_part    te_cm_chk_conversion = { CULTURE = $CULTURE$ RESULT = $RESULT$ }
@@ -41,6 +42,7 @@
 #     te_cm_fervor_on_action   te_cm_chk_fervor_monthly = yes   (the global pulse, before the copy: it reads last
 #                              month's copy, so it can't sit in this file's country pass)
 #                              te_cm_chk_definition_inject = yes      (once, at the first global pulse)
+#                              te_cm_chk_own_family = yes             (once, at the first global pulse)
 #                              te_cm_chk_lift = yes   (before te_cm_lift_marked: it reads the lift of 30 days ago)
 # and this file's monthly pass, which reads what the hooks stored.
 

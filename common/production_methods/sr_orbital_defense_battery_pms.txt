@@ -12,12 +12,25 @@
 #                                    a point fired (sr_battery_debris_low)
 #   state_orbital_debris_sweep_add   low-orbit debris swept a month, in peace
 #                                    only (sr_battery_sweep, the debris step)
+#   state_nuclear_weapon_defense_chance_add
+#                                    the state's own defence against a nuclear
+#                                    strike: nuclear_strike_success_chance
+#                                    subtracts it from the striker's rating,
+#                                    read off the struck state, so it defends
+#                                    this state alone and is not summed
 # One field each, no building-scoped copy, which the game would list a second
 # time (scripting_best_practices.md).
 #
-#   method                gate                       fire/level/mo  sweep/level/mo  inputs a level a week
-#   Kinetic Interceptors  space_militarization       1              -               Launch Capacity 25, Electronic Components 10
-#   Ground Lasers         directed_energy_weapons    2              0.01            electricity 200, Electronic Components 15
+#   method                gate                       fire/level/mo  sweep/level/mo  nuclear def.  inputs a level a week
+#   Kinetic Interceptors  space_militarization       1              -               0.05          Launch Capacity 25, Electronic Components 10
+#   Ground Lasers         directed_energy_weapons    2              0.01            0.05          electricity 200, Electronic Components 15
+#
+# The 0.05 is modest on purpose (owner, 2026-12-08): a battery is one level a
+# state, where the military base's Missile Defense methods (0.02 / 0.03 a level,
+# extra_pms.txt) stack with the base's levels, and the techs grant 0.25 to 0.5
+# to every state. It is the size of the Orbital Battlestation's and the NPT
+# guarantee's national 0.05, here for the one state. Workforce-scaled, so a
+# battery short of staff defends less, as its fire does.
 #
 # Every level employs 100 officers, 300 engineers and 600 machinists. First
 # guesses (design § 20).
@@ -46,6 +59,7 @@ pm_orbital_battery_kinetic = {
 	state_modifiers = {
 		workforce_scaled = {
 			state_orbital_battery_fire_add = 1
+			state_nuclear_weapon_defense_chance_add = 0.05
 		}
 	}
 }
@@ -74,6 +88,7 @@ pm_orbital_battery_lasers = {
 		workforce_scaled = {
 			state_orbital_battery_fire_add = 2
 			state_orbital_debris_sweep_add = 0.01
+			state_nuclear_weapon_defense_chance_add = 0.05
 		}
 	}
 }

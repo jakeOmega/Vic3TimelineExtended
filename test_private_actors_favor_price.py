@@ -307,8 +307,8 @@ class ReaderTest(unittest.TestCase):
                                        "else_if = { limit = { te_pa_fv_law_part > 0 } custom_tooltip = "
                                        "te_pa_fv_t_law_more_tt }"))
         self.assertLess(cap.index("te_pa_fv_t_law_less_tt"), cap.index("te_pa_fv_price_$REQ$_full"))
-        # every request's terms end with Grievance, then this (all seven)
-        effects = no_comments(text(EFFECTS))
+        # every request's terms end with Grievance, then this (all seven; Leave Them Be's in its button)
+        effects = no_comments(text(EFFECTS)) + no_comments(text("common/scripted_guis/te_pa_sguis.txt"))
         for req in BASES:
             with self.subTest(request=req):
                 self.assertEqual(flat(effects).count(f"te_pa_fv_griev_tt = yes te_pa_fv_cap_tt = {{ REQ = {req} }}"), 1)

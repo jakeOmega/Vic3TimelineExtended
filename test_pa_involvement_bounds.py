@@ -85,7 +85,7 @@ class TheScriptTest(unittest.TestCase):
                       "max = te_pa_inv_home_floor } }", take)
 
     def test_fix_inv_take_arms_only_on_a_reading_that_shows_something(self):
-        body = words(block(PROTECT_EFFECTS, "te_pa_debug_fix_inv_take"))
+        body = words(block(PROTECT_EFFECTS, "te_pa_pr_take_back"))
         self.assertIn("limit = { NOT = { has_global_variable = te_pa_sc_fix_inv_take_done } "
                       "OR = { te_pa_pr_inv_left_$N$ > 0 te_pa_inv_home_tier >= 1 } }", body)
 

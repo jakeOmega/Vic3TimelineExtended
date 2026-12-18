@@ -53,7 +53,9 @@ ORG_TRIGGERS = "common/scripted_triggers/te_pa_org_triggers.txt"
 VALUE_FILES = (OSA_VALUES, ORG_VALUES, "common/script_values/te_pa_actions_values.txt",
                "common/script_values/te_pa_favor_values.txt", "common/script_values/te_pa_trust_values.txt",
                # slice B1: the year of public anger's end (te_pa_orgv_v_anger), which a case and a Sweep read
-               "common/script_values/te_pa_orgv_b_values.txt")
+               "common/script_values/te_pa_orgv_b_values.txt",
+               # the privileges spec (§ 5.2): Entrenchment's price term (te_pa_pv_entr_against)
+               "common/script_values/te_pa_pv_values.txt")
 
 _CACHE: dict = {}
 
@@ -93,7 +95,11 @@ class OsaEval(Eval):
     trigger not given as a reading evaluated from its body."""
 
     def __init__(self, env: dict, laws=()):
-        super().__init__(values(), env)
+        # the privileges spec: an organization with no privilege has Entrenchment 0 unless the reading says otherwise
+        # and a Criminal Network's Informant Network (Phase 3 step 4a) and a Domestic Investigation add nothing unless
+        # the reading says otherwise
+        super().__init__(values(), {"te_pa_gen_pv_entr_value": 0, "te_pa_osa_expose_crim_inf_term": 0,
+                                   "te_pa_di_org_term": 0, **env})
         self.laws = set(laws)
 
     def holds(self, limit) -> bool:
@@ -102,6 +108,11 @@ class OsaEval(Eval):
                 ok = v.split(":", 1)[1] in self.laws
             elif key == "has_decree":
                 ok = bool(self.env.get(f"has_decree:{v}", False))
+            elif key == "trigger_if":
+                # the organization liabilities of 2026-12-09: Assembly and Uniform Restrictions hold a paramilitary's
+                # militia to Armed (te_pa_org_open_arm)
+                cond = next(x for k, _o, x in items(v) if k == "limit")
+                ok = not self.holds(cond) or self.holds([{k: (o, x)} for k, o, x in items(v) if k != "limit"])
             elif isinstance(v, (dict, list)) and key not in ("NOT", "OR", "AND") and key not in triggers():
                 ok = self.holds(v)
             elif isinstance(v, (dict, list)) and key in triggers():
@@ -248,8 +259,9 @@ class ExposureTest(unittest.TestCase):
 REQUEST_BASE = {"hold": 20, "open": 20, "arms": 30}
 
 
-def price_model(base, mil, griev) -> float:
-    mult = max(0.5, 1 + mil / 50 + griev / 10)
+def price_model(base, mil, griev, entr=0.0) -> float:
+    # the privileges spec (§ 5.2): Entrenchment adds a tenth of itself, as Grievance does
+    mult = max(0.5, 1 + mil / 50 + griev / 10 + entr / 10)
     return min(100, max(1, paradox_round(base * mult)))
 
 
@@ -263,6 +275,13 @@ class PriceTest(unittest.TestCase):
                     self.assertEqual(got, price_model(base, mil, griev), (req, mil, griev))
                     self.assertGreaterEqual(got, base / 2)
                     self.assertTrue(1 <= got <= 100)
+
+    def test_entrenchment_dears_each_price(self):
+        for req, base in REQUEST_BASE.items():
+            for entr in (0, 1, 1.25, 3):  # none rounds from a half, where floats and the engine part
+                env = {"te_pa_v_mil": 20, "te_pa_v_griev": 2, "te_pa_gen_pv_entr_value": entr}
+                self.assertEqual(OsaEval(env).value(f"te_pa_ofv_price_{req}"), price_model(base, 20, 2, entr),
+                                 (req, entr))
 
     def test_never_below_half_the_base(self):
         # Should a term ever read below 0, the multiplier's floor holds the price at half its base.
@@ -528,7 +547,7 @@ class ReseedTest(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 FROZEN_CLOCKS = ("te_pa_org_case_end", "te_pa_org_sweep_until", "te_pa_org_inquiry_until", "te_pa_org_deal_until",
-                 # A2b: a pledge on its Demand's law (§ 10.4): its two years wait out the freeze too
+                 # A2b: a pledge on its Demand's law (§ 10.4): its five years wait out the freeze too
                  "te_pa_org_pl_until")
 
 
@@ -683,19 +702,29 @@ CONDITIONS = {
     "scope:te_pa_home = { te_pa_osa_police_can_sweep = yes }": lambda c: c["police"],
     "scope:te_pa_home = { te_pa_osa_can_em_set = yes te_pa_osa_armed_count >= 2 }":
         lambda c: not c["em_set"] and c["armed_n"] >= 2 and c["authority"] >= 150,
-    "te_pa_osa_can_prosecute = yes": lambda c: (not c["hidden"] or c["exposed"]) and not c["case"] and not c["immune"],
+    # Auxiliary Deputization (2026-12-09): its leaders can't be prosecuted
+    "te_pa_osa_can_prosecute = yes": lambda c: ((not c["hidden"] or c["exposed"]) and not c["case"] and not c["immune"]
+                                                and not c["dep"]),
     "te_pa_osa_can_inquiry = yes": lambda c: not c["inquiry"],
-    "te_pa_osa_exposed_recently = no": lambda c: not c["exposed"],
+    # Located: a holding exposed in the last three years, or a militia marching in the open (Actionable Secrecy)
+    "te_pa_osa_located = no": lambda c: not c["exposed"],
     "te_pa_osa_ai_wrongs >= te_pa_osa_ai_half_mil": lambda c: c["wrongs_most"],
     "te_pa_osa_can_recognize = yes": lambda c: (not c["hidden"] and c["arch"] in (1, 3, 4) and not c["banned"]
                                                 and not c["recog"]),
     "var:te_pa_ig_gov ?= 1": lambda c: c["ig_gov"],
+    # an AI government grants a privilege only while the organization's privileges, with it, weigh 3 or less
+    # (te_pa_pv_ai_room; the owner, 2026-12-08): recognition is weight 1
+    "te_pa_pv_ai_room = { W = 1 }": lambda c: c["room"],
     "OR = { te_pa_v_stage = 1 te_pa_gen_org_arch = 1 te_pa_gen_org_arch = 3 }":
         lambda c: c["stage"] == 1 or c["arch"] in (1, 3),
     "te_pa_v_stage = 2": lambda c: c["stage"] == 2,
     "te_pa_osa_can_ban = yes": lambda c: not c["banned"],
     "var:te_pa_ig_marginal ?= 1": lambda c: c["marginal"],
-    "scope:te_pa_home = { te_pa_osa_ban_free_now = yes }": lambda c: c["ban_free"],
+    # foreign backing PR 4: a ban also while the organization is marked foreign-backed (te_pa_fb_marked_now)
+    "OR = { scope:te_pa_home = { te_pa_osa_ban_free_now = yes } te_pa_fb_marked_now = yes }":
+        lambda c: c["ban_free"] or c["marked"],
+    # foreign backing PR 4: Bar Foreign Funding against a rival's or an enemy's open backing, from Militant up
+    "te_pa_ob_ai_bars = yes": lambda c: c["ob_bars"],
     # A2b's Call Off the Strike (§ 10.2): the Union at Militant, its strike or the Strike entry running, not asked in
     # the last year, its Favor enough (test_pa_org_pt.py holds the trigger's lines); asked while the entry runs
     "te_pa_ofv_can_calloff = yes": lambda c: c["arch"] == 1 and c["stage"] == 2 and c["calloff_ok"],
@@ -710,21 +739,23 @@ TRIGGER_LINES = {
     # P5: what the moment asks (te_pa_osa_sweep_ready), and the technology on the organization's country
     "te_pa_osa_can_sweep": {"te_pa_osa_sweep_ready = yes", "owner ?= { te_pa_osa_sweep_tech = yes }"},
     "te_pa_osa_sweep_ready": {"te_pa_osa_live = yes", "te_pa_osa_hidden_stage = yes",
-                              "OR = { te_pa_osa_exposed_recently = yes owner ?= { te_pa_osa_em_in_force = yes } }",
+                              "OR = { te_pa_osa_located = yes owner ?= { te_pa_osa_em_in_force = yes } }",
                               "te_pa_osa_sweep_running = no",
                               "owner ?= { te_pa_free_authority >= te_pa_osa_sweep_authority }"},
     "te_pa_osa_sweep_tech": {"has_technology_researched = identification_documents"},
     "te_pa_osa_can_em_set": {"te_pa_osa_em_set = no", "te_pa_osa_any_armed = yes",
                              "te_pa_free_authority >= te_pa_osa_em_authority"},
     "te_pa_osa_can_prosecute": {"te_pa_osa_live = yes", "te_pa_osa_leaders_known = yes",
-                                "te_pa_osa_case_running = no", "te_pa_osa_immune = no"},
+                                "te_pa_osa_case_running = no", "te_pa_osa_immune = no",
+                                "NOT = { has_variable = te_pa_pv_dep }"},
     "te_pa_osa_police_can_sweep": {"NOT = { has_law = law_type:law_no_police }"},
 }
 
 
 def model_action(c) -> str | None:
     """§ 15, steps 4 to 7, with A1b's gates: what an AI government does about one organization this quarter."""
-    can_prosecute = (not c["hidden"] or c["exposed"]) and not c["case"] and not c["immune"] and not c["pledge"]
+    can_prosecute = ((not c["hidden"] or c["exposed"]) and not c["case"] and not c["immune"] and not c["pledge"]
+                     and not c["dep"])
     can_terms = c["hidden"] and not c["pledge"] and c["terms_waited"]
     if c["stage"] == 4:
         if can_terms and c["terms_value"] >= 50:
@@ -746,10 +777,13 @@ def model_action(c) -> str | None:
             return "te_pa_osa_terms"
         return None
     recognizable = c["arch"] in (1, 3, 4) and not c["banned"] and not c["recog"]
-    if recognizable and c["ig_gov"] and (c["stage"] == 1 or c["arch"] in (1, 3)):
+    if recognizable and c["ig_gov"] and c["room"] and (c["stage"] == 1 or c["arch"] in (1, 3)):
         return "te_pa_osa_recognize"
-    if c["stage"] == 2 and not c["banned"] and not c["pledge"] and c["marginal"] and c["ban_free"]:
+    if (c["stage"] == 2 and not c["banned"] and not c["pledge"] and c["marginal"]
+            and (c["ban_free"] or c["marked"])):
         return "te_pa_osa_ban"
+    if c["ob_bars"] and not c["pledge"]:
+        return "te_pa_ob_bar"
     if c["arch"] == 1 and c["stage"] == 2 and c["calloff_ok"] and c["strike_je"]:
         return "te_pa_ofv_calloff"
     return None
@@ -762,7 +796,8 @@ CIRCUMSTANCE = {"hidden": False, "pledge": False, "terms_waited": True, "terms_v
                 "em": False, "sweep_running": False, "authority": 200, "police": True, "em_set": False, "armed_n": 1,
                 "case": False, "immune": False, "inquiry": False, "wrongs_most": False, "arch": 1, "banned": False,
                 "recog": False, "ig_gov": False, "marginal": False, "ban_free": False, "stage": 1,
-                "calloff_ok": False, "strike_je": False, "sweep_tech": True}
+                "calloff_ok": False, "strike_je": False, "sweep_tech": True, "room": True, "dep": False,
+                "marked": False, "ob_bars": False}
 
 # Variations, each a key and the values it takes, over which the table is run for each stage.
 VARIED = {
@@ -770,12 +805,13 @@ VARIED = {
         "authority": (50, 120, 200), "police": (False, True), "armed_n": (1, 2), "em_set": (False, True),
         "case": (False, True), "sweep_tech": (False, True)},
     3: {"inquiry": (False, True), "exposed": (False, True), "pledge": (False, True), "case": (False, True),
-        "wrongs_most": (False, True), "terms_waited": (False, True)},
+        "wrongs_most": (False, True), "terms_waited": (False, True), "dep": (False, True)},
     2: {"arch": (1, 2, 3, 4), "ig_gov": (False, True), "marginal": (False, True), "ban_free": (False, True),
+        "marked": (False, True), "ob_bars": (False, True),
         "pledge": (False, True), "banned": (False, True), "recog": (False, True), "calloff_ok": (False, True),
-        "strike_je": (False, True)},
+        "strike_je": (False, True), "room": (False, True)},
     1: {"arch": (1, 2, 4), "ig_gov": (False, True), "recog": (False, True), "banned": (False, True),
-        "calloff_ok": (False, True), "strike_je": (False, True)},
+        "calloff_ok": (False, True), "strike_je": (False, True), "room": (False, True)},
 }
 
 
@@ -848,7 +884,7 @@ class SuppressSelfCheckTest(unittest.TestCase):
     at that country's next quarter, and gives no verdict where the pairing would no longer hold the suppression."""
 
     def test_the_arm_holds_the_movement_itself(self):
-        arm = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress")
+        arm = flat(OSA_EFFECTS, "te_pa_org_ai_pair")
         self.assertIn("limit = { NOT = { has_global_variable = te_pa_sc_org_supp2_month } "
                       "NOT = { has_global_variable = te_pa_sc_org_supp2_read } }", arm)
         for name, value in (("month", "te_history_month_index"), ("mv", "this"), ("mvn", "te_pa_gen_mv_n"),
@@ -857,8 +893,8 @@ class SuppressSelfCheckTest(unittest.TestCase):
                 self.assertIn(f"set_global_variable = {{ name = te_pa_sc_org_supp2_{name} value = {value} }}", arm)
         # armed by the pairing's suppression, after its mark
         pair = flat(OSA_EFFECTS, "te_pa_org_ai_pair")
-        self.assertLess(pair.index("set_suppression = yes"), pair.index("te_pa_osa_selfcheck_suppress = yes"))
-        self.assertLess(pair.index("name = te_pa_org_ai_supp value = 1"), pair.index("te_pa_osa_selfcheck_suppress = yes"))
+        self.assertLess(pair.index("set_suppression = yes"), pair.index("NOT = { has_global_variable = te_pa_sc_org_supp2_month }"))
+        self.assertLess(pair.index("name = te_pa_org_ai_supp value = 1"), pair.index("NOT = { has_global_variable = te_pa_sc_org_supp2_month }"))
         # every global the arm sets, the drop removes
         armed = set(re.findall(r"set_global_variable = \{ name = (te_pa_sc_org_supp2_\w+)", arm))
         dropped = set(re.findall(r"remove_global_variable = (\w+)", flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress_drop")))
@@ -923,7 +959,7 @@ class SuppressSelfCheckTest(unittest.TestCase):
 
     def test_each_figure_a_line_prints_is_set_and_the_staged_ones_removed(self):
         read = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress_read")
-        arm = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress")
+        arm = flat(OSA_EFFECTS, "te_pa_org_ai_pair")
         printed = set(re.findall(r"GetGlobalVariable\('(\w+)'\)", read))
         set_here = set(re.findall(r"set_global_variable = \{ name = (\w+)", read + arm))
         self.assertTrue(printed)

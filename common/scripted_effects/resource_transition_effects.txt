@@ -38,6 +38,7 @@ rt_retire_smallest = {
 		ordered_scope_state = {
 			limit = { has_building = $BT$ }
 			order_by = rt_retire_order_$KEY$
+			max = 1
 			save_scope_as = rt_retire_state
 		}
 		scope:rt_retire_state = {
@@ -195,6 +196,7 @@ rt_refresh_next_target = {
 		ordered_scope_state = {
 			limit = { has_building = $BT$ }
 			order_by = rt_retire_order_$KEY$
+			max = 1
 			save_scope_as = rt_next_state
 		}
 		set_variable = {

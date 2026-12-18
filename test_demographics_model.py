@@ -1292,6 +1292,41 @@ class TestPhase2Interfaces(unittest.TestCase):
         self.assertAlmostEqual(got["at_work"], (200 * rf + 200 * rm + (rf + rm) * P.CAPACITY[85]) / 402)
         self.assertEqual(got["pensioners"], 0.0)
 
+    def test_the_dependency_ratio_counts_whoever_is_outside_the_working_ages(self):
+        """Dependants are the people below the working ages and past their end, not the bands at 15 and 65: where
+        life extension moves the end (the pension age, or old age's threshold under UBI), the ratio moves with it
+        (2026-12-09; te_demog_dependency_store)."""
+        ring = M.Ring(year=1900)
+        for a, f, m in ((5, 100, 100), (12, 50, 50), (30, 200, 200), (70, 40, 30), (90, 10, 10)):
+            k = (1900 - a) % M.N
+            ring.f[k], ring.m[k] = float(f), float(m)
+        total = 200 + 100 + 400 + 70 + 20
+        oap = scenario(laws=frozenset({"law_old_age_pension", "law_child_labor_allowed"}), low_share=0.5)
+        cases = (
+            ("the pension at 65: the 70s and 90s are past it", oap, 60.0, 100 + 400),
+            ("the pension at 75: the 70s still work", dataclasses.replace(oap, pension_age=75.0), 60.0, 100 + 400 + 70),
+            ("the pension at 95: so do the 90s", dataclasses.replace(oap, pension_age=95.0), 60.0, 100 + 400 + 70 + 20),
+            ("no pension law: the working ages have no end", scenario(laws=frozenset({"law_child_labor_allowed"})),
+             60.0, 100 + 400 + 70 + 20),
+            ("UBI with old age from 60", scenario(laws=frozenset({"law_universal_basic_income", "law_child_labor_allowed"})),
+             60.0, 100 + 400),
+            ("UBI with old age from 80, life extension's",
+             scenario(laws=frozenset({"law_universal_basic_income", "law_child_labor_allowed"})), 80.0, 100 + 400 + 70),
+        )
+        for name, inp, old_age, wa in cases:
+            with self.subTest(name):
+                got = M.work_figures(ring, inp, old_age)
+                self.assertAlmostEqual(got["wa_share"], wa / total)
+                self.assertAlmostEqual(got["dependency"], (total - wa) / wa)
+        # fewer dependants as the end moves out; the 12-year-olds (child labor allowed) are never dependants
+        ends = [M.work_figures(ring, dataclasses.replace(oap, pension_age=age), 60.0)["dependency"]
+                for age in (60.0, 65.0, 75.0, 95.0)]
+        self.assertEqual(ends, sorted(ends, reverse=True))
+        no_child_labor = M.work_figures(ring, scenario(), 60.0)
+        self.assertAlmostEqual(no_child_labor["dependency"], (200 + 100) / (400 + 70 + 20), msg="children only")
+        self.assertEqual(M.dependency_ratio(1.0), 0.0)
+        self.assertEqual(M.dependency_ratio(0.0), 100.0, "the floor of 0.01 keeps an empty working age finite")
+
     def test_the_targets_at_the_starting_values(self):
         """The spec's §1.8 sketch: 1836 farming about 0.25 on the engine's scale, a rich aged state about 0.40."""
         farm = scenario(low_share=0.85, **self.FARM)
@@ -1634,6 +1669,39 @@ class TestPublicHealth(unittest.TestCase):
         at_target = dataclasses.replace(inp, public_health=None)
         self.assertAlmostEqual(M.cause_factors(at_target)["infection"]["public"], 0.6)
         self.assertEqual(M.cause_factors(M.Inputs())["infection"]["public"], 1.0)
+
+
+class TestContraceptionDrift(unittest.TestCase):
+    """#2272: a new contraceptive method reaches families over decades, not in the year it is researched."""
+
+    INP = M.Inputs(sol=12, literacy=0.6, mods={P.CONTRACEPTION_TYPE: 0.35})
+
+    def test_it_arrives_slowly(self):
+        self.assertAlmostEqual(M.contraception_drift(0.0, self.INP), 0.35 * P.CONTRACEPTION_DRIFT)
+        self.assertEqual(M.contraception_drift(None, self.INP), 0.35)
+        x = 0.0
+        for _ in range(10):
+            x = M.contraception_drift(x, self.INP)
+        self.assertLess(x, 0.35 / 2, "under half the target after ten years")
+        self.assertEqual(M.contraception_drift(0.35 - P.MEDICINE_SNAP / 2, self.INP), 0.35)
+        # a state whose new owner lacks the technologies forgets them slowly
+        self.assertAlmostEqual(M.contraception_drift(0.35, M.Inputs()), 0.35 * (1 - P.CONTRACEPTION_DRIFT))
+
+    def test_the_means_and_the_erosion_read_the_held_figure(self):
+        held = dataclasses.replace(self.INP, contraception=0.0)
+        bare = dataclasses.replace(self.INP, mods={})
+        self.assertAlmostEqual(M.means(held), M.means(bare))
+        self.assertAlmostEqual(M.contraception_beyond(held), 0.0)
+        self.assertGreater(M.means(self.INP), M.means(held), "with none held, the target")
+        self.assertEqual(M.contraception(self.INP), 0.35)
+
+    def test_a_seed_holds_its_target_a_reseed_a_held_figure_and_a_step_drifts(self):
+        self.assertAlmostEqual(M.seed(self.INP, 1880, 1e6).contraception, 0.35)
+        self.assertAlmostEqual(M.seed(dataclasses.replace(self.INP, contraception=0.1), 1880, 1e6).contraception, 0.1)
+        ring = M.seed(dataclasses.replace(self.INP, mods={}), 1880, 1e6)
+        self.assertEqual(ring.contraception, 0.0)
+        M.step(ring, self.INP, 1881)
+        self.assertAlmostEqual(ring.contraception, 0.35 * P.CONTRACEPTION_DRIFT)
 
 
 if __name__ == "__main__":

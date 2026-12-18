@@ -23,14 +23,34 @@ te_pa_org_open_org = {
 	te_pa_v_stage <= 2
 	NOT = { has_variable = te_pa_org_banned }
 }
+# press, the Reform league's (slice D, § 10.7): while its open body is open and its country's speech law allows a press
+# (the firms' te_pa_press_allowed: none under Outlawed Dissent, none for a Restrained one under Censorship).
+te_pa_org_press_open = {
+	te_pa_gen_org_arch = 4
+	te_pa_org_open_org = yes
+	te_pa_press_allowed = yes
+}
 # cell, its secret network: from te_pa_gen_org_cell_from (Underground; the Vanguard flavor's from Militant).
 te_pa_org_open_cell = {
 	te_pa_v_stage >= te_pa_gen_org_cell_from
 }
-# arm, its armed wing: from te_pa_gen_org_arm_from (Armed; the Paramilitary's open militia from Militant), and not for
-# five years after its leaders were convicted (te_pa_org_convict_month: A1b's Prosecute).
+# arm, its armed wing: from te_pa_gen_org_arm_from (Armed; the Paramilitary's open militia from Militant), or at any stage
+# while deputized (te_pa_pv_dep), and not for five years after its leaders were convicted (te_pa_org_convict_month:
+# A1b's Prosecute).
 te_pa_org_open_arm = {
-	te_pa_v_stage >= te_pa_gen_org_arm_from
+	OR = {
+		AND = {
+			te_pa_v_stage >= te_pa_gen_org_arm_from
+			# Assembly and Uniform Restrictions (2026-12-09): no drilling, so a paramilitary's militia stands only once
+			# the organization is Armed
+			trigger_if = {
+				limit = { has_variable = te_pa_pv_asm }
+				te_pa_v_stage >= 4
+			}
+		}
+		# Auxiliary Deputization (2026-12-09): a lawful auxiliary at any stage
+		has_variable = te_pa_pv_dep
+	}
 	NOT = {
 		AND = {
 			has_variable = te_pa_org_convict_month
@@ -54,23 +74,95 @@ te_pa_org_floored_cell = {
 te_pa_org_floored_arm = { always = no }
 
 # The strength module's secrecy (te_pa_st_hidden, te_pa_trust_triggers.txt): a holding the state does not know pays as
-# secret spending (§ 6.3). org is open; cell is secret until exposed, and known for three years after (te_pa_org_cell_known,
-# A1b's exposure, § 21.7); arm likewise, but the Paramilitary's militia, which marches in the open (§ 7.2).
+# secret spending (§ 6.3). Since Actionable Secrecy (spec 2026-12-09-pa-subnational-criminal-corruption-design.md § 2.1,
+# Phase 0) an organization has none: its network and armed wing are always known, their strength, ceiling and upkeep
+# shown, as a firm's cartel has been since pa7. What the state can lack is where they are (te_pa_org_unloc_<h>, below).
 te_pa_st_hidden_org = { always = no }
-te_pa_st_hidden_cell = {
-	NOT = {
-		AND = {
-			has_variable = te_pa_org_cell_known
-			var:te_pa_org_cell_known > te_pa_org_known_since
+te_pa_st_hidden_cell = { always = no }
+te_pa_st_hidden_arm = { always = no }
+
+# Holding H (org, cell, arm, press) is Unlocated (§ 2.1): the state knows it and its strength, but not where its members
+# meet or who leads them. The open body and the press are never Unlocated. The network is Unlocated until exposed, and
+# Located for three years after (te_pa_org_cell_known, A1b's exposure, § 21.7); the wing likewise, but the
+# Paramilitary's militia, which marches in the open (§ 7.2), and a deputized auxiliary. While a holding is Unlocated the
+# acts done through it go unattributed (te_pa_org_covert_cell, the armed verbs' lines and notices); Prosecute and Sweep
+# need one Located, or a militia marching in the open (te_pa_osa_located). Only Unlocated holdings roll exposure (te_pa_osa_secret_held).
+te_pa_org_unloc = {
+	te_pa_org_unloc_$H$ = yes
+}
+te_pa_org_unloc_org = { always = no }
+te_pa_org_unloc_press = { always = no }
+te_pa_org_unloc_cell = {
+	te_pa_org_located_cell = no
+}
+te_pa_org_unloc_arm = {
+	te_pa_org_hides_arm = yes
+	te_pa_org_located_arm = no
+}
+# The wing works out of sight, so it can be Unlocated: not the Paramilitary's militia, which marches in the open, nor a
+# deputized auxiliary. The page calls a wing that does not hide "in the open", whatever its last exposure (te_pa_org_row_hold).
+# One AND, so te_pa_org_marches_arm's "= no" negates the whole (scripting_best_practices.md, "Write NOR or NAND").
+te_pa_org_hides_arm = {
+	AND = {
+		# Assembly and Uniform Restrictions (2026-12-09): a paramilitary in uniform no more, its wing as secret as another's
+		OR = {
+			te_pa_gen_org_arm_open = no
+			has_variable = te_pa_pv_asm
 		}
+		# Auxiliary Deputization (2026-12-09): the state's own auxiliary is no secret
+		NOT = { has_variable = te_pa_pv_dep }
 	}
 }
-te_pa_st_hidden_arm = {
-	te_pa_gen_org_arm_open = no
-	NOT = {
-		AND = {
-			has_variable = te_pa_org_arm_known
-			var:te_pa_org_arm_known > te_pa_org_known_since
+# Its wing marches in the open with members: open at its stage, with any strength, and not hiding. It counts as Located
+# for Prosecute and Sweep (te_pa_osa_located; the owner, 2026-12-09).
+te_pa_org_marches_arm = {
+	te_pa_org_open_arm = yes
+	te_pa_v_arm > 0
+	te_pa_org_hides_arm = no
+}
+te_pa_org_hides_cell = { always = yes }
+# Exposed in the last three years (te_pa_org_known_months): Located. One comparison through a guarded reader (-1000 when
+# never exposed), so "= no" is safe: te_pa_org_unloc_<h> negates it, and a has_variable guard beside its read under a
+# negation would read the variable bare (scripting_best_practices.md, "Write NOR or NAND, Never a Multi-Child NOT").
+te_pa_org_located_cell = {
+	te_pa_osa_v_cell_known > te_pa_org_known_since
+}
+te_pa_org_located_arm = {
+	te_pa_osa_v_arm_known > te_pa_org_known_since
+}
+# It acts in secret through its network: Underground or Armed, the network Unlocated. An act it does so goes
+# unattributed (a Drive's, a Strike's, a Boycott's, a Street Fight's, Expropriation's, the Reform league's and the
+# National organization's secret verbs), and its exposure names it (te_pa_orgv_reveal_cell).
+te_pa_org_covert_cell = {
+	te_pa_osa_hidden_stage = yes
+	te_pa_org_unloc_cell = yes
+}
+# It acts in secret through its armed wing: Armed (every armed act is Armed-only, and needs no strength or open wing: a
+# convicted wing at 0 still attacks), the wing Unlocated.
+te_pa_org_covert_arm = {
+	te_pa_osa_armed = yes
+	te_pa_org_unloc_arm = yes
+}
+# The open body and the press never act in secret (the Reform league's tax strike passes HIDDEN = org: te_pa_orgv_c_line).
+te_pa_org_covert_org = { always = no }
+te_pa_org_covert_press = { always = no }
+# The sole suspect (the owner, 2026-12-09: "Unattributed, but if there is only one possibility, indicate that 'it is
+# believed by our intelligence officers that [x] is behind the attack' or similar"): no other organization of its
+# country, not frozen in an uprising, could act in secret through holding H (te_pa_org_covert_<H>: the network at
+# Underground or Armed, the wing at Armed, each Unlocated), so an act done through an Unlocated H can only be its. The
+# line gets te_pa_l_suspect, a player's notice the sentence (te_pa_org_suspect_stage).
+te_pa_org_sole_suspect = {
+	save_temporary_scope_as = te_pa_sus_mv
+	owner ?= {
+		NOT = {
+			any_political_movement = {
+				NOT = { this = scope:te_pa_sus_mv }
+				has_variable = te_pa_init
+				te_pa_is_ma = yes
+				te_pa_gen_org_built = yes
+				te_pa_org_frozen = no
+				te_pa_org_covert_$H$ = yes
+			}
 		}
 	}
 }
@@ -142,16 +234,61 @@ te_pa_org_content = {
 	}
 }
 
-# Not shut out of power this quarter (te_pa_org_shut_quarter; the owner, 2026-12-02): its group is in government (the
-# share term's read), or it asks for nothing (te_pa_org_content: the demand term's). A law its
+# Its group is in government, or it holds Guaranteed Representation (te_pa_pv_rsv; the owner, 2026-12-09: it counts as
+# in government): a share of power, as the militancy's lockout and share terms, Standing's term and the shut-out stamp
+# read it. Anything else that asks whether its group governs (the AI's posture, the Connections term) reads
+# te_pa_ig_gov alone.
+te_pa_org_has_voice = {
+	OR = {
+		var:te_pa_ig_gov ?= 1
+		has_variable = te_pa_pv_rsv
+	}
+	# A Public-Office Ban (2026-12-09): its people hold no office, so it is shut out whoever governs.
+	NOT = { has_variable = te_pa_pv_pob }
+}
+
+# Not shut out of power this quarter (te_pa_org_shut_quarter; the owner, 2026-12-02): it has a share of power
+# (te_pa_org_has_voice: the share term's read), or it asks for nothing (te_pa_org_content: the demand term's). A law its
 # movement stands for that passes resets the stamp too, at its passing (te_pa_org_law_passed, from on_law_activated):
 # the owner's words are "fail to get laws passed they want", so a law merely in enactment, which may yet fail, does not.
 # Slice A2b: a pledge on its Demand kept, the law in force, within the last three months resets it too (a law passed;
 # te_pa_org_pl_kept_lately, te_pa_org_pt_triggers.txt).
 te_pa_org_not_shut = {
 	OR = {
-		var:te_pa_ig_gov ?= 1
+		te_pa_org_has_voice = yes
 		te_pa_org_content = yes
 		te_pa_org_pl_kept_lately = yes
 	}
 }
+
+# Scope: a political movement, an organization. One of the two kinds Cultural Friction feeds (its militancy term,
+# te_pa_ml_friction_value; the design docs/superpowers/specs/2026-12-07-pa-extremism-draws-design.md § 5.2): the
+# cultural-majority movement, "nationalist" in the owner's note (2026-12-07), and the fascists.
+te_pa_org_friction_kind = {
+	OR = {
+		is_political_movement_type = movement_cultural_majority
+		is_political_movement_type = movement_fascist
+	}
+}
+
+# Scope: a political movement, an organization. The kind global warming radicalizes (its militancy term,
+# te_pa_ml_warming_value; the systems integration's global warming hook 2, 2026-12-11): the Environmental Movement's.
+te_pa_org_warming_kind = {
+	is_political_movement_type = movement_environmental
+}
+
+# Foreign backing (private_actors.md § Foreign Backing; te_pa_fb_*.txt): here because the militancy term reads it.
+# Political movement scope. Its backing is current: an operation wrote it within the last two months (the monthly
+# write, with a month's slack for the order of the pulses).
+te_pa_fb_current = {
+	has_variable = te_pa_fb_by
+	has_variable = te_pa_fb_month
+	var:te_pa_fb_month >= te_pa_fb_stale_month
+}
+# PR 2: an Undermine a Foreign Organization operation's, the same way (its exposure term reads it).
+te_pa_ub_current = {
+	has_variable = te_pa_ub_by
+	has_variable = te_pa_ub_month
+	var:te_pa_ub_month >= te_pa_fb_stale_month
+}
+

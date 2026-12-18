@@ -1,0 +1,152 @@
+﻿namespace = te_pa
+
+# Private Actors, privileges and liabilities: the events (docs/systems/mod_systems/private_actors.md § Privileges and
+# Liabilities; spec docs/superpowers/specs/2026-12-07-pa-privileges-design.md § 5.6). Only a player negotiates a
+# liability (§ 10); an AI country left holding one answers by letting it lapse.
+#
+# te_pa.480  A negotiated liability whose actor's Favor no longer covers its yearly charge (call 10), staged by
+#            te_pa_pv_ask_month: the actor is the country's te_pa_pv_ask_actor and the liability its te_pa_pv_ask_id
+#            (1 a firm's Special Oversight, 2 a Golden Share, 3 an organization's Special Oversight, 4 Compulsory IP
+#            Licensing). Enforce It makes it coerced at § 5.5's imposition; Let It Lapse, the default, ends it at no
+#            cost, so an event left unanswered costs nothing the player didn't choose. Each answer gets a ledger line.
+#
+# Ids from 480, beside the ledger's block (480-699).
+
+te_pa.480 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.480.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pa.480.d_gold
+				trigger = { var:te_pa_pv_ask_id ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_org
+				trigger = { var:te_pa_pv_ask_id ?= 3 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_ip
+				trigger = { var:te_pa_pv_ask_id ?= 4 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_scr
+				trigger = { var:te_pa_pv_ask_id ?= 5 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_util
+				trigger = { var:te_pa_pv_ask_id ?= 6 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_lcd
+				trigger = { var:te_pa_pv_ask_id ?= 7 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_inj
+				trigger = { var:te_pa_pv_ask_id ?= 8 }
+			}
+			triggered_desc = {
+				desc = te_pa.480.d_neu
+				trigger = { var:te_pa_pv_ask_id ?= 9 }
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa.480.d
+			}
+		}
+	}
+	flavor = te_pa.480.f
+
+	event_image = { video = "unspecific_signed_contract" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		var:te_pa_pv_ask_actor ?= { te_pa_pv_asks = yes }
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		var:te_pa_pv_ask_actor = { save_scope_as = te_pa_act_firm }
+		# An organization is named by its own name, as its other notices are (te_pa_org_name_cn).
+		if = {
+			limit = { scope:te_pa_act_firm = { te_pa_is_ma = yes } }
+			te_pa_org_ev_stage = { MV = te_pa_act_firm }
+		}
+	}
+
+	after = {
+		te_pa_drop = { VAR = te_pa_pv_ask_actor }
+		te_pa_drop = { VAR = te_pa_pv_ask_id }
+	}
+
+	option = { # Let it lapse
+		name = te_pa.480.a
+		default_option = yes
+		te_pa_pv_lapse = yes
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Enforce it
+		name = te_pa.480.b
+		te_pa_pv_enforce = yes
+		ai_chance = { base = 0 }
+	}
+}
+
+# Regional Blocs, slice c3c (te_rb_effects.txt § Entitled's demands): an Entitled bloc demands a permanent fiscal
+# settlement (te_rb_ent_check, at its turn, a player's government; an AI's answers in script). var:te_rb_ent_ask the
+# bloc, its seat named as the bloc's name is.
+te_pa.6 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.6.t
+	desc = te_pa.6.d
+	flavor = te_pa.6.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		var:te_rb_ent_ask ?= { te_rb_is_bloc = yes }
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		var:te_rb_ent_ask = {
+			save_scope_as = te_rb_ent_bloc
+			var:te_rb_anchor ?= { save_scope_as = te_rb_ent_seat }
+		}
+	}
+
+	after = {
+		te_pa_drop = { VAR = te_rb_ent_ask }
+	}
+
+	option = { # Concede a permanent settlement
+		name = te_pa.6.a
+		scope:te_rb_ent_bloc = { te_rb_ent_concede = yes }
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Refuse
+		name = te_pa.6.b
+		default_option = yes
+		scope:te_rb_ent_bloc = { te_rb_ent_refuse = yes }
+		ai_chance = { base = 1 }
+	}
+}

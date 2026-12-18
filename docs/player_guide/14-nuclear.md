@@ -58,12 +58,12 @@ strikes is a switch of its own.
 |---|---|---|
 | The Program | You have a program | Program funding (a stepper), warhead production a month, the time to the next warhead, and the year of your first device and whether it was the world's first |
 | Nuclear Crisis | You are in a crisis | A line naming your opponent, your side and the dispute; boxes for the stage, the weeks to the deadline, danger, pressure, whether the threat can be carried out and when the target is pressed next; your buttons under Our Moves; then Outcomes, what each ending would bring and do to your credibility |
-| World Crises | Any crisis is running, anywhere | Every crisis, yours included and tinted, most dangerous first: the two countries' flags, the stage, the danger and, while you hold warheads, a Back button (Withdraw once you back it; see [Backing another country's demand](#backing-another-countrys-demand)); hover a row for who threatened whom, the dispute, the deadline, any talks, whether it is public and who backs it. Private warnings are listed too, since governments know of them even when the public doesn't |
+| World Crises | Any crisis is running, anywhere | Every crisis, yours included and tinted, most dangerous first, two lines each: the two countries' flags, the stage and the danger, then what the crisis is over (in a guarantee crisis, the country being defended) and, while you hold warheads, a Back threat button (Withdraw once you back it; see [Backing another country's demand](#backing-another-countrys-demand)); hover a row for who threatened whom, the dispute, the deadline, any talks, whether it is public and who backs it. Private warnings are listed too, since governments know of them even when the public doesn't |
 | Nuclear Posture | You hold warheads | Doctrine, readiness (with the level it is moving to) and launch authority, each with a Change button that opens its choices; whether you disavow your strikes; your nuclear umbrella, warheads unaccounted for, upkeep and incident exposure |
 | Forces | You hold warheads | Survivability with its target and floor, first-strike survivors against your main rival, launch credit, your reach, command reliability, crew strain and the chance of a halt; safeguards and hardening under Investment; under Arsenal Size, warheads held beside the world's estimate, your arsenal ceiling and dismantling |
 | At Home | You hold warheads | A small table for each interest group with a view of your posture |
 | Reputation | You have a record | How your last crisis ended and your non-use pledges (your credibility is in the overview) |
-| The Nuclear Taboo | From the world's first warhead | The score, where it is heading and its band, what nuclear acts cost now, your arsenal's burden, and The Taboo Over Time, its history in two charts |
+| The Nuclear Taboo | From the world's first warhead | The score, where it is heading and its band, what nuclear acts cost now, your arsenal's burden, and The Taboo Over Time, its history in two charts, one bar a year (the taboo's lowest month), up to 100 years |
 | Delivery and Defense | Always | Your delivery capability, home defense and counterforce ratio |
 | Nuclear Powers | From the world's first warhead | The ten largest arsenals as the world estimates them, each with its country's flag, public doctrine, launch authority and delivery legs; your own row is tinted |
 
@@ -301,8 +301,10 @@ as one that annexed a nuclear power, delivers them with the same +100%.
 
 Technology defends every state. A Military Base defends its own state only, by
 +2% per level with a Missile Defense Battery or +3% with Directed Energy Point
-Defense, and AI planners aim fewer strikes at defended states. Military bases in
-general are in [Military and war](13-military.md).
+Defense. A Ground-to-Orbit Battery defends its own state by +5%, whichever
+method it runs, and a state holds one at most. AI planners aim fewer strikes at
+defended states. Military bases in general are in [Military and
+war](13-military.md), and the batteries in [The space race](16-space.md#holding-earth-orbit).
 
 The section's Counterforce ratio row gives how many of an enemy's warheads each
 of yours destroys when it lands on their forces (see [Salvos and the Strike
@@ -505,6 +507,22 @@ the arsenal itself, its own row in the group's table, comes from [the nuclear
 taboo's burden](#what-the-nuclear-taboo-costs) and counts at once, whatever
 your doctrine's tenure.
 
+### Private actors and the bomb
+
+Under the Private Actors rule, an Anti-War Movement organization takes sides on
+your nuclear choices as standing policy (see [Favor](03-economy.md#favor),
+"Policies in force"). It opposes a funded weapons program (−1), holding warheads
+at all (−1) and High Alert (−2); it supports No First Use (+1), a frozen program
+or an arsenal ceiling (+2), disarmament (+2) and membership of the UN's Treaty on
+the Prohibition of Nuclear Weapons (+2). Arms firms support the program's
+funding (+1). Each choice's tooltip names who is for and against it.
+
+Two acts also move the organization once, through its Grievance and outrage: a
+nuclear strike (+2 Grievance and +10 outrage, half that for an answer to a strike
+on you) and a public ultimatum (+1 and +5). A private warning stays secret and
+moves nobody. The strike's and the ultimatum's tooltips say so, the
+organization's ledger records it, and the Year in Brief counts the protests.
+
 ### The nuclear umbrella and nuclear guarantees
 
 Your direct subjects are under your **nuclear umbrella** while you hold Nuclear
@@ -516,8 +534,9 @@ already in force or in the same treaty, or a shared power bloc, and more
 warheads than the world believes it has (none, if it has never tested). A
 guarantee already in force stays if these lapse. Either cover spares the country
 the war-support drain of facing a nuclear-armed enemy without the bomb, weighs
-your arsenal in any crisis against it, lets you open a crisis against a country
-in a war or play with it, and lets you retaliate for a strike on it under any
+your arsenal in any crisis against it, lets you open a crisis against any
+country at war with it or leading a diplomatic play against it (a conventional
+war or play is enough), and lets you retaliate for a strike on it under any
 doctrine. You are asked to answer when it is threatened or struck (see
 [Guarantors called in](#guarantors-called-in)).
 
@@ -591,7 +610,7 @@ you when that would end a treaty holding its alliance or defensive pact.
 ### Backing another country's demand
 
 A country already in a crisis can't be threatened by a second one, but a
-nuclear power can back the threat that was made. Press Back on the crisis's row
+nuclear power can back the threat that was made. Press Back threat on the crisis's row
 in World Crises (or, when the threat is over a bomb, the option in "A Bomb
 Nearly Built"). You need warheads and a quarrel of your own with the target,
 one of the disputes in the table above, or a place against it in a war or a diplomatic
@@ -720,9 +739,11 @@ Broken Nuclear Pledge).
 
 ### Guarantors called in
 
-When a country you guarantee or cover is warned or struck, you get "A Promise
-Called In" (not as the guest of a Nuclear Basing article, which covers the host
-in its crises but is not called in):
+When a country you guarantee or cover is under a nuclear threat or is struck by a
+nuclear weapon, you get "A Promise Called In". A conventional war or play
+against it never calls you in: threatening its attacker then is your choice,
+and staying out costs nothing. The guest of a Nuclear Basing article covers the
+host in its crises but is not called in. The choices:
 
 | Choice | Effect |
 |---|---|
@@ -1128,6 +1149,14 @@ states, as a strategic strike does, though it destroys between a tenth and all
 of the share of buildings a missile's warhead would. Once a device surfaces
 anywhere, no other can for a year.
 
+With the Private Actors rule on, a plot needs someone to carry it: an Armed
+Vanguard organization or an Armed Criminal Network in the country struck. A
+country without one is never struck, and such an actor's page warns that it
+could carry a plot while warheads are loose. Your services seize the device 25%
+more often while its carrier is under the Domestic Investigation, or, a
+network, Located by a Task Force. The carrier's ledger records the plot, and the
+Year in Brief counts it.
+
 ### Tracing a stolen warhead
 
 A month later, "Where Did It Come From?" reports the result. Your own nuclear
@@ -1256,6 +1285,18 @@ infamy, enough on its own to reach the Pariah threshold. The taboo section's
 cost rows show today's figures, and a strike's confirmation repeats them before
 you launch. The taboo also moves the pressure a threat puts on its target (see
 [Crisis stages, danger and pressure](#crisis-stages-danger-and-pressure)).
+
+A first use knocks the taboo down at once, but it doesn't make your next one
+cheaper. It makes you a **taboo-breaker** for a year: your first uses cost the
+infamy and relations of the taboo as it stood before your first one, or of
+today's taboo if that is higher. Each further first use starts the year again. A
+salvo counts as one use, so several warheads fired together still cost less than
+the same warheads launched one at a time (see [Salvos and the Strike
+section](#salvos-and-the-strike-section)). While the taboo you are judged by is
+above today's, a Taboo-breaker row in the taboo section shows it and the days
+left, and a strike's confirmation names it. An answer to a strike neither makes
+you a taboo-breaker nor extends the year. Other countries pay the taboo they
+find, so a country that strikes after you pays the lower figure.
 
 Above a taboo of 40, holding warheads is a burden in itself. Your burden, a
 percentage the Burden of our arsenal row shows on hover, grows with the taboo,
@@ -1424,7 +1465,10 @@ are in [The United Nations](10-united-nations.md).
 The nuclear taboo feeds every one of these decisions: in a world that treats the
 bomb as ordinary the AI builds more, threatens more and strikes first more
 readily, and in one that holds it in horror it trims and gives up its arsenal.
-It retaliates at any taboo.
+It retaliates at any taboo. After a first use of its own, it decides whether to
+strike first again, and how often to threaten, by the taboo it is judged by as
+a [taboo-breaker](#what-the-nuclear-taboo-costs), so its own use doesn't loosen
+its restraint.
 
 - It funds its program toward a target stockpile that grows with rank, innovation, war and a rival that seems to hold more, and shrinks as the taboo rises: about a third larger at 0 than at 40, and half the size at 100. A war and a rival that seems bigger can carry it past that target, but never past twice it (at most 50 warheads): there it stops funding warheads until its arsenal falls below, but keeps funding a project. From a taboo of 70, an AI at peace that faces no plausible attacker is far slower to fund a program.
 - From its first device it chooses what its funding builds at each posture review. It builds range first when its bombers reach none of the countries it must deter (its rivals, war enemies, crisis opponent and armed antagonistic countries), and warheads while it holds fewer than half the stockpile it wants, unless an arsenal ceiling holds its warheads, when it builds delivery instead. It goes to sea when fewer than three of its warheads would survive its main rival or that rival's precision weapons threaten its silos, and builds range when some of those countries are out of bomber reach. Range is submarines when every such country out of reach has a coast and submarines are open to it, otherwise ICBMs. An AI whose enemies are all within bomber reach builds warheads.

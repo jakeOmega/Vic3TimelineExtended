@@ -299,10 +299,6 @@ te_civil_war_clear = {
 		}
 		set_variable = { name = te_cw_role value = 1 }
 	}
-	te_civil_war_clear_ending = yes
-}
-
-te_civil_war_clear_ending = {
 	if = {
 		limit = { has_global_variable = te_cw_ending_origin }
 		remove_global_variable = te_cw_ending_origin
@@ -316,3 +312,4 @@ te_civil_war_clear_ending = {
 		remove_global_variable = te_cw_ending_kind
 	}
 }
+

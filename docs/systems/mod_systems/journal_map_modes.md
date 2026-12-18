@@ -34,7 +34,11 @@ living standards, the economy and politics, Literacy among them on its old selec
 pass's ten"). The nineteenth (the same day, #1977, the last of the four) adds five: four engine figures the mod reads
 as a value for the first time, each with a once-a-game self-check, and a count of the yearly walk (§ The Map Room,
 "The nineteenth pass's five"). The twentieth (2026-11-26, the owner's ask: "what states are reachable by bomber, by
-sub, and by ICBM") adds Nuclear Reach (§ The Map Room, "The twentieth pass's one").
+sub, and by ICBM") adds Nuclear Reach (§ The Map Room, "The twentieth pass's one"). The twenty-first (2026-12-11, the
+owner's picks from the proposal of that day) adds nine: Local Climate's Building and Farming Harshness and Extreme
+Heat, the climate's change since 1836 to farms and to comfort, in a new Climate group, and four Private Actors and
+Cultural Friction maps in Politics (§ The Map Room, "The twenty-first pass's nine"). The twenty-second (2026-12-11, step 3c of the criminal
+networks plan) adds Illicit Activity in Politics (§ The Map Room, "The twenty-second pass's one").
 `docs/testing/journal-map-modes-playtest.md` lists what is still open, and this file says which parts rest on an
 unverified engine fact. Update both as the answers come in.
 
@@ -81,7 +85,7 @@ stands (below). Colors are named in `common/named_colors/te_journal_map_colors.t
 average has gone up, they want to see the regional differences"). Until then each curve was fixed and historical (life
 expectancy 25–80), so a color meant the same in 1850 and 1950, and a 1950 world sat in one corner of the palette. Now
 every map but two runs its colors from the world's low to its high: the fifth lowest and fifth highest of the states it
-paints (`TRIM` = 4 left out at each end, so one outlier doesn't flatten the rest), which `te_jmap_range_<map>`
+paints (`TRIM` = 4 left out at each end, so one outlier doesn't flatten the rest), which the map's range
 measures with `ordered_state` into `te_jmap_rng_<map>_lo` / `_hi`
 (`common/scripted_effects/te_journal_map_ranges_generated.txt`). Since the twelfth pass the measure first counts the
 states it will order and takes the trim from the count, and the Map Room's own ranges follow its options (§ The Map
@@ -366,6 +370,46 @@ entry, in no country's journal.
   variable a reach hover reads: the map's own, and public). It is read as `THIS.GetState.MakeScope.Var(...)`: a
   `State` has no `Var`, so `THIS.GetState.Var(...)` logged `Could not find promote for 'Var'` on every frame of a hover
   and drew a broken tooltip until 2026-12-02 (#2297).
+- **The twenty-first pass's nine** (2026-12-11, the owner's picks from the Map Room proposal: "Generally agree with
+  your recommendations", and two change maps, not one with a switch). A new **Climate** group holds Base and Current
+  Comfort, Comfort Change, the two Harshness maps, Farming Change, Extreme Heat and Emissions; Land and Environment
+  keeps Tourism Appeal, Pollution, Ocean Basins and Grandeur. 95 **Building Harshness** and 96 **Farming Harshness**
+  paint what Local Climate's refresh stores for the state tile (`te_climate_works_applied`, `te_climate_farm_applied`),
+  fitted (a straight curve, a range of ten points at least), a state under the refresh's 0.5% gate pale. 97 **Extreme
+  Heat** paints `te_climate_stress_applied` on a fixed curve from the 0.35 at which it starts, two-thirds of the color
+  by 5 points, so early warming reads as mild; the Global Warming tab's map button opens it, no longer Emissions.
+  The Local Climate tile on the state panel has a map button of its own (`te_jmap_climate_map_button`), which opens
+  Farming Harshness. 98 **Farming Change** and 99 **Comfort Change** run both ways from no change on Comfort's colors,
+  a gain green and a cost red, and read two variables the same refresh stores (`local_climate_effects.txt`):
+  `te_climate_farm_change`, the frost cost now less 1836's (`te_climate_farm_cold_1836`, the record's coldest month at
+  a felt anomaly of 0) plus the heat stress's farm cut, to which the paint adds the owner's Climate Dislocation
+  (`gw_disp_dislocation_farms_pct`, every state of a country alike); and `te_climate_comfort_change`, Base Comfort now
+  less 1836's. 1836's comfort is a generated chain (`te_climate_comfort_raw_1836`, `gen_local_climate.py`, from the
+  calibration model's `terms()` at no warming and no relief), read once per state into `te_climate_comfort_1836`. The
+  two are not summed (the owner's ruling). Scarce water and relief are left out of Farming Change: warming doesn't move
+  water, and technology isn't the climate. An older save's state gains the two within a month (the monthly first
+  application also asks for `te_climate_farm_change`). In Politics: 100 **Regional Diversity** paints each state in its
+  largest term's color (`te_rb_dv_ax`: farming, industry, town work, slaves, culture, faith), faded by its divergence
+  (`te_rb_dv`, full at 1), and the hover names the term in the Regional Blocs card's words and the Outlier Region
+  drag; 101 **Cultural Distance**, Cultural Friction's people of no primary culture weighted by distance over the
+  state's people (`te_fric_state_share`, Cultural Friction's own value over the yearly walk's `te_fr_w` and `te_fr_p`), fitted, an unincorporated state pale since friction
+  doesn't count it; 102 **Locals**, the Union's red or the Reform leagues' teal, whichever's strongest local here is
+  the stronger, faded by its strength (5 to 100), the other kind striped where a state holds both. A local counts only
+  where it stands in its holder's own state (`te_pa_lc_at_home`, as its modifier asks); its stage isn't on the state,
+  so the proposal's Militant stripes aren't drawn. The list of types is `te_pa_gen_lc_held_by`'s, which
+  `test_journal_map_modes.py` holds it to. 103 **Bloc Status**, what a state's regional bloc puts on it, from the marks
+  `te_rb_state_pulse` sets monthly: Non-Compliance, a Revenue Clawback, a fiscal compact, Fiscal Autonomy and a Special
+  Economic Zone, the first flat and the second striped, a member with none pale blue; Regional Blocs keeps its own map
+  and its anchor stripes. Unverified (play-test check 40): the nine maps' look and their hovers.
+- **The twenty-second pass's one** (2026-12-11, Private Actors Phase 3 step 3c; the subnational spec's map, its name
+  and its rule that the map never shows what the state doesn't know). 104 **Illicit Activity**, in Politics beside
+  Locals, gated on `te_pa_on`: each state a country's criminal network works, plum by its rackets (`te_crim_rk_m` × 100,
+  fixed, full at 25: `te_jmap_crim_factor`), striped orange where a task force has located the network
+  (`te_crim_loc_m`). It reads only the marks `te_crim_state_pulse` sets monthly on a worked state (`te_crim_rk_m`,
+  `te_crim_tf_m`, `te_crim_pl_m`, `te_crim_seat_m`, `te_crim_loc_m`), so the network's Bought Officials never show,
+  whoever looks. The hover gives the rackets and their cut to tax capacity, the turf war and smuggling where the state
+  carries them, the seat, and Located or Unlocated. The network's page has a map button (`te_jmap_crim_map_button`)
+  that opens it. Unverified (play-test check 41): its look and its hover.
 - **Picks are scripted GUIs on a page widget, not scripted buttons.** The engine locks a scripted button for a country
   not involved in its entry ("Countries that are not involved in the Journal Entry may not take this action"), and
   nobody is involved in the Map Room. So `te_jmap_pick_<map>_sgui`
@@ -464,7 +508,7 @@ which is what the Map Room showed before it had options.
   at each end (`TRIM_SHARE`), rounded down. The states left out take the colors' limits, as before. The Outliers
   buttons are greyed, with the reason, while the pick has no range (`te_jmap_pick_fitted`, generated: the categorical
   maps and the fixed scales); the setting is kept for the next pick that has one.
-- **A measure counts first.** `te_jmap_range_<map>` counts the states it will order (`te_jmap_n`: the map's `where`,
+- **A measure counts first.** A map's range counts the states it will order (`te_jmap_n`: the map's `where`,
   and for the Map Room's ranges `te_jmap_in_area`), works out the trim from the count and the option
   (`te_jmap_trim_count` into `te_jmap_k`), and has `te_jmap_measure_at` take the state at that place from each end.
   `position` takes no script value (`effects.log`: `position = int`), so `te_jmap_measure_at` is a ladder of literal
@@ -482,8 +526,8 @@ which is what the Map Room showed before it had options.
   it; under Country or Bloc a short list is the usual case. `test_journal_map_scales.py` (`RangeRunTest`) runs the
   generated effects over made-up states against a plain sort, taking the last state for a position past the end as
   the engine does.
-- **Families (2026-11-30).** Vanilla 1.15.2 stopped loading once vanilla and the mods defined about 8,190 scripted
-  effects (1.15.3 loads 70,000), so maps whose measured states differ in one token alone share one parameterized effect per job (the generator's
+- **Families (2026-11-30).** The game stops loading once vanilla and the mods define about 8,190 scripted effects
+  (1.15.2 and 1.15.3 alike), so maps whose measured states differ in one token alone share one parameterized effect per job (the generator's
   `FAMILIES`): `te_jmap_range_<family>`, `te_jmap_family_measure_<family>` and `te_jmap_rank_<family>` (`_mid` on a map with
   a meaningful midpoint), called with `MAP`, `FIGURE` (the one token of the map's `where`: `state_population` in
   `state_population > 0`, `te_dg_gini` in `has_variable = te_dg_gini`) and, for `_mid`, `MID`. A family's range
@@ -491,12 +535,16 @@ which is what the Map Room showed before it had options.
   `te_jmap_measure_*`: both ladders call their measure by a name built from an argument, and `script_argument_audit`
   reads such a call as reaching every effect its name's pattern matches). Five families hold 64 of
   the 78 ranges the Map Room reads (every class map among them); a map whose `where` fits none, and each entry's own
-  range, keep effects of their own, `te_jmap_range_<map>` and the rest. The generator's `range_call`, `measure_call`
-  and `rank_call` name the call that does each job for a map, and the tests run each map through it.
+  range, keep a measure of their own, `te_jmap_measure_<map>`. Their range and places have no effect since 2026-12-11:
+  an effect one call of the generator's reads is written at that call instead (the generator's In place), so
+  `te_jmap_refresh_range`'s branch for the pick measures the range, its Ranked ladder stores the places, and
+  `te_jmap_refresh_entry_ranges` holds the entries' two ranges. A family only one map uses is written in place too
+  (Net Migration's places). The generator's `range_call`, `measure_call` and `rank_call` name the call that does each
+  job for a map, `range_job` and `rank_job` what the dispatcher's branch holds, and the tests run each map through it.
 - **The Map Room only.** Seven maps are also drawn by their system's own entry, and two of those are fitted:
   Emissions and Grandeur. An entry's paint never reads the mark, so its page greys nothing. Its range is kept apart
-  too: `te_jmap_range_gw` and `te_jmap_range_gm` stay the entries', the whole world on the default trim whatever the
-  options, each month; the Map Room reads a twin of each (`te_jmap_range_gw_room`, `te_jmap_gw_room_factor`, the
+  too: Emissions' and Grandeur's own ranges (`te_jmap_refresh_entry_ranges`) stay the entries', the whole world on the
+  default trim whatever the options, each month; the Map Room reads a twin of each (`gw_room`, `te_jmap_gw_room_factor`, the
   generator's `_room_twin`), measured under the options, since a script value can't tell which page asks. A twin's
   range is the entry's until its own first measure, so a save from before paints the same. The parity test compares
   the two pages' ladders with the twin's name folded back. The other five entry maps are categorical. The options
@@ -570,7 +618,7 @@ Ranked.
   comfort draw (1.7) stay close to Linear. No text calls it by name: the tooltips say what it does.
 - **Ranked**: each state's place in line among the states the map measures (those it paints with a figure, in the
   Map Room's area), 0 to 1. A paint can't sort, so the place is stored on the state (`te_jmap_rank`) and the
-  factor's Ranked branch reads it, guarded. `te_jmap_rank_<map>` (generated, one per fitted pick) walks the states
+  factor's Ranked branch reads it, guarded. A map's rank (generated, one per fitted pick) walks the states
   lowest figure first (`ordered_state`, `min = 0`, `max = 5000`), keeping the place as a count: it steps only when
   the figure moves on from the state before, so **equal figures share a place** and each distinct figure is one
   even step. Peacetime Devastation is hundreds of states at exactly 0; an index would smear them across the
@@ -578,10 +626,10 @@ Ranked.
   ranked on each side of the midpoint, outward (0.5 down to 0 below, 0.5 up to 1 above, a state at the midpoint
   itself 0.5), so cream stays at replacement and not at the median state. Each map is ranked by its own figure:
   Current Comfort shares Base Comfort's range, not its order.
-- **One rank variable for every map.** `te_jmap_refresh_range` clears every stored place first
-  (`te_jmap_clear_ranks`, which walks nothing unless `te_jmap_ranks` says some are stored), measures the pick's
-  range, then, under Ranked, runs the pick's `te_jmap_rank_<map>` (`te_jmap_refresh_rank`). So no place outlives
-  the pick or the setting it was taken under, and a range's own effect stores none (the once-a-game range check
+- **One rank variable for every map.** `te_jmap_refresh_range` clears every stored place first (its first block,
+  which walks nothing unless `te_jmap_ranks` says some are stored), measures the pick's range, then, under Ranked,
+  stores the pick's places (its last block, a ladder on the pick). So no place outlives the pick or the setting it
+  was taken under, and a range stores none (the once-a-game range check
   measures GDP per capita whatever the pick). A state the map paints but the last measure didn't walk (made since)
   has no place and paints the low color, or the midpoint's on a three-color map, until the next.
 - **How old a Ranked map can be.** Places are taken where the range is: at a pick, at an option click and from the
@@ -801,7 +849,7 @@ works (the owner saw the page fade, 2026-11-06).
 ## The Systems' Maps
 
 Eight of the mod's systems have a map (sixth pass, owner's ask, 2026-11-06), selectors 18-25, and the Power Grids a
-ninth (31, 2026-11-07) and a tenth, Grid Flows (91, 2026-11-27); Private Actors' Concessions is 92 (2026-11-28). Each but the Seabed's and the Power Grids' is drawn twice: by the system's own entry, whenever its page is open, and by the Map Room, on a pick. Both ask the same
+ninth (31, 2026-11-07) and a tenth, Grid Flows (91, 2026-11-27); Private Actors' Concessions is 92 (2026-11-28) and its Firm Holdings 93 (2026-12-07). Each but the Seabed's, the Power Grids' and Private Actors' two (which only the Map Room draws: Private Actors has no journal entry of its own) is drawn twice: by the system's own entry, whenever its page is open, and by the Map Room, on a pick. Both ask the same
 state-scope triggers in the same order (`common/scripted_triggers/te_journal_map_triggers.txt`, one per color band), so
 the two pages paint alike; `test_journal_map_modes.py`'s parity test compares the entry's ladder with the Map Room's
 branches for its selector. Each map ends in a branch that takes every state left, so none needs the "no data" `OR`.
@@ -819,7 +867,8 @@ Each pick shows while its system's rule is on.
 | 25 | Colonies | `je_colonial_empire` | Each colony (`te_jmap_ce_colony`, below) and each colonial subject's state by its empire's band (`colonial_empire_tier`, the monthly snapshot of the band ladder); an empire's other states taupe |
 | 31 | Power Grids | none | Each station's state on a grid this month (`te_grid_hub`) in its grid's color, one of twelve (`te_grid_map_color`, `te_jmap_grid_<n>`), the hub striped white (`te_grid_rec_supply`, the record only a hub holds; the Map Room's second `map_color_second` branch); a station on no grid grey (`te_grid_flow` without a hub); the hover names the hub and the grid's stations (`te_grid_region_size_disp`). No game rule, as the Power Grids tab has none (owner's ask, 2026-11-07) |
 | 91 | Grid Flows | none | Each station's state by what its station does this month, as the Power Grids tab's Stations table reads it (`te_jmap_grid_mode`: `te_grid_mode_disp` behind `has_building`, since the mode reads 4 where there is no station): sending blue, receiving orange, idle on a grid pale, on no grid the Power Grids map's grey (`te_jmap_grid_send`, `_receive`, `_idle`, `_offline`); the hover gives the flow, or why the station moves nothing (`te_jmap_tt_grid_why`, the idle reason read through `THIS`). Beside Power Grids under Economy; no game rule either. The owner's ask for an import/export map (2026-11-27), where vanilla's goods map already shows Electricity's price |
-| 92 | Concessions | none | Private Actors' concessions abroad, for the viewer (`global_var:te_jmap_viewer`): its firms' concessions in other countries blue (not one its firm keeps quietly against its orders, `te_pa_cn_is_quiet`), foreign firms' in its states vermilion, other countries' a muted violet, and at home its states with a firm's seat or laboratory (timed marks each firm's quarter leaves, `te_pa_st_seat`, `te_pa_st_lab`), company town or foundation, or a local of one of its organizations (`te_pa_gen_lc_held_by`, holding requests step 5), sage (`te_jmap_pa_ours`, `_foreign`, `_other`, `_home`, the last of `te_jmap_pa_firm_here` and `te_jmap_pa_local_here`, the hover telling the three cases apart; the state's slots `te_pa_c<N>_*`, `private_actors.md` § Abroad); the hover names each slot's firm, its country, strength and Trouble, a branch a slot. While the Private Actors rule is on (`te_pa_on`). Not one color a home country: a paint takes named colors, so the colors are whose concession it is and the hover names the home (plan Task 9, 2026-11-28) |
+| 92 | Concessions | none | Private Actors' concessions abroad, for the viewer (`global_var:te_jmap_viewer`): its firms' concessions in other countries blue (not one its firm keeps quietly against its orders, `te_pa_cn_is_quiet`), foreign firms' in its states vermilion, other countries' a muted violet, each faded to a pale end of its hue by the strongest concession of the class in the state (F5 of the 2026-12-07 play-test feedback: `te_jmap_pa_ours_str` and `te_jmap_pa_foreign_str`, the latter for both foreign classes, through the fixed factors `te_jmap_pa_ours_factor` and `te_jmap_pa_foreign_factor`, pale at strength 5 and full at 100, as Ownership fades its holders), and at home its states with a firm's seat or laboratory (timed marks each firm's quarter leaves, `te_pa_st_seat`, `te_pa_st_lab`), company town or foundation, or a local of one of its organizations (`te_pa_gen_lc_held_by`, holding requests step 5), sage (`te_jmap_pa_ours`, `_foreign`, `_other`, `_home`, the last of `te_jmap_pa_firm_here` and `te_jmap_pa_local_here`, the hover telling the three cases apart; the state's slots `te_pa_c<N>_*`, `private_actors.md` § Abroad); the hover names each slot's firm, its country, strength and Trouble, a branch a slot. While the Private Actors rule is on (`te_pa_on`). Not one color a home country: a paint takes named colors, so the colors are whose concession it is and the hover names the home (plan Task 9, 2026-11-28) |
+| 93 | Firm Holdings | none | One firm's holdings, the firm chosen on its page in the Private Actors window (`te_jmap_fp_map_button`; below, "One firm's holdings"): a state by the first kind it holds in the order headquarters or seat crimson, concession blue (not one kept quietly, `te_pa_cn_is_quiet`), laboratory teal, company town ochre, foundation violet, regional headquarters gold (`te_jmap_fp_lead`), the four with a strength faded as Concessions' are (`te_jmap_fp_str`, the fixed `te_jmap_fp_factor`, pale at 5 and full at 100); a second kind stripes in its full color (`te_jmap_fp_second`); the rest of the firm's country pale sage (`te_jmap_fp_owner_is_home`, the global `te_jmap_fp_home` compared as the viewer is). The hover names the firm and lists every kind the state holds, with its strength (a concession's Trouble too). The pick greys until a firm is chosen (`te_jmap_fp_ready`, the generator's `ready`). While the Private Actors rule is on |
 
 **The viewer.** A paint can't reach the player (`is_player` drew nothing under `owner`, 2026-11-05), so the maps of
 "your" country (19, 20) are drawn for `global_var:te_jmap_viewer`: every pick and map button sets it to the player's
@@ -828,8 +877,31 @@ sets it only when there is no viewer, the viewer is no longer a player (it left,
 player is the viewer already (which rebuilds the Nuclear Reach store each month), so an entry's page opened from the
 journal has one too, and the pulse never takes the view from one player to give it to another (#1809). Like the pick,
 it is one for every player in a multiplayer game: there the player who last clicked sees their own deterrent and
-networks, and another player looking at those maps sees the same viewer's until they click, a known limit. Whether `global_var:` holding a country compares
-in a paint (`this = scope:…` after `save_temporary_scope_as`) is unverified (play-test).
+networks, and another player looking at those maps sees the same viewer's until they click, a known limit. A
+`global_var:` holding a country compares in a paint (`this = scope:…`, or `var:… ?= scope:…`, after
+`save_temporary_scope_as`): the owner saw their own country drawn apart from the rest on Nuclear Weapons, and their
+firms' concessions blue on Concessions (row 92), reported 2026-12-07 (play-test check 12).
+
+**One firm's holdings (93, 2026-12-07; idea 2 of F5 of that day's play-test feedback).** A paint can't reach a firm:
+the only scopes it reaches are the state and globals, and a firm's holdings are spread over its company, its records
+and the host states' concession slots. So the map is stored, not computed: the click on the firm's page (scripted GUI
+`te_jmap_fp_choose_sgui`, rooted on the player with the page's row as `te_pa_row`) sets the globals `te_jmap_fp_firm`
+and `te_jmap_fp_home` (`te_jmap_fp_choose`) and picks 93, whose `te_jmap_set_selector` branch marks the firm's states
+(`te_jmap_fp_store`); the global monthly pulse marks them again while 93 is the pick (`te_jmap_fp_monthly`, which
+clears them otherwise and drops the firm when the rule is off). The store clears the last marks from its list
+(`te_jmap_fp_states`, so it never walks the world), then marks the headquarters' state (`te_pa_hq_state`), the seat
+(`te_pa_seat`), each regional headquarters' state outside it (`every_scope_regional_hqs`), each laboratory, company
+town and foundation (with several of a kind, each record on `te_pa_rec_list` at its `te_pa_rec_s`; with one, the
+firm's own `te_pa_<h>` and `te_pa_<h>_state`), a harsh town, and each concession slot on the index
+(`te_pa_concession_states`) naming the firm, standing and not kept quietly. Then each marked state takes its lead
+kind and its second (`te_jmap_fp_lead_set`). The paint and the hover read only those state variables; the effects
+file's header lists them. The store runs behind the click-only marker (`te_jmap_fp_running`): a pick's tooltip walks
+`te_jmap_set_selector` while 93 is the pick. Not on the map: the cartel, the regulator and the press, which stand in no
+state, and the buildings a firm owns, since script can't tell which company owns a building. Like the pick, the firm is
+one for every player in a multiplayer game, a known limit: the player who last chose one sees theirs, and so does every
+other player. A global holding a company is new to the mod (companies were kept in state, container and company
+variables): `TE_SELF_CHECK jmap_firm_store` (play-test check 39) reads the global back at the first store a click asks
+for, for a firm with a seat, and finds the seat's state marked.
 
 **What the systems keep for the maps.** A paint can't walk pops, so two systems now store a figure where they already
 computed it:
@@ -872,6 +944,10 @@ fails at load whether bare or ended with `.AccessSelf` (`gui_modding_guide.md` g
   the system's entry: several entries are held by only some countries or not yet (the nuclear program before its
   technology, covert warfare before its slots, a monument's owner, an empire with colonies), and a button on an entry
   nobody holds has nothing to open. The entry paints the same map when it is opened from the journal.
+- `te_jmap_fp_map_button`, on a firm's page in the Private Actors window (`te_pa_page_header`, right of the firm's name,
+  which gives it 37 of its 432): one click makes the page's firm Firm Holdings' (93, above), picks it and opens the Map
+  Room, then closes the window, last, as the Timeline Extended window's button does. The Map Room is its
+  `datacontext`, and the row's `ScriptContainer` stays reachable under it, as under the petition box's `GetPlayer`.
 - `te_jmap_window_button`, in the Timeline Extended window, left of its Full Screen / Side Panel toggle in both frames
   (`te_systems_window_toggle`): opens the Map Room on the last pick, then closes the window, which would cover the page.
   The close comes last, in case a button whose window hides mid-click loses the lines after it.
@@ -888,7 +964,7 @@ Every map button clears the see-through flag before it opens a page.
   Balance); Living Conditions (Standard of Living, Wealth, SoL vs Wealth; SoL vs Expected, Below Expected SoL, Literacy; Life Expectancy,
   Infant Mortality, Leading Cause; Health Care); Classes (every pop type since #1975, five rows of three by theme,
   each class's two picks in one place: § The Class Maps); Economy (GDP, GDP per Capita; Unemployment, Vacant Jobs; Gini,
-  Dynastic Wealth, Ownership; Company HQs, Investment, Trade Capacity; Infrastructure, Market Access; Power Grids, Grid Flows);
+  Dynastic Wealth, Ownership; Company HQs, Investment, Trade Capacity; Infrastructure, Market Access; Concessions, Firm Holdings; Power Grids, Grid Flows);
   Politics (Turmoil, Radicals vs Loyalists, Discrimination; Political Models, United Nations, Colonies); Military and Security (Armed
   Forces, Fighting-Age Men, War Dead; Devastation, Nuclear Weapons, Nuclear Reach; Agent Networks); Land and Environment (Base Comfort,
   Current Comfort, Tourism Appeal; Pollution, Emissions; Ocean Basins, Grandeur). Each button keeps its own gate, so a census map
@@ -896,7 +972,10 @@ Every map button clears the see-through flag before it opens a page.
   with them, header and all (`te_jmap_cat_<key>_sgui`, generated where a group has no map every player sees: today
   Families and Ages, and Living Conditions too until #1976 gave it maps of its own), and a row whose maps share a gate hides with it, so a closed census leaves
   no empty row's spacing. Until #1974 the Census header stayed with nothing under it. `test_journal_map_modes.py`'s
-  `CategoriesTest` holds every pick to one group; `test_journal_map_picks.py` holds the generator.
+  `CategoriesTest` holds every pick to one group; `test_journal_map_picks.py` holds the generator. A map that can't be
+  drawn until something is chosen elsewhere names that in its `MAPS` row's `ready` (Firm Holdings: `te_jmap_fp_ready =
+  1`, a firm chosen on its page): its pick is invalid until it holds, and its button draws pressed from the selector
+  itself and greys while neither the pick nor ready, where every other pick draws pressed from its own `is_valid`.
 - `te_jmap_options`: the Map Room's options (2026-11-14, § The Map Room's Options), one more collapsible section in
   the picks' form, mounted below `te_jmap_pick_row` on the page (`te_map_room_widget.gui`) and closed at first
   (`te_jmap_options_open`), with the options in force at the header's right. Open: an Area row of five buttons

@@ -22,6 +22,7 @@ import unittest
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
+from gui_test_helpers import pa_gui
 
 ROOT = Path(__file__).resolve().parent
 MOVES_EFFECTS = "common/scripted_effects/te_pa_moves_effects.txt"
@@ -34,7 +35,6 @@ EVENTS = "events/te_pa_trust_events.txt"
 # Every file of the namespace: a kind's end event sits in its chain's file (Task 5b's te_pa.4 in the politics events).
 EVENT_FILES = ("events/te_pa_trust_events.txt", "events/te_pa_politics_events.txt", "events/te_pa_relief_events.txt",
                "events/te_pa_abroad_events.txt")
-WIDGETS = "gui/te_pa_widgets.gui"
 
 
 def text(rel) -> str:
@@ -78,6 +78,10 @@ def block(rel: str, name: str) -> str:
 def kinds() -> dict[str, int]:
     return {m.group(1): int(m.group(2))
             for m in re.finditer(r"^te_pa_move_code_(\w+) = (\d+)$", text(MOVES_VALUES), re.M)}
+
+
+# The declaring verbs written into the goals list that calls them
+DECLARE_HOST = {"suit": "te_pa_act", "protection": "te_pa_act"}
 
 
 class FrameTest(unittest.TestCase):
@@ -134,10 +138,10 @@ class FrameTest(unittest.TestCase):
             # Task 9: the host's expulsion, a countdown of its own (te_pa_abroad_effects.txt)
             "te_pa_ex_end": "te_pa_ex_clear = yes",
             # Task 10 (te_pa_protect_effects.txt): a candidate protector's request is staged before it is asked; the
-            # protector countdown is cleared before its end; a redress's new flag goes before its question
+            # protector countdown is cleared before its end; an avenge clock's new flag goes before its question
             "te_pa_ld_seek": "set_variable = { name = te_pa_pq_n",
-            "te_pa_pp_end": "te_pa_pp_clear = yes",
-            "te_pa_rd_monthly": "remove_variable = te_pa_rd_new",
+            "te_pa_pr_monthly": "te_pa_pp_clear = yes",
+            "te_pa_gp_avenge_month": "remove_variable = te_pa_gp_new",
             # The second pass's W1: a petition answered from its box clears the move before a Rescue opens its term
             # (te_pa.101); EarlyAnswerTest pins the order in each kind's branch
             "te_pa_move_answer_now": "te_pa_move_clear = yes",
@@ -158,8 +162,11 @@ class FrameTest(unittest.TestCase):
             # Organizations B2: the attack's event reads the organization staged first (te_pa_org.3), and answers no
             # move; the window's notice (te_pa_org.4) follows the costs it reports, the country's copy of the author's
             # name staged before it
-            "te_pa_orgv_d_line": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
-            "te_pa_org_deed_verdict": "te_pa_org_deed_stage = yes",
+            "te_pa_orgv_do_deed": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
+            "te_pa_org_deed_verdict": "te_pa_drop = { VAR = te_pa_od_stage }",
+            # The privileges spec (§ 5.6): an asked liability's actor is staged on its country before te_pa.480, which
+            # reads it (its trigger asks that it still asks), and answers no move
+            "te_pa_pv_ask_stage": "set_variable = { name = te_pa_pv_ask_actor value = scope:te_pa_pv_ask_on }",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -184,7 +191,9 @@ class FrameTest(unittest.TestCase):
         for token in kinds():
             for shape in ("grant", "stand", "refuse"):
                 name = f"te_pa_answer_{token}_{shape}"
-                self.assertNotIn("te_pa_griev", block(KindTest._file_of(None, name), name))
+                # a Rescue's grant clears a point (add = -1); none raises one
+                self.assertNotRegex(block(KindTest._file_of(None, name), name),
+                                    r"name = te_pa_griev (?:add = (?!-)|value =)")
 
     def test_a_major_move_is_never_secret(self):
         for rel in (MOVES_EFFECTS, ACTIONS_EFFECTS):
@@ -260,9 +269,12 @@ class RefusalTest(unittest.TestCase):
                 stand, refuse = self.answer(token, "stand"), self.answer(token, "refuse")
                 self.assertNotIn("te_pa_conn", stand)
                 self.assertIn(self.SHARED, refuse)
-                # both wait the same five years; Refuse's Connections are the difference
-                self.assertIn("te_pa_answer_wait_tt", stand)
-                self.assertIn("te_pa_answer_wait_tt", refuse)
+                # Not Now and No (the owner, 2026-12-17): Not Now's short wait leaves it open, and a put-off after
+                # the first costs Grievance; No settles it for the long wait
+                self.assertIn("te_pa_answer_not_now_tt", stand)
+                self.assertIn("te_pa_move_not_now_until", stand)
+                self.assertIn("te_pa_answer_no_tt", refuse)
+                self.assertIn("te_pa_move_no_until", refuse)
         # and the frame adds the Grievance to every refusal alone
         frame = block(MOVES_EFFECTS, "te_pa_move_refuse")
         self.assertRegex(frame, r"custom_tooltip = \{\s*text = te_pa_move_griev_tt\s*"
@@ -305,14 +317,15 @@ class KindTest(unittest.TestCase):
         for token, code in kinds().items():
             with self.subTest(kind=token):
                 self.assertIn(f"te_pa_can_declare_{token}", self.triggers)
-                self.assertIn(f"te_pa_do_declare_{token}", self.effects)
+                # a declaring verb written into its goals list (the suit's, protection's) nominates there
+                declare = f"te_pa_do_declare_{token}"
+                host = declare if declare in self.effects else DECLARE_HOST[token]
                 for shape in ("grant", "stand", "refuse"):
                     self.assertIn(f"te_pa_answer_{token}_{shape}", self.effects)
                 self.assertIn(f"te_pa_ai_lean_{token}", self.values)
                 self.assertIn(f"te_pa_ai_why_{token}", self.values)
                 self.assertIn(f"te_pa_ai_withhold_{token}", self.values)
-                self.assertIn(f"te_pa_move_nominate = {{ KIND = {token} }}",
-                              block(self._file_of(f"te_pa_do_declare_{token}"), f"te_pa_do_declare_{token}"))
+                self.assertIn(f"te_pa_move_nominate = {{ KIND = {token} }}", block(self._file_of(host), host))
 
     def _file_of(self, name: str) -> str:
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -323,8 +336,11 @@ class KindTest(unittest.TestCase):
     def test_each_declaring_verb_is_in_a_goals_list(self):
         listed = set()
         for name, (_op, body) in self.effects.items():
-            if name.startswith("te_pa_act_"):
+            if name.startswith("te_pa_act_") or name == "te_pa_act":  # goal 3's list is te_pa_act's own branch
                 listed |= {k for k, _ in walk(body) if k.startswith("te_pa_do_declare_")}
+                # the suit's and protection's declaring written into the list
+                listed |= {f"te_pa_do_declare_{dict(v)['KIND'][1]}" for k, v in walk(body)
+                           if k == "te_pa_move_nominate" and isinstance(v, dict)}
         self.assertEqual(listed, {f"te_pa_do_declare_{t}" for t in kinds()})
 
     def test_each_kind_ends_in_its_event_with_the_four_answers(self):
@@ -338,9 +354,13 @@ class KindTest(unittest.TestCase):
                 self.assertEqual(trigger.get("te_pa_on"), "yes")
                 options = [v for k, v in items(event) if k == "option"]
                 self.assertEqual(len(options), 4)
+                # each answer once among the three chosen options, and the posture's default once (the default of
+                # a petition for protection also stands aside where Back is closed: the 2026-12-13 pledges design)
+                chosen = [[k for k, _ in walk(o)] for o in options if dict(items(o)).get("default_option") != "yes"]
+                for shape in ("te_pa_move_grant", "te_pa_move_stand", "te_pa_move_refuse"):
+                    self.assertEqual(sum(shape in c for c in chosen), 1, shape)
                 calls = [[k for k, _ in walk(o)] for o in options]
-                for shape in ("te_pa_move_grant", "te_pa_move_stand", "te_pa_move_refuse", "te_pa_move_default"):
-                    self.assertEqual(sum(shape in c for c in calls), 1, shape)
+                self.assertEqual(sum("te_pa_move_default" in c for c in calls), 1)
                 defaults = [o for o in options if dict(items(o)).get("default_option") == "yes"]
                 self.assertEqual(len(defaults), 1)
                 self.assertIn("te_pa_move_default", [k for k, _ in walk(defaults[0])])
@@ -370,13 +390,20 @@ class KindTest(unittest.TestCase):
                 self.assertIn(str(code), keyed("te_pa_move_kind_now", "var:te_pa_move_kind"))
 
     def test_every_firm_type_has_its_charter(self):
+        # Issue #2490: a type with more than one candidate main type grants by the one it was granted on (te_pa_ch_bt)
         gen = block("common/scripted_effects/te_pa_gen_effects.txt", "te_pa_gen_charter_grant")
-        types = re.findall(r"is_company_type = company_type:(\w+)", gen)
-        grants = re.findall(r"add_company_monopoly = bt:(building_\w+)", gen)
-        self.assertGreater(len(types), 300)
-        self.assertEqual(len(types), len(grants))
+        grants = {}
+        for part in re.split(r"(?=limit = \{ is_company_type = company_type:)", gen)[1:]:
+            company = re.match(r"limit = \{ is_company_type = company_type:([\w-]+) \}", part).group(1)
+            grants[company] = sorted(re.findall(r"add_company_monopoly = bt:(building_\w+)", part))
+        self.assertGreater(len(grants), 300)
+        self.assertTrue(all(grants.values()))
         held = block("common/scripted_triggers/te_pa_gen_triggers.txt", "te_pa_gen_charter_held")
-        self.assertEqual(re.findall(r"company_has_building_type_monopoly = bt:(building_\w+)", held), grants)
+        tested = {}
+        for company, building in re.findall(r"is_company_type = company_type:([\w-]+)[^\n]*\n\s*"
+                                            r"company_has_building_type_monopoly = bt:(building_\w+)", held):
+            tested.setdefault(company, []).append(building)
+        self.assertEqual({c: sorted(b) for c, b in tested.items()}, grants)
 
     def test_the_ai_answers_with_its_reason(self):
         answer = block(MOVES_EFFECTS, "te_pa_move_ai_answer")
@@ -485,7 +512,11 @@ class EarlyAnswerTest(unittest.TestCase):
         self.assertIn("has_variable = te_pa_init", answerable)
         for shape in self.SHAPES:
             body = dict(items(sguis[f"te_pa_move_{shape}_sgui"][1]))
-            self.assertEqual(dict(items(body["is_valid"])), {"te_pa_move_answerable": "yes"})
+            # a Grant is also gated by te_pa_move_can_grant (protection's Back needs Corporate Charters)
+            want = {"te_pa_move_answerable": "yes"}
+            if shape == "grant":
+                want["te_pa_move_can_grant"] = "yes"
+            self.assertEqual(dict(items(body["is_valid"])), want)
             effect = dict(items(body["effect"]))
             self.assertEqual(list(effect), ["te_pa_move_answer_now"])
             self.assertEqual(dict(items(effect["te_pa_move_answer_now"])), {"SHAPE": shape})
@@ -516,6 +547,8 @@ class StateActionsTest(unittest.TestCase):
     # Task 8's End the Relief Line (end_relief) sits on its own row in the firm's group on its page (te_pa_page_firm),
     # under the same guards
     ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief")
+    # the grant picker's (the Levy and the Charter are grants, their buttons in its popup)
+    PICKED = ("levy", "lift", "charter")
     # Task 5a's Close the Press costs through te_pa_sa_close_press_cost (te_pa_sa_cost, or nothing for a Restrained
     # firm's press under Censorship)
     COSTS = ("te_pa_sa_cost", "te_pa_charter_cost", "te_pa_sa_close_press_cost")
@@ -523,7 +556,8 @@ class StateActionsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sguis = parse(SGUIS)
-        cls.gui = text(WIDGETS)
+        cls.gui = pa_gui(ROOT)
+        cls.picker = text("gui/te_pa_grants_generated.gui")
 
     def test_every_action_has_a_scripted_gui_with_is_valid_and_its_cost(self):
         for action in self.ACTIONS:
@@ -538,7 +572,7 @@ class StateActionsTest(unittest.TestCase):
                 else:
                     self.assertEqual(len(costs), 1, "an action's cost")
                 self.assertIn("custom_tooltip", [k for k, _ in items(body["effect"])])
-                self.assertIn(f"GetScriptedGui('{name}')", self.gui)
+                self.assertIn(f"GetScriptedGui('{name}')", self.gui + self.picker)
 
     def test_the_buttons_sit_under_the_own_country_guard(self):
         # the second pass (Task W2): on the firm's page in the Private Actors window, each under the holding it acts
@@ -548,6 +582,13 @@ class StateActionsTest(unittest.TestCase):
         self.assertEqual([str(f) for f in unguarded_controls({"te_pa_actor_popup"}, mod_types())], [])
         for action in self.ACTIONS:
             with self.subTest(action=action):
+                if action in self.PICKED:
+                    # the grant picker's popup (test_pa_privileges.py's PickerGuiTest): a button slot of a shape that
+                    # holds the guard and the observer test
+                    at = self.picker.index(f"datacontext = \"[GetScriptedGui('te_pa_sa_{action}_sgui')]\"")
+                    slot = self.picker[:at][self.picker[:at].rindex("blockoverride "):]
+                    self.assertTrue(slot.startswith(('blockoverride "buttons"', 'blockoverride "slot_button"')))
+                    continue
                 before = self.gui[:self.gui.index(f"GetScriptedGui('te_pa_sa_{action}_sgui')")]
                 guard = before.rindex("using = te_own_country_only")
                 self.assertGreater(guard, before.rindex("\ttype "))
@@ -643,7 +684,9 @@ class StateActionsTest(unittest.TestCase):
                                  "te_pa_org_disobey", "te_pa_org_parallel",
                                  # organizations B2: an attack on civilians' unrest in its state and, where let be, the
                                  # groups' approval and the patron's blame (te_pa_orgv_b2_effects.txt)
-                                 "te_pa_org_unrest", "te_pa_org_deed_ig_cost", "te_pa_org_patron_blame"})
+                                 "te_pa_org_unrest", "te_pa_org_deed_ig_cost", "te_pa_org_patron_blame",
+                                 # foreign backing PR 3: barring a hegemon's open backing (te_pa_fb_effects.txt)
+                                 "te_pa_ob_bar_backlash"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):
@@ -671,7 +714,7 @@ class StateActionsTest(unittest.TestCase):
 
     def test_the_levy_moves_money_once(self):
         # second pass § 6.1: the firm pays from its Funds and the treasury receives the sum the spend took
-        levy = block(ACTIONS_EFFECTS, "te_pa_levy_quarter")
+        levy = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
         spend, take, pay = (levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }"),
                             levy.index("te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt"),
                             levy.index("add_treasury = var:te_pa_levy_take"))
@@ -722,9 +765,9 @@ class AlertsTest(unittest.TestCase):
                 self.assertFalse([k for k in reader if self.LIST_KEYS.search(k)])
 
     def test_the_teardown_clears_the_alerts_condition(self):
-        teardown = block(ACTIONS_EFFECTS, "te_pa_actions_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("te_pa_move_clear = yes", teardown)
-        self.assertIn("te_pa_actions_teardown = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers }", block("common/scripted_effects/te_pa_core_effects.txt",
                                                              "te_pa_teardown"))
         clear = block(MOVES_EFFECTS, "te_pa_move_clear")
         for var in ("te_pa_move_firm", "te_pa_move_months", "te_pa_move_hand", "te_pa_move_kind"):

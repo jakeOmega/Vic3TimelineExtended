@@ -61,7 +61,14 @@ te_pa_rec_sync = {
 			has_variable = te_pa_$H$_rec
 			NOT = { var:te_pa_$H$_rec ?= { has_tag = te_pa_rec } }
 		}
-		te_pa_rec_prune = yes
+		# Company scope, scope:te_pa_rec_firm the firm (te_pa_rec_sync, when the loaded record no longer stands). A record the
+		# engine removed by itself (its state merged into another after a conquest, or rebels won it) leaves a dead entry on
+		# the lists that held it, and no effect can name a removed record to take it off. So the firm's list is rebuilt from its
+		# entries that still carry the te_pa_rec tag, through te_pa_rec_keep (never te_pa_rec_walk, which the quarter may be
+		# walking), and so is its country's (te_pa_rec_rows_sweep). The global index keeps the dead entry until the year's
+		# sweep.
+		te_pa_rec_list_rebuild = yes
+		owner ?= { te_pa_rec_rows_sweep = yes }
 		remove_variable = te_pa_$H$_rec
 	}
 	clear_saved_scope = te_pa_rec_st
@@ -82,7 +89,21 @@ te_pa_rec_sync = {
 		}
 		if = {
 			limit = { NOT = { has_variable = te_pa_$H$_rec } }
-			te_pa_rec_make = { H = $H$ }
+			# Company scope, scope:te_pa_rec_st the state. Makes a record of kind H there and loads it (te_pa_<h>_rec); the sync
+			# saves it, its firm with it (te_pa_rec_show). A tooltip's walk never creates the container, so everything after waits
+			# on it.
+			clear_saved_scope = te_pa_rec_new
+			create_container = {
+				tags = { te_pa_rec te_pa_rec_$H$ }
+				parent = scope:te_pa_rec_st
+				save_scope_as = te_pa_rec_new
+			}
+			if = {
+				limit = { exists = scope:te_pa_rec_new }
+				scope:te_pa_rec_new = { set_variable = { name = te_pa_rec_firm value = scope:te_pa_rec_firm } }
+				set_variable = { name = te_pa_$H$_rec value = scope:te_pa_rec_new }
+				add_to_global_variable_list = { name = te_pa_rec_all target = scope:te_pa_rec_new }
+			}
 		}
 		if = {
 			limit = { has_variable = te_pa_$H$_rec }
@@ -94,7 +115,21 @@ te_pa_rec_sync = {
 					NOT = { has_variable_list = te_pa_rec_list }
 					NOT = { exists = scope:te_pa_rec_new }
 				}
-				te_pa_rec_relist = yes
+				# Company scope, scope:te_pa_rec_firm the firm (te_pa_rec_sync, when the firm holds a record and has no list: a
+				# revolution's winner inherits no lists). Every record of the global index whose firm is this one goes back on the
+				# firm's list and its country's rows (step 3: with several of a kind, the per-kind pointers name only the loaded ones).
+				if = {
+					limit = { has_global_variable_list = te_pa_rec_all }
+					every_in_global_list = {
+						variable = te_pa_rec_all
+						limit = {
+							has_tag = te_pa_rec
+							var:te_pa_rec_firm ?= scope:te_pa_rec_firm
+						}
+						save_scope_as = te_pa_rec_cur
+						scope:te_pa_rec_firm = { te_pa_rec_list_in = yes }
+					}
+				}
 			}
 			var:te_pa_$H$_rec = { save_scope_as = te_pa_rec_cur }
 			te_pa_rec_save = { H = $H$ }
@@ -140,24 +175,6 @@ te_pa_rec_sync = {
 			limit = { has_tag = te_pa_rec_$H$ }
 			scope:te_pa_rec_firm = { change_variable = { name = te_pa_$H$_n add = 1 } }
 		}
-	}
-}
-
-# Company scope, scope:te_pa_rec_st the state. Makes a record of kind H there and loads it (te_pa_<h>_rec); the sync
-# saves it, its firm with it (te_pa_rec_show). A tooltip's walk never creates the container, so everything after waits
-# on it.
-te_pa_rec_make = {
-	clear_saved_scope = te_pa_rec_new
-	create_container = {
-		tags = { te_pa_rec te_pa_rec_$H$ }
-		parent = scope:te_pa_rec_st
-		save_scope_as = te_pa_rec_new
-	}
-	if = {
-		limit = { exists = scope:te_pa_rec_new }
-		scope:te_pa_rec_new = { set_variable = { name = te_pa_rec_firm value = scope:te_pa_rec_firm } }
-		set_variable = { name = te_pa_$H$_rec value = scope:te_pa_rec_new }
-		add_to_global_variable_list = { name = te_pa_rec_all target = scope:te_pa_rec_new }
 	}
 }
 
@@ -230,17 +247,6 @@ te_pa_rec_kill = {
 	destroy_container = yes
 }
 
-# Company scope, scope:te_pa_rec_firm the firm (te_pa_rec_sync, when the loaded record no longer stands). A record the
-# engine removed by itself (its state merged into another after a conquest, or rebels won it) leaves a dead entry on
-# the lists that held it, and no effect can name a removed record to take it off. So the firm's list is rebuilt from its
-# entries that still carry the te_pa_rec tag, through te_pa_rec_keep (never te_pa_rec_walk, which the quarter may be
-# walking), and so is its country's (te_pa_rec_rows_sweep). The global index keeps the dead entry until the year's
-# sweep.
-te_pa_rec_prune = {
-	te_pa_rec_list_rebuild = yes
-	owner ?= { te_pa_rec_rows_sweep = yes }
-}
-
 # Company scope, scope:te_pa_rec_firm the firm (te_pa_rec_prune; te_pa_rec_quarter with several records of a kind,
 # since a record the engine removed is noticed by the sync only when it is the loaded one). The firm's list rebuilt
 # from its entries that still carry the te_pa_rec tag, in their order, through te_pa_rec_keep.
@@ -262,24 +268,6 @@ te_pa_rec_list_rebuild = {
 				scope:te_pa_rec_firm = { add_to_variable_list = { name = te_pa_rec_list target = scope:te_pa_rec_one } }
 			}
 			clear_variable_list = te_pa_rec_keep
-		}
-	}
-}
-
-# Company scope, scope:te_pa_rec_firm the firm (te_pa_rec_sync, when the firm holds a record and has no list: a
-# revolution's winner inherits no lists). Every record of the global index whose firm is this one goes back on the
-# firm's list and its country's rows (step 3: with several of a kind, the per-kind pointers name only the loaded ones).
-te_pa_rec_relist = {
-	if = {
-		limit = { has_global_variable_list = te_pa_rec_all }
-		every_in_global_list = {
-			variable = te_pa_rec_all
-			limit = {
-				has_tag = te_pa_rec
-				var:te_pa_rec_firm ?= scope:te_pa_rec_firm
-			}
-			save_scope_as = te_pa_rec_cur
-			scope:te_pa_rec_firm = { te_pa_rec_list_in = yes }
 		}
 	}
 }
@@ -534,7 +522,26 @@ te_pa_rec_untally = {
 
 # Company scope. Each kind's own quarter, unchanged (a dispatch by name, so the walk reaches these three alone).
 te_pa_rec_q_found = {
-	te_pa_found_quarter = yes
+	# Company scope, the quarter. The strength step (second pass § 6.3: its ceiling, its upkeep through te_pa_spend_funds,
+	# unpaid a decay of te_pa_found_decay_year a year; its points are bought later in the quarter). It ends at 0, or when
+	# its state leaves the country. Its Standing comes through te_pa_stand_after_quarter.
+	if = {
+		limit = { te_pa_v_found > 0 }
+		if = {
+			limit = { te_pa_found_state_kept = no }
+			te_pa_found_end = yes
+		}
+		else = {
+			te_pa_strength_step = { H = found }
+			if = {
+				limit = { te_pa_v_found <= 0 }
+				te_pa_found_end = yes
+			}
+			else = {
+				te_pa_found_write_state = yes
+			}
+		}
+	}
 }
 te_pa_rec_q_town = {
 	te_pa_town_quarter = yes
@@ -984,16 +991,6 @@ te_pa_rec_load_break = {
 	}
 }
 
-# Company scope. The firm's record of kind H at its seat loaded (te_pa_rec_load_at), where it holds one.
-te_pa_rec_load_seat = {
-	clear_saved_scope = te_pa_rec_at
-	var:te_pa_seat ?= { save_scope_as = te_pa_rec_at }
-	if = {
-		limit = { exists = scope:te_pa_rec_at }
-		te_pa_rec_load_at = { H = $H$ }
-	}
-}
-
 # Company scope, after a verb wrote the loaded record of kind H or a new one (te_pa_rec_detach): it is saved, or made
 # (te_pa_rec_sync), the strongest record loaded again, and the kind's tallies written.
 te_pa_rec_settle = {
@@ -1002,72 +999,9 @@ te_pa_rec_settle = {
 	te_pa_rec_tally = { H = $H$ }
 }
 
-# Country scope, te_pa_rows_check (the monthly pulse). Once a country (te_pa_rec_v), every firm's records are made from
-# its variables at once, so a save from an earlier build shows its cards' rows within a month rather than at each
-# firm's next turn or quarter. A firm's first sync is the save migration (te_pa_rec_sync); later ones change nothing.
-te_pa_rec_migrate = {
-	if = {
-		limit = { NOT = { has_variable = te_pa_rec_v } }
-		set_variable = { name = te_pa_rec_v value = 1 }
-		every_company = {
-			limit = { has_variable = te_pa_init }
-			te_pa_rec_sync = { H = found }
-			te_pa_rec_sync = { H = town }
-			te_pa_rec_sync = { H = lab }
-		}
-	}
-}
-
 # ---------------------------------------------------------------------------
 # The clear, the teardown, the sweeps
 # ---------------------------------------------------------------------------
-
-# Company scope, te_pa_clear_firm (the firm is wound up): every record of the firm ends. Its state's own figures
-# (te_pa_st_found_*, te_pa_st_town_*) are the trust's and the workforce's clears' to keep or end, as before.
-te_pa_rec_clear = {
-	te_pa_rec_walk_fill = { TAG = te_pa_rec }
-	if = {
-		limit = { has_variable_list = te_pa_rec_walk }
-		every_in_list = {
-			variable = te_pa_rec_walk
-			te_pa_rec_kill = yes
-		}
-		clear_variable_list = te_pa_rec_walk
-	}
-	# The dead entry of a record the engine removed, which the kills cannot name, goes with the list.
-	if = {
-		limit = { has_variable_list = te_pa_rec_list }
-		clear_variable_list = te_pa_rec_list
-	}
-	te_pa_drop = { VAR = te_pa_found_rec }
-	te_pa_drop = { VAR = te_pa_town_rec }
-	te_pa_drop = { VAR = te_pa_lab_rec }
-	te_pa_drop = { VAR = te_pa_found_n }
-	te_pa_drop = { VAR = te_pa_town_n }
-	te_pa_drop = { VAR = te_pa_lab_n }
-	# Step 3: the kinds' tallies and the retrenchment marks.
-	te_pa_drop = { VAR = te_pa_found_cut }
-	te_pa_drop = { VAR = te_pa_lab_cut }
-	te_pa_rec_untally = { H = found }
-	te_pa_rec_untally = { H = town }
-	te_pa_rec_untally = { H = lab }
-}
-
-# Country scope, te_pa_teardown (the rule switched off). The records stay on their states and their firms; only the
-# Holdings cards' list goes, with the rows. te_pa_rows_check rebuilds the rows at the rule's return, and each firm's
-# sync puts its records back on the list.
-te_pa_rec_teardown = {
-	if = {
-		limit = { has_variable_list = te_pa_rec_rows }
-		# each record's note of the rows it is on goes with them (te_pa_rec_rows_of), so its sync lists it again
-		every_in_list = {
-			variable = te_pa_rec_rows
-			limit = { has_tag = te_pa_rec }
-			te_pa_drop = { VAR = te_pa_rec_rows_of }
-		}
-		clear_variable_list = te_pa_rec_rows
-	}
-}
 
 # Country scope, te_pa_rows_sweep (the quarter) and te_pa_rec_prune. The country's list is rebuilt from its entries that
 # are records (the te_pa_rec tag) of an initialised firm of this country, through te_pa_rec_keep. A record whose firm is

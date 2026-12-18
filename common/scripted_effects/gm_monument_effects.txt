@@ -36,7 +36,26 @@ gm_monument_monthly = {
 			limit = { month = 0 }
 			set_global_variable = { name = gm_world_rate value = gm_world_rate_now }
 		}
-		gm_world_base_self_check = yes
+		# No scope, from gm_monument_monthly, once: on a game's first pass (before
+		# 1836.3.1), whether world GDP is within a tenth of the constant the rate is
+		# measured against (gm_world_gdp_1836). An older save never reads it.
+		if = {
+			limit = {
+				NOT = { has_global_variable = gm_world_base_checked }
+				game_date < 1836.3.1
+			}
+			set_global_variable = gm_world_base_checked
+			if = {
+				limit = {
+					global_gdp_script_value >= gm_world_gdp_1836_low
+					global_gdp_script_value <= gm_world_gdp_1836_high
+				}
+				debug_log = "TE_SELF_CHECK OK gm_world_base (world GDP [SCOPE.ScriptValue('global_gdp_script_value')|0] is within a tenth of the 1836 constant [SCOPE.ScriptValue('gm_world_gdp_1836')|0])"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN gm_world_base (world GDP [SCOPE.ScriptValue('global_gdp_script_value')|0] is not within a tenth of the 1836 constant [SCOPE.ScriptValue('gm_world_gdp_1836')|0]: set gm_world_gdp_1836 to it; see docs/testing/grand-monuments-ageing-playtest.md)"
+			}
+		}
 	}
 	if = {
 		limit = {
@@ -107,7 +126,25 @@ gm_monument_pass = {
 		limit = { has_global_variable_list = gm_monuments }
 		every_in_global_list = {
 			variable = gm_monuments
-			gm_mon_list_one = yes
+			# Container scope: this secondary monument into its state's list. Not while
+			# its state is merged away and still resolves with no owner
+			# (gm_tr_origin_gone): gm_tr_repair_places moves it first, or next month.
+			save_scope_as = gm_mon_listing
+			if = {
+				limit = {
+					has_variable = gm_tr_origin
+					gm_tr_origin_gone = no
+				}
+				set_global_variable = gm_mon_lists_written
+				var:gm_tr_origin = {
+					add_to_variable_list = { name = gm_monuments_here target = scope:gm_mon_listing }
+					gm_tr_count_add = { VAR = gm_mon_here_count ADD = 1 }
+					owner = {
+						add_to_variable_list = { name = gm_monuments_held target = scope:gm_mon_listing }
+						set_variable = gm_mon_listed
+					}
+				}
+			}
 		}
 	}
 	# A state whose building has gone (whatever removed it) while monuments
@@ -172,28 +209,6 @@ gm_mon_add_age = {
 	}
 	else = {
 		set_variable = { name = gm_tr_age value = $AGE$ }
-	}
-}
-
-# Container scope: this secondary monument into its state's list. Not while
-# its state is merged away and still resolves with no owner
-# (gm_tr_origin_gone): gm_tr_repair_places moves it first, or next month.
-gm_mon_list_one = {
-	save_scope_as = gm_mon_listing
-	if = {
-		limit = {
-			has_variable = gm_tr_origin
-			gm_tr_origin_gone = no
-		}
-		set_global_variable = gm_mon_lists_written
-		var:gm_tr_origin = {
-			add_to_variable_list = { name = gm_monuments_here target = scope:gm_mon_listing }
-			gm_tr_count_add = { VAR = gm_mon_here_count ADD = 1 }
-			owner = {
-				add_to_variable_list = { name = gm_monuments_held target = scope:gm_mon_listing }
-				set_variable = gm_mon_listed
-			}
-		}
 	}
 }
 
@@ -409,78 +424,6 @@ gm_mon_lift_contest = {
 	gm_remove_state_var = { VAR = gm_tr_supporter_ig }
 }
 
-# From gm_check_contests (the owner's refresh), each secondary it holds. Seen
-# first, then the state's three branches: a shrine its owner did not raise is
-# heritage, a contest whose message stands again is lifted, a message that
-# falls is contested.
-gm_mon_check_contest = {
-	gm_mon_first_sight = yes
-	if = {
-		limit = {
-			has_tag = gm_monument
-			has_variable = gm_tr_seen
-			gm_mon_is_bound = yes
-		}
-		if = {
-			limit = {
-				gm_mon_kind_faith = yes
-				gm_mon_raised_by_owner = no
-				gm_mon_is_heritage = no
-			}
-			gm_mon_lift_contest = yes
-			set_variable = gm_tr_heritage
-		}
-		else_if = {
-			limit = {
-				OR = {
-					gm_mon_is_contested = yes
-					gm_mon_is_heritage = yes
-				}
-				gm_mon_message_fits = yes
-			}
-			gm_mon_lift_contest = yes
-		}
-		else_if = {
-			limit = {
-				gm_mon_is_contested = no
-				gm_mon_is_heritage = no
-				gm_mon_message_fits = no
-			}
-			gm_mon_contest = yes
-		}
-	}
-}
-
-# From gm_state_changed_hands, each secondary in the state: a bound one the new
-# owner did not raise honours a foreign order (contested), a shrine becomes
-# heritage. Not for a civil war's transfers.
-gm_mon_changed_hands = {
-	# A find's mark was for the old owner's opportunity (gm_arch_place).
-	gm_remove_state_var = { VAR = gm_tr_unearthed_for_com }
-	if = {
-		limit = {
-			has_variable = gm_tr_seen
-			gm_mon_is_bound = yes
-			var:gm_tr_origin ?= {
-				owner = {
-					NOT = { has_variable = te_cw_role }
-					is_revolutionary = no
-				}
-			}
-			gm_mon_raised_by_owner = no
-		}
-		if = {
-			limit = { gm_mon_kind_faith = yes }
-			gm_mon_lift_contest = yes
-			set_variable = gm_tr_heritage
-		}
-		else = {
-			gm_remove_state_var = { VAR = gm_tr_heritage }
-			gm_mon_contest = yes
-		}
-	}
-}
-
 # FACTOR x this monument's grandeur to its owner's ledger of the IG its
 # variable $WHO$ names (gm_tr_base_ig or gm_tr_supporter_ig), as
 # gm_state_ledger_ig does. The owner's ledgers must exist (gm_init_ledgers).
@@ -663,21 +606,6 @@ gm_state_run_mon_orders = {
 	}
 }
 
-# Container scope. Leaving home (carried off whole): its standing at home is
-# forgotten, so it is seen again, its raiser recorded afresh, if it returns.
-gm_mon_forget_home = {
-	gm_remove_state_var = { VAR = gm_tr_seen }
-	gm_remove_state_var = { VAR = gm_tr_raised_by }
-	gm_remove_state_var = { VAR = gm_tr_contested }
-	gm_remove_state_var = { VAR = gm_tr_heritage }
-	gm_remove_state_var = { VAR = gm_tr_base_ig }
-	gm_remove_state_var = { VAR = gm_tr_supporter_ig }
-	gm_remove_state_var = { VAR = gm_tr_new_contest }
-	gm_remove_state_var = { VAR = gm_mon_order }
-	gm_remove_state_var = { VAR = gm_mon_order_by }
-	gm_remove_state_var = { VAR = gm_tr_unearthed_for_com }
-}
-
 # ---- The swap (spec 2026-10-16 §3.3) -----------------------------------------------
 # State scope, real execution only, with scope:gm_mon_raise a secondary here.
 # The secondary becomes the state's monument and the primary stands beside it:
@@ -703,36 +631,6 @@ gm_state_raise_secondary = {
 	remove_list_global_variable = { name = gm_monuments target = scope:gm_mon_raise }
 	scope:gm_mon_raise = { destroy_container = yes }
 	owner = { trigger_event = { id = monument_events.20 } } # REVIEWED 2026-11-12 (trigger_event_cycle): each caller spends what brought it here first: gm_state_settle_newcomer removes gm_newcomer, gm_state_run_mon_orders removes the gm_mon_order, and gm_state_raise_orphan's orphan has its gm_tr_origin (gm_sh_adopt_beside, which fires no refresh of its own: issue #1696); the container raised is destroyed above
-}
-
-# State scope, from monument_events.29 once a newcomer (gm_newcomer, a
-# monument founded beside another) is dedicated, finished and named
-# (gm_state_newcomer_settled): the grandest monument here stands first, so the
-# Arc de Triomphe stays Paris's monument and the new column stands beside it.
-# Once per newcomer, not as ageing changes the order.
-gm_state_settle_newcomer = {
-	remove_variable = gm_newcomer
-	if = {
-		limit = { has_variable_list = gm_monuments_here }
-		save_scope_as = gm_settle_state
-		set_variable = { name = gm_settle_g value = gm_state_primary_grandeur }
-		clear_saved_scope = gm_mon_raise
-		ordered_in_list = {
-			variable = gm_monuments_here
-			order_by = gm_mon_grandeur
-			position = 0
-			check_range_bounds = no
-			save_scope_as = gm_mon_raise
-		}
-		if = {
-			limit = {
-				exists = scope:gm_mon_raise
-				scope:gm_mon_raise = { gm_mon_grandeur > scope:gm_settle_state.var:gm_settle_g }
-			}
-			gm_state_swap_primary = yes
-		}
-		remove_variable = gm_settle_g
-	}
 }
 
 # ---- Anniversaries (ageing spec 2026-10-16 §5) -------------------------------------
@@ -866,47 +764,7 @@ gm_tr_rejoin_secondary = {
 	}
 }
 
-# Container scope, the returning trophy (scope:gm_tr_moving). It stands in its
-# origin as a monument beside the one there, and keeps everything it was: its
-# name, form, landmark, picture and dedication, its levels in its records
-# (sites spec 2026-10-18 §3.3), and it joins the state's list at once.
-# It is the same container, retagged (add_tag / remove_tag are the status
-# marks, scripting_best_practices.md) and moved from gm_trophies to
-# gm_monuments: the trophy names, parts and pictures read its gm_tr_* records.
-gm_tr_become_monument = {
-	var:gm_tr_origin = {
-		add_to_variable_list = { name = gm_monuments_here target = scope:gm_tr_moving }
-		gm_tr_count_add = { VAR = gm_mon_here_count ADD = 1 }
-		owner = {
-			add_to_variable_list = { name = gm_monuments_held target = scope:gm_tr_moving }
-			set_variable = gm_mon_listed
-			trigger_event = { id = monument_events.20 }
-		}
-	}
-	remove_list_global_variable = { name = gm_trophies target = scope:gm_tr_moving }
-	add_to_global_variable_list = { name = gm_monuments target = scope:gm_tr_moving }
-	set_global_variable = gm_mon_lists_written
-	remove_tag = gm_trophy
-	add_tag = gm_monument
-	# Where it stands is where it came from: the pass's repair finds the
-	# state again through the region.
-	set_variable = { name = gm_tr_site value = var:gm_tr_origin }
-	set_variable = { name = gm_tr_site_region value = var:gm_tr_origin_region }
-	gm_tr_forget_notes = yes
-}
-
 # ---- Carried off (spec §4.2) -------------------------------------------------------
-# Container scope, a secondary monument; $WHO$ carries it off from the state it
-# stands in (a country that occupies it). Only orders the work, as
-# gm_state_tr_order_take does: the state's gm_tr_take_target names it for
-# monument_trophy_events.10, which checks again and does it.
-gm_mon_tr_order_take = {
-	save_scope_as = gm_mon_pick
-	var:gm_tr_origin ?= {
-		set_variable = { name = gm_tr_take_target value = scope:gm_mon_pick }
-		gm_state_tr_order_take = { WHO = $WHO$ ROUTE = occupation }
-	}
-}
 
 # State scope (scope:gm_tr_state, gm_tr_taker, gm_tr_victim as gm_state_tr_take
 # saves them), from it when var:gm_tr_take_target names a secondary monument.
@@ -964,7 +822,18 @@ gm_mon_tr_take_whole = {
 	add_to_global_variable_list = { name = gm_trophies target = scope:gm_tr_new }
 	remove_tag = gm_monument
 	add_tag = gm_trophy
-	gm_mon_forget_home = yes
+	# Container scope. Leaving home (carried off whole): its standing at home is
+	# forgotten, so it is seen again, its raiser recorded afresh, if it returns.
+	gm_remove_state_var = { VAR = gm_tr_seen }
+	gm_remove_state_var = { VAR = gm_tr_raised_by }
+	gm_remove_state_var = { VAR = gm_tr_contested }
+	gm_remove_state_var = { VAR = gm_tr_heritage }
+	gm_remove_state_var = { VAR = gm_tr_base_ig }
+	gm_remove_state_var = { VAR = gm_tr_supporter_ig }
+	gm_remove_state_var = { VAR = gm_tr_new_contest }
+	gm_remove_state_var = { VAR = gm_mon_order }
+	gm_remove_state_var = { VAR = gm_mon_order_by }
+	gm_remove_state_var = { VAR = gm_tr_unearthed_for_com }
 	set_variable = { name = gm_tr_site value = scope:gm_tr_site_state }
 	set_variable = { name = gm_tr_site_region value = scope:gm_tr_site_state.state_region }
 	set_variable = { name = gm_tr_year value = gm_this_year }
@@ -1075,46 +944,6 @@ gm_mon_copy_record = {
 }
 
 # ---- The AI's choice of which monument ----------------------------------------------
-# State scope, before gm_state_tr_take on the AI's occupation roll. One roll
-# falls on one monument of the state: the primary, or (every monument as
-# likely) a secondary, named in gm_tr_take_target. A primary that cannot go
-# (undedicated, a Grand Shrine, a piece of it abroad: gm_state_tr_takeable)
-# leaves the roll to the secondaries, which the caller's
-# gm_state_tr_any_takeable found open. A secondary with a piece of it abroad is
-# never the pick (gm_mon_tr_piece_abroad): a monument is looted once until what
-# was taken comes home.
-gm_state_tr_ai_choose_target = {
-	gm_remove_state_var = { VAR = gm_tr_take_target }
-	if = {
-		limit = {
-			gm_state_has_secondary = yes
-			gm_state_tr_takeable_secondary = yes
-		}
-		clear_saved_scope = gm_mon_pick
-		if = {
-			limit = { gm_state_tr_takeable = no }
-			random_in_list = {
-				variable = gm_monuments_here
-				limit = { gm_mon_tr_piece_abroad = no }
-				save_scope_as = gm_mon_pick
-			}
-		}
-		else = {
-			random = {
-				chance = gm_state_tr_ai_secondary_chance
-				random_in_list = {
-					variable = gm_monuments_here
-					limit = { gm_mon_tr_piece_abroad = no }
-					save_scope_as = gm_mon_pick
-				}
-			}
-		}
-		if = {
-			limit = { exists = scope:gm_mon_pick }
-			set_variable = { name = gm_tr_take_target value = scope:gm_mon_pick }
-		}
-	}
-}
 
 # ---- A landmark seeded beside another (spec §6) ----------------------------------------
 # State scope, the part of a state that already has a monument, from
@@ -1482,46 +1311,80 @@ gm_state_adopt_orphans = {
 				gm_state_tomorrow = { MARK = gm_adopt_orphans_tomorrow QUEUED = gm_adopt_orphans_relay_queued EVENT = monument_events.35 }
 			}
 			else = {
-				gm_sh_settle_region = yes
+				# State scope (scope:gm_sh_region saved), from gm_state_adopt_orphans. Each
+				# orphan of the region, landmarks first (the issue's rule: a landmark's
+				# identity wins), then the finished buildings left standing back at level 1.
+				every_in_global_list = {
+					variable = gm_shadows
+					limit = {
+						gm_sh_orphan_of = { REGION = scope:gm_sh_region }
+						has_variable = gm_tr_landmark
+					}
+					add_to_temporary_list = gm_sh_left
+				}
+				every_in_global_list = {
+					variable = gm_shadows
+					limit = {
+						gm_sh_orphan_of = { REGION = scope:gm_sh_region }
+						NOT = { has_variable = gm_tr_landmark }
+					}
+					add_to_temporary_list = gm_sh_left
+				}
+				every_in_list = {
+					list = gm_sh_left
+					gm_sh_settle_one = yes
+				}
+				# Only a building script made (gm_migrated): one no record describes is a
+				# stray's, not this monument's.
+				scope:gm_sh_region = {
+					every_scope_state = {
+						limit = {
+							has_building = building_grand_monument
+							has_variable = gm_migrated
+							gm_state_level > 1
+						}
+						# State scope, a state of a merged region: its finished building stands taller
+						# than 1 (the merge added two together) and goes back to level 1 on its
+						# recorded dedication (gm_dedication), not whatever method the merged building
+						# kept; with none recorded, on its method now (recorded first, as a return
+						# records it; a raise just recorded the orphan's). What the merge left it at
+						# is kept for the self-check (gm_monument_merge_level_self_check).
+						set_variable = { name = gm_merge_check value = gm_state_level }
+						if = {
+							limit = { has_variable = gm_dedication }
+							set_variable = { name = gm_restore_pm value = var:gm_dedication }
+						}
+						else_if = {
+							limit = { NOT = { has_variable = gm_restore_pm } }
+							# State scope. Record the active dedication as gm_restore_pm (a flag naming it),
+							# or flag:undedicated: a rebuilt building starts on the engine's copy of its
+							# siblings' dedication, so an undedicated monument needs its own method put
+							# back as much as a dedicated one (gm_state_is_dedicated reads it as
+							# undedicated meanwhile).
+							gm_state_mark_restore_pm_one = { KEY = undedicated }
+							gm_state_mark_restore_pm_one = { KEY = crown }
+							gm_state_mark_restore_pm_one = { KEY = republic }
+							gm_state_mark_restore_pm_one = { KEY = revolution }
+							gm_state_mark_restore_pm_one = { KEY = leader }
+							gm_state_mark_restore_pm_one = { KEY = religious }
+							gm_state_mark_restore_pm_one = { KEY = civic }
+							gm_state_mark_restore_pm_one = { KEY = war_memorial }
+							gm_state_mark_restore_pm_one = { KEY = artistic }
+							gm_state_mark_restore_pm_one = { KEY = naturalist }
+							gm_state_mark_restore_pm_one = { KEY = scientific }
+							gm_state_mark_restore_pm_one = { KEY = industrial }
+							gm_state_mark_restore_pm_one = { KEY = athletic }
+							gm_state_mark_restore_pm_one = { KEY = historic }
+						}
+						set_variable = { name = gm_rebuilding days = 1 }
+						remove_building = building_grand_monument
+						create_building = {
+							building = building_grand_monument
+							level = 1
+						}
+					}
+				}
 			}
-		}
-	}
-}
-
-# State scope (scope:gm_sh_region saved), from gm_state_adopt_orphans. Each
-# orphan of the region, landmarks first (the issue's rule: a landmark's
-# identity wins), then the finished buildings left standing back at level 1.
-gm_sh_settle_region = {
-	every_in_global_list = {
-		variable = gm_shadows
-		limit = {
-			gm_sh_orphan_of = { REGION = scope:gm_sh_region }
-			has_variable = gm_tr_landmark
-		}
-		add_to_temporary_list = gm_sh_left
-	}
-	every_in_global_list = {
-		variable = gm_shadows
-		limit = {
-			gm_sh_orphan_of = { REGION = scope:gm_sh_region }
-			NOT = { has_variable = gm_tr_landmark }
-		}
-		add_to_temporary_list = gm_sh_left
-	}
-	every_in_list = {
-		list = gm_sh_left
-		gm_sh_settle_one = yes
-	}
-	# Only a building script made (gm_migrated): one no record describes is a
-	# stray's, not this monument's.
-	scope:gm_sh_region = {
-		every_scope_state = {
-			limit = {
-				has_building = building_grand_monument
-				has_variable = gm_migrated
-				gm_state_level > 1
-			}
-			gm_state_reset_building_level = yes
 		}
 	}
 }
@@ -1546,7 +1409,14 @@ gm_sh_settle_one = {
 		clear_saved_scope = gm_sh_target
 		if = {
 			limit = { gm_sh_landmark_stands = yes }
-			gm_sh_drop_copy = yes
+			# Container scope, an orphaned shadow whose landmark already stands
+			# (gm_sh_landmark_stands; scope:gm_sh_region its region). A second copy of
+			# that monument's records, from a state whose variables the engine copied
+			# (issue #1409): it goes, logged, and is no merge for monument_merge_kept to
+			# read, kept or lost.
+			gm_sh_log_numbers = yes
+			debug_log = "TE_MONUMENTS: a shadow whose state merged into another part of its region is dropped, not lost: its landmark [THIS.Var('gm_sh_log_id').GetFlagName] already stands, so it was a second copy of its records ([SCOPE.ScriptValue('gm_sh_log_levels')|0] levels recorded, [SCOPE.ScriptValue('gm_sh_log_buildings')|0] finished buildings in [THIS.Var('gm_sh_log_place').GetState.GetNameNoFormatting]; issue 1409)"
+			gm_sh_drop = yes
 		}
 		else = {
 			var:gm_sh_owner ?= { save_scope_as = gm_sh_was_owner }
@@ -1614,17 +1484,6 @@ gm_sh_settle_one = {
 	}
 }
 
-# Container scope, an orphaned shadow whose landmark already stands
-# (gm_sh_landmark_stands; scope:gm_sh_region its region). A second copy of
-# that monument's records, from a state whose variables the engine copied
-# (issue #1409): it goes, logged, and is no merge for monument_merge_kept to
-# read, kept or lost.
-gm_sh_drop_copy = {
-	gm_sh_log_numbers = yes
-	debug_log = "TE_MONUMENTS: a shadow whose state merged into another part of its region is dropped, not lost: its landmark [THIS.Var('gm_sh_log_id').GetFlagName] already stands, so it was a second copy of its records ([SCOPE.ScriptValue('gm_sh_log_levels')|0] levels recorded, [SCOPE.ScriptValue('gm_sh_log_buildings')|0] finished buildings in [THIS.Var('gm_sh_log_place').GetState.GetNameNoFormatting]; issue 1409)"
-	gm_sh_drop = yes
-}
-
 # Container scope, an orphaned shadow, with scope:gm_sh_target the state that
 # holds its region's ground (scope:gm_sh_region its region). It stands there as
 # a monument beside the one there, as a returned trophy does
@@ -1662,7 +1521,11 @@ gm_sh_adopt_beside = {
 	set_global_variable = { name = gm_sh_log_kept_now value = 1 }
 	gm_monument_merge_self_check = yes
 	# The log's names come off a monument that stays (gm_sh_log_numbers).
-	gm_sh_log_clear = yes
+	# Container scope, a shadow that stays (gm_sh_adopt_beside): the names
+	# gm_sh_log_numbers put on it for the log lines, gone once they are printed.
+	gm_remove_state_var = { VAR = gm_sh_log_id }
+	gm_remove_state_var = { VAR = gm_sh_log_place }
+	gm_remove_state_var = { VAR = gm_sh_log_owner_at }
 }
 
 # State scope (scope:gm_sh_target), with scope:gm_sh_pick an orphaned shadow of
@@ -1773,96 +1636,6 @@ gm_sh_log_numbers = {
 	}
 }
 
-# Container scope, a shadow that stays (gm_sh_adopt_beside): the names
-# gm_sh_log_numbers put on it for the log lines, gone once they are printed.
-gm_sh_log_clear = {
-	gm_remove_state_var = { VAR = gm_sh_log_id }
-	gm_remove_state_var = { VAR = gm_sh_log_place }
-	gm_remove_state_var = { VAR = gm_sh_log_owner_at }
-}
-
-# State scope, a state of a merged region: its finished building stands taller
-# than 1 (the merge added two together) and goes back to level 1 on its
-# recorded dedication (gm_dedication), not whatever method the merged building
-# kept; with none recorded, on its method now (recorded first, as a return
-# records it; a raise just recorded the orphan's). What the merge left it at
-# is kept for the self-check (gm_monument_merge_level_self_check).
-gm_state_reset_building_level = {
-	set_variable = { name = gm_merge_check value = gm_state_level }
-	if = {
-		limit = { has_variable = gm_dedication }
-		set_variable = { name = gm_restore_pm value = var:gm_dedication }
-	}
-	else_if = {
-		limit = { NOT = { has_variable = gm_restore_pm } }
-		gm_state_mark_restore_pm = yes
-	}
-	set_variable = { name = gm_rebuilding days = 1 }
-	remove_building = building_grand_monument
-	create_building = {
-		building = building_grand_monument
-		level = 1
-	}
-}
-
-# State scope, from gm_state_monthly: once a game, a day or more after a merge's
-# reset (gm_state_reset_building_level) and once the dedication is recorded,
-# whether the finished building stands at level 1 on its recorded dedication.
-# What a merge leaves a building at (two levels added together, and on which
-# method) is unread (sites plan A Task 7); the line prints the level it left.
-gm_monument_merge_level_self_check = {
-	if = {
-		limit = {
-			has_variable = gm_merge_check
-			has_variable = gm_dedication
-			has_building = building_grand_monument
-			NOT = { has_variable = gm_rebuilding }
-			NOT = { has_variable = gm_restore_pm }
-		}
-		if = {
-			limit = { NOT = { has_global_variable = gm_merge_level_self_checked } }
-			set_global_variable = gm_merge_level_self_checked
-			if = {
-				limit = {
-					gm_state_level = 1
-					gm_state_stands_on_dedication = yes
-				}
-				debug_log = "TE_SELF_CHECK OK monument_merge_level1 (a merged region's finished Grand Monument, which the merge left at level [SCOPE.ScriptValue('gm_state_merge_check_was')|0], stands at level 1 on its recorded dedication)"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN monument_merge_level1 (a merged region's finished Grand Monument, which the merge left at level [SCOPE.ScriptValue('gm_state_merge_check_was')|0], stands at level [SCOPE.ScriptValue('gm_state_level')|0] and not on its recorded dedication at level 1; see docs/testing/grand-monuments-ageing-playtest.md)"
-			}
-		}
-		remove_variable = gm_merge_check
-	}
-}
-
-# Container scope, a monument beside another whose state is gone, from
-# gm_tr_repair_places: its state again is the part of its region with a
-# recorded monument, the most populous; with none, gm_tr_repair_places's rule.
-gm_mon_repair_origin = {
-	save_scope_as = gm_mon_repairing
-	clear_saved_scope = gm_tr_repair_state
-	var:gm_tr_origin_region = {
-		ordered_scope_state = {
-			limit = {
-				has_building = building_grand_monument
-				has_variable = gm_seen
-			}
-			order_by = state_population
-			position = 0
-			check_range_bounds = no
-			save_scope_as = gm_tr_repair_state
-		}
-	}
-	if = {
-		limit = { exists = scope:gm_tr_repair_state }
-		set_variable = { name = gm_tr_origin value = scope:gm_tr_repair_state }
-		set_variable = { name = gm_tr_site value = scope:gm_tr_repair_state }
-		set_variable = { name = gm_tr_site_region value = scope:gm_tr_repair_state.state_region }
-	}
-}
-
 # ---- Self-check: a merge keeps its monument (issue #936) -------------------------------
 # Container scope, the orphaned shadow being settled (gm_sh_adopt_beside,
 # gm_sh_lost), after gm_sh_log_numbers: the first time a game settles an
@@ -1893,28 +1666,6 @@ gm_monument_merge_self_check = {
 }
 
 # ---- Self-check: the world-wealth baseline (Plan B) ------------------------------------
-# No scope, from gm_monument_monthly, once: on a game's first pass (before
-# 1836.3.1), whether world GDP is within a tenth of the constant the rate is
-# measured against (gm_world_gdp_1836). An older save never reads it.
-gm_world_base_self_check = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = gm_world_base_checked }
-			game_date < 1836.3.1
-		}
-		set_global_variable = gm_world_base_checked
-		if = {
-			limit = {
-				global_gdp_script_value >= gm_world_gdp_1836_low
-				global_gdp_script_value <= gm_world_gdp_1836_high
-			}
-			debug_log = "TE_SELF_CHECK OK gm_world_base (world GDP [SCOPE.ScriptValue('global_gdp_script_value')|0] is within a tenth of the 1836 constant [SCOPE.ScriptValue('gm_world_gdp_1836')|0])"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN gm_world_base (world GDP [SCOPE.ScriptValue('global_gdp_script_value')|0] is not within a tenth of the 1836 constant [SCOPE.ScriptValue('gm_world_gdp_1836')|0]: set gm_world_gdp_1836 to it; see docs/testing/grand-monuments-ageing-playtest.md)"
-		}
-	}
-}
 
 # ---- Self-check (once a game, after the seeding) ---------------------------------------
 # No scope, from gm_landmarks_on_game_started_after_lobby. Whether a returning
@@ -1995,23 +1746,6 @@ gm_monument_self_check = {
 # gm_mon_order_clear): a tooltip walks a button's effect every frame, so the
 # state's hidden event does the work (monument_events.33, gm_state_run_clear).
 
-# State scope. Clear away the state's own monument.
-gm_state_order_clear = {
-	set_variable = gm_clear_primary
-	set_variable = { name = gm_clear_by value = owner }
-	trigger_event = { id = monument_events.33 }
-}
-
-# Container scope. Clear away this monument beside another.
-gm_mon_order_clear = {
-	save_scope_as = gm_clear_pick
-	var:gm_tr_origin ?= {
-		set_variable = { name = gm_clear_target value = scope:gm_clear_pick }
-		set_variable = { name = gm_clear_by value = owner }
-		trigger_event = { id = monument_events.33 }
-	}
-}
-
 # State scope, from monument_events.33. The order runs if it is still its
 # owner's, six still stand, nothing is under way and what it names is still the
 # least grand; otherwise it is dropped (the player may ask again). Either way
@@ -2034,7 +1768,16 @@ gm_state_run_clear = {
 				gm_state_has_secondary = yes
 			}
 			debug_log = "TE_MONUMENTS: cleared away the monument of [THIS.GetState.GetNameNoFormatting] (grandeur [THIS.ScriptValue('gm_state_primary_grandeur')|1]) country=[THIS.GetState.GetOwner.GetTagName]"
-			gm_state_clear_away_primary = yes
+			# State scope. The state's own monument goes as gm_state_tear_down takes it,
+			# with no ledger: the largest beside it rises into the building that stays
+			# (gm_state_promote_secondary). With six standing there are always four or more
+			# beside it, and gm_state_run_clear asks for one, so the building is never
+			# removed here (NoRebuildTests).
+			owner = {
+				remove_list_variable = { name = gm_states target = prev }
+			}
+			gm_clear_state = { KEEP_LANDMARK = no }
+			gm_state_promote_secondary = yes
 		}
 		else_if = {
 			limit = {
@@ -2052,19 +1795,6 @@ gm_state_run_clear = {
 	gm_remove_state_var = { VAR = gm_clear_target }
 	gm_remove_state_var = { VAR = gm_clear_by }
 	owner = { trigger_event = { id = monument_events.20 } }
-}
-
-# State scope. The state's own monument goes as gm_state_tear_down takes it,
-# with no ledger: the largest beside it rises into the building that stays
-# (gm_state_promote_secondary). With six standing there are always four or more
-# beside it, and gm_state_run_clear asks for one, so the building is never
-# removed here (NoRebuildTests).
-gm_state_clear_away_primary = {
-	owner = {
-		remove_list_variable = { name = gm_states target = prev }
-	}
-	gm_clear_state = { KEEP_LANDMARK = no }
-	gm_state_promote_secondary = yes
 }
 
 # Container scope (scope:gm_clear_state its state). A monument beside another

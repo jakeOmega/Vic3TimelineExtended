@@ -288,8 +288,8 @@ class ClosureTests(unittest.TestCase):
             self.assertIn(f"remove_variable = {var}_$MILESTONE$", self.cleanup)
 
     def test_a_revolutions_winner_drops_the_closed_marks(self):
-        self.assertIn("sr_reentry_after_civil_war = yes", _defn(EFFECTS, "sr_repair_after_civil_war"))
-        after = _defn(EFFECTS, "sr_reentry_after_civil_war")
+        self.assertIn("sr_reentry_forget_closure = { MILESTONE = suborbital         }", _defn(EFFECTS, "sr_repair_after_civil_war"))
+        after = _defn(EFFECTS, "sr_repair_after_civil_war")
         self.assertEqual(re.findall(r"sr_reentry_forget_closure = \{ MILESTONE = (\w+)\s*\}", after),
                          list(MILESTONES))
         forget = _norm(_defn(EFFECTS, "sr_reentry_forget_closure"))

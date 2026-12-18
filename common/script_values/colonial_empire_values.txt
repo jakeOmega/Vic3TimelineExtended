@@ -710,7 +710,7 @@ colonial_state_sol_qualifying_floor = {
 # in docs/systems/mod_systems/decolonization.md § Stability Bar Formula.
 #
 # The bar's 25th and last line, the monthly cap, is not one of these leaves: it
-# clamps the sum of all 24 (see the MONTHLY CAP section after the group sums).
+# clamps the sum of all 26 (see the MONTHLY CAP section after the group sums).
 #
 # Every leaf returns 0 when its gate is false (the gate moved from the bar's
 # enclosing `if` into the leaf), so the bar's `add` lines are unconditional.
@@ -957,15 +957,28 @@ colonial_stability_term_support_given = {
 	multiply = decol_support_given_term
 }
 
+# --- Private actors (the colonial hooks, te_pa_ce_effects.txt, 2026-12-11) ---
+# The National organizations whose people's homeland takes in a colony of ours
+# drain the bar by their stage and strength; the imperial organizations and the
+# colonial firms support it. Each is the sum the Private Actors quarter last
+# wrote on the country (te_pa_ce_ind, at most -1; te_pa_ce_imp, at most +0.5),
+# 0 with the Private Actors rule off. O(1).
+colonial_stability_term_independence_orgs = {
+	value = te_pa_ce_ind_country
+}
+colonial_stability_term_colonial_interest = {
+	value = te_pa_ce_imp_country
+}
+
 # ============================================================================
 # COLONIAL STABILITY DRIFT — GROUP SUMS
 #
 # Display-only aggregation of the leaves above, one per row of the widget's
 # "Colonial Stability" panel. The BAR does not read these (it reads the leaves
 # individually so its hover keeps per-term granularity) -- these exist so the
-# widget can show ten signed rows without re-deriving anything.
+# widget can show eleven signed rows without re-deriving anything.
 #
-# SCOPE: country. Seven of the ten are O(1) modifier / flag / law reads and the
+# SCOPE: country. Eight of the eleven are O(1) modifier / flag / law reads and the
 # widget reads them live; the three that iterate (overreach, gp, acceptance)
 # are snapshotted into variables by colonial_empire_refresh_display because the
 # widget re-evaluates every frame.
@@ -1030,7 +1043,13 @@ colonial_stability_drift_support = {
 	add = colonial_stability_term_support_given
 }
 
-# Sum of all 24 leaves before the monthly cap: what the bar would move by if
+# The private actors (te_pa_ce_effects.txt). O(1), read live like the seven above.
+colonial_stability_drift_actors = {
+	value = colonial_stability_term_independence_orgs
+	add = colonial_stability_term_colonial_interest
+}
+
+# Sum of all 26 leaves before the monthly cap: what the bar would move by if
 # nothing limited it. Iterates (it contains the three snapshotted groups).
 colonial_stability_drift_uncapped = {
 	value = colonial_stability_drift_base
@@ -1043,6 +1062,7 @@ colonial_stability_drift_uncapped = {
 	add = colonial_stability_drift_acceptance
 	add = colonial_stability_drift_domestic
 	add = colonial_stability_drift_support
+	add = colonial_stability_drift_actors
 }
 
 # ============================================================================
@@ -1058,7 +1078,7 @@ colonial_stability_drift_uncapped = {
 # change the inputs (win the great power over, integrate the colony, release
 # it) to turn the trend around.
 #
-# The bar saves the sum of its 24 lines and adds clamp(sum) - sum as its last
+# The bar saves the sum of its 26 lines and adds clamp(sum) - sum as its last
 # line (colonial_drift_cap_tt), 0 inside the cap, so its hover shows how much the
 # cap absorbed; a block-level max / min with the same two values follows as a
 # safety net. colonial_stability_drift_total clamps with them too. Until
@@ -1075,7 +1095,7 @@ colonial_stability_drift_floor = {
 }
 
 # Projected monthly change after the cap, identical by construction to what
-# the bar applies (its 24 leaves, then the same clamp). Snapshotted
+# the bar applies (its 26 leaves, then the same clamp). Snapshotted
 # into colonial_empire_d_total for the signed history series, which is sampled
 # from the monthly pulse and can afford the iteration.
 colonial_stability_drift_total = {
@@ -1084,9 +1104,9 @@ colonial_stability_drift_total = {
 	min = colonial_stability_drift_floor
 }
 
-# The uncapped total, but safe to read from the widget every frame: the seven O(1)
+# The uncapped total, but safe to read from the widget every frame: the eight O(1)
 # groups are evaluated live and the three iterating ones come from the snapshot
-# variables. That mix is deliberate rather than a compromise -- the seven live
+# variables. That mix is deliberate rather than a compromise -- the eight live
 # groups are exactly the ones a button press changes, so the headline moves the
 # frame after a click, which a pure snapshot could never do (add_modifier and
 # remove_modifier results are invisible inside the effect that wrote them).
@@ -1099,6 +1119,7 @@ colonial_stability_drift_uncapped_display = {
 	add = colonial_stability_drift_policies
 	add = colonial_stability_drift_domestic
 	add = colonial_stability_drift_support
+	add = colonial_stability_drift_actors
 	if = {
 		limit = { has_variable = colonial_empire_d_overreach }
 		add = var:colonial_empire_d_overreach
@@ -1506,6 +1527,10 @@ colonial_pillar_acceptance_max = 3
 # below. Five supported empires are -1.
 colonial_pillar_support_min = -1
 colonial_pillar_support_max = 0.5
+# Private actors: the independence organizations' cap (te_pa_ce_ind_min, -1) and the colonial interest's
+# (te_pa_ce_imp_cap, +0.5).
+colonial_pillar_actors_min = -1
+colonial_pillar_actors_max = 0.5
 
 # The three groups that iterate are read from the monthly snapshot, guarded
 # (the rows are behind colonial_empire_display_ready as well).
@@ -1609,6 +1634,20 @@ colonial_empire_disp_pillar_support_pos = {
 colonial_empire_disp_pillar_support_neg = {
 	value = colonial_stability_drift_support
 	divide = colonial_pillar_support_min
+	multiply = -1
+	min = -1
+	max = 0
+}
+
+colonial_empire_disp_pillar_actors_pos = {
+	value = colonial_stability_drift_actors
+	divide = colonial_pillar_actors_max
+	min = 0
+	max = 1
+}
+colonial_empire_disp_pillar_actors_neg = {
+	value = colonial_stability_drift_actors
+	divide = colonial_pillar_actors_min
 	multiply = -1
 	min = -1
 	max = 0

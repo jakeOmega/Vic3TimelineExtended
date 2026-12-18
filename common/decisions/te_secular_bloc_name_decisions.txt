@@ -1,0 +1,75 @@
+﻿# ============================================================================
+# Secular names for Dar al-Islam power blocs
+# ============================================================================
+# Vanilla names a religious bloc led by a Muslim country "Dar al-Islam" (the
+# abode of Islam), and a bloc keeps the name it was founded with. When its
+# leader is no longer officially Islamic (te_is_secular_islamic_heritage), the
+# leader may give the bloc a secular name with change_power_bloc_name (new in
+# 1.15): Sublime Union for a Turkish leader, Crescent Commonwealth for any
+# other. Script cannot read a bloc's name, so this is a decision the player
+# chooses to take rather than a rename on a pulse, and it is shown for any
+# religious bloc such a leader leads. te_pb_secular_name marks a bloc this
+# renamed; the second decision gives it Dar al-Islam back if its leader becomes
+# officially Islamic again. The variable sits on the leader, so a new leader
+# does not inherit the way back.
+#
+# ai_chance: 0. An AI bloc is named at random, and nothing here knows which
+# name it drew.
+# ============================================================================
+te_decision_secularize_bloc_name = {
+	is_shown = {
+		is_power_bloc_leader = yes
+		power_bloc ?= { has_identity = identity:identity_religious }
+		NOT = { has_variable = te_pb_secular_name }
+		te_is_secular_islamic_heritage = yes
+	}
+
+	possible = {
+		is_power_bloc_leader = yes
+	}
+
+	when_taken = {
+		if = {
+			limit = { te_has_turkish_primary_culture = yes }
+			custom_tooltip = te_decision_secularize_bloc_name_sublime_tt
+			hidden_effect = {
+				power_bloc = { change_power_bloc_name = sublime_union }
+			}
+		}
+		else = {
+			custom_tooltip = te_decision_secularize_bloc_name_crescent_tt
+			hidden_effect = {
+				power_bloc = { change_power_bloc_name = crescent_commonwealth }
+			}
+		}
+		set_variable = te_pb_secular_name
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_decision_restore_dar_al_islam = {
+	is_shown = {
+		has_variable = te_pb_secular_name
+		is_power_bloc_leader = yes
+		te_is_officially_islamic = yes
+	}
+
+	possible = {
+		is_power_bloc_leader = yes
+	}
+
+	when_taken = {
+		custom_tooltip = te_decision_restore_dar_al_islam_tt
+		hidden_effect = {
+			power_bloc = { change_power_bloc_name = dar_al_islam }
+		}
+		remove_variable = te_pb_secular_name
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

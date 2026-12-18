@@ -70,6 +70,57 @@ te_construction_market_country_update_data = {
 }
 
 
+# Country scope, the weekly pulse, market games only, before
+# te_construction_market_country_update_data (whose private share and sizing
+# read the cap it sets): learn the points a private level really takes (var:te_cm_private_level_points), which
+# te_construction_market_private_use_target's cap reads.
+#
+# Why. The cap was the queued private levels times the per-project cap,
+# country_max_weekly_construction_progress_add. That cap is on progress, which
+# the state's construction efficiency multiplies, so a level at the cap takes
+# fewer points than it: in the owner's 1994 save, 37 to 124 points against a
+# cap of 204. The sites were sized for 204,000 private points that 1,000 levels
+# could not use, and the engine gave the rest to the government queue, which
+# the treasury pays for: £511M a week, with a purchase of 1,000 points
+# (2026-12-16). Script cannot read a level's efficiency, so it reads the bill.
+#
+# How. Last week's bill splits the construction delivered between the queues
+# (te_construction_market_government_points_used: the government's share of
+# what was billed). If the government's queue used more than it bought
+# (te_construction_market_private_spill above 0), the private queue was full,
+# and what it used over its levels is what a level takes. Otherwise the figure
+# rises a hundredth a week until it is back at the per-project cap, where it
+# is dropped. Points neither queue used are delivered but not billed, so the
+# split then reads the private queue's share high: the figure learned is too
+# loose, never too tight, and the points it lets through are not billed.
+te_construction_market_calibrate_private_cap = {
+	if = {
+		limit = {
+			has_variable = te_cm_cal_public
+			has_variable = te_cm_cal_private_levels
+			var:te_cm_cal_private_levels >= 1
+			te_construction_market_bill_total > 0
+			te_construction_market_private_spill > 0
+		}
+		set_variable = {
+			name = te_cm_private_level_points
+			value = te_construction_market_private_level_points_measured
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_cm_private_level_points }
+		change_variable = {
+			name = te_cm_private_level_points
+			multiply = TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE
+		}
+		if = {
+			limit = { te_construction_market_private_level_points_gap <= 0 }
+			remove_variable = te_cm_private_level_points
+		}
+	}
+}
+
+
 te_construction_market_country_update_private_share = {
 	remove_modifier = te_construction_market_private_share_modifier
 	add_modifier = {
@@ -112,7 +163,49 @@ te_construction_market_apply_per_site_modifier = {
 		}
 		te_construction_market_site_crew = yes
 	}
-	te_construction_market_capital_site_standby = yes
+	# Country scope, between the crews and the count. The capital always has a
+	# site (te_construction_market_ensure_site), and it keeps its laborer, so the
+	# country always has a site ready to work: when construction starts in a new
+	# state, the capital's site carries the purchase while the new one hires. So
+	# that it does not then take a share from the sites where the building is, it
+	# stands by (var:te_cm_site_standby on the capital: not counted, at -100%
+	# throughput) while another site has a crew and nothing is being built in the
+	# capital itself (owner, 2026-11-14). It comes off standby only here, at the
+	# next sizing: so after the last other crewed site goes with its construction,
+	# nothing is delivered until the next weekly pass, a week at most.
+	if = {
+		limit = {
+			exists = capital
+		}
+		capital = {
+			if = {
+				limit = {
+					has_variable = te_cm_site_crew
+					NOT = {
+						any_scope_building = {
+							is_under_construction = yes
+						}
+					}
+					owner = {
+						any_scope_building = {
+							is_building_type = te_construction_market_site
+							state = {
+								has_variable = te_cm_site_crew
+								NOT = { is_capital = yes }
+							}
+						}
+					}
+				}
+				set_variable = te_cm_site_standby
+			}
+			else_if = {
+				limit = {
+					has_variable = te_cm_site_standby
+				}
+				remove_variable = te_cm_site_standby
+			}
+		}
+	}
 	set_variable = {
 		name = te_cm_capacity_mult
 		value = te_construction_market_site_throughput
@@ -158,52 +251,6 @@ te_construction_market_apply_per_site_modifier = {
 			add_modifier = {
 				name = te_construction_market_capacity_modifier
 				multiplier = -1
-			}
-		}
-	}
-}
-
-# Country scope, between the crews and the count. The capital always has a
-# site (te_construction_market_ensure_site), and it keeps its laborer, so the
-# country always has a site ready to work: when construction starts in a new
-# state, the capital's site carries the purchase while the new one hires. So
-# that it does not then take a share from the sites where the building is, it
-# stands by (var:te_cm_site_standby on the capital: not counted, at -100%
-# throughput) while another site has a crew and nothing is being built in the
-# capital itself (owner, 2026-11-14). It comes off standby only here, at the
-# next sizing: so after the last other crewed site goes with its construction,
-# nothing is delivered until the next weekly pass, a week at most.
-te_construction_market_capital_site_standby = {
-	if = {
-		limit = {
-			exists = capital
-		}
-		capital = {
-			if = {
-				limit = {
-					has_variable = te_cm_site_crew
-					NOT = {
-						any_scope_building = {
-							is_under_construction = yes
-						}
-					}
-					owner = {
-						any_scope_building = {
-							is_building_type = te_construction_market_site
-							state = {
-								has_variable = te_cm_site_crew
-								NOT = { is_capital = yes }
-							}
-						}
-					}
-				}
-				set_variable = te_cm_site_standby
-			}
-			else_if = {
-				limit = {
-					has_variable = te_cm_site_standby
-				}
-				remove_variable = te_cm_site_standby
 			}
 		}
 	}
@@ -532,7 +579,20 @@ te_construction_market_site_crew = {
 					limit = {
 						NOT = { has_variable = te_cm_site_crew_uncut }
 					}
-					te_construction_market_add_crew_cut = yes
+					# State scope. The modifier and the variable that says it is there go on and
+					# come off together, so that nothing has to ask has_modifier.
+					if = {
+						limit = {
+							NOT = { has_variable = te_cm_site_crew_cut }
+						}
+						add_modifier = {
+							name = te_construction_market_crew_modifier
+						}
+						set_variable = {
+							name = te_cm_site_crew_cut
+							value = 1
+						}
+					}
 				}
 			}
 			# Cut by a purchase button, between two weekly passes: the next
@@ -572,23 +632,6 @@ te_construction_market_site_crew = {
 	else = {
 		state = {
 			te_construction_market_clear_crew = yes
-		}
-	}
-}
-
-# State scope. The modifier and the variable that says it is there go on and
-# come off together, so that nothing has to ask has_modifier.
-te_construction_market_add_crew_cut = {
-	if = {
-		limit = {
-			NOT = { has_variable = te_cm_site_crew_cut }
-		}
-		add_modifier = {
-			name = te_construction_market_crew_modifier
-		}
-		set_variable = {
-			name = te_cm_site_crew_cut
-			value = 1
 		}
 	}
 }
@@ -783,88 +826,6 @@ te_cm_site_delivery_selfcheck_arm = {
 	}
 }
 
-te_construction_market_update_price_stabilizer = {
-	# if = {
-	# 	limit = {
-	# 		NOT = {
-	# 			has_variable = te_construction_market_price_stabilizer
-	# 		}
-	# 	}
-	set_variable = {
-		name = te_construction_market_price_stabilizer
-		value = te_construction_market_price_stabilizer_next_value
-	}
-	# }
-	# else = {
-
-	# 	if = {
-	# 		limit = { var:te_construction_market_price_stabilizer < te_construction_market_price }
-	# 		change_variable = {
-	# 			name = te_construction_market_price_stabilizer
-	# 			add = 10
-	# 		}
-	# 	}
-	# 	else = {
-	# 		change_variable = {
-	# 			name = te_construction_market_price_stabilizer
-	# 			subtract = 10
-	# 		}
-	# 	}
-	# }
-}
-
-# Fixed Budget mode: move the quantity the budget buys 1 / N of the way toward
-# budget / this week's price (te_construction_market_budget_quantity_next_value;
-# why only part of the way, and how N follows the market:
-# te_construction_market_target_values.txt). Runs in the weekly pulse after the
-# price stabilizer and before the sites are sized.
-te_construction_market_update_budget_quantity = {
-	if = {
-		limit = {
-			te_construction_market_budget_mode_on = yes
-		}
-		set_variable = {
-			name = te_construction_market_budget_quantity
-			value = te_construction_market_budget_quantity_next_value
-		}
-	}
-}
-
-
-# Construction panel mode buttons. Each carries the purchase over, so the
-# switch itself changes nothing that week: Fixed Budget starts from what the
-# purchase costs now (te_construction_market_budget_seed), Fixed Quantity from
-# the quantity the budget is buying now. The two effects write the variable
-# before changing the mode, because te_construction_market_public_setting reads
-# the mode.
-te_construction_market_switch_to_budget_mode = {
-	te_construction_market_init_target = yes
-	set_variable = {
-		name = te_construction_market_public_budget
-		value = te_construction_market_budget_seed
-	}
-	set_variable = {
-		name = te_construction_market_budget_quantity
-		value = te_construction_market_budget_seed_quantity
-	}
-	set_variable = te_construction_market_budget_mode
-	te_construction_market_country_update_private_share = yes
-	te_construction_market_apply_per_site_modifier = yes
-}
-
-te_construction_market_switch_to_quantity_mode = {
-	te_construction_market_init_target = yes
-	set_variable = {
-		name = te_construction_market_public_target
-		value = {
-			value = te_construction_market_public_setting
-			round = yes
-		}
-	}
-	remove_variable = te_construction_market_budget_mode
-	te_construction_market_country_update_private_share = yes
-	te_construction_market_apply_per_site_modifier = yes
-}
 
 
 # Fixed Budget +/- buttons: change the weekly budget by $AMOUNT$ (negative to

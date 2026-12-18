@@ -15,7 +15,21 @@
 ###              (gui/te_popups.gui). Blocks:
 ###                popup_visible  its visible (on te_popup's value)
 ###                popup_title    the header's text
-###                popup_size     the body's size, 640 × 620 by default
+###                popup_size     the body's size, 640 × 620 by default; a
+###                               window sized for a 1920 × 1080 screen takes
+###                               its height as a share of the screen
+###                               (`size = { 1900 90% }`, the Private Actors
+###                               window's)
+###                popup_movable  the body's `movable = yes` and
+###                               `allow_outside = yes` (vanilla's
+###                               default_popup has both): the body is a
+###                               `window`, dragged by its header or any bare
+###                               part of it, and may be dragged part way off
+###                               the screen, so a window as wide as the
+###                               screen can still be moved aside. The dim and
+###                               the click-outside button stay where they
+###                               are. A popup that should not move
+###                               overrides it with `movable = no`
 ###                popup_list     the scrolled content
 ###                popup_scroll   the scrollarea that holds popup_list; a
 ###                               window that scrolls two panes apart
@@ -36,6 +50,20 @@
 ###              Not yet seen in game (docs/testing/solar-colonies-playtest.md):
 ###              the layer over the journal panel and the Timeline Extended
 ###              window, Escape, and the panel behind still scrolling.
+###
+### te_ui_confirm_popup  a select-and-confirm popup (the owner, 2026-12-15:
+###              "I would actually like us to make more use of these sorts of
+###              select/confirm popups in general"): te_ui_popup with a footer
+###              of Cancel and Confirm (Cancel on the left, Confirm on the
+###              right: the owner, 2026-12-15). The instance fills popup_list with the
+###              choices and a preview of what Confirm will do, and gives
+###              popup_visible, popup_title, popup_size and popup_close (which
+###              Cancel also runs) as for te_ui_popup, plus:
+###                confirm        Confirm's enabled, onclick and tooltip; its
+###                               onclick should close the popup as well
+###                confirm_text   Confirm's text ("te_ui_confirm" by default)
+###              First use: the privatize popup (te_pa_pz_popup,
+###              gui/te_pa_window.gui).
 ###
 ### --- Help pages (charts-help-national-info plan, PR H1) -----------------
 ### te_ui_help_popup  a system's Help page (spec 2026-11-02-charts-help-
@@ -87,9 +115,22 @@ types te_widget_library_types
 			using = close_button_sound
 		}
 
-		widget = {
+		### The body is a `window`, as vanilla's default_popup is, so a drag on
+		### its header or any bare part of it moves it; the dim and the
+		### click-outside button above stay put. Not yet seen in game: whether
+		### a window nested in a widget drags, and where it reopens. If it does
+		### not, this `window` back to `widget` and the `layer` line and the
+		### popup_movable block dropped restore the fixed popup (the
+		### "Draggable popups" section of docs/testing/
+		### charts-help-national-info-playtest.md).
+		window = {
 			parentanchor = center
 			alwaystransparent = no
+			layer = popups
+			block "popup_movable" {
+				movable = yes
+				allow_outside = yes
+			}
 			block "popup_size" {
 				size = { 640 620 }
 			}
@@ -142,6 +183,56 @@ types te_widget_library_types
 				}
 
 				block "popup_footer" {}
+			}
+		}
+	}
+
+	### A select-and-confirm popup (see the header): Cancel and Confirm under
+	### the scrolled choices, Confirm on the right, 220 wide each, centred.
+	type te_ui_confirm_popup = te_ui_popup {
+		blockoverride "popup_footer" {
+			widget = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 50 }
+
+				flowcontainer = {
+					parentanchor = center
+					direction = horizontal
+					spacing = 16
+
+					button = {
+						using = default_button
+						size = { 220 34 }
+						block "popup_close" {
+							onclick = "[GetVariableSystem.Clear('te_popup')]"
+						}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 210
+							fontsize = 17
+							text = "te_ui_cancel"
+						}
+					}
+					button = {
+						using = default_button_action
+						size = { 220 34 }
+						block "confirm" {}
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 210
+							fontsize = 17
+							block "confirm_text" {
+								text = "te_ui_confirm"
+							}
+						}
+					}
+				}
 			}
 		}
 	}

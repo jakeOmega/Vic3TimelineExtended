@@ -29,49 +29,6 @@
 # and here, and removed by un_dissolve.
 # ============================================================================
 
-# Scope: none (the global monthly pulse, UN founded). NOT IDEMPOTENT WITHIN A
-# MONTH: the signing period counts down on every call. Call it from nowhere
-# else.
-un_seat_monthly_update = {
-	if = {
-		limit = { has_global_variable = un_seat_signing_months_left }
-		change_global_variable = { name = un_seat_signing_months_left add = -1 }
-		if = {
-			limit = { global_var:un_seat_signing_months_left <= 0 }
-			remove_global_variable = un_seat_signing_months_left
-		}
-	}
-	# A separate block from the countdown above on purpose: the seats open the
-	# month the period ends, not a month later. has_global_variable reads the
-	# removal at once; only modifier changes lag within one effect block.
-	if = {
-		limit = {
-			un_seat_filling_open = yes
-			un_permanent_seats_vacant > 0
-			any_country = { un_permanent_seat_candidate = yes }
-		}
-		# Counted once, up front: a seat granted below is a modifier, and a
-		# modifier added in this effect block is not visible to the checks
-		# that follow it (so is_un_permanent_member cannot be re-read, and
-		# each pick marks itself with a variable instead; the count itself
-		# would move, as it also counts the mirror each grant writes, §0.9,
-		# but one figure taken up front is simpler to follow). A global rather
-		# than a local variable: this runs in the no-country scope of the
-		# global pulse, where the mod has never exercised local variables.
-		set_global_variable = { name = un_seats_to_fill value = un_permanent_seats_vacant }
-		un_seat_fill_one = yes
-		un_seat_fill_one = yes
-		un_seat_fill_one = yes
-		un_seat_fill_one = yes
-		un_seat_fill_one = yes
-		remove_global_variable = un_seats_to_fill
-		every_country = {
-			limit = { has_variable = un_seat_picked }
-			remove_variable = un_seat_picked
-		}
-	}
-}
-
 # One open seat to the candidate with the most prestige not yet picked this
 # month. Called five times (the most seats there are) and does nothing once the
 # count runs out or no candidate is left.

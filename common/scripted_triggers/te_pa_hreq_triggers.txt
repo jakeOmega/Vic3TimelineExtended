@@ -137,6 +137,8 @@ te_pa_hr_fits_hlab = {
 # holds there for this firm (Corporate Concessions read for it), not its own concession there already, and one of its
 # building types or the resource one stands on there, or one it could build there now (Invest Here's two readings).
 te_pa_hr_fits_hcn = {
+	# Investment Screening (2026-12-08): a firm the state screens is asked to open nothing abroad.
+	scope:te_pa_fv_inv_firm ?= { NOT = { has_variable = te_pa_pv_scr } }
 	scope:te_pa_fv_inv_st ?= {
 		exists = owner
 		NOT = { owner = root }

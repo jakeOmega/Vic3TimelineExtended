@@ -447,7 +447,9 @@ us put a fleet of 100 of each role at Earth (with none of ours there, a blockade
    state's modifiers show "Fire on Hostile Fleets at Earth" (and with Ground Lasers "Low-Orbit Debris Swept in Peace",
    +0.01 a level, not +0). With an enemy fleet at Earth the battle report comes each month and the enemy loses about
    0.1 × the batteries' fire a month; the batteries lose nothing and don't lift a blockade. Kinetic Interceptors raise
-   the low debris pool a little (0.02 a point fired); Ground Lasers don't.
+   the low debris pool a little (0.02 a point fired); Ground Lasers don't. Either method also shows "Nuclear Strike
+   Defense Chance +5%" (less at partial staffing): with an enemy nuclear strike aimed at that state, the strike's
+   defense line and success chance are 5 points better for us than for a neighbouring state with no battery.
 5. **Sweeping.** At peace with Ground Lasers running, the Orbit row's low pool falls each month by 0.01 a level beyond
    its decay and the high pool is untouched; at war the sweep stops. The `battery_sweep` line above reads OK.
 6. **Orbital superiority.** At war with our fleets at Earth and the enemy's weaker there (or absent): our country's
@@ -627,7 +629,7 @@ Colonies, In-Situ Resource Utilization, a few colonies held and a base of 50 lev
 are the refresh's: give a new base a month before reading them.
 
 1. **The look.** The Colonies switch shows five buttons on one line, People to Bases, none clipped. Bases shows the
-   checkbox and "Assign for the most profit"; the levels rows (with the checkbox off, "Unassigned levels" too); the
+   checkbox and "Assign for the most profit"; the levels rows (with the checkbox off, "Levels pending reassignment" too); the
    move lines; "Output a Week, Before Other
    Modifiers" with Now and If prices hold, each a profit on the right and seven goods icons under it; then, with
    Asteroid Mining, the near-Earth asteroids' box; then each colony's box: its name, its ground type and grade on
@@ -661,7 +663,7 @@ are the refresh's: give a new base a month before reading them.
 8. **Frame time.** With Bases open on a large country's save holding about 20 colonies, the panel's frame time is
    about that of People (the wall clock of `docs/audits/late_game_performance.md`, "Reading the wall clock"). Most
    figures are stored variables, but each box's + reads `sr_ebase_queued_levels` for its validity, and the levels
-   rows and the unassigned line read `sr_ebase_levels` and `sr_ebase_queued_levels`: each a walk over the
+   rows and the pending-reassignment line read `sr_ebase_levels` and `sr_ebase_queued_levels`: each a walk over the
    country's states and buildings, up to 41 boxes a frame (final review S2). If it is slower, have the + buttons'
    `enabled` read a free count (queued less assigned) that the refresh and each click store, and keep the live
    check in `is_valid` for the hover and the effect's clamp; a level queued between updates then leaves + greyed
@@ -1256,7 +1258,7 @@ Bases view with In-Situ Resource Utilization and a base of a hundred or more lev
    first".
 10. **Switching off during a blockade.** With 150 levels at 16 Psyche, Ceres and Io and the checkbox on, blockade
     Psyche until its levels work elsewhere, then click − on Io: + at Ceres stays usable (the cuts the refresh stored,
-    `sr_eb_switch_cut_<k>`), the unassigned row reads the 5 levels − freed, and the boxes' arrows show where the
+    `sr_eb_switch_cut_<k>`), the pending-reassignment row reads the 5 levels − freed, and the boxes' arrows show where the
     levels will sit once Psyche is freed. Lift the blockade: the levels come back to Psyche, every site reads its
     assignment with no arrow left, and "At our assignments: no levels left to move".
 11. **Ticked back on mid-month.** With the checkbox off and a site that earns well more than another, tick it on
@@ -2398,3 +2400,80 @@ while closing in. The AI's two deletes run the same order. No self-check: the ru
 9. **The AI.** In a long AI run, an AI fleet stranded away from a dock, and an AI colony fleet at Earth with no world
    left anywhere, are disbanded as before (its stranded crews booked dead, nothing returned to the reserve away from
    Earth).
+
+## The Mines view: what a level past the room earns (2026-12-06)
+
+The owner: the Mines view should say what the levels over the cap earn a level, at the −75%. One line sits under
+the levels rows and above the move area, "Past Capacity (−75%)", with a profit and "a level" on the right
+(`sr_disp_eb_profit_over`: the near-Earth asteroids' stored profit a level at 25%). No self-check: the figure is
+that stored profit times 25 / 100, and `BasesViewTest.test_a_level_past_the_room_earns_what_the_refresh_says` runs
+it in the twin against the refresh's own (`sr_ebase_next_profit` past the room). What only the game shows:
+
+1. **The line.** With the Mines view open, the line shows whether or not any level is past the room, with the
+   checkbox on or off (off adds "Levels pending reassignment" above it). The label, the "£… a level" figure and the
+   hover's header all read, and nothing is cut off or overlaps the move area under it.
+2. **The figure.** With Asteroid Mining and a month's refresh behind it, the line reads a quarter of the
+   Near-Earth Asteroids' box's profit a level, to the digit the `K` format prints. After a price swing and the next
+   monthly refresh, both move together. A loss shows in red with its sign.
+3. **Past the room.** Queue levels past all of the room: the overview's Mine Room cell reads "next at −75%", and its
+   hover's profit a level matches this line.
+4. **The hover.** The text names Mixed ground and the −75% grade, with the Mine Grade concept link working.
+
+## The People view colors a colony's people by its room (2026-12-08)
+
+The owner: "make the population numbers green when well under capacity (<75% full), white when under ~95%, and
+yellow when over 95%", so the colony that wants a Habitat next stands out. The People view's figure (and the People
+tile on a colony's page) is one of three cells shown by `sr_disp_site_pop_fill_<key>`: green under 75% of the room
+(`sr_site_fill_<key>`), white from 75% to under 95%, yellow from 95% (`#bold;yellow`, as the crews' yellow). No
+self-check: `PeopleViewTest.test_each_colony_colors_its_people_by_how_full_its_room_is` holds the thresholds and the
+cells. What only the game shows:
+
+1. **The colors.** With colonies at different fills, the list shows green, white and yellow figures matching their
+   fill (a new colony green, one near its room yellow). Hover a colony's fill figure against the room it reads in
+   the Modules view, or the page's People tile: the color is the one for that share.
+2. **The edges.** A colony at 74% reads green and at 75% white; at 94% white and at 95% yellow. A colony held past
+   its room (a Habitat coming down) reads yellow.
+3. **A Habitat clears it.** Queue a Habitat at a yellow colony and let it land: the room grows, and the figure
+   turns white or green within the day it takes the figure to refresh.
+4. **No gaps.** Exactly one figure shows in each row and on each page, and nothing jumps in width when the color
+   changes (a yellow `bold` figure doesn't elide at the widest "999.9K / 999.9K").
+5. **The hover.** The People hover names the three colors and their shares, with Green and Yellow in their colors.
+
+## A colony's banner in the Colonies window (2026-12-08)
+
+The owner: "we have an event image for the founding of each colony in the space race. Can we insert a cutout from each
+as a banner image for each colony?" Each colony's page now opens on a 960 × 140 strip of its founding picture
+(`colony_banner_<key>.dds`, cut by `scripts/image_pipeline/gen_colony_banners.py`), with its icon, name and location
+over the strip's left end on a dark fade. `test_colony_banners.py` holds the strips, the files and the slot together;
+no self-check. What only the game shows:
+
+1. **It draws.** Open the Colonies window on several colonies (Moon, Mars, a Jovian and a Saturnian one): each page
+   shows its own picture, not magenta and not another world's, and switching colonies in the list switches it.
+2. **The name reads.** The name and the location under it read clearly over the fade on the brightest strips
+   (Hygiea's ice, Iapetus's snow, Shackleton's regolith), and the world's icon sits in its box at the lower left.
+3. **Nothing is stretched or cut.** The strip fills the header edge to edge at its own shape; the divider still runs
+   under it.
+4. **The page.** The columns start under the banner; on a world with Terraforming the last module lines are a scroll
+   down (the window kept its 860 height).
+
+## Leg Out, the By Hand windows, confederations and colony sets (#2419, #2390, #2061, 2026-12-17)
+
+No self-checks: each reads variables the mod already reads elsewhere. What only the game shows:
+
+1. **Leg Out (#2419).** Under Full Colonies, build a fleet of rapid response alone on chemical rockets. Its page in the
+   Fleets window shows "Leg Out: Fast" under Pursue; a fleet with any other role shows no such button. The destination
+   popup's Ceres or Vesta row shows the fast leg (about 7 months to Ceres). Click it to "Leg Out: Ordinary": the same
+   row now shows the slower leg and its smaller propellant at once, and Go flies that leg. Back at Fast, the fast leg
+   returns. A fleet in flight keeps its leg after a click.
+2. **Next Windows under By Hand (#2390).** Under Full Colonies with propellant depots (Asteroid Mining), set Colony
+   Fleets' Dispatch to By Hand: Next Windows shows "In N months" for a closed destination, never "+X% now", and so does
+   the colony target popup's window cell. Back at Automatic the premium returns. With the fusion torch, Staged in
+   Orbit's hover reads "Fusion torch or antimatter drive: no launch windows."
+3. **A confederation (#2061).** `te_debug_space_race.2` or the console: free two colonies on the Moon (let them go at
+   their self-government demand). Within a month every player in the race gets "The <name>" (one of three names), the
+   Autonomy view shows the confederation's line above the free rows with its hover, and each member's Free in the Solar
+   System list adds "It belongs to the <name>…" on hover. Supply one member: the ties with the other rise 1 a month.
+   Take one back (its petition): the line and the hover's sentence go.
+4. **Colony sets.** Hold all six lunar sites (Cede Colony from an AI, or found them): within a month "One Flag on the
+   Moon" fires once, its picture draws, and the site names read as names, not keys. Each option's modifier shows ten
+   years. Cede one away and take it back: no second event.

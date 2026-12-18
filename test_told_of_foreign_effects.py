@@ -107,7 +107,7 @@ class NoticesAreDefined(unittest.TestCase):
 
     def test_every_notice_is_posted(self):
         script = "".join(strip_comments(p.read_text(encoding="utf-8-sig"))
-                         for d in ("common/scripted_effects", "events")
+                         for d in ("common/scripted_effects", "common/on_actions", "events")
                          for p in (ROOT / d).glob("*.txt"))
         for name in NOTICES:
             with self.subTest(notice=name):
@@ -243,7 +243,7 @@ class UnitedNations(unittest.TestCase):
 
     def test_bloc_leaders_hear_of_the_vacuum(self):
         ladder = strip_comments(read("common/scripted_effects/un_ladder_effects.txt"))
-        update = block(ladder, "un_ladder_bloc_vacuum_update")
+        update = block(read(ROOT / "common/on_actions/un_on_actions.txt"), "un_global_authority_on_action")
         self.assertRegex(update, r"add_modifier = \{ name = un_bloc_vacuum_modifier \} \}\s*"
                                  r"post_notification = un_bloc_vacuum_notice")
         # once, when the bloc gains it: not every month it holds it

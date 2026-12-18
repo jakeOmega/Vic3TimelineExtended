@@ -79,11 +79,13 @@ te_pa_case_heavy_buys = {
 	}
 }
 
-# The regulator can be audited over the firm: the antitrust law has a regulator, and a year has passed since the
-# last audit. Whether the firm has captured it is what the audit is for, so that is not asked.
+# The regulator can be audited over the firm: the antitrust law has a regulator, a year has passed since the last
+# audit, and the firm does not police itself (Regulatory Self-Governance, te_pa_pv_rsg: the government has handed the
+# industry its own rules). Whether the firm has captured it is what the audit is for, so that is not asked.
 te_pa_sa_can_audit = {
 	owner = { te_pa_law_has_regulator = yes }
 	te_pa_wait_over = { VAR = te_pa_audit_again }
+	NOT = { has_variable = te_pa_pv_rsg }
 }
 
 # Its rents can be levied: it holds a cartel lawful under the law in force (and so proven) and no levy yet.
@@ -194,6 +196,10 @@ te_pa_sa_can_audit_row = {
 		text = te_pa_sa_audit_wait_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_wait_over = { VAR = te_pa_audit_again } } }
 	}
+	custom_tooltip = {
+		text = te_pa_pv_no_rsg_audit_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_rsg } } }
+	}
 }
 
 te_pa_sa_can_levy_row = {
@@ -254,14 +260,18 @@ te_pa_sa_can_charter_row = {
 # ---------------------------------------------------------------------------
 
 # The firm draws an AI government's action: its Market Power is at the notice's line (second pass § 6.2), its good
-# sells at its posture's price line above base or more (a Favored firm never), and some action applies.
+# sells at its posture's price line above base or more (a Favored firm's is the highest, te_pa_sa_ai_price_favored),
+# and some action applies, the Levy never to a Favored firm (the privileges spec § 4.5, call 27).
 te_pa_sa_ai_target = {
 	has_variable = te_pa_init
 	te_pa_v_power >= te_pa_gen_big_share
 	te_pa_v_out_pricier >= te_pa_sa_ai_price_line
 	OR = {
 		te_pa_sa_suable = yes
-		te_pa_sa_can_levy = yes
+		AND = {
+			te_pa_sa_can_levy = yes
+			NOT = { var:te_pa_posture ?= 1 }
+		}
 		AND = {
 			te_pa_holds_cartel = yes
 			te_pa_sa_can_audit = yes

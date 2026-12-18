@@ -136,6 +136,8 @@
 	scripted_button = gw_remove_reforestation_button
 	scripted_button = gw_carbon_removal_button
 	scripted_button = gw_remove_carbon_removal_button
+	scripted_button = gw_capture_standard_button
+	scripted_button = gw_remove_capture_standard_button
 	scripted_button = gw_public_transit_button
 	scripted_button = gw_remove_public_transit_button
 	scripted_button = gw_fossil_fuel_divestment_button
@@ -168,6 +170,17 @@
 	# Climate Warming itself (global_warming) is the same for every country, so
 	# the contextless World Climate entry declares it once for the world
 	# (je_world_climate.txt, #1448). What stays here differs by country.
+
+	# Climate Dislocation: the gap between the felt anomaly and the climate this
+	# country is adapted to, capped (climate_dislocation_values.txt; plan
+	# 2026-12-09 D6). The entry's root is the country, so the value reads its
+	# gw_t_adapted.
+	scaling_modifiers_while_active = {
+		modifier = gw_climate_dislocation
+		value = {
+			value = gw_dislocation_scale
+		}
+	}
 
 	# Weakened Monsoon: the aerosol mask's regional cost, scaled by the mask in
 	# degrees whoever flies it, for a country whose capital lies in a monsoon
@@ -346,11 +359,20 @@
 
 	on_monthly_pulse = {
 		effect = {
-			# History samples for the widget's two charts. Gated on the game rule
-			# and on te_history_country_is_tracked inside the helper, and wrapped
-			# in hidden_effect there, so this costs nothing for an untracked
-			# country and never writes state during a tooltip render.
-			te_history_record_global_warming_samples = yes
+			# History for the widget's two charts: one sample a year, up to 100
+			# (te_history_yearly_effects.txt), refilled each month so a
+			# year's bar ends at its last reading. Gated on the game rule here and
+			# on te_history_country_is_tracked inside the helper, and wrapped in
+			# hidden_effect there, so this costs nothing for an untracked country
+			# and never writes state during a tooltip render.
+			# Scope: country
+			if = {
+				limit = {
+					has_game_rule = global_warming_enabled
+					has_journal_entry = je_global_warming
+				}
+				te_history_record_global_warming = yes
+			}
 
 			# The panel's Top Emitters rows (global_warming_effects.txt):
 			# players only, since nobody else looks. Display only.

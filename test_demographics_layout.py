@@ -858,7 +858,7 @@ class HistoryTest(unittest.TestCase):
         history = _read(HISTORY)
         for marker in ("te_dg_h_mk_war", "te_dg_h_mk_famine", "te_dg_h_mk_event"):
             self.assertIn(f"name = {marker} value = 1", history)
-        self.assertIn("te_demog_history_note_famine = yes", _read(os.path.join(
+        self.assertIn("te_history_country_is_tracked = yes", _read(os.path.join(
             REPO, "common", "on_actions", "te_demog_on_actions.txt")))
         wave = _read(os.path.join(REPO, "common", "scripted_effects", "te_demog_wave_effects.txt"))
         self.assertIn("te_demog_history_note_event = yes", wave)
@@ -867,9 +867,10 @@ class HistoryTest(unittest.TestCase):
         """The yearly country pulse falls on each country's own day, so a famine month after it in the calendar year
         marks this year's sample at once, as the event marker does (2026-10-20)."""
         history = _read(HISTORY)
-        for name, marker in (("te_demog_history_note_famine", "te_dg_h_mk_famine"),
-                             ("te_demog_history_note_event", "te_dg_h_mk_event")):
-            body = history.split(f"{name} = {{", 1)[1].split("\n}", 1)[0]
+        on_actions = _read(os.path.join(REPO, "common", "on_actions", "te_demog_on_actions.txt"))
+        for text, name, marker in ((on_actions, "te_demog_country_monthly_on_action", "te_dg_h_mk_famine"),
+                                   (history, "te_demog_history_note_event", "te_dg_h_mk_event")):
+            body = _block_from(text, text.index(f"{name} = {{"))
             self.assertIn("variable = te_dg_hist", body, name)
             self.assertIn("limit = { var:te_hist_i = te_demog_year }", body, name)
             self.assertIn(f"set_variable = {{ name = {marker} value = 1 }}", body, name)
@@ -924,7 +925,8 @@ class HistoryTest(unittest.TestCase):
         effects = _read(EFFECTS)
         off_pulse = effects.split("te_demog_seed_off_pulse = {", 1)[1].split("\n}", 1)[0]
         self.assertIn("set_variable = { name = te_dg_reseed value = 1 }", off_pulse)
-        game_start = effects.split("te_demog_country_game_start = {", 1)[1].split("\n}", 1)[0]
+        events = _read(os.path.join(REPO, "events", "te_demog_events.txt"))
+        game_start = _block_from(events, events.index("te_demog_events.1 = {"))
         self.assertIn("te_demog_seed_off_pulse = yes", game_start)
         census = effects.split("te_demog_state_census = {", 1)[1].split("\n}", 1)[0]
         seed_again = _block_from(census, census.index("OR = {"))     # the census's reasons to seed again
@@ -1043,8 +1045,8 @@ class ListedStatesTest(unittest.TestCase):
     def test_the_lists_are_drawn_each_month(self):
         on_actions = _read(os.path.join(REPO, "common", "on_actions", "te_demog_on_actions.txt"))
         monthly = _block_from(on_actions, on_actions.index("te_demog_country_monthly_on_action = {"))
-        self.assertIn("te_demog_country_lists_monthly = yes", monthly)
-        body = _block_from(self.effects, self.effects.index("te_demog_country_lists_monthly = {"))
+        self.assertIn("te_demog_cohorts_run = yes", monthly)
+        body = monthly
         call = body.index("te_demog_country_lists = yes")
         # the civil-war repair's gates: the cohorts run, and the country has had a census to draw from
         self.assertLess(body.index("te_demog_cohorts_run = yes"), call)
@@ -1065,7 +1067,7 @@ class ListedStatesTest(unittest.TestCase):
                 add = body.index(f"add_to_variable_list = {{ name = {name} target = scope:te_dg_it }}")
                 self.assertLess(clear, add)
                 self.assertIn("ordered_scope_state = {", body[clear:add])
-        self.assertIn("te_demog_town_country = yes", self.lists)
+        self.assertIn("te_demog_has_census = yes", self.lists)
         for walk in ("every_in_list", "any_in_list", "random_in_list", "ordered_in_list"):
             self.assertNotIn(walk, self.lists + slot)
 

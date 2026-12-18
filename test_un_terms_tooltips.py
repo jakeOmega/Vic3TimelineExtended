@@ -169,7 +169,7 @@ class HandTypedFiguresTest(unittest.TestCase):
         terms = LOC["je_un_terms_heritage"]
         self.assertIn("#R twice#!", terms)
         self.assertIn("4 to 16 instead of 2 to 8", terms)
-        self.assertIn("a quarter as often", terms)
+        self.assertIn("25% as often", terms)
         self.assertIn("add = 2\n\tmax = 8", values)
 
     def test_condemnation_war_support(self):

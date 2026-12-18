@@ -85,7 +85,7 @@ class SeabedNoticeTest(unittest.TestCase):
     def test_first_sharing_only_marks(self):
         """An old save's first sharing with this code, or a new game's first,
         has every share new: it marks them without a notice."""
-        body = strip_comments(block(read(EFFECTS), "te_seabed_claimant_notices"))
+        body = strip_comments(block(read(EFFECTS), "te_seabed_yearly_pass"))
         guard = body.index("has_global_variable = te_seabed_claimed_seeded")
         for b in m.BASINS:
             self.assertGreater(body.index(f"te_seabed_claimant_notice = {{ B = {b} }}"), guard)
@@ -98,7 +98,7 @@ class SeabedNoticeTest(unittest.TestCase):
 
     def test_claimant_notices_follow_the_sharing(self):
         body = strip_comments(block(read(EFFECTS), "te_seabed_yearly_pass"))
-        self.assertGreater(body.index("te_seabed_claimant_notices = yes"), body.index("te_seabed_pass_subject_claims = yes"))
+        self.assertGreater(body.index("te_seabed_claimant_notice = { B = pacific }"), body.index("te_seabed_pass_subject_claims = yes"))
 
     def test_full_notice_rearms_only_after_falling_below(self):
         body = strip_comments(block(read(EFFECTS), "te_seabed_world_totals"))

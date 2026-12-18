@@ -238,8 +238,8 @@ class FullColoniesGateTest(unittest.TestCase):
         # sr_fleet_set_stance_sgui, § 5.1); 25 with Pursue (sr_fleet_pursue_sgui, § 6)
         # 28 with colony ships' Dispatch and Found (sr_cf_dispatch_mode_sgui,
         # sr_fleet_found_sgui, sr_fleet_found_on_sgui; colony ships Stage 3); 29 with
-        # Disband (sr_fleet_disband_sgui, #2387)
-        self.assertEqual(len(names), 29)
+        # Disband (sr_fleet_disband_sgui, #2387); 30 with Leg Out (sr_fleet_slow_sgui, #2419)
+        self.assertEqual(len(names), 30)
         for name in names:
             with self.subTest(sgui=name):
                 self.assertIn("sr_colonies_full_enabled = yes", _block(sguis, name))
@@ -584,7 +584,7 @@ class PauseTest(unittest.TestCase):
     2026-11-25 Paused is one of the yards' three modes (sr_sc_mode_sgui), with
     Full and Orders Only, which idles the yards by the same pause."""
 
-    INPUTS = ("launch_capacity", "advanced_materials", "electricity")
+    INPUTS = ("launch_capacity", "advanced_materials", "electricity", "antimatter")
 
     @classmethod
     def setUpClass(cls):
@@ -757,7 +757,7 @@ class PauseTest(unittest.TestCase):
         body = _block(_strip(_raw(STATIC)), "sr_space_command_paused")
         self.assertEqual(re.findall(r"(\w+) = (\S+)", body)[1:],
                          [(f"goods_input_{g}_mult", "-1") for g in self.INPUTS])
-        # The three are every workforce-scaled input of every yard method, and
+        # The four are every workforce-scaled input of every yard method, and
         # none is the maintenance line's (the upkeep stays).
         text = _strip(_raw(METHODS))
         for m in re.finditer(r"(?m)^(pm_sr_space_command_\w+) = \{", text):
@@ -1455,7 +1455,7 @@ class CivilWarTest(unittest.TestCase):
     def test_a_release_clears_every_slice_6_record(self):
         effects = _strip(_raw(gss.ROOT / gss.EFFECTS_OUT))
         for site in gss.SITES:
-            release = _block(effects, f"sr_site_release_{site.key}")
+            release = gss.RELEASE.body_in(effects, site.key)
             for name in gss.slice6_vars(site):
                 with self.subTest(site=site.key, var=name):
                     self.assertIn(name, release)
@@ -1766,6 +1766,12 @@ class BatteryTest(unittest.TestCase):
         self.assertIn("space_militarization", _block("x = {" + building.split("unlocking_technologies = {", 1)[1], "x"))
         self.assertIn("owner ?= { sr_battery_may_build_government = yes }", building)
         self.assertIn("pmg_orbital_defense_battery", building)
+        # One level a state (the owner, 2026-12-08): the engine's cap, set to 1 in base_values.
+        self.assertIn("has_max_level = yes", building)
+        base = _block(_strip(_raw(ROOT / "common/static_modifiers/extra_modifiers.txt")), "INJECT:base_values")
+        self.assertRegex(base, r"\bstate_building_orbital_defense_battery_max_level_add = 1\b")
+        self.assertIn("state_building_orbital_defense_battery_max_level_add = {",
+                      _raw(ROOT / "common/modifier_type_definitions/mod_entity_modifier_types.txt"))
 
     def test_each_method_carries_its_figures_as_state_modifiers_only(self):
         expected = {"pm_orbital_battery_kinetic": {"state_orbital_battery_fire_add": 1.0},
@@ -1782,6 +1788,23 @@ class BatteryTest(unittest.TestCase):
                 self.assertNotIn("debris", building)
         self.assertIn("directed_energy_weapons", _block(self.methods, "pm_orbital_battery_lasers"))
         self.assertIn("goods_input_electricity_add", _block(self.methods, "pm_orbital_battery_lasers"))
+
+    def test_each_method_defends_its_own_state_against_a_nuclear_strike_by_five_percent(self):
+        # Owner, 2026-12-08: a modest local defence, 5%. The battery is one level a state, where the
+        # military base's Missile Defense (0.02 / 0.03 a level) stacks with the base's levels. The
+        # state modifier is the one nuclear_strike_success_chance subtracts, read off the struck state.
+        for pm in ("pm_orbital_battery_kinetic", "pm_orbital_battery_lasers"):
+            body = _block(self.methods, pm)
+            state = _block("x = {" + body.split("state_modifiers = {", 1)[1], "x")
+            building = _block("x = {" + body.split("building_modifiers = {", 1)[1].split("state_modifiers = {", 1)[0], "x")
+            with self.subTest(pm=pm):
+                self.assertEqual([float(v) for v in re.findall(r"state_nuclear_weapon_defense_chance_add = ([\d.]+)", state)], [0.05])
+                self.assertIn("workforce_scaled", state)
+                # One field, no building-scoped copy, which the game would list a second time.
+                self.assertNotIn("nuclear_weapon_defense", building)
+        strike = _strip(_raw(ROOT / "common/script_values/extra_script_values.txt"))
+        self.assertRegex(_block(strike, "nuclear_strike_success_chance"),
+                         r"scope:target_state = \{\s*subtract = modifier:state_nuclear_weapon_defense_chance_add\s*\}")
 
     def test_the_types_are_script_only_with_their_decimals(self):
         types = _strip(_raw(MODIFIER_TYPES))
@@ -1895,7 +1918,7 @@ class EarthBlockadeTest(unittest.TestCase):
         sites = _strip(_raw(gss.ROOT / gss.EFFECTS_OUT))
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                self.assertRegex(_block(sites, f"sr_mod_install_{site.key}"),
+                self.assertRegex(gss.INSTALL.body_in(sites, site.key),
                                  r"limit = \{ NOT = \{ sr_earth_blockaded = yes \} \}\s*"
                                  rf"set_global_variable = \{{ name = sr_site_contact_{site.key} ")
 
@@ -2116,13 +2139,13 @@ class LunarAtEarthTest(unittest.TestCase):
             with self.subTest(site=w.key):
                 self.assertIn(f"has_global_variable = sr_site_interdicted_{w.key} }} value = 4",
                               _block(self.display, f"sr_disp_def_status_{w.key}"))
-                self.assertIn(f"sr_site_interdicted_{w.key}", _block(self.sites, f"sr_site_release_{w.key}"))
+                self.assertIn(f"sr_site_interdicted_{w.key}", gss.RELEASE.body_in(self.sites, w.key))
 
     def test_a_lunar_world_is_blockaded_while_its_holder_s_earth_is(self):
         after = _block(self.generated, "sr_cb_worlds_after_earth")
         for w in self.lunar:
             with self.subTest(site=w.key):
-                self.assertIn(f"sr_site_assault_step = {{ KEY = {w.key} INDEX = {w.index} }}", after)
+                self.assertIn(f"sr_site_assault_step = {{ KEY = {w.key} INDEX = {w.index} SHARE = {w.key} }}", after)
                 self.assertIn(f"sr_site_lunar_blockade_step = {{ KEY = {w.key} }}", after)
         # The generic step's stand-off test never holds at Earth, so it is not called there.
         self.assertNotIn("sr_site_blockade_step", after)
@@ -2336,22 +2359,37 @@ class SharedWorldTest(unittest.TestCase):
                 for t in gss.world_mates(site):
                     self.assertIn(f"has_global_variable = sr_cb_c_{t.key} {self._shares(k, t.key)} }} add = global_var:sr_cb_c_{t.key}",
                                   total)
-                losses = _block(self.generated, f"sr_cb_def_losses_{gss.fleet_location(site)}")
-                self.assertIn(f"multiply = var:sr_cb_s3_{k} divide = sr_cb_c_shared_{k} }}", losses)
-                self.assertNotIn(f"divide = global_var:sr_cb_c_{k}", losses)
+                # Each world's losses are sr_cb_losses_world's, through its location's walk.
+                self.assertIn(f"sr_cb_$DO$_world = {{ KEY = {k} }}",
+                              _block(self.generated, f"sr_cb_each_world_{gss.fleet_location(site)}"))
+        losses = _block(self.generated, "sr_cb_losses_world")
+        self.assertIn("multiply = var:sr_cb_s3_$KEY$ divide = sr_cb_c_shared_$KEY$ }", losses)
+        self.assertNotIn("divide = global_var:sr_cb_c_$KEY$", losses)
+        self.assertIn("sr_cb_each_world_$LOC$ = { DO = losses }", _block(self.combat, "sr_combat_at"))
 
     def test_an_occupation_takes_the_holder_s_marines_on_the_world(self):
         occupy = _block(self.combat, "sr_site_occupy")
         # Before the occupier is set, while the world still shares.
-        self.assertLess(occupy.index("sr_site_lose_shared_marines_$KEY$ = yes"),
+        self.assertLess(occupy.index("sr_site_lose_shared_marines_$SHARE$ = { KEY = $KEY$ }"),
                         occupy.index("set_global_variable = { name = sr_site_occupier_$KEY$"))
+        # SHARE comes down from the world's month: none where no other colony defends
+        # the world (one effect for them all), else the world's own key.
+        self.assertIn("sr_site_seize = { KEY = $KEY$ INDEX = $INDEX$ SHARE = $SHARE$ }",
+                      _block(self.combat, "sr_site_assault_step"))
+        self.assertIn("sr_site_occupy = { KEY = $KEY$ INDEX = $INDEX$ SHARE = $SHARE$ }", _block(self.combat, "sr_site_seize"))
+        alone = _block(self.generated, "sr_site_lose_shared_marines_none")
+        self.assertEqual(" ".join(alone.split()), "if = { limit = { has_global_variable = sr_site_marines_$KEY$ } "
+                                                  "remove_global_variable = sr_site_marines_$KEY$ }")
         for site in gss.SITES:
             k = site.key
+            share = k if gss.world_mates(site) else "none"
             with self.subTest(site=k):
-                lose = _block(self.generated, f"sr_site_lose_shared_marines_{k}")
-                self.assertIn(f"remove_global_variable = sr_site_marines_{k}", lose)
+                self.assertIn(f"sr_site_assault_step = {{ KEY = {k} INDEX = {site.index} SHARE = {share} }}",
+                              _block(self.generated, f"sr_cb_worlds_after_{gss.fleet_location(site)}"))
+                lose = _block(self.generated, f"sr_site_lose_shared_marines_{share}")
+                self.assertIn("remove_global_variable = sr_site_marines_$KEY$", lose)
                 for t in gss.world_mates(site):
-                    self.assertIn(f"has_global_variable = sr_site_marines_{t.key} {self._shares(k, t.key)} }} "
+                    self.assertIn(f"has_global_variable = sr_site_marines_{t.key} {self._shares('$KEY$', t.key)} }} "
                                   f"remove_global_variable = sr_site_marines_{t.key}", lose)
                 self.assertEqual(lose.count("remove_global_variable"), len(gss.world_mates(site)) + 1)
 
@@ -2658,7 +2696,7 @@ class ReadinessTest(unittest.TestCase):
         # runs inside the fleet powers' walk.
         at = _block(self.combat, "sr_combat_at")
         self.assertRegex(at, r"every_in_global_list = \{\s*variable = sr_fleet_powers\s*limit = \{ is_country_alive = yes \}\s*"
-                             r"sr_cb_clear_\$LOC\$ = yes\s*if = \{\s*limit = \{ has_variable = sr_fl_at_\$LOC\$ \}\s*"
+                             r"sr_cb_clear = \{ LOC = \$LOC\$ \}\s*if = \{\s*limit = \{ has_variable = sr_fl_at_\$LOC\$ \}\s*"
                              r"sr_fl_each_slot = \{ DO = gather \}")
 
     def test_only_the_fleets_fire_is_halved(self):
@@ -5136,8 +5174,8 @@ class RapidResponseDeltaVTest(unittest.TestCase):
         (its figure line after) the longest. The battle screening it dropped is the warships' concept's."""
         loc = _loc_english()
         desc = loc["concept_sr_role_rapid_desc"]
-        self.assertIn("When it carries too little for its faster leg, it takes their slower leg.", desc)
-        self.assertIn("In battle it is still slower than fleets on the next drive.", desc)
+        self.assertIn("When short of propellant for its faster leg, it takes their slower leg.", desc)
+        self.assertIn("In battle, it is still slower than fleets on the next drive.", desc)
         self.assertIn("Warships and [concept_sr_role_rapid]s take a fleet's losses first",
                       loc["concept_sr_role_warship_desc"])
 

@@ -118,8 +118,8 @@ class SpaceMissionDecisionsTest(unittest.TestCase):
         for name, (pm, _) in MISSIONS.items():
             with self.subTest(decision=name):
                 when = block(block(self.decisions, name), "when_taken")
-                self.assertRegex(when, r"building_type\s*=\s*building_space_program")
-                self.assertRegex(when, r"production_method\s*=\s*" + pm + r"\b")
+                self.assertRegex(when, r"te_activate_production_method\s*=\s*\{\s*BUILDING\s*=\s*building_space_program")
+                self.assertRegex(when, r"\bPM\s*=\s*" + pm + r"\b")
 
     def test_decision_shows_at_the_methods_technology(self):
         for name, (pm, _) in MISSIONS.items():
@@ -231,7 +231,7 @@ class SpaceMissionDecisionsTest(unittest.TestCase):
         self.assertNotIn("market_capital", possible)
         when = block(body, "when_taken")
         self.assertNotIn("market_capital", when)
-        self.assertRegex(when, r"capital\s*=\s*\{\s*create_building")
+        self.assertRegex(when, r"capital\s*=\s*\{\s*te_mark_script_pm_switch\s*=\s*yes\s*create_building")
         self.assertEqual(when.count("building = building_space_program"), 1)
         self.assertRegex(when, r"activate_production_methods\s*=\s*\{\s*pm_earth_orbit\s*\}")
         building = block(strip_comments(read(BUILDINGS)), "REPLACE_OR_CREATE:building_space_program")

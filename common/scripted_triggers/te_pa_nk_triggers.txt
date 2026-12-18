@@ -1,0 +1,131 @@
+﻿# Private actors: the nuclear hooks (docs/systems/mod_systems/private_actors.md § Nuclear Weapons and the UN; the
+# cross-system scoping doc's nukes points 1 and 2 and its UN point 2, the owner's go-ahead of 2026-12-11).
+# The policy-stance table's in-force tests for the nuclear rows (private_actors_config.POLICY_STANCES), each country
+# scope and each off with the nuclear rule (nd_is_armed and nuclear_program_has_programme ask it).
+
+# A programme with money in it: funding above 0 (a frozen or held one is set to 0).
+te_pa_nk_programme_on = {
+	nuclear_program_has_programme = yes
+	has_variable = nuclear_weapons_program_funding
+	var:nuclear_weapons_program_funding > 0
+}
+
+# Warheads at High Alert.
+te_pa_nk_alert_on = {
+	nd_is_armed = yes
+	nd_readiness_high_alert = yes
+}
+
+# Warheads held under No First Use.
+te_pa_nk_nfu_on = {
+	nd_is_armed = yes
+	nd_doctrine_nfu = yes
+}
+
+# The programme frozen: a freeze article, a crisis's freeze or an arsenal ceiling (each sets the pause flag).
+te_pa_nk_freeze_on = {
+	has_game_rule = nuclear_weapons_enabled
+	modifier:country_nuclear_program_pause_bool = yes
+}
+
+# Disarming or disarmed: the warheads being taken apart, a disarmament article, or a former nuclear state.
+te_pa_nk_disarm_on = {
+	has_game_rule = nuclear_weapons_enabled
+	OR = {
+		nd_taboo_is_dismantling = yes
+		modifier:country_nuclear_disarmament_bool = yes
+		nd_taboo_is_former_nuclear_state = yes
+	}
+}
+
+# Political movement scope: the organization a nuclear act moves once (te_pa_nk_shock): a built Anti-War Movement
+# organization not frozen in its movement's uprising.
+te_pa_nk_reacts = {
+	te_pa_osa_is_org = yes
+	is_political_movement_type = movement_anti_war
+	te_pa_org_frozen = no
+}
+
+# The UN votes (te_pa_un_effects.txt). An actor's scope, scope:un_resolution the resolution: it takes a side on the
+# topic.
+te_pa_un_has_stance = {
+	OR = {
+		te_pa_gen_un_stance > 0
+		te_pa_gen_un_stance < 0
+	}
+}
+
+# Country scope, scope:un_resolution the resolution: a firm or an organization of ours takes a side on its topic.
+te_pa_un_any_stance = {
+	OR = {
+		any_company = {
+			has_variable = te_pa_init
+			te_pa_un_has_stance = yes
+		}
+		any_political_movement = {
+			te_pa_osa_is_org = yes
+			te_pa_un_has_stance = yes
+		}
+	}
+}
+
+# State scope, a concession slot (N 1 or 2): it stands, and its home is ROOT (a UN member weighing sanctions on the
+# state's owner, te_pa_un_cn_lean).
+te_pa_un_cn_ours = {
+	has_variable = te_pa_c$N$_str
+	var:te_pa_c$N$_str > 0
+	var:te_pa_c$N$_home ?= root
+}
+
+# State scope, a concession slot: it stands under a foreign home (te_pa_un_sanction_hit).
+te_pa_un_cn_foreign = {
+	has_variable = te_pa_c$N$_str
+	var:te_pa_c$N$_str > 0
+	NOT = { var:te_pa_c$N$_home ?= owner }
+}
+
+# ---------------------------------------------------------------------------
+# Step 4: loose-warhead plots come from actors (the scoping doc's nukes point 3). With the rule on, a plot needs a
+# carrier in the country it strikes: an Armed Vanguard organization, or a Criminal Network at its Armed stage.
+# ---------------------------------------------------------------------------
+
+# Political movement scope: an organization that could carry a plot.
+te_pa_nk_carrier_org = {
+	te_pa_osa_live = yes
+	te_pa_osa_armed = yes
+	te_pa_gen_org_arch = 2
+}
+
+# Any scope, a container actor: a Criminal Network that could carry a plot.
+te_pa_nk_carrier_net = {
+	has_tag = te_pa_ca
+	te_crim_is_net = yes
+	te_crim_v_stage >= 3
+}
+
+# Country scope: it holds a carrier.
+te_pa_nk_has_carrier = {
+	OR = {
+		any_political_movement = { te_pa_nk_carrier_org = yes }
+		AND = {
+			has_variable_list = te_pa_cas
+			any_in_list = { variable = te_pa_cas has_tag = te_pa_ca te_pa_nk_carrier_net = yes }
+		}
+	}
+}
+
+# Country scope, nuclear_loose.1's gate: with the rule off any country the pool draws may be struck, as before; with it
+# on, only one that holds a carrier.
+te_pa_nk_plot_allowed = {
+	OR = {
+		NOT = { te_pa_on = yes }
+		te_pa_nk_has_carrier = yes
+	}
+}
+
+# Any scope: warheads are loose in the world (an actor's page line, te_pa_nk_row_copy).
+te_pa_nk_loose_now = {
+	has_game_rule = nuclear_weapons_enabled
+	has_global_variable = nd_loose_warheads
+	global_var:nd_loose_warheads > 0
+}

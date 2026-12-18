@@ -34,6 +34,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from gui_test_helpers import pa_gui
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -42,11 +43,11 @@ from test_batch_investment import parse_block, substitute, tokenize  # noqa: E40
 ROOT = Path(os.environ.get("TE_HH_ROOT", HERE))
 HH = "common/scripted_effects/te_pa_rec_effects.txt"
 KINDS = ("found", "lab", "town")          # the quarter's order: te_pa_trust_quarter, te_pa_tech_, te_pa_workforce_
-CALLERS = {"found": ("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_trust_quarter"),
+CALLERS = {"found": ("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter"),
            "lab": ("common/scripted_effects/te_pa_tech_effects.txt", "te_pa_tech_firm_quarter"),
-           "town": ("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_workforce_firm_quarter")}
+           "town": ("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")}
 # The frozen fixture: what each caller held on main before step 2, in place of its te_pa_rec_quarter line.
-OLD_CALLS = {"found": "te_pa_found_quarter = yes", "lab": "te_pa_lab_quarter = yes", "town": "te_pa_town_quarter = yes"}
+OLD_CALLS = {"found": "te_pa_rec_q_found = yes", "lab": "te_pa_lab_quarter = yes", "town": "te_pa_town_quarter = yes"}
 NEW_CALLS = {h: f"te_pa_rec_quarter = {{ H = {h} }}" for h in KINDS}
 # Run as logged calls, not executed: the generated effects, the ledger and the debug lines.
 OPAQUE = ("te_pa_gen_", "te_pa_ledger_", "te_pa_debug_")
@@ -724,9 +725,9 @@ class RecordsTest(unittest.TestCase):
                 body = block_text(path, name)
                 self.assertIn(NEW_CALLS[h], body)
                 self.assertNotIn(OLD_CALLS[h], body)
-                self.assertIn(OLD_CALLS[h], block_text(HH, f"te_pa_rec_q_{h}"))
-        self.assertIn("te_pa_strength_step = { H = found }", block_text(
-            "common/scripted_effects/te_pa_trust_effects.txt", "te_pa_found_quarter"))
+                if h != "found":  # the foundation's quarter is te_pa_rec_q_found's own body (below)
+                    self.assertIn(OLD_CALLS[h], block_text(HH, f"te_pa_rec_q_{h}"))
+        self.assertIn("te_pa_strength_step = { H = found }", block_text("common/scripted_effects/te_pa_rec_effects.txt", "te_pa_rec_q_found"))
 
     def test_the_migration_keeps_every_figure_and_runs_once(self):
         world = World().old_figures()
@@ -770,8 +771,10 @@ class RecordsTest(unittest.TestCase):
     def test_the_monthly_pulse_migrates_every_firm_once_a_country(self):
         world = World().old_figures()
         run = runner(world)
+        # the monthly rows check, its rows already built (the firm's row and the movements' are not this test's)
+        world.home.lists["te_pa_rows"] = [Obj("container", "row")]
         before = copy.deepcopy(world.snapshot())
-        run.run("te_pa_rec_migrate = yes", world.home)
+        run.run("te_pa_rows_check = yes", world.home)
         self.assertEqual(len(live(world)), 3)
         self.check_records(world)
         self.assertEqual(world.snapshot(), before)
@@ -779,36 +782,30 @@ class RecordsTest(unittest.TestCase):
         self.assertEqual(run.calls["te_pa_rec_sync"], 3)
         # the next month's pulse runs no pass again: te_pa_rec_v marks the country
         world.month += 1
-        run.run("te_pa_rec_migrate = yes", world.home)
+        run.run("te_pa_rows_check = yes", world.home)
         self.assertEqual(world.containers, made, "a second pulse made records again")
         self.assertEqual(run.calls["te_pa_rec_sync"], 3, "a second pulse synced every firm again")
-        self.assertIn("te_pa_rec_migrate = yes",
-                      block_text("common/scripted_effects/te_pa_core_effects.txt", "te_pa_rows_check"))
 
     def test_the_clear_ends_every_record(self):
         world = World().old_figures()
         run = runner(world)
         quarter(world, run, records=True)
         self.assertTrue(live(world))
-        run.run("te_pa_rec_clear = yes", world.firm)
+        run.run("te_pa_clear_firm = yes", world.firm)
         self.assertEqual(live(world), [])
         for o in (world.firm, world.home, world.glob):
             self.assertFalse(any(o.lists.get(n) for n in ("te_pa_rec_list", "te_pa_rec_rows", "te_pa_rec_all",
                                                          "te_pa_rec_walk")), o.name)
         self.assertFalse([k for k in world.firm.vars if re.match(r"te_pa_(found|town|lab)_(rec|n)$", k)])
-        self.assertIn("te_pa_rec_clear = yes",
-                      block_text("common/scripted_effects/te_pa_core_effects.txt", "te_pa_clear_firm"))
 
     def test_the_teardown_keeps_the_records_and_a_lost_list_is_rebuilt(self):
         world = World().old_figures()
         run = runner(world)
         quarter(world, run, records=True)
         recs = live(world)
-        run.run("te_pa_rec_teardown = yes", world.home)
+        run.run("te_pa_teardown = yes", world.home)
         self.assertEqual(live(world), recs, "the teardown ended a record")
         self.assertFalse(world.home.lists.get("te_pa_rec_rows"))
-        self.assertIn("te_pa_rec_teardown = yes",
-                      block_text("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         # a revolution's winner inherits no lists: the firm's and the country's come back at the next sync
         world.firm.lists.pop("te_pa_rec_list", None)
         for h in ("found", "town", "lab"):
@@ -948,7 +945,7 @@ class RecordsTest(unittest.TestCase):
                 world, run = self.migrated()
                 run.visit_dead = visit_dead
                 World.cull(world.firm.vars["te_pa_found_rec"])
-                run.run("te_pa_rec_clear = yes", world.firm)
+                run.run("te_pa_clear_firm = yes", world.firm)
                 self.assertFalse(world.firm.lists.get("te_pa_rec_list"))
                 self.assertEqual(live(world), [])
                 self.assertEqual(run.errors, [])
@@ -981,7 +978,7 @@ class RecordsTest(unittest.TestCase):
             run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
         self.assertEqual(run.calls["te_pa_rec_list_in"], 0, "a sync of a listed record scanned the lists")
         # the rule switched off and on: the rows went, so each sync lists its record again
-        run.run("te_pa_rec_teardown = yes", home)
+        run.run("te_pa_teardown = yes", home)
         self.assertFalse(home.lists.get("te_pa_rec_rows"))
         for h in KINDS:
             run.run(f"te_pa_rec_sync = {{ H = {h} }}", world.firm)
@@ -1146,7 +1143,10 @@ class SeveralRecordsTest(unittest.TestCase):
                 self.assertEqual(firm.get(f"te_pa_{h}_cut"), 1.0)
                 # the next retrenchment starts with every record paid for again, and its first step cuts the weakest
                 # foundation (the firm holds no press): of two, the stage waits for the second; of one, it is reached
-                run.run("te_pa_retrench_begin = yes", world.firm)
+                # the relief turn of a firm whose goal is survival, neither retrenching nor on a relief line
+                firm["te_pa_goal"] = 8.0
+                firm.pop("te_pa_retrench", None)
+                run.run("te_pa_relief_turn = yes", world.firm)
                 self.assertEqual(firm["te_pa_retrench"], 0.0 if h == "found" else 2.0)
                 self.assertNotIn(f"te_pa_{h}_cut", firm)
                 self.assertNotIn("te_pa_rec_cut", own.vars)
@@ -1355,7 +1355,7 @@ class CapsAndSpanTest(unittest.TestCase):
         seen = []
         self.pick_first(world, run, seen)
         run.saved["te_pa_firm"] = world.firm
-        run.run("te_pa_lab_pick_next = yes", world.firm)
+        run.run("te_pa_do_found_lab = yes", world.firm)
         self.assertEqual(seen, [["A"]], "its laboratory's state was not marked for the pick, or not alone")
         self.assertIs(run.saved.get("te_pa_lab_pick"), world.states["B"])
         self.assertFalse([s.name for s in world.states.values() if "te_pa_rec_mine" in s.vars], "a mark was left")
@@ -1363,7 +1363,7 @@ class CapsAndSpanTest(unittest.TestCase):
         world2, run2 = self.sized(0.0605)
         world2.firm.vars.update({"te_pa_seat": world2.states["C"]})
         self.pick_first(world2, run2, [])
-        run2.run("te_pa_lab_pick_next = yes", world2.firm)
+        run2.run("te_pa_do_found_lab = yes", world2.firm)
         self.assertIs(run2.saved.get("te_pa_lab_pick"), world2.states["C"])
 
     def test_the_laboratory_founds_its_record_where_the_pick_names(self):
@@ -1404,7 +1404,7 @@ class CapsAndSpanTest(unittest.TestCase):
                 world, run = self.welfare_firm(share)
                 firm = world.firm.vars
                 (seat_town,) = live(world, "town")
-                run.run("te_pa_town_from_welfare = yes", world.firm)
+                run.run("te_pa_welfare_paid = yes", world.firm)
                 towns = live(world, "town")
                 if founds:
                     self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in towns), ["B", "C"])
@@ -1419,7 +1419,7 @@ class CapsAndSpanTest(unittest.TestCase):
         firm = world.firm.vars
         (seat_town,) = live(world, "town")
         was = firm["te_pa_town"]
-        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_welfare_paid = yes", world.firm)
         self.assertEqual(live(world, "town"), [seat_town], "welfare founded a town while its town had room")
         self.assertEqual(firm["te_pa_town"], was + 5.0)
 
@@ -1430,7 +1430,7 @@ class CapsAndSpanTest(unittest.TestCase):
         (seat_town,) = live(world, "town")
         self.assertEqual(firm["te_pa_town_harsh"], 1.0)
         n = firm["te_pa_town_welfare_n"]
-        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_welfare_paid = yes", world.firm)
         self.assertEqual(live(world, "town"), [seat_town], "welfare founded a town while its town was harsh")
         self.assertEqual(firm["te_pa_town_welfare_n"], n + 1)
 
@@ -1449,7 +1449,7 @@ class CapsAndSpanTest(unittest.TestCase):
         run.saved["te_pa_home"] = world.home
         run.run("te_pa_rec_settle = { H = town }", world.firm)
         self.assertEqual(firm["te_pa_town_n"], 3.0)
-        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_welfare_paid = yes", world.firm)
         run.run("te_pa_rec_sync = { H = town }", world.firm)
         self.assertEqual(other.vars.get("te_pa_rec_welfare_n"), 3.0, "the harsh town nearest mild did not take the year")
         self.assertEqual(third.vars.get("te_pa_rec_welfare_n"), 1.0)
@@ -1459,7 +1459,7 @@ class CapsAndSpanTest(unittest.TestCase):
             for k in ("te_pa_rec_harsh", "te_pa_rec_harsh_q", "te_pa_rec_welfare_n"):
                 rec.vars.pop(k, None)
         run.run("te_pa_rec_settle = { H = town }", world.firm)
-        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_welfare_paid = yes", world.firm)
         run.run("te_pa_rec_sync = { H = town }", world.firm)
         self.assertEqual(self_strength(world, third, "town"), 25.0)
         self.assertEqual(self_strength(world, own, "town"), 60.0)
@@ -1469,7 +1469,7 @@ class CapsAndSpanTest(unittest.TestCase):
         world, run = self.welfare_firm(0.0605)
         (seat_town,) = live(world, "town")
         world.firm.vars["te_pa_arb_paying"] = 1.0
-        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_welfare_paid = yes", world.firm)
         self.assertEqual(live(world, "town"), [seat_town], "arbitration founded a further town")
         # a firm with no town: the first at its seat where no town stands, as before step 3; with the seat taken, none
         for seat_free in (True, False):
@@ -1483,7 +1483,7 @@ class CapsAndSpanTest(unittest.TestCase):
                 if not seat_free:
                     world.states["B"].vars["te_pa_st_town_str"] = 50.0
                 firm["te_pa_arb_paying"] = 1.0
-                run.run("te_pa_town_from_welfare = yes", world.firm)
+                run.run("te_pa_welfare_paid = yes", world.firm)
                 self.assertEqual([r.vars["te_pa_rec_state"].name for r in live(world, "town")],
                                  ["B"] if seat_free else [])
 
@@ -1678,7 +1678,7 @@ class FoundingKeepsTest(unittest.TestCase):
     def test_welfare(self):
         c = CapsAndSpanTest()
         world, run = c.welfare_firm(0.0605)
-        self.founds_beside(world, run, "town", "te_pa_town_from_welfare = yes", "C")
+        self.founds_beside(world, run, "town", "te_pa_welfare_paid = yes", "C")
 
     def test_strikebreaking(self):
         # its town at B, its seat A free: a harsh town founded at the seat (O2: strikebreaking's town stays there)
@@ -1693,11 +1693,20 @@ class FoundingKeepsTest(unittest.TestCase):
         c, world, run = self.firm()
         world.firm.vars["te_pa_lab_ceil"] = world.firm.vars["te_pa_lab"]
         c.pick_first(world, run, [])
-        self.hold(run, te_pa_wait_over=True, te_pa_dv_can_concession=False)
-        self.founds_beside(world, run, "lab", "te_pa_do_diversify = yes", "B")
+        self.hold(run, te_pa_wait_over=True, te_pa_dv_can_concession=False, te_pa_can_diversify=True)
+        # the turn's diversifying, written into te_pa_act: its branch run alone
+        act = block_text("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
+        at = act.rindex("if = {", 0, act.index("limit = { te_pa_can_diversify = yes }"))
+        depth, end = 0, at
+        while True:
+            depth += {"{": 1, "}": -1}.get(act[end], 0)
+            end += 1
+            if depth == 0 and act[end - 1] == "}":
+                break
+        self.founds_beside(world, run, "lab", act[at:end], "B")
 
     def test_the_three_requests(self):
-        for h, do, where in (("town", "te_pa_hr_town_req = yes", "C"), ("found", "te_pa_hr_do_hfound = yes", "C"),
+        for h, do, where in (("town", "te_pa_hr_do_htown = yes", "C"), ("found", "te_pa_hr_do_hfound = yes", "C"),
                              ("lab", "te_pa_hr_do_hlab = yes", "B")):
             with self.subTest(request=do):
                 c, world, run = self.firm()
@@ -1834,7 +1843,7 @@ class TwoAtOnceTest(unittest.TestCase):
                                   ("common/scripted_triggers/te_pa_trust_triggers.txt",
                                    "te_pa_can_endow_but_money", ["found"]),
                                   ("common/scripted_effects/te_pa_workforce_effects.txt",
-                                   "te_pa_town_from_welfare", ["town"]),
+                                   "te_pa_welfare_paid", ["town"]),
                                   ("common/scripted_triggers/te_pa_trust_triggers.txt",
                                    "te_pa_dv_built", ["found", "lab", "town"])):
             with self.subTest(reader=name):
@@ -1897,25 +1906,25 @@ class TwoAtOnceTest(unittest.TestCase):
         world, run, second = self.welfare_two()
         firm = world.firm.vars
         self.assertEqual((firm["te_pa_town_n"], firm["te_pa_rec_town_open"]), (2.0, 1.0))
-        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_welfare_paid = yes", world.firm)
         towns = live(world, "town")
         self.assertEqual(sorted(r.vars["te_pa_rec_state"].name for r in towns), ["A", "B", "C"],
                          "welfare founded no further town beside one building")
         # the new town's first quarter writes its ceiling: two of three are open, so the year grows a town held
         (new,) = [r for r in towns if r.vars["te_pa_rec_state"] is world.states["C"]]
         new.vars["te_pa_rec_ceil"] = 50.0
-        grown, founded = run.calls["te_pa_town_grow_welfare"], run.calls["te_pa_town_found_at"]
-        run.run("te_pa_town_from_welfare = yes", world.firm)
+        grown, founded = run.calls["te_pa_rec_load_welfare"], run.calls["te_pa_town_found_at"]
+        run.run("te_pa_welfare_paid = yes", world.firm)
         self.assertEqual(firm["te_pa_rec_town_open"], 2.0)
         self.assertEqual(len(live(world, "town")), 3, "welfare founded a town while two were building")
-        self.assertEqual((run.calls["te_pa_town_grow_welfare"] - grown, run.calls["te_pa_town_found_at"] - founded),
+        self.assertEqual((run.calls["te_pa_rec_load_welfare"] - grown, run.calls["te_pa_town_found_at"] - founded),
                          (1, 0))
 
     def test_welfares_year_still_goes_to_a_harsh_town_first(self):
         # two towns, both full, one harsh: none is open, but the year softens the harsh town and founds nothing
         world, run, second = self.welfare_two(harsh=True)
         self.assertEqual(world.firm.vars["te_pa_rec_town_open"], 0.0)
-        run.run("te_pa_town_from_welfare = yes", world.firm)
+        run.run("te_pa_welfare_paid = yes", world.firm)
         run.run("te_pa_rec_sync = { H = town }", world.firm)
         self.assertEqual(len(live(world, "town")), 2, "welfare founded a town while one was harsh")
         self.assertEqual(second.vars.get("te_pa_rec_welfare_n"), 3.0, "the harsh town did not take the year")
@@ -1962,7 +1971,7 @@ class SeveralShownTest(unittest.TestCase):
 
     def test_the_map_marks_every_laboratory(self):
         world, run, own, other = SeveralRecordsTest.two("lab", 60.0, 20.0)
-        run.run("te_pa_cn_map_marks = yes", world.firm)
+        run.run("te_pa_abroad_firm_quarter = yes", world.firm)
         marked = [s for s in world.states.values() if "te_pa_st_lab" in s.vars]
         self.assertEqual(len(marked), 2, "both laboratories' states")
         self.assertIn(other.vars["te_pa_rec_state"], marked)
@@ -1975,7 +1984,6 @@ class SeveralShownTest(unittest.TestCase):
         self.assertEqual(run.value("te_pa_row_lab_research", other), 0.6)
 
 
-GUI = "gui/te_pa_widgets.gui"
 SC_READ = re.compile(r"ScriptContainer\.(?:GetVariableValue|HasVariable|MakeScope\.Var)\(\s*'(\w+)'\s*\)")
 SC_VALUE = re.compile(r"ScriptContainer\.MakeScope\.ScriptValue\(\s*'(\w+)'\s*\)")
 SGUI = re.compile(r"GetScriptedGui\(\s*'(\w+)'\s*\)")
@@ -2014,7 +2022,7 @@ class RecordRowsReadTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.gui = src(GUI).read_text(encoding="utf-8-sig")
+        cls.gui = pa_gui(src("gui").parent)
         cls.gui_all = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted(src("gui").glob("te_*.gui")))
         cls.loc = {}
         for path in sorted(src("localization/english").rglob("*_l_english.yml")):

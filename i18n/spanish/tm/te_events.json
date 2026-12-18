@@ -12915,6 +12915,10 @@
   "en": "Its historical name, $gm_name_landmark_evt$",
   "es": "Su nombre histórico, $gm_name_landmark_evt$"
  },
+ "monument_events.25.ruler": {
+  "en": "[SCOPE.sCharacter('gm_name_ruler_now').GetFirstNameNoFormatting]'s [SCOPE.sState('monument_state').GetCustom('gm_form_name')]",
+  "es": "[SCOPE.sState('monument_state').GetCustom('gm_form_name')] de [SCOPE.sCharacter('gm_name_ruler_now').GetFirstNameNoFormatting]"
+ },
  "monument_events.25.state": {
   "en": "The [SCOPE.sState('monument_state').GetNameNoFormatting] [SCOPE.sState('monument_state').GetCustom('gm_form_name')]",
   "es": "[SCOPE.sState('monument_state').GetCustom('gm_form_name')] de [SCOPE.sState('monument_state').GetNameNoFormatting]"
@@ -22571,6 +22575,106 @@
   "en": "Our Bloc Leaves Us to Our Creditors",
   "es": "Nuestro bloque nos deja a merced de nuestros acreedores"
  },
+ "te_crim.1.a": {
+  "en": "Put more police on the streets.",
+  "es": "Poner más policías en las calles."
+ },
+ "te_crim.1.a_tt": {
+  "en": "The criminal network's Heat falls by [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_heat')|0].",
+  "es": "La Violencia de la red criminal baja en [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_heat')|0]."
+ },
+ "te_crim.1.b": {
+  "en": "Let them fight it out.",
+  "es": "Dejar que se arreglen entre ellos."
+ },
+ "te_crim.1.b_tt": {
+  "en": "The criminal network loses [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_stand')|0] Standing and [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_loss_pct')|0]% of its Rackets.",
+  "es": "La red criminal pierde [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_stand')|0] de Reputación y el [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_loss_pct')|0]% de sus Extorsiones."
+ },
+ "te_crim.1.d": {
+  "en": "The raid broke the criminal network in [SCOPE.sState('te_crim_ev_seat').GetName]. Its bosses are in the cells or in hiding, and the men who worked under them are already fighting over what it held. A shopkeeper who paid one gang now finds three at his door, and pays all three. The police chief asks for more men on the streets until it settles.",
+  "es": "La redada hundió la red criminal en [SCOPE.sState('te_crim_ev_seat').GetName]. Sus jefes están en las celdas o escondidos, y los hombres que trabajaban a sus órdenes ya se disputan lo que controlaba. El tendero que pagaba a una banda ahora encuentra a tres en su puerta, y paga a las tres. El jefe de policía pide más hombres en las calles hasta que todo se calme."
+ },
+ "te_crim.1.f": {
+  "en": "\\\"Nobody is in charge down there now, and that is worse.\\\"",
+  "es": "«Ahora no manda nadie ahí abajo, y eso es peor.»"
+ },
+ "te_crim.1.t": {
+  "en": "Power Vacuum",
+  "es": "Vacío de poder"
+ },
+ "te_crim.2.a": {
+  "en": "Put the officials on trial.",
+  "es": "Llevar a los funcionarios a juicio."
+ },
+ "te_crim.2.a_tt": {
+  "en": "The criminal network loses [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_ring_loss_pct')|0]% of its Bought Officials.",
+  "es": "La red criminal pierde el [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_ring_loss_pct')|0]% de sus Funcionarios comprados."
+ },
+ "te_crim.2.b": {
+  "en": "Lock the report away.",
+  "es": "Guardar el informe bajo llave."
+ },
+ "te_crim.2.b_tt": {
+  "en": "Its Bought Officials are hidden again, and the search for them starts over. The criminal network gains [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_burial_conn')|0] Connections.",
+  "es": "Sus Funcionarios comprados vuelven a quedar ocultos, y la búsqueda empieza de cero. La red criminal gana [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_burial_conn')|0] de Contactos."
+ },
+ "te_crim.2.d": {
+  "en": "Our investigators have finished their report. It names clerks, customs men and police officers who have taken the criminal network's money for years, and two of them sit in ministries. The papers have heard of it but not yet read it. The ministers named in it would rather they never did.",
+  "es": "Nuestros investigadores han terminado su informe. Nombra a escribientes, aduaneros y policías que llevan años cobrando dinero de la red criminal, y dos de ellos trabajan en ministerios. La prensa ha oído hablar del asunto, pero aún no lo ha leído. A los ministros que figuran en él les gustaría que nunca lo hiciera."
+ },
+ "te_crim.2.f": {
+  "en": "\\\"Every name on this list was vouched for by someone in this room.\\\"",
+  "es": "«Todos los nombres de esta lista contaron con el aval de alguien de esta sala.»"
+ },
+ "te_crim.2.t": {
+  "en": "The Ring Exposed",
+  "es": "La trama al descubierto"
+ },
+ "te_crim.3.a": {
+  "en": "Reopen the case under armed guard.",
+  "es": "Reabrir el caso bajo custodia armada."
+ },
+ "te_crim.3.a_tt": {
+  "en": "A new Task Force opens against the criminal network.",
+  "es": "Se abre un nuevo grupo operativo contra la red criminal."
+ },
+ "te_crim.3.b": {
+  "en": "Let the case rest.",
+  "es": "Dejar que el caso descanse."
+ },
+ "te_crim.3.d": {
+  "en": "The judge hearing the case against the criminal network was shot on the steps of the courthouse this morning. The task force's witnesses have stopped answering their doors, and its files are with a court that now has no one willing to sit. The network has made its point, and everyone in the profession has heard it.",
+  "es": "Esta mañana mataron a tiros, en las escalinatas del juzgado, al juez que instruía la causa contra la red criminal. Los testigos del grupo operativo han dejado de abrir la puerta, y sus expedientes están en un tribunal en el que ya nadie quiere sentarse. La red ha dejado clara su postura, y todos en el oficio lo han oído."
+ },
+ "te_crim.3.f": {
+  "en": "\\\"He knew what they would do. He sat anyway.\\\"",
+  "es": "«Sabía lo que harían. Se sentó de todos modos.»"
+ },
+ "te_crim.3.t": {
+  "en": "A Judge Killed",
+  "es": "Asesinan a un juez"
+ },
+ "te_crim.4.a": {
+  "en": "Make the truce permanent. The quiet is worth it.",
+  "es": "Hacer permanente la tregua. La calma merece la pena."
+ },
+ "te_crim.4.b": {
+  "en": "The state does not sign treaties with gangs.",
+  "es": "El Estado no firma tratados con bandas."
+ },
+ "te_crim.4.d": {
+  "en": "The men who keep the peace in the network's streets have sent word through the usual go-betweens. The truce has held, they say, and the government has gained from it as much as they have. Now they want it to hold for good: no more talk of revoking it whenever a new minister wants headlines. If the government will not promise that, they can't promise the quiet either.",
+  "es": "Los hombres que mantienen la paz en las calles de la red han enviado recado a través de los intermediarios de siempre. La tregua se ha mantenido, dicen, y el gobierno ha ganado con ella tanto como ellos. Ahora quieren que se mantenga para siempre: nada de hablar de revocarla cada vez que un ministro nuevo quiera titulares. Si el gobierno no lo promete, ellos tampoco pueden prometer la calma."
+ },
+ "te_crim.4.f": {
+  "en": "\\\"Tell the minister we are reasonable men. Tell the minister also that we have long memories.\\\"",
+  "es": "«Dígale al ministro que somos hombres razonables. Dígale también que tenemos buena memoria.»"
+ },
+ "te_crim.4.t": {
+  "en": "A Truce for Good",
+  "es": "Una tregua definitiva"
+ },
  "te_culture_merge.1.a": {
   "en": "One people, at last.",
   "es": "Un solo pueblo, por fin."
@@ -22618,6 +22722,14 @@
  "te_culture_merge.3.d_primary": {
   "en": "In the merge [SCOPE.sCountry('te_cm_ev_starter').GetName] began, [SCOPE.sCulture('te_cm_ev_result').GetName] has reached [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] of the [SCOPE.sCulture('te_cm_ev_own_part').GetName] homeland, and every remaining [SCOPE.sCulture('te_cm_ev_own_part').GetName] pop, in our country as in every other, has switched to [SCOPE.sCulture('te_cm_ev_result').GetName]. Those lands are a [SCOPE.sCulture('te_cm_ev_result').GetName] homeland now as well. [SCOPE.sCulture('te_cm_ev_own_part').GetName] is one of our primary cultures, so [SCOPE.sCulture('te_cm_ev_result').GetName] is one of ours from now on too.",
   "es": "En la fusión que empezó [SCOPE.sCountry('te_cm_ev_starter').GetName], [SCOPE.sCulture('te_cm_ev_result').GetName] ha alcanzado [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] de la tierra natal de [SCOPE.sCulture('te_cm_ev_own_part').GetName], y todos los colectivos restantes de cultura [SCOPE.sCulture('te_cm_ev_own_part').GetName], en nuestro país como en todos los demás, han pasado a [SCOPE.sCulture('te_cm_ev_result').GetName]. Esas tierras son ahora también tierra natal de [SCOPE.sCulture('te_cm_ev_result').GetName]. [SCOPE.sCulture('te_cm_ev_own_part').GetName] es una de nuestras culturas primarias, así que [SCOPE.sCulture('te_cm_ev_result').GetName] será también una de las nuestras de ahora en adelante."
+ },
+ "te_culture_merge.3.d_primary_unnamed": {
+  "en": "[SCOPE.sCulture('te_cm_ev_result').GetName] has reached [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] of the [SCOPE.sCulture('te_cm_ev_own_part').GetName] homeland, and every remaining [SCOPE.sCulture('te_cm_ev_own_part').GetName] pop, in our country as in every other, has switched to [SCOPE.sCulture('te_cm_ev_result').GetName]. Those lands are a [SCOPE.sCulture('te_cm_ev_result').GetName] homeland now as well. [SCOPE.sCulture('te_cm_ev_own_part').GetName] is one of our primary cultures, so [SCOPE.sCulture('te_cm_ev_result').GetName] is one of ours from now on too.",
+  "es": "[SCOPE.sCulture('te_cm_ev_result').GetName] ha alcanzado el [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] de la patria de [SCOPE.sCulture('te_cm_ev_own_part').GetName], y todo colectivo restante de cultura [SCOPE.sCulture('te_cm_ev_own_part').GetName], tanto en nuestro país como en los demás, ha pasado a la cultura [SCOPE.sCulture('te_cm_ev_result').GetName]. Esas tierras son ahora también patria de [SCOPE.sCulture('te_cm_ev_result').GetName]. La cultura [SCOPE.sCulture('te_cm_ev_own_part').GetName] es una de nuestras culturas principales, así que a partir de ahora la cultura [SCOPE.sCulture('te_cm_ev_result').GetName] también lo es."
+ },
+ "te_culture_merge.3.d_unnamed": {
+  "en": "[SCOPE.sCulture('te_cm_ev_result').GetName] has reached [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] of the [SCOPE.sCulture('te_cm_ev_own_part').GetName] homeland, and every remaining [SCOPE.sCulture('te_cm_ev_own_part').GetName] pop, in our country as in every other, has switched to [SCOPE.sCulture('te_cm_ev_result').GetName]. The [SCOPE.sCulture('te_cm_ev_own_part').GetName] homeland states we hold are a [SCOPE.sCulture('te_cm_ev_result').GetName] homeland now as well.",
+  "es": "[SCOPE.sCulture('te_cm_ev_result').GetName] ha alcanzado el [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] de la patria de [SCOPE.sCulture('te_cm_ev_own_part').GetName], y todo colectivo restante de cultura [SCOPE.sCulture('te_cm_ev_own_part').GetName], tanto en nuestro país como en los demás, ha pasado a la cultura [SCOPE.sCulture('te_cm_ev_result').GetName]. Los estados que poseemos en la patria de [SCOPE.sCulture('te_cm_ev_own_part').GetName] son ahora también patria de [SCOPE.sCulture('te_cm_ev_result').GetName]."
  },
  "te_culture_merge.3.f": {
   "en": "Instructions from the office that keeps the population register, sent to its officials once the [SCOPE.sCulture('te_cm_ev_own_part').GetName] people had become [SCOPE.sCulture('te_cm_ev_result').GetName]:\\n\\nWhere a household gives its people as [SCOPE.sCulture('te_cm_ev_own_part').GetName], write [SCOPE.sCulture('te_cm_ev_result').GetName]. Everyone who was [SCOPE.sCulture('te_cm_ev_own_part').GetName] counts as [SCOPE.sCulture('te_cm_ev_result').GetName] now, here and in every other country, and our figures must agree with theirs.\\nDo not alter the earlier registers. They were correct when they were taken, and anyone comparing the years will need them as they stood.\\nWhere the members of one household give different answers, write down each answer as it was given. The office will reconcile them, and officials at the door are not to argue with anyone.\\nUntil the new forms arrive, strike out the [SCOPE.sCulture('te_cm_ev_own_part').GetName] line on the old ones by hand and write [SCOPE.sCulture('te_cm_ev_result').GetName] beside it, so that no form is wasted.",
@@ -23606,6 +23718,10 @@
  "te_debug_gw.1.n": {
   "en": "Run a year of the aerosol mask now (twelve monthly steps)",
   "es": "Ejecutar ahora un año de la máscara de aerosoles (doce pasos mensuales)"
+ },
+ "te_debug_gw.1.o": {
+  "en": "Log your Climate Dislocation to debug.log (search GW_DISLOCATION), then adapt every country to today's climate",
+  "es": "Registrar tu Dislocación climática en debug.log (busca GW_DISLOCATION) y adaptar luego todos los países al clima de hoy"
  },
  "te_debug_gw.1.t": {
   "en": "Climate Test Console",
@@ -25760,12 +25876,12 @@
   "es": "Concederla. El negocio ya es suyo en todo menos en la ley."
  },
  "te_pa.1.b": {
-  "en": "We will neither grant it nor forbid what they do now.",
-  "es": "No la concederemos ni prohibiremos lo que hacen ahora."
+  "en": "Not now. The cartel goes on as it is.",
+  "es": "Ahora no. El cártel sigue como está."
  },
  "te_pa.1.c": {
-  "en": "Refuse. No company holds a trade by right.",
-  "es": "Rechazarla. Ninguna compañía posee un negocio por derecho."
+  "en": "No. No company holds a trade by right.",
+  "es": "No. Ninguna compañía posee un negocio por derecho."
  },
  "te_pa.1.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government for a monopoly charter. Its cartel already holds back supply in its trade and sets the price. A charter would make the cartel lawful and permanent, and give the company alone the right to build in its main line of business. Shopkeepers and small manufacturers, who pay the cartel's prices, have written to oppose it.",
@@ -25788,8 +25904,8 @@
   "es": "Veremos a la compañía superar esta situación."
  },
  "te_pa.100.b": {
-  "en": "We will neither rescue it nor stand in its way.",
-  "es": "No la rescataremos ni nos interpondremos en su camino."
+  "en": "Not now. We will neither rescue it nor stand in its way.",
+  "es": "Ahora no. No la rescataremos ni nos interpondremos en su camino."
  },
  "te_pa.100.c": {
   "en": "Let it fail. Its debts are not the public's.",
@@ -25892,16 +26008,16 @@
   "es": "Ordenarles que se vayan. No vale la pena el problema."
  },
  "te_pa.140.d_country": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to protect its concession in [SCOPE.sState('te_pa_mv_target').GetName], under the government of [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. Its people there face unrest, a hostile government or a threat of expulsion. If we back it, we raise our Involvement in the region and guarantee the concession, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] will resent it. If we forbid it, the firm is to leave, though it may not obey.",
-  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] nos ha pedido que protejamos su concesión en [SCOPE.sState('te_pa_mv_target').GetName], bajo el gobierno de [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. Su gente allí se enfrenta a disturbios, a un gobierno hostil o a una amenaza de expulsión. Si la respaldamos, aumentamos nuestra Implicación en la región y garantizamos la concesión, y [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] lo resentirá. Si lo prohibimos, la empresa debe marcharse, aunque puede que no obedezca."
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to protect its concession in [SCOPE.sState('te_pa_mv_target').GetName], under the government of [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. If we back the firm, our Involvement in the region rises by [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_inv')|0] at once, and our relations with [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] fall by [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_relations_size')|0]. While our pledge holds, the concession's Trouble is [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0] lower. Backing the firm is also a pledge: we must win it a $corporate_concessions$ treaty within [GetPlayer.MakeScope.ScriptValue('te_pa_gp_treaty_years')|0] years. If the concession is lost first, or no treaty comes in time, we must move against the country responsible or break our word. If we forbid it, the firm is to leave, though it may not obey.",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] nos ha pedido que protejamos su concesión en [SCOPE.sState('te_pa_mv_target').GetName], bajo el gobierno de [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]. Si respaldamos a la empresa, nuestra Implicación en la región aumenta de inmediato en [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_inv')|0], y nuestras relaciones con [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] caen en [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_relations_size')|0]. Mientras se mantenga nuestro compromiso, los Problemas de la concesión se reducen en [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]. Respaldar a la empresa también es un compromiso: debemos conseguirle un tratado de $corporate_concessions$ en un plazo de [GetPlayer.MakeScope.ScriptValue('te_pa_gp_treaty_years')|0] años. Si antes se pierde la concesión, o no llega ningún tratado a tiempo, debemos actuar contra el país responsable o faltar a nuestra palabra. Si lo prohibimos, la empresa debe marcharse, aunque puede que no obedezca."
  },
  "te_pa.140.d_frontier": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to protect its trading post at [SCOPE.sState('te_pa_mv_target').GetName], on the frontier, from the people who hold that land. If we back it, we raise our Involvement in the region, stake our claim to the land around the post and take colonization rights over the people who hold it, as if we had beaten them in war: a colony of ours there grows faster, and for ten years neither they nor we may make war on the other. If we forbid it, the firm is to leave, though it may not obey.",
   "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] nos ha pedido que protejamos su puesto comercial en [SCOPE.sState('te_pa_mv_target').GetName], en la frontera, de la gente que ocupa esa tierra. Si lo respaldamos, aumentamos nuestra Implicación en la región, reclamamos la tierra que rodea el puesto y obtenemos derechos de colonización sobre quienes la ocupan, como si los hubiéramos derrotado en una guerra: una colonia nuestra allí crece más deprisa, y durante diez años ni ellos ni nosotros podemos hacernos la guerra. Si lo prohibimos, la empresa debe marcharse, aunque puede que no obedezca."
  },
  "te_pa.140.d_lost": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] asks us to act over its concession in [SCOPE.sState('te_pa_mv_target').GetName], which the government there has already taken from it. If we back the firm now, we take the loss as ours to redress: within two years we move against [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], in a play or at war, or our word is broken.",
-  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] nos pide que actuemos por su concesión en [SCOPE.sState('te_pa_mv_target').GetName], que el gobierno de allí ya le ha arrebatado. Si respaldamos ahora a la empresa, asumimos la pérdida como nuestra y nos comprometemos a repararla: en dos años actuamos contra [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], mediante una jugada o en guerra, o nuestra palabra queda rota."
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] asks us to act over its concession in [SCOPE.sState('te_pa_mv_target').GetName], which the government there has already taken from it. If we back the firm, we pledge to move against [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] within [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] months, by war or by a diplomatic play we lead, or our word is broken. A $corporate_concessions$ treaty with [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] that names the firm would also keep the pledge.",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] nos pide que actuemos por su concesión en [SCOPE.sState('te_pa_mv_target').GetName], que el gobierno de allí ya le ha arrebatado. Si respaldamos a la empresa, nos comprometemos a actuar contra [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] en un plazo de [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] meses, mediante una guerra o una jugada diplomática que lideremos, o nuestra palabra queda rota. Un tratado de $corporate_concessions$ con [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] que nombre a la empresa también cumpliría el compromiso."
  },
  "te_pa.140.e": {
   "en": "As our standing policy has it.",
@@ -25988,32 +26104,68 @@
   "es": "Presentarles ahora nuestra reclamación."
  },
  "te_pa.143.a.tt": {
-  "en": "We start a play against [SCOPE.sCountry('te_pa_rd_host_now').GetName] now, and the infamy we earn is halved for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! years.",
-  "es": "Iniciamos ahora una jugada contra [SCOPE.sCountry('te_pa_rd_host_now').GetName], y la infamia que ganamos se reduce a la mitad durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! años."
+  "en": "We open a diplomatic play against [SCOPE.sCountry('te_pa_gp_other_now').GetName] now. The play demands a $corporate_concessions$ article that names the company. The infamy of that demand is halved.",
+  "es": "Abrimos ahora una jugada diplomática contra [SCOPE.sCountry('te_pa_gp_other_now').GetName]. La jugada exige un artículo de $corporate_concessions$ que nombre a la compañía. La infamia de esa demanda se reduce a la mitad."
+ },
+ "te_pa.143.a.tt_hum": {
+  "en": "We open a diplomatic play to humiliate [SCOPE.sCountry('te_pa_gp_other_now').GetName] now. For #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! years, our infamy generation is halved.",
+  "es": "Abrimos ahora una jugada diplomática para humillar a [SCOPE.sCountry('te_pa_gp_other_now').GetName]. Durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_play_years')|0]#! años, nuestra generación de infamia se reduce a la mitad."
  },
  "te_pa.143.b": {
   "en": "We will choose our moment.",
   "es": "Elegiremos nuestro momento."
  },
  "te_pa.143.b.tt": {
-  "en": "Nothing yet. If we are not at war with [SCOPE.sCountry('te_pa_rd_host_now').GetName] or leading a play against it in time, the pledge is broken.",
-  "es": "Por ahora, nada. Si no estamos en guerra con [SCOPE.sCountry('te_pa_rd_host_now').GetName] ni lideramos una jugada contra él a tiempo, el compromiso queda roto."
+  "en": "We wait for now. If we are neither at war with [SCOPE.sCountry('te_pa_gp_other_now').GetName] nor leading a diplomatic play against it within #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0]#! months, the pledge is broken. The pledge's entry in the Journal can open the play later.",
+  "es": "Por ahora esperamos. Si en un plazo de #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0]#! meses no estamos en guerra con [SCOPE.sCountry('te_pa_gp_other_now').GetName] ni lideramos una jugada diplomática contra ese país, el compromiso queda roto. La entrada del compromiso en el diario puede abrir la jugada más adelante."
  },
  "te_pa.143.c": {
   "en": "Let it pass. We cannot fight for every office.",
   "es": "Dejarlo pasar. No podemos luchar por cada oficina."
  },
  "te_pa.143.c.tt": {
-  "en": "The pledge is broken now: our prestige suffers for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! years, every firm's Boldness rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_swing_broken')|0]#!, and every firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Connections.",
-  "es": "El compromiso queda roto ahora: nuestro prestigio se resiente durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! años, la Audacia de todas las empresas aumenta en #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_swing_broken')|0]#!, y todas las empresas pierden #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Contactos."
+  "en": "The pledge is broken now. As a result:\\n• Our prestige is lower for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! years.\\n• Every firm's Boldness rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_swing_broken')|0]#!.\\n• Every firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Connections.\\n• The company's Favor falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!.",
+  "es": "El compromiso queda roto ahora. Como resultado:\\n• Nuestro prestigio es menor durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! años.\\n• La Audacia de todas las empresas aumenta en #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_swing_broken')|0]#!.\\n• Todas las empresas pierden #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Contactos.\\n• El Favor de la compañía cae en #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_broken')|0]#!."
  },
- "te_pa.143.d": {
-  "en": "We pledged to protect the concession of [SCOPE.sCompany('te_pa_rd_firm_now').GetName] in [SCOPE.sState('te_pa_rd_state_now').GetName], and [SCOPE.sCountry('te_pa_rd_host_now').GetName] has taken it. We can press a play against [SCOPE.sCountry('te_pa_rd_host_now').GetName] now, for investment rights, an open market or a protectorate, at reduced infamy. If we are not at war with it or leading a play against it within #v [GetPlayer.MakeScope.ScriptValue('te_pa_rd_months_left')|0]#! months, our word is broken.",
-  "es": "Nos comprometimos a proteger la concesión de [SCOPE.sCompany('te_pa_rd_firm_now').GetName] en [SCOPE.sState('te_pa_rd_state_now').GetName], y [SCOPE.sCountry('te_pa_rd_host_now').GetName] se la ha arrebatado. Ahora podemos presionar con una jugada contra [SCOPE.sCountry('te_pa_rd_host_now').GetName], por derechos de inversión, un mercado abierto o un protectorado, con infamia reducida. Si no estamos en guerra con él ni lideramos una jugada contra él en #v [GetPlayer.MakeScope.ScriptValue('te_pa_rd_months_left')|0]#! meses, nuestra palabra queda rota."
+ "te_pa.143.d_deadline": {
+  "en": "We pledged [SCOPE.sCompany('te_pa_gp_firm_now').GetName] a $corporate_concessions$ treaty from [SCOPE.sCountry('te_pa_gp_other_now').GetName] for its concession in [SCOPE.sState('te_pa_gp_st_now').GetName], and the time we gave ourselves has run out without one. We now have [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] months to move against [SCOPE.sCountry('te_pa_gp_other_now').GetName], by war or by a diplomatic play we lead, or our word is broken. A treaty signed meanwhile would still keep the pledge. The pledge's entry in the Journal counts the months.",
+  "es": "Nos comprometimos con [SCOPE.sCompany('te_pa_gp_firm_now').GetName] a obtener de [SCOPE.sCountry('te_pa_gp_other_now').GetName] un tratado de $corporate_concessions$ para su concesión en [SCOPE.sState('te_pa_gp_st_now').GetName], y el plazo que nos dimos ha expirado sin tratado. Ahora tenemos [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] meses para actuar contra [SCOPE.sCountry('te_pa_gp_other_now').GetName], mediante una guerra o una jugada diplomática que lideremos, o nuestra palabra queda rota. Un tratado firmado entretanto seguiría cumpliendo el compromiso. La entrada del compromiso en el diario lleva la cuenta de los meses."
  },
- "te_pa.143.f": {
-  "en": "From the consul at [SCOPE.sState('te_pa_rd_state_now').GetName], by telegram. Company offices closed by order of the governor this morning. Staff confined to the compound, archives sealed. Local officials refer all questions to their capital. Company manager asks whether the guarantee stands. Awaiting instructions.",
-  "es": "Del cónsul en [SCOPE.sState('te_pa_rd_state_now').GetName], por telegrama. Oficinas de la compañía cerradas por orden del gobernador esta mañana. Personal confinado en el recinto, archivos sellados. Las autoridades locales remiten todas las preguntas a su capital. El director de la compañía pregunta si la garantía sigue en pie. Espero instrucciones."
+ "te_pa.143.d_driven": {
+  "en": "A [SCOPE.sCountry('te_pa_gp_other_now').GetAdjective] company has outbid and undersold [SCOPE.sCompany('te_pa_gp_firm_now').GetName] in [SCOPE.sState('te_pa_gp_st_now').GetName] until it gave up its concession there, which we pledged to protect. We now have [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] months to move against [SCOPE.sCountry('te_pa_gp_other_now').GetName], by war or by a diplomatic play we lead, or our word is broken. A $corporate_concessions$ treaty that names the company would still keep the pledge. The pledge's entry in the Journal counts the months.",
+  "es": "Un competidor [SCOPE.sCountry('te_pa_gp_other_now').GetAdjective] ha pujado más alto y vendido más barato que [SCOPE.sCompany('te_pa_gp_firm_now').GetName] en [SCOPE.sState('te_pa_gp_st_now').GetName] hasta forzar su renuncia a la concesión que tenía allí, y que nos habíamos comprometido a proteger. Ahora tenemos [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] meses para actuar contra [SCOPE.sCountry('te_pa_gp_other_now').GetName], mediante una guerra o una jugada diplomática que lideremos, o nuestra palabra queda rota. Un tratado de $corporate_concessions$ que nombre a la compañía seguiría cumpliendo el compromiso. La entrada del compromiso en el diario lleva la cuenta de los meses."
+ },
+ "te_pa.143.d_expelled": {
+  "en": "[SCOPE.sCountry('te_pa_gp_other_now').GetName] has expelled [SCOPE.sCompany('te_pa_gp_firm_now').GetName] from its concession in [SCOPE.sState('te_pa_gp_st_now').GetName], which we pledged to protect. We now have [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] months to move against [SCOPE.sCountry('te_pa_gp_other_now').GetName], by war or by a diplomatic play we lead, or our word is broken. A $corporate_concessions$ treaty from [SCOPE.sCountry('te_pa_gp_other_now').GetName] that names the company would still keep the pledge. The pledge's entry in the Journal counts the months.",
+  "es": "[SCOPE.sCountry('te_pa_gp_other_now').GetName] ha expulsado a [SCOPE.sCompany('te_pa_gp_firm_now').GetName] de su concesión en [SCOPE.sState('te_pa_gp_st_now').GetName], que nos habíamos comprometido a proteger. Ahora tenemos [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] meses para actuar contra [SCOPE.sCountry('te_pa_gp_other_now').GetName], mediante una guerra o una jugada diplomática que lideremos, o nuestra palabra queda rota. Un tratado de $corporate_concessions$ con [SCOPE.sCountry('te_pa_gp_other_now').GetName] que nombre a la compañía seguiría cumpliendo el compromiso. La entrada del compromiso en el diario lleva la cuenta de los meses."
+ },
+ "te_pa.143.d_expelled_subject": {
+  "en": "[SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] has expelled [SCOPE.sCompany('te_pa_gp_firm_now').GetName] from its concession in [SCOPE.sState('te_pa_gp_st_now').GetName], which we pledged to protect. [SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] is a subject, and [SCOPE.sCountry('te_pa_gp_other_now').GetName] conducts its diplomacy. Our claim therefore lies with [SCOPE.sCountry('te_pa_gp_other_now').GetName]. We now have [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] months to move against [SCOPE.sCountry('te_pa_gp_other_now').GetName], by war or by a diplomatic play we lead, or our word is broken. A $corporate_concessions$ treaty from [SCOPE.sCountry('te_pa_gp_other_now').GetName] that names the company would still keep the pledge. The pledge's entry in the Journal counts the months.",
+  "es": "[SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] ha expulsado a [SCOPE.sCompany('te_pa_gp_firm_now').GetName] de su concesión en [SCOPE.sState('te_pa_gp_st_now').GetName], que nos habíamos comprometido a proteger. [SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] es un súbdito cuya diplomacia dirige [SCOPE.sCountry('te_pa_gp_other_now').GetName]. Por tanto, nuestra reclamación recae sobre [SCOPE.sCountry('te_pa_gp_other_now').GetName]. Ahora tenemos [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] meses para actuar contra [SCOPE.sCountry('te_pa_gp_other_now').GetName], mediante una guerra o una jugada diplomática que lideremos, o nuestra palabra queda rota. Un tratado de $corporate_concessions$ con [SCOPE.sCountry('te_pa_gp_other_now').GetName] que nombre a la compañía seguiría cumpliendo el compromiso. La entrada del compromiso en el diario lleva la cuenta de los meses."
+ },
+ "te_pa.143.d_nationalized": {
+  "en": "[SCOPE.sCountry('te_pa_gp_other_now').GetName] has nationalized the works of [SCOPE.sCompany('te_pa_gp_firm_now').GetName] in [SCOPE.sState('te_pa_gp_st_now').GetName], whose concession we pledged to protect. We now have [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] months to move against [SCOPE.sCountry('te_pa_gp_other_now').GetName], by war or by a diplomatic play we lead, or our word is broken. A $corporate_concessions$ treaty from [SCOPE.sCountry('te_pa_gp_other_now').GetName] that names the company would still keep the pledge. The pledge's entry in the Journal counts the months.",
+  "es": "[SCOPE.sCountry('te_pa_gp_other_now').GetName] ha nacionalizado las instalaciones de [SCOPE.sCompany('te_pa_gp_firm_now').GetName] en [SCOPE.sState('te_pa_gp_st_now').GetName], cuya concesión nos habíamos comprometido a proteger. Ahora tenemos [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] meses para actuar contra [SCOPE.sCountry('te_pa_gp_other_now').GetName], mediante una guerra o una jugada diplomática que lideremos, o nuestra palabra queda rota. Un tratado de $corporate_concessions$ con [SCOPE.sCountry('te_pa_gp_other_now').GetName] que nombre a la compañía seguiría cumpliendo el compromiso. La entrada del compromiso en el diario lleva la cuenta de los meses."
+ },
+ "te_pa.143.d_nationalized_subject": {
+  "en": "[SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] has nationalized the works of [SCOPE.sCompany('te_pa_gp_firm_now').GetName] in [SCOPE.sState('te_pa_gp_st_now').GetName], whose concession we pledged to protect. [SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] is a subject, and [SCOPE.sCountry('te_pa_gp_other_now').GetName] conducts its diplomacy. Our claim therefore lies with [SCOPE.sCountry('te_pa_gp_other_now').GetName]. We now have [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] months to move against [SCOPE.sCountry('te_pa_gp_other_now').GetName], by war or by a diplomatic play we lead, or our word is broken. A $corporate_concessions$ treaty from [SCOPE.sCountry('te_pa_gp_other_now').GetName] that names the company would still keep the pledge. The pledge's entry in the Journal counts the months.",
+  "es": "[SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] ha nacionalizado las instalaciones de [SCOPE.sCompany('te_pa_gp_firm_now').GetName] en [SCOPE.sState('te_pa_gp_st_now').GetName], cuya concesión nos habíamos comprometido a proteger. [SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] es un súbdito cuya diplomacia dirige [SCOPE.sCountry('te_pa_gp_other_now').GetName]. Por tanto, nuestra reclamación recae sobre [SCOPE.sCountry('te_pa_gp_other_now').GetName]. Ahora tenemos [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0] meses para actuar contra [SCOPE.sCountry('te_pa_gp_other_now').GetName], mediante una guerra o una jugada diplomática que lideremos, o nuestra palabra queda rota. Un tratado de $corporate_concessions$ con [SCOPE.sCountry('te_pa_gp_other_now').GetName] que nombre a la compañía seguiría cumpliendo el compromiso. La entrada del compromiso en el diario lleva la cuenta de los meses."
+ },
+ "te_pa.143.f_deadline": {
+  "en": "Points the company's directors put to the ministry once the time promised for the treaty had passed:\\n\\nThe concession in [SCOPE.sState('te_pa_gp_st_now').GetName] still has no treaty behind it. Its government may close the concession at any time and owe the company nothing.\\nThe directors were told the treaty would come before the deadline, and they planned the concession's next works on that promise.\\nThe company's staff there have asked whether they should stay. The directors could not tell them.\\nThe directors ask what the government means to do about [SCOPE.sCountry('te_pa_gp_other_now').GetName].",
+  "es": "Puntos que los directivos de la compañía presentaron al ministerio una vez pasado el plazo prometido para el tratado:\\n\\nLa concesión en [SCOPE.sState('te_pa_gp_st_now').GetName] sigue sin un tratado que la respalde. Su gobierno puede cerrarla en cualquier momento sin deber nada a la compañía.\\nA los directivos se les dijo que el tratado llegaría antes del plazo, y planificaron las próximas obras de la concesión con esa promesa.\\nEl personal de la compañía allí ha preguntado si debe quedarse. Los directivos no supieron qué responderle.\\nLos directivos preguntan qué piensa hacer el gobierno respecto a [SCOPE.sCountry('te_pa_gp_other_now').GetName]."
+ },
+ "te_pa.143.f_driven": {
+  "en": "Remarks heard in [SCOPE.sState('te_pa_gp_st_now').GetName] in the week the company sold up.\\n\\n\\\"They paid us off at the gate, a month's wages each. The [SCOPE.sCountry('te_pa_gp_other_now').GetAdjective] company took on half of us the same afternoon.\\\"\\n\\n\\\"The new people bought the warehouses and the stock at their own price. Nobody else was bidding.\\\"\\n\\n\\\"For a whole season their goods were cheaper than ours could be made for. A company cannot sell at a loss for ever.\\\"\\n\\n\\\"The new firm's agents went round the shops asking what we would buy from them, and at what price.\\\"",
+  "es": "Comentarios oídos en [SCOPE.sState('te_pa_gp_st_now').GetName] la semana en que la compañía lo vendió todo.\\n\\n—Nos pagaron en la puerta: el salario de un mes a cada uno. El consorcio [SCOPE.sCountry('te_pa_gp_other_now').GetAdjective] contrató a la mitad de nosotros esa misma tarde.\\n\\n—Los nuevos compraron los almacenes y las existencias al precio que quisieron. Nadie más pujaba.\\n\\n—Durante toda una temporada sus productos fueron más baratos de lo que costaba fabricar los nuestros. Una compañía no puede vender a pérdida eternamente.\\n\\n—Los agentes de la nueva empresa recorrieron las tiendas preguntando qué les compraríamos y a qué precio."
+ },
+ "te_pa.143.f_expelled": {
+  "en": "The company's manager in [SCOPE.sState('te_pa_gp_st_now').GetName] had the order read to the staff in the yard of the main office. The concession was ended, and every foreign employee was to be gone within the month. Two officials stayed behind to seal the strongroom and the record room. The manager sat at a clerk's desk by the gate and wrote out the wages the company still owed its local staff.",
+  "es": "El gerente de la compañía en [SCOPE.sState('te_pa_gp_st_now').GetName] hizo leer la orden al personal en el patio de la oficina principal. La concesión quedaba anulada, y todos los empleados extranjeros debían marcharse antes de un mes. Dos funcionarios se quedaron para precintar la cámara acorazada y el archivo. El gerente se sentó al escritorio de un oficinista junto a la puerta y anotó los salarios que la compañía aún debía a su personal local."
+ },
+ "te_pa.143.f_nationalized": {
+  "en": "A clerk of the company's office in [SCOPE.sState('te_pa_gp_st_now').GetName], to our consul there:\\n\\n\\\"They came at the start of the day with the decree and a list of the works, and read it out in the yard. Everything on the list belongs to the state now: the buildings, the machines and the stock in the warehouse. Our manager asked about compensation, and the officer said that was a matter for the ministry. They kept the foremen and sent the rest of us home. I have this year's ledgers, because I took them home last night to finish the accounts. Tell me where to send them.\\\"",
+  "es": "Un oficinista de la oficina de la compañía en [SCOPE.sState('te_pa_gp_st_now').GetName], a nuestro cónsul allí:\\n\\n«Llegaron al comenzar la jornada con el decreto y una lista de las instalaciones, y la leyeron en voz alta en el patio. Todo lo que figura en la lista pertenece ahora al Estado: los edificios, las máquinas y las existencias del almacén. Nuestro gerente preguntó por la indemnización, y el oficial dijo que eso era asunto del ministerio. Se quedaron con los capataces y al resto nos mandaron a casa. Tengo los libros de cuentas de este año, porque anoche me los llevé a casa para terminar las cuentas. Dígame adónde enviarlos.»"
  },
  "te_pa.143.t": {
   "en": "A Pledge Falls Due",
@@ -26024,12 +26176,12 @@
   "es": "Atenderla. Conseguiremos los derechos para la compañía."
  },
  "te_pa.160.b": {
-  "en": "We will promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] for now.",
-  "es": "Por ahora no prometeremos nada sobre [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]."
+  "en": "Not now. We promise nothing about [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] yet.",
+  "es": "Ahora no. Aún no prometemos nada sobre [SCOPE.sState('te_pa_mv_target').GetOwner.GetName]."
  },
  "te_pa.160.c": {
-  "en": "Refuse. We do not bargain abroad for one company's sake.",
-  "es": "Rechazarla. No negociamos en el exterior por una sola compañía."
+  "en": "No. We do not bargain abroad for one company's sake.",
+  "es": "No. No negociamos en el exterior por una sola compañía."
  },
  "te_pa.160.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked us to obtain investment rights in [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] so that it can open a concession in [SCOPE.sState('te_pa_mv_target').GetName]. When it asked, we held no legal basis there for one: no investment rights treaty with [SCOPE.sState('te_pa_mv_target').GetOwner.GetName], no $corporate_concessions$ article naming the company, and [SCOPE.sState('te_pa_mv_target').GetOwner.GetName] was not our subject. If we take the petition up, we pledge to hold such a basis within [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rp_years')|0] years.",
@@ -26088,12 +26240,12 @@
   "es": "Atenderla. El tribunal verá el caso."
  },
  "te_pa.2.b": {
-  "en": "We will not act on it for now.",
-  "es": "Por ahora no actuaremos."
+  "en": "Not now. We will not act on it yet.",
+  "es": "Ahora no. Aún no actuaremos."
  },
  "te_pa.2.c": {
-  "en": "Refuse. The courts are not for settling quarrels over prices.",
-  "es": "Rechazarla. Los tribunales no están para zanjar disputas de precios."
+  "en": "No. The courts are not for settling quarrels over prices.",
+  "es": "No. Los tribunales no están para zanjar disputas de precios."
  },
  "te_pa.2.d": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to sue [SCOPE.sCompany('te_pa_mv_target').GetName], whose cartel makes one of the goods [SCOPE.sCompany('te_pa_mv_firm').GetName] uses most and keeps its price high. The petitioners' directors say the cartel breaks the antitrust law, and want a court to break it. If we take the petition up, the suit is brought at once, and it costs us no approval with the cartel's backers.",
@@ -26140,36 +26292,36 @@
   "es": "Atenderla. La compañía ha expuesto bien su caso."
  },
  "te_pa.4.b": {
-  "en": "We will promise nothing for now.",
-  "es": "Por ahora no prometeremos nada."
+  "en": "Not now. We promise nothing yet.",
+  "es": "Ahora no. Aún no prometemos nada."
  },
  "te_pa.4.c": {
-  "en": "Refuse. We will not do this for one company.",
-  "es": "Rechazarla. No haremos esto por una sola compañía."
+  "en": "No. We will not do this for one company.",
+  "es": "No. No haremos esto por una sola compañía."
  },
  "te_pa.4.d_antitrust": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge to begin enacting the law within two years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
-  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Un cártel le vende uno de los bienes que más usa, y la ley antimonopolio en vigor permite el cártel, por lo que ningún tribunal puede ver una demanda contra él. Con la nueva ley sí podría. Si atendemos la petición, nos comprometemos a empezar a promulgar la ley en un plazo de dos años. Ninguna otra empresa ha gastado su influencia a favor o en contra de la petición.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge that the law will be in force within five years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Un cártel le vende uno de los bienes que más usa, y la ley antimonopolio en vigor permite el cártel, por lo que ningún tribunal puede ver una demanda contra él. Con la nueva ley sí podría. Si atendemos la petición, nos comprometemos a que la ley esté en vigor en un plazo de cinco años. Ninguna otra empresa ha gastado su influencia a favor o en contra de la petición.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_antitrust_sides": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge to begin enacting the law within two years. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
-  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Un cártel le vende uno de los bienes que más usa, y la ley antimonopolio en vigor permite el cártel, por lo que ningún tribunal puede ver una demanda contra él. Con la nueva ley sí podría. Si atendemos la petición, nos comprometemos a empezar a promulgar la ley en un plazo de dos años. Otras empresas han tomado partido: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Contactos a favor de la petición y #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! en contra.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge that the law will be in force within five years. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Un cártel le vende uno de los bienes que más usa, y la ley antimonopolio en vigor permite el cártel, por lo que ningún tribunal puede ver una demanda contra él. Con la nueva ley sí podría. Si atendemos la petición, nos comprometemos a que la ley esté en vigor en un plazo de cinco años. Otras empresas han tomado partido: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Contactos a favor de la petición y #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! en contra.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_labor": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
-  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Su trato con sus trabajadores es lo que más preocupa a la compañía este año, y dice que la ley le ayudaría a mantener sus fábricas en marcha. Si atendemos la petición, nos comprometemos a empezar a promulgar la ley en un plazo de dos años, y la compañía ayudará a sacarla adelante. Ninguna otra empresa ha gastado su influencia a favor o en contra de la petición.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge that the law will be in force within five years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Su trato con sus trabajadores es lo que más preocupa a la compañía este año, y dice que la ley le ayudaría a mantener sus fábricas en marcha. Si atendemos la petición, nos comprometemos a que la ley esté en vigor en un plazo de cinco años, y la compañía ayudará a sacarla adelante. Ninguna otra empresa ha gastado su influencia a favor o en contra de la petición.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_labor_sides": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
-  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Su trato con sus trabajadores es lo que más preocupa a la compañía este año, y dice que la ley le ayudaría a mantener sus fábricas en marcha. Si atendemos la petición, nos comprometemos a empezar a promulgar la ley en un plazo de dos años, y la compañía ayudará a sacarla adelante. Otras empresas han tomado partido: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Contactos a favor de la petición y #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! en contra.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge that the law will be in force within five years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Su trato con sus trabajadores es lo que más preocupa a la compañía este año, y dice que la ley le ayudaría a mantener sus fábricas en marcha. Si atendemos la petición, nos comprometemos a que la ley esté en vigor en un plazo de cinco años, y la compañía ayudará a sacarla adelante. Otras empresas han tomado partido: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Contactos a favor de la petición y #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! en contra.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_law": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
-  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], que favorecería a su línea de negocio. Si atendemos la petición, nos comprometemos a empezar a promulgar la ley en un plazo de dos años, y la compañía ayudará a sacarla adelante. Ninguna otra empresa ha gastado su influencia a favor o en contra de la petición.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge that the law will be in force within five years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], que favorecería a su línea de negocio. Si atendemos la petición, nos comprometemos a que la ley esté en vigor en un plazo de cinco años, y la compañía ayudará a sacarla adelante. Ninguna otra empresa ha gastado su influencia a favor o en contra de la petición.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_law_sides": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections have been spent for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
-  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], que favorecería a su línea de negocio. Si atendemos la petición, nos comprometemos a empezar a promulgar la ley en un plazo de dos años, y la compañía ayudará a sacarla adelante. Otras empresas han tomado partido: se han gastado #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Contactos a favor de la petición y #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! en contra.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge that the law will be in force within five years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections have been spent for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "es": "[SCOPE.sCompany('te_pa_mv_firm').GetName] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], que favorecería a su línea de negocio. Si atendemos la petición, nos comprometemos a que la ley esté en vigor en un plazo de cinco años, y la compañía ayudará a sacarla adelante. Otras empresas han tomado partido: se han gastado #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Contactos a favor de la petición y #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! en contra.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_lower": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to lower the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. The company uses [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] in quantity, our market buys it from abroad, and the tariff raises what the company pays. If we take the petition up, the tariff is lowered at once and kept there for five years. No other firm has spent its influence for or against the petition.",
@@ -26199,6 +26351,58 @@
   "en": "Asked to Take Sides",
   "es": "Se nos pide tomar partido"
  },
+ "te_pa.480.a": {
+  "en": "Let it lapse.",
+  "es": "Dejar que caduque."
+ },
+ "te_pa.480.b": {
+  "en": "Enforce it.",
+  "es": "Hacerlo cumplir."
+ },
+ "te_pa.480.d": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] accepted a state monitor on its books in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the monitor in place against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] aceptó que un supervisor estatal revisara sus libros a cambio de nuestra buena voluntad, y ya no tenemos suficiente para seguir pagándola. Podemos mantener al supervisor en su puesto contra la voluntad de la empresa, o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_gold": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to give the state a share with a veto at its board, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the share against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] accedió a dar al Estado una participación con derecho de veto en su consejo, a cambio de nuestra buena voluntad, y ya no tenemos suficiente para seguir pagándola. Podemos conservar la participación contra su voluntad, o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_inj": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] pledged to call no strikes or boycotts, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the injunction in force against its will, or let the agreement lapse.",
+  "es": "[GetPlayer.GetCustom('te_pa_org_name_cn')] se comprometió a no convocar huelgas ni boicots a cambio de nuestra buena voluntad, y ya no nos queda la suficiente para seguir pagándolo. Podemos mantener la orden judicial contra su voluntad o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_ip": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to license its patents to all comers in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the licenses in force against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] accedió a licenciar sus patentes a cualquiera a cambio de nuestra buena voluntad, y ya no tenemos suficiente para seguir pagándola. Podemos mantener las licencias en vigor contra su voluntad, o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_lcd": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to let inspectors watch how it treats its workers, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the decree in force against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] aceptó que unos inspectores vigilaran cómo trata a sus trabajadores a cambio de nuestra buena voluntad, y ya no nos queda la suficiente para seguir pagándolo. Podemos mantener el decreto contra su voluntad o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_neu": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] agreed to stay out of politics, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can hold it to the covenant against its will, or let the agreement lapse.",
+  "es": "[GetPlayer.GetCustom('te_pa_org_name_cn')] aceptó mantenerse al margen de la política a cambio de nuestra buena voluntad, y ya no nos queda la suficiente para seguir pagándolo. Podemos obligarla a cumplir el pacto contra su voluntad o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_org": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] accepted that the police watch it, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep watching it against its will, or let the agreement lapse.",
+  "es": "[GetPlayer.GetCustom('te_pa_org_name_cn')] aceptó la vigilancia policial a cambio de nuestra buena voluntad, y ya no tenemos suficiente para seguir pagándola. Podemos mantener la vigilancia contra su voluntad, o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_scr": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to submit the money it takes abroad to screening, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the screening in force against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] aceptó someter a control el dinero que se lleva al extranjero a cambio de nuestra buena voluntad, y ya no nos queda la suficiente para seguir pagándolo. Podemos mantener el control contra su voluntad o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.d_util": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to let the state set its prices as a public utility, in return for our goodwill and a fair return, and we no longer have enough goodwill to keep paying for it. We can keep the designation in force against its will, or let the agreement lapse.",
+  "es": "[SCOPE.sCompany('te_pa_act_firm').GetName] aceptó que el Estado fijara sus precios como servicio público a cambio de nuestra buena voluntad y de una rentabilidad justa, y ya no nos queda suficiente buena voluntad para seguir pagándolo. Podemos mantener la designación contra su voluntad o dejar que el acuerdo caduque."
+ },
+ "te_pa.480.f": {
+  "en": "\\\"They signed because we were their friends,\\\" the undersecretary said. \\\"We have spent the friendship. Either the arrangement becomes an order, or it ends.\\\"",
+  "es": "—Firmaron porque éramos sus amigos —dijo el subsecretario—. Hemos gastado la amistad. O el acuerdo se convierte en una orden, o se acaba."
+ },
+ "te_pa.480.t": {
+  "en": "An Agreement Comes Due",
+  "es": "Vence un acuerdo"
+ },
  "te_pa.5.a": {
   "en": "The law applies to all, chartered or not.",
   "es": "La ley se aplica a todos, con carta o sin ella."
@@ -26222,6 +26426,26 @@
  "te_pa.5.t": {
   "en": "Charters Under the New Law",
   "es": "Las cartas bajo la nueva ley"
+ },
+ "te_pa.6.a": {
+  "en": "Grant the settlement. The region has earned it.",
+  "es": "Conceder el acuerdo. La región se lo ha ganado."
+ },
+ "te_pa.6.b": {
+  "en": "No government can sign away the treasury of the next.",
+  "es": "Ningún gobierno puede disponer del tesoro del siguiente."
+ },
+ "te_pa.6.d": {
+  "en": "The delegation of the regional bloc seated in [SCOPE.sState('te_rb_ent_seat').GetName] no longer asks for favors. The privileges we have granted the region, its leaders say, are its by right, and the region will now settle its accounts with the capital for good: it wants to keep part of the taxes its states raise, by a settlement no future government can undo. Until it has one, its members in the legislature will vote down any reform the government brings.",
+  "es": "La delegación del bloque regional con sede en [SCOPE.sState('te_rb_ent_seat').GetName] ya no pide favores. Los privilegios que hemos concedido a la región, dicen sus líderes, son suyos por derecho, y la región saldará ahora sus cuentas con la capital de una vez por todas: quiere quedarse con parte de los impuestos que recaudan sus estados, mediante un acuerdo que ningún gobierno futuro pueda deshacer. Hasta que lo logre, sus miembros en el legislativo votarán en contra de cualquier reforma del gobierno."
+ },
+ "te_pa.6.f": {
+  "en": "From the delegation's memorandum, as read into the record:\\n\\nOur states have paid into the national treasury for longer than any of us has sat in this chamber. They ask nothing they have not earned. They ask only that what they earn stay where it is earned, and that the arrangement be written so that it outlasts those who sign it.",
+  "es": "Del memorando de la delegación, leído para que conste en acta:\\n\\nNuestros estados llevan pagando al tesoro nacional más tiempo del que cualquiera de nosotros lleva sentado en esta cámara. No piden nada que no se hayan ganado. Piden solo que lo que ganan se quede donde se gana, y que el acuerdo se redacte de modo que sobreviva a quienes lo firmen."
+ },
+ "te_pa.6.t": {
+  "en": "A Region Asks for Its Due",
+  "es": "Una región reclama lo que se le debe"
  },
  "te_pa_org.1.a": {
   "en": "Open an inquiry. We need to know who runs it now.",
@@ -26264,8 +26488,8 @@
   "es": "\\n\\nUna amnistía para sus dirigentes condenados, de modo que queden libres los que nuestros tribunales han sentenciado."
  },
  "te_pa_org.10.ask_demand": {
-  "en": "\\n\\nA pledge to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: our promise that the law will be in force within two years.",
-  "es": "\\n\\nUn compromiso de promulgar [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: nuestra promesa de que la ley estará en vigor en un plazo de dos años."
+  "en": "\\n\\nA pledge to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: our promise that the law will be in force within five years.",
+  "es": "\\n\\nUn compromiso de promulgar [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: nuestra promesa de que la ley estará en vigor en un plazo de cinco años."
  },
  "te_pa_org.10.ask_lift": {
   "en": "\\n\\nAn end to its ban, so that it may keep offices and hold meetings in the open again.",
@@ -26552,20 +26776,20 @@
   "es": "Conceder lo que piden."
  },
  "te_pa_org.5.b": {
-  "en": "We will neither grant it nor refuse it.",
-  "es": "No lo concederemos ni lo rechazaremos."
+  "en": "Not now. We will neither grant it nor refuse it yet.",
+  "es": "Ahora no. Aún no lo concederemos ni lo rechazaremos."
  },
  "te_pa_org.5.c": {
-  "en": "Refuse the petition.",
-  "es": "Rechazar la petición."
+  "en": "No. The petition is refused.",
+  "es": "No. Se rechaza la petición."
  },
  "te_pa_org.5.d_demand": {
-  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within two years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",
-  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. No pide la ley de inmediato. Pide nuestro compromiso de que la ley estará en vigor en dos años. Sus delegaciones recogieron firmas para la petición en sus reuniones, y sus dirigentes esperan nuestra respuesta."
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within five years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",
+  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. No pide la ley de inmediato. Pide nuestro compromiso de que la ley estará en vigor en cinco años. Sus delegaciones recogieron firmas para la petición en sus reuniones, y sus dirigentes esperan nuestra respuesta."
  },
  "te_pa_org.5.d_demand_mil": {
-  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], and asks for our pledge that the law will be in force within two years. Its leaders have presented the petition as their last request. They have told their members that if we refuse, the organization will ask the government for nothing more.",
-  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], y pide nuestro compromiso de que la ley estará en vigor en dos años. Sus dirigentes han presentado la petición como su última solicitud. Han dicho a sus miembros que, si nos negamos, la organización no volverá a pedir nada al gobierno."
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], and asks for our pledge that the law will be in force within five years. Its leaders have presented the petition as their last request. They have told their members that if we refuse, the organization will ask the government for nothing more.",
+  "es": "[ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] ha pedido al gobierno que promulgue [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], y pide nuestro compromiso de que la ley estará en vigor en cinco años. Sus dirigentes han presentado la petición como su última solicitud. Han dicho a sus miembros que, si nos negamos, la organización no volverá a pedir nada al gobierno."
  },
  "te_pa_org.5.d_recog": {
   "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to recognize it: to deal with its officers as the lawful representatives of its members, and to say so publicly. It keeps its offices and its lists of members open, and its leaders wait for our answer.",
@@ -29878,6 +30102,10 @@
  "wonder_events.23.b": {
   "en": "Classify the incident. National security demands it.",
   "es": "Clasifiquemos el incidente. La seguridad nacional lo exige."
+ },
+ "wonder_events.23.c": {
+  "en": "Relieve the station's command and open an inquiry.",
+  "es": "Destituir al mando de la estación y abrir una investigación."
  },
  "wonder_events.23.d": {
   "en": "A targeting fault on the orbital battlestation released a kinetic impactor on a path nobody had ordered. It came down in the sea off a coastal city, and the shock broke windows along the waterfront, overturned small boats in the harbor and injured dozens of people on shore.",

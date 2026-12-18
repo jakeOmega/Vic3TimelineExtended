@@ -1,6 +1,6 @@
 """Assimilation cultures: the define, the game rule, the two modifier types and the law lines.
 
-Design: docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md. A pop does not assimilate
+Design: docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md. A pop does not assimilate
 into a culture of another heritage group by the engine: one define makes that so for every game, and
 a yearly scripted pass (test_assimilation_cultures_pass.py) does the work under a three-setting rule.
 

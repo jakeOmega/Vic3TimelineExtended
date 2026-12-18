@@ -36,8 +36,8 @@
   "ru": "Автономная подводная лодка роя"
  },
  "ship_type_autonomous_swarm_submarine_desc": {
-  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals; vulnerable to dedicated point-defense escorts.",
-  "ru": "Беспилотная волчья стая взаимодействующих ударных дронов под управлением бортового ИИ. Разрушительна против крупных кораблей; уязвима для специализированного эскорта точечной обороны."
+  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals, but vulnerable to dedicated point-defense escorts.",
+  "ru": "Беспилотная волчья стая взаимодействующих ударных дронов под управлением бортового ИИ. Разрушительна против крупных кораблей, но уязвима для специализированного эскорта точечной обороны."
  },
  "ship_type_expeditionary_fast_transport": {
   "en": "Expeditionary Fast Transport",

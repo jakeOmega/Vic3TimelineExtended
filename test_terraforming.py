@@ -308,7 +308,7 @@ class RoomTest(unittest.TestCase):
         for site in TERRA:
             k = site.key
             with self.subTest(site=k):
-                release = _block(EFFECTS, f"sr_site_release_{k}")
+                release = gss.RELEASE.body_in(EFFECTS, k)
                 self.assertIn(f"remove_global_variable = sr_site_terra_{k} ", release + " ")
                 self.assertNotIn("terra_done", release)
         self.assertNotIn("remove_global_variable = sr_world_terra_done_", EFFECTS)
@@ -322,7 +322,7 @@ class MonthTest(unittest.TestCase):
         for site in TERRA:
             k = site.key
             with self.subTest(site=k):
-                month = _block(EFFECTS, f"sr_site_monthly_{k}")
+                month = gss.MONTHLY.body_in(EFFECTS, k)
                 step = month.index(gss.terra_step_call(site, 1))
                 self.assertLess(step, month.index(gss.sync_call(k)))
                 guard = _squash(month[:step][month[:step].rindex("limit"):])
@@ -469,7 +469,7 @@ class QueueTest(unittest.TestCase):
         for site in TERRA:
             k, w = site.key, _w(site)
             with self.subTest(site=k):
-                install = _squash(_block(EFFECTS, f"sr_mod_install_{k}"))
+                install = _squash(gss.INSTALL.body_in(EFFECTS, k))
                 self.assertIn(f"local_var:sr_ms_type_now = {CODE} "
                               f"sr_world_terra_levels_{w} < sr_world_terra_cap_{w} sr_world_terra_open_{w} = yes", install)
                 self.assertIn(f"local_var:sr_mq_head_site = {site.index}", _block(EFFECTS, "sr_mod_fab_head"))
@@ -480,7 +480,7 @@ class QueueTest(unittest.TestCase):
         for site in TERRA:
             k = site.key
             with self.subTest(site=k):
-                plan = _squash(_block(EFFECTS, f"sr_mod_ai_plan_{k}"))
+                plan = _squash(gss.AI_PLAN.body_in(EFFECTS, k))
                 terra = plan[plan.index(f"sr_mod_can_queue_terra_{k} = yes"):]
                 terra = terra[:terra.index("}", terra.index("sr_mod_queue = {"))]
                 self.assertNotIn("slots", terra)

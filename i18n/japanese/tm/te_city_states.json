@@ -1,0 +1,178 @@
+{
+ "ADN": {
+  "en": "Aden",
+  "ja": "アデン"
+ },
+ "ADN_ADJ": {
+  "en": "Adeni",
+  "ja": "アデン"
+ },
+ "BOM": {
+  "en": "Bombay",
+  "ja": "ボンベイ"
+ },
+ "BOM_ADJ": {
+  "en": "Bombay",
+  "ja": "ボンベイ"
+ },
+ "BUE": {
+  "en": "Buenos Aires",
+  "ja": "ブエノスアイレス"
+ },
+ "BUE_ADJ": {
+  "en": "Porteño",
+  "ja": "ブエノスアイレス"
+ },
+ "CST": {
+  "en": "Constantinople",
+  "ja": "コンスタンティノープル"
+ },
+ "CST_ADJ": {
+  "en": "Constantinopolitan",
+  "ja": "コンスタンティノープル"
+ },
+ "CTG": {
+  "en": "Cartagena",
+  "ja": "カルタヘナ"
+ },
+ "CTG_ADJ": {
+  "en": "Cartagenero",
+  "ja": "カルタヘナ"
+ },
+ "DJI": {
+  "en": "Djibouti",
+  "ja": "ジブチ"
+ },
+ "DJI_ADJ": {
+  "en": "Djiboutian",
+  "ja": "ジブチ"
+ },
+ "DKR": {
+  "en": "Dakar",
+  "ja": "ダカール"
+ },
+ "DKR_ADJ": {
+  "en": "Dakarois",
+  "ja": "ダカール"
+ },
+ "DXB": {
+  "en": "Dubai",
+  "ja": "ドバイ"
+ },
+ "DXB_ADJ": {
+  "en": "Dubai",
+  "ja": "ドバイ"
+ },
+ "FIU": {
+  "en": "Fiume",
+  "ja": "フィウメ"
+ },
+ "FIU_ADJ": {
+  "en": "Fiuman",
+  "ja": "フィウメ"
+ },
+ "GOA": {
+  "en": "Goa",
+  "ja": "ゴア"
+ },
+ "GOA_ADJ": {
+  "en": "Goan",
+  "ja": "ゴア"
+ },
+ "GYE": {
+  "en": "Guayaquil",
+  "ja": "グアヤキル"
+ },
+ "GYE_ADJ": {
+  "en": "Guayaquileño",
+  "ja": "グアヤキル"
+ },
+ "HKG": {
+  "en": "Hong Kong",
+  "ja": "香港"
+ },
+ "HKG_ADJ": {
+  "en": "Hong Kong",
+  "ja": "香港"
+ },
+ "KUW": {
+  "en": "Kuwait",
+  "ja": "クウェート"
+ },
+ "KUW_ADJ": {
+  "en": "Kuwaiti",
+  "ja": "クウェート"
+ },
+ "LAG": {
+  "en": "Lagos",
+  "ja": "ラゴス"
+ },
+ "LAG_ADJ": {
+  "en": "Lagosian",
+  "ja": "ラゴス"
+ },
+ "MCU": {
+  "en": "Macau",
+  "ja": "マカオ"
+ },
+ "MCU_ADJ": {
+  "en": "Macanese",
+  "ja": "マカオ"
+ },
+ "NYC": {
+  "en": "New York",
+  "ja": "ニューヨーク"
+ },
+ "NYC_ADJ": {
+  "en": "New York",
+  "ja": "ニューヨーク"
+ },
+ "OCL": {
+  "en": "Calabar",
+  "ja": "カラバル"
+ },
+ "OCL_ADJ": {
+  "en": "Calabar",
+  "ja": "カラバル"
+ },
+ "PDY": {
+  "en": "Pondicherry",
+  "ja": "ポンディシェリ"
+ },
+ "PDY_ADJ": {
+  "en": "Pondicherrian",
+  "ja": "ポンディシェリ"
+ },
+ "SFO": {
+  "en": "San Francisco",
+  "ja": "サンフランシスコ"
+ },
+ "SFO_ADJ": {
+  "en": "San Franciscan",
+  "ja": "サンフランシスコ"
+ },
+ "SGP": {
+  "en": "Singapore",
+  "ja": "シンガポール"
+ },
+ "SGP_ADJ": {
+  "en": "Singaporean",
+  "ja": "シンガポール"
+ },
+ "SHG": {
+  "en": "Shanghai",
+  "ja": "上海"
+ },
+ "SHG_ADJ": {
+  "en": "Shanghainese",
+  "ja": "上海"
+ },
+ "TAN": {
+  "en": "Tangier",
+  "ja": "タンジール"
+ },
+ "TAN_ADJ": {
+  "en": "Tangerine",
+  "ja": "タンジール"
+ }
+}

@@ -1,0 +1,779 @@
+﻿# Private Actors, privileges and liabilities: the triggers (docs/systems/mod_systems/private_actors.md § Privileges and
+# Liabilities; design docs/superpowers/specs/2026-12-07-pa-privileges-design.md). The effects are te_pa_pv_effects.txt,
+# the numbers te_pa_pv_values.txt; the per-grant dispatch is generated (te_pa_gen_pv_*).
+
+# Country scope. A National Champion has a law to work through (§ 7.2, grant 7's hard gate: anywhere else the grant
+# does nothing): Dirigiste Policy in force, or an antitrust law carrying National Champion Exemption; and private
+# ownership not ended (te_pa_dominance_illegal: no cartel at all).
+te_pa_pv_champ_law = {
+	te_pa_dominance_illegal = no
+	OR = {
+		has_law = law_type:law_dirigisme
+		active_law:lawgroup_antitrust ?= { has_amendment = amendment_type:amendment_national_champion_exemption }
+	}
+}
+
+# Country scope. A Council Seat or Patronage Appointments has a state to sit in (§ 7.2, grant 1's hard gate): not under
+# Anarchy.
+te_pa_pv_seat_law = {
+	NOT = { has_law = law_type:law_anarchy }
+}
+
+# Country scope. Guaranteed State Procurement has a private seller to buy from (§ 7.2, grant 3's hard gate): not under
+# Command Economy or Cooperative Ownership.
+te_pa_pv_proc_law = {
+	NOT = { has_law = law_type:law_command_economy }
+	NOT = { has_law = law_type:law_cooperative_ownership }
+}
+
+# Actor scope (a firm or an organization), an AI government's (§ 10, as the owner ruled on 2026-12-08). Room for a
+# privilege of weight W (1 or 2): its privileges weigh at most te_pa_pv_ai_most_w_here (the cap over the actor's size)
+# less W, so with the new one they stay at or under it and the actor never reaches the Entitled line.
+te_pa_pv_ai_room = {
+	te_pa_gen_pv_priv_w <= te_pa_pv_ai_room_$W$
+}
+
+# Company scope (scope:te_pa_home its country, an AI government's). A firm an AI government would name its champion
+# (§ 10): Favored (privileges only to Favored actors), with a cartel, not a champion yet, room for a weight-2 privilege
+# (so not chartered: a chartered firm's cartel is lawful already), and no grant to it in the last ten years
+# (te_pa_pv_ai_again).
+te_pa_pv_ai_champ_fit = {
+	has_variable = te_pa_init
+	var:te_pa_posture ?= 1
+	te_pa_holds_cartel = yes
+	NOT = { has_variable = te_pa_pv_champ }
+	te_pa_pv_ai_room = { W = 2 }
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# Company scope, an AI government's (§ 10). A firm it would give a council seat: Favored, its executive's group in
+# government, no seat yet, room for a weight-1 privilege, no grant to it in the last ten years.
+te_pa_pv_ai_seat_fit = {
+	has_variable = te_pa_init
+	var:te_pa_posture ?= 1
+	var:te_pa_ig_gov ?= 1
+	NOT = { has_variable = te_pa_pv_seat }
+	te_pa_pv_ai_room = { W = 1 }
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# Company scope, an AI government's (§ 10). A firm it would give a procurement contract: Favored, in the war industry
+# (te_pa_gen_is_military: arms, munitions, ordnance, shipyards), no contract yet, room for a weight-1 privilege, no
+# grant in the last ten years.
+te_pa_pv_ai_proc_fit = {
+	has_variable = te_pa_init
+	var:te_pa_posture ?= 1
+	te_pa_gen_is_military = yes
+	NOT = { has_variable = te_pa_pv_proc }
+	te_pa_pv_ai_room = { W = 1 }
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# Political movement scope, an AI government's (§ 10). An organization it would give patronage: one of the system's,
+# Favored, Militant, its group in government, not banned, no patronage yet, room for a weight-1 privilege (recognition
+# counts), no grant in ten years.
+te_pa_pv_ai_pat_fit = {
+	te_pa_osa_is_org = yes
+	var:te_pa_posture ?= 1
+	te_pa_v_stage = 2
+	var:te_pa_ig_gov ?= 1
+	NOT = { has_variable = te_pa_org_banned }
+	NOT = { has_variable = te_pa_pv_pat }
+	te_pa_pv_ai_room = { W = 1 }
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# ---------------------------------------------------------------------------
+# The grants card's buttons (country scope, the player's; scope:te_pa_row the firm's row). Each condition a line of
+# its own, so a greyed button says why (the actions' pattern, te_pa_actions_triggers.txt).
+# ---------------------------------------------------------------------------
+
+# Name a Champion.
+te_pa_pv_can_champ_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_champ_law_tt
+		te_pa_pv_champ_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_no_champ_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_champ } } }
+	}
+}
+
+# Revoke the champion's grant.
+te_pa_pv_can_unchamp_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_is_champ_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_champ } }
+	}
+}
+
+# Revoke a Monopoly Charter.
+te_pa_pv_can_revoke_charter_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_has_charter_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_charter } }
+	}
+}
+
+# Give a Council Seat.
+te_pa_pv_can_seat_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_seat_law_tt
+		te_pa_pv_seat_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_no_seat_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_seat } } }
+	}
+	# Never beside a Political Activity Bar (2026-12-08).
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pol TT = te_pa_pv_seat_no_pol_tt }
+}
+
+# Revoke the council seat.
+te_pa_pv_can_unseat_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_has_seat_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_seat } }
+	}
+}
+
+# Award a Procurement Contract.
+te_pa_pv_can_proc_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_no_proc_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_proc } } }
+	}
+}
+
+# Revoke the contract.
+te_pa_pv_can_unproc_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_has_proc_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_proc } }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The firm privileges of 2026-12-08 (the owner's eight-a-side plan, PR 2): Regulatory Self-Governance (rsg), the
+# Extraterritorial Administrative Charter (ext), Tax Exemption (tax), the Limited Liability Charter (llc). Their
+# numbers are te_pa_pv_values.txt's, their effects te_pa_pv_effects.txt's.
+# ---------------------------------------------------------------------------
+
+# Company scope. An Extraterritorial Administrative Charter has somewhere to govern: the firm holds a concession abroad,
+# or owns a country (the East India Company's Company Raj, the Hudson's Bay Company's Rupert's Land). Its month ends
+# the charter where neither holds (te_pa_pv_month).
+te_pa_pv_ext_fits = {
+	OR = {
+		te_pa_v_cn_n > 0
+		any_owned_country = { exists = this }
+	}
+}
+
+# Self-Governance: the antitrust law has a regulator to hand the industry (te_pa_law_has_regulator, the audit's), the
+# firm is under no Special Oversight, and it holds none already.
+te_pa_pv_can_rsg_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_sa_law_regulator_tt
+		te_pa_law_has_regulator = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovs TT = te_pa_pv_rsg_no_ovs_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsg TT = te_pa_pv_no_rsg_tt }
+}
+te_pa_pv_can_unrsg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rsg TT = te_pa_pv_has_rsg_tt }
+}
+
+# The charter abroad: a concession or a country to govern, and none already.
+te_pa_pv_can_ext_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_ext_fits_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_pv_ext_fits = yes } }
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ext TT = te_pa_pv_no_ext_tt }
+	# Never beside Investment Screening (2026-12-08).
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_scr TT = te_pa_pv_ext_no_scr_tt }
+}
+te_pa_pv_can_unext_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ext TT = te_pa_pv_has_ext_tt }
+}
+
+# Tax Exemption and the Limited Liability Charter: private ownership in force (te_pa_pv_proc_law, the contract's gate).
+te_pa_pv_can_tax_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_tax TT = te_pa_pv_no_tax_tt }
+}
+te_pa_pv_can_untax_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_tax TT = te_pa_pv_has_tax_tt }
+}
+te_pa_pv_can_llc_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_llc TT = te_pa_pv_no_llc_tt }
+}
+te_pa_pv_can_unllc_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_llc TT = te_pa_pv_has_llc_tt }
+}
+
+# ---------------------------------------------------------------------------
+# The firm liabilities of 2026-12-08 (the owner's eight-a-side plan, PR 3): Investment Screening (scr), Public Utility
+# Designation (util), the Labor Consent Decree (lcd), each by agreement or imposed, and the Political Activity Bar
+# (pol), imposed only. Their numbers are te_pa_pv_values.txt's, their effects te_pa_pv_effects.txt's and the hooks'
+# own files' (each names the grant).
+# ---------------------------------------------------------------------------
+
+# Country scope. A utility designation sets prices: under Laissez-Faire no law lets the state set them.
+te_pa_pv_util_law = {
+	NOT = { has_law = law_type:law_laissez_faire }
+}
+# Company scope. A firm a designation works on: a utility (te_pa_cartel_utility: infrastructure or power), under a law
+# that lets the state set prices. It ends at the month where it no longer fits (te_pa_pv_month, 573).
+te_pa_pv_util_fits = {
+	te_pa_cartel_utility = yes
+	owner ?= { te_pa_pv_util_law = yes }
+}
+
+# Investment Screening: never beside an Extraterritorial Charter, nor twice.
+te_pa_pv_can_scr_neg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ext TT = te_pa_pv_scr_no_ext_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_scr TT = te_pa_pv_no_scr_tt }
+	te_pa_pv_row_favor_covers = { ID = scr }
+}
+te_pa_pv_can_scr_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ext TT = te_pa_pv_scr_no_ext_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_scr TT = te_pa_pv_no_scr_tt }
+}
+te_pa_pv_can_scr_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_scr TT = te_pa_pv_has_scr_tt }
+}
+
+# Public Utility Designation: a utility, under a law that lets the state set prices, each a line of its own.
+te_pa_pv_can_util_neg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_util_fits = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_util TT = te_pa_pv_no_util_tt }
+	te_pa_pv_row_favor_covers = { ID = util }
+}
+te_pa_pv_can_util_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_util_fits = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_util TT = te_pa_pv_no_util_tt }
+}
+te_pa_pv_can_util_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_util TT = te_pa_pv_has_util_tt }
+}
+# Country scope, scope:te_pa_row a firm's row.
+te_pa_pv_row_util_fits = {
+	custom_tooltip = {
+		text = te_pa_pv_util_law_tt
+		te_pa_pv_util_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_util_sector_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_cartel_utility = yes } }
+	}
+}
+
+# The Labor Consent Decree: private ownership in force (te_pa_pv_proc_law, the contract's gate).
+te_pa_pv_can_lcd_neg_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lcd TT = te_pa_pv_no_lcd_tt }
+	te_pa_pv_row_favor_covers = { ID = lcd }
+}
+te_pa_pv_can_lcd_imp_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lcd TT = te_pa_pv_no_lcd_tt }
+}
+te_pa_pv_can_lcd_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_lcd TT = te_pa_pv_has_lcd_tt }
+}
+
+# The Political Activity Bar: never beside a Council Seat, nor twice.
+te_pa_pv_can_pol_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_seat TT = te_pa_pv_pol_no_seat_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pol TT = te_pa_pv_no_pol_tt }
+}
+te_pa_pv_can_pol_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_pol TT = te_pa_pv_has_pol_tt }
+}
+
+# Give Patronage Appointments (an organization's row, te_pa_osa_triggers.txt's helpers).
+te_pa_pv_can_pat_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_seat_law_tt
+		te_pa_pv_seat_law = yes
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pob TT = te_pa_pv_lacks_pob_tt }
+	custom_tooltip = {
+		text = te_pa_pv_no_pat_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_pv_pat } } }
+	}
+}
+
+# Revoke the patronage.
+te_pa_pv_can_unpat_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_has_pat_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = te_pa_pv_pat } }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Package 3: Special Oversight (ovs a firm's, ovo an organization's) and Golden Share (gold), § 7.2 grants 2 and 5
+# ---------------------------------------------------------------------------
+
+# Country scope. Special Oversight of an organization is covert (§ 6.2): under Guaranteed Liberties or Strong Privacy
+# Rights it still works, but rolls for exposure each year and is hidden from other countries' pages.
+te_pa_pv_ovo_covert_law = {
+	OR = {
+		has_law = law_type:law_guaranteed_liberties
+		has_law = law_type:law_strong_privacy_rights
+	}
+}
+
+# Company scope, an AI government's (§ 10). A firm it would place under coerced Special Oversight: Restrained
+# (liabilities only to Restrained actors), at the Market Power notice's line, not under oversight, no grant to it in
+# ten years.
+te_pa_pv_ai_ovs_fit = {
+	has_variable = te_pa_init
+	var:te_pa_posture ?= -1
+	te_pa_v_power >= te_pa_gen_big_share
+	NOT = { has_variable = te_pa_pv_ovs }
+	NOT = { has_variable = te_pa_pv_rsg }
+	te_pa_wait_over = { VAR = te_pa_pv_ai_again }
+}
+
+# The negotiated, coerced and lift buttons of the three (a firm's row, te_pa_sa_row_ours; an organization's,
+# te_pa_osa_row_ours). Negotiating needs the actor's Favor to cover a year's charge.
+te_pa_pv_can_ovs_neg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovs TT = te_pa_pv_no_ovs_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsg TT = te_pa_pv_ovs_no_rsg_tt }
+	te_pa_pv_row_favor_covers = { ID = ovs }
+}
+te_pa_pv_can_ovs_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovs TT = te_pa_pv_no_ovs_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsg TT = te_pa_pv_ovs_no_rsg_tt }
+}
+te_pa_pv_can_ovs_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ovs TT = te_pa_pv_has_ovs_tt }
+}
+te_pa_pv_can_gold_neg_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gold TT = te_pa_pv_no_gold_tt }
+	te_pa_pv_row_favor_covers = { ID = gold }
+}
+te_pa_pv_can_gold_imp_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_proc_law_tt
+		te_pa_pv_proc_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gold TT = te_pa_pv_no_gold_tt }
+}
+te_pa_pv_can_gold_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_gold TT = te_pa_pv_has_gold_tt }
+}
+te_pa_pv_can_ovo_neg_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovo TT = te_pa_pv_no_ovo_tt }
+	te_pa_pv_row_favor_covers = { ID = ovo }
+}
+te_pa_pv_can_ovo_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ovo TT = te_pa_pv_no_ovo_tt }
+}
+te_pa_pv_can_ovo_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ovo TT = te_pa_pv_has_ovo_tt }
+}
+
+# Helpers (country scope, scope:te_pa_row the row): its actor holds VAR, or doesn't; its Favor covers a year of the
+# negotiated charge of grant ID.
+te_pa_pv_row_holds = {
+	custom_tooltip = {
+		text = $TT$
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { has_variable = $VAR$ } }
+	}
+}
+te_pa_pv_row_lacks = {
+	custom_tooltip = {
+		text = $TT$
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { has_variable = $VAR$ } } }
+	}
+}
+te_pa_pv_row_favor_covers = {
+	custom_tooltip = {
+		text = te_pa_pv_favor_covers_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_v_fv >= te_pa_gen_pv_$ID$_neg_favor } }
+	}
+}
+
+# Actor scope (a company or a political movement): a negotiated liability whose yearly charge its Favor could not
+# cover (te_pa_pv_neg_charge set te_pa_pv_<id>_ask), waiting for te_pa.480 to ask the player whether to enforce it.
+te_pa_pv_asks = {
+	OR = {
+		has_variable = te_pa_pv_ovs_ask
+		has_variable = te_pa_pv_gold_ask
+		has_variable = te_pa_pv_ip_ask
+		has_variable = te_pa_pv_ovo_ask
+		has_variable = te_pa_pv_scr_ask
+		has_variable = te_pa_pv_util_ask
+		has_variable = te_pa_pv_lcd_ask
+		has_variable = te_pa_pv_inj_ask
+		has_variable = te_pa_pv_neu_ask
+	}
+}
+# ---------------------------------------------------------------------------
+# Package 4: Compulsory IP Licensing (ip, a firm's) and the media pair (media and thr, an organization's), § 7.2 grants
+# 4 and 6
+# ---------------------------------------------------------------------------
+
+# Country scope. Compulsory IP Licensing has patents to license (§ 7.2, grant 4's gate): Traditional or Strict IP
+# Protection. Under the other IP laws it would change nothing.
+te_pa_pv_ip_law = {
+	OR = {
+		has_law = law_type:law_traditional_ip_protection
+		has_law = law_type:law_strict_ip_protection
+	}
+}
+# Company scope. A firm compulsory licensing works on: it holds a laboratory, under a law that protects patents. It
+# ends at the month where it no longer fits (te_pa_pv_month, 525).
+te_pa_pv_ip_fits = {
+	te_pa_v_lab > 0
+	owner ?= { te_pa_pv_ip_law = yes }
+}
+# Country scope. The media pair needs Mass Communication (§ 6.3: a grant of an era, its one gate by technology).
+te_pa_pv_media_law = {
+	has_technology_researched = mass_communication
+}
+# Country scope. Targeted Throttling is covert (§ 6.2) under Protected Speech, Right of Assembly, Open Government or Net
+# Neutrality; the same laws make Media Access dearer (country_pv_media_cost_mult, country_pv_media_legit_add).
+te_pa_pv_thr_covert_law = {
+	OR = {
+		has_law = law_type:law_protected_speech
+		has_law = law_type:law_right_of_assembly
+		has_law = law_type:law_open_government
+		has_law = law_type:law_net_neutrality
+	}
+}
+
+# The buttons (a firm's row, te_pa_sa_row_ours; an organization's, te_pa_osa_row_ours).
+te_pa_pv_can_ip_neg_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_ip_fits = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ip TT = te_pa_pv_no_ip_tt }
+	te_pa_pv_row_favor_covers = { ID = ip }
+}
+te_pa_pv_can_ip_imp_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_ip_fits = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ip TT = te_pa_pv_no_ip_tt }
+}
+te_pa_pv_can_ip_lift_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ip TT = te_pa_pv_has_ip_tt }
+}
+te_pa_pv_can_media_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_media_law_tt
+		te_pa_pv_media_law = yes
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_media TT = te_pa_pv_no_media_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_thr TT = te_pa_pv_no_thr_tt }
+}
+te_pa_pv_can_unmedia_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_media TT = te_pa_pv_has_media_tt }
+}
+te_pa_pv_can_thr_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_media_law_tt
+		te_pa_pv_media_law = yes
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_thr TT = te_pa_pv_no_thr_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_media TT = te_pa_pv_no_media_tt }
+}
+te_pa_pv_can_unthr_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_thr TT = te_pa_pv_has_thr_tt }
+}
+# Country scope, scope:te_pa_row a firm's row: compulsory licensing's two gates, each a line of its own.
+te_pa_pv_row_ip_fits = {
+	custom_tooltip = {
+		text = te_pa_pv_ip_law_tt
+		te_pa_pv_ip_law = yes
+	}
+	custom_tooltip = {
+		text = te_pa_pv_ip_lab_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_v_lab > 0 } }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The organization privileges of 2026-12-09 (PR 4 of the owner's eight-a-side plan): Exclusive Representation (excl),
+# Public Funding (fund), Auxiliary Deputization (dep), Delegated Administration (adm), Guaranteed Representation (rsv)
+# ---------------------------------------------------------------------------
+
+# Political movement scope, an organization. A rival of an Exclusive Representation: another organization backing the
+# same group holds it (the owner, 2026-12-09: "seems right"). Its group carries te_pa_pv_excl_ig while one of its
+# organizations holds it (te_pa_pv_ig_marks).
+te_pa_pv_excl_rival = {
+	NOT = { has_variable = te_pa_pv_excl }
+	var:te_pa_ma_ig ?= { has_variable = te_pa_pv_excl_ig }
+}
+# Political movement scope, an organization. Another recognized organization backs its group, so it can't be the
+# group's one body: its group counts two or more recognized organizations (te_pa_pv_recog_ig, te_pa_pv_ig_marks).
+te_pa_pv_excl_crowded = {
+	var:te_pa_ma_ig ?= {
+		has_variable = te_pa_pv_recog_ig
+		var:te_pa_pv_recog_ig >= 2
+	}
+}
+# Political movement scope, an organization. Another organization of its country is deputized (the owner, 2026-12-09:
+# Deputization's cuts fall on "all others"): its cells' and armed wing's ceilings are lower.
+te_pa_pv_dep_other = {
+	trigger_if = {
+		limit = { has_variable = te_pa_pv_dep }
+		owner ?= {
+			any_political_movement = {
+				count >= 2
+				has_variable = te_pa_pv_dep
+			}
+		}
+	}
+	trigger_else = {
+		owner ?= { any_political_movement = { has_variable = te_pa_pv_dep } }
+	}
+}
+
+# Political movement scope. Whether each still holds (te_pa_pv_org_fit_ends): Exclusive Representation and Delegated
+# Administration while it is recognized (recognition lapses at a ban and at Underground), Public Funding and
+# Deputization while it is open and not banned, Deputization and Guaranteed Representation not under Anarchy (Council
+# Seat's rule, te_pa_pv_seat_law), Guaranteed Representation while it is not banned.
+te_pa_pv_excl_fits = {
+	has_variable = te_pa_org_recog
+	NOT = { has_variable = te_pa_org_banned }
+}
+te_pa_pv_fund_fits = {
+	te_pa_osa_open_stage = yes
+	NOT = { has_variable = te_pa_org_banned }
+}
+te_pa_pv_dep_fits = {
+	te_pa_osa_open_stage = yes
+	NOT = { has_variable = te_pa_org_banned }
+	owner ?= { te_pa_pv_seat_law = yes }
+}
+te_pa_pv_adm_fits = {
+	has_variable = te_pa_org_recog
+	NOT = { has_variable = te_pa_org_banned }
+}
+te_pa_pv_rsv_fits = {
+	NOT = { has_variable = te_pa_org_banned }
+	owner ?= { te_pa_pv_seat_law = yes }
+}
+
+# The buttons (an organization's row, te_pa_osa_row_ours). Each condition a line of its own.
+te_pa_pv_can_excl_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_recognized_now TT = te_pa_osa_recognized_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_pv_excl_crowded TT = te_pa_pv_excl_alone_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_excl TT = te_pa_pv_no_excl_tt }
+}
+te_pa_pv_can_unexcl_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_excl TT = te_pa_pv_has_excl_tt }
+}
+te_pa_pv_can_fund_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_frz TT = te_pa_pv_lacks_frz_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_fund TT = te_pa_pv_no_fund_tt }
+}
+te_pa_pv_can_unfund_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_fund TT = te_pa_pv_has_fund_tt }
+}
+te_pa_pv_can_dep_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_seat_law_tt
+		te_pa_pv_seat_law = yes
+	}
+	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_asm TT = te_pa_pv_lacks_asm_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_dep TT = te_pa_pv_no_dep_tt }
+}
+te_pa_pv_can_undep_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_dep TT = te_pa_pv_has_dep_tt }
+}
+te_pa_pv_can_adm_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_osa_recognized_now TT = te_pa_osa_recognized_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_adm TT = te_pa_pv_no_adm_tt }
+}
+te_pa_pv_can_unadm_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_adm TT = te_pa_pv_has_adm_tt }
+}
+te_pa_pv_can_rsv_row = {
+	te_pa_osa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_pv_seat_law_tt
+		te_pa_pv_seat_law = yes
+	}
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pob TT = te_pa_pv_lacks_pob_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_neu TT = te_pa_pv_lacks_neu_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_no_rsv_tt }
+}
+te_pa_pv_can_unrsv_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rsv TT = te_pa_pv_has_rsv_tt }
+}
+
+# ---------------------------------------------------------------------------
+# The overmighty line (§ 8; package 5)
+# ---------------------------------------------------------------------------
+
+# Actor scope, a firm or an organization: past the overmighty line, its Entitlement (Entrenchment x size,
+# te_pa_pv_entitle_value) at te_pa_pv_line or more.
+te_pa_pv_overmighty = {
+	te_pa_pv_entitle_value >= te_pa_pv_line
+}
+# A firm past the line: the frame's firm-only effects (§ 8.1) test the kind first.
+te_pa_pv_om_firm = {
+	te_pa_is_ma = no
+	te_pa_pv_overmighty = yes
+}
+
+# ---------------------------------------------------------------------------
+# The organization liabilities of 2026-12-09 (PR 5 of the owner's eight-a-side plan): the Public-Office Ban (pob),
+# Assembly and Uniform Restrictions (asm), the Asset Freeze (frz), imposed only, and the Direct-Action Injunction (inj)
+# and the Political Neutrality Covenant (neu), by agreement or imposed. A ban ends all but the freeze, so only the
+# freeze may be imposed on a banned organization. Each is never beside the privilege it contradicts, both ways (the
+# privileges' rows test the liability): the office ban beside Patronage Appointments or Guaranteed Representation, the
+# street's restrictions beside Auxiliary Deputization, the freeze beside Public Funding, the covenant beside Guaranteed
+# Representation.
+# ---------------------------------------------------------------------------
+
+te_pa_pv_can_pob_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pat TT = te_pa_pv_lacks_pat_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_lacks_rsv_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_pob TT = te_pa_pv_no_pob_tt }
+}
+te_pa_pv_can_pob_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_pob TT = te_pa_pv_has_pob_tt }
+}
+te_pa_pv_can_asm_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_dep TT = te_pa_pv_lacks_dep_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_asm TT = te_pa_pv_no_asm_tt }
+}
+te_pa_pv_can_asm_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_asm TT = te_pa_pv_has_asm_tt }
+}
+te_pa_pv_can_frz_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_fund TT = te_pa_pv_lacks_fund_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_frz TT = te_pa_pv_no_frz_tt }
+}
+te_pa_pv_can_frz_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_frz TT = te_pa_pv_has_frz_tt }
+}
+te_pa_pv_can_inj_neg_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_inj TT = te_pa_pv_no_inj_tt }
+	te_pa_pv_row_favor_covers = { ID = inj }
+}
+te_pa_pv_can_inj_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_inj TT = te_pa_pv_no_inj_tt }
+}
+te_pa_pv_can_inj_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_inj TT = te_pa_pv_has_inj_tt }
+}
+te_pa_pv_can_neu_neg_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_lacks_rsv_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_neu TT = te_pa_pv_no_neu_tt }
+	te_pa_pv_row_favor_covers = { ID = neu }
+}
+te_pa_pv_can_neu_imp_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_isnt = { IS = te_pa_osa_banned_now TT = te_pa_osa_not_banned_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rsv TT = te_pa_pv_lacks_rsv_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_neu TT = te_pa_pv_no_neu_tt }
+}
+te_pa_pv_can_neu_lift_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_neu TT = te_pa_pv_has_neu_tt }
+}

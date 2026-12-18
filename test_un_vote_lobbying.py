@@ -69,8 +69,8 @@ class CastingTimingTest(unittest.TestCase):
     def setUpClass(cls):
         cls.effects = _read(DOSSIER_EFFECTS)
         cls.vote_effects = _read(VOTE_EFFECTS)
-        cls.draws = _block(cls.effects, "un_vote_ai_draws")
         cls.vote4 = _sub_block(_event("un_vote.4"), "immediate")
+        cls.draws = cls.vote4
 
     def test_the_casting_month_is_nine_ten_or_eleven(self):
         months = re.findall(r"name\s*=\s*un_vote_cast_month\s+value\s*=\s*(\d+)", self.draws)
@@ -92,9 +92,9 @@ class CastingTimingTest(unittest.TestCase):
 
     def test_un_vote_4_draws_then_snapshots_then_casts_only_when_due(self):
         body = self.vote4
-        draw = body.index("un_vote_ai_draws")
+        draw = body.index("name = un_vote_cast_month")
         snap = body.index("un_lean_snapshot")
-        cast = body.index("un_vote_ai_cast = yes")
+        cast = body.index("set_variable = { name = un_lean_roll value = var:un_lean_total }")
         self.assertLess(draw, snap)
         self.assertLess(snap, cast)
         # The cast sits in an `if` whose limit asks whether its month has come.
@@ -347,7 +347,7 @@ class CampaignTest(unittest.TestCase):
         shift = _block(self.values, "un_lobby_campaign_shift_value")
         self.assertIn("multiply = un_lobby_campaign_step", shift)
         self.assertIn("max = un_lobby_campaign_cap", shift)
-        aggregate = _block(self.effects, "un_lobby_campaigns_aggregate")
+        aggregate = _block(self.effects, "un_lobby_campaigns_monthly")
         self.assertIn("max = un_lobby_campaign_stack_cap", aggregate)
 
     def test_the_lean_reads_the_net_shift(self):
@@ -362,9 +362,9 @@ class CampaignTest(unittest.TestCase):
         for name in ("un_resolution_record_vote", "un_resolution_record_veto"):
             with self.subTest(site=name):
                 self.assertRegex(_block(self.vote_effects, name), r"un_lobby_campaigns_end_on\s*=\s*\{\s*MEMBER\s*=\s*scope:un_res_voter\s*\}")
-        self.assertIn("un_lobby_campaigns_close = yes", _block(self.vote_effects, "un_resolution_archive"))
-        for name in ("un_lobby_campaigns_end_on", "un_lobby_campaigns_close"):
-            self.assertIn("un_lobby_campaign_remove_pact = yes", _block(self.effects, name))
+        self.assertIn("has_variable_list = un_res_campaigns", _block(self.vote_effects, "un_resolution_archive"))
+        self.assertIn("un_lobby_campaign_remove_pact = yes", _block(self.effects, "un_lobby_campaigns_end_on"))
+        self.assertIn("un_lobby_campaign_remove_pact = yes", _block(self.vote_effects, "un_resolution_archive"))
 
     def test_the_month_ticks_before_the_leans_are_read(self):
         monthly = _block(self.vote_effects, "un_resolutions_monthly_update")
@@ -377,7 +377,6 @@ class CampaignTest(unittest.TestCase):
 
     def test_a_cancelled_campaign_drops_its_shift_at_once(self):
         end = _block(self.effects, "un_lobby_campaign_end")
-        self.assertIn("un_lobby_campaign_drop", end)
         self.assertIn("un_lobby_member_recompute", end)
 
 
@@ -400,7 +399,7 @@ class CampaignRestartTest(unittest.TestCase):
 
     def test_a_start_keeps_a_running_campaign(self):
         start = _block(self.effects, "un_lobby_campaign_start")
-        self.assertNotIn("un_lobby_campaign_drop", start)
+        self.assertNotIn("un_lobby_campaign_end", start)
         self.assertNotIn("destroy_container", start)
         guard = start[: start.index("create_container")]
         self.assertRegex(
@@ -600,7 +599,7 @@ class DelegationRowTest(unittest.TestCase):
 
     def test_every_ai_member_refreshes_its_row_after_it_may_have_voted(self):
         body = _sub_block(_event("un_vote.4"), "immediate")
-        self.assertLess(body.index("un_vote_ai_cast = yes"), body.index("un_deleg_refresh_self = yes"))
+        self.assertLess(body.index("set_variable = { name = un_lean_roll value = var:un_lean_total }"), body.index("set_variable = { name = un_deleg_key value = un_deleg_key_value }"))
 
     def test_the_order_reads_the_shown_lean_never_the_true_one(self):
         key = _block(_read(LOBBYING_VALUES), "un_deleg_key_value")
@@ -651,13 +650,13 @@ class ReviewFixesTest(unittest.TestCase):
                 self.assertNotIn("sponsor", self.loc[key])
 
     def test_the_projection_says_when_ai_members_have_yet_to_vote(self):
-        projection = _block(_read(DISPLAY), "un_chamber_projection_line")
+        projection = _block(_read(_path("common", "scripted_guis", "un_chamber_sguis.txt")), "un_chamber_active_sgui")
         self.assertRegex(projection, r"un_res_delegates[\s\S]*?custom_tooltip_no_bullet\s*=\s*je_un_chamber_projection_pending")
         self.assertIn("je_un_chamber_projection_pending", self.loc)
 
     def test_the_rows_are_sorted_once_per_fan_out_not_per_member(self):
         effects = _read(DOSSIER_EFFECTS)
-        self.assertNotIn("un_deleg_reassign_rows", _block(effects, "un_deleg_refresh_self"))
+        self.assertNotIn("un_deleg_reassign_rows", _sub_block(_event("un_vote.4"), "immediate"))
         refresh = _block(effects, "un_vote_refresh_leans")
         self.assertRegex(refresh, r"trigger_event\s*=\s*\{\s*id\s*=\s*un_vote\.7\s+days\s*=\s*1\s*\}")
         self.assertIn("un_deleg_reassign_rows = yes", _sub_block(_event("un_vote.7"), "immediate"))

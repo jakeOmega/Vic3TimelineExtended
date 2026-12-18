@@ -6,9 +6,9 @@ one of the state's figures. Two files come from the table below:
 
 - common/script_values/te_journal_map_scales_generated.txt: each map's factor, te_jmap_<map>_factor, and for a map
   fitted to the world the script values its curve is drawn through;
-- common/scripted_effects/te_journal_map_ranges_generated.txt: the effects that measure the world for a map
-  (te_jmap_range_<map>), the dispatcher a pick and the monthly pulse run (te_jmap_refresh_range, on the pick in
-  te_jmap_selector) and the maps the systems' own entries draw whatever the pick (te_jmap_refresh_entry_ranges).
+- common/scripted_effects/te_journal_map_ranges_generated.txt: what measures the world for a map (its range), the
+  dispatcher a pick and the monthly pulse run (te_jmap_refresh_range, on the pick in te_jmap_selector) and the maps
+  the systems' own entries draw whatever the pick (te_jmap_refresh_entry_ranges).
 
 **The Map Room's options** (owner, 2026-11-14: "limiting where we draw it", "maybe excluding outliers"). The range is
 where both live, so both are written here. Area: a state outside the Map Room's area carries te_jmap_out
@@ -26,16 +26,26 @@ Maps whose measured states differ in one token alone (the figure their `where` n
 `has_variable = te_dg_gini`) share one parameterized effect per job: te_jmap_range_<family>,
 te_jmap_family_measure_<family> and te_jmap_rank_<family> (_mid on a map with a meaningful midpoint), called with MAP
 (the map), FIGURE (that token) and, for _mid, MID (the midpoint). FAMILIES lists the shapes; a map whose `where` fits
-none keeps effects of its own, te_jmap_range_<map> and the rest. A family's range reaches its measure through
-te_jmap_family_measure_at, the same ladder with the family and the figure passed on. The family measures are named
-apart from te_jmap_measure_<map> because both ladders call their measure by a name built from an argument
-(te_jmap_measure_$MAP$, te_jmap_family_measure_$FAMILY$), and script_argument_audit reads such a call as reaching
-every effect its name's pattern matches. range_call, measure_call and rank_call give the call that does each job for a
-map, wherever the generator or a test needs it.
+none keeps its own measure, te_jmap_measure_<map>, and its range and rank are written in place (below). A family's
+range reaches its measure through te_jmap_family_measure_at, the same ladder with the family and the figure passed
+on. The family measures are named apart from te_jmap_measure_<map> because both ladders call their measure by a name
+built from an argument (te_jmap_measure_$MAP$, te_jmap_family_measure_$FAMILY$), and script_argument_audit reads
+such a call as reaching every effect its name's pattern matches. range_call, measure_call and rank_call give the call
+that does each job for a map, wherever the generator or a test needs it; range_job and rank_job what the
+dispatcher's branch holds for it.
 
-A map a system's own entry draws too (entry: Emissions, Grandeur) is measured twice. te_jmap_range_<map> stays the
+**In place** (2026-12-11, the same limit). An effect that one call of the generator's reads is not written as an
+effect: its body is written in that call's place, under the effect's heading, its arguments filled in (a
+scripted-effect call expands its body in place, so the script is the same). So a map outside a family has no
+te_jmap_range_<map> or te_jmap_rank_<map>: te_jmap_refresh_range's branch for its selector measures its range, the
+Ranked ladder there stores its places, and te_jmap_refresh_entry_ranges measures an entry's range. Nor does a family
+that only one map uses (stepped_mid, Migration's places) have a rank effect. The places are cleared and the Ranked
+ladder run in te_jmap_refresh_range too. A family's range stays an effect whatever its count:
+te_jmap_range_selfcheck (te_journal_map_effects.txt) calls te_jmap_range_positive.
+
+A map a system's own entry draws too (entry: Emissions, Grandeur) is measured twice. The map's own range stays the
 entry's: the whole world, the default trim, whatever the Map Room's options, each month. Its twin
-te_jmap_range_<map>_room is the Map Room's, under the options, with a factor of its own (te_jmap_<map>_room_factor),
+<map>_room is the Map Room's, under the options, with a range and a factor of its own (te_jmap_<map>_room_factor),
 since a script value can't tell which page asks. The twin's range is the entry's until its first measure.
 
 **The Scale option** (owner, 2026-11-14, the thirteenth pass: te_jmap_scale, te_journal_map_values.txt). A factor is
@@ -52,7 +62,7 @@ paint itself doesn't change, and neither do the factors a system's own entry rea
   midpoint stays at exactly 0.5.
 - Ranked: the state's place in line among the states the map paints in the area, 0 to 1, equal figures sharing a
   place (peacetime Devastation is hundreds of states at exactly 0, which an index would smear across the palette).
-  A paint can't sort, so the place is stored on the state (te_jmap_rank) by te_jmap_rank_<map>, which
+  A paint can't sort, so the place is stored on the state (te_jmap_rank) by the map's rank, which
   te_jmap_refresh_range runs after the range: an ordered walk that counts places, then a pass that divides by the
   number of places. A map with a meaningful midpoint is ranked on each side of it, outward, so the midpoint keeps its
   color. One variable for every map: te_jmap_refresh_range clears it before any measure. Each map is ranked by its
@@ -72,7 +82,7 @@ paint in ladder order and holds each row to it.
 up, they want to see the regional differences"). Nearly every map's colors run from the world's low to its high as
 it stands: the fifth lowest and the fifth highest of the states the map paints (TRIM states left out at each end, so
 one outlier doesn't flatten the rest; fewer where few states have a figure, below), stored in global variables
-(te_jmap_rng_<map>_lo / _hi) by te_jmap_range_<map>. A pick measures its map at once, and the monthly pulse measures
+(te_jmap_rng_<map>_lo / _hi) by the map's range. A pick measures its map at once, and the monthly pulse measures
 the pick's again (te_journal_map_on_actions.txt). A curve keeps its shape on the new span: its knots are fractions of
 it. A span is never narrower than the map's min_span, so a world where every state stands alike doesn't paint noise
 as contrast. Before the first measure (an older save, a new game's first pick) a map uses its default range, the
@@ -365,6 +375,19 @@ TABLE = [
          note="Ownership, the leading holder's share of the state's capital levels (private, their own workers', the "
               "state's), its color pale at 40% and full at 100%. Fixed: the map is categorical, and this only fades "
               "each holder's color, as the leading cause's"),
+    # Concessions (92; F5 of the 2026-12-07 play-test feedback): each class of concession by its strongest in the state.
+    dict(name="pa_ours", input="te_jmap_pa_ours_str", guards=[], three=False, knots=linear(5, 100),
+         note="Concessions, the strongest of the viewer's firms' concessions in the state, its color pale at strength 5 "
+              "(a new concession's) and full at 100. Fixed: the map is categorical, and this only fades each class's "
+              "color, as Ownership's"),
+    dict(name="pa_foreign", input="te_jmap_pa_foreign_str", guards=[], three=False, knots=linear(5, 100),
+         note="Concessions, the strongest of other countries' firms' concessions in the state (foreign firms' in the "
+              "viewer's states, and the rest elsewhere), pale at strength 5 and full at 100. Fixed, as the viewer's"),
+    # One Firm (93; idea 2 of F5): the kind a state is painted by, faded by its strength.
+    dict(name="fp", input="te_jmap_fp_str", guards=[], three=False, knots=linear(5, 100),
+         note="One Firm, the strength of the holding a state is painted by (a concession, laboratory, company town or "
+              "foundation), its color pale at strength 5 and full at 100; a headquarters, seat or regional "
+              "headquarters reads 100. Fixed, as Concessions'"),
     dict(name="growth", input="te_jmap_pop_growth", guards=[], three=True, sel=37,
          where=["has_variable = te_dg_walk_pop", "has_variable = te_dg_walk_pop_prev",
                 "var:te_dg_walk_pop_prev > 0"],
@@ -487,6 +510,53 @@ TABLE = [
          where=["has_variable = te_dg_unacc", "has_variable = te_dg_walk_pop", "var:te_dg_walk_pop > 0"],
          world=rel(linear(0, 1)), min_span=0.1,
          note="Discrimination, the share of the state's people below Full Acceptance (the yearly walk's)"),
+    # The climate maps (2026-12-11): Local Climate's Harshness, each as the state tile shows it (stored by its refresh),
+    # a state under the refresh's 0.5% gate pale, apart from the scale. 1836's spread runs from Yakutsk's 15% Building
+    # and 25% Farming down to none across the temperate heartlands, and narrows as relief arrives, so the narrowest
+    # range is ten points.
+    dict(name="works", input="var:te_climate_works_applied", guards=["te_climate_works_applied"], three=False, sel=95,
+         where=["has_variable = te_climate_works_applied", "var:te_climate_works_applied > 0.5"],
+         world=rel(linear(0, 25)), min_span=10,
+         note="Building Harshness, Local Climate's cut to construction and infrastructure, percent (stored yearly)"),
+    dict(name="farm", input="var:te_climate_farm_applied", guards=["te_climate_farm_applied"], three=False, sel=96,
+         where=["has_variable = te_climate_farm_applied", "var:te_climate_farm_applied > 0.5"],
+         world=rel(linear(0, 40)), min_span=10,
+         note="Farming Harshness, Local Climate's cut to farms and plantations, percent (stored yearly)"),
+    # Extreme Heat stays on a fixed curve (the owner's pick of the proposal's recommendation, 2026-12-11): a fitted
+    # range would paint the first tenths of a point as a crisis. Delhi reads 4.9 points at +2 degrees.
+    dict(name="heat", input="var:te_climate_stress_applied", guards=["te_climate_stress_applied"], three=False,
+         knots=soft_cap(0.35, 5, 10),
+         note="Extreme Heat, Local Climate's heat-stress points (stored yearly), from the 0.35 the modifier starts at: "
+              "two-thirds of the color by 5. Fixed: early warming should read as mild"),
+    # What the climate's change since 1836 has done (2026-12-11; the owner: two maps, farming with Climate Dislocation
+    # in it, and comfort), each diverging at no change: a gain green, a cost red.
+    dict(name="farm_change", input="te_jmap_farm_change", guards=[], three=True, sel=98,
+         where=["has_variable = te_climate_farm_change"],
+         world=rel_mid(diverging(-25, 0, 25), 0, 2), min_span=2,
+         note="Farming Change, the climate's change since 1836 in farm output, percent: the state's frost and heat "
+              "and its owner's Climate Dislocation, split at none"),
+    dict(name="comfort_change", input="te_jmap_comfort_change", guards=[], three=True, sel=99,
+         where=["has_variable = te_climate_comfort_change"],
+         world=rel_mid(diverging(-20, 0, 20), 0, 2), min_span=2,
+         note="Comfort Change, Local Climate's comfort before relief now less 1836's, percent of migration "
+              "attraction, split at none"),
+    # Regional Diversity (2026-12-11): the paleness of the state's largest term's color, by its divergence (te_rb_dv,
+    # 0 to 1.5). Fixed, as Ownership's and the leading cause's paleness are: a share on a categorical map.
+    dict(name="div", input="te_jmap_div_value", guards=[], three=False, knots=linear(0, 1),
+         note="Regional Diversity's paleness: the state's divergence from its country's profile, full at 1"),
+    # Cultural Distance (2026-12-11): the share of the state's people of no primary culture, weighted by distance.
+    dict(name="fric", input="te_jmap_fric_share", guards=[], three=False, sel=101,
+         where=["te_fric_state_read = yes", "te_jmap_fric_share > 0"],
+         world=rel(soft_cap(0, 0.2, 1)), min_span=0.05,
+         note="Cultural Distance, the state's people of no primary culture weighted by how distinct they are, over "
+              "its people (the yearly walk's): half the color by a fifth of the world's range"),
+    # Organizations' Locals (2026-12-11): the paleness of the leading kind's color, by its strongest local's strength.
+    dict(name="lc", input="te_jmap_lc_strength", guards=[], three=False, knots=linear(5, 100),
+         note="Organizations' Locals' paleness: the strongest local's strength, pale at 5 and full at 100"),
+    # Illicit Activity (2026-12-11, Private Actors Phase 3 step 3c): the paleness of a worked state's color, by its
+    # rackets' strength. Fixed, full at 25 (2026-12-15: at 50 a new network's floor of 5 showed as a tenth, unseen).
+    dict(name="crim", input="te_jmap_crim_rackets", guards=[], three=False, knots=linear(0, 25),
+         note="Illicit Activity's paleness: the state's rackets, pale at none and full at 25"),
 ]
 
 
@@ -829,7 +899,7 @@ def scaled_factor(scale, option, lo, hi, x, rank=None):
 
 
 def ranks(figures, mid=None):
-    """{index: place} for a list of figures, as te_jmap_rank_<map> stores it: the place in line from the lowest, 0
+    """{index: place} for a list of figures, as a map's rank stores it: the place in line from the lowest, 0
     to 1, equal figures sharing a place and each distinct figure a step of the same size. With a midpoint, each
     side is ranked outward from it (0.5 to 0 below, 0.5 to 1 above) and a figure at the midpoint itself is 0.5."""
     def places(values):
@@ -1109,7 +1179,7 @@ def option_values():
                           f"\tvalue = global_var:{var}", "}"])
 
     lines = ["", "# ---- The Map Room's options (the generator's header): what a range counts and leaves out ----",
-             "# The states with a figure the range being measured counted (te_jmap_n, set by te_jmap_range_<map>)."]
+             "# The states with a figure the range being measured counted (te_jmap_n, set by the map's range)."]
     lines += stored("te_jmap_states", "te_jmap_n")
     lines += ["# The states each end of it leaves out (te_jmap_k, from te_jmap_trim_count or _entry)."]
     lines += stored("te_jmap_cut", "te_jmap_k")
@@ -1134,7 +1204,7 @@ def option_values():
               "# a copy the Map Room's ranges keep, since the entries' ranges count into te_jmap_n and te_jmap_k too)."]
     lines += stored("te_jmap_shown_states", "te_jmap_shown_n")
     lines += stored("te_jmap_shown_cut", "te_jmap_shown_k")
-    lines += ["# ---- The Scale option's Ranked setting: what te_jmap_rank_<map>'s walk reads and writes ----",
+    lines += ["# ---- The Scale option's Ranked setting: what a map's rank walk reads and writes ----",
               "# The place the walk has reached (te_jmap_i: the number of distinct figures so far, less one on a map",
               "# ranked from its lowest, where the first place is 0) and the figure of the state before",
               "# (te_jmap_prev). Read through these, never as bare globals: a tooltip that walked an option's effect",
@@ -1294,9 +1364,10 @@ def _rank_share(scale, extra, share):
             f"\tset_variable = {{ name = te_jmap_rank value = {share} }}", "}"]
 
 
-def rank_effect(scale, name=None, mid=None):
-    """te_jmap_rank_<map>: the Scale option's Ranked setting. Each state the map measures gets its place in line as
-    te_jmap_rank, 0-1 (the factor reads it as it is). A family's: `name` its effect, `mid` its midpoint's token."""
+def rank_body(scale, mid=None):
+    """The Scale option's Ranked setting for a map: each state the map measures gets its place in line as
+    te_jmap_rank, 0-1 (the factor reads it as it is). A family's (te_jmap_rank_<family>): `mid` its midpoint's
+    token."""
     n, w = scale["name"], scale["world"]
     body = ["set_global_variable = te_jmap_ranks"]
     if w["kind"] == "mid":
@@ -1312,11 +1383,11 @@ def rank_effect(scale, name=None, mid=None):
     else:
         body += ["# From the lowest: 0 to 1."]
         body += _rank_walk(scale, [], "input_neg", ">", -1) + _rank_share(scale, [], "te_jmap_rank_share")
-    return _sv(name or f"te_jmap_rank_{n}", body)
+    return body
 
 
 def _range_body(scale, measure_at):
-    """te_jmap_range_<map>'s lines: clear the stale ends, count the states, work out the trim, take both ends."""
+    """A map's range's lines: clear the stale ends, count the states, work out the trim, take both ends."""
     n = scale["name"]
     body = []
     for end in ("lo", "hi"):
@@ -1349,26 +1420,149 @@ def _family_members(rows, name):
     return [s for s in rows if family(s) and family(s)[0] == name]
 
 
+def _call_parts(call):
+    """(effect, {argument: value}) of a call as _call writes it: `name = yes` or `name = { K = v ... }`."""
+    name, rest = call.split(" = ", 1)
+    return name, ({} if rest == "yes" else dict(re.findall(r"(\w+) = (\S+)", rest[1:-1])))
+
+
+def _fill(lines, args):
+    """`lines` with each $ARG$ replaced by its argument, as the engine fills a parameterized effect's body."""
+    out = []
+    for ln in lines:
+        for key, value in args.items():
+            ln = ln.replace(f"${key}$", value)
+        out.append(ln)
+    return out
+
+
+def _room_picks():
+    """The fitted maps the Map Room paints, by selector: te_jmap_refresh_range's ladder (and its Ranked one)."""
+    return sorted((s for s in SCALES if fitted(s) and in_room(s)), key=lambda s: s["sel"])
+
+
+def _entries():
+    """The maps a system's own entry draws: te_jmap_refresh_entry_ranges."""
+    return [s for s in SCALES if s.get("entry")]
+
+
+def _range_effects():
+    """{effect: (heading, body)} of every effect that measures a range: a family's (te_jmap_range_<family>, with MAP
+    and FIGURE) and a map's own (te_jmap_range_<map>), in the order they are written."""
+    own = [s for s in SCALES if fitted(s) and range_name(s) == s["name"]]
+    effects = {}
+    for name in FAMILIES:
+        members = _family_members(own, name)
+        if members:
+            at = _call("te_jmap_family_measure_at", FAMILY=name, MAP="$MAP$", FIGURE="$FIGURE$")
+            effects[f"te_jmap_range_{name}"] = (["# The Map Room's range, under its options."],
+                                                _range_body(_family_scale(name, members), at))
+    for scale in own:
+        if not family(scale):
+            whose = ("The Map Room's range, under its options" if in_room(scale)
+                     else "The entry's own range: the whole world, the default trim")
+            effects[f"te_jmap_range_{scale['name']}"] = ([f"# {scale['note']}.", f"# {whose}."],
+                                                         _range_body(scale, measure_at_call(scale)))
+    return effects
+
+
+def _rank_effects():
+    """{effect: (heading, body)} of every effect that stores places under Ranked: a family's (te_jmap_rank_<family>,
+    _mid with MID, with MAP and FIGURE) and a map's own (te_jmap_rank_<map>), in the order they are written."""
+    ranked = _room_picks()
+    effects = {}
+    for name in FAMILIES:
+        for mid in (False, True):
+            members = [s for s in _family_members(ranked, name) if (s["world"]["kind"] == "mid") == mid]
+            if members:
+                what = "its places, each side of MID, its midpoint" if mid else "its places"
+                effects[f"te_jmap_rank_{name}" + ("_mid" if mid else "")] = (
+                    _family_note(name, members, what),
+                    rank_body(_family_scale(name, members), mid="$MID$" if mid else None))
+    for scale in sorted(ranked, key=lambda s: SCALES.index(s)):
+        if not family(scale):
+            effects[f"te_jmap_rank_{scale['name']}"] = ([f"# {scale['note']}."], rank_body(scale))
+    return effects
+
+
+def _range_in_place():
+    """The range effects written where they are called, not as effects (the header's In place): a map's own, read by
+    one call of the generator's. A family's stays an effect: te_jmap_range_selfcheck (te_journal_map_effects.txt)
+    calls te_jmap_range_positive."""
+    calls = [_call_parts(range_call(s))[0] for s in _room_picks() + _entries()]
+    return {name for name in _range_effects()
+            if calls.count(name) == 1 and name[len("te_jmap_range_"):] not in FAMILIES}
+
+
+def _rank_in_place():
+    """The rank effects written where they are called: each one call of the generator's reads (every map's own, and a
+    family of one map, such as Migration's stepped_mid)."""
+    calls = [_call_parts(rank_call(s))[0] for s in _room_picks()]
+    return {name for name in _rank_effects() if calls.count(name) == 1}
+
+
+def _job(call, effects, in_place, scale):
+    """What a branch holds to do a map's job: the call, or the effect's body written in place, with its arguments
+    filled in, under the effect's heading (a family's of one map: the map's note, in place of the family's)."""
+    name, args = _call_parts(call)
+    if name not in in_place:
+        return [call]
+    heading, body = effects[name]
+    if heading[0].startswith("# The family "):
+        heading = [f"# {scale['note']}."]
+    return heading + _fill(body, args)
+
+
+def range_job(scale):
+    """The lines that measure the range a map reads where te_jmap_refresh_range measures it (an entry's own:
+    te_jmap_refresh_entry_ranges): its family's call, or its own effect's body written in place."""
+    owner = next(s for s in SCALES if s["name"] == range_name(scale))
+    return _job(range_call(scale), _range_effects(), _range_in_place(), owner)
+
+
+def rank_job(scale):
+    """The lines that store a map's places under Ranked, in te_jmap_refresh_range's Ranked ladder: its family's call,
+    or the effect's body written in place."""
+    return _job(rank_call(scale), _rank_effects(), _rank_in_place(), scale)
+
+
+def _branches(scales, job):
+    """An if / else_if ladder on te_jmap_selector, each branch a map's job."""
+    out = []
+    for i, scale in enumerate(scales):
+        out += ["else_if = {" if i else "if = {", f"\tlimit = {{ te_jmap_selector = {scale['sel']} }}"]
+        out += ["\t" + ln for ln in job(scale)] + ["}"]
+    return out
+
+
+CLEAR_RANKS = [
+    "# Every place off every state, where any was stored (te_jmap_ranks).",
+    "if = {", "\tlimit = { has_global_variable = te_jmap_ranks }",
+    "\tevery_state = {", "\t\tlimit = { has_variable = te_jmap_rank }", "\t\tremove_variable = te_jmap_rank", "\t}",
+    "\tremove_global_variable = te_jmap_ranks", "}"]
+
+
 def render_effects():
     lines = [
         "# AUTO-GENERATED by scripts/generators/gen_journal_map_scales.py — do not edit manually.",
-        "# The Map Room's maps fitted to the world (te_journal_map_scales_generated.txt). Each te_jmap_range_<map>",
-        "# measures a map's range into te_jmap_rng_<map>_lo / _hi: it counts the states the map paints with a figure",
-        "# (te_jmap_n), works out how many each end leaves out (te_jmap_k), and has te_jmap_measure_at take the state",
-        "# at that place from the top and from the bottom (te_jmap_measure_<map>, K a literal: position takes no",
-        f"# script value). By default the {TRIM + 1}th highest and the {TRIM + 1}th lowest; never past the middle of a "
-        "short list; no",
-        "# state with a figure, and the globals stay unset (the fixed curve's ends). A range the Map Room reads counts",
-        "# only the states in the Map Room's area (te_jmap_in_area) and takes its Outliers option's trim",
-        "# (te_jmap_trim_count); a range a system's own entry reads (te_jmap_range_gw, _gm) is the whole world's on the",
-        "# default trim, whatever the options, and the Map Room reads its twin (_room). Any scope: every_state and",
-        "# ordered_state walk the world's states. te_jmap_refresh_range measures the pick's map (te_jmap_set_selector",
-        "# and te_jmap_apply_options, te_journal_map_effects.txt; and monthly, te_journal_map_on_actions.txt),",
-        "# te_jmap_refresh_entry_ranges the entries' own. Maps alike but for the one figure their states are picked by",
-        "# share one effect per job, called with the map and the figure (a family: te_jmap_range_<family> and the",
-        "# rest, the generator's Families; the game stops loading past about 8,190 scripted effects).",
+        "# The Map Room's maps fitted to the world (te_journal_map_scales_generated.txt). Each map's range measure",
+        "# fills te_jmap_rng_<map>_lo / _hi: it counts the states the map paints with a figure (te_jmap_n), works out",
+        "# how many each end leaves out (te_jmap_k), and has te_jmap_measure_at take the state at that place from the",
+        "# top and from the bottom (te_jmap_measure_<map>, K a literal: position takes no script value). By default",
+        f"# the {TRIM + 1}th highest and the {TRIM + 1}th lowest; never past the middle of a short list; no state with a "
+        "figure,",
+        "# and the globals stay unset (the fixed curve's ends). A range the Map Room reads counts only the states in",
+        "# the Map Room's area (te_jmap_in_area) and takes its Outliers option's trim (te_jmap_trim_count); a range a",
+        "# system's own entry reads (Emissions, Grandeur) is the whole world's on the default trim, whatever the",
+        "# options, and the Map Room reads its twin (_room). Any scope: every_state and ordered_state walk the world's",
+        "# states. te_jmap_refresh_range measures the pick's map (te_jmap_set_selector and te_jmap_apply_options,",
+        "# te_journal_map_effects.txt; and monthly, te_journal_map_on_actions.txt), te_jmap_refresh_entry_ranges the",
+        "# entries' own. Maps alike but for the one figure their states are picked by share one effect per job,",
+        "# called with the map and the figure (a family: te_jmap_range_<family> and the rest, the generator's",
+        "# Families). A map's own measure, or a family's that only one map uses, is written in place, in the branch",
+        "# that measures the map, not as an effect: the game stops loading past about 8,190 scripted effects.",
         "",
-        "# A range's two ends, at the trim te_jmap_range_<map> just worked out (te_jmap_cut) from the count it took",
+        "# A range's two ends, at the trim its measure just worked out (te_jmap_cut) from the count it took",
         "# (te_jmap_states; none, and nothing is measured). MAP: the range's name. One literal position per count.",
     ]
     lines += _sv("te_jmap_measure_at", _measure_at("te_jmap_measure_$MAP$ = {{ K = {k} }}"))
@@ -1379,15 +1573,17 @@ def render_effects():
     lines += ["", "# The same ladder for a family's range (the generator's Families): FAMILY, MAP and FIGURE passed on."]
     lines += _sv("te_jmap_family_measure_at",
                  _measure_at("te_jmap_family_measure_$FAMILY$ = {{ MAP = $MAP$ FIGURE = $FIGURE$ K = {k} }}"))
+    ranges, range_in_place = _range_effects(), _range_in_place()
     own = [s for s in SCALES if fitted(s) and range_name(s) == s["name"]]
     for name in FAMILIES:
         members = _family_members(own, name)
         if not members:
             continue
         stand = _family_scale(name, members)
-        at = _call("te_jmap_family_measure_at", FAMILY=name, MAP="$MAP$", FIGURE="$FIGURE$")
-        lines += [""] + _family_note(name, members, "its range") + ["# The Map Room's range, under its options."]
-        lines += _sv(f"te_jmap_range_{name}", _range_body(stand, at))
+        effect = f"te_jmap_range_{name}"
+        lines += [""] + _family_note(name, members, "its range")
+        if effect not in range_in_place:
+            lines += ranges[effect][0] + _sv(effect, ranges[effect][1])
         lines += ["# Its two ends: the state K places from the top, and from the bottom."]
         lines += _sv(f"te_jmap_family_measure_{name}",
                      _measure(stand, "input", "hi") + _measure(stand, "input_neg", "lo"))
@@ -1395,59 +1591,39 @@ def render_effects():
         if family(scale):
             continue
         n = scale["name"]
-        whose = ("The Map Room's range, under its options" if in_room(scale)
-                 else "The entry's own range: the whole world, the default trim")
-        lines += ["", f"# {scale['note']}.", f"# {whose}."] + _sv(f"te_jmap_range_{n}",
-                                                                   _range_body(scale, measure_at_call(scale)))
+        effect = f"te_jmap_range_{n}"
+        lines += [""]
+        if effect in range_in_place:
+            lines += [f"# {scale['note']}."]
+        else:
+            lines += ranges[effect][0] + _sv(effect, ranges[effect][1])
         lines += ["# Its two ends: the state K places from the top, and from the bottom."]
         lines += _sv(f"te_jmap_measure_{n}", _measure(scale, "input", "hi") + _measure(scale, "input_neg", "lo"))
-    picks = sorted((s["sel"], range_call(s)) for s in SCALES if fitted(s) and in_room(s))
-    body = ["# One rank variable serves every map: no place outlives the pick or the setting it was taken under.",
-            "te_jmap_clear_ranks = yes"]
-    for i, (sel, call) in enumerate(picks):
-        body += ["else_if = {" if i else "if = {", f"\tlimit = {{ te_jmap_selector = {sel} }}", f"\t{call}", "}"]
+
+    ranks, rank_in_place = _rank_effects(), _rank_in_place()
+    body = ["# One rank variable serves every map: no place outlives the pick or the setting it was taken under."]
+    body += CLEAR_RANKS + _branches(_room_picks(), range_job)
     body += ["# The Scale option's Ranked setting: the pick's places, taken with its range.",
-             "if = {", f"\tlimit = {{ te_jmap_scale = {SCALE_RANKED} }}", "\tte_jmap_refresh_rank = yes", "}"]
+             "if = {", f"\tlimit = {{ te_jmap_scale = {SCALE_RANKED} }}", "\t# The pick's places, if it is fitted to the world."]
+    body += ["\t" + ln for ln in _branches(_room_picks(), rank_job)] + ["}"]
     lines += ["", "# The pick's map, if it is fitted to the world (te_jmap_selector, te_journal_map_values.txt)."]
     lines += _sv("te_jmap_refresh_range", body)
 
     lines += ["", "# ---- Ranked (the Scale option): each state's place in line, stored for the paint ----",
-              "# te_jmap_rank_<map> walks the states the map measures (those in the Map Room's area), lowest figure",
-              "# first, and stores each one's place as te_jmap_rank, 0 to 1, which te_jmap_<map>_factor reads under",
-              "# Ranked. Equal figures share a place, and each distinct figure is one step. A map with a meaningful",
-              "# midpoint is ranked on each side of it, outward, so the midpoint keeps its color. The walk is",
-              f"# ordered_state with min = 0 and max = {RANK_MAX} (a place is a count the body keeps, not a position);",
-              "# the pass after it divides each place by the last. Each map by its own figure, though Current Comfort",
-              "# shares Base Comfort's range. te_jmap_refresh_range runs the pick's after its range, having cleared",
-              "# every place first: a pick, an option click and each month's pulse.",
-              "", "# Every place off every state, where any was stored (te_jmap_ranks)."]
-    lines += _sv("te_jmap_clear_ranks", [
-        "if = {", "\tlimit = { has_global_variable = te_jmap_ranks }",
-        "\tevery_state = {", "\t\tlimit = { has_variable = te_jmap_rank }", "\t\tremove_variable = te_jmap_rank", "\t}",
-        "\tremove_global_variable = te_jmap_ranks", "}"])
-    ranked = [s for s in SCALES if fitted(s) and in_room(s)]
-    for name in FAMILIES:
-        for mid in (False, True):
-            members = [s for s in _family_members(ranked, name) if (s["world"]["kind"] == "mid") == mid]
-            if not members:
-                continue
-            what = "its places, each side of MID, its midpoint" if mid else "its places"
-            lines += [""] + _family_note(name, members, what)
-            lines += rank_effect(_family_scale(name, members), name=f"te_jmap_rank_{name}" + ("_mid" if mid else ""),
-                                 mid="$MID$" if mid else None)
-    for scale in ranked:
-        if family(scale):
-            continue
-        lines += ["", f"# {scale['note']}."] + rank_effect(scale)
-    body = []
-    for i, scale in enumerate(sorted(ranked, key=lambda s: s["sel"])):
-        body += ["else_if = {" if i else "if = {", f"\tlimit = {{ te_jmap_selector = {scale['sel']} }}",
-                 f"\t{rank_call(scale)}", "}"]
-    lines += ["", "# The pick's places, if it is fitted to the world."]
-    lines += _sv("te_jmap_refresh_rank", body)
-    entries = [s for s in SCALES if s.get("entry")]
+              "# A map's rank walks the states the map measures (those in the Map Room's area), lowest figure first,",
+              "# and stores each one's place as te_jmap_rank, 0 to 1, which te_jmap_<map>_factor reads under Ranked.",
+              "# Equal figures share a place, and each distinct figure is one step. A map with a meaningful midpoint is",
+              "# ranked on each side of it, outward, so the midpoint keeps its color. The walk is ordered_state with",
+              f"# min = 0 and max = {RANK_MAX} (a place is a count the body keeps, not a position); the pass after it",
+              "# divides each place by the last. Each map by its own figure, though Current Comfort shares Base",
+              "# Comfort's range. te_jmap_refresh_range runs the pick's after its range, having cleared every place",
+              "# first: a pick, an option click and each month's pulse. A family's rank is an effect below; a map's own,",
+              "# and a family's that only one map uses, is written in te_jmap_refresh_range's Ranked ladder."]
+    for effect, (heading, rank) in ranks.items():
+        if effect not in rank_in_place:
+            lines += [""] + heading + _sv(effect, rank)
     lines += ["", "# The maps a system's own entry draws whatever the pick (je_global_warming, je_grand_monuments)."]
-    lines += _sv("te_jmap_refresh_entry_ranges", [range_call(s) for s in entries])
+    lines += _sv("te_jmap_refresh_entry_ranges", [ln for s in _entries() for ln in range_job(s)])
     return "\n".join(lines) + "\n"
 
 

@@ -79,8 +79,8 @@ te_pa_move_due = {
 # Organizations A2b: an organization's petition (the declared move's kind 7), its own pair of the two above, since its
 # move is te_pa_move_org (a movement) and their text names a firm. The same split: yellow while it runs, red in its last
 # months where the answer its posture would give is not one the player chose (te_pa_move_hand, the organization's own
-# posture hand). A click opens the Private Actors tab of the Timeline Extended window, whose Movements section lists
-# each organization. Their pictures are the builder's interim composites (the union hall with the petition, and with
+# posture hand). A click opens the Private Actors window on the organization's page (gui/00_te_alert_clicks.gui,
+# te_alert_click_pa_org), which shows the petition and its answers. Their pictures are the builder's interim composites (the union hall with the petition, and with
 # the firms' hourglass), built from the painted ohold_org, petition and move_due, until the icon pass paints their own.
 te_pa_org_pt_pending = {
 	script_context = player_country

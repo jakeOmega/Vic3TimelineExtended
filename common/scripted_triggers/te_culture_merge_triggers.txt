@@ -1,5 +1,5 @@
 ﻿# Culture Merges: the rule gate, the technology that opens each tier, and the
-# sphere test (docs/superpowers/specs/2026-11-07-culture-merges-design.md).
+# sphere test (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md).
 
 # The system runs only when the rule is switched on. Named positively on
 # purpose: a save that stored no value for the rule (a campaign begun before it
@@ -12,9 +12,21 @@ te_cm_system_enabled = {
 	has_game_rule = culture_merges_enabled
 }
 
+# The Culture Merges rule and the Cross-Family Culture Merges rule, which pauses
+# the tier 4 merges alone (docs/superpowers/specs/2026-12-14-culture-merges-cross-
+# family-design.md § 6). Read negatively, unlike the first: a save begun before
+# the second rule existed lists no setting for it, and the cross-family merges'
+# new cultures are guarded by their own exists = cu:<r> test, so such a save
+# runs them as the default does. Callable from any scope.
+te_cm_cross_family_on = {
+	te_cm_system_enabled = yes
+	NOT = { has_game_rule = culture_merges_cross_family_disabled }
+}
+
 # The technology that opens a tier of merge. Country scope.
-# $TIER$ = 1 (Pan-Nationalism), 2 (Mass Media, the tier-1b merges) or
-# 3 (Television, the tier-2 merges). A dispatcher: the technologies share no
+# $TIER$ = 1 (Pan-Nationalism), 2 (Mass Media, the tier-1b merges),
+# 3 (Television, the tier-2 merges) or 4 (Universal Translation, the merges
+# across language families). A dispatcher: the technologies share no
 # name pattern, so each tier has its own trigger.
 te_cm_tier_tech = {
 	te_cm_tier_tech_$TIER$ = yes
@@ -32,6 +44,20 @@ te_cm_tier_tech_3 = {
 	has_technology_researched = television
 }
 
+te_cm_tier_tech_4 = {
+	has_technology_researched = universal_translation
+	# the Cross-Family Culture Merges rule: switched off, no part of the fourth tier joins any merge, and cultures
+	# already joined finish converting
+	NOT = { has_game_rule = culture_merges_cross_family_disabled }
+}
+
+# A tier 4 part of a merge that takes tier 2's technology (Merge.tech_tier, the indigenous merges, cross-family spec
+# section 9.5): Mass Media, with tier 4's Cross-Family Culture Merges rule.
+te_cm_tier_tech_2_xf = {
+	has_technology_researched = mass_media
+	NOT = { has_game_rule = culture_merges_cross_family_disabled }
+}
+
 # Country scope, against scope:te_cm_starter (the caller sets it): the starter
 # itself, a subject of it at any depth, or a member of the power bloc it leads
 # (the bloc's members include its leader). A member of a bloc the starter only
@@ -47,9 +73,36 @@ te_cm_in_sphere = {
 	}
 }
 
+# Any scope. $CULTURE$ = a part brought into a complete merge after completion (owner, 2026-12-12). The country that
+# brought it in (te_cm_by_<c>) is missing, or no longer a living country. The read sits in a trigger_if behind its
+# exists, as te_cmg_<m>_starter_gone's does; a trigger_if passes when its limit fails.
+te_cm_sponsor_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_by_$CULTURE$ }
+		global_var:te_cm_by_$CULTURE$ = { is_country_alive = no }
+	}
+}
+
+# Any scope. $MERGE$, $CULTURE$ = a part joined into a complete merge, whose driver is alive (te_cm_release_part has
+# just let go of one whose driver is gone); $PART$ = <merge>_<culture>, so the generated trigger's name is one argument.
+# Does the driver pass its own gates for the part this year (te_cmg_<m>_<c>_converts: the merge's standing gate, the
+# hold, the standard-of-living gate, the part's own gate)? The driver is the country that brought the part in
+# (te_cm_by_<c>), else the starter. Each read sits behind its exists.
+te_cm_part_converts = {
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_$CULTURE$ }
+		exists = global_var:te_cm_by_$CULTURE$
+		global_var:te_cm_by_$CULTURE$ = { te_cmg_$PART$_converts = yes }
+	}
+	trigger_else = {
+		exists = global_var:te_cm_starter_$MERGE$
+		global_var:te_cm_starter_$MERGE$ = { te_cmg_$PART$_converts = yes }
+	}
+}
+
 # Country scope. $CULTURE$ = a culture that has just switched into a merge's result. Is this country tied to it: is it
 # one of the country's primary cultures, or does the country own a state that is one of its homelands? Such a human
-# country is told of the switch (te_cmg_<m>_tell, the notices in te_culture_merge_effects.txt). Read only for human
+# country is told of the switch (the merge's tell in te_cmg_dominance_all, the notices in te_culture_merge_effects.txt). Read only for human
 # countries, and only for a culture that switched in the census's pass.
 te_cm_tied_to = {
 	OR = {

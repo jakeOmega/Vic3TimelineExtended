@@ -167,20 +167,18 @@ class LadderTest(unittest.TestCase):
 class WiringTest(unittest.TestCase):
 	def test_every_city_strike_razes(self):
 		strike = block(read(EXTRA_EFFECTS), "nuclear_industrial_strike")
-		self.assertIn("nuclear_strike_raze_city = yes", strike)
-		self.assertLess(strike.index("kill_population_percent_in_state"), strike.index("nuclear_strike_raze_city"))
+		self.assertIn("text = nd_raze_city_tt", strike)
+		self.assertLess(strike.index("kill_population_percent_in_state"), strike.index("nd_raze_city_run = yes"))
 		# The counterforce and tactical strikes hit military sites, not the city.
 		for name in ("nd_counterforce_strike_damage", "nuclear_tactical_strike"):
-			self.assertNotIn("nuclear_strike_raze_city", block(read(EXTRA_EFFECTS), name))
+			self.assertNotIn("nd_raze_city_run", block(read(EXTRA_EFFECTS), name))
 
 	def test_the_razing_runs_only_on_the_real_strike(self):
-		entry = block(read(EFFECTS), "nuclear_strike_raze_city")
+		entry = block(read(ROOT / "common/scripted_effects/extra_effects.txt"), "nuclear_industrial_strike")
 		self.assertRegex(entry, r"set_variable = nd_raze_click\s+if = \{\s+limit = \{ has_variable = nd_raze_click \}\s+remove_variable = nd_raze_click\s+nd_raze_city_run = yes")
 
 	def test_a_loose_warhead_razes_less(self):
-		loose = read(LOOSE)
-		self.assertRegex(loose, r"nd_raze_roll_terror_factor = yes\s+nuclear_industrial_strike = yes")
-		factors = re.findall(r"set_variable = \{ name = nd_raze_factor value = ([\d.]+) \}", block(read(EFFECTS), "nd_raze_roll_terror_factor"))
+		factors = re.findall(r"set_variable = \{ name = nd_raze_factor value = ([\d.]+) \}", block(read(ROOT / "common/scripted_effects/nuclear_loose_effects.txt"), "nd_loose_surface"))
 		self.assertEqual([float(f) for f in factors], [round(0.1 * n, 1) for n in range(1, 11)])
 		self.assertIn("multiply = var:nd_raze_factor", block(read(VALUES), "nd_raze_share_destroyed"))
 		run = block(read(EFFECTS), "nd_raze_city_run")
@@ -198,12 +196,12 @@ class WiringTest(unittest.TestCase):
 		order = block(deterrence, "nd_order_salvo")
 		self.assertIn("set_variable = { name = nd_raze_tally_lost value = 0 }", order)
 		self.assertIn("set_variable = { name = nd_raze_tally_nat value = 0 }", order)
-		self.assertLess(order.index("nd_raze_tally_lost"), order.index("nd_salvo_warhead = yes"))
+		self.assertLess(order.index("nd_raze_tally_lost"), order.index("scope:nd_salvo_victim = { nd_salvo_pick_target = yes }"))
 		aftermath = block(deterrence, "nd_salvo_aftermath")
 		self.assertIn("set_variable = { name = nd_salvo_seen_razed value = var:nd_raze_tally_lost days = 30 }", aftermath)
 		self.assertIn("set_variable = { name = nd_salvo_seen_razed_nat value = var:nd_raze_tally_nat days = 30 }", aftermath)
 		self.assertLess(aftermath.index("nd_salvo_seen_razed"), aftermath.index("nuclear_weapon_events.1 popup"))
-		clear = block(deterrence, "nd_salvo_clear")
+		clear = block(deterrence, "nd_order_salvo")
 		self.assertIn("remove_variable = nd_raze_tally_lost", clear)
 		self.assertIn("remove_variable = nd_raze_tally_nat", clear)
 

@@ -330,12 +330,70 @@ je_nuclear_program = {
 			# progress toward the next warhead over the activation that
 			# zeroed it (nuclear_custody_effects.txt). Before the programme
 			# block, so this week's progress adds to it.
-			nd_custody_restore_progress = yes
+			# ROOT = the country, from je_nuclear_program's weekly pulse: a new regime's
+			# carried progress, restored once the entry is active — after any activation's
+			# immediate has zeroed it (je_nuclear_program.txt, immediate).
+			if = {
+				limit = { has_variable = nd_custody_progress_carry }
+				if = {
+					limit = {
+						has_variable = nuclear_weapon_program_progress
+						var:nuclear_weapon_program_progress < var:nd_custody_progress_carry
+						var:nd_custody_progress_carry < nuclear_weapon_program_goal_value
+					}
+					set_variable = { name = nuclear_weapon_program_progress value = var:nd_custody_progress_carry }
+				}
+				remove_variable = nd_custody_progress_carry
+			}
 			# Then the focus's own parked progress, from this record's
 			# immediate (raising only), and a focus whose project is no longer
 			# available returns to Warheads (nuclear_weapon_effects.txt).
-			nd_focus_restore = yes
-			nd_focus_check_available = yes
+			# The weekly pulse's load-back, right after nd_custody_restore_progress: the
+			# slot of the focus in force (there only after an activation) raises the live
+			# figure, never lowers it, and goes. Raising only makes the custody carry and
+			# this agree whichever comes first.
+			if = {
+				limit = {
+					nd_focus_is_icbms = yes
+					has_variable = nd_proj_icbm_progress
+				}
+				nd_focus_restore_slot = { SLOT = nd_proj_icbm_progress }
+			}
+			else_if = {
+				limit = {
+					nd_focus_is_submarines = yes
+					has_variable = nd_proj_sub_progress
+				}
+				nd_focus_restore_slot = { SLOT = nd_proj_sub_progress }
+			}
+			else_if = {
+				limit = {
+					nd_focus_is_warheads = yes
+					has_variable = nd_proj_warhead_progress
+				}
+				nd_focus_restore_slot = { SLOT = nd_proj_warhead_progress }
+			}
+			# The weekly pulse, after nd_focus_restore: a project in focus that lost a
+			# lasting requirement (the coast lost, the technology gone, the leg fielded
+			# some other way) returns the focus to Warheads, its progress parked for when
+			# it is available again. A held project stays in focus: a hold is a pause, and
+			# so is lost standing (spec §4.1, §4.4), which holds the whole programme
+			# without moving its focus (nd_proj_*_lasting leaves the programme out).
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							nd_focus_is_icbms = yes
+							NOT = { nd_proj_icbms_lasting = yes }
+						}
+						AND = {
+							nd_focus_is_submarines = yes
+							NOT = { nd_proj_subs_lasting = yes }
+						}
+					}
+				}
+				nd_focus_set = { F = 1 }
+			}
 
 			if = {
 				limit = {
@@ -401,7 +459,28 @@ je_nuclear_program = {
 			# ==== THE ARSENAL WATCH ==========================================
 			# A TE_NUCLEAR line at 50 warheads and each doubling, whatever
 			# brought the arsenal there (nuclear_weapon_effects.txt).
-			nd_log_arsenal_watch = yes
+			if = {
+				limit = { has_variable = nuclear_weapon_stockpile }
+				if = {
+					limit = { NOT = { has_variable = nd_log_next_milestone } }
+					set_variable = { name = nd_log_next_milestone value = 50 }
+				}
+				if = {
+					limit = { var:nuclear_weapon_stockpile >= var:nd_log_next_milestone }
+					debug_log = "TE_NUCLEAR: type=arsenal_milestone; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; stockpile=[THIS.Var('nuclear_weapon_stockpile').GetValue|0]; milestone=[THIS.Var('nd_log_next_milestone').GetValue|0]; funding=[THIS.Var('nuclear_weapons_program_funding').GetValue|0]; progress_mult=[THIS.ScriptValue('nd_log_progress_mult')|2]; desired=[THIS.ScriptValue('nuclear_ai_desired_stockpile')|0]; ai_cap=[THIS.ScriptValue('nuclear_ai_stockpile_cap')|0]; ai=[THIS.ScriptValue('nd_log_is_ai')|0]; innovation=[THIS.ScriptValue('nd_log_innovation')|0]; at_war=[THIS.ScriptValue('nd_log_at_war')|0]; rival_bigger=[THIS.ScriptValue('nd_log_rival_bigger')|0]; custody_total=[THIS.ScriptValue('nd_log_custody_total_value')|0]"
+					while = {
+						limit = { var:nuclear_weapon_stockpile >= var:nd_log_next_milestone }
+						change_variable = { name = nd_log_next_milestone multiply = 2 }
+					}
+				}
+				else_if = {
+					limit = {
+						var:nd_log_next_milestone > 50
+						var:nuclear_weapon_stockpile < nd_log_milestone_reset_line
+					}
+					set_variable = { name = nd_log_next_milestone value = 50 }
+				}
+			}
 
 			# TEMPORARY self-check (nd_icbm_force_sum): does the declared ICBM
 			# force reach a modifier: read? Delete with the effect once it reads OK.
@@ -427,7 +506,19 @@ je_nuclear_program = {
 	on_monthly_pulse = {
 		effect = {
 			nd_monthly_update = yes
-			nd_crisis_target_watchdog = yes
+			# Target scope, from the target's monthly update: an issuer that vanished
+			# (annexed, or its record gone) leaves nobody to run the tick.
+			if = {
+				limit = {
+					nd_is_crisis_target = yes
+					NOT = {
+						var:nd_crisis_opponent ?= {
+							nd_crisis_pair_intact = yes
+						}
+					}
+				}
+				nd_crisis_clear_own_record = yes
+			}
 			# The nuclear taboo's country half: the exits and the history
 			# samples (nuclear_taboo_effects.txt). ROOT = this country.
 			nd_taboo_country_monthly = yes
@@ -436,7 +527,14 @@ je_nuclear_program = {
 
 	on_yearly_pulse = {
 		effect = {
-			nd_yearly_update = yes
+			if = {
+				limit = { nd_is_armed = yes }
+				nd_observe_public_estimate = yes
+			}
+			else_if = {
+				limit = { has_variable = nd_public_estimate }
+				remove_variable = nd_public_estimate
+			}
 		}
 	}
 

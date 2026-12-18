@@ -98,7 +98,12 @@ formation_te.2 = {
 			name = unification_prestige	# REVIEWED 2026-05-22: vanilla static modifier, reused exactly as vanilla formation.17 — one-shot formation prestige, vanilla's own fast-scaling design
 			days = very_long_modifier_time
 		}
-		give_claims_on_te_indonesia_periphery = yes
+		# Peninsular Malaysia
+		s:STATE_MALAYA = { if = { limit = { any_scope_state = { NOT = { owner = ROOT } } } add_claim = ROOT } }
+		# North Borneo (Sabah / Sarawak / Brunei)
+		s:STATE_NORTH_BORNEO = { if = { limit = { any_scope_state = { NOT = { owner = ROOT } } } add_claim = ROOT } }
+		# Eastern New Guinea (Papua New Guinea)
+		s:STATE_EASTERN_NEW_GUINEA = { if = { limit = { any_scope_state = { NOT = { owner = ROOT } } } add_claim = ROOT } }
 		ai_chance = { factor = 1 }
 	}
 }

@@ -88,6 +88,10 @@ WINDOW_END = "1936.1.1"
 # nothing but a list of cultures, so the copy is small and a vanilla patch to it shows as a changed list in the
 # inventory (``trigger_lists``). gen_culture_merges writes the copies.
 TRIGGER_OVERRIDES: tuple[str, ...] = ("has_indian_primary_culture",)
+# Successors a restated trigger leaves out. Vanilla's Indian list names Manipuri, Lushai and Naga, which can also join
+# Southeast Asian and Pan-Asian (peers of Indian, cross-family spec section 8): a Southeast Asian Indonesia or a
+# Pan-Asian China is not an Indian country.
+TRIGGER_OVERRIDE_LEFT_OUT: dict[str, tuple[str, ...]] = {"has_indian_primary_culture": ("cm_southeast_asian", "cm_pan_asian")}
 
 
 def restated_government_types(inventory: dict | None = None) -> dict[str, list[str]]:
@@ -107,7 +111,7 @@ def restated_government_types(inventory: dict | None = None) -> dict[str, list[s
     for name in inventory.get("government_types", {}):
         results = [
             merge.result for merge in cfg.MERGES
-            if merge.new is not None and all(any(c in named[name] for c in slot.cultures) for slot in merge.core)
+            if merge.new is not None and merge.core and all(any(c in named[name] for c in slot.cultures) for slot in merge.core)
         ]
         if results:
             found[name] = results
@@ -186,7 +190,7 @@ CASES: dict[str, Case] = {
         "One-off events that fire from a yearly or monthly pulse or an on-action, each for one culture: four historical "
         "agitators (Lassalle for North German, Dickens and two more for British), the Emu War (Australian), Sweden's "
         "two Bernadotte events, the Halloween event (Romanian), Zanzibar's change of ruler (Bedouin), Spain's monarchs, "
-        "the Polish rebellion and independence, and the trigger that pairs a slave-holding people with the enslaved "
+        "the Polish rebellion and independence, Brazil's Carnaval, and the trigger that pairs a slave-holding people with the enslaved "
         "(Yankee and Dixie with Afro-American, Uzbek with Persian). The owner, shown that North German was held for an "
         "agitator event and one other read: \"Holding for just these two means the hold is way too strict.\" The "
         "rest of the list is filed by the same reasoning, which is the designer's reading.",
@@ -245,6 +249,9 @@ _CASE_DIRS = {
     "common/regional_exile_pools/": "siberian_exile",
 }
 
+_AFTER_1936 = ("only a tier 4 merge switches the part, and Universal Translation comes long after 1936, when no case "
+               "holds a part any more")
+
 # Rows the folder rules and the trace don't settle, by entity. A helper trigger or effect takes the disposition of
 # what calls it.
 _ENTITIES: dict[str, Disposition] = {
@@ -297,6 +304,28 @@ _ENTITIES: dict[str, Disposition] = {
     "on_become_independent_poland_effect": Disposition(CASE, case="one_off_events"),
     "on_secession_start_polish_rebellion_effect": Disposition(CASE, case="one_off_events"),
     "culture_is_intuitive_slave_revolt_culture": Disposition(CASE, case="one_off_events"),
+    # Brazil's Carnaval (Latin American, cross-family spec section 9.3): a yearly flavor event, filed by the same reasoning.
+    "bp1_misc.1": Disposition(CASE, case="one_off_events"),
+    # Parts that only a tier 4 merge switches (cross-family spec section 9.1): Universal Translation comes in era 11,
+    # long after 1936, past which no case holds a part anyway, and these are 19th-century reads (Japan's Edo system and
+    # domains, the Qing's revolutions and unification, Korea's opening, Finland's formation, the Tsar's Greek clients).
+    "jap_abolish_edo_system": Disposition(MOOT, why=_AFTER_1936),
+    "character_is_daimyo": Disposition(MOOT, why=_AFTER_1936),
+    "character_is_taikun": Disposition(MOOT, why=_AFTER_1936),
+    "is_domain_alliance_gov": Disposition(MOOT, why=_AFTER_1936),
+    "japan_events.33": Disposition(MOOT, why=_AFTER_1936),
+    "on_revolution_start": Disposition(MOOT, why=_AFTER_1936),
+    "is_china_unification_pair": Disposition(MOOT, why=_AFTER_1936),
+    "independent_chinese_country_exists_in_region": Disposition(MOOT, why=_AFTER_1936),
+    "gg_korea.3": Disposition(MOOT, why=_AFTER_1936),
+    "formation.10": Disposition(MOOT, why=_AFTER_1936),
+    "tsarpoints_events.7": Disposition(MOOT, why=_AFTER_1936),
+    "tsarpoints_events.16": Disposition(MOOT, why=_AFTER_1936),
+    "historical_agitators.21": Disposition(CASE, case="one_off_events"),
+    "grant_state": Disposition(CASE, case="ai_weights"),
+    "austria_events.34": Disposition(COSMETIC, why="an event title"),
+    "on_country_released_common_effect": Disposition(
+        MOOT, why="read at the moment a country is released, when it has the cultures its definition lists"),
     # decisions
     "aus_organise_trialism": Disposition(CASE, case="trialism"),
     "austria_trialism.2": Disposition(CASE, case="trialism"),
@@ -313,6 +342,12 @@ _ENTITY_PARTS: dict[tuple[str, str], Disposition] = {
     # 1.15.1: a subject may join a Polish secession's initiator only while the Whites are weak, a test the play makes
     # only of a subject that has the Congress Poland entry (`subject_join_initiator_trigger`).
     ("dp_secession", "polish"): Disposition(ENTRIES, entries=("je_congress_poland",)),
+    # British Ceylon made independent without Sinhala as a primary culture becomes Ceylon with Sinhala added: read at
+    # the moment of independence, and a Sinhala added after its switch into Indic is a dead primary culture, which the
+    # monthly upkeep replaces with its successor (culture_merges.md § Leaving the Primary Cultures).
+    ("on_become_independent", "sinhala"): Disposition(
+        MOOT, why="read at the moment British Ceylon becomes independent; a switched Sinhala it adds is replaced by the "
+                  "monthly upkeep"),
 }
 
 

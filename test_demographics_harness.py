@@ -25,9 +25,9 @@ import demographics_save_inputs as S  # noqa: E402
 
 SLICE = ROOT / "test_fixtures" / "demographics" / "gb_1836_slice.v3"
 ANCHORS = ROOT / "test_fixtures" / "demographics" / "history_anchors.csv"
-CONSOLE = ROOT / "common" / "scripted_effects" / "te_debug_demog_effects.txt"
+CONSOLE_EVENTS = ROOT / "events" / "te_debug_demog_events.txt"
 GENERATED_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_generated_effects.txt"
-LOG_PREFIX = "[12:00:00][jomini_effect_impl.cpp:454]: common/scripted_effects/te_debug_demog_effects.txt:66: "
+LOG_PREFIX = "[12:00:00][jomini_effect_impl.cpp:454]: events/te_debug_demog_events.txt:158: "
 # one in-game step's replay lines: the head, then each ten slots' before and after lines (the ring's years / 10 each)
 REPLAY_LINES = 1 + 2 * P.RING_YEARS // 10
 
@@ -210,11 +210,13 @@ class TestHarness(unittest.TestCase):
     def test_britain_1836_keeps_its_figures(self):
         """#2234 (spec § 6): Britain 1836 keeps its figures through every stage. Pinned, so a stage that moves them
         has to say so. Stage 3's Charitable access did (Charity Hospitals at Ministry of Health level 1, +0.03 access):
-        39.8978 and 169.488 before, 39.9 and 169 in the approved spec's table either way."""
+        39.8978 and 169.488 before, 39.9 and 169 in the approved spec's table either way. #2281 did: its working ages'
+        deaths moved from accidents and chronic disease to infection, with a few fewer in all (39.9208 before); the
+        infants keep their rate."""
         label, kw, _bands = H.MEDICINE_SCENARIOS[0]
         self.assertEqual(label, "Britain 1836")
         got = H.life(H.scenario_inputs(H.DM.load_carriers(), **kw))
-        self.assertAlmostEqual(got["e0"], 39.9208, places=3)
+        self.assertAlmostEqual(got["e0"], 40.0858, places=3)
         self.assertAlmostEqual(got["imr"], 169.334, places=2)
 
     def test_britain_1900_holds_sewerage_drifted_from_the_year_ai_britain_had_it(self):
@@ -780,6 +782,14 @@ def _debug_logs(path, effect):
     return re.findall(r'debug_log = "([^"]*)"', text[m.end():i])
 
 
+def _option_debug_logs(path, option):
+    """The debug_log strings of an event option (the one named `option`), in order."""
+    text = Path(path).read_text(encoding="utf-8-sig")
+    at = text.index(f"\t\tname = {option}\n")
+    start = text.rindex("\n\toption = {", 0, at)
+    return re.findall(r'debug_log = "([^"]*)"', text[start:text.index("\n\t}\n", at)])
+
+
 def _render(template, resolve):
     """The line the game writes: each [..] template replaced by what resolve(inside) returns."""
     return re.sub(r"\[([^\]]*)\]", lambda m: resolve(m.group(1)), template)
@@ -793,13 +803,13 @@ def _game_number(x, places):
 class TestConsoleReplayLines(unittest.TestCase):
     """te_debug_demog.1 option a's lines, rendered from the script's own debug_log templates with a
     model step's numbers (as the game would print them), must parse, check and replay: a field
-    renamed or dropped in te_debug_demog_effects.txt, or in the generated ring lines, fails here."""
+    renamed or dropped in te_debug_demog_events.txt, or in the generated ring lines, fails here."""
 
     step = TestHarness._step
 
     @staticmethod
     def _heads():
-        heads = _debug_logs(CONSOLE, "te_debug_demog_replay")
+        heads = _option_debug_logs(CONSOLE_EVENTS, "te_debug_demog.1.a")
         assert len(heads) == 2, heads
         negative = [h for h in heads if " mig=-[" in h]
         other = [h for h in heads if " mig=[" in h]
@@ -1287,6 +1297,15 @@ class TestFidelity(unittest.TestCase):
         got["te_dg_ph"] = 0.35
         self.assertEqual(H.census_inputs(inp, got).public_health, 0.35)
         self.assertIn("te_dg_ph", H.FIDELITY_VARS)
+
+    def test_census_inputs_read_the_held_contraception(self):
+        """#2272: a step's stored te_dg_contra replaces the target; a census whose step stored none keeps the input's."""
+        inp = M.Inputs(sol=40.0, literacy=1.0, contraception=0.2)
+        got = {v: 0.0 for v in H.CENSUS_INPUT_VARS}
+        self.assertEqual(H.census_inputs(inp, got).contraception, 0.2)
+        got["te_dg_contra"] = 0.3
+        self.assertEqual(H.census_inputs(inp, got).contraception, 0.3)
+        self.assertIn("te_dg_contra", H.FIDELITY_VARS)
 
     def test_reach_comes_from_the_step_where_it_stored_it(self):
         """#2234 stage 3: a step stores reach as the type x its literacy; census_inputs reads the type back, so the

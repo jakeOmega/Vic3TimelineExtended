@@ -186,6 +186,7 @@ robotics = {
 	# Robotics Industry building, Ore Sorting and Separation PMs for Mines, Industrial Robotics PM for Tooling,
 	# Robotic Assembly Lines PM for various factories, Robotic Ship Assembly PM for civilian and military shipyards
 	# Automated Chemical Reactors PM for chemical plants, Launch Pad Robotics PM for Launch Facilities
+	# Emulsion Explosives PM for Explosives Factories
 	era = era_8
 	texture = "gfx/interface/icons/invention_icons/robotics.dds"
 	category = production

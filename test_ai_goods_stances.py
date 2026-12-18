@@ -33,6 +33,8 @@ STANCES = {"wants_high_supply", "wants_export", "does_not_want", "wants_import"}
 EXEMPT = {
     "grid_power": "a fixed-price settlement good (tradeable = no): Grid Transfer Stations buy and sell it at base "
                   "price, so no stance could move it",
+    "works_investment": "a fixed-price good (tradeable = no) only a firm's headquarters makes while its Build Works "
+                        "run, to pay back the construction it buys; nobody buys it, so no stance could move it",
     "tourism": "a household luxury no building uses, made by the Tourism Industry in the arts building group; "
                "vanilla's default strategy names no household luxury, and a stance would favor a building group "
                "investors already over-queue (491 art academies queued at 37.5% staffing in a 1958 save)",

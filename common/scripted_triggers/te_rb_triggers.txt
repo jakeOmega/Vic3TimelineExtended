@@ -1,0 +1,649 @@
+﻿# Private Actors Phase 2, Regional Blocs' triggers (te_rb_effects.txt; docs/systems/mod_systems/private_actors.md
+# § Regional Blocs).
+
+# Any scope: a container actor that is a Regional Bloc (type 2).
+te_rb_is_bloc = {
+	te_pa_is_ca = yes
+	var:te_pa_ca_type ?= 2
+}
+
+# Country scope: the country runs the bloc refresh: it holds enough incorporated states to form blocs, or holds a
+# bloc (so a country that falls below the line lets its blocs go at the next refresh), and is not an uprising while
+# its civil war runs (te_pa_ca_may_make).
+te_rb_runs = {
+	te_pa_ca_may_make = yes
+	OR = {
+		has_variable = te_rb_b1
+		has_variable = te_rb_b2
+		has_variable = te_rb_b3
+		has_variable = te_rb_b4
+		has_variable = te_rb_b5
+		te_rb_n_inc >= te_rb_min_states
+	}
+}
+
+# Country scope: the refresh's inputs have been read: a state of the country holds people from the census's walk
+# (te_dg_walk_pop, what te_rb_people reads) and class counts (te_dg_cls_peasants, the shares'). Until then every state
+# weighs 0, so te_rb_country_month holds the first refresh back a month at a time.
+te_rb_inputs_ready = {
+	any_scope_state = {
+		has_variable = te_dg_walk_pop
+		var:te_dg_walk_pop > 0
+	}
+	any_scope_state = { has_variable = te_dg_cls_peasants }
+}
+
+# State scope, its owner's refresh: it may seed a bloc. Incorporated, read this refresh, at least te_rb_seed_min_share
+# of its country's weight (a lighter seed makes a bloc of nothing: the 1836 Russian Dobrudja's held itself and
+# Sakhalin, owner 2026-12-11), no anchor, not the anchor of a bloc that ended within te_rb_seed_wait refreshes
+# (te_rb_seed_no, the refresh count it waits for), and at least te_rb_seed_min_ring rings from every anchor
+# (te_rb_ar_<n>, unset beyond the count).
+te_rb_seed_ok = {
+	is_incorporated = yes
+	has_variable = te_rb_w
+	var:te_rb_w >= te_rb_seed_min_w
+	NOT = { has_variable = te_rb_is_anchor }
+	OR = {
+		NOT = { has_variable = te_rb_seed_no }
+		var:te_rb_seed_no < owner.var:te_rb_yr
+	}
+	te_rb_seed_far = { N = 1 }
+	te_rb_seed_far = { N = 2 }
+	te_rb_seed_far = { N = 3 }
+	te_rb_seed_far = { N = 4 }
+	te_rb_seed_far = { N = 5 }
+}
+
+# State scope: at least te_rb_seed_min_ring rings from bloc N's anchor (or out of its count).
+te_rb_seed_far = {
+	OR = {
+		NOT = { has_variable = te_rb_ar_$N$ }
+		var:te_rb_ar_$N$ >= te_rb_seed_min_ring
+	}
+}
+
+# Country scope, te_rb_color's loop (local te_rb_c the color tried): a state of bloc N touches a state of another bloc,
+# this country's or a neighbour's, that holds color te_rb_c.
+te_rb_col_taken = {
+	any_scope_state = {
+		var:te_rb_slot ?= $N$
+		any_neighbouring_state = {
+			has_variable = te_rb_col
+			var:te_rb_col = local_var:te_rb_c
+			OR = {
+				NOT = { owner ?= scope:te_rb_home }
+				NOT = { var:te_rb_slot ?= $N$ }
+			}
+		}
+	}
+}
+
+# Container actor scope, a bloc: its anchor still stands: a state of its country, in it, flagged as an anchor.
+te_rb_anchor_ok = {
+	var:te_rb_anchor ?= {
+		owner ?= scope:te_rb_home
+		has_variable = te_rb_is_anchor
+		is_incorporated = yes
+	}
+}
+
+# State scope: its slot names a live bloc of its owner (the no-orphan self-check, spec § 3.5 item 6).
+te_rb_slot_live = {
+	OR = {
+		AND = {
+			var:te_rb_slot ?= 1
+			owner ?= { var:te_rb_b1 ?= { has_tag = te_pa_ca } }
+		}
+		AND = {
+			var:te_rb_slot ?= 2
+			owner ?= { var:te_rb_b2 ?= { has_tag = te_pa_ca } }
+		}
+		AND = {
+			var:te_rb_slot ?= 3
+			owner ?= { var:te_rb_b3 ?= { has_tag = te_pa_ca } }
+		}
+		AND = {
+			var:te_rb_slot ?= 4
+			owner ?= { var:te_rb_b4 ?= { has_tag = te_pa_ca } }
+		}
+		AND = {
+			var:te_rb_slot ?= 5
+			owner ?= { var:te_rb_b5 ?= { has_tag = te_pa_ca } }
+		}
+	}
+}
+
+# Country scope (slice b): it reads its Regional Diversity: the rule on and te_rb_div_min_states incorporated states.
+te_rb_div_runs = {
+	te_pa_on = yes
+	te_rb_n_inc >= te_rb_div_min_states
+}
+
+# Country scope (slice b): its state-power law lets cooperative blocs relieve the drag and give bureaucracy back.
+te_rb_relief_law = {
+	OR = {
+		has_law = law_type:law_federal_system
+		has_law = law_type:law_devolution
+	}
+}
+
+
+# Country scope (slice c1): its blocs are unitary lobbies (owner, 2026-12-10: weak blocs, a third of the ceilings, the
+# Caucus alone): its state-power law is none of Federal System, Devolution and Feudal Contracts.
+te_rb_unitary_lobby = {
+	NOR = {
+		has_law = law_type:law_federal_system
+		has_law = law_type:law_devolution
+		has_law = law_type:law_feudal_contracts
+	}
+}
+
+# Container actor scope, a bloc (slice c1): the law its Policy Alignment asks for (te_rb_aim_law, from its first
+# defining trait, never culture) is not in force in its country: 1 slavery kept, 2 Protectionism, 3 Free Trade,
+# 4 Worker Protections.
+te_rb_aim_law_unmet = {
+	OR = {
+		AND = {
+			var:te_rb_aim_law ?= 1
+			parent ?= { has_law = law_type:law_slavery_banned }
+		}
+		AND = {
+			var:te_rb_aim_law ?= 2
+			parent ?= { NOT = { has_law = law_type:law_protectionism } }
+		}
+		AND = {
+			var:te_rb_aim_law ?= 3
+			parent ?= { NOT = { has_law = law_type:law_free_trade } }
+		}
+		AND = {
+			var:te_rb_aim_law ?= 4
+			parent ?= { NOT = { has_law = law_type:law_worker_protections } }
+		}
+	}
+}
+
+# A bloc's holdings are never secret (the strength module's te_pa_st_hidden, slice c1).
+te_pa_st_hidden_rba = { always = no }
+te_pa_st_hidden_rbd = { always = no }
+te_pa_st_hidden_rbc = { always = no }
+te_pa_st_hidden_rbg = { always = no }
+
+# ---------------------------------------------------------------------------
+# Slice c2: the verbs' and the actions' states (container actor scope, a bloc). Each runs from a month stamp
+# (te_pa_rb_<x>_m, private_actors_config.CA_MONTH_STAMPS: a container's timed variable never expires, and the rule's
+# resume moves the stamps).
+# ---------------------------------------------------------------------------
+
+# Its Non-Compliance runs: begun under te_rb_mr_months ago.
+te_rb_mr_on = {
+	has_variable = te_pa_rb_mr_m
+	te_rb_mr_age < te_rb_mr_months
+}
+# A fiscal compact holds: agreed under te_rb_fc_months ago.
+te_rb_fc_on = {
+	has_variable = te_pa_rb_fc_m
+	OR = {
+		te_rb_fc_age < te_rb_fc_months
+		# slice c3c: a permanent settlement, conceded to an Entitled bloc's demand (te_pa.6), never runs out
+		has_variable = te_rb_fc_perm
+	}
+}
+# Audited under te_rb_audit_months ago.
+te_rb_audited = {
+	has_variable = te_pa_rb_audit_m
+	te_rb_audit_age < te_rb_audit_months
+}
+
+# Country scope, a scripted GUI's (scope:te_pa_row the row): the row's actor is a bloc of this country, saved as
+# scope:te_rb_act by te_rb_act_save first.
+te_rb_act_ours = {
+	custom_tooltip = {
+		text = te_rb_act_ours_tt
+		exists = scope:te_pa_row
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				te_rb_is_bloc = yes
+				parent = root
+			}
+		}
+	}
+}
+
+te_rb_can_posture = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_pa_posture_not_held_$NAME$_tt
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= { NOT = { var:te_pa_posture ?= $POSTURE$ } }
+		}
+	}
+}
+
+te_rb_can_audit = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_audit_not_again_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_audited = no } }
+	}
+}
+
+te_rb_can_compact = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_fc_aim_tt
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				OR = {
+					var:te_rb_aim ?= 1
+					var:te_rb_aim ?= 2
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_rb_fc_lev_tt
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				has_variable = te_rb_lev
+				var:te_rb_lev >= te_rb_fc_lev_min
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_rb_fc_held_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_fc_on = no } }
+	}
+}
+
+te_rb_can_enforce = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_enf_mr_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_mr_on = yes } }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Slice c3a: the bloc's privileges (PV_GRANTS kind "bloc")
+# ---------------------------------------------------------------------------
+
+# Container actor scope, a bloc: it holds the privilege that answers the aim it holds (Fiscal Autonomy Fiscal Share,
+# Block Grants Regional Development, the Regional Veto Jurisdictional Autonomy, a Regulatory Carve-Out Policy
+# Alignment), so that aim adds no Leverage (te_rb_lev_aim_value).
+te_rb_aim_granted = {
+	OR = {
+		AND = { var:te_rb_aim ?= 1 has_variable = te_pa_pv_fis }
+		AND = { var:te_rb_aim ?= 2 has_variable = te_pa_pv_blk }
+		AND = { var:te_rb_aim ?= 3 has_variable = te_pa_pv_veto }
+		AND = { var:te_rb_aim ?= 4 has_variable = te_pa_pv_rco }
+		# 2026-12-11: a Home Rule Charter answers Autonomy too, a Special Economic Zone Development
+		AND = { var:te_rb_aim ?= 3 has_variable = te_pa_pv_hrc }
+		AND = { var:te_rb_aim ?= 2 has_variable = te_pa_pv_sez }
+	}
+}
+
+# Country scope (scope:te_pa_row a bloc's row): a privilege's buttons. Each condition a line of its own. A unitary
+# country's provincial lobby may hold only the Regional Veto (the owner, 2026-12-10).
+te_rb_pv_not_lobby = {
+	custom_tooltip = {
+		text = te_rb_pv_not_lobby_tt
+		te_rb_unitary_lobby = no
+	}
+}
+te_rb_pv_can_fis_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rcl TT = te_rb_lb_lacks_rcl_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_fis TT = te_rb_pv_no_fis_tt }
+}
+te_rb_pv_can_blk_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_blk TT = te_rb_pv_no_blk_tt }
+}
+te_rb_pv_can_rco_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_icp TT = te_rb_lb_lacks_icp_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rco TT = te_rb_pv_no_rco_tt }
+}
+te_rb_pv_can_veto_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rap TT = te_rb_lb_lacks_rap_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_veto TT = te_rb_pv_no_veto_tt }
+}
+te_rb_pv_can_lpc_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gfd TT = te_rb_lb_lacks_gfd_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lpc TT = te_rb_pv_no_lpc_tt }
+}
+te_rb_pv_can_hrc_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_apg TT = te_rb_lb_lacks_apg_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_hrc TT = te_rb_pv_no_hrc_tt }
+}
+te_rb_pv_can_sez_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_sez TT = te_rb_pv_no_sez_tt }
+}
+te_rb_pv_can_min_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_min TT = te_rb_pv_no_min_tt }
+}
+te_rb_pv_can_unfis_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_fis TT = te_rb_pv_has_fis_tt }
+}
+te_rb_pv_can_unblk_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_blk TT = te_rb_pv_has_blk_tt }
+}
+te_rb_pv_can_unrco_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rco TT = te_rb_pv_has_rco_tt }
+}
+te_rb_pv_can_unveto_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_veto TT = te_rb_pv_has_veto_tt }
+}
+te_rb_pv_can_unlpc_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_lpc TT = te_rb_pv_has_lpc_tt }
+}
+te_rb_pv_can_unhrc_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_hrc TT = te_rb_pv_has_hrc_tt }
+}
+te_rb_pv_can_unsez_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_sez TT = te_rb_pv_has_sez_tt }
+}
+te_rb_pv_can_unmin_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_min TT = te_rb_pv_has_min_tt }
+}
+
+# ---------------------------------------------------------------------------
+# Slice c3b: a bloc's liabilities, imposed only. Country scope (scope:te_pa_row a bloc's row): each button's conditions,
+# a line each. Any bloc may bear one, a unitary lobby's too (the owner, 2026-12-10). Each is never beside the privilege
+# it contradicts, both ways (the privileges' rows test the liability): Interstate Commerce Preemption beside a
+# Regulatory Carve-Out, a Revenue Clawback beside Fiscal Autonomy.
+# ---------------------------------------------------------------------------
+te_rb_lb_can_icp_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rco TT = te_rb_lb_icp_no_rco_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_icp TT = te_rb_lb_no_icp_tt }
+}
+te_rb_lb_can_rcl_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_fis TT = te_rb_lb_rcl_no_fis_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rcl TT = te_rb_lb_no_rcl_tt }
+}
+te_rb_lb_can_cgr_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cgr TT = te_rb_lb_no_cgr_tt }
+}
+te_rb_lb_can_rcv_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rcv TT = te_rb_lb_no_rcv_tt }
+}
+te_rb_lb_can_icp_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_icp TT = te_rb_lb_has_icp_tt }
+}
+te_rb_lb_can_rcl_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rcl TT = te_rb_lb_has_rcl_tt }
+}
+te_rb_lb_can_cgr_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_cgr TT = te_rb_lb_has_cgr_tt }
+}
+te_rb_lb_can_rcv_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rcv TT = te_rb_lb_has_rcv_tt }
+}
+# 2026-12-11: each the counter of a privilege, never beside it (Reapportionment the Regional Veto, Appointed Governors
+# a Home Rule Charter, Guard Federalization Local Police Control); Unfunded Mandates beside anything.
+te_rb_lb_can_rap_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_veto TT = te_rb_lb_rap_no_veto_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rap TT = te_rb_lb_no_rap_tt }
+}
+te_rb_lb_can_apg_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_hrc TT = te_rb_lb_apg_no_hrc_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_apg TT = te_rb_lb_no_apg_tt }
+}
+te_rb_lb_can_gfd_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lpc TT = te_rb_lb_gfd_no_lpc_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gfd TT = te_rb_lb_no_gfd_tt }
+}
+te_rb_lb_can_ufm_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ufm TT = te_rb_lb_no_ufm_tt }
+}
+te_rb_lb_can_rap_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rap TT = te_rb_lb_has_rap_tt }
+}
+te_rb_lb_can_apg_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_apg TT = te_rb_lb_has_apg_tt }
+}
+te_rb_lb_can_gfd_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_gfd TT = te_rb_lb_has_gfd_tt }
+}
+te_rb_lb_can_ufm_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ufm TT = te_rb_lb_has_ufm_tt }
+}
+
+# Container actor scope, a bloc: a liability bars Non-Compliance (Conditional Grants, Federal Receivership), or a
+# Regional Commissioner (step 3).
+te_rb_lb_bars_mr = {
+	OR = {
+		has_variable = te_pa_pv_cgr
+		has_variable = te_pa_pv_rcv
+		# step 3: a Regional Commissioner
+		var:te_rb_dir ?= 3
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Slice c3c: Entitled (spec § 3.4). Container actor scope, a bloc: its privileges' Entrenchment has reached the line
+# (te_pa_pv_line), as a firm's or an organization's overmighty turn reads it.
+# ---------------------------------------------------------------------------
+te_rb_entitled = {
+	te_pa_gen_pv_entr_value >= te_pa_pv_line
+}
+# Container actor scope, a bloc at its turn: it demands a permanent fiscal settlement. Entitled, holding none yet, not
+# under Federal Receivership, and its last demand te_rb_ent_ask_years or more ago.
+te_rb_ent_asks = {
+	te_rb_entitled = yes
+	NOT = { has_variable = te_rb_fc_perm }
+	NOT = { has_variable = te_pa_pv_rcv }
+	trigger_if = {
+		limit = { has_variable = te_pa_rb_ent_m }
+		te_rb_ent_age >= te_rb_ent_ask_months
+	}
+}
+
+# Bloc scope, the name (te_rb_name_all, te_rb_effects.txt): its defining trait T (tr1 or tr2) names a region:
+# Agrarian, Industrial, Urban, Slaveholding, Rural or Free (1-4, 7, 8). "Less agrarian" and "less industrial" (5, 6)
+# name nothing.
+te_rb_nm_trait_names = {
+	OR = {
+		var:te_rb_$T$ ?= 1
+		var:te_rb_$T$ ?= 2
+		var:te_rb_$T$ ?= 3
+		var:te_rb_$T$ ?= 4
+		var:te_rb_$T$ ?= 7
+		var:te_rb_$T$ ?= 8
+	}
+}
+
+# Bloc scope, the name: the candidate local_var:te_rb_nm_c (scope:te_rb_nm_cs a faith or a people) still fits it: a
+# trait it still has, the compass point its centre still lies at (local_var:te_rb_nm_dir), the faith or the people its
+# page still names.
+te_rb_nm_fits = {
+	OR = {
+		AND = {
+			local_var:te_rb_nm_c < 10
+			OR = {
+				AND = {
+					var:te_rb_tr1 ?= local_var:te_rb_nm_c
+					te_rb_nm_trait_names = { T = tr1 }
+				}
+				AND = {
+					var:te_rb_tr2 ?= local_var:te_rb_nm_c
+					te_rb_nm_trait_names = { T = tr2 }
+				}
+			}
+		}
+		AND = {
+			local_var:te_rb_nm_c > 10
+			local_var:te_rb_nm_c < 20
+			local_var:te_rb_nm_c = local_var:te_rb_nm_dir
+		}
+		AND = {
+			local_var:te_rb_nm_c = 21
+			has_variable = te_rb_hr_rel_on
+			exists = scope:te_rb_nm_cs
+			var:te_rb_religion ?= scope:te_rb_nm_cs
+		}
+		AND = {
+			local_var:te_rb_nm_c = 22
+			has_variable = te_rb_hr_cu_on
+			exists = scope:te_rb_nm_cs
+			var:te_rb_culture ?= scope:te_rb_nm_cs
+		}
+	}
+}
+
+# Bloc scope, the name: a heavier bloc of its country (one named this year, te_rb_nm_yr) already took the candidate
+# local_var:te_rb_nm_c (with the same faith or people, scope:te_rb_nm_cs).
+te_rb_nm_taken = {
+	parent ?= {
+		has_variable_list = te_pa_cas
+		any_in_list = {
+			variable = te_pa_cas
+			has_tag = te_pa_ca
+			var:te_pa_ca_type ?= 2
+			var:te_rb_nm_yr ?= scope:te_rb_home.var:te_rb_yr
+			var:te_rb_nm ?= local_var:te_rb_nm_c
+			OR = {
+				NOT = { exists = scope:te_rb_nm_cs }
+				var:te_rb_nm_s ?= scope:te_rb_nm_cs
+			}
+		}
+	}
+}
+
+# Bloc scope (public money, step 2): passed over by national building. The nation's recent building is
+# te_rb_pm_neglect_nat of what stands or more, and the bloc's own rate is under te_rb_pm_neglect_share of it.
+te_rb_pm_neglected = {
+	parent ?= {
+		has_variable = te_rb_pm_n5
+		var:te_rb_pm_n5 >= te_rb_pm_neglect_nat
+	}
+	te_rb_pm_b5_value < te_rb_pm_neglect_line
+}
+
+# ---------------------------------------------------------------------------
+# Directives (the spending and Authority design, step 3; te_rb_effects.txt § Directives): D is pat, dev, com or gar.
+# ---------------------------------------------------------------------------
+
+# Bloc scope (scope:te_pa_home its country), te_rb_dir_sync: the bloc may keep the directive it holds. Its seat is still
+# its country's, and the directive still fits it (te_rb_dir_fits_<D>).
+te_rb_dir_holds = {
+	var:te_rb_anchor ?= { owner ?= scope:te_pa_home }
+	OR = {
+		AND = {
+			var:te_rb_dir ?= 1
+			te_rb_dir_fits_pat = yes
+		}
+		AND = {
+			var:te_rb_dir ?= 2
+			te_rb_dir_fits_dev = yes
+		}
+		AND = {
+			var:te_rb_dir ?= 3
+			te_rb_dir_fits_com = yes
+		}
+		AND = {
+			var:te_rb_dir ?= 4
+			te_rb_dir_fits_gar = yes
+		}
+	}
+}
+# Bloc scope: what each directive needs of the bloc. A Regional Commissioner never goes to a bloc under Appointed
+# Governors (that liability already takes its Leverage); a Federal Garrison stands only while the bloc holds
+# te_rb_dir_gar_lev Regional Leverage or defies.
+te_rb_dir_fits_pat = {
+	te_rb_is_bloc = yes
+}
+te_rb_dir_fits_dev = {
+	te_rb_is_bloc = yes
+}
+te_rb_dir_fits_com = {
+	te_rb_is_bloc = yes
+	NOT = { has_variable = te_pa_pv_apg }
+}
+te_rb_dir_fits_gar = {
+	te_rb_is_bloc = yes
+	OR = {
+		te_rb_mr_on = yes
+		AND = {
+			has_variable = te_rb_lev
+			var:te_rb_lev >= te_rb_dir_gar_lev
+		}
+	}
+}
+# Bloc scope: a bloc of its country is under Development Priority (te_rb_dir_turn asks it of a bloc that is not).
+te_rb_dir_rival_favored = {
+	parent ?= {
+		OR = {
+			var:te_rb_b1 ?= { var:te_rb_dir ?= 2 }
+			var:te_rb_b2 ?= { var:te_rb_dir ?= 2 }
+			var:te_rb_b3 ?= { var:te_rb_dir ?= 2 }
+			var:te_rb_b4 ?= { var:te_rb_dir ?= 2 }
+			var:te_rb_b5 ?= { var:te_rb_dir ?= 2 }
+		}
+	}
+}
+
+# Country scope, a scripted GUI's (scope:te_pa_row): the page may issue directive D (pat, dev, com, gar; COST its
+# Authority, te_rb_dir_<D>_cost) on the row's bloc. Ours; it holds none (one a bloc: withdraw first); its seat is
+# ours; the Authority is free; the directive fits the bloc (te_rb_dir_fits_<D>, which te_rb_dir_holds reads after).
+te_rb_can_dir = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_dir_one_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { NOT = { has_variable = te_rb_dir } } }
+	}
+	custom_tooltip = {
+		text = te_rb_dir_seat_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { var:te_rb_anchor ?= { owner ?= root } } }
+	}
+	custom_tooltip = {
+		text = te_rb_dir_auth_$D$_tt
+		authority >= te_rb_dir_$D$_cost
+	}
+	custom_tooltip = {
+		text = te_rb_dir_fits_$D$_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_dir_fits_$D$ = yes } }
+	}
+}
+# Country scope, a scripted GUI's: the row's bloc holds a directive to withdraw.
+te_rb_can_dir_withdraw = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_dir_none_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { has_variable = te_rb_dir } }
+	}
+}

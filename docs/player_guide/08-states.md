@@ -17,14 +17,25 @@ heritage groups](#assimilation-across-heritage-groups)).
 ## State panel additions
 
 The mod adds tiles to the state panel's Overview, in two columns of their own
-after the game's tiles and decrees: Arable Land heads the left column and Local
-Climate the right in every state, with the tiles that show only in some states
-below them. After the tiles come a Grand Monument card, in a state with one, and
-the tourism card. Each tile is titled with a game concept you can hover for an
-explanation, and its tooltip breaks the numbers down. GDP per Capita, at the head
+after the game's tiles and decrees: Local Climate and Arable Land head the left
+column in every state, and the tiles that show only in some states follow,
+Regional Bloc, Power Grid, Migration Crowding and Homeland Dynamics on the
+right. Each tile is titled with a game concept you can hover for an
+explanation, and its tooltip breaks the numbers down. The round map button at
+the corner of Local Climate, Dynastic Wealth, Migration Crowding, Power Grid
+and Regional Bloc opens the Map Room on that tile's map. On your own states,
+the arrow beside it on Power Grid opens the Power Grids tab, and on Regional
+Bloc the bloc's page in the Private Actors window. GDP per Capita, at the head
 of the game's own tiles, gives the state's figure and the country's.
 
-![A state panel's Overview scrolled to its end: the game's tiles, then the mod's in two columns with Arable Land and Local Climate at their heads, and the tourism card last.](images/state_panel.png)
+A sixth tab, **Local Affairs**, holds the mod's larger cards: Private Actors,
+Grand Monuments, Trophies on Display and Tourism. Each starts folded to one
+line with a summary, such as how many firms and locals the state holds or its
+tourism output and throughput; click the header to open it. Grand Monuments
+holds the monument card, the construction site card and the monuments standing
+beside it.
+
+![A state panel's Overview scrolled to its end: the game's tiles, then the mod's in two columns.](images/state_panel.png)
 
 From the 1930s technologies on, the picture at the top of the panel shows the
 state as it would look in the decade of its owner's technology: its city, by
@@ -38,16 +49,16 @@ urban terrain, so two states with similar cities can show a street and a farm.
 | Homeland Dynamics | Where a culture could gain or lose a homeland, even while changes are paused | Which cultures are gaining or losing homeland status here, with a progress bar for each, or why progress is paused. |
 | Arable Land | Always | Total arable land, how much technologies and other regional effects add to the geographic base, and the arable-land multiplier. |
 | Migration Crowding | While the state is over its crowding threshold | Population, crowding threshold, crowding ratio with a bar, and the migration pull penalty. |
-| Local Climate | Always | The climate where most of the region's people live: its hottest days, summer humidity, winter temperature, winter sunshine, water and malaria, and Comfort, what the climate costs or adds to the state's migration pull. |
+| Local Climate | Always | The climate where most of the region's people live: its hottest days, summer humidity, winter temperature, winter sunshine, water and malaria, and Comfort, what the climate costs or adds to the state's migration pull. A cost the climate doesn't impose here is left off the tile and listed as None in its tooltip. |
 | Dynastic Wealth | While the state carries a modifier from its Dynastic Wealth or the inheritance law | The state's score heading for its target, and the modifiers it carries from them (Concentrated or Dispersed Property, Land Hunger, and the inheritance law's farming effect), which the state's modifier icons leave out; see [Who inherits](06-politics.md#who-inherits). |
+| Regional Bloc | With Private Actors on, in a state of a regional bloc or carrying one of the blocs' or Regional Diversity's modifiers | The name of the bloc the state belongs to and the modifiers it carries from the blocs and Regional Diversity (a Development Board, a State Guard, Non-Compliance, a fiscal compact, Fiscal Autonomy, a Special Economic Zone, a Revenue Clawback, relief, an outlier's drag), which the state's modifier icons leave out; see [Regional blocs](03-economy.md#regional-blocs). |
 | Solar Collector | In a state with a Solar Collector or a Solar Receiver | Your country's receiver slots available and generated (3 per staffed level); a receiver's build tooltip also gives the free slots. A megaproject; see [The extended timeline](02-timeline.md). |
-| Antimatter Facility | In a state with the Facility, an engine or a warhead plant | Your country's engine and warhead-plant slots available and generated (5 per staffed level). |
 | Seabed Licenses | On a coastal state, once your country has had its first share of seabed licenses | The state's ocean basin, the licenses its Deep-Sea Mine levels hold and how many are long-haul, your unused claims in that basin and the claim weight the state adds there; see [Seabed licenses](02-timeline.md#seabed-licenses). |
 | Ocean Basin | On a coastal state without the Seabed Licenses tile (another country's, or one that never shared licenses), once you have researched Abyssal Plain Mining | The ocean basin the state faces, whose license pool its mines and ports would count in. |
 | UN Mission | While a UN mission works in the state | The mission's type, months, strength and progress; see [The United Nations](10-united-nations.md). |
-| Tourism card | Always | Tourism output and throughput from each source, with a bar toward each source's cap. |
-| Grand Monument card | While a Grand Monument stands in the state, yours or another country's | The monument's status, name and dedication, its grandeur with a bar toward its next step, its levels and age once finished, and what it gives the state: tourism output and its dedication's local effect. A contested monument also names its Old Supporters and the group it is Resented By. On your own state, while six monuments stand there, the least grand has Clear It Away, and the arrow at its corner opens the Grand Monuments tab of the Timeline Extended window; see [The extended timeline](02-timeline.md#grand-monuments). |
-| Grand Monument (Under Construction) card | While a Grand Monument is being built in the state | The levels built, the grandeur they come to, what a level finished now adds, whether levels are still being built, and on your own state the Dedicate button. |
+| Tourism card (Local Affairs) | Always | Tourism output and throughput from each source, with a bar toward each source's cap. |
+| Grand Monument card (Local Affairs) | While a Grand Monument stands in the state, yours or another country's | The monument's status, name and dedication, its grandeur with a bar toward its next step, its levels and age once finished, and what it gives the state: tourism output and its dedication's local effect. A contested monument also names its Old Supporters and the group it is Resented By. On your own state, while six monuments stand there, the least grand has Clear It Away, and the arrow at its corner opens the Grand Monuments tab of the Timeline Extended window; see [The extended timeline](02-timeline.md#grand-monuments). |
+| Grand Monument (Under Construction) card (Local Affairs) | While a Grand Monument is being built in the state | The levels built, the grandeur they come to, what a level finished now adds, whether levels are still being built, and on your own state the Dedicate button. |
 
 In every version of the mod, the birth, death and workforce effects of laws,
 technologies and institutions appear in the birth rate, mortality and workforce
@@ -203,6 +214,22 @@ the poles: hot states lose more to heat, and cold ones less to cold.
 The base game's own winter cold, which freezes seas and slows ships, is
 fixed for each region, so warming leaves it as it is.
 
+A harsh climate also costs the work done in a state, and the tile gives that
+in three more rows:
+
+| Row | What it cuts | What causes it |
+|---|---|---|
+| Building | Construction and infrastructure | Hard frost and scarce water. Technology eases both |
+| Farming | Farm and plantation output, and ranching by half as much | Hard frost, scarce water and extreme heat. No technology lengthens a growing season, and irrigation only partly replaces rain |
+| Extreme heat | Raises mortality and lowers standard of living, and adds to Farming | Warming that has made the hottest days hotter than in 1836 ([Climate](15-climate.md)). Shown only once it counts |
+
+In 1836 Yakutsk loses 15% of its building and 25% of its farm output, a desert
+state such as Arizona 10% and 15%, and London nothing. These take over part of
+what the base game's climate traits did: Northern Canadian and Siberian Terrain
+and the seven desert traits keep only what the land itself costs, such as sand
+and distance, and no longer cut migration pull, which the climate's comfort now
+covers.
+
 A mass migration's target needs no arable land, so a city-state or a small
 partial state can draw one. Deserts are kept back by their climate instead,
 until the technologies catch up.
@@ -301,6 +328,12 @@ tiers III to V of the Cultural Plurality principle +0.25 to +0.5.
 Affirmative Action +20 (all Minority Rights laws), and Cultural Plurality tiers
 III to V give +5 to +10. Without either modifier there is no floor.
 
+Universal Translation (era 11, after Globalization and Social Media) narrows the
+language gap for good: it raises your acceptance of cultures that share no
+language with yours by 10, and of those that share only a language family by 5,
+under every citizenship law. It also unlocks the Ubiquitous Translation language
+law.
+
 These matter most where migration keeps bringing new communities into a state.
 Pops that a culture merge or the Hybrid Cultures language step converts where
 they live are not newcomers, so the culture they become carries no penalty in
@@ -346,8 +379,12 @@ decides which pops can assimilate, here as everywhere: under Ghettoization only
 those at Provisional or Full Acceptance; under Violent Hostility, Open Prejudice
 and above; under Discrimination and Indifference, Latent Hostility and above;
 under Cultural Assimilation, Protection and Affirmative Action, everyone. Since
-the mod does the moving, a pop's panel doesn't show it as assimilating. AI
-countries follow the same rules.
+the mod does the moving, a pop's panel never shows it assimilating into your
+culture. It may show the pop assimilating into another culture of its own
+heritage group that lives in the state, which the mod still allows. Under
+Unrestricted the mod then moves as many people of that culture to your majority
+culture each year, so the result is the base game's. AI countries follow the
+same rules.
 
 Under Hybrid Cultures, a pop that doesn't speak your majority's language takes
 it up first. Where a culture of the pop's own heritage group already speaks it
@@ -358,8 +395,8 @@ United States becomes Afro-American, in New York as in Georgia, while a Britain
 that has taken Georgia makes Afro-Americans there and Anglophone Africans in
 London. Either way the pop now shares your language but not your heritage, so
 it gets the acceptance your Citizenship law gives a shared language. Hybrid
-cultures exist for 64 languages: the most widely spoken in 1836, more of
-Africa's and the Americas', and the five new languages culture merges create.
+cultures exist for 84 languages: the most widely spoken in 1836, more of
+Africa's and the Americas', and the twenty-five new languages culture merges create.
 Where your majority culture's language has none, pops are treated as under
 None.
 
@@ -420,11 +457,17 @@ game saved before it was added, the merges that make a new culture never start.
 If you turn it off mid-game, every merge pauses where it stands: converted pops keep
 their new culture, and each merge carries on when the rule is turned back on.
 
+A second rule, Cross-Family Culture Merges, also on by default, controls the
+four merges of cultures that speak unrelated languages, such as Flemish and
+Wallonian into Belgian. Off, none of them starts; turned off mid-game, a
+running one takes in no culture that needs Universal Translation, and the
+cultures already in it finish converting.
+
 ### Merges and their cultures
 
-The mod defines 32 merges. A merge's core cultures must all qualify before it
+The mod defines 54 merges. A merge's core cultures must all qualify before it
 can start; an optional culture joins once it qualifies too, while the merge runs
-or after it is complete. Most merges make a new culture, and eleven, marked
+or after it is complete. Most merges make a new culture, and thirteen, marked
 existing, fold their constituent cultures into one that already exists, as
 French takes in Occitan. A culture can belong to several merges,
 but to only one running merge at a time. The tier, explained
@@ -438,7 +481,7 @@ marked with another tier joins on that tier's conditions.
 | French (existing) | French, Occitan | Wallonian, Catalan (tier 2) | 1 |
 | American | Yankee, Dixie | Afro-American (tier 1b) | 1 |
 | Anglophone | English, Yankee (American once that merge is complete) | Anglo-Canadian (tier 1), Australian (tier 1), Scottish (tier 1), Dixie (tier 1), Afro-American | 1b |
-| Latin | French, Italian, Spanish, Portuguese | Romanian, Platinean (tier 1b; Platine once that merge is complete), Argentine (tier 1b), Uruguayan (tier 1b), Chilean (tier 1b) | 2 |
+| Latin | French, Italian, Spanish, Portuguese | Romanian | 2 |
 
 Every merge is in the [Culture merge list](20-appendix-reference-lists.md#culture-merge-list).
 
@@ -446,7 +489,7 @@ Every merge is in the [Culture merge list](20-appendix-reference-lists.md#cultur
 
 Each merge has a journal entry under Timeline Extended Systems, such as Cultural
 Merge: German. It appears once one of the merge's core cultures is a primary
-culture of yours and you have the technology for its tier. Until the merge can
+culture of yours and you have Pan-nationalism, whatever the merge's tier. Until the merge can
 start, the entry lists its conditions and checks off each one that holds; then a
 button, Begin the German Merge, starts it, and its tooltip lists anything still
 missing. The AI starts a merge as soon as it qualifies. Only one country runs
@@ -480,14 +523,67 @@ Each constituent culture has a tier, set by how close it is to the others:
 | 1 | A language and a heritage | Pan-nationalism | Nothing more |
 | 1b | A language, across heritages | Mass Media | Acceptance of 90, and 30 years held and accepted together |
 | 2 | A language family | Television | 50 years held and accepted together, and the merges it builds on complete (French and Italian for Latin) |
+| 3 | A heritage group only, across language families | Universal Translation | 50 years held and accepted together, and the Cross-Family Culture Merges rule on |
 
 A merge starts on its core cultures' tiers, and each optional culture joins on
-its own. The years count from when you have the technology for the merge's tier
-and one of its core cultures as a primary culture, and only while the culture is
-held and accepted; they keep what they have when it isn't. The culture's condition
+its own. The years count from when you have Pan-nationalism and one of the
+merge's core cultures as a primary culture, even before you have the technology
+for the merge's tier, and only while the culture is held and accepted; they keep what they have when it isn't. The culture's condition
 in the journal entry gives its years so far against the years it needs. The mod sets some tiers by
 hand where history differs from the game's traits: Occitan and Wallonian join
-French at tier 1, Catalan at tier 2.
+French at tier 1, Catalan at tier 2, and Boer joins South African at tier 3.
+A tier 3 merge's culture speaks a language of a family of its own.
+
+Four tier 3 merges share a culture with another merge that neither builds on
+nor is built on: Anglo-Canadian is in Anglophone and Canadian, Flemish in Dutch
+and Belgian, Wallonian in French and Belgian, and Alemannic in German and Swiss.
+Whichever of the two takes the culture in first keeps it.
+
+Two tier 2 merges have no core cultures and start on a share instead: Latin
+American, the Spanish- and Portuguese-speaking cultures of the Americas, and
+Pan-Bantu, the Bantu-speaking cultures of central, eastern and southern Africa.
+Their entry appears once one of their cultures is a primary culture of yours,
+you have Pan-nationalism and your sphere holds at least 30% of all their
+cultures' pops. Each culture qualifies on its own, held, accepted, with its
+50 years and a standard of living no more than 3 below the qualifying
+cultures' average, and the merge can start once the cultures that qualify
+hold at least half of all the roster's homeland pops and at least a quarter of
+each pillar's: Spanish and Portuguese speakers for Latin American; the Congolese,
+Eastern, Southern and Southwestern Bantu heritages for Pan-Bantu. The cultures
+that qualify then found the merge, and others join as optional cultures do.
+If the cultures that joined fall below 40%, or a pillar below a quarter, the
+merge stalls: no pop converts until they are back at half with every pillar.
+The merge is complete once every founding culture has switched.
+
+Eight tier 3 merges start on a share the same way, each with a language family
+of its own: European (French leading; Romance, Germanic and Slavic speakers as
+pillars), Indian (Hindustani; Indo-Aryan and Dravidian), Middle Eastern
+(Mashriqi; Semitic, Iranian and Turkic), Ethiopian (Amhara; Semitic and
+Cushitic), Pan-American (Yankee; English and Romance speakers), East Asian (Han;
+Chinese, Japanese and Korean), Southeast Asian (Javan; Austronesian, Tai and
+Austroasiatic) and West African (Hausa; Volta-Niger, Mande and Chadic). Each
+takes in the merges beneath it as cultures of its own: European lists German,
+Latin, Pan-Slavic, Anglophone and the rest. Every one of their cultures
+joins at tier 3, with Universal Translation and 50 years together. Some of these share
+cultures with a neighbor: European with Middle Eastern and Pan-American,
+Southeast Asian with East Asian and Indian, and West African with Pan-Bantu.
+Whichever takes a culture in first keeps it.
+
+Four indigenous merges start on a share too, with tier 3's rules but Mass
+Media and 30 years together in place of Universal Translation and 50:
+Native American (Algonquian leading; Algic, Siouan and Iroquoian speakers as
+pillars), Mesoamerican (Nahua; Uto-Aztecan, Mayan and Oto-Manguean),
+Native South American (Quechua; Quechuan and Tupian) and Siberian (Yakut;
+Turkic and Tungusic). Only a country with one of their cultures as a primary
+culture can start one.
+
+Pan-Asian is the last merge, over East Asian and Southeast Asian. It can start
+only once one of those two is complete, and then measures each of them as a
+pillar: the cultures that qualify, the finished merge's culture among them,
+must hold at least half of each side's homeland pops, not the usual quarter.
+While the other side's merge is still running, its cultures are taken, so
+Pan-Asian waits for that merge too. It takes Universal Translation and 50
+years together.
 
 Most merges also have a condition of their own: what history says had to be
 settled before these peoples became one. Some need a nation formed, and count
@@ -589,7 +685,9 @@ pace.
 If a core culture's hold falls below 50%, or the core cultures' standards of living
 drift more than 4 apart, the whole merge stalls until the hold is back at 60%
 and the gap under 3; so it does while a condition of its own that must keep
-holding fails. An optional culture also stalls on its own conditions, among
+holding fails. The entry's status line then says the merge is stalled and why:
+the culture out of reach, or the best- and worst-off core cultures, their
+standards of living and the gap. An optional culture also stalls on its own conditions, among
 them a standard of living more than 4 below the best-off core culture's. A
 country of your sphere whose acceptance of a culture falls below 75 (85 for a
 tier 1b culture) stops converting that culture until it is back at 80 (90), and
@@ -610,7 +708,9 @@ status line gives the share itself. At the switch:
 - every country with the culture as a primary culture gains the merged culture as
   one.
 
-If you run the merge, an event tells you each time a culture switches.
+The country converting a culture hears of it in an event when that culture
+switches: the one running the merge, or the one that brought the culture into a
+complete merge.
 
 When another country runs a merge, you hear of it if it reaches you: one of
 its cultures is a primary culture of yours, or you hold a homeland of one. An
@@ -626,9 +726,12 @@ when [dynamic homelands](#dynamic-homelands) remove the merged culture's, the
 old culture's goes too.
 
 The merge is complete once every core culture has switched, and its journal
-entry completes once every culture that joined has. A culture that qualifies
-later still
-joins and switches the same way. A merge that builds on another, such as Latin
+entry completes once every culture that joined has. A complete merge belongs to
+no one: any country that has the merged culture or a core culture as a primary
+culture, and the merge's technology, can bring in a culture that qualifies in
+that country, the country that completed the merge included. The journal entry
+stays open to such a country, the culture joins at the next yearly count, and
+that country's subjects and bloc convert it. A merge that builds on another, such as Latin
 on French, takes the other's culture only once that merge is complete with
 every joined culture switched, or before any culture has joined it, and from
 then on the smaller merge takes no more cultures. A culture that never joined
@@ -638,9 +741,12 @@ stay Corsican once Italian has become Latin.
 
 If a revolution topples the country running a merge, the winner carries it on.
 If the country is annexed, the merge goes idle with its progress kept, and any
-country that qualifies can start it again from where it stood. A complete merge
-whose country is annexed takes no more cultures, and lets go of the cultures still
-converting, which other merges can then take.
+country that qualifies can start it again from where it stood. In a complete
+merge, if the country converting a culture is annexed, the merge lets go of that
+culture, keeping the pops converted so far. Another merge can then take it, or
+any country that qualifies can bring it in again. The merge also lets go of a
+culture once the country converting it has converted none of it for 20 years in
+a row, for example after losing its homeland.
 
 ### Merges and base-game content
 
@@ -718,7 +824,7 @@ Full by default: choose Display only or Disabled when you start a new game. A sa
 an earlier version keeps the setting it was started with: off, unless you
 chose otherwise. With it off, some laws, technologies and
 decrees still list lines only the census reads, such as Contraception or Health
-Care Access; their names end in (Demographics off), since they do nothing. The
+Care Access; their names are grayed out and end in (Demographics off), since they do nothing. The
 rest of this section describes the census with the rule on.
 
 With it on, every state keeps a census of its people by single year of age and
@@ -758,7 +864,7 @@ enough to close about half the gap in a year (at most 20% either way). A new
 pension age or women's rights law shows in the workforce within a few years,
 more slowly where few children are born. Under Full, the laws' and technologies' Workforce Ratio lines say
 what the census does with them: the ones it counts toward how many women work
-read Women's Work, and the rest read Workforce Ratio (replaced by the census).
+read Women's Work, and the rest read Workforce Ratio (replaced by the census), grayed out.
 
 With Old Age Pension, you choose the pension age with five buttons on the
 Demographics tab. A setting holds for five years once chosen, and the AI picks
@@ -847,7 +953,7 @@ them, and some break the figure down for your capital.
 | Longevity | Once longevity care exists: Living to 100, the mean biological age beside the calendar one, the share of people within the care's reach, with the health system's part and the wealth from which the market brings it, and the longevity gap. |
 | Family Policy | Under Full, your Family & Reproductive Policy law and the measures it allows, each with its running cost, its term and a button; the measures only other laws allow, dimmed. See [Family policy measures](#family-policy-measures). |
 | History | Eight charts by year, over 5, 20 or 100 years: births and deaths per 1,000 people, net migration, life expectancy, children per woman, median age, deaths by cause, the Gini coefficient and Dynastic Wealth. A mark over a year shows war dead (your wars killed more than 1 in 100,000 of your people that year), a famine or a demographic event. |
-| Wealth | The Gini coefficient, the average income of each stratum, and what sets the Dynastic Wealth target, with your states highest and lowest in it; the arrow beside each opens it. |
+| Wealth | The Gini coefficient, the average income of each stratum, a line naming which of four kinds of inequality the two figures make (Old Money, New Money, Quiet Dynasties or Broad Middle; the Gini is high from 0.40 and Dynastic Wealth above 50), and what sets the Dynastic Wealth target, with your states highest and lowest in it; the arrow beside each opens it. |
 | Where people live | Urban share, the largest city's share of urban people, the effective number of cities, the urban pattern, how many of your states are Metropolises with up to ten of them listed, your largest cities (three, and up to ten under Show All), each a town named on the map with the people it is estimated to hold, and your three largest urban states. Under Full, the urban pattern's tooltip shows its effects. |
 | States | Your ten largest states, with people, life expectancy, median age, children per woman and Gini; hover a row for its age shares, men per 100 women (aged 20 to 59 and at all ages) and Dynastic Wealth, and click it to open the state. Show All lists up to 40. |
 
@@ -918,8 +1024,9 @@ The figure then falls with literacy, child survival and city life, and family po
 year, so decrees, famine and other effects on births count in it; its tooltip
 lists them as births added on top of the census. The means to plan a family
 grow with literacy and with contraception: Vulcanization, Feminism, the
-Contraceptive Pill and Modern Pharmaceuticals each add some, in any order, and
-State-Sponsored Family Planning adds more, whoever can read. Their tooltips show
+Contraceptive Pill and Modern Pharmaceuticals each add some, in any order,
+spreading over decades after they are researched (about half in use after 17
+years), and State-Sponsored Family Planning adds more, whoever can read. Their tooltips show
 each line. Under Full, family limitation adds to them too: the share of couples
 who stop at the family size they want by older methods, which France starts with
 at 60%. It spreads from neighboring countries that practice it, grows under
@@ -963,9 +1070,10 @@ from accidents and violence, half once Autonomous Vehicles is researched. One
 law goes further: under Clade Citizenship, people born to bodies built for the
 work raise those to nineteen in twenty deaths at work and thirteen in twenty
 from accidents and violence. Medicine
-cuts adults' deaths from infection by more than children's, since it cures the
-tuberculosis and pneumonia that killed adults in 1836, so in a rich country
-adults die of infection about as rarely as in the rich world today; Personalized
+cuts deaths from infection from age 5 by more than infants' and small
+children's, since it cures the tuberculosis, typhoid and pneumonia that killed
+the young and adults in 1836, so in a rich country they die of infection about
+as rarely as in the rich world today; Personalized
 Medicine and Advanced Nanofabrication cut deaths from infection to about a sixth
 of that. Genetic Engineering and Rejuvenation Therapies let medicine prevent nine
 in ten deaths from chronic disease where it reaches, and Molecular Assemblers and

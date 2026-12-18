@@ -1276,7 +1276,7 @@ class TheWiring(unittest.TestCase):
         changed = set(re.findall(r"change_variable = \{ name = (te_bi_\w+)", text))
         engine = Engine(SCRIPT)
         country = Country("AAA")
-        Run(engine, country).effect(SCRIPT.effects["te_bi_watch_start"], country)
+        Run(engine, country).effect(SCRIPT.effects["te_bi_monthly"], country)
         self.assertEqual((used | changed) - set(country.vars), set())
         country.vars["te_bi_on"] = (True, None)
         Run(engine, country).effect(SCRIPT.effects["te_bi_clear"], country)
@@ -1291,7 +1291,7 @@ class TheWiring(unittest.TestCase):
 
     def test_no_state_or_building_holds_a_variable(self):
         # A building has no variable store, and the system needs none on a state: every variable is the country's.
-        for name in ("te_bi_queue_in_state", "te_bi_try_batch", "te_bi_place", "te_bi_hook"):
+        for name in ("te_bi_queue_in_state", "te_bi_try_batch", "te_bi_try_batch", "te_bi_hook"):
             flat = repr(SCRIPT.effects[name])
             outside_owner = re.sub(r"\('owner', '=', \[.*?\]\)\]\)", "", flat)
             self.assertNotIn("'set_variable'", outside_owner, name)

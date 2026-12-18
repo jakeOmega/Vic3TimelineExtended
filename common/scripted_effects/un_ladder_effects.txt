@@ -56,37 +56,10 @@ un_ladder_monthly_update = {
 		set_global_variable = { name = un_charter_level value = 0 }
 	}
 	un_ladder_tier_update = yes
-	un_ladder_charter_pressure_update = yes
-	un_ladder_crisis_update = yes
-}
-
-# Move the tier with hysteresis: up to the highest tier whose entry floor
-# authority has reached, or down to the highest tier whose exit floor it still
-# holds; otherwise unchanged. Both are capped by the charter. A first write
-# (founding, an old save) takes the entry value.
-# Scope: any (UN founded)
-un_ladder_tier_update = {
-	if = {
-		limit = { NOT = { has_global_variable = un_tier } }
-		set_global_variable = { name = un_tier value = un_tier_entry_value }
-	}
-	else_if = {
-		limit = { global_var:un_tier < un_tier_entry_value }
-		set_global_variable = { name = un_tier value = un_tier_entry_value }
-	}
-	else_if = {
-		limit = { global_var:un_tier > un_tier_exit_value }
-		set_global_variable = { name = un_tier value = un_tier_exit_value }
-	}
-	# The loc reads E as a global (GetGlobalVariable), which needs no scope.
-	set_global_variable = { name = un_enforcement_now value = un_enforcement }
-}
-
-# Count the months authority has sat within the margin of the charter's
-# ceiling; any month below it starts the count again. Nothing is counted once
-# both reforms are in the charter.
-# Scope: any (UN founded)
-un_ladder_charter_pressure_update = {
+	# Count the months authority has sat within the margin of the charter's
+	# ceiling; any month below it starts the count again. Nothing is counted once
+	# both reforms are in the charter.
+	# Scope: any (UN founded)
 	if = {
 		limit = {
 			un_charter_can_be_reformed = yes
@@ -111,6 +84,78 @@ un_ladder_charter_pressure_update = {
 	else = {
 		set_global_variable = { name = un_charter_pressure_months value = 0 }
 	}
+	# Open the crisis below un_crisis_open_below, close it above
+	# un_crisis_close_above, and count its months.
+	# Scope: any (UN founded)
+	if = {
+		limit = {
+			NOT = { has_global_variable = un_crisis_active }
+			global_var:un_authority < un_crisis_open_below
+		}
+		# The crisis opens. Every great power, in the UN or out of it, is asked what
+		# it will do (un_events.10 — the powers who could save it); every other member
+		# is told.
+		# Scope: any
+		set_global_variable = un_crisis_active
+		set_global_variable = { name = un_crisis_months value = 0 }
+		every_country = {
+			limit = {
+				country_rank >= rank_value:great_power
+				is_subject = no
+				NOT = { is_country_type = decentralized }
+			}
+			trigger_event = { id = un_events.10 }
+		}
+		every_country = {
+			limit = {
+				je:je_united_nations ?= { has_modifier = un_member_modifier }
+				NOT = { country_rank >= rank_value:great_power }
+			}
+			post_notification = un_crisis_opened_notice
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_variable = un_crisis_active
+			global_var:un_authority > un_crisis_close_above
+		}
+		# Scope: any
+		remove_global_variable = un_crisis_active
+		if = {
+			limit = { has_global_variable = un_crisis_months }
+			remove_global_variable = un_crisis_months
+		}
+		every_country = {
+			limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
+			post_notification = un_crisis_closed_notice
+		}
+	}
+	if = {
+		limit = { has_global_variable = un_crisis_active }
+		change_global_variable = { name = un_crisis_months add = 1 }
+	}
+}
+
+# Move the tier with hysteresis: up to the highest tier whose entry floor
+# authority has reached, or down to the highest tier whose exit floor it still
+# holds; otherwise unchanged. Both are capped by the charter. A first write
+# (founding, an old save) takes the entry value.
+# Scope: any (UN founded)
+un_ladder_tier_update = {
+	if = {
+		limit = { NOT = { has_global_variable = un_tier } }
+		set_global_variable = { name = un_tier value = un_tier_entry_value }
+	}
+	else_if = {
+		limit = { global_var:un_tier < un_tier_entry_value }
+		set_global_variable = { name = un_tier value = un_tier_entry_value }
+	}
+	else_if = {
+		limit = { global_var:un_tier > un_tier_exit_value }
+		set_global_variable = { name = un_tier value = un_tier_exit_value }
+	}
+	# The loc reads E as a global (GetGlobalVariable), which needs no scope.
+	set_global_variable = { name = un_enforcement_now value = un_enforcement }
 }
 
 # Tell every member that may table a charter reform that one can now be tabled.
@@ -128,135 +173,7 @@ un_charter_reform_notify_ripe = {
 	}
 }
 
-# Open the crisis below un_crisis_open_below, close it above
-# un_crisis_close_above, and count its months.
-# Scope: any (UN founded)
-un_ladder_crisis_update = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = un_crisis_active }
-			global_var:un_authority < un_crisis_open_below
-		}
-		un_ladder_crisis_open = yes
-	}
-	else_if = {
-		limit = {
-			has_global_variable = un_crisis_active
-			global_var:un_authority > un_crisis_close_above
-		}
-		un_ladder_crisis_close = yes
-	}
-	if = {
-		limit = { has_global_variable = un_crisis_active }
-		change_global_variable = { name = un_crisis_months add = 1 }
-	}
-}
-
-# The crisis opens. Every great power, in the UN or out of it, is asked what
-# it will do (un_events.10 — the powers who could save it); every other member
-# is told.
-# Scope: any
-un_ladder_crisis_open = {
-	set_global_variable = un_crisis_active
-	set_global_variable = { name = un_crisis_months value = 0 }
-	every_country = {
-		limit = {
-			country_rank >= rank_value:great_power
-			is_subject = no
-			NOT = { is_country_type = decentralized }
-		}
-		trigger_event = { id = un_events.10 }
-	}
-	every_country = {
-		limit = {
-			je:je_united_nations ?= { has_modifier = un_member_modifier }
-			NOT = { country_rank >= rank_value:great_power }
-		}
-		post_notification = un_crisis_opened_notice
-	}
-}
-
-# Scope: any
-un_ladder_crisis_close = {
-	remove_global_variable = un_crisis_active
-	if = {
-		limit = { has_global_variable = un_crisis_months }
-		remove_global_variable = un_crisis_months
-	}
-	every_country = {
-		limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
-		post_notification = un_crisis_closed_notice
-	}
-}
-
-# At 0, during a crisis, the UN dissolves. Called last in the founded block of
-# un_global_authority_on_action.
-# Scope: none
-un_ladder_dissolution_check = {
-	if = {
-		limit = {
-			has_global_variable = un_founded
-			has_global_variable = un_crisis_active
-			global_var:un_authority <= 0
-		}
-		un_dissolve = yes
-	}
-}
-
-# Power blocs fill the vacuum while the UN is Moribund, and while no UN
-# exists after a dissolution: every bloc carries un_bloc_vacuum_modifier.
-# The single refresh site for that modifier. The leader is told when its bloc
-# gains it (un_bloc_vacuum_notice): a bloc leader need not be a member or a
-# great power, so no UN event is sure to reach it.
-# Scope: none (every month, founded or not)
-un_ladder_bloc_vacuum_update = {
-	if = {
-		limit = { un_bloc_vacuum_active = yes }
-		every_country = {
-			limit = {
-				is_power_bloc_leader = yes
-				power_bloc ?= { NOT = { has_modifier = un_bloc_vacuum_modifier } }
-			}
-			power_bloc ?= { add_modifier = { name = un_bloc_vacuum_modifier } }
-			post_notification = un_bloc_vacuum_notice
-		}
-	}
-	else = {
-		every_country = {
-			limit = { is_power_bloc_leader = yes }
-			power_bloc ?= {
-				if = {
-					limit = { has_modifier = un_bloc_vacuum_modifier }
-					remove_modifier = un_bloc_vacuum_modifier
-				}
-			}
-		}
-	}
-}
-
 # ---- The charter -------------------------------------------------------------------
-
-# A charter reform carried the Assembly un-vetoed: the charter gains the
-# resolution's stage, the ceiling rises, and the pressure count starts again
-# for the next reform. A resolution tabled for a stage the charter has already
-# reached (two reforms tabled back to back across a save load) changes nothing.
-# Scope: any, with scope:un_resolution the carried resolution
-un_charter_adopt_reform = {
-	if = {
-		limit = {
-			scope:un_resolution ?= {
-				has_variable = un_res_charter_stage
-				var:un_res_charter_stage > un_charter_level_value
-			}
-		}
-		set_global_variable = {
-			name = un_charter_level
-			value = scope:un_resolution.var:un_res_charter_stage
-		}
-		set_global_variable = { name = un_charter_pressure_months value = 0 }
-		un_ledger_entry = { PILLAR = credibility POINTS = 2 REASON = 14 }
-	}
-}
 
 # ---- Dissolution -------------------------------------------------------------------
 
@@ -363,7 +280,31 @@ un_dissolve_quiet = {
 
 	# 4b. Every mission ends (redesign phase 6, un_mission_effects.txt); the
 	#     register is kept as the record, like the mandates'.
-	un_missions_dissolve = yes
+	# A dissolution ends every mission, without entries: there is no Assembly
+	# left to credit or blame.
+	# Scope: any
+	if = {
+		limit = { has_global_variable_list = un_mission_registry }
+		every_in_global_list = {
+			variable = un_mission_registry
+			limit = { has_tag = un_msn_active }
+			save_scope_as = un_msn_closing
+			remove_tag = un_msn_active
+			add_tag = un_msn_lapsed
+			set_variable = { name = un_msn_end_year value = te_history_current_year }
+			if = {
+				limit = { has_variable = un_msn_slot }
+				remove_variable = un_msn_slot
+			}
+			var:un_msn_state ?= {
+				if = {
+					limit = { var:un_msn_here ?= scope:un_msn_closing }
+					remove_variable = un_msn_here
+				}
+			}
+		}
+	}
+	un_mission_mirror_flags = yes
 
 	# 5. Every live mandate is voided (un_mandate_close tells the holder).
 	if = {
@@ -382,7 +323,66 @@ un_dissolve_quiet = {
 
 	# 6. Every country leaves.
 	every_country = {
-		un_dissolve_strip_country = yes
+		# One country's part in a dissolution: everything a member sheds on leaving
+		# (un_membership_end_effect, NPT disarmament among it), plus what only the
+		# end of the organisation ends — pariah status, the retired infamy modifier,
+		# the standing tier modifier, the headquarters marker, sanctions regimes on
+		# either side, and the fire-once and cached variables the next UN must start
+		# without.
+		# Scope: country
+		un_membership_end_effect = yes
+		# The organisation's claims die with it (redesign phase 5).
+		# The organisation is gone: so are its claims.
+		# Scope: country
+		un_dues_stop_paying = yes
+		if = {
+			limit = { has_variable = un_dues_withheld }
+			remove_variable = un_dues_withheld
+		}
+		if = {
+			limit = { has_variable = un_arrears_months }
+			remove_variable = un_arrears_months
+		}
+		if = {
+			limit = { has_variable = un_arrears_owed }
+			remove_variable = un_arrears_owed
+		}
+		if = {
+			limit = { has_variable = un_dues_prebilled }
+			remove_variable = un_dues_prebilled
+		}
+		je:je_united_nations ?= { remove_modifier = un_high_authority_infamy_modifier }
+		je:je_united_nations ?= { remove_modifier = un_nonmember_pariah_modifier }
+		je:je_united_nations ?= { remove_modifier = un_nonmember_pariah_strong_modifier }
+		un_state_off = { MODIFIER = un_headquarters_modifier }
+		un_standing_clear_tier_modifiers = yes
+		if = {
+			limit = { has_variable = un_sanctions_target_on }
+			remove_variable = un_sanctions_target_on
+		}
+		if = {
+			limit = { has_variable = un_sanctions_enforced_by }
+			remove_variable = un_sanctions_enforced_by
+		}
+		remove_modifier = un_sanctions_voluntary_target_modifier
+		remove_modifier = un_sanctions_enforcement_modifier
+		remove_modifier = un_sanctions_partial_modifier
+		# Resolutions with teeth (redesign phase 5): the Assembly's embargoes end
+		# with it, and the mandate holder's war support (declared on the entry,
+		# under global_var:un_founded) with the UN itself.
+		un_teeth_lift_embargoes = yes
+		if = {
+			limit = { has_variable = un_charter_signed }
+			remove_variable = un_charter_signed
+		}
+		if = {
+			limit = { has_variable = un_permanent_subgp_months }
+			remove_variable = un_permanent_subgp_months
+		}
+		if = {
+			limit = { has_variable = un_power_share }
+			remove_variable = un_power_share
+		}
 	}
 
 	# 7. The headquarters is demolished. With no host,
@@ -419,7 +419,35 @@ un_dissolve_quiet = {
 	# 8b. The charter's new business (redesign phase 7, §0.12): its
 	#     institutions lapse and its standing orders end
 	#     (un_charter_effects.txt).
-	un_charter_on_dissolve = yes
+	# The UN dissolves (un_dissolve, step 8b): the institutions lapse and the
+	# standing orders end. After every country has left (step 6).
+	# Scope: none
+	un_justice_on_dissolve = yes
+	# The UN dissolves (un_charter_on_dissolve): every standing ceasefire order
+	# ends, with no reckoning, and the vote events' display variables go.
+	# Scope: none
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = un_cf_order_months
+				has_variable = un_cf_named_victim_capital
+			}
+		}
+		un_ceasefire_order_clear = yes
+	}
+	every_country = {
+		limit = { has_variable = un_ref_named_subject_capital }
+		remove_variable = un_ref_named_subject_capital
+	}
+	un_economy_on_dissolve = yes
+	# The UN dissolves (un_charter_on_dissolve, after every country has left and
+	# every mission has ended): the Force goes with it. A refounded UN must found
+	# it again, under a charter that has been reset.
+	# Scope: none
+	if = {
+		limit = { un_force_in_force = yes }
+		remove_global_variable = un_inst_standing_force
+	}
 
 	# 9. The organisation's own state. Its record of acts (the ledger log)
 	#    goes with it; the next UN starts with an empty one.
@@ -532,51 +560,6 @@ un_dissolve_remove_global = {
 	}
 }
 
-# One country's part in a dissolution: everything a member sheds on leaving
-# (un_membership_end_effect, NPT disarmament among it), plus what only the
-# end of the organisation ends — pariah status, the retired infamy modifier,
-# the standing tier modifier, the headquarters marker, sanctions regimes on
-# either side, and the fire-once and cached variables the next UN must start
-# without.
-# Scope: country
-un_dissolve_strip_country = {
-	un_membership_end_effect = yes
-	# The organisation's claims die with it (redesign phase 5).
-	un_dues_clear = yes
-	je:je_united_nations ?= { remove_modifier = un_high_authority_infamy_modifier }
-	je:je_united_nations ?= { remove_modifier = un_nonmember_pariah_modifier }
-	je:je_united_nations ?= { remove_modifier = un_nonmember_pariah_strong_modifier }
-	un_state_off = { MODIFIER = un_headquarters_modifier }
-	un_standing_clear_tier_modifiers = yes
-	if = {
-		limit = { has_variable = un_sanctions_target_on }
-		remove_variable = un_sanctions_target_on
-	}
-	if = {
-		limit = { has_variable = un_sanctions_enforced_by }
-		remove_variable = un_sanctions_enforced_by
-	}
-	remove_modifier = un_sanctions_voluntary_target_modifier
-	remove_modifier = un_sanctions_enforcement_modifier
-	remove_modifier = un_sanctions_partial_modifier
-	# Resolutions with teeth (redesign phase 5): the Assembly's embargoes end
-	# with it, and the mandate holder's war support (declared on the entry,
-	# under global_var:un_founded) with the UN itself.
-	un_teeth_lift_embargoes = yes
-	if = {
-		limit = { has_variable = un_charter_signed }
-		remove_variable = un_charter_signed
-	}
-	if = {
-		limit = { has_variable = un_permanent_subgp_months }
-		remove_variable = un_permanent_subgp_months
-	}
-	if = {
-		limit = { has_variable = un_power_share }
-		remove_variable = un_power_share
-	}
-}
-
 # Everything a member sheds when its membership ends: the membership and its
 # benefits, NPT disarmament, any seat, every programme and its cost, our own
 # sanctions enforcement, and every convention we were bound by. Sanctions
@@ -617,7 +600,20 @@ un_membership_end_effect = {
 	}
 	# The World Development Fund's grant and the World Food Reserve pledge end
 	# with membership (redesign phase 7, un_economy_effects.txt).
-	un_economy_on_membership_end = yes
+	# Leaving the UN: the Fund's grant stops and the pledge to the Reserve is
+	# released at once. Meant for un_membership_end_effect (un_ladder_effects.txt)
+	# to call; until it does, the monthly update ends both within a month (a
+	# non-member is neither a recipient nor a pledger). The grant variable is set
+	# to 0, which ends the entry's declaration of the grant within days.
+	# Scope: country
+	if = {
+		limit = { has_variable = un_dev_fund_grant }
+		set_variable = { name = un_dev_fund_grant value = 0 }
+	}
+	if = {
+		limit = { has_variable = un_fr_pledged }
+		remove_variable = un_fr_pledged
+	}
 	un_state_off = { MODIFIER = un_security_council_modifier }
 	un_state_off = { MODIFIER = un_permanent_member_modifier }
 	un_state_off = { MODIFIER = un_founding_member_modifier }
@@ -729,12 +725,28 @@ un_leave_organisation = {
 	if = {
 		limit = { is_un_permanent_member = yes }
 		custom_tooltip = un_ledger_tt_p5_walkout
-		un_authority_actor_shock_weighted = { AMOUNT = -4 REASON = 11 }
+		un_authority_shock_record = { AMOUNT = -4 REASON = 11 WEIGHTED = yes }
 	}
 	# A great power walking out: the other great-power members answer it
 	# (un_events.20; redesign phase 4, un_docket_effects.txt).
 	hidden_effect = {
-		un_docket_walkout_consequence = yes
+		# A great power left the organisation: the other great-power members answer
+		# the walkout (un_events.20).
+		# Scope: the country leaving
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			save_scope_as = walkout_leader
+			every_country = {
+				limit = {
+					NOT = { this = scope:walkout_leader }
+					country_rank >= rank_value:great_power
+					je:je_united_nations ?= { has_modifier = un_member_modifier }
+					NOT = { has_modifier = un_walkout_condemn_modifier }
+					NOT = { has_modifier = un_walkout_join_modifier }
+				}
+				trigger_event = { id = un_events.20 days = 7 }
+			}
+		}
 	}
 	# The custom_tooltip below hides un_membership_end_effect's lines, so the
 	# Frontier AI Control law it drops is said here (te_frontier_ai_effects.txt).
@@ -822,67 +834,6 @@ un_conference_open = {
 		}
 		post_notification = un_conference_opened_notice
 	}
-}
-
-# Scope: none (every month, founded or not)
-un_conference_monthly_update = {
-	if = {
-		limit = { has_global_variable = un_founding_conference }
-		if = {
-			limit = { NOT = { exists = global_var:un_founding_conference } }
-			# The convener is gone: the conference simply breaks up. No new
-			# cooldown — nobody wrecked it.
-			un_conference_clear = yes
-		}
-		else = {
-			change_global_variable = { name = un_conference_months add = 1 }
-			if = {
-				limit = { global_var:un_conference_months >= un_conference_months_needed }
-				global_var:un_founding_conference = {
-					un_conference_conclude = yes
-				}
-			}
-		}
-	}
-}
-
-# The conference ends in a founding: a new, weak UN under the founding
-# charter, with the leading power in it if it chose to join.
-# Scope: the convening country
-un_conference_conclude = {
-	un_found_organisation = { AUTHORITY = un_refounding_authority }
-	if = {
-		limit = {
-			has_global_variable = un_conference_top_power_joins
-			has_global_variable = un_conference_top_power
-			exists = global_var:un_conference_top_power
-			global_var:un_conference_top_power = { is_revolutionary = no }	# as the Join button
-		}
-		global_var:un_conference_top_power = {
-			un_join_organisation = yes
-		}
-	}
-	un_conference_clear = yes
-	un_charter_invitations = yes
-}
-
-# The leading power opposes the refounding: the conference collapses and no
-# new one may be convened for ten years. The convener is told.
-# Scope: the opposing country
-un_conference_wreck = {
-	set_global_variable = { name = un_conference_wrecked_by value = ROOT }
-	global_var:un_founding_conference ?= {
-		trigger_event = { id = un_events.32 }
-	}
-	set_global_variable = { name = un_refounding_cooldown days = 3650 }
-	set_global_variable = {
-		name = un_refounding_open_year
-		value = {
-			value = te_history_current_year
-			add = 10
-		}
-	}
-	un_conference_clear = yes
 }
 
 # Scope: any

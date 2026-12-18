@@ -1,0 +1,88 @@
+﻿# Free colony confederations (#2061; gen_solar_sites.CONFED_NAMES): the name
+# of a shared world's confederation from sr_confed_<world> (global, 1 to 3),
+# and the line the Solar System's Free hover adds for a member (empty while
+# the world has none). Any scope.
+
+sr_confed_name_moon = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_global_variable = sr_confed_moon global_var:sr_confed_moon = 1 }
+		localization_key = sr_confed_name_moon_1
+	}
+	text = {
+		trigger = { has_global_variable = sr_confed_moon global_var:sr_confed_moon = 2 }
+		localization_key = sr_confed_name_moon_2
+	}
+	text = {
+		trigger = { has_global_variable = sr_confed_moon global_var:sr_confed_moon = 3 }
+		localization_key = sr_confed_name_moon_3
+	}
+	text = {
+		localization_key = sr_site_notice_none
+	}
+}
+
+sr_confed_member_moon = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_global_variable = sr_confed_moon global_var:sr_confed_moon = 1 }
+		localization_key = sr_confed_member_moon_1
+	}
+	text = {
+		trigger = { has_global_variable = sr_confed_moon global_var:sr_confed_moon = 2 }
+		localization_key = sr_confed_member_moon_2
+	}
+	text = {
+		trigger = { has_global_variable = sr_confed_moon global_var:sr_confed_moon = 3 }
+		localization_key = sr_confed_member_moon_3
+	}
+	text = {
+		localization_key = sr_site_notice_none
+	}
+}
+
+sr_confed_name_mars = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_global_variable = sr_confed_mars global_var:sr_confed_mars = 1 }
+		localization_key = sr_confed_name_mars_1
+	}
+	text = {
+		trigger = { has_global_variable = sr_confed_mars global_var:sr_confed_mars = 2 }
+		localization_key = sr_confed_name_mars_2
+	}
+	text = {
+		trigger = { has_global_variable = sr_confed_mars global_var:sr_confed_mars = 3 }
+		localization_key = sr_confed_name_mars_3
+	}
+	text = {
+		localization_key = sr_site_notice_none
+	}
+}
+
+sr_confed_member_mars = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { has_global_variable = sr_confed_mars global_var:sr_confed_mars = 1 }
+		localization_key = sr_confed_member_mars_1
+	}
+	text = {
+		trigger = { has_global_variable = sr_confed_mars global_var:sr_confed_mars = 2 }
+		localization_key = sr_confed_member_mars_2
+	}
+	text = {
+		trigger = { has_global_variable = sr_confed_mars global_var:sr_confed_mars = 3 }
+		localization_key = sr_confed_member_mars_3
+	}
+	text = {
+		localization_key = sr_site_notice_none
+	}
+}

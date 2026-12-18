@@ -185,7 +185,8 @@ class Script:
                     is_at_war='at_war',
                     **{'modifier:country_banking_lock_capital_controls_bool': 'controls_locked'})[key]
                 answer = self.inputs[name] == (val == 'yes')
-            elif key == 'modifier:country_banking_intervention_max_add':
+            elif key in ('banking_points_free', 'modifier:country_banking_intervention_max_add'):
+                # The gates' count (test_banking_points_live.py runs it) and the engine's sum.
                 answer = self.compare(self.inputs['points'], op, self.number(val))
             elif key in self.triggers and isinstance(val, list):
                 answer = self.check(call_body(self.triggers[key], val))
@@ -865,7 +866,7 @@ class NonModifierTooltipTest(unittest.TestCase):
                       % (*costs, fatigue_cap), t('banking_nonmod_emergency_import_financing_tt'))
         for key in ('banking_nonmod_sterilize_inflows_tt', 'banking_nonmod_sterilize_float_tt',
                     'banking_nonmod_emergency_import_financing_tt'):
-            self.assertIn('weekly government expense, a quarter of it a week', t(key))
+            self.assertIn("weekly government expense, 25% of the month's", t(key))
 
         holiday = s.effects['banking_effect_cb_bank_holiday']
         cooldown = next(val for key, _, val in holiday

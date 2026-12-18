@@ -1,0 +1,19 @@
+﻿# Private Actors: the Year in Brief's triggers (te_pa_brief_effects.txt).
+
+# State scope: an actor's timed tax mark stands on it, so the month's revenue lost is read (te_pa_brief_month).
+te_pa_brief_tax_marked = {
+	OR = {
+		AND = {
+			has_modifier = te_pa_org_disobey
+			has_variable = te_pa_st_br_disobey
+		}
+		AND = {
+			has_modifier = te_pa_org_parallel
+			has_variable = te_pa_st_br_parallel
+		}
+		AND = {
+			has_modifier = te_pa_org_attacked
+			has_variable = te_pa_st_br_attacked
+		}
+	}
+}

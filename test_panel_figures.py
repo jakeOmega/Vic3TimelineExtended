@@ -140,7 +140,7 @@ class FigureSwitchTest(unittest.TestCase):
         their thousands delimited."""
         sr = h._read(os.path.join(REPO, PANELS[0]))
         for v in ("max_flow", "budget"):
-            self.assertEqual(len(re.findall(rf"Var\('st_res_\w+_{v}'\)\.GetValue\|D0\]", sr)), 9, v)
+            self.assertEqual(len(re.findall(rf"Var\('st_res_\w+_{v}'\)\.GetValue\|D0\]", sr)), 10, v)  # one a reserve good
             self.assertNotRegex(sr, rf"Var\('st_res_\w+_{v}'\)\.GetValue\|0\]")
         self.assertIn("ScriptValue('st_res_adjust_step_value')|D0]", self.loc["je_strategic_reserve_inv_step"])
 

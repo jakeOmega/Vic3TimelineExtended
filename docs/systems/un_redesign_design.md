@@ -1460,7 +1460,7 @@ credit, its conventions, and its terms under the regimes.
   (`un_permanent_seat_count`).
 - The ways in: `un_buttons.txt` (Join), and `un_events.txt` (`un_events.1`, `un_events.10`
   option E).
-- Debug: `te_debug_un.1` option w, `te_debug_un_wipe_entry`.
+- Debug: `te_debug_un.1` option w.
 - `test_un_state_mirror.py`.
 
 ### Known roughnesses
@@ -1573,8 +1573,7 @@ economy changes. The rule is about who speaks for it abroad.
   (dues lines), `extra_concepts.txt` (`concept_un_suspended_representation`),
   `extra_messages.txt` (the two notices), loc in `te_journal_entries`, `te_concepts`,
   `te_miscellaneous`, `te_notifications`, `te_events`.
-- Debug: `te_debug_un_effects.txt` (`te_debug_un_cycle_subject_member`), `te_debug_un.1`
-  option v.
+- Debug: `te_debug_un.1` option v.
 - `test_un_membership.py`: every Article 19 gate also asks `un_representation_suspended`; the
   eligible types; every way in; the dues values; the privileges on every join path; the
   counts and journal lines.

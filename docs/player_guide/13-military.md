@@ -110,6 +110,17 @@ Aircraft, the Troopship with Combined Arms, the Destroyer and Light Cruiser with
 Sonar, the Submarine with Advanced Submarine Technology and the Aircraft Carrier
 with Nuclear Energy.
 
+The new battle-line ships and carriers need escorts. Their vulnerability is
+high (Arsenal Ship 575, Hypersonic Missile Platform 680, Antimatter Battleship
+800, Stealth Battlecruiser 290, Fleet Carrier 280, Nuclear Supercarrier 320 with
+medium modules), and a fleet's screening must match its vulnerability before
+the enemy stops singling them out and hitting them for extra damage. Plan on
+about three escorts of the same era for each battle-line ship and two cruisers
+for each carrier, or about two each once the screening technologies are in. The
+screening utilities (Aegis Air Defense, Drone Complement) fit only escorts, and
+DEW Point Defense cuts the carrying ship's own vulnerability without adding
+screening.
+
 In the ship designer, each new ship has its own armor, guns, propulsion and
 range modifications in three tiers, sized to the ship as the base game sizes its
 own: going from light to heavy modules buys about two-thirds more hull damage,

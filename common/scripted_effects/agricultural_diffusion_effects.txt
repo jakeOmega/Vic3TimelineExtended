@@ -207,7 +207,11 @@ agdiff_backfill_diffusion_for_country = {
 # at on_revolution_start and on_secession_start).
 agdiff_on_uprising = {
 	scope:target ?= {
-		agdiff_copy_diffusion_from_root = yes
+		agdiff_copy_one_tech_from_root = { TECH = nitrogen_fixation }
+		agdiff_copy_one_tech_from_root = { TECH = modern_chemical_processes }
+		agdiff_copy_one_tech_from_root = { TECH = green_revolution }
+		agdiff_copy_one_tech_from_root = { TECH = gene_splicing }
+		agdiff_copy_one_tech_from_root = { TECH = biotechnology }
 		set_variable = agdiff_cw_copied
 	}
 }
@@ -221,14 +225,6 @@ agdiff_copy_one_tech_from_root = {
 		}
 		add_modifier = { name = agdiff_$TECH$ }
 	}
-}
-
-agdiff_copy_diffusion_from_root = {
-	agdiff_copy_one_tech_from_root = { TECH = nitrogen_fixation }
-	agdiff_copy_one_tech_from_root = { TECH = modern_chemical_processes }
-	agdiff_copy_one_tech_from_root = { TECH = green_revolution }
-	agdiff_copy_one_tech_from_root = { TECH = gene_splicing }
-	agdiff_copy_one_tech_from_root = { TECH = biotechnology }
 }
 
 # --- After a civil war ------------------------------------------------------
