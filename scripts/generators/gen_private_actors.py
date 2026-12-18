@@ -2153,7 +2153,9 @@ POWER_VALUES_PREAMBLE = """\
 #   te_pa_gen_world_share  its market's production of its main output (te_pa_g_main_good: what its main type in force
 #                          makes, issue #2490) over the world's (te_pa_wp_<good>), 0 to 1
 #   te_pa_gen_export_adv   its main output's relative export advantage at its home country's capital, -1 with none
-#   te_pa_gen_imp_share    its market's imports of its main output over its consumption, 0 to 1
+#   te_pa_gen_imp_share    its market's net imports of its main output (imports less exports, at least 0) over its
+#                          consumption, 0 to 1: gross imports read 1 for a market that makes most of the good
+#                          and also trades it both ways (issue #2740)
 #   te_pa_gen_reach_local  1 when its main output cannot be traded (local or untradeable), else 0
 # A main output that is local (no world market) or untradeable (gold) has no branch in the three before the last:
 # 0, -1, 0; it has one in the last, and the turn gives its maker a Reach of 1 (te_pa_reach_value).
@@ -2210,7 +2212,8 @@ def render_power_values(plan: Plan) -> str:
             f"\t\t\t\tmg:{g} ?= {{",
             "\t\t\t\t\tif = {",
             "\t\t\t\t\t\tlimit = { market_goods_consumption > 0 }",
-            "\t\t\t\t\t\tadd = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }",
+            ("\t\t\t\t\t\tadd = { value = market_goods_imports subtract = market_goods_exports min = 0"
+             " divide = { value = market_goods_consumption min = 1 } }"),
             "\t\t\t\t\t}",
             "\t\t\t\t}",
             "\t\t\t}",
