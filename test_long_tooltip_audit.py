@@ -15,10 +15,12 @@ import json
 import os
 import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from long_tooltip_audit import (
-    CHECK, REPORT_PATH, THRESHOLD, audit, main, regenerate, rendered_length, rendered_text,
+    CHECK, REPORT_PATH, THRESHOLD, audit, load_custom_loc, main, regenerate, render_report, rendered_length,
+    rendered_text,
 )
 
 LONG = "x" * (THRESHOLD + 1)
@@ -256,10 +258,6 @@ class RepoTests(unittest.TestCase):
                          "python3 long_tooltip_audit.py --strict")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class CustomLocTests(_Fixture):
     """#2293: a GetCustom is its entry's longest branch, a concept its name."""
 
@@ -277,17 +275,12 @@ class CustomLocTests(_Fixture):
         _write(self.root, "common/customizable_localization/te_test_custom_loc.txt", text)
 
     def render(self, value: str, **loc: str):
-        import long_tooltip_audit as lta
-        from pathlib import Path
-        custom = lta.load_custom_loc(Path(self.root))
         via: list = []
-        return lta.rendered_text(value, loc.get, custom, via), via
+        return rendered_text(value, loc.get, load_custom_loc(Path(self.root)), via), via
 
     def test_entries_and_their_keys_are_read(self):
         self.custom()
-        import long_tooltip_audit as lta
-        from pathlib import Path
-        self.assertEqual(lta.load_custom_loc(Path(self.root))["te_status"],
+        self.assertEqual(load_custom_loc(Path(self.root))["te_status"],
                          ["te_status_short", "te_status_long"])
 
     def test_the_longest_branch_counts_and_is_named(self):
@@ -331,7 +324,7 @@ class CustomLocTests(_Fixture):
         result = audit(self.root)
         self.assertEqual(self.keys(result), ["te_tt"])
         self.assertEqual(result.flags[0].via, [(THRESHOLD + 1, ["te_status", "te_status_long"])])
-        self.assertIn("`te_status → te_status_long` (501)", __import__("long_tooltip_audit").render_report(result))
+        self.assertIn("`te_status → te_status_long` (501)", render_report(result))
 
 
 class BacklogTests(_Fixture):
@@ -385,3 +378,7 @@ class BacklogTests(_Fixture):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(main(["--mod-path", self.root, "--prune-backlog", "--strict"]), 1)
         self.assertEqual(self.read_backlog(), {"te_tt": THRESHOLD + 1})
+
+
+if __name__ == "__main__":
+    unittest.main()
