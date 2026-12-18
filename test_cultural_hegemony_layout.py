@@ -27,13 +27,15 @@ CONCEPTS = os.path.join(REPO, "common", "game_concepts", "extra_concepts.txt")
 LOC_DIR = os.path.join(REPO, "localization", "english")
 ICONS_DOC = os.path.join(REPO, "docs", "systems", "cultural_hegemony_gui_icons.md")
 
-STATUS = ["te_ch_sec_board", "te_ch_sec_programmes", "te_ch_sec_softpower", "te_ch_sec_specialties", "te_ch_sec_worldevents", "te_ch_sec_breakdown", "te_ch_sec_models"]   # board first (owner, 2026-09-29)
-REFERENCE = ["te_ch_sec_history"]
+# Board first (owner, 2026-09-29); the order since the owner's column split of 2026-12-18.
+STATUS = ["te_ch_sec_board", "te_ch_sec_breakdown", "te_ch_sec_specialties", "te_ch_sec_softpower", "te_ch_sec_programmes", "te_ch_sec_worldevents"]
+REFERENCE = ["te_ch_sec_models"]   # the pie and the history chart, one section since 2026-12-18
 COMPOSERS = ["te_ch_overview_panel", "te_ch_status_sections", "te_ch_reference_sections"]
-# The full-screen columns (spec 2026-11-02-te-window-wide-mode § 7).
-WIDE_COLUMNS = [["te_ch_overview_panel", "te_ch_sec_board"],
-                ["te_ch_sec_programmes", "te_ch_sec_softpower", "te_ch_sec_specialties", "te_ch_sec_worldevents", "te_ch_sec_breakdown", "te_ch_sec_models"],
-                ["te_ch_sec_history"]]
+# The full-screen columns (spec 2026-11-02-te-window-wide-mode § 7; the owner's split of 2026-12-18):
+# where we stand, what we choose, the world stage.
+WIDE_COLUMNS = [["te_ch_overview_panel", "te_ch_sec_board", "te_ch_sec_breakdown"],
+                ["te_ch_sec_specialties", "te_ch_sec_softpower", "te_ch_sec_programmes"],
+                ["te_ch_sec_worldevents", "te_ch_sec_models"]]
 ROOTS = {   # named root -> (container, composer)
     "widget_je_ch_overview": ("custom_widget_container_1", "te_ch_overview_panel"),
     "widget_je_ch_status": ("custom_widget_container_2", "te_ch_status_sections"),
@@ -137,7 +139,8 @@ class OrderTest(unittest.TestCase):
                 self.assertIn(f'visible = "[{TAB_GATE}]"', _type_body(self.gui, composer))
                 self.assertNotIn("JournalEntry", _strip_comments(_type_body(self.gui, composer)))
         wide = _strip_comments(_type_body(self.gui, "te_ch_wide_sections"))
-        self.assertEqual(wide.count(f'visible = "[{TAB_GATE}]"'), 2)
+        # one wrapper of status sections in each column (the owner's split, 2026-12-18)
+        self.assertEqual(wide.count(f'visible = "[{TAB_GATE}]"'), 3)
         self.assertNotIn("JournalEntry", wide)
 
     def test_the_entry_attaches_three_thin_roots(self):
@@ -191,7 +194,7 @@ class FlagTest(unittest.TestCase):
     def test_section_flags_say_their_default(self):
         flags = set(re.findall(r"GetVariableSystem\.Toggle\('(\w+)'\)", self.text))
         self.assertEqual(flags, {"ch_programmes_closed", "ch_softpower_closed", "ch_specialties_closed", "ch_worldevents_closed", "ch_breakdown_closed", "ch_board_closed",
-                                 "ch_models_closed", "ch_hist_closed"})
+                                 "ch_models_closed"})
         for f in flags:
             negated = len(re.findall(rf"Not\(\s*GetVariableSystem\.Exists\('{f}'\)\s*\)", self.text))
             bare = len(re.findall(rf"GetVariableSystem\.Exists\('{f}'\)", self.text)) - negated
@@ -207,8 +210,7 @@ class FlagTest(unittest.TestCase):
                           ("te_ch_sec_specialties", "ch_specialties_closed"),
                           ("te_ch_sec_worldevents", "ch_worldevents_closed"),
                           ("te_ch_sec_breakdown", "ch_breakdown_closed"),
-                          ("te_ch_sec_board", "ch_board_closed"), ("te_ch_sec_models", "ch_models_closed"),
-                          ("te_ch_sec_history", "ch_hist_closed")):
+                          ("te_ch_sec_board", "ch_board_closed"), ("te_ch_sec_models", "ch_models_closed")):
             with self.subTest(section=sec):
                 self.assertIn(f"GetVariableSystem.Toggle('{flag}')", _type_body(self.text, sec))
 
@@ -241,7 +243,7 @@ class HowItWorksTest(unittest.TestCase):
         self.assertTrue(first and how.index("ch_subheader") == first.start())
 
     def test_live_sections_carry_no_explanations(self):
-        for sec in ["te_ch_overview_panel"] + STATUS + ["te_ch_sec_history"]:
+        for sec in ["te_ch_overview_panel"] + STATUS + REFERENCE:
             body = _type_body(self.gui, sec)
             for key in HOW_KEYS + ["je_ch_widget_board_legend"]:
                 with self.subTest(section=sec, key=key):
@@ -765,7 +767,7 @@ STATIC_LABELS = (
     + [(k, 440, "large", ()) for k in ("je_ch_widget_programmes_header", "je_ch_widget_breakdown_header_ours",
                                         "je_ch_widget_breakdown_header_theirs",
                                         "je_ch_widget_board_header", "je_ch_widget_models_header",
-                                        "je_ch_widget_history_header", "je_ch_how_header")]
+                                        "je_ch_how_header")]
     # The board's head (CH-2), in its columns.
     + [("je_ch_board_head_rank", 22, "row", ()), ("je_ch_board_head_country", 192, "row", ()),
        ("je_ch_board_head_share", 58, "row", ()), ("je_ch_board_head_change", 66, "row", ()),
@@ -912,14 +914,14 @@ class PanelWidthTest(unittest.TestCase):
         tree = gui_tree.parse(gui)
         types = {n.name: n for n in tree.walk() if n.kind == "type"}
         self.assertIn("size = { 520 38 }", _type_body(gui, "ch_section_header"))
-        sections = ("te_ch_sec_board", "te_ch_sec_programmes", "te_ch_sec_softpower", "te_ch_sec_specialties", "te_ch_sec_worldevents", "te_ch_sec_breakdown", "te_ch_sec_models")
+        sections = tuple(STATUS)
         for name in sections:
             with self.subTest(section=name):
                 sec = types[name]
                 self.assertIsNone(sec.prop("parentanchor"))
                 self.assertEqual(gui_tree.widgets(sec)[0].kind, "ch_section_header")
         hosts = {n.parent for n in tree.walk() if n.kind in sections}
-        self.assertEqual(len(hosts), 3, "the composer and two wide columns' wrappers")
+        self.assertEqual(len(hosts), 4, "the composer and the three wide columns' wrappers")
         for host in hosts:
             with self.subTest(host=host.line):
                 self.assertIsNone(host.prop("minimumsize"), "content-sized, so the sections set its width")
@@ -927,15 +929,16 @@ class PanelWidthTest(unittest.TestCase):
 
     def test_the_reference_composer_flows(self):
         """#2040: in the tab the chart sits under the status composer, whose board can gain a row, so an
-        anchored chart would keep its first-layout place and draw over the board's foot. It is the history
-        section's 520 header in a 520 column in each of its three hosts (the tab frame's content, the wide
-        layout's third column, the entry's root), so it flows with no anchor."""
+        anchored chart would keep its first-layout place and draw over the board's foot. It is the models
+        section's 520 header (the pie and the chart, one section since 2026-12-18) in a 520 column in each of
+        its three hosts (the tab frame's content, the wide layout's third column, the entry's root), so it
+        flows with no anchor."""
         gui = _read(WIDGET)
         tree = gui_tree.parse(gui)
         ref = next(n for n in tree.walk() if n.kind == "type" and n.name == "te_ch_reference_sections")
         self.assertIsNone(ref.prop("parentanchor"))
-        self.assertEqual([w.kind for w in gui_tree.widgets(ref)], ["te_ch_sec_history"])
-        sec = next(n for n in tree.walk() if n.kind == "type" and n.name == "te_ch_sec_history")
+        self.assertEqual([w.kind for w in gui_tree.widgets(ref)], REFERENCE)
+        sec = next(n for n in tree.walk() if n.kind == "type" and n.name == "te_ch_sec_models")
         self.assertEqual(gui_tree.widgets(sec)[0].kind, "ch_section_header")
         self.assertIn("size = { 520 38 }", _type_body(gui, "ch_section_header"))
         hosts = [(n.parent.kind, n.parent.name) for n in tree.walk() if n.kind == "te_ch_reference_sections"]
@@ -1459,7 +1462,7 @@ class PrivateTest(unittest.TestCase):
         board = self._drawn("te_ch_sec_board")
         self.assertIn("GetGlobalVariable('ch_board_store').GetList('ch_board')", board)
         for name in ("ch_board_head", "ch_board_row", "te_ch_sec_models", "ch_model_legend_row",
-                     "te_ch_sec_history", "te_hist_ch_models", "te_ch_hist_model_key"):
+                     "te_hist_ch_models"):
             self.assertIn(name, self.view.open, name)
         self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_rank'), "
                       "Country.MakeScope.ScriptValue('ch_rank_self_display') )", self._drawn("ch_board_row"),

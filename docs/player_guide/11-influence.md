@@ -54,10 +54,18 @@ The sections below all start open:
 | Section | Starts | Shows |
 |---|---|---|
 | Top Cultural Powers | Open | A table of the ten largest cultural shares at the last recount: rank, flag, country, share, its change since that country's own share at the recount before (with an arrow up or down), and its political model as a colored swatch (hover it for the model). An arrow marks your row; hover a row for that country's pull components. When you are outside the top ten, Our Rank below the table gives your place. |
-| Cultural Programs | Open | Program Funding with its − and + buttons (hover the level for where its cap comes from), then a row for each program with Running or Idle and its button (International Cultural Outreach's row reads International Outreach). Hover a program's name for what it gives while it runs, and a button for what is missing and what it would do. While you lack Ministry of Culture Established, a line above the rows says so. |
 | Where Our Pull Comes From | Open | A bar for each component of your pull, with zero in the middle: gains fill to the right in green, penalties to the left in red, each against that component's usual range. Hover a row for the working behind the number and the bar's range. Cultural Pull from Art sits under Art when it is not zero, the Pull Multiplier closes the components, and Raw Score stands under the rule. |
-| Political Models of the World | Open | The pie of the world's political models and its legend, by short name. Hover a model for its full name and the laws that put a country in it. |
-| History | Open | Each political model's share of world cultural influence, stacked to 100% in one bar per year, over 5, 20 or 100 years, its legend by short name. Hover a bar for its date and all fifteen model shares. Every country sees the same history. Existing saves begin collecting at the next cultural recount; up to 100 annual snapshots are kept. |
+| Specialties | Open | Your slots, the specialties you chose and what each wins, and those on offer with what each would win (see [Specialties](#specialties)). |
+| Soft Power | Open | Your Soft Power stock, your Cultural Institutes abroad, the acts running and the acts on yourself (see [Soft Power](#soft-power)). |
+| Cultural Programs | Open | Program Funding with its − and + buttons (hover the level for where its cap comes from), then a row for each program with Running or Idle and its button (International Cultural Outreach's row reads International Outreach). Hover a program's name for what it gives while it runs, and a button for what is missing and what it would do. While you lack Ministry of Culture Established, a line above the rows says so. |
+| World Events | Open | The World's Fair, the Olympic Games and the World Cup: who hosts and when, your standing instruction for each call, and a boycott while another country builds (see [World Events](#world-events)). |
+| Political Models | Open | The pie of the world's political models with its legend by short name and each model's share; hover a model for its full name and the laws that put a country in it. Under it, each model's share of world cultural influence, stacked to 100% in one bar per year, over 5, 20 or 100 years; hover a bar for its date and all fifteen model shares. Every country sees the same history. Existing saves begin collecting at the next cultural recount; up to 100 annual snapshots are kept. |
+
+In the Timeline Extended window's Full Screen the sections stand in three
+columns: where you stand (the overview, Top Cultural Powers and Where Our Pull
+Comes From) at the left, what you choose (Specialties, Soft Power and Cultural
+Programs) in the middle, and the world stage (World Events and Political
+Models) at the right.
 
 The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How Cultural Hegemony Works. It explains cultural
 share and tiers, the programs, where pull comes from, the top cultural powers,
