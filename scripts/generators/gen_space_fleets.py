@@ -227,6 +227,13 @@ def worlds_at(loc: str) -> list[gss.Site]:
     return [s for s in gss.SITES if gss.fleet_location(s) == loc]
 
 
+def _site_loc_code(site: gss.Site) -> int:
+    """The code of the fleet location a world sits at (a slot's sr_fl_<n>_loc there). The monthly target checks pass
+    it, so a target at a world that is not at the slot's location is let go (#2430: a 1.5.0 save's fleet at the old
+    Asteroid Belt closing in on Vesta, which has a location of its own since #2422)."""
+    return next(lc.code for lc in LOCATIONS if lc.key == gss.fleet_location(site))
+
+
 # Lunar colonization design § 8: the Moon's worlds sit at Earth, where every
 # fleet is stationed except one closing in on a lunar world (Close in at Earth).
 # Interdiction is never offered there (§ 8.3), and a lunar world is blockaded by
@@ -2205,7 +2212,8 @@ def render_combat() -> list[str]:
                    for w in gss.SITES])
     out += ["}", "sr_fl_check_target_at = {"]
     out += _chain([("NOT = { has_variable = sr_fl_$N$_target }", ["set_variable = { name = sr_fl_$N$_posture value = 2 }"])]
-                  + [(f"var:sr_fl_$N$_target = {w.index}", [f"sr_cb_check_target = {{ N = $N$ KEY = {w.key} }}"])
+                  + [(f"var:sr_fl_$N$_target = {w.index}",
+                      [f"sr_cb_check_target = {{ N = $N$ KEY = {w.key} LOC = {_site_loc_code(w)} }}"])
                      for w in gss.SITES])
     out += ["}", "",
             "# Closing in on a free colony begins its price (sr_cb_charge_free).",
@@ -2255,7 +2263,8 @@ def render_combat() -> list[str]:
                     [f"sr_cb_charge_interdict = {{ N = $N$ KEY = {w.key} }}"]) for w in gss.SITES])
     out += ["}", "sr_fl_check_icpt_at = {"]
     out += _chain([("NOT = { has_variable = sr_fl_$N$_target }", ["sr_fl_end_icpt = { N = $N$ }"])]
-                  + [(f"var:sr_fl_$N$_target = {w.index}", [f"sr_cb_check_icpt = {{ N = $N$ KEY = {w.key} }}"])
+                  + [(f"var:sr_fl_$N$_target = {w.index}",
+                      [f"sr_cb_check_icpt = {{ N = $N$ KEY = {w.key} LOC = {_site_loc_code(w)} }}"])
                      for w in gss.SITES])
     out += ["}", "",
             "# Country scope: our interdiction lists (sr_icpt_<loc>, the countries our",

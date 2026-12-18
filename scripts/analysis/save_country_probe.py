@@ -23,6 +23,9 @@ Usage:
     save_country_probe.py [save.v3] --containers --owner BYZ --tag-re '^te_pa_ledger$' --var '^te_pa_l_'
     save_country_probe.py [save.v3] --tag BYZ --var '^te_pa_ledger_view$' --expand
     save_country_probe.py --diff before.v3 after.v3 --companies --type '^company_krupp$'
+    save_country_probe.py [save.v3] --containers --tag-re '^iw_op_incite_autonomy$'
+    save_country_probe.py [save.v3] --globals --var '^sr_site_(autonomy|pop|holder)_'
+    save_country_probe.py --diff before.v3 after.v3 --globals --var '^sr_window_transit_'
 
 With no save named, the newest in the save folder is read. A country is shown if
 it matches every filter given: --tag (repeatable), --var / --modifier (a regex; it
@@ -86,7 +89,10 @@ company (owner, type, id, then a column a name, `-` where the company holds
 none; a list's column ends `[]`); otherwise a block a company. Rows go by owner,
 type and id, or with --sort VAR by that variable, highest first. --containers
 reads the script containers that hold a tag the same way, each with its parent:
---owner is the parent country, --tag-re a regex over the tag. --json writes the
+--owner is the parent country, --tag-re a regex over its tags. A container
+holds every tag script gave it (a covert operation's is iw_op and
+iw_op_<type>): all of them print, in saved order, and --tag-re shows a
+container when any one matches (#2395). --json writes the
 rows (script values as numbers, references resolved as printed) with the column
 names; --diff follows the ids across two saves. Both read a binary .v3, the raw
 gamestate out of one, or a plain-text save (debug mode writes these, the
@@ -98,6 +104,16 @@ is a country's Private Actors ledger, newest first. Built for Private Actors,
 which keeps a firm's record as company variables and its tab's rows, ledger and
 Abroad rows as containers on country lists; the decoders are pa_save_scan.py's,
 so the two tools read every value alike.
+
+--globals reads the global variables and global variable lists instead (#2395):
+name and value, printed by kind as a company's are, with --var a regex over the
+names, --json for the rows and --diff for what changed between two saves. They
+are read from the global store's own block (the gamestate's first variables
+block, at depth 0 in its head; a plain-text save's top-level `variables=`), so
+a country's or a container's variable of the same name is never taken for a
+global. Plain-text saves are read too. Built for the Space Race, which keeps
+each world's state in globals (sr_site_autonomy_<key>, sr_site_holder_<key>,
+sr_window_transit_*_<key>).
 
 Law groups are not in the save. They come from the `group =` of each law
 definition, read with brace depth tracked: vanilla's common/laws (the game
@@ -298,7 +314,7 @@ check_save_history_order.py).
   companies, script containers (#2159; read on the owner's 1882 game, a 1.15.2 save, 2026-11-28)
             0x5c81 = { 0x05ab = { u32:<id> = { 0x2840 = u32:<owner>  0x5c80 = "<type>"  0x0555 = { ... } ... } } }
             0x6553 = { 0x05ab = { u32:<id> = { 0x0555 = { ... }  0x0087 = { 0x00e1 = <kind>  0x00db = <id> }
-                                               0x01cf = { "<tag>" } ... } } }
+                                               0x01cf = { "<tag>" ["<tag>" ...] } ... } } }
             Variables and lists laid out as a country's. Checked by round trip on that save's 88 companies:
             each firm's te_pa_row names a container whose te_pa_r_firm names the firm back. Ids carry the
             reuse counter in the top byte, as countries' do (company#16777268). A parent of 0x333c is a
@@ -306,6 +322,10 @@ check_save_history_order.py).
             and a plain-text save's names for the same keys (companies={ database={ <id>={ country=
             company_type= variables= } } }, script_container_manager={ database={ <id>={ variables= parent=
             tags= } } }), in pa_save_scan.py's BINARY LAYOUT and TEXT LAYOUT; its readers are the ones used.
+
+  globals   (#2395) the gamestate's first 0x0555 block, at depth 0 in its head, laid out as a country's
+            (variables under 0x00f0, lists under 0x0351); a plain-text save's top-level variables={ }.
+            pa_save_scan.py's BINARY LAYOUT § globals has how it is found; read_global_scope reads it.
 
   More databases (treaty articles, treaties, technology, buildings), the
   gamestate's own date (autosaves have no meta) and the text-save names of
@@ -1668,8 +1688,9 @@ def owner_text(cid, tags):
 
 class WorldFilters:
     """--companies and --containers: --owner (a tag, repeatable: a company's owner, a container's parent country),
-    --type (a regex over company types), --tag-re (over container tags), --var (over variable and list names: it
-    picks what is printed, and a record holding none of them is not shown) and --sort (a variable, highest first)."""
+    --type (a regex over company types), --tag-re (over container tags: any one of a container's tags), --var (over
+    variable and list names: it picks what is printed, and a record holding none of them is not shown) and --sort (a
+    variable, highest first)."""
 
     def __init__(self, owners=(), type_re=None, tag_re=None, var=None, sort=None):
         self.tags = set(owners)
@@ -1694,18 +1715,18 @@ class WorldFilters:
         owner = rec["tag"] if kind == "companies" else rec["parent_tag"]
         if self.tags and owner not in self.tags:
             return False
-        name, regex = (rec["type"], self.type) if kind == "companies" else (rec["tag"], self.tag)
-        if regex and not (name and regex.search(name)):
+        names, regex = ([rec["type"]], self.type) if kind == "companies" else (rec["tags"], self.tag)
+        if regex and not any(name and regex.search(name) for name in names):
             return False
         trimmed = self.trim(rec)
         return not self.var or bool(trimmed["vars"] or trimmed["lists"])
 
 
 def world_order(kind):
-    """Print order: by owner tag (a container's parent country; none last), then type or tag, then id."""
+    """Print order: by owner tag (a container's parent country; none last), then type or tags, then id."""
     if kind == "companies":
         return lambda r: (r["tag"], r["type"] or "", r["id"])
-    return lambda r: (r["parent_tag"] is None, r["parent_tag"] or "", r["tag"] or "", r["id"])
+    return lambda r: (r["parent_tag"] is None, r["parent_tag"] or "", r["tags"], r["id"])
 
 
 def sort_value(value):
@@ -1719,12 +1740,15 @@ class ScriptWorld:
 
     A binary save's two databases are parsed whole (the 1882 save's 88 companies in 0.3 s, its 5,371 containers in
     1.5 s). A plain-text one is read line by line: a company's variables only for --companies, and a container's only
-    where its tag matches. Only containers that hold a tag are read. `count` is how many of each the save holds."""
+    where one of its tags matches. Only containers that hold a tag are read; a record's `tags` is every tag it holds
+    and `tag` the first (#2395). `count` is how many of each the save holds. `globals` is the global scope's
+    variables and lists, read from its own block (#2395); None when the save has none."""
 
     def __init__(self, path, companies=True, containers=True, tag_re=None, blob=None):
         self.path = path
         self.warnings, self.tags, self.companies, self.containers = [], {}, {}, {}
         self.count = {"companies": 0, "containers": 0}
+        self.globals = None
         self.date, self.format = "?", "binary"
         pss = _pss()
         if blob is None:
@@ -1748,6 +1772,8 @@ class ScriptWorld:
     def _read_binary(self, blob, containers):
         pss = _pss()
         self.tags = {cid: tag for _, cid, tag, _ in country_headers(blob)}
+        scope = pss.read_global_scope(blob)
+        self.globals = {"vars": scope[0], "lists": scope[1]} if scope else None
         for c in pss.read_companies(blob, self.tags, self.warnings).values():
             self.companies[c["id"]] = {"id": c["id"], "type": c["type"], "owner": c["owner"], "tag": None,
                                        "vars": c["vars"], "lists": c["lists"]}
@@ -1757,8 +1783,9 @@ class ScriptWorld:
             kind = c["parent_kind"]
             label = pss.REF_KINDS.get(kind, f"0x{kind:04x}") if isinstance(kind, int) else None
             parent = c["parent"] if c["parent"] is not None or label is None else 0  # id 0 is saved with no value
-            self.containers[c["id"]] = {"id": c["id"], "tag": c["tag"], "parent": parent, "parent_kind": label,
-                                        "parent_tag": None, "vars": c["vars"], "lists": c["lists"]}
+            self.containers[c["id"]] = {"id": c["id"], "tag": c["tag"], "tags": c["tags"], "parent": parent,
+                                        "parent_kind": label, "parent_tag": None, "vars": c["vars"],
+                                        "lists": c["lists"]}
 
     def _read_text(self, companies, containers, tag_re):
         pss = _pss()
@@ -1772,6 +1799,9 @@ class ScriptWorld:
                 seen.add(section)
                 if section == "date":
                     self.date = rid
+                elif section == "variables":
+                    vs, ls = pss.read_text_vars(parsed(blocks.get("variables", ""), "variables"))
+                    self.globals = {"vars": vs, "lists": ls}
                 elif section == "country_manager":
                     tag = fields.get("definition", "").strip('"')
                     if tag:
@@ -1783,16 +1813,17 @@ class ScriptWorld:
                                            "owner": pss.text_int(fields, "country"), "tag": None, "vars": vs,
                                            "lists": ls}
                 elif section == "script_container_manager" and containers:
-                    tag = (re.findall(r'"([^"]*)"', fields.get("tags", "")) or [None])[0]
-                    if not tag:
+                    held = pss.text_container_tags(fields)
+                    if not held:
                         continue
                     kept += 1
-                    if tag_re and not tag_re.search(tag):
+                    if tag_re and not any(tag_re.search(tag) for tag in held):
                         continue
                     parent = parsed(blocks.get("parent", ""), "parent")
                     kind, ident = pss.text_child(parent, "type"), pss.text_child(parent, "identity")
                     vs, ls = pss.read_text_vars(parsed(blocks.get("variables", ""), "variables"))
-                    self.containers[rid] = {"id": rid, "tag": tag, "parent": int(ident or 0) if parent else None,
+                    self.containers[rid] = {"id": rid, "tag": held[0], "tags": held,
+                                            "parent": int(ident or 0) if parent else None,
                                             "parent_kind": pss.TEXT_KINDS.get(kind, kind) if parent else None,
                                             "parent_tag": None, "vars": vs, "lists": ls}
         self.count["containers"] = kept
@@ -1857,10 +1888,11 @@ def parent_text(rec, world):
 
 
 def world_title(rec, world, kind):
-    """`company#44 company_dmc, owner country#5(BYZ)` or `container#2 te_pa_ledger, parent country#5(BYZ)`."""
+    """`company#44 company_dmc, owner country#5(BYZ)` or `container#2 te_pa_ledger, parent country#5(BYZ)`; a
+    container's tags all print (`container#7 iw_op iw_op_incite_autonomy, parent country#3(RUS)`)."""
     if kind == "companies":
         return f"company#{rec['id']} {rec['type'] or '(no type)'}, owner {owner_text(rec['owner'], world.tags)}"
-    return f"container#{rec['id']} {rec['tag'] or '(no tag)'}, parent {parent_text(rec, world)}"
+    return f"container#{rec['id']} {' '.join(rec['tags']) or '(no tag)'}, parent {parent_text(rec, world)}"
 
 
 def world_lines(rec, world, kind, indent="  "):
@@ -1878,14 +1910,14 @@ def world_columns(recs):
 
 
 def world_table(recs, world, kind):
-    """One row a record: owner, type, id (a container: parent, tag, id), then a column a variable and a list (its
+    """One row a record: owner, type, id (a container: parent, tags, id), then a column a variable and a list (its
     name ending `[]`), `-` where the record holds none."""
     names, lists = world_columns(recs)
-    head = ["owner", "type", "id"] if kind == "companies" else ["parent", "tag", "id"]
+    head = ["owner", "type", "id"] if kind == "companies" else ["parent", "tags", "id"]
     rows = []
     for r in recs:
         lead = [r["tag"], r["type"] or "-"] if kind == "companies" else [r["parent_tag"] or parent_text(r, world),
-                                                                          r["tag"] or "-"]
+                                                                          " ".join(r["tags"]) or "-"]
         rows.append(lead + [r["id"]] + [world.show(r["vars"][k]) if k in r["vars"] else "-" for k in names]
                     + [world.show(r["lists"][k]) if k in r["lists"] else "-" for k in lists])
     return _pss().table(head + names + [f"{k}[]" for k in lists], rows)
@@ -1920,8 +1952,8 @@ def world_changes(p, q, a, z, kind):
         if p["owner"] != q["owner"]:
             ch.append(f"owner: {owner_text(p['owner'], a.tags)} -> {owner_text(q['owner'], z.tags)}")
     else:
-        if p["tag"] != q["tag"]:
-            ch.append(f"tag: {p['tag']} -> {q['tag']}")
+        if p["tags"] != q["tags"]:
+            ch.append(f"tags: {' '.join(p['tags']) or '-'} -> {' '.join(q['tags']) or '-'}")
         if (p["parent_kind"], p["parent"]) != (q["parent_kind"], q["parent"]):
             ch.append(f"parent: {parent_text(p, a)} -> {parent_text(q, z)}")
     for part, label in (("vars", ""), ("lists", "list ")):
@@ -1956,6 +1988,65 @@ def diff_world(before, after, kind, filters):
                 changed += 1
                 print(f"== {world_title(q, z, kind)}\n" + "\n".join(f"     {c}" for c in ch) + "\n")
     print(f"{len(wanted)} {kind} compared: {changed} changed, {gone} gone, {new} new")
+
+
+# ---------------------------------------------------------------- global variables (#2395)
+NO_GLOBALS = "no global variables block in the save; globals not read"
+
+
+def load_globals(path, var=None):
+    """(the save's ScriptWorld, its global scope trimmed to the names `var` matches, how many variables and lists
+    the scope holds in all). A save with no global block reads as an empty scope, with a warning."""
+    world = ScriptWorld(path, containers=False)
+    if world.globals is None:
+        world.warnings.append(NO_GLOBALS)
+    scope = world.globals or {"vars": {}, "lists": {}}
+    shown = {part: {k: v for k, v in sorted(scope[part].items()) if not var or var.search(k)}
+             for part in ("vars", "lists")}
+    return world, shown, (len(scope["vars"]), len(scope["lists"]))
+
+
+def report_globals(save_path, var=None, as_json=False):
+    world, shown, (n_vars, n_lists) = load_globals(save_path, var)
+    if as_json:
+        print(json.dumps({"save": str(save_path), "format": world.format, "date": world.date, "kind": "globals",
+                          "filters": {"var": var.pattern if var else None}, "warnings": world.warnings,
+                          "in_save": {"vars": n_vars, "lists": n_lists},
+                          "vars": {k: world.resolved(v) for k, v in shown["vars"].items()},
+                          "lists": {k: [world.resolved(x) for x in v] for k, v in shown["lists"].items()}},
+                         indent=1))
+        return
+    print(f"{save_path}  [{world.date}]  {n_vars} global variables and {n_lists} global lists, "
+          f"{len(shown['vars'])} and {len(shown['lists'])} shown")
+    for warning in world.warnings:
+        print(f"  WARNING: {warning}")
+    print(f"  variables ({len(shown['vars'])}):")
+    for k, v in shown["vars"].items():
+        print(f"    {k} = {world.show(v)}")
+    if shown["lists"]:
+        print(f"  variable lists ({len(shown['lists'])}):")
+        for k, v in shown["lists"].items():
+            print(f"    {k} = {world.show(v)}")
+
+
+def diff_globals(before, after, var=None):
+    """Each global variable and list that differs between two saves: `name: old -> new`, `-` where a save has none."""
+    (a, p, _), (z, q, _) = load_globals(before, var), load_globals(after, var)
+    print(f"BEFORE {before}  [{a.date}]\nAFTER  {after}  [{z.date}]\n")
+    for label, world in (("BEFORE", a), ("AFTER", z)):
+        for warning in world.warnings:
+            print(f"WARNING ({label}): {warning}\n")
+    compared = changed = 0
+    for part, label in (("vars", ""), ("lists", "list ")):
+        old, new = p[part], q[part]
+        for k in sorted(set(old) | set(new)):
+            compared += 1
+            # Compared as printed, so a reference whose record changed its type or owner shows too.
+            was, now = (a.show(old[k]) if k in old else "-"), (z.show(new[k]) if k in new else "-")
+            if was != now:
+                changed += 1
+                print(f"  {label}{k}: {was} -> {now}")
+    print(f"{compared} globals compared: {changed} changed")
 
 
 def expand_lines(rec, world, indent="  "):
@@ -2009,22 +2100,28 @@ def main(argv):
                              "--owner (the parent country), --tag-re, --var, --sort, --json and --diff; plain-text "
                              "saves too")
     parser.add_argument("--type", metavar="RE", help="with --companies: regex over company types")
-    parser.add_argument("--tag-re", metavar="RE", help="with --containers: regex over container tags")
+    parser.add_argument("--tag-re", metavar="RE", help="with --containers: regex over container tags; a container "
+                                                       "is shown when any of its tags matches")
+    parser.add_argument("--globals", action="store_true",
+                        help="read the global variables and global variable lists instead (#2395), with --var, "
+                             "--json and --diff; plain-text saves too")
     parser.add_argument("--sort", metavar="VAR", help="with --companies or --containers: rows by this variable, "
                                                       "highest first")
     parser.add_argument("--expand", action="store_true",
                         help="with countries: print each script container a shown variable or list item names")
     parser.add_argument("--json", action="store_true",
-                        help="with --buildings, --companies or --containers: the rows as JSON")
+                        help="with --buildings, --companies, --containers or --globals: the rows as JSON")
     args = parser.parse_args(argv)
     try:
         return run_args(args, parser)
     except PlainTextSave as exc:  # a debug-mode save: say what it is, not a traceback
-        print(f"{exc}\n--companies and --containers read plain-text saves.")
+        print(f"{exc}\n--companies, --containers and --globals read plain-text saves.")
         return 1
 
 
 def run_args(args, parser):
+    if args.globals:
+        return run_globals(args, parser)
     if args.companies or args.containers:
         return run_world(args, parser)
     if args.type or args.tag_re or args.sort:
@@ -2035,7 +2132,7 @@ def run_args(args, parser):
     if args.buildings:
         return run_buildings(args, parser)
     if args.json:
-        parser.error("--json goes with --buildings, --companies or --containers")
+        parser.error("--json goes with --buildings, --companies, --containers or --globals")
     if args.states or args.owner or args.state:
         return run_states(args, parser)
     filters = Filters(args.tag, args.var, args.modifier, args.je, args.laws, args.law)
@@ -2054,6 +2151,29 @@ def run_args(args, parser):
         return 1 if sum(conflict_report(save, filters) for save in saves) else 0
     for save in saves:
         report(save, filters, expand=args.expand)
+    return 0
+
+
+def run_globals(args, parser):
+    """--globals (#2395)."""
+    if (args.tag or args.modifier or args.je or args.laws or args.law or args.law_conflicts or args.states
+            or args.owner or args.state or args.buildings or args.companies or args.containers or args.type
+            or args.tag_re or args.sort or args.expand):
+        parser.error("--globals takes --var, --json and --diff")
+    var = re.compile(args.var) if args.var else None
+    if args.diff:
+        if len(args.saves) != 2:
+            parser.error("--diff takes exactly two saves: before after")
+        if args.json:
+            parser.error("--diff prints its changes as text; write each save's --json to compare tables")
+        diff_globals(*args.saves, var)
+        return 0
+    saves = args.saves or find_saves()[:1]
+    if not saves:
+        print("no save found")
+        return 1
+    for save in saves:
+        report_globals(save, var, args.json)
     return 0
 
 

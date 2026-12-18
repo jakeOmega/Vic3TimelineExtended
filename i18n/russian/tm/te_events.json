@@ -20339,6 +20339,186 @@
   "en": "Two Altitudes",
   "ru": "Две высоты"
  },
+ "space_race_events.150.a": {
+  "en": "Announce it. Let the whole country look up tonight.",
+  "ru": "Объявить об этом. Пусть вся страна сегодня вечером поднимет глаза к небу."
+ },
+ "space_race_events.150.b": {
+  "en": "Merge the six schedules into one.",
+  "ru": "Свести шесть расписаний в одно."
+ },
+ "space_race_events.150.d": {
+  "en": "All six colony sites on the Moon are ours: $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$. No other country holds ground there. The space program can now run the Moon's landings, power and supply as a single network.",
+  "ru": "Все шесть колониальных площадок на Луне наши: $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ и $sr_site_name_imbrium$. Больше ни одно государство не владеет там землёй. Теперь космическая программа может вести посадки, энергоснабжение и снабжение Луны как единую сеть."
+ },
+ "space_race_events.150.f": {
+  "en": "To the space program's directorate, from the lunar traffic office. With all six sites now ours, we propose one landing schedule for the Moon in place of six. Landers would no longer wait in orbit while another site's controllers clear their pads, and spare parts could go to whichever site needs them first. The draft schedule and the radio rules it needs are enclosed. It can start with next month's landings once the directorate signs it.",
+  "ru": "В дирекцию космической программы от управления лунным сообщением. Теперь, когда все шесть площадок наши, мы предлагаем единое расписание посадок на Луне вместо шести. Посадочные модули больше не будут ждать на орбите, пока диспетчеры другой площадки освободят свои посадочные площадки, а запчасти можно будет отправлять на ту площадку, которой они нужнее всего. Проект расписания и необходимые для него правила радиосвязи прилагаются. Расписание может вступить в силу с посадок следующего месяца, как только дирекция его подпишет."
+ },
+ "space_race_events.150.t": {
+  "en": "One Flag on the Moon",
+  "ru": "Один флаг на Луне"
+ },
+ "space_race_events.151.a": {
+  "en": "Raise our flag over all five sites.",
+  "ru": "Поднять наш флаг над всеми пятью площадками."
+ },
+ "space_race_events.151.b": {
+  "en": "One command for all of Mars.",
+  "ru": "Единое командование на всём Марсе."
+ },
+ "space_race_events.151.d": {
+  "en": "$sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$ all answer to us. Every colony site on Mars is now ours, and the planet's traffic, relays and stores can be planned from one desk.",
+  "ru": "$sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ и $sr_site_name_arcadia_planitia$ — все они подчиняются нам. Теперь каждая колониальная площадка на Марсе наша, и движение, ретрансляторы и склады планеты можно планировать из одного кабинета."
+ },
+ "space_race_events.151.f": {
+  "en": "The duty controller at the Mars desk had five consoles to watch, one for each site. On the morning the last transfer went through, a technician came in with a screwdriver and took down the placards that had named each site's operator. She put up a single card in their place with the five site names on it. Then she went back to her own console and checked the relay timings for the day's passes.",
+  "ru": "Дежурный диспетчер марсианского пульта следил за пятью консолями, по одной на каждую площадку. Утром, когда оформили последнюю передачу, техник пришла с отвёрткой и сняла таблички с названиями операторов площадок. На их место она повесила одну карточку с пятью названиями. Потом вернулась к своей консоли и проверила тайминги ретрансляторов на сегодняшние пролёты."
+ },
+ "space_race_events.151.t": {
+  "en": "All Five Martian Sites",
+  "ru": "Все пять марсианских площадок"
+ },
+ "space_race_events.152.a": {
+  "en": "Name the season's first shipment for the occasion.",
+  "ru": "Назвать первую отправку сезона в честь события."
+ },
+ "space_race_events.152.b": {
+  "en": "Pool the Belt's repair crews.",
+  "ru": "Объединить ремонтные бригады Пояса."
+ },
+ "space_race_events.152.d": {
+  "en": "$sr_site_name_ceres$, $sr_site_name_vesta$, $sr_site_name_psyche$, $sr_site_name_pallas$ and $sr_site_name_hygiea$ are all ours. The sites of the Asteroid Belt no longer compete with a foreign program for cargo, crews or launch slots.",
+  "ru": "$sr_site_name_ceres$, $sr_site_name_vesta$, $sr_site_name_psyche$, $sr_site_name_pallas$ и $sr_site_name_hygiea$ — все они наши. Площадки Пояса астероидов больше не конкурируют с иностранной программой за грузы, экипажи и стартовые слоты."
+ },
+ "space_race_events.152.f": {
+  "en": "Items on the asteroid office's agenda for the first week all five Belt sites answered to us:\\n\\nOne register for the five sites' supply contracts, so that no site bids against another for the same cargo.\\nA single shipping schedule to Earth, since the sites no longer compete for space in the same holds.\\nA shared pool of repair crews, because a crew at Ceres is months from Hygiea and each site has been training its own.\\nNew names for the routes between the sites, which until now were named after whoever flew them first.",
+  "ru": "Пункты повестки астероидного управления на первую неделю, когда все пять площадок Пояса стали подчиняться нам:\\n\\nЕдиный реестр контрактов на снабжение пяти площадок, чтобы ни одна не торговалась с другой за один и тот же груз.\\nОдно расписание отправок на Землю, ведь площадки больше не конкурируют за место в одних и тех же трюмах.\\nОбщий пул ремонтных бригад: бригада с Цереры месяцами добирается до Гигеи, а каждая площадка до сих пор готовила своих людей.\\nНовые названия для маршрутов между площадками, которые до сих пор носили имя того, кто пролетел по ним первым."
+ },
+ "space_race_events.152.t": {
+  "en": "The Belt in One Hand",
+  "ru": "Пояс в одних руках"
+ },
+ "space_race_events.153.a": {
+  "en": "Tell the world: six moons, one flag.",
+  "ru": "Сообщить миру: шесть лун, один флаг."
+ },
+ "space_race_events.153.b": {
+  "en": "Time every crossing to our own ships.",
+  "ru": "Подстроить каждый перелёт под наши корабли."
+ },
+ "space_race_events.153.d": {
+  "en": "Every colony site among Jupiter's moons is ours: $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$. No other country holds a site among them.",
+  "ru": "Все колониальные площадки на спутниках Юпитера наши: $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ и $sr_site_name_amalthea$. Больше ни одно государство не владеет площадкой среди них."
+ },
+ "space_race_events.153.f": {
+  "en": "A flight director of our Jovian program, to the press office:\\n\\\"You asked what changes now that all six moons are ours. Mostly the timing. Every crossing between them used to be timed around other countries' traffic, and their controllers had a say in when our ships could leave. Now there is only our traffic. We can send a ship from Callisto to Io when it is loaded, and the only schedule it has to fit is our own.\\\"",
+  "ru": "Руководитель полётов нашей юпитерианской программы — пресс-службе:\\n«Вы спросили, что изменилось теперь, когда все шесть лун наши. В основном — расписание. Раньше каждый перелёт между ними приходилось подгонять под движение других стран, и их диспетчеры решали, когда наши корабли могут отправляться. Теперь есть только наше движение. Мы можем отправить корабль с Каллисто на Ио, как только он загружен, и единственное расписание, под которое ему надо подстраиваться, — наше собственное.»"
+ },
+ "space_race_events.153.t": {
+  "en": "Jupiter's Six Moons",
+  "ru": "Шесть лун Юпитера"
+ },
+ "space_race_events.154.a": {
+  "en": "Put the pictures from Titan on every front page.",
+  "ru": "Поместить снимки с Титана на все первые полосы."
+ },
+ "space_race_events.154.b": {
+  "en": "Put Saturn's traffic on one relay.",
+  "ru": "Пустить сообщение Сатурна через один ретранслятор."
+ },
+ "space_race_events.154.d": {
+  "en": "$sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$ and $sr_site_name_iapetus$ all answer to us. Saturn's moons are ours alone, a billion kilometers and more from Earth.",
+  "ru": "$sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$ и $sr_site_name_iapetus$ — все они подчиняются нам. Луны Сатурна принадлежат только нам, в миллиарде километров и более от Земли."
+ },
+ "space_race_events.154.f": {
+  "en": "Remarks heard around the space program's offices the week Saturn's last moon came under our flag.\\n\\n\\\"Cargo from Titan and Enceladus can go out on one manifest now. Until this month they needed two sets of landing permits.\\\"\\n\\n\\\"The relay at Rhea can carry all five sites' traffic. We can switch off two of the backups.\\\"\\n\\n\\\"We still have to fly between the moons. Holding all five does not make the distances shorter, and the crews will want more ships.\\\"",
+  "ru": "Реплики, услышанные в кабинетах космической программы на той неделе, когда последняя луна Сатурна перешла под наш флаг.\\n\\n«Грузы с Титана и Энцелада теперь можно отправлять по одному манифесту. До этого месяца требовалось два комплекта посадочных разрешений.»\\n\\n«Ретранслятор на Рее может передавать трафик всех пяти площадок. Два резервных можно отключить.»\\n\\n«Летать между лунами всё равно придётся. Владение всеми пятью не сокращает расстояния, а экипажам понадобится больше кораблей.»"
+ },
+ "space_race_events.154.t": {
+  "en": "The Saturn System",
+  "ru": "Система Сатурна"
+ },
+ "space_race_events.155.a": {
+  "en": "Mark the day.",
+  "ru": "Отметить этот день."
+ },
+ "space_race_events.155.b": {
+  "en": "Pool the four sites' power reserves.",
+  "ru": "Объединить энергозапасы четырёх площадок."
+ },
+ "space_race_events.155.d": {
+  "en": "$sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$ are all ours. No other country holds a site in the Uranus system.",
+  "ru": "$sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ и $sr_site_name_ariel$ — все они наши. Больше ни одно государство не владеет площадкой в системе Урана."
+ },
+ "space_race_events.155.f": {
+  "en": "A memorandum from the space program's outer planets office to the government. Titania, Oberon, Miranda and Ariel now all answer to us. Uranus lies on its side, so for long stretches each of its moons spends years in daylight or in darkness. The four sites have kept separate power reserves against the dark years. We propose to pool them, so that a site coming into daylight can carry one going into darkness. The engineers' plan is enclosed.",
+  "ru": "Меморандум управления внешних планет космической программы правительству. Титания, Оберон, Миранда и Ариэль теперь подчиняются нам. Уран лежит на боку, поэтому каждая из его лун годами остаётся то на свету, то во тьме. Четыре площадки держат раздельные энергозапасы на тёмные годы. Мы предлагаем объединить их, чтобы площадка, выходящая на свет, могла поддержать ту, что уходит во тьму. План инженеров прилагается."
+ },
+ "space_race_events.155.t": {
+  "en": "Uranus and Its Moons",
+  "ru": "Уран и его луны"
+ },
+ "space_race_events.156.a": {
+  "en": "Send a message to Triton: well done.",
+  "ru": "Отправить на Тритон сообщение: хорошая работа."
+ },
+ "space_race_events.156.b": {
+  "en": "Merge the two logs into one.",
+  "ru": "Свести два журнала в один."
+ },
+ "space_race_events.156.d": {
+  "en": "Both colony sites at Neptune, $sr_site_name_triton$ and $sr_site_name_proteus$, are ours. No other country holds a site at the last of the giant planets.",
+  "ru": "Обе колониальные площадки у Нептуна, $sr_site_name_triton$ и $sr_site_name_proteus$, наши. Больше ни одно государство не владеет площадкой у последней из планет-гигантов."
+ },
+ "space_race_events.156.f": {
+  "en": "The receiving room for the Neptune relay was small and cold, and its two operators sat back to back, one for Triton and one for Proteus. When the second site came over to us, they turned their chairs around and moved both consoles onto one desk. A signal took about four hours to arrive from either moon. They spent the afternoon keeping a single log for both, one line an hour, until the first combined report came in.",
+  "ru": "Приёмная комната ретранслятора Нептуна была маленькой и холодной, а два её оператора сидели спиной к спине: один — для Тритона, другой — для Протея. Когда вторая площадка перешла к нам, они развернули кресла и сдвинули обе консоли на один стол. Сигнал шёл от любой из лун около четырёх часов. Остаток дня они вели один общий журнал, по строке в час, пока не пришёл первый сводный отчёт."
+ },
+ "space_race_events.156.t": {
+  "en": "Triton and Proteus",
+  "ru": "Тритон и Протей"
+ },
+ "space_race_events.157.a": {
+  "en": "Publish the register.",
+  "ru": "Опубликовать реестр."
+ },
+ "space_race_events.157.b": {
+  "en": "Run the outer sites as one office.",
+  "ru": "Управлять внешними площадками как одним ведомством."
+ },
+ "space_race_events.157.d": {
+  "en": "$sr_site_name_pluto$, $sr_site_name_eris$, $sr_site_name_makemake$, $sr_site_name_haumea$ and $sr_site_name_sedna$ are all ours. Every colony site in the Kuiper Belt and beyond answers to our program.",
+  "ru": "$sr_site_name_pluto$, $sr_site_name_eris$, $sr_site_name_makemake$, $sr_site_name_haumea$ и $sr_site_name_sedna$ — все они наши. Каждая колониальная площадка в Поясе Койпера и дальше подчиняется нашей программе."
+ },
+ "space_race_events.157.f": {
+  "en": "The outer office's register of its Kuiper Belt sites, as entered on the day the last one came over:\\n\\nPluto-Charon: a double world, Charon more than half Pluto's width. Ours.\\nEris: about Pluto's size, and heavier. Ours.\\nMakemake: frozen methane at the surface, and one small moon. Ours.\\nHaumea: it turns once in about four hours and is stretched long by the spin. Ours.\\nSedna: one orbit of the Sun takes it more than ten thousand years. Ours.",
+  "ru": "Реестр внешнего ведомства по его площадкам Пояса Койпера, внесённый в день, когда последняя перешла к нам:\\n\\nПлутон-Харон: двойной мир, Харон шире половины Плутона. Наш.\\nЭрида: размером примерно с Плутон и тяжелее. Наша.\\nМакемаке: на поверхности замёрзший метан и одна небольшая луна. Наш.\\nХаумеа: совершает оборот примерно за четыре часа и вытянута вращением. Наша.\\nСедна: один оборот вокруг Солнца занимает у неё более десяти тысяч лет. Наша."
+ },
+ "space_race_events.157.t": {
+  "en": "The Edge of the System",
+  "ru": "Край системы"
+ },
+ "space_race_events.158.a": {
+  "en": "Declare a national holiday.",
+  "ru": "Объявить национальный праздник."
+ },
+ "space_race_events.158.b": {
+  "en": "Back to work. The shipments go out on time.",
+  "ru": "Вернуться к работе. Отправки уходят вовремя."
+ },
+ "space_race_events.158.d": {
+  "en": "Every colony site in the solar system is ours, from the Moon to Sedna. No other country holds a single world beyond Earth.",
+  "ru": "Все колониальные площадки в Солнечной системе наши — от Луны до Седны. Ни одно другое государство не владеет ни одним миром за пределами Земли."
+ },
+ "space_race_events.158.f": {
+  "en": "The chief of mission planning, to the morning briefing:\\n\\\"I opened the map of the solar system this morning to check a shipment, and every site on it was ours, forty of them from the Moon to Sedna. I have worked this desk since we held none. I checked the shipment. It leaves on schedule.\\\"",
+  "ru": "Начальник планирования полётов — на утренней планёрке:\\n«Сегодня утром я открыл карту Солнечной системы, чтобы проверить отправку, и все площадки на ней оказались наши — сорок, от Луны до Седны. Я сижу за этим столом с тех времён, когда у нас не было ни одной. Отправку я проверил. Она уходит по расписанию.»"
+ },
+ "space_race_events.158.t": {
+  "en": "Every World in the System",
+  "ru": "Каждый мир системы"
+ },
  "space_race_events.16.a": {
   "en": "Find out why the bolts failed before we fly again.",
   "ru": "Выяснить, почему отказали болты, прежде чем лететь снова."
@@ -20362,6 +20542,38 @@
  "space_race_events.16.t": {
   "en": "The Bolts That Didn't Fire",
   "ru": "Болты, которые не сработали"
+ },
+ "space_race_events.160.a": {
+  "en": "Note it in our charts.",
+  "ru": "Отметить это на наших картах."
+ },
+ "space_race_events.160.d": {
+  "en": "The free colonies on the Moon have signed a common charter and now call themselves the [ROOT.GetCountry.GetCustom('sr_confed_name_moon')]. Each keeps its own council, but they now deal with Earth together. A country that supplies any one of them earns the goodwill of all.",
+  "ru": "Свободные колонии на Луне подписали общую хартию и теперь выступают под названием «[ROOT.GetCountry.GetCustom('sr_confed_name_moon')]». Каждая сохраняет свой совет, но теперь они ведут дела с Землёй сообща. Страна, снабжающая любую из них, снискает расположение всех."
+ },
+ "space_race_events.160.f": {
+  "en": "A delegate of the lunar colonies, reading the charter to their councils:\\n\\\"Each colony keeps its own council, its own stores and its own name. No colony will sign a supply contract that leaves another without air or power. When a ship from Earth brings parts that one colony cannot use, it will offer them to the others before it sends them back. Any free colony on the Moon may join by a vote of its council, and may leave the same way.\\\"",
+  "ru": "Делегат лунных колоний зачитывает хартию своим советам:\\n«Каждая колония сохраняет свой совет, свои запасы и своё название. Ни одна колония не подпишет контракт на снабжение, после которого другая останется без воздуха или энергии. Если корабль с Земли привезёт запчасти, которые одной колонии не нужны, она предложит их другим, прежде чем отправлять обратно. Любая свободная колония на Луне может присоединиться по решению своего совета и так же может выйти.»"
+ },
+ "space_race_events.160.t": {
+  "en": "The [ROOT.GetCountry.GetCustom('sr_confed_name_moon')]",
+  "ru": "[ROOT.GetCountry.GetCustom('sr_confed_name_moon')]"
+ },
+ "space_race_events.161.a": {
+  "en": "Note it in our charts.",
+  "ru": "Отметить это на наших картах."
+ },
+ "space_race_events.161.d": {
+  "en": "The free colonies on Mars have joined in a confederation, the [ROOT.GetCountry.GetCustom('sr_confed_name_mars')]. They govern themselves as before, but they now deal with Earth together. A country that supplies any one of them earns the goodwill of all.",
+  "ru": "Свободные колонии на Марсе объединились в конфедерацию под названием «[ROOT.GetCountry.GetCustom('sr_confed_name_mars')]». Они по-прежнему управляют собой сами, но теперь ведут дела с Землёй сообща. Страна, снабжающая любую из них, снискает расположение всех."
+ },
+ "space_race_events.161.f": {
+  "en": "To the governments of Earth, from the council of the free settlements of Mars. The settlements have agreed to act together in their dealings with Earth. A supply offer may be made to any one of us, and it will be reported to all. No settlement will trade away another's water or power. The council meets at each settlement in turn, and its next session will hear the offers already made.",
+  "ru": "Правительствам Земли от совета свободных поселений Марса. Поселения договорились действовать вместе в отношениях с Землёй. Предложение о поставках можно направить любому из нас, и о нём будет сообщено всем. Ни одно поселение не отдаст чужую воду или энергию в обмен. Совет заседает по очереди в каждом поселении, и на следующей сессии будут заслушаны уже сделанные предложения."
+ },
+ "space_race_events.161.t": {
+  "en": "The [ROOT.GetCountry.GetCustom('sr_confed_name_mars')]",
+  "ru": "[ROOT.GetCountry.GetCustom('sr_confed_name_mars')]"
  },
  "space_race_events.17.a": {
   "en": "Evacuate the crew member immediately.",

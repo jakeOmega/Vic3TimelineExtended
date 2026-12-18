@@ -11,6 +11,7 @@ from __future__ import annotations
 import io
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -662,6 +663,213 @@ class CacheTests(unittest.TestCase):
             st = os.stat(path)
             os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns + 1_000_000_000))
             self.assertEqual(len(audit(mod_path=mod).flags), 1)
+
+
+def _git(repo: str, *argv: str) -> None:
+    subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+         "-c", "init.defaultBranch=main", *argv],
+        cwd=repo, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+class NewKeptNameTests(unittest.TestCase):
+    """`--base` (#2404): a name other code keeps set is left out of the audit,
+    but a save from before the name has none until the keeper runs (#2394:
+    `te_pa_r_held_levels`, 44 lines after loading). So a kept name the branch
+    adds is flagged where a walked body writes and then reads it."""
+
+    BUTTON = _sgui("\t\tx_sync = yes")
+    SYNC = ("x_sync = {\n\tset_variable = { name = x_held value = 2 }\n"
+            "\tif = { limit = { var:x_held > 0 } add_treasury = 1 }\n}\n")
+    GUARDED = ("x_sync = {\n\tset_variable = { name = x_held value = 2 }\n"
+               "\tif = { limit = { has_variable = x_held var:x_held > 0 } add_treasury = 1 }\n}\n")
+    OLD = "x_sync = {\n\tadd_treasury = 1\n}\n"
+
+    def run_new(self, base: dict[str, str], head: dict[str, str], delete=(), commit=False, ref="HEAD"):
+        """`audit_new` on a repository whose base commit holds `base`, with
+        `head` written over it (and `delete` removed): left in the working
+        tree, or with `commit` committed on top (then compare with HEAD~1)."""
+        with tempfile.TemporaryDirectory() as mod:
+            _tree(mod, base)
+            _git(mod, "init", "-q")
+            _git(mod, "add", "-A")
+            _git(mod, "commit", "-q", "-m", "base")
+            _tree(mod, head)
+            for rel in delete:
+                os.remove(os.path.join(mod, rel))
+            if commit:
+                _git(mod, "add", "-A")
+                _git(mod, "commit", "-q", "-m", "branch")
+            return tva.audit_new(mod_path=mod, base=ref), audit(mod_path=mod)
+
+    def test_a_new_kept_name_written_then_read_flags(self):
+        base = {SGUIS: self.BUTTON, EFFECTS: self.OLD, **_pulse("x_sync")}
+        new, plain = self.run_new(base, {EFFECTS: self.SYNC})
+        self.assertEqual(plain.flags, [], "the pulse keeps x_held, so the audit leaves it out")
+        self.assertEqual(new.new_names, ["var:x_held"])
+        self.assertEqual(_flags(new), [(EFFECTS, 3, "var:x_held")])
+        flag = new.flags[0]
+        self.assertEqual((flag.kept_by, flag.set_at, flag.chain), (f"{EFFECTS}:2", f"{EFFECTS}:2", ["x_sync"]))
+        self.assertTrue(new.failed)
+
+    def test_a_committed_branch_is_compared_with_its_merge_base(self):
+        base = {SGUIS: self.BUTTON, EFFECTS: self.OLD, **_pulse("x_sync")}
+        new, _ = self.run_new(base, {EFFECTS: self.SYNC}, commit=True, ref="HEAD~1")
+        self.assertEqual(_flags(new), [(EFFECTS, 3, "var:x_held")])
+
+    def test_a_guard_or_a_null_safe_compare_clears_it(self):
+        base = {SGUIS: self.BUTTON, EFFECTS: self.OLD, **_pulse("x_sync")}
+        new, _ = self.run_new(base, {EFFECTS: self.GUARDED})
+        self.assertEqual((new.new_names, new.flags), (["var:x_held"], []))
+        new, _ = self.run_new(base, {EFFECTS: self.SYNC.replace("var:x_held > 0", "var:x_held ?= 2")})
+        self.assertEqual(new.flags, [])
+
+    def test_a_name_the_base_already_keeps_is_not_new(self):
+        """A new read of an old kept name: every save has it by now."""
+        old = "x_sync = {\n\tset_variable = { name = x_held value = 2 }\n}\n"
+        new, _ = self.run_new({SGUIS: self.BUTTON, EFFECTS: old, **_pulse("x_sync")}, {EFFECTS: self.SYNC})
+        self.assertEqual((new.new_names, new.flags), ([], []))
+
+    def test_a_name_the_base_wrote_but_did_not_keep_is_new(self):
+        """Only the button wrote it at the base (the audit's own flag there);
+        the branch adds the pulse, which hides the read from the audit while
+        no save has the name on a country whose button was never clicked."""
+        base = {SGUIS: self.BUTTON, EFFECTS: self.SYNC}
+        new, plain = self.run_new(base, _pulse("x_sync"))
+        self.assertEqual(plain.flags, [])
+        self.assertEqual(_flags(new), [(EFFECTS, 3, "var:x_held")])
+
+    def test_a_keeper_that_only_moved_file_is_not_new(self):
+        moved = "common/scripted_effects/y_effects.txt"
+        old = self.SYNC
+        new, _ = self.run_new({SGUIS: self.BUTTON, EFFECTS: old, **_pulse("x_sync")}, {moved: old},
+                              delete=(EFFECTS,))
+        self.assertEqual((new.new_names, new.flags), ([], []))
+
+    def test_a_name_nothing_keeps_stays_the_audits_own_flag(self):
+        new, plain = self.run_new({SGUIS: _sgui("\t\tadd_treasury = 1")}, {SGUIS: _sgui(TagTests.BODY)})
+        self.assertEqual(len(plain.flags), 1)
+        self.assertEqual((new.new_names, new.flags), ([], []))
+
+    def test_no_script_change_checks_nothing(self):
+        new, _ = self.run_new({SGUIS: self.BUTTON, EFFECTS: self.SYNC, **_pulse("x_sync")},
+                              {"docs/notes.md": "x\n", "common/readme.md": "x\n"})
+        self.assertEqual((new.new_names, new.flags, new.roots), ([], [], 0))
+        self.assertRegex(new.base, r"^[0-9a-f]{40}$")
+        self.assertIn("nothing to check", tva.render_new(new))
+
+    def test_its_own_tag_suppresses_and_is_never_stale(self):
+        base = {SGUIS: self.BUTTON, EFFECTS: self.OLD, **_pulse("x_sync")}
+        tagged = self.SYNC.replace("add_treasury = 1 }\n",
+                                   f"add_treasury = 1 }} # REVIEWED 2026-12-18 ({tva.NEW_CHECK}): shown after the sync\n")
+        new, plain = self.run_new(base, {EFFECTS: tagged})
+        self.assertEqual(new.flags[0].exemption["rationale"], "shown after the sync")
+        self.assertFalse(new.failed)
+        self.assertEqual((plain.flags, plain.stale), ([], []), "the audit does not read the other check's tag")
+        # The audit's own tag does not suppress the new-name check.
+        new, _ = self.run_new(base, {EFFECTS: self.SYNC.replace("add_treasury = 1 }\n",
+                                                                "add_treasury = 1 } " + TAG + "x\n")})
+        self.assertTrue(new.failed)
+
+    def test_event_context_audit_leaves_the_tag_alone(self):
+        import event_context_audit
+        self.assertIn(tva.NEW_CHECK, event_context_audit.FOREIGN_CHECKS)
+
+    def test_no_merge_base_is_an_error_not_a_pass(self):
+        with tempfile.TemporaryDirectory() as mod:
+            _tree(mod, {SGUIS: self.BUTTON})
+            _git(mod, "init", "-q")
+            _git(mod, "add", "-A")
+            _git(mod, "commit", "-q", "-m", "base")
+            with self.assertRaises(tva.NoBase):
+                tva.audit_new(mod_path=mod, base="origin/none")
+            with self.assertRaises(SystemExit) as caught:
+                main(["--base", "origin/none", "--strict"], mod_path=mod)
+            self.assertIn("no merge base", str(caught.exception))
+            with self.assertRaises(SystemExit):
+                main(["--base", "HEAD", "--root", "x_sgui"], mod_path=mod)
+
+    def test_the_command_line_fails_strict_and_says_how_to_fix_it(self):
+        with tempfile.TemporaryDirectory() as mod:
+            _tree(mod, {SGUIS: self.BUTTON, EFFECTS: self.OLD, **_pulse("x_sync")})
+            _git(mod, "init", "-q")
+            _git(mod, "add", "-A")
+            _git(mod, "commit", "-q", "-m", "base")
+            _tree(mod, {EFFECTS: self.SYNC})
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(main(["--base", "HEAD", "--strict"], mod_path=mod), 1)
+                self.assertEqual(main(["--base", "HEAD"], mod_path=mod), 0)
+            text = out.getvalue()
+            self.assertIn(f"{EFFECTS}:3 [UNREVIEWED] [kept by {EFFECTS}:2] `var:x_held`", text)
+            self.assertIn("has_variable", text)
+            self.assertIn(f"({tva.NEW_CHECK})", text)
+
+    def test_the_base_files_keep_the_walk_order_and_share_unchanged_paths(self):
+        nested = "common/scripted_effects/sub/a_effects.txt"
+        with tempfile.TemporaryDirectory() as mod, tempfile.TemporaryDirectory() as tmp:
+            _tree(mod, {SGUIS: self.BUTTON, EFFECTS: self.OLD, nested: "a = { }\n", EVENTS: "\n"})
+            _git(mod, "init", "-q")
+            _git(mod, "add", "-A")
+            _git(mod, "commit", "-q", "-m", "base")
+            _tree(mod, {EFFECTS: self.SYNC, VALUES: "v = 1\n"})
+            os.remove(os.path.join(mod, nested))
+            _sha, files = tva.base_files(mod, "HEAD", tmp)
+            now = list(tva._files(mod))
+            self.assertEqual([rel for _p, rel in files], [EFFECTS, nested, SGUIS, EVENTS])
+            self.assertEqual([rel for _p, rel in now], [VALUES, EFFECTS, SGUIS, EVENTS])
+            paths = dict((rel, p) for p, rel in files)
+            self.assertEqual(paths[SGUIS], os.path.join(mod, SGUIS))
+            self.assertTrue(paths[EFFECTS].startswith(tmp) and paths[nested].startswith(tmp))
+            with open(paths[EFFECTS], encoding="utf-8-sig") as fh:
+                self.assertEqual(fh.read(), self.OLD)
+
+
+class KeeperLookupTests(unittest.TestCase):
+    """The lookups behind "removed later in the same body" answer as the
+    plain scans they replaced (2026-12-18: those scans were two thirds of a
+    run)."""
+
+    def test_exclusive_branches_match_a_scan_of_every_group(self):
+        effects = (
+            "x_a = {\n"
+            "\tif = {\n\t\tlimit = { always = yes }\n\t\tset_variable = x_m\n"
+            "\t\tif = { limit = { always = yes } add_treasury = 1 }\n"
+            "\t\telse = { remove_variable = x_m }\n\t}\n"
+            "\telse_if = {\n\t\tlimit = { always = no }\n\t\tremove_variable = x_m\n\t}\n"
+            "\telse = { remove_variable = x_m }\n"
+            "\tremove_variable = x_m\n}\n")
+        with tempfile.TemporaryDirectory() as mod:
+            keepers = tva.Keepers(tva.Mod(_tree(mod, {EFFECTS: effects})))
+
+        def scan(a: int, b: int) -> bool:
+            for group in keepers._branches.get(EFFECTS, ()):
+                ia = next((i for i, (lo, hi) in enumerate(group) if lo <= a <= hi), None)
+                if ia is None:
+                    continue
+                ib = next((i for i, (lo, hi) in enumerate(group) if lo <= b <= hi), None)
+                if ib is not None and ib != ia:
+                    return True
+            return False
+
+        lines = range(1, effects.count("\n") + 2)
+        self.assertTrue(any(scan(a, b) for a in lines for b in lines))
+        for a in lines:
+            for b in lines:
+                self.assertEqual(keepers._exclusive(EFFECTS, a, b), scan(a, b), (a, b))
+
+    def test_a_removal_through_a_later_call_still_counts(self):
+        """x_stage writes x_tmp; the pulse's effect calls x_clear after it,
+        which removes it: scratch, so the button's read flags."""
+        r = _run({
+            SGUIS: _sgui("\t\tx_turn = yes"),
+            EFFECTS: ("x_turn = {\n\tset_variable = { name = x_tmp value = 1 }\n"
+                      "\tadd_treasury = var:x_tmp\n\tx_clear = yes\n}\n"
+                      "x_clear = {\n\tx_clear_inner = yes\n}\n"
+                      "x_clear_inner = {\n\tremove_variable = x_tmp\n}\n"),
+            **_pulse("x_turn"),
+        })
+        self.assertEqual(_flags(r), [(EFFECTS, 3, "var:x_tmp")])
 
 
 class CommandLineTests(unittest.TestCase):

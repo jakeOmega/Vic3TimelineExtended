@@ -1077,6 +1077,17 @@ class UprisingTest(unittest.TestCase):
         self.assertIn("if = { limit = { has_variable = te_pa_org_ai_supp } set_suppression = no "
                       "remove_variable = te_pa_org_ai_supp }", suspend)
 
+    def test_a_mark_the_mirror_restores_is_dropped_at_the_attach(self):
+        # #2319: a disbanding with the rule off, or a revolution's copy of the loser's mirror, left the pairing's mark
+        # in a mirror, and the read put it on a re-formed movement the pairing never suppressed. The attach drops it
+        # after the read, before a record is made or restored, and leaves the movement's suppression alone.
+        attach = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_attach"))
+        drop = "if = { limit = { has_variable = te_pa_org_ai_supp } remove_variable = te_pa_org_ai_supp }"
+        self.assertIn(drop, attach)
+        self.assertLess(attach.index("te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }"), attach.index(drop))
+        self.assertLess(attach.index(drop), attach.index("te_pa_org_may_found"))
+        self.assertNotIn("set_suppression", attach)
+
     def test_the_took_power_mark_clears_the_fallen_governments_actions(self):
         # The review of A1b (PR #2255): a record that waited in the winner's mirror kept a case, a Sweep and the ban's
         # backlash, so the re-formed movement's month decided a case against the party in power and its quarter gave

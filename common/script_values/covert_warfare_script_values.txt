@@ -195,6 +195,57 @@ covert_agency_funding_cap = 2
 # war_support_from_looming_bankruptcy does).
 iw_ai_funding_bankruptcy_weeks = 26
 
+# ---- The AI's counterintelligence floor (#2406) ----
+# An AI that could pay held no funding at peace unless it was a great power
+# with a rival, so 13 of the 20 largest economies of a 2029 save sat at level 0
+# and never caught an operation (one ran 203 months at the 0.1% floor). The
+# AI's monthly rule (je_covert_warfare) now never sets a solvent service below
+# covert_ai_funding_floor. Each level is GDP x 0.00005 a week, about 0.26% of
+# GDP a year, for a service that runs no operations. 0 turns a part off.
+# A great power's level at peace, rival or not (it was 3 only with a rival):
+# an operator at 3 with a full network is back near the base risk.
+iw_ai_funding_floor_great_power = 3
+# A major power's (it was 1 with a rival, 0 without): the first level with a
+# counter (+3) and counterintelligence from funding.
+iw_ai_funding_floor_major_power = 2
+# A lesser country's with something the severe operations go after
+# (covert_ai_has_stakes: a peopled colony, a nuclear programme under way).
+iw_ai_funding_floor_stakes = 2
+# After an operation was exposed on its soil, or while it watches one
+# (covert_ai_alerted): this many levels above the floor, and at least
+# iw_ai_funding_alert_floor, for iw_ai_funding_alert_months after the last
+# exposure (iw_last_exposed_age, months). Never past iw_ai_funding_floor_max:
+# Deep State stays a great power's wartime level.
+iw_ai_funding_alert_raise = 1
+iw_ai_funding_alert_floor = 2
+iw_ai_funding_alert_months = 60
+iw_ai_funding_floor_max = 4
+
+# The lowest level the AI's monthly rule leaves a solvent service at. The
+# early unlock's cap (covert_agency_funding_cap) still applies after it.
+# Scope: country
+covert_ai_funding_floor = {
+	value = 0
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		value = iw_ai_funding_floor_great_power
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		value = iw_ai_funding_floor_major_power
+	}
+	else_if = {
+		limit = { covert_ai_has_stakes = yes }
+		value = iw_ai_funding_floor_stakes
+	}
+	if = {
+		limit = { covert_ai_alerted = yes }
+		add = iw_ai_funding_alert_raise
+		min = iw_ai_funding_alert_floor
+	}
+	max = iw_ai_funding_floor_max
+}
+
 # ---- The funding hold (PR #2405's review, 2026-12-04) ----
 # A raise in covert funding is paid for at least this many days, even if
 # funding is cut again sooner. The monthly pulse reads funding on the 1st (every

@@ -191,6 +191,30 @@
   "en": "Provisioning sufficient for several weeks of bluewater operations away from a tender.",
   "de": "Proviant für mehrere Wochen Hochseeoperationen fernab eines Versorgungsschiffs."
  },
+ "ship_mod_autonomous_swarm_submarine_range_high": {
+  "en": "Self-Servicing Swarm",
+  "de": "Selbstwartender Schwarm"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_high_desc": {
+  "en": "The drones repair one another at sea and recharge from seabed nodes. A patrol lasts until the swarm is recalled.",
+  "de": "Die Drohnen reparieren einander auf See und laden an Knoten auf dem Meeresboden nach. Eine Patrouille dauert, bis der Schwarm zurückgerufen wird."
+ },
+ "ship_mod_autonomous_swarm_submarine_range_light": {
+  "en": "Tender Recharging",
+  "de": "Nachladen am Tender"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_light_desc": {
+  "en": "The swarm returns to a tender to recharge and be serviced. Adequate for patrols within friendly waters.",
+  "de": "Der Schwarm kehrt zum Nachladen und zur Wartung zu einem Tender zurück. Ausreichend für Patrouillen in befreundeten Gewässern."
+ },
+ "ship_mod_autonomous_swarm_submarine_range_medium": {
+  "en": "Seabed Recharging Nodes",
+  "de": "Nachladeknoten am Meeresboden"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_medium_desc": {
+  "en": "Recharging stations laid on the seabed along the patrol routes. The swarm can stay on station for months, anywhere on Earth.",
+  "de": "Ladestationen, die entlang der Patrouillenrouten auf dem Meeresboden verlegt sind. Der Schwarm kann monatelang auf Station bleiben, überall auf der Erde."
+ },
  "ship_mod_expeditionary_sea_base_armor_high": {
   "en": "Hardened Mission Hull",
   "de": "Gehärteter Einsatzrumpf"
@@ -552,12 +576,12 @@
   "de": "Reaktor der zweiten Generation mit leiserem Zwangsumlauf-Kühlkreislauf. Schneller und schwerer zu orten."
  },
  "ship_mod_nuclear_submarine_range_high": {
-  "en": "Indefinite Patrol Provisioning",
-  "de": "Unbegrenzte Patrouillenversorgung"
+  "en": "Extended Patrol Provisioning",
+  "de": "Erweiterte Patrouillenversorgung"
  },
  "ship_mod_nuclear_submarine_range_high_desc": {
-  "en": "Onboard mass-balance and food-printing systems. Patrol duration is limited only by crew morale.",
-  "de": "Bordeigene Stoffkreislauf- und Lebensmitteldrucksysteme. Die Patrouillendauer wird nur noch durch die Moral der Besatzung begrenzt."
+  "en": "The reactor makes the boat's air and fresh water, and stores fill every spare space. A patrol lasts as long as the food and the crew do.",
+  "de": "Der Reaktor erzeugt die Luft und das Frischwasser des Boots, und Vorräte füllen jeden freien Platz. Eine Patrouille dauert so lange, wie das Essen und die Besatzung durchhalten."
  },
  "ship_mod_nuclear_submarine_range_light": {
   "en": "Patrol Provisioning",

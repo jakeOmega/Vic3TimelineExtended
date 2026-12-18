@@ -483,7 +483,7 @@ class DisplayBoundaryTest(unittest.TestCase):
     def test_share_and_temperature_use_internal_units(self):
         share = body(body(self.values, "gw_share_pct_display"), "if")
         self.assertEqual(body(share, "add"), "gw_market_emis_raw")
-        self.assertEqual(body(share, "divide"), "global_var:gw_g_global_emis")
+        self.assertEqual(body(share, "divide"), "gw_gross_emis_raw")  # gross, in internal units too (#2013)
         yearly = body(self.values, "gw_yearly_change_display")
         self.assertEqual(body(yearly, "value"), "gw_global_emis_raw")
         self.assertEqual(scalar(yearly, "divide"), 10000)

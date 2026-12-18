@@ -6619,6 +6619,10 @@
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_environmental$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
   "es": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ organizaciones de $movement_environmental$ (#v -2#!). $te_pa_ps_sys_tail$"
  },
+ "te_pa_gen_ps_sys_capture_standard": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -1#!). $te_pa_ps_sys_tail$",
+  "es": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ organizaciones de $movement_environmental$ (#v +1#!); $te_pa_ps_sys_against$ empresas de combustibles fósiles (#v -1#!). $te_pa_ps_sys_tail$"
+ },
  "te_pa_gen_ps_sys_carbon_removal": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
   "es": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ organizaciones de $movement_environmental$ (#v +1#!). $te_pa_ps_sys_tail$"

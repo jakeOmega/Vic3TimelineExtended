@@ -467,12 +467,16 @@ AUDITS: tuple[Audit, ...] = (
         "keeps set are left out.",
         where="trailing on the read line; for a read passed as a `$PARAM$` argument, on the line of the "
               "call that passes it",
-        tags=("tooltip_walk",),
+        tags=("tooltip_walk", "tooltip_walk_new"),
         post_load=False,
         report=None,
         note="`--root <scripted GUI, event id or decision>` lists one root's flags with their call chains, "
              "then its reads of names other code keeps set, each with the write that keeps it: such a read "
              "logs only where that code has not yet run, as on a save from before the name (#2394). "
+             "`--base <ref> --strict` is a second check, preflight's `new-kept-vars` (on a pull request, "
+             "against its base): it flags those reads for the kept names the branch adds, the only ones a "
+             "save can lack, and takes the `(tooltip_walk_new)` comment, which the audit itself ignores and "
+             "never calls stale (#2404). "
              "It reads `script_call_graph.py` to tell which effects run outside a tooltip. Not on reload: "
              "a run takes about 25 s cold and 13 to 15 s warm.",
     ),
@@ -597,6 +601,23 @@ AUDITS: tuple[Audit, ...] = (
               "(a method's comment covers every building that uses it)",
         note="Builds a ModState from vanilla_parsed/ (about 7 s). Also fails when a building is "
              "skipped for exceeding the combination cap, since it went unaudited (#681).",
+        builds_mod_state=True,
+    ),
+    Audit(
+        "good_unlock_order_audit",
+        "A production method, combat unit, mobilization option, ship type or ship modification that takes "
+        "a good and unlocks in an earlier technology era than the first building any country can put up "
+        "that makes it (a company flagship, a unique or unbuildable building and a script-placed one do "
+        "not count as makers), or a good nothing open makes at all. A country that picks it runs short of "
+        "an input almost nobody can supply: Arcologies took Advanced Materials an era before its "
+        "fabricator (#2344).",
+        where="trailing on the consumer's opening line (the production method, unit type, mobilization "
+              "option, ship type or ship modification); it covers every good that consumer is flagged for",
+        tags=("good_unlock_order",),
+        note="Builds a small ModState from vanilla_parsed/ (about 1 s). Era is the grain: a consumer and a "
+             "producer of one era pass. A consumer behind a gate the files do not date (a principle, a "
+             "bloc identity, a monument) is listed in the report as not judged, and a flag whose "
+             "consumer, buildings and good are all vanilla's is listed and never fails.",
         builds_mod_state=True,
     ),
     # --- localization --------------------------------------------------------

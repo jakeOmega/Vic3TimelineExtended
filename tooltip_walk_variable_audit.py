@@ -101,6 +101,22 @@ run, so they stay out of CI. `--root` walks its root a second time with them
 in and lists each such read with the write that keeps it ("kept by"), to
 explain a log line no flag covers.
 
+The kept names a branch adds (`--base`, #2404)
+----------------------------------------------
+Only a name newer than the save can be missing from it, and a change adds
+few. `--base <ref>` (`audit_new`; preflight's `new-kept-vars`, which CI
+runs against a pull request's base) compares the script with its merge base
+with `<ref>`: a name is new when the tree keeps it and the base did not,
+because the base never wrote it or wrote it only where nothing kept it. Each
+read of a new name after a write in a walked body is flagged, with the same
+guards as above. Its suppression comment is its own, on the same line as the
+audit's would be:
+
+    limit = { var:x > 0 } # REVIEWED 2026-12-18 (tooltip_walk_new): <why the body cannot show before the keeper runs>
+
+After the merge the name is in the base and unchecked, so that comment is
+never stale; the audit itself does not read it.
+
 Blind spots
 -----------
 * Local variables (`set_local_variable` / `local_var:`): whether the walk
@@ -151,6 +167,8 @@ from __future__ import annotations
 
 import os
 import re
+import subprocess
+import tempfile
 from dataclasses import dataclass, field
 
 import variable_guard_audit as vga
@@ -159,6 +177,8 @@ from audit_common import StaleTag, cli_main, parse_reviewed, write_text
 from iterator_limit_audit import blank_comments_and_strings
 
 CHECK = "tooltip_walk"
+# The `--base` check's own tag: a read of a kept name the branch adds.
+NEW_CHECK = "tooltip_walk_new"
 AUDIT_DIRS = ("common", "events")
 REPORT = os.path.join("docs", "engine", "tooltip_walk_variable_report.md")
 
@@ -264,6 +284,10 @@ class AuditResult(_AuditResult):
     flags: list[Flag] = field(default_factory=list)
     roots: int = 0
     kept: list[Flag] = field(default_factory=list)
+    # `audit_new` only: the base commit compared with, and the kept names
+    # ("var:x") the tree has that the base does not keep.
+    base: str | None = None
+    new_names: list[str] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -317,12 +341,14 @@ def _stamp(path: str) -> tuple[int, int] | None:
 class Mod:
     """The parsed files the audit reads, its definitions and roots."""
 
-    def __init__(self, mod_path: str):
+    def __init__(self, mod_path: str, files: list[tuple[str, str]] | None = None):
+        """`files`, as `_files` yields them, stands in for the tree under
+        `mod_path`: the script as another commit had it (`base_files`)."""
         self.mod_path = mod_path
         self.trees: dict[str, vga.Node] = {}
         self.defs: dict[str, dict[str, Def]] = {"effect": {}, "trigger": {}, "value": {}}
         self.roots: list[Root] = []
-        self.files: list[tuple[str, str]] = list(_files(mod_path))
+        self.files: list[tuple[str, str]] = list(_files(mod_path)) if files is None else list(files)
         for path, rel in self.files:
             sub = _subdir(rel)
             tree = self._parse(path, sub)
@@ -551,6 +577,12 @@ class Keepers:
         # branches, `random_list` and `switch` branches, an event's options.
         self._branches: dict[str, list[list[tuple[int, int]]]] = {
             rel: _exclusive_groups(tree, rel) for rel, tree in mod.trees.items()}
+        # Each group with its first and last line, so a line outside a group
+        # skips it without a look at its branches.
+        self._branch_bounds: dict[str, list[tuple[int, int, list]]] = {
+            rel: [(min(lo for lo, _hi in g), max(hi for _lo, hi in g), g) for g in groups if g]
+            for rel, groups in self._branches.items()}
+        self._branch_memo: dict[tuple[str, int], dict[int, int]] = {}
         self._removes_by_body: dict[tuple, list[Site]] = {}
         for r in self.removes:
             self._removes_by_body.setdefault(r.body, []).append(r)
@@ -567,6 +599,8 @@ class Keepers:
             if e.kind == "call" and e.src.kind != scg.EFFECT:
                 self._entity_calls.setdefault(e.src.name, []).append(e)
         self._transitive_removes: dict[str, frozenset] | None = None
+        self._removers_by_var: dict[tuple[str, str], frozenset] | None = None
+        self._calls_by_body: dict[tuple, dict[str, list[tuple[str, int]]]] = {}
         self._kept: dict[tuple[str, str], bool] = {}
         self._fits: dict[str, bool] = {}
         self._scratch: dict[tuple[str, str], bool] = {}
@@ -674,17 +708,62 @@ class Keepers:
                     changed = True
         return {k: frozenset(v) for k, v in out.items()}
 
+    def _removers(self) -> dict[tuple[str, str], frozenset]:
+        """{(prefix, name): the effects that remove it, through what they call}."""
+        if self._removers_by_var is None:
+            if self._transitive_removes is None:
+                self._transitive_removes = self._all_removes()
+            out: dict[tuple[str, str], set] = {}
+            for effect, removed in self._transitive_removes.items():
+                for var in removed:
+                    out.setdefault(var, set()).add(effect)
+            self._removers_by_var = {var: frozenset(names) for var, names in out.items()}
+        return self._removers_by_var
+
+    def _calls_of(self, body: tuple) -> dict[str, list[tuple[str, int]]]:
+        """{callee: where (file, line) the body calls it}. Asked once per
+        write and again per caller, so kept: a scan of the body's edges at
+        each question was most of a run (2026-12-18)."""
+        hit = self._calls_by_body.get(body)
+        if hit is None:
+            import script_call_graph as scg
+
+            if body[0] == "effect":
+                edges = self.cg.edges_from(scg.Node(scg.EFFECT, body[1]), lambda x: x.kind == "call")
+            else:
+                rel, entity, top = body
+                edges = [x for x in self._entity_calls.get(entity, ())
+                         if x.file == rel and (x.path[:1] == (top,) if top else True)]
+            hit = self._calls_by_body[body] = {}
+            for e in edges:
+                hit.setdefault(e.dst.name, []).append((e.file, e.line))
+        return hit
+
     def _exclusive(self, file: str, a: int, b: int) -> bool:
         """Lines `a` and `b` of `file` sit in two branches of which only one
         runs (an `if` and its `else`, two options of one event)."""
-        for group in self._branches.get(file, ()):
-            ia = next((i for i, (lo, hi) in enumerate(group) if lo <= a <= hi), None)
-            if ia is None:
-                continue
-            ib = next((i for i, (lo, hi) in enumerate(group) if lo <= b <= hi), None)
-            if ib is not None and ib != ia:
-                return True
-        return False
+        if a == b:
+            return False
+        mine = self._branch_of(file, a)
+        if not mine:
+            return False
+        theirs = self._branch_of(file, b)
+        return any(theirs.get(group, branch) != branch for group, branch in mine.items())
+
+    def _branch_of(self, file: str, line: int) -> dict[int, int]:
+        """{group: the branch of it `line` sits in}, for the groups of
+        `file`'s exclusive branches that hold the line. Kept per line: the
+        same write is asked about against every later removal."""
+        key = (file, line)
+        hit = self._branch_memo.get(key)
+        if hit is None:
+            hit = self._branch_memo[key] = {}
+            for gi, (first, last, group) in enumerate(self._branch_bounds.get(file, ())):
+                if first <= line <= last:
+                    branch = next((i for i, (lo, hi) in enumerate(group) if lo <= line <= hi), None)
+                    if branch is not None:
+                        hit[gi] = branch
+        return hit
 
     def _removed_after(self, w: Site) -> bool:
         """The same body removes the name after the write, on a path the
@@ -701,17 +780,11 @@ class Keepers:
         # A call later in the same body to an effect that removes it.
         import script_call_graph as scg
 
-        if body[0] == "effect":
-            src = scg.Node(scg.EFFECT, body[1])
-            edges = self.cg.edges_from(src, lambda x: x.kind == "call")
-        else:
-            rel, entity, top = body
-            edges = [x for x in self._entity_calls.get(entity, ())
-                     if x.file == rel and (x.path[:1] == (top,) if top else True)]
-        for e in edges:
-            if e.file == file and e.line > line and var in self._effect_removes(e.dst.name) \
-                    and not self._exclusive(file, line, e.line):
-                return True
+        calls = self._calls_of(body)
+        for callee in self._removers().get(var, _NO_EFFECTS) & calls.keys():
+            for e_file, e_line in calls[callee]:
+                if e_file == file and e_line > line and not self._exclusive(file, line, e_line):
+                    return True
         # A write in a scripted effect that every caller, each itself a
         # scripted effect, removes after its call: te_pa_org_row_top_one's two
         # figures, which te_pa_org_row_top_terms sets, walks and removes
@@ -743,13 +816,7 @@ class Keepers:
         memo, pool = (self._fits_written, self.written) if written else (self._fits, self.volatile)
         hit = memo.get(template)
         if hit is None:
-            if not _PARAM_RE.sub("", template):
-                hit = True
-            else:
-                literal = _PARAM_RE.split(template)[::2]
-                pat = re.compile("^" + "[A-Za-z0-9_]+".join(re.escape(p) for p in literal) + "$")
-                hit = any(pat.match(x) for x in pool)
-            memo[template] = hit
+            hit = memo[template] = _fits_any(template, pool)
         return hit
 
     def keeper(self, prefix: str, name: str) -> Site | None:
@@ -775,6 +842,10 @@ class Keepers:
             self._scratch[key] = hit
         return hit
 
+    def kept_names(self) -> frozenset:
+        """Every concrete `(prefix, name)` written somewhere that keeps it."""
+        return frozenset(key for key in self._writes_by_name if self.kept(*key))
+
     def kept(self, prefix: str, name: str) -> bool:
         key = (prefix, name)
         if key in self._kept:
@@ -784,6 +855,19 @@ class Keepers:
         res = any(w.background and not self._removed_after(w) for w in sites)
         self._kept[key] = res
         return res
+
+
+_NO_EFFECTS: frozenset = frozenset()
+
+
+def _fits_any(template: str, pool) -> bool:
+    """Does a name with `$PARAM$`s left in it fit a name in `pool`? A bare
+    `$X$` fits anything."""
+    if not _PARAM_RE.sub("", template):
+        return True
+    literal = _PARAM_RE.split(template)[::2]
+    pat = re.compile("^" + "[A-Za-z0-9_]+".join(re.escape(p) for p in literal) + "$")
+    return any(pat.match(x) for x in pool)
 
 
 def _last_line(node: vga.Node) -> int:
@@ -856,21 +940,41 @@ class _Read:
 class Walker:
     """One root's ordered walk. `include_kept` walks the names other code
     keeps set as if nothing kept them, marking their reads `kept`: `--root`'s
-    second pass, to explain a log line the audit leaves out (#2394)."""
+    second pass, to explain a log line the audit leaves out (#2394). `extra`
+    does the same for the `(prefix, name)`s it holds alone: `--base`'s pass
+    over the kept names a branch adds (#2404)."""
 
     def __init__(self, mod: Mod, keepers: Keepers, links: set[str], cache: dict | None = None,
-                 include_kept: bool = False):
+                 include_kept: bool = False, extra: frozenset = frozenset()):
         self.mod = mod
         self.cache = {} if cache is None else cache
         self.keepers = keepers
         self.links = links
         self.reads: list[_Read] = []
         self.include_kept = include_kept
-        self.pool = keepers.written if include_kept else keepers.volatile
+        self.extra = extra
+        self._extra_names = frozenset(name for (_prefix, name) in extra)
+        self._extra_fits: dict[str, bool] = {}
+        self.pool = keepers.written if include_kept else keepers.volatile | self._extra_names
+
+    def _walks_kept(self, prefix: str, name: str) -> bool:
+        """This pass walks the name even though other code keeps it set."""
+        return self.include_kept or (prefix, name) in self.extra
 
     def _left_out(self, prefix: str, name: str) -> bool:
         """Other code keeps the name set, and this pass leaves such names out."""
-        return not self.include_kept and self.keepers.kept(prefix, name)
+        return not self._walks_kept(prefix, name) and self.keepers.kept(prefix, name)
+
+    def _fits_pool(self, template: str) -> bool:
+        """Does a name with `$PARAM$`s left in it fit a name this pass walks?"""
+        if self.keepers.fits_volatile(template, self.include_kept):
+            return True
+        if not self._extra_names:
+            return False
+        hit = self._extra_fits.get(template)
+        if hit is None:
+            hit = self._extra_fits[template] = _fits_any(template, self._extra_names)
+        return hit
 
     # -- helpers ----------------------------------------------------------
 
@@ -953,7 +1057,7 @@ class Walker:
             rfile, rline = origin if origin else (file, line)
             kind = st.get("read_kind") or kind
             r = _Read(rfile, rline, prefix, name, kind, None, st["chain"], origin is not None,
-                      self.include_kept and self.keepers.kept(prefix, name))
+                      self._walks_kept(prefix, name) and self.keepers.kept(prefix, name))
             self._check(r, (sid, prefix, name), st)
 
     def _check(self, r: _Read, key: tuple, st) -> None:
@@ -1086,7 +1190,7 @@ class Walker:
             if "$" in n:
                 n = _PARAM_RE.sub(lambda m: vals.get(m.group(1), m.group(0)), n)
             if "$" in n:
-                if self.keepers.fits_volatile(n, self.include_kept):
+                if self._fits_pool(n):
                     return True
                 continue
             if ":" in n or "." in n:
@@ -1381,7 +1485,7 @@ class Walker:
         _r, writes, _g, _s = self.mod.summary(Def("root", f"{root.file}:{root.line}", root.file, node))
         pool = self.pool
         for n in writes:
-            if n == "$" or ("$" in n and self.keepers.fits_volatile(n, self.include_kept)) or n in pool:
+            if n == "$" or ("$" in n and self._fits_pool(n)) or n in pool:
                 return True
         return False
 
@@ -1402,8 +1506,9 @@ class Walker:
 # ---------------------------------------------------------------------------
 
 
-def read_tags(mod_path: str) -> dict[tuple[str, int], dict]:
-    """{(file, line): {date, tag, rationale}} for every `(tooltip_walk)` tag."""
+def read_tags(mod_path: str, check: str = CHECK) -> dict[tuple[str, int], dict]:
+    """{(file, line): {date, tag, rationale}} for every `(tooltip_walk)` tag
+    (or every tag of another `check`)."""
     tags: dict[tuple[str, int], dict] = {}
     for path, rel in _files(mod_path):
         try:
@@ -1411,10 +1516,10 @@ def read_tags(mod_path: str) -> dict[tuple[str, int], dict]:
                 text = fh.read()
         except OSError:
             continue
-        if CHECK not in text:
+        if check not in text:
             continue
         for lineno, raw in enumerate(text.splitlines(), 1):
-            tag = parse_reviewed(raw, (CHECK,))
+            tag = parse_reviewed(raw, (check,))
             if tag:
                 tags[(rel, lineno)] = tag
     return tags
@@ -1426,12 +1531,12 @@ def _root_label(r: Root) -> str:
 
 
 def _walk_roots(mod: Mod, keepers: Keepers, links: set[str], roots: list[Root],
-                include_kept: bool) -> list[Flag]:
+                include_kept: bool, extra: frozenset = frozenset()) -> list[Flag]:
     """Walk each root; one Flag a read, listing every root that reaches it."""
     cache: dict = {}
     by_read: dict[tuple[str, int, str, str], Flag] = {}
     for root in roots:
-        w = Walker(mod, keepers, links, cache, include_kept)
+        w = Walker(mod, keepers, links, cache, include_kept, extra)
         if not w.can_flag(root):
             continue
         w.walk(root)
@@ -1489,6 +1594,150 @@ def audit(mod_state=None, mod_path: str | None = None, only_root: str | None = N
     if not only_root:
         result.stale = [StaleTag(file, line, CHECK) for (file, line) in sorted(tags) if (file, line) not in used]
     return result
+
+
+# ---------------------------------------------------------------------------
+# The kept names a branch adds (`--base`, #2404)
+# ---------------------------------------------------------------------------
+
+
+class NoBase(Exception):
+    """`--base` names nothing this checkout shares history with."""
+
+
+def _git(mod_path: str, *argv: str) -> bytes | None:
+    """A git command's output, or None when it fails."""
+    try:
+        proc = subprocess.run(["git", *argv], cwd=mod_path, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    except OSError:
+        return None
+    return proc.stdout if proc.returncode == 0 else None
+
+
+def _walk_order(rel: str) -> tuple:
+    """Sorts paths as `_files` yields them: a directory's files, then its
+    subdirectories, each by name."""
+    parts = rel.split("/")
+    return tuple((1, d) for d in parts[:-1]) + ((0, parts[-1]),)
+
+
+def base_files(mod_path: str, base: str, tmp: str) -> tuple[str, list[tuple[str, str]] | None]:
+    """(the merge base with `base`, the audited files as that commit had
+    them). The files are `_files`'s `(path, rel)` pairs: a file the working
+    tree has not changed keeps its own path, so its parse is shared; a changed
+    or deleted one is written under `tmp`; one the tree adds (untracked
+    included) is left out. None in place of the list when no audited file
+    differs. Raises NoBase when there is no merge base."""
+    out = _git(mod_path, "merge-base", "HEAD", base)
+    merge_base = (out or b"").decode().strip()
+    if not merge_base:
+        raise NoBase(f"no merge base with {base}: fetch it (`git fetch origin main`) or pass --base <ref>")
+    status: dict[str, str] = {}
+    diff = _git(mod_path, "diff", "--name-status", "--no-renames", "-z", merge_base, "--", *AUDIT_DIRS)
+    if diff is None:
+        raise NoBase(f"git could not compare the working tree with {merge_base}")
+    fields = diff.decode("utf-8", "replace").split("\0")
+    for letter, rel in zip(fields[0::2], fields[1::2]):
+        status[rel] = letter
+    untracked = _git(mod_path, "ls-files", "--others", "--exclude-standard", "-z", "--", *AUDIT_DIRS) or b""
+    for rel in untracked.decode("utf-8", "replace").split("\0"):
+        if rel:
+            status[rel] = "A"
+    status = {rel: letter for rel, letter in status.items() if rel.endswith(".txt")}
+    if not status:
+        return merge_base, None
+    files = {rel: path for path, rel in _files(mod_path) if status.get(rel) != "A"}
+    for rel, letter in status.items():
+        if letter == "A":
+            continue
+        blob = _git(mod_path, "show", f"{merge_base}:{rel}")
+        if blob is None:
+            raise NoBase(f"git could not read {rel} at {merge_base}")
+        path = os.path.join(tmp, *rel.split("/"))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as fh:
+            fh.write(blob)
+        files[rel] = path
+    return merge_base, [(files[rel], rel) for rel in sorted(files, key=_walk_order)]
+
+
+def audit_new(mod_path: str | None = None, base: str = "origin/main") -> AuditResult:
+    """Reads of a kept name the working tree adds since its merge base with
+    `base`, each after a write of the name in a body a tooltip walks (#2404).
+
+    `audit` leaves a kept name out, since the code that keeps it has run by
+    the time a tooltip shows. That fails for a save made before the name
+    existed: it holds no such variable until the keeping code next runs, and
+    until then the walk logs at every such read (#2394: 44 lines in three
+    minutes). Flagging every kept name is too many (about 3,600 reads); the
+    names a change adds are few and are the only ones a save can lack. A name
+    is new when the tree keeps it and the base does not: the base never wrote
+    it, or wrote it only where nothing kept it. The guards are `audit`'s: a
+    `has_variable` on the name around the read, or `?=`.
+
+    Suppress on the read line (for a `$PARAM$` argument, the line of the call
+    that passes it) with `# REVIEWED YYYY-MM-DD (tooltip_walk_new): why`,
+    where the root cannot show before the keeper has run. After the merge the
+    name is in the base and is no longer checked, so such a tag is never
+    stale; it can stay as the note of why the read is unguarded."""
+    if mod_path is None:
+        from path_constants import mod_path as _default
+        mod_path = _default
+    result = AuditResult()
+    with tempfile.TemporaryDirectory(prefix="tooltip_walk_base_") as tmp:
+        result.base, files = base_files(mod_path, base, tmp)
+        if files is None:
+            return result
+        try:
+            base_keepers = Keepers(Mod(mod_path, files))
+        finally:
+            for path, _rel in files:
+                if path.startswith(tmp):
+                    _PARSE_CACHE.pop(path, None)
+                    _CALL_SCAN_CACHE.pop(path, None)
+    mod = Mod(mod_path)
+    keepers = Keepers(mod)
+    new = frozenset(key for key in keepers.kept_names() if not base_keepers.kept(*key))
+    result.new_names = sorted(f"{prefix}:{name}" for prefix, name in new)
+    result.roots = len(mod.roots)
+    if not new:
+        return result
+    links = vga.load_scope_links(mod_path, objects_only=True)
+    tags = read_tags(mod_path, NEW_CHECK)
+    for f in _walk_roots(mod, keepers, links, mod.roots, include_kept=False, extra=new):
+        prefix, name = f.variable.split(":", 1)
+        if (prefix, name) not in new:
+            continue  # a name nothing keeps: `audit`'s own flag
+        site = keepers.keeper(prefix, name)
+        f.kept_by = f"{site.file}:{site.line}" if site else "?"
+        f.exemption = tags.get((f.file, f.line))
+        result.flags.append(f)
+    return result
+
+
+def render_new(result: AuditResult) -> str:
+    """`--base`'s text."""
+    if not result.new_names:
+        return f"no new kept variable since {result.base}: nothing to check"
+    head = (f"{len(result.new_names)} kept variable name(s) new since {result.base}; "
+            f"{len(result.flags)} read(s) after a write in a body a tooltip walks, "
+            f"{len(result.unreviewed)} unreviewed")
+    if not result.flags:
+        return head
+    lines = [head, ""]
+    lines += [f"{f.file}:{f.line} [{'reviewed' if f.exemption else 'UNREVIEWED'}] [kept by {f.kept_by}] {describe(f)}"
+              for f in result.flags]
+    if result.unreviewed:
+        lines += [
+            "",
+            "A save from before this change holds no such variable until the code that keeps it",
+            "(the write after `kept by`) next runs, so the tooltip logs at each read until then.",
+            "Guard the read with `has_variable = <name>`, or compare with `?=`. Where the body cannot",
+            "show before the keeper has run, say why on the read line (for a `$PARAM$` argument, the",
+            "line of the call that passes it):",
+            f"    # REVIEWED YYYY-MM-DD ({NEW_CHECK}): why",
+        ]
+    return "\n".join(lines)
 
 
 def describe(f: Flag) -> str:
@@ -1584,7 +1833,8 @@ def regenerate(mod_state=None) -> dict:
 def main(argv: list[str] | None = None, mod_path: str | None = None) -> int:
     """Print the report, or with `--root` one root's flags; `--strict` (CI)
     exits 1 if any flag lacks its check-tagged `# REVIEWED` comment, or any
-    such tag sits on a line with no flag."""
+    such tag sits on a line with no flag. `--base <ref>` runs the other
+    check instead (`audit_new`): the reads of kept names new since `<ref>`."""
     if mod_path is None:
         from path_constants import mod_path
     no_name = object()  # `--root` given with nothing after it
@@ -1593,13 +1843,26 @@ def main(argv: list[str] | None = None, mod_path: str | None = None) -> int:
         parser.add_argument("--root", nargs="?", const=no_name, metavar="ROOT",
                             help="list one scripted GUI's, event's or decision's flags with their call chains, "
                                  "then its reads of names other code keeps set")
+        parser.add_argument("--base", metavar="REF",
+                            help="instead of the audit: flag each read, after a write in a walked body, of a "
+                                 "variable other code keeps set that is new since the merge base with REF "
+                                 "(a save from before the change has none until the keeper runs, #2404)")
 
     def run(args) -> AuditResult:
         if args.root is no_name:
             raise SystemExit("--root needs a scripted GUI, an event id or a decision")
+        if args.base:
+            if args.root:
+                raise SystemExit("--base checks every root; leave --root out")
+            try:
+                return audit_new(mod_path=mod_path, base=args.base)
+            except NoBase as exc:
+                raise SystemExit(f"--base: {exc}") from None
         return audit(mod_path=mod_path, only_root=args.root)
 
     def render(res: AuditResult, args) -> str:
+        if args.base:
+            return render_new(res)
         if not args.root:
             return render_report(res)
         lines = [f"{f.file}:{f.line} [{'reviewed' if f.exemption else 'UNREVIEWED'}] {describe(f)}"
