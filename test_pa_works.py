@@ -68,6 +68,9 @@ class VerbTest(unittest.TestCase):
         # the cap guard asks the home for each unlocking technology, by a generated trigger a building type.
         cap = block(text(TRIGGERS), "te_pa_wk_cap_ok")
         self.assertIn("scope:te_pa_home ?= { te_pa_gen_bt_tech_$B$ = yes }", cap)
+        # Issue #2739: create_building refuses a state whose owner lacks the technology ("must have invented"), so
+        # a works abroad, read only against the home, was paid for and never placed. The site's owner is asked too.
+        self.assertIn("owner = { te_pa_gen_bt_tech_$B$ = yes }", cap)
         gen_trig = text(str(gen.TRIGGERS_OUT))
         self.assertIn("te_pa_gen_bt_tech_building_advanced_material_fabricator = "
                       "{ has_technology_researched = modern_material_science }", gen_trig)
