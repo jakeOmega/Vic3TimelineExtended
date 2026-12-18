@@ -24,7 +24,7 @@ site did not seed).
 
 | Line | Means | If BROKEN, take the fallback |
 |---|---|---|
-| `TE_SELF_CHECK OK/BROKEN archaeology_site_region` | A site's stored state region (`gm_tr_origin_region`, saved from `s:STATE_X` and stored from the saved scope) still finds its states, so a site can be listed, found and dug. | Store the region from a state in it, as the trophies do: `s:X = { random_scope_state = { save_scope_as = … } }` and `value = scope:….state_region` (`gm_state_tr_make_trophy`). |
+| `TE_SELF_CHECK OK/BROKEN archaeology_site_region` **OK 2026-12-14** (the QA harness, fixture 42805681379f_sda90a2cd, run 20261215T023949Z: a site's stored state region finds its states; OK in all 10 runs that read it, 6 fixtures since 2026-12-11) | A site's stored state region (`gm_tr_origin_region`, saved from `s:STATE_X` and stored from the saved scope) still finds its states, so a site can be listed, found and dug. | Store the region from a state in it, as the trophies do: `s:X = { random_scope_state = { save_scope_as = … } }` and `value = scope:….state_region` (`gm_state_tr_make_trophy`). |
 
 ## Engine facts nobody has seen hold
 
