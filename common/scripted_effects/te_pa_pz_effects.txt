@@ -127,7 +127,7 @@ te_pa_pz_move = {
 				set_variable = { name = te_pa_pz_gc value = 1 }
 			}
 			root = {
-				debug_log = "TE_PA_PZ_NO_BLOCK level=[GetVariable('te_pa_pz_l0').GetValue|0]->[GetVariable('te_pa_pz_l1').GetValue|0] (our government had no block in this building: the read made one of a level, left as it is; nothing moved) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_PA_PZ_NO_BLOCK level=[THIS.Var('te_pa_pz_l0').GetValue|0]->[THIS.Var('te_pa_pz_l1').GetValue|0] (our government had no block in this building: the read made one of a level, left as it is; nothing moved) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		# the self-check reads a transfer, not a read that found no block of ours
