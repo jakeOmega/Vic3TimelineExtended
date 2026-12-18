@@ -39,11 +39,11 @@ weekly income, more when the pool has built up and less when it runs low, and
 they keep spending when the income stops.
 4. Construction Sites turn the purchased good into construction points. They
 appear on their own in every state where construction is under way, and one
-always stands in your capital. Nobody builds them. A new site starts working
-about a month after it appears, once it has settled on its one laborer, and the
-sites that are already at work deliver your whole purchase meanwhile. The
-capital's site stands idle while other sites are at work and the capital builds
-nothing.
+always stands in your capital. Nobody builds or downsizes them. A new site
+starts working about a month after it appears, once it has settled on its one
+laborer, and the sites that are already at work deliver your whole purchase
+meanwhile. The capital's site stands idle while other sites are at work and the
+capital builds nothing.
 
 Each purchase is capped at what its queue can use that week: at most one week's
 maximum progress for each level in the queue. Construction efficiency makes a
