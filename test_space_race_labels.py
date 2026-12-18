@@ -531,7 +531,8 @@ CELLS = {
     "colony stage and location heading (te_sr_subheader)": (
         ("te_sr_subheader", 'block "subheader_text"'),
         r"je_space_race_widget_(ss_loc_\w+|powers_others|mq_header|free_header|sc_build_header|howc_sub_\w+"
-        r"|windows_header|eb_totals_header|effects_header)"),
+        # cf_costs_header: Founding a Colony's heading, under Full (the owner, 2026-12-05)
+        r"|windows_header|eb_totals_header|effects_header|cf_costs_header)"),
     "Program Effects' group captions (te_sr_program_effects)": (
         ("te_sr_program_effects", 'text = "je_space_race_widget_effects_ongoing"'),
         r"je_space_race_widget_effects_(ongoing|timed)"),
@@ -578,10 +579,6 @@ CELLS = {
     "colony fleets launched before colony ships (te_sr_sec_colony_fleets)": (
         ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_legacy_label"'),
         r"je_space_race_widget_cf_legacy_label"),
-    # Founding a Colony's heading, under Full (the owner, 2026-12-05)
-    "what founding a colony takes (te_sr_sec_colony_fleets)": (
-        ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_costs_header"'),
-        r"je_space_race_widget_cf_costs_header"),
     "a colony's priority (te_sr_colony_row)": (
         ("te_sr_colony_row", 'text = "je_space_race_widget_emig_prio_0"'),
         r"je_space_race_widget_emig_prio_\d"),

@@ -1456,7 +1456,7 @@
  je_space_race_widget_cf_cost_saturn_figure:0 "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_colonization_goal_stage_3')|0]"
  je_space_race_widget_cf_cost_uranus:0 "The moons of Uranus and Neptune"
  je_space_race_widget_cf_cost_uranus_figure:0 "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_colonization_goal_stage_4')|0]"
- je_space_race_widget_cf_costs_header:0 "#b Founding a colony takes#!"
+ je_space_race_widget_cf_costs_header:0 "Founding a Colony Takes"
  je_space_race_widget_cf_costs_tt:0 "#header Founding a Colony#!\nThe [concept_sr_colony_fleet] strength a colony fleet uses to found a colony in each place. The rest stays aboard, so one fleet can found several colonies. Each place's figure is its stage's goal. At the site our Moon Landing named, a colony takes 25% less. An automatic launch outside the place's launch window costs more progress than this, but the fleet carries only this much."
  je_space_race_widget_cf_debt_figure:0 "#R [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_cf_debt')|0]#!"
  je_space_race_widget_cf_debt_label:0 "Setback debt"
