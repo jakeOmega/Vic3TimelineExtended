@@ -169,7 +169,7 @@ types te_national_info_generated_types
 			### demographics
 			blockoverride "second_button" {
 				text = "te_window_tab_demographics"
-				fontsize = 14
+				fontsize = 10
 				fontsize_min = 10
 			}
 			blockoverride "second_button_tooltip" {
@@ -187,7 +187,7 @@ types te_national_info_generated_types
 			}
 			blockoverride "second_button_selected" {
 				text = "te_window_tab_demographics"
-				fontsize = 14
+				fontsize = 10
 				fontsize_min = 10
 			}
 

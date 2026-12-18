@@ -1753,7 +1753,7 @@ types covert_operations_widget_types
 		}
 		covert_net_head_cell = {
 			blockoverride "cell_size" {
-				size = { 94 24 }
+				size = { 84 24 }
 			}
 			blockoverride "cell_anchor" {
 				parentanchor = right|vcenter
@@ -1763,6 +1763,10 @@ types covert_operations_widget_types
 				text = "je_iw_net_head_start"
 				tooltip = "je_iw_net_head_start_tt"
 			}
+		}
+		# A gap, so Head Start and Report do not read as one column (GUI review 2026-12-18).
+		widget = {
+			size = { 8 24 }
 		}
 		covert_net_head_cell = {
 			blockoverride "cell_size" {
@@ -1903,18 +1907,22 @@ types covert_operations_widget_types
 		}
 		# ---- The head start a new operation there would get ----
 		widget = {
-			size = { 94 24 }
+			size = { 84 24 }
 			parentanchor = vcenter
 
 			textbox = {
 				parentanchor = right|vcenter
 				align = right|nobaseline
 				autoresize = yes
-				max_width = 94
+				max_width = 84
 				elide = right
 				using = covert_fontsize_row
 				text = "je_iw_net_row_head_start"
 			}
+		}
+		# The gap under the head row's.
+		widget = {
+			size = { 8 24 }
 		}
 		# ---- What the network reports on its target (slice 7) ----
 		# A word chosen by the stored iw_net_intel_tier code (0 / 1 / 2),

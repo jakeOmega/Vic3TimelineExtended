@@ -183,9 +183,12 @@ class Tab:
                   Introduce, Discard and Review: te_systems_window_tax_footer).
                   National Info's mount for the player's own country draws
                   them below the body; the mount for another country never.
-    name_min      the smallest size vanilla's tab text may shrink the name to,
-                  where not its own 12: a long one-word name on a six-slot
-                  strip (Demographics, owner 2026-12-10)
+    name_min      the size a long one-word name is drawn at on a six-slot
+                  strip, where not TAB_NAME_SIZE (Demographics, owner
+                  2026-12-10). It is the starting size and the smallest:
+                  vanilla's tab text is multiline and breaks a single word
+                  across two lines before it shrinks it ("Demographi / cs",
+                  seen in game 2026-12-18), so a minimum alone never applied.
     ni_open       the scripted GUI National Info opens the tab on for another
                   country, where the tab's own gate would tell what the world
                   can't see (Nuclear: before the world's first warhead only a
@@ -330,7 +333,7 @@ TABS: list[Tab] = [
             open_=and_(shown("te_pops_demog_tab_sgui"), valid("te_pops_demog_tab_unlock_sgui")),
             wide="te_demog_browser_sections",
             # one word too long for a six-slot tab at vanilla's smallest, 12, since National
-            # Politics made the strip six (owner, 2026-12-10): it may shrink to 10
+            # Politics made the strip six (owner, 2026-12-10): drawn at 10
             name_min=10,
             public=True),
     _mirror("cultural_hegemony", 3, "te_society_tab_ch_tt", "te_ch_tab_body", "te_ch_tab_layout",
@@ -441,7 +444,7 @@ TAB_NAME_SIZE = 14
 
 def _name(label: str, name_min: int | None = None) -> tuple[str, ...]:
     """A slot's name, the lines of both its "button" and its "button_selected" block."""
-    lines = (f'text = "{label}"', f"fontsize = {TAB_NAME_SIZE}")
+    lines = (f'text = "{label}"', f"fontsize = {name_min or TAB_NAME_SIZE}")
     return lines + ((f"fontsize_min = {name_min}",) if name_min else ())
 
 
