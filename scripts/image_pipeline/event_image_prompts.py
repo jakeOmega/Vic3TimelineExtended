@@ -2705,6 +2705,24 @@ IMAGES = {
         "style": "digital painting, cinematic light, hard sci-fi",
         "events": ["space_race_events.104"],
     },
+    # Drawn 2026-12-18 (owner's go): #2691's events had borrowed pictures. Every site in the system
+    # held (.158) showed a station under construction near Earth; the two confederations (.160, .161)
+    # showed a colony council voting to secede.
+    "solar_system_colonies": {
+        "prompt": "At the left of the frame, a mission planner in a plain grey uniform holding a coffee mug stands at a round table, over which floats a glowing blue holographic model of the solar system: the Sun at its centre, thin orbit rings around it, and every planet and many small moons each marked with a bright green point of light. The right of the frame is a dim mission-control room with rows of dark consoles and a wide window onto a night sky.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_events.158"],
+    },
+    "colony_lunar_confederation": {
+        "prompt": "At the left of the frame, inside a low lunar habitat hall, four colony delegates in work jumpsuits of different plain colours, rust, green, blue and grey, stand around a small round table and join hands over it. The right of the frame is a wide window onto the grey cratered lunar plain with several small domed settlements spread across it, the blue Earth low over the horizon in a black sky.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_events.160"],
+    },
+    "colony_mars_confederation": {
+        "prompt": "At the left of the frame, delegates of several Martian settlements in dusty pressure suits, helmets under their arms, each suit marked with a different plain coloured band, rust, ochre, green and blue, sit together at a long table in a habitat hall and raise their hands in a vote. The right of the frame is a broad window onto a rust-red plain at dusk with several small domed settlements joined by a long road, a pale blue sunset low on the horizon.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_events.161"],
+    },
 }
 
 
