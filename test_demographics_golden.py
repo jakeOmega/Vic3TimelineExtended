@@ -131,7 +131,15 @@ case seeds at the target and steps once with the same technologies, so te_dg_con
 changes.
 
 Medicine through a reseed (#2282, 2026-12-18): te_demog_medicine_at_target sets access and each treatment only where
-the state holds none (MEDICINE_RESEED_DIGESTS). Every case seeds a state with none, so no number changes."""
+the state holds none (MEDICINE_RESEED_DIGESTS). Every case seeds a state with none, so no number changes.
+
+Pollution, miners and the shown life expectancy (#2273, owner 2026-12-18) change the two Full cases on purpose, and
+only their te_dg_e0, _e0f, _e0m, _e65 and _imr: under Full the step runs the life table a second time at the scaled
+rates (te_demog_life_table_realized), so the panel's figures count the deaths added on top (farm_full_on_top's dz 0.2
+takes e0 from 32.53 to 27.29; rich_full's 0.05 from 71.50 to 70.69). The model's table keeps the NRR and the old-age
+threshold, so no ring, birth or death moves. Both were re-recorded on this tree (TE_RECORD_GOLDEN_CASES). The census
+also absorbs a pop's workplace mortality lines (te_demog_pop_workplace_deaths, which te_demog_pop_death_mult now adds
+in place of its own copy of the reads; ISSUE_2273_DIGESTS); the walk the interpreter can't run is where that shows."""
 
 import functools
 import hashlib
@@ -395,6 +403,12 @@ SPACERS_DIGESTS = {
     ("generated_effects", "te_demog_absorbed_walk_pop"): "8b60aca2108b772cfcc6125c8ab770efe0b1dc8b5029ccca95d823e78171c89d",
 }
 # Public health (#2234, the docstring): the seed sets te_dg_ph, the step drifts it, and infection multiplies in its factor
+# #2273: the census absorbs the workplace lines; the death multiplier adds the same reads through their own value
+ISSUE_2273_DIGESTS = {
+    ("generated_values", "te_demog_pop_absorbed_deaths"):
+        "55cd45188becf801d6b07d93d91b139e9e5e76479b6969dc02a85cff6132356b",
+    ("generated_values", "te_demog_pop_death_mult"): "d1fea1e05c0f4b47a80a1ce7aec49ab637276c13b75c0ab0b234ff687af626f7",
+}
 MORTALITY_2234_DIGESTS = {
     ("generated_effects", "te_demog_medicine_at_target"):
         "46464879fbc17a59aec28afdcc6bd010df9459f75d6a66e3db54e7ea57bc3a83",
@@ -646,6 +660,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 want = YOUNG_ADULTS_DIGESTS.get((key, name), want)
                 want = CONTRACEPTION_DIGESTS.get((key, name), want)
                 want = MEDICINE_RESEED_DIGESTS.get((key, name), want)
+                want = ISSUE_2273_DIGESTS.get((key, name), want)
                 self.assertEqual(self.now["blocks"][key][name], want, f"{key}: {name} changed")
 
     def test_the_walk_changes_only_by_its_three_calls(self):
