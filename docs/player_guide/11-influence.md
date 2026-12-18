@@ -235,14 +235,14 @@ world's raw pull before specialties. The countries that chose the specialty
 split it; a country that did not choose it wins none. Your cut grows with three
 things:
 
-- **Scale**: your share of the world's figure in that field.
-- **Specialization**: your scale beside your share of world GDP. A small
-  country that makes one thing well can outweigh a large one that makes a
-  little of everything.
-- **Establishment**: how long you have held the specialty. It rises 10 points
-  at each recount, so a new choice takes about five years to pay in full. Out
-  of its slot it fades at a third of that speed, and is kept if you choose the
-  specialty again.
+- Your **Scale** is your share of the world's figure in that field.
+- Your **Specialization** is your scale beside your share of world GDP. A
+  small country that makes one thing well can outweigh a large one that makes
+  a little of everything.
+- Your **Establishment** is how long you have held the specialty. It rises 10
+  points at each recount, so a new choice takes about five years to pay in
+  full. Out of its slot it fades at a third of that speed, and is kept if you
+  choose the specialty again.
 
 Cuts are added to your raw score after the Pull Multiplier, and change only at
 a recount. Each row shows what a chosen specialty wins, and what one on offer
