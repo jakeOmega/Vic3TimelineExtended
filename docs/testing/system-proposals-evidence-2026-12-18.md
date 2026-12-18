@@ -8,7 +8,7 @@ Build: `main` at `b406b34bf` (the deployed mod matched it; `scripts/deploy.sh` d
 
 | Item | Verdict | Why, in one line |
 |---|---|---|
-| A1. Private Actors balance (PA 1) | **CONCERN** | Five of seven § 9 targets met in every save, but A Friendly Law is still the largest goal (28–44% of AI firms), and late in both campaigns the firms' holdings and point buying fall away as the world factor climbs (1,425 in 2009, 42,565 in 2062). |
+| A1. Private Actors balance (PA 1) | **CONCERN** | Five of seven § 9 targets met in every save, but A Friendly Law is still the largest goal (28–44% of AI firms). Late in both campaigns the AI firms' holdings and point buying fall away, because their prices follow world GDP, 96–98% of it the player's by then (#2747); ownership did not concentrate. |
 | A2 (5). PA self-checks | **CONCERN** | `pa_works_hq_input` BROKEN in today's log, most likely confounded. A bug: `cc_names_firm` can never arm (#2736). Four checks BROKEN on their latest harness reading. |
 | A2 (6). PA timing, rule on against off | **Not run** | It needs at least two launches a save; the brief said to skip it then. |
 | A2 (7). The 20 largest AI economies | **CONCERN** | None in default. But a Construction Site with no worker stops all of a country's construction (#1787): mostly for a moment, but Peru, the 10th AI economy, spent under 0.3 construction points a week in three saves over 15 months (2007.11 to 2009.2) and had no site in its capital in one, although the weekly pulse should put one back. Atlantica's stall in 2009 is under 74 days old. GBR's investment pool (154B in 2062) is fed by British-owned buildings abroad, 57% of them in India, and it spends almost nothing (#2737). |
@@ -120,7 +120,33 @@ So the weekly and monthly pulses that log `nd_icbm_force_sum`, `nd_reach_state_a
   - Holders, 1994 → 2009: press 95 → 46, laboratory 35 → 11, company town 107 → 69.
   - Unpaid last quarter in 2009: 18 cartels, 20 presses, 31 foundations, 41 towns.
   - The world factor (`te_pa_world_factor`, world GDP over 1836's) reads 303 in 1994, 1,425 in 2009 and 42,565 in Roman 2062.
-  - Inferred, not proven: prices and upkeep scale with world GDP, and the firms' Funds don't keep pace late on.
+  - **Why** (the owner asked whether a few mega-corporations owning everything explain it): **the price index follows the player.** #2747.
+    - Every holding's price and upkeep is £ × `te_pa_world_factor`, world GDP over 1836's.
+    - The player's share of world GDP grows: TUR 12% in 1909; DAR 39% in 1969, 76% in 1994, 96% in 2009; BYZ 55% in 2020, 90% in 2044, 98% in 2062.
+    - So the factor is 1.1 times what the rest of the world alone would give in 1909, 4.2 times in 1994, 28 times in 2009 and 62 times in 2062. Byzantium's GDP in 2062 is 17,963B, China's 126B. An AI firm's income follows its own country's investment pool.
+    - The factor itself is computed correctly: each save's country GDPs sum to it times a stable 1836 base of 405M–447M.
+  - The AI firms whose last turn-year's income would keep one holding at strength 40:
+
+    | Save | At the world factor | At the factor without the player |
+    |---|---|---|
+    | 1909 | 63% | 67% |
+    | 1994 | 35% | 51% |
+    | 2009 | 14% | 47% |
+    | R2044 | 18% | 33% |
+    | R2062 | 5% | 30% |
+
+  - **Not consolidation.**
+    - The 20 largest AI firms hold 60% to 75% of AI firm levels in every save, with no trend, and the median firm holds 24 to 30 levels.
+    - The largest are hit last: 15 to 20 of the top 20 bought points in every save to 2044, and 6 in 2062.
+  - **What stops a firm buying**, each firm counted once, in the first class that applies:
+
+    | Save | No holding paid in Funds | Every holding at its ceiling | Funds under the reserve | Retrenching | Free to buy |
+    |---|---|---|---|---|---|
+    | 1909 (132 firms) | 11 | 24 | 38 | 3 | 52 |
+    | 2009 (274) | 110 | 5 | 99 | 30 | 24 |
+    | R2062 (402) | 204 | 9 | 127 | 49 | 3 |
+
+    The classes left out of the table are small: 3 to 13 firms a save keep nothing back because their Funds are at the cap (`te_pa_funds_cap`), so their buying budget, half of what the quarter kept back, is 0 however much they hold (#2747), and 0 to 4 keep nothing back below the cap. Scratch `pa_why.py` and `pa_afford.py`.
 - **Market Power at 0** for 9% of AI firms in 2009 and 20% in Roman 2062. Most are small firms in huge markets, a true near-zero. But 4 to 16 a save read an import share of exactly 1 while holding most of their market (UNA's Boeing 444 of 502 levels, ZHO's Vale 3,989 of 4,537), which zeroes Hold (#2740).
 
 Full tables: `/mnt/d/vic3te-data/evidence-2026-12-18/pa/findings.md` § Item 1.
@@ -647,6 +673,7 @@ BHA's treaty with the player, frozen by BHA, carries the player's crisis resolut
 | #2740 | Private Actors: dominant firms read an import share of exactly 1, zeroing their Market Power |
 | #2741 | `pa_save_scan`: protection petitions read 0 though AI firms are answered |
 | #2742 | `save_world_report`: a treaty's `binding_started_on` is read at the 1.14 key; frozen, withdrawn and enforced aren't read |
+| #2747 | Private Actors: point prices and upkeep follow world GDP, which the player supplies (96–98% late), so AI firms are priced out of their holdings; a firm at its Funds cap buys nothing. Explains A1's late decline |
 | #2745 | Army Logistics Centers employ up to a quarter of a late AI workforce (the mod's late units' goods upkeep at vanilla's one level per 10 supply); the AI keeps Naval Administrations it doesn't need. Holds the owner's decision (A8) |
 | #2737 (third comment) | Most of Britain's labour shortage is the two military buildings of A8 |
 | #1787 (two comments) | AI Construction Sites with no worker stall all construction; the self-check is spent early. The second corrects the first (only Peru's stall is shown to last) and adds Peru's missing capital site |
