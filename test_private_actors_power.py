@@ -549,6 +549,9 @@ class PowerTest(unittest.TestCase):
         imports = block(values, "te_pa_gen_imp_share")
         self.assertIn("market_goods_consumption > 0", imports)
         self.assertIn("divide = { value = market_goods_consumption min = 1 }", imports)
+        # issue #2740: net imports, so a market that makes most of a good and trades it both ways is not read as
+        # importing all it consumes
+        self.assertIn("value = market_goods_imports subtract = market_goods_exports min = 0 divide =", imports)
         world = block(values, "te_pa_gen_world_share")
         for g in goods:
             self.assertIn(f"has_global_variable = te_pa_wp_{g} global_var:te_pa_wp_{g} > 0", world)

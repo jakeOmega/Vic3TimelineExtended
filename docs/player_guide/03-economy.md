@@ -764,7 +764,7 @@ an exposure costs it 15.
 Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
 on your market times its reach. Hold is its share of what your market consumes
 of its good, the levels of its building types it owns over all such levels in
-your market, less what the market imports. A firm counts only its levels inside
+your market, less what the market imports beyond what it exports. A firm counts only its levels inside
 your market: no game figure says where a firm's levels stand, so its levels of
 each building type are split in and out of the market as your country's
 investors' levels of that type are. It never counts more of a type than your

@@ -3887,7 +3887,9 @@ te_pa_gen_seat_levels_company_zastava = {
 #   te_pa_gen_world_share  its market's production of its main output (te_pa_g_main_good: what its main type in force
 #                          makes, issue #2490) over the world's (te_pa_wp_<good>), 0 to 1
 #   te_pa_gen_export_adv   its main output's relative export advantage at its home country's capital, -1 with none
-#   te_pa_gen_imp_share    its market's imports of its main output over its consumption, 0 to 1
+#   te_pa_gen_imp_share    its market's net imports of its main output (imports less exports, at least 0) over its
+#                          consumption, 0 to 1: gross imports read 1 for a market that makes most of the good
+#                          and also trades it both ways (issue #2740)
 #   te_pa_gen_reach_local  1 when its main output cannot be traded (local or untradeable), else 0
 # A main output that is local (no world market) or untradeable (gold) has no branch in the three before the last:
 # 0, -1, 0; it has one in the last, and the turn gives its maker a Reach of 1 (te_pa_reach_value).
@@ -9938,7 +9940,7 @@ te_pa_gen_imp_share = {
 				mg:advanced_materials ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -9951,7 +9953,7 @@ te_pa_gen_imp_share = {
 				mg:aeroplanes ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -9964,7 +9966,7 @@ te_pa_gen_imp_share = {
 				mg:ammunition ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -9977,7 +9979,7 @@ te_pa_gen_imp_share = {
 				mg:antimatter ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -9990,7 +9992,7 @@ te_pa_gen_imp_share = {
 				mg:artillery ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10003,7 +10005,7 @@ te_pa_gen_imp_share = {
 				mg:automobiles ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10016,7 +10018,7 @@ te_pa_gen_imp_share = {
 				mg:clippers ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10029,7 +10031,7 @@ te_pa_gen_imp_share = {
 				mg:clothes ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10042,7 +10044,7 @@ te_pa_gen_imp_share = {
 				mg:coal ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10055,7 +10057,7 @@ te_pa_gen_imp_share = {
 				mg:coffee ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10068,7 +10070,7 @@ te_pa_gen_imp_share = {
 				mg:construction ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10081,7 +10083,7 @@ te_pa_gen_imp_share = {
 				mg:consumer_appliances ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10094,7 +10096,7 @@ te_pa_gen_imp_share = {
 				mg:copper ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10107,7 +10109,7 @@ te_pa_gen_imp_share = {
 				mg:digital_assets ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10120,7 +10122,7 @@ te_pa_gen_imp_share = {
 				mg:dye ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10133,7 +10135,7 @@ te_pa_gen_imp_share = {
 				mg:electronic_components ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10146,7 +10148,7 @@ te_pa_gen_imp_share = {
 				mg:engines ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10159,7 +10161,7 @@ te_pa_gen_imp_share = {
 				mg:explosives ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10172,7 +10174,7 @@ te_pa_gen_imp_share = {
 				mg:fabric ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10185,7 +10187,7 @@ te_pa_gen_imp_share = {
 				mg:fertilizer ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10198,7 +10200,7 @@ te_pa_gen_imp_share = {
 				mg:fine_art ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10211,7 +10213,7 @@ te_pa_gen_imp_share = {
 				mg:fish ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10224,7 +10226,7 @@ te_pa_gen_imp_share = {
 				mg:fruit ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10237,7 +10239,7 @@ te_pa_gen_imp_share = {
 				mg:furniture ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10250,7 +10252,7 @@ te_pa_gen_imp_share = {
 				mg:glass ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10263,7 +10265,7 @@ te_pa_gen_imp_share = {
 				mg:grain ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10276,7 +10278,7 @@ te_pa_gen_imp_share = {
 				mg:groceries ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10289,7 +10291,7 @@ te_pa_gen_imp_share = {
 				mg:iron ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10302,7 +10304,7 @@ te_pa_gen_imp_share = {
 				mg:launch_capacity ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10315,7 +10317,7 @@ te_pa_gen_imp_share = {
 				mg:lead ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10328,7 +10330,7 @@ te_pa_gen_imp_share = {
 				mg:meat ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10341,7 +10343,7 @@ te_pa_gen_imp_share = {
 				mg:oil ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10354,7 +10356,7 @@ te_pa_gen_imp_share = {
 				mg:opium ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10367,7 +10369,7 @@ te_pa_gen_imp_share = {
 				mg:paper ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10380,7 +10382,7 @@ te_pa_gen_imp_share = {
 				mg:radios ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10393,7 +10395,7 @@ te_pa_gen_imp_share = {
 				mg:robotics ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10406,7 +10408,7 @@ te_pa_gen_imp_share = {
 				mg:rubber ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10419,7 +10421,7 @@ te_pa_gen_imp_share = {
 				mg:silk ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10432,7 +10434,7 @@ te_pa_gen_imp_share = {
 				mg:small_arms ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10445,7 +10447,7 @@ te_pa_gen_imp_share = {
 				mg:steel ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10458,7 +10460,7 @@ te_pa_gen_imp_share = {
 				mg:sugar ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10471,7 +10473,7 @@ te_pa_gen_imp_share = {
 				mg:sulfur ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10484,7 +10486,7 @@ te_pa_gen_imp_share = {
 				mg:tea ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10497,7 +10499,7 @@ te_pa_gen_imp_share = {
 				mg:tech_metals ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10510,7 +10512,7 @@ te_pa_gen_imp_share = {
 				mg:telephones ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10523,7 +10525,7 @@ te_pa_gen_imp_share = {
 				mg:tobacco ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10536,7 +10538,7 @@ te_pa_gen_imp_share = {
 				mg:tools ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10549,7 +10551,7 @@ te_pa_gen_imp_share = {
 				mg:tourism ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10562,7 +10564,7 @@ te_pa_gen_imp_share = {
 				mg:wine ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
@@ -10575,7 +10577,7 @@ te_pa_gen_imp_share = {
 				mg:wood ?= {
 					if = {
 						limit = { market_goods_consumption > 0 }
-						add = { value = market_goods_imports divide = { value = market_goods_consumption min = 1 } }
+						add = { value = market_goods_imports subtract = market_goods_exports min = 0 divide = { value = market_goods_consumption min = 1 } }
 					}
 				}
 			}
