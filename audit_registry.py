@@ -538,6 +538,25 @@ AUDITS: tuple[Audit, ...] = (
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",
     ),
     Audit(
+        "hidden_trigger_scope_audit",
+        "A scope saved (`save_temporary_scope_as`, `save_scope_as`) inside a `hidden_trigger` and read as "
+        "`scope:X` outside it in the same trigger block. The plain read that enables a button has the "
+        "scope; the pass that builds its tooltip does not, so the hovered tooltip logs script errors every "
+        "frame, lists a met line as unmet and passes clauses unjudged (#2320). Pass what the clauses need "
+        "as arguments, or reach it through a link in each clause; keep in `hidden_trigger` only tests "
+        "whose saves nothing outside reads.",
+        post_load=False,
+        where="trailing on the flagged line (the first read outside, or the call that reads it) or on "
+              "the save's line",
+        tags=("hidden_scope",),
+        report=None,
+        note="Reads every scripted trigger and every trigger block of `common/` and `events/` holding a "
+             "`hidden_trigger`, and follows the mod's scripted triggers to any depth (a save in one "
+             "called inside the `hidden_trigger`, a read in one called outside). A name saved outside a "
+             "`hidden_trigger` too is not judged: whether such a save survives the tooltip's pass is "
+             "unverified. Names with a `$PARAM$` in them and script values are not followed. About 2 s.",
+    ),
+    Audit(
         "principle_tier_audit",
         "A power bloc principle tier that drops a modifier the tier below carried. Tiers replace each "
         "other, so each restates everything below it.",
