@@ -162,6 +162,8 @@ VANILLA_COMMON_DIRS = {
     "Interest Group Traits": "interest_group_traits",
     "Harvest Condition Types": "harvest_condition_types",
     "Power Bloc Identities": "power_bloc_identities",
+    # #2487: what a trait does after the mod's INJECTs (/state-traits).
+    "State Traits": "state_traits",
     # Vocabularies the engine needs but the loader didn't include before:
     "Cultures": "cultures",
     "Country Ranks": "country_ranks",
