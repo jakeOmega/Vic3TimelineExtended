@@ -421,3 +421,7 @@ te_pa_relief_check_line = {
 	multiply = te_pa_relief_check_share
 	add = global_var:te_pa_sc_relief_before
 }
+# Guarded readers for triggers called with "= no" (#2201): the state's lift type (0 while it holds none) and the
+# Boldness swing's end month (0 while none).
+te_pa_st_v_lift_type = { value = 0 if = { limit = { has_variable = te_pa_st_lift_type } value = var:te_pa_st_lift_type } }
+te_pa_v_bold_swing_until = { value = 0 if = { limit = { has_variable = te_pa_bold_swing_until } value = var:te_pa_bold_swing_until } }

@@ -824,7 +824,7 @@ class GuardShapeTest(unittest.TestCase):
             for path in sorted((ROOT / folder).rglob("te_pa_*.txt")):
                 negated |= set(re.findall(r"\b(te_pa_\w+) = no\b", fast_code(path.read_text(encoding="utf-8-sig"))))
         checked = 0
-        for rel in (FV_TR, TR):
+        for rel in (FV_TR, TR, "common/scripted_triggers/te_pa_relief_triggers.txt"):
             for name, body in blocks(code(read(rel))):
                 if name not in negated:
                     continue
