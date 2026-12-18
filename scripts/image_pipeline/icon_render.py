@@ -1897,6 +1897,32 @@ def banner_grade_target(folder: Path) -> dict:
     return {1: np.percentile(np.concatenate(s), SPREAD_PCT), 2: np.percentile(np.concatenate(v), SPREAD_PCT)}
 
 
+def kuwahara(img: Image.Image, radius: int) -> Image.Image:
+    """A Kuwahara filter: each pixel takes the mean colour of whichever of its four
+    (radius + 1)-square quadrant windows, each with the pixel at a corner, varies least
+    in brightness. Flat dabs of colour with the edges kept, like a loaded brush; the
+    state pictures' painted look (2026-11-10). Summed-area tables, numpy only."""
+    a = np.asarray(img.convert("RGB"), dtype=np.float64)
+    H, W = a.shape[:2]
+    k = radius + 1
+    lum = a.mean(axis=2)
+    planes = np.concatenate([a, lum[..., None], (lum * lum)[..., None]], axis=2)
+    padded = np.pad(planes, ((radius, radius), (radius, radius), (0, 0)), mode="edge")
+    S = np.zeros((padded.shape[0] + 1, padded.shape[1] + 1, padded.shape[2]))
+    S[1:, 1:] = padded.cumsum(0).cumsum(1)
+    best_var = np.full((H, W), np.inf)
+    out = np.zeros((H, W, 3))
+    for dy in (0, radius):
+        for dx in (0, radius):
+            m = (S[dy + k:dy + k + H, dx + k:dx + k + W] - S[dy:dy + H, dx + k:dx + k + W]
+                 - S[dy + k:dy + k + H, dx:dx + W] + S[dy:dy + H, dx:dx + W]) / (k * k)
+            var = m[..., 4] - m[..., 3] ** 2
+            pick = var < best_var
+            best_var = np.where(pick, var, best_var)
+            out[pick] = m[..., :3][pick]
+    return Image.fromarray(np.clip(np.rint(out), 0, 255).astype(np.uint8))
+
+
 def compose_banner(raw: Image.Image, spec: dict, target: dict | None = None) -> Image.Image:
     """A wide render scaled to cover the banner's size and cropped about its centre.
 
@@ -1907,9 +1933,13 @@ def compose_banner(raw: Image.Image, spec: dict, target: dict | None = None) -> 
     edge). With a `target` (banner_grade_target of a vanilla folder holding
     pictures of the kind; the Space Fleets' banners have none) the shown part
     is graded toward it at the spec's `grade_strength`. An `alpha` (0 to 1) then scales the picture's
-    opacity, fade included, so a banner with controls drawn over it can sit back from them.
+    opacity, fade included, so a banner with controls drawn over it can sit back from them. A `paint`
+    radius runs `kuwahara` over the render first, for a category whose vanilla pictures are painted
+    where FLUX draws photographs.
     """
     W, H = spec["size"]
+    if spec.get("paint"):
+        raw = kuwahara(raw, spec["paint"])
     k = max(W / raw.width, H / raw.height)
     w, h = max(W, round(raw.width * k)), max(H, round(raw.height * k))
     scene = raw.convert("RGB").resize((w, h), Image.LANCZOS)

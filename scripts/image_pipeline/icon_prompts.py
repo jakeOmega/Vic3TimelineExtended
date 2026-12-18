@@ -704,11 +704,13 @@ CATEGORIES = {
     # in vanilla's gui/journal.gui): 1108 x 200, required since 1.15, drawn at the panel's width and
     # 100 px high with the group's name over the lower left. Every vanilla one is DXT5 and fades out
     # over its bottom 40% through the same alpha, taken here as the `mask`. Rendered at 1792 x 320
-    # (5.6 : 1 against 5.54 : 1), so the crop takes a few columns at most.
+    # (5.6 : 1 against 5.54 : 1), so the crop takes a few columns at most. FLUX draws these crowds as
+    # photographs even when the subject asks for brush strokes (2026-12-18), so `paint` gives the render
+    # the Kuwahara filter's flat dabs (radius 4 at render size) to sit beside vanilla's painted ones.
     "je_group": dict(
         folder="journal", root="gfx/interface/illustrations", size=(1108, 200),
         gen_size=(1792, 320), mode="banner", mask="je_group_illu_technology.dds", grade_strength=0.8,
-        dds_format="BC3_UNORM",
+        paint=4, dds_format="BC3_UNORM",
         entity_dir="common/journal_entry_groups", field="illustration",
         style="{subject}, wide panoramic scene with the figures in a band across the middle of the picture, "
               "oil painting, muted warm colours, soft hazy light, visible brushwork"),
@@ -3818,13 +3820,13 @@ ICONS: dict[str, dict[str, dict]] = {
         "je_group_te_systems": {"subject": "a modern city at dusk seen from a crowded terrace, a tall plain white "
                                           "rocket rising on a column of fire beyond the towers, people in late "
                                           "twentieth-century coats watching at the terrace railing, loosely hand-painted with "
-                                          "visible brush strokes", "seed": None},
+                                          "visible brush strokes", "seed": 2},
         "je_group_te_rights_and_society": {"subject": "a crowded modern public hearing hall, citizens of many ages "
                                                      "standing and arguing across the aisle, a woman with a "
                                                      "prosthetic metal arm speaking at a microphone, people "
                                                      "holding up phones, officials at a long raised bench, loosely hand-painted "
                                                      "with visible brush strokes",
-                                           "seed": None},
+                                           "seed": 2},
     },
     # The history charts' open button (te_systems_window_gui_icons.md), on vanilla's area-charts toggle
     # until now: two of vanilla's gold arrows pointing out from the middle, the usual "expand" mark.

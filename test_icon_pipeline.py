@@ -635,6 +635,30 @@ class BannerTests(unittest.TestCase):
         self.assertEqual(ip.icon_path("mobilization_group", "training"),
                          "gfx/interface/illustrations/mobilization_options/training.dds")
 
+    @unittest.skipIf(icon_dds is None, "Pillow is not installed")
+    def test_the_paint_filter_flattens_texture_and_keeps_edges(self):
+        import icon_render
+        rng = np.random.default_rng(0)
+        a = np.zeros((40, 40, 3), dtype=np.uint8)
+        a[:, 20:] = 200                                                    # a hard edge down the middle
+        noisy = np.clip(a.astype(int) + rng.integers(-30, 31, a.shape), 0, 255).astype(np.uint8)
+        out = np.asarray(icon_render.kuwahara(Image.fromarray(noisy), 4)).astype(int)
+        self.assertEqual(out.shape, noisy.shape)
+        self.assertLess(out[5:35, 5:15].std(), noisy[5:35, 5:15].std() / 2)   # dabs of flat colour
+        self.assertLess(out[5:35, 5:18].mean(), 40)                        # the dark side stays dark
+        self.assertGreater(out[5:35, 22:35].mean(), 160)                   # up to the edge, not blurred over it
+        flat = Image.new("RGB", (12, 12), (90, 120, 30))
+        self.assertTrue((np.asarray(icon_render.kuwahara(flat, 3)) == (90, 120, 30)).all())
+
+    @unittest.skipIf(icon_dds is None, "Pillow is not installed")
+    def test_a_painted_banner_keeps_its_size(self):
+        import icon_render
+        spec = ip.CATEGORIES["je_group"]
+        self.assertEqual(spec["paint"], 4)
+        out = icon_render.compose_banner(Image.new("RGB", spec["gen_size"], (120, 80, 40)),
+                                         {"size": spec["size"], "paint": spec["paint"]})
+        self.assertEqual(out.size, spec["size"])
+
     def test_the_journal_sections_shape(self):
         spec = ip.CATEGORIES["je_group"]
         (w, h), (gw, gh) = spec["size"], spec["gen_size"]
