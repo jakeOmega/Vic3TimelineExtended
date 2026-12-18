@@ -275,7 +275,8 @@ What stands out:
       - Vanilla's AI cuts government buildings when income falls below 1.05 to 1.20 times expenses (`MONEY_SPENDING_MAX_RATIO_TO_REMOVE_*`). In market games the site's `ai_value` is 0.
       - Peru on 2008.11.30 took in 2.20M against 2.13M of expenses (1.03), with no money and 124M of debt principal.
       - Atlantica in 2009 ran 0.92. Chile, whose site stayed staffed, ran 1.10.
-      - Placement has no AI-only gate. Fix options are on #1787 (third comment).
+      - Placement has no AI-only gate. Fix options are on #1787; its fourth comment corrects the third, since `construction.md` records that a high `ai_value` didn't stop the AI removing sites in direct games.
+      - `construction.md`'s market-game play-test item foresaw this: an AI country that keeps downsizing its sites "would keep losing construction, and would need a further guard". A re-placed site counts only after about three weeks, once its crew settles, so an AI that cuts it within that window keeps it at zero.
   - Peru's GDP fell 19.7% from 2007.2.7 to 2009.2.12, while the median of the 25 largest economies grew 3.1%. Others fell more with no stall (BRZ −52.7%, SAF −28.9%), and in the last 74 days alone most large economies fell (CHL −22.3%, KOR −7.1%, ATL −7.4%; median −1.6%), so the stall is not shown to be the cause.
   - In the saves scanned for every country, years apart, few stalls recur. Ottoman 1969, 1994 and 2009: no country stalled in two in a row. Roman 2031, 2044 and 2062: Chiang Mai (CMI) stalled in 2044 and 2062 (93 then 162 projects, no points) and Oman in all three (4 projects); the 2044 four (SMB, GER, JAP, OYO) were no longer stalled in 2062.
   - The mod's `construction_site_unstaffed` check can't see it: it stops at `te_cm_site_crew_delivery_check2_done`, which every save from 1909 holds.
@@ -682,7 +683,7 @@ BHA's treaty with the player, frozen by BHA, carries the player's crisis resolut
 | #2747 | Private Actors: point prices and upkeep follow world GDP, which the player supplies (96–98% late), so AI firms are priced out of their holdings; a firm at its Funds cap buys nothing. Explains A1's late decline |
 | #2745 | Army Logistics Centers employ up to a quarter of a late AI workforce (the mod's late units' goods upkeep at vanilla's one level per 10 supply); the AI keeps Naval Administrations it doesn't need. Holds the owner's decision (A8) |
 | #2737 (third comment) | Most of Britain's labour shortage is the two military buildings of A8 |
-| #1787 (three comments) | AI Construction Sites with no worker stall all construction; the self-check is spent early. The second corrects the first (only Peru's stall is shown to last) and adds Peru's missing capital site. The third: under the player Peru recovers, so the AI removes the site, likely by its spending cuts; fix options |
+| #1787 (four comments) | AI Construction Sites with no worker stall all construction; the self-check is spent early. The second corrects the first (only Peru's stall is shown to last) and adds Peru's missing capital site. The third: under the player Peru recovers, so the AI removes the site, likely by its spending cuts; fix options. The fourth corrects the third's recommendation |
 
 ## What remains unread, and what would read it
 
