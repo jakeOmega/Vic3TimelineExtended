@@ -1400,6 +1400,44 @@ class DemandRuleTest(unittest.TestCase):
         self.assertIn("An organization may still ask for any of them", report.split("## Law groups that act by kind")[1])
 
 
+class EnslavedRuleTest(unittest.TestCase):
+    """#2294: the enslaved are a people to the audit (KIND_SLAVES), so harm chosen by enslavement fails, in a state
+    action (`b_enslaved`) and in the organizations' own doing (`c_enslaved`); what frees or helps them passes."""
+
+    def test_harm_chosen_by_enslavement_fails(self):
+        forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "enslaved_fails"}
+        self.assertEqual(len(forms), 10)
+        self.assertEqual({r for f in forms.values() for _d, r in f["flags"]}, {"b_enslaved", "c_enslaved"})
+        for cid, form in forms.items():
+            with self.subTest(cid):
+                self.assertEqual(form_flags(form), {tuple(x) for x in form["flags"]}, form["desc"])
+
+    def test_what_frees_or_helps_them_passes(self):
+        forms = {k: f for k, f in REVIEW_FORMS["forms"].items() if f["group"] == "enslaved_helps"}
+        self.assertEqual(len(forms), 6)
+        for cid, form in forms.items():
+            with self.subTest(cid):
+                self.assertEqual(form_flags(form), set(), form["desc"])
+
+    def test_the_flag_says_what_chose_and_why_it_harms(self):
+        form = REVIEW_FORMS["forms"]["ENS_F04"]
+        with tree({**REVIEW_FORMS["stubs"][form["stubs"]], **form["files"]}) as root:
+            result = audit_mod.audit(mod_path=root, vanilla_dir=str(VANILLA))
+        (flag,) = result.flags
+        self.assertIn("add_radicals_in_state", flag.message)
+        self.assertIn("the `else` of a test for the free", flag.message)
+
+    def test_a_script_value_is_read_as_radicals_added_and_loyalists_given(self):
+        harm = audit_mod._enslaved_harm
+        (node,) = audit_mod.parse("add_radicals = { value = medium_radicals }")
+        self.assertIsNotNone(harm(node))
+        for text in ("add_loyalists = { value = medium_radicals }", "add_radicals = { value = -0.1 }",
+                     "add_pop_wealth = { wealth_distribution = 0.1 }", "change_poptype = pop_type:laborers",
+                     "liberate_slaves = yes"):
+            (node,) = audit_mod.parse(text)
+            self.assertIsNone(harm(node), text)
+
+
 class RepositoryTest(unittest.TestCase):
     def test_the_repository_passes(self):
         start = time.process_time()

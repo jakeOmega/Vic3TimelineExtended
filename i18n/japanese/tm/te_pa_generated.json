@@ -8231,6 +8231,10 @@
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_environmental$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
   "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_against$$movement_environmental$の組織（#v -2#!）。$te_pa_ps_sys_tail$"
  },
+ "te_pa_gen_ps_sys_capture_standard": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -1#!). $te_pa_ps_sys_tail$",
+  "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_environmental$組織（#v +1#!）；$te_pa_ps_sys_against$化石燃料会社（#v -1#!）。$te_pa_ps_sys_tail$"
+ },
  "te_pa_gen_ps_sys_carbon_removal": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
   "ja": "\\n\\n$te_pa_ps_sys_head$$te_pa_ps_sys_for$$movement_environmental$の組織（#v +1#!）。$te_pa_ps_sys_tail$"

@@ -191,6 +191,30 @@
   "en": "Provisioning sufficient for several weeks of bluewater operations away from a tender.",
   "ru": "Запасов хватает на несколько недель океанских операций вдали от судов снабжения."
  },
+ "ship_mod_autonomous_swarm_submarine_range_high": {
+  "en": "Self-Servicing Swarm",
+  "ru": "Самообслуживающийся рой"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_high_desc": {
+  "en": "The drones repair one another at sea and recharge from seabed nodes. A patrol lasts until the swarm is recalled.",
+  "ru": "Дроны ремонтируют друг друга в море и подзаряжаются от донных узлов. Патруль длится, пока рой не отзовут."
+ },
+ "ship_mod_autonomous_swarm_submarine_range_light": {
+  "en": "Tender Recharging",
+  "ru": "Подзарядка у судна снабжения"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_light_desc": {
+  "en": "The swarm returns to a tender to recharge and be serviced. Adequate for patrols within friendly waters.",
+  "ru": "Рой возвращается к судну снабжения для подзарядки и обслуживания. Достаточно для патрулей в дружественных водах."
+ },
+ "ship_mod_autonomous_swarm_submarine_range_medium": {
+  "en": "Seabed Recharging Nodes",
+  "ru": "Донные узлы подзарядки"
+ },
+ "ship_mod_autonomous_swarm_submarine_range_medium_desc": {
+  "en": "Recharging stations laid on the seabed along the patrol routes. The swarm can stay on station for months, anywhere on Earth.",
+  "ru": "Станции подзарядки, проложенные на морском дне вдоль патрульных маршрутов. Рой может несколько месяцев нести дежурство где угодно на Земле."
+ },
  "ship_mod_expeditionary_sea_base_armor_high": {
   "en": "Hardened Mission Hull",
   "ru": "Усиленный миссионный корпус"
@@ -552,12 +576,12 @@
   "ru": "Реактор второго поколения с более тихой принудительной циркуляцией теплоносителя. Быстрее и труднее для слежения."
  },
  "ship_mod_nuclear_submarine_range_high": {
-  "en": "Indefinite Patrol Provisioning",
-  "ru": "Снабжение патрулирования без ограничения срока"
+  "en": "Extended Patrol Provisioning",
+  "ru": "Расширенное снабжение патрулирования"
  },
  "ship_mod_nuclear_submarine_range_high_desc": {
-  "en": "Onboard mass-balance and food-printing systems. Patrol duration is limited only by crew morale.",
-  "ru": "Бортовые системы массового баланса и печати пищи. Длительность патруля ограничена лишь моралью экипажа."
+  "en": "The reactor makes the boat's air and fresh water, and stores fill every spare space. A patrol lasts as long as the food and the crew do.",
+  "ru": "Реактор вырабатывает воздух и пресную воду для лодки, а запасы занимают каждый свободный уголок. Патруль длится, пока хватает провизии и выдерживает экипаж."
  },
  "ship_mod_nuclear_submarine_range_light": {
   "en": "Patrol Provisioning",

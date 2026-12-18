@@ -197,7 +197,12 @@ per_state = {state id: [population, workforce, peasants, unemployed, building le
 - `gdp_yearly` is the mean of each calendar year's weekly GDP samples of each point's owner. Each sample is taken
   from the first point at or after it, so from the country that held the set at the next save. Samples are
   placed by date: a trend ring's index counts weeks since its own country was created, so a revolution winner's
-  starts at 0. Years no owner's ring covers are missing: GBR 1868–1898, CHI 1868–1909 and 1977.
+  starts at 0. Years no owner's ring covers are missing: GBR 1868–1898, CHI 1868–1909 and 1977. That is
+  1.14.5. The reader takes 1.15 saves too (#2361), but 1.15 keeps a weekly ring for the player alone and
+  rebuilds it at every load from a stale monthly history, and samples every other country about once every 41
+  days: a 1.15 dataset's `gdp_yearly` covers the player only for the weeks of each save's own session and dates
+  other owners' older samples roughly (`econ_save_series.py`'s docstring has the evidence). Take a 1.15 year's
+  GDP from the points' own `gdp`.
 - `world` sums `gdp` and `population` over every country block of the save, including blocks that hold no
   states: a civil war splits a nation's pops between two blocks (below), and each pop is counted once. In 1867
   that sum is 1,345,278,747 people, against 1,345,356,411 from a scan of every pop.

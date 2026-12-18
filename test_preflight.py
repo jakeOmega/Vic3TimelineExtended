@@ -62,6 +62,14 @@ class SelectionTests(unittest.TestCase):
                          ["test_query.py", "test_server_routes.py", "test_server_split.py"])
         self.assertEqual(tests_run(["paths.py"]), ["test_paths.py"])
 
+    def test_a_run_beside_the_game_caps_itself(self):
+        import game_running
+        cap = game_running.workers_beside_game()
+        self.assertEqual(preflight.jobs_beside_game(None, False, running=lambda: True), cap)
+        self.assertIsNone(preflight.jobs_beside_game(None, False, running=lambda: False))
+        self.assertEqual(preflight.jobs_beside_game(32, False, running=lambda: True), 32, "--jobs wins")
+        self.assertIsNone(preflight.jobs_beside_game(None, True, running=lambda: True), "never in CI")
+
     def test_jobs_caps_the_test_workers_and_the_audits(self):
         # #1803: several preflights on one machine each ran one pytest worker per CPU.
         def argv_of(check, jobs):

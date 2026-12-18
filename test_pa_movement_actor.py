@@ -916,24 +916,5 @@ class MovementGuiTest(unittest.TestCase):
                 budget.fits(key, width, font, number)
 
 
-class PlaytestTest(unittest.TestCase):
-    def test_the_slices_in_game_checks_are_listed(self):
-        source = text(PLAYTEST)
-        for item, words in ((432, "TE_EQ te_pa_funds_year"), (433, "pa6s1_ma"), (434, "pops total income"),
-                            (435, "pa6s2_read"), (436, "attach_raw"), (437, "on_firms=2"), (438, "te_pa_ma_rows"),
-                            # S3: the lines' kind, the section, the window, the ledger, the firms unchanged, the read
-                            (439, "akind=2"), (440, "Movements"), (441, "Voice:"), (442, "A disbanded movement"),
-                            (443, "firms are unchanged"), (444, "GetCompany.IsValid"),
-                            # S4: the soak, the firms against the last run, the hooks, attach, suspend and re-attach,
-                            # the planted year off, main afterwards, real disbanding, the capped section
-                            (445, "fixture --until 1900"), (446, "extract_1900.json"), (447, "ma_hooks_read"),
-                            (448, "mirror_match"), (449, "ma_mirror_round_trip"), (450, "attached_moved_12_off"),
-                            (451, "debug=2"), (452, "ma_revolution"), (453, "Show All")):
-            with self.subTest(item=item):
-                m = re.search(rf"^{item}\. (.*?)(?=^\d+\. |^### |\Z)", source, re.M | re.S)
-                self.assertIsNotNone(m, item)
-                self.assertIn(words, m.group(1))
-
-
 if __name__ == "__main__":
     unittest.main()

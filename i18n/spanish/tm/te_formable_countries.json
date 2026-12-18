@@ -331,6 +331,14 @@
   "en": "American Technate",
   "es": "Tecnato Americano"
  },
+ "dyn_c_arab_commonwealth": {
+  "en": "Arab Commonwealth",
+  "es": "Mancomunidad Árabe"
+ },
+ "dyn_c_arab_commonwealth_adj": {
+  "en": "Arab",
+  "es": "árabe"
+ },
  "dyn_c_associated_trusts_of_america": {
   "en": "Associated Trusts of America",
   "es": "Fideicomisos Asociados de América"
@@ -486,6 +494,22 @@
  "dyn_c_cosmic_soviet_union": {
   "en": "Cosmic Soviet Union",
   "es": "Unión Soviética Cósmica"
+ },
+ "dyn_c_crescent_adj": {
+  "en": "Crescent",
+  "es": "de la Media Luna"
+ },
+ "dyn_c_crescent_federation": {
+  "en": "Crescent Federation",
+  "es": "Federación de la Media Luna"
+ },
+ "dyn_c_crescent_league": {
+  "en": "Crescent League",
+  "es": "Liga de la Media Luna"
+ },
+ "dyn_c_crescent_socialist_union": {
+  "en": "Crescent Socialist Union",
+  "es": "Unión Socialista de la Media Luna"
  },
  "dyn_c_crown_of_saint_stephen": {
   "en": "Crown of Saint Stephen",
@@ -691,6 +715,10 @@
   "en": "Ottoman",
   "es": "otomano"
  },
+ "dyn_c_ottoman_commonwealth": {
+  "en": "Ottoman Commonwealth",
+  "es": "Mancomunidad Otomana"
+ },
  "dyn_c_pan_african_socialist_federation": {
   "en": "Pan-African Socialist Federation",
   "es": "Federación Socialista Panafricana"
@@ -718,6 +746,14 @@
  "dyn_c_peoples_republic_of_indonesia": {
   "en": "People's Republic of Indonesia",
   "es": "República Popular de Indonesia"
+ },
+ "dyn_c_persian_commonwealth": {
+  "en": "Persian Commonwealth",
+  "es": "Mancomunidad Persa"
+ },
+ "dyn_c_persian_commonwealth_adj": {
+  "en": "Persian",
+  "es": "persa"
  },
  "dyn_c_polish_lithuanian_commonwealth": {
   "en": "Polish-Lithuanian Commonwealth",
@@ -786,6 +822,14 @@
  "dyn_c_state_and_district_of_america": {
   "en": "State and District of America",
   "es": "Estado y Distrito de América"
+ },
+ "dyn_c_sublime_union": {
+  "en": "Sublime Union",
+  "es": "Unión de la Sublime Puerta"
+ },
+ "dyn_c_sublime_union_adj": {
+  "en": "Sublime",
+  "es": "de la Sublime Puerta"
  },
  "dyn_c_technocratic_republic_of_china": {
   "en": "Technocratic Republic of China",

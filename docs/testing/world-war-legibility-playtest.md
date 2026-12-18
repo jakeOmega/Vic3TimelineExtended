@@ -16,28 +16,6 @@ reads before the play is created.
 Combined Arms: a late save, or an early one with the technology given from the console. "Within a month" is the
 entry's next monthly pulse.
 
-## In-game checks
-
-1. **Tension breakdown.** Hover the figure on the entry's Ideological Tension line. Five lines, each with its figure
-   (an opposed great power among our rivals, the opposed great powers and their count, our camp, nuclear weapons, at
-   war), then the sum. The sum of the five equals the figure until it passes 100% or falls below 0%.
-2. **Camp line.** Below it, Our Ideology names the camp and whom it opposes. Hovering the camp's name shows the four
-   camps and their laws. As a Single-Party State with Command Economy and no Council Republic, the line reads
-   Authoritarian, "which no camp opposes".
-3. **The inactive page.** As that Authoritarian great power under Late Unlock, with the entry inactive, its activation
-   list has one line on opposition that names Authoritarian and says a one-party state is communist only with Council
-   Republic; its "democratic, communist and fascist camps" opens the camps hover. As a democracy facing a communist
-   great power, the line reads "A great power whose ideological camp opposes ours", ticked.
-4. **The Brink of War's list.** As a democracy with tension at 70% or more and a communist great power with the entry
-   that you have declared a rival, every line is ticked and the rival line names it (within a month of the rivalry).
-   End the rivalry: within a month the line is crossed and gives the count of opposed great powers. A rival without
-   Combined Arms reads as not in the entry yet. Answer The Brink of War with Stand Down: the ten-years line appears,
-   crossed. During a world war the list is gone for its two great powers and the clear line is crossed for the others.
-5. **Early Unlock.** With Trench Works and no Combined Arms, an Authoritarian great power's camp line reads "opposed to
-   democratic great powers while neither side has Combined Arms", and a democracy's names authoritarian ones too.
-6. **No raw keys and no stray text** in any of the lines above, in English and in a language that ships an English
-   copy.
-
 ## Self-checks
 
 | Line in `debug.log` | When | OK means | BROKEN means | Fallback |
