@@ -2541,6 +2541,19 @@ commonwealth_legacy_modifier = {
 	character_loyalty_add = 2
 }
 
+# Settler exodus (decolonization_events.23): the empire's people who stayed.
+decol_settlers_stay_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_pop_qualifications_mult = 0.05
+	country_tech_spread_mult = 0.05
+}
+
+decol_settlers_driven_out_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_pop_qualifications_mult = -0.05
+	country_tech_spread_mult = -0.05
+}
+
 assimilation_legacy_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_acceptance_state_religion_add = 5

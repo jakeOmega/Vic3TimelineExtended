@@ -1,0 +1,151 @@
+﻿# ============================================================================
+# SETTLER EXODUS (proposal "Decolonization 3", approved by the owner 2026-12-18)
+# ============================================================================
+# When a territory leaves an empire, a share of the empire's own people living
+# there go home, and arrive as radicals; the new country then decides what
+# becomes of those who stayed (decolonization_events.23). Numbers in
+# common/script_values/decol_settler_values.txt; the system's doc is
+# docs/systems/mod_systems/decolonization.md § Settler Exodus.
+#
+# Who counts as a settler: a pop in the new country's states whose culture is a
+# primary culture of the empire and not of the new country. Slaves never move
+# (move_partial_pop would free them).
+#
+# Where they go: the empire's capital state, the one destination every empire
+# has (a later migration lever may spread them by kin and jobs).
+#
+# The census (Demographics, te_demog_resettle_effects.txt) books each move at
+# both ends that hold a census, as a known move by Organized Colonization's
+# family profile (code 3 of demographics_params.RESETTLE_PROFILES, as the space
+# settlers' sr_emig_month books its source): the source state's te_dg_rs_out and
+# te_dg_rs_o_*, the capital's te_dg_rs_in and te_dg_rs_i_*. Each step takes the
+# move off its residual as a count, so the arrivals are not read as the
+# engine's own migration, and source and destination are paired the way a
+# later migration lever needs: one move, one profile, booked at each end.
+#
+# Callers: decol_path_legacy (a release, at decol_exodus_share_release),
+# decol_iw_aftermath_bloody (a lost war, at decol_exodus_share_war), and
+# decolonization_events.23's options (the new country's answer).
+# ============================================================================
+
+# Scope: the new country. scope:decolonized_new_country (this country) and
+# scope:decolonizing_parent (the empire it left) saved.
+# $SHARE$: a script value, the share of each settler pop that leaves now.
+# Leaves on the new country: decol_exodus_from (the empire), decol_exodus_left
+# (everyone who has left so far), decol_exodus_last (this call's), and
+# decol_exodus_stayed (those still here). On the empire: a notice per call that
+# moved anyone. Queues decolonization_events.23 once, a month on, when enough
+# stayed.
+decol_settler_exodus = {
+	set_local_variable = { name = decol_ex_share value = $SHARE$ }
+	set_local_variable = { name = decol_ex_moved value = 0 }
+	set_local_variable = { name = decol_ex_stayed value = 0 }
+	if = {
+		limit = {
+			exists = scope:decolonizing_parent
+			NOT = { this = scope:decolonizing_parent }
+			scope:decolonizing_parent = {
+				is_country_alive = yes
+				exists = capital
+			}
+		}
+		set_variable = { name = decol_exodus_from value = scope:decolonizing_parent }
+		scope:decolonizing_parent.capital = { save_scope_as = decol_ex_home }
+		every_scope_state = {
+			set_local_variable = { name = decol_ex_here value = 0 }
+			every_scope_pop = {
+				limit = {
+					culture = { is_primary_culture_of = scope:decolonizing_parent }
+					NOT = { culture = { is_primary_culture_of = scope:decolonized_new_country } }
+					NOT = { is_pop_type = slaves }
+				}
+				set_local_variable = { name = decol_ex_take value = decol_exodus_take }
+				if = {
+					limit = { local_var:decol_ex_take >= decol_exodus_min_take }
+					culture = { save_scope_as = decol_ex_culture }
+					move_partial_pop = {
+						state = scope:decol_ex_home
+						population = { value = local_var:decol_ex_take }
+					}
+					change_local_variable = { name = decol_ex_here add = local_var:decol_ex_take }
+					# About decol_exodus_radical_share of the arrivals turn radical: the
+					# fraction is of this culture's people at the capital, arrivals included.
+					scope:decol_ex_home = {
+						set_local_variable = { name = decol_ex_at_home value = 0 }
+						every_scope_pop = {
+							limit = { culture = scope:decol_ex_culture }
+							change_local_variable = { name = decol_ex_at_home add = total_size }
+						}
+						add_radicals_in_state = {
+							value = decol_exodus_radical_fraction
+							culture = scope:decol_ex_culture
+						}
+					}
+					clear_saved_scope = decol_ex_culture
+				}
+			}
+			# Those still here, counted after the moves.
+			every_scope_pop = {
+				limit = {
+					culture = { is_primary_culture_of = scope:decolonizing_parent }
+					NOT = { culture = { is_primary_culture_of = scope:decolonized_new_country } }
+				}
+				change_local_variable = { name = decol_ex_stayed add = total_size }
+			}
+			if = {
+				limit = { local_var:decol_ex_here > 0 }
+				change_local_variable = { name = decol_ex_moved add = local_var:decol_ex_here }
+				# The census, the source's side (see the header).
+				if = {
+					limit = {
+						te_demog_cohorts_run = yes
+						te_demog_has_census = yes
+					}
+					set_local_variable = { name = te_dg_rs_code value = 3 }
+					set_local_variable = { name = te_dg_rs_amt value = local_var:decol_ex_here }
+					set_local_variable = { name = te_dg_rs_lf value = 0 }
+					te_demog_rs_add = { SIDE = o }
+					te_demog_rs_total = { NAME = te_dg_rs_out }
+				}
+			}
+		}
+		set_variable = { name = decol_exodus_stayed value = local_var:decol_ex_stayed }
+		set_variable = { name = decol_exodus_last value = local_var:decol_ex_moved }
+		if = {
+			limit = { local_var:decol_ex_moved > 0 }
+			if = {
+				limit = { has_variable = decol_exodus_left }
+				change_variable = { name = decol_exodus_left add = local_var:decol_ex_moved }
+			}
+			else = {
+				set_variable = { name = decol_exodus_left value = local_var:decol_ex_moved }
+			}
+			# The census, the destination's side.
+			scope:decol_ex_home = {
+				if = {
+					limit = {
+						te_demog_cohorts_run = yes
+						te_demog_has_census = yes
+					}
+					set_local_variable = { name = te_dg_rs_code value = 3 }
+					set_local_variable = { name = te_dg_rs_amt value = local_var:decol_ex_moved }
+					set_local_variable = { name = te_dg_rs_lf value = 0 }
+					te_demog_rs_add = { SIDE = i }
+					te_demog_rs_total = { NAME = te_dg_rs_in }
+				}
+			}
+			# The empire hears who came home (its radicals are its own to answer).
+			scope:decolonizing_parent = { post_notification = decol_settler_exodus_notice }
+		}
+		# Those who stayed are the new country's question, once.
+		if = {
+			limit = {
+				NOT = { has_variable = decol_exodus_answered }
+				local_var:decol_ex_stayed >= decol_exodus_event_min_stayed
+			}
+			set_variable = decol_exodus_answered
+			trigger_event = { id = decolonization_events.23 days = 30 }
+		}
+		clear_saved_scope = decol_ex_home
+	}
+}

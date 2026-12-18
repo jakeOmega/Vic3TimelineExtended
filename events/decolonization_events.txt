@@ -3493,6 +3493,105 @@ decolonization_events.22 = {
 	}
 }
 
+# Event 23: Those Who Stayed. The new country decides what becomes of the
+# empire's people still living here (settler exodus, decol_settler_effects.txt).
+# Queued a month after independence by decol_settler_exodus, once, when at least
+# decol_exodus_event_min_stayed stayed; no trigger, since it is queued with a
+# delay. decol_exodus_from names the empire; it may be gone by then, and the
+# options that send more home then send no one.
+decolonization_events.23 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	title = decolonization_events.23.t
+	desc = decolonization_events.23.d
+	flavor = decolonization_events.23.f
+
+	duration = 3
+
+	immediate = {
+		save_scope_as = decolonized_new_country
+		var:decol_exodus_from ?= { save_scope_as = decolonizing_parent }
+	}
+
+	# Guarantee their place: they stay, with their skills and their land.
+	option = {
+		name = decolonization_events.23.a
+		default_option = yes
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_modifier = commonwealth_legacy_modifier }
+				add = 2
+			}
+		}
+		custom_tooltip = { text = decolonization_events.23.a_tt }
+		add_modifier = {
+			name = decol_settlers_stay_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = 1095 }
+		if = {
+			limit = {
+				exists = scope:decolonizing_parent
+				scope:decolonizing_parent = { is_country_alive = yes }
+			}
+			scope:decolonizing_parent = {
+				change_relations = { country = scope:decolonized_new_country value = 20 }
+			}
+		}
+	}
+
+	# Our land, our people: about half of those still here are pushed out.
+	option = {
+		name = decolonization_events.23.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { has_modifier = bloody_decolonization_legacy_modifier }
+				add = 3
+			}
+		}
+		custom_tooltip = {
+			text = decolonization_events.23.b_tt
+			decol_settler_exodus = { SHARE = decol_exodus_share_pushed }
+		}
+		add_modifier = {
+			name = decol_settlers_driven_out_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = 1095 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = 1095 }
+		if = {
+			limit = {
+				exists = scope:decolonizing_parent
+				scope:decolonizing_parent = { is_country_alive = yes }
+			}
+			scope:decolonizing_parent = {
+				change_relations = { country = scope:decolonized_new_country value = -25 }
+			}
+		}
+	}
+
+	# Let each choose: those who will not take our citizenship go.
+	option = {
+		name = decolonization_events.23.c
+		ai_chance = { base = 2 }
+		custom_tooltip = {
+			text = decolonization_events.23.c_tt
+			decol_settler_exodus = { SHARE = decol_exodus_share_choice }
+		}
+	}
+}
+
 # ============================================================================
 # DELAYED RELAYS (#1596)
 # A delayed trigger_event seems to drop its event when the event's trigger is
@@ -5760,6 +5859,7 @@ decolonization_events.73 = {
 		name = decolonization_events.73.a
 		default_option = yes
 		ai_chance = { base = 1 }
+		custom_tooltip = decol_settler_exodus_war_tt
 		add_modifier = {
 			name = decol_iw_lost_modifier
 			days = 1825
@@ -6103,6 +6203,7 @@ decolonization_events.76 = {
 		name = decolonization_events.76.a
 		default_option = yes
 		ai_chance = { base = 1 }
+		custom_tooltip = decol_settler_exodus_release_tt
 		# The general's mandate makes the peace at no cost to legitimacy (.75.c).
 		if = {
 			limit = { has_variable = decol_iw_general_mandate }
