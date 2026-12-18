@@ -260,7 +260,9 @@ They update each January; before the first January of a game, a line says when
 they arrive.
 
 Two pies close the overview. Our Share is your market's share of world
-emissions. Emissions Cut is how far your country's remaining industrial
+emissions. Shares are of what the emitting countries release, before any
+carbon capture, so they still rank the emitters once the world captures more
+than it emits. Emissions Cut is how far your country's remaining industrial
 emissions are cut, by its policies, the Ministry of the Environment and every
 other source together; hover it for how many of the twelve policies you run. The cut changes the moment a policy is adopted or repealed.
 

@@ -10361,12 +10361,26 @@ te_demog_cause_inputs_store = {
 }
 
 # THIS = a state: the drifted medicine at its targets (te_demog_seed; te_demog_medicine_drift for a state
-# without it: a census from before the Causes of Death plan).
+# without it: a census from before the Causes of Death plan). Each figure only where the state holds none
+# (#2282): the rule off across a pulse reseeds every state, and a snap to the targets would pay the toggle the
+# whole drift at once (demographics_model.seed keeps inp.medicine).
 te_demog_medicine_at_target = {
-	set_variable = { name = te_dg_acc value = te_demog_access_target }
-	set_variable = { name = te_dg_trt_inf value = te_demog_treatment_target_infection }
-	set_variable = { name = te_dg_trt_mat value = te_demog_treatment_target_maternal }
-	set_variable = { name = te_dg_trt_chr value = te_demog_treatment_target_chronic }
+	if = {
+		limit = { NOT = { has_variable = te_dg_acc } }
+		set_variable = { name = te_dg_acc value = te_demog_access_target }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_dg_trt_inf } }
+		set_variable = { name = te_dg_trt_inf value = te_demog_treatment_target_infection }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_dg_trt_mat } }
+		set_variable = { name = te_dg_trt_mat value = te_demog_treatment_target_maternal }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_dg_trt_chr } }
+		set_variable = { name = te_dg_trt_chr value = te_demog_treatment_target_chronic }
+	}
 	# #2234: public health at its target where the state holds none; a reseed keeps a held share, since the rule off
 	# across a pulse reseeds every state and a snap to the target would pay the toggle (demographics_model.seed)
 	if = {
