@@ -539,8 +539,10 @@ types te_pa_window_types
 				visible = "[Not( GetMetaPlayer.IsObserver )]"
 				direction = horizontal
 				spacing = 4
+				ignoreinvisible = yes
 
 				button = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' )]"
 					using = default_button_action
 					size = { 140 28 }
 					block "ord_follow" {}
@@ -555,15 +557,18 @@ types te_pa_window_types
 						using = te_pa_fontsize_row
 						text = "te_pa_ord_follow_btn"
 					}
-					te_pa_current_mark = {
-						visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ) )]"
-						blockoverride "mark_text" {
-							max_width = 132
-							text = "te_pa_ord_follow_btn"
-						}
+				}
+				te_pa_current_mark = {
+					blockoverride "mark_size" { size = { 140 28 } }
+					block "ord_follow" {}
+					visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ) )]"
+					blockoverride "mark_text" {
+						max_width = 132
+						text = "te_pa_ord_follow_btn"
 					}
 				}
 				button = {
+					visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' ) )]"
 					using = default_button_action
 					size = { 140 28 }
 					block "ord_exempt" {}
@@ -578,12 +583,14 @@ types te_pa_window_types
 						using = te_pa_fontsize_row
 						text = "te_pa_ord_exempt_btn"
 					}
-					te_pa_current_mark = {
-						visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' )]"
-						blockoverride "mark_text" {
-							max_width = 132
-							text = "te_pa_ord_exempt_btn"
-						}
+				}
+				te_pa_current_mark = {
+					blockoverride "mark_size" { size = { 140 28 } }
+					block "ord_exempt" {}
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ord_row_exempt'), '(CFixedPoint)0' )]"
+					blockoverride "mark_text" {
+						max_width = 132
+						text = "te_pa_ord_exempt_btn"
 					}
 				}
 			}
@@ -699,8 +706,10 @@ types te_pa_window_types
 					visible = "[Not( GetMetaPlayer.IsObserver )]"
 					direction = horizontal
 					spacing = 4
+					ignoreinvisible = yes
 
 					button = {
+						visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) )]"
 						using = default_button_action
 						size = { 92 28 }
 						datacontext = "[GetScriptedGui('te_pa_posture_favored_sgui')]"
@@ -716,15 +725,18 @@ types te_pa_window_types
 							using = te_pa_fontsize_row
 							text = "te_pa_posture_favored_btn"
 						}
-						te_pa_current_mark = {
-							visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
-							blockoverride "mark_text" {
-								max_width = 84
-								text = "te_pa_posture_favored_btn"
-							}
+					}
+					te_pa_current_mark = {
+						datacontext = "[GetScriptedGui('te_pa_posture_favored_sgui')]"
+						tooltip = "te_pa_posture_favored_btn_tt"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_favored_btn"
 						}
 					}
 					button = {
+						visible = "[Not( And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) ) )]"
 						using = default_button_action
 						size = { 92 28 }
 						datacontext = "[GetScriptedGui('te_pa_posture_tolerated_sgui')]"
@@ -740,15 +752,18 @@ types te_pa_window_types
 							using = te_pa_fontsize_row
 							text = "te_pa_posture_tolerated_btn"
 						}
-						te_pa_current_mark = {
-							visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
-							blockoverride "mark_text" {
-								max_width = 84
-								text = "te_pa_posture_tolerated_btn"
-							}
+					}
+					te_pa_current_mark = {
+						datacontext = "[GetScriptedGui('te_pa_posture_tolerated_sgui')]"
+						tooltip = "te_pa_posture_tolerated_btn_tt"
+						visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_tolerated_btn"
 						}
 					}
 					button = {
+						visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) )]"
 						using = default_button_action
 						size = { 92 28 }
 						datacontext = "[GetScriptedGui('te_pa_posture_restrained_sgui')]"
@@ -764,12 +779,14 @@ types te_pa_window_types
 							using = te_pa_fontsize_row
 							text = "te_pa_posture_restrained_btn"
 						}
-						te_pa_current_mark = {
-							visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
-							blockoverride "mark_text" {
-								max_width = 84
-								text = "te_pa_posture_restrained_btn"
-							}
+					}
+					te_pa_current_mark = {
+						datacontext = "[GetScriptedGui('te_pa_posture_restrained_sgui')]"
+						tooltip = "te_pa_posture_restrained_btn_tt"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_restrained_btn"
 						}
 					}
 				}

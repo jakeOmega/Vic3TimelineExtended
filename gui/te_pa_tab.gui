@@ -539,8 +539,10 @@ types te_pa_tab_types
 						visible = "[Not( GetMetaPlayer.IsObserver )]"
 						direction = horizontal
 						spacing = 4
+						ignoreinvisible = yes
 
 						te_pa_ord_button = {
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_off_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -548,15 +550,18 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_off"
 							}
-							te_pa_current_mark = {
-								visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' ) )]"
-								blockoverride "mark_text" {
-									max_width = 84
-									text = "te_pa_ord_btn_off"
-								}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_off_sgui')]"
+							tooltip = "te_pa_ord_suit_off_btn_tt"
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' ) )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_off"
 							}
 						}
 						te_pa_ord_button = {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_low') ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_low_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -564,15 +569,18 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_low"
 							}
-							te_pa_current_mark = {
-								visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_low') )]"
-								blockoverride "mark_text" {
-									max_width = 84
-									text = "te_pa_ord_btn_low"
-								}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_low_sgui')]"
+							tooltip = "te_pa_ord_suit_low_btn_tt"
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_low') )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_low"
 							}
 						}
 						te_pa_ord_button = {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_high') ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_high_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -580,12 +588,14 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_high"
 							}
-							te_pa_current_mark = {
-								visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_high') )]"
-								blockoverride "mark_text" {
-									max_width = 84
-									text = "te_pa_ord_btn_high"
-								}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_high_sgui')]"
+							tooltip = "te_pa_ord_suit_high_btn_tt"
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_high') )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_high"
 							}
 						}
 					}
@@ -613,8 +623,10 @@ types te_pa_tab_types
 						visible = "[Not( GetMetaPlayer.IsObserver )]"
 						direction = horizontal
 						spacing = 4
+						ignoreinvisible = yes
 
 						te_pa_ord_button = {
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_watch_off_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -622,15 +634,18 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_off"
 							}
-							te_pa_current_mark = {
-								visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ) )]"
-								blockoverride "mark_text" {
-									max_width = 84
-									text = "te_pa_ord_btn_off"
-								}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_watch_off_sgui')]"
+							tooltip = "te_pa_ord_watch_off_btn_tt"
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ) )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_off"
 							}
 						}
 						te_pa_ord_button = {
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_watch_on_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -638,12 +653,14 @@ types te_pa_tab_types
 							blockoverride "ord_text" {
 								text = "te_pa_ord_btn_on"
 							}
-							te_pa_current_mark = {
-								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' )]"
-								blockoverride "mark_text" {
-									max_width = 84
-									text = "te_pa_ord_btn_on"
-								}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_watch_on_sgui')]"
+							tooltip = "te_pa_ord_watch_on_btn_tt"
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_on"
 							}
 						}
 					}

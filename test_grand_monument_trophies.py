@@ -627,16 +627,16 @@ class StateCardViewTests(unittest.TestCase):
         self.assertNotIn("GetVariableSystem.Toggle", card, "the view is one of two values, not a fold")
         self.assertNotIn("collapsed", card)
         buttons = re.findall(
-            r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ enabled = "([^"]+)" '
+            r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ down = "([^"]+)" '
             r'onclick = "([^"]+)" \} blockoverride "tr_view_button_text" \{ text = "(\w+)" \} \}', card)
         self.assertEqual([(b[0], b[3]) for b in buttons],
                          [("gm_state_tr_view_full_tt", "gm_state_tr_view_full"),
                           ("gm_state_tr_view_short_tt", "gm_state_tr_view_short")])
-        # Full is the unset value; each button is off while its own view shows.
-        self.assertEqual(buttons[0][1:3], (f"[GetVariableSystem.Exists('{self.VIEW}')]",
+        # Full is the unset value; each button is drawn pressed while its own view shows.
+        self.assertEqual(buttons[0][1:3], (f"[Not( GetVariableSystem.Exists('{self.VIEW}') )]",
                                            f"[GetVariableSystem.Clear('{self.VIEW}')]"))
         for (_, enabled, onclick, _), view in zip(buttons[1:], ("short",)):
-            self.assertEqual(enabled, f"[Not(GetVariableSystem.HasValue('{self.VIEW}', '{view}'))]")
+            self.assertEqual(enabled, f"[GetVariableSystem.HasValue('{self.VIEW}', '{view}')]")
             self.assertEqual(onclick, f"[GetVariableSystem.Set('{self.VIEW}', '{view}')]")
 
     def test_each_view_shows_its_rows_and_collapsed_none(self):

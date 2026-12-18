@@ -1266,7 +1266,8 @@ class WindowTest(unittest.TestCase):
         bodies = "\n".join(t.body for t in self.types.values())
         sguis = re.findall(r"GetScriptedGui\('(\w+)'\)", bodies)
         for posture in POSTURES:
-            self.assertEqual(sguis.count(f"te_pa_posture_{posture}_sgui"), 1, posture)
+            # the button, and its stand-in while the posture is in force (te_pa_current_mark, for its hover)
+            self.assertEqual(sguis.count(f"te_pa_posture_{posture}_sgui"), 2, posture)
         for shape in SHAPES:
             self.assertIn(f"te_pa_move_{shape}_sgui", sguis)
         picker = _read(os.path.join(REPO, "gui", "te_pa_grants_generated.gui"))
@@ -1846,8 +1847,8 @@ class WindowWidthTest(unittest.TestCase):
         row = _type_body(self.gui, "te_pa_ord_row")
         self.assertIn("size = { 192 28 }", row)
         self.assertIn("fontsize_min = 15", row)
-        self.assertEqual(row.count("size = { 140 28 }"), 2)
-        # each button's text and its "in force" mark's (te_pa_current_mark)
+        # each button, and the stand-in that shows in its place while its setting is in force (te_pa_current_mark)
+        self.assertEqual(row.count("size = { 140 28 }"), 4)
         self.assertEqual(row.count("max_width = 132"), 4)
         self.assertEqual(2 * 140 + 4, 284)
         for key in ("te_pa_ord_follow_btn", "te_pa_ord_exempt_btn"):
