@@ -7275,22 +7275,10 @@ pressed look on the charts' 1 / 5 / 20 year buttons and the Grand Monuments Full
 
 ## A firm's own lists (issue #2383; 2026-12-18)
 
-A firm's page and quarter now read lists the firm keeps, where they read its country's or the world's. Nothing a
-player sees should differ; each item is a check that nothing did. Item 1 rests on a GUI read no panel of the mod made
-before (`ScriptContainer.MakeScope.Var('te_pa_r_firm').GetList(...)`: a list read off a scope held in a variable); if
-a card's rows are missing, that read is the first suspect, and the fallback is the lists on the firm's row container.
+A firm's quarter and page now read lists the firm keeps, where they read the world's or its country's. One check,
+the one that would fail with nothing on screen or in the log (a card with no rows is plain to see, and is not listed):
 
-1. **The cards' rows.** Open the window on a firm with two or more of a kind (towns, foundations or laboratories) and
-   two or more concessions, on a save a quarter or more into this build. Each of the four cards lists a row for each
-   holding, as before: the same rows, figures and hovers, and none of another firm's. `error.log` and `debug.log`
-   hold no line naming `te_pa_rec_list`, `te_pa_ab_mine` or `GetList`.
-2. **An older save.** Load a save from before this build with concessions abroad. The Abroad section's two lists
-   read as they did at once (the first refresh reads the world's index); a quarter on, each firm's page's concessions
-   card lists its concessions (the card is empty until its country's first quarterly refresh), and each concession's
-   strength, Trouble and upkeep moved in that quarter as in any other.
-3. **A concession ends, another opens.** Follow a firm through an expulsion or an abandoned concession and a new
-   opening: the ended one leaves its card and the Abroad list within a quarter, the new one is on both at once (the
-   firm's row count) or at the next refresh (the rows), and its first quarter steps it (its strength rises from 10).
-4. **Frame rate and the pulse.** The window open on the country with the most firms (Byzantium in the 2020 save),
-   on the largest firm's page with every card expanded: no slower than before this build, and the monthly pulse over
-   a decade's run no longer (item 666).
+1. **A concession its firm's list missed would stop being stepped.** On a save a year or more into this build, open
+   the Abroad section's list of concessions abroad and take three, one of them opened since the build: each one's
+   `te_pa_c<N>_q` on its state (the month its firm last wrote it) is within the last three months. One that is older
+   while its firm still stands is missing from its firm's `te_pa_cn_states`.

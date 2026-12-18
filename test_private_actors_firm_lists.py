@@ -138,7 +138,7 @@ class OwnIndexTest(unittest.TestCase):
         self.assertEqual(names(world.firm.lists["te_pa_cn_states"]), ["S1", "S3", "S5"])
 
     def open_in(self, world, run, state, firm):
-        run.saved["te_pa_cn_state"] = world.land[state]
+        run.saved["te_pa_cn_list_state"] = world.land[state]
         run.run("te_pa_cn_list_add = yes", firm)
 
     def test_an_opening_starts_the_list_and_adds_to_it(self):
@@ -244,7 +244,7 @@ class WalksTest(unittest.TestCase):
         self.assertNotIn("te_pa_cn_n", world.firm.vars)
         world.slot("S6", 2, world.firm)
         del world.firm.vars["te_pa_cn_n"]                           # as te_pa_cn_open finds it, before its count rises
-        run.saved["te_pa_cn_state"] = world.land["S6"]
+        run.saved["te_pa_cn_list_state"] = world.land["S6"]
         run.run("te_pa_cn_list_add = yes", world.firm)
         self.assertEqual(names(world.firm.lists["te_pa_cn_states"]), ["S6"])
 

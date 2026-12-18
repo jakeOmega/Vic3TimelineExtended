@@ -289,6 +289,7 @@ te_pa_cn_open = {
 		limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_concession_states target = this } } }
 		add_to_global_variable_list = { name = te_pa_concession_states target = this }
 	}
+	save_scope_as = te_pa_cn_list_state
 	scope:te_pa_cn_firm = {
 		te_pa_cn_list_add = yes
 		if = {
@@ -758,7 +759,8 @@ te_pa_cn_list_check = {
 	}
 }
 
-# Company scope, scope:te_pa_cn_state the state its concession just opened in (te_pa_cn_open, before its count rises).
+# Company scope, scope:te_pa_cn_list_state the state its concession just opened in (te_pa_cn_open, before its count
+# rises).
 # The state joins its own index: where the list is whole, and where the firm held none, which starts the list. A firm
 # that holds some and is not listed (a save from before the list) is left to its next quarter, which makes the list
 # from the world's index, this state with the others: a list started here would pass for whole without them (so too
@@ -774,14 +776,14 @@ te_pa_cn_list_add = {
 			clear_variable_list = te_pa_cn_states
 		}
 		set_variable = { name = te_pa_cn_listed value = 1 }
-		add_to_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_state }
+		add_to_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_list_state }
 	}
 	else_if = {
 		limit = {
 			te_pa_cn_is_listed = yes
-			NOT = { is_target_in_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_state } }
+			NOT = { is_target_in_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_list_state } }
 		}
-		add_to_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_state }
+		add_to_variable_list = { name = te_pa_cn_states target = scope:te_pa_cn_list_state }
 	}
 }
 

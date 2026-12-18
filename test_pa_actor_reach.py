@@ -512,9 +512,6 @@ _FIRM_TURN = ("scope:te_pa_firm is the firm whose turn it is: te_pa_turn saves i
 _FIRM_SYNC = ("read only in te_pa_row_sync's firm branch (te_pa_is_ma = no, after the container's te_pa_is_ca = yes), "
               "where scope:te_pa_sync_firm is the firm; a movement actor's row is the else branch and a container "
               "actor's the first (te_pa_ca_row_copy), which read no move or pledge")
-_FIRM_PAGE = ("a firm page's concession card reads it (te_pa_card_cn, under the row of a firm on te_pa_rows); no type "
-              "that draws a movement actor or a container actor draws the card (MA_GUI_ROOTS, CA_GUI_ROOTS, "
-              "gui_company_reads)")
 KIND_ALLOW = {
     ("kind_compare", "te_pa_is_move_firm", "var:te_pa_move_firm = scope:te_pa_firm"): _FIRM_TURN,
     ("kind_compare", "te_pa_rv_candidate", "this = scope:te_pa_firm"): _FIRM_TURN,
@@ -523,8 +520,6 @@ KIND_ALLOW = {
     ("kind_compare", "te_pa_move_shown_months_value", "var:te_pa_move_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
     ("kind_compare", "te_pa_move_shown_ask_value", "var:te_pa_move_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
     ("kind_compare", "te_pa_pp_shown_value", "var:te_pa_pp_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
-    **{("kind_compare", f"te_pa_page_cn_{n}", "var:te_pa_ab_firm ?= root.var:te_pa_r_firm"): _FIRM_PAGE
-       for n in ("unsound", "expelled", "above", "unpaid", "no_basis", "rows")},
 }
 
 # The GUI types that draw a movement actor (the chassis S3, gui/te_pa_movement.gui): the tab's section (its rows, and
@@ -661,6 +656,9 @@ WALKS = {
     "te_pa_answer_law_refuse": {"every_company": ["S5"]},
     "te_pa_camp_resume": {"every_company": ["S5"]},
     "te_pa_cards_refresh": {"every_company": ["S5"]},
+    # issue #2383: the Abroad rows from the firms' own indexes of their concessions (abroad is the firm's own module)
+    "te_pa_ab_firms_listed": {"any_company": ["own"]},
+    "te_pa_ab_out_by_lists": {"every_company": ["own", "own"]},
     "te_pa_favor_resume": {"every_company": ["S5"]},
     "te_pa_fv_ai_quarter": {"any_company": ["S5", "S5", "S5"], "ordered_company": ["S5", "S5", "S5"]},
     "te_pa_fv_law_settled": {"every_company": ["S5", "S5"]},
