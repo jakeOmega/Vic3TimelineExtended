@@ -492,7 +492,7 @@ ch_world_events.20 = {
 		default_option = yes
 		custom_tooltip = ch_we_hosting_tt
 		custom_tooltip = {
-			text = ch_we_pull_p3_tt
+			text = ch_we_pull_by_p3_tt
 			change_variable = { name = ch_we_pull add = 3 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
@@ -505,7 +505,7 @@ ch_world_events.20 = {
 		default_option = yes
 		custom_tooltip = ch_we_hosting_tt
 		custom_tooltip = {
-			text = ch_we_pull_m3_tt
+			text = ch_we_pull_by_m3_tt
 			change_variable = { name = ch_we_pull subtract = 3 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
@@ -520,7 +520,7 @@ ch_world_events.20 = {
 		trigger = { var:ch_we_host_draw ?= 2 }
 		custom_tooltip = ch_we_hosting_tt
 		custom_tooltip = {
-			text = ch_we_pull_m1_tt
+			text = ch_we_pull_by_m1_tt
 			change_variable = { name = ch_we_pull subtract = 1 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
@@ -537,7 +537,7 @@ ch_world_events.20 = {
 		default_option = yes
 		custom_tooltip = ch_we_hosting_tt
 		custom_tooltip = {
-			text = ch_we_pull_p1_tt
+			text = ch_we_pull_by_p1_tt
 			change_variable = { name = ch_we_pull add = 1 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
@@ -553,7 +553,7 @@ ch_world_events.20 = {
 		trigger = { var:ch_we_host_draw ?= 3 }
 		custom_tooltip = ch_we_hosting_tt
 		custom_tooltip = {
-			text = ch_we_pull_m3_tt
+			text = ch_we_pull_by_m3_tt
 			change_variable = { name = ch_we_pull subtract = 3 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}

@@ -8,16 +8,19 @@
 ch_we_fair_building = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
 }
 
 ch_we_games_building = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
 }
 
 ch_we_cup_building = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
 }
 
 # On a host for the year of its event. ch_soft_power_income reads it too.

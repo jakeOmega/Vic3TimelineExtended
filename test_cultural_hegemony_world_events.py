@@ -187,13 +187,13 @@ class HostingTests(unittest.TestCase):
                 self.assertEqual(key, ("m" if int(by) < 0 else "p") + str(abs(int(by))))
                 self.assertIn(f"{abs(int(by))}#!", text[f"ch_we_spike_{key}_tt"])
                 self.assertIn("less" if int(by) < 0 else "more", text[f"ch_we_spike_{key}_tt"])
-        for op, n, key in re.findall(r"text = ch_we_pull_(?:\w+)_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}", read(EVENTS)) and \
-                re.findall(r"text = ch_we_pull_\w+_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}()", read(EVENTS)):
+        for op, n, key in re.findall(r"text = ch_we_pull_by_(?:\w+)_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}", read(EVENTS)) and \
+                re.findall(r"text = ch_we_pull_by_\w+_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}()", read(EVENTS)):
             self.assertIn(op, ("add", "subtract"))
-        for key, op, n in re.findall(r"text = ch_we_pull_(\w+)_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}", read(EVENTS)):
+        for key, op, n in re.findall(r"text = ch_we_pull_by_(\w+)_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}", read(EVENTS)):
             with self.subTest(pull=key):
                 self.assertEqual(key, ("p" if op == "add" else "m") + n)
-                self.assertIn(("+" if op == "add" else "-") + n, text[f"ch_we_pull_{key}_tt"])
+                self.assertIn(("+" if op == "add" else "-") + n, text[f"ch_we_pull_by_{key}_tt"])
 
     def test_every_visible_event_has_its_text(self):
         events = read(EVENTS)
