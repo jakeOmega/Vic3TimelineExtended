@@ -1024,8 +1024,9 @@ The figure then falls with literacy, child survival and city life, and family po
 year, so decrees, famine and other effects on births count in it; its tooltip
 lists them as births added on top of the census. The means to plan a family
 grow with literacy and with contraception: Vulcanization, Feminism, the
-Contraceptive Pill and Modern Pharmaceuticals each add some, in any order, and
-State-Sponsored Family Planning adds more, whoever can read. Their tooltips show
+Contraceptive Pill and Modern Pharmaceuticals each add some, in any order,
+spreading over decades after they are researched (about half in use after 17
+years), and State-Sponsored Family Planning adds more, whoever can read. Their tooltips show
 each line. Under Full, family limitation adds to them too: the share of couples
 who stop at the family size they want by older methods, which France starts with
 at 60%. It spreads from neighboring countries that practice it, grows under

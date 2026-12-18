@@ -478,6 +478,25 @@ te_demog_treatment_moving_maternal = {
 	}
 }
 
+# #2272: how far the contraception the census uses is from the technologies' figure, and 1 while that is more than
+# 0.01: the fertility hover's "spreading" note (te_demog_st_contra_moving).
+te_demog_contraception_gap = {
+	value = te_demog_contraception_target
+	subtract = te_demog_contraception
+}
+te_demog_contraception_moving = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_demog_contraception_gap > 0.01
+				te_demog_contraception_gap < -0.01
+			}
+		}
+		value = 1
+	}
+}
+
 # #2234: public health's factor at its target (the hover's arrow), how far the factor is from it, and 1 while that
 # is more than 0.01, as for medicine below.
 te_demog_f_infection_public_target = {
