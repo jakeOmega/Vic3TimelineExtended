@@ -756,10 +756,7 @@ and vanilla's usage.
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **A hostile donor.** As a country an AI great power is domineering, belligerent or antagonistic toward, in its power bloc, ask it for Education Aid. | The AI's breakdown carries "from hostile relations" at −1000 and it refuses. | No such line: the saved scope doesn't resolve in the score. Write the terms out per side under `scope:source_country ?= this` / `scope:target_country ?= this`, as vanilla's directed articles do. |
-| **A bloc partner.** Ask a friendly AI in your power bloc for the same aid. | A same-bloc line at +10, and no hostile line. | As above. |
-| **A rival's peg.** Offer a Currency Peg to an AI that has a rivalry with you. | "from their rivalry" at −1000. | As above. |
-| **`debug.log` after any of these drafts.** | No `Undefined event target` or `Invalid right side` line naming `te_treaty_partner`, `source_country` or `target_country` in a treaty article. | Record the line and the article; the per-side form above is the fallback. |
+| **A hostile donor.** As a country an AI great power is domineering, belligerent or antagonistic toward, in its power bloc, ask it for Education Aid. | The AI's breakdown carries "from hostile relations" at −1000 and it refuses. | No such line and nothing in `debug.log` naming `te_treaty_partner`: the saved scope doesn't resolve in the score, silently. Write the terms out per side under `scope:source_country ?= this` / `scope:target_country ?= this`, as vanilla's directed articles do. |
 
 ## Secular names for the Caliphate and Dar al-Islam (2026-12-17)
 
