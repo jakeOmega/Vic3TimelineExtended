@@ -232,32 +232,49 @@ country_fine_art_production = {
 		}
 	}
 	# Subtract this country's GDP-weighted slice of market fine_art imports.
-	subtract = {
-		value = 0
-		market = {
-			mg:fine_art = {
-				add = market_goods_imports
-			}
-		}
-		multiply = {
-			value = gdp
-			divide = {
-				value = 0
-				every_country = {
-					# `exists = market` guards decentralized/unrecognized/uncreated countries that
-					# `every_country` iterates over but lack a market scope. Without the guard the
-					# engine logs "Event target link 'market' returned an invalid object" per tick.
-					limit = {
-						exists = market
-						market = root.market
-					}
-					add = gdp
+	# A country with no market (decentralized, uncreated) imports nothing.
+	if = {
+		limit = { exists = market }
+		subtract = {
+			value = 0
+			market = {
+				mg:fine_art = {
+					add = market_goods_imports
 				}
-				min = 1
+			}
+			multiply = {
+				value = gdp
+				divide = ch_art_market_gdp
 			}
 		}
 	}
 	min = 0
+}
+
+# Country scope, with a market: the summed GDP of every country in this
+# country's market, at least 1. The divisor of the import correction above.
+#
+# The members are matched against `prev`, the country the value is read in (the
+# scope the iterator was entered from), never against `root`. A script value's
+# `root` is the root of the effect that reads it, and the census
+# (ch_yearly_global_update) reads cultural_pull_raw inside every_country and
+# ordered_country, where root is the one country whose pulse ran the census: a
+# `root.market` here divided every other country's imports by the GDP of the
+# caller's market. test_cultural_hegemony_art_scope.py keeps `root` out of both
+# values; the census reads it in game, once (TE_SELF_CHECK ch_art_market).
+ch_art_market_gdp = {
+	value = 0
+	every_country = {
+		# `exists = market` guards decentralized/unrecognized/uncreated countries that
+		# `every_country` iterates over but lack a market scope. Without the guard the
+		# engine logs "Event target link 'market' returned an invalid object" per tick.
+		limit = {
+			exists = market
+			market = prev.market
+		}
+		add = gdp
+	}
+	min = 1
 }
 
 # Art share of global production (0-100 scale)
