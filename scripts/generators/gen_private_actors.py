@@ -328,9 +328,10 @@ IG_UNKNOWN_KEY = "te_pa_ig_unknown"
 TECH_UNKNOWN_KEY = "te_pa_tech_unknown"
 BUILDING_UNKNOWN_KEY = "te_pa_building_unknown"
 MOVEMENT_UNKNOWN_KEY = "te_pa_mv_unknown"
-# A movement type whose own name reads script (vanilla's royalists, "[COUNTRY.GetCustom(...)] Movement", which no
+# A movement type whose own name reads script (as vanilla's royalists did, "[COUNTRY.GetCustom(...)] Movement", which no
 # container or modifier tooltip can resolve) is named by a generated key of its own, its short name and "Movement"
-# (movement_name_key; organize_loc files them by this prefix).
+# (movement_name_key; organize_loc files them by this prefix). None does while the mod's replace file makes the
+# royalists' type names plain (vanilla_known_bugs.md, "Vanilla bugs the mod fixes"); this stays for a new one.
 MOVEMENT_NAME_PREFIX = "te_pa_mvname_"
 STANCE_MIN, STANCE_MAX = -2, 2
 

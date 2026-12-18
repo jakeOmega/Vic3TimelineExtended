@@ -518,14 +518,31 @@ class MovementMoneyTest(unittest.TestCase):
             self.assertIn(f" te_pa_mvmoney_{movement}:0 \"$te_pa_mvmoney_word$: $", loc)
         self.assertNotIn("'", re.search(r'(?m)^ te_pa_mvmoney_word:0 "(.*)"$',
                                         text("localization/english/te_miscellaneous_l_english.yml")).group(1))
-        # vanilla's royalists are named by script ("[COUNTRY.GetCustom(...)] Movement"), which neither a modifier's
-        # tooltip nor a row's container resolves: they take a generated name, their short name and "Movement"
+        # vanilla's royalists were named by script ("[COUNTRY.GetCustom(...)] Movement"), which neither a modifier's
+        # tooltip nor a row's container resolves. The mod's replace file makes their type names plain
+        # (test_vanilla_royalist_movement_names.py), so they are named by their own keys and no fallback is written
         custom = text("common/customizable_localization/te_pa_gen_custom_loc.txt")
         for movement in ("movement_royalist_absolutist", "movement_royalist_constitutional"):
             with self.subTest(movement=movement):
-                self.assertIn(f"localization_key = te_pa_mvname_{movement}", custom)
-                self.assertNotIn(f"localization_key = {movement}\n", custom)
-                self.assertIn(f' te_pa_mvname_{movement}:0 "${movement}_short$ $te_pa_mv_word$"', loc)
+                self.assertIn(f"localization_key = {movement}\n", custom)
+        self.assertNotIn("te_pa_mvname_", custom + loc)
+
+    def test_a_movement_named_by_script_takes_a_generated_name(self):
+        """The fallback for a type whose own name reads script: its short name and "Movement", or the unknown name."""
+        from types import SimpleNamespace
+
+        sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+        import gen_private_actors as gen
+
+        names = {"movement_a": "[COUNTRY.GetName] Movement", "movement_a_short": "A",
+                 "movement_b": "B Movement", "movement_c": "[COUNTRY.GetName] Movement"}
+        plan = SimpleNamespace(movements=["movement_a", "movement_b", "movement_c"], loc=names.get)
+        self.assertEqual(gen.movement_name_key(plan, "movement_a"), "te_pa_mvname_movement_a")
+        self.assertEqual(gen.movement_name_key(plan, "movement_b"), "movement_b")
+        self.assertEqual(gen.movement_name_entries(plan), {
+            "te_pa_mvname_movement_a": '0 "$movement_a_short$ $te_pa_mv_word$"',
+            "te_pa_mvname_movement_c": '0 "$te_pa_mv_unknown$"',
+        })
 
     def test_one_signed_total_and_one_refresh_site(self):
         # every script file: scripted effects, on-actions, events, journal entries and the rest

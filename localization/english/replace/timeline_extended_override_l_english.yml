@@ -166,6 +166,18 @@
  # read "France started a war_goal_treaty_article_type_name Diplomatic Play" (Corporate Concessions, 2026-12-15).
  # Remove once vanilla defines the key (test_vanilla_treaty_article_play_name.py).
  war_goal_treaty_article_type_name:0 "Treaty Enforcement"
+ # VANILLA FIX: vanilla_known_bugs.md § "Vanilla bugs the mod fixes". Vanilla's two royalist movement types put a data
+ # call in their type names ("[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement"), and the engine draws a
+ # type's name as plain text, so wherever it names the type it printed the call: the header of an effect tooltip that
+ # enters the movement (an Absolutist organization's petition, te_pa_org.5, 2026-12-18) and vanilla's
+ # state_pop_support_movement_royalist_* modifiers. The type names are plain here, as vanilla's own list of the
+ # conservative movements words them; the movement's own name (_name, which the engine reads with COUNTRY) keeps the
+ # call, so Russia's is still the Tsarist Movement. Remove once vanilla's type names hold no data call
+ # (test_vanilla_royalist_movement_names.py).
+ movement_royalist_absolutist:0 "$movement_royalist_absolutist_short$ Movement"
+ movement_royalist_absolutist_name:0 "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement"
+ movement_royalist_constitutional:0 "$movement_royalist_constitutional_short$ Movement"
+ movement_royalist_constitutional_name:0 "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] Movement"
  # An enforce war goal's tooltip names the holder and the target but not the article's inputs, so a goal for one company
  # (Corporate Concessions, Seize Company, Disband Company, vanilla's Company Monopoly) didn't say which (2026-12-15). The
  # company line is added under vanilla's subheader, only for a goal holding an article with a company input.

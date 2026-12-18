@@ -14287,7 +14287,6 @@
  te_pa_mv_case_more_line:0 ", up to [GetPlayer.MakeScope.ScriptValue('te_pa_mv_case_more')|+0] if $te_pa_press_heavy_btn$ is kept until the verdict"
  te_pa_mv_mood_insurrectionary:0 "#N [Concept('concept_insurrection','$concept_insurrectionary|q$')]#!"
  te_pa_mv_unknown:0 "a movement"
- te_pa_mv_word:0 "Movement"
  te_pa_mvmoney_desc:0 "Money from the country's firms changes how strongly pops in every state are drawn to this movement. Money for it raises its support, money against it lowers it, and the two cancel. The more the firms give, the larger the change, up to a cap. The cap is lower against the movement than for it, since money buys a movement a hearing more easily than it talks pops out of one. The change fades over about three years once the money stops."
  te_pa_mvmoney_word:0 "Money from Firms"
  te_pa_nk_plot_line:0 "#R Could carry a loose-warhead plot#!"
