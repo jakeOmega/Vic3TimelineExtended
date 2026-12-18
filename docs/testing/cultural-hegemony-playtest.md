@@ -22,6 +22,8 @@ game can show. Strike a fixed item through with the commit that fixed it.
 |---|---|---|
 | `TE_SELF_CHECK OK ch_board_rows` | At the first recount with a leader, the board store (`ch_board_store`) holds the leader's row and its capital. | — |
 | `TE_SELF_CHECK BROKEN ch_board_rows` | A leader with a capital is ranked, but the store lists no row for it, so the table draws nothing. | Restore the ten fixed rows of before (`ch_board_row_sgui` and `ch_board_row_N`, in git history before CH-2) and keep the head; or write the rows on each player's country instead of a parentless store, as `ch_leaders_display_write` writes the seats. |
+| `TE_SELF_CHECK OK ch_art_market` | At the first census with two markets of different GDP, `ch_art_market_gdp` read in a country of another market than the census caller's is that country's own market's GDP (`got` = `own`). The fine-art import correction divides by the right market. | — |
+| `TE_SELF_CHECK BROKEN ch_art_market` | It is not: `prev` in the value's `every_country` limit is not the country the value is read in. `got` = `caller` means it is the country that ran the census, as `root` was before 2026-12-18. | Compute the correction in the census instead: in the sweep, save the country (`save_temporary_scope_as`), sum its market's GDP into a country variable with an `every_country` matched on the saved scope, and have `country_fine_art_production` divide by that variable when it is set. |
 
 ## The Top Cultural Powers board (CH-2, CH-7)
 
@@ -75,3 +77,12 @@ The movement and its creation weight: `cultural_hegemony.md` § The Technocratic
 | **It disbands.** Enact Technocracy (or Algorithmic Governance) in a country with the movement. | The movement disbands within the engine's next movement update and does not reform while the law holds. | It lingers: `has_law_or_variant` did not match; use `has_law` on both laws. |
 | **The hegemon's push.** Under a technocratic leader with 15% or more of world culture, open a Technocratic Movement abroad. | Its activism shows the Technocratic model pressure (`ch_hegemon_model_pressure`), and the positivists or the transhumanists get it only where this movement is absent. | The push lands on the positivists while this movement exists: `ch_apply_hegemon_movement_pressure`'s Technocratic branch. |
 | **Hereditary Bureaucrats.** A country under Hereditary Bureaucrats with the movement. | Its activism has a line "Has Hereditary Bureaucrats", +0.1. | |
+
+## The fine-art import correction at the census (2026-12-18)
+
+`country_fine_art_production` takes a GDP-weighted slice of the market's fine art imports off a country's production. The slice's divisor used to be the GDP of the census caller's market for every country at the census.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The self-check.** Play past the first census (about six months) and search `debug.log` for `ch_art_market`. | `TE_SELF_CHECK OK ch_art_market`, with `got` equal to `own` and different from `caller`. No line yet: every market's GDP matched the caller's or there was one market; it tries again at each census. | `BROKEN`: take the fallback in the Self-checks table. |
+| **A small importer.** On a country in a small market that imports fine art and makes little (hover Art Production in the breakdown; `read "country_fine_art_production"` on it), compare the board row's hover at a census with the country's own panel the same day. | The same Art Production in both. Before, the census figure was the higher one when the caller's market was the larger (too little taken off), and lower when it was the smaller. | The two differ: read `ch_art_market_gdp` on that country from the console and from the census (`event te_debug_ch.1` rebuilds the board). |
