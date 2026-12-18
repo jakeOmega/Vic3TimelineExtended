@@ -117,7 +117,7 @@ that a rich country dominate what it chooses, and the second draft let scale lea
 largest economy and did worse: every country has six slots, the richest has the best fit in all six, so specialties
 widened its lead. Slots hold a country back only if what a slot can win is contested. So:
 
-- **Each specialty has a world prize** of 30 raw cultural pull (first guess), the same for all eighteen.
+- **Each specialty has a world prize**, the same for all eighteen: 3% of the world's raw pull before specialties (first guess). It was a fixed 30 here until the owner's save showed a leader at a raw score of 1,642 (2026-12-18); the worked figures below still use 30 as the prize. A cut is added after the Pull Multiplier, so the prize is worth the same to whoever wins it.
 - **Weight.** A country that slots a specialty has a weight in it, read at each cultural recount:
   `weight = scale × (0.5 + specialization) × establishment`.
   - *Scale* is the country's share of the world's output in the specialty's field, uncapped.
@@ -555,7 +555,14 @@ the first of them is used.
 **Status, 2026-12-18.** Slice 1 is built and not yet seen in game: art exports, the Audience, reach on the world
 leader's benchmark, the lingua franca. Its additions to the panel are hovers only (the Art row, the Pull Multiplier
 row, the Benchmark icon); Art stays one row with production and exports in its hover, since each row reads its
-value every frame and a second row would double the walk. Reach does not yet scale movement pressure.
+value every frame and a second row would double the walk. Reach does not yet scale movement pressure. The owner's
+save showed the Art hover and the Audience reading in game the same day.
+
+Slice 2 is built and not yet seen in game: the eighteen specialties, six slots, the prize as 3% of the world's raw
+pull, establishment, Fit and the modifiers, Foremost, the Signature, the AI's choices and the panel's Specialties
+section. Not built from § 11: the World Specialties list (each row's hover names the Foremost instead), and
+closed specialties are hidden rather than listed with what opens them. How it works and the play-test checks:
+`docs/systems/mod_systems/cultural_hegemony.md` § Specialties, `docs/testing/cultural-hegemony-playtest.md`.
 `docs/systems/mod_systems/cultural_hegemony.md` has the as-built detail.
 
 Each slice ships on its own and leaves the system working.

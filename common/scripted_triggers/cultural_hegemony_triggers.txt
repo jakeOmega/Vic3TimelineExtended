@@ -218,6 +218,10 @@ ch_possible_cultural_protectionism = {
 		text = CH_PROTECTIONISM_BLOCKED_BY_GLOBAL_MEDIA
 		NOT = { ch_active_global_media_campaign = yes }
 	}
+	custom_tooltip = {
+		text = ch_sp_no_signature_tt
+		NOT = { has_variable = ch_signature }
+	}
 }
 
 ch_possible_disable_cultural_protectionism = {

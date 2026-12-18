@@ -91,3 +91,21 @@ been seen in game, and it has no self-check line yet.
 | **The lingua franca.** Let ten years pass under one leader, then read `ch_lf_progress` (the Lingua Franca concept's figures; the Benchmark hover's reach rises with it). | About 10 points, +0.1 reach for that leader everywhere. | |
 | **Who leads.** In an observer game to 1936, note the leader's share and how many countries hold 10% or more, against a game from before this change. | The spec's § 12 targets: usually under 30%, three or more countries at 10%. | Tune the two art weights and the Audience's size first. |
 
+## Specialties (2026-12-18)
+
+Slice 2 of the same spec. Built offline; none of it has been seen in game, and it has no self-check line yet. Force a
+recount with `event te_debug_ch.1`, option F.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The section draws.** With the Ministry of Culture, open the Cultural Hegemony tab. | A Specialties section under Cultural Programs: a slots line, "Our Specialties" (empty at first) and "On Offer" with a "Would win" figure and a Choose button on each row. Without the Ministry, one line saying it is needed. | No rows on offer after a recount: `ch_sp_<k>_state` reads 0, so `ch_sp_<k>_would` was never set; check the census ran (`ch_sp_prize` in the slots line above 0). |
+| **Field figures read.** Hover each row on offer as a large industrial country. | "Our scale" above 0% for Art, Cuisine, Science, Finance, Commerce, Fashion, Industry, Martial, Prosperity, Sport, Language and Tourism. | A scale of 0% where the country plainly has the buildings or goods: that field's value (`ch_sp_<k>_field`) reads 0; `every_scope_building`'s `level` and `sg:<good>`'s `state_goods_production` are the two idioms used. |
+| **Choosing.** Choose a specialty, force a recount twice. | It moves to "Our Specialties" at once with "Wins 0.0"; after each recount the figure rises as establishment gains 10 points; the Specialties row in Where Our Pull Comes From and the raw score rise by the same amount; the country's modifiers list "Specialty: <name>". | |
+| **The prize's size.** Read the slots line in an early and a late save. | About 3% of the world total the Raw Score hover gives. | |
+| **Slots.** Research Film, Mass Media, Television. | The slots line's total rises by one each. | |
+| **Removing and re-choosing.** Remove a specialty after several recounts; choose it again two recounts later. | Its establishment in the hover has fallen by about 7 points, not to zero. | |
+| **The Signature.** As a country under 2% share with two specialties, hover a row's Signature button, then press it. | The hover compares what the specialties win now with what the Signature would; a red line if it is less. Pressed: the other specialty leaves, the row reads "Signature" with an End button, Choose and Cultural Protectionism are grayed out with the reason. | |
+| **Repeal.** Repeal the Ministry. | Every slot empties at the next monthly update. | |
+| **The AI.** In an observer game, ten years after the first Ministries, check several countries' tabs. | Slots filled, different countries holding different specialties, small countries with a Signature. | Everyone in the same few: the "would win" figure favors scale too much; raise the weight of specialization. |
+| **The leader's share.** Compare the leader's share before and after this slice in the same save. | Lower with specialties: the prizes it does not hold go to others. | Higher: the leader's six cuts outweigh the rest; lower `ch_sp_prize_share` or the slot count. |
+| **Cost of the census.** Watch for a hitch at a recount in a late save. | None noticeable. | Eighteen passes over the countries, some walking buildings: compute the field figures on a rotating subset each recount. |

@@ -112,6 +112,43 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 - **Law cleanup:** If `law_ministry_of_culture` is removed, the JE monthly pulse zeroes funding and removes **all five** programmes' variables, so their declared modifiers come off, International Cultural Outreach and its cost included. The funding pair's own gate reads the law, so it goes on the entry's next update, a few days after the repeal. Outreach was missing from that list until this was fixed, so an outreach programme begun under the Ministry kept paying out — and charging — for the rest of the game after a repeal.
 - **Player surface:** the twelve buttons are AI-only (`is_ai = yes`); a human acts through the widget, whose controls call the same `ch_possible_*` / `ch_effect_*` helpers. See `docs/systems/journal_entry_systems.md` → **Cultural Hegemony Widget** for the op tables and editing rules.
 
+### Specialties
+
+Slice 2 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-design.md` (§ 4), built 2026-12-18. Files: `common/script_values/ch_specialty_values.txt` (constants, field figures, slots, the values the panel reads), `common/scripted_effects/ch_specialty_effects.txt` (six parameterized effects), `common/scripted_triggers/ch_specialty_triggers.txt`, `common/static_modifiers/ch_specialty_modifiers.txt`, the `ch_specialty_sgui` scripted GUI and the panel's `te_ch_sec_specialties` section. `test_cultural_hegemony_specialties.py` holds every file to the eighteen keys.
+
+- **Slots** (`ch_slots_open`): one with the Ministry of Culture, one more each for Film, Mass Media (the Electric Telegraph under the early unlock), Television, Wireless Internet and Social Media. A slotted specialty is the country variable `ch_sp_<k>_on`.
+- **The prize.** Each specialty has one world prize of raw pull, `ch_sp_prize_share` (3%) of the world's raw pull before specialties, at least `ch_sp_prize_min` (`global_var:ch_sp_prize`, set at the census). It was a fixed 30 in the first draft; the owner's save had a leader at a raw score of 1,642, where 30 is nothing.
+- **The census** (`ch_sp_census_one = { K = <k> }`, called eighteen times from `ch_yearly_global_update` after the raw sweep). For each country where the specialty is open: scale = its field figure (`ch_sp_<k>_field`) over the world's; specialization = scale / its share of world GDP / 2, capped 0 to 1; weight = scale × (0.5 + specialization) × establishment; cut = prize × weight / max(total weight, `ch_sp_total_floor`); fit = weight / `ch_sp_fit_full_weight`, at most 1. Establishment (`ch_sp_<k>_est`) rises `ch_sp_est_step_up` a census while slotted and falls `ch_sp_est_step_down` while not, and is never reset. Only countries with the Ministry keep the per-specialty variables.
+- **Into the score.** `cultural_pull_from_specialties` sums the cuts of the slotted specialties and is added to `cultural_pull_raw` **after** the Pull Multiplier, so a prize is worth the same to whoever wins it. A cut counts from the census that awards it; the cached world total is one census behind, as for every other change.
+- **Modifiers.** `je_cultural_hegemony` declares each `ch_sp_<k>_modifier` at `ch_sp_<k>_fit_value` (the fit while slotted, else 0). Tune an effect in `ch_specialty_modifiers.txt`; nothing else changes. `cultural_hegemony_effect` gives half the tourism output and leverage it did, since Tourism, Cuisine and Finance now carry those.
+- **Foremost** (`global_var:ch_sp_<k>_first`): the largest weight among those that slot it. A title only.
+- **The Signature** (`ch_signature`, `ch_sp_<k>_sig`): every other slot empties; the specialty's scale counts as at least `ch_sp_sig_standin` (5% under a 2% cultural share, fading to 0 at 10%); its cut is multiplied by `ch_sp_sig_dependence` (0.5 + 0.5 × the leader's reach, capped at 1); the benchmark is ×`ch_sp_sig_benchmark_mult`; it and Cultural Protectionism exclude each other. Each country's `ch_sp_<k>_would` and `_sigwould` are what it would win slotted or as a Signature at full establishment; the panel's figures and warnings read them.
+- **Martial** doubles `cultural_pull_from_infamy` while slotted.
+- **Repeal.** `ch_shut_down_programmes` calls `ch_sp_clear = { ALL = yes }`: every slot empties, establishment stays and fades.
+- **The AI** (`ch_sp_ai_choose`, at the census): fills one free slot with the specialty that would win most, and under a 2% share declares its best as a Signature when that would win 1.5 times what its slots do.
+- **The player's controls**: `ch_specialty_sgui`, op = the specialty's code (1 to 18, the order below) × 10, plus 0 to slot, 1 to remove, 2 to declare the Signature; 999 ends the Signature.
+
+| Key | Name | Field figure | At full fit |
+|---|---|---|---|
+| `art` | Art | fine art made (the plain state sum; the art term's import correction reads root) | `country_prestige_mult` 0.05 |
+| `language` | Language | literate people, raised by the audience abroad | `state_assimilation_mult` 0.25 |
+| `cuisine` | Cuisine | wine, liquor, groceries, coffee and tea made | `goods_output_tourism_mult` 0.1 |
+| `tourism` | Tourism | tourism made, and the monuments visitors come for | `goods_output_tourism_mult` 0.2 |
+| `faith` | Faith | its people, where the state keeps a religion | `country_loyalists_from_legitimacy_mult` 0.15 |
+| `science` | Science | university levels, and five for each recent technology first | `country_tech_spread_mult` 0.15, `country_weekly_innovation_mult` 0.03 |
+| `finance` | Finance | financial district levels | `country_leverage_generation_mult` 0.15 |
+| `commerce` | Commerce | trade center levels | `country_improve_relations_speed_mult` 0.25 |
+| `fashion` | Fashion | luxury clothes, luxury furniture and porcelain made | `country_prestige_mult` 0.04 |
+| `industry` | Industry | tools, engines and automobiles made | `building_group_bg_manufacturing_throughput_add` 0.05 |
+| `martial` | Martial | army and navy power projection | `country_prestige_from_army_power_projection_mult` 0.15 |
+| `ideology` | Ideology | its cultural share, by how legitimate its government is | `country_legitimacy_base_add` 5 |
+| `prosperity` | Prosperity | its lead in standard of living over the world's average, by its people | `country_mass_migration_attraction_mult` 0.1 |
+| `sport` | Sport | its people, by their standard of living | `country_radicals_from_legitimacy_mult` -0.1 |
+| `cinema` | Cinema | arts academy levels, once it has Film | `country_mass_migration_attraction_mult` 0.05, `country_prestige_mult` 0.02 |
+| `music` | Music | services made, once it has Mass Media | `country_loyalists_from_legitimacy_mult` 0.05, `country_mass_migration_attraction_mult` 0.05 |
+| `digital` | Digital Culture | digital assets and digital access made, once it has Video Games | `country_influence_mult` 0.05 |
+| `space` | Space | its Space Race firsts | `country_prestige_mult` 0.04, `country_military_tech_research_speed_mult` 0.03, `country_society_tech_research_speed_mult` 0.03 |
+
 ### Notable Rules
 - **Activation gate:** JE shows once the rule is enabled, any country has `mass_media` (under the early unlock the Electric Telegraph), and the player has `romanticism`.
 - **Monument scoring:** `cultural_pull_from_monuments` now excludes `building_power_bloc_statue`, even though power bloc statues sit inside `bg_monuments`.

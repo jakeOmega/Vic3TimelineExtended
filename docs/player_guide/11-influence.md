@@ -118,9 +118,9 @@ grows in step with your share:
 | Effect | At 10% share | At 25% share |
 |---|---|---|
 | Mass migration attraction | +2.5% | +6% |
-| Tourism output | +10% | +25% |
+| Tourism output | +5% | +12.5% |
 | Loyalists from high legitimacy | +10% | +25% |
-| Power bloc leverage generation | +10% | +25% |
+| Power bloc leverage generation | +5% | +12.5% |
 | Diplomatic reputation | +1 | +2.5 |
 | Infamy decay | +10% | +25% |
 | Assimilation | +50% | +125% |
@@ -222,6 +222,66 @@ programs run until you end them. Cultural Institutes and Global Media Campaign
 need their influence available to start. Global Media Campaign and Cultural
 Protectionism exclude each other: while one runs, the other's button is grayed
 out.
+
+### Specialties
+
+With the Ministry of Culture Established law you choose what your country is
+known for. The Specialties section of the panel lists eighteen fields; you fill
+your slots from them. The Ministry opens one slot, and Film, Mass Media,
+Television, Wireless Internet and Social Media each open one more, for six.
+
+Each specialty has one world **Prize** of raw cultural pull, worth 3% of the
+world's raw pull before specialties. The countries that chose the specialty
+split it; a country that did not choose it wins none. Your cut grows with three
+things:
+
+- **Scale**: your share of the world's figure in that field.
+- **Specialization**: your scale beside your share of world GDP. A small
+  country that makes one thing well can outweigh a large one that makes a
+  little of everything.
+- **Establishment**: how long you have held the specialty. It rises 10 points
+  at each recount, so a new choice takes about five years to pay in full. Out
+  of its slot it fades at a third of that speed, and is kept if you choose the
+  specialty again.
+
+Cuts are added to your raw score after the Pull Multiplier, and change only at
+a recount. Each row shows what a chosen specialty wins, and what one on offer
+would win at full establishment; a specialty you have no scale in says so.
+
+Each chosen specialty also gives a modifier, scaled by your **Fit** in it, which
+is full when you hold a tenth of the world's scale, established and specialized
+to match. The largest holder of a specialty is its **Foremost**, a title only.
+
+| Specialty | What it counts | At full Fit |
+|---|---|---|
+| Art | Fine art made | +5% prestige |
+| Language | Literate people, more where the language is spoken abroad | +25% assimilation |
+| Cuisine | Wine, liquor, groceries, coffee and tea made | +10% tourism output |
+| Tourism | Tourism provided, and monuments | +20% tourism output |
+| Faith | Population. Needs a state that keeps a religion | +15% loyalists from legitimacy |
+| Science | Universities and recent technology firsts | +15% technology spread, +3% innovation |
+| Finance | Financial districts | +15% leverage generation |
+| Commerce | Trade centers | +25% improve-relations speed |
+| Fashion | Luxury clothes, luxury furniture and porcelain made | +4% prestige |
+| Industry | Tools, engines and automobiles made | +5% manufacturing throughput |
+| Martial | Army and navy power projection. Infamy costs twice the pull while chosen | +15% prestige from army power projection |
+| Ideology | Cultural share, weighed by legitimacy | +5 legitimacy |
+| Prosperity | Lead in standard of living over the world's average, across the population | +10% mass migration attraction |
+| Sport | Population, weighed by standard of living | −10% radicals from low legitimacy |
+| Cinema | Arts academies. Needs Film | +5% mass migration attraction, +2% prestige |
+| Music | Services provided. Needs Mass Media | +5% loyalists from legitimacy, +5% mass migration attraction |
+| Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence |
+| Space | Space Race firsts | +4% prestige, +3% military research speed, +3% society research speed |
+
+A small country can declare one chosen specialty its **Signature**. Every other
+specialty leaves its slot, and the Signature's scale counts as at least 5% of
+the world's while your cultural share is under 2%, fading to nothing at 10%.
+It travels on the leading power's channels: its cut is halved where the leader
+has no Reach into your country, the Foreign Cultural Benchmark lands 25%
+harder, and it cannot run beside Cultural Protectionism. The button's tooltip
+compares what the Signature would win with what your specialties win now.
+
+If you repeal the Ministry, every slot empties.
 
 ### Cultural hegemony events
 

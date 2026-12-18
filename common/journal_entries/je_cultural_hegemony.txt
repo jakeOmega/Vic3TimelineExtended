@@ -116,6 +116,116 @@ je_cultural_hegemony = {
 			}
 		}
 	}
+	# Specialties (ch_specialty_values.txt): each slotted specialty's modifier at
+	# the country's fit in it, from 0 to 1, as the last census counted it.
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_art_modifier
+		value = {
+			value = ch_sp_art_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_language_modifier
+		value = {
+			value = ch_sp_language_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_cuisine_modifier
+		value = {
+			value = ch_sp_cuisine_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_tourism_modifier
+		value = {
+			value = ch_sp_tourism_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_faith_modifier
+		value = {
+			value = ch_sp_faith_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_science_modifier
+		value = {
+			value = ch_sp_science_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_finance_modifier
+		value = {
+			value = ch_sp_finance_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_commerce_modifier
+		value = {
+			value = ch_sp_commerce_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_fashion_modifier
+		value = {
+			value = ch_sp_fashion_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_industry_modifier
+		value = {
+			value = ch_sp_industry_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_martial_modifier
+		value = {
+			value = ch_sp_martial_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_ideology_modifier
+		value = {
+			value = ch_sp_ideology_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_prosperity_modifier
+		value = {
+			value = ch_sp_prosperity_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_sport_modifier
+		value = {
+			value = ch_sp_sport_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_cinema_modifier
+		value = {
+			value = ch_sp_cinema_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_music_modifier
+		value = {
+			value = ch_sp_music_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_digital_modifier
+		value = {
+			value = ch_sp_digital_fit_value
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_sp_space_modifier
+		value = {
+			value = ch_sp_space_fit_value
+		}
+	}
 	# Programme funding: its pull per step and its weekly cost, one step's cost
 	# per step, while ch_program_funding_in_force (the Ministry of Culture and
 	# at least one step).

@@ -694,6 +694,12 @@ cultural_pull_from_modifiers = {
 cultural_pull_from_infamy = {
 	value = infamy
 	multiply = cultural_pull_infamy_factor
+	# Martial, while slotted: a reputation built on arms is hurt twice as much
+	# by infamy.
+	if = {
+		limit = { has_variable = ch_sp_martial_on }
+		multiply = 2
+	}
 	max = 0
 }
 
@@ -735,6 +741,10 @@ cultural_pull_raw = {
 		add = modifier:country_cultural_pull_mult
 		add = ch_audience_mult
 	}
+	# Specialties: the cuts of the world prizes, added after the multiplier
+	# (ch_specialty_values.txt), so a prize is worth the same raw pull to
+	# whoever wins it.
+	add = cultural_pull_from_specialties
 	min = 0
 }
 
@@ -984,6 +994,11 @@ cultural_hegemony_benchmark_mult = {
 		multiply = ch_ideology_resistance_factor
 		# how hard the leader's culture lands here; never past the maximum
 		multiply = ch_reach_from_leader
+		# a Signature leans on the leader's channels
+		if = {
+			limit = { has_variable = ch_signature }
+			multiply = ch_sp_sig_benchmark_mult
+		}
 		max = cultural_hegemony_foreign_benchmark_max
 	}
 }
@@ -1030,9 +1045,9 @@ ch_bonus_strength_display = {
 # static modifier, and test_cultural_hegemony_layout.HegemonyBonusTest fails
 # when the two differ or a field has no unit, display value and hover line.
 ch_bonus_unit_country_mass_migration_attraction_mult = 0.0025
-ch_bonus_unit_goods_output_tourism_mult = 0.01
+ch_bonus_unit_goods_output_tourism_mult = 0.005
 ch_bonus_unit_country_loyalists_from_legitimacy_mult = 0.01
-ch_bonus_unit_country_leverage_generation_mult = 0.01
+ch_bonus_unit_country_leverage_generation_mult = 0.005
 ch_bonus_unit_country_diplomatic_reputation_add = 0.1
 ch_bonus_unit_country_infamy_decay_mult = 0.01
 ch_bonus_unit_state_assimilation_mult = 0.05
@@ -1119,6 +1134,13 @@ global_fine_art_production_display = {
 
 country_art_share_pct_display = {
 	value = country_art_share_pct
+	multiply = 10
+	round = yes
+	divide = 10
+}
+
+country_art_export_share_pct_display = {
+	value = country_art_export_share_pct
 	multiply = 10
 	round = yes
 	divide = 10

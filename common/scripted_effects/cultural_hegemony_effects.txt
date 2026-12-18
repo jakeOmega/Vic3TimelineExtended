@@ -944,7 +944,12 @@ ch_yearly_global_update = {
 		# pull (ch_world_raw_live). Summed in a scratch global so the cached
 		# total changes once, after the sweep. Floored at 1, as it always was.
 		set_global_variable = { name = ch_census_raw_sum value = 0 }
+		# For the specialties' census below: the world's GDP, and the world's raw
+		# pull before specialties, which sets what each prize is worth.
+		set_global_variable = { name = ch_world_gdp value = 0 }
+		set_global_variable = { name = ch_census_base_sum value = 0 }
 		every_country = {
+			change_global_variable = { name = ch_world_gdp add = gdp }
 			# The audience first, since the raw pull below is multiplied by it: the share
 			# of the world's people, outside
 			# it, who live in countries whose primary culture shares its language (a shared
@@ -980,6 +985,50 @@ ch_yearly_global_update = {
 			remove_local_variable = ch_aud_sum
 			set_variable = { name = ch_raw_at_census value = cultural_pull_raw }
 			change_global_variable = { name = ch_census_raw_sum add = var:ch_raw_at_census }
+			change_global_variable = {
+				name = ch_census_base_sum
+				add = {
+					value = var:ch_raw_at_census
+					subtract = cultural_pull_from_specialties
+					min = 0
+				}
+			}
+		}
+		# Specialties (ch_specialty_effects.txt): each prize is ch_sp_prize_share of
+		# the world's raw pull before specialties, split among the countries that
+		# slot it. The cuts join each country's raw pull from here on, so the
+		# world total cached below is one census behind them, as it is behind
+		# every other change between censuses.
+		set_global_variable = {
+			name = ch_sp_prize
+			value = {
+				value = global_var:ch_census_base_sum
+				multiply = ch_sp_prize_share
+				min = ch_sp_prize_min
+			}
+		}
+		remove_global_variable = ch_census_base_sum
+		ch_sp_census_one = { K = art }
+		ch_sp_census_one = { K = language }
+		ch_sp_census_one = { K = cuisine }
+		ch_sp_census_one = { K = tourism }
+		ch_sp_census_one = { K = faith }
+		ch_sp_census_one = { K = science }
+		ch_sp_census_one = { K = finance }
+		ch_sp_census_one = { K = commerce }
+		ch_sp_census_one = { K = fashion }
+		ch_sp_census_one = { K = industry }
+		ch_sp_census_one = { K = martial }
+		ch_sp_census_one = { K = ideology }
+		ch_sp_census_one = { K = prosperity }
+		ch_sp_census_one = { K = sport }
+		ch_sp_census_one = { K = cinema }
+		ch_sp_census_one = { K = music }
+		ch_sp_census_one = { K = digital }
+		ch_sp_census_one = { K = space }
+		every_country = {
+			limit = { is_ai = yes }
+			ch_sp_ai_choose = yes
 		}
 		set_global_variable = { name = ch_cached_global_raw value = global_var:ch_census_raw_sum }
 		remove_global_variable = ch_census_raw_sum
@@ -1738,6 +1787,8 @@ ch_shut_down_programmes = {
 	remove_variable = ch_global_media_campaign_on
 	remove_variable = ch_cultural_protectionism_on
 	remove_variable = ch_sponsor_orgs_on
+	# specialties: every slot empties; establishment stays and fades
+	ch_sp_clear = { ALL = yes }
 }
 
 # ---- MODEL-CHANGE EVENTS ----

@@ -264,7 +264,7 @@ class CulturalShareTests(unittest.TestCase):
     def test_reach_scales_the_benchmark_and_never_past_its_maximum(self):
         values = read(VALUES)
         benchmark = re.search(r"(?ms)^cultural_hegemony_benchmark_mult = \{.*?^\}", values).group(0)
-        self.assertRegex(benchmark, r"multiply = ch_reach_from_leader\n\t\tmax = cultural_hegemony_foreign_benchmark_max")
+        self.assertRegex(benchmark, r"(?s)multiply = ch_reach_from_leader\n.*?multiply = ch_sp_sig_benchmark_mult\n\t\t\}\n\t\tmax = cultural_hegemony_foreign_benchmark_max")
         reach = re.search(r"(?ms)^ch_reach_from_leader = \{.*?^\}", values).group(0)
         self.assertNotIn("root", reach.lower())
         for tie in ("language", "language_group", "heritage", "religion", "bloc", "subject", "protectionism"):

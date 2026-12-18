@@ -50,6 +50,10 @@ KEYS = {
     "ch_sponsor_orgs_cost": ("ch_active_sponsor_orgs", "ch_program_funding_cost_mult"),
 }
 KEYS.update({modifier: (f"ch_active_{prog}", "1") for prog, (modifier, _, _) in PROGRAMMES.items()})
+# The eighteen specialties, each at its fit (ch_sp_<k>_fit_value): test_cultural_hegemony_specialties.py.
+SPECIALTIES = ("art", "language", "cuisine", "tourism", "faith", "science", "finance", "commerce", "fashion", "industry",
+               "martial", "ideology", "prosperity", "sport", "cinema", "music", "digital", "space")
+KEYS.update({f"ch_sp_{k}_modifier": None for k in SPECIALTIES})
 
 WRAPPERS = ("ch_program_funding_level_value_for_je", "ch_program_funding_cost_mult_for_je",
             "ch_program_funding_total_cost_mult_for_je")
@@ -99,7 +103,7 @@ def _pulse():
 
 
 class DeclarationTests(unittest.TestCase):
-    def test_the_entry_declares_exactly_the_ten_once_each(self):
+    def test_the_entry_declares_exactly_these_once_each(self):
         declared = _declarations()
         self.assertEqual(set(declared), set(KEYS))
         for modifier, values in declared.items():
@@ -113,8 +117,9 @@ class DeclarationTests(unittest.TestCase):
                 value = _declarations()[modifier][0]
                 self.assertIsNone(value.value, "an inline value block")
                 if spec is None:
-                    self.assertEqual([(c.key, c.value) for c in value.children],
-                                     [("value", "cultural_hegemony_modifier_mult")])
+                    named = (modifier.replace("_modifier", "_fit_value") if modifier.startswith("ch_sp_")
+                             else "cultural_hegemony_modifier_mult")
+                    self.assertEqual([(c.key, c.value) for c in value.children], [("value", named)])
                     continue
                 gate, add = spec
                 self.assertEqual([(c.key, c.value) for c in value.children if c.key != "if"], [("value", "0")])
