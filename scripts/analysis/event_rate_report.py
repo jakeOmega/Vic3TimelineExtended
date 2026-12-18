@@ -1319,6 +1319,24 @@ def explain(a: Analysis, eid: str) -> str:
     return "\n".join(lines)
 
 
+def uncapped(a: Analysis, side: str = "mod", scenario: str = "generic") -> list:
+    """The visible events of `side` that reach the always-on load with no
+    chance on some route and no cooldown the script shows:
+    (event id, file, state-driven rate, [what fires it])."""
+    out = []
+    res = a.always[scenario].event_out
+    for ev in sorted(_visible(a, side), key=lambda e: e.id):
+        r = res.get(ev.id)
+        if r is None or r[-1, 1] <= 0 or _capped(a, ev):
+            continue
+        sources = []
+        for node, emits in a.model.edges.items():
+            if any(e.kind == "event" and e.name == ev.id and not e.random for e in emits):
+                sources.append(":".join(node))
+        out.append((ev.id, ev.file, float(r[-1, 1]), sources))
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--vanilla", help="the game's `game/` folder")
@@ -1327,6 +1345,8 @@ def main(argv=None) -> int:
     ap.add_argument("--years", type=float, default=float(GAME_END - ERA_YEAR[0]),
                     help="campaign length, for fire_only_once events")
     ap.add_argument("--top", type=int, default=40, help="rows in each table")
+    ap.add_argument("--uncapped", action="store_true",
+                    help="list the mod's always-on events with no chance and no cooldown, tab-separated")
     ap.add_argument("--event", action="append", default=[], help="explain one event's routes and rate")
     args = ap.parse_args(argv)
     mod = args.mod or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -1341,6 +1361,10 @@ def main(argv=None) -> int:
     if args.event:
         for eid in args.event:
             print(explain(a, eid))
+        return 0
+    if args.uncapped:
+        for eid, file, rate, sources in uncapped(a):
+            print(f"{eid}\t{file}\t{rate:.2f}\t{' '.join(sources)}")
         return 0
     text = render(a, args.years, args.top)
     if args.out:

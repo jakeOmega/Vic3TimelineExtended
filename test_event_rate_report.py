@@ -147,6 +147,11 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(self.a.reach_class["a.5"], "reactive")
         self.assertNotIn("te_debug_x.1", self.a.u.events)
 
+    def test_uncapped_lists_state_driven_events_without_a_cap(self):
+        self.assertEqual(R.uncapped(self.a, "mod"), [])
+        ids = [row[0] for row in R.uncapped(self.a, "vanilla")]
+        self.assertEqual(ids, ["a.6", "a.7"])   # a.4 has a cooldown, a.1 a chance
+
     def test_report_renders(self):
         text = R.render(self.a, 100.0, 10)
         self.assertIn("| `m` | 1 | 0.545 |", text)
