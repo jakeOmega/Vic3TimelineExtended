@@ -56,11 +56,12 @@ def string(text):
     return STR + struct.pack('<H', len(raw)) + raw
 
 
-def variable(name, value):
+def variable(name, value, days=None):
     """One entry of a country's variable block.
 
     value: a number (script value), ('country', id), 'flag', or 0 (saved with no value); and, worked out
     2026-10-19, 'flag:x' (a flag value), True (a bool) and ('container' | 'state' | 'character', id).
+    days: the days left on a timed variable, saved as 0x0385 beside the name (#2742); None leaves the key out.
     """
     if value == 'flag':
         wrapper = tok(scp.KEY_KIND) + EQ + tok(0x0500)
@@ -80,6 +81,7 @@ def variable(name, value):
         )
     return (
         OPEN + tok(scp.KEY_NAME) + EQ + string(name)
+        + (tok(scp.KEY_DAYS_LEFT) + EQ + I32 + struct.pack('<i', days) if days is not None else b'')
         + tok(scp.KEY_DATA) + EQ + OPEN + wrapper + CLOSE + CLOSE
     )
 
@@ -98,23 +100,23 @@ def variable_list(name, kind, ids):
     return OPEN + tok(scp.KEY_LIST_NAME) + EQ + string(name) + items + tok(0x006D) + EQ + OPEN + I32 + struct.pack('<i', 1) + CLOSE + CLOSE
 
 
-def variable_block(variables=None, lists=None):
-    """A country's or a state's 0x0555 block, or nothing when it has neither."""
+def variable_block(variables=None, lists=None, days=None):
+    """A country's or a state's 0x0555 block, or nothing when it has neither. days: {name: days left}."""
     if not (variables or lists):
         return b''
     body = tok(scp.KEY_VARS) + EQ + OPEN
     if variables:
-        body += tok(scp.KEY_DATA) + EQ + OPEN + b''.join(variable(k, v) for k, v in variables.items()) + CLOSE
+        body += tok(scp.KEY_DATA) + EQ + OPEN + b''.join(variable(k, v, (days or {}).get(k)) for k, v in variables.items()) + CLOSE
     if lists:
         body += tok(scp.KEY_LIST) + EQ + OPEN + b''.join(variable_list(k, *v) for k, v in lists.items()) + CLOSE
     return body + CLOSE
 
 
-def country(cid, tag, flags=(), variables=None, modifiers=(), lists=None):
+def country(cid, tag, flags=(), variables=None, modifiers=(), lists=None, days=None):
     """lists: {name: (kind, [ids])}; they sit in the variable block beside the data, as in real saves."""
     body = b''.join(tok(f) + EQ + BOOL + bytes([1]) for f in flags)
     body += tok(scp.KEY_DEF) + EQ + string(tag)
-    body += variable_block(variables, lists)
+    body += variable_block(variables, lists, days)
     if modifiers:
         body += modifier_block(modifiers)
     return U32 + struct.pack('<I', cid) + EQ + OPEN + body + CLOSE
@@ -272,6 +274,59 @@ class DecodingTests(unittest.TestCase):
 
     def test_save_date(self):
         self.assertEqual(scp.save_date(self.path), '2003.11.18')
+
+
+class TimedVariableTests(unittest.TestCase):
+    """0x0385 beside a variable's name is its days left, 0 for one that never expires (inferred, #2742)."""
+
+    def setUp(self):
+        self.path = write_save([country(ORIGINAL, 'GBR', variables={
+            'colonial_empire_collapsed_recently': True, 'recently_decolonized': 'flag', 'te_untimed': 3,
+            'te_computed': 'flag'}, days={
+            'colonial_empire_collapsed_recently': 3000, 'recently_decolonized': 7300, 'te_untimed': 0,
+            'te_computed': 12})])
+        self.addCleanup(Path(self.path).unlink)
+
+    def test_days_left_decode(self):
+        rec = scp.Save(self.path, scp.Filters()).select()[ORIGINAL]
+        self.assertEqual(rec['timers'], {'colonial_empire_collapsed_recently': 3000, 'recently_decolonized': 7300,
+                                         'te_computed': 12}, 'a 0 is a variable that never expires')
+        self.assertEqual(rec['vars']['colonial_empire_collapsed_recently'], 'yes', 'the value still decodes')
+
+    def test_report_dates_the_start_from_the_duration(self):
+        durations = {'colonial_empire_collapsed_recently': 3650, 'recently_decolonized': 7300, 'te_computed': None}
+        out = io.StringIO()
+        with unittest.mock.patch.object(scp, 'timed_variable_durations', lambda: durations), redirect_stdout(out):
+            scp.report(self.path, scp.Filters())
+        text = out.getvalue()
+        start = scp.fmt_hours(hours(2003, 11, 18) - 650 * 24)
+        self.assertIn(f'colonial_empire_collapsed_recently = yes  (3000 days left of 3650, set ~{start})', text)
+        self.assertIn('recently_decolonized = flag  (7300 days left of 7300, set ~2003.11.18)', text)
+        self.assertIn('te_computed = flag  (12 days left)', text, 'no literal duration: days left alone')
+        self.assertIn('te_untimed = 3', text)
+        self.assertNotIn('te_untimed = 3 ', text)
+
+    def test_durations_from_the_mod_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'common' / 'scripted_effects').mkdir(parents=True)
+            (root / 'events').mkdir()
+            (root / 'common' / 'scripted_effects' / 'a.txt').write_text(
+                '\ufeffx = {\n\tset_variable = { name = te_a days = 7300 }\n\tset_variable = {\n\t\tname = te_b\n'
+                '\t\tvalue = yes\n\t\tyears = 10\n\t}\n\t# set_variable = { name = te_a days = 5 }\n}\n',
+                encoding='utf-8')
+            (root / 'events' / 'e.txt').write_text(
+                'set_variable = { name = te_c days = 30 }\nset_variable = { name = te_c days = 60 }\n'
+                'set_global_variable = { name = te_d months = 12 }\nset_variable = { name = te_e days = te_sv }\n'
+                'set_variable = { name = te_f value = 1 }\n', encoding='utf-8')
+            found = scp.timed_variable_durations(root)
+        self.assertEqual(found, {'te_a': 7300, 'te_b': 3650, 'te_c': None, 'te_d': 365, 'te_e': None},
+                         'a comment is not a site; two lengths or a script value give no duration')
+
+    def test_this_checkout(self):
+        found = scp.timed_variable_durations()
+        self.assertEqual(found.get('colonial_empire_collapsed_recently'), 3650)
+        self.assertEqual(found.get('recently_decolonized'), 7300)
 
 
 class VariableListTests(unittest.TestCase):

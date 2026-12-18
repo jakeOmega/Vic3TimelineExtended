@@ -84,6 +84,13 @@ ARTICLES = [  # id, type, treaty, source, target
     (16, "goods_transfer", 102, FRA, GER),
 ]
 TREATIES = [(100, GER, GBR), (101, GER, FRA), (102, GER, FRA), (103, GBR, CEY_B)]
+# The fields a 1.15.3 treaty adds (#2742): binding start, frozen by, withdrawn, enforced on, obligations owed and
+# effectuated. Treaty 100 saves its binding start at the 1.14.5 key, 0x6488.
+TREATY_STATE = {
+    100: {"binding": DATE - 24 * 20, "old_key": True},
+    101: {"binding": DATE - 24 * 25, "frozen": [FRA]},
+    103: {"withdrawn": [GBR], "enforced": CEY_B, "owed": [GBR], "effectuated": True},
+}
 TECHS = [  # country, researching, (tech, progress), acquired
     (GER, "tech_e2_b", ("tech_e2_b", 1234.5), ["tech_e1_a", "tech_e1_b", "tech_e2_a"]),
     (GBR, None, None, ["tech_e1_a", "tech_e1_b"]),
@@ -109,8 +116,21 @@ def binary_gamestate(buildings=BUILDINGS, date=DATE):
     # a record opening like a treaty (name block first) that is not one
     out.append(record(102, kv(0x001B, block(kv(0x0010, string("decoy")))), kv(0x0011, i32(3))))
     for tid, first, second in TREATIES:
+        st, extra = TREATY_STATE.get(tid, {}), []
+        if "binding" in st:
+            extra.append(kv(0x6488 if st.get("old_key") else 0x6791, i32(st["binding"])))
+        if "frozen" in st:
+            extra.append(kv(0x60D6, block(*(u32(c) for c in st["frozen"]))))
+        if "withdrawn" in st:
+            extra.append(kv(0x60D5, block(*(u32(c) for c in st["withdrawn"]))))
+        if "enforced" in st:
+            extra.append(kv(0x60E2, u32(st["enforced"])))
+        if "owed" in st:
+            extra.append(kv(0x60E3, block(*(u32(c) for c in st["owed"]))))
+        if "effectuated" in st:
+            extra.append(kv(0x62AB, BOOL + bytes([st["effectuated"]])))
         out.append(record(tid, kv(0x001B, block(kv(0x0010, string("treaty name")))), kv(0x32CF, u32(first)),
-                          kv(0x32D0, u32(second)), kv(0x60CB, i32(DATE - 24 * 30)), kv(0x60CA, i32(1825))))
+                          kv(0x32D0, u32(second)), kv(0x60CB, i32(DATE - 24 * 30)), kv(0x60CA, i32(1825)), *extra))
     # blocks that open like a technology record but are something else
     out.append(record(900, kv(0x2840, u32(GER)), kv(0x00E1, string("je_something"))))
     for n, (cid, researching, progress, acquired) in enumerate(TECHS):
@@ -163,7 +183,19 @@ def text_save(path, buildings=BUILDINGS, date=DATE):
     for tid, first, second in TREATIES:
         lines += [f"{tid}={{", "\tname={", "\t\tdynamic={", "\t\t\tdynamic_name=x", "\t\t}", "\t}",
                   f"\tfirst_country={first}", f"\tsecond_country={second}",
-                  f"\tentered_into_force_on={text_date(DATE - 24 * 30)}", "\tbinding_period=1825", "}"]
+                  f"\tentered_into_force_on={text_date(DATE - 24 * 30)}", "\tbinding_period=1825"]
+        st = TREATY_STATE.get(tid, {})
+        if "binding" in st:
+            lines.append(f"\tbinding_started_on={text_date(st['binding'])}")
+        for key, name in (("frozen", "frozen_by_countries"), ("withdrawn", "withdrawn_countries"),
+                          ("owed", "obligations_owed")):
+            if key in st:
+                lines.append(f"\t{name}={{ {' '.join(str(c) for c in st[key])} }}")
+        if "enforced" in st:
+            lines.append(f"\tenforced_on_country={st['enforced']}")
+        if "effectuated" in st:
+            lines.append(f"\tare_obligations_effectuated={'yes' if st['effectuated'] else 'no'}")
+        lines.append("}")
     lines += ["999=none", "\t}", "}", "technology={", "\tdatabase={"]
     for n, (cid, researching, progress, acquired) in enumerate(TECHS):
         lines += [f"{800 + n}={{", f"\tcountry={cid}"]
@@ -283,6 +315,32 @@ class WorldTests(unittest.TestCase):
         self.assertEqual({k: v["articles"] for k, v in holders.items()}, {"GER": 2, "GBR": 2, "FRA": 1, "CEY#5": 1})
         goods = {h["country"]: (h["as_source"], h["as_target"]) for h in r["holders"]["goods_transfer"]}
         self.assertEqual(goods, {"FRA": (2, 0), "GER": (0, 2)})
+
+    def test_treaty_status(self):
+        """#2742: the 1.15.3 keys, and the 1.14.5 binding start, read the same as a text save's names."""
+        r = self.same(swr.treaties_report, [], 10)
+        st = r["status"]
+        self.assertEqual((st["binding_started"], st["frozen"], st["withdrawn"], st["enforced"]), (2, 1, 1, 1))
+        self.assertEqual((st["obligations_owed"], st["obligations_effectuated"]), (1, 1))
+        self.assertEqual([(t["treaty"], t["frozen_by"], t["withdrawn"], t["enforced_on"]) for t in st["list"]],
+                         [(101, ["FRA"], [], None), (103, [], ["GBR"], "CEY#5")])
+
+    def test_treaty_fields_decode(self):
+        world = swr.World(self.binary)
+        try:
+            treaties = world.source.treaties({100, 101, 102, 103}, [])
+        finally:
+            world.close()
+        self.assertEqual(treaties[100]["binding_since"], DATE - 24 * 20, "the 1.14.5 key still reads")
+        self.assertEqual(treaties[101]["binding_since"], DATE - 24 * 25)
+        self.assertIsNone(treaties[102]["binding_since"])
+        self.assertEqual(treaties[103]["obligations_owed"], [GBR])
+        self.assertIs(treaties[103]["obligations_effectuated"], True)
+
+    def test_countries_in_reads_values_and_keys(self):
+        self.assertEqual(swr.countries_in([(None, 7), (None, 3), (None, NONE)]), [3, 7])
+        self.assertEqual(swr.countries_in([("12", "0"), ("0x60c9", 4)]), [12])
+        self.assertEqual(swr.countries_in(None), [])
 
     def test_techs(self):
         r = self.same(swr.techs_report, "tech_e1_b", 15)
