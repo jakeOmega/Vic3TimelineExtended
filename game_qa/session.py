@@ -304,6 +304,15 @@ MIN_TICK_SETTLE_S = 30.0
 MAX_TICK_SETTLE_S = 900.0               # a weekly tick ran 781 s under the script profiler (2026-11-22)
 PAUSE_RETRY_S = 5.0                     # the pause key refused not_foreground (a busy window): tried again this often
 WATCH_RESPAWNS = 3                      # a watch that failed while the game is proved alive is run again, this often
+STOP_NEXT = "python3 -m game_qa stop"
+# #2738 (2026-12-18, a 2009 save): after `advance` answered left_running the game ran on unpaused, and a `read`
+# typed then crashed it as #1963's date reads had (a console event meeting a running tick). So once left_running is
+# latched no verb types a command that runs script. Verbs that run none (`tag`, `press`, the profiler's and the
+# GUI preview's commands, `click`, `shot`) still work; `profile dump` was read between a late save's ticks so.
+LEFT_RUNNING_SCRIPT = ("an earlier verb may have left the game running unpaused, and a console command that runs "
+                       "script (an event, an event option, any `console` text) can crash the game when it meets a "
+                       "running tick (#1963, #2738): nothing was typed. Stop the session; `tag`, `press`, `click`, "
+                       "`shot` and the profiler's verbs still work until then")
 
 _RETRIED = ("refused", "game_left_up")  # a stop that ended so is run again by the next stop()
 # restore's refusals that waiting, or the game's end, can clear: only these leave `stop` worth running again. A
@@ -1832,7 +1841,7 @@ class Session:
         """One console command, with its reply. Any text that starts `event te_qa.1`, in any case and spacing and
         whatever follows, is refused: the read event would stop at the breakpoint with nobody to resume it (`read`
         is its verb)."""
-        self._require_game()
+        self._require_game(script=True)
         with self._step("console", text=text) as out:
             if " ".join(str(text).split()).lower().startswith(READ_COMMAND.lower()):
                 raise SessionError("use_read", "%r may run the read event, which stops at the debugger's "
@@ -1852,7 +1861,7 @@ class Session:
         `run_setup` looks once more before it would run it, so a slow reload costs a wait and not the setup.
         The debugger is attached again once the reload is seen, because a reload of the script may drop the
         read event's breakpoint (as entering the game does)."""
-        self._require_game()
+        self._require_game(script=True)
         with self._step("add_setup", name=name) as out:
             try:
                 event, revision = overlay.add_setup(self._overlay, name, body)
@@ -1969,7 +1978,7 @@ class Session:
         """Run a setup through its event; return its log lines between its start and done markers. A setup added
         with `add_setup` whose reload was never seen is looked for once more first, and refused
         (`setup_not_loaded`) while the game still runs the older file: its slot would log nothing."""
-        self._require_game()
+        self._require_game(script=True)
         with self._step("run_setup", name=name) as out:
             event = self._overlay.setup_events.get(name)
             if event is None:
@@ -2009,7 +2018,7 @@ class Session:
         return {"key": str(key).lower(), "scan": scan}
 
     def events(self) -> list[Pending]:
-        self._require_game()
+        self._require_game(script=True)
         with self._step("events") as out:
             pending = self._pending()
             out["pending"] = [asdict(p) for p in pending]
@@ -2040,7 +2049,7 @@ class Session:
 
         Each form must be answered `Selected option <index> of <event id>`, or the verb is not_selected. What
         that check does not guard: the pending list can change between the list and the select. The game is
-        paused and nothing is typed in between, but a pick under `left_running` has time passing, and
+        paused and nothing is typed in between (a pick is refused under `left_running`, #2738), but
         `Console.run` retypes once a command whose arrival it could not prove after making sure the console is
         open. And a select typed into a game frozen at a late debugger stop, or held by a reload, ends the verb
         with a console error (`entered` None) and can still run after the next resume, unchecked. By id, a
@@ -2048,7 +2057,7 @@ class Session:
         whatever is oldest by then (a follow-up event the first pick's option fired, say), and a refusal comes
         after that event has been answered: the check reports it, nothing undoes it. The answer names the event
         id, not the instance, so another instance of the same event would pass."""
-        self._require_game()
+        self._require_game(script=True)
         with self._step("pick", index=index, event=event) as out:
             pending, unread = self._pending_read()
             if event is None:
@@ -2124,7 +2133,7 @@ class Session:
         An error raised once the values are evaluated (the poll for the date line, whose proof of life can end
         the verbs, `watch_ended`) carries them as `reads`, as a resume that failed after them does, and the
         step's record holds them."""
-        self._require_game()
+        self._require_game(script=True)
         self._catch_up_reload()             # a reload still due after add-setup may have dropped the breakpoint
         if isinstance(exprs, str):
             raise SessionError("bad_argument", "read takes a list of expressions, not one string")
@@ -2968,7 +2977,7 @@ class Session:
         validator burst each trigger evaluation causes): its file lags its stream, so a burst may land in the
         next option's lines. An error in a step raises like any verb's, carrying the rows so far (`options`, with
         a read's values when they were evaluated before it), and nothing is typed again. `complete` is true only when every option fired and was picked."""
-        self._require_game()
+        self._require_game(script=True)
         if isinstance(reads, str) or not all(isinstance(r, str) for r in reads):
             raise SessionError("bad_argument", "reads is a list of expressions, not %r" % (reads,))
         reads = list(reads)
@@ -3076,7 +3085,7 @@ class Session:
         The game's log is pushed out first, since the game writes it in blocks: an empty read fires the read
         event, whose padding flushes what was logged before it, and its date line is waited for as the proof.
         `flushed` says whether that worked. When it did not (the game is not in front, the debugger did not
-        stop), `not_flushed` says why, and the lines already in the game's log are taken without typing
+        stop, `left_running` refused the read), `not_flushed` says why, and the lines already in the game's log are taken without typing
         anything, while `watch` still follows the game and nothing has said it ended. Every line read, here as
         in any verb, is kept only if the game is proved alive after the read (`_new_lines`). When the logs are
         not read, or what was read had to be dropped (the game has ended, `watch` recorded its exit, the
@@ -3087,7 +3096,7 @@ class Session:
         with self._step("selfchecks") as out:
             found: dict = {"live": True, "flushed": False}
             try:
-                self._require_game()
+                self._require_game(script=True)
                 self._date()
                 found["flushed"] = True
             except (SessionError, ConsoleError, DebuggerError, HelperError) as e:
@@ -4376,7 +4385,7 @@ class Session:
     def _refuse_if_left_running(self) -> None:
         if self._left_running:
             raise SessionError("left_running", "an earlier round may have left the game running unpaused, so no more "
-                               "time is let pass and nothing is clicked: stop the session")
+                               "time is let pass and nothing is clicked: stop the session", next=STOP_NEXT)
 
     def _advance(self, days: int, start: tuple[int, int, int] | None, out: dict) -> tuple[int, int, int]:
         start = start or self._date()
@@ -4405,18 +4414,24 @@ class Session:
 
     # ---- plumbing
 
-    def _require_game(self, types: bool = True, keyboard: bool = True) -> None:
+    def _require_game(self, types: bool = True, keyboard: bool = True, script: bool = False) -> None:
         """Before any verb: the session is running and watched, and the game is not left stopped at the
         breakpoint. When it may be (`_maybe_stopped`) the stop is drained first; otherwise a verb that `types`
         (or clicks) still takes one look, without waiting, for a stop the game made since the last verb (a read's
         own command run once the game was resumed) and releases it: a frozen game takes no key, and the keys
         would run later. A verb that types (`keyboard`: all but `click`) is then refused `keyboard_away` while a
-        click may have taken the keyboard, before it types or writes anything (`Console` refuses the keys too)."""
+        click may have taken the keyboard, before it types or writes anything (`Console` refuses the keys too).
+
+        Before all of that, a verb whose console command runs script (`script`: an event, an event option, any
+        text typed through `console`) is refused `left_running` once a round may have left the game unpaused
+        (#2738): such a command meeting a running tick on a late save crashed the game (#1963)."""
         if self._stopped is not None or self._stopping:
             raise SessionError("stopped", "this session's game has been stopped")
         if not self._ready:
             raise SessionError("not_started", "start() has not finished")
         self._check_watch()
+        if script and self._left_running:
+            raise SessionError("left_running", LEFT_RUNNING_SCRIPT, next=STOP_NEXT)
         if self._maybe_stopped:
             self._drain()
         elif types:
