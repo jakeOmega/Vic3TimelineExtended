@@ -30,12 +30,8 @@ The events read scopes their senders save, so reach them through the real path, 
 
 ## A World Court ruling against our subject (#2357)
 
-The same rule for the World Court (`un_court.2` to the subject, `un_court.4` to its overlord; `test_un_court_overlord_say.py`).
+The same rule for the World Court (`un_court.2` to the subject, `un_court.4` to its overlord; `test_un_court_overlord_say.py`). The popup, the names and the cession are built from pieces already seen in play, so only the part a player and the log would both miss is listed.
 
 | Check | How to reach it | Expected | If not |
 |---|---|---|---|
-| The subject's option names its overlord | As a subject that is a UN member, lose a binding World Court case (or fire `un_court.2` on it with the case's scopes). | "We abide by the ruling." says our overlord must agree and names it. "The court has no say over our soil." is as before. | A blank name: `overlord = { save_scope_as = un_crt_overlord }` did not run in `immediate`; read `un_court_cession_goes_to_overlord`. |
-| **[Subject] Accepts the Court's Ruling** reaches the overlord (`un_court.4`, popup) | Have the subject abide. | The window opens on the overlord at once, with the court picture, naming the subject, the claimant and the region. The state has not moved yet. | No window: `trigger_event` with `popup = yes` and no `days` did not fire; add `days = 1`. |
-| Allowing carries the ruling out | Take "Let the ruling be carried out." | The state passes to the claimant; the subject, not the overlord, gains the standing and the relations; the subject and the claimant each get The World Court Has Ruled, the subject's naming its overlord. | |
-| Forbidding costs the overlord | Take "Our subject's land is not the court's to give away." | The subject keeps the state. The overlord takes International Court Defied, loses 5 standing if it is a member and 20 relations with the claimant. Both parties get The World Court Has Ruled naming the overlord, and the claimant's row for a military mandate over the region against the subject no longer asks for the case of 60. | |
-| Answering late | Leave the window open and, in those three months, free the subject or have the state change hands. | Freed: only the first option shows, and it cedes the state. State gone: only the first option shows, and it says the ruling is moot. | |
+| A forbidden cession opens the mandate against the subject | As the overlord of a subject that lost a binding World Court case and chose to abide, take "Our subject's land is not the court's to give away." Then look at the claimant's row for a military mandate over the region. | The row targets the subject and no longer asks for the case of 60. The overlord, not the subject, carries International Court Defied. | The row still asks for the case: the two `un_court_defied_*` variables did not land on the subject from the overlord's option; read them on the subject. |
