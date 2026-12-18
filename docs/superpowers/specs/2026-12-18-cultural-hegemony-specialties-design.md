@@ -310,6 +310,11 @@ so a player uses one every year or two, not every month. Costs are multiplied by
 | Bid for a world event | The world | § 8 | § 8 |
 | Call a Boycott | A world event | 200 | § 8 |
 | Cultural Renaissance | Ourselves | 250 | Halves our benchmark penalty; establishment rises twice as fast |
+| Rehabilitation | Ourselves | 300 | A tenth of our infamy goes at once and infamy decays faster while it runs. Not while we are at war |
+| Offer Mediation | A war we are not in | 200 | Both sides lose war support each month we mediate; prestige and Soft Power for us if they make peace while it runs. Shown only while such a war is on |
+| Court a Bloc Member | A country in another's power bloc, or in none | 200 | Our leverage there rises at once and generates faster while it runs |
+| World Heritage | One of our monuments | 250 | That monument counts double toward pull and raises tourism in its state, for good. One nomination every ten years; needs the United Nations rule |
+| Institute as Cover | One of our institutes | 100 | Our covert operations in the host cost less and are harder to detect while it runs. If one is caught, the institute closes, relations fall and we lose 200 Soft Power. Needs the Covert Warfare rule |
 
 The AI spends on the same table from weights, as it runs the programs today.
 
