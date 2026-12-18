@@ -1,0 +1,209 @@
+﻿# Regime principles (common/power_bloc_principles/te_regime_principles.txt).
+# A family is a set of the Cultural Hegemony classifier's political models
+# (ch_set_political_model's code table, cultural_hegemony_effects.txt). The
+# monthly pulse in te_regime_principle_on_actions.txt classifies every country,
+# whatever the Cultural Hegemony rule says, so var:ch_model is at most a month
+# old; a country a month old or younger has none and fits no family. Mixed /
+# Other (12) is in no family.
+
+# Scope: country.
+te_pb_regime_is_communist = {
+	var:ch_model ?= 1
+}
+
+# Scope: country.
+te_pb_regime_is_socialist = {
+	OR = {
+		var:ch_model ?= 2
+		var:ch_model ?= 5
+	}
+}
+
+# Scope: country.
+te_pb_regime_is_fascist = {
+	OR = {
+		var:ch_model ?= 3
+		var:ch_model ?= 4
+	}
+}
+
+# Scope: country.
+te_pb_regime_is_technocratic = {
+	var:ch_model ?= 13
+}
+
+# Scope: country.
+te_pb_regime_is_theocratic = {
+	var:ch_model ?= 8
+}
+
+# Scope: country.
+te_pb_regime_is_monarchist = {
+	OR = {
+		var:ch_model ?= 6
+		var:ch_model ?= 7
+	}
+}
+
+# Scope: country.
+te_pb_regime_is_liberal = {
+	OR = {
+		var:ch_model ?= 11
+		var:ch_model ?= 14
+	}
+}
+
+# Scope: country.
+te_pb_regime_is_authoritarian = {
+	OR = {
+		var:ch_model ?= 9
+		var:ch_model ?= 10
+		var:ch_model ?= 15
+	}
+}
+
+# Scope: country (a principle's possible: the bloc's leader or its founder).
+# A group the bloc already holds stays open, so a leader that has drifted to
+# Mixed / Other, which swaps nothing, can still upgrade it.
+te_pb_regime_open_communist = {
+	custom_tooltip = {
+		text = te_pb_regime_open_communist_tt
+		OR = {
+			te_pb_regime_is_communist = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_communist }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_socialist = {
+	custom_tooltip = {
+		text = te_pb_regime_open_socialist_tt
+		OR = {
+			te_pb_regime_is_socialist = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_socialist }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_fascist = {
+	custom_tooltip = {
+		text = te_pb_regime_open_fascist_tt
+		OR = {
+			te_pb_regime_is_fascist = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_fascist }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_technocratic = {
+	custom_tooltip = {
+		text = te_pb_regime_open_technocratic_tt
+		OR = {
+			te_pb_regime_is_technocratic = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_technocratic }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_theocratic = {
+	custom_tooltip = {
+		text = te_pb_regime_open_theocratic_tt
+		OR = {
+			te_pb_regime_is_theocratic = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_theocratic }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_monarchist = {
+	custom_tooltip = {
+		text = te_pb_regime_open_monarchist_tt
+		OR = {
+			te_pb_regime_is_monarchist = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_monarchist }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_liberal = {
+	custom_tooltip = {
+		text = te_pb_regime_open_liberal_tt
+		OR = {
+			te_pb_regime_is_liberal = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_liberal }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_authoritarian = {
+	custom_tooltip = {
+		text = te_pb_regime_open_authoritarian_tt
+		OR = {
+			te_pb_regime_is_authoritarian = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_authoritarian }
+			}
+		}
+	}
+}
+
+# Scope: country, a bloc leader. Its bloc holds the group of its own family.
+# Read by the regime_principle_swap self-check alone.
+te_pb_regime_bloc_matches_leader = {
+	OR = {
+		AND = {
+			te_pb_regime_is_communist = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_communist }
+		}
+		AND = {
+			te_pb_regime_is_socialist = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_socialist }
+		}
+		AND = {
+			te_pb_regime_is_fascist = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_fascist }
+		}
+		AND = {
+			te_pb_regime_is_technocratic = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_technocratic }
+		}
+		AND = {
+			te_pb_regime_is_theocratic = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_theocratic }
+		}
+		AND = {
+			te_pb_regime_is_monarchist = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_monarchist }
+		}
+		AND = {
+			te_pb_regime_is_liberal = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_liberal }
+		}
+		AND = {
+			te_pb_regime_is_authoritarian = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_authoritarian }
+		}
+	}
+}

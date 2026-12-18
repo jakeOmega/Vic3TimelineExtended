@@ -362,7 +362,7 @@ absorbs at most one such nation a year.
 
 ## Power bloc principles and identities
 
-The mod adds three identities, eighteen principle groups, and tiers IV and V to
+The mod adds three identities, twenty-six principle groups, and tiers IV and V to
 every base-game group. A bloc can hold five mandates instead of three.
 
 Each tier's effects are the complete list for that tier: tier V replaces tier IV
@@ -494,12 +494,42 @@ other.
 | Development Lending | Central Banking | Each month members above the bloc's GDP per head pay 5% to 15% of their investment pool's income to the members below it, by population; from tier II the poorer members also build 5% to 20% faster. In return the bloc gains 5 to 40 cohesion, the leader 10% to 30% more influence, and countries poorer than its average accept its invitations more readily. |
 | Technology Controls | Nuclear Weapons | No Modernization Aid to countries outside the bloc, and members' research better guarded against espionage. From tier III the leader can place a Technology Embargo. |
 
+### Regime principles
+
+Eight more groups stand for the kind of government the bloc's leader runs,
+where Ideological Truth and Creative Legislature are about unity and passing
+laws. They are primary groups for an Ideological Union, and every other
+identity can adopt them too.
+
+A bloc can adopt only the group that fits its leader's political model, the
+classification the Cultural Hegemony panel shows (see [Political models of the world](11-influence.md#political-models-of-the-world)). When the
+leader's model changes to another group's, by reform or by revolution, the bloc
+swaps its regime principle for the new group's at the same tier within a month,
+at no cost in mandates. A leader whose model is Mixed / Other keeps the group it
+has.
+
+| Group | Leader's political model | What it does for members |
+|---|---|---|
+| World Revolution | Communist / Vanguardist | Trade unions' clout, heavy industry throughput, government dividends. |
+| Cooperative Commonwealth | Socialist / Cooperative, Anarchist | Laborers' and machinists' clout, faster qualifications, dependents' wages. |
+| National Rebirth | Fascist / Ethnonationalist, Corporatist | Armed forces' clout, conscription, cheaper military goods, authority. |
+| Rule of Experts | Technocratic | Intelligentsia's clout, bureaucracy, production research, tax capacity. |
+| Community of the Faithful | Theocratic / Religious | The devout's clout, conversion, authority, births. |
+| Concert of Crowns | Absolutist or Constitutional Monarchist | Landowners' clout, prestige, legitimacy, influence. |
+| Liberal Order | Liberal / Progressive Democratic, Republican | Migration pull, more loyalists and fewer radicals, technology spread. |
+| Order and Stability | Reactionary / Authoritarian, either junta | Authority, milder turmoil, armed forces' clout, fewer radicals. |
+
+From tier III the leader can impose its Governance Principles on members, and
+at tier V its Distribution of Power, rights an Ideological Union already has.
+National Rebirth adds Citizenship and Community of the Faithful adds Church and
+State.
+
 ### Principle tiers IV and V
 
 Every base-game group, from Construction to Maritime Supremacy, gains tiers IV
 and V, and the new groups' last tiers work the same way. Each needs the bloc
 leader to have researched a particular technology, all but one of them from the
-mod's eras. Mass Media opens tier IV of ten groups, Combined Arms of the four
+mod's eras. Mass Media opens tier IV of eighteen groups, Combined Arms of the four
 military ones, Globalization tier V of six. The principle's tooltip names its
 technology.
 

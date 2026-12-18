@@ -126,3 +126,31 @@ One of the two identities added on 2026-11-16, beside the Research Commons: memb
 **Law lock.** `law_no_ministry_of_science` (the mod's own law, no `can_enact` before) gains one: not a bloc leader, or the bloc is no Research Commons. § 11 fact 12 doesn't arise.
 
 **The rest.** Statue method `pm_power_bloc_statue_research_commons` (+3 prestige; +10% `building_university_throughput_add` in its own state), headquarters `pm_hq_research_commons` (Joint Research Institute: `country_te_rc_pool_cap_share_add` 0.025, which `te_rc_pool_cap_value` adds to the identity's tenth, so the cap rises by an eighth of the pool at full staffing; +5% prestige, university throughput, migration pull). Both were flat at first, +5 innovation a statue and +25 cap (review, 2026-11-16), and both shrank against later eras, whose technologies raise the cap from +250 in era 6 to about +4,300 by era 13. A share of the state's universities and a share of the pool grow with the eras. (A line per statue was no fault in the statue's case: universities add innovation without limit too.) Names: Joint Research Council, Academy of Nations, Scientific Union. AI: founding weight 100, +100 Intelligentsia in government, +100 Ministry of Science level 3+, ×2 with the world's highest innovation; invitation and join-treaty scores +2 per technology the leader holds over the country (at most 60), −50 for a great power. No subjugation bonus (as Diplomatic Framework); not exempt from irredentism's leader approval.
+
+## Regime principles
+
+Eight principle groups about the ideology the bloc's leader adheres to, where the Ideological Union's own groups (Ideological Truth, Creative Legislature) are about unity and legislation (owner request, 2026-12-18). Files: `te_regime_principles.txt`, `te_regime_principle_groups.txt`, `te_regime_principle_triggers.txt`, `te_regime_principle_effects.txt`, `te_regime_principle_on_actions.txt`, `te_regime_principle_messages.txt`; test: `test_regime_principles.py`. Values are a first pass, awaiting a balance pass.
+
+**Families.** A family is a set of the political models `ch_set_political_model` classifies a country into (`var:ch_model`, `cultural_hegemony_effects.txt`); Mixed / Other is in none.
+
+| Group (`principle_group_regime_<family>`) | Models | Members | Leader, from tier III |
+|---|---|---|---|
+| World Revolution (`communist`) | Communist | Trade unions' clout, heavy industry throughput, government dividends (II), fewer radicals from movements (III) | |
+| Cooperative Commonwealth (`socialist`) | Socialist, Anarchist | Laborers' and machinists' clout, qualifications, dependents' wages (II), loyalists from legitimacy (III) | |
+| National Rebirth (`fascist`) | Fascist, Corporatist | Armed forces' clout, conscription, cheaper military goods (II), authority (III) | Impose Citizenship |
+| Rule of Experts (`technocratic`) | Technocratic | Intelligentsia's clout, bureaucracy, production research (II), tax capacity (III) | |
+| Community of the Faithful (`theocratic`) | Theocratic | Devout's clout, conversion, authority (II), birth rate (III) | Impose Church and State |
+| Concert of Crowns (`monarchist`) | Absolutist and Constitutional Monarchist | Landowners' clout, prestige, legitimacy (II), influence (III) | |
+| Liberal Order (`liberal`) | Liberal, Republican | Migration pull, loyalists from movements, fewer radicals from legitimacy (II), technology spread (III) | |
+| Order and Stability (`authoritarian`) | Reactionary, both juntas | Authority, weaker turmoil effects, armed forces' clout (II), fewer radicals from movements (III) | |
+
+Every group also gives the leader the right to impose Governance Principles from tier III and Distribution of Power at tier V, which an Ideological Union has from its identity and other identities gain here. Tier IV needs Mass Media and tier V Social Media.
+
+**Primary, not exclusive.** Each group is `primary_for_identity = identity_ideological_union` with no `unlocking_identity`, so every identity can adopt one (owner's lean).
+
+**Adoption.** A principle's `possible` calls `te_pb_regime_open_<family>`: the leader (or founder) counts as the family, or the bloc already holds the group, so a leader that has drifted to Mixed / Other can still upgrade. The trigger reads `var:ch_model`, which `te_pb_regime_monthly` refreshes for every country each month whatever the Cultural Hegemony rule says. A country under a month old has no variable and fits no family.
+
+**The swap.** A principle stays held after its `possible` turns false, so the same pulse replaces it: for a bloc leader in a family, `te_pb_regime_swap = { OLD NEW }` runs for the seven other families, removing the old group's principle and adding the new group's at the same tier (`remove_principle` and `add_principle` take literal keys, hence the ladder). The swap costs no mandate and ignores the tier's technology gate, which the leader met when it took the tier. The leader gets the `te_pb_regime_swapped` notification. A bloc that holds the new group already (adopted by hand before the pulse) only loses the old one. Unverified: that `add_principle` after `remove_principle` in one effect takes; `TE_SELF_CHECK regime_principle_swap` reads it a month after the first swap (`docs/testing/power-bloc-identities-playtest.md` § Regime principles).
+
+**Icons.** All eight use vanilla's Ideological Truth icon until they get their own through `icon_prompts.py`.
+

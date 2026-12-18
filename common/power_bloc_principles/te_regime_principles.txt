@@ -1,0 +1,1008 @@
+﻿# Regime principles (owner request, 2026-12-18): eight principle groups, one per
+# family of political model, about the ideology a bloc's leader adheres to. All
+# are primary for the Ideological Union and open to every identity
+# (te_regime_principle_groups.txt). A group can be adopted only while the leader
+# counts as its family (te_pb_regime_open_<family>, read from var:ch_model, the
+# Cultural Hegemony classifier's code), and when the leader's family changes the
+# monthly pulse replaces the held principle with the new family's at the same
+# tier (te_regime_principle_on_actions.txt).
+# Tiers replace each other, so each restates the tier below. Tier III adds the
+# leader's right to impose Governance Principles, tier V Distribution of Power.
+# Tier IV needs Mass Media and tier V Social Media, as Ideological Truth does.
+# The icon is vanilla's Ideological Truth until the groups have their own.
+# System doc: docs/systems/mod_systems/power_blocs.md § Regime principles.
+
+### communist
+
+principle_regime_communist_1 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_communist }
+		te_pb_regime_open_communist = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		interest_group_ig_trade_unions_pol_str_mult = 0.1
+		building_group_bg_heavy_industry_throughput_add = 0.02
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_communist_2 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_communist }
+		te_pb_regime_open_communist = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_trade_unions_pol_str_mult = 0.15
+		building_group_bg_heavy_industry_throughput_add = 0.04
+		country_government_dividends_efficiency_add = 0.05
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_communist_3 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_communist }
+		te_pb_regime_open_communist = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_trade_unions_pol_str_mult = 0.2
+		building_group_bg_heavy_industry_throughput_add = 0.06
+		country_government_dividends_efficiency_add = 0.1
+		state_radicals_from_political_movements_mult = -0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_communist_4 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_communist }
+		te_pb_regime_open_communist = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_trade_unions_pol_str_mult = 0.25
+		building_group_bg_heavy_industry_throughput_add = 0.08
+		country_government_dividends_efficiency_add = 0.15
+		state_radicals_from_political_movements_mult = -0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_communist_5 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_communist }
+		te_pb_regime_open_communist = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_trade_unions_pol_str_mult = 0.3
+		building_group_bg_heavy_industry_throughput_add = 0.1
+		country_government_dividends_efficiency_add = 0.2
+		state_radicals_from_political_movements_mult = -0.2
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### socialist
+
+principle_regime_socialist_1 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_socialist }
+		te_pb_regime_open_socialist = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		country_laborers_pol_str_mult = 0.1
+		country_machinists_pol_str_mult = 0.1
+		state_pop_qualifications_mult = 0.05
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_socialist_2 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_socialist }
+		te_pb_regime_open_socialist = yes
+	}
+
+	member_modifier = {
+		country_laborers_pol_str_mult = 0.15
+		country_machinists_pol_str_mult = 0.15
+		state_pop_qualifications_mult = 0.1
+		state_dependent_wage_mult = 0.05
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_socialist_3 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_socialist }
+		te_pb_regime_open_socialist = yes
+	}
+
+	member_modifier = {
+		country_laborers_pol_str_mult = 0.2
+		country_machinists_pol_str_mult = 0.2
+		state_pop_qualifications_mult = 0.15
+		state_dependent_wage_mult = 0.1
+		country_loyalists_from_legitimacy_mult = 0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_socialist_4 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_socialist }
+		te_pb_regime_open_socialist = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		country_laborers_pol_str_mult = 0.25
+		country_machinists_pol_str_mult = 0.25
+		state_pop_qualifications_mult = 0.2
+		state_dependent_wage_mult = 0.15
+		country_loyalists_from_legitimacy_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_socialist_5 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_socialist }
+		te_pb_regime_open_socialist = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		country_laborers_pol_str_mult = 0.3
+		country_machinists_pol_str_mult = 0.3
+		state_pop_qualifications_mult = 0.25
+		state_dependent_wage_mult = 0.2
+		country_loyalists_from_legitimacy_mult = 0.2
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### fascist
+
+principle_regime_fascist_1 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_fascist }
+		te_pb_regime_open_fascist = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		interest_group_ig_armed_forces_pol_str_mult = 0.1
+		state_conscription_rate_mult = 0.1
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_fascist_2 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_fascist }
+		te_pb_regime_open_fascist = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_armed_forces_pol_str_mult = 0.15
+		state_conscription_rate_mult = 0.15
+		country_military_goods_cost_mult = -0.05
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_fascist_3 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_fascist }
+		te_pb_regime_open_fascist = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_armed_forces_pol_str_mult = 0.2
+		state_conscription_rate_mult = 0.2
+		country_military_goods_cost_mult = -0.075
+		country_authority_mult = 0.05
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_fascist_4 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_fascist }
+		te_pb_regime_open_fascist = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_armed_forces_pol_str_mult = 0.25
+		state_conscription_rate_mult = 0.25
+		country_military_goods_cost_mult = -0.1
+		country_authority_mult = 0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_fascist_5 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_fascist }
+		te_pb_regime_open_fascist = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_armed_forces_pol_str_mult = 0.3
+		state_conscription_rate_mult = 0.3
+		country_military_goods_cost_mult = -0.125
+		country_authority_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### technocratic
+
+principle_regime_technocratic_1 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_technocratic }
+		te_pb_regime_open_technocratic = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.1
+		country_bureaucracy_mult = 0.04
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_technocratic_2 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_technocratic }
+		te_pb_regime_open_technocratic = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.15
+		country_bureaucracy_mult = 0.08
+		country_production_tech_research_speed_mult = 0.03
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_technocratic_3 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_technocratic }
+		te_pb_regime_open_technocratic = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.2
+		country_bureaucracy_mult = 0.12
+		country_production_tech_research_speed_mult = 0.05
+		state_tax_capacity_mult = 0.05
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_technocratic_4 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_technocratic }
+		te_pb_regime_open_technocratic = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.25
+		country_bureaucracy_mult = 0.16
+		country_production_tech_research_speed_mult = 0.08
+		state_tax_capacity_mult = 0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_technocratic_5 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_technocratic }
+		te_pb_regime_open_technocratic = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.3
+		country_bureaucracy_mult = 0.2
+		country_production_tech_research_speed_mult = 0.1
+		state_tax_capacity_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### theocratic
+
+principle_regime_theocratic_1 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_theocratic }
+		te_pb_regime_open_theocratic = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		interest_group_ig_devout_pol_str_mult = 0.1
+		state_conversion_mult = 0.1
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_theocratic_2 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_theocratic }
+		te_pb_regime_open_theocratic = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_devout_pol_str_mult = 0.15
+		state_conversion_mult = 0.2
+		country_authority_mult = 0.05
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_theocratic_3 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_theocratic }
+		te_pb_regime_open_theocratic = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_devout_pol_str_mult = 0.2
+		state_conversion_mult = 0.3
+		country_authority_mult = 0.075
+		state_birth_rate_mult = 0.02
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_theocratic_4 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_theocratic }
+		te_pb_regime_open_theocratic = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_devout_pol_str_mult = 0.25
+		state_conversion_mult = 0.4
+		country_authority_mult = 0.1
+		state_birth_rate_mult = 0.03
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_theocratic_5 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_theocratic }
+		te_pb_regime_open_theocratic = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_devout_pol_str_mult = 0.3
+		state_conversion_mult = 0.5
+		country_authority_mult = 0.125
+		state_birth_rate_mult = 0.04
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### monarchist
+
+principle_regime_monarchist_1 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_monarchist }
+		te_pb_regime_open_monarchist = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		interest_group_ig_landowners_pol_str_mult = 0.1
+		country_prestige_mult = 0.03
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_monarchist_2 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_monarchist }
+		te_pb_regime_open_monarchist = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_landowners_pol_str_mult = 0.15
+		country_prestige_mult = 0.06
+		country_legitimacy_base_add = 3
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_monarchist_3 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_monarchist }
+		te_pb_regime_open_monarchist = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_landowners_pol_str_mult = 0.2
+		country_prestige_mult = 0.09
+		country_legitimacy_base_add = 5
+		country_influence_mult = 0.05
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_monarchist_4 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_monarchist }
+		te_pb_regime_open_monarchist = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_landowners_pol_str_mult = 0.25
+		country_prestige_mult = 0.12
+		country_legitimacy_base_add = 8
+		country_influence_mult = 0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_monarchist_5 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_monarchist }
+		te_pb_regime_open_monarchist = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_landowners_pol_str_mult = 0.3
+		country_prestige_mult = 0.15
+		country_legitimacy_base_add = 10
+		country_influence_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### liberal
+
+principle_regime_liberal_1 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_liberal }
+		te_pb_regime_open_liberal = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		state_migration_pull_mult = 0.05
+		state_loyalists_from_political_movements_mult = 0.1
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_liberal_2 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_liberal }
+		te_pb_regime_open_liberal = yes
+	}
+
+	member_modifier = {
+		state_migration_pull_mult = 0.1
+		state_loyalists_from_political_movements_mult = 0.15
+		country_radicals_from_legitimacy_mult = -0.1
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_liberal_3 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_liberal }
+		te_pb_regime_open_liberal = yes
+	}
+
+	member_modifier = {
+		state_migration_pull_mult = 0.15
+		state_loyalists_from_political_movements_mult = 0.2
+		country_radicals_from_legitimacy_mult = -0.15
+		country_tech_spread_mult = 0.05
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_liberal_4 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_liberal }
+		te_pb_regime_open_liberal = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		state_migration_pull_mult = 0.2
+		state_loyalists_from_political_movements_mult = 0.25
+		country_radicals_from_legitimacy_mult = -0.2
+		country_tech_spread_mult = 0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_liberal_5 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_liberal }
+		te_pb_regime_open_liberal = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		state_migration_pull_mult = 0.25
+		state_loyalists_from_political_movements_mult = 0.3
+		country_radicals_from_legitimacy_mult = -0.25
+		country_tech_spread_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### authoritarian
+
+principle_regime_authoritarian_1 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_authoritarian }
+		te_pb_regime_open_authoritarian = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		country_authority_mult = 0.05
+		state_turmoil_effects_mult = -0.1
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_authoritarian_2 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_authoritarian }
+		te_pb_regime_open_authoritarian = yes
+	}
+
+	member_modifier = {
+		country_authority_mult = 0.1
+		state_turmoil_effects_mult = -0.15
+		interest_group_ig_armed_forces_pol_str_mult = 0.1
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_authoritarian_3 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_authoritarian }
+		te_pb_regime_open_authoritarian = yes
+	}
+
+	member_modifier = {
+		country_authority_mult = 0.15
+		state_turmoil_effects_mult = -0.2
+		interest_group_ig_armed_forces_pol_str_mult = 0.15
+		state_radicals_from_political_movements_mult = -0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_authoritarian_4 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_authoritarian }
+		te_pb_regime_open_authoritarian = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		country_authority_mult = 0.2
+		state_turmoil_effects_mult = -0.25
+		interest_group_ig_armed_forces_pol_str_mult = 0.2
+		state_radicals_from_political_movements_mult = -0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_authoritarian_5 = {
+	icon = "gfx/interface/icons/principles_icons/ideological_truth.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_authoritarian }
+		te_pb_regime_open_authoritarian = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		country_authority_mult = 0.25
+		state_turmoil_effects_mult = -0.3
+		interest_group_ig_armed_forces_pol_str_mult = 0.25
+		state_radicals_from_political_movements_mult = -0.2
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
