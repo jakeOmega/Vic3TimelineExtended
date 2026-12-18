@@ -234,6 +234,14 @@ class GeneratedTest(unittest.TestCase):
                     self.assertIn(f"te_pa_gen_pv_{g.id}_rv_appr = {appr}", gen)
                     self.assertIn("round = yes min = te_pa_pv_appr_most_neg",
                                   flat(block(GEN_VALUES, f"te_pa_gen_pv_rva_{g.id}")))
+                    # the Favor shortfall (the owner, 2026-12-17): each point of the Favor cost the actor can't pay,
+                    # Favor stopping at 0, is te_pa_pv_rv_short_griev more Grievance, inside the revocation's own figure
+                    self.assertEqual(flat(block(GEN_VALUES, f"te_pa_gen_pv_rvs_{g.id}")),
+                                     f"value = te_pa_gen_pv_rvf_{g.id} multiply = -1 subtract = te_pa_v_fv min = 0 "
+                                     "multiply = te_pa_pv_rv_short_griev")
+                    self.assertEqual(flat(block(GEN_VALUES, f"te_pa_gen_pv_rvg_{g.id}")),
+                                     f"value = te_pa_gen_pv_{g.id}_rv_griev multiply = te_pa_gen_pv_rv_mult_{g.id} "
+                                     f"add = te_pa_gen_pv_rvs_{g.id}")
                 for axis, base in g.upkeep:
                     if axis == "bur":
                         # a share of one institution level, times the level here and the actor's size (2026-12-08)
@@ -336,6 +344,33 @@ class GeneratedTest(unittest.TestCase):
                 rest = rest.replace(m.group(0), "")
         self.assertNotRegex(rest, rf"name = te_pa_r_pv_(?:{ids})(?:_\w+)?_now value",
                             "no grant's field is read outside its kind's branch")
+
+
+class FavorShortfallTest(unittest.TestCase):
+    """A revocation's Favor shortfall becomes Grievance (the owner, 2026-12-17), at 0.05 a point."""
+
+    def test_rate(self):
+        self.assertIn("te_pa_pv_rv_short_griev = 0.05", text(ROOT / "common/script_values/te_pa_pv_values.txt"))
+
+    def test_every_revoke_reads_the_figure_with_the_shortfall(self):
+        # Grievance is read before the Favor is taken, so the shortfall is the one the button showed.
+        for path, name in (("te_pa_pv_effects.txt", "te_pa_pv_revoke_cost"),
+                           ("te_crim_effects.txt", "te_crim_pv_cmd_revoke"),
+                           ("te_rb_effects.txt", "te_rb_pv_cmd_revoke")):
+            with self.subTest(effect=name):
+                body = flat(block(ROOT / "common/scripted_effects" / path, name))
+                g = body.index("te_pa_pv_griev_add = { BY = te_pa_gen_pv_rvg_$ID$ }")
+                self.assertLess(g, body.index("te_pa_favor_set = { BY = te_pa_gen_pv_rvf_$ID$ WHY = lost }"))
+
+    def test_recognition(self):
+        osa = ROOT / "common/script_values/te_pa_osa_values.txt"
+        self.assertEqual(flat(block(osa, "te_pa_osa_revoke_short")),
+                         "value = te_pa_fv_by_orevoke multiply = -1 subtract = te_pa_v_fv min = 0 "
+                         "multiply = te_pa_pv_rv_short_griev")
+        self.assertIn("add = te_pa_osa_revoke_short", flat(block(osa, "te_pa_osa_revoke_griev_now")))
+        body = flat(block(ROOT / "common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_revoke"))
+        self.assertLess(body.index("add = te_pa_osa_revoke_griev_now"),
+                        body.index("te_pa_favor_set = { BY = te_pa_fv_by_orevoke WHY = lost }"))
 
 
 class StorageTest(unittest.TestCase):

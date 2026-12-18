@@ -7064,8 +7064,13 @@ def render_pv_values(plan: Plan) -> str:
                 "}",
                 # Its revocation now (§ 5.5): the row's base x the factor. The approval is whole points, a ladder of
                 # literals in the effect (te_pa_pv_appr_apply), so the figure is rounded and held as the ladder is.
-                f"te_pa_gen_pv_rvg_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_griev multiply = te_pa_gen_pv_rv_mult_{g.id} }}",
+                # Grievance adds the Favor shortfall (the owner, 2026-12-17): each point of the Favor cost the actor
+                # can't pay, Favor stopping at 0, is te_pa_pv_rv_short_griev more (rvs).
                 f"te_pa_gen_pv_rvf_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_favor multiply = te_pa_gen_pv_rv_mult_{g.id} }}",
+                f"te_pa_gen_pv_rvs_{g.id} = {{ value = te_pa_gen_pv_rvf_{g.id} multiply = -1 subtract = te_pa_v_fv "
+                "min = 0 multiply = te_pa_pv_rv_short_griev }",
+                f"te_pa_gen_pv_rvg_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_griev multiply = te_pa_gen_pv_rv_mult_{g.id} "
+                f"add = te_pa_gen_pv_rvs_{g.id} }}",
                 f"te_pa_gen_pv_rva_{g.id} = {{ value = te_pa_gen_pv_{g.id}_rv_appr multiply = te_pa_gen_pv_rv_mult_{g.id} "
                 "round = yes min = te_pa_pv_appr_most_neg }",
             ]

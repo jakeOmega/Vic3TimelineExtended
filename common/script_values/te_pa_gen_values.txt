@@ -43131,8 +43131,9 @@ te_pa_gen_pv_rv_mult_charter = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_charter
 }
-te_pa_gen_pv_rvg_charter = { value = te_pa_gen_pv_charter_rv_griev multiply = te_pa_gen_pv_rv_mult_charter }
 te_pa_gen_pv_rvf_charter = { value = te_pa_gen_pv_charter_rv_favor multiply = te_pa_gen_pv_rv_mult_charter }
+te_pa_gen_pv_rvs_charter = { value = te_pa_gen_pv_rvf_charter multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_charter = { value = te_pa_gen_pv_charter_rv_griev multiply = te_pa_gen_pv_rv_mult_charter add = te_pa_gen_pv_rvs_charter }
 te_pa_gen_pv_rva_charter = { value = te_pa_gen_pv_charter_rv_appr multiply = te_pa_gen_pv_rv_mult_charter round = yes min = te_pa_pv_appr_most_neg }
 
 # champ: National Champion (§ 7.2, grant 7): the lawful cartel under Dirigiste Policy and the immunity under
@@ -43181,8 +43182,9 @@ te_pa_gen_pv_rv_mult_champ = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_champ
 }
-te_pa_gen_pv_rvg_champ = { value = te_pa_gen_pv_champ_rv_griev multiply = te_pa_gen_pv_rv_mult_champ }
 te_pa_gen_pv_rvf_champ = { value = te_pa_gen_pv_champ_rv_favor multiply = te_pa_gen_pv_rv_mult_champ }
+te_pa_gen_pv_rvs_champ = { value = te_pa_gen_pv_rvf_champ multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_champ = { value = te_pa_gen_pv_champ_rv_griev multiply = te_pa_gen_pv_rv_mult_champ add = te_pa_gen_pv_rvs_champ }
 te_pa_gen_pv_rva_champ = { value = te_pa_gen_pv_champ_rv_appr multiply = te_pa_gen_pv_rv_mult_champ round = yes min = te_pa_pv_appr_most_neg }
 
 # seat: Council Seat (§ 7.2, grant 1): a voice where laws are made. A Friendly Law's pressure x0.75, the
@@ -43231,8 +43233,9 @@ te_pa_gen_pv_rv_mult_seat = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_seat
 }
-te_pa_gen_pv_rvg_seat = { value = te_pa_gen_pv_seat_rv_griev multiply = te_pa_gen_pv_rv_mult_seat }
 te_pa_gen_pv_rvf_seat = { value = te_pa_gen_pv_seat_rv_favor multiply = te_pa_gen_pv_rv_mult_seat }
+te_pa_gen_pv_rvs_seat = { value = te_pa_gen_pv_rvf_seat multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_seat = { value = te_pa_gen_pv_seat_rv_griev multiply = te_pa_gen_pv_rv_mult_seat add = te_pa_gen_pv_rvs_seat }
 te_pa_gen_pv_rva_seat = { value = te_pa_gen_pv_seat_rv_appr multiply = te_pa_gen_pv_rv_mult_seat round = yes min = te_pa_pv_appr_most_neg }
 
 # proc: Guaranteed State Procurement (§ 7.2, grant 3): the state an assured buyer. Its weekly sum follows the
@@ -43284,8 +43287,9 @@ te_pa_gen_pv_rv_mult_proc = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_proc
 }
-te_pa_gen_pv_rvg_proc = { value = te_pa_gen_pv_proc_rv_griev multiply = te_pa_gen_pv_rv_mult_proc }
 te_pa_gen_pv_rvf_proc = { value = te_pa_gen_pv_proc_rv_favor multiply = te_pa_gen_pv_rv_mult_proc }
+te_pa_gen_pv_rvs_proc = { value = te_pa_gen_pv_rvf_proc multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_proc = { value = te_pa_gen_pv_proc_rv_griev multiply = te_pa_gen_pv_rv_mult_proc add = te_pa_gen_pv_rvs_proc }
 te_pa_gen_pv_rva_proc = { value = te_pa_gen_pv_proc_rv_appr multiply = te_pa_gen_pv_rv_mult_proc round = yes min = te_pa_pv_appr_most_neg }
 
 # rsg: Regulatory Self-Governance: the industry writes and polices its own rules. Its captured regulator's
@@ -43336,8 +43340,9 @@ te_pa_gen_pv_rv_mult_rsg = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_rsg
 }
-te_pa_gen_pv_rvg_rsg = { value = te_pa_gen_pv_rsg_rv_griev multiply = te_pa_gen_pv_rv_mult_rsg }
 te_pa_gen_pv_rvf_rsg = { value = te_pa_gen_pv_rsg_rv_favor multiply = te_pa_gen_pv_rv_mult_rsg }
+te_pa_gen_pv_rvs_rsg = { value = te_pa_gen_pv_rvf_rsg multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_rsg = { value = te_pa_gen_pv_rsg_rv_griev multiply = te_pa_gen_pv_rv_mult_rsg add = te_pa_gen_pv_rvs_rsg }
 te_pa_gen_pv_rva_rsg = { value = te_pa_gen_pv_rsg_rv_appr multiply = te_pa_gen_pv_rv_mult_rsg round = yes min = te_pa_pv_appr_most_neg }
 
 # ext: Extraterritorial Administrative Charter: the firm governs where it trades. Its concessions' ceilings
@@ -43387,8 +43392,9 @@ te_pa_gen_pv_rv_mult_ext = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_ext
 }
-te_pa_gen_pv_rvg_ext = { value = te_pa_gen_pv_ext_rv_griev multiply = te_pa_gen_pv_rv_mult_ext }
 te_pa_gen_pv_rvf_ext = { value = te_pa_gen_pv_ext_rv_favor multiply = te_pa_gen_pv_rv_mult_ext }
+te_pa_gen_pv_rvs_ext = { value = te_pa_gen_pv_rvf_ext multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_ext = { value = te_pa_gen_pv_ext_rv_griev multiply = te_pa_gen_pv_rv_mult_ext add = te_pa_gen_pv_rvs_ext }
 te_pa_gen_pv_rva_ext = { value = te_pa_gen_pv_ext_rv_appr multiply = te_pa_gen_pv_rv_mult_ext round = yes min = te_pa_pv_appr_most_neg }
 
 # tax: Tax Exemption: its Funds grow half again as fast, the treasury paying the extra each week, and Cheaper
@@ -43437,8 +43443,9 @@ te_pa_gen_pv_rv_mult_tax = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_tax
 }
-te_pa_gen_pv_rvg_tax = { value = te_pa_gen_pv_tax_rv_griev multiply = te_pa_gen_pv_rv_mult_tax }
 te_pa_gen_pv_rvf_tax = { value = te_pa_gen_pv_tax_rv_favor multiply = te_pa_gen_pv_rv_mult_tax }
+te_pa_gen_pv_rvs_tax = { value = te_pa_gen_pv_rvf_tax multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_tax = { value = te_pa_gen_pv_tax_rv_griev multiply = te_pa_gen_pv_rv_mult_tax add = te_pa_gen_pv_rvs_tax }
 te_pa_gen_pv_rva_tax = { value = te_pa_gen_pv_tax_rv_appr multiply = te_pa_gen_pv_rv_mult_tax round = yes min = te_pa_pv_appr_most_neg }
 
 # llc: Limited Liability Charter: its owners risk only what they put in. Boldness +20, half the wait between
@@ -43487,8 +43494,9 @@ te_pa_gen_pv_rv_mult_llc = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_llc
 }
-te_pa_gen_pv_rvg_llc = { value = te_pa_gen_pv_llc_rv_griev multiply = te_pa_gen_pv_rv_mult_llc }
 te_pa_gen_pv_rvf_llc = { value = te_pa_gen_pv_llc_rv_favor multiply = te_pa_gen_pv_rv_mult_llc }
+te_pa_gen_pv_rvs_llc = { value = te_pa_gen_pv_rvf_llc multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_llc = { value = te_pa_gen_pv_llc_rv_griev multiply = te_pa_gen_pv_rv_mult_llc add = te_pa_gen_pv_rvs_llc }
 te_pa_gen_pv_rva_llc = { value = te_pa_gen_pv_llc_rv_appr multiply = te_pa_gen_pv_rv_mult_llc round = yes min = te_pa_pv_appr_most_neg }
 
 # ovs: Special Oversight (§ 7.2, grant 2), a firm's: its secrets' exposure +20 at full, ramped over a year
@@ -43805,8 +43813,9 @@ te_pa_gen_pv_rv_mult_recog = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_recog
 }
-te_pa_gen_pv_rvg_recog = { value = te_pa_gen_pv_recog_rv_griev multiply = te_pa_gen_pv_rv_mult_recog }
 te_pa_gen_pv_rvf_recog = { value = te_pa_gen_pv_recog_rv_favor multiply = te_pa_gen_pv_rv_mult_recog }
+te_pa_gen_pv_rvs_recog = { value = te_pa_gen_pv_rvf_recog multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_recog = { value = te_pa_gen_pv_recog_rv_griev multiply = te_pa_gen_pv_rv_mult_recog add = te_pa_gen_pv_rvs_recog }
 te_pa_gen_pv_rva_recog = { value = te_pa_gen_pv_recog_rv_appr multiply = te_pa_gen_pv_rv_mult_recog round = yes min = te_pa_pv_appr_most_neg }
 
 # pat: Patronage Appointments (§ 7.2, grant 1, the organizations' Council Seat: call 6): its people in office.
@@ -43860,8 +43869,9 @@ te_pa_gen_pv_rv_mult_pat = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_pat
 }
-te_pa_gen_pv_rvg_pat = { value = te_pa_gen_pv_pat_rv_griev multiply = te_pa_gen_pv_rv_mult_pat }
 te_pa_gen_pv_rvf_pat = { value = te_pa_gen_pv_pat_rv_favor multiply = te_pa_gen_pv_rv_mult_pat }
+te_pa_gen_pv_rvs_pat = { value = te_pa_gen_pv_rvf_pat multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_pat = { value = te_pa_gen_pv_pat_rv_griev multiply = te_pa_gen_pv_rv_mult_pat add = te_pa_gen_pv_rvs_pat }
 te_pa_gen_pv_rva_pat = { value = te_pa_gen_pv_pat_rv_appr multiply = te_pa_gen_pv_rv_mult_pat round = yes min = te_pa_pv_appr_most_neg }
 
 # media: State Media Access (§ 7.2, grant 6): its movement's attraction +0.10, more with Mass Media and Social
@@ -43911,8 +43921,9 @@ te_pa_gen_pv_rv_mult_media = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_media
 }
-te_pa_gen_pv_rvg_media = { value = te_pa_gen_pv_media_rv_griev multiply = te_pa_gen_pv_rv_mult_media }
 te_pa_gen_pv_rvf_media = { value = te_pa_gen_pv_media_rv_favor multiply = te_pa_gen_pv_rv_mult_media }
+te_pa_gen_pv_rvs_media = { value = te_pa_gen_pv_rvf_media multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_media = { value = te_pa_gen_pv_media_rv_griev multiply = te_pa_gen_pv_rv_mult_media add = te_pa_gen_pv_rvs_media }
 te_pa_gen_pv_rva_media = { value = te_pa_gen_pv_media_rv_appr multiply = te_pa_gen_pv_rv_mult_media round = yes min = te_pa_pv_appr_most_neg }
 
 # excl: Exclusive Representation: the one body the state deals with for its group. Its open body's ceiling
@@ -43963,8 +43974,9 @@ te_pa_gen_pv_rv_mult_excl = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_excl
 }
-te_pa_gen_pv_rvg_excl = { value = te_pa_gen_pv_excl_rv_griev multiply = te_pa_gen_pv_rv_mult_excl }
 te_pa_gen_pv_rvf_excl = { value = te_pa_gen_pv_excl_rv_favor multiply = te_pa_gen_pv_rv_mult_excl }
+te_pa_gen_pv_rvs_excl = { value = te_pa_gen_pv_rvf_excl multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_excl = { value = te_pa_gen_pv_excl_rv_griev multiply = te_pa_gen_pv_rv_mult_excl add = te_pa_gen_pv_rvs_excl }
 te_pa_gen_pv_rva_excl = { value = te_pa_gen_pv_excl_rv_appr multiply = te_pa_gen_pv_rv_mult_excl round = yes min = te_pa_pv_appr_most_neg }
 
 # fund: Public Funding: the treasury pays it half its dues again each year, credited at its quarter, and
@@ -44012,8 +44024,9 @@ te_pa_gen_pv_rv_mult_fund = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_fund
 }
-te_pa_gen_pv_rvg_fund = { value = te_pa_gen_pv_fund_rv_griev multiply = te_pa_gen_pv_rv_mult_fund }
 te_pa_gen_pv_rvf_fund = { value = te_pa_gen_pv_fund_rv_favor multiply = te_pa_gen_pv_rv_mult_fund }
+te_pa_gen_pv_rvs_fund = { value = te_pa_gen_pv_rvf_fund multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_fund = { value = te_pa_gen_pv_fund_rv_griev multiply = te_pa_gen_pv_rv_mult_fund add = te_pa_gen_pv_rvs_fund }
 te_pa_gen_pv_rva_fund = { value = te_pa_gen_pv_fund_rv_appr multiply = te_pa_gen_pv_rv_mult_fund round = yes min = te_pa_pv_appr_most_neg }
 
 # dep: Auxiliary Deputization: its armed wing a lawful auxiliary. The wing is open at any stage and never
@@ -44062,8 +44075,9 @@ te_pa_gen_pv_rv_mult_dep = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_dep
 }
-te_pa_gen_pv_rvg_dep = { value = te_pa_gen_pv_dep_rv_griev multiply = te_pa_gen_pv_rv_mult_dep }
 te_pa_gen_pv_rvf_dep = { value = te_pa_gen_pv_dep_rv_favor multiply = te_pa_gen_pv_rv_mult_dep }
+te_pa_gen_pv_rvs_dep = { value = te_pa_gen_pv_rvf_dep multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_dep = { value = te_pa_gen_pv_dep_rv_griev multiply = te_pa_gen_pv_rv_mult_dep add = te_pa_gen_pv_rvs_dep }
 te_pa_gen_pv_rva_dep = { value = te_pa_gen_pv_dep_rv_appr multiply = te_pa_gen_pv_rv_mult_dep round = yes min = te_pa_pv_appr_most_neg }
 
 # adm: Delegated Administration: it runs services for its members. It gives bureaucracy back, its open body's
@@ -44112,8 +44126,9 @@ te_pa_gen_pv_rv_mult_adm = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_adm
 }
-te_pa_gen_pv_rvg_adm = { value = te_pa_gen_pv_adm_rv_griev multiply = te_pa_gen_pv_rv_mult_adm }
 te_pa_gen_pv_rvf_adm = { value = te_pa_gen_pv_adm_rv_favor multiply = te_pa_gen_pv_rv_mult_adm }
+te_pa_gen_pv_rvs_adm = { value = te_pa_gen_pv_rvf_adm multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_adm = { value = te_pa_gen_pv_adm_rv_griev multiply = te_pa_gen_pv_rv_mult_adm add = te_pa_gen_pv_rvs_adm }
 te_pa_gen_pv_rva_adm = { value = te_pa_gen_pv_adm_rv_appr multiply = te_pa_gen_pv_rv_mult_adm round = yes min = te_pa_pv_appr_most_neg }
 
 # rsv: Guaranteed Representation: seats of its own. It counts as in government for its militancy and its
@@ -44161,8 +44176,9 @@ te_pa_gen_pv_rv_mult_rsv = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_rsv
 }
-te_pa_gen_pv_rvg_rsv = { value = te_pa_gen_pv_rsv_rv_griev multiply = te_pa_gen_pv_rv_mult_rsv }
 te_pa_gen_pv_rvf_rsv = { value = te_pa_gen_pv_rsv_rv_favor multiply = te_pa_gen_pv_rv_mult_rsv }
+te_pa_gen_pv_rvs_rsv = { value = te_pa_gen_pv_rvf_rsv multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_rsv = { value = te_pa_gen_pv_rsv_rv_griev multiply = te_pa_gen_pv_rv_mult_rsv add = te_pa_gen_pv_rvs_rsv }
 te_pa_gen_pv_rva_rsv = { value = te_pa_gen_pv_rsv_rv_appr multiply = te_pa_gen_pv_rv_mult_rsv round = yes min = te_pa_pv_appr_most_neg }
 
 # ovo: Special Oversight (§ 7.2, grant 2), an organization's: its exposure +20 at full, ramped over a year
@@ -44472,8 +44488,9 @@ te_pa_gen_pv_rv_mult_fis = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_fis
 }
-te_pa_gen_pv_rvg_fis = { value = te_pa_gen_pv_fis_rv_griev multiply = te_pa_gen_pv_rv_mult_fis }
 te_pa_gen_pv_rvf_fis = { value = te_pa_gen_pv_fis_rv_favor multiply = te_pa_gen_pv_rv_mult_fis }
+te_pa_gen_pv_rvs_fis = { value = te_pa_gen_pv_rvf_fis multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_fis = { value = te_pa_gen_pv_fis_rv_griev multiply = te_pa_gen_pv_rv_mult_fis add = te_pa_gen_pv_rvs_fis }
 te_pa_gen_pv_rva_fis = { value = te_pa_gen_pv_fis_rv_appr multiply = te_pa_gen_pv_rv_mult_fis round = yes min = te_pa_pv_appr_most_neg }
 
 # blk: Block Grants: the treasury pays the region a share of its own output each year (a hundredth of its
@@ -44521,8 +44538,9 @@ te_pa_gen_pv_rv_mult_blk = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_blk
 }
-te_pa_gen_pv_rvg_blk = { value = te_pa_gen_pv_blk_rv_griev multiply = te_pa_gen_pv_rv_mult_blk }
 te_pa_gen_pv_rvf_blk = { value = te_pa_gen_pv_blk_rv_favor multiply = te_pa_gen_pv_rv_mult_blk }
+te_pa_gen_pv_rvs_blk = { value = te_pa_gen_pv_rvf_blk multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_blk = { value = te_pa_gen_pv_blk_rv_griev multiply = te_pa_gen_pv_rv_mult_blk add = te_pa_gen_pv_rvs_blk }
 te_pa_gen_pv_rva_blk = { value = te_pa_gen_pv_blk_rv_appr multiply = te_pa_gen_pv_rv_mult_blk round = yes min = te_pa_pv_appr_most_neg }
 
 # rco: Regulatory Carve-Out: the region opts out of the national law it most dislikes. Its Policy Alignment
@@ -44570,8 +44588,9 @@ te_pa_gen_pv_rv_mult_rco = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_rco
 }
-te_pa_gen_pv_rvg_rco = { value = te_pa_gen_pv_rco_rv_griev multiply = te_pa_gen_pv_rv_mult_rco }
 te_pa_gen_pv_rvf_rco = { value = te_pa_gen_pv_rco_rv_favor multiply = te_pa_gen_pv_rv_mult_rco }
+te_pa_gen_pv_rvs_rco = { value = te_pa_gen_pv_rvf_rco multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_rco = { value = te_pa_gen_pv_rco_rv_griev multiply = te_pa_gen_pv_rv_mult_rco add = te_pa_gen_pv_rvs_rco }
 te_pa_gen_pv_rva_rco = { value = te_pa_gen_pv_rco_rv_appr multiply = te_pa_gen_pv_rv_mult_rco round = yes min = te_pa_pv_appr_most_neg }
 
 # veto: Upper-House / Regional Veto: the region's seats can stop a national law. Its Jurisdictional Autonomy
@@ -44619,8 +44638,9 @@ te_pa_gen_pv_rv_mult_veto = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_veto
 }
-te_pa_gen_pv_rvg_veto = { value = te_pa_gen_pv_veto_rv_griev multiply = te_pa_gen_pv_rv_mult_veto }
 te_pa_gen_pv_rvf_veto = { value = te_pa_gen_pv_veto_rv_favor multiply = te_pa_gen_pv_rv_mult_veto }
+te_pa_gen_pv_rvs_veto = { value = te_pa_gen_pv_rvf_veto multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_veto = { value = te_pa_gen_pv_veto_rv_griev multiply = te_pa_gen_pv_rv_mult_veto add = te_pa_gen_pv_rvs_veto }
 te_pa_gen_pv_rva_veto = { value = te_pa_gen_pv_veto_rv_appr multiply = te_pa_gen_pv_rv_mult_veto round = yes min = te_pa_pv_appr_most_neg }
 
 # lpc: Local Police Control: the region's own police keep order in its states. Its State Guard's ceiling +20
@@ -44668,8 +44688,9 @@ te_pa_gen_pv_rv_mult_lpc = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_lpc
 }
-te_pa_gen_pv_rvg_lpc = { value = te_pa_gen_pv_lpc_rv_griev multiply = te_pa_gen_pv_rv_mult_lpc }
 te_pa_gen_pv_rvf_lpc = { value = te_pa_gen_pv_lpc_rv_favor multiply = te_pa_gen_pv_rv_mult_lpc }
+te_pa_gen_pv_rvs_lpc = { value = te_pa_gen_pv_rvf_lpc multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_lpc = { value = te_pa_gen_pv_lpc_rv_griev multiply = te_pa_gen_pv_rv_mult_lpc add = te_pa_gen_pv_rvs_lpc }
 te_pa_gen_pv_rva_lpc = { value = te_pa_gen_pv_lpc_rv_appr multiply = te_pa_gen_pv_rv_mult_lpc round = yes min = te_pa_pv_appr_most_neg }
 
 # icp: Interstate Commerce Preemption: national rules for trade across the region's borders. Its Development
@@ -44843,8 +44864,9 @@ te_pa_gen_pv_rv_mult_hrc = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_hrc
 }
-te_pa_gen_pv_rvg_hrc = { value = te_pa_gen_pv_hrc_rv_griev multiply = te_pa_gen_pv_rv_mult_hrc }
 te_pa_gen_pv_rvf_hrc = { value = te_pa_gen_pv_hrc_rv_favor multiply = te_pa_gen_pv_rv_mult_hrc }
+te_pa_gen_pv_rvs_hrc = { value = te_pa_gen_pv_rvf_hrc multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_hrc = { value = te_pa_gen_pv_hrc_rv_griev multiply = te_pa_gen_pv_rv_mult_hrc add = te_pa_gen_pv_rvs_hrc }
 te_pa_gen_pv_rva_hrc = { value = te_pa_gen_pv_hrc_rv_appr multiply = te_pa_gen_pv_rv_mult_hrc round = yes min = te_pa_pv_appr_most_neg }
 
 # sez: Special Economic Zone: investment on easier terms. Construction +10% in its states, its Development
@@ -44895,8 +44917,9 @@ te_pa_gen_pv_rv_mult_sez = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_sez
 }
-te_pa_gen_pv_rvg_sez = { value = te_pa_gen_pv_sez_rv_griev multiply = te_pa_gen_pv_rv_mult_sez }
 te_pa_gen_pv_rvf_sez = { value = te_pa_gen_pv_sez_rv_favor multiply = te_pa_gen_pv_rv_mult_sez }
+te_pa_gen_pv_rvs_sez = { value = te_pa_gen_pv_rvf_sez multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_sez = { value = te_pa_gen_pv_sez_rv_griev multiply = te_pa_gen_pv_rv_mult_sez add = te_pa_gen_pv_rvs_sez }
 te_pa_gen_pv_rva_sez = { value = te_pa_gen_pv_sez_rv_appr multiply = te_pa_gen_pv_rv_mult_sez round = yes min = te_pa_pv_appr_most_neg }
 
 # min: Regional Affairs Ministry: a cabinet seat for the region. Its cooperation +0.15, its Standing rests 10
@@ -44944,8 +44967,9 @@ te_pa_gen_pv_rv_mult_min = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_min
 }
-te_pa_gen_pv_rvg_min = { value = te_pa_gen_pv_min_rv_griev multiply = te_pa_gen_pv_rv_mult_min }
 te_pa_gen_pv_rvf_min = { value = te_pa_gen_pv_min_rv_favor multiply = te_pa_gen_pv_rv_mult_min }
+te_pa_gen_pv_rvs_min = { value = te_pa_gen_pv_rvf_min multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_min = { value = te_pa_gen_pv_min_rv_griev multiply = te_pa_gen_pv_rv_mult_min add = te_pa_gen_pv_rvs_min }
 te_pa_gen_pv_rva_min = { value = te_pa_gen_pv_min_rv_appr multiply = te_pa_gen_pv_rv_mult_min round = yes min = te_pa_pv_appr_most_neg }
 
 # rap: Reapportionment: the region's seats are redrawn. Its Regional Caucus's ceiling -20, Regional Leverage
@@ -45117,8 +45141,9 @@ te_pa_gen_pv_rv_mult_trc = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_trc
 }
-te_pa_gen_pv_rvg_trc = { value = te_pa_gen_pv_trc_rv_griev multiply = te_pa_gen_pv_rv_mult_trc }
 te_pa_gen_pv_rvf_trc = { value = te_pa_gen_pv_trc_rv_favor multiply = te_pa_gen_pv_rv_mult_trc }
+te_pa_gen_pv_rvs_trc = { value = te_pa_gen_pv_rvf_trc multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_trc = { value = te_pa_gen_pv_trc_rv_griev multiply = te_pa_gen_pv_rv_mult_trc add = te_pa_gen_pv_rvs_trc }
 te_pa_gen_pv_rva_trc = { value = te_pa_gen_pv_trc_rv_appr multiply = te_pa_gen_pv_rv_mult_trc round = yes min = te_pa_pv_appr_most_neg }
 
 # cor: Protected Smuggling Corridor: goods through embargoes and wars. Its Pipeline's ceiling +20.
@@ -45166,8 +45191,9 @@ te_pa_gen_pv_rv_mult_cor = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_cor
 }
-te_pa_gen_pv_rvg_cor = { value = te_pa_gen_pv_cor_rv_griev multiply = te_pa_gen_pv_rv_mult_cor }
 te_pa_gen_pv_rvf_cor = { value = te_pa_gen_pv_cor_rv_favor multiply = te_pa_gen_pv_rv_mult_cor }
+te_pa_gen_pv_rvs_cor = { value = te_pa_gen_pv_rvf_cor multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_cor = { value = te_pa_gen_pv_cor_rv_griev multiply = te_pa_gen_pv_rv_mult_cor add = te_pa_gen_pv_rvs_cor }
 te_pa_gen_pv_rva_cor = { value = te_pa_gen_pv_cor_rv_appr multiply = te_pa_gen_pv_rv_mult_cor round = yes min = te_pa_pv_appr_most_neg }
 
 # inf: Informant Network: its people inform on armed organizations, for leniency. Every organization's chance
@@ -45217,8 +45243,9 @@ te_pa_gen_pv_rv_mult_inf = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_inf
 }
-te_pa_gen_pv_rvg_inf = { value = te_pa_gen_pv_inf_rv_griev multiply = te_pa_gen_pv_rv_mult_inf }
 te_pa_gen_pv_rvf_inf = { value = te_pa_gen_pv_inf_rv_favor multiply = te_pa_gen_pv_rv_mult_inf }
+te_pa_gen_pv_rvs_inf = { value = te_pa_gen_pv_rvf_inf multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_inf = { value = te_pa_gen_pv_inf_rv_griev multiply = te_pa_gen_pv_rv_mult_inf add = te_pa_gen_pv_rvs_inf }
 te_pa_gen_pv_rva_inf = { value = te_pa_gen_pv_inf_rv_appr multiply = te_pa_gen_pv_rv_mult_inf round = yes min = te_pa_pv_appr_most_neg }
 
 # mch: Political Machine Deal: its fixers bring out the vote for the government. Legitimacy up to +10 by its
@@ -45267,8 +45294,9 @@ te_pa_gen_pv_rv_mult_mch = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_mch
 }
-te_pa_gen_pv_rvg_mch = { value = te_pa_gen_pv_mch_rv_griev multiply = te_pa_gen_pv_rv_mult_mch }
 te_pa_gen_pv_rvf_mch = { value = te_pa_gen_pv_mch_rv_favor multiply = te_pa_gen_pv_rv_mult_mch }
+te_pa_gen_pv_rvs_mch = { value = te_pa_gen_pv_rvf_mch multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_mch = { value = te_pa_gen_pv_mch_rv_griev multiply = te_pa_gen_pv_rv_mult_mch add = te_pa_gen_pv_rvs_mch }
 te_pa_gen_pv_rva_mch = { value = te_pa_gen_pv_mch_rv_appr multiply = te_pa_gen_pv_rv_mult_mch round = yes min = te_pa_pv_appr_most_neg }
 
 # vic: Tolerated Vice Districts: rackets taxed as semi-legal trade. Heat's target -10, the Rackets' tax loss
@@ -45317,8 +45345,9 @@ te_pa_gen_pv_rv_mult_vic = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_vic
 }
-te_pa_gen_pv_rvg_vic = { value = te_pa_gen_pv_vic_rv_griev multiply = te_pa_gen_pv_rv_mult_vic }
 te_pa_gen_pv_rvf_vic = { value = te_pa_gen_pv_vic_rv_favor multiply = te_pa_gen_pv_rv_mult_vic }
+te_pa_gen_pv_rvs_vic = { value = te_pa_gen_pv_rvf_vic multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_vic = { value = te_pa_gen_pv_vic_rv_griev multiply = te_pa_gen_pv_rv_mult_vic add = te_pa_gen_pv_rvs_vic }
 te_pa_gen_pv_rva_vic = { value = te_pa_gen_pv_vic_rv_appr multiply = te_pa_gen_pv_rv_mult_vic round = yes min = te_pa_pv_appr_most_neg }
 
 # len: Leniency for Cooperation: plea deals. Heat's target -10, its Exposure +15, its Standing -3 a year; half
@@ -45367,8 +45396,9 @@ te_pa_gen_pv_rv_mult_len = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_len
 }
-te_pa_gen_pv_rvg_len = { value = te_pa_gen_pv_len_rv_griev multiply = te_pa_gen_pv_rv_mult_len }
 te_pa_gen_pv_rvf_len = { value = te_pa_gen_pv_len_rv_favor multiply = te_pa_gen_pv_rv_mult_len }
+te_pa_gen_pv_rvs_len = { value = te_pa_gen_pv_rvf_len multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_len = { value = te_pa_gen_pv_len_rv_griev multiply = te_pa_gen_pv_rv_mult_len add = te_pa_gen_pv_rvs_len }
 te_pa_gen_pv_rva_len = { value = te_pa_gen_pv_len_rv_appr multiply = te_pa_gen_pv_rv_mult_len round = yes min = te_pa_pv_appr_most_neg }
 
 # mus: Hired Muscle: the state hires its toughs to break strikes. The Trade Unions' clout -10%, Heat's target
@@ -45417,8 +45447,9 @@ te_pa_gen_pv_rv_mult_mus = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_mus
 }
-te_pa_gen_pv_rvg_mus = { value = te_pa_gen_pv_mus_rv_griev multiply = te_pa_gen_pv_rv_mult_mus }
 te_pa_gen_pv_rvf_mus = { value = te_pa_gen_pv_mus_rv_favor multiply = te_pa_gen_pv_rv_mult_mus }
+te_pa_gen_pv_rvs_mus = { value = te_pa_gen_pv_rvf_mus multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_mus = { value = te_pa_gen_pv_mus_rv_griev multiply = te_pa_gen_pv_rv_mult_mus add = te_pa_gen_pv_rvs_mus }
 te_pa_gen_pv_rva_mus = { value = te_pa_gen_pv_mus_rv_appr multiply = te_pa_gen_pv_rv_mult_mus round = yes min = te_pa_pv_appr_most_neg }
 
 # dna: Deniable Asset: its smugglers run errands abroad for the intelligence service. Connections +3 a year,
@@ -45467,8 +45498,9 @@ te_pa_gen_pv_rv_mult_dna = {
 	add = 1
 	multiply = te_pa_gen_pv_tfr_dna
 }
-te_pa_gen_pv_rvg_dna = { value = te_pa_gen_pv_dna_rv_griev multiply = te_pa_gen_pv_rv_mult_dna }
 te_pa_gen_pv_rvf_dna = { value = te_pa_gen_pv_dna_rv_favor multiply = te_pa_gen_pv_rv_mult_dna }
+te_pa_gen_pv_rvs_dna = { value = te_pa_gen_pv_rvf_dna multiply = -1 subtract = te_pa_v_fv min = 0 multiply = te_pa_pv_rv_short_griev }
+te_pa_gen_pv_rvg_dna = { value = te_pa_gen_pv_dna_rv_griev multiply = te_pa_gen_pv_rv_mult_dna add = te_pa_gen_pv_rvs_dna }
 te_pa_gen_pv_rva_dna = { value = te_pa_gen_pv_dna_rv_appr multiply = te_pa_gen_pv_rv_mult_dna round = yes min = te_pa_pv_appr_most_neg }
 
 # stf: Special Task Force: a standing unit with wiretaps on the network. Its Exposure +15; upkeep 50
