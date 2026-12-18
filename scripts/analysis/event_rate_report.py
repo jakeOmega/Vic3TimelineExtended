@@ -505,17 +505,19 @@ def _unguarded_vars(limit) -> set:
     for key, _op, val in limit or []:
         if key in ("NOT", "NOR") and isinstance(val, list):
             for k, _o, v in val:
-                if k == "has_variable" and isinstance(v, str):
+                if k in ("has_variable", "has_global_variable") and isinstance(v, str):
                     out.add(unquote(v))
     return out
 
 
 def _variable_sets(block, constants, out=None) -> dict:
-    """V -> ("years", n) | ("calls", n) for each `set_variable` under `block`,
-    and V -> ("step", n) for a `change_variable` that counts V down."""
+    """V -> ("years", n) | ("calls", n) | ("flag", None) for each
+    `set_variable` / `set_global_variable` under `block`."""
     out = {} if out is None else out
     for key, _op, val in block:
-        if key == "set_variable" and isinstance(val, list):
+        if key in ("set_variable", "set_global_variable") and isinstance(val, str):
+            out.setdefault(unquote(val), ("flag", None))
+        elif key in ("set_variable", "set_global_variable") and isinstance(val, list):
             name = unquote(get(val, "name"))
             if isinstance(name, str):
                 years, _unres = _duration_years(val, constants)
@@ -523,14 +525,7 @@ def _variable_sets(block, constants, out=None) -> dict:
                     out[name] = ("years", years)
                 else:
                     n = number(get(val, "value")) if not isinstance(get(val, "value"), list) else None
-                    if n and n > 0:
-                        out.setdefault(name, ("calls", n))
-        elif key == "change_variable" and isinstance(val, list):
-            name = unquote(get(val, "name"))
-            add, sub = number(get(val, "add")), number(get(val, "subtract"))
-            step = -add if add is not None and add < 0 else sub
-            if isinstance(name, str) and step:
-                out[("step", name)] = step
+                    out.setdefault(name, ("calls", n) if n and n > 0 else ("flag", None))
         if isinstance(val, list) and key not in NOT_RUN:
             _variable_sets(val, constants, out)
     return out
@@ -550,9 +545,45 @@ def merge(emits: list) -> list:
     return list(acc.values())
 
 
+def variable_census(u: Universe) -> tuple[set, dict]:
+    """(every variable some script removes, variable -> the step some script
+    counts it down by). A flag that is removed is a latch that reopens, not a
+    once-a-game mark; one that is counted down is a cooldown counter."""
+    removed: set = set()
+    steps: dict = {}
+
+    def go(block):
+        for key, _op, val in block:
+            if key in ("remove_variable", "remove_global_variable") and isinstance(val, str):
+                removed.add(unquote(val))
+            elif key in ("change_variable", "change_global_variable") and isinstance(val, list):
+                name = unquote(get(val, "name"))
+                add, sub = number(get(val, "add")), number(get(val, "subtract"))
+                step = -add if add is not None and add < 0 else sub
+                if isinstance(name, str) and step and step > 0:
+                    steps.setdefault(name, step)
+            if isinstance(val, list):
+                go(val)
+
+    for body in u.effects.values():
+        go(body)
+    for ev in u.events.values():
+        go(ev.block)
+    for decls in u.on_actions.values():
+        for _side, block in decls:
+            go(block)
+    for _side, block in u.journal.values():
+        go(block)
+    for _sub, _name, _side, block in u.others:
+        go(block)
+    return removed, steps
+
+
 class Walker:
-    def __init__(self, u: Universe, gates: Gates):
+    def __init__(self, u: Universe, gates: Gates, once_years: float = 300.0):
         self.u, self.gates = u, gates
+        self.once_years = once_years
+        self.removed, self.steps = variable_census(u)
         self._cache: dict = {}
         self._stack: list = []
         self.unresolved_chances = 0
@@ -627,7 +658,7 @@ class Walker:
                 f = max(0.0, min(1.0, n / 100.0))
                 self._walk(val, pa * f, pg * f, True, era, group, out)
             elif key == "random_list" and isinstance(val, list):
-                self._random_list(val, pa, pg, era, group, out)
+                self._random_list(val, pa, pg, rnd, era, group, out)
             elif key == "if" and isinstance(val, list):
                 chain = [val]
                 while i < len(block) and block[i][0] in ("else_if", "else") and isinstance(block[i][2], list):
@@ -660,6 +691,27 @@ class Walker:
         if isinstance(val, str):
             out.append(Emit("event", unquote(val), pa, pg, rnd, era, group))
 
+    def _guard_group(self, trigger, body):
+        """The cooldown a guarded body carries: it runs behind
+        `NOT = { has_variable = V }` and sets V. A timed V is that long; a V
+        the same body counts down is that many runs; a V nothing ever removes
+        is once a game."""
+        guards = _unguarded_vars(trigger) if isinstance(trigger, list) else set()
+        if not guards:
+            return None
+        sets = _variable_sets(body, self.u.constants)
+        for var in sorted(guards):
+            if var not in sets:
+                continue
+            how, n = sets[var]
+            if how == "years":
+                return (var, n, None)
+            if how == "calls" and var in self.steps:
+                return (var, None, n / self.steps[var])
+            if var not in self.removed and var not in self.steps:
+                return (var, self.once_years, None)
+        return None
+
     def _branches(self, chain, pa, pg, rnd, era, group, out, limits=True) -> None:
         """`if` / `else_if` / `else`: at most one runs. Branches that fire
         share the rate equally, over the live ones in each scenario."""
@@ -667,17 +719,7 @@ class Walker:
         for body in chain:
             limit = get(body, "limit") if limits else None
             spec, e = self.gates.of(limit) if isinstance(limit, list) else (False, 0)
-            g = group
-            guards = _unguarded_vars(limit) if isinstance(limit, list) else set()
-            if guards and g is None:
-                sets = _variable_sets(body, self.u.constants)
-                for var in sorted(guards):
-                    if var in sets:
-                        how, n = sets[var]
-                        if how == "calls":
-                            n = n / sets.get(("step", var), 1.0)
-                        g = (var, n if how == "years" else None, n if how == "calls" else None)
-                        break
+            g = group or self._guard_group(limit, body)
             sub: list = []
             self._walk(body, 1.0, 0.0 if spec else 1.0, False, e, g, sub)
             walked.append(merge(sub))
@@ -688,7 +730,7 @@ class Walker:
             for e in sub:
                 out.append(e.scaled(pa / n_all, pg / n_gen, rnd, era, group))
 
-    def _random_list(self, val, pa, pg, era, group, out) -> None:
+    def _random_list(self, val, pa, pg, rnd, era, group, out) -> None:
         entries = []
         for key, _op, entry in val:
             if not isinstance(entry, list) or key is None:
@@ -696,7 +738,7 @@ class Walker:
             trig = get(entry, "trigger")
             spec, e = self.gates.of(trig) if isinstance(trig, list) else (False, 0)
             sub: list = []
-            self._walk(entry, 1.0, 1.0, False, e, group, sub)
+            self._walk(entry, 1.0, 1.0, False, e, group or self._guard_group(trig, entry), sub)
             entries.append((self._max_weight(key, entry), spec, merge(sub)))
         total_all = sum(w for w, _s, _sub in entries)
         total_gen = sum(w for w, s, _sub in entries if not s)
@@ -709,7 +751,7 @@ class Walker:
             fa = w / total_all if total_all else 0.0
             fg = 0.0 if spec or not total_gen else w / total_gen
             for e in sub:
-                out.append(e.scaled(pa * fa, pg * fg, limits, era, group))
+                out.append(e.scaled(pa * fa, pg * fg, rnd or limits, era, group))
 
     # -- on-action and journal-entry bodies ---------------------------------
     def dispatch(self, block) -> list:
@@ -848,7 +890,7 @@ class Model:
         self.u = u
         self.years = years
         self.gates = Gates(u)
-        self.walker = Walker(u, self.gates)
+        self.walker = Walker(u, self.gates, years)
         self.edges: dict = {}       # node -> [Emit]
         self.event_gate: dict = {}  # event -> (specific, era, cooldown group)
         self.je_gate: dict = {}     # je -> (auto, specific, era)
@@ -862,14 +904,9 @@ class Model:
             self.edges[("event", eid)] = w.event(ev)
             trig = get(ev.block, "trigger")
             spec, era = self.gates.of(trig) if isinstance(trig, list) else (False, 0)
-            guards = _unguarded_vars(trig) if isinstance(trig, list) else set()
-            group = None
-            if guards:
-                sets = _variable_sets(ev.block, u.constants)
-                for var in sorted(guards):
-                    if var in sets and sets[var][0] == "years":
-                        group = (var, sets[var][1], None)
-                        break
+            group = w._guard_group(trig, ev.block)
+            if group and group[1] is None:
+                group = None     # a counted-down variable needs the run rate of its counter
             self.event_gate[eid] = (spec, era, group)
         for name, decls in u.on_actions.items():
             out = []
@@ -902,6 +939,12 @@ class Model:
             if emits:
                 self.roots_other.append(("player" if sub in PLAYER_DIRS else "reactive", f"{sub}/{name}", emits))
         self.loop_edges = self._cut_loops()
+        plain: dict = defaultdict(list)     # event -> has each no-chance edge into it a guard?
+        for emits in self.edges.values():
+            for e in emits:
+                if e.kind == "event" and not e.random:
+                    plain[e.name].append(e.group is not None)
+        self.route_capped = {eid: all(flags) for eid, flags in plain.items()}
         listed = {e.name for emits in self.edges.values() for e in emits if e.kind == "on_action"}
         self.reactive_on_actions = [n for n in u.on_actions
                                     if n not in PULSES and n not in ASSUMED_RATES and n not in listed]
@@ -1112,7 +1155,12 @@ def _visible(a: Analysis, side=None):
 
 
 def _capped(a: Analysis, ev: Event) -> bool:
-    return bool(ev.cooldown_years or ev.once or a.model.event_gate[ev.id][2])
+    """Something the script shows limits the event: its own cooldown or
+    once-only mark, a guard variable in its trigger, or a guard variable on
+    every route that reaches it with no chance."""
+    if ev.cooldown_years or ev.once or a.model.event_gate[ev.id][2]:
+        return True
+    return a.model.route_capped.get(ev.id, False)
 
 
 def totals(a: Analysis, res: Result, side: str):
@@ -1270,10 +1318,14 @@ def render(a: Analysis, years: float, top: int) -> str:
     w("## Shared cooldown variables found")
     w("")
     groups = a.full["generic"].groups
-    if groups:
+    timed = {var: yrs for var, yrs in groups.items() if yrs < years}
+    w(f"A roll behind `NOT = {{ has_variable = V }}` that sets V when it fires. {len(groups) - len(timed)} more "
+      "are flags nothing removes, which hold their events to once a game.")
+    w("")
+    if timed:
         w("| Variable | Cooldown (years) |")
         w("|---|---:|")
-        for var, yrs in sorted(groups.items()):
+        for var, yrs in sorted(timed.items()):
             w(f"| `{var}` | {yrs:.2f} |")
     else:
         w("None.")

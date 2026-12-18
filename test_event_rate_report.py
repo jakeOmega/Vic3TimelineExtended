@@ -66,10 +66,34 @@ roll_with_cooldown = {
 				}
 			}
 		}
+		if = {
+			limit = { NOT = { has_global_variable = te_seen } }
+			set_global_variable = te_seen
+			trigger_event = { id = m.2 }
+		}
+		if = {
+			limit = { NOT = { has_variable = te_open } }
+			set_variable = te_open
+			trigger_event = { id = m.5 }
+		}
+		random = {
+			chance = 10
+			random_list = {
+				1 = { trigger_event = { id = m.3 } }
+				1 = { trigger_event = { id = m.4 } }
+			}
+		}
 	}
 }
 """,
-    "events/m.txt": "namespace = m\nm.1 = { type = country_event }\n",
+    "events/m.txt": """
+namespace = m
+m.1 = { type = country_event }
+m.2 = { type = country_event }
+m.3 = { type = country_event }
+m.4 = { type = country_event }
+m.5 = { type = country_event option = { remove_variable = te_open } }
+""",
     "events/te_debug_x.txt": "namespace = te_debug_x\nte_debug_x.1 = { type = country_event }\n",
 }
 
@@ -123,7 +147,19 @@ class ModelTest(unittest.TestCase):
     def test_variable_cooldown_caps_the_roll(self):
         # 1.2 a year behind a variable set for a year: 1.2 / (1 + 1.2).
         self.close(self.rate("m.1")[0], 1.2 / 2.2)
-        self.assertEqual(self.a.full["generic"].groups, {"te_cd": 1.0})
+        self.assertEqual(self.a.full["generic"].groups, {"te_cd": 1.0, "te_seen": 100.0})
+
+    def test_flag_nothing_removes_is_once_a_game(self):
+        # 12 a year behind a flag set for good: 12 / (1 + 12 * 100 years).
+        self.close(self.rate("m.2")[1], 12.0 / 1201.0)
+
+    def test_flag_something_removes_is_a_latch_not_a_cap(self):
+        self.close(self.rate("m.5")[1], 12.0)
+
+    def test_choice_inside_a_chance_stays_random(self):
+        rnd, det = self.rate("m.3")
+        self.close(rnd, 0.6)
+        self.close(det, 0.0)
 
     def test_state_driven_event_is_capped_by_its_cooldown(self):
         rnd, det = self.rate("a.4")
@@ -148,13 +184,13 @@ class ModelTest(unittest.TestCase):
         self.assertNotIn("te_debug_x.1", self.a.u.events)
 
     def test_uncapped_lists_state_driven_events_without_a_cap(self):
-        self.assertEqual(R.uncapped(self.a, "mod"), [])
+        self.assertEqual([row[0] for row in R.uncapped(self.a, "mod")], ["m.5"])
         ids = [row[0] for row in R.uncapped(self.a, "vanilla")]
         self.assertEqual(ids, ["a.6", "a.7"])   # a.4 has a cooldown, a.1 a chance
 
     def test_report_renders(self):
         text = R.render(self.a, 100.0, 10)
-        self.assertIn("| `m` | 1 | 0.545 |", text)
+        self.assertIn("| `m` | 5 | 1.745 |", text)
         self.assertIn("`je_episode`", text)
 
 
