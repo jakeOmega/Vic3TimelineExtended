@@ -680,10 +680,14 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "long_tooltip_audit",
-        "Live GUI text or a tooltip over 500 rendered characters outside a How section. The rules "
-        "belong in How, or in a concept the tooltip links.",
+        "Live GUI text or a tooltip over 500 rendered characters outside a How section, a `GetCustom` "
+        "counted as its entry's longest loc line and a concept link as its name. The rules belong in "
+        "How, or in a concept the tooltip links.",
         where="trailing on the key's loc line",
         tags=("long_tooltip",),
+        note="Keys over the limit only since custom loc is counted (#2293) sit in "
+             "docs/audits/long_tooltip_backlog.json: each passes while no longer than recorded there. "
+             "Trim one, then run `--prune-backlog`; never add to the list.",
     ),
     Audit(
         "modifier_name_audit",

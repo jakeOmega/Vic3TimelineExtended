@@ -74,7 +74,7 @@ One comment on an event's opening line is read by every audit that reads that li
 | `localization_accessor_audit` | A loc accessor chain (`[X.Y.Z]`) the engine's data-type catalog doesn't allow. The engine renders it as nothing. | CI, reload |
 | `gui_reference_audit` | A mod `.gui` or journal-entry widget mount that names a loc key, scripted GUI, script value, type or concept that doesn't exist. | CI, reload |
 | `texture_reference_audit` | An asset path in script that names no file, or an entity that declares no art field its type needs. The engine logs a missing texture only on first render. | CI, reload |
-| `long_tooltip_audit` | Live GUI text or a tooltip over 500 rendered characters outside a How section. The rules belong in How, or in a concept the tooltip links. | CI, reload |
+| `long_tooltip_audit` | Live GUI text or a tooltip over 500 rendered characters outside a How section, a `GetCustom` counted as its entry's longest loc line and a concept link as its name. The rules belong in How, or in a concept the tooltip links. | CI, reload |
 | `modifier_name_audit` | A modifier type's or static modifier's English name over 70 rendered characters, or one that reads as a sentence, or a modifier type's name with a figure in it (`+5%`, `-0.5`). A name is the label beside the value the engine prints: make the figure a numeric field, put the conditions in the `_desc` and the rules in a concept it links. | CI, reload |
 | `hidden_modifier_audit` | A `custom_tooltip` around an `add_modifier` whose text renders no `GetStaticModifier` for it: the player sees the text and none of the modifier's lines. | CI, reload |
 | `button_reason_audit` | A button a scripted GUI greys out whose tooltip doesn't say why, or one whose reason prints as raw script. | CI, reload |
@@ -202,7 +202,7 @@ One comment on an event's opening line is read by every audit that reads that li
 | `localization_accessor_audit` | `python3 localization_accessor_audit.py --strict` | `docs/engine/localization_accessor_report.md` | The catalog knows what vanilla's loc calls. An accessor the engine has and vanilla's loc never uses flags too: add it to `_BUILTIN_ACCESSORS_BY_TYPE` instead of suppressing (#348; its row in python_tools.md). |
 | `gui_reference_audit` | `python3 gui_reference_audit.py --strict` | `docs/engine/gui_reference_report.md` | Takes no suppression: fix the reference. Vanilla-unavailable categories and dynamic saved-scope bindings are warnings. |
 | `texture_reference_audit` | `python3 texture_reference_audit.py --strict` | `docs/engine/texture_reference_report.md` | Vanilla's files come from docs/engine/vanilla_asset_paths.txt, the mod's from `git ls-files gfx/`, so it runs in a checkout without gfx/. |
-| `long_tooltip_audit` | `python3 long_tooltip_audit.py --strict` | `docs/engine/long_tooltip_report.md` |  |
+| `long_tooltip_audit` | `python3 long_tooltip_audit.py --strict` | `docs/engine/long_tooltip_report.md` | Keys over the limit only since custom loc is counted (#2293) sit in docs/audits/long_tooltip_backlog.json: each passes while no longer than recorded there. Trim one, then run `--prune-backlog`; never add to the list. |
 | `modifier_name_audit` | `python3 modifier_name_audit.py --strict` | `docs/engine/modifier_name_report.md` |  |
 | `hidden_modifier_audit` | `python3 hidden_modifier_audit.py --strict` | `docs/engine/hidden_modifier_report.md` |  |
 | `button_reason_audit` | `python3 button_reason_audit.py --strict` | `docs/engine/button_reason_report.md` |  |
