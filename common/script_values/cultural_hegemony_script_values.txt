@@ -770,64 +770,71 @@ ch_audience_from_sum = {
 	multiply = ch_audience_max_mult
 }
 
-# Reach of the world's leading cultural power into this country
-# (global_var:ch_rank_1), 1 when there is no leader. Read in the country's own
-# scope; nothing here reads root.
-ch_reach_from_leader = {
+# Reach: how hard one country's culture lands in another. ch_reach_from_src is
+# the reach of scope:ch_reach_src into the country it is read in, from the ties
+# between the two (the table in docs/systems/mod_systems/cultural_hegemony.md).
+# Only the census reads it (ch_yearly_global_update), once for each of the top
+# five powers per country, to pick the country's benchmark power: the one with
+# the largest share times reach. What everything else reads is the result,
+# ch_benchmark_reach (var:ch_bm_reach, 1 before the first census).
+ch_reach_from_src = {
 	value = ch_reach_base
 	if = {
-		limit = { NOT = { exists = global_var:ch_rank_1 } }
-		add = {
-			value = 1
-			subtract = ch_reach_base
-		}
-	}
-	else = {
+		limit = { exists = scope:ch_reach_src }
 		if = {
 			limit = {
-				any_primary_culture = { shares_language_trait_with_any_primary_culture = global_var:ch_rank_1 }
+				any_primary_culture = { shares_language_trait_with_any_primary_culture = scope:ch_reach_src }
 			}
 			add = ch_reach_language
 		}
 		else_if = {
 			limit = {
-				any_primary_culture = { shares_language_trait_group_with_any_primary_culture = global_var:ch_rank_1 }
+				any_primary_culture = { shares_language_trait_group_with_any_primary_culture = scope:ch_reach_src }
 			}
 			add = ch_reach_language_group
 		}
 		if = {
 			limit = {
-				any_primary_culture = { shares_heritage_trait_with_any_primary_culture = global_var:ch_rank_1 }
+				any_primary_culture = { shares_heritage_trait_with_any_primary_culture = scope:ch_reach_src }
 			}
 			add = ch_reach_heritage
 		}
 		if = {
-			limit = { country_has_state_religion = global_var:ch_rank_1.religion }
+			limit = { country_has_state_religion = scope:ch_reach_src.religion }
 			add = ch_reach_religion
 		}
 		if = {
-			limit = { is_in_same_power_bloc = global_var:ch_rank_1 }
+			limit = { is_in_same_power_bloc = scope:ch_reach_src }
 			add = ch_reach_bloc
 		}
 		if = {
-			limit = { is_subject_of = global_var:ch_rank_1 }
+			limit = { is_subject_of = scope:ch_reach_src }
 			add = ch_reach_subject
 		}
 		# the leader's Cultural Institute here, and its Scholarships
 		if = {
 			limit = {
 				has_diplomatic_pact = {
-					who = global_var:ch_rank_1
+					who = scope:ch_reach_src
 					type = ch_cultural_institute_action
 				}
 			}
 			add = ch_institute_reach
 		}
 		if = {
-			limit = { global_var:ch_rank_1.var:ch_act_scholarships_target ?= this }
+			limit = { scope:ch_reach_src.var:ch_act_scholarships_target ?= this }
 			add = 0.1
 		}
-		add = ch_reach_lingua_franca
+		if = {
+			limit = {
+				has_global_variable = ch_lf_progress
+				scope:ch_reach_src = { ch_speaks_lingua_franca = yes }
+			}
+			add = {
+				value = global_var:ch_lf_progress
+				multiply = ch_lf_reach_per_point
+			}
+		}
 		if = {
 			limit = { ch_active_cultural_protectionism = yes }
 			add = ch_reach_protectionism
@@ -836,23 +843,40 @@ ch_reach_from_leader = {
 	}
 }
 
-# What the lingua franca adds to the leader's reach, everywhere: its progress
-# while the leader's language holds it (the leader is the holder, or shares the
-# holder's language).
-ch_reach_lingua_franca = {
+ch_benchmark_reach = {
 	value = 0
 	if = {
-		limit = {
-			has_global_variable = ch_lf_progress
-			ch_leader_speaks_lingua_franca = yes
-		}
-		add = global_var:ch_lf_progress
-		multiply = ch_lf_reach_per_point
+		limit = { has_variable = ch_bm_reach }
+		add = var:ch_bm_reach
+	}
+	else = {
+		add = 1
 	}
 }
 
-ch_leader_reach_display = {
-	value = ch_reach_from_leader
+# 1 while the country has a benchmark power that still exists, for the hover.
+ch_has_benchmark_power = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = ch_benchmark_power
+			exists = var:ch_benchmark_power
+		}
+		add = 1
+	}
+}
+
+# The share of the country's benchmark power as the census read it, 0 with none.
+ch_benchmark_share = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_bm_share }
+		add = var:ch_bm_share
+	}
+}
+
+ch_benchmark_reach_display = {
+	value = ch_benchmark_reach
 	multiply = 100
 	round = yes
 	divide = 100
@@ -967,26 +991,18 @@ cultural_hegemony_modifier_mult = {
 	max = cultural_hegemony_modifier_max_mult
 }
 
-# Foreign benchmark multiplier: how much legitimacy this country loses to the
-# world's cultural hegemon (cultural_hegemony_foreign_benchmark is legitimacy
-# only; it never touched SoL expectations)
-# Uses global_var:ch_top_cultural_pull set by yearly pulse
+# Foreign benchmark multiplier: how much legitimacy this country loses to its
+# benchmark power (cultural_hegemony_foreign_benchmark is legitimacy only; it
+# never touched SoL expectations)
 cultural_hegemony_benchmark_mult = {
 	value = 0
-	# The leader never pays it. ch_top_cultural_pull is the leader's share as of
-	# the last yearly recount, while cultural_pull_total is this country's live
-	# share, so without this the leader "trails" its own snapshot by whatever its
-	# share has drifted since (a fraction of a point, ×0.01).
+	# Against the country's own benchmark power (var:ch_bm_share, its share at
+	# the last recount; ch_yearly_global_update picks it among the top five
+	# powers holding more than the country, so the world's leader has none).
 	if = {
-		limit = {
-			has_global_variable = ch_top_cultural_pull
-			NOT = {
-				exists = global_var:ch_rank_1
-				this = global_var:ch_rank_1
-			}
-		}
-		# The higher the hegemon's share vs yours, the larger the legitimacy loss
-		add = global_var:ch_top_cultural_pull
+		limit = { has_variable = ch_bm_share }
+		# The higher that power's share against ours, the larger the legitimacy loss
+		add = var:ch_bm_share
 		subtract = cultural_pull_total
 		divide = {
 			value = 100
@@ -996,8 +1012,8 @@ cultural_hegemony_benchmark_mult = {
 		min = 0
 		max = cultural_hegemony_foreign_benchmark_max
 		multiply = ch_ideology_resistance_factor
-		# how hard the leader's culture lands here; never past the maximum
-		multiply = ch_reach_from_leader
+		# how hard that power's culture lands here; never past the maximum
+		multiply = ch_benchmark_reach
 		# a Cultural Renaissance (Soft Power) halves it
 		if = {
 			limit = { has_variable = ch_act_renaissance }

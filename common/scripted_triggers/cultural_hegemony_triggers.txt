@@ -399,6 +399,16 @@ ch_switched_to_hegemon_model = {
 	NOT = { this = global_var:ch_rank_1 }
 }
 
+# Does this country speak the lingua franca? It is the holder, or one of its
+# primary cultures shares a language with the holder's. Scope: country.
+ch_speaks_lingua_franca = {
+	exists = global_var:ch_lf_holder
+	OR = {
+		this = global_var:ch_lf_holder
+		any_primary_culture = { shares_language_trait_with_any_primary_culture = global_var:ch_lf_holder }
+	}
+}
+
 # Does the world's leading cultural power speak the lingua franca? It is the
 # holder (global_var:ch_lf_holder, a country), or one of its primary cultures
 # shares a language with the holder's. Scope-free: it reads only the globals.

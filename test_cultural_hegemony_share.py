@@ -264,9 +264,13 @@ class CulturalShareTests(unittest.TestCase):
     def test_reach_scales_the_benchmark_and_never_past_its_maximum(self):
         values = read(VALUES)
         benchmark = re.search(r"(?ms)^cultural_hegemony_benchmark_mult = \{.*?^\}", values).group(0)
-        self.assertRegex(benchmark, r"(?s)multiply = ch_reach_from_leader\n.*?multiply = ch_sp_sig_benchmark_mult\n\t\t\}\n\t\tmax = cultural_hegemony_foreign_benchmark_max")
-        reach = re.search(r"(?ms)^ch_reach_from_leader = \{.*?^\}", values).group(0)
+        self.assertRegex(benchmark, r"(?s)multiply = ch_benchmark_reach\n.*?multiply = ch_sp_sig_benchmark_mult\n\t\t\}\n\t\tmax = cultural_hegemony_foreign_benchmark_max")
+        # reach is measured from the candidate the census saves, and read back stored
+        reach = re.search(r"(?ms)^ch_reach_from_src = \{.*?^\}", values).group(0)
         self.assertNotIn("root", reach.lower())
+        self.assertIn("limit = { exists = scope:ch_reach_src }", reach)
+        stored = re.search(r"(?ms)^ch_benchmark_reach = \{.*?^\}", values).group(0)
+        self.assertIn("add = var:ch_bm_reach", stored)
         for tie in ("language", "language_group", "heritage", "religion", "bloc", "subject", "protectionism"):
             self.assertIn(f"add = ch_reach_{tie}\n", reach)
         constants = {k: Decimal(v) for k, v in re.findall(r"(?m)^(ch_reach_\w+|ch_lf_\w+) = (-?[\d.]+)$", values)}
@@ -284,6 +288,31 @@ class CulturalShareTests(unittest.TestCase):
             self.assertIn(str(constants[key]).lstrip("-"), text)
         self.assertIn("up to +0.3", concept)
         self.assertEqual(constants["ch_lf_progress_max"] * constants["ch_lf_reach_per_point"], Decimal("0.3"))
+
+    def test_each_country_measures_itself_against_its_own_benchmark_power(self):
+        # spec § 5: of the five leading powers, the one whose share times its reach here is largest
+        effects = read(EFFECTS)
+        body = effects[effects.index("ch_yearly_global_update = {"):]
+        pick = body[body.index("ch_bm_try"):body.index("ch_board_rebuild = yes")]
+        before = body[:body.index("ch_board_rebuild = yes")]
+        for rank in range(1, 6):
+            self.assertIn(f"global_var:ch_rank_{rank}", before)
+        self.assertIn("ch_reach_from_src", before)
+        for name in ("ch_benchmark_power", "ch_bm_share", "ch_bm_reach"):
+            self.assertRegex(pick, rf"set_variable = \{{\s*name = {name}\b")
+        values = read(VALUES)
+        benchmark = re.search(r"(?ms)^cultural_hegemony_benchmark_mult = \{.*?^\}", values).group(0)
+        self.assertIn("has_variable = ch_bm_share", benchmark)
+        self.assertIn("var:ch_bm_share", benchmark)
+        self.assertNotIn("ch_top_cultural_pull", benchmark)
+
+    def test_the_benchmark_powers_model_is_the_one_that_gains_support(self):
+        effects = read(EFFECTS)
+        body = effects[effects.index("ch_yearly_global_update = {"):]
+        loop = body[body.index("var:ch_benchmark_power ?= global_var:ch_rank_1"):body.index("ch_fire_model_change_events = yes")]
+        self.assertIn("var:ch_benchmark_power = { save_scope_as = cultural_hegemon }", loop)
+        # and the world's leader is the saved scope again for what follows
+        self.assertRegex(loop, r"(?s)exists = global_var:ch_rank_1 \}\s*global_var:ch_rank_1 = \{ save_scope_as = cultural_hegemon \}\s*\}\s*$")
 
     def test_nothing_in_the_system_grants_fine_art_trade_advantage(self):
         # exports feed pull, so pull must not raise exports (owner, 2026-12-18)

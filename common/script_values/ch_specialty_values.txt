@@ -79,10 +79,10 @@ ch_sp_sig_standin = {
 	multiply = ch_sp_sig_scale
 }
 
-# A Signature travels on the leading power's channels: half its cut with no
-# reach from the leader, all of it at reach 1 or more.
+# A Signature travels on its benchmark power's channels: half its cut with no
+# reach from that power, all of it at reach 1 or more.
 ch_sp_sig_dependence = {
-	value = ch_reach_from_leader
+	value = ch_benchmark_reach
 	max = 1
 	multiply = 0.5
 	add = 0.5

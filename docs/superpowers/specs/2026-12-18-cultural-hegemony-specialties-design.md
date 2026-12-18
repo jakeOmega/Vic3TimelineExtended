@@ -572,6 +572,13 @@ Still to build from §§ 6 and 7: Offer Mediation, World Heritage, Institute as 
 institute, an institute's two-year build-up, and § 11.5's institute table and block on another country's tab.
 `docs/systems/mod_systems/cultural_hegemony.md` has the as-built detail.
 
+Slice 4 is built and not yet seen in game: each census picks every country's benchmark power among the top five
+(the one ahead of it whose share times reach is largest), and the Foreign Cultural Benchmark, a Signature's
+dependence and the model pressure read it. A country measured against a power other than the world's leader gets
+that power's model at the weaker, fixed strength. Left as they were: the trailing-side events' own pick of a strong
+power, the events about the world leader's model, and Sponsor Kindred Organizations, which still keys on the
+world's leader. The hover names the benchmark power; there is no separate overview line.
+
 Each slice ships on its own and leaves the system working.
 
 1. **Measurement.** Art exports (§ 9), the Audience term (§ 5.1), reach as a multiplier on the world leader's effects

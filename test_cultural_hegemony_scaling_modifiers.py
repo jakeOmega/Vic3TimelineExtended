@@ -270,7 +270,7 @@ class ReaderTests(unittest.TestCase):
         EVENTS: 8,   # cultural_hegemony .2 .4 .6 .7 .14 .15 .16 .18
         BUTTONS: 3,
         SGUIS: 1,
-        EFFECTS: 1,  # ch_refresh_baseline_model_pressure
+        EFFECTS: 2,  # the census's pressure pass: the world leader's branch and a benchmark power's
         ROOT / "events/social_tensions_events.txt": 1,
         ROOT / "events/un_events.txt": 2,
         ROOT / "common/script_values/un_dossier_values.txt": 1,

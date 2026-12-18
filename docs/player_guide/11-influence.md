@@ -129,24 +129,29 @@ Tourism itself is covered in [State tourism](08-states.md#state-tourism).
 
 ### Legitimacy pressure on trailing countries
 
-Every country with the journal entry whose share trails the hegemon's by more
-than about three points carries the Foreign Cultural Benchmark modifier: its
-people measure their government against the leading power's, and legitimacy
-falls. The penalty grows with the gap and with the hegemon's **Reach** into
-your country. Reach starts at ×0.6 and rises with the ties between you: +0.5
-for a shared language (+0.2 for a shared language group only), +0.1 each for
-a shared heritage and for following the hegemon's state religion, +0.15 in the
-same power bloc and +0.25 as its subject. Your own Cultural Protectionism takes
-0.3 off. With the hegemon at 30% and you at 5%, the benchmark costs about 2
-legitimacy with no ties and about 4 with a shared language. The hegemon never
-carries it.
+Every country with the journal entry measures itself against a **benchmark
+power**. Of the five leading cultural powers that hold a larger share than you,
+it is the one whose share times its **Reach** into your country is largest, as
+of the last recount. That is usually the hegemon, but a smaller power that
+shares your language can be the benchmark across its own sphere while another
+country leads the world. When your share trails your benchmark power's by more
+than about three points you carry the Foreign Cultural Benchmark modifier: your
+people measure their government against that power's, and legitimacy falls. The
+penalty grows with the gap and with that power's Reach. Reach starts at ×0.6
+and rises with the ties between you: +0.5 for a shared language (+0.2 for a
+shared language group only), +0.1 each for a shared heritage and for following
+its state religion, +0.15 in the same power bloc and +0.25 as its subject. Your
+own Cultural Protectionism takes 0.3 off. With your benchmark power at 30% and
+you at 5%, the benchmark costs about 2 legitimacy with no ties and about 4 with
+a shared language. The hegemon never carries it.
 
 The hegemon's language also becomes the world's **Lingua Franca**. It gains a
 point each year while the leading power speaks it, up to 30, and each point
-adds 0.01 to that power's Reach everywhere. A new leader that speaks the same
-language inherits it. Under a leader of another language it loses half a point
-a year, and at zero the new leader's language takes its place. Hover the
-Benchmark icon for the hegemon's Reach into your country.
+adds 0.01 to the Reach of every power that speaks it, everywhere. A new leader
+that speaks the same language inherits it. Under a leader of another language
+it loses half a point a year, and at zero the new leader's language takes its
+place. Hover the Benchmark icon for your benchmark power, its share and its
+Reach into your country.
 
 Tier V of the Education
 power bloc principle shrinks the penalty, and so does being a party to the UN
@@ -184,7 +189,8 @@ Technocracy is Technocratic, and a Single-Party State with Ancestral Citizenship
 and a Command Economy is Fascist, not Communist.
 
 The hegemon's model pushes on every country that carries the Foreign Cultural
-Benchmark: the matching political movement there (a liberal movement under a
+Benchmark with the hegemon as its benchmark power (a country measured against
+another power gets a modest, steady push from that power's model instead): the matching political movement there (a liberal movement under a
 liberal hegemon, for example, or a related one if it is absent) grows more
 active and attracts more pops. The push is zero while the model holds less than
 15% of world culture and grows with its share after that; hover the model in

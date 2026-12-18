@@ -1200,6 +1200,152 @@ ch_yearly_global_update = {
 		ch_finish_model_bucket = { MODEL = republican }
 		ch_finish_model_bucket = { MODEL = developmentalist_junta }
 		# The Top Cultural Powers board, now the ranks and models are set.
+		# Each country's benchmark power: of the top five, the one whose share times
+		# its reach into the country is largest (ch_reach_from_src), among those
+		# holding a larger share than the country (so never itself, and the world's
+		# leader has none). The Foreign Cultural Benchmark, the model pressure below
+		# and a Signature's dependence read it (var:ch_benchmark_power, with its
+		# share and reach as of this census in var:ch_bm_share and var:ch_bm_reach).
+		# Five reach evaluations per country per census.
+		every_country = {
+			remove_variable = ch_benchmark_power
+			remove_variable = ch_bm_share
+			remove_variable = ch_bm_reach
+			set_local_variable = { name = ch_bm_best value = 0 }
+			# only a power ahead of the country is a candidate
+			set_local_variable = { name = ch_bm_own value = 0 }
+			if = {
+				limit = { has_variable = ch_total }
+				set_local_variable = { name = ch_bm_own value = var:ch_total }
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_1
+					NOT = { this = global_var:ch_rank_1 }
+					global_var:ch_rank_1 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_1 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_2
+					NOT = { this = global_var:ch_rank_2 }
+					global_var:ch_rank_2 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_2 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_3
+					NOT = { this = global_var:ch_rank_3 }
+					global_var:ch_rank_3 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_3 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_4
+					NOT = { this = global_var:ch_rank_4 }
+					global_var:ch_rank_4 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_4 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			if = {
+				limit = {
+					exists = global_var:ch_rank_5
+					NOT = { this = global_var:ch_rank_5 }
+					global_var:ch_rank_5 = {
+						has_variable = ch_total
+						var:ch_total > local_var:ch_bm_own
+					}
+				}
+				global_var:ch_rank_5 = { save_temporary_scope_as = ch_reach_src }
+				set_local_variable = {
+					name = ch_bm_try
+					value = {
+						value = scope:ch_reach_src.var:ch_total
+						multiply = ch_reach_from_src
+					}
+				}
+				if = {
+					limit = { local_var:ch_bm_try > local_var:ch_bm_best }
+					set_local_variable = { name = ch_bm_best value = local_var:ch_bm_try }
+					set_variable = { name = ch_benchmark_power value = scope:ch_reach_src }
+					set_variable = { name = ch_bm_share value = scope:ch_reach_src.var:ch_total }
+					set_variable = { name = ch_bm_reach value = ch_reach_from_src }
+				}
+			}
+			remove_local_variable = ch_bm_best
+			remove_local_variable = ch_bm_try
+		}
 		ch_board_rebuild = yes
 		# One immutable global snapshot per calendar year, even after wars.
 		te_history_record_cultural_hegemony_models = yes
@@ -1247,17 +1393,42 @@ ch_yearly_global_update = {
 			ch_remove_hegemon_model_pressure = yes
 			if = {
 				limit = {
-					exists = scope:cultural_hegemon
-					NOT = { this = scope:cultural_hegemon }
+					exists = global_var:ch_rank_1
+					NOT = { this = global_var:ch_rank_1 }
 					has_journal_entry = je_cultural_hegemony
 					ch_trails_hegemon = yes
+					# its benchmark power is the world's leader
+					var:ch_benchmark_power ?= global_var:ch_rank_1
 					# A trigger needs the variable on the LEFT; the threshold is the
 					# same script value ch_model_pressure_mult tests.
 					has_global_variable = ch_rank_1_ideology_share
 					global_var:ch_rank_1_ideology_share >= ch_model_pressure_min_share
 				}
+				# the helper reads scope:cultural_hegemon, which the other branch re-saves
+				global_var:ch_rank_1 = { save_scope_as = cultural_hegemon }
 				ch_apply_hegemon_movement_pressure = { MODIFIER = ch_hegemon_model_pressure FALLBACK_MODIFIER = ch_hegemon_model_pressure_weak MONTHS = 13 DECAYING = no MULT = ch_model_pressure_mult }
 			}
+			# A country whose benchmark power is another of the top five is pressed
+			# by that power's model instead, at the weaker strength: the world
+			# share of the leader's model does not describe it.
+			else_if = {
+				limit = {
+					has_journal_entry = je_cultural_hegemony
+					ch_trails_hegemon = yes
+					has_variable = ch_benchmark_power
+					exists = var:ch_benchmark_power
+					NOT = { this = var:ch_benchmark_power }
+					NOT = { var:ch_benchmark_power ?= global_var:ch_rank_1 }
+				}
+				var:ch_benchmark_power = { save_scope_as = cultural_hegemon }
+				ch_apply_hegemon_movement_pressure = { MODIFIER = ch_hegemon_model_pressure_weak FALLBACK_MODIFIER = ch_hegemon_model_pressure_weak MONTHS = 13 DECAYING = no MULT = 1 }
+			}
+		}
+
+		# scope:cultural_hegemon is the world's leader again for what follows
+		if = {
+			limit = { exists = global_var:ch_rank_1 }
+			global_var:ch_rank_1 = { save_scope_as = cultural_hegemon }
 		}
 
 		ch_fire_model_change_events = yes

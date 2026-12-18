@@ -136,8 +136,8 @@ class InstituteTests(unittest.TestCase):
         self.assertRegex(block(read(MODIFIERS), "ch_institutes_standing"), r"country_cultural_pull_mult = 0\.03")
 
     def test_the_leaders_institute_raises_its_reach_here(self):
-        reach = block(read(MAIN_VALUES), "ch_reach_from_leader")
-        self.assertRegex(reach, rf"who = global_var:ch_rank_1\n\t\t\t\t\ttype = {INSTITUTE}\n\t\t\t\t\}}\n\t\t\t\}}\n\t\t\tadd = ch_institute_reach")
+        reach = block(read(MAIN_VALUES), "ch_reach_from_src")
+        self.assertRegex(reach, rf"who = scope:ch_reach_src\n\t\t\t\t\ttype = {INSTITUTE}\n\t\t\t\t\}}\n\t\t\t\}}\n\t\t\tadd = ch_institute_reach")
 
 
 if __name__ == "__main__":
