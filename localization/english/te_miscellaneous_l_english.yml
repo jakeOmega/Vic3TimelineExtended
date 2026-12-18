@@ -17428,6 +17428,7 @@
  un_court_contested_modifier:0 "ICJ Jurisdiction Contested"
  un_court_defiance_modifier:0 "International Court Defied"
  un_court_defied_mandate_tt:0 "For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over [SCOPE.sStateRegion('un_crt_region').GetName] against us without the case of 60 a mandate otherwise needs."
+ un_court_forbidden_mandate_tt:0 "[SCOPE.sCountry('un_crt_holder').GetName] keeps the disputed state in [SCOPE.sStateRegion('un_crt_region').GetName]. For ten years [SCOPE.sCountry('un_crt_claimant').GetName] may move for a military mandate over [SCOPE.sStateRegion('un_crt_region').GetName] against [SCOPE.sCountry('un_crt_holder').GetName] without the case of 60 a mandate otherwise needs."
  un_court_mandate_open_tt:0 "For ten years we may move for a military mandate over [SCOPE.sStateRegion('un_crt_region').GetName] against [SCOPE.sCountry('un_crt_holder').GetName] without the case of 60 a mandate otherwise needs."
  un_court_referral_case_tt:0 "A state we claim, other than its holder's capital, is held by a represented member that is neither our overlord, our subject nor at war with us"
  un_court_referral_standing_tt:0 "Our International Standing is 20 or more: the Assembly does not hear a disgraced claimant"

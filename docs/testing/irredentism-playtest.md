@@ -27,3 +27,15 @@ The events read scopes their senders save, so reach them through the real path, 
 | Line in `debug.log` | What it reads | If BROKEN |
 |---|---|---|
 | `TE_SELF_CHECK OK\|BROKEN irr_overlord_backs_subject` (once a game, a day after an overlord stood by its subject in `irredentism.15`, while the play still runs and is not a war; not for an overlord that was already an undecided party, or allied with, in a bloc with or under truce with the initiator) | Whether `add_target_backers` put the overlord among the target's allies in that play (`any_scope_target_ally`). Vanilla uses the effect on a player in the Roman Republic events; nobody has seen it take a country with no interest in the play's region. | Make option A tell the player to join from the play's panel, and drop the effect. |
+
+## A World Court ruling against our subject (#2357)
+
+The same rule for the World Court (`un_court.2` to the subject, `un_court.4` to its overlord; `test_un_court_overlord_say.py`).
+
+| Check | How to reach it | Expected | If not |
+|---|---|---|---|
+| The subject's option names its overlord | As a subject that is a UN member, lose a binding World Court case (or fire `un_court.2` on it with the case's scopes). | "We abide by the ruling." says our overlord must agree and names it. "The court has no say over our soil." is as before. | A blank name: `overlord = { save_scope_as = un_crt_overlord }` did not run in `immediate`; read `un_court_cession_goes_to_overlord`. |
+| **[Subject] Accepts the Court's Ruling** reaches the overlord (`un_court.4`, popup) | Have the subject abide. | The window opens on the overlord at once, with the court picture, naming the subject, the claimant and the region. The state has not moved yet. | No window: `trigger_event` with `popup = yes` and no `days` did not fire; add `days = 1`. |
+| Allowing carries the ruling out | Take "Let the ruling be carried out." | The state passes to the claimant; the subject, not the overlord, gains the standing and the relations; the subject and the claimant each get The World Court Has Ruled, the subject's naming its overlord. | |
+| Forbidding costs the overlord | Take "Our subject's land is not the court's to give away." | The subject keeps the state. The overlord takes International Court Defied, loses 5 standing if it is a member and 20 relations with the claimant. Both parties get The World Court Has Ruled naming the overlord, and the claimant's row for a military mandate over the region against the subject no longer asks for the case of 60. | |
+| Answering late | Leave the window open and, in those three months, free the subject or have the state change hands. | Freed: only the first option shows, and it cedes the state. State gone: only the first option shows, and it says the ruling is moot. | |

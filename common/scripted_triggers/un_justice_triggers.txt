@@ -71,9 +71,47 @@ un_court_verdict_is = {
 	var:un_res_court_verdict = $VERDICT$
 }
 
-# The holder's answer to a binding ruling against it: 1 obeyed, 2 defied.
-# Written by un_court_comply / un_court_defy.
-# Parameters: $RESPONSE$ = 1 | 2
+# A ruling for the claimant can still be carried out: the claimant exists, and
+# the holder still holds the state, which is not its capital. un_court_comply
+# cedes only while it holds, and un_court.4 offers its overlord a choice only
+# while it holds.
+# Scope: any; reads scope:un_crt_claimant, scope:un_crt_holder and
+# scope:un_crt_state
+un_court_cession_can_proceed = {
+	exists = scope:un_crt_claimant
+	exists = scope:un_crt_holder
+	scope:un_crt_state ?= {
+		owner = scope:un_crt_holder
+		is_capital = no
+	}
+}
+
+# The holder is another country's subject (#2357): it still answers the ruling
+# itself (un_court.2), but a cession it agrees to goes to its direct overlord
+# (un_court.4), as an irredentist demand does (irr_demand_goes_to_overlord,
+# #2354). The referral's gate keeps a claimant from naming its own subject
+# (un_court_referral_holder_eligible), so this asks again only because the
+# holder may have changed hands since the case was tabled.
+# Scope: the holder; reads scope:un_crt_claimant
+un_court_cession_goes_to_overlord = {
+	exists = scope:un_crt_claimant
+	is_subject = yes
+	NOT = { is_subject_of = scope:un_crt_claimant }
+}
+
+# The cession is still ROOT's to forbid when it answers un_court.4, up to three
+# months after the event arrived (an event's duration is in months): the
+# holder is still its direct subject, and the ruling can still be carried out.
+# Scope: country (ROOT = the overlord answering un_court.4)
+un_court_overlord_may_forbid = {
+	un_court_cession_can_proceed = yes
+	scope:un_crt_holder = { is_direct_subject_of = ROOT }
+}
+
+# The holder's answer to a binding ruling against it: 1 obeyed, 2 defied,
+# 3 the holder would have obeyed and its overlord forbade the cession.
+# Written by un_court_comply / un_court_defy / un_court.4's option B.
+# Parameters: $RESPONSE$ = 1 | 2 | 3
 # Scope: a court_referral resolution
 un_court_response_is = {
 	has_variable = un_res_court_response
