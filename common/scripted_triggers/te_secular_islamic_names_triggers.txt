@@ -1,0 +1,39 @@
+﻿# Secular names for the Caliphate formable and for Dar al-Islam power blocs.
+# Read by common/dynamic_country_names/te_formable_countries.txt (DAR),
+# common/decisions/te_secular_bloc_name_decisions.txt and
+# common/power_bloc_names/extra_power_bloc_names.txt.
+
+# An Islamic state religion under a church-state law that keeps it official.
+# The state religion survives Total Separation and State Atheism (a secular
+# Turkey still reads as Sunni), so the two secular laws are tested as well; the
+# Caliphate's `possible` (common/country_formation/te_formable_countries.txt)
+# uses the same rule. Country scope.
+te_is_officially_islamic = {
+	religion = { has_discrimination_trait = heritage_islamic }
+	NOR = {
+		has_law_or_variant = law_type:law_total_separation
+		has_law_or_variant = law_type:law_state_atheism
+	}
+}
+
+# A country of Islamic background that is not officially Islamic: a secular
+# law over an Islamic state religion, or a non-Islamic state religion (such as
+# Atheist) over a population that is still largely Muslim. Country scope.
+te_is_secular_islamic_heritage = {
+	te_is_officially_islamic = no
+	OR = {
+		religion = { has_discrimination_trait = heritage_islamic }
+		religion_percent_country = { target = rel:sunni value >= 0.3 }
+		religion_percent_country = { target = rel:shiite value >= 0.3 }
+		religion_percent_country = { target = rel:ibadi value >= 0.3 }
+	}
+}
+
+# A Turkish primary culture, the Ottoman heirs: picks Sublime Union over
+# Crescent Commonwealth for a secular bloc. Country scope.
+te_has_turkish_primary_culture = {
+	OR = { # REVIEWED 2026-12-17 (culture_merge_ref): cm_pan_turkic left out: the Ottomans were Oghuz Turks, as in the Ottoman Caliphate name
+		country_has_primary_culture = cu:turkish
+		country_has_primary_culture = cu:cm_oghuz_turkic
+	}
+}
