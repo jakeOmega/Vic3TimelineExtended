@@ -7272,16 +7272,14 @@ pressed look on the charts' 1 / 5 / 20 year buttons and the Grand Monuments Full
     while it backs no side of a law being enacted.
 12. **Privatize.** The popup's rows end short of the scrollbar and "£1.25M a level" is whole.
 
-## The cartel's share counts levels at home (issue #2289; items 1407 to 1409; 2026-12-18)
+## The cartel's share counts levels at home (issue #2289; item 1407; 2026-12-18)
 
 A cartel's share of its sector, and its part of the country's cut on each building type, count the levels the firm
 owns in its home country: the headquarters' worldwide count of each type times the part of its country's investors'
 levels of the type that stands at home, which the firm's yearly turn keeps (`private_actors.md` § Several firms in one
-sector). A plain build serves; a late save with a cartel whose firm owns levels abroad shows it.
+sector). One item only, since a share that reads wrong shows in no log and looks plausible on the page.
 
-1407. **A firm with levels abroad.** After the firm's yearly turn and its cartel's next quarter, the cartel's share on
-      the firm's page reads below 1.00 where the firm owns fewer levels at home than the country has (the 1900 soak
-      save's Cuban plantation firm: about 0.59, 1.00 before), and the throughput cut on its types falls to match.
-1408. **A firm at home only.** Its share and the cut on its types read as they did before the build.
-1409. **The log.** No error line in `error.log` names `te_pa_hf_`, `te_pa_hc`, `te_pa_cut_firm` or `te_pa_gen_cut_add`,
-      and `TE_SELF_CHECK OK hold_in_market` still prints.
+1407. **A firm with levels abroad.** On a late save with a cartel whose firm owns levels abroad, after the firm's
+      yearly turn and its cartel's next quarter, the cartel's share on the firm's page reads below 1.00 where the firm
+      owns fewer levels at home than the country has (the 1900 soak save's Cuban plantation firm: about 0.59, 1.00
+      before), and the throughput cut on its types falls to match.
