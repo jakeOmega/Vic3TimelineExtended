@@ -11,6 +11,8 @@
 # Event 2  "[Other] Demands Our Lands"   (target, follow-up to Event 1 option C)
 # Event 14 "[Subject] Agrees to Cede [State]" (the target's overlord, after
 #          Event 2 option B, when the target is another country's subject)
+# Event 17 "[Subject] Refuses to Cede [State]" (the demander, after Event 2
+#          option A, when the target is the demander's own subject)
 # Event 15 "[Initiator] Moves Against [Subject]" (an overlord, when an
 #          irredentist opens a play against its subject; hidden Event 16 is
 #          its self-check)
@@ -71,6 +73,9 @@ irredentism.1 = {
 				irr_claimed_populated_home_state = yes
 			}
 			irr_target_reachable = yes
+			# Not a fellow subject of our overlord, as for every other
+			# irredentist path (is_irredentist_candidate_for; #2358).
+			NOT = { irr_target_fellow_subject = yes }
 		}
 	}
 
@@ -87,6 +92,7 @@ irredentism.1 = {
 					irr_claimed_populated_home_state = yes
 				}
 				irr_target_reachable = yes
+				NOT = { irr_target_fellow_subject = yes }
 			}
 			save_scope_as = target_country
 		}
@@ -229,12 +235,26 @@ irredentism.1 = {
 			exists = scope:irr_demanded_state
 			is_diplomatic_play_committed_participant = no
 			scope:target_country = { is_diplomatic_play_committed_participant = no }
+			# Not of our own overlord: a refusal would have to open
+			# dp_return_state, whose possible (vanilla) rules out an initiator
+			# that is the target's subject, so the demand could only be ceded
+			# to or dropped (#2358). Vanilla's Demand State is the subject's way.
+			NOT = { is_subject_of = scope:target_country }
 		}
 		# The demand is a diplomatic note, not yet a play: it triggers a decision
 		# on the target (irredentism.2). If they REFUSE, that event opens the
 		# return-state diplomatic play; if they CEDE, the state transfers
 		# peacefully. The custom_tooltip makes this two-step flow explicit.
-		custom_tooltip = irredentism.1.c.tt
+		# Our own subject can't be met with a play (vanilla opens none between
+		# an overlord and its subject): its refusal comes back to us instead
+		# (irredentism.17; #2358), and the tooltip says so.
+		if = {
+			limit = { scope:target_country = { irr_demand_from_own_overlord = yes } }
+			custom_tooltip = irredentism.1.c.own_subject_tt
+		}
+		else = {
+			custom_tooltip = irredentism.1.c.tt
+		}
 		# Another country's subject answers too, but a cession it agrees to
 		# needs its overlord's consent (irredentism.14, 2026-12-04). The
 		# overlord's name was saved in immediate; a target that became a
@@ -292,7 +312,13 @@ irredentism.2 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 
 	title = irredentism.2.t
-	desc = irredentism.2.d
+	# Our overlord's demand names what a refusal brings from it (no play).
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { irr_demand_from_own_overlord = yes } desc = irredentism.2.d_overlord }
+			triggered_desc = { trigger = { always = yes } desc = irredentism.2.d }
+		}
+	}
 	flavor = irredentism.2.f
 
 	duration = 3
@@ -356,16 +382,31 @@ irredentism.2 = {
 				days = normal_modifier_time
 			}
 		}
+		# Our overlord made the demand: vanilla opens no play between an
+		# overlord and its subject, so before #2358 this refusal promised a
+		# play and nothing followed. Defying it raises our liberty desire, and
+		# the refusal goes back to the overlord (irredentism.17), which compels
+		# the cession or lets the refusal stand.
+		if = {
+			limit = { irr_demand_from_own_overlord = yes }
+			add_liberty_desire = irr_refuse_overlord_liberty_desire
+			custom_tooltip = irredentism.2.a.overlord_tt
+			scope:irr_unifier = {
+				trigger_event = { id = irredentism.17 days = 1 popup = yes }
+			}
+		}
 		# Refusal is what triggers force: the demander opens the return-state
 		# diplomatic play (and bears its infamy as the initiator). custom_tooltip
 		# because the play-creation runs inside scope:irr_unifier and the engine
 		# won't reliably render a clear consequence line otherwise.
-		custom_tooltip = irredentism.2.a.tt
-		scope:irr_unifier = {
-			create_diplomatic_play = {
-				target_country = ROOT
-				type = dp_return_state
-				target_state = scope:irr_demanded_state
+		else = {
+			custom_tooltip = irredentism.2.a.tt
+			scope:irr_unifier = {
+				create_diplomatic_play = {
+					target_country = ROOT
+					type = dp_return_state
+					target_state = scope:irr_demanded_state
+				}
 			}
 		}
 	}
@@ -646,6 +687,129 @@ irredentism.14 = {
 }
 
 # ============================================================================
+# Event 17: "[Subject] Refuses to Cede [State]"
+# Fires on the demander a day after its own subject refused, in .2's option A,
+# to cede the state it demanded (irr_demand_from_own_overlord; #2358). Vanilla
+# opens no play between an overlord and its subject, so the refusal can't be
+# met with the return-state play it brings from anyone else; before, .2.a
+# promised that play and nothing followed. The subject's liberty desire rose
+# when it refused (irr_refuse_overlord_liberty_desire).
+#   A  COMPEL: the state passes to us directly, as vanilla's Take State does
+#      for a puppet, at a price in the same coin: the subject's liberty desire
+#      (irr_compel_cession_liberty_desire), relations with it, and infamy. Not
+#      offered for the subject's last state: taking that is an annexation,
+#      which has its own action (annex_subject_peaceful). Offered for any
+#      subject type and at any liberty desire, where Take State wants a puppet,
+#      colony or vassal below 50: a price, not a ban (owner's design default,
+#      2026-10-16).
+#   B  LET IT STAND (default): nothing more; the subject keeps the state.
+# Both re-read the demand (irr_own_subject_demand_stands) and lapse otherwise.
+# An AI overlord compels more readily when its government leans to war and its
+# subject is loyal, and lets the refusal stand when the subject is restive.
+# Scopes as in .2: irr_unifier = ROOT, target_country = the subject.
+# ============================================================================
+irredentism.17 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = irredentism.17.t
+	desc = irredentism.17.d
+	flavor = irredentism.17.f
+
+	duration = 3
+	is_popup = yes
+
+	trigger = { # REVIEWED 2026-12-18 (delayed_trigger): .2's option A sends this the day after our own subject refused, while it is our subject and owns the state (.2's trigger); cancels if in that day the subject left us or died, or the state changed hands
+		exists = scope:target_country
+		exists = scope:irr_demanded_state
+		scope:target_country = {
+			is_country_alive = yes
+			is_subject_of = root
+		}
+		scope:irr_demanded_state = { owner = scope:target_country }
+	}
+
+	# --- Option A: Compel the cession ---
+	option = {
+		name = irredentism.17.a
+		trigger = { scope:target_country = { num_states >= 2 } }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { irredentist_war_tilt >= 1 }
+				add = 2
+			}
+			# A loyal subject can bear it.
+			modifier = {
+				trigger = { scope:target_country = { liberty_desire < 25 } }
+				add = 2
+			}
+			# A restive one may break away over it.
+			modifier = {
+				trigger = { scope:target_country = { liberty_desire >= 50 } }
+				add = -2
+			}
+		}
+		if = {
+			limit = { irr_own_subject_demand_stands = yes }
+			# Tell the subject first, while the state is still its own.
+			hidden_effect = {
+				scope:target_country = { post_notification = irr_overlord_compelled_cession_notice }
+			}
+			scope:irr_demanded_state = { set_state_owner = ROOT }
+			scope:target_country = {
+				add_liberty_desire = irr_compel_cession_liberty_desire
+			}
+			change_relations = {
+				country = scope:target_country
+				value = irr_compel_cession_relations
+			}
+			change_infamy = irr_compel_cession_infamy
+		}
+		else = {
+			custom_tooltip = irredentism.17.lapsed_tt
+		}
+	}
+
+	# --- Option B: Let the refusal stand ---
+	option = {
+		name = irredentism.17.b
+		default_option = yes
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { scope:target_country = { liberty_desire >= 50 } }
+				add = 2
+			}
+			modifier = {
+				trigger = { irredentist_war_tilt <= -1 }
+				add = 2
+			}
+		}
+		if = {
+			limit = { irr_own_subject_demand_stands = yes }
+			custom_tooltip = irredentism.17.b.tt
+			if = {
+				limit = { scope:target_country = { num_states < 2 } }
+				custom_tooltip = irredentism.17.b.last_state_tt
+			}
+			hidden_effect = {
+				scope:target_country = { post_notification = irr_overlord_let_refusal_stand_notice }
+			}
+		}
+		else = {
+			custom_tooltip = irredentism.17.lapsed_tt
+		}
+	}
+}
+
+# ============================================================================
 # Event 15: "[Initiator] Moves Against [Subject]"
 # Fires a day after an irredentist opens a diplomatic play against another
 # country's subject, on the subject's direct overlord
@@ -833,9 +997,13 @@ irredentism.16 = {
 
 # ============================================================================
 # Event 3: "An Opportunity for Union"
-# Fires on a unifier when voluntary_union_eligible (high relations + mutual
-# active driver). Player can propose voluntary union (surfaces the action via
-# diplomatic catalyst on the target) or withdraw to bank the goodwill.
+# Fires on a unifier with a country the Voluntary Union action could take:
+# warm relations, and irr_union_offer_target, the lasting half of
+# voluntary_union_eligible (the country is independent or our own subject, and
+# we outrank it). Before #2358 the pick left that out and could offer a union
+# to another country's subject, which the action then refused for good. Player
+# can propose voluntary union (surfaces the action via diplomatic catalyst on
+# the target) or withdraw to bank the goodwill.
 # ============================================================================
 irredentism.3 = {
 	# REVIEWED 2026-09-25 (imputed_foreign_action): false positive: the subject of "have begun" is the voices on both sides; this is the unifier's own proposal
@@ -862,12 +1030,16 @@ irredentism.3 = {
 		NOT = { is_country_type = decentralized }
 		any_country = {
 			NOT = { THIS = ROOT }
+			NOT = { is_country_type = decentralized }
 			irr_target_same_nation = yes
 			ROOT.relations:THIS >= relations_threshold:amicable
 			any_scope_state = {
 				irr_claimed_populated_home_state = yes
 			}
 			irr_target_reachable = yes
+			# A country the Voluntary Union action can take (#2358).
+			NOT = { irr_target_fellow_subject = yes }
+			irr_union_offer_target = yes
 		}
 	}
 
@@ -876,12 +1048,15 @@ irredentism.3 = {
 		random_country = {
 			limit = {
 				NOT = { THIS = ROOT }
+				NOT = { is_country_type = decentralized }
 				irr_target_same_nation = yes
 				ROOT.relations:THIS >= relations_threshold:amicable
 				any_scope_state = {
 					irr_claimed_populated_home_state = yes
 				}
 				irr_target_reachable = yes
+				NOT = { irr_target_fellow_subject = yes }
+				irr_union_offer_target = yes
 			}
 			save_scope_as = target_country
 		}
@@ -958,8 +1133,15 @@ irredentism.4 = {
 	duration = 3
 
 	# The text names the proposer (scope:irr_unifier, carried from Event 3).
-	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): scope:irr_unifier rides along from .3; a filter
+	# We are still a country the proposer's Voluntary Union action can take:
+	# independent, or its own subject (#2358). An offer to a country that became
+	# another's subject in the five days lapses.
+	trigger = { # REVIEWED 2026-12-18 (delayed_trigger): scope:irr_unifier rides along from .3, whose pick already wants us independent or its own subject (irr_union_offer_target), so this holds when queued; cancels if we became another country's subject in the five days
 		exists = scope:irr_unifier
+		OR = {
+			is_subject = no
+			is_subject_of = scope:irr_unifier
+		}
 	}
 
 	immediate = {

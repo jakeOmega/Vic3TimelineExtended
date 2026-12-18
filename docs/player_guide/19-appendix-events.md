@@ -102,8 +102,10 @@ a five-year bond that makes a later union likelier), demand a state back, or
 wait. A demand gives the target a choice: cede the state, or refuse and face
 your diplomatic play to take it. When the target is another country's subject
 and agrees to cede, "Agrees to Cede" asks its overlord to allow the cession or
-forbid it. When an irredentist opens a play against a subject, "Moves Against"
-asks the subject's overlord whether to stand by it. "An Opportunity for Union"
+forbid it. When the target is your own subject and refuses, "Refuses to Cede"
+lets you compel the cession or let the refusal stand. When an irredentist opens
+a play against a subject, "Moves Against" asks the subject's overlord whether to
+stand by it. "An Opportunity for Union"
 fires when relations with a candidate are warm and lets you propose a union.
 
 ## Cultural hegemony event list

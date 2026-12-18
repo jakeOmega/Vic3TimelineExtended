@@ -315,7 +315,8 @@ the base game's German, Italian or Chinese unification entries.
 Two events come with a reunification candidate. "The Diaspora Calls" offers a
 claim, cultural ties that make a later union likelier, or a demand that the
 target cede a state or face your diplomatic play. "An Opportunity for Union"
-comes when relations are warm. Their options and costs are in [Irredentist event
+comes when relations are warm with a candidate that could accept a Voluntary
+Union: one that is independent or your own subject, and of lower rank than you. Their options and costs are in [Irredentist event
 list](19-appendix-events.md#irredentist-event-list).
 
 ### Demands and plays against a subject
@@ -327,6 +328,12 @@ or forbid it. Forbidding costs 20 relations, raises the subject's liberty desire
 for five years as the resentment fades, and brings the demander's diplomatic
 play against the subject. If the demander or the subject is already in another
 play, no play opens, and forbidding costs twice as much.
+
+A demand on your own subject brings no play. If the subject refuses, its liberty
+desire rises by 10, and you choose whether to let the refusal stand or to compel
+the cession. Compelling takes the state at once, adds 25 to the subject's
+liberty desire, costs 20 relations with it and 2 infamy. You can't compel a
+subject to give up its last state.
 
 When an irredentist opens a play against a subject that conducts its own foreign
 affairs, such as a dominion or a protectorate, the overlord is asked whether to
