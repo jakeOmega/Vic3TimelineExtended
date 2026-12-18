@@ -181,7 +181,7 @@ def merge(*layers: Optional[dict]) -> dict[str, dict]:
 # ---------------------------------------------------------------------------
 
 def state_regions(*dirs: Optional[str]) -> dict[str, dict]:
-    """{state: {"provinces": [...], "hubs": {hub: province}}} from
+    """{state: {"provinces": [...], "hubs": {hub: province}, "traits": [...]}} from
     `map_data/state_regions` directories, vanilla first: a later directory's
     file replaces an earlier one's file of the same name, which is how the
     mod's copies (it ships every land and sea file) stand in for vanilla's."""
@@ -195,10 +195,12 @@ def state_regions(*dirs: Optional[str]) -> dict[str, dict]:
         for key, body in _entries(_raw_parse(_read(files[name]))):
             if not key.startswith("STATE_"):
                 continue
-            region = {"provinces": [], "hubs": {}}
+            region = {"provinces": [], "hubs": {}, "traits": []}
             for k, v in _entries(body):
                 if k == "provinces" and isinstance(v, list):
                     region["provinces"] = [p for p in map(province_id, v) if p]
+                elif k == "traits" and isinstance(v, list):
+                    region["traits"] = [_unquote(t) for t in v if isinstance(t, str)]
                 elif k in HUBS:
                     p = province_id(v)
                     if p:
