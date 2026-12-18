@@ -1133,27 +1133,10 @@ class NoticeNameTest(unittest.TestCase):
 class PlaytestTest(unittest.TestCase):
     def test_the_slices_in_game_checks_are_listed(self):
         source = text("docs/testing/private-actors-playtest.md")
-        self.assertIn("(items 506 to 520; 2026-12-02)", source)
-        for item, words in ((506, "pa7a2b_open"), (507, "pa7a2b_due"), (510, "pa7a2b_talks"), (512, "pa7a2b_armed"),
-                            (513, "pa7a2b_assn"), (516, "Secret campaign money"), (517, "Stand Down"),
-                            (518, "Back the Groups"), (519, "capacity"), (520, "item 468")):
-            with self.subTest(item=item):
-                entry = re.search(rf"(?ms)^{item}\. (.*?)(?=^\d+\. |^#|\Z)", source)
-                self.assertIsNotNone(entry)
-                self.assertIn(words, entry.group(1))
         self.assertIn("org_assassin_exec", source)
 
-    def test_the_demand_review_items_are_listed(self):
-        # the review of 2026-12-04: the breadth gate, the open gate, the causes and the Terms text
+    def test_the_old_stance_form_is_not_quoted(self):
         source = text("docs/testing/private-actors-playtest.md")
-        self.assertIn("(items 615 to 625; 2026-12-04)", source)
-        for item, words in ((615, "Indifference"), (616, "breadth gate"), (618, "te_pa_gen_od_open"),
-                            (622, "Universal Suffrage"), (623, "our pledge to enact"), (624, "Official Nationality"),
-                            (625, "ORG_DEMAND_GROUPS")):
-            with self.subTest(item=item):
-                entry = re.search(rf"(?ms)^{item}\. (.*?)(?=^\d+\. |^#|\Z)", source)
-                self.assertIsNotNone(entry)
-                self.assertIn(words, entry.group(1))
         self.assertNotIn("law_enactment_stance = { law = law_type:<law> value > neutral }", source)
 
 

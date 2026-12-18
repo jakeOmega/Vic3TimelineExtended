@@ -8,8 +8,5 @@ An AI-only observer run from 1836 with the AI probe on (`docs/testing/ai-probe-r
 
 ## Checks
 
-1. **The tooltip.** As a colonial power, the colonial growth tooltip shows incorporated pops / 1,000 × 0.000015 × 0.1 a Colonial Affairs level, between 0.0075 and 0.15 a day (vanilla's is two thirds of that), and a single colony grows at most 3% a day (vanilla 2%).
-2. **The pace.** In the observer run, count the decentralized states left in 1860, 1880, 1900 and 1914 against the baseline above. Faster is the aim; Africa colonized by about 1914 would match history. If it is done by the 1880s, note which powers took most of it.
 3. **The AI's funding.** In the probe's yearly snapshots, AI countries with a colony growing hold Colonial Affairs at its cap in most readings from 1860 (the baseline: below the cap in 74%). The probe's `colony_growth` now reads in thousandths, not 0.0.
 4. **Letting it go.** By the 1960s, AI countries with Decolonization and no colony growing have lowered Colonial Affairs, most to 0, unless they hold Neocolonialism or a Colonial Offices principle.
-5. **Uprisings.** Note the native uprisings (wars against decentralized nations) before 1900 against a vanilla-pace game if one is to hand: each colonized province adds tension, so more come sooner.
