@@ -61,18 +61,54 @@ def _block(body, key):
     return ""
 
 
+def _unguarded_in(block, scopes):
+    """The saved scopes read in block where no earlier `exists = scope:X` covers
+    the read. A test covers the rest of the block it sits in, and of the blocks
+    inside that; a test inside a `limit` also covers the rest of the limit's
+    parent (the branch it opens), but not a later `else_if`, whose limit is read
+    when the first one failed."""
+    found = []
+    stack = [set()]  # the scopes tested in each open block
+    names = [None]
+    tokens = list(re.finditer(r"[{}]|\?=|[\w.:\-$@]+|=", block))
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i].group()
+        if tok == "{":
+            prev = tokens[i - 2].group() if i >= 2 else None
+            stack.append(set())
+            names.append(prev)
+        elif tok == "}":
+            tested = stack.pop()
+            if names.pop() == "limit" and stack:
+                stack[-1] |= tested
+        elif tok == "exists" and i + 2 < len(tokens) and tokens[i + 1].group() == "=":
+            m = re.fullmatch(r"scope:(\w+)", tokens[i + 2].group())
+            if m:
+                stack[-1].add(m.group(1))
+                i += 3
+                continue
+        else:
+            m = re.match(r"(?:scope:)?(\w+)", tok)
+            nxt = tokens[i + 1].group() if i + 1 < len(tokens) else ""
+            for scope in scopes:
+                read = (tok.startswith(f"scope:{scope}") and re.match(rf"scope:{scope}(?!\w)", tok)) or \
+                    re.search(rf"(?<![\w:]){re.escape(scope)}\.", tok)
+                if read and not (tok == f"scope:{scope}" and nxt == "?="):
+                    if not any(scope in t for t in stack) and scope not in found:
+                        found.append(scope)
+        i += 1
+    return found
+
+
 def unguarded_reads(text):
     """(scripted GUI, saved scope) for each saved scope an `is_shown` reads
-    without testing for it."""
+    without testing for it first."""
     hits = []
     for name, body in _top_level(_code(text)):
         saved = re.search(r"\bsaved_scopes\s*=\s*\{([^}]*)\}", body)
-        shown = _block(body, "is_shown")
-        for scope in (saved.group(1).split() if saved else []):
-            test = f"exists = scope:{scope}"
-            rest = re.sub(rf"\bscope:{re.escape(scope)}\s*\?=", "", shown.replace(test, ""))
-            if re.search(rf"(?<!\w){re.escape(scope)}(?!\w)", rest) and test not in shown:
-                hits.append((name, scope))
+        scopes = saved.group(1).split() if saved else []
+        hits += [(name, scope) for scope in _unguarded_in(_block(body, "is_shown"), scopes)]
     return hits
 
 
@@ -96,7 +132,34 @@ b_sgui = {
 	is_valid = { scope:st = { always = yes } }
 }
 """
-        self.assertEqual(unguarded_reads(text), [("a_sgui", "row"), ("a_sgui", "ig")])
+        self.assertEqual(unguarded_reads(text), [("a_sgui", "ig"), ("a_sgui", "row")])
+
+    def test_a_test_in_one_branch_does_not_cover_the_next(self):
+        # ch_we_boycott_sgui (#2735): 15,000 lines in twelve minutes from the second and third branches.
+        text = """
+c_sgui = {
+	saved_scopes = { op }
+	is_shown = {
+		trigger_if = { limit = { exists = scope:op scope:op = 1 } a = yes }
+		trigger_else_if = { limit = { scope:op = 2 } b = yes }
+	}
+}
+d_sgui = {
+	saved_scopes = { op }
+	is_shown = {
+		exists = scope:op
+		trigger_if = { limit = { scope:op = 1 } a = yes }
+		trigger_else_if = { limit = { scope:op = 2 } b = yes }
+	}
+}
+e_sgui = {
+	saved_scopes = { op }
+	is_shown = {
+		trigger_if = { limit = { exists = scope:op } scope:op = 1 }
+	}
+}
+"""
+        self.assertEqual(unguarded_reads(text), [("c_sgui", "op")])
 
     def test_every_is_shown_tests_for_the_saved_scopes_it_reads(self):
         hits = []

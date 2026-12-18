@@ -173,8 +173,17 @@ check_save_history_order.py).
             to id 0 is saved with no 0x00db, as a zero script value is (verified
             for a company: company 0's te_pa_row names a container whose
             te_pa_r_firm has no value), and prints <kind>#0. An entry with no
-            0x00f0 at all (event names such as rubber_events.1, beside a 0x0385
-            integer) prints flag. Other kinds print raw, 0x....:<value>.
+            0x00f0 at all (event names such as rubber_events.1) prints flag.
+            Other kinds print raw, 0x....:<value>.
+            0x0385 = i32, beside the name in every entry, is the days left on a
+            timed variable (`set_variable = { name = x days = N }`) and 0 on one
+            that never expires (inferred, #2742: Britain's
+            colonial_empire_collapsed_recently, set for 3650 days, read 3650 on
+            the save after its collapse, and the 15 countries freed on one day
+            all held recently_decolonized with the same days left). A timed
+            variable prints `(N days left)`; when the mod sets it with one
+            literal duration it also prints the date that implies it was set,
+            save date - (duration - days left), marked ~ as it is inferred.
 
   variable lists (in the same 0x0555 block, beside the variable data; worked out 2026-10-03 on a 1.14.5 save)
             0x0555 = { 0x00f0 = { ... }  0x0351 = { { 0x001b = "<name>"
@@ -357,6 +366,7 @@ KEY_LIST, KEY_LIST_NAME, KEY_LIST_ITEM = 0x0351, 0x001B, 0x0352
 LIST_KINDS = {0x0360: "container", 0x01B7: "state", 0x333C: "country", 0x3345: "character", 0x5C7B: "company",
               0x3341: "interest_group"}
 KIND_VALUE, KIND_COUNTRY, KIND_BOOL = 0x02D2, 0x333C, 0x0500
+KEY_DAYS_LEFT = 0x0385  # a timed variable's days left; 0 for one that never expires (inferred, #2742)
 KIND_FLAG = KEY_NAME  # a `flag:x` value: its text sits under the name key's own token
 FLAG_TAG_HOLDER, FLAG_REVOLUTIONARY = 0x538B, 0x4386
 FLAG_GUESSES = {FLAG_TAG_HOLDER: "tag holder?", FLAG_REVOLUTIONARY: "revolutionary?"}
@@ -530,6 +540,60 @@ def read_variables(items):
             kind_text = f"0x{kind[1]:04x}" if kind and kind[0] == "tok" else str(kind)
             out[name[1]] = f"{kind_text}:{val[1] if not isinstance(val, list) else '{...}'}"
     return out
+
+
+def read_variable_days(items):
+    """{name: days left} for the timed variables of a record's variable block (0x0385 above 0; BINARY LAYOUT)."""
+    out = {}
+    block = get(items, KEY_VARS)
+    data = get(block, KEY_DATA) if isinstance(block, list) else None
+    for _, entry in data or []:
+        if not isinstance(entry, list):
+            continue
+        name, days = get(entry, KEY_NAME), get(entry, KEY_DAYS_LEFT)
+        if name and name[0] == "str" and days and days[0] == "int" and days[1] > 0:
+            out[name[1]] = days[1]
+    return out
+
+
+SET_VARIABLE_RE = re.compile(r"\bset_(?:global_)?variable\s*=\s*\{([^{}]*)\}")
+DURATION_RE = re.compile(r"\b(days|months|years)\s*=\s*(\S+)")
+SET_NAME_RE = re.compile(r"\bname\s*=\s*([\w.:]+)")
+DAYS_PER = {"days": 1, "months": 365 / 12, "years": 365}
+
+
+@functools.lru_cache(maxsize=None)
+def timed_variable_durations(repo=REPO):
+    """{variable name: days, or None where the mod sets it for different or computed durations} from every
+    `set_variable = { name = x days|months|years = N }` in the mod's common/ and events/. A month counts as 365/12
+    days, so a start dated from a duration in months can be a day or two out."""
+    found = {}
+    for folder in ("common", "events"):
+        for path in sorted((Path(repo) / folder).rglob("*.txt")):
+            text = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig", errors="replace"))
+            for m in SET_VARIABLE_RE.finditer(text):
+                name, length = SET_NAME_RE.search(m.group(1)), DURATION_RE.search(m.group(1))
+                if not (name and length):
+                    continue
+                try:
+                    days = round(float(length.group(2)) * DAYS_PER[length.group(1)])
+                except ValueError:
+                    days = None  # a script value: the length isn't known from the file
+                found.setdefault(name.group(1), set()).add(days)
+    return {name: next(iter(lengths)) if len(lengths) == 1 else None for name, lengths in found.items()}
+
+
+def fmt_timer(name, days_left, timing):
+    """` (N days left)`, and the date the variable was set when the mod gives it one literal duration (#2742).
+
+    timing: (the save's date in hours, {name: duration in days}), or None for days left alone."""
+    text = f"{days_left} days left"
+    if timing:
+        hours, durations = timing
+        duration = durations.get(name)
+        if hours is not None and duration and duration >= days_left:
+            text += f" of {duration}, set ~{fmt_hours(hours - (duration - days_left) * 24)}"
+    return f"  ({text})"
 
 
 def read_lists(items):
@@ -936,6 +1000,7 @@ class StateSave:
             "owner": oid,
             "tag": self.tags.get(oid, "gone") if oid is not None else "none",
             "vars": read_variables(items),
+            "timers": read_variable_days(items),
             "lists": read_lists(items),
             "modifiers": read_modifiers(items),
             "warning": f"block ends at 0x{end:x}, past the next record at 0x{nxt:x}" if end > nxt else None,
@@ -994,6 +1059,7 @@ class Save:
             "tag": tag,
             "flags": flags,
             "vars": read_variables(items),
+            "timers": read_variable_days(items),
             "lists": read_lists(items),
             "modifiers": read_modifiers(items),
             "journal": sorted((t, a) for t, a, _ in self.journal.get(cid, [])),
@@ -1069,14 +1135,18 @@ def law_lines(laws, indent):
     return lines
 
 
-def script_lines(rec, tags, filters, indent):
-    """A country's or a state's modifiers, variables and variable lists, as far as the filters show them."""
+def script_lines(rec, tags, filters, indent, timing=None):
+    """A country's or a state's modifiers, variables and variable lists, as far as the filters show them.
+
+    A timed variable says its days left, and with timing (fmt_timer) the date it was set."""
     lines = []
     if filters.shows("modifiers"):
         lines.append(f"{indent}  modifiers ({len(rec['modifiers'])}): {', '.join(rec['modifiers']) or '-'}")
     if filters.shows("vars"):
         lines.append(f"{indent}  variables ({len(rec['vars'])}):")
-        lines += [f"{indent}    {k} = {fmt_value(v, tags)}" for k, v in sorted(rec["vars"].items())]
+        timers = rec.get("timers", {})
+        lines += [f"{indent}    {k} = {fmt_value(v, tags)}" + (fmt_timer(k, timers[k], timing) if k in timers else "")
+                  for k, v in sorted(rec["vars"].items())]
         if rec["lists"]:
             lines.append(f"{indent}  variable lists ({len(rec['lists'])}):")
             lines += [f"{indent}    {k} = {' '.join(v) or '(empty)'}" for k, v in sorted(rec["lists"].items())]
@@ -1089,14 +1159,14 @@ def state_title(rec, tags):
     return f"state#{rec['id']} {rec['region'] or '(no region)'}, owner {owner}"
 
 
-def describe_state(rec, tags, filters, indent="  "):
+def describe_state(rec, tags, filters, indent="  ", timing=None):
     lines = [f"{indent}{state_title(rec, tags)}"]
     if rec["warning"]:
         lines.append(f"{indent}  WARNING: {rec['warning']}")
-    return "\n".join(lines + script_lines(rec, tags, filters, indent))
+    return "\n".join(lines + script_lines(rec, tags, filters, indent, timing))
 
 
-def describe(rec, tags, filters, indent="  "):
+def describe(rec, tags, filters, indent="  ", timing=None):
     lines = [f"{indent}{rec['tag']} id={rec['id']} (slot {rec['id'] & 0xFFFFFF})  flags: {fmt_flags(rec['flags'])}"]
     if rec["warning"]:
         lines.append(f"{indent}  WARNING: {rec['warning']}")
@@ -1106,7 +1176,7 @@ def describe(rec, tags, filters, indent="  "):
         for t, mods in sorted(rec["journal_modifiers"].items()):
             if mods:
                 lines.append(f"{indent}    {t} modifiers ({len(mods)}): {', '.join(sorted(mods))}")
-    lines += script_lines(rec, tags, filters, indent)
+    lines += script_lines(rec, tags, filters, indent, timing)
     if filters.shows("laws"):
         label = "laws, active and matching" if filters.law else "laws, active"
         lines.append(f"{indent}  {label} ({len(rec['laws'])}):")
@@ -1115,6 +1185,13 @@ def describe(rec, tags, filters, indent="  "):
             law, since = rec["enacting"]
             lines.append(f"{indent}  enacting?: {law} (since {fmt_hours(since)})")
     return "\n".join(lines)
+
+
+def save_timing(save_path, blob, recs):
+    """fmt_timer's timing for the records shown: the mod's files are read only when one holds a timed variable."""
+    if not any(rec.get("timers") for rec in recs.values()):
+        return None
+    return save_hours(save_path, blob), timed_variable_durations()
 
 
 def report(save_path, filters, groups=None, expand=False):
@@ -1127,8 +1204,9 @@ def report(save_path, filters, groups=None, expand=False):
         print(f"  WARNING: {save.law_warning}")
     for warning in world.warnings if world else ():
         print(f"  WARNING: {warning}")
+    timing = save_timing(save_path, save.blob, recs)
     for rec in sorted(recs.values(), key=lambda r: (r["tag"], r["id"])):
-        print(describe(rec, save.tags, filters))
+        print(describe(rec, save.tags, filters, timing=timing))
         if world:
             print("\n".join(expand_lines(rec, world)))
 
@@ -1143,8 +1221,9 @@ def report_states(save_path, filters):
     print(f"{save_path}  [{save_date(save_path, save.blob)}]  {len(save.extent)} state records, {len(recs)} shown")
     if save.warning:
         print(f"  WARNING: {save.warning}")
+    timing = save_timing(save_path, save.blob, recs)
     for rec in sorted(recs.values(), key=state_order):
-        print(describe_state(rec, save.tags, filters))
+        print(describe_state(rec, save.tags, filters, timing=timing))
 
 
 def conflict_report(save_path, filters, groups=None):

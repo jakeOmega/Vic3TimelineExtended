@@ -611,7 +611,7 @@ te_pa_debug_rt_disarm = {
 te_pa_cc_check = {
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_pa_sc_cc_done }
+			NOT = { has_global_variable = te_pa_sc_ccn_done }
 			any_scope_treaty = {
 				any_scope_article = {
 					has_type = corporate_concessions
@@ -715,7 +715,7 @@ te_pa_cc_check = {
 }
 
 te_pa_debug_cc_done = {
-	set_global_variable = { name = te_pa_sc_cc_done value = 1 }
+	set_global_variable = { name = te_pa_sc_ccn_done value = 1 }
 	if = {
 		limit = { has_global_variable = te_pa_sc_cc_named }
 		remove_global_variable = te_pa_sc_cc_named
