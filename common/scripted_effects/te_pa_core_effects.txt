@@ -1353,6 +1353,10 @@ te_pa_read_power = {
 # h: te_pa_hsum starts at -1, so a read of owner.var that fails shows), te_pa_hold_share_flat (a type shared out whose
 # count did not fall, with S a hundredth and a level over m) and te_pa_hold_inv_short (its country's investors read
 # fewer levels of the type than its headquarters owns: levels_owned_by_country does not count them as its country's).
+# Keeps hc / hw, the part of its country's investors' levels of the type that is in the home country itself (var:te_pa_hc,
+# read in the same walk), as $HOME$ (te_pa_hf_<building type>) for its cartel's share of the sector and its part of the
+# cut (issue #2289: te_pa_gen_held_levels and te_pa_gen_cut_add take the worldwide asset count times it at the cartel's
+# quarter, so the count is the quarter's and the split the last turn's).
 te_pa_hold_type = {
 	set_variable = { name = te_pa_hin value = var:te_pa_ho }
 	if = {
@@ -1362,6 +1366,15 @@ te_pa_hold_type = {
 	if = {
 		limit = { var:te_pa_hw < te_pa_hold_inv_line }
 		change_variable = { name = te_pa_hold_inv_short add = 1 }
+	}
+	# Issue #2289, the cartel's share: the part of its levels of the type that is at home, as its country's investors'
+	# are; with hw 0 none is kept, and the share reads the worldwide count.
+	if = {
+		limit = { var:te_pa_hw > 0 }
+		set_variable = { name = $HOME$ value = { value = var:te_pa_hc divide = var:te_pa_hw min = 0 max = 1 } }
+	}
+	else = {
+		te_pa_drop = { VAR = $HOME$ }
 	}
 	set_variable = { name = te_pa_hh value = var:te_pa_hin }
 	if = {
