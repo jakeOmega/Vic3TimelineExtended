@@ -21,6 +21,8 @@ te_construction_market_on_weekly_pulse = {
 			}
 			#this = market.owner
 		}
+		# First: it reads whether last week's capital site is still there.
+		te_cm_capital_site_selfcheck = yes
 		# Base Construction is a direct game's (te_direct_construction_ensure_base).
 		te_direct_construction_remove_base = yes
 		# if = {
@@ -80,6 +82,7 @@ te_construction_market_on_weekly_pulse = {
 		}
 		# Last, after the sites are sized; see the effect for why.
 		te_construction_market_ensure_site = yes
+		te_cm_capital_site_selfcheck_arm = yes
 	}
 }
 

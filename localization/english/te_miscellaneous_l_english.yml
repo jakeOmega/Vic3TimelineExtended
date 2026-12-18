@@ -8986,6 +8986,7 @@
  te_construction_market_crew_modifier:0 "Construction Site Crew"
  te_construction_market_private_share_modifier:0 "Private-Public Construction Share"
  te_construction_market_site:0 "Construction Site"
+ te_construction_market_site_no_downsize_tt:0 "Construction Sites appear where construction is under way and leave when it is done. Nobody can downsize one."
  te_covert_notification_group:0 "Counterintelligence"
  te_cred_accept_adjustment_tt:0 "While the receivership lasts, [SCOPE.sCountry('te_cc_creditor').GetName] may impose its laws of the $lawgroup_economic_system$, $lawgroup_trade_policy$ and $lawgroup_taxation$ groups on us"
  te_cred_accept_concessions_plain_tt:0 "[SCOPE.sCountry('te_cc_creditor').GetName]'s investors may build here"
