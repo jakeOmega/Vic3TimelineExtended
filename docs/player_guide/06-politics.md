@@ -318,8 +318,8 @@ Robotic Barns on ranches. Each one says Robotic or AI-Managed in its tooltip.
 
 | Law | At an automated share of 100% | You pay |
 |---|---|---|
-| Unrestricted Automation | Nothing changes. | Displaced Workers when the share rises (below) |
-| Robot Tax | +10% taxes collected from pops | Capitalists invest 5% less of their profits; Displaced Workers at half size |
+| Unrestricted Automation | Nothing changes. | Displaced Workers when buildings automate (below) |
+| Robot Tax | +10% taxes collected from pops | Capitalists invest 5% less of their profits; half as many Displaced Workers |
 | Human Labor Quotas | The Trade Unions gain 10% political strength and movements create 10% fewer radicals; the methods above can't be used, so the buildings on them keep their workers; the event The New Luddites can't fire | The output those methods add |
 | Automation Dividend | +2 standard of living for the lower strata and +1 for the middle strata, or +3 and +1.5 with Universal Basic Income or Post-Scarcity Economy | Capitalists invest 10% less of their profits, or 15% less with either of those laws |
 
@@ -329,13 +329,20 @@ Under the quotas, buildings on a withdrawn method change to one still allowed.
 The Trade Unions back Human Labor Quotas and the Industrialists Unrestricted
 Automation.
 
-Displaced Workers is the cost of automating fast. Once a year the game compares
-your automated share with a year before. For the next year, a rise of 10
-points gives −3 Trade Unions approval and +10% radicals from movements, and a
-faster rise more, up to three times as much. Robot Tax halves it, and the
-Dividend and the quotas end it within a month. A slow change costs little, and
-a share that holds still, however high, costs nothing. The law group's tooltip
-shows last year's rise.
+Displaced Workers is the cost of automating while people need work. Each
+month, the building levels that switched to a robotic or AI-managed method
+join a pool of displaced workers, as points of your automated share. A switch
+counts in full at 10% unemployment and in proportion below it, so a country
+short of workers barely pays. New buildings and conquered states displace
+nobody. Each month about 6% of the pool finds other work, 8% under Public
+Schools and 7% under the other schools laws, and 2 points more while a
+retraining program runs. A pool of 10 points gives −3 Trade Unions approval
+and +10% radicals from movements, and a larger pool more, up to three times as
+much. Robot Tax halves what each switch adds, and under the Dividend or the
+quotas a switch adds nothing, while workers already displaced drain away at
+the usual pace. The Displaced Workers card on the [National Politics
+tab](01-introduction.md#the-national-politics-tab) shows the pool, the rise so
+far this year and what moves it.
 
 ### New laws in base-game law groups
 
