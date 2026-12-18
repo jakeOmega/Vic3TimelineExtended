@@ -618,6 +618,23 @@ AUDITS: tuple[Audit, ...] = (
              "skipped for exceeding the combination cap, since it went unaudited (#681).",
         builds_mod_state=True,
     ),
+    Audit(
+        "good_unlock_order_audit",
+        "A production method, combat unit, mobilization option, ship type or ship modification that takes "
+        "a good and unlocks in an earlier technology era than the first building any country can put up "
+        "that makes it (a company flagship, a unique or unbuildable building and a script-placed one do "
+        "not count as makers), or a good nothing open makes at all. A country that picks it runs short of "
+        "an input almost nobody can supply: Arcologies took Advanced Materials an era before its "
+        "fabricator (#2344).",
+        where="trailing on the consumer's opening line (the production method, unit type, mobilization "
+              "option, ship type or ship modification); it covers every good that consumer is flagged for",
+        tags=("good_unlock_order",),
+        note="Builds a small ModState from vanilla_parsed/ (about 1 s). Era is the grain: a consumer and a "
+             "producer of one era pass. A consumer behind a gate the files do not date (a principle, a "
+             "bloc identity, a monument) is listed in the report as not judged, and a flag whose "
+             "consumer, buildings and good are all vanilla's is listed and never fails.",
+        builds_mod_state=True,
+    ),
     # --- localization --------------------------------------------------------
     Audit(
         "loc_coverage_audit",

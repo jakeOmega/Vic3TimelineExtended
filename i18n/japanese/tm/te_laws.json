@@ -91,6 +91,38 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "ja": "LGBTQ+の人々は、同性間の関係の非犯罪化など、基本的な法的保護を受ける。ただし[concept_lgbtq_rights_movement]の保護は範囲が限られ、十分に執行されない場合がある。"
  },
+ "law_capture_standard_1": {
+  "en": "Capture Standard I",
+  "ja": "炭素回収基準I"
+ },
+ "law_capture_standard_1_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Partial Carbon Capture.",
+  "ja": "対象となる石炭・石油燃焼源はすべて、少なくとも部分的炭素回収を運用しなければなりません。"
+ },
+ "law_capture_standard_2": {
+  "en": "Capture Standard II",
+  "ja": "炭素回収基準II"
+ },
+ "law_capture_standard_2_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Carbon Capture and Storage.",
+  "ja": "対象となる石炭・石油燃焼源はすべて、少なくとも炭素回収・貯留を運用しなければなりません。"
+ },
+ "law_capture_standard_3": {
+  "en": "Capture Standard III",
+  "ja": "炭素回収基準III"
+ },
+ "law_capture_standard_3_desc": {
+  "en": "Every eligible coal- or oil-burning source must run Advanced Carbon Capture.",
+  "ja": "対象となる石炭・石油燃焼源はすべて、高度炭素回収を運用しなければなりません。"
+ },
+ "law_capture_standard_none": {
+  "en": "No Capture Standard",
+  "ja": "炭素回収基準なし"
+ },
+ "law_capture_standard_none_desc": {
+  "en": "Owners decide for themselves whether their furnaces and boilers capture any of the carbon they burn.",
+  "ja": "所有者は、自らの炉やボイラーが燃焼する炭素を回収するかどうかを、各自で決めます。"
+ },
  "law_central_bank_independence": {
   "en": "Central Bank Independence",
   "ja": "中央銀行の独立性"
@@ -1386,6 +1418,14 @@
  "lawgroup_bodily_autonomy_desc": {
   "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
   "ja": "人々が身体の見た目をどこまで変えてよいか。皮膚や性的特徴から毛皮や尾にまで及びます。最も極端な場合、変化を子に伝えてよいかが問われ、子は独自の身体を持つ市民として生まれます。身体に何ができるかは別の問題で、[concept_human_augmentation_system]の法が扱います。"
+ },
+ "lawgroup_capture_standard": {
+  "en": "Capture Standard",
+  "ja": "炭素回収基準"
+ },
+ "lawgroup_capture_standard_desc": {
+  "en": "How much of their carbon the country's coal- and oil-burning sources must capture. Set from the Mitigation Policies of the Global Warming journal entry.",
+  "ja": "国内の石炭・石油燃焼源が、炭素のどれだけを回収しなければならないかを定めます。「地球温暖化」ジャーナル記事の「緩和政策」から設定します。"
  },
  "lawgroup_criminal_justice": {
   "en": "Criminal Justice",
