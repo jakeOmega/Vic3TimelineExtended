@@ -26,8 +26,9 @@ types te_pa_grant_types
 	### ("Extraterritorial"), shrinks to 12 before it elides, as vanilla's
 	### tab_text_properties does; and a status word. Lit
 	### with the selection frame while the actor holds it ("tile_held"),
-	### dimmed to 0.45 while not ("tile_alpha", on each of its parts so the
-	### button's own hover stays whole). A click opens the popup on it; the
+	### dimmed to 0.45 only while it is out of reach, neither held nor ours
+	### to make now ("tile_alpha", on each of its parts so the button's own
+	### hover stays whole). A click opens the popup on it; the
 	### instance gives the click, the guard (our own country, not an
 	### observer) and the hover. The words: "tile_word_held" (its years or
 	### its mode), "tile_word_open" (we may make it now, green),
@@ -156,7 +157,7 @@ types te_pa_grant_types
 				maximumsize = { 572 -1 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
-				default_format = "#title"
+				default_format = "#header"
 				block "head_name" {}
 				block "head_name_tip" {}
 			}

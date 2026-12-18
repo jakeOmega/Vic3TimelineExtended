@@ -964,7 +964,7 @@ def _widget_with(text, line, start=None):
 
 
 def _market_cells(overview):
-    """The bodies of the overview's four market-cell widgets (those carrying
+    """The bodies of the overview's five market-part widgets (those carrying
     block "gw_market_country"). Since GW-15 the tier and penalty cells, which
     read the player's own entry, sit in a row of their own, outside them."""
     cells = [_widget_with(overview, MARKET_BLOCK, start=m.start())
@@ -1190,16 +1190,16 @@ class MarketTabTest(unittest.TestCase):
         self.assertIn(f"{LEADER}.MakeScope", LEADER_GATE)
 
     def test_each_market_part_reads_country_from_a_block(self):
-        """The overview's four market cells and the policies' root carry block
+        """The overview's five market parts and the policies' root carry block
         gw_market_country, whose default is the entry's own country, so the
         journal and the own-market view read as they did. Inside them every
         read is `Country`; outside them, the overview still reads the player's
         JournalEntry (the temperature, the tier, the penalty, the world rows)."""
         gui = _read(GUI)
         ov = _type_body(gui, "te_gw_overview_panel")
-        self.assertEqual(ov.count(MARKET_BLOCK), 4)
+        self.assertEqual(ov.count(MARKET_BLOCK), 5)
         cells = [_block_from(ov, m.end()) for m in re.finditer(re.escape(MARKET_BLOCK), ov)]
-        self.assertEqual([" ".join(c.split()) for c in cells], [MARKET_DEFAULT] * 4)
+        self.assertEqual([" ".join(c.split()) for c in cells], [MARKET_DEFAULT] * 5)
         self.assertRegex(ov, r"### Row 2:[^\n]*\n[^\n]*\n\t+flowcontainer = \{[^{}]*" + re.escape(MARKET_BLOCK))
         self.assertRegex(ov, r"### Row 5:[^\n]*\n[^\n]*\n\t+flowcontainer = \{[^{}]*" + re.escape(MARKET_BLOCK))
         for tip in ("gw_cond_emis_tt", "gw_emis_capture_tt"):

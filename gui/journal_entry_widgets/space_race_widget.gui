@@ -1508,6 +1508,8 @@ types space_race_widget_types
 		ignoreinvisible = yes
 		spacing = 1
 		margin = { 4 3 }
+		### The box runs the 480 column's width whichever view is up (GUI review B4).
+		minimumsize = { 480 -1 }
 		block "colony_visible" {}
 
 		background = {
@@ -7292,13 +7294,13 @@ types space_race_widget_types
 				ignoreinvisible = yes
 				tooltip = "je_space_race_widget_cf_costs_tt"
 
-				textbox = {
-					autoresize = yes
-					max_width = 470
-					margin_left = 4
-					align = left|nobaseline
-					using = te_sr_fontsize_row
-					text = "je_space_race_widget_cf_costs_header"
+				### A subheading as the tab's others are (GUI review C2), not a
+				### bold line of row text.
+				te_sr_subheader = {
+					blockoverride "subheader_margin" {}
+					blockoverride "subheader_text" {
+						text = "je_space_race_widget_cf_costs_header"
+					}
 				}
 				te_sr_value_row = {
 					blockoverride "row_label" {

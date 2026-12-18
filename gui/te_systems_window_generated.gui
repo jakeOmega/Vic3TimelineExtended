@@ -631,7 +631,7 @@ types te_systems_window_generated_types
 			### demographics
 			blockoverride "first_button" {
 				text = "te_window_tab_demographics"
-				fontsize = 14
+				fontsize = 10
 				fontsize_min = 10
 			}
 			blockoverride "first_button_tooltip" {
@@ -649,7 +649,7 @@ types te_systems_window_generated_types
 			}
 			blockoverride "first_button_selected" {
 				text = "te_window_tab_demographics"
-				fontsize = 14
+				fontsize = 10
 				fontsize_min = 10
 			}
 
@@ -1351,7 +1351,7 @@ types te_systems_window_generated_types
 				### demographics
 				blockoverride "first_button" {
 					text = "te_window_tab_demographics"
-					fontsize = 14
+					fontsize = 10
 					fontsize_min = 10
 				}
 				blockoverride "first_button_tooltip" {
@@ -1369,7 +1369,7 @@ types te_systems_window_generated_types
 				}
 				blockoverride "first_button_selected" {
 					text = "te_window_tab_demographics"
-					fontsize = 14
+					fontsize = 10
 					fontsize_min = 10
 				}
 

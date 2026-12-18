@@ -910,8 +910,8 @@ petition box's and Standing Orders' buttons and the arrows to firms' pages. The 
 ### Posture toward a firm
 
 Three buttons at the head of each firm's page in the Private Actors window,
-Favor, Tolerate and Restrain, set your posture toward it. The posture in force is grayed, and a change goes in the
-ledger.
+Favor, Tolerate and Restrain, set your posture toward it. The button of the posture in force is drawn pressed inside a bright
+frame, and a change goes in the ledger.
 
 | Posture | What it does |
 |---|---|
@@ -2483,7 +2483,7 @@ button back to your own. The tab ends with an Open Journal Entry button.
 ![The Strategic Reserve tab of the Market panel: the overview (the hub, purchases and sales income) above the Reserve Inventory, with the Grain row expanded to its figures and its Fill by Month chart, then the other goods' rows.](images/strategic_reserve_tab.png)
 
 The overview at the top is always shown, as four boxes. Hub has the hub's
-icon at full color while the hub is fully staffed, marked Hub Operating, and
+icon at full color while the hub is fully staffed, marked Operating, and
 dimmed and marked Understaffed below that; hover it for the staffing. Under the
 word is the Cap, how many units of each good the hub may move in a week (hover
 it for where that comes from). Blocked counts the goods that are full, or empty

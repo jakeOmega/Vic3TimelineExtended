@@ -82,8 +82,8 @@ types gm_trophy_widget_types
 	}
 
 	### One of a list's three views (Full, Short, Collapsed). The instance sets
-	### the label, the tooltip, `enabled` (off for the view showing now) and the
-	### click, which sets the list's client-side variable (unset is Full):
+	### the label, the tooltip, `down` (pressed for the view showing now, since
+	### the GUI pass of 2026-12-18; it was greyed) and the click, which sets the list's client-side variable (unset is Full):
 	### gm_state_tr_view (Trophies on Display), gm_state_mon_view (Also Standing
 	### Here), gm_monuments_view (Our Monuments), gm_trophies_view (Trophies)
 	### and gm_abroad_view (Held Abroad).
@@ -2606,7 +2606,7 @@ types gm_trophy_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_tr_view_full_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[GetVariableSystem.Exists('gm_trophies_view')]"
+							down = "[Not( GetVariableSystem.Exists('gm_trophies_view') )]"
 							onclick = "[GetVariableSystem.Clear('gm_trophies_view')]"
 						}
 						blockoverride "tr_view_button_text" {
@@ -2616,7 +2616,7 @@ types gm_trophy_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_tr_view_short_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[Not(GetVariableSystem.HasValue('gm_trophies_view', 'short'))]"
+							down = "[GetVariableSystem.HasValue('gm_trophies_view', 'short')]"
 							onclick = "[GetVariableSystem.Set('gm_trophies_view', 'short')]"
 						}
 						blockoverride "tr_view_button_text" {
@@ -2626,7 +2626,7 @@ types gm_trophy_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_tr_view_collapsed_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[Not(GetVariableSystem.HasValue('gm_trophies_view', 'collapsed'))]"
+							down = "[GetVariableSystem.HasValue('gm_trophies_view', 'collapsed')]"
 							onclick = "[GetVariableSystem.Set('gm_trophies_view', 'collapsed')]"
 						}
 						blockoverride "tr_view_button_text" {
@@ -2730,7 +2730,7 @@ types gm_trophy_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_abroad_view_full_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[GetVariableSystem.Exists('gm_abroad_view')]"
+							down = "[Not( GetVariableSystem.Exists('gm_abroad_view') )]"
 							onclick = "[GetVariableSystem.Clear('gm_abroad_view')]"
 						}
 						blockoverride "tr_view_button_text" {
@@ -2740,7 +2740,7 @@ types gm_trophy_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_abroad_view_short_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[Not(GetVariableSystem.HasValue('gm_abroad_view', 'short'))]"
+							down = "[GetVariableSystem.HasValue('gm_abroad_view', 'short')]"
 							onclick = "[GetVariableSystem.Set('gm_abroad_view', 'short')]"
 						}
 						blockoverride "tr_view_button_text" {
@@ -2750,7 +2750,7 @@ types gm_trophy_widget_types
 					gm_tr_view_button = {
 						tooltip = "gm_je_abroad_view_collapsed_tt"
 						blockoverride "tr_view_button" {
-							enabled = "[Not(GetVariableSystem.HasValue('gm_abroad_view', 'collapsed'))]"
+							down = "[GetVariableSystem.HasValue('gm_abroad_view', 'collapsed')]"
 							onclick = "[GetVariableSystem.Set('gm_abroad_view', 'collapsed')]"
 						}
 						blockoverride "tr_view_button_text" {
@@ -2838,7 +2838,7 @@ types gm_trophy_widget_types
 						gm_tr_view_button = {
 							tooltip = "gm_state_tr_view_full_tt"
 							blockoverride "tr_view_button" {
-								enabled = "[GetVariableSystem.Exists('gm_state_tr_view')]"
+								down = "[Not( GetVariableSystem.Exists('gm_state_tr_view') )]"
 								onclick = "[GetVariableSystem.Clear('gm_state_tr_view')]"
 							}
 							blockoverride "tr_view_button_text" {
@@ -2848,7 +2848,7 @@ types gm_trophy_widget_types
 						gm_tr_view_button = {
 							tooltip = "gm_state_tr_view_short_tt"
 							blockoverride "tr_view_button" {
-								enabled = "[Not(GetVariableSystem.HasValue('gm_state_tr_view', 'short'))]"
+								down = "[GetVariableSystem.HasValue('gm_state_tr_view', 'short')]"
 								onclick = "[GetVariableSystem.Set('gm_state_tr_view', 'short')]"
 							}
 							blockoverride "tr_view_button_text" {
@@ -3249,7 +3249,7 @@ types gm_trophy_widget_types
 				gm_tr_view_button = {
 					tooltip = "gm_state_mon_view_full_tt"
 					blockoverride "tr_view_button" {
-						enabled = "[GetVariableSystem.Exists('gm_state_mon_view')]"
+						down = "[Not( GetVariableSystem.Exists('gm_state_mon_view') )]"
 						onclick = "[GetVariableSystem.Clear('gm_state_mon_view')]"
 					}
 					blockoverride "tr_view_button_text" {
@@ -3259,7 +3259,7 @@ types gm_trophy_widget_types
 				gm_tr_view_button = {
 					tooltip = "gm_state_mon_view_short_tt"
 					blockoverride "tr_view_button" {
-						enabled = "[Not(GetVariableSystem.HasValue('gm_state_mon_view', 'short'))]"
+						down = "[GetVariableSystem.HasValue('gm_state_mon_view', 'short')]"
 						onclick = "[GetVariableSystem.Set('gm_state_mon_view', 'short')]"
 					}
 					blockoverride "tr_view_button_text" {

@@ -180,6 +180,45 @@ types te_pa_widget_types
 		using = te_pa_fontsize_row
 	}
 
+	### The posture in force on an organization's or a bloc's page, the cell
+	### the firm's header opens its posture row with (te_pa_page_header: the
+	### posture's icon 24, 4, its word 164: 192 x 28), so the three pages'
+	### posture rows read alike: the word at the left, the three buttons that
+	### set it at the right (192 + 4 + 284 = 480). The row is the
+	### datacontext (te_pa_r_posture 1 Favored, -1 Restrained, else
+	### Tolerated); the instance gives the hover and "posture_text" its text.
+	type te_pa_posture_word = widget {
+		size = { 192 28 }
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+			size = { 24 24 }
+			parentanchor = left|vcenter
+			texture = "gfx/interface/icons/private_actors_icons/posture_favored.dds"
+		}
+		icon = {
+			visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+			size = { 24 24 }
+			parentanchor = left|vcenter
+			texture = "gfx/interface/icons/private_actors_icons/posture_tolerated.dds"
+		}
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+			size = { 24 24 }
+			parentanchor = left|vcenter
+			texture = "gfx/interface/icons/private_actors_icons/posture_restrained.dds"
+		}
+		textbox = {
+			position = { 28 0 }
+			size = { 164 28 }
+			fontsize_min = 15
+			elide = right
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "posture_text" {}
+		}
+	}
+
 	### A "Label: value" cell, half a row (236 + 8 + 236 = 480).
 	type te_pa_cell = textbox {
 		autoresize = yes
@@ -365,6 +404,35 @@ types te_pa_widget_types
 			max_width = 228
 			using = te_pa_fontsize_row
 			block "action_text" {}
+		}
+	}
+
+	### A mode choice's "you are here" (the GUI pass of 2026-12-18): the button
+	### of the setting in force, drawn pressed under the selection frame. It
+	### stands in the real button's place: that one is disabled while its
+	### setting is in force, and a disabled button grays everything inside it
+	### (seen in game 2026-12-18), so the real button hides on the test this
+	### one shows on, and their row closes up (ignoreinvisible). No click; the
+	### instance gives its visible, the real button's datacontext and hover,
+	### "mark_text" its text and max_width, and "mark_size" a size other than
+	### the posture buttons' 92 x 28.
+	type te_pa_current_mark = button {
+		using = default_button_action
+		block "mark_size" {
+			size = { 92 28 }
+		}
+		down = yes
+
+		icon = {
+			using = highlighted_square_selection
+		}
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			using = te_pa_fontsize_row
+			default_format = "#v"
+			block "mark_text" {}
 		}
 	}
 
