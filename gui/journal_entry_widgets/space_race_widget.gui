@@ -6277,7 +6277,7 @@ types space_race_widget_types
 	### the four states of Next Windows' row (te_sr_window_row,
 	### sr_launch_window_widgets.gui) on sr_disp_win_state_<body> for the body
 	### our transit to the site is read for (gen_solar_sites.transit_body).
-	### 152 wide: "+999% now, 99 mo" with depots, at its longest.
+	### 152 wide: "+999% now, 99 mo" with depots, at its longest ("Over 10×, 99 mo" at the cap).
 	type te_sr_site_window_cell = widget {
 		size = { 152 24 }
 		parentanchor = vcenter
