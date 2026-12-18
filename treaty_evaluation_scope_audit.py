@@ -1,6 +1,6 @@
 """Find named-scope reads in a treaty-article block that does not bind them.
 
-Three checks over `common/treaty_articles/`. All are engine-silent at load: the
+Four checks over `common/treaty_articles/`. All are engine-silent at load: the
 read fails only when someone drafts the article, and then the trigger is just
 false (`Undefined event target`, `Invalid right side during comparison`).
 
@@ -35,7 +35,22 @@ false (`Undefined event target`, `Invalid right side during comparison`).
    this takes no suppression. The AI's `contextual_accept_score` binds
    `scope:treaty`, `scope:article` and the party scopes, and is not checked.
 
-   Vanilla's own articles agree with the table wherever they read a party
+4. The party scopes in the AI's two accept scores (issue #2359). Vanilla's
+   treaty_articles.md gives `inherent_accept_score` and
+   `contextual_accept_score` `scope:source_country` / `scope:target_country`
+   "ONLY for directed articles" and `scope:first_country` /
+   `scope:second_country` "ONLY for mutual articles" (the table is
+   `ACCEPT_UNBOUND` below). It lists `scope:other_country` for neither, and
+   vanilla reads it there only in its two mutual articles, so a directed
+   article's read of it is flagged with first / second, and a mutual one's
+   read of source / target. Eleven directed articles (the aid articles,
+   Crisis Resolution, Extend Influence, the peg and the two backstops) named
+   their partner `scope:other_country` in `inherent_accept_score`, so the
+   hostile-attitude and same-bloc terms never applied. Root there is the
+   country deciding, which is either party: save the other one first, as
+   `currency_peg` does (`scope:te_treaty_partner`).
+
+   Vanilla's own articles agree with both tables wherever they read a party
    scope, and `test_treaty_evaluation_scope_audit.py` keeps it so. That can
    only disprove an entry (vanilla reads a scope the table calls unbound),
    never prove one, and vanilla has two mutual articles (`alliance`,
@@ -51,10 +66,12 @@ What check 2 leaves alone, on purpose:
   article reads them there and the docs do not say they are unset.
 * Every other block: `can_withdraw`, the input valid triggers,
   the `on_*` hooks, `non_fulfillment`, `wargoal`, and the `ai` fields other
-  than `evaluation_chance` (and check 3's one scope in
-  `inherent_accept_score`). The evidence there is thin or contradicts the
-  docs: vanilla reads `scope:target_country` bare in two `on_break` hooks, and
-  `scope:other_country` in a mutual `inherent_accept_score`.
+  than `evaluation_chance` and the two accept scores. The evidence there is
+  thin or contradicts the docs: vanilla reads `scope:target_country` bare in
+  two `on_break` hooks.
+* `scope:other_country` in a mutual article's accept scores. The docs do not
+  list it, but vanilla's `alliance` and `defensive_pact` read it there 45
+  times.
 * A party scope the block saves itself (`save_scope_as` /
   `save_temporary_scope_as`, as vanilla's `alliance` saves `target_country`
   in `possible`): wherever the save sits in the block, the name counts as
@@ -62,9 +79,9 @@ What check 2 leaves alone, on purpose:
 * An article with no `kind` of its own (an `INJECT:` into a vanilla article):
   only what both kinds leave unbound is flagged.
 
-All three checks cover direct reads, including quoted script-value expressions.
+All four checks cover direct reads, including quoted script-value expressions.
 None expands a scripted trigger or value the block calls, so review what
-those read too. Suppress an intended read of check 2 with a trailing
+those read too. Suppress an intended read of check 2 or 4 with a trailing
 `# REVIEWED YYYY-MM-DD (treaty_scope): rationale` on the flagged line.
 """
 import re
@@ -89,12 +106,18 @@ CHECK = "treaty_scope"
 
 EVALUATION_CHANCE = "ai.evaluation_chance"
 INHERENT_ACCEPT_SCORE = "ai.inherent_accept_score"
+CONTEXTUAL_ACCEPT_SCORE = "ai.contextual_accept_score"
 # The AI fields the scan reads, by their key inside `ai`.
-_AI_BLOCKS = {"evaluation_chance": EVALUATION_CHANCE, "inherent_accept_score": INHERENT_ACCEPT_SCORE}
-# Check 3: the scopes `inherent_accept_score` never binds.
+_AI_BLOCKS = {"evaluation_chance": EVALUATION_CHANCE, "inherent_accept_score": INHERENT_ACCEPT_SCORE,
+              "contextual_accept_score": CONTEXTUAL_ACCEPT_SCORE}
+_ACCEPT_SCORES = frozenset({INHERENT_ACCEPT_SCORE, CONTEXTUAL_ACCEPT_SCORE})
+# Check 3: the scopes `inherent_accept_score` never binds, whatever the article's kind.
 _INHERENT_UNBOUND = frozenset({"treaty"})
-# The checks that take no suppression.
-_NO_SUPPRESSION = frozenset({EVALUATION_CHANCE, INHERENT_ACCEPT_SCORE})
+# Check 4: article kind -> the party scopes neither accept score binds.
+ACCEPT_UNBOUND = {
+    "directed": frozenset({"other_country", "first_country", "second_country"}),
+    "mutual": frozenset({"source_country", "target_country"}),
+}
 
 _PROSPECT_UNBOUND = frozenset({"source_country", "target_country", "first_country", "second_country"})
 _RATIFY_UNBOUND = {
@@ -137,6 +160,9 @@ class Flag:
     def message(self) -> str:
         if self.block == EVALUATION_CHANCE:
             return f"{self.scope} in root-only evaluation_chance"
+        if self.block in _ACCEPT_SCORES and self.kind:
+            return (f"{self.scope} in {self.block[3:]} of a {self.kind} article, "
+                    f"which binds {_BINDS[self.kind]}")
         if self.block == INHERENT_ACCEPT_SCORE:
             return (f"{self.scope} in inherent_accept_score, which has no treaty: "
                     f"read it in contextual_accept_score")
@@ -149,6 +175,10 @@ class Flag:
 
 
 def _unbound(block: str, kind: str | None) -> frozenset:
+    if block in _ACCEPT_SCORES:
+        # An article with no kind of its own (an INJECT) gets no party check here.
+        always = _INHERENT_UNBOUND if block == INHERENT_ACCEPT_SCORE else frozenset()
+        return always | ACCEPT_UNBOUND.get(kind, frozenset())
     by_kind = UNBOUND[block]
     if kind in by_kind:
         return by_kind[kind]
@@ -182,14 +212,17 @@ def scan_text(text: str, rel_path: str) -> list[Flag]:
     def flush():
         """An article is complete, so its kind is known: judge its pending reads."""
         for block, line, scope, saved in pending:
+            party = False
             if block != EVALUATION_CHANCE:
                 name = scope.split(":", 1)[1].lower()
-                unbound = _INHERENT_UNBOUND if block == INHERENT_ACCEPT_SCORE else _unbound(block, kind)
-                if name in saved or name not in unbound:
+                if name in saved or name not in _unbound(block, kind):
                     continue
-            exemption = None if block in _NO_SUPPRESSION else parse_reviewed(comments.get(line), (CHECK,))
+                party = block in _ACCEPT_SCORES and name not in _INHERENT_UNBOUND
+            # Checks 1 and 3 take no suppression.
+            suppressible = party or block in UNBOUND
+            exemption = parse_reviewed(comments.get(line), (CHECK,)) if suppressible else None
             flags.append(Flag(rel_path, line, stack[0] if stack else "?", scope, block,
-                              kind if block in _RATIFY_BLOCKS else None,
+                              kind if party or block in _RATIFY_BLOCKS else None,
                               exemption))
         pending.clear()
 

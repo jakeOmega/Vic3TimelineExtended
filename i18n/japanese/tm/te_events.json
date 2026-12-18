@@ -20339,6 +20339,186 @@
   "en": "Two Altitudes",
   "ja": "二つの高度"
  },
+ "space_race_events.150.a": {
+  "en": "Announce it. Let the whole country look up tonight.",
+  "ja": "発表する。今夜は国中が空を見上げよう。"
+ },
+ "space_race_events.150.b": {
+  "en": "Merge the six schedules into one.",
+  "ja": "6つの予定表を1つにまとめる。"
+ },
+ "space_race_events.150.d": {
+  "en": "All six colony sites on the Moon are ours: $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$. No other country holds ground there. The space program can now run the Moon's landings, power and supply as a single network.",
+  "ja": "月面の6つの植民地拠点すべてが我々のものとなりました：$sr_site_name_shackleton$、$sr_site_name_peary$、$sr_site_name_tranquility$、$sr_site_name_marius_hills$、$sr_site_name_daedalus$、$sr_site_name_imbrium$。月に拠点を持つ他国はありません。宇宙計画は今後、月の着陸、電力、補給を単一のネットワークとして運営できます。"
+ },
+ "space_race_events.150.f": {
+  "en": "To the space program's directorate, from the lunar traffic office. With all six sites now ours, we propose one landing schedule for the Moon in place of six. Landers would no longer wait in orbit while another site's controllers clear their pads, and spare parts could go to whichever site needs them first. The draft schedule and the radio rules it needs are enclosed. It can start with next month's landings once the directorate signs it.",
+  "ja": "宇宙計画の理事会へ、月面交通局より。6拠点がすべて我々のものとなった今、月の着陸予定を6つに分けず、1つにすることを提案します。着陸機は、別の拠点の管制官が発着台を空けるのを軌道上で待たずに済み、予備部品は最初に必要とした拠点へ回せるようになります。予定表の草案と、それに必要な無線規則を同封します。理事会が署名すれば、来月の着陸から開始できます。"
+ },
+ "space_race_events.150.t": {
+  "en": "One Flag on the Moon",
+  "ja": "月に翻る一つの旗"
+ },
+ "space_race_events.151.a": {
+  "en": "Raise our flag over all five sites.",
+  "ja": "5つの拠点すべてに我々の旗を掲げる。"
+ },
+ "space_race_events.151.b": {
+  "en": "One command for all of Mars.",
+  "ja": "火星全体を単一の指揮下に置く。"
+ },
+ "space_race_events.151.d": {
+  "en": "$sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$ all answer to us. Every colony site on Mars is now ours, and the planet's traffic, relays and stores can be planned from one desk.",
+  "ja": "$sr_site_name_valles_marineris$、$sr_site_name_olympus_mons$、$sr_site_name_hellas_planitia$、$sr_site_name_utopia_planitia$、$sr_site_name_arcadia_planitia$はすべて我々の管轄下にあります。火星のすべての植民地拠点が我々のものとなり、惑星の交通、中継、物資を1つの机から計画できます。"
+ },
+ "space_race_events.151.f": {
+  "en": "The duty controller at the Mars desk had five consoles to watch, one for each site. On the morning the last transfer went through, a technician came in with a screwdriver and took down the placards that had named each site's operator. She put up a single card in their place with the five site names on it. Then she went back to her own console and checked the relay timings for the day's passes.",
+  "ja": "火星デスクの当直管制官は、拠点ごとに1台、計5台のコンソールを監視していた。最後の移管が完了した朝、技術者がドライバーを手に現れ、各拠点の運用者を示していた名札を外した。代わりに5つの拠点名を記した1枚のカードを掲げると、彼女は自分のコンソールに戻り、その日の通過に備えて中継のタイミングを確認した。"
+ },
+ "space_race_events.151.t": {
+  "en": "All Five Martian Sites",
+  "ja": "火星の全5拠点"
+ },
+ "space_race_events.152.a": {
+  "en": "Name the season's first shipment for the occasion.",
+  "ja": "今季最初の出荷に記念の名を付ける。"
+ },
+ "space_race_events.152.b": {
+  "en": "Pool the Belt's repair crews.",
+  "ja": "小惑星帯の修理班を統合する。"
+ },
+ "space_race_events.152.d": {
+  "en": "$sr_site_name_ceres$, $sr_site_name_vesta$, $sr_site_name_psyche$, $sr_site_name_pallas$ and $sr_site_name_hygiea$ are all ours. The sites of the Asteroid Belt no longer compete with a foreign program for cargo, crews or launch slots.",
+  "ja": "$sr_site_name_ceres$、$sr_site_name_vesta$、$sr_site_name_psyche$、$sr_site_name_pallas$、$sr_site_name_hygiea$はすべて我々のものです。小惑星帯の拠点は、貨物、乗組員、打ち上げ枠をめぐって外国の計画と競合することがなくなりました。"
+ },
+ "space_race_events.152.f": {
+  "en": "Items on the asteroid office's agenda for the first week all five Belt sites answered to us:\\n\\nOne register for the five sites' supply contracts, so that no site bids against another for the same cargo.\\nA single shipping schedule to Earth, since the sites no longer compete for space in the same holds.\\nA shared pool of repair crews, because a crew at Ceres is months from Hygiea and each site has been training its own.\\nNew names for the routes between the sites, which until now were named after whoever flew them first.",
+  "ja": "小惑星帯担当部局の第1週の議題。小惑星帯の5拠点すべてが我々の管轄下に入った。\\n\\n5拠点の補給契約を1つの台帳に統合し、同じ貨物をめぐって拠点同士が競り合わないようにする。\\n地球行きの出荷予定を1本化する。拠点がもはや同じ貨物室の枠を奪い合わないためである。\\n修理班を共通の人員枠にまとめる。ケレスの班からヒギエアまでは数か月かかるのに、各拠点が自前で班を養成してきたためである。\\n拠点間の航路に新しい名称を付ける。これまでは最初に飛んだ者の名で呼ばれていた。"
+ },
+ "space_race_events.152.t": {
+  "en": "The Belt in One Hand",
+  "ja": "小惑星帯を一手に"
+ },
+ "space_race_events.153.a": {
+  "en": "Tell the world: six moons, one flag.",
+  "ja": "世界に告げる。6つの衛星、1つの旗。"
+ },
+ "space_race_events.153.b": {
+  "en": "Time every crossing to our own ships.",
+  "ja": "すべての航行を我々の船に合わせて調整する。"
+ },
+ "space_race_events.153.d": {
+  "en": "Every colony site among Jupiter's moons is ours: $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$. No other country holds a site among them.",
+  "ja": "木星の衛星にある植民地拠点はすべて我々のものです：$sr_site_name_io$、$sr_site_name_europa$、$sr_site_name_ganymede$、$sr_site_name_callisto$、$sr_site_name_himalia$、$sr_site_name_amalthea$。それらの中に拠点を持つ他国はありません。"
+ },
+ "space_race_events.153.f": {
+  "en": "A flight director of our Jovian program, to the press office:\\n\\\"You asked what changes now that all six moons are ours. Mostly the timing. Every crossing between them used to be timed around other countries' traffic, and their controllers had a say in when our ships could leave. Now there is only our traffic. We can send a ship from Callisto to Io when it is loaded, and the only schedule it has to fit is our own.\\\"",
+  "ja": "我々の木星計画の飛行責任者から広報室へ：\\n「6つの衛星がすべて我々のものになって何が変わるのか、とのお尋ねでした。主に時期です。衛星間の航行はこれまで他国の交通に合わせて時期を決めており、我々の船がいつ出発できるかについても、他国の管制官が口を出していました。今は我々の交通しかありません。積み込みが済み次第、カリストからイオへ船を出せますし、合わせるべき予定は我々自身のものだけです。」"
+ },
+ "space_race_events.153.t": {
+  "en": "Jupiter's Six Moons",
+  "ja": "木星の6つの衛星"
+ },
+ "space_race_events.154.a": {
+  "en": "Put the pictures from Titan on every front page.",
+  "ja": "タイタンからの画像をすべての一面に載せる。"
+ },
+ "space_race_events.154.b": {
+  "en": "Put Saturn's traffic on one relay.",
+  "ja": "土星の通信を1つの中継局にまとめる。"
+ },
+ "space_race_events.154.d": {
+  "en": "$sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$ and $sr_site_name_iapetus$ all answer to us. Saturn's moons are ours alone, a billion kilometers and more from Earth.",
+  "ja": "$sr_site_name_titan$、$sr_site_name_enceladus$、$sr_site_name_rhea$、$sr_site_name_mimas$、$sr_site_name_iapetus$はすべて我々の管轄下にあります。土星の衛星は、地球から10億キロメートル以上離れた場所で、我々だけのものとなりました。"
+ },
+ "space_race_events.154.f": {
+  "en": "Remarks heard around the space program's offices the week Saturn's last moon came under our flag.\\n\\n\\\"Cargo from Titan and Enceladus can go out on one manifest now. Until this month they needed two sets of landing permits.\\\"\\n\\n\\\"The relay at Rhea can carry all five sites' traffic. We can switch off two of the backups.\\\"\\n\\n\\\"We still have to fly between the moons. Holding all five does not make the distances shorter, and the crews will want more ships.\\\"",
+  "ja": "土星の最後の衛星が我々の旗の下に入った週に、宇宙計画の各部署で聞かれた声。\\n\\n「タイタンとエンケラドスの貨物は、これで1枚の積荷目録で出せる。今月までは着陸許可が2組必要だった。」\\n\\n「レアの中継局が5拠点すべての通信を扱える。予備を2つ止められる。」\\n\\n「衛星間は相変わらず飛んで行かなければならない。5つ押さえても距離は縮まらないし、乗組員はもっと船を欲しがるだろう。」"
+ },
+ "space_race_events.154.t": {
+  "en": "The Saturn System",
+  "ja": "土星系"
+ },
+ "space_race_events.155.a": {
+  "en": "Mark the day.",
+  "ja": "この日を記念する。"
+ },
+ "space_race_events.155.b": {
+  "en": "Pool the four sites' power reserves.",
+  "ja": "4拠点の電力備蓄を統合する。"
+ },
+ "space_race_events.155.d": {
+  "en": "$sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$ are all ours. No other country holds a site in the Uranus system.",
+  "ja": "$sr_site_name_titania$、$sr_site_name_oberon$、$sr_site_name_miranda$、$sr_site_name_ariel$はすべて我々のものです。天王星系に拠点を持つ他国はありません。"
+ },
+ "space_race_events.155.f": {
+  "en": "A memorandum from the space program's outer planets office to the government. Titania, Oberon, Miranda and Ariel now all answer to us. Uranus lies on its side, so for long stretches each of its moons spends years in daylight or in darkness. The four sites have kept separate power reserves against the dark years. We propose to pool them, so that a site coming into daylight can carry one going into darkness. The engineers' plan is enclosed.",
+  "ja": "宇宙計画の外惑星部局から政府への覚書。タイタニア、オベロン、ミランダ、アリエルは、いずれも我々の管轄下に入った。天王星は横倒しに自転しているため、各衛星では長い期間、数年にわたって昼か夜のどちらかが続く。4拠点はこれまで、暗黒の年に備えて電力備蓄を別々に保有してきた。これを統合し、昼に入った拠点が夜に入る拠点を支えられるようにすることを提案する。技術者の計画書を同封する。"
+ },
+ "space_race_events.155.t": {
+  "en": "Uranus and Its Moons",
+  "ja": "天王星とその衛星"
+ },
+ "space_race_events.156.a": {
+  "en": "Send a message to Triton: well done.",
+  "ja": "トリトンにメッセージを送る。よくやった。"
+ },
+ "space_race_events.156.b": {
+  "en": "Merge the two logs into one.",
+  "ja": "2つの記録を1つにまとめる。"
+ },
+ "space_race_events.156.d": {
+  "en": "Both colony sites at Neptune, $sr_site_name_triton$ and $sr_site_name_proteus$, are ours. No other country holds a site at the last of the giant planets.",
+  "ja": "海王星にある2つの植民地拠点、$sr_site_name_triton$と$sr_site_name_proteus$はどちらも我々のものです。最後の巨大惑星に拠点を持つ他国はありません。"
+ },
+ "space_race_events.156.f": {
+  "en": "The receiving room for the Neptune relay was small and cold, and its two operators sat back to back, one for Triton and one for Proteus. When the second site came over to us, they turned their chairs around and moved both consoles onto one desk. A signal took about four hours to arrive from either moon. They spent the afternoon keeping a single log for both, one line an hour, until the first combined report came in.",
+  "ja": "海王星中継局の受信室は狭くて寒く、2人のオペレーターが背中合わせに座っていた。1人はトリトン担当、もう1人はプロテウス担当だった。2つ目の拠点が我々のものになると、2人は椅子を回して向かい合い、2台のコンソールを1つの机に移した。どちらの衛星からも信号が届くまで約4時間かかる。2人はその午後、最初の統合報告が届くまで、1時間に1行ずつ、両方をまとめた1冊の記録をつけて過ごした。"
+ },
+ "space_race_events.156.t": {
+  "en": "Triton and Proteus",
+  "ja": "トリトンとプロテウス"
+ },
+ "space_race_events.157.a": {
+  "en": "Publish the register.",
+  "ja": "登録簿を公表する。"
+ },
+ "space_race_events.157.b": {
+  "en": "Run the outer sites as one office.",
+  "ja": "外縁の拠点を1つの部局として運営する。"
+ },
+ "space_race_events.157.d": {
+  "en": "$sr_site_name_pluto$, $sr_site_name_eris$, $sr_site_name_makemake$, $sr_site_name_haumea$ and $sr_site_name_sedna$ are all ours. Every colony site in the Kuiper Belt and beyond answers to our program.",
+  "ja": "$sr_site_name_pluto$、$sr_site_name_eris$、$sr_site_name_makemake$、$sr_site_name_haumea$、$sr_site_name_sedna$はすべて我々のものです。カイパーベルトとその先にある植民地拠点はすべて、我々の計画の管轄下にあります。"
+ },
+ "space_race_events.157.f": {
+  "en": "The outer office's register of its Kuiper Belt sites, as entered on the day the last one came over:\\n\\nPluto-Charon: a double world, Charon more than half Pluto's width. Ours.\\nEris: about Pluto's size, and heavier. Ours.\\nMakemake: frozen methane at the surface, and one small moon. Ours.\\nHaumea: it turns once in about four hours and is stretched long by the spin. Ours.\\nSedna: one orbit of the Sun takes it more than ten thousand years. Ours.",
+  "ja": "外縁部局が記録したカイパーベルトの拠点の登録簿。最後の1つが我々のもとに移った日の記載のとおり。\\n\\n冥王星・カロン：二重の世界で、カロンは冥王星の幅の半分以上ある。我々のもの。\\nエリス：冥王星とほぼ同じ大きさで、より重い。我々のもの。\\nマケマケ：表面は凍ったメタンで、小さな衛星が1つ。我々のもの。\\nハウメア：約4時間で1回転し、自転によって細長く引き伸ばされている。我々のもの。\\nセドナ：太陽を1周するのに1万年以上かかる。我々のもの。"
+ },
+ "space_race_events.157.t": {
+  "en": "The Edge of the System",
+  "ja": "太陽系の果て"
+ },
+ "space_race_events.158.a": {
+  "en": "Declare a national holiday.",
+  "ja": "国民の祝日を宣言する。"
+ },
+ "space_race_events.158.b": {
+  "en": "Back to work. The shipments go out on time.",
+  "ja": "仕事に戻れ。出荷は予定どおりに行う。"
+ },
+ "space_race_events.158.d": {
+  "en": "Every colony site in the solar system is ours, from the Moon to Sedna. No other country holds a single world beyond Earth.",
+  "ja": "月からセドナまで、太陽系のすべての植民地拠点が我々のものです。地球の外に、他国が保有する世界は1つもありません。"
+ },
+ "space_race_events.158.f": {
+  "en": "The chief of mission planning, to the morning briefing:\\n\\\"I opened the map of the solar system this morning to check a shipment, and every site on it was ours, forty of them from the Moon to Sedna. I have worked this desk since we held none. I checked the shipment. It leaves on schedule.\\\"",
+  "ja": "任務計画の責任者から朝の定例報告へ：\\n「今朝、出荷を確認しようと太陽系の地図を開くと、そこにある拠点はすべて我々のものでした。月からセドナまで40か所です。私はこの席に、1つも持っていなかった頃から就いています。出荷は確認しました。予定どおり出発します。」"
+ },
+ "space_race_events.158.t": {
+  "en": "Every World in the System",
+  "ja": "太陽系のすべての世界"
+ },
  "space_race_events.16.a": {
   "en": "Find out why the bolts failed before we fly again.",
   "ja": "再び飛ぶ前に、ボルトが作動しなかった理由を突き止める。"
@@ -20362,6 +20542,38 @@
  "space_race_events.16.t": {
   "en": "The Bolts That Didn't Fire",
   "ja": "作動しなかったボルト"
+ },
+ "space_race_events.160.a": {
+  "en": "Note it in our charts.",
+  "ja": "我々の星図に記す。"
+ },
+ "space_race_events.160.d": {
+  "en": "The free colonies on the Moon have signed a common charter and now call themselves the [ROOT.GetCountry.GetCustom('sr_confed_name_moon')]. Each keeps its own council, but they now deal with Earth together. A country that supplies any one of them earns the goodwill of all.",
+  "ja": "月の自由植民地は共通憲章に署名し、[ROOT.GetCountry.GetCustom('sr_confed_name_moon')]を名乗るようになりました。各植民地は独自の評議会を保ちますが、地球に対しては共同で交渉するようになります。いずれか1つに物資を供給する国は、すべての植民地の好意を得ます。"
+ },
+ "space_race_events.160.f": {
+  "en": "A delegate of the lunar colonies, reading the charter to their councils:\\n\\\"Each colony keeps its own council, its own stores and its own name. No colony will sign a supply contract that leaves another without air or power. When a ship from Earth brings parts that one colony cannot use, it will offer them to the others before it sends them back. Any free colony on the Moon may join by a vote of its council, and may leave the same way.\\\"",
+  "ja": "月の植民地の代表が、憲章を各評議会に読み上げる：\\n「各植民地は、自らの評議会、自らの備蓄、自らの名を保つ。他の植民地から空気や電力を奪うような物資契約には、どの植民地も署名しない。地球からの船がある植民地では使えない部品を運んできた場合、送り返す前に他の植民地へ提供する。月の自由植民地は、評議会の採決によって加わることができ、同じ方法で離脱できる。」"
+ },
+ "space_race_events.160.t": {
+  "en": "The [ROOT.GetCountry.GetCustom('sr_confed_name_moon')]",
+  "ja": "[ROOT.GetCountry.GetCustom('sr_confed_name_moon')]"
+ },
+ "space_race_events.161.a": {
+  "en": "Note it in our charts.",
+  "ja": "我々の星図に記す。"
+ },
+ "space_race_events.161.d": {
+  "en": "The free colonies on Mars have joined in a confederation, the [ROOT.GetCountry.GetCustom('sr_confed_name_mars')]. They govern themselves as before, but they now deal with Earth together. A country that supplies any one of them earns the goodwill of all.",
+  "ja": "火星の自由植民地は連合を結成し、[ROOT.GetCountry.GetCustom('sr_confed_name_mars')]となりました。これまでどおり自治を行いますが、地球に対しては共同で交渉するようになります。いずれか1つに物資を供給する国は、すべての植民地の好意を得ます。"
+ },
+ "space_race_events.161.f": {
+  "en": "To the governments of Earth, from the council of the free settlements of Mars. The settlements have agreed to act together in their dealings with Earth. A supply offer may be made to any one of us, and it will be reported to all. No settlement will trade away another's water or power. The council meets at each settlement in turn, and its next session will hear the offers already made.",
+  "ja": "地球の各政府へ、火星の自由入植地評議会より。入植地は、地球との交渉において共同で行動することに合意した。物資の提案は我々のどれか1つに行ってよく、全入植地に報告される。どの入植地も、他の入植地の水や電力を取引材料にはしない。評議会は各入植地を順に巡って開かれ、次回の会期では、すでに寄せられた提案を審議する。"
+ },
+ "space_race_events.161.t": {
+  "en": "The [ROOT.GetCountry.GetCustom('sr_confed_name_mars')]",
+  "ja": "[ROOT.GetCountry.GetCustom('sr_confed_name_mars')]"
  },
  "space_race_events.17.a": {
   "en": "Evacuate the crew member immediately.",
