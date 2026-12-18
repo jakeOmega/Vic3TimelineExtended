@@ -47,7 +47,7 @@ the things only the game can show. Strike a fixed item through with the commit t
 | **Launch toast on a hostile operation.** An AI launches an operation against a player. | Unknown, a question from before this branch: every covert action defines an `_action_notification_desc` addressed to its target. If the target gets a toast naming the initiator, targets learn of every launch by name, which undercuts detection as a whole, and the guide's detection section needs a sentence. The Notification row above is the same mechanism. | Nothing to fix in this branch. The fix is modelling operations without pacts (spec § D, option 3). |
 | **Protector mark survives.** One month after launch. | The ally still carries `iw_cis_protector`; a third country's launch there is still refused. | If the mark vanishes while the operation runs, `is_initiator = yes` reads the other way: walk the pacts from the protector instead (`any_scope_diplomatic_pact = { is_diplomatic_action_type = covert_counterintel_support_action first_country = <protector> … }`). |
 | **Stale mark.** Annex the protector, or remove the pact by console. | Within a month the mark is gone and a new protector can launch. | |
-| **AI.** Observer run, a bloc leader or overlord with a weaker friend. | It proposes at most one and keeps it at priority 1. Peaceful AIs with no rivals never fund a service, so never launch it. | |
+| **AI.** Observer run, a bloc leader or overlord with a weaker friend. | It proposes at most one and keeps it at priority 1. A peaceful AI below major power with no rivals never funds a service, so never launches it (majors and great powers hold funding since #2406). | |
 
 ## Standing order and follow-ups (2026-11-04)
 
@@ -98,3 +98,12 @@ Still unverified: the Budget's expense line, and the two figures the hovers prin
 | Check | Expect | If it fails |
 |---|---|---|
 | **A toggle saves nothing.** As a player at funding 1, step to 5 on the 30th of a month and back to 1 on the 2nd. Read the Budget's covert expense each week. | The expense stays at level 5's for 30 days from the raise, then falls to level 1's. Under the stepper a line reads "Our upkeep stays at level 5 for N more days, because funding was raised to that level within the last 30 days", N counting down to 1, then the line goes. | The expense falls at once: no stamp (`save_country_probe.py --var iw_funding_raised` shows none) or the held level reads 0. It never falls: the stamp's date compares wrong. |
+
+## The AI's funding floor (#2406)
+
+Not gates. Design: `docs/systems/mod_systems/covert_warfare.md` § AI Funding Management, **The AI's counterintelligence floor**. Two checks only, both of things a player never sees (another country's funding level) and no log reports.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Levels at peace.** A late save played on two months; read `iw_funding_level` of the countries that hold the Covert Warfare entry (`scripts/analysis/save_country_probe.py --var iw_funding_level`). | Every solvent AI great power at 3 or more and every major power at 2 or more, rival or not; one with `iw_last_exposed_age` under 60 a level higher. Lesser countries at 0 or 1 unless they hold a peopled colony or run a nuclear programme (2). | A great power or major at 0 that is not in default or near bankruptcy: the floor's limit in `je_covert_warfare`'s pulse. |
+| **A decade of it.** An observer run through the 2020s; every few years read AI budgets, running operations and Tradecraft (`iw_tradecraft`). | No AI is pushed into borrowing by the upkeep (about 0.8 % of GDP a year for a great power at 3 with no operations, 0.5 % for a major at 2). More operators than before (unrivalled majors and great powers are funded, so can launch) and more exposures; Tradecraft does not collapse toward 0 across the AIs. | Deficits: lower `iw_ai_funding_floor_great_power` / `_major_power`. Tradecraft collapsing: `covert_tradecraft_burn_loss` (6). Too many operations: the operations' `evaluation_chance`. |
