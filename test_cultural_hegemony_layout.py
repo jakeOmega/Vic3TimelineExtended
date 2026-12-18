@@ -1389,12 +1389,19 @@ class PrivateTest(unittest.TestCase):
         on six `# world:` lines (spec § 6.7)."""
         ov = self._drawn("te_ch_overview_panel")
         self.assertEqual(ov.count("flag = {"), 3)
-        world = [f for f in markup_reads(WIDE, self.types) if f.world]
-        self.assertEqual(sorted((f.where, f.what) for f in world), [("te_ch_overview_panel", "GetPlayer")] * 6)
+        world = [f for f in markup_reads(WIDE, self.types) if f.world and f.where == "te_ch_overview_panel"]
+        self.assertEqual([f.what for f in world], ["GetPlayer"] * 6)
         self.assertEqual(sum("ch_disp_leader_count" in f.text for f in world), 3)
         self.assertEqual(sorted(re.search(r"ch_leader_seat_\d", f.text).group(0) for f in world
                                 if "ch_leader_seat_" in f.text), ["ch_leader_seat_1", "ch_leader_seat_2",
                                                                   "ch_leader_seat_3"])
+
+    def test_the_world_specialties_are_the_worlds(self):
+        """The World Specialties grid: the player's copy of the eighteen rows,
+        the same for every country, on three `# world:` lines (spec § 11.4)."""
+        world = [f for f in markup_reads(WIDE, self.types) if f.world and f.where == "te_ch_sec_specialties"]
+        self.assertEqual([f.what for f in world], ["GetPlayer"] * 3)
+        self.assertEqual(sum("GetList('ch_sp_rows')" in f.text for f in world), 1)
 
     def test_every_world_read_is_gated_for_an_observer(self):
         """National Info opens to an observer, for whom GetPlayer is no country,
@@ -1403,7 +1410,7 @@ class PrivateTest(unittest.TestCase):
         `visible` that tests Not( GetMetaPlayer.IsObserver ) first: its own
         line's, or a block's around it."""
         world = [f for f in markup_reads(WIDE, self.types) if f.world]
-        self.assertEqual(len(world), 6)
+        self.assertEqual(len(world), 9)
         for f in world:
             with self.subTest(at=f"{f.path}:{f.line}"):
                 body = self.types[f.where].body

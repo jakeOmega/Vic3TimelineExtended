@@ -1722,3 +1722,240 @@ ch_sp_space_est_pct = {
 	round = yes
 }
 
+# ---- The slot row and the picker (spec § 11.4) ------------------------------
+
+# The code of the specialty a tile opened the picker to replace (its place in
+# the catalog, 1 to 18; ch_specialty_sgui op k*10+3), 0 when the picker was
+# opened for an empty slot.
+ch_sp_replacing_code = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_sp_replacing }
+		add = var:ch_sp_replacing
+	}
+}
+
+# A slot a medium has yet to open, for the slot row's locked tiles: 1 while the
+# Ministry of Culture is held and the medium is not (ch_slots_open).
+
+# Film
+ch_sp_lock_film = {
+	value = 0
+	if = {
+		limit = {
+			has_law = law_type:law_ministry_of_culture
+			NOT = { has_technology_researched = film }
+		}
+		add = 1
+	}
+}
+
+# Mass Media, in a game that starts in 1836
+ch_sp_lock_media = {
+	value = 0
+	if = {
+		limit = {
+			has_law = law_type:law_ministry_of_culture
+			te_cultural_hegemony_early = no
+			NOT = { has_technology_researched = mass_media }
+		}
+		add = 1
+	}
+}
+
+# The Electric Telegraph or Mass Media, in a game that starts earlier
+ch_sp_lock_media_early = {
+	value = 0
+	if = {
+		limit = {
+			has_law = law_type:law_ministry_of_culture
+			te_cultural_hegemony_early = yes
+			NOT = { has_technology_researched = mass_media }
+			NOT = { has_technology_researched = electric_telegraph }
+		}
+		add = 1
+	}
+}
+
+# Television
+ch_sp_lock_television = {
+	value = 0
+	if = {
+		limit = {
+			has_law = law_type:law_ministry_of_culture
+			NOT = { has_technology_researched = television }
+		}
+		add = 1
+	}
+}
+
+# Wireless Internet
+ch_sp_lock_wireless = {
+	value = 0
+	if = {
+		limit = {
+			has_law = law_type:law_ministry_of_culture
+			NOT = { has_technology_researched = wireless_internet }
+		}
+		add = 1
+	}
+}
+
+# Social Media
+ch_sp_lock_social = {
+	value = 0
+	if = {
+		limit = {
+			has_law = law_type:law_ministry_of_culture
+			NOT = { has_technology_researched = social_media }
+		}
+		add = 1
+	}
+}
+
+# ---- How many countries choose each specialty at the last census -------------
+# (ch_sp_census_one's ch_sp_<k>_n), for the tiles' hovers: 0 before the first.
+
+ch_sp_art_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_art_n }
+		add = global_var:ch_sp_art_n
+	}
+}
+
+ch_sp_language_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_language_n }
+		add = global_var:ch_sp_language_n
+	}
+}
+
+ch_sp_cuisine_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_cuisine_n }
+		add = global_var:ch_sp_cuisine_n
+	}
+}
+
+ch_sp_tourism_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_tourism_n }
+		add = global_var:ch_sp_tourism_n
+	}
+}
+
+ch_sp_faith_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_faith_n }
+		add = global_var:ch_sp_faith_n
+	}
+}
+
+ch_sp_science_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_science_n }
+		add = global_var:ch_sp_science_n
+	}
+}
+
+ch_sp_finance_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_finance_n }
+		add = global_var:ch_sp_finance_n
+	}
+}
+
+ch_sp_commerce_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_commerce_n }
+		add = global_var:ch_sp_commerce_n
+	}
+}
+
+ch_sp_fashion_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_fashion_n }
+		add = global_var:ch_sp_fashion_n
+	}
+}
+
+ch_sp_industry_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_industry_n }
+		add = global_var:ch_sp_industry_n
+	}
+}
+
+ch_sp_martial_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_martial_n }
+		add = global_var:ch_sp_martial_n
+	}
+}
+
+ch_sp_ideology_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_ideology_n }
+		add = global_var:ch_sp_ideology_n
+	}
+}
+
+ch_sp_prosperity_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_prosperity_n }
+		add = global_var:ch_sp_prosperity_n
+	}
+}
+
+ch_sp_sport_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_sport_n }
+		add = global_var:ch_sp_sport_n
+	}
+}
+
+ch_sp_cinema_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_cinema_n }
+		add = global_var:ch_sp_cinema_n
+	}
+}
+
+ch_sp_music_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_music_n }
+		add = global_var:ch_sp_music_n
+	}
+}
+
+ch_sp_digital_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_digital_n }
+		add = global_var:ch_sp_digital_n
+	}
+}
+
+ch_sp_space_leaders = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_sp_space_n }
+		add = global_var:ch_sp_space_n
+	}
+}

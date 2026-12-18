@@ -26,8 +26,9 @@ show the same panels, and a change made in one shows in the other. The tab is
 grayed until the journal entry opens; hover it for what is still missing. It
 ends with an Open Journal Entry button. Another country's National Info has a
 Cultural Hegemony tab with that country's tier, rank, share, Hegemony Bonus,
-programs and breakdown, and the same Top Cultural Powers, political models and history as
-yours; the funding and program buttons are only on your own.
+programs, specialties and breakdown, and the same Top Cultural Powers, World
+Specialties, political models and history as yours; the funding, program and
+specialty buttons are only on your own.
 
 ![The Hegemony tab of the Society panel: the overview, Top Cultural Powers with each one's change since the last recount, Cultural Programs, and where our pull comes from.](images/hegemony_tab.png)
 
@@ -55,7 +56,7 @@ The sections below all start open:
 |---|---|---|
 | Top Cultural Powers | Open | A table of the ten largest cultural shares at the last recount: rank, flag, country, share, its change since that country's own share at the recount before (with an arrow up or down), and its political model as a colored swatch (hover it for the model). An arrow marks your row; hover a row for that country's pull components. When you are outside the top ten, Our Rank below the table gives your place. |
 | Where Our Pull Comes From | Open | A bar for each component of your pull, with zero in the middle: gains fill to the right in green, penalties to the left in red, each against that component's usual range. Hover a row for the working behind the number and the bar's range. Cultural Pull from Art sits under Art when it is not zero, the Pull Multiplier closes the components, and Raw Score stands under the rule. |
-| Specialties | Open | Your slots, the specialties you chose and what each wins, and those on offer with what each would win (see [Specialties](#specialties)). |
+| Specialties | Open | Six slot tiles: each specialty you chose with what it wins, a Choose tile for each free slot, and a dimmed tile with the technology each locked slot waits for. Click a tile to choose. Under them, World Specialties (see [Specialties](#specialties)). |
 | Soft Power | Open | Your Soft Power stock, your Cultural Institutes abroad, the acts running and the acts on yourself (see [Soft Power](#soft-power)). |
 | Cultural Programs | Open | Program Funding with its − and + buttons (hover the level for where its cap comes from), then a row for each program with Running or Idle and its button (International Cultural Outreach's row reads International Outreach). Hover a program's name for what it gives while it runs, and a button for what is missing and what it would do. While you lack Ministry of Culture Established, a line above the rows says so. |
 | World Events | Open | The World's Fair, the Olympic Games and the World Cup: who hosts and when, your standing instruction for each call, and a boycott while another country builds (see [World Events](#world-events)). |
@@ -238,9 +239,10 @@ each other: while one runs, the other's button is grayed out.
 ### Specialties
 
 With the Ministry of Culture Established law you choose what your country is
-known for. The Specialties section of the panel lists eighteen fields; you fill
-your slots from them. The Ministry opens one slot, and Film, Mass Media,
-Television, Wireless Internet and Social Media each open one more, for six.
+known for, from eighteen fields. The Specialties section shows your six slots
+as tiles. The Ministry opens one slot, and Film, Mass Media, Television,
+Wireless Internet and Social Media each open one more; a slot still locked
+shows its technology's icon, dimmed.
 
 Each specialty has one world **Prize** of raw cultural pull, worth 3% of the
 world's raw pull before specialties. The countries that chose the specialty
@@ -257,8 +259,22 @@ things:
   choose the specialty again.
 
 Cuts are added to your raw score after the Pull Multiplier, and change only at
-a recount. Each row shows what a chosen specialty wins, and what one on offer
-would win at full establishment; a specialty you have no scale in says so.
+a recount. A chosen specialty's tile shows its cut, with a bar beneath its icon
+until it is fully established; hover it for the working.
+
+Click a Choose tile to open **Choose a Specialty**, a table of all eighteen,
+the one that would win most at the top. Each row gives Our share of the world's
+figure, the flags of the Rivals with the largest cuts, and what it Would win at
+full establishment, with what it would win now in brackets. A Poor Fit tag
+marks one whose modifier would stay weak, and a specialty not yet open to you
+is dimmed and says what it needs. Click a chosen specialty's tile
+instead, and the table's buttons read Replace: the one you pick takes that
+tile's place. The × on a tile empties it.
+
+**World Specialties**, under the tiles, shows the eighteen icons with each
+one's Foremost flag beneath, ringed where it is yours. Hover an icon for how
+many compete, the three largest cuts and how much of the prize no one claims:
+an open field pays a newcomer most.
 
 Each chosen specialty also gives a modifier, scaled by your **Fit** in it, which
 is full when you hold a tenth of the world's scale, established and specialized
@@ -290,8 +306,11 @@ specialty leaves its slot, and the Signature's scale counts as at least 5% of
 the world's while your cultural share is under 2%, fading to nothing at 10%.
 It travels on the leading power's channels: its cut is halved where the leader
 has no Reach into your country, the Foreign Cultural Benchmark lands 25%
-harder, and it cannot run beside Cultural Protectionism. The button's tooltip
-compares what the Signature would win with what your specialties win now.
+harder, and it cannot run beside Cultural Protectionism. Declare it under the
+Choose a Specialty table, which says what your specialties win now; each
+Declare button's tooltip says what the Signature would win, and it reads
+Declare Anyway when that is less. The Signature's tile turns gold, and the
+other slots read Held until you end it with its ×.
 
 If you repeal the Ministry, every slot empties.
 
