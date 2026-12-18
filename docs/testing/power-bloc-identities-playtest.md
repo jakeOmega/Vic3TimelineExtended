@@ -124,3 +124,22 @@ annexing country, so any member can integrate its own puppet or colony. The engi
 | 2 | The same as the leader | Peaceful Integration is still offered | Missing for the leader alone: `member_modifier` doesn't reach the leader; put the flag in `leader_modifier` as well |
 | 3 | Hover Vassalization IV in the principle picker | "Can Peacefully Annex Subjects" under All Bloc Members, and no "Leader Can Peacefully Annex Subjects" line under Power Bloc | The raw key: the loc moved files (`organize_loc.py`); check `te_miscellaneous_l_english.yml` |
 | 4 | Leave the bloc as that member | Peaceful Integration is no longer offered | Still offered: the flag outlives membership |
+
+## Regime principles (2026-12-18)
+
+System doc: `docs/systems/mod_systems/power_blocs.md` § Regime principles. To set one up fast: lead a bloc, adopt
+the regime group the picker offers, then change Governance Principles (or the laws your model reads) by console and
+wait a month.
+
+- The picker offers only the group of the leader's political model, and the other seven show the requirement line.
+- A month after the leader's model changes family, the bloc holds the new family's group at the same tier, the slot
+  count is unchanged and the leader has the notification.
+- A leader that becomes Mixed / Other keeps its group and can still upgrade it.
+- A revolution that changes the leader's model swaps the principle within a month of its end.
+
+### Self-checks
+
+| Line in `debug.log` | When | OK means | BROKEN means | Fallback |
+|---|---|---|---|---|
+| `TE_SELF_CHECK … regime_principle_swap` | once a game, at a bloc leader's monthly pulse a month after its first swap, if its model has not changed again | the bloc holds its leader's family's group: `add_principle` after `remove_principle` in one effect takes | it doesn't: the add didn't take, and the bloc lost its regime principle | add the new principle from a pulse a day later (mark the bloc with the family and tier owed), or drop the swap and only close the old group's upgrades |
+
