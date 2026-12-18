@@ -756,7 +756,7 @@ class ViewerTest(unittest.TestCase):
                 button = text[m.end():_close(text, m.end() - 1)]
                 var, value = re.search(r"GetVariableSystem\.Set\(\s*'(\w+)',\s*'(\w+)'\s*\)", button).groups()
                 width = re.search(r"\bsize = \{ (\d+) 26 \}", button)
-                enabled = re.sub(r"\s+", "", re.search(r'enabled = "(.*)"', button).group(1))
+                enabled = re.sub(r"\s+", "", re.search(r'down = "(.*)"', button).group(1))
                 out.append((var, value, re.search(r'text = "(\w+)"', button).group(1),
                             int(width.group(1)) if width else 72, enabled))
             return out
@@ -1101,11 +1101,13 @@ class PlotTest(unittest.TestCase):
 
     def check_range_row(self, text, rng):
         row = _type_body(text, gen.range_row_name(rng.var))
-        enabled = re.findall(r'enabled = "\[(.*)\]"', row)
+        # drawn pressed (down) while its range is shown, since the GUI pass of 2026-12-18; it was greyed (enabled)
+        self.assertNotIn("enabled =", row)
+        enabled = re.findall(r'down = "\[(.*)\]"', row)
         self.assertEqual(len(enabled), 3)
         for state in [None] + list(rng.values):
             self.assertEqual([_shown(e, rng.var, state) for e in enabled],
-                             [v != (state or rng.default) for v in rng.values], state)
+                             [v == (state or rng.default) for v in rng.values], state)
 
     def test_the_buttons_grey_the_range_shown(self):
         for rng in gen.RANGES.values():

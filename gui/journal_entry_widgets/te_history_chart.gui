@@ -167,8 +167,8 @@ types te_history_chart_types
 		}
 	}
 
-	### One range button. The active range is greyed out rather than hidden, so
-	### the three buttons never move. The range lives in the GUI variable
+	### One range button. The active range's is drawn pressed (`down`, since the
+	### GUI pass of 2026-12-18; it was greyed), not hidden, so the three never move. The range lives in the GUI variable
 	### system only: it is presentation state and is never written to the save.
 	type te_history_range_button = button {
 		using = default_button_action

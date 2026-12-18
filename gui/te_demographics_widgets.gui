@@ -3511,7 +3511,7 @@ types te_demographics_widgets
 						text = "te_hist_range_5y"
 					}
 					blockoverride "range_enabled" {
-						enabled = "[Not(GetVariableSystem.HasValue('te_demog_hist_range', '5'))]"
+						down = "[GetVariableSystem.HasValue('te_demog_hist_range', '5')]"
 					}
 					blockoverride "range_onclick" {
 						onclick = "[GetVariableSystem.Set('te_demog_hist_range', '5')]"
@@ -3523,7 +3523,7 @@ types te_demographics_widgets
 						text = "te_hist_range_20y"
 					}
 					blockoverride "range_enabled" {
-						enabled = "[Not(GetVariableSystem.HasValue('te_demog_hist_range', '20'))]"
+						down = "[GetVariableSystem.HasValue('te_demog_hist_range', '20')]"
 					}
 					blockoverride "range_onclick" {
 						onclick = "[GetVariableSystem.Set('te_demog_hist_range', '20')]"
@@ -3535,7 +3535,7 @@ types te_demographics_widgets
 						text = "te_demog_hist_range_100y"
 					}
 					blockoverride "range_enabled" {
-						enabled = "[Or(GetVariableSystem.HasValue('te_demog_hist_range', '5'), GetVariableSystem.HasValue('te_demog_hist_range', '20'))]"
+						down = "[Not( Or(GetVariableSystem.HasValue('te_demog_hist_range', '5'), GetVariableSystem.HasValue('te_demog_hist_range', '20')) )]"
 					}
 					blockoverride "range_onclick" {
 						onclick = "[GetVariableSystem.Set('te_demog_hist_range', '100')]"

@@ -910,8 +910,8 @@ petition box's and Standing Orders' buttons and the arrows to firms' pages. The 
 ### Posture toward a firm
 
 Three buttons at the head of each firm's page in the Private Actors window,
-Favor, Tolerate and Restrain, set your posture toward it. The posture in force is grayed, and a change goes in the
-ledger.
+Favor, Tolerate and Restrain, set your posture toward it. The button of the posture in force is drawn pressed inside a bright
+frame, and a change goes in the ledger.
 
 | Posture | What it does |
 |---|---|

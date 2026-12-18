@@ -258,19 +258,23 @@ te_pa_wk_stop = {
 }
 
 # Company scope: the works' ledger line (VERB 263, 264 or 265; PAID the sum it names), at home, naming the state and
-# the building.
+# the building. The entry's own fields are read from scope:te_pa_wk_line_firm: te_pa_ledger_add clears
+# scope:te_pa_l_actor when it is done, so the three reads below found nothing and every works line printed
+# "a building type", no money and 0 months (seen 2026-12-18 on a firm's Recent list).
 te_pa_wk_line = {
 	save_scope_as = te_pa_l_actor
+	save_scope_as = te_pa_wk_line_firm
 	save_scope_value_as = { name = te_pa_l_size value = 1 }
 	var:te_pa_wk_st ?= { save_scope_as = te_pa_l_target }
 	set_variable = { name = te_pa_wk_line_paid value = $PAID$ }
 	set_variable = { name = te_pa_wk_line_left value = te_pa_wk_left_value }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
 	scope:te_pa_l_new ?= {
-		set_variable = { name = te_pa_pz_bt value = scope:te_pa_l_actor.var:te_pa_wk_bt }
-		set_variable = { name = te_pa_pz_paid value = scope:te_pa_l_actor.var:te_pa_wk_line_paid }
-		set_variable = { name = te_pa_wk_months value = scope:te_pa_l_actor.var:te_pa_wk_months }
+		set_variable = { name = te_pa_pz_bt value = scope:te_pa_wk_line_firm.var:te_pa_wk_bt }
+		set_variable = { name = te_pa_pz_paid value = scope:te_pa_wk_line_firm.var:te_pa_wk_line_paid }
+		set_variable = { name = te_pa_wk_months value = scope:te_pa_wk_line_firm.var:te_pa_wk_months }
 	}
+	clear_saved_scope = te_pa_wk_line_firm
 	te_pa_drop = { VAR = te_pa_wk_line_paid }
 	te_pa_drop = { VAR = te_pa_wk_line_left }
 	clear_saved_scope = te_pa_l_target
