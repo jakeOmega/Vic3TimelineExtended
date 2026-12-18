@@ -74,6 +74,10 @@ jobs:
             /gfx/map/
           sparse-checkout-cone-mode: false
           filter: blob:none
+          # Depth 2 gives HEAD^1, the base side of a pull request's merge
+          # commit, which the audits step's new-kept-vars check compares
+          # the script with.
+          fetch-depth: 2
 
       # 3.11 beside the job's Python, for preflight's compile311 check: a pull
       # request runs 3.12 alone, and this way 3.12-only syntax fails on the pull
@@ -131,9 +135,20 @@ jobs:
       # Thirty-odd audits, each flagging something the engine accepts silently.
       # A failing one prints what the flag means and the comment that
       # suppresses an intended one. docs/guides/audits.md lists them all.
+      # On a pull request the group's new-kept-vars check also compares the
+      # script with the base (--base: HEAD^1) for variables the branch adds
+      # that a save from before it lacks (#2404); a push has no branch, and
+      # there the check finds nothing changed.
       - name: Audits (audit_registry.py)
         if: ${{ !cancelled() }}
-        run: python3 scripts/preflight.py --ci --only audits
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            python3 scripts/preflight.py --ci --only audits --base HEAD^1
+          else
+            python3 scripts/preflight.py --ci --only audits --base HEAD
+          fi
 
       # docs/guides/audits.md against the registry, the post-load rosters
       # against the docs that list them (#248), and the player guide: its style

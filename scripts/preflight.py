@@ -97,6 +97,8 @@ class Ctx:
     None: unknown (no merge base), so all of them run."""
     shard: tuple | None = None
     """--shard K/N as (K, N): run only the K-th of N parts of the test files (CI's pull request jobs)."""
+    base: str = "origin/main"
+    """--base: the ref a check that compares the branch with its base reads (new-kept-vars)."""
 
 
 @dataclass
@@ -589,6 +591,15 @@ def check_audits(ctx: Ctx) -> Result:
     return sh(ctx, argv)
 
 
+def check_tooltip_new_vars(ctx: Ctx) -> Result:
+    """A variable the branch adds and other code keeps set is still unset on a save from before the branch, until
+    the keeper next runs: flag its reads after a write in a body a tooltip walks (#2404). Needs the base, so it is a
+    check of its own and not one of run_audits.py's."""
+    if not git("merge-base", "HEAD", ctx.base).strip():
+        return Result(True, skipped=f"no merge base with {ctx.base} (fetch it, or pass --base <ref>)")
+    return sh(ctx, [PY, "tooltip_walk_variable_audit.py", "--base", ctx.base, "--strict"])
+
+
 CHECKS: tuple[Check, ...] = (
     # --- python ---------------------------------------------------------------
     Check("compile", "python", "Byte-compile every Python file",
@@ -646,6 +657,15 @@ CHECKS: tuple[Check, ...] = (
     Check("audits", "audits", "The offline audits (audit_registry.py), in parallel",
           check_audits, MOD_CONTENT + PYTHON + ("docs/engine/*", "vanilla_parsed/*"),
           fix="Each failing audit prints its own fix and suppression comment above."),
+    Check("new-kept-vars", "audits",
+          "A variable new on this branch is guarded where a tooltip walks a write and then a read of it",
+          check_tooltip_new_vars,
+          ("common/*", "events/*", "tooltip_walk_variable_audit.py", "variable_guard_audit.py",
+           "event_context_audit.py", "script_call_graph.py", "audit_common.py"),
+          fix="Guard each read it lists with `has_variable = <name>` (or compare with `?=`): a save from before "
+              "this branch has no such variable until the code that keeps it next runs. "
+              "`python3 tooltip_walk_variable_audit.py --base origin/main` prints the reads and the comment that "
+              "suppresses an intended one."),
     # --- docs -----------------------------------------------------------------
     Check("audit-docs", "docs",
           "docs/guides/audits.md and python_tools.md's audit counts match the audit registry",
@@ -708,7 +728,8 @@ def main(argv=None) -> int:
                         help="Run only part K of N of the test files, split in about equal time (CI runs a pull "
                              "request's tests as 1/2 and 2/2).")
     parser.add_argument("--base", default="origin/main",
-                        help="Ref the branch's diff is taken against, for --changed and the daily tier.")
+                        help="Ref the branch's diff is taken against, for --changed, the daily tier and "
+                             "the new-kept-vars check.")
     parser.add_argument("--ci", action="store_true",
                         help="CI mode: stream each check's output, and run organize_loc's writer.")
     parser.add_argument("--real-paths", action="store_true",
@@ -736,7 +757,7 @@ def main(argv=None) -> int:
         print(f"Nothing differs from {args.base}; nothing to check.")
         return 0
     ctx = Ctx(env=run_audits.child_env(args.real_paths), ci=args.ci, changed=changed, jobs=args.jobs,
-              daily=args.daily, shard=args.shard)
+              daily=args.daily, shard=args.shard, base=args.base)
     checks = select(args, changed)
     if not checks:
         print("No check applies to this selection.")
