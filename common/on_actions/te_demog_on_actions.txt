@@ -441,20 +441,20 @@ te_demog_country_yearly_on_action = {
 		}
 		# THIS = a country at its yearly pulse (te_demog_country_yearly, before the year's
 		# war dead are shared out or cleared), whatever the rule. A year at war whose
-		# dead (te_dg_war_year, the monthly snapshot's) pass 0.2% of the people levels
-		# every state by 1: mass mobilisation. At most 10 such years count until a
-		# yearly pulse finds the country at peace. That pulse's national figure follows.
+		# dead (te_dg_war_year, the monthly snapshot's) pass 0.2% of the people
+		# (te_demog_wc_war_shock_floor) levels every state by 1: mass mobilisation. At
+		# most 10 such years count until a yearly pulse finds the country at peace.
+		# That pulse's national figure follows.
 		if = {
 			limit = { is_at_war = yes }
 			if = {
 				limit = { NOT = { has_variable = te_dg_war_shock } }
 				set_variable = { name = te_dg_war_shock value = 0 }
 			}
-			set_local_variable = { name = te_dg_wc_war_floor value = { value = total_population multiply = 0.002 } }
 			if = {
 				limit = {
 					has_variable = te_dg_war_year
-					var:te_dg_war_year > local_var:te_dg_wc_war_floor
+					var:te_dg_war_year > te_demog_wc_war_shock_floor
 					var:te_dg_war_shock < 10
 				}
 				te_demog_wc_jump = { AMOUNT = -1 }

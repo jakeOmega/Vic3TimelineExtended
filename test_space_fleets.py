@@ -2065,6 +2065,26 @@ class LunarAtEarthTest(unittest.TestCase):
                                 r"set_variable = \{ name = sr_fl_\$N\$_posture value = 1 \}\s*\}\s*else = \{\s*"
                                 r"set_variable = \{ name = sr_fl_\$N\$_posture value = 2 \}")
 
+    def test_a_target_away_from_the_fleets_location_is_let_go(self):
+        """#2430: #2422 split three locations, and a saved fleet closing in on (or interdicting) a world that moved
+        kept its target from the wrong place. The monthly checks take each world's location code and let go of a
+        target that is not at the slot's own."""
+        generated = (ROOT / "common/scripted_effects/sr_fleets_generated.txt").read_text(encoding="utf-8-sig")
+        codes = {lc.key: lc.code for lc in gsf.LOCATIONS}
+        for site in gsf.gss.SITES:
+            code = codes[gsf.gss.fleet_location(site)]
+            for effect in ("sr_cb_check_target", "sr_cb_check_icpt"):
+                with self.subTest(world=site.key, effect=effect):
+                    self.assertIn(f"{effect} = {{ N = $N$ KEY = {site.key} LOC = {code} }}", generated)
+        for effect, trigger in (("sr_cb_check_target", "sr_site_hostile_target"),
+                                ("sr_cb_check_icpt", "sr_site_interdict_target")):
+            body = re.sub(r"\s+", " ", _block(self.combat, effect))
+            self.assertIn(f"limit = {{ OR = {{ NOT = {{ {trigger} = {{ KEY = $KEY$ }} }} "
+                          "NOT = { var:sr_fl_$N$_loc = $LOC$ } } }", body)
+        # the caller has tested that the slot has a location before either check runs
+        gather = _block(self.combat, "sr_fl_gather_at")
+        self.assertLess(gather.index("has_variable = sr_fl_$N$_loc"), gather.index("sr_fl_check_target_at"))
+
     def test_the_earth_posture_options(self):
         # The posture line is shown at Earth only while a lunar world there may be
         # closed in on (the buttons' Earth rules: test_earth_offers_station_and_close_in_only).

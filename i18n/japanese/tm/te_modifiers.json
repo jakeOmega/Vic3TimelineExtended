@@ -1260,8 +1260,8 @@
   "ja": "排他的代表権を持つ各組織が必要とする権力の増減。"
  },
  "country_pv_gold_cost_mult": {
-  "en": "Golden Share Upkeep",
-  "ja": "黄金株の維持費"
+  "en": "State Golden Share Upkeep",
+  "ja": "国家黄金株の維持費"
  },
  "country_pv_gold_cost_mult_desc": {
   "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",

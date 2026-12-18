@@ -1963,6 +1963,19 @@ te_pa_ex_clear = {
 	else = {
 		var:te_pa_ex_state ?= { te_pa_drop = { VAR = te_pa_c2_expel } }
 	}
+	# The marks this expulsion left abroad (te_pa_fm_*, kind 7) go with it (#2250; te_pa_move_clear).
+	hidden_effect = {
+		clear_saved_scope = te_pa_fm_end_firm
+		var:te_pa_ex_firm ?= { save_scope_as = te_pa_fm_end_firm }
+		every_country = {
+			limit = {
+				exists = scope:te_pa_fm_end_firm
+				var:te_pa_fm_firm ?= scope:te_pa_fm_end_firm
+				var:te_pa_fm_kind ?= 7
+			}
+			te_pa_fm_clear = yes
+		}
+	}
 	te_pa_drop = { VAR = te_pa_ex_state }
 	te_pa_drop = { VAR = te_pa_ex_n }
 	te_pa_drop = { VAR = te_pa_ex_months }

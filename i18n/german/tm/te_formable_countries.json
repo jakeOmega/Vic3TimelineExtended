@@ -926,6 +926,49 @@
   "de": "vom Amerikanischen Technat",
   "base": "dyn_c_american_technate"
  },
+ "dyn_c_arab_commonwealth": {
+  "en": "Arab Commonwealth",
+  "de": "Arabisches Commonwealth"
+ },
+ "dyn_c_arab_commonwealth_AKK": {
+  "en": "Arab Commonwealth",
+  "de": "das Arabische Commonwealth",
+  "base": "dyn_c_arab_commonwealth"
+ },
+ "dyn_c_arab_commonwealth_DAT": {
+  "en": "Arab Commonwealth",
+  "de": "dem Arabischen Commonwealth",
+  "base": "dyn_c_arab_commonwealth"
+ },
+ "dyn_c_arab_commonwealth_GEN": {
+  "en": "Arab Commonwealth",
+  "de": "des Arabischen Commonwealths",
+  "base": "dyn_c_arab_commonwealth"
+ },
+ "dyn_c_arab_commonwealth_IN": {
+  "en": "Arab Commonwealth",
+  "de": "im Arabischen Commonwealth",
+  "base": "dyn_c_arab_commonwealth"
+ },
+ "dyn_c_arab_commonwealth_NACH": {
+  "en": "Arab Commonwealth",
+  "de": "ins Arabische Commonwealth",
+  "base": "dyn_c_arab_commonwealth"
+ },
+ "dyn_c_arab_commonwealth_NOM": {
+  "en": "Arab Commonwealth",
+  "de": "das Arabische Commonwealth",
+  "base": "dyn_c_arab_commonwealth"
+ },
+ "dyn_c_arab_commonwealth_VON": {
+  "en": "Arab Commonwealth",
+  "de": "vom Arabischen Commonwealth",
+  "base": "dyn_c_arab_commonwealth"
+ },
+ "dyn_c_arab_commonwealth_adj": {
+  "en": "Arab",
+  "de": "Arabisch"
+ },
  "dyn_c_associated_trusts_of_america": {
   "en": "Associated Trusts of America",
   "de": "Vereinigte Trusts von Amerika"
@@ -2096,6 +2139,127 @@
   "en": "Cosmic Soviet Union",
   "de": "von der Kosmischen Sowjetunion",
   "base": "dyn_c_cosmic_soviet_union"
+ },
+ "dyn_c_crescent_adj": {
+  "en": "Crescent",
+  "de": "Halbmond"
+ },
+ "dyn_c_crescent_federation": {
+  "en": "Crescent Federation",
+  "de": "Halbmond-Föderation"
+ },
+ "dyn_c_crescent_federation_AKK": {
+  "en": "Crescent Federation",
+  "de": "die Halbmond-Föderation",
+  "base": "dyn_c_crescent_federation"
+ },
+ "dyn_c_crescent_federation_DAT": {
+  "en": "Crescent Federation",
+  "de": "der Halbmond-Föderation",
+  "base": "dyn_c_crescent_federation"
+ },
+ "dyn_c_crescent_federation_GEN": {
+  "en": "Crescent Federation",
+  "de": "der Halbmond-Föderation",
+  "base": "dyn_c_crescent_federation"
+ },
+ "dyn_c_crescent_federation_IN": {
+  "en": "Crescent Federation",
+  "de": "in der Halbmond-Föderation",
+  "base": "dyn_c_crescent_federation"
+ },
+ "dyn_c_crescent_federation_NACH": {
+  "en": "Crescent Federation",
+  "de": "in die Halbmond-Föderation",
+  "base": "dyn_c_crescent_federation"
+ },
+ "dyn_c_crescent_federation_NOM": {
+  "en": "Crescent Federation",
+  "de": "die Halbmond-Föderation",
+  "base": "dyn_c_crescent_federation"
+ },
+ "dyn_c_crescent_federation_VON": {
+  "en": "Crescent Federation",
+  "de": "von der Halbmond-Föderation",
+  "base": "dyn_c_crescent_federation"
+ },
+ "dyn_c_crescent_league": {
+  "en": "Crescent League",
+  "de": "Halbmond-Liga"
+ },
+ "dyn_c_crescent_league_AKK": {
+  "en": "Crescent League",
+  "de": "die Halbmond-Liga",
+  "base": "dyn_c_crescent_league"
+ },
+ "dyn_c_crescent_league_DAT": {
+  "en": "Crescent League",
+  "de": "der Halbmond-Liga",
+  "base": "dyn_c_crescent_league"
+ },
+ "dyn_c_crescent_league_GEN": {
+  "en": "Crescent League",
+  "de": "der Halbmond-Liga",
+  "base": "dyn_c_crescent_league"
+ },
+ "dyn_c_crescent_league_IN": {
+  "en": "Crescent League",
+  "de": "in der Halbmond-Liga",
+  "base": "dyn_c_crescent_league"
+ },
+ "dyn_c_crescent_league_NACH": {
+  "en": "Crescent League",
+  "de": "in die Halbmond-Liga",
+  "base": "dyn_c_crescent_league"
+ },
+ "dyn_c_crescent_league_NOM": {
+  "en": "Crescent League",
+  "de": "die Halbmond-Liga",
+  "base": "dyn_c_crescent_league"
+ },
+ "dyn_c_crescent_league_VON": {
+  "en": "Crescent League",
+  "de": "von der Halbmond-Liga",
+  "base": "dyn_c_crescent_league"
+ },
+ "dyn_c_crescent_socialist_union": {
+  "en": "Crescent Socialist Union",
+  "de": "Sozialistische Halbmond-Union"
+ },
+ "dyn_c_crescent_socialist_union_AKK": {
+  "en": "Crescent Socialist Union",
+  "de": "die Sozialistische Halbmond-Union",
+  "base": "dyn_c_crescent_socialist_union"
+ },
+ "dyn_c_crescent_socialist_union_DAT": {
+  "en": "Crescent Socialist Union",
+  "de": "der Sozialistischen Halbmond-Union",
+  "base": "dyn_c_crescent_socialist_union"
+ },
+ "dyn_c_crescent_socialist_union_GEN": {
+  "en": "Crescent Socialist Union",
+  "de": "der Sozialistischen Halbmond-Union",
+  "base": "dyn_c_crescent_socialist_union"
+ },
+ "dyn_c_crescent_socialist_union_IN": {
+  "en": "Crescent Socialist Union",
+  "de": "in der Sozialistischen Halbmond-Union",
+  "base": "dyn_c_crescent_socialist_union"
+ },
+ "dyn_c_crescent_socialist_union_NACH": {
+  "en": "Crescent Socialist Union",
+  "de": "in die Sozialistische Halbmond-Union",
+  "base": "dyn_c_crescent_socialist_union"
+ },
+ "dyn_c_crescent_socialist_union_NOM": {
+  "en": "Crescent Socialist Union",
+  "de": "die Sozialistische Halbmond-Union",
+  "base": "dyn_c_crescent_socialist_union"
+ },
+ "dyn_c_crescent_socialist_union_VON": {
+  "en": "Crescent Socialist Union",
+  "de": "von der Sozialistischen Halbmond-Union",
+  "base": "dyn_c_crescent_socialist_union"
  },
  "dyn_c_crown_of_saint_stephen": {
   "en": "Crown of Saint Stephen",
@@ -3526,6 +3690,45 @@
   "en": "Ottoman",
   "de": "Osmanisch"
  },
+ "dyn_c_ottoman_commonwealth": {
+  "en": "Ottoman Commonwealth",
+  "de": "Osmanisches Commonwealth"
+ },
+ "dyn_c_ottoman_commonwealth_AKK": {
+  "en": "Ottoman Commonwealth",
+  "de": "das Osmanische Commonwealth",
+  "base": "dyn_c_ottoman_commonwealth"
+ },
+ "dyn_c_ottoman_commonwealth_DAT": {
+  "en": "Ottoman Commonwealth",
+  "de": "dem Osmanischen Commonwealth",
+  "base": "dyn_c_ottoman_commonwealth"
+ },
+ "dyn_c_ottoman_commonwealth_GEN": {
+  "en": "Ottoman Commonwealth",
+  "de": "des Osmanischen Commonwealths",
+  "base": "dyn_c_ottoman_commonwealth"
+ },
+ "dyn_c_ottoman_commonwealth_IN": {
+  "en": "Ottoman Commonwealth",
+  "de": "im Osmanischen Commonwealth",
+  "base": "dyn_c_ottoman_commonwealth"
+ },
+ "dyn_c_ottoman_commonwealth_NACH": {
+  "en": "Ottoman Commonwealth",
+  "de": "ins Osmanische Commonwealth",
+  "base": "dyn_c_ottoman_commonwealth"
+ },
+ "dyn_c_ottoman_commonwealth_NOM": {
+  "en": "Ottoman Commonwealth",
+  "de": "das Osmanische Commonwealth",
+  "base": "dyn_c_ottoman_commonwealth"
+ },
+ "dyn_c_ottoman_commonwealth_VON": {
+  "en": "Ottoman Commonwealth",
+  "de": "vom Osmanischen Commonwealth",
+  "base": "dyn_c_ottoman_commonwealth"
+ },
  "dyn_c_pan_african_socialist_federation": {
   "en": "Pan-African Socialist Federation",
   "de": "Panafrikanische Sozialistische Föderation"
@@ -3763,6 +3966,49 @@
   "en": "People's Republic of Indonesia",
   "de": "von der Volksrepublik Indonesien",
   "base": "dyn_c_peoples_republic_of_indonesia"
+ },
+ "dyn_c_persian_commonwealth": {
+  "en": "Persian Commonwealth",
+  "de": "Persisches Commonwealth"
+ },
+ "dyn_c_persian_commonwealth_AKK": {
+  "en": "Persian Commonwealth",
+  "de": "das Persische Commonwealth",
+  "base": "dyn_c_persian_commonwealth"
+ },
+ "dyn_c_persian_commonwealth_DAT": {
+  "en": "Persian Commonwealth",
+  "de": "dem Persischen Commonwealth",
+  "base": "dyn_c_persian_commonwealth"
+ },
+ "dyn_c_persian_commonwealth_GEN": {
+  "en": "Persian Commonwealth",
+  "de": "des Persischen Commonwealths",
+  "base": "dyn_c_persian_commonwealth"
+ },
+ "dyn_c_persian_commonwealth_IN": {
+  "en": "Persian Commonwealth",
+  "de": "im Persischen Commonwealth",
+  "base": "dyn_c_persian_commonwealth"
+ },
+ "dyn_c_persian_commonwealth_NACH": {
+  "en": "Persian Commonwealth",
+  "de": "ins Persische Commonwealth",
+  "base": "dyn_c_persian_commonwealth"
+ },
+ "dyn_c_persian_commonwealth_NOM": {
+  "en": "Persian Commonwealth",
+  "de": "das Persische Commonwealth",
+  "base": "dyn_c_persian_commonwealth"
+ },
+ "dyn_c_persian_commonwealth_VON": {
+  "en": "Persian Commonwealth",
+  "de": "vom Persischen Commonwealth",
+  "base": "dyn_c_persian_commonwealth"
+ },
+ "dyn_c_persian_commonwealth_adj": {
+  "en": "Persian",
+  "de": "Persisch"
  },
  "dyn_c_polish_lithuanian_commonwealth": {
   "en": "Polish-Lithuanian Commonwealth",
@@ -4216,6 +4462,49 @@
   "en": "State and District of America",
   "de": "vom Staat und Distrikt von Amerika",
   "base": "dyn_c_state_and_district_of_america"
+ },
+ "dyn_c_sublime_union": {
+  "en": "Sublime Union",
+  "de": "Erhabene Union"
+ },
+ "dyn_c_sublime_union_AKK": {
+  "en": "Sublime Union",
+  "de": "die Erhabene Union",
+  "base": "dyn_c_sublime_union"
+ },
+ "dyn_c_sublime_union_DAT": {
+  "en": "Sublime Union",
+  "de": "der Erhabenen Union",
+  "base": "dyn_c_sublime_union"
+ },
+ "dyn_c_sublime_union_GEN": {
+  "en": "Sublime Union",
+  "de": "der Erhabenen Union",
+  "base": "dyn_c_sublime_union"
+ },
+ "dyn_c_sublime_union_IN": {
+  "en": "Sublime Union",
+  "de": "in der Erhabenen Union",
+  "base": "dyn_c_sublime_union"
+ },
+ "dyn_c_sublime_union_NACH": {
+  "en": "Sublime Union",
+  "de": "in die Erhabene Union",
+  "base": "dyn_c_sublime_union"
+ },
+ "dyn_c_sublime_union_NOM": {
+  "en": "Sublime Union",
+  "de": "die Erhabene Union",
+  "base": "dyn_c_sublime_union"
+ },
+ "dyn_c_sublime_union_VON": {
+  "en": "Sublime Union",
+  "de": "von der Erhabenen Union",
+  "base": "dyn_c_sublime_union"
+ },
+ "dyn_c_sublime_union_adj": {
+  "en": "Sublime",
+  "de": "Erhaben"
  },
  "dyn_c_technocratic_republic_of_china": {
   "en": "Technocratic Republic of China",
