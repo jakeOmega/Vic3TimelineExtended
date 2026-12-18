@@ -698,6 +698,22 @@ class RemovalTest(unittest.TestCase):
 class VersionTest(unittest.TestCase):
     """Review A's 4 and C's 7: numbers the generator gives by position are re-derived or lapse after a mod update."""
 
+
+    def test_an_incompatible_version_lapses_what_names_a_law_before_the_fresh_pick(self):
+        """#2217: te_pa_camp_law was never lapsed, so a campaign named whatever law took its old number, and the
+        fresh law pick read the ask's and the pledge's stale laws before they were cleared. All three go first."""
+        check = block(CORE, "te_pa_gen_ver_check")
+        stale = check[check.index("te_pa_gen_ver_stale = { VAR = te_pa_gen_ver }"):]
+        firms = stale[stale.index("every_company = {"):]
+        fresh = firms.index("te_pa_gen_ver_firm = yes")
+        for call in ("te_pa_move_ask_clear = yes", "te_pa_pledge_drop = yes", "te_pa_camp_drop = yes"):
+            self.assertLess(firms.index(call), fresh, call)
+        self.assertRegex(firms[:fresh], r"if = \{\s*limit = \{ has_variable = te_pa_camp_law \}\s*te_pa_camp_drop = yes")
+        self.assertIn("te_pa_drop = { VAR = te_pa_camp_law }",
+                      block("common/scripted_effects/te_pa_campaign_effects.txt", "te_pa_camp_drop"))
+        # the compatible branch still lapses nothing
+        self.assertNotIn("te_pa_camp_drop", check[:check.index("te_pa_gen_ver_stale = { VAR = te_pa_gen_ver }")])
+
     def test_the_country_check_runs_before_the_turns(self):
         monthly = block(CORE, "te_pa_monthly")
         self.assertLess(monthly.index("te_pa_gen_ver_check = yes"), monthly.index("te_pa_turn = yes"))
