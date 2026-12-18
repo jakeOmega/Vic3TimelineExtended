@@ -18,6 +18,17 @@
 # intentional. To re-flag a cluster as a real bug to fix with new art, simply
 # delete the entry.
 
+alert_types:
+- image: gfx/interface/icons/nuclear_icons/crisis_alert.dds
+  entities:
+  - nd_crisis_alert
+  - nd_crisis_alert_acute
+  reason: one nuclear crisis alert at two severities, yellow and red, each the other's complement (te_system_alerts.txt), as vanilla shares one icon across an alert's colours; reviewed 2026-12-18
+- image: gfx/interface/icons/space_race_icons/page_autonomy.dds
+  entities:
+  - sr_colony_break_ahead
+  - sr_colony_demand_ahead
+  reason: a colony's autonomy nearing its demand level and its break level, both on the colony page's Autonomy tile they open (te_space_race_alerts.txt); reviewed 2026-12-18
 buildings:
 - image: gfx/interface/icons/building_icons/construction_camp.dds
   entities:
@@ -123,6 +134,18 @@ diplomatic_actions:
   - force_cultural_acceptance
   - force_cultural_adoption
   reason: a deliberate "use" pick in icon_prompts.py, vanilla's culture crest in place of the religion crest it borrowed; reviewed 2026-10-11
+- image: gfx/interface/icons/diplomatic_action_icons/support_regime.dds
+  entities:
+  - da_request_support_regime
+  - da_support_regime
+  - decol_support_colonial_empire
+  reason: Support Colonial Empire is the overlord pact beside vanilla's Support Regime and copies it, icon included (#2644); reviewed 2026-12-18
+goods:
+- image: gfx/interface/icons/goods_icons/construction_good.dds
+  entities:
+  - construction
+  - works_investment
+  reason: works_investment is the untradeable fixed-price stand-in for construction a firm's Build Works buy (timeline_extended_extra_goods.txt), a unit of construction paid for; reviewed 2026-12-18
 ideologies:
 - image: gfx/interface/icons/ideology_icons/militarist.dds
   entities:
@@ -157,9 +180,10 @@ ideologies:
   - ideology_custom_religion_traditionalist_economy
   - ideology_custom_religion_traditionalist_society
   - ideology_ibadi_shura
+  - ideology_pan_religious_movement
   - ideology_traditionalist_minoritarian_movement
   - ideology_traditionalist_movement
-  reason: custom-religion variants keep their base ideology's icon, as vanilla's variants do (papal_paternalistic on paternalistic.dds); reviewed 2026-10-11
+  reason: custom-religion variants keep their base ideology's icon, as vanilla's variants do (papal_paternalistic on paternalistic.dds); reviewed 2026-10-11. The pan-religious movement takes the traditionalist movements' icon by design (extra_ideologies.txt, #2493); reviewed 2026-12-18
 - image: gfx/interface/icons/ideology_icons/isolationist.dds
   entities:
   - ideology_custom_religion_isolationist_outlook
@@ -267,6 +291,18 @@ laws:
   - law_proportional_taxation
   - law_te_probe_carrier
   reason: temporary tax-code engine probe, inert outside te_debug_tax.1 (common/laws/zz_te_debug_tax_carrier.txt); delete with the probe; reviewed 2026-10-11
+- image: gfx/interface/icons/law_icons/law_managed_fossil_phaseout.dds
+  entities:
+  - law_capture_standard_1
+  - law_capture_standard_2
+  - law_capture_standard_3
+  - law_managed_fossil_phaseout
+  reason: the Capture Standard laws are hidden (is_visible = no), set from the Global Warming page, whose rows show the capture methods' own icons (#2686); reviewed 2026-12-18
+- image: gfx/interface/icons/law_icons/law_unrestricted_extraction.dds
+  entities:
+  - law_capture_standard_none
+  - law_unrestricted_extraction
+  reason: the hidden Capture Standard group's default (is_visible = no), never shown (#2686); reviewed 2026-12-18
 treaty_articles:
 - images:
   - gfx/interface/icons/diplomatic_treaties_articles_icons/te_seabed_lease_arctic.dds
