@@ -15,3 +15,11 @@ The events read scopes their senders save, so reach them through the real path, 
 | Line in `debug.log` | What it reads | If BROKEN |
 |---|---|---|
 | `TE_SELF_CHECK OK\|BROKEN irr_overlord_backs_subject` (once a game, a day after an overlord stood by its subject in `irredentism.15`, while the play still runs and is not a war; not for an overlord that was already an undecided party, or allied with, in a bloc with or under truce with the initiator) | Whether `add_target_backers` put the overlord among the target's allies in that play (`any_scope_target_ally`). Vanilla uses the effect on a player in the Roman Republic events; nobody has seen it take a country with no interest in the play's region. | Make option A tell the player to join from the play's panel, and drop the effect. |
+
+## A World Court ruling against our subject (#2357)
+
+The same rule for the World Court (`un_court.2` to the subject, `un_court.4` to its overlord; `test_un_court_overlord_say.py`). The popup, the names and the cession are built from pieces already seen in play, so only the part a player and the log would both miss is listed.
+
+| Check | How to reach it | Expected | If not |
+|---|---|---|---|
+| A forbidden cession opens the mandate against the subject | As the overlord of a subject that lost a binding World Court case and chose to abide, take "Our subject's land is not the court's to give away." Then look at the claimant's row for a military mandate over the region. | The row targets the subject and no longer asks for the case of 60. The overlord, not the subject, carries International Court Defied. | The row still asks for the case: the two `un_court_defied_*` variables did not land on the subject from the overlord's option; read them on the subject. |
