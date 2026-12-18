@@ -638,3 +638,4 @@ concept_ch_signature = {}
 concept_ch_soft_power = {}
 concept_ch_institute = {}
 concept_ch_benchmark_power = {}
+concept_ch_world_event = {}

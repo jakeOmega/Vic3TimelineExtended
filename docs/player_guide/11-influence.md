@@ -322,6 +322,34 @@ poor relations with you, or be running Cultural Protectionism; an institute
 closes if any of those comes about. Institutes replace the old Cultural
 Institutes program.
 
+### World Events
+
+Three recurring events are awarded by bid: the **World's Fair** every five
+years, the **Olympic Games** every four once any country knows Mass Media, and
+the **World Cup** every four once any country knows Television, two years off
+the Games. When bids are called, an event offers a modest, serious or lavish
+bid for 100, 250 or 500 Soft Power, and shows your chance at each. The host is
+drawn among the bidders: a larger bid, a larger cultural share and Fit in the
+event's specialties (Industry, Science and Art for the Fair; Sport and
+Prosperity for the Games; Sport and Music for the Cup) raise your chance, and
+infamy or having hosted that event in the last twenty years lowers it. A loser
+gets half its bid back.
+
+The winner pays a share of its GDP at once and a weekly cost for the 45 months
+it builds. About half of builds bring one event, such as overruns or a labor
+dispute, that offers to pay more or accept a smaller result. The year itself
+adds 15 raw Cultural Pull, which fades over about eight years, and for twelve
+months +5% prestige, +25% tourism output and +2 Soft Power a month. Countries
+that send a team to the Games or the Cup gain a little prestige for four
+years.
+
+A country at war, under a truce or in a rivalry with a host can call a boycott
+from the World Events section of the panel for 10 Soft Power and 20 relations.
+Its subjects and bloc members on poor terms with the host follow. Each country
+that stays away takes 1 off the host's 15, down to 5. The same section shows
+each event's status and a standing instruction for its call (Ask Me, Modest
+Bid or Never), so you can stop the prompt for events you do not want.
+
 ### Cultural hegemony events
 
 Rising powers get opportunities as their share climbs past 8%, mostly trading

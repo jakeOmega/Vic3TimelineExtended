@@ -617,6 +617,7 @@
  ch_tourism_exploitation_desc:0 "Aggressive monetization of the tourist trade squeezes more revenue from [concept_tourism_output] but damages our international reputation and cultural appeal."
  ch_tourism_infrastructure:0 "Tourism Infrastructure"
  ch_tourism_infrastructure_desc:0 "Investment in [concept_tourism_system] [concept_infrastructure] boosts the tourism industry and enhances cultural appeal, though it ties up significant [concept_authority]."
+ ch_we_hosting:0 "Host of a World Event"
  ch_world_exposition:0 "International Cultural Outreach"
  ch_world_exposition_cost_desc:0 "Sustained spending on touring shows, foreign cultural centers, and sponsored translations."
  ch_world_exposition_desc:0 "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs."

@@ -1433,6 +1433,16 @@ ch_yearly_global_update = {
 
 		ch_fire_model_change_events = yes
 
+		# What a hosted world event added to raw pull fades a little each recount
+		every_country = {
+			limit = { has_variable = ch_we_pull }
+			change_variable = { name = ch_we_pull subtract = ch_we_pull_decay }
+			if = {
+				limit = { var:ch_we_pull <= 0 }
+				remove_variable = ch_we_pull
+			}
+		}
+
 		# Decay tech firsts counter for all countries (inside lock guard so it
 		# runs exactly once per cycle, even when triggered by war-end recalc)
 		every_country = {

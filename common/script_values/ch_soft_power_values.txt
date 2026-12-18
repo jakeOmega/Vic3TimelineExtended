@@ -66,6 +66,11 @@ ch_soft_power_income = {
 		limit = { has_variable = ch_sp_tourism_on }
 		add = 1
 	}
+	# the year a country hosts a world event
+	if = {
+		limit = { has_modifier = ch_we_hosting }
+		add = ch_we_hosting_income
+	}
 	if = {
 		limit = { has_variable = ch_signature }
 		multiply = 2

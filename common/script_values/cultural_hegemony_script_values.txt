@@ -735,6 +735,8 @@ cultural_pull_raw = {
 	# (ch_specialty_values.txt), so a prize is worth the same raw pull to
 	# whoever wins it.
 	add = cultural_pull_from_specialties
+	# what is left of the world events hosted (ch_world_event_values.txt)
+	add = ch_we_pull_value
 	min = 0
 }
 

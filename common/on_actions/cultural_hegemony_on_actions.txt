@@ -114,6 +114,13 @@ ch_monthly_pulse_on_action = {
 				te_cultural_hegemony_on = yes
 			}
 			ch_monthly_country_update = yes
+			# World events (the Fair, the Games, the Cup) move on once a month
+			# for the world: the first country here takes the lock.
+			if = {
+				limit = { NOT = { has_global_variable = ch_we_tick_lock } }
+				set_global_variable = { name = ch_we_tick_lock value = yes days = 25 }
+				ch_we_monthly = yes
+			}
 			# A save from before the census kept each country's own pull
 			# (ch_raw_at_census) recounts now rather than when the lock expires;
 			# until then shares divide by the census total as before.

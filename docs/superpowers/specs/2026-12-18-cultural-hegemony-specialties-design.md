@@ -579,6 +579,13 @@ that power's model at the weaker, fixed strength. Left as they were: the trailin
 power, the events about the world leader's model, and Sponsor Kindred Organizations, which still keys on the
 world's leader. The hover names the benchmark power; there is no separate overview line.
 
+Slice 5 is built and not yet seen in game: the World's Fair, the Olympic Games and the World Cup from one monthly
+tick, bids in Soft Power with a standing instruction, the weighted draw, the build with five incidents, the host's
+year, taking part, boycotts and the panel's World Events section. The money is paid by the winner alone, which is
+what "all the money comes back to a loser" amounts to. Not built from § 8: infrastructure and relations with the
+world in the draw, tourism in the host state alone, a list of past hosts (the last one is on the hover), and the
+chance as a bar. As-built detail: `docs/systems/mod_systems/cultural_hegemony.md` § World Events.
+
 Each slice ships on its own and leaves the system working.
 
 1. **Measurement.** Art exports (§ 9), the Audience term (§ 5.1), reach as a multiplier on the world leader's effects
