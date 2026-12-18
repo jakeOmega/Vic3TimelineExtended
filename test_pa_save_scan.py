@@ -463,6 +463,8 @@ def hand_built():
         fs[i]["vars"].update({"te_pa_power": p, "te_pa_hold": p, "te_pa_reach": 1.0, "te_pa_hq_state": "state#7",
                               "te_pa_seat_hq": 1.0 if i < 2 else 0.0})
     fs[3]["vars"]["te_pa_reach_local"] = 1.0
+    fs[16]["vars"]["te_pa_pr_again"] = 1150.0  # answered on protection (#2741)
+    fs[17]["vars"].update({"te_pa_pr_again": 1160.0, "te_pa_gp_until": 1250.0})  # backed: a pledge runs
     fs[0]["vars"].update({"te_pa_inc_ret_y": 300.0, "te_pa_inc_rent_y": 100.0, "te_pa_out_points_y": 50.0,
                           "te_pa_funds": 2000.0, "te_pa_g_out_good": 2.0, "te_pa_reason": 51.0, "te_pa_cn_n": 1.0})
     for f in fs:
@@ -509,6 +511,27 @@ class ReadingsTests(unittest.TestCase):
         self.assertEqual(self.r["§ 9: firms with Boldness 100"], "3 (12%) of 25 read")
         self.assertEqual(self.r["§ 9: firms with Standing exactly 50"], "9 (36%)")
         self.assertEqual(self.r["§ 9: petitions for protection (in ledgers / under way)"], "1 / 1")
+        self.assertEqual(self.r["§ 9: firms answered on protection (te_pa_pr_again) / pledges running "
+                                "(te_pa_gp_until)"], "2 (8%) / 1 (4%)")
+        self.assertEqual(self.r["§ 9: petitions for protection seen (any of the four above 0)"], "yes")
+
+    def test_petitions_seen_by_the_answer_mark_alone(self):
+        """#2741: the AI's petitions roll out of the ledgers; a firm's te_pa_pr_again still shows one was answered."""
+        data = hand_built()
+        for c in data["containers"].values():
+            c["vars"].pop("te_pa_l_kind", None)
+        for c in data["countries"].values():
+            c["vars"].pop("te_pa_move_kind", None)
+        r = dict(pss.readings(data, 77877))
+        self.assertEqual(r["§ 9: petitions for protection (in ledgers / under way)"], "0 / 0")
+        self.assertEqual(r["§ 9: petitions for protection seen (any of the four above 0)"], "yes")
+        for f in data["companies"].values():
+            f["vars"].pop("te_pa_pr_again", None)
+            f["vars"].pop("te_pa_gp_until", None)
+        r = dict(pss.readings(data, 77877))
+        self.assertEqual(r["§ 9: firms answered on protection (te_pa_pr_again) / pledges running "
+                           "(te_pa_gp_until)"], "0 (0%) / 0 (0%)")
+        self.assertEqual(r["§ 9: petitions for protection seen (any of the four above 0)"], "no")
 
     def test_by_holding(self):
         self.assertEqual(self.r["Cartel: holders"], "6 (24%)")
