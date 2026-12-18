@@ -419,6 +419,21 @@ numbers are that guide's.
 7. **Each coined term is a concept**: Specialty, Prize, Fit, Foremost, Signature, Reach, Benchmark Power, Audience,
    Soft Power.
 
+From `docs/guides/gui_review_lessons.md` (the December 2026 review of every tab, #2705), the points this design
+runs into:
+
+- **The choice in force is drawn pressed, never grayed** (`down`, not `enabled`): the standing instruction's
+  three-way switch, the Ours and The World toggle if it comes to that, and the specialty a tile already holds in the
+  picker.
+- **Dim what cannot be used, not what is merely not in use.** A locked slot is dimmed; an empty one is bright and
+  reads "Choose". A specialty we could slot but have not is at full color in the picker and in World Specialties.
+- **One "Label: value" per line, the word said once in a column head.** The picker's columns carry "Our share",
+  "Rivals" and "Would win" in the head, and a row prints figures only.
+- **Counts read "Label: N"** ("Rivals: 1", "Institutes: 2 of 3"), so nothing needs a plural.
+- **A figure the player wants to fall is colored for that** (`|=-`): a rival's weight, the benchmark penalty.
+- **A right-aligned cell beside a left-aligned one gets a fixed gap**, and a row in a scrollbox is about 20 narrower
+  than the box; the picker is a popup with a scrolling table, so both apply.
+
 ### 11.2 The tab, top to bottom
 
 The Hegemony tab of the Society panel and the journal entry keep composing the same section types.

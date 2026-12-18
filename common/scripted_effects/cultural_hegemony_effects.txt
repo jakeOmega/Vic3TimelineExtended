@@ -929,81 +929,6 @@ ch_cache_rank_1_ideology_alignment_summary = {
 	}
 }
 
-# The audience of the country in scope: the share of the world's people, outside
-# it, who live in countries whose primary culture shares its language (a shared
-# language group counts ch_audience_group_factor). Stored as var:ch_audience,
-# the bonus itself (ch_audience_from_sum), which cultural_pull_raw multiplies
-# by. One pass over the countries per country, at the census only. Written as
-# an effect, not a value: a script value's `root` is the event's, not the
-# country it is read in.
-ch_census_audience = {
-	save_temporary_scope_as = ch_aud_home
-	set_local_variable = { name = ch_aud_sum value = 0 }
-	every_country = {
-		limit = {
-			NOT = { this = scope:ch_aud_home }
-			any_primary_culture = { shares_language_trait_group_with_any_primary_culture = scope:ch_aud_home }
-		}
-		if = {
-			limit = {
-				any_primary_culture = { shares_language_trait_with_any_primary_culture = scope:ch_aud_home }
-			}
-			change_local_variable = { name = ch_aud_sum add = ch_population_share }
-		}
-		else = {
-			change_local_variable = {
-				name = ch_aud_sum
-				add = {
-					value = ch_population_share
-					multiply = ch_audience_group_factor
-				}
-			}
-		}
-	}
-	set_variable = { name = ch_audience value = ch_audience_from_sum }
-	remove_local_variable = ch_aud_sum
-}
-
-# The lingua franca, at each census. One language holds it at a time, kept as
-# the country that earned it (global_var:ch_lf_holder) with its progress
-# (global_var:ch_lf_progress, 0 to ch_lf_progress_max). While the leader is the
-# holder or shares its language, progress rises and the leader becomes the
-# holder, so a successor of the same language inherits it and the holder is a
-# country that still exists. While another language leads, it falls; at zero,
-# or when the holder is gone, the leader's language starts from nothing.
-ch_census_lingua_franca = {
-	if = {
-		limit = { exists = global_var:ch_rank_1 }
-		if = {
-			limit = { NOT = { has_global_variable = ch_lf_progress } }
-			set_global_variable = { name = ch_lf_progress value = 0 }
-			set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
-		}
-		if = {
-			limit = { ch_leader_speaks_lingua_franca = yes }
-			set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
-			change_global_variable = { name = ch_lf_progress add = ch_lf_step_up }
-			if = {
-				limit = { global_var:ch_lf_progress > ch_lf_progress_max }
-				set_global_variable = { name = ch_lf_progress value = ch_lf_progress_max }
-			}
-		}
-		else = {
-			change_global_variable = { name = ch_lf_progress add = ch_lf_step_down }
-			if = {
-				limit = {
-					OR = {
-						global_var:ch_lf_progress <= 0
-						NOT = { exists = global_var:ch_lf_holder }
-					}
-				}
-				set_global_variable = { name = ch_lf_progress value = 0 }
-				set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
-			}
-		}
-	}
-}
-
 # ---- YEARLY: Refresh global caches + build leaderboard ----
 # Scope: Country (uses lock guard, only first caller runs leaderboard)
 ch_yearly_global_update = {
@@ -1020,8 +945,39 @@ ch_yearly_global_update = {
 		# total changes once, after the sweep. Floored at 1, as it always was.
 		set_global_variable = { name = ch_census_raw_sum value = 0 }
 		every_country = {
-			# the audience first: the raw pull below is multiplied by it
-			ch_census_audience = yes
+			# The audience first, since the raw pull below is multiplied by it: the share
+			# of the world's people, outside
+			# it, who live in countries whose primary culture shares its language (a shared
+			# language group counts ch_audience_group_factor). Stored as var:ch_audience,
+			# the bonus itself (ch_audience_from_sum), which cultural_pull_raw multiplies
+			# by. One pass over the countries per country, at the census only. Written as
+			# an effect, not a value: a script value's `root` is the event's, not the
+			# country it is read in.
+			save_temporary_scope_as = ch_aud_home
+			set_local_variable = { name = ch_aud_sum value = 0 }
+			every_country = {
+				limit = {
+					NOT = { this = scope:ch_aud_home }
+					any_primary_culture = { shares_language_trait_group_with_any_primary_culture = scope:ch_aud_home }
+				}
+				if = {
+					limit = {
+						any_primary_culture = { shares_language_trait_with_any_primary_culture = scope:ch_aud_home }
+					}
+					change_local_variable = { name = ch_aud_sum add = ch_population_share }
+				}
+				else = {
+					change_local_variable = {
+						name = ch_aud_sum
+						add = {
+							value = ch_population_share
+							multiply = ch_audience_group_factor
+						}
+					}
+				}
+			}
+			set_variable = { name = ch_audience value = ch_audience_from_sum }
+			remove_local_variable = ch_aud_sum
 			set_variable = { name = ch_raw_at_census value = cultural_pull_raw }
 			change_global_variable = { name = ch_census_raw_sum add = var:ch_raw_at_census }
 		}
@@ -1133,8 +1089,43 @@ ch_yearly_global_update = {
 		}
 		set_global_variable = { name = ch_ranked_total value = global_var:ch_ldr_idx }
 
-		# The lingua franca, now the leader is known.
-		ch_census_lingua_franca = yes
+		# The lingua franca, now the leader is known. One language holds it at a time, kept as
+		# the country that earned it (global_var:ch_lf_holder) with its progress
+		# (global_var:ch_lf_progress, 0 to ch_lf_progress_max). While the leader is the
+		# holder or shares its language, progress rises and the leader becomes the
+		# holder, so a successor of the same language inherits it and the holder is a
+		# country that still exists. While another language leads, it falls; at zero,
+		# or when the holder is gone, the leader's language starts from nothing.
+		if = {
+			limit = { exists = global_var:ch_rank_1 }
+			if = {
+				limit = { NOT = { has_global_variable = ch_lf_progress } }
+				set_global_variable = { name = ch_lf_progress value = 0 }
+				set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
+			}
+			if = {
+				limit = { ch_leader_speaks_lingua_franca = yes }
+				set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
+				change_global_variable = { name = ch_lf_progress add = ch_lf_step_up }
+				if = {
+					limit = { global_var:ch_lf_progress > ch_lf_progress_max }
+					set_global_variable = { name = ch_lf_progress value = ch_lf_progress_max }
+				}
+			}
+			else = {
+				change_global_variable = { name = ch_lf_progress add = ch_lf_step_down }
+				if = {
+					limit = {
+						OR = {
+							global_var:ch_lf_progress <= 0
+							NOT = { exists = global_var:ch_lf_holder }
+						}
+					}
+					set_global_variable = { name = ch_lf_progress value = 0 }
+					set_global_variable = { name = ch_lf_holder value = global_var:ch_rank_1 }
+				}
+			}
+		}
 
 		# The overview's leader flags, for every player, now the ranks are set.
 		every_country = {

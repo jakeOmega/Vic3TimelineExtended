@@ -249,13 +249,17 @@ class CulturalShareTests(unittest.TestCase):
 
     def test_the_census_counts_the_audience_before_the_raw_pull_and_the_lingua_franca_after_the_ranks(self):
         census = re.search(r"(?ms)^ch_yearly_global_update = \{.*?^\}", read(EFFECTS)).group(0)
-        self.assertLess(census.index("ch_census_audience = yes"),
-                        census.index("name = ch_raw_at_census value = cultural_pull_raw"))
-        self.assertLess(census.index("name = ch_ranked_total"), census.index("ch_census_lingua_franca = yes"))
-        # the audience is an effect: a script value's root is the event's
-        audience = re.search(r"(?ms)^ch_census_audience = \{.*?^\}", read(EFFECTS)).group(0)
+        store = census.index("name = ch_audience value = ch_audience_from_sum")
+        raw = census.index("name = ch_raw_at_census value = cultural_pull_raw")
+        self.assertLess(store, raw)
+        self.assertLess(census.index("name = ch_ranked_total"), census.index("name = ch_lf_progress"))
+        # the audience is effect script in the census: a script value's root is
+        # the event's, so the home country is a saved scope
+        audience = census[census.index("save_temporary_scope_as = ch_aud_home"):store]
         self.assertNotIn("root", audience.lower())
         self.assertIn("NOT = { this = scope:ch_aud_home }", audience)
+        # both are inline: the scripted-effect count is near its warning line
+        self.assertNotRegex(read(EFFECTS), r"(?m)^ch_census_\w+ = \{")
 
     def test_reach_scales_the_benchmark_and_never_past_its_maximum(self):
         values = read(VALUES)
@@ -300,7 +304,8 @@ class CulturalShareTests(unittest.TestCase):
         effects = read(EFFECTS)
         body = effects[effects.index("ch_yearly_global_update = {"):]
         sweep = re.search(
-            r"every_country = \{\s*(?:#[^\n]*\s*)?ch_census_audience = yes\s*"
+            r"(?s)every_country = \{.*?name = ch_audience value = ch_audience_from_sum \}\s*"
+            r"remove_local_variable = ch_aud_sum\s*"
             r"set_variable = \{ name = ch_raw_at_census value = cultural_pull_raw \}\s*"
             r"change_global_variable = \{ name = ch_census_raw_sum add = var:ch_raw_at_census \}", body)
         self.assertIsNotNone(sweep)

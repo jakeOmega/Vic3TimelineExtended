@@ -72,7 +72,7 @@ cultural_pull_art_export_weight = 1
 # their share of the world's people outside us. A tenth of the world or more is
 # the full bonus, a raw-pull multiplier beside country_cultural_pull_mult; a
 # shared language group counts a third. Counted at the census
-# (ch_census_audience), stored as var:ch_audience.
+# (ch_yearly_global_update), stored as var:ch_audience.
 ch_audience_full_share = 0.1
 ch_audience_max_mult = 0.25
 ch_audience_group_factor = 0.33
@@ -738,7 +738,7 @@ cultural_pull_raw = {
 	min = 0
 }
 
-# The audience bonus, as the last census counted it (ch_census_audience).
+# The audience bonus, as the last census counted it (ch_yearly_global_update).
 ch_audience_mult = {
 	value = 0
 	if = {
