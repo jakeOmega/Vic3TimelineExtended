@@ -437,3 +437,20 @@ stabilization_fund = {
 	}
 }
 
+
+## Secular names for a bloc founded by a country of Islamic background that is
+## not officially Islamic (te_is_secular_islamic_heritage). A religious bloc
+## founded as Dar al-Islam can take one later through
+## te_decision_secularize_bloc_name (common/decisions/te_secular_bloc_name_decisions.txt).
+crescent_commonwealth = {
+	trigger = {
+		te_is_secular_islamic_heritage = yes
+	}
+}
+
+sublime_union = {
+	trigger = {
+		te_is_secular_islamic_heritage = yes
+		te_has_turkish_primary_culture = yes
+	}
+}

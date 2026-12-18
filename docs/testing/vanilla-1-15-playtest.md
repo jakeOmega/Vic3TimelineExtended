@@ -744,3 +744,13 @@ treaty with an AI twice, at 5 years and at 15, and read the AI's acceptance brea
 | **A commitment the target gives.** As a bloc leader in the United Nations, propose Require UN Membership to an AI outside it. | At 15 years the AI's line reads −20; the line is on the joining country's side. | +10 instead: the sides of `te_treaty_binding_period_target_commitment_acceptance` are reversed in game. Swap it to vanilla's value (pattern A) and move the two articles in `test_treaty_length_ai.py`. |
 | **A seabed lease.** Ask an AI with claims to spare to lease 50 of them, at 5 and at 15 years. | At 15 years the AI's binding-period line reads −20 (0.4 a claim); at 10 years −10. | No line: as the first row. A line that dwarfs the rest of the score: lower `te_seabed_ai_lease_length_give`. |
 | **A treaty in force.** Let a 15-year treaty of one of these articles run a year, then open it to renegotiate. | The binding-period line no longer counts against the articles already in force (`scope:is_treaty_active`). | A line on a treaty in force: the guard reads differently in `contextual_accept_score`; record it, as vanilla's terms carry the same guard. |
+
+## Secular names for the Caliphate and Dar al-Islam (2026-12-17)
+
+`change_power_bloc_name` (1.15) has no use in vanilla, and script can't read a bloc's name back, so only the game shows whether it works.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The Caliphate's secular name.** As the Caliphate (DAR) monarchy with a Turkish ruler, enact State Atheism or Total Separation. | The country becomes the Ottoman Commonwealth; back under a church-state law that keeps Islam official, the Ottoman Caliphate again. | Still the Caliphate: `scope:actor` doesn't resolve in the trigger, or `religion = { }` doesn't read the state religion there. Read `te_is_officially_islamic` in the console. |
+| **Renaming a bloc.** As the leader of a religious bloc named Dar al-Islam under State Atheism, take Secularize the Bloc's Name. | The bloc panel and the map read Sublime Union (a Turkish leader) or Crescent Commonwealth. | The name doesn't change, or shows the raw key: `change_power_bloc_name` wants another form of key. Check `error.log` for the decision, and try the vanilla key form of `00_power_bloc_names.txt`. |
+| **Restoring it.** With the variable set, become officially Islamic again and take Restore the Name Dar al-Islam. | The bloc reads Dar al-Islam. | As above. |
