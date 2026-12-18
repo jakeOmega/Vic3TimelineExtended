@@ -40,7 +40,10 @@ every movement actor of every input, a row each (the input's label, movement id,
 te_pa_ variable any of them holds). An extract written before 2026-12-01 holds no movements and reads none.
 
 Two limits. The ledger keeps a country's last 20 lines, so "petitions for protection" counts the ones still in a
-ledger plus those under way, a floor on how many were made. And the names of goods (the --tag table's output good)
+ledger plus those under way, a floor on how many were made; the AI's roll out before most saves are taken (#2741), so
+the rows after it count the firms an answer marked (te_pa_pr_again, set by each of the three answers and kept until
+the firm's concession is gone) and the protection pledges running (te_pa_gp_until), and say whether any of the four
+counts is above 0. And the names of goods (the --tag table's output good)
 come from this checkout's generated tables (te_pa_gen_custom_loc.txt), numbered by the generator: a firm assessed
 under another generator version (its te_pa_g_ver against this checkout's te_pa_gen_version) makes the tool print a
 warning, since its numbers may name other goods. Company types are saved by name, so they are always right.
@@ -753,6 +756,16 @@ def readings(data, gen_version=None, ends=None):
     running = sum(int(numeric(c["vars"]).get("te_pa_move_kind", 0)) == KIND_PROTECTION
                   for c in data["countries"].values())
     put("§ 9: petitions for protection (in ledgers / under way)", f"{asked} / {running}")
+    # #2741: the ledger's lines roll out (20 to 22 kept a country), so a save can read 0 above where AI firms do ask.
+    # Every answer marks the firm with its wait before another petition (te_pa_pr_again: Not Now, Forbid and Back,
+    # te_pa_protect_effects.txt), kept until its concession is gone; a Back on a country's concession also opens a
+    # protection pledge (te_pa_gp_until).
+    answered = sum("te_pa_pr_again" in r for r in raw)
+    pledged = sum("te_pa_gp_until" in r for r in raw)
+    put("§ 9: firms answered on protection (te_pa_pr_again) / pledges running (te_pa_gp_until)",
+        f"{pct(answered, n)} / {pct(pledged, n)}")
+    put("§ 9: petitions for protection seen (any of the four above 0)",
+        "yes" if asked + running + answered + pledged > 0 else "no")
 
     put("All goals", ", ".join(f"{GOALS.get(g, g)} {c}" for g, c in by_count) or "-")
     for h, name in HOLDINGS:
