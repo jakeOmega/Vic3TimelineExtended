@@ -3287,12 +3287,14 @@ types colonial_empire_widget_types
 				tooltip = "je_colonial_empire_power_head_people_tt"
 			}
 		}
+		# A gap, so People and Status do not read as one column (GUI review 2026-12-18).
+		widget = { size = { 8 24 } }
 		widget = {
-			size = { 130 24 }
+			size = { 118 24 }
 			textbox = {
 				parentanchor = left|vcenter
 				autoresize = yes
-				max_width = 130
+				max_width = 118
 				elide = right
 				align = left|nobaseline
 				using = colonial_empire_fontsize_row
@@ -3380,14 +3382,16 @@ types colonial_empire_widget_types
 					text = "je_colonial_empire_power_people"
 				}
 			}
+			# The gap under the head row's.
+			widget = { size = { 8 26 } }
 			widget = {
-				size = { 130 26 }
+				size = { 118 26 }
 				parentanchor = vcenter
 
 				textbox = {
 					parentanchor = left|vcenter
 					autoresize = yes
-					max_width = 130
+					max_width = 118
 					elide = right
 					align = left|nobaseline
 					using = colonial_empire_fontsize_row
@@ -3398,7 +3402,7 @@ types colonial_empire_widget_types
 				textbox = {
 					parentanchor = left|vcenter
 					autoresize = yes
-					max_width = 130
+					max_width = 118
 					elide = right
 					align = left|nobaseline
 					using = colonial_empire_fontsize_row
@@ -3409,7 +3413,7 @@ types colonial_empire_widget_types
 				textbox = {
 					parentanchor = left|vcenter
 					autoresize = yes
-					max_width = 130
+					max_width = 118
 					elide = right
 					align = left|nobaseline
 					using = colonial_empire_fontsize_row
@@ -3420,7 +3424,7 @@ types colonial_empire_widget_types
 				textbox = {
 					parentanchor = left|vcenter
 					autoresize = yes
-					max_width = 130
+					max_width = 118
 					elide = right
 					align = left|nobaseline
 					using = colonial_empire_fontsize_row
@@ -3431,7 +3435,7 @@ types colonial_empire_widget_types
 				textbox = {
 					parentanchor = left|vcenter
 					autoresize = yes
-					max_width = 130
+					max_width = 118
 					elide = right
 					align = left|nobaseline
 					using = colonial_empire_fontsize_row
@@ -3442,7 +3446,7 @@ types colonial_empire_widget_types
 				textbox = {
 					parentanchor = left|vcenter
 					autoresize = yes
-					max_width = 130
+					max_width = 118
 					elide = right
 					align = left|nobaseline
 					using = colonial_empire_fontsize_row
@@ -3453,7 +3457,7 @@ types colonial_empire_widget_types
 				textbox = {
 					parentanchor = left|vcenter
 					autoresize = yes
-					max_width = 130
+					max_width = 118
 					elide = right
 					align = left|nobaseline
 					using = colonial_empire_fontsize_row
@@ -3464,7 +3468,7 @@ types colonial_empire_widget_types
 				textbox = {
 					parentanchor = left|vcenter
 					autoresize = yes
-					max_width = 130
+					max_width = 118
 					elide = right
 					align = left|nobaseline
 					using = colonial_empire_fontsize_row

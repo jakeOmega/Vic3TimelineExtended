@@ -465,7 +465,9 @@ class NetworkTableTest(unittest.TestCase):
     headline), our operations there, the head start and the report's word.
     The Report head's hover says what each part of the report reveals."""
 
-    COLUMNS = [28, 120, 112, 40, 94, 66]
+    # 84 then an 8 px gap: Head Start and Report read as one column without it
+    # (GUI review 2026-12-18).
+    COLUMNS = [28, 120, 112, 40, 84, 8, 66]
 
     @classmethod
     def setUpClass(cls):
