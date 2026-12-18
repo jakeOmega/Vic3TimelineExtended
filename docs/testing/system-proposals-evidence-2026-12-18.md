@@ -8,7 +8,7 @@ Build: `main` at `b406b34bf` (the deployed mod matched it; `scripts/deploy.sh` d
 
 | Item | Verdict | Why, in one line |
 |---|---|---|
-| A1. Private Actors balance (PA 1) | **CONCERN** | Five of seven § 9 targets met in every save, but A Friendly Law is still the largest goal (28–44% of AI firms). Late in both campaigns the AI firms' holdings and point buying fall away, because their prices follow world GDP, 96–98% of it the player's by then (#2747); ownership did not concentrate. |
+| A1. Private Actors balance (PA 1) | **CONCERN** | Five of seven § 9 targets met in every save, but A Friendly Law is still the largest goal (28–44% of AI firms). Late in both campaigns the AI firms' holdings and point buying fall away, because their prices follow world GDP, 96–98% of it the player's by then (#2747): the world's firms consolidate into the player's. |
 | A2 (5). PA self-checks | **CONCERN** | `pa_works_hq_input` BROKEN in today's log, most likely confounded. A bug: `cc_names_firm` can never arm (#2736). Four checks BROKEN on their latest harness reading. |
 | A2 (6). PA timing, rule on against off | **Not run** | It needs at least two launches a save; the brief said to skip it then. |
 | A2 (7). The 20 largest AI economies | **CONCERN** | None in default. But a Construction Site with no worker stops all of a country's construction (#1787): mostly for a moment, but Peru, the 10th AI economy, spent under 0.3 construction points a week in three saves over 15 months (2007.11 to 2009.2) and had no site in its capital in one, although the weekly pulse should put one back. Atlantica's stall in 2009 is under 74 days old. GBR's investment pool (154B in 2062) is fed by British-owned buildings abroad, 57% of them in India, and it spends almost nothing (#2737). |
@@ -135,9 +135,10 @@ So the weekly and monthly pulses that log `nd_icbm_force_sum`, `nd_reach_state_a
     | R2044 | 18% | 33% |
     | R2062 | 5% | 30% |
 
-  - **Not consolidation.**
-    - The 20 largest AI firms hold 60% to 75% of AI firm levels in every save, with no trend, and the median firm holds 24 to 30 levels.
-    - The largest are hit last: 15 to 20 of the top 20 bought points in every save to 2044, and 6 in 2062.
+  - **Consolidation into the player's firms, not among the AI's** (the owner: "I would say it is consolidation - the share of the world economy all the non-player firms own is falling, with the share that the handful of player firms own skyrocketing").
+    - Among AI firms nothing concentrated: the 20 largest hold 60% to 75% of AI firm levels in every save, with no trend; the median firm holds 24 to 30 levels.
+    - The largest AI firms are hit last: 15 to 20 of the top 20 bought points in every save to 2044, and 6 in 2062.
+    - The player's firms took over. Their share of all firm levels: 12% (1909, 6 firms), 46% (1969), 62% (1994), 76% (2009, 15 firms). Their share of firm income last turn-year: 34%, 82%, 93%, 97%. Roman 2031: 66% of levels, 97% of income. Roman 2044 and 2062 read lower on income, probably because those firms sit at the Funds cap and keep nothing back (not checked).
   - **What stops a firm buying**, each firm counted once, in the first class that applies:
 
     | Save | No holding paid in Funds | Every holding at its ceiling | Funds under the reserve | Retrenching | Free to buy |
@@ -270,6 +271,11 @@ What stands out:
   - **Peru had no site in its capital, Lima, on 2008.11.30.** The weekly pulse puts one back (`te_construction_market_ensure_site`), and the pulse ran: Peru's price stabilizer and calibration variables changed between the saves. Either the site's placement fails there or something removes it each week. Added to #1787.
     - **A second session settled the first half: placing it works.** Run `20261218T194108Z`, on `te_qa_copy_peu2008_20261218.v3` (a `cmp`-identical copy of the owner's `ottoman caliphate_2008_11_30.v3`), as DAR on the owner's playset, at the owner's go-ahead ("Sure go ahead - if you cannot determine it, I will look as well", 2026-12-18). Paused reads: Lima had no site, no Peruvian state had one, and Chile's capital had one (the read that must say yes). After a setup ran `c:PEU = { te_construction_market_ensure_site = yes }`, Lima had a site, and `error.log` gained no line (272 before and after).
     - So something removes the site between pulses. `advance 8` was to show what, but the game crashed 4 days in, inside the advance's own date read, the same crash as the first session's (#2738). Candidates: the AI downsizing it (the site is `downsizeable = yes`, `ai_value` 0 in a market game), or something else. Vanilla's auto-downsize needs an empty privately held level, which a government site shouldn't have. The mod's own removals spare the capital. The owner will look in game.
+    - **Under the player, Peru recovers within a couple of weeks** (the owner, playing Peru in that save: sites in Lima and Arequipa, 2 levels, 759 of 759 points spent). So the AI removes it. The likely remover is the AI's own spending cuts (inferred, not seen):
+      - Vanilla's AI cuts government buildings when income falls below 1.05 to 1.20 times expenses (`MONEY_SPENDING_MAX_RATIO_TO_REMOVE_*`). In market games the site's `ai_value` is 0.
+      - Peru on 2008.11.30 took in 2.20M against 2.13M of expenses (1.03), with no money and 124M of debt principal.
+      - Atlantica in 2009 ran 0.92. Chile, whose site stayed staffed, ran 1.10.
+      - Placement has no AI-only gate. Fix options are on #1787 (third comment).
   - Peru's GDP fell 19.7% from 2007.2.7 to 2009.2.12, while the median of the 25 largest economies grew 3.1%. Others fell more with no stall (BRZ −52.7%, SAF −28.9%), and in the last 74 days alone most large economies fell (CHL −22.3%, KOR −7.1%, ATL −7.4%; median −1.6%), so the stall is not shown to be the cause.
   - In the saves scanned for every country, years apart, few stalls recur. Ottoman 1969, 1994 and 2009: no country stalled in two in a row. Roman 2031, 2044 and 2062: Chiang Mai (CMI) stalled in 2044 and 2062 (93 then 162 projects, no points) and Oman in all three (4 projects); the 2044 four (SMB, GER, JAP, OYO) were no longer stalled in 2062.
   - The mod's `construction_site_unstaffed` check can't see it: it stops at `te_cm_site_crew_delivery_check2_done`, which every save from 1909 holds.
@@ -676,7 +682,7 @@ BHA's treaty with the player, frozen by BHA, carries the player's crisis resolut
 | #2747 | Private Actors: point prices and upkeep follow world GDP, which the player supplies (96–98% late), so AI firms are priced out of their holdings; a firm at its Funds cap buys nothing. Explains A1's late decline |
 | #2745 | Army Logistics Centers employ up to a quarter of a late AI workforce (the mod's late units' goods upkeep at vanilla's one level per 10 supply); the AI keeps Naval Administrations it doesn't need. Holds the owner's decision (A8) |
 | #2737 (third comment) | Most of Britain's labour shortage is the two military buildings of A8 |
-| #1787 (two comments) | AI Construction Sites with no worker stall all construction; the self-check is spent early. The second corrects the first (only Peru's stall is shown to last) and adds Peru's missing capital site |
+| #1787 (three comments) | AI Construction Sites with no worker stall all construction; the self-check is spent early. The second corrects the first (only Peru's stall is shown to last) and adds Peru's missing capital site. The third: under the player Peru recovers, so the AI removes the site, likely by its spending cuts; fix options |
 
 ## What remains unread, and what would read it
 
@@ -690,7 +696,7 @@ BHA's treaty with the player, frozen by BHA, carries the player's crisis resolut
 | PA timing, rule on against off | Two launches per save past 1930, through `profile` |
 | PA verdicts lost to log rotation (21 checks) | Remove a done flag on a copy and play until the check arms |
 | Whether Byzantium's full queue is what keeps British projects out, and what GBR's 23.4M income line is | A look at GBR's budget, construction and investment panels in `politeia of the romans_2062_02_27.v3` |
-| What removes Peru's capital site (placing it works, A2) | Watching Lima for a week in `ottoman caliphate_2008_11_30.v3` by hand: the harness's `advance` crashes this save (#2738) |
+| Whether the AI's spending cuts are what remove Peru's capital site (A2: under the player it recovers) | Watching AI Peru's Lima for a week in `ottoman caliphate_2008_11_30.v3`, or a fix's self-check (#1787) |
 | Whether Britain's navy shrank under its Naval Administrations, or the levels always outran it (A8) | Britain's fleet in the military panel of `politeia of the romans_2062_02_27.v3`, and of an earlier save of that game |
 | B5, a frozen article's modifier | `read "c:BHA.modifier:country_legitimacy_min_add"` on a copy of the 2062 Roman save |
 | Which side a Nuclear Program Freeze binds | A session that enforces a `nuclear_program_pause` war goal |
