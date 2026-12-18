@@ -15,6 +15,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "analysis"))
 
 from check_localization_files import (  # noqa: E402
+    bracket_problem,
     check_file,
     check_replace_shadows,
     check_tm_file,
@@ -333,6 +334,41 @@ class QuoteEscapingTests(unittest.TestCase):
         for path in iter_tm_files([repo_i18n]):
             problems.extend(check_tm_file(path))
         self.assertEqual(problems, [], "\n".join(problems))
+
+
+class BracketTests(unittest.TestCase):
+    """Check 11: a `]` with no `[` logs "Unexpected extra `]`" at load and is drawn."""
+
+    def test_an_extra_closing_bracket_is_flagged(self):
+        # te_jmap_pick_farming_harshness_desc as it shipped from 2026-12-11 to 2026-12-18.
+        text = BOM + "l_english:\n TE_ALPHA:0 \"#v [GetPlayer.MakeScope.ScriptValue('te_x')|0]%]#! to\"\n"
+        problems = _check(text)
+        self.assertEqual(len(problems), 1)
+        self.assertIn(":2:", problems[0])
+        self.assertIn("an extra `]` at position", problems[0])
+
+    def test_an_open_bracket_is_flagged(self):
+        problems = _check(BOM + "l_english:\n TE_ALPHA:0 \"See [concept_pop and more\"\n")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("1 `[` left open", problems[0])
+
+    def test_order_counts_not_only_the_totals(self):
+        self.assertEqual(bracket_problem("a ] b [ c"), "an extra `]` at position 2")
+
+    def test_balanced_and_nested_brackets_pass(self):
+        self.assertIsNone(bracket_problem("[SelectLocalization( x, '[concept_pop]', 'b' )] and [GetPlayer.GetName|0]%"))
+
+    def test_translation_memory_fields_are_checked(self):
+        records = {"TE_ALPHA": {"en": "[GetPlayer.GetName]", "de": "[GetPlayer.GetName]]"}}
+        with tempfile.TemporaryDirectory() as d:
+            tm = os.path.join(d, "german", "tm")
+            os.makedirs(tm)
+            path = os.path.join(tm, "te_test.json")
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(records, fh)
+            problems = check_tm_file(path)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("TE_ALPHA.de", problems[0])
 
 
 class SplitValueTests(unittest.TestCase):

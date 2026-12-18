@@ -19,8 +19,8 @@
 #   context changes. je_world_climate keeps its own `context = none`, as vanilla's
 #   contextless je_reform_or_revolution sits in the country group je_group_socialism.
 # - illustration (required since 1.15, 1108x200) heads the section and every member
-#   entry's page. Until the mod has art of its own, both borrow a vanilla picture from a
-#   group that isn't themed, so no other section in the list shows the same one.
+#   entry's page. Each has its own picture (icon_prompts.py's je_group category, 2026-12-18);
+#   until then both borrowed vanilla's pictures of groups that aren't themed.
 # - updates_strategic_region_stances is left out (no), as in Domestic Affairs and the two
 #   groups these replace. It is undocumented; vanilla sets it on groups whose entries
 #   its AI's region stance scores read with has_journal_entry (the Scramble for Africa,
@@ -38,20 +38,19 @@
 # Every system: Banking, the Tax Code, the Strategic Reserve, Global Warming and World
 # Climate, the Space Race, Nuclear Weapons, the United Nations, Covert Warfare, Cultural
 # Hegemony, the Colonial Empire, Monuments, Heir Education and the culture merges
-# (gen_culture_merges.py). The picture is vanilla's Development: an engine hall, the
-# machinery a country runs.
+# (gen_culture_merges.py). The picture: a city at dusk watching a rocket rise.
 je_group_te_systems = {
 	context = country
-	illustration = "gfx/interface/illustrations/journal/je_group_illu_technology.dds"
+	illustration = "gfx/interface/illustrations/journal/je_group_te_systems.dds"
 	themed = yes
 }
 
 # The debates: the Civil Rights Movement, Digital Rights & Surveillance, the Human
 # Augmentation and Morphological Freedom debates and the Mental Health Crisis; and the
-# Post-Scarcity Transition (the owner's placement). The picture is vanilla's Domestic
-# Affairs, a chamber in uproar, which the debates' pages showed before.
+# Post-Scarcity Transition (the owner's placement). The picture: a crowded public hearing,
+# in the line of vanilla's Domestic Affairs chamber in uproar, which these pages showed before.
 je_group_te_rights_and_society = {
 	context = country
-	illustration = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+	illustration = "gfx/interface/illustrations/journal/je_group_te_rights_and_society.dds"
 	themed = yes
 }

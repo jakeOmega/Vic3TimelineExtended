@@ -27,13 +27,15 @@ CONCEPTS = os.path.join(REPO, "common", "game_concepts", "extra_concepts.txt")
 LOC_DIR = os.path.join(REPO, "localization", "english")
 ICONS_DOC = os.path.join(REPO, "docs", "systems", "cultural_hegemony_gui_icons.md")
 
-STATUS = ["te_ch_sec_board", "te_ch_sec_programmes", "te_ch_sec_breakdown", "te_ch_sec_models"]   # board first (owner, 2026-09-29)
-REFERENCE = ["te_ch_sec_history"]
+# Board first (owner, 2026-09-29); the order since the owner's column split of 2026-12-18.
+STATUS = ["te_ch_sec_board", "te_ch_sec_breakdown", "te_ch_sec_specialties", "te_ch_sec_softpower", "te_ch_sec_programmes", "te_ch_sec_worldevents"]
+REFERENCE = ["te_ch_sec_models"]   # the pie and the history chart, one section since 2026-12-18
 COMPOSERS = ["te_ch_overview_panel", "te_ch_status_sections", "te_ch_reference_sections"]
-# The full-screen columns (spec 2026-11-02-te-window-wide-mode § 7).
-WIDE_COLUMNS = [["te_ch_overview_panel", "te_ch_sec_board"],
-                ["te_ch_sec_programmes", "te_ch_sec_breakdown", "te_ch_sec_models"],
-                ["te_ch_sec_history"]]
+# The full-screen columns (spec 2026-11-02-te-window-wide-mode § 7; the owner's split of 2026-12-18):
+# where we stand, what we choose, the world stage.
+WIDE_COLUMNS = [["te_ch_overview_panel", "te_ch_sec_board", "te_ch_sec_breakdown"],
+                ["te_ch_sec_specialties", "te_ch_sec_softpower", "te_ch_sec_programmes"],
+                ["te_ch_sec_worldevents", "te_ch_sec_models"]]
 ROOTS = {   # named root -> (container, composer)
     "widget_je_ch_overview": ("custom_widget_container_1", "te_ch_overview_panel"),
     "widget_je_ch_status": ("custom_widget_container_2", "te_ch_status_sections"),
@@ -137,7 +139,8 @@ class OrderTest(unittest.TestCase):
                 self.assertIn(f'visible = "[{TAB_GATE}]"', _type_body(self.gui, composer))
                 self.assertNotIn("JournalEntry", _strip_comments(_type_body(self.gui, composer)))
         wide = _strip_comments(_type_body(self.gui, "te_ch_wide_sections"))
-        self.assertEqual(wide.count(f'visible = "[{TAB_GATE}]"'), 2)
+        # one wrapper of status sections in each column (the owner's split, 2026-12-18)
+        self.assertEqual(wide.count(f'visible = "[{TAB_GATE}]"'), 3)
         self.assertNotIn("JournalEntry", wide)
 
     def test_the_entry_attaches_three_thin_roots(self):
@@ -190,8 +193,8 @@ class FlagTest(unittest.TestCase):
 
     def test_section_flags_say_their_default(self):
         flags = set(re.findall(r"GetVariableSystem\.Toggle\('(\w+)'\)", self.text))
-        self.assertEqual(flags, {"ch_programmes_closed", "ch_breakdown_closed", "ch_board_closed",
-                                 "ch_models_closed", "ch_hist_closed"})
+        self.assertEqual(flags, {"ch_programmes_closed", "ch_softpower_closed", "ch_specialties_closed", "ch_worldevents_closed", "ch_breakdown_closed", "ch_board_closed",
+                                 "ch_models_closed"})
         for f in flags:
             negated = len(re.findall(rf"Not\(\s*GetVariableSystem\.Exists\('{f}'\)\s*\)", self.text))
             bare = len(re.findall(rf"GetVariableSystem\.Exists\('{f}'\)", self.text)) - negated
@@ -203,9 +206,11 @@ class FlagTest(unittest.TestCase):
                 self.assertGreaterEqual(bare, 2, f)
 
     def test_each_section_owns_its_flag(self):
-        for sec, flag in (("te_ch_sec_programmes", "ch_programmes_closed"), ("te_ch_sec_breakdown", "ch_breakdown_closed"),
-                          ("te_ch_sec_board", "ch_board_closed"), ("te_ch_sec_models", "ch_models_closed"),
-                          ("te_ch_sec_history", "ch_hist_closed")):
+        for sec, flag in (("te_ch_sec_programmes", "ch_programmes_closed"), ("te_ch_sec_softpower", "ch_softpower_closed"),
+                          ("te_ch_sec_specialties", "ch_specialties_closed"),
+                          ("te_ch_sec_worldevents", "ch_worldevents_closed"),
+                          ("te_ch_sec_breakdown", "ch_breakdown_closed"),
+                          ("te_ch_sec_board", "ch_board_closed"), ("te_ch_sec_models", "ch_models_closed")):
             with self.subTest(section=sec):
                 self.assertIn(f"GetVariableSystem.Toggle('{flag}')", _type_body(self.text, sec))
 
@@ -238,7 +243,7 @@ class HowItWorksTest(unittest.TestCase):
         self.assertTrue(first and how.index("ch_subheader") == first.start())
 
     def test_live_sections_carry_no_explanations(self):
-        for sec in ["te_ch_overview_panel"] + STATUS + ["te_ch_sec_history"]:
+        for sec in ["te_ch_overview_panel"] + STATUS + REFERENCE:
             body = _type_body(self.gui, sec)
             for key in HOW_KEYS + ["je_ch_widget_board_legend"]:
                 with self.subTest(section=sec, key=key):
@@ -406,7 +411,7 @@ class ControlsTest(unittest.TestCase):
 
     def test_every_policy_control_composes_its_tooltip(self):
         gui = _read(WIDGET)
-        for op in range(10):
+        for op in (0, 1, 2, 3, 6, 7, 8, 9):  # 4 / 5 are retired (Cultural Institutes, 2026-12-18)
             scope = f"AddScope( 'op', MakeScopeValue( '(CFixedPoint){op}' ) ).End"
             with self.subTest(op=op):
                 self.assertIn(f"enabled = \"[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).{scope} )]\"", gui)
@@ -416,7 +421,7 @@ class ControlsTest(unittest.TestCase):
 
     def test_the_enable_disable_swap_never_rests_on_a_saved_scope(self):
         gui = _read(WIDGET)
-        for prog in ("world_exposition", "cultural_institutes", "global_media_campaign", "cultural_protectionism"):
+        for prog in ("world_exposition", "global_media_campaign", "cultural_protectionism"):
             with self.subTest(programme=prog):
                 self.assertIn(f"visible = \"[Not(GetScriptedGui('ch_active_{prog}_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]\"", gui)
                 self.assertIn(f"visible = \"[GetScriptedGui('ch_active_{prog}_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]\"", gui)
@@ -752,17 +757,17 @@ STATIC_LABELS = (
     [(f"je_ch_widget_bd_{p}_label", 176, "row", ()) for p in
      ("art", "prestige", "sol", "tech", "monuments", "megaprojects", "modifiers", "infamy", "instability", "raw", "mult")]
     + [("je_ch_widget_bd_art_mult_label", 332, "row", ())]
-    + [(f"je_ch_widget_prog_{p}", 250, "row", ()) for p in ("outreach", "institutes", "media", "protectionism")]
+    + [(f"je_ch_widget_prog_{p}", 250, "row", ()) for p in ("outreach", "media", "protectionism")]
     + [("je_ch_widget_funding_label", 250, "row", ()),
        ("ch_policy_status_active", 80, "row", ()), ("ch_policy_status_idle", 80, "row", ())]
-    + [(f"ch_policy_{p}_{s}", 112, "large", ()) for p in ("outreach", "institutes", "media", "protectionism") for s in ("on", "off")]
+    + [(f"ch_policy_{p}_{s}", 112, "large", ()) for p in ("outreach", "media", "protectionism") for s in ("on", "off")]
     + [(f"je_ch_ov_tier_{n}", 106, "overview", ()) for n in range(6)]
     + [("je_ch_ov_rank_label", 106, "overview", ()), ("je_ch_ov_benchmark_label", 106, "overview", ()),
        ("je_ch_ov_leaders_label", 222, "overview", ())]
     + [(k, 440, "large", ()) for k in ("je_ch_widget_programmes_header", "je_ch_widget_breakdown_header_ours",
                                         "je_ch_widget_breakdown_header_theirs",
                                         "je_ch_widget_board_header", "je_ch_widget_models_header",
-                                        "je_ch_widget_history_header", "je_ch_how_header")]
+                                        "je_ch_how_header")]
     # The board's head (CH-2), in its columns.
     + [("je_ch_board_head_rank", 22, "row", ()), ("je_ch_board_head_country", 192, "row", ()),
        ("je_ch_board_head_share", 58, "row", ()), ("je_ch_board_head_change", 66, "row", ()),
@@ -909,14 +914,14 @@ class PanelWidthTest(unittest.TestCase):
         tree = gui_tree.parse(gui)
         types = {n.name: n for n in tree.walk() if n.kind == "type"}
         self.assertIn("size = { 520 38 }", _type_body(gui, "ch_section_header"))
-        sections = ("te_ch_sec_board", "te_ch_sec_programmes", "te_ch_sec_breakdown", "te_ch_sec_models")
+        sections = tuple(STATUS)
         for name in sections:
             with self.subTest(section=name):
                 sec = types[name]
                 self.assertIsNone(sec.prop("parentanchor"))
                 self.assertEqual(gui_tree.widgets(sec)[0].kind, "ch_section_header")
         hosts = {n.parent for n in tree.walk() if n.kind in sections}
-        self.assertEqual(len(hosts), 3, "the composer and two wide columns' wrappers")
+        self.assertEqual(len(hosts), 4, "the composer and the three wide columns' wrappers")
         for host in hosts:
             with self.subTest(host=host.line):
                 self.assertIsNone(host.prop("minimumsize"), "content-sized, so the sections set its width")
@@ -924,15 +929,16 @@ class PanelWidthTest(unittest.TestCase):
 
     def test_the_reference_composer_flows(self):
         """#2040: in the tab the chart sits under the status composer, whose board can gain a row, so an
-        anchored chart would keep its first-layout place and draw over the board's foot. It is the history
-        section's 520 header in a 520 column in each of its three hosts (the tab frame's content, the wide
-        layout's third column, the entry's root), so it flows with no anchor."""
+        anchored chart would keep its first-layout place and draw over the board's foot. It is the models
+        section's 520 header (the pie and the chart, one section since 2026-12-18) in a 520 column in each of
+        its three hosts (the tab frame's content, the wide layout's third column, the entry's root), so it
+        flows with no anchor."""
         gui = _read(WIDGET)
         tree = gui_tree.parse(gui)
         ref = next(n for n in tree.walk() if n.kind == "type" and n.name == "te_ch_reference_sections")
         self.assertIsNone(ref.prop("parentanchor"))
-        self.assertEqual([w.kind for w in gui_tree.widgets(ref)], ["te_ch_sec_history"])
-        sec = next(n for n in tree.walk() if n.kind == "type" and n.name == "te_ch_sec_history")
+        self.assertEqual([w.kind for w in gui_tree.widgets(ref)], REFERENCE)
+        sec = next(n for n in tree.walk() if n.kind == "type" and n.name == "te_ch_sec_models")
         self.assertEqual(gui_tree.widgets(sec)[0].kind, "ch_section_header")
         self.assertIn("size = { 520 38 }", _type_body(gui, "ch_section_header"))
         hosts = [(n.parent.kind, n.parent.name) for n in tree.walk() if n.kind == "te_ch_reference_sections"]
@@ -1166,8 +1172,10 @@ class ProgramsCellTest(unittest.TestCase):
         self.assertIn("ScriptValue('ch_prog_count_display')", loc["je_ch_ov_prog_running"])
         self.assertTrue(loc["je_ch_ov_prog_no_ministry"].startswith("#R "))
         listing = loc["je_ch_ov_prog_tt_list"]
-        for p in ("outreach", "institutes", "media", "protectionism"):
+        for p in ("outreach", "media", "protectionism"):
             self.assertIn(f"$je_ch_widget_prog_{p}_status$", listing)
+        self.assertNotIn("institutes", listing)  # the world-wide programme went on 2026-12-18
+        self.assertIn("#! of 4 Running", loc["je_ch_ov_prog_running"])
         # Below the leaders: the owner's board-first order and leader flags stand.
         self.assertLess(ov.index("ch_leader_seat_3"), ov.index("te_banking_ov_cell = {"))
 
@@ -1188,7 +1196,8 @@ class HegemonyBonusTest(unittest.TestCase):
         cls.fields = {k: float(v) for k, v in re.findall(r"^\s*(\w+) = (-?[\d.]+)\s*$", body, re.M)}
 
     def test_the_modifier_has_fields(self):
-        self.assertGreaterEqual(len(self.fields), 8)
+        # seven since 2026-12-18: fine art trade advantage went when exports began to feed pull
+        self.assertGreaterEqual(len(self.fields), 7)
         self.assertIn("country_mass_migration_attraction_mult", self.fields)
 
     def test_each_unit_equals_its_modifier_field(self):
@@ -1315,7 +1324,7 @@ class PrivateTest(unittest.TestCase):
                      "button_icon_plus_action", "ch_action_button", 'text = "ch_policy_'):
             self.assertNotIn(gone, progs, gone)
         self.assertNotIn("ch_action_button", self.view.open)
-        for op in ("outreach", "institutes", "media", "protectionism", "sponsor_orgs"):
+        for op in ("outreach", "media", "protectionism", "sponsor_orgs"):
             for side in ("on", "off"):
                 self.assertNotIn(f"ch_policy_{op}_{side}", self.keys)
         # the funding step's hover is the panel's copy; the effects' own stays the player's
@@ -1323,8 +1332,8 @@ class PrivateTest(unittest.TestCase):
         self.assertIn("ch_policy_funding_step_tt_ni", self.keys)
         # the player's panel keeps them all
         own = self.types["te_ch_sec_programmes"].body
-        self.assertEqual(own.count("ScriptedGui.Execute("), 12)
-        self.assertEqual(own.count("using = te_own_country_only"), 7)   # five rows' slots, the stepper's two buttons
+        self.assertEqual(own.count("ScriptedGui.Execute("), 10)
+        self.assertEqual(own.count("using = te_own_country_only"), 6)   # four rows' slots, the stepper's two buttons
 
     def test_the_controls_keep_their_slot_for_the_player(self):
         """One 112 x 28 slot per row, under the guard, which one of its two
@@ -1333,7 +1342,7 @@ class PrivateTest(unittest.TestCase):
         slots = re.findall(r'blockoverride "programme_controls" \{\s*widget = \{\s*size = \{ 112 28 \}\s*'
                            r"parentanchor = vcenter\s*using = te_own_country_only\s*"
                            r"ch_action_button = \{[^{}]*\}\s*ch_action_button = \{[^{}]*\}\s*\}\s*\}", progs)
-        self.assertEqual(len(slots), 5)
+        self.assertEqual(len(slots), 4)
         # The stepper's buttons each keep a 26 x 28 slot, whichever shows (2026-11-24).
         stepper = progs[progs.index('text = "je_ch_widget_funding_label"'):progs.index("ch_programme_row = {")]
         self.assertEqual(len(re.findall(r"widget = \{\s*size = \{ 26 28 \}\s*parentanchor = vcenter\s*"
@@ -1380,12 +1389,19 @@ class PrivateTest(unittest.TestCase):
         on six `# world:` lines (spec § 6.7)."""
         ov = self._drawn("te_ch_overview_panel")
         self.assertEqual(ov.count("flag = {"), 3)
-        world = [f for f in markup_reads(WIDE, self.types) if f.world]
-        self.assertEqual(sorted((f.where, f.what) for f in world), [("te_ch_overview_panel", "GetPlayer")] * 6)
+        world = [f for f in markup_reads(WIDE, self.types) if f.world and f.where == "te_ch_overview_panel"]
+        self.assertEqual([f.what for f in world], ["GetPlayer"] * 6)
         self.assertEqual(sum("ch_disp_leader_count" in f.text for f in world), 3)
         self.assertEqual(sorted(re.search(r"ch_leader_seat_\d", f.text).group(0) for f in world
                                 if "ch_leader_seat_" in f.text), ["ch_leader_seat_1", "ch_leader_seat_2",
                                                                   "ch_leader_seat_3"])
+
+    def test_the_world_specialties_are_the_worlds(self):
+        """The World Specialties grid: the player's copy of the eighteen rows,
+        the same for every country, on three `# world:` lines (spec § 11.4)."""
+        world = [f for f in markup_reads(WIDE, self.types) if f.world and f.where == "te_ch_sec_specialties"]
+        self.assertEqual([f.what for f in world], ["GetPlayer"] * 3)
+        self.assertEqual(sum("GetList('ch_sp_rows')" in f.text for f in world), 1)
 
     def test_every_world_read_is_gated_for_an_observer(self):
         """National Info opens to an observer, for whom GetPlayer is no country,
@@ -1394,7 +1410,7 @@ class PrivateTest(unittest.TestCase):
         `visible` that tests Not( GetMetaPlayer.IsObserver ) first: its own
         line's, or a block's around it."""
         world = [f for f in markup_reads(WIDE, self.types) if f.world]
-        self.assertEqual(len(world), 6)
+        self.assertEqual(len(world), 9)
         for f in world:
             with self.subTest(at=f"{f.path}:{f.line}"):
                 body = self.types[f.where].body
@@ -1418,7 +1434,7 @@ class PrivateTest(unittest.TestCase):
         self.assertIn('text = "je_ch_widget_funding_value"', progs)
         self.assertIn('tooltip = "je_ch_widget_funding_value_tt"', progs)
         self.assertIn('tooltip = "ch_policy_funding_step_tt_ni"', progs)
-        self.assertEqual(progs.count("ch_programme_row = {"), 5)
+        self.assertEqual(progs.count("ch_programme_row = {"), 4)
         self.assertIn("ch_programme_row", self.view.open)
         # drawn, not only reached: the overview's hover splices the same status
         # keys ($je_ch_widget_prog_<op>_status$ in je_ch_ov_prog_tt_list), so the
@@ -1426,27 +1442,26 @@ class PrivateTest(unittest.TestCase):
         row = self._drawn("ch_programme_row")
         for block in ('block "programme_label"', 'block "programme_status"'):
             self.assertIn(block, row, block)  # its default {} is blanked, as the instances override it
-        for op in ("outreach", "institutes", "media", "protectionism", "sponsor_orgs"):
+        for op in ("outreach", "media", "protectionism", "sponsor_orgs"):
             self.assertIn(f'blockoverride "programme_status" {{ text = "je_ch_widget_prog_{op}_status" }}', progs, op)
             self.assertIn(f'blockoverride "programme_label" {{ text = "je_ch_widget_prog_{op}" ', progs, op)
-        for op in ("outreach", "institutes", "media", "protectionism", "sponsor_orgs"):
+        for op in ("outreach", "media", "protectionism", "sponsor_orgs"):
             self.assertIn(f"je_ch_widget_prog_{op}_status", self.keys, op)
             self.assertIn(f"je_ch_widget_prog_{op}", self.keys, op)
         for key in ("ch_policy_status_active", "ch_policy_status_idle", "je_ch_prog_needs_ministry",
                     "je_ch_widget_funding_value", "je_ch_widget_funding_value_tt"):
             self.assertIn(key, self.keys, key)
         triggers = _read(os.path.join(REPO, "common", "scripted_triggers", "cultural_hegemony_triggers.txt"))
-        for prog in ("world_exposition", "cultural_institutes", "global_media_campaign", "cultural_protectionism",
-                     "sponsor_orgs"):
+        for prog in ("world_exposition", "global_media_campaign", "cultural_protectionism", "sponsor_orgs"):
             self.assertIn(f"has_variable = ch_{prog}_on", _block(triggers, f"ch_active_{prog}"), prog)
 
     def test_the_breakdown_is_shown(self):
         bd = self._drawn("te_ch_sec_breakdown")
-        self.assertEqual(bd.count("ch_bar_row = {"), 12)
+        self.assertEqual(bd.count("ch_bar_row = {"), 13)
         for name in ("ch_bar_row", "ch_bar_subrow", "ch_pull_bar"):
             self.assertIn(name, self.view.open)
         for part in ("art", "art_dr", "prestige", "sol", "tech", "monuments", "megaprojects", "modifiers", "infamy",
-                     "instability", "mult", "raw"):
+                     "instability", "mult", "specialties", "raw"):
             self.assertIn(f"je_ch_widget_bd_{part}_tt", self.keys, part)
         self.assertIn("je_ch_widget_breakdown_header_theirs", self.keys)
 
@@ -1454,7 +1469,7 @@ class PrivateTest(unittest.TestCase):
         board = self._drawn("te_ch_sec_board")
         self.assertIn("GetGlobalVariable('ch_board_store').GetList('ch_board')", board)
         for name in ("ch_board_head", "ch_board_row", "te_ch_sec_models", "ch_model_legend_row",
-                     "te_ch_sec_history", "te_hist_ch_models", "te_ch_hist_model_key"):
+                     "te_hist_ch_models"):
             self.assertIn(name, self.view.open, name)
         self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_rank'), "
                       "Country.MakeScope.ScriptValue('ch_rank_self_display') )", self._drawn("ch_board_row"),

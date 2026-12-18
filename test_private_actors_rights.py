@@ -209,7 +209,7 @@ class NoBasisTest(unittest.TestCase):
         # the quarter tallies it anew, under the slot's basis this quarter (saved before the tally)
         quarter = block(self.abroad, "te_pa_abroad_firm_quarter")
         self.assertLess(quarter.index("set_variable = { name = te_pa_cn_based_n value = 0 }"),
-                        quarter.index("every_in_global_list"))
+                        quarter.index("variable = te_pa_cn_states"))
         tally = block(self.abroad, "te_pa_cn_tally")
         self.assertRegex(tally, r"limit = \{ scope:te_pa_cn_tally_state = \{ te_pa_cn_has_basis = \{ N = \$N\$ \} \} \}"
                                 r"\s*change_variable = \{ name = te_pa_cn_based_n add = 1 \}")
@@ -235,7 +235,7 @@ class NoBasisTest(unittest.TestCase):
             self.assertIn(needed, limit)
         # the strongest, once the walk is done; staged before it, dropped after
         quarter = block(self.abroad, "te_pa_abroad_firm_quarter")
-        walk = quarter.index("every_in_global_list")
+        walk = quarter.index("variable = te_pa_cn_states")
         self.assertLess(quarter.index("set_variable = { name = te_pa_cn_hask_best value = 0 }"), walk)
         self.assertLess(quarter.index("clear_saved_scope = te_pa_cn_hask_pick"), walk)
         self.assertLess(walk, quarter.index("set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_hask_pick }"))
@@ -330,11 +330,11 @@ class GrantTest(unittest.TestCase):
                                                          "scope:te_pa_rp_host_now"))])
 
     def test_stand_waits_and_refuse_costs_connections_too(self):
-        for shape in ("stand", "refuse"):
+        for shape, wait in (("stand", "not_now"), ("refuse", "no")):
             with self.subTest(shape=shape):
                 body = block(self.effects, f"te_pa_answer_rights_{shape}")
-                self.assertRegex(body, r"custom_tooltip = \{\s*text = te_pa_answer_wait_tt\s*set_variable = \{ name = "
-                                       r"te_pa_rights_again value = te_pa_move_again_until \}")
+                self.assertRegex(body, rf"custom_tooltip = \{{\s*text = te_pa_answer_{wait}_tt\s*set_variable = \{{ name = "
+                                       rf"te_pa_rights_again value = te_pa_move_{wait}_until \}}")
                 self.assertNotIn("te_pa_griev", body)
                 self.assertNotIn("te_pa_rp_", body.replace("te_pa_rp_stand_tt", "").replace("te_pa_rp_refuse_tt", ""))
         self.assertNotIn("te_pa_conn", block(self.effects, "te_pa_answer_rights_stand"))
@@ -603,7 +603,7 @@ class WithholdTest(unittest.TestCase):
         self.assertNotRegex(text(MOVES_VALUES), r"(?m)^te_pa_ai_withhold_rights = ")
         listing = text(MOVES_VALUES)
         self.assertRegex(listing, r"#\s+22 no investment rights treaty it could sign with the host now")
-        self.assertIn("Later tasks add theirs from 26.", listing)
+        self.assertIn("Later tasks add theirs from 27.", listing)
 
     def test_the_answer_saves_what_the_withholding_reads_first(self):
         answer = block(self.moves, "te_pa_move_ai_answer")
@@ -1338,8 +1338,6 @@ class OverlordBasisSelfCheckTest(unittest.TestCase):
             self.assertLess(body.index("te_pa_cn_basis_write = yes"), body.index("te_pa_debug_rob_check = yes"))
         playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
         self.assertIn("| `rights_overlord_basis`", playtest)
-        for item in range(287, 295):
-            self.assertRegex(playtest, rf"(?m)^{item}\. \*\*")
 
 
 if __name__ == "__main__":

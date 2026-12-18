@@ -1302,6 +1302,9 @@ class ResumeTest(unittest.TestCase):
                # issue #2202: a grandfathered charter's ten years, and the month grandfathering last earned its
                # government Favor (te_pa_trust_effects.txt)
                "te_pa_ch_until", "te_pa_ch_fv_month"}
+    # Not Now and No (2026-12-17): how long each kind's put-offs are remembered, written through te_pa_nn_actor's
+    # KIND (so the stamp search above, which reads literal names, does not see them) and moved with the firm's waits
+    PUTOFF = {f"te_pa_putoff_until_{k}" for k in ("charter", "suit", "law", "relief", "protection", "rights")}
     # issue #2202: grandfathering's legitimacy cost (te_pa_trust_effects.txt)
     ON_COUNTRY = {"te_pa_move_last", "te_pa_ch_legit_until"}
 
@@ -1323,9 +1326,10 @@ class ResumeTest(unittest.TestCase):
             for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+)", no_comments(text(rel))):
                 if value in months:
                     stamped.add(name)
-        # a petition's answer: the firm waits te_pa_move_again_until before asking again for a charter, a suit or a law
+        # a petition's answer: the firm waits te_pa_move_not_now_until or te_pa_move_no_until (Not Now and No,
+        # 2026-12-17) before asking again for a charter, a suit or a law
         for rel in ("common/scripted_effects/te_pa_trust_effects.txt", "common/scripted_effects/te_pa_politics_effects.txt"):
-            stamped |= {n for n in re.findall(r"set_variable = \{ name = (\w+) value = te_pa_move_again_until \}",
+            stamped |= {n for n in re.findall(r"set_variable = \{ name = (\w+) value = te_pa_move_(?:not_now|no)_until \}",
                                               no_comments(text(rel)))
                         if n in ("te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again")}
         # issue #2202: a law that forbids monopolies (te_pa_trust_effects.txt's te_pa_ch_ section)
@@ -1339,7 +1343,7 @@ class ResumeTest(unittest.TestCase):
         self.assertEqual(stamped - {"te_pa_suit_view", "te_pa_levy"}, self.ON_FIRM | self.ON_COUNTRY)
         body = no_comments(block(ACTIONS_EFFECTS, "te_pa_actions_resume"))
         firms = body[body.index("every_company"):]
-        self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", firms)), self.ON_FIRM)
+        self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", firms)), self.ON_FIRM | self.PUTOFF)
         self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", body[:body.index("every_company")])),
                          self.ON_COUNTRY)
         for word in ("set_variable", "te_pa_drop", "remove_variable", "te_pa_case_press"):

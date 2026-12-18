@@ -166,6 +166,18 @@
  # read "France started a war_goal_treaty_article_type_name Diplomatic Play" (Corporate Concessions, 2026-12-15).
  # Remove once vanilla defines the key (test_vanilla_treaty_article_play_name.py).
  war_goal_treaty_article_type_name:0 "Treaty Enforcement"
+ # VANILLA FIX: vanilla_known_bugs.md § "Vanilla bugs the mod fixes". Vanilla's two royalist movement types put a data
+ # call in their type names ("[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement"), and the engine draws a
+ # type's name as plain text, so wherever it names the type it printed the call: the header of an effect tooltip that
+ # enters the movement (an Absolutist organization's petition, te_pa_org.5, 2026-12-18) and vanilla's
+ # state_pop_support_movement_royalist_* modifiers. The type names are plain here, as vanilla's own list of the
+ # conservative movements words them; the movement's own name (_name, which the engine reads with COUNTRY) keeps the
+ # call, so Russia's is still the Tsarist Movement. Remove once vanilla's type names hold no data call
+ # (test_vanilla_royalist_movement_names.py).
+ movement_royalist_absolutist:0 "$movement_royalist_absolutist_short$ Movement"
+ movement_royalist_absolutist_name:0 "[COUNTRY.GetCustom('absolutist_or_tsarist_movement')] Movement"
+ movement_royalist_constitutional:0 "$movement_royalist_constitutional_short$ Movement"
+ movement_royalist_constitutional_name:0 "[COUNTRY.GetCustom('royalist_or_tsarist_movement')] Movement"
  # An enforce war goal's tooltip names the holder and the target but not the article's inputs, so a goal for one company
  # (Corporate Concessions, Seize Company, Disband Company, vanilla's Company Monopoly) didn't say which (2026-12-15). The
  # company line is added under vanilla's subheader, only for a goal holding an article with a company input.
@@ -185,3 +197,7 @@
  # (docs/audits/late_game_performance_2050.md, finding 5). What is in use is in the box's tooltip, worked out on hover,
  # and in the Construction panel's Ships tab, which reads TE_SHIP_CONSTRUCTION_VALUE_PANEL and is open only when asked.
  SHIP_CONSTRUCTION_VALUE_WITHOUT_ICON:1 "#v [Country.GetShipConstruction|0]#!"
+ # The Corporate Empire's share is of the levels a company could own, not of every level (zz_te_zaibatsu_values.txt).
+ fraction_of_country_levels_owned_by_zaibatsu_ge_to_10_tt:0 "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ fraction_of_country_levels_owned_by_zaibatsu_ge_to_25_tt:0 "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are greater than or equal to [SCOPE.ScriptValue('je_zaibatsu_complete_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"
+ fraction_of_country_levels_owned_by_zaibatsu_less_than_10_tt:0 "[Concept('concept_building_level','$concept_building_levels|q$')] owned by the [glossary_zaibatsu] are less than [SCOPE.ScriptValue('je_zaibatsu_possible_fraction_threshold')|v%0] of the [ROOT.GetCountry.GetAdjective] $concept_building_levels$ in farms, mines, industry, power and private infrastructure (currently [SCOPE.ScriptValue('fraction_of_country_levels_owned_by_zaibatsu')|v%])"

@@ -290,11 +290,13 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertIn("using = te_own_country_only", actions)
         self.assertIn("using = te_own_country_only", directive)
         sguis = re.findall(r"GetScriptedGui\('(\w+)'\)", actions)
-        self.assertEqual(len(sguis), 6)
+        # three actions, and three postures twice: the button and its stand-in while in force (te_pa_current_mark)
+        self.assertEqual(len(sguis), 9)
         sguis += re.findall(r"GetScriptedGui\('(\w+)'\)", directive)
-        self.assertEqual(len(sguis), 11)
+        self.assertEqual(len(sguis), 14)
         self.assertIn("using = te_own_country_only", crim)
-        self.assertEqual(len(re.findall(r"GetScriptedGui\('te_crim_\w+_sgui'\)", crim)), 7)
+        # seven actions, and the three stances a second time: each stance button has its stand-in (te_pa_current_mark)
+        self.assertEqual(len(re.findall(r"GetScriptedGui\('te_crim_\w+_sgui'\)", crim)), 10)
         own = (ROOT / "common" / "scripted_guis" / "te_rb_sguis.txt").read_text(encoding="utf-8-sig")
         for name in sguis:
             with self.subTest(sgui=name):

@@ -826,6 +826,90 @@ te_cm_site_delivery_selfcheck_arm = {
 	}
 }
 
+# TE_SELF_CHECK construction_capital_site_kept, once a game, market games, AI
+# countries (#1787). The weekly pulse ends by placing a site in the capital if
+# it has none (te_construction_market_ensure_site); the arm notes which state
+# that was. At the next pulse the read asks whether that state, still the
+# capital, has its site. Script never removes a capital's site, so a missing
+# one was downsized by the AI or never placed. The site's can_downsize forbids
+# downsizing in a market game; whether the AI's own downsizing reads it is the
+# engine fact this checks. Peru's capital site went this way every week for at
+# least 15 months of the owner's 2008 game.
+# The verdict comes after 5,000 country-weeks of AI countries (eight months or
+# so of a game with 150 of them), counted only where the capital stayed the
+# same state.
+#          OK      no capital lost its site in those weeks.
+#          BROKEN  at least one did; `first` names the first country found
+#                  without one. Fallback: docs/testing/ai-economy-playtest.md,
+#                  "Construction Sites deliver the purchase".
+# Country scope, the weekly pulse, before anything else in it.
+te_cm_capital_site_selfcheck = {
+	if = {
+		limit = {
+			has_variable = te_cm_capsite_state
+			NOT = { has_global_variable = te_cm_capsite_check_done }
+			is_ai = yes
+			exists = capital
+			capital = { this = root.var:te_cm_capsite_state }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_cm_capsite_weeks } }
+			set_global_variable = { name = te_cm_capsite_weeks value = 0 }
+			set_global_variable = { name = te_cm_capsite_lost value = 0 }
+		}
+		change_global_variable = { name = te_cm_capsite_weeks add = 1 }
+		if = {
+			limit = {
+				capital = {
+					NOT = {
+						any_scope_building = {
+							is_building_type = te_construction_market_site
+						}
+					}
+				}
+			}
+			change_global_variable = { name = te_cm_capsite_lost add = 1 }
+			if = {
+				limit = { NOT = { has_global_variable = te_cm_capsite_first_lost } }
+				set_global_variable = { name = te_cm_capsite_first_lost value = this }
+			}
+		}
+		if = {
+			limit = { global_var:te_cm_capsite_weeks >= 5000 }
+			set_global_variable = { name = te_cm_capsite_check_done value = yes }
+			if = {
+				limit = { global_var:te_cm_capsite_lost = 0 }
+				debug_log = "TE_SELF_CHECK OK construction_capital_site_kept weeks=[GetGlobalVariable('te_cm_capsite_weeks').GetValue|0] lost=0 (every AI capital's Construction Site was still there a week after the pulse placed or kept it)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN construction_capital_site_kept weeks=[GetGlobalVariable('te_cm_capsite_weeks').GetValue|0] lost=[GetGlobalVariable('te_cm_capsite_lost').GetValue|0] first=[GetGlobalVariable('te_cm_capsite_first_lost').GetCountry.GetTagName] (a capital's Construction Site was gone a week after the pulse placed or kept it)"
+			}
+			remove_global_variable = te_cm_capsite_weeks
+			remove_global_variable = te_cm_capsite_lost
+			if = {
+				limit = { has_global_variable = te_cm_capsite_first_lost }
+				remove_global_variable = te_cm_capsite_first_lost
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = te_cm_capsite_state }
+		remove_variable = te_cm_capsite_state
+	}
+}
+
+# Country scope, the weekly pulse, after te_construction_market_ensure_site.
+te_cm_capital_site_selfcheck_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_capsite_check_done }
+			is_ai = yes
+			exists = capital
+		}
+		set_variable = { name = te_cm_capsite_state value = capital }
+	}
+}
+
 
 
 # Fixed Budget +/- buttons: change the weekly budget by $AMOUNT$ (negative to

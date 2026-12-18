@@ -1410,14 +1410,14 @@ te_demog_lx_causes_at = {
 				else = {
 					if = {
 						limit = { local_var:te_dg_lx_rb < 10 }
-						change_local_variable = { name = te_dg_lx_ce_inf add = { value = local_var:te_dg_lx_ft multiply = 1000 add = { value = local_var:te_dg_lx_mt multiply = 1000 } } }
+						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 1040 add = { value = local_var:te_dg_lx_mt multiply = 1040 } } }
 						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 50 } } }
-						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 78 } } }
+						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 20 add = { value = local_var:te_dg_lx_mt multiply = 26 } } }
 					}
 					else = {
-						change_local_variable = { name = te_dg_lx_ce_inf add = { value = local_var:te_dg_lx_ft multiply = 550 add = { value = local_var:te_dg_lx_mt multiply = 550 } } }
+						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 590 add = { value = local_var:te_dg_lx_mt multiply = 590 } } }
 						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 50 } } }
-						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 78 } } }
+						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 20 add = { value = local_var:te_dg_lx_mt multiply = 26 } } }
 					}
 				}
 			}
@@ -1426,16 +1426,16 @@ te_demog_lx_causes_at = {
 					limit = { local_var:te_dg_lx_rb < 25 }
 					if = {
 						limit = { local_var:te_dg_lx_rb < 20 }
-						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 750 add = { value = local_var:te_dg_lx_mt multiply = 750 } } }
-						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 180 } } }
-						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 78 } } }
+						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 830 add = { value = local_var:te_dg_lx_mt multiply = 830 } } }
+						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 120 } } }
+						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 20 add = { value = local_var:te_dg_lx_mt multiply = 26 } } }
 						change_local_variable = { name = te_dg_lx_ce_wf add = { value = local_var:te_dg_lx_ft multiply = 160 } }
 						change_local_variable = { name = te_dg_lx_ce_wm add = { value = local_var:te_dg_lx_mt multiply = 160 } }
 					}
 					else = {
-						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 750 add = { value = local_var:te_dg_lx_mt multiply = 750 } } }
-						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 180 } } }
-						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 120 add = { value = local_var:te_dg_lx_mt multiply = 156 } } }
+						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 880 add = { value = local_var:te_dg_lx_mt multiply = 880 } } }
+						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 120 } } }
+						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 52 } } }
 						change_local_variable = { name = te_dg_lx_ce_wf add = { value = local_var:te_dg_lx_ft multiply = 160 } }
 						change_local_variable = { name = te_dg_lx_ce_wm add = { value = local_var:te_dg_lx_mt multiply = 160 } }
 					}
@@ -1443,16 +1443,16 @@ te_demog_lx_causes_at = {
 				else = {
 					if = {
 						limit = { local_var:te_dg_lx_rb < 30 }
-						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 750 add = { value = local_var:te_dg_lx_mt multiply = 750 } } }
-						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 180 } } }
-						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 120 add = { value = local_var:te_dg_lx_mt multiply = 156 } } }
+						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 880 add = { value = local_var:te_dg_lx_mt multiply = 880 } } }
+						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 120 } } }
+						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 52 } } }
 						change_local_variable = { name = te_dg_lx_ce_wf add = { value = local_var:te_dg_lx_ft multiply = 160 } }
 						change_local_variable = { name = te_dg_lx_ce_wm add = { value = local_var:te_dg_lx_mt multiply = 160 } }
 					}
 					else = {
-						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 750 add = { value = local_var:te_dg_lx_mt multiply = 750 } } }
-						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 180 } } }
-						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 180 add = { value = local_var:te_dg_lx_mt multiply = 234 } } }
+						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 910 add = { value = local_var:te_dg_lx_mt multiply = 910 } } }
+						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 120 } } }
+						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 80 add = { value = local_var:te_dg_lx_mt multiply = 104 } } }
 						change_local_variable = { name = te_dg_lx_ce_wf add = { value = local_var:te_dg_lx_ft multiply = 160 } }
 						change_local_variable = { name = te_dg_lx_ce_wm add = { value = local_var:te_dg_lx_mt multiply = 160 } }
 					}
@@ -1466,16 +1466,16 @@ te_demog_lx_causes_at = {
 					limit = { local_var:te_dg_lx_rb < 45 }
 					if = {
 						limit = { local_var:te_dg_lx_rb < 40 }
-						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 750 add = { value = local_var:te_dg_lx_mt multiply = 750 } } }
-						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 180 } } }
-						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 180 add = { value = local_var:te_dg_lx_mt multiply = 234 } } }
+						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 910 add = { value = local_var:te_dg_lx_mt multiply = 910 } } }
+						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 120 } } }
+						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 80 add = { value = local_var:te_dg_lx_mt multiply = 104 } } }
 						change_local_variable = { name = te_dg_lx_ce_wf add = { value = local_var:te_dg_lx_ft multiply = 160 } }
 						change_local_variable = { name = te_dg_lx_ce_wm add = { value = local_var:te_dg_lx_mt multiply = 160 } }
 					}
 					else = {
-						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 750 add = { value = local_var:te_dg_lx_mt multiply = 750 } } }
-						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 60 add = { value = local_var:te_dg_lx_mt multiply = 180 } } }
-						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 320 add = { value = local_var:te_dg_lx_mt multiply = 416 } } }
+						change_local_variable = { name = te_dg_lx_ce_infa add = { value = local_var:te_dg_lx_ft multiply = 910 add = { value = local_var:te_dg_lx_mt multiply = 910 } } }
+						change_local_variable = { name = te_dg_lx_ce_ext add = { value = local_var:te_dg_lx_ft multiply = 40 add = { value = local_var:te_dg_lx_mt multiply = 120 } } }
+						change_local_variable = { name = te_dg_lx_ce_chr add = { value = local_var:te_dg_lx_ft multiply = 220 add = { value = local_var:te_dg_lx_mt multiply = 286 } } }
 						change_local_variable = { name = te_dg_lx_ce_wf add = { value = local_var:te_dg_lx_ft multiply = 160 } }
 						change_local_variable = { name = te_dg_lx_ce_wm add = { value = local_var:te_dg_lx_mt multiply = 160 } }
 					}
@@ -2158,8 +2158,6 @@ te_demog_lx_cause_deaths = {
 			value = local_var:te_dg_lx_ce_inf
 			add = { value = local_var:te_dg_lxa_uf0 multiply = 19000 add = { value = local_var:te_dg_lxa_um0 multiply = 21000 } }
 			add = { value = local_var:te_dg_lxa_uf1 multiply = 4200 add = { value = local_var:te_dg_lxa_um1 multiply = 4300 } }
-			add = { value = local_var:te_dg_lxa_uf2 multiply = 1000 add = { value = local_var:te_dg_lxa_um2 multiply = 1000 } }
-			add = { value = local_var:te_dg_lxa_uf3 multiply = 550 add = { value = local_var:te_dg_lxa_um3 multiply = 550 } }
 			add = { value = local_var:te_dg_lxa_uf14 multiply = 1500 add = { value = local_var:te_dg_lxa_um14 multiply = 1600 } }
 			add = { value = local_var:te_dg_lxa_uf15 multiply = 1500 add = { value = local_var:te_dg_lxa_um15 multiply = 1600 } }
 			add = { value = local_var:te_dg_lxa_uf16 multiply = 1500 add = { value = local_var:te_dg_lxa_um16 multiply = 1600 } }
@@ -2179,12 +2177,14 @@ te_demog_lx_cause_deaths = {
 			add = { value = local_var:te_dg_lxa_uf30 multiply = 2800 add = { value = local_var:te_dg_lxa_um30 multiply = 2900 } }
 			add = {
 				value = local_var:te_dg_lx_ce_infa
-				add = { value = local_var:te_dg_lxa_uf4 multiply = 750 add = { value = local_var:te_dg_lxa_um4 multiply = 750 } }
-				add = { value = local_var:te_dg_lxa_uf5 multiply = 750 add = { value = local_var:te_dg_lxa_um5 multiply = 750 } }
-				add = { value = local_var:te_dg_lxa_uf6 multiply = 750 add = { value = local_var:te_dg_lxa_um6 multiply = 750 } }
-				add = { value = local_var:te_dg_lxa_uf7 multiply = 750 add = { value = local_var:te_dg_lxa_um7 multiply = 750 } }
-				add = { value = local_var:te_dg_lxa_uf8 multiply = 750 add = { value = local_var:te_dg_lxa_um8 multiply = 750 } }
-				add = { value = local_var:te_dg_lxa_uf9 multiply = 750 add = { value = local_var:te_dg_lxa_um9 multiply = 750 } }
+				add = { value = local_var:te_dg_lxa_uf2 multiply = 1040 add = { value = local_var:te_dg_lxa_um2 multiply = 1040 } }
+				add = { value = local_var:te_dg_lxa_uf3 multiply = 590 add = { value = local_var:te_dg_lxa_um3 multiply = 590 } }
+				add = { value = local_var:te_dg_lxa_uf4 multiply = 830 add = { value = local_var:te_dg_lxa_um4 multiply = 830 } }
+				add = { value = local_var:te_dg_lxa_uf5 multiply = 880 add = { value = local_var:te_dg_lxa_um5 multiply = 880 } }
+				add = { value = local_var:te_dg_lxa_uf6 multiply = 880 add = { value = local_var:te_dg_lxa_um6 multiply = 880 } }
+				add = { value = local_var:te_dg_lxa_uf7 multiply = 910 add = { value = local_var:te_dg_lxa_um7 multiply = 910 } }
+				add = { value = local_var:te_dg_lxa_uf8 multiply = 910 add = { value = local_var:te_dg_lxa_um8 multiply = 910 } }
+				add = { value = local_var:te_dg_lxa_uf9 multiply = 910 add = { value = local_var:te_dg_lxa_um9 multiply = 910 } }
 				add = { value = local_var:te_dg_lxa_uf10 multiply = 900 add = { value = local_var:te_dg_lxa_um10 multiply = 950 } }
 				add = { value = local_var:te_dg_lxa_uf11 multiply = 900 add = { value = local_var:te_dg_lxa_um11 multiply = 950 } }
 				add = { value = local_var:te_dg_lxa_uf12 multiply = 900 add = { value = local_var:te_dg_lxa_um12 multiply = 950 } }
@@ -2203,12 +2203,12 @@ te_demog_lx_cause_deaths = {
 			add = { value = local_var:te_dg_lxa_uf1 multiply = 60 add = { value = local_var:te_dg_lxa_um1 multiply = 70 } }
 			add = { value = local_var:te_dg_lxa_uf2 multiply = 40 add = { value = local_var:te_dg_lxa_um2 multiply = 50 } }
 			add = { value = local_var:te_dg_lxa_uf3 multiply = 40 add = { value = local_var:te_dg_lxa_um3 multiply = 50 } }
-			add = { value = local_var:te_dg_lxa_uf4 multiply = 60 add = { value = local_var:te_dg_lxa_um4 multiply = 180 } }
-			add = { value = local_var:te_dg_lxa_uf5 multiply = 60 add = { value = local_var:te_dg_lxa_um5 multiply = 180 } }
-			add = { value = local_var:te_dg_lxa_uf6 multiply = 60 add = { value = local_var:te_dg_lxa_um6 multiply = 180 } }
-			add = { value = local_var:te_dg_lxa_uf7 multiply = 60 add = { value = local_var:te_dg_lxa_um7 multiply = 180 } }
-			add = { value = local_var:te_dg_lxa_uf8 multiply = 60 add = { value = local_var:te_dg_lxa_um8 multiply = 180 } }
-			add = { value = local_var:te_dg_lxa_uf9 multiply = 60 add = { value = local_var:te_dg_lxa_um9 multiply = 180 } }
+			add = { value = local_var:te_dg_lxa_uf4 multiply = 40 add = { value = local_var:te_dg_lxa_um4 multiply = 120 } }
+			add = { value = local_var:te_dg_lxa_uf5 multiply = 40 add = { value = local_var:te_dg_lxa_um5 multiply = 120 } }
+			add = { value = local_var:te_dg_lxa_uf6 multiply = 40 add = { value = local_var:te_dg_lxa_um6 multiply = 120 } }
+			add = { value = local_var:te_dg_lxa_uf7 multiply = 40 add = { value = local_var:te_dg_lxa_um7 multiply = 120 } }
+			add = { value = local_var:te_dg_lxa_uf8 multiply = 40 add = { value = local_var:te_dg_lxa_um8 multiply = 120 } }
+			add = { value = local_var:te_dg_lxa_uf9 multiply = 40 add = { value = local_var:te_dg_lxa_um9 multiply = 120 } }
 			add = { value = local_var:te_dg_lxa_uf10 multiply = 50 add = { value = local_var:te_dg_lxa_um10 multiply = 110 } }
 			add = { value = local_var:te_dg_lxa_uf11 multiply = 50 add = { value = local_var:te_dg_lxa_um11 multiply = 110 } }
 			add = { value = local_var:te_dg_lxa_uf12 multiply = 50 add = { value = local_var:te_dg_lxa_um12 multiply = 110 } }
@@ -2238,14 +2238,14 @@ te_demog_lx_cause_deaths = {
 		name = te_dg_ce_chr
 		value = {
 			value = local_var:te_dg_lx_ce_chr
-			add = { value = local_var:te_dg_lxa_uf2 multiply = 60 add = { value = local_var:te_dg_lxa_um2 multiply = 78 } }
-			add = { value = local_var:te_dg_lxa_uf3 multiply = 60 add = { value = local_var:te_dg_lxa_um3 multiply = 78 } }
-			add = { value = local_var:te_dg_lxa_uf4 multiply = 60 add = { value = local_var:te_dg_lxa_um4 multiply = 78 } }
-			add = { value = local_var:te_dg_lxa_uf5 multiply = 120 add = { value = local_var:te_dg_lxa_um5 multiply = 156 } }
-			add = { value = local_var:te_dg_lxa_uf6 multiply = 120 add = { value = local_var:te_dg_lxa_um6 multiply = 156 } }
-			add = { value = local_var:te_dg_lxa_uf7 multiply = 180 add = { value = local_var:te_dg_lxa_um7 multiply = 234 } }
-			add = { value = local_var:te_dg_lxa_uf8 multiply = 180 add = { value = local_var:te_dg_lxa_um8 multiply = 234 } }
-			add = { value = local_var:te_dg_lxa_uf9 multiply = 320 add = { value = local_var:te_dg_lxa_um9 multiply = 416 } }
+			add = { value = local_var:te_dg_lxa_uf2 multiply = 20 add = { value = local_var:te_dg_lxa_um2 multiply = 26 } }
+			add = { value = local_var:te_dg_lxa_uf3 multiply = 20 add = { value = local_var:te_dg_lxa_um3 multiply = 26 } }
+			add = { value = local_var:te_dg_lxa_uf4 multiply = 20 add = { value = local_var:te_dg_lxa_um4 multiply = 26 } }
+			add = { value = local_var:te_dg_lxa_uf5 multiply = 40 add = { value = local_var:te_dg_lxa_um5 multiply = 52 } }
+			add = { value = local_var:te_dg_lxa_uf6 multiply = 40 add = { value = local_var:te_dg_lxa_um6 multiply = 52 } }
+			add = { value = local_var:te_dg_lxa_uf7 multiply = 80 add = { value = local_var:te_dg_lxa_um7 multiply = 104 } }
+			add = { value = local_var:te_dg_lxa_uf8 multiply = 80 add = { value = local_var:te_dg_lxa_um8 multiply = 104 } }
+			add = { value = local_var:te_dg_lxa_uf9 multiply = 220 add = { value = local_var:te_dg_lxa_um9 multiply = 286 } }
 			add = { value = local_var:te_dg_lxa_uf10 multiply = 480 add = { value = local_var:te_dg_lxa_um10 multiply = 624 } }
 			add = { value = local_var:te_dg_lxa_uf11 multiply = 720 add = { value = local_var:te_dg_lxa_um11 multiply = 936 } }
 			add = { value = local_var:te_dg_lxa_uf12 multiply = 1100 add = { value = local_var:te_dg_lxa_um12 multiply = 1430 } }

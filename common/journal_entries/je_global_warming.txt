@@ -136,6 +136,8 @@
 	scripted_button = gw_remove_reforestation_button
 	scripted_button = gw_carbon_removal_button
 	scripted_button = gw_remove_carbon_removal_button
+	scripted_button = gw_capture_standard_button
+	scripted_button = gw_remove_capture_standard_button
 	scripted_button = gw_public_transit_button
 	scripted_button = gw_remove_public_transit_button
 	scripted_button = gw_fossil_fuel_divestment_button

@@ -12531,7 +12531,9 @@ sr_disp_cf_target_crews_at_cap = {
 #   sr_disp_win_row_<body>    sr_window_reach_<body>: 1 shown, 2 beyond our drive, 0 neither
 #   sr_disp_win_state_<body>  0 any month (no window, or a drive windows don't bind),
 #                             1 its window is open, 2 waiting, 3 waiting with propellant
-#                             depots (the premium to go now)
+#                             depots (the premium to go now); under Full Colonies with
+#                             By Hand dispatch never 3, as a fleet sent By Hand pays no
+#                             premium (sr_cf_build_by_hand; #2390)
 # and the table's counts.
 sr_disp_win_row_moon = { value = sr_window_reach_moon }
 sr_disp_win_state_moon = { value = 0 }
@@ -12541,6 +12543,7 @@ sr_disp_win_state_mars = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_mars } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_ceres = { value = sr_window_reach_ceres }
@@ -12549,6 +12552,7 @@ sr_disp_win_state_ceres = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_ceres } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_vesta = { value = sr_window_reach_vesta }
@@ -12557,6 +12561,7 @@ sr_disp_win_state_vesta = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_vesta } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_psyche = { value = sr_window_reach_psyche }
@@ -12565,6 +12570,7 @@ sr_disp_win_state_psyche = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_psyche } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_pallas = { value = sr_window_reach_pallas }
@@ -12573,6 +12579,7 @@ sr_disp_win_state_pallas = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_pallas } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_hygiea = { value = sr_window_reach_hygiea }
@@ -12581,6 +12588,7 @@ sr_disp_win_state_hygiea = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_hygiea } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_jupiter = { value = sr_window_reach_jupiter }
@@ -12589,6 +12597,7 @@ sr_disp_win_state_jupiter = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_jupiter } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_venus = { value = sr_window_reach_venus }
@@ -12597,6 +12606,7 @@ sr_disp_win_state_venus = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_venus } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_mercury = { value = sr_window_reach_mercury }
@@ -12607,6 +12617,7 @@ sr_disp_win_state_saturn = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_saturn } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_uranus = { value = sr_window_reach_uranus }
@@ -12615,6 +12626,7 @@ sr_disp_win_state_uranus = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_uranus } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_neptune = { value = sr_window_reach_neptune }
@@ -12623,6 +12635,7 @@ sr_disp_win_state_neptune = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_neptune } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_pluto = { value = sr_window_reach_pluto }
@@ -12631,6 +12644,7 @@ sr_disp_win_state_pluto = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_pluto } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_eris = { value = sr_window_reach_eris }
@@ -12639,6 +12653,7 @@ sr_disp_win_state_eris = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_eris } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_makemake = { value = sr_window_reach_makemake }
@@ -12647,6 +12662,7 @@ sr_disp_win_state_makemake = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_makemake } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_haumea = { value = sr_window_reach_haumea }
@@ -12655,6 +12671,7 @@ sr_disp_win_state_haumea = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_haumea } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_row_sedna = { value = sr_window_reach_sedna }
@@ -12663,6 +12680,7 @@ sr_disp_win_state_sedna = {
 	value = 2
 	if = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }
 	else_if = { limit = { has_global_variable = sr_window_is_open_sedna } value = 1 }
+	else_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }
 	else_if = { limit = { sr_launch_has_depots = yes } value = 3 }
 }
 sr_disp_win_shown = {
@@ -12712,6 +12730,11 @@ sr_disp_win_cached = {
 	value = 0
 	if = { limit = { has_global_variable = sr_window_cache_month } value = 1 }
 }
+
+# The panel's confederation lines (#2061; the Autonomy view's Free Colonies): 1
+# while the world's free colonies form one. Any scope.
+sr_disp_confed_moon = { value = 0 if = { limit = { has_global_variable = sr_confed_moon } value = 1 } }
+sr_disp_confed_mars = { value = 0 if = { limit = { has_global_variable = sr_confed_mars } value = 1 } }
 
 # Colony Fleets' hold line under Full Colonies: the leg to our target's
 # location from Earth, this month and at its best month, on our drive.
@@ -12891,6 +12914,10 @@ sr_disp_eb_now_glass = {
 	value = 0
 	if = { limit = { has_variable = sr_eb_now_glass } value = var:sr_eb_now_glass }
 }
+sr_disp_eb_now_antimatter = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_now_antimatter } value = var:sr_eb_now_antimatter }
+}
 sr_disp_eb_now_profit = {
 	value = 0
 	if = { limit = { has_variable = sr_eb_now_profit } value = var:sr_eb_now_profit }
@@ -12922,6 +12949,10 @@ sr_disp_eb_end_sulfur = {
 sr_disp_eb_end_glass = {
 	value = 0
 	if = { limit = { has_variable = sr_eb_end_glass } value = var:sr_eb_end_glass }
+}
+sr_disp_eb_end_antimatter = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_end_antimatter } value = var:sr_eb_end_antimatter }
 }
 sr_disp_eb_end_profit = {
 	value = 0

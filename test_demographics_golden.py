@@ -116,14 +116,30 @@ the bands under 15 and 65 and over. The farm cases hold no pension and allow chi
 ages and the 10-14s are in them: 0.78168 to 0.39345 and 0.78391 to 0.3961. rich_full's Old Age Pension at 65 with the
 children kept out ends the working ages where the bands did, so its 0.76255 moves in the fifth place only (0.76258).
 Those three numbers alone were rewritten; the model's cases hold no dependency ratio.
+
+The young adults' causes (#2281, 2026-12-17) change all five census and model cases on purpose: the base schedules at
+5-44 move deaths from chronic illness and from accidents and violence to infection, and medicine's second reach starts
+at 5 (YOUNG_ADULTS_DIGESTS). The farm cases, with no medicine, take the few more deaths the Britain 1836 fit leaves
+there (model_farm's life expectancy 32.63 to 32.52, its births after sixty years -1.7%); the rich ones lose young
+deaths (model_rich 69.90 to 71.43). Infant deaths per 1,000 stay as they were. The five were re-recorded on this tree
+(TE_RECORD_GOLDEN_CASES); the lines' two cases are as they were.
+
+Contraception's spread (#2272, 2026-12-17): the census reads a drifted te_dg_contra in place of the technologies' line,
+in the means and in the practices' erosion (te_demog_means, te_demog_pr_erosion_contraception), and the seed and the
+step set it (te_demog_medicine_at_target, te_demog_medicine_drift; CONTRACEPTION_DIGESTS, CONTRACEPTION_VARS). Every
+case seeds at the target and steps once with the same technologies, so te_dg_contra is the target and no number
+changes.
+
+Medicine through a reseed (#2282, 2026-12-18): te_demog_medicine_at_target sets access and each treatment only where
+the state holds none (MEDICINE_RESEED_DIGESTS). Every case seeds a state with none, so no number changes.
+
 Pollution, miners and the shown life expectancy (#2273, owner 2026-12-18) change the two Full cases on purpose, and
 only their te_dg_e0, _e0f, _e0m, _e65 and _imr: under Full the step runs the life table a second time at the scaled
 rates (te_demog_life_table_realized), so the panel's figures count the deaths added on top (farm_full_on_top's dz 0.2
-takes e0 from 32.64 to 27.39; rich_full's 0.05 from 69.98 to 69.12). The model's table keeps the NRR and the old-age
+takes e0 from 32.53 to 27.29; rich_full's 0.05 from 71.50 to 70.69). The model's table keeps the NRR and the old-age
 threshold, so no ring, birth or death moves. Both were re-recorded on this tree (TE_RECORD_GOLDEN_CASES). The census
 also absorbs a pop's workplace mortality lines (te_demog_pop_workplace_deaths, which te_demog_pop_death_mult now adds
-in place of its own copy of the reads; ISSUE_2273_DIGESTS); the walk the interpreter can't run is where that shows.
-"""
+in place of its own copy of the reads; ISSUE_2273_DIGESTS); the walk the interpreter can't run is where that shows."""
 
 import functools
 import hashlib
@@ -408,7 +424,26 @@ MORTALITY_2234_DIGESTS = {
     ("generated_values", "te_demog_f_infection_medicine_target"):
         "35b7ea6c83125aaea520a0e18a1f5f7f04abaa689518343fe9595db29c97aceb",
 }
+# The young adults' causes (#2281; the docstring): the life table's second medicine factor starts at 5
+YOUNG_ADULTS_DIGESTS = {
+    ("generated_effects", "te_demog_enter_group"): "d444aba74d6917b499acd2e209ec628a936388ee61bf659fb004374a37f791cd",
+}
 PUBLIC_HEALTH_VARS = {"te_dg_ph"}
+# Contraception's spread (#2272; the docstring)
+CONTRACEPTION_DIGESTS = {
+    ("generated_effects", "te_demog_medicine_at_target"):
+        "063f765ce0ab2d364d3c214b67e4d51ebc5ca344a6f14bcef3587b64c67b4442",
+    ("generated_effects", "te_demog_medicine_drift"): "f2783071e31023167badc8636261ec637c91d6955f1ba1a6a7e55761d7b78219",
+    ("generated_values", "te_demog_means"): "4633f8e1627095c4edf5c5952ac43e83d7202211b36e05b912acb0cdadc9eed1",
+    ("generated_values", "te_demog_pr_erosion_contraception"):
+        "2f3cc576084ca83f8de2df0adaae590c2081a4c68942488724528944c2faff1b",
+}
+CONTRACEPTION_VARS = {"te_dg_contra"}
+# Medicine through a reseed (#2282; the docstring)
+MEDICINE_RESEED_DIGESTS = {
+    ("generated_effects", "te_demog_medicine_at_target"):
+        "b324a2667567009a9d75059379a7265eb153aceae5121a1518201b31198a7d4f",
+}
 REACH_VARS = {"te_dg_in_reach"}
 
 
@@ -576,7 +611,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
             recorded = {_ring300(name) for name in rec["vars"]}
             self.assertEqual(set(now["vars"]) - recorded - NEW_VARS - STEP3_VARS - STEP4_NEW_VARS - PHASE3_VARS
                              - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS - PUBLIC_HEALTH_VARS
-                             - REACH_VARS,
+                             - REACH_VARS - CONTRACEPTION_VARS,
                              set(), case)
             self.assertEqual(set(now["modifiers"]) - set(rec["modifiers"]) - NEW_MODIFIERS, set(), case)
 
@@ -622,6 +657,9 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 want = CLASS_PAIR_DIGESTS.get((key, name), want)
                 want = SPACERS_DIGESTS.get((key, name), want)
                 want = MORTALITY_2234_DIGESTS.get((key, name), want)
+                want = YOUNG_ADULTS_DIGESTS.get((key, name), want)
+                want = CONTRACEPTION_DIGESTS.get((key, name), want)
+                want = MEDICINE_RESEED_DIGESTS.get((key, name), want)
                 want = ISSUE_2273_DIGESTS.get((key, name), want)
                 self.assertEqual(self.now["blocks"][key][name], want, f"{key}: {name} changed")
 

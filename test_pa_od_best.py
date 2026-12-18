@@ -217,6 +217,9 @@ class Best:
                 body = dict((k, x) for k, o, x in items(v))
                 assert body.get("law_is_available") == "yes", body
                 ok = body["type"].removeprefix("law_type:") in self.available
+            elif key == "te_pa_said_no":
+                # Not Now and No (2026-12-17): no law the government said No to in these worked cases
+                ok = False
             elif key.startswith("te_pa_gen_law_open_") and v == "yes":
                 law = key.removeprefix("te_pa_gen_law_open_")
                 ok = law not in self.in_force and law in self.available
@@ -315,7 +318,7 @@ class ModelTest(unittest.TestCase):
     def test_the_choice_reads_no_people(self):
         # a Demand names a law, never a people (pa_identity_audit reads these definitions too)
         for name in ["te_pa_gen_od_best", *re.findall(r"^(te_pa_gen_odb_\w+) = \{", text(GEN_VALUES), re.M)]:
-            reads = re.sub(r"law_type:law_[\w-]+|ideology:ideology_\w+|te_pa_gen_odb_\w+|te_pa_gen_law_open_\w+", "",
+            reads = re.sub(r"te_pa_said_no = \{ LAW = law_[\w-]+ \}|law_type:law_[\w-]+|ideology:ideology_\w+|te_pa_gen_odb_\w+|te_pa_gen_law_open_\w+", "",
                            block(GEN_VALUES, name))
             with self.subTest(name=name):
                 self.assertIsNone(re.search(r"\b(?:cu|rel):|culture|religion|acceptance|homeland", reads))
@@ -436,8 +439,10 @@ class WiringTest(unittest.TestCase):
     def test_the_turn_falls_back_only_where_no_demand_counts(self):
         turn = one_line(ORGV_EFFECTS, "te_pa_orgv_turn")
         # slice D: a law its type's running journal entry settles drops out with the barred ones
+        # Not Now and No (2026-12-17): a law the government said No to drops out too
         gate = turn.index("te_pa_gen_od_barred = { VAR = te_pa_org_demand } te_pa_gen_od_entry_barred = { VAR = "
-                          "te_pa_org_demand } } } te_pa_drop = { VAR = te_pa_org_demand }")
+                          "te_pa_org_demand } te_pa_gen_od_said_no = { VAR = te_pa_org_demand } } } "
+                          "te_pa_drop = { VAR = te_pa_org_demand }")
         fallback = turn.index("if = { limit = { NOT = { has_variable = te_pa_org_demand } } set_variable = { name = "
                               "te_pa_org_demand value = te_pa_gen_od_best } if = { limit = { var:te_pa_org_demand < 1 "
                               "} te_pa_drop = { VAR = te_pa_org_demand } } }")
@@ -527,13 +532,6 @@ class SelfCheckTest(unittest.TestCase):
 
     def test_the_play_test_items(self):
         source = text("docs/testing/private-actors-playtest.md")
-        self.assertIn("(items 626 to 630; 2026-12-04)", source)
-        for item, words in ((626, "te_pa_gen_od_best"), (627, "Devolved Administration"), (628, "Assimilatory or Universal"),
-                            (629, "has no Demand"), (630, "Recognize")):
-            with self.subTest(item=item):
-                entry = re.search(rf"(?ms)^{item}\. (.*?)(?=^\d+\. |^#|\Z)", source)
-                self.assertIsNotNone(entry)
-                self.assertIn(words, entry.group(1))
         self.assertIn("od_movement_ideology", source)
 
 

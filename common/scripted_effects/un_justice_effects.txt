@@ -33,8 +33,8 @@
 # otherwise):
 #   27  the holder obeyed the World Court and ceded the state
 #       (un_ledger_actor_entry_on, SUBJECT = the state)
-#   28  the holder defied the World Court (un_ledger_actor_entry_on,
-#       SUBJECT = the claimant)
+#   28  the holder defied the World Court, or its overlord forbade the
+#       cession (un_ledger_actor_entry_on, SUBJECT = the claimant)
 #   29  allocated to justice, not booked
 # The resolutions themselves book REASON 1 (carried) or 2 (the vetoed form) as
 # every resolution does.
@@ -58,7 +58,8 @@
 #                            case falls below un_credentials_restore_case
 #   un_court_defied_claimant, un_court_defied_region (timed, ten years; on the
 #                            holder): we defied the court in that claimant's
-#                            case over that state region. One case at a time:
+#                            case over that state region, or our overlord
+#                            forbade the cession. One case at a time:
 #                            a second defiance replaces the first
 #   un_court_barred_region   (timed, twenty years; on the claimant): the court
 #                            found against our claim on that state region. One
@@ -79,7 +80,7 @@
 # un_res_court_region (the state's region, which outlives a state that merges
 # away) when it is tabled; un_res_court_odds_ruled, un_res_court_verdict (1 for
 # the claimant, 2 for the holder, 3 moot) and un_res_court_response (1 obeyed,
-# 2 defied) when the court rules.
+# 2 defied, 3 forbidden by the holder's overlord) when the court rules.
 # Globals, for loc that cannot read a container (the vote events, the court's
 # events): un_court_tabled_odds and un_court_tabled_state, written at tabling,
 # and un_court_ruled_odds, written at the ruling. One referral is before the
@@ -251,24 +252,21 @@ un_court_notify_parties = {
 # binding decision complied with, and the UN's credibility grows with its
 # weight. The court's compliance founds the International Court of Justice if
 # nothing has yet (as un_events.8 does). The ruling is moot, and nothing is
-# booked, if the transfer can no longer happen: the holder no longer holds the
-# state, it has since become the holder's capital, or the claimant is gone.
-# The verdict then reads moot (3), and the claimant, if it exists, hears so.
-# Scope: the holder (un_court.2's ROOT); expects scope:un_crt_claimant,
-# scope:un_crt_state, scope:un_crt_region and scope:un_resolution
+# booked, if the transfer can no longer happen (un_court_cession_can_proceed):
+# the holder no longer holds the state, it has since become the holder's
+# capital, or the claimant is gone. The verdict then reads moot (3), and the
+# claimant, if it exists, hears so. Reads scope:un_crt_holder, never ROOT:
+# un_court.4 runs it on the holder from its overlord's event (#2357).
+# Scope: the holder (un_court.2's ROOT; scope:un_crt_holder in un_court.4);
+# expects scope:un_crt_claimant, scope:un_crt_holder, scope:un_crt_state,
+# scope:un_crt_region and scope:un_resolution
 un_court_comply = {
 	if = {
-		limit = {
-			exists = scope:un_crt_claimant
-			scope:un_crt_state ?= {
-				owner = ROOT
-				is_capital = no
-			}
-		}
+		limit = { un_court_cession_can_proceed = yes }
 		custom_tooltip = un_ledger_tt_credibility_up_1_5
 		un_ledger_actor_entry_on = { PILLAR = credibility POINTS = 1.5 REASON = 27 SUBJECT = scope:un_crt_state }
 		# As a state transfer treaty (#1457), or directly where none can be made.
-		te_cede_state_by_treaty = { STATE = scope:un_crt_state GIVER = ROOT TAKER = scope:un_crt_claimant }
+		te_cede_state_by_treaty = { STATE = scope:un_crt_state GIVER = scope:un_crt_holder TAKER = scope:un_crt_claimant }
 		custom_tooltip = {
 			text = un_standing_complied_tt
 			un_standing_gain = { AMOUNT = un_standing_compliance_gain REASON = 5 }
@@ -294,14 +292,14 @@ un_court_comply = {
 	}
 }
 
-# The holder defies the court: a defiance record, International Court
-# Defied, a standing loss as for any binding decision defied, and a
-# credibility debit weighted by its power. For ten years the claimant may
-# move for a military mandate over the region against it without the case of
-# 60 (un_court_defiance_opens_mandate).
-# Scope: the holder (un_court.2's ROOT); expects scope:un_crt_claimant,
-# scope:un_crt_state, scope:un_crt_region and scope:un_resolution
-un_court_defy = {
+# What defying the court costs the country that defies it: International
+# Court Defied, a credibility debit weighted by its power, a defiance record,
+# a standing loss as for any binding decision defied, and relations with the
+# claimant. The holder pays it when it defies (un_court_defy), its overlord
+# when it forbids a cession the holder agreed to (un_court.4's option B).
+# The standing loss and the dossier are no-ops for a country outside the UN.
+# Scope: the country that defies; expects scope:un_crt_claimant
+un_court_defiance_price = {
 	add_modifier = {
 		name = un_court_defiance_modifier
 		days = normal_modifier_time
@@ -317,6 +315,24 @@ un_court_defy = {
 	}
 	if = {
 		limit = { exists = scope:un_crt_claimant }
+		change_relations = { country = scope:un_crt_claimant value = un_court_relations_defied }
+	}
+	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+}
+
+# The holder defies the court: the price of defiance (un_court_defiance_price)
+# and, for ten years, the record that lets the claimant move for a military
+# mandate over the region against it without the case of 60
+# (un_court_defiance_opens_mandate reads it on the state's owner; un_court.4's
+# option B writes the same two variables on the holder when its overlord
+# forbids a cession).
+# Scope: the holder (un_court.2's ROOT); expects scope:un_crt_claimant,
+# scope:un_crt_state, scope:un_crt_region and scope:un_resolution
+un_court_defy = {
+	un_court_defiance_price = yes
+	if = {
+		limit = { exists = scope:un_crt_claimant }
 		custom_tooltip = {
 			text = un_court_defied_mandate_tt
 			set_variable = {
@@ -330,10 +346,7 @@ un_court_defy = {
 				days = un_court_defiance_days
 			}
 		}
-		change_relations = { country = scope:un_crt_claimant value = un_court_relations_defied }
 	}
-	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
-	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 	hidden_effect = {
 		scope:un_resolution ?= { set_variable = { name = un_res_court_response value = 2 } }
 		scope:un_crt_claimant ?= { trigger_event = { id = un_court.3 } }

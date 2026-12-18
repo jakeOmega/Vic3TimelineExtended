@@ -91,6 +91,38 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "de": "LGBTQ+-Personen genießen grundlegenden Rechtsschutz, etwa die Entkriminalisierung gleichgeschlechtlicher Beziehungen. Der [concept_lgbtq_rights_movement]-Schutz kann jedoch begrenzt sein und wird nicht immer vollständig durchgesetzt."
  },
+ "law_capture_standard_1": {
+  "en": "Capture Standard I",
+  "de": "Abscheidungsstandard I"
+ },
+ "law_capture_standard_1_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Partial Carbon Capture.",
+  "de": "Jede infrage kommende kohle- oder ölverbrennende Quelle muss mindestens die Partielle CO2-Abscheidung betreiben."
+ },
+ "law_capture_standard_2": {
+  "en": "Capture Standard II",
+  "de": "Abscheidungsstandard II"
+ },
+ "law_capture_standard_2_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Carbon Capture and Storage.",
+  "de": "Jede infrage kommende kohle- oder ölverbrennende Quelle muss mindestens die CO2-Abscheidung und -Speicherung betreiben."
+ },
+ "law_capture_standard_3": {
+  "en": "Capture Standard III",
+  "de": "Abscheidungsstandard III"
+ },
+ "law_capture_standard_3_desc": {
+  "en": "Every eligible coal- or oil-burning source must run Advanced Carbon Capture.",
+  "de": "Jede infrage kommende kohle- oder ölverbrennende Quelle muss die Fortgeschrittene CO2-Abscheidung betreiben."
+ },
+ "law_capture_standard_none": {
+  "en": "No Capture Standard",
+  "de": "Kein Abscheidungsstandard"
+ },
+ "law_capture_standard_none_desc": {
+  "en": "Owners decide for themselves whether their furnaces and boilers capture any of the carbon they burn.",
+  "de": "Die Eigentümer entscheiden selbst, ob ihre Öfen und Kessel etwas von dem Kohlenstoff abscheiden, den sie verbrennen."
+ },
  "law_central_bank_independence": {
   "en": "Central Bank Independence",
   "de": "Unabhängigkeit der Zentralbank"
@@ -176,8 +208,8 @@
   "de": "Creative Commons"
  },
  "law_creative_commons_desc": {
-  "en": "Intellectual property protection is based on a Creative Commons philosophy, which encourages sharing and collaboration. Creators can choose from various licenses to determine how their works may be used, adapted, or redistributed by others.",
-  "de": "Der Schutz geistigen Eigentums beruht auf der Philosophie von Creative Commons, die Teilen und Zusammenarbeit fördert. Urheber können aus verschiedenen Lizenzen wählen, um festzulegen, wie ihre Werke von anderen genutzt, bearbeitet oder weiterverbreitet werden dürfen."
+  "en": "Copyright is short and full of exceptions, and the works the state pays for, from textbooks to broadcasts, are released for anyone to share and adapt. Patents are granted and enforced as usual.",
+  "de": "Das Urheberrecht ist kurz und voller Ausnahmen, und die vom Staat bezahlten Werke, von Schulbüchern bis zu Sendungen, werden zum Teilen und Bearbeiten für alle freigegeben. Patente werden wie üblich erteilt und durchgesetzt."
  },
  "law_decentralized_cryptocurrency": {
   "en": "Decentralized Cryptocurrency",
@@ -768,12 +800,12 @@
   "de": "Der Staat hat keine Politik zur Steuerung globaler digitaler Netzwerke."
  },
  "law_no_ip_protection": {
-  "en": "No IP Protection",
-  "de": "Kein Schutz geistigen Eigentums"
+  "en": "Minimal IP Protection",
+  "de": "Minimaler Schutz geistigen Eigentums"
  },
  "law_no_ip_protection_desc": {
-  "en": "Intellectual property is not recognized or protected, allowing for open creation, distribution, and use of inventions, artistic works, and other forms of intellectual property without legal consequences or restrictions.",
-  "de": "Geistiges Eigentum wird weder anerkannt noch geschützt, sodass Erfindungen, künstlerische Werke und andere Formen geistigen Eigentums frei geschaffen, verbreitet und genutzt werden können, ohne rechtliche Folgen oder Beschränkungen."
+  "en": "Patents, copyrights and trademarks are weak or absent. Terms are short, registration is costly and the courts seldom act on infringement, so what one firm invents or publishes, its rivals copy freely.",
+  "de": "Patente, Urheberrechte und Marken sind schwach oder fehlen. Die Fristen sind kurz, die Anmeldung ist teuer, und die Gerichte gehen selten gegen Verstöße vor, sodass Rivalen frei kopieren, was ein Unternehmen erfindet oder veröffentlicht."
  },
  "law_no_ministry_of_commerce": {
   "en": "No Ministry of Commerce",
@@ -932,8 +964,8 @@
   "de": "Open-Source-Innovation"
  },
  "law_open_source_innovation_desc": {
-  "en": "Intellectual property protection is geared towards fostering innovation and collaboration, with a focus on open-source [Concept('concept_power_bloc_principle', 'principles')]. Creators are encouraged to share their work, while still retaining certain rights and receiving recognition for their contributions.",
-  "de": "Der Schutz geistigen Eigentums ist darauf ausgerichtet, Innovation und Zusammenarbeit zu fördern, mit Schwerpunkt auf Open-Source-[Concept('concept_power_bloc_principle', 'Prinzipien')]. Urheber werden ermutigt, ihre Arbeit zu teilen, behalten dabei aber bestimmte Rechte und erhalten Anerkennung für ihre Beiträge."
+  "en": "Patents are narrow and easily licensed. The state can compel a holder to license a medicine or a machine, software cannot be patented, and the research it funds is published openly. Copyright is protected as usual.",
+  "de": "Patente sind eng gefasst und leicht lizenzierbar. Der Staat kann einen Inhaber zwingen, ein Medikament oder eine Maschine zu lizenzieren, Software kann nicht patentiert werden, und die von ihm finanzierte Forschung wird offen veröffentlicht. Das Urheberrecht wird wie üblich geschützt."
  },
  "law_open_weights": {
   "en": "Open Weights",
@@ -1386,6 +1418,14 @@
  "lawgroup_bodily_autonomy_desc": {
   "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
   "de": "Wie weit Menschen verändern dürfen, wie ihr Körper aussieht, von Haut und Geschlechtsmerkmalen bis zu Fell und Schwänzen. Am äußersten Ende steht die Frage, ob eine Veränderung an Kinder weitergegeben werden darf, die dann als Bürger in einem eigenen Körper geboren werden. Was ein Körper leisten kann, ist eine eigene Frage, für die Gesetze zur [Concept('concept_human_augmentation_system','Menschlichen Augmentierung')]."
+ },
+ "lawgroup_capture_standard": {
+  "en": "Capture Standard",
+  "de": "Abscheidungsstandard"
+ },
+ "lawgroup_capture_standard_desc": {
+  "en": "How much of their carbon the country's coal- and oil-burning sources must capture. Set from the Mitigation Policies of the Global Warming journal entry.",
+  "de": "Wie viel ihres Kohlenstoffs die kohle- und ölverbrennenden Quellen des Landes abscheiden müssen. Festgelegt über die Minderungsmaßnahmen im Journaleintrag Globale Erwärmung."
  },
  "lawgroup_criminal_justice": {
   "en": "Criminal Justice",

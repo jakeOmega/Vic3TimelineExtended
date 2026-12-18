@@ -91,6 +91,38 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "ru": "Лица ЛГБТК+ имеют базовую правовую защиту, например декриминализацию однополых отношений. Однако защита [Concept('concept_lgbtq_rights_movement','ЛГБТК+')] может быть ограничена по объёму и соблюдаться не полностью."
  },
+ "law_capture_standard_1": {
+  "en": "Capture Standard I",
+  "ru": "Норматив улавливания I"
+ },
+ "law_capture_standard_1_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Partial Carbon Capture.",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен использовать как минимум частичное улавливание углерода."
+ },
+ "law_capture_standard_2": {
+  "en": "Capture Standard II",
+  "ru": "Норматив улавливания II"
+ },
+ "law_capture_standard_2_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Carbon Capture and Storage.",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен использовать как минимум «Улавливание и хранение углерода»."
+ },
+ "law_capture_standard_3": {
+  "en": "Capture Standard III",
+  "ru": "Норматив улавливания III"
+ },
+ "law_capture_standard_3_desc": {
+  "en": "Every eligible coal- or oil-burning source must run Advanced Carbon Capture.",
+  "ru": "Каждый подходящий источник, сжигающий уголь или нефть, должен использовать «Усовершенствованное улавливание углерода»."
+ },
+ "law_capture_standard_none": {
+  "en": "No Capture Standard",
+  "ru": "Нет норматива улавливания"
+ },
+ "law_capture_standard_none_desc": {
+  "en": "Owners decide for themselves whether their furnaces and boilers capture any of the carbon they burn.",
+  "ru": "Владельцы сами решают, улавливают ли их печи и котлы хоть сколько-нибудь углерода, который они сжигают."
+ },
  "law_central_bank_independence": {
   "en": "Central Bank Independence",
   "ru": "Независимость центрального банка"
@@ -176,8 +208,8 @@
   "ru": "Creative Commons"
  },
  "law_creative_commons_desc": {
-  "en": "Intellectual property protection is based on a Creative Commons philosophy, which encourages sharing and collaboration. Creators can choose from various licenses to determine how their works may be used, adapted, or redistributed by others.",
-  "ru": "Защита интеллектуальной собственности основана на философии Creative Commons, поощряющей обмен и сотрудничество. Авторы могут выбирать различные лицензии, определяющие, как другие могут использовать, адаптировать и распространять их работы."
+  "en": "Copyright is short and full of exceptions, and the works the state pays for, from textbooks to broadcasts, are released for anyone to share and adapt. Patents are granted and enforced as usual.",
+  "ru": "Авторское право коротко и полно исключений, а произведения, которые оплачивает государство, от учебников до передач, выпускаются так, чтобы каждый мог ими делиться и адаптировать их. Патенты выдаются и защищаются как обычно."
  },
  "law_decentralized_cryptocurrency": {
   "en": "Decentralized Cryptocurrency",
@@ -768,12 +800,12 @@
   "ru": "У государства нет политики в отношении управления глобальными цифровыми сетями."
  },
  "law_no_ip_protection": {
-  "en": "No IP Protection",
-  "ru": "Без защиты интеллектуальной собственности"
+  "en": "Minimal IP Protection",
+  "ru": "Минимальная защита интеллектуальной собственности"
  },
  "law_no_ip_protection_desc": {
-  "en": "Intellectual property is not recognized or protected, allowing for open creation, distribution, and use of inventions, artistic works, and other forms of intellectual property without legal consequences or restrictions.",
-  "ru": "Интеллектуальная собственность не признаётся и не защищается, что позволяет свободно создавать, распространять и использовать изобретения, произведения искусства и другие формы интеллектуальной собственности без правовых последствий и ограничений."
+  "en": "Patents, copyrights and trademarks are weak or absent. Terms are short, registration is costly and the courts seldom act on infringement, so what one firm invents or publishes, its rivals copy freely.",
+  "ru": "Патенты, авторские права и товарные знаки слабы или отсутствуют. Сроки коротки, регистрация дорога, а суды редко принимают меры против нарушений, поэтому то, что одна компания изобретает или публикует, соперники свободно копируют."
  },
  "law_no_ministry_of_commerce": {
   "en": "No Ministry of Commerce",
@@ -932,8 +964,8 @@
   "ru": "Инновации с открытым кодом"
  },
  "law_open_source_innovation_desc": {
-  "en": "Intellectual property protection is geared towards fostering innovation and collaboration, with a focus on open-source [Concept('concept_power_bloc_principle', 'principles')]. Creators are encouraged to share their work, while still retaining certain rights and receiving recognition for their contributions.",
-  "ru": "Защита интеллектуальной собственности направлена на поощрение инноваций и сотрудничества, с упором на [Concept('concept_power_bloc_principle','принципы')] открытого исходного кода. Авторов поощряют делиться своей работой, сохраняя при этом некоторые права и получая признание за вклад."
+  "en": "Patents are narrow and easily licensed. The state can compel a holder to license a medicine or a machine, software cannot be patented, and the research it funds is published openly. Copyright is protected as usual.",
+  "ru": "Патенты узки и легко лицензируются. Государство может принудить владельца лицензировать лекарство или машину, программы патентовать нельзя, а исследования, которые оно финансирует, публикуются открыто. Авторское право защищается как обычно."
  },
  "law_open_weights": {
   "en": "Open Weights",
@@ -1386,6 +1418,14 @@
  "lawgroup_bodily_autonomy_desc": {
   "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
   "ru": "Насколько люди могут менять внешний вид своего тела, от кожи и половых признаков до меха и хвостов. В пределе встаёт вопрос, можно ли передавать изменение детям, которые затем рождаются гражданами с собственным телом. Что тело способно делать, является отдельным вопросом, для законов об [Concept('concept_human_augmentation_system','аугментации человека')]."
+ },
+ "lawgroup_capture_standard": {
+  "en": "Capture Standard",
+  "ru": "Норматив улавливания"
+ },
+ "lawgroup_capture_standard_desc": {
+  "en": "How much of their carbon the country's coal- and oil-burning sources must capture. Set from the Mitigation Policies of the Global Warming journal entry.",
+  "ru": "Какую долю своего углерода должны улавливать угольные и нефтяные источники страны. Устанавливается в разделе «Меры смягчения» записи журнала «Глобальное потепление»."
  },
  "lawgroup_criminal_justice": {
   "en": "Criminal Justice",

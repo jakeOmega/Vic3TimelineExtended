@@ -4,7 +4,7 @@
 # common/scripted_effects/sr_fleet_effects.txt; country scope unless said.
 
 # ===== Slot dispatchers =====
-# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, found_pick, cf_draw, cf_load, cf_new_store, cf_unstore, cf_migrate, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, ai_threat, ai_guard, fc_slot, disband:
+# sr_fl_<DO>_at = { N = <n> }, DO one of clear, month, arrive, note, new_at_earth, take_marines, go, cf_land, cf_note, ai_cf_orders, cf_debug_land, bt_cf_loss, cf_caught, land, fill, debug_strength, debug_land, ai_home, gather, apply_losses, toggle_destroy, ai_recall, debug_drive, ai_assault, debug_icpt, icpt_repoint, reserve_in, set_pick, set_posture, set_target, xfer_open, xfer_step, transfer, land_pick, embark_pick, found_pick, cf_draw, cf_load, cf_new_store, cf_unstore, cf_migrate, ld_open_land, ld_open_embark, ld_step, migrate_ticks, bt_setup, bt_target, bt_battery, bt_ready, bt_ai, bt_snap, bt_count, bt_apply, bt_left, bt_end, retreat, set_stance, cycle_stance, toggle_pursue, toggle_slow, ai_threat, ai_guard, fc_slot, disband:
 # every slot; the scripted GUIs' slot (scope:op); local_var:sr_fl_n's.
 sr_fl_each_slot = {
 	sr_fl_$DO$_at = { N = 1 }
@@ -114,6 +114,7 @@ sr_fl_clear_at = {
 	if = { limit = { has_variable = sr_fl_$N$_icpt } remove_variable = sr_fl_$N$_icpt }
 	if = { limit = { has_variable = sr_fl_$N$_stance } remove_variable = sr_fl_$N$_stance }
 	if = { limit = { has_variable = sr_fl_$N$_pursue } remove_variable = sr_fl_$N$_pursue }
+	if = { limit = { has_variable = sr_fl_$N$_slow } remove_variable = sr_fl_$N$_slow }
 	if = { limit = { has_variable = sr_fl_$N$_colony_strength } remove_variable = sr_fl_$N$_colony_strength }
 	if = { limit = { has_variable = sr_fl_$N$_colony_site } remove_variable = sr_fl_$N$_colony_site }
 	if = { limit = { has_variable = sr_fl_$N$_cf_wait } remove_variable = sr_fl_$N$_cf_wait }
@@ -5459,163 +5460,163 @@ sr_fl_check_target_at = {
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 1 }
-		sr_cb_check_target = { N = $N$ KEY = valles_marineris }
+		sr_cb_check_target = { N = $N$ KEY = valles_marineris LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 2 }
-		sr_cb_check_target = { N = $N$ KEY = olympus_mons }
+		sr_cb_check_target = { N = $N$ KEY = olympus_mons LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 3 }
-		sr_cb_check_target = { N = $N$ KEY = hellas_planitia }
+		sr_cb_check_target = { N = $N$ KEY = hellas_planitia LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 4 }
-		sr_cb_check_target = { N = $N$ KEY = utopia_planitia }
+		sr_cb_check_target = { N = $N$ KEY = utopia_planitia LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 5 }
-		sr_cb_check_target = { N = $N$ KEY = arcadia_planitia }
+		sr_cb_check_target = { N = $N$ KEY = arcadia_planitia LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 6 }
-		sr_cb_check_target = { N = $N$ KEY = ceres }
+		sr_cb_check_target = { N = $N$ KEY = ceres LOC = 4 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 7 }
-		sr_cb_check_target = { N = $N$ KEY = vesta }
+		sr_cb_check_target = { N = $N$ KEY = vesta LOC = 10 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 8 }
-		sr_cb_check_target = { N = $N$ KEY = psyche }
+		sr_cb_check_target = { N = $N$ KEY = psyche LOC = 11 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 9 }
-		sr_cb_check_target = { N = $N$ KEY = pallas }
+		sr_cb_check_target = { N = $N$ KEY = pallas LOC = 12 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 10 }
-		sr_cb_check_target = { N = $N$ KEY = hygiea }
+		sr_cb_check_target = { N = $N$ KEY = hygiea LOC = 13 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 11 }
-		sr_cb_check_target = { N = $N$ KEY = io }
+		sr_cb_check_target = { N = $N$ KEY = io LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 12 }
-		sr_cb_check_target = { N = $N$ KEY = europa }
+		sr_cb_check_target = { N = $N$ KEY = europa LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 13 }
-		sr_cb_check_target = { N = $N$ KEY = ganymede }
+		sr_cb_check_target = { N = $N$ KEY = ganymede LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 14 }
-		sr_cb_check_target = { N = $N$ KEY = callisto }
+		sr_cb_check_target = { N = $N$ KEY = callisto LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 15 }
-		sr_cb_check_target = { N = $N$ KEY = himalia }
+		sr_cb_check_target = { N = $N$ KEY = himalia LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 16 }
-		sr_cb_check_target = { N = $N$ KEY = amalthea }
+		sr_cb_check_target = { N = $N$ KEY = amalthea LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 17 }
-		sr_cb_check_target = { N = $N$ KEY = venus }
+		sr_cb_check_target = { N = $N$ KEY = venus LOC = 2 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 18 }
-		sr_cb_check_target = { N = $N$ KEY = mercury }
+		sr_cb_check_target = { N = $N$ KEY = mercury LOC = 18 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 19 }
-		sr_cb_check_target = { N = $N$ KEY = titan }
+		sr_cb_check_target = { N = $N$ KEY = titan LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 20 }
-		sr_cb_check_target = { N = $N$ KEY = enceladus }
+		sr_cb_check_target = { N = $N$ KEY = enceladus LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 21 }
-		sr_cb_check_target = { N = $N$ KEY = rhea }
+		sr_cb_check_target = { N = $N$ KEY = rhea LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 22 }
-		sr_cb_check_target = { N = $N$ KEY = mimas }
+		sr_cb_check_target = { N = $N$ KEY = mimas LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 23 }
-		sr_cb_check_target = { N = $N$ KEY = iapetus }
+		sr_cb_check_target = { N = $N$ KEY = iapetus LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 24 }
-		sr_cb_check_target = { N = $N$ KEY = titania }
+		sr_cb_check_target = { N = $N$ KEY = titania LOC = 7 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 25 }
-		sr_cb_check_target = { N = $N$ KEY = oberon }
+		sr_cb_check_target = { N = $N$ KEY = oberon LOC = 7 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 26 }
-		sr_cb_check_target = { N = $N$ KEY = miranda }
+		sr_cb_check_target = { N = $N$ KEY = miranda LOC = 7 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 27 }
-		sr_cb_check_target = { N = $N$ KEY = ariel }
+		sr_cb_check_target = { N = $N$ KEY = ariel LOC = 7 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 28 }
-		sr_cb_check_target = { N = $N$ KEY = triton }
+		sr_cb_check_target = { N = $N$ KEY = triton LOC = 8 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 29 }
-		sr_cb_check_target = { N = $N$ KEY = proteus }
+		sr_cb_check_target = { N = $N$ KEY = proteus LOC = 8 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 30 }
-		sr_cb_check_target = { N = $N$ KEY = pluto }
+		sr_cb_check_target = { N = $N$ KEY = pluto LOC = 9 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 31 }
-		sr_cb_check_target = { N = $N$ KEY = eris }
+		sr_cb_check_target = { N = $N$ KEY = eris LOC = 14 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 32 }
-		sr_cb_check_target = { N = $N$ KEY = makemake }
+		sr_cb_check_target = { N = $N$ KEY = makemake LOC = 15 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 33 }
-		sr_cb_check_target = { N = $N$ KEY = haumea }
+		sr_cb_check_target = { N = $N$ KEY = haumea LOC = 16 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 34 }
-		sr_cb_check_target = { N = $N$ KEY = sedna }
+		sr_cb_check_target = { N = $N$ KEY = sedna LOC = 17 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 35 }
-		sr_cb_check_target = { N = $N$ KEY = shackleton }
+		sr_cb_check_target = { N = $N$ KEY = shackleton LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 36 }
-		sr_cb_check_target = { N = $N$ KEY = peary }
+		sr_cb_check_target = { N = $N$ KEY = peary LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 37 }
-		sr_cb_check_target = { N = $N$ KEY = tranquility }
+		sr_cb_check_target = { N = $N$ KEY = tranquility LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 38 }
-		sr_cb_check_target = { N = $N$ KEY = marius_hills }
+		sr_cb_check_target = { N = $N$ KEY = marius_hills LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 39 }
-		sr_cb_check_target = { N = $N$ KEY = daedalus }
+		sr_cb_check_target = { N = $N$ KEY = daedalus LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 40 }
-		sr_cb_check_target = { N = $N$ KEY = imbrium }
+		sr_cb_check_target = { N = $N$ KEY = imbrium LOC = 1 }
 	}
 }
 
@@ -6427,163 +6428,163 @@ sr_fl_check_icpt_at = {
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 1 }
-		sr_cb_check_icpt = { N = $N$ KEY = valles_marineris }
+		sr_cb_check_icpt = { N = $N$ KEY = valles_marineris LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 2 }
-		sr_cb_check_icpt = { N = $N$ KEY = olympus_mons }
+		sr_cb_check_icpt = { N = $N$ KEY = olympus_mons LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 3 }
-		sr_cb_check_icpt = { N = $N$ KEY = hellas_planitia }
+		sr_cb_check_icpt = { N = $N$ KEY = hellas_planitia LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 4 }
-		sr_cb_check_icpt = { N = $N$ KEY = utopia_planitia }
+		sr_cb_check_icpt = { N = $N$ KEY = utopia_planitia LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 5 }
-		sr_cb_check_icpt = { N = $N$ KEY = arcadia_planitia }
+		sr_cb_check_icpt = { N = $N$ KEY = arcadia_planitia LOC = 3 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 6 }
-		sr_cb_check_icpt = { N = $N$ KEY = ceres }
+		sr_cb_check_icpt = { N = $N$ KEY = ceres LOC = 4 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 7 }
-		sr_cb_check_icpt = { N = $N$ KEY = vesta }
+		sr_cb_check_icpt = { N = $N$ KEY = vesta LOC = 10 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 8 }
-		sr_cb_check_icpt = { N = $N$ KEY = psyche }
+		sr_cb_check_icpt = { N = $N$ KEY = psyche LOC = 11 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 9 }
-		sr_cb_check_icpt = { N = $N$ KEY = pallas }
+		sr_cb_check_icpt = { N = $N$ KEY = pallas LOC = 12 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 10 }
-		sr_cb_check_icpt = { N = $N$ KEY = hygiea }
+		sr_cb_check_icpt = { N = $N$ KEY = hygiea LOC = 13 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 11 }
-		sr_cb_check_icpt = { N = $N$ KEY = io }
+		sr_cb_check_icpt = { N = $N$ KEY = io LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 12 }
-		sr_cb_check_icpt = { N = $N$ KEY = europa }
+		sr_cb_check_icpt = { N = $N$ KEY = europa LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 13 }
-		sr_cb_check_icpt = { N = $N$ KEY = ganymede }
+		sr_cb_check_icpt = { N = $N$ KEY = ganymede LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 14 }
-		sr_cb_check_icpt = { N = $N$ KEY = callisto }
+		sr_cb_check_icpt = { N = $N$ KEY = callisto LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 15 }
-		sr_cb_check_icpt = { N = $N$ KEY = himalia }
+		sr_cb_check_icpt = { N = $N$ KEY = himalia LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 16 }
-		sr_cb_check_icpt = { N = $N$ KEY = amalthea }
+		sr_cb_check_icpt = { N = $N$ KEY = amalthea LOC = 5 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 17 }
-		sr_cb_check_icpt = { N = $N$ KEY = venus }
+		sr_cb_check_icpt = { N = $N$ KEY = venus LOC = 2 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 18 }
-		sr_cb_check_icpt = { N = $N$ KEY = mercury }
+		sr_cb_check_icpt = { N = $N$ KEY = mercury LOC = 18 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 19 }
-		sr_cb_check_icpt = { N = $N$ KEY = titan }
+		sr_cb_check_icpt = { N = $N$ KEY = titan LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 20 }
-		sr_cb_check_icpt = { N = $N$ KEY = enceladus }
+		sr_cb_check_icpt = { N = $N$ KEY = enceladus LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 21 }
-		sr_cb_check_icpt = { N = $N$ KEY = rhea }
+		sr_cb_check_icpt = { N = $N$ KEY = rhea LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 22 }
-		sr_cb_check_icpt = { N = $N$ KEY = mimas }
+		sr_cb_check_icpt = { N = $N$ KEY = mimas LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 23 }
-		sr_cb_check_icpt = { N = $N$ KEY = iapetus }
+		sr_cb_check_icpt = { N = $N$ KEY = iapetus LOC = 6 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 24 }
-		sr_cb_check_icpt = { N = $N$ KEY = titania }
+		sr_cb_check_icpt = { N = $N$ KEY = titania LOC = 7 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 25 }
-		sr_cb_check_icpt = { N = $N$ KEY = oberon }
+		sr_cb_check_icpt = { N = $N$ KEY = oberon LOC = 7 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 26 }
-		sr_cb_check_icpt = { N = $N$ KEY = miranda }
+		sr_cb_check_icpt = { N = $N$ KEY = miranda LOC = 7 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 27 }
-		sr_cb_check_icpt = { N = $N$ KEY = ariel }
+		sr_cb_check_icpt = { N = $N$ KEY = ariel LOC = 7 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 28 }
-		sr_cb_check_icpt = { N = $N$ KEY = triton }
+		sr_cb_check_icpt = { N = $N$ KEY = triton LOC = 8 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 29 }
-		sr_cb_check_icpt = { N = $N$ KEY = proteus }
+		sr_cb_check_icpt = { N = $N$ KEY = proteus LOC = 8 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 30 }
-		sr_cb_check_icpt = { N = $N$ KEY = pluto }
+		sr_cb_check_icpt = { N = $N$ KEY = pluto LOC = 9 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 31 }
-		sr_cb_check_icpt = { N = $N$ KEY = eris }
+		sr_cb_check_icpt = { N = $N$ KEY = eris LOC = 14 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 32 }
-		sr_cb_check_icpt = { N = $N$ KEY = makemake }
+		sr_cb_check_icpt = { N = $N$ KEY = makemake LOC = 15 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 33 }
-		sr_cb_check_icpt = { N = $N$ KEY = haumea }
+		sr_cb_check_icpt = { N = $N$ KEY = haumea LOC = 16 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 34 }
-		sr_cb_check_icpt = { N = $N$ KEY = sedna }
+		sr_cb_check_icpt = { N = $N$ KEY = sedna LOC = 17 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 35 }
-		sr_cb_check_icpt = { N = $N$ KEY = shackleton }
+		sr_cb_check_icpt = { N = $N$ KEY = shackleton LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 36 }
-		sr_cb_check_icpt = { N = $N$ KEY = peary }
+		sr_cb_check_icpt = { N = $N$ KEY = peary LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 37 }
-		sr_cb_check_icpt = { N = $N$ KEY = tranquility }
+		sr_cb_check_icpt = { N = $N$ KEY = tranquility LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 38 }
-		sr_cb_check_icpt = { N = $N$ KEY = marius_hills }
+		sr_cb_check_icpt = { N = $N$ KEY = marius_hills LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 39 }
-		sr_cb_check_icpt = { N = $N$ KEY = daedalus }
+		sr_cb_check_icpt = { N = $N$ KEY = daedalus LOC = 1 }
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 40 }
-		sr_cb_check_icpt = { N = $N$ KEY = imbrium }
+		sr_cb_check_icpt = { N = $N$ KEY = imbrium LOC = 1 }
 	}
 }
 

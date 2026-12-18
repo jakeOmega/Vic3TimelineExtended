@@ -1,0 +1,102 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SPECIALTIES, what each gives at full fit
+# Declared on je_cultural_hegemony (scaling_modifiers_while_active) at the
+# country's fit in the specialty, ch_sp_<k>_fit_value, from 0 to 1. Nothing
+# adds or removes them. Tune a specialty's effect here.
+# ============================================================================
+
+ch_sp_art_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+
+ch_sp_language_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_assimilation_mult = 0.25
+}
+
+ch_sp_cuisine_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.1
+}
+
+ch_sp_tourism_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.2
+}
+
+ch_sp_faith_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.15
+}
+
+ch_sp_science_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_tech_spread_mult = 0.15
+	country_weekly_innovation_mult = 0.03
+}
+
+ch_sp_finance_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_leverage_generation_mult = 0.15
+}
+
+ch_sp_commerce_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_improve_relations_speed_mult = 0.25
+}
+
+ch_sp_fashion_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.04
+}
+
+ch_sp_industry_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+ch_sp_martial_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_from_army_power_projection_mult = 0.15
+}
+
+ch_sp_ideology_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+ch_sp_prosperity_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_mass_migration_attraction_mult = 0.1
+}
+
+ch_sp_sport_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_radicals_from_legitimacy_mult = -0.1
+}
+
+ch_sp_cinema_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_mass_migration_attraction_mult = 0.05
+	country_prestige_mult = 0.02
+}
+
+ch_sp_music_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.05
+	country_mass_migration_attraction_mult = 0.05
+}
+
+ch_sp_digital_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.05
+}
+
+ch_sp_space_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.04
+	country_military_tech_research_speed_mult = 0.03
+	country_society_tech_research_speed_mult = 0.03
+}
+

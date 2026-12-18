@@ -2042,10 +2042,11 @@ class RecordRowsReadTest(unittest.TestCase):
         cls.gui = cls.gui_all = cls.loc = cls.texts = None
 
     def row_text(self, h):
-        """A record row of kind h: the item under the card's te_pa_rec_rows list, with the bodies of the types and
+        """A record row of kind h: the item under the card's list of the firm's records (te_pa_rec_list:
+        issue #2383), with the bodies of the types and
         templates it uses."""
         card = braced(self.gui, self.gui.index(f"type te_pa_card_{h} = "))
-        row = braced(card, card.index("item = {", card.index("GetList('te_pa_rec_rows')")))
+        row = braced(card, card.index("item = {", card.index("GetList('te_pa_rec_list')")))
         out, seen, todo = [row], set(), [row]
         while todo:
             text = todo.pop()

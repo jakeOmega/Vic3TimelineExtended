@@ -349,6 +349,8 @@ def _longest_figure(name):
              "sr_disp_eb_gap": EB_GAP, "sr_disp_eb_margin": EB_MARGIN, "sr_disp_eb_move_began_year": END_YEAR,
              "sr_disp_eb_last_began_year": END_YEAR, "sr_disp_eb_last_ended_year": END_YEAR,
              "sr_disp_eb_now_profit": EB_PROFIT, "sr_disp_eb_end_profit": EB_PROFIT, "sr_disp_eb_unassigned": EBASE_LEVELS,
+             # Io's antimatter (antimatter phase 2): half a unit a level, every level counted generously
+             "sr_disp_eb_now_antimatter": EBASE_LEVELS, "sr_disp_eb_end_antimatter": EBASE_LEVELS,
              # a level Past Capacity: a quarter of the near-Earth level's profit, unbounded by script as the totals are
              "sr_disp_eb_profit_over": EB_PROFIT}
     assert name in fixed, f"no longest figure known for {name}: add one to _longest_figure"
@@ -529,7 +531,8 @@ CELLS = {
     "colony stage and location heading (te_sr_subheader)": (
         ("te_sr_subheader", 'block "subheader_text"'),
         r"je_space_race_widget_(ss_loc_\w+|powers_others|mq_header|free_header|sc_build_header|howc_sub_\w+"
-        r"|windows_header|eb_totals_header|effects_header)"),
+        # cf_costs_header: Founding a Colony's heading, under Full (the owner, 2026-12-05)
+        r"|windows_header|eb_totals_header|effects_header|cf_costs_header)"),
     "Program Effects' group captions (te_sr_program_effects)": (
         ("te_sr_program_effects", 'text = "je_space_race_widget_effects_ongoing"'),
         r"je_space_race_widget_effects_(ongoing|timed)"),
@@ -576,10 +579,6 @@ CELLS = {
     "colony fleets launched before colony ships (te_sr_sec_colony_fleets)": (
         ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_legacy_label"'),
         r"je_space_race_widget_cf_legacy_label"),
-    # Founding a Colony's heading, under Full (the owner, 2026-12-05)
-    "what founding a colony takes (te_sr_sec_colony_fleets)": (
-        ("te_sr_sec_colony_fleets", 'text = "je_space_race_widget_cf_costs_header"'),
-        r"je_space_race_widget_cf_costs_header"),
     "a colony's priority (te_sr_colony_row)": (
         ("te_sr_colony_row", 'text = "je_space_race_widget_emig_prio_0"'),
         r"je_space_race_widget_emig_prio_\d"),
@@ -667,10 +666,10 @@ CELLS = {
         r"je_space_race_widget_eb_elsewhere"),
     "a Bases totals row's name (te_sr_eb_total_row)": (
         ("te_sr_eb_total_row", 'block "total_label"'),
-        r"je_space_race_widget_eb_(now|if_prices_hold|at_assignments|over_label)"),
+        r"je_space_race_widget_eb_(now|if_prices_hold|at_assignments|over_label|io_antimatter)"),
     "a Bases totals row's profit (te_sr_eb_total_row)": (
         ("te_sr_eb_total_row", 'block "total_value"'),
-        r"je_space_race_widget_eb_(now|end|over)_profit"),
+        r"je_space_race_widget_eb_(now|end|over)_profit|je_space_race_widget_eb_(now|end)_antimatter"),
     "a line of the Bases move area (te_sr_eb_move_text)": (
         ("te_sr_eb_move_text", None),
         r"je_space_race_widget_eb_(toward|toward_months|at_assignments_line|moving|stay|all_lose|next_month|last|last_one)"),
@@ -787,7 +786,10 @@ CELLS = {
         r"je_space_race_widget_fl_stance_\d"),
     "a fleet's Pursue order on its page (te_sr_pursue_toggle, 2026-11-25 design § 6)": (
         ("te_sr_pursue_toggle", 'text = "je_space_race_widget_fw_pursue_on"'),
-        r"je_space_race_widget_fw_pursue_(on|off)"),
+        r"je_space_race_widget_fw_(pursue_(on|off)|slow_(fast|ordinary))"),
+    "a free colony confederation's line above the free rows (te_sr_free_rows, #2061)": (
+        ("te_sr_confed_line", None),
+        r"je_space_race_widget_free_confed_(moon|mars)"),
     "seize or destroy (te_sr_fleet_row)": (
         ("te_sr_fleet_row", 'text = "je_space_race_widget_fl_seize"'),
         r"je_space_race_widget_fl_(seize|destroy)"),
@@ -872,7 +874,7 @@ CELLS = {
         r"je_space_race_widget_win_wait_\w+"),
     "a destination's window with depots (te_sr_window_row)": (
         ("te_sr_window_row", 'block "win_paid"'),
-        r"je_space_race_widget_win_paid_\w+"),
+        r"je_space_race_widget_win_paid_(?!tt_)\w+"),
     # The colony target popup's window column (UI pass design § 5): Next
     # Windows' keys, in a narrower cell.
     "a site's window, any month (te_sr_site_window_cell)": (
@@ -886,7 +888,8 @@ CELLS = {
         r"je_space_race_widget_win_wait_\w+"),
     "a site's window with depots (te_sr_site_window_cell)": (
         ("te_sr_site_window_cell", 'block "win_paid"'),
-        r"je_space_race_widget_win_paid_\w+"),
+        # at the cap this narrower cell reads win_site_over, Next Windows' row win_paid_over
+        r"je_space_race_widget_win_(paid_(?!over_)\w+|site_over_\w+)"),
     "a destination's transit and its head (te_sr_window_row)": (
         ("te_sr_window_row", 'block "win_transit"'),
         r"je_space_race_widget_win_(col_transit|transit_\w+)"),
@@ -974,6 +977,8 @@ def _shown_keys(gui):
     keys |= set(re.findall(r"'(je_space_race_widget_funding_\w+)'", gui))
     # and the queue's next-module figure, which one picks among four
     keys |= set(re.findall(r"'(je_space_race_widget_mq_next_\w+)'", gui))
+    # and a window's premium cell, which one picks under and at the +999% cap
+    keys |= set(re.findall(r"'(je_space_race_widget_win_(?:paid|site_over)_\w+)'", gui))
     # and a shared world's people on a colony's page, which one picks under and at 1,000
     keys |= set(re.findall(r"'(je_space_race_widget_world_people_[nk]_\w+)'", gui))
     return sorted(keys)

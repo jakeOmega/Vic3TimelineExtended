@@ -251,7 +251,7 @@ class CulturalHegemonyHistoryTests(unittest.TestCase):
 
     def test_gui_palette_order_shared_binding_and_historical_tooltips(self):
         gui = read("gui/journal_entry_widgets/cultural_hegemony_widget.gui")
-        history = _type_body(gui, "te_ch_sec_history")
+        history = _type_body(gui, "te_ch_sec_models")   # the pie's and the chart's section since 2026-12-18
         # the chart is its generated wrapper's (gen_te_history_charts.py), instanced once
         self.assertEqual(history.count("te_hist_ch_models = {}"), 1)
         chart = history_charts(history)[0]
@@ -281,10 +281,12 @@ class CulturalHegemonyHistoryTests(unittest.TestCase):
         for rgb, want in zip(colors, expected):
             for actual, target in zip(rgb, want):
                 self.assertAlmostEqual(float(actual), target, places=6)
-        # The legend names each model as the models legend does, the short name
+        # The key names each model as the models legend does, the short name
         # with the full one and its laws on hover (CH-12). It is a type of its
-        # own, te_ch_hist_model_key, the section's and the chart viewer's.
-        self.assertEqual(history.count("te_ch_hist_model_key = {}"), 1)
+        # own, te_ch_hist_model_key, the chart viewer's alone since 2026-12-18:
+        # in the panel the pie's legend, in the same section, names the colors.
+        self.assertEqual(history.count("te_ch_hist_model_key = {}"), 0)
+        self.assertGreaterEqual(read("gui/te_history_charts_generated.gui").count("te_ch_hist_model_key = {}"), 1)
         key = _type_body(gui, "te_ch_hist_model_key")
         self.assertEqual(re.findall(r'text = "je_ch_ov_model_(\w+)"', key), MODELS)
         self.assertEqual(re.findall(r'tooltip = "ch_model_((?!hist_)\w+)_tt"', key), MODELS)
@@ -301,7 +303,7 @@ class CulturalHegemonyHistoryTests(unittest.TestCase):
         # left ~90px empty on the left. Integer bar widths must divide evenly
         # (mod_systems/history_charts.md, History Store and Charts), and the bars sit 6px clear
         # of the frame top and bottom, where the axis labels are placed.
-        history = _type_body(read("gui/journal_entry_widgets/cultural_hegemony_widget.gui"), "te_ch_sec_history")
+        history = _type_body(read("gui/journal_entry_widgets/cultural_hegemony_widget.gui"), "te_ch_sec_models")
         (chart,) = history_charts(history)
         frame = re.search(r'blockoverride "plot_size" \{ size = \{ (\d+) (\d+) \} \}', chart)
         self.assertIsNotNone(frame, "the chart no longer sizes its frame to its 400px of bars")

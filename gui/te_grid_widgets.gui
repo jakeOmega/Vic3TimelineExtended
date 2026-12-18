@@ -961,6 +961,13 @@ types te_grid_widget_types
 			tooltip = "te_grid_card_markets_tt"
 			text = "te_grid_card_markets"
 		}
+		### A faint rule closes each grid, so seventeen of them don't read as
+		### one column of loose lines (GUI review C6).
+		divider_clean = {
+			blockoverride "size" {
+				size = { 480 2 }
+			}
+		}
 	}
 
 	type te_grid_grids_panel = flowcontainer {

@@ -311,6 +311,9 @@ concept_ch_modifiers = {}
 concept_ch_infamy = {}
 concept_ch_instability = {}
 concept_ch_modifier_bonus = {}
+concept_ch_audience = {}
+concept_ch_reach = {}
+concept_ch_lingua_franca = {}
 concept_ch_influence_tier = {}
 concept_ch_exported_model = {}
 concept_foreign_cultural_benchmark = {}
@@ -625,3 +628,14 @@ concept_te_pa_reach_no_interest = {}
 
 # Cultural Friction (docs/systems/mod_systems/cultural_friction.md)
 concept_cultural_friction = {}
+concept_ch_specialty = {}
+concept_ch_prize = {}
+concept_ch_specialization = {}
+concept_ch_establishment = {}
+concept_ch_fit = {}
+concept_ch_foremost = {}
+concept_ch_signature = {}
+concept_ch_soft_power = {}
+concept_ch_institute = {}
+concept_ch_benchmark_power = {}
+concept_ch_world_event = {}

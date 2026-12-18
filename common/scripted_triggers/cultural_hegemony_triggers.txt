@@ -169,22 +169,6 @@ ch_possible_disable_sponsor_orgs = {
 	hidden_trigger = { ch_active_sponsor_orgs = yes }
 }
 
-ch_possible_cultural_institutes = {
-	custom_tooltip = {
-		text = CH_REQUIRES_MINISTRY_TT
-		has_law = law_type:law_ministry_of_culture
-	}
-	custom_tooltip = {
-		text = CH_INSTITUTES_INFLUENCE_TT
-		influence >= ch_cultural_institutes_influence_gate
-	}
-}
-
-ch_possible_disable_cultural_institutes = {
-	has_journal_entry = je_cultural_hegemony
-	hidden_trigger = { ch_active_cultural_institutes = yes }
-}
-
 ch_possible_global_media_campaign = {
 	custom_tooltip = {
 		text = CH_REQUIRES_MINISTRY_TT
@@ -218,6 +202,10 @@ ch_possible_cultural_protectionism = {
 		text = CH_PROTECTIONISM_BLOCKED_BY_GLOBAL_MEDIA
 		NOT = { ch_active_global_media_campaign = yes }
 	}
+	custom_tooltip = {
+		text = ch_sp_no_signature_tt
+		NOT = { has_variable = ch_signature }
+	}
 }
 
 ch_possible_disable_cultural_protectionism = {
@@ -245,11 +233,6 @@ ch_possible_disable_cultural_protectionism = {
 ch_active_world_exposition = {
 	has_journal_entry = je_cultural_hegemony
 	has_variable = ch_world_exposition_on
-}
-
-ch_active_cultural_institutes = {
-	has_journal_entry = je_cultural_hegemony
-	has_variable = ch_cultural_institutes_on
 }
 
 # Off with the Private Actors rule too, so its cost stops with the backing.
@@ -294,10 +277,6 @@ ch_trails_hegemon = {
 
 ch_shown_world_exposition = {
 	NOT = { ch_active_world_exposition = yes }
-}
-
-ch_shown_cultural_institutes = {
-	NOT = { ch_active_cultural_institutes = yes }
 }
 
 ch_shown_sponsor_orgs = {
@@ -418,4 +397,29 @@ ch_switched_to_hegemon_model = {
 	NOT = { global_var:ch_rank_1_ideology = 12 }
 	exists = global_var:ch_rank_1
 	NOT = { this = global_var:ch_rank_1 }
+}
+
+# Does this country speak the lingua franca? It is the holder, or one of its
+# primary cultures shares a language with the holder's. Scope: country.
+ch_speaks_lingua_franca = {
+	exists = global_var:ch_lf_holder
+	OR = {
+		this = global_var:ch_lf_holder
+		any_primary_culture = { shares_language_trait_with_any_primary_culture = global_var:ch_lf_holder }
+	}
+}
+
+# Does the world's leading cultural power speak the lingua franca? It is the
+# holder (global_var:ch_lf_holder, a country), or one of its primary cultures
+# shares a language with the holder's. Scope-free: it reads only the globals.
+# False when either country is gone.
+ch_leader_speaks_lingua_franca = {
+	exists = global_var:ch_rank_1
+	exists = global_var:ch_lf_holder
+	OR = {
+		global_var:ch_rank_1 = global_var:ch_lf_holder
+		global_var:ch_rank_1 = {
+			any_primary_culture = { shares_language_trait_with_any_primary_culture = global_var:ch_lf_holder }
+		}
+	}
 }

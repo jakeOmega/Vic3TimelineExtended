@@ -200,7 +200,7 @@ class Range:
     samples  how many samples each shows (months or years)
     labels   the three buttons' loc keys
     button_w the buttons' width (te_history_range_button's size)
-    default  the value an unset variable means: the plot shown, the button greyed
+    default  the value an unset variable means: the plot shown, the button pressed
     """
     var: str
     values: tuple[str, str, str]
@@ -356,7 +356,7 @@ BANKING_SHOWN = {"mon_policy": f"Not( {_DIGITAL} )", "mon_policy_digital": _DIGI
                  "mon_inflation": _MONETARY, "mon_fx": _MONETARY}
 
 
-ST_RES_GOODS = ["grain", "ammunition", "oil", "small_arms", "artillery", "aeroplanes", "tanks", "fertilizer", "copper"]
+ST_RES_GOODS = ["grain", "ammunition", "oil", "small_arms", "artillery", "aeroplanes", "tanks", "fertilizer", "copper", "antimatter"]
 
 CHARTS: list[Chart] = (
     _monthly("banking", "je_banking_cycle", "te_budget_banking_tab_sgui",
@@ -713,20 +713,20 @@ def _has(var: str, value: str) -> str:
     return f"GetVariableSystem.HasValue( '{var}', '{value}' )"
 
 
-def _greyed_not(rng: Range, value: str) -> str:
-    """A range button's enabled: greyed while its range is shown (Range.shown),
-    the default's while no other value is set."""
+def _pressed(rng: Range, value: str) -> str:
+    """A range button's down: drawn pressed while its range is shown
+    (Range.shown), the default's while no other value is set."""
     others = [v for v in rng.values if v != rng.default]
     if value == rng.default:
-        return f"Or( {_has(rng.var, others[0])}, {_has(rng.var, others[1])} )"
-    return f"Not( {_has(rng.var, value)} )"
+        return f"Not( Or( {_has(rng.var, others[0])}, {_has(rng.var, others[1])} ) )"
+    return _has(rng.var, value)
 
 
 def range_row(rng: Range) -> list[str]:
     """The three range buttons the sections draw for the variable, so the
-    viewer and the panel share one range: each greyed while its range is
+    viewer and the panel share one range: each drawn pressed while its range is
     shown (Range.default's while no value is set)."""
-    enabled = {v: _greyed_not(rng, v) for v in rng.values}
+    pressed = {v: _pressed(rng, v) for v in rng.values}
     out = [f"type {range_row_name(rng.var)} = flowcontainer {{", "\tdirection = horizontal", "\tignoreinvisible = yes",
            "\tparentanchor = hcenter", "\tspacing = 4", "\tmargin = { 4 4 }"]
     for value, label in zip(rng.values, rng.labels):
@@ -734,7 +734,7 @@ def range_row(rng: Range) -> list[str]:
         if rng.button_w != RANGE_BUTTON_W:
             out.append(f"\t\tsize = {{ {rng.button_w} 26 }}")
         out += [f"\t\t{ln}" for ln in _override("range_text", [f'text = "{label}"'])]
-        out += [f"\t\t{ln}" for ln in _override("range_enabled", [f'enabled = "[{enabled[value]}]"'])]
+        out += [f"\t\t{ln}" for ln in _override("range_enabled", [f'down = "[{pressed[value]}]"'])]
         out += [f"\t\t{ln}" for ln in _override("range_onclick",
                                                  [f"onclick = \"[GetVariableSystem.Set( '{rng.var}', '{value}' )]\""])]
         out.append("\t}")

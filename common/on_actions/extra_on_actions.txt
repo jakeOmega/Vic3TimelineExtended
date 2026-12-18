@@ -1227,6 +1227,8 @@ global_warming_events_on_action = {
 		# Tariff maintenance also runs with the rule off to restore prior settings.
 		# Emissions and threshold events remain gated on the climate rule.
 		gw_refresh_tariff_policies_effect = yes
+		# Lifts a held Capture Standard with the rule off (global_warming_effects.txt).
+		gw_refresh_capture_standard_effect = yes
 		if = {
 			limit = { has_game_rule = global_warming_enabled }
 			# Re-base the annual world emissions figure each January, as the change in the
@@ -1260,6 +1262,18 @@ global_warming_events_on_action = {
 					set_global_variable = {
 						name = gw_g_emis_prev
 						value = global_var:greenhouse_gas_emissions
+					}
+					# The world's gross emissions (#2013): the sum of every emitting country's yearly snapshot,
+					# leaving out the countries that take more from the air than they put in. The shares on
+					# the Global Warming tab are of this (gw_gross_emis_raw), so they still say who emits
+					# most once capture has made the world's net figure negative. One country walk a year.
+					set_global_variable = { name = gw_g_gross_emis value = 0 }
+					every_country = {
+						limit = {
+							has_variable = gw_disp_country_emis
+							var:gw_disp_country_emis > 0
+						}
+						change_global_variable = { name = gw_g_gross_emis add = var:gw_disp_country_emis }
 					}
 				}
 			}

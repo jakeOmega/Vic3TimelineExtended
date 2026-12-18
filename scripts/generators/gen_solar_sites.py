@@ -2476,7 +2476,7 @@ def render_effects() -> str:
               *render_repoint(), "", *render_snapshot(), "", *render_cede_apply(), "", *render_debug(),
               "", *render_fleet_effects(), "", *render_population_effects(), "", *render_module_effects(),
               "", *render_dismantle_effects(), "", *render_autonomy_effects(), "", *render_overview_effects(),
-              "", *render_autonomy_alert_effects(), "", *render_terra_migration()]
+              "", *render_autonomy_alert_effects(), "", *render_terra_migration(), "", *render_group_effects()]
     return "\n".join(parts) + "\n"
 
 
@@ -2591,6 +2591,150 @@ def render_terra_migration() -> list[str]:
 # Triggers, values, buildings, custom loc
 # ---------------------------------------------------------------------------
 
+# ===== World groups: free colony confederations (#2061) and colony sets =====
+# Free colonies sharing a world (SHARED_WORLDS: the Moon, Mars) form a
+# confederation once two or more of them are free (sr_confed_<world>, global,
+# its name's number 1 to CONFED_NAMES; space_race_events.<CONFED_EVENTS>), and
+# dissolve below two. A supplier of one member gains ties with every other
+# member (_confed_spill, inline in sr_world_groups_monthly). Hand-written
+# names: common/customizable_localization/sr_confed_custom_loc.txt.
+CONFED_NAMES = 3
+CONFED_EVENTS = {"moon": 160, "mars": 161}
+
+
+@dataclass(frozen=True)
+class ColonySet:
+    key: str
+    name: str
+    event: int  # space_race_events.<event>, the flavor event for holding every world of it
+    sites: tuple[Site, ...]
+
+
+# The sets a holder of every world of gets a flavor event for, once a country
+# (sr_set_done_<key>): each panel group of worlds of its own, and the whole
+# system. Mercury and Venus share no set but the whole system's.
+COLONY_SETS: tuple[ColonySet, ...] = (
+    ColonySet("moon", "the Moon", 150, LUNAR),
+    ColonySet("mars", "Mars", 151, tuple(s for s in SITES if s.location == "mars")),
+    ColonySet("belt", "the Asteroid Belt", 152, tuple(s for s in SITES if s.location == "asteroids")),
+    ColonySet("jupiter", "the moons of Jupiter", 153, tuple(s for s in SITES if s.location == "jupiter")),
+    ColonySet("saturn", "the moons of Saturn", 154, tuple(s for s in SITES if s.location == "saturn")),
+    ColonySet("uranus", "the moons of Uranus", 155, tuple(s for s in SITES if s.location == "uranus")),
+    ColonySet("neptune", "the moons of Neptune", 156, tuple(s for s in SITES if s.location == "neptune")),
+    ColonySet("kuiper", "the Kuiper Belt", 157, tuple(s for s in SITES if s.location == "kuiper")),
+    ColonySet("system", "the whole solar system", 158, SITES),
+)
+
+
+def render_group_triggers() -> list[str]:
+    out = ["# ===== World groups (#2061, colony sets) =====",
+           "# Country scope: THIS country holds every world of the set (COLONY_SETS)."]
+    for cs in COLONY_SETS:
+        out += [f"# {cs.name}", f"sr_holds_set_{cs.key} = {{"]
+        out += [f"\tglobal_var:sr_site_holder_{s.key} ?= this" for s in cs.sites]
+        out.append("}")
+    out += ["# Country scope: THIS country supplies a free colony on the world's other",
+            "# sites (a confederation's member besides KEY: _confed_spill)."]
+    for world in SHARED_WORLDS:
+        for site in world_sites(world):
+            out += [f"sr_confed_supplies_other_{site.key} = {{", "\tOR = {"]
+            out += [f"\t\tAND = {{ has_variable = sr_free_supply_{m.key} has_global_variable = sr_site_free_{m.key} }}"
+                    for m in world_mates(site)]
+            out += ["\t}", "}"]
+    return out
+
+
+def render_group_values() -> list[str]:
+    out = ["# ===== World groups (#2061, colony sets) =====",
+           "# The free colonies on a shared world, any scope."]
+    for world in SHARED_WORLDS:
+        out += [f"sr_world_free_count_{world} = {{", "\tvalue = 0"]
+        out += [f"\tif = {{ limit = {{ has_global_variable = sr_site_free_{s.key} }} add = 1 }}" for s in world_sites(world)]
+        out.append("}")
+    return out
+
+
+def render_confed_display() -> list[str]:
+    out = ["# The panel's confederation lines (#2061; the Autonomy view's Free Colonies): 1",
+           "# while the world's free colonies form one. Any scope."]
+    for world in SHARED_WORLDS:
+        out.append(f"sr_disp_confed_{world} = {{ value = 0 if = {{ limit = {{ has_global_variable = sr_confed_{world} }} "
+                   "value = 1 } }")
+    return out
+
+
+def _confed_spill(k: str) -> list[str]:
+    """Country scope, inline (an effect of its own would count against the load
+    ceiling): THIS country supplies another member of k's confederation and not
+    k, so its ties with k rise sr_confed_ties_month a month, net of the month's
+    decay, which the world's step already took off ties it held."""
+    ties = f"sr_free_ties_{k}"
+    return ["\t\t\tif = {",
+            "\t\t\t\tlimit = {",
+            f"\t\t\t\t\thas_global_variable = sr_site_free_{k}",
+            f"\t\t\t\t\tNOT = {{ has_variable = sr_free_supply_{k} }}",
+            f"\t\t\t\t\tsr_confed_supplies_other_{k} = yes",
+            "\t\t\t\t\tsr_free_can_supply = yes",
+            "\t\t\t\t}",
+            "\t\t\t\tif = {",
+            f"\t\t\t\t\tlimit = {{ has_variable = {ties} }}",
+            f"\t\t\t\t\tset_variable = {{ name = {ties} value = {{ value = var:{ties} add = sr_free_ties_decay_month "
+            "add = sr_confed_ties_month max = sr_free_ties_full } }",
+            "\t\t\t\t}",
+            f"\t\t\t\telse = {{ set_variable = {{ name = {ties} value = sr_confed_ties_month }} }}",
+            "\t\t\t}"]
+
+
+def render_group_effects() -> list[str]:
+    """sr_world_groups_monthly: from sr_sites_global_monthly, after the worlds' step."""
+    out = ["# ===== World groups (#2061, colony sets), from sr_sites_global_monthly =====",
+           "# After the worlds' step: each shared world's confederation forms (two or more",
+           "# free colonies there; a notice to the players in the race) or dissolves (fewer),",
+           "# and while it stands its suppliers' ties spill to every member (_confed_spill).",
+           "# Then each country holding every world of a set for the first time gets its",
+           "# flavor event (COLONY_SETS, sr_set_done_<set>).",
+           "sr_world_groups_monthly = {"]
+    for world, name in SHARED_WORLDS.items():
+        sites = world_sites(world)
+        out += [f"\t# {name}",
+                "\tif = {",
+                f"\t\tlimit = {{ sr_world_free_count_{world} >= 2 NOT = {{ has_global_variable = sr_confed_{world} }} }}",
+                "\t\trandom_list = {"]
+        out += [f"\t\t\t1 = {{ set_global_variable = {{ name = sr_confed_{world} value = {i} }} }}"
+                for i in range(1, CONFED_NAMES + 1)]
+        out += ["\t\t}",
+                "\t\tevery_country = {",
+                "\t\t\tlimit = { is_player = yes has_journal_entry = je_space_race_solar_colonization }",
+                f"\t\t\ttrigger_event = {{ id = space_race_events.{CONFED_EVENTS[world]} popup = yes }}",
+                "\t\t}",
+                "\t}",
+                "\telse_if = {",
+                f"\t\tlimit = {{ sr_world_free_count_{world} < 2 has_global_variable = sr_confed_{world} }}",
+                f"\t\tremove_global_variable = sr_confed_{world}",
+                "\t}",
+                "\tif = {",
+                f"\t\tlimit = {{ has_global_variable = sr_confed_{world} }}",
+                "\t\tevery_country = {",
+                "\t\t\tlimit = {",
+                "\t\t\t\tOR = {"]
+        out += [f"\t\t\t\t\thas_variable = sr_free_supply_{s.key}" for s in sites]
+        out += ["\t\t\t\t}", "\t\t\t}"]
+        for s in sites:
+            out += _confed_spill(s.key)
+        out += ["\t\t}", "\t}"]
+    out += ["\t# Colony sets: a flavor event once a country.",
+            "\tevery_country = {",
+            "\t\tlimit = { sr_has_space_colony = yes }"]
+    for cs in COLONY_SETS:
+        out += ["\t\tif = {",
+                f"\t\t\tlimit = {{ NOT = {{ has_variable = sr_set_done_{cs.key} }} sr_holds_set_{cs.key} = yes }}",
+                f"\t\t\tset_variable = {{ name = sr_set_done_{cs.key} value = yes }}",
+                f"\t\t\ttrigger_event = {{ id = space_race_events.{cs.event} popup = yes }}",
+                "\t\t}"]
+    out += ["\t}", "}"]
+    return out
+
+
 def render_triggers() -> str:
     out = [HEADER.rstrip("\n"),
            "# Solar System Colonization's per-world triggers, from gen_solar_sites.SITES.",
@@ -2608,7 +2752,7 @@ def render_triggers() -> str:
     out += [f"\t\tNOT = {{ has_global_variable = sr_colony_{s.key} }}" for s in SITES]
     out += ["\t}", "}", ""]
     out += (render_fleet_triggers() + [""] + render_module_triggers() + [""] + render_dismantle_triggers()
-            + [""] + render_autonomy_triggers())
+            + [""] + render_autonomy_triggers() + [""] + render_group_triggers())
     out += ["", "# ===== The room buildings' build gates (#1951; ROOM_BUILDINGS) ====="]
     for b in ROOM_BUILDINGS:
         out += ["", *render_room_gates(b)]
@@ -2904,7 +3048,8 @@ def render_values() -> str:
             for s in SITES]
     out += [""]
     out += (render_fleet_values() + [""] + render_population_values() + [""] + render_module_values()
-            + [""] + render_terra_values() + [""] + render_dismantle_values() + [""] + render_autonomy_values() + [""] + render_slice6_values() + [""] + render_window_values())
+            + [""] + render_terra_values() + [""] + render_dismantle_values() + [""] + render_autonomy_values() + [""] + render_slice6_values() + [""] + render_window_values()
+            + [""] + render_group_values())
     return "\n".join(out) + "\n"
 
 
@@ -6007,6 +6152,7 @@ def render_display() -> str:
     out += render_autonomy_display()
     out += render_overview_display()
     out += render_window_display()
+    out += [""] + render_confed_display()
     out += render_cf_hold_display()
     out += _ebase_view().render_view_display()
     for b in ROOM_BUILDINGS:
@@ -6076,7 +6222,9 @@ def render_window_display() -> list[str]:
            "#   sr_disp_win_row_<body>    sr_window_reach_<body>: 1 shown, 2 beyond our drive, 0 neither",
            "#   sr_disp_win_state_<body>  0 any month (no window, or a drive windows don't bind),",
            "#                             1 its window is open, 2 waiting, 3 waiting with propellant",
-           "#                             depots (the premium to go now)",
+           "#                             depots (the premium to go now); under Full Colonies with",
+           "#                             By Hand dispatch never 3, as a fleet sent By Hand pays no",
+           "#                             premium (sr_cf_build_by_hand; #2390)",
            "# and the table's counts."]
     for body in WINDOW_ORDER:
         out.append(f"sr_disp_win_row_{body} = {{ value = sr_window_reach_{body} }}")
@@ -6089,6 +6237,7 @@ def render_window_display() -> list[str]:
                     "\tvalue = 2",
                     "\tif = { limit = { NOT = { sr_launch_windows_apply = yes } } value = 0 }",
                     f"\telse_if = {{ limit = {{ has_global_variable = sr_window_is_open_{body} }} value = 1 }}",
+                    "\telse_if = { limit = { sr_disp_cf_by_hand = 1 } value = 2 }",
                     "\telse_if = { limit = { sr_launch_has_depots = yes } value = 3 }",
                     "}"]
     for name, code in (("shown", 1), ("beyond", 2)):
@@ -6245,7 +6394,7 @@ def _eq(name: str, value: int) -> str:
     return f"EqualTo_CFixedPoint( {_sv(name)}, '(CFixedPoint){value}' )"
 
 
-def _ge(name: str, value: int) -> str:
+def _ge(name: str, value: float) -> str:
     return f"GreaterThanOrEqualTo_CFixedPoint( {_sv(name)}, '(CFixedPoint){value}' )"
 
 
@@ -6274,6 +6423,18 @@ def _override(name: str, *lines: str) -> list[str]:
     return [f'\t\t\tblockoverride "{name}" {{', *[f"\t\t\t\t{line}" for line in lines], "\t\t\t}"]
 
 
+def _paid_text(body: str, over: str = "win_paid_over") -> list[str]:
+    """The text and hover of a window's cell while leaving now costs a premium.
+    The cell's figure is capped (sr_disp_win_premium_<body>, +999%); at the cap
+    it reads "Over 10× now" instead (GUI review B5), and the hover gives
+    the uncapped figure either way. `over` is the key at the cap: the colony
+    target popup's narrower cell takes a shorter one (win_site_over)."""
+    under = f"Not( {_ge(f'sr_disp_win_premium_{body}', 9.99)} )"
+    return [f"text = \"[SelectLocalization( {under}, 'je_space_race_widget_win_paid_{body}', "
+            f"'je_space_race_widget_{over}_{body}' )]\"",
+            f'tooltip = "je_space_race_widget_win_paid_tt_{body}"']
+
+
 def _window_cell(body: str) -> list[str]:
     """A site's launch window in the colony target popup: the four states of
     Next Windows' row (_window_row) in te_sr_site_window_cell."""
@@ -6285,7 +6446,7 @@ def _window_cell(body: str) -> list[str]:
         cell += _override("win_paid", "visible = no")
     else:
         cell += _override("win_wait", f'visible = "[{_eq(state, 2)}]"', f'text = "je_space_race_widget_win_wait_{body}"')
-        cell += _override("win_paid", f'visible = "[{_eq(state, 3)}]"', f'text = "je_space_race_widget_win_paid_{body}"')
+        cell += _override("win_paid", f'visible = "[{_eq(state, 3)}]"', *_paid_text(body, "win_site_over"))
     # _override indents for a row's top level (three tabs); here one level in.
     return ["te_sr_site_window_cell = {", *["\t" + line[3:] for line in cell], "}"]
 
@@ -6337,6 +6498,9 @@ def _site_row(site: Site, *, picker: bool) -> list[str]:
     out += _override("site_target_mark_visible", f'visible = "[And( {_eq(disp, 0)}, {_eq(target, 2)} )]"')
     out += _override("site_unclaimed_visible", f'visible = "[And( {_eq(disp, 0)}, Not( {_eq(target, 2)} ) )]"')
     out += _override("site_free_visible", f'visible = "[{_eq(disp, 4)}]"')
+    if world_of(site) in SHARED_WORLDS:
+        # A free colony on the Moon or Mars names its confederation (#2061).
+        out += _override("site_free_tooltip", f'tooltip = "je_space_race_widget_ss_free_tt_{world_of(site)}"')
     out += _override("site_occupied_visible", f'visible = "[{_eq(disp, 5)}]"')
     out += _override("site_ruined_visible", f'visible = "[{_eq(disp, 6)}]"')
     out += _override("site_inbound", f'visible = "[{_ge(inbound, 1)}]"', 'tooltip = "je_space_race_widget_ss_inbound_tt"')
@@ -6864,7 +7028,7 @@ def _window_row(body: str) -> list[str]:
         out += _override("win_paid", "visible = no")
     else:
         out += _override("win_wait", f'visible = "[{_eq(state, 2)}]"', f'text = "je_space_race_widget_win_wait_{body}"')
-        out += _override("win_paid", f'visible = "[{_eq(state, 3)}]"', f'text = "je_space_race_widget_win_paid_{body}"')
+        out += _override("win_paid", f'visible = "[{_eq(state, 3)}]"', *_paid_text(body))
     out += _override("win_transit", f'text = "je_space_race_widget_win_transit_{body}"')
     return out + ["\t\t}"]
 
@@ -7013,6 +7177,14 @@ def render_gui() -> str:
             "\t\tdirection = vertical",
             "\t\tignoreinvisible = yes",
             "\t\tspacing = 2"]
+    # A confederation of a shared world's free colonies (#2061), above the rows
+    # (te_sr_confed_line, space_race_widget.gui).
+    for world in SHARED_WORLDS:
+        out += ["", "\t\tte_sr_confed_line = {",
+                f'\t\t\tvisible = "[{_eq(f"sr_disp_confed_{world}", 1)}]"',
+                f'\t\t\ttext = "je_space_race_widget_free_confed_{world}"',
+                f'\t\t\ttooltip = "je_space_race_widget_free_confed_{world}_tt"',
+                "\t\t}"]
     for site in panel_order():
         out += [""] + _free_row(site)
     out += ["\t}", "",

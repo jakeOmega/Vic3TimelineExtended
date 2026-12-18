@@ -24,6 +24,7 @@ What the engine would never report:
 
 No game install needed; the fixture check skips without one.
 """
+import copy
 import functools
 import json
 import os
@@ -40,6 +41,38 @@ from gui_test_helpers import _type_body, assert_column_closes_with_its_sections,
 from paradox_file_parser import directive_prefixes  # noqa: E402
 from scripts.generators import gen_nation_tab as gen  # noqa: E402
 from scripts.generators import gen_te_systems_window as window_gen  # noqa: E402
+
+# gen.candidates() walks every add site in the mod (about 28 s), and outputs() calls it again: seven classes here
+# asked for the same tree's answer, so the file took over four minutes (#2364). This file reads the tree's once, and
+# gives each caller its own copy; a small tree of a test's own (FinderTest) is still read afresh.
+_REAL_CANDIDATES, _REAL_OUTPUTS = gen.candidates, gen.outputs
+
+
+@functools.lru_cache(maxsize=1)
+def _tree_candidates():
+    return _REAL_CANDIDATES()
+
+
+def _candidates(root=gen.ROOT):
+    if Path(root) == Path(gen.ROOT):
+        return copy.deepcopy(_tree_candidates())
+    return _REAL_CANDIDATES(root)
+
+
+@functools.lru_cache(maxsize=1)
+def _outputs():
+    return _REAL_OUTPUTS()      # strings and bytes: nothing to copy
+
+
+def setUpModule():
+    gen.candidates, gen.outputs = _candidates, _outputs
+
+
+def tearDownModule():
+    gen.candidates, gen.outputs = _REAL_CANDIDATES, _REAL_OUTPUTS
+    _tree_candidates.cache_clear()
+    _outputs.cache_clear()
+
 
 LOC_DIR = ROOT / "localization" / "english"
 VANILLA_LOC = ROOT / "vanilla_parsed" / "localization_english.json"

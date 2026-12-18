@@ -1,0 +1,73 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SOFT POWER, the effects
+# See common/script_values/ch_soft_power_values.txt. The acts aimed at a
+# country are diplomatic actions and keep their effects there
+# (common/diplomatic_actions/ch_soft_power_actions.txt); these are the monthly
+# income and the three acts on ourselves, which the panel and the AI share.
+# ============================================================================
+
+# Monthly, for every country with the Ministry of Culture. Scope: country.
+ch_soft_power_monthly = {
+	if = {
+		limit = { has_law = law_type:law_ministry_of_culture }
+		if = {
+			limit = { NOT = { has_variable = ch_soft_power } }
+			set_variable = { name = ch_soft_power value = 0 }
+		}
+		if = {
+			limit = { var:ch_soft_power < ch_soft_power_cap }
+			change_variable = { name = ch_soft_power add = ch_soft_power_income }
+			if = {
+				limit = { var:ch_soft_power > ch_soft_power_cap }
+				set_variable = { name = ch_soft_power value = ch_soft_power_cap }
+			}
+		}
+		# The AI spends on itself once its stock is nearly full: a trailing
+		# country on a Cultural Renaissance, an infamous one at peace on
+		# Rehabilitation. Its acts abroad are the diplomatic actions' own.
+		if = {
+			limit = {
+				is_ai = yes
+				var:ch_soft_power >= {
+					value = ch_soft_power_cap
+					multiply = 0.9
+				}
+			}
+			if = {
+				limit = {
+					infamy >= ch_soft_power_infamy_line
+					ch_possible_soft_power_act = { ACT = rehabilitation }
+				}
+				ch_soft_power_act = { ACT = rehabilitation }
+				change_infamy = {
+					value = infamy
+					multiply = ch_rehabilitation_infamy_share
+				}
+				if = {
+					limit = { has_modifier = ch_rehabilitation }
+					remove_modifier = ch_rehabilitation
+				}
+				add_modifier = { name = ch_rehabilitation years = 5 }
+			}
+			else_if = {
+				limit = {
+					ch_trails_hegemon = yes
+					ch_possible_soft_power_act = { ACT = renaissance }
+				}
+				ch_soft_power_act = { ACT = renaissance }
+			}
+		}
+	}
+}
+
+# An act on ourselves: $ACT$ is renaissance, rehabilitation or rally. Scope:
+# country. It pays the cost and starts the act's clock; what Rehabilitation and
+# Rally the Assembly do at once is written at their two callers (the panel's
+# ch_soft_power_sgui and the AI above).
+ch_soft_power_act = {
+	custom_tooltip = {
+		text = ch_act_$ACT$_effect_tt
+		change_variable = { name = ch_soft_power subtract = ch_cost_$ACT$ }
+		set_variable = { name = ch_act_$ACT$ value = yes days = ch_act_days }
+	}
+}

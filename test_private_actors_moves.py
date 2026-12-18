@@ -269,9 +269,12 @@ class RefusalTest(unittest.TestCase):
                 stand, refuse = self.answer(token, "stand"), self.answer(token, "refuse")
                 self.assertNotIn("te_pa_conn", stand)
                 self.assertIn(self.SHARED, refuse)
-                # both wait the same five years; Refuse's Connections are the difference
-                self.assertIn("te_pa_answer_wait_tt", stand)
-                self.assertIn("te_pa_answer_wait_tt", refuse)
+                # Not Now and No (the owner, 2026-12-17): Not Now's short wait leaves it open, and a put-off after
+                # the first costs Grievance; No settles it for the long wait
+                self.assertIn("te_pa_answer_not_now_tt", stand)
+                self.assertIn("te_pa_move_not_now_until", stand)
+                self.assertIn("te_pa_answer_no_tt", refuse)
+                self.assertIn("te_pa_move_no_until", refuse)
         # and the frame adds the Grievance to every refusal alone
         frame = block(MOVES_EFFECTS, "te_pa_move_refuse")
         self.assertRegex(frame, r"custom_tooltip = \{\s*text = te_pa_move_griev_tt\s*"
@@ -834,6 +837,30 @@ class ReviewFixesTest(unittest.TestCase):
         move = block(CUSTOM_LOC, "te_pa_ledger_move")
         self.assertLess(move.index("te_pa_ledger_move_31_moot"), move.index("te_pa_ledger_move_31_1"))
         self.assertIn("var:te_pa_l_why ?= 16", move)
+
+    def test_a_move_abroad_that_ends_early_takes_its_marks(self):
+        """#2250: a mark (te_pa_fm_*) ran its own six months whatever became of the move, so the alert counted down
+        a move already answered. Each of the three ends clears the marks of its firm and kind, before it drops the
+        firm's name, and hidden, since the home's answer is a button with a tooltip."""
+        ends = (
+            (MOVES_EFFECTS, "te_pa_move_clear", "te_pa_move_firm", ("5", "8")),
+            ("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_pp_clear", "te_pa_pp_firm", ("6",)),
+            ("common/scripted_effects/te_pa_abroad_effects.txt", "te_pa_ex_clear", "te_pa_ex_firm", ("7",)),
+        )
+        for rel, name, firm, kinds in ends:
+            with self.subTest(effect=name):
+                body = block(rel, name)
+                walk = body[body.index("hidden_effect = {"):body.index("te_pa_fm_clear = yes")]
+                self.assertIn(f"var:{firm} ?= {{ save_scope_as = te_pa_fm_end_firm }}", walk)
+                self.assertIn("exists = scope:te_pa_fm_end_firm", walk)
+                self.assertIn("var:te_pa_fm_firm ?= scope:te_pa_fm_end_firm", walk)
+                self.assertEqual(tuple(re.findall(r"var:te_pa_fm_kind \?= (\d)", walk)), kinds)
+                self.assertLess(body.index("te_pa_fm_clear = yes"), body.index(f"te_pa_drop = {{ VAR = {firm} }}"))
+        # the marks' kinds as they are written: protection 5 and 6, an expulsion 7, investment rights 8
+        written = set()
+        for path in sorted((ROOT / "common" / "scripted_effects").glob("te_pa_*.txt")):
+            written |= set(re.findall(r"te_pa_fm_mark_all = \{ KIND = (\d) \}", path.read_text(encoding="utf-8-sig")))
+        self.assertEqual(written, {"5", "6", "7", "8"})
 
     def test_a_cleared_firm_ends_what_names_it(self):
         # A7, E9: one clear path for a firm's moves: a suit against it lapses with its own line, a candidate naming

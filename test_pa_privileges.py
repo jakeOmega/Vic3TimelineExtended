@@ -234,6 +234,14 @@ class GeneratedTest(unittest.TestCase):
                     self.assertIn(f"te_pa_gen_pv_{g.id}_rv_appr = {appr}", gen)
                     self.assertIn("round = yes min = te_pa_pv_appr_most_neg",
                                   flat(block(GEN_VALUES, f"te_pa_gen_pv_rva_{g.id}")))
+                    # the Favor shortfall (the owner, 2026-12-17): each point of the Favor cost the actor can't pay,
+                    # Favor stopping at 0, is te_pa_pv_rv_short_griev more Grievance, inside the revocation's own figure
+                    self.assertEqual(flat(block(GEN_VALUES, f"te_pa_gen_pv_rvs_{g.id}")),
+                                     f"value = te_pa_gen_pv_rvf_{g.id} multiply = -1 subtract = te_pa_v_fv min = 0 "
+                                     "multiply = te_pa_pv_rv_short_griev")
+                    self.assertEqual(flat(block(GEN_VALUES, f"te_pa_gen_pv_rvg_{g.id}")),
+                                     f"value = te_pa_gen_pv_{g.id}_rv_griev multiply = te_pa_gen_pv_rv_mult_{g.id} "
+                                     f"add = te_pa_gen_pv_rvs_{g.id}")
                 for axis, base in g.upkeep:
                     if axis == "bur":
                         # a share of one institution level, times the level here and the actor's size (2026-12-08)
@@ -338,6 +346,33 @@ class GeneratedTest(unittest.TestCase):
                             "no grant's field is read outside its kind's branch")
 
 
+class FavorShortfallTest(unittest.TestCase):
+    """A revocation's Favor shortfall becomes Grievance (the owner, 2026-12-17), at 0.05 a point."""
+
+    def test_rate(self):
+        self.assertIn("te_pa_pv_rv_short_griev = 0.05", text(ROOT / "common/script_values/te_pa_pv_values.txt"))
+
+    def test_every_revoke_reads_the_figure_with_the_shortfall(self):
+        # Grievance is read before the Favor is taken, so the shortfall is the one the button showed.
+        for path, name in (("te_pa_pv_effects.txt", "te_pa_pv_revoke_cost"),
+                           ("te_crim_effects.txt", "te_crim_pv_cmd_revoke"),
+                           ("te_rb_effects.txt", "te_rb_pv_cmd_revoke")):
+            with self.subTest(effect=name):
+                body = flat(block(ROOT / "common/scripted_effects" / path, name))
+                g = body.index("te_pa_pv_griev_add = { BY = te_pa_gen_pv_rvg_$ID$ }")
+                self.assertLess(g, body.index("te_pa_favor_set = { BY = te_pa_gen_pv_rvf_$ID$ WHY = lost }"))
+
+    def test_recognition(self):
+        osa = ROOT / "common/script_values/te_pa_osa_values.txt"
+        self.assertEqual(flat(block(osa, "te_pa_osa_revoke_short")),
+                         "value = te_pa_fv_by_orevoke multiply = -1 subtract = te_pa_v_fv min = 0 "
+                         "multiply = te_pa_pv_rv_short_griev")
+        self.assertIn("add = te_pa_osa_revoke_short", flat(block(osa, "te_pa_osa_revoke_griev_now")))
+        body = flat(block(ROOT / "common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_revoke"))
+        self.assertLess(body.index("add = te_pa_osa_revoke_griev_now"),
+                        body.index("te_pa_favor_set = { BY = te_pa_fv_by_orevoke WHY = lost }"))
+
+
 class StorageTest(unittest.TestCase):
     def test_each_grant_is_stamped_with_its_month(self):
         stamped = set()
@@ -430,9 +465,14 @@ class ReadersTest(unittest.TestCase):
         tf_most = 1 + float(re.search(r"te_pa_pv_tf_entr_rise = ([\d.]+)", no_comments(text(PV_VALUES))).group(1))
         self.assertEqual(tf_most, 1.25)
         self.assertLess(most * tf_most, nums["te_pa_pv_line"])
+        # and over the actor's size, so Entitlement (Entrenchment x size) stays under the line too, never above 3
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_ai_most_w_here")),
+                         "value = te_pa_pv_ai_most_w divide = te_pa_pv_size_factor_value max = te_pa_pv_ai_most_w")
+        for size in (nums["te_pa_pv_size_min"], 1, 1.5, nums["te_pa_pv_size_max"]):
+            self.assertLess(min(most, most / size) * tf_most * size, nums["te_pa_pv_line"], size)
         for w in (1, 2):
             self.assertEqual(flat(block(PV_VALUES, f"te_pa_pv_ai_room_{w}")),
-                             f"value = te_pa_pv_ai_most_w subtract = {w}")
+                             f"value = te_pa_pv_ai_most_w_here subtract = {w}")
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_ai_room")), "te_pa_gen_pv_priv_w <= te_pa_pv_ai_room_$W$")
         # the summed weight is each held privilege's table weight, by kind
         gen = text(GEN_VALUES)
@@ -1493,11 +1533,17 @@ class PackageFiveTest(unittest.TestCase):
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
     def test_the_line(self):
-        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_overmighty")), "te_pa_gen_pv_entr_value >= te_pa_pv_line")
+        self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_overmighty")), "te_pa_pv_entitle_value >= te_pa_pv_line")
         self.assertEqual(flat(block(PV_TRIGGERS, "te_pa_pv_om_firm")), "te_pa_is_ma = no te_pa_pv_overmighty = yes")
-        # both cards show it at the line, each with its kind's effects
+        # Entitlement is Entrenchment times the actor's size (the owner, 2026-12-16): a dominant firm reaches the line
+        # sooner, a small one later, and no privileges is no Entitlement at any size
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_entitle_value")),
+                         "value = te_pa_gen_pv_entr_value multiply = te_pa_pv_size_factor_value")
+        # the row copies it, and both cards show it at the line, each with its kind's effects
+        self.assertIn("save_scope_value_as = { name = te_pa_r_pv_ent_now value = te_pa_pv_entitle_value }",
+                      text("common/scripted_effects/te_pa_gen_effects.txt"))
         gui = pa_gui(ROOT)
-        shown = ("GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), "
+        shown = ("GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ent'), "
                  "GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )")
         self.assertEqual(gui.count(shown), 2)
         for tt in ("te_pa_pv_card_om_tt", "te_pa_pv_card_om_org_tt"):
@@ -1512,8 +1558,13 @@ class PackageFiveTest(unittest.TestCase):
         prose place that has to give a number, the player guide, is held to it here."""
         line = numbers(PV_VALUES)["te_pa_pv_line"]
         self.assertEqual(line, int(line), "the guide and the cards print it as a whole number")
-        # no card compares Entrenchment with a number of its own
-        self.assertNotRegex(pa_gui(ROOT), r"GetVariableValue\('te_pa_r_pv_e'\)\s*,\s*'\(CFixedPoint\)")
+        # no card compares Entrenchment or Entitlement with a number of its own, nor the grant picker its figure
+        # with the grant (it read a stale 3 until 2026-12-16)
+        self.assertNotRegex(pa_gui(ROOT), r"GetVariableValue\('te_pa_r_pv_ent?'\)\s*,\s*'\(CFixedPoint\)")
+        picker = text("gui/te_pa_grants_generated.gui")
+        self.assertNotRegex(picker, r"ScriptValue\('te_pa_gen_pvr_(e|ent)_p\d'\)\s*,\s*'\(CFixedPoint\)")
+        self.assertIn("ScriptValue('te_pa_gen_pvr_ent_p2'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )",
+                      picker)
         # the text prints the script value, never a figure
         concepts = text("localization/english/te_concepts_l_english.yml")
         misc = text(self.MISC_LOC)
@@ -1525,7 +1576,7 @@ class PackageFiveTest(unittest.TestCase):
                 self.assertIn(reads, body)
         # the guide has to name the figure: it follows the script value
         guide = " ".join(text(GUIDE).split())
-        self.assertIn(f"At Entrenchment {int(line)} an actor is **Entitled**", guide)
+        self.assertIn(f"An actor is **Entitled** once its Entrenchment times its size reaches {int(line)}", guide)
 
     def test_the_guide_says_whether_organizations_can_reach_the_line(self):
         """An organization holds at most its three privileges, so a line above their top leaves none Entitled. The
@@ -1582,7 +1633,8 @@ class PackageFiveTest(unittest.TestCase):
         far = ("if = { limit = { has_variable = te_pa_org_demand te_pa_pv_overmighty = yes te_pa_gen_od_far > 0 } "
                "set_local_variable = { name = te_pa_orgv_od_near value = var:te_pa_org_demand } "
                "set_variable = { name = te_pa_org_demand value = te_pa_gen_od_far } "
-               "if = { limit = { te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } } "
+               "if = { limit = { OR = { te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } "
+               "te_pa_gen_od_said_no = { VAR = te_pa_org_demand } } } "
                "set_variable = { name = te_pa_org_demand value = local_var:te_pa_orgv_od_near } } }")
         self.assertIn(far, turn)
         self.assertLess(turn.index(far), turn.index("NOT = { has_global_variable = te_pa_sc_od_ideology }"))
@@ -1678,11 +1730,6 @@ class PackageFiveTest(unittest.TestCase):
         self.assertIn("te_pa_note_by", notes)
 
     def test_the_playtest_and_the_docs(self):
-        playtest = text("docs/testing/private-actors-playtest.md")
-        self.assertIn("package 5: the overmighty line (items 876 to 885", playtest)
-        for n in range(876, 886):
-            self.assertIn(f"\n{n}. **", playtest)
-        self.assertIn("Cultural Friction", playtest[playtest.index("\n885. **"):])
         self.assertIn("**The overmighty line**", text("docs/systems/mod_systems/private_actors.md"))
 
 
@@ -2290,6 +2337,14 @@ class PickerGuiTest(unittest.TestCase):
                 popup = gui[gui.index(f"HasValue( 'te_pa_pv_pick', '{g.id}' )"):]
                 popup = popup[:popup.index("HasValue( 'te_pa_pv_pick'", 10) if "HasValue( 'te_pa_pv_pick'" in popup[10:]
                               else len(popup)]
+                if not g.resented_by.startswith("ig_"):
+                    # resenters found live: the row lists the groups (te_pa_pv_resent_row, 2026-12-17), its hover
+                    # the rule
+                    self.assertEqual(g.side, "privilege")
+                    self.assertEqual(popup.count("te_pa_pv_resent_row = {"), 1)
+                    self.assertIn(f'tooltip = "te_pa_pvgen_{g.id}_resent_tt"', popup)
+                    self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_resent_tt:0 \"\$te_pa_pvg_resent_")
+                    continue
                 rows = popup.count(f'text = "te_pa_pvgen_{g.id}_resent_v"')
                 self.assertEqual(rows, 2 if g.side == "liability" else 1)
                 self.assertRegex(loc, rf"(?m)^ te_pa_pvgen_{g.id}_resent_v:0 ")

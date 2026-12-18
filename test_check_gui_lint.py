@@ -325,6 +325,59 @@ class BoxInFlowcontainerTest(unittest.TestCase):
         self.assertEqual(hits, [])
 
 
+def _every_gui_file():
+    repo = os.path.dirname(os.path.abspath(__file__))
+    paths = sorted(glob.glob(os.path.join(repo, "gui", "**", "*.gui"), recursive=True))
+    return {os.path.relpath(p, repo): lint.strip_comments(lint._read(p)) for p in paths}
+
+
+class UndefinedConstantTest(unittest.TestCase):
+    def test_a_constant_another_file_defines_is_found(self):
+        # gui/00_te_bulk_build.gui copied vanilla's build list with `min_width = @panel_width` and
+        # not the definition at the top of vanilla's file: "Malformed token: @panel_width" at every
+        # load from 2026-12-13 to 2026-12-18.
+        text = lint.strip_comments(
+            "@mine = 10 # a comment naming @other\n"
+            "types t {\n"
+            "\ttype a = widget {\n"
+            "\t\tsize = { @mine @panel_width }\n"
+            "\t\tmin_width = @panel_width\n"
+            '\t\ttooltip = "@money! in a string"\n'
+            "\t}\n"
+            "}\n")
+        self.assertEqual(lint.undefined_constants(text), [(4, "@panel_width"), (5, "@panel_width")])
+
+    def test_every_constant_is_defined_in_its_file(self):
+        # The lint judges only the files a branch changes, so this is the gate over every .gui.
+        hits = [f"{p}:{ln}: {name}" for p, text in _every_gui_file().items()
+                for ln, name in lint.undefined_constants(text)]
+        self.assertEqual(hits, [])
+
+
+class FontMinimumTest(unittest.TestCase):
+    def test_a_minimum_not_below_the_size_is_found(self):
+        # The Demographics tab's name: fontsize = 10 with fontsize_min = 10 logged "Illegal Property
+        # Value: 'fontsize_min' should be greater than 0 and less than 10" each time its strip was built.
+        text = lint.strip_comments(
+            'blockoverride "first_button" {\n'
+            "\tfontsize = 10\n"
+            "\tfontsize_min = 10\n"
+            "}\n"
+            "textbox = {\n"
+            "\tfontsize_min = 12\n"
+            "\ttextbox = { fontsize = 10 }\n"
+            "\tfontsize = 17\n"
+            "}\n"
+            "textbox = { fontsize_min = 14 fontsize = 13 }\n"
+            "textbox = { fontsize = 10 fontsize_min = 9 }\n")
+        self.assertEqual(lint.font_minimum_not_below_size(text), [(3, 10, 10), (10, 13, 14)])
+
+    def test_no_minimum_reaches_its_size_in_the_repository(self):
+        hits = [f"{p}:{ln}: fontsize_min = {minimum} with fontsize = {size}" for p, text in _every_gui_file().items()
+                for ln, size, minimum in lint.font_minimum_not_below_size(text)]
+        self.assertEqual(hits, [])
+
+
 class ConstPromoteAccessTest(unittest.TestCase):
     def test_const_promote_chained_to_access(self):
         text = ("a = \"[InformationPanelBar.OpenJournalEntryPanel(GetPlayerJournalEntry('je_x').AccessSelf)]\"\n"

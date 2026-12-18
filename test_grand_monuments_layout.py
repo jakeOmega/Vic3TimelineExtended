@@ -1974,17 +1974,17 @@ class MonumentsViewTest(unittest.TestCase):
     def test_three_buttons_choose_the_view(self):
         self.assertNotIn(f"GetVariableSystem.Toggle('{self.VIEW}')", self.sec, "a Toggle flag cannot hold three views")
         buttons = re.findall(
-            r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ enabled = "([^"]+)" '
+            r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ down = "([^"]+)" '
             r'onclick = "([^"]+)" \} blockoverride "tr_view_button_text" \{ text = "(\w+)" \} \}', self.sec)
         self.assertEqual([(b[0], b[3]) for b in buttons],
                          [("gm_je_mon_view_full_tt", "gm_je_mon_view_full"),
                           ("gm_je_mon_view_short_tt", "gm_je_mon_view_short"),
                           ("gm_je_mon_view_collapsed_tt", "gm_je_mon_view_collapsed")])
-        # Full is the unset value; each button is off while its own view shows.
-        self.assertEqual(buttons[0][1:3], (f"[GetVariableSystem.Exists('{self.VIEW}')]",
+        # Full is the unset value; each button is drawn pressed while its own view shows.
+        self.assertEqual(buttons[0][1:3], (f"[Not( GetVariableSystem.Exists('{self.VIEW}') )]",
                                            f"[GetVariableSystem.Clear('{self.VIEW}')]"))
         for (_, enabled, onclick, _), view in zip(buttons[1:], ("short", "collapsed")):
-            self.assertEqual(enabled, f"[Not(GetVariableSystem.HasValue('{self.VIEW}', '{view}'))]")
+            self.assertEqual(enabled, f"[GetVariableSystem.HasValue('{self.VIEW}', '{view}')]")
             self.assertEqual(onclick, f"[GetVariableSystem.Set('{self.VIEW}', '{view}')]")
         # Shown while there is a row to show, after the empty-state lines.
         strip = self.sec.index("widget = { visible = \"[GreaterThan_CFixedPoint( Country.MakeScope"
@@ -2158,14 +2158,14 @@ class ListViewsTest(unittest.TestCase):
             body = self._body(name)
             self.assertNotIn(f"GetVariableSystem.Toggle('{var}')", body, name)
             buttons = re.findall(
-                r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ enabled = "([^"]+)" '
+                r'gm_tr_view_button = \{ tooltip = "(\w+)" blockoverride "tr_view_button" \{ down = "([^"]+)" '
                 r'onclick = "([^"]+)" \} blockoverride "tr_view_button_text" \{ text = "(\w+)" \} \}', body)
             self.assertEqual([(b[0], b[3]) for b in buttons],
                              [(f"{prefix}{v}_tt", f"{prefix}{v}") for v in views], name)
-            self.assertEqual(buttons[0][1:3], (f"[GetVariableSystem.Exists('{var}')]",
+            self.assertEqual(buttons[0][1:3], (f"[Not( GetVariableSystem.Exists('{var}') )]",
                                                f"[GetVariableSystem.Clear('{var}')]"), name)
             for (_, enabled, onclick, _), view in zip(buttons[1:], views[1:]):
-                self.assertEqual(enabled, f"[Not(GetVariableSystem.HasValue('{var}', '{view}'))]", name)
+                self.assertEqual(enabled, f"[GetVariableSystem.HasValue('{var}', '{view}')]", name)
                 self.assertEqual(onclick, f"[GetVariableSystem.Set('{var}', '{view}')]", name)
         self.assertEqual(len({var for var, _ in self.LISTS.values()}), len(self.LISTS), "a variable each")
 

@@ -700,6 +700,20 @@ CATEGORIES = {
         entity_dir="common/mobilization_option_groups", field="background",
         style="{subject}, the scene filling the right half of a wide picture, oil painting, historical "
               "realism, muted earthy colours, soft diffuse light, visible brushwork"),
+    # Journal section pictures (JournalEntryGroup.GetIllustration, journal_entry_group_with_illustration
+    # in vanilla's gui/journal.gui): 1108 x 200, required since 1.15, drawn at the panel's width and
+    # 100 px high with the group's name over the lower left. Every vanilla one is DXT5 and fades out
+    # over its bottom 40% through the same alpha, taken here as the `mask`. Rendered at 1792 x 320
+    # (5.6 : 1 against 5.54 : 1), so the crop takes a few columns at most. FLUX draws these crowds as
+    # photographs even when the subject asks for brush strokes (2026-12-18), so `paint` gives the render
+    # the Kuwahara filter's flat dabs (radius 4 at render size) to sit beside vanilla's painted ones.
+    "je_group": dict(
+        folder="journal", root="gfx/interface/illustrations", size=(1108, 200),
+        gen_size=(1792, 320), mode="banner", mask="je_group_illu_technology.dds", grade_strength=0.8,
+        paint=4, dds_format="BC3_UNORM",
+        entity_dir="common/journal_entry_groups", field="illustration",
+        style="{subject}, wide panoramic scene with the figures in a band across the middle of the picture, "
+              "oil painting, muted warm colours, soft hazy light, visible brushwork"),
     # Round-button icons (116 px, the gold glyphs `button_icon_round` and its kin draw). Vanilla's are
     # flat worn-gold shapes. The mod's are drawn entries built from vanilla's own glyphs as `icon`
     # marks with no outline, so the metal is vanilla's (te_systems_window_gui_icons.md).
@@ -913,8 +927,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "humanoid_robotics": {"subject": "a friendly white humanoid robot carrying a cardboard box in both arms", "seed": 1},
         "autonomous_weapons": {"subject": "a dark grey four-legged robot with a sensor turret and a red targeting light", "seed": 1},
         "ai_tutors": {"subject": "a small friendly white robot with a glowing blue screen for a face, pointing at a child's blank chalk slate", "seed": 3},
-        # a hand-drawn stand-in (two speech bubbles) until a render is picked (culture merges across families, 2026-12-14)
-        "universal_translation": {"subject": "a small white wireless earpiece with two speech bubbles above it, one blue with plain lines and one gold with foreign script", "seed": None},
+        # Culture merges across families (2026-12-14), on a hand-drawn stand-in until 2026-12-18.
+        # "Foreign script" drew made-up Devanagari on all four seeds, and a white earpiece went
+        # grey in the cut-out: plain marks, a dark earpiece.
+        "universal_translation": {"subject": "a small dark grey wireless earpiece between two speech bubbles, one "
+                                             "blue and one gold, each holding three plain wavy lines", "seed": 1},
         # eras 12 and 13 (era 13 split from era 12, 2026-10-31)
         "antimatter_production": {"subject": "a glowing magnetic containment bottle with a bright violet sphere suspended inside", "seed": 1},
         "compact_fusion_reactors": {"subject": "a compact barrel-sized cylindrical fusion reactor core glowing blue-white at its centre", "seed": 1},
@@ -1568,8 +1585,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_primogeniture": {"subject": "one large ornate iron-bound treasure chest with a single big iron key in its lock", "seed": 1},
         # Intellectual Property
         "law_creative_commons": {"subject": "a painter's wooden easel with a blank canvas, a jar of brushes standing beside it", "seed": 1},
-        "law_no_ip_protection": {"from": "law/law_traditional_ip_protection", "base": {"scale": 0.78},
-            "marks": [{"draw": "prohibition", "at": (0.5, 0.5), "scale": 1.0}]},
+        # Minimal IP Protection since #2667 (was No IP Protection): Traditional's scroll, loosened rather than banned.
+        "law_no_ip_protection": {"subject": "a half-unrolled parchment scroll lying loose, its red ribbon untied and its wax seal cracked open, a glass light bulb standing beside it", "seed": 4},
         "law_open_source_innovation": {"subject": "three large interlocking jigsaw puzzle pieces fitted together, a fourth piece sliding into place", "seed": 2},
         "law_state_intellectual_property": {"subject": "a tall steel filing cabinet with its top drawer pulled open, rolled blueprints sticking out", "seed": 1},
         "law_strict_ip_protection": {"subject": "a glass light bulb wrapped tightly in heavy iron chains locked with a big padlock", "seed": 0},
@@ -1773,6 +1790,8 @@ ICONS: dict[str, dict[str, dict]] = {
         # "... with a plain dark grey body and four strap-on boosters, lifting off" a dark upright
         # sliver, lost on the dark UI at 32 px. Light, and at a slant to fill the square.
         "prestige_good_heavy_lift_launch": {"subject": "a huge realistic multi-stage heavy-lift rocket with a light silver-grey body, thin black bands and four strap-on boosters, climbing at a steep diagonal slant on a long plume of bright orange flame", "seed": 2},
+        # [antimatter] Containment-Grade Antimatter: Yoyodyne Propulsion (antimatter phase 2, 2026-12-17).
+        "prestige_good_containment_grade_antimatter": {"subject": "a sleek cylindrical gold-plated containment flask with a small round window glowing bright violet, banded by polished steel rings with thin copper coils, standing at a slight angle", "seed": 2},
         # [oil] Refined Petrochemicals: Aramco, Shell, BP, Petrobras.
         "prestige_good_refined_petrochemicals": {"subject": "a glossy dark-blue steel oil drum with polished brass bands, beside a tall glass laboratory flask of clear amber liquid", "seed": 2},
         # [merchant_marine] Integrated Logistics Solutions: Amazon (SAP and Shopify until #1050).
@@ -2305,6 +2324,54 @@ ICONS: dict[str, dict[str, dict]] = {
         "benchmark": {"subject": "a small plain grey iron sceptre standing in front of a large gold laurel wreath",
                       "seed": 0, "now": f"{_GI}/generic_icons/warning.dds",
                       "marks": [{"draw": "arrow", "dir": "down", "colour": "red", "at": (0.78, 0.7), "scale": 0.44}]},
+        # The Specialties (cultural_hegemony_gui_icons.md § Specialties): the six slot
+        # tiles at 36 px, the picker's rows at 34 and the World grid at 36. Simple
+        # objects, one each; no religion's emblem for Faith (owner, 2026-12-18).
+        "specialty_art": {"subject": "a wooden painter's palette with thick daubs of red, blue and yellow paint and "
+                                     "two brushes laid across it",
+                          "seed": None, "now": f"{_GI}/goods_icons/fine_art.dds"},
+        "specialty_language": {"subject": "an open brown leather-bound book with blank pages and a red-brown quill "
+                                          "pen lying across it",
+                               "seed": None, "now": f"{_GI}/invention_icons/romanticism.dds"},
+        "specialty_cuisine": {"subject": "a dark green wine bottle standing beside a round golden-brown loaf of bread",
+                              "seed": None, "now": f"{_GI}/goods_icons/groceries.dds"},
+        "specialty_tourism": {"subject": "a brown leather travel trunk with brass corners and three plain coloured "
+                                         "paper luggage labels stuck on it",
+                              "seed": None, "now": f"{_GI}/goods_icons/tourism.dds"},
+        "specialty_faith": {"subject": "a lit white wax candle with a small steady flame in a round polished brass "
+                                       "holder", "seed": None, "now": f"{_GI}/religion_icons/catholic.dds"},
+        "specialty_science": {"subject": "a polished brass microscope seen from the side, thick tube and round base",
+                              "seed": None, "now": f"{_GI}/building_icons/building_university.dds"},
+        "specialty_finance": {"subject": "a short stack of plain gold coins each stamped with a small star, resting "
+                                         "on a closed dark green ledger",
+                              "seed": None, "now": f"{_GI}/building_icons/building_financial_district.dds"},
+        "specialty_commerce": {"subject": "a heavy polished brass balance scale with two broad deep pans on a thick "
+                                          "beam, seen at an angle",
+                               "seed": None, "now": f"{_GI}/building_icons/building_trade_center.dds"},
+        "specialty_fashion": {"subject": "a tailor's dress form covered in deep red fabric on a short dark wooden "
+                                         "stand", "seed": None, "now": f"{_GI}/goods_icons/luxury_clothes.dds"},
+        "specialty_industry": {"subject": "a large thick steel gear with a heavy iron sledgehammer lying across it",
+                               "seed": None, "now": f"{_GI}/goods_icons/tools.dds"},
+        "specialty_martial": {"subject": "two curved steel cavalry sabres with brass hilts crossed in an X",
+                              "seed": None, "now": f"{_GI}/goods_icons/small_arms.dds"},
+        "specialty_ideology": {"subject": "a raised bronze torch held upright, a big orange flame burning at its top",
+                               "seed": None, "now": f"{_GI}/ideology_icons/liberal.dds"},
+        "specialty_prosperity": {"subject": "a woven wicker horn of plenty spilling red apples, grapes and golden "
+                                            "wheat", "seed": None, "now": f"{_GI}/goods_icons/luxury_housing.dds"},
+        "specialty_sport": {"subject": "a brown laced leather football lying inside a round green laurel wreath",
+                            "seed": None, "now": f"{_GI}/production_method_icons/pm_monument_athletic.dds"},
+        "specialty_cinema": {"subject": "a round silver film reel with a short strip of dark film curling out of it",
+                             "seed": None, "now": f"{_GI}/invention_icons/film.dds"},
+        "specialty_music": {"subject": "a wooden gramophone with a large flared brass horn",
+                            "seed": None, "now": f"{_GI}/goods_icons/services.dds"},
+        "specialty_digital": {"subject": "a dark grey game controller with plain round coloured buttons and two "
+                                         "thumbsticks", "seed": None, "now": f"{_GI}/goods_icons/digital_access.dds"},
+        "specialty_space": {"subject": "a red and white rocket climbing at a steep angle on a short thick plume of "
+                                       "orange flame", "seed": None, "now": f"{_GI}/goods_icons/rocket.dds"},
+        # Foremost: the small laurel on a tile and the picker, the specialty's top weight.
+        "foremost": {"subject": "a closed round wreath of thick gold laurel leaves tied with a short red ribbon at "
+                                "its foot, empty in the middle",
+                     "seed": None, "now": f"{_GI}/ch_icons/tier_hegemon.dds"},
     },
     # Covert Warfare (covert_gui_icons.md): 36 px, the slot 26 px and faded while free.
     "covert_part": {
@@ -2365,8 +2432,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "policy_carbon_removal": {"subject": "a squat grey cylindrical air intake tower with wide fan vents, a thick blue ribbon of "
                                              "air flowing down from it into a pipe that enters a mound of brown earth",
                                   "seed": 3, "now": f"{_GI}/invention_icons/carbon_capture_and_storage.dds"},
-        "policy_fossil_fuel_tariffs": {"subject": "a red-and-white striped barrier arm lowered across a small black coal "
-                                                  "wagon heaped with coal", "seed": 0,
+        # The first pick, a thin barrier arm over a small wagon, read as an empty frame at the
+        # row's 26 px (GUI review 2026-12-18, M3 in #2702). Redrawn as one bold solid object;
+        # a coal wagon with a red customs seal was the runner-up (2026-12-18).
+        "policy_fossil_fuel_tariffs": {"subject": "a large heap of black coal lumps with a big red paper price tag "
+                                                  "on a string tied into it, bold simple shapes", "seed": 1,
                                        "now": f"{_GI}/trade_icons/max_tariffs.dds"},
         "policy_aerosol_injection": {"subject": "a small white jet aircraft high over a blue globe, a pale grey haze "
                                                 "spreading behind it under a dimmed yellow sun", "seed": 3,
@@ -3790,6 +3860,22 @@ ICONS: dict[str, dict[str, dict]] = {
                                 "obstacle wall on an army assault course, a drill instructor in a campaign hat shouting "
                                 "beside it", "seed": 2},
     },
+    # The mod's two journal sections (common/journal_entry_groups/00_a_te_journal_entry_groups.txt),
+    # on vanilla's Development and Domestic Affairs pictures until now (owner, 2026-12-18). The first
+    # renders came out photographic beside vanilla's painted ones: the hand-painted look is asked
+    # for in the subject, which the style alone didn't carry.
+    "je_group": {
+        "je_group_te_systems": {"subject": "a modern city at dusk seen from a crowded terrace, a tall plain white "
+                                          "rocket rising on a column of fire beyond the towers, people in late "
+                                          "twentieth-century coats watching at the terrace railing, loosely hand-painted with "
+                                          "visible brush strokes", "seed": 2},
+        "je_group_te_rights_and_society": {"subject": "a crowded modern public hearing hall, citizens of many ages "
+                                                     "standing and arguing across the aisle, a woman with a "
+                                                     "prosthetic metal arm speaking at a microphone, people "
+                                                     "holding up phones, officials at a long raised bench, loosely hand-painted "
+                                                     "with visible brush strokes",
+                                           "seed": 2},
+    },
     # The history charts' open button (te_systems_window_gui_icons.md), on vanilla's area-charts toggle
     # until now: two of vanilla's gold arrows pointing out from the middle, the usual "expand" mark.
     "button_icon": {
@@ -5058,6 +5144,10 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
                   category, a missing `now` placeholder; a malformed mark, or a
                   derived entry whose source is not a rendered entry
       missing_dds an accepted seed whose DDS is not committed (or on disk)
+      byte_copy   an accepted seed whose DDS is byte for byte another registry
+                  entry's, one with another prompt or seed: a placeholder
+                  copied in, never a render picked (#2590). `write` trusts an existing DDS, so nothing would
+                  ever paint it. Set the seed to None and remove the copy.
       bad_backdrop a category's shared `backdrop` with no prompt, a seed that is
                   not None or an int, or no seed while an icon over it is
                   accepted (its DDS could not be written); a drawn one missing
@@ -5080,7 +5170,9 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
         out = subprocess.run(["git", "-C", mod_root, "ls-files", "--", "gfx/interface"],
                              capture_output=True, text=True, check=True).stdout
         on_disk = set(out.splitlines())
-    report: dict = {"unknown": [], "bad_entry": [], "missing_dds": [], "bad_backdrop": [], "states": {}}
+    report: dict = {"unknown": [], "bad_entry": [], "missing_dds": [], "byte_copy": [], "bad_backdrop": [],
+                    "states": {}}
+    accepted: list[tuple[str, str]] = []
     # An entity's icon line belongs to one category: a building in both
     # `building` and `production_building` would be written twice.
     owners: dict[tuple, str] = {}
@@ -5144,6 +5236,8 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
                 states["kept"] += 1
             else:
                 states["accepted"] += 1
+                if not spec.get("part"):
+                    accepted.append((cat, key))
                 if not spec.get("part") and (icon_path(cat, key) not in on_disk
                                              or ("small" in spec and small_path(cat, key) not in on_disk)):
                     report["missing_dds"].append((cat, key))
@@ -5159,7 +5253,41 @@ def check(mod_root: str | None = None, on_disk: set[str] | None = None) -> dict:
             picked = isinstance(seed, int) and not isinstance(seed, bool) and seed >= 0
             if not bd.get("prompt") or not (seed is None or picked) or (seed is None and states["accepted"]):
                 report["bad_backdrop"].append((cat, "_backdrop"))
+    report["byte_copy"] = _byte_copies(accepted, mod_root, on_disk)
     return report
+
+
+def _byte_copies(accepted: list[tuple[str, str]], mod_root: str, on_disk: set[str]) -> list[tuple[str, str]]:
+    """The accepted entries whose DDS has the same bytes as another registry entry's (#2590).
+
+    Entries of one category with the same prompt and seed render the same
+    picture (the five seabed lease articles share one key on nodules), so
+    they may match; a match with any other entry is a copy."""
+    import hashlib
+    import os
+
+    def render(cat: str, key: str) -> tuple:
+        return cat, repr(sorted(ICONS[cat][key].items()))
+
+    by_hash: dict[str, set[tuple]] = {}
+    digest_of: dict[str, str] = {}
+    for cat, entries in ICONS.items():
+        if CATEGORIES[cat].get("part"):
+            continue
+        for key, entry in entries.items():
+            path = icon_path(cat, key)
+            if "use" in entry or path not in on_disk:
+                continue
+            if path not in digest_of:
+                try:
+                    with open(os.path.join(mod_root, path), "rb") as fh:
+                        digest_of[path] = hashlib.sha256(fh.read()).hexdigest()
+                except OSError:
+                    continue
+            by_hash.setdefault(digest_of[path], set()).add(render(cat, key))
+    return [(cat, key) for cat, key in accepted
+            if icon_path(cat, key) in digest_of
+            and by_hash[digest_of[icon_path(cat, key)]] - {render(cat, key)}]
 
 
 TINTS = ("grey", "faint", "moss", "gold", "silver", "iron")
@@ -5353,14 +5481,14 @@ def _derived_ok(spec: dict, entry: dict) -> bool:
 
 def validate() -> bool:
     r = check()
-    for title in ("unknown", "bad_entry", "missing_dds", "bad_backdrop"):
+    for title in ("unknown", "bad_entry", "missing_dds", "byte_copy", "bad_backdrop"):
         if r[title]:
             print(f"{title.upper()} ({len(r[title])}):")
             for cat, key in r[title]:
                 print(f"  {cat}/{key}")
     for cat, states in r["states"].items():
         print(f"{cat}: " + ", ".join(f"{n} {s}" for s, n in states.items()))
-    errors = sum(len(r[t]) for t in ("unknown", "bad_entry", "missing_dds", "bad_backdrop"))
+    errors = sum(len(r[t]) for t in ("unknown", "bad_entry", "missing_dds", "byte_copy", "bad_backdrop"))
     print(f"Errors: {errors}")
     return errors == 0
 

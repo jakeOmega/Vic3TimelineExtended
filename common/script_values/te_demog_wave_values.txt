@@ -15,9 +15,9 @@ te_demog_wave_k_dividend_bar = { value = 0.623 }
 # The Greying of the Nation (§9 "65+ passes 20%", read through the pension age or the old-age threshold, late-game
 # §2.2): under Old Age Pension the pensioners, the people past the pension age, at a fifth of the people; without one,
 # the people past the old-age threshold (the age with fifteen years left) at the share they hold when 65+ passes a
-# fifth in a fast transition's ageing (demographics_wave.greying_old_bar: 0.144, so 0.14).
+# fifth in a fast transition's ageing (demographics_wave.greying_old_bar: 0.146, so 0.15).
 te_demog_wave_k_greying_pensioners = { value = 0.2 }
-te_demog_wave_k_greying_old = { value = 0.14 }
+te_demog_wave_k_greying_old = { value = 0.15 }
 # The Youth Bulge: more than a fifth of the people aged 20-29 while a tenth of the workforce has no work (half of the
 # youth bulge's full unemployment, phase 2 step 4).
 te_demog_wave_k_youth_share = { value = 0.2 }
@@ -113,7 +113,7 @@ te_demog_wave_unemployment = {
 			multiply = state_population
 		}
 	}
-	divide = { value = total_population min = 1 }
+	divide = { value = te_demog_total_population min = 1 }
 }
 
 # Boys born per 100 girls in the capital's census (the natural 105 plus the sex ratio's add in force, which needs

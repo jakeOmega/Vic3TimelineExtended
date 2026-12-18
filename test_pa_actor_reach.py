@@ -244,6 +244,15 @@ ALLOW = {
                         # is against the law it demands (§ 10.7), read in the firm's own scope
                         ("te_pa_orgv_can_boycott_rl", "any_company"),
                         ("te_pa_orgv_do_boycott_rl", "ordered_company"))},
+    # Not Now and No (the owner, 2026-12-17): an organization's Demand answered walks the country's firms that back or
+    # oppose the law, as a firm's law petition does, in each firm's own scope: their Grievance or Favor, through the
+    # firms' own writers. Nothing is stored on the movement but the petitioner's mark, which the answer drops.
+    ("walker", "te_pa_no_firms", "every_company"):
+        "A No to an organization's Demand: each firm backing the law gains Grievance and each opposing it Favor, written "
+        "in the firm's own scope; nothing is stored on the movement.",
+    ("walker", "te_pa_nn_firms", "every_company"):
+        "A Demand put off a third time: each firm backing the law gains Grievance, written in the firm's own scope; "
+        "nothing is stored on the movement.",
     ("walker", "te_pa_orgv_reveal_cell", "every_company"):
         "Its network exposed (§ 21.7): each firm's town it pressed in secret becomes known to be its (te_pa_rv_town_known "
         "1), behind te_pa_rv_by_org and its own reference; written on the firm, read by the firm's card.",
@@ -345,6 +354,10 @@ CA_ALLOW = {
 CA_TEXT_ALLOW: dict = {
     ("text", "text set", "te_pa_ledger_verb_880"):
         "a Criminal Network's Skim Firms (step 3b) names the firms it skims, which are what the line is about",
+    # The grant window's second round (2026-12-17): Grievance is one concept for every kind of actor, and says what it
+    # does to each, a firm among them.
+    ("text", "text set", "concept_te_pa_grievance_desc"):
+        "Grievance's concept is shared by every kind of actor and says what it does to each, a firm's among them",
 }
 
 # The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can
@@ -365,6 +378,7 @@ REF_KINDS = {
     # where a container actor is too (the turn's, the row's and the ledger's: the container side holds those)
     ("scope", "te_pa_firm"): "either",          # the turn's own (te_pa_turn, te_pa_ma_turn, te_pa_ca_turn)
     ("scope", "te_pa_sync_firm"): "either",     # te_pa_row_sync
+    ("scope", "te_pa_no_asker_sc"): "either",   # Not Now and No: a petition's asker (te_pa_no_mark_asker)
     ("scope", "te_pa_row_firm"): "either",      # te_pa_row_make
     ("scope", "te_pa_l_actor"): "either",       # a ledger line's author (te_pa_ledger_firm, te_pa_ledger_add)
     ("var", "te_pa_l_actor"): "either",         # a ledger entry's author
@@ -498,9 +512,6 @@ _FIRM_TURN = ("scope:te_pa_firm is the firm whose turn it is: te_pa_turn saves i
 _FIRM_SYNC = ("read only in te_pa_row_sync's firm branch (te_pa_is_ma = no, after the container's te_pa_is_ca = yes), "
               "where scope:te_pa_sync_firm is the firm; a movement actor's row is the else branch and a container "
               "actor's the first (te_pa_ca_row_copy), which read no move or pledge")
-_FIRM_PAGE = ("a firm page's concession card reads it (te_pa_card_cn, under the row of a firm on te_pa_rows); no type "
-              "that draws a movement actor or a container actor draws the card (MA_GUI_ROOTS, CA_GUI_ROOTS, "
-              "gui_company_reads)")
 KIND_ALLOW = {
     ("kind_compare", "te_pa_is_move_firm", "var:te_pa_move_firm = scope:te_pa_firm"): _FIRM_TURN,
     ("kind_compare", "te_pa_rv_candidate", "this = scope:te_pa_firm"): _FIRM_TURN,
@@ -509,8 +520,6 @@ KIND_ALLOW = {
     ("kind_compare", "te_pa_move_shown_months_value", "var:te_pa_move_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
     ("kind_compare", "te_pa_move_shown_ask_value", "var:te_pa_move_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
     ("kind_compare", "te_pa_pp_shown_value", "var:te_pa_pp_firm = scope:te_pa_sync_firm"): _FIRM_SYNC,
-    **{("kind_compare", f"te_pa_page_cn_{n}", "var:te_pa_ab_firm ?= root.var:te_pa_r_firm"): _FIRM_PAGE
-       for n in ("unsound", "expelled", "above", "unpaid", "no_basis", "rows")},
 }
 
 # The GUI types that draw a movement actor (the chassis S3, gui/te_pa_movement.gui): the tab's section (its rows, and
@@ -535,6 +544,8 @@ TEXT_ALLOW: dict = {
     # Organizations A2a: the Union's Drive presses a firm's company town (§ 10.3): its line names the firm, as the
     # firms' own press on a rival (234) does, and the town by its in-game name; the Ceiling it lowers is the firms'
     # concept, linked as 234 links it, with the concepts that one links.
+    # Not Now and No (2026-12-17): a No's bar on a law holds for every actor, and its line says so to both kinds.
+    ("text", "text set", "te_pa_no_bar_tt"): "a No's bar on a law names both kinds of actor it holds for",
     ("text", "text set", "te_pa_ledger_verb_400"): "the Union's Drive names the firm whose company town it presses",
     ("text", "text set", "te_pa_ledger_verb_401"): "the Union's secret Drive names the firm whose company town it presses",
     ("text", "text set", "te_pa_ledger_rv_named"): "the firm a Union's verb presses, named as the rivals' lines name it",
@@ -628,6 +639,10 @@ WALKS = {
     # S5: a shared module's walk, given a movement sibling when a movement actor joins the module (46 sites in 30
     # definitions on 2026-12-04, and the press list's walk)
     "te_pa_actions_resume": {"every_company": ["S5"]},
+    # Not Now and No (2026-12-17): a law's backers and opponents among the firms, beside each its organizations' walk
+    # (te_pa_no_orgs, te_pa_nn_orgs): no movement sibling
+    "te_pa_no_firms": {"every_company": ["firm", "firm"]},
+    "te_pa_nn_firms": {"every_company": ["firm"]},
     # the privileges spec: the country's upkeep sums walk firms and movement actors alike (every_political_movement
     # beside each), and a group's resentment counts the grants it resents, a movement walk where one is an
     # organization's (generated from PV_GRANTS)
@@ -641,6 +656,9 @@ WALKS = {
     "te_pa_answer_law_refuse": {"every_company": ["S5"]},
     "te_pa_camp_resume": {"every_company": ["S5"]},
     "te_pa_cards_refresh": {"every_company": ["S5"]},
+    # issue #2383: the Abroad rows from the firms' own indexes of their concessions (abroad is the firm's own module)
+    "te_pa_ab_firms_listed": {"any_company": ["own"]},
+    "te_pa_ab_out_by_lists": {"every_company": ["own", "own"]},
     "te_pa_favor_resume": {"every_company": ["S5"]},
     "te_pa_fv_ai_quarter": {"any_company": ["S5", "S5", "S5"], "ordered_company": ["S5", "S5", "S5"]},
     "te_pa_fv_law_settled": {"every_company": ["S5", "S5"]},

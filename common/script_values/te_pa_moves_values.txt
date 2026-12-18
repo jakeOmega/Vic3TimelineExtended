@@ -23,6 +23,40 @@ te_pa_move_again_until = {
 	add = te_history_month_index
 }
 
+# Not Now and No (the owner, 2026-12-17: "Not now is just a delaying tactic - it needs to be worse if you keep doing it
+# for 20 years versus just saying no at the start (at least, usually), or the 'no' has no real niche"). Not Now leaves
+# the matter open: the actor may ask again in te_pa_not_now_years. No settles it: the actor waits te_pa_no_years, and
+# a No to a law bars that law from every actor's petition and campaign for as long (te_pa_said_no). First guesses:
+# the owner's 20 years for No, the coordinator's 2 for Not Now.
+te_pa_not_now_years = 2
+te_pa_no_years = 20
+
+# Any scope. The month an actor may ask again after a Not Now, or after a No; the month a No's bar on a law lifts.
+te_pa_move_not_now_until = {
+	value = te_pa_not_now_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+te_pa_move_no_until = {
+	value = te_pa_no_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# Putting the same thing off (te_pa_putoff_* on the country for a law, on the actor for any other ask; remembered for
+# te_pa_no_years after the last time): the first te_pa_nn_free cost nothing; each later one costs the petitioner
+# Grievance +1; from the put-off after te_pa_nn_backers_after, every other backer of the law takes Grievance +1 too. So
+# three put-offs of one law cost about what a No does, without settling it. First guesses, the coordinator's.
+te_pa_nn_free = 1
+te_pa_nn_backers_after = 2
+
+# A No to a law: the petitioner takes this much Grievance on top of the frame's 1 (the owner: "petitioner a bit
+# more"); each other actor backing the law takes te_pa_no_backer_griev; each actor against it gains te_pa_no_opp_favor
+# Favor with the government.
+te_pa_no_asker_extra_griev = 1
+te_pa_no_backer_griev = 1
+te_pa_no_opp_favor = 5
+
 # A refusal costs the petitioner this many Connections, whatever it asked for: one rule for every kind, so Refuse is
 # never Stand aside with a Grievance added. The owner, 2026-11-29: "Why should a player choose to refuse a petition
 # rather than stand aside? It seems it usually just adds greviance, which is typically bad. Should it reduce connections
@@ -231,4 +265,6 @@ te_pa_ai_withhold_protection = {
 #   24 no Corporate Charters, which the Corporate Concessions treaty a protection pledge promises needs: an AI
 #      government's Back withheld (te_pa_ai_withhold_protection; the 2026-12-13 pledges design § 11)
 #   25 no Corporate Concessions treaty it could sign with the grantor now, and no play it would press for one (the same)
-# Later tasks add theirs from 26. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).
+#   26 it had put the same thing off twice already, so a third Not Now would cost more than a No (Not Now and No,
+#      the owner, 2026-12-17: te_pa_move_ai_tired, te_pa_org_pt_ai_tired)
+# Later tasks add theirs from 27. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

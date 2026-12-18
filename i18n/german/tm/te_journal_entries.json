@@ -2999,6 +2999,26 @@
   "en": "Every tier reached.",
   "de": "Alle Stufen erreicht."
  },
+ "je_iw_te_pa_di_col_power": {
+  "en": "Exposure",
+  "de": "Aufdeckung"
+ },
+ "je_iw_te_pa_di_col_power_tt": {
+  "en": "#bold Exposure#!\\nHow much higher the investigation makes this actor's chance of exposure.",
+  "de": "#bold Aufdeckung#!\\nUm wie viel die Untersuchung die Wahrscheinlichkeit erhöht, dass dieser Akteur aufgedeckt wird."
+ },
+ "je_iw_te_pa_di_col_pri": {
+  "en": "Priority",
+  "de": "Priorität"
+ },
+ "je_iw_te_pa_di_col_pri_tt": {
+  "en": "#bold Priority#!\\nEach level fills one operation slot.",
+  "de": "#bold Priorität#!\\nJede Stufe belegt einen Operationsplatz."
+ },
+ "je_iw_te_pa_di_col_target": {
+  "en": "Target",
+  "de": "Ziel"
+ },
  "je_iw_te_pa_di_head": {
   "en": "Domestic Investigations: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! running, filling #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#! operation slots",
   "de": "Inlandsermittlungen: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! laufend, sie belegen #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#! Operationsplätze"
@@ -4968,8 +4988,8 @@
   "de": "Die Monde von Uranus und Neptun"
  },
  "je_space_race_widget_cf_costs_header": {
-  "en": "#b Founding a colony takes#!",
-  "de": "#b Eine Kolonie gründen kostet#!"
+  "en": "Founding a Colony Takes",
+  "de": "Eine Kolonie gründen kostet"
  },
  "je_space_race_widget_cf_costs_tt": {
   "en": "#header Founding a Colony#!\\nThe [concept_sr_colony_fleet] strength a colony fleet uses to found a colony in each place. The rest stays aboard, so one fleet can found several colonies. Each place's figure is its stage's goal. At the site our Moon Landing named, a colony takes 25% less. An automatic launch outside the place's launch window costs more progress than this, but the fleet carries only this much.",
@@ -5459,6 +5479,10 @@
   "en": "working elsewhere until freed",
   "de": "anderweitig im Einsatz, bis frei"
  },
+ "je_space_race_widget_eb_end_antimatter": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_antimatter')|1] a week",
+  "de": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_antimatter')|1] pro Woche"
+ },
  "je_space_race_widget_eb_end_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_profit')|K+=] a week",
   "de": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_profit')|K+=] pro Woche"
@@ -5478,6 +5502,14 @@
  "je_space_race_widget_eb_if_prices_hold_tt": {
   "en": "What the mine would make and earn once the checkbox had moved our levels as far as it would at today's prices, without waiting for the pace. Prices respond as the levels move, so the real moves may stop sooner or go further.",
   "de": "Was die Mine herstellen und einbringen würde, wenn das Häkchen unsere Stufen bei den heutigen Preisen so weit verschoben hätte, wie es würde, ohne auf das Tempo zu warten. Die Preise reagieren, während sich die Stufen verschieben, sodass die tatsächlichen Verschiebungen früher enden oder weiter gehen können."
+ },
+ "je_space_race_widget_eb_io_antimatter": {
+  "en": "$antimatter$ from Io",
+  "de": "$antimatter$ von Io"
+ },
+ "je_space_race_widget_eb_io_antimatter_tt": {
+  "en": "Io sits in Jupiter's radiation belts, where antiprotons are trapped. $pm_self_replicating_miners$ levels working there harvest half a unit of $antimatter$ a week each; levels anywhere else make none.",
+  "de": "Io liegt in den Strahlungsgürteln des Jupiter, wo Antiprotonen eingefangen sind. Stufen mit der Produktionsmethode $pm_self_replicating_miners$, die dort arbeiten, gewinnen je eine halbe Einheit $antimatter$ pro Woche; Stufen an jedem anderen Ort erzeugen keine."
  },
  "je_space_race_widget_eb_last": {
   "en": "Last move: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_last_began_year')|0]#! to #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_last_ended_year')|0]#!",
@@ -5526,6 +5558,10 @@
  "je_space_race_widget_eb_now": {
   "en": "Now",
   "de": "Jetzt"
+ },
+ "je_space_race_widget_eb_now_antimatter": {
+  "en": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_antimatter')|1] a week",
+  "de": "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_antimatter')|1] pro Woche"
  },
  "je_space_race_widget_eb_now_profit": {
   "en": "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_profit')|K+=] a week",
@@ -5660,8 +5696,8 @@
   "de": "#header Befristet#!\\nJeder dauert eine festgelegte Zeit, die daneben steht, etwa die Sicherheitsprüfung nach einem Rückschlag."
  },
  "je_space_race_widget_emig_bill_label": {
-  "en": "Launch Capacity a week",
-  "de": "Startkapazität pro Woche"
+  "en": "Settlers' Launch Capacity a week",
+  "de": "Startkapazität für Siedler pro Woche"
  },
  "je_space_race_widget_emig_label": {
   "en": "Emigration",
@@ -5672,8 +5708,8 @@
   "de": "Aus"
  },
  "je_space_race_widget_emig_month_tt": {
-  "en": "#header Emigration#!\\nEach step doubles the settlers we send a month, from 500, half middle strata and half lower, taken from every state in proportion to its people. A month sends no more than our open colonies' free room, or 1% of our people. Each colony's share is its priority times its free room.\\nEach settler takes 3 Launch Capacity, which our Space Program buys: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! a week for last month's #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#!.",
-  "de": "#header Auswanderung#!\\nJede Stufe verdoppelt die Siedler, die wir pro Monat entsenden, von 500 an, zur Hälfte aus der Mittel- und zur Hälfte aus der Unterschicht, aus jedem Staat im Verhältnis zu seiner Bevölkerung. Ein Monat entsendet nicht mehr als den freien Raum unserer offenen Kolonien oder 1% unserer Bevölkerung. Der Anteil jeder Kolonie ergibt sich aus ihrer Priorität mal ihrem freien Raum.\\nJeder Siedler benötigt 3 Startkapazität, die unser Raumfahrtprogramm einkauft: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! pro Woche für die #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#! Siedler des letzten Monats."
+  "en": "#header Emigration#!\\nEach step doubles the settlers we send a month, from 500, half middle strata and half lower, taken from every state in proportion to its people. A month sends no more than our open colonies' free room, or 1% of our people. Each colony's share is its priority times its free room. Settlers leave once a month, so a new setting shows nothing sent until the first month after it.\\nEach settler takes 3 Launch Capacity, which our Space Program buys: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! a week for last month's #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#!.",
+  "de": "#header Auswanderung#!\\nJede Stufe verdoppelt die Siedler, die wir pro Monat entsenden, von 500 an, zur Hälfte aus der Mittel- und zur Hälfte aus der Unterschicht, aus jedem Staat im Verhältnis zu seiner Bevölkerung. Ein Monat entsendet nicht mehr als den freien Raum unserer offenen Kolonien oder 1% unserer Bevölkerung. Der Anteil jeder Kolonie ergibt sich aus ihrer Priorität mal ihrem freien Raum. Siedler reisen einmal im Monat ab, daher zeigt eine neue Einstellung erst im ersten Monat danach etwas Entsandtes.\\nJeder Siedler benötigt 3 Startkapazität, die unser Raumfahrtprogramm einkauft: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_bill_week')|D]#! pro Woche für die #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_emig_last_sent')|D]#! Siedler des letzten Monats."
  },
  "je_space_race_widget_emig_prio_0": {
   "en": "Closed",
@@ -6475,6 +6511,22 @@
   "en": "Found a Colony",
   "de": "Kolonie gründen"
  },
+ "je_space_race_widget_free_confed_mars": {
+  "en": "Confederation: #b [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!",
+  "de": "Konföderation: #b [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!"
+ },
+ "je_space_race_widget_free_confed_mars_tt": {
+  "en": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!\\nA confederation of the free colonies on Mars. It forms when two or more of them are free, and dissolves when fewer are. While we supply one member, our ties with each member we don't supply rise #v 1#! a month.",
+  "de": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_mars')]#!\\nEine Konföderation der freien Kolonien auf dem Mars. Sie entsteht, wenn zwei oder mehr von ihnen frei sind, und löst sich auf, wenn es weniger sind. Solange wir ein Mitglied versorgen, steigen unsere Beziehungen zu jedem Mitglied, das wir nicht versorgen, um #v 1#! pro Monat."
+ },
+ "je_space_race_widget_free_confed_moon": {
+  "en": "Confederation: #b [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!",
+  "de": "Konföderation: #b [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!"
+ },
+ "je_space_race_widget_free_confed_moon_tt": {
+  "en": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!\\nA confederation of the Moon's free colonies. It forms when two or more of them are free, and dissolves when fewer are. While we supply one member, our ties with each member we don't supply rise #v 1#! a month.",
+  "de": "#header [JournalEntry.GetCountry.GetCustom('sr_confed_name_moon')]#!\\nEine Konföderation der freien Kolonien des Mondes. Sie entsteht, wenn zwei oder mehr von ihnen frei sind, und löst sich auf, wenn es weniger sind. Solange wir ein Mitglied versorgen, steigen unsere Beziehungen zu jedem Mitglied, das wir nicht versorgen, um #v 1#! pro Monat."
+ },
  "je_space_race_widget_free_empty": {
   "en": "There is no free colony in the solar system.",
   "de": "Im Sonnensystem gibt es keine freie Kolonie."
@@ -6778,6 +6830,14 @@
  "je_space_race_widget_fw_ships": {
   "en": "Ships",
   "de": "Schiffe"
+ },
+ "je_space_race_widget_fw_slow_fast": {
+  "en": "Leg Out: Fast",
+  "de": "Hinflug: Schnell"
+ },
+ "je_space_race_widget_fw_slow_ordinary": {
+  "en": "Leg Out: Ordinary",
+  "de": "Hinflug: Normal"
  },
  "je_space_race_widget_fw_target": {
   "en": "Target",
@@ -9272,8 +9332,8 @@
   "de": "Nächstes Fenster"
  },
  "je_space_race_widget_win_col_window_tt": {
-  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now.",
-  "de": "#header Nächstes Fenster#!\\nDas nächste [concept_sr_launch_window] des Ziels. Eine Flotte kann dann ohne Aufpreis aufbrechen. Der Mond und Merkur brauchen kein Fenster, ebenso wenig eine Flotte mit Fusionsfackel oder Antimaterieantrieb. Mit [concept_sr_propellant_depots] zeigt die Spalte außerdem den Aufpreis für einen sofortigen Start."
+  "en": "#header Next Window#!\\nThe destination's next [concept_sr_launch_window]. A fleet can then leave at no premium. The Moon and Mercury need no window, and neither does a fleet on a fusion torch or antimatter drive. With [concept_sr_propellant_depots], the column also shows the premium to leave now, except under Full Colonies with By Hand dispatch, where a fleet we send pays none.",
+  "de": "#header Nächstes Fenster#!\\nDas nächste [concept_sr_launch_window] des Ziels. Eine Flotte kann dann ohne Aufpreis aufbrechen. Der Mond und Merkur brauchen kein Fenster, ebenso wenig eine Flotte mit Fusionsfackel oder Antimaterieantrieb. Mit [concept_sr_propellant_depots] zeigt die Spalte außerdem den Aufpreis für einen sofortigen Start, außer bei „Volle Kolonien“ mit Entsendung „Manuell“, wo eine von uns entsandte Flotte keinen zahlt."
  },
  "je_space_race_widget_win_none": {
   "en": "No world we may target is within our drive's reach.",
@@ -9315,6 +9375,70 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_neptune')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
   "de": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_neptune')|%0]#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! Mon."
  },
+ "je_space_race_widget_win_paid_over_ceres": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_eris": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_haumea": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_hygiea": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_jupiter": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_makemake": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_mars": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_neptune": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_pallas": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_pluto": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_psyche": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_saturn": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_sedna": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_uranus": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_venus": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! Mon."
+ },
+ "je_space_race_widget_win_paid_over_vesta": {
+  "en": "Over #v 10×#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
+  "de": "Über #v 10×#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! Mon."
+ },
  "je_space_race_widget_win_paid_pallas": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pallas')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
   "de": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_pallas')|%0]#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! Mon."
@@ -9335,6 +9459,70 @@
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_sedna')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
   "de": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_sedna')|%0]#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! Mon."
  },
+ "je_space_race_widget_win_paid_tt_ceres": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_ceres')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_ceres')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_eris": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_eris')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_eris')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_haumea": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_haumea')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_haumea')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_hygiea": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_hygiea')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_hygiea')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_jupiter": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_jupiter')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_jupiter')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_makemake": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_makemake')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_makemake')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_mars": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_mars')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_mars')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_neptune": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_neptune')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_neptune')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_pallas": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pallas')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pallas')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_pluto": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pluto')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_pluto')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_psyche": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_psyche')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_psyche')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_saturn": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_saturn')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_saturn')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_sedna": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_sedna')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_sedna')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_uranus": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_uranus')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_uranus')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_venus": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_venus')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_venus')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! Monaten."
+ },
+ "je_space_race_widget_win_paid_tt_vesta": {
+  "en": "Premium to leave now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!\\nThe window opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! months.",
+  "de": "Aufpreis für sofortigen Aufbruch: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_premium_country_vesta')|+%0]#!\\nDas Fenster öffnet sich in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! Monaten."
+ },
  "je_space_race_widget_win_paid_uranus": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_uranus')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
   "de": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_uranus')|%0]#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! Mon."
@@ -9346,6 +9534,70 @@
  "je_space_race_widget_win_paid_vesta": {
   "en": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_vesta')|%0]#! now, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
   "de": "#v +[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_vesta')|%0]#! jetzt, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_ceres": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_ceres')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_eris": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_eris')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_haumea": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_haumea')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_hygiea": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_hygiea')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_jupiter": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_jupiter')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_makemake": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_makemake')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_mars": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_mars')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_neptune": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_neptune')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_pallas": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pallas')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_pluto": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_pluto')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_psyche": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_psyche')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_saturn": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_saturn')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_sedna": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_sedna')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_uranus": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_uranus')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_venus": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_venus')|0]#! Mon."
+ },
+ "je_space_race_widget_win_site_over_vesta": {
+  "en": "Over #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! mo",
+  "de": "Über #v 10×#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#! Mon."
  },
  "je_space_race_widget_win_transit_ceres": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_ceres')|0]#! months",
@@ -9380,8 +9632,8 @@
   "de": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_mercury')|0]#! Monate"
  },
  "je_space_race_widget_win_transit_moon": {
-  "en": "#v Days#!",
-  "de": "#v Tage#!"
+  "en": "Days",
+  "de": "Tage"
  },
  "je_space_race_widget_win_transit_neptune": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_transit_months_neptune')|0]#! months",
@@ -9772,8 +10024,8 @@
   "de": "#bold [GetBuildingType('building_strategic_reserve_hub').GetName]#!\\nSie haben keinen. Die Reserve wartet: Sie kauft und verkauft nichts, nichts darin verfällt, und Ihr Bestand bleibt erhalten, bis in Ihrer Hauptstadt ein neuer Knoten steht. Errichten Sie einen oder fassen Sie den Beschluss #b $te_decision_establish_strategic_reserve$#!."
  },
  "je_strategic_reserve_ov_hub_staffed": {
-  "en": "Hub Operating",
-  "de": "Knoten in Betrieb"
+  "en": "Operating",
+  "de": "In Betrieb"
  },
  "je_strategic_reserve_ov_hub_tt": {
   "en": "#bold [GetBuildingType('building_strategic_reserve_hub').GetName]#!\\n#bold Staffing:#! [JournalEntry.GetCountry.MakeScope.ScriptValue('st_res_hub_staffing')|%0]\\nThe hub buys and sells only while it is fully staffed. Below full [concept_occupancy] it trades nothing and cannot replace what decays, so every good reads Blocked.",

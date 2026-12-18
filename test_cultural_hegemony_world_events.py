@@ -1,0 +1,267 @@
+"""Cultural Hegemony's World Events (docs/systems/mod_systems/cultural_hegemony.md § World Events): the World's
+Fair, the Olympic Games and the World Cup are called, awarded by a weighted draw among bidders, built for and held,
+from one monthly tick; a bid pays what its tooltip says and a loser gets half back."""
+import re
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+VALUES = ROOT / "common/script_values/ch_world_event_values.txt"
+EFFECTS = ROOT / "common/scripted_effects/ch_world_event_effects.txt"
+TRIGGERS = ROOT / "common/scripted_triggers/ch_world_event_triggers.txt"
+SGUIS = ROOT / "common/scripted_guis/ch_world_event_sguis.txt"
+MODIFIERS = ROOT / "common/static_modifiers/ch_world_event_modifiers.txt"
+CUSTOM_LOC = ROOT / "common/customizable_localization/ch_world_event_custom_loc.txt"
+EVENTS = ROOT / "events/ch_world_events.txt"
+ON_ACTIONS = ROOT / "common/on_actions/cultural_hegemony_on_actions.txt"
+MAIN_VALUES = ROOT / "common/script_values/cultural_hegemony_script_values.txt"
+MAIN_EFFECTS = ROOT / "common/scripted_effects/cultural_hegemony_effects.txt"
+SOFT_POWER_VALUES = ROOT / "common/script_values/ch_soft_power_values.txt"
+WIDGET = ROOT / "gui/journal_entry_widgets/cultural_hegemony_widget.gui"
+LOC_DIR = ROOT / "localization/english"
+
+KEYS = {"fair": 1, "games": 2, "cup": 3}
+SUITS = {"fair": ("industry", "science", "art"), "games": ("sport", "prosperity"), "cup": ("sport", "music")}
+
+
+def read(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+def block(text, name):
+    return re.search(rf"(?ms)^{re.escape(name)} = \{{.*?^\}}", text).group(0)
+
+
+def constants(text):
+    return {k: Decimal(v) for k, v in re.findall(r"(?m)^(ch_we_\w+) = (-?[\d.]+)$", text)}
+
+
+def loc():
+    out = {}
+    for path in LOC_DIR.glob("te_*_l_english.yml"):
+        out.update(re.findall(r'(?m)^ ([\w.]+):\d* "(.*)"$', read(path)))
+    return out
+
+
+class TickTests(unittest.TestCase):
+    def test_the_world_ticks_once_a_month_behind_a_lock(self):
+        hook = read(ON_ACTIONS)
+        self.assertRegex(hook, r"(?s)limit = \{ NOT = \{ has_global_variable = ch_we_tick_lock \} \}\s*"
+                               r"set_global_variable = \{ name = ch_we_tick_lock value = yes days = 25 \}\s*"
+                               r"ch_we_monthly = yes")
+
+    def test_each_event_is_ticked_with_its_own_code_and_call(self):
+        monthly = block(read(EFFECTS), "ch_we_monthly")
+        events = read(EVENTS)
+        for key, code in KEYS.items():
+            with self.subTest(event=key):
+                m = re.search(rf"ch_we_tick = \{{ E = {key} CODE = (\d) CALL = (ch_world_events\.\d+) GAP = (\d+) \}}", monthly)
+                self.assertEqual(int(m.group(1)), code)
+                call = block(events, m.group(2))
+                # the call's bids are for this event
+                self.assertEqual(set(re.findall(r"ch_we_place_bid = \{ E = (\w+) TIER = \d \}", call)), {key})
+                self.assertEqual(re.findall(r"ch_we_place_bid = \{ E = \w+ TIER = (\d) \}", call), ["1", "2", "3"])
+
+    def test_the_cycles_are_five_and_four_years(self):
+        c = constants(read(VALUES))
+        monthly = block(read(EFFECTS), "ch_we_monthly")
+        gaps = {k: int(g) for k, g in re.findall(r"ch_we_tick = \{ E = (\w+) CODE = \d CALL = \S+ GAP = (\d+) \}", monthly)}
+        # call, build, the gap, and the month the waiting stage takes to reach zero
+        cycle = {k: c["ch_we_call_months"] + c["ch_we_build_months"] + gap + 1 for k, gap in gaps.items()}
+        self.assertEqual(cycle, {"fair": 60, "games": 48, "cup": 48})
+        # the building modifier lasts the build
+        tick = block(read(EFFECTS), "ch_we_tick")
+        self.assertIn(f"months = {c['ch_we_build_months']}\n", tick)
+
+    def test_the_games_and_the_cup_wait_for_their_technology(self):
+        monthly = block(read(EFFECTS), "ch_we_monthly")
+        self.assertRegex(monthly, r"(?s)NOT = \{ has_global_variable = ch_we_games_stage \}\s*any_country = \{ ch_we_knows_mass_media = yes \}")
+        self.assertRegex(monthly, r"(?s)NOT = \{ has_global_variable = ch_we_cup_stage \}\s*any_country = \{ has_technology_researched = television \}")
+
+    def test_a_host_that_is_gone_frees_the_event(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        tail = tick[tick.index("the host is gone"):]
+        self.assertIn("remove_global_variable = ch_we_$E$_host", tail)
+        self.assertIn("set_global_variable = { name = ch_we_$E$_stage value = 0 }", tail)
+
+
+class BidTests(unittest.TestCase):
+    def test_a_bid_pays_what_its_tooltip_says_and_a_loser_gets_half(self):
+        c = constants(read(VALUES))
+        text = loc()
+        for tier in (1, 2, 3):
+            with self.subTest(tier=tier):
+                cost = c[f"ch_we_bid_cost_{tier}"]
+                self.assertEqual(c[f"ch_we_refund_{tier}"] * 2, cost)
+                self.assertIn(f"#v {cost}#!", text[f"ch_we_bid_{tier}_tt"])
+                # weight in proportion to cost
+                self.assertEqual(c[f"ch_we_bid_weight_{tier}"] * c["ch_we_bid_cost_1"], cost * c["ch_we_bid_weight_1"])
+        bid = block(read(EFFECTS), "ch_we_place_bid")
+        self.assertIn("change_variable = { name = ch_soft_power subtract = ch_we_bid_cost_$TIER$ }", bid)
+        tick = block(read(EFFECTS), "ch_we_tick")
+        for tier in (1, 2, 3):
+            self.assertRegex(tick, rf"limit = \{{ var:ch_we_\$E\$_bid = {tier} \}}\s*change_variable = \{{ name = ch_soft_power add = ch_we_refund_{tier} \}}")
+            self.assertRegex(tick, rf"limit = \{{ var:ch_we_\$E\$_bid = {tier} \}}\s*add_treasury = \{{ value = ch_we_lump_{tier} multiply = -1 \}}")
+
+    def test_the_bid_reads_no_variable_it_sets(self):
+        # an option's tooltip walks the effect and writes nothing (tooltip_walk_variable_audit)
+        bid = block(read(EFFECTS), "ch_we_place_bid")
+        self.assertNotIn("var:ch_we_$E$_w", bid)
+        self.assertEqual(bid.count("value = ch_we_$E$_quality\n"), 2)
+
+    def test_the_draw_is_weighted_by_the_stored_weight(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        self.assertRegex(tick, r"(?s)random_country = \{\s*limit = \{ has_variable = ch_we_\$E\$_bid \}\s*weight = \{\s*base = 1\s*"
+                               r"modifier = \{\s*add = var:ch_we_\$E\$_w\s*\}\s*\}\s*save_scope_as = ch_we_winner")
+
+    def test_quality_counts_the_suited_specialties_and_recent_hosting(self):
+        values = read(VALUES)
+        for key, suits in SUITS.items():
+            with self.subTest(event=key):
+                quality = block(values, f"ch_we_{key}_quality")
+                self.assertEqual(tuple(re.findall(r"add = ch_sp_(\w+)_fit_value", quality)), suits)
+                self.assertIn("multiply = ch_we_reputation_factor", quality)
+                self.assertRegex(quality, rf"limit = \{{ has_variable = ch_we_{key}_hosted \}}\s*multiply = ch_we_repeat_factor")
+                for tier in (1, 2, 3):
+                    chance = block(values, f"ch_we_{key}_chance_{tier}")
+                    self.assertEqual(chance.count(f"multiply = ch_we_bid_weight_{tier}"), 2)
+                    self.assertIn(f"add = ch_we_{key}_wsum", chance)
+
+    def test_a_player_is_asked_unless_a_standing_instruction_answers(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        self.assertIn("NOT = { var:ch_we_$E$_standing ?= 1 }", tick)
+        self.assertRegex(tick, r"(?s)limit = \{ var:ch_we_\$E\$_standing \?= 2 \}\s*ch_we_place_bid = \{ E = \$E\$ TIER = 1 \}\s*\}\s*"
+                               r"else = \{\s*trigger_event = \{ id = \$CALL\$ \}")
+        # the AI bids before any player is asked, so the event's chance counts its bids
+        self.assertLess(tick.index("is_ai = yes"), tick.index("is_ai = no"))
+        sgui = block(read(SGUIS), "ch_we_standing_sgui")
+        for key in KEYS:
+            self.assertIn(f"set_variable = {{ name = ch_we_{key}_standing value = 2 }}", sgui)
+            self.assertIn(f"set_variable = {{ name = ch_we_{key}_standing value = 1 }}", sgui)
+            self.assertIn(f"remove_variable = ch_we_{key}_standing", sgui)
+
+
+class HostingTests(unittest.TestCase):
+    def test_the_year_adds_the_spike_to_raw_pull_and_it_fades(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        self.assertIn("change_variable = { name = ch_we_pull add = var:ch_we_$E$_spike }", tick)
+        raw = block(read(MAIN_VALUES), "cultural_pull_raw")
+        self.assertLess(raw.index("multiply = "), raw.index("add = ch_we_pull_value"))
+        census = read(MAIN_EFFECTS)
+        self.assertRegex(census, r"(?s)limit = \{ has_variable = ch_we_pull \}\s*"
+                                 r"change_variable = \{ name = ch_we_pull subtract = ch_we_pull_decay \}")
+        c = constants(read(VALUES))
+        # about eight years
+        self.assertEqual((c["ch_we_spike_base"] / c["ch_we_pull_decay"]).to_integral_value(rounding="ROUND_CEILING"), 8)
+        self.assertIn("15", loc()["concept_ch_world_event_desc"])
+
+    def test_the_hosts_year_pays_soft_power(self):
+        income = block(read(SOFT_POWER_VALUES), "ch_soft_power_income")
+        self.assertRegex(income, r"limit = \{ has_modifier = ch_we_hosting \}\s*add = ch_we_hosting_income")
+        c = constants(read(VALUES))
+        self.assertIn(f"+{c['ch_we_hosting_income']} [concept_ch_soft_power] a month", loc()["ch_we_hosting_tt"])
+        hosting = block(read(MODIFIERS), "ch_we_hosting")
+        self.assertIn("country_prestige_mult = 0.05", hosting)
+        self.assertIn("goods_output_tourism_mult = 0.25", hosting)
+        self.assertIn("+5% [concept_prestige], +25% tourism output", loc()["ch_we_hosting_tt"])
+
+    def test_only_the_games_and_the_cup_have_teams(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        self.assertRegex(tick, r"(?s)limit = \{ global_var:ch_we_code_now > 1 \}\s*every_country = \{\s*limit = \{\s*"
+                               r"has_journal_entry = je_cultural_hegemony\s*NOT = \{ has_variable = ch_we_\$E\$_boycott \}")
+        self.assertEqual(KEYS["fair"], 1)
+
+    def test_a_build_incident_never_repeats_for_a_host(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        events = read(EVENTS)
+        for kind, num in enumerate(range(10, 15), start=1):
+            with self.subTest(event=num):
+                self.assertRegex(tick, rf"(?s)trigger = \{{ NOT = \{{ var:ch_we_last_build \?= {kind} \}} \}}.*?trigger_event = \{{ id = ch_world_events\.{num} \}}")
+                self.assertIn(f"set_variable = {{ name = ch_we_last_build value = {kind} }}", block(events, f"ch_world_events.{num}"))
+
+    def test_spike_tooltips_state_the_change(self):
+        text = loc()
+        for by, key in re.findall(r"ch_we_spike_change = \{ BY = (-?\d+) KEY = (\w+) \}", read(EVENTS)):
+            with self.subTest(key=key):
+                self.assertEqual(key, ("m" if int(by) < 0 else "p") + str(abs(int(by))))
+                self.assertIn(f"{abs(int(by))}#!", text[f"ch_we_spike_{key}_tt"])
+                self.assertIn("less" if int(by) < 0 else "more", text[f"ch_we_spike_{key}_tt"])
+        for op, n, key in re.findall(r"text = ch_we_pull_by_(?:\w+)_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}", read(EVENTS)) and \
+                re.findall(r"text = ch_we_pull_by_\w+_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}()", read(EVENTS)):
+            self.assertIn(op, ("add", "subtract"))
+        for key, op, n in re.findall(r"text = ch_we_pull_by_(\w+)_tt\s*change_variable = \{ name = ch_we_pull (add|subtract) = (\d+) \}", read(EVENTS)):
+            with self.subTest(pull=key):
+                self.assertEqual(key, ("p" if op == "add" else "m") + n)
+                self.assertIn(("+" if op == "add" else "-") + n, text[f"ch_we_pull_by_{key}_tt"])
+
+    def test_every_visible_event_has_its_text(self):
+        events = read(EVENTS)
+        text = loc()
+        for key in set(re.findall(r"\b(ch_world_events\.[\w.]+)\b", re.sub(r"(?m)#.*$", "", events))):
+            if re.fullmatch(r"ch_world_events\.\d+", key):
+                continue
+            with self.subTest(key=key):
+                self.assertIn(key, text)
+
+
+class BoycottTests(unittest.TestCase):
+    def test_a_boycott_needs_a_quarrel_with_another_host(self):
+        triggers = read(TRIGGERS)
+        can = block(triggers, "ch_we_can_boycott")
+        for cause in ("has_war_with = global_var:ch_we_$E$_host", "has_truce_with = global_var:ch_we_$E$_host", "type = rivalry"):
+            self.assertIn(cause, can)
+        shown = block(triggers, "ch_we_has_other_host")
+        self.assertIn("NOT = { this = global_var:ch_we_$E$_host }", shown)
+        self.assertIn("exists = global_var:ch_we_$E$_host", shown)
+        sgui = block(read(SGUIS), "ch_we_boycott_sgui")
+        for key, code in KEYS.items():
+            self.assertRegex(sgui, rf"scope:op = {code} \}}\s*ch_we_has_other_host = \{{ E = {key} \}}")
+            self.assertRegex(sgui, rf"scope:op = {code} \}}\s*ch_we_can_boycott = \{{ E = {key} \}}")
+            self.assertRegex(sgui, rf"scope:op = {code} \}}\s*ch_we_boycott = \{{ E = {key} \}}")
+
+    def test_each_boycotter_takes_one_off_the_spike_down_to_the_floor(self):
+        boycott = block(read(EFFECTS), "ch_we_boycott")
+        self.assertRegex(boycott, r"(?s)value = ch_we_spike_base\s*subtract = global_var:ch_we_\$E\$_boycotts\s*min = ch_we_spike_floor")
+        c = constants(read(VALUES))
+        text = loc()["ch_we_boycott_effect_tt"]
+        self.assertIn(f"#v {c['ch_we_boycott_cost']}#!", text)
+        self.assertIn(f"down to {c['ch_we_spike_floor']}", text)
+        self.assertIn("change_relations = { country = scope:ch_we_boycotted value = -20 }", boycott)
+        self.assertIn("#R 20#! relations", text)
+
+    def test_boycotts_are_cleared_when_the_event_is_held(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        self.assertGreaterEqual(tick.count("remove_variable = ch_we_$E$_boycott"), 2)
+
+
+class PanelTests(unittest.TestCase):
+    def test_each_event_has_a_status_an_instruction_and_a_boycott_row(self):
+        widget = read(WIDGET)
+        section = widget[widget.index("type te_ch_sec_worldevents = flowcontainer {"):widget.index("type te_ch_sec_breakdown = flowcontainer {")]
+        custom = read(CUSTOM_LOC)
+        text = loc()
+        for key, code in KEYS.items():
+            with self.subTest(event=key):
+                self.assertIn(f'text = "je_ch_we_{key}_row"', section)
+                self.assertIn(f"Country.GetCustom('ch_we_{key}_status')", text[f"je_ch_we_{key}_row"])
+                self.assertIn(f"Country.GetCustom('ch_we_{key}_standing_text')", section)
+                for name in (f"ch_we_{key}_status", f"ch_we_{key}_standing_text", f"ch_we_{key}_last_host_text"):
+                    for loc_key in re.findall(r"localization_key = (\w+)", block(custom, name)):
+                        self.assertIn(loc_key, text)
+        op = r"AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d)' \) \)"
+        self.assertEqual(sorted(set(re.findall(rf"GetScriptedGui\('ch_we_boycott_sgui'\)\.IsShown\( GuiScope\.SetRoot\( Country\.MakeScope \)\.{op}", section))),
+                         ["1", "2", "3"])
+        self.assertEqual(section.count("using = te_own_country_only"), 6)
+
+    def test_the_panel_text_takes_no_side(self):
+        # the section shows on other countries' tabs too
+        text = loc()
+        for key, value in text.items():
+            if key.startswith(("je_ch_we_", "ch_we_")) and not key.startswith("ch_we_award"):
+                with self.subTest(key=key):
+                    self.assertIsNone(re.search(r"\b(we|our|us)\b", value, re.I))
+
+
+if __name__ == "__main__":
+    unittest.main()

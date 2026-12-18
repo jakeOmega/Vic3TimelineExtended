@@ -9,7 +9,8 @@
 # A line is a script container (tag te_pa_pz, parent its state) on the player's list te_pa_pz_rows: te_pa_pz_firm,
 # te_pa_pz_state, te_pa_pz_bt (the building type's number, te_pa_pz_bt_name), te_pa_pz_btype (the type itself, for its
 # icon), te_pa_pz_lv (its level), te_pa_pz_g (the
-# government's levels), te_pa_pz_pts (its construction points a level) and te_pa_pz_cost (a level's price,
+# government's levels), te_pa_pz_fit (the levels the firm's block has room for),
+# te_pa_pz_pts (its construction points a level) and te_pa_pz_cost (a level's price,
 # vanilla's: its construction points, at least NEconomy MIN_FAKE_CONSTRUCTION_COST, × PRIVATIZATION_PER_LEVEL_COST),
 # stored at the click: the figures describe the site as it was then, and the transfer reads it again. The country's
 # te_pa_pz_open_firm names the firm listed. Ledger lines 260 (sold at the full price), 261 (at a discount), 262
@@ -33,6 +34,7 @@ te_pa_pz_line_new = {
 		set_variable = { name = te_pa_pz_btype value = bt:$B$ }
 		set_variable = { name = te_pa_pz_lv value = scope:te_pa_pz_b.level }
 		set_variable = { name = te_pa_pz_g value = scope:te_pa_pz_b.te_pa_pz_g_value }
+		set_variable = { name = te_pa_pz_fit value = { value = te_pa_pz_f_max subtract = scope:te_pa_pz_b.te_pa_pz_dom_private_value min = 0 } }
 		set_variable = { name = te_pa_pz_pts value = bt:$B$.required_construction }
 		set_variable = { name = te_pa_pz_cost value = { value = bt:$B$.required_construction min = define:NEconomy|MIN_FAKE_CONSTRUCTION_COST multiply = define:NEconomy|PRIVATIZATION_PER_LEVEL_COST } }
 		# Why the site can't be offered, where te_pa_pz_site_ok refuses it: 1 levels queued, 2 the government owns more
@@ -125,7 +127,7 @@ te_pa_pz_move = {
 				set_variable = { name = te_pa_pz_gc value = 1 }
 			}
 			root = {
-				debug_log = "TE_PA_PZ_NO_BLOCK level=[GetVariable('te_pa_pz_l0').GetValue|0]->[GetVariable('te_pa_pz_l1').GetValue|0] (our government had no block in this building: the read made one of a level, left as it is; nothing moved) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_PA_PZ_NO_BLOCK level=[THIS.Var('te_pa_pz_l0').GetValue|0]->[THIS.Var('te_pa_pz_l1').GetValue|0] (our government had no block in this building: the read made one of a level, left as it is; nothing moved) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		# the self-check reads a transfer, not a read that found no block of ours
@@ -479,8 +481,8 @@ te_pa_pz_plan_pass = {
 	clear_saved_scope = te_pa_pz_pl_c
 }
 
-# Country scope (the player), the amount's - and + (te_pa_pz_step_sgui, scope:pick): 1 one fewer, 2 five fewer, 3 the fewest
-# (one), 4 one more, 5 five more, 6 the most the terms allow. Held to 1 .. te_pa_pz_pv_max.
+# Country scope (the player), the amount's - and + (te_pa_pz_step_sgui, scope:pick): 1 one fewer, 2 ten fewer, 3 the fewest
+# (one), 4 one more, 5 ten more, 6 the most the terms allow, 7 a hundred fewer, 8 a hundred more. Held to 1 .. te_pa_pz_pv_max.
 te_pa_pz_step = {
 	if = {
 		limit = { scope:pick = 1 }
@@ -488,7 +490,7 @@ te_pa_pz_step = {
 	}
 	else_if = {
 		limit = { scope:pick = 2 }
-		set_variable = { name = te_pa_pz_amt value = { value = te_pa_pz_pv_k add = -5 max = te_pa_pz_pv_max min = 1 } }
+		set_variable = { name = te_pa_pz_amt value = { value = te_pa_pz_pv_k add = -10 max = te_pa_pz_pv_max min = 1 } }
 	}
 	else_if = {
 		limit = { scope:pick = 3 }
@@ -500,7 +502,15 @@ te_pa_pz_step = {
 	}
 	else_if = {
 		limit = { scope:pick = 5 }
-		set_variable = { name = te_pa_pz_amt value = { value = te_pa_pz_pv_k add = 5 max = te_pa_pz_pv_max min = 1 } }
+		set_variable = { name = te_pa_pz_amt value = { value = te_pa_pz_pv_k add = 10 max = te_pa_pz_pv_max min = 1 } }
+	}
+	else_if = {
+		limit = { scope:pick = 7 }
+		set_variable = { name = te_pa_pz_amt value = { value = te_pa_pz_pv_k add = -100 max = te_pa_pz_pv_max min = 1 } }
+	}
+	else_if = {
+		limit = { scope:pick = 8 }
+		set_variable = { name = te_pa_pz_amt value = { value = te_pa_pz_pv_k add = 100 max = te_pa_pz_pv_max min = 1 } }
 	}
 	else = {
 		set_variable = { name = te_pa_pz_amt value = { value = te_pa_pz_pv_max min = 1 } }

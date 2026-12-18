@@ -48,19 +48,25 @@ def _by_group(points):
 
 
 # Infection and malnutrition: mostly under 5; also 5-14 and the old.
+# The young adults' split between the causes (#2281, 2026-12-17). The 1836 totals at 5-44 were right (England and Wales
+# 1841, Human Mortality Database), but too much of them sat in chronic illness and accidents, which medicine hardly
+# moves, so Britain's 15-44s still died at 2 to 5 times history's rate in the owner's saves of 1952-1982 while its
+# infants died at history's. What killed the young of 1836 was mostly tuberculosis and typhoid, so those deaths are
+# infection's now: chronic at 5-44 and accidents and violence at 15-44 fall, infection rises by about as much (a little
+# more, since Britain 1836's infection multiplier is about 0.88), and each age's 1836 total stays within about 3%.
 INFECTION = {
-    "f": _by_group({0: 19000, 1: 4200, 5: 1000, 10: 550, 15: 750, 45: 900, 65: 1500, 80: 2800}),
-    "m": _by_group({0: 21000, 1: 4300, 5: 1000, 10: 550, 15: 750, 45: 950, 65: 1600, 80: 2900}),
+    "f": _by_group({0: 19000, 1: 4200, 5: 1040, 10: 590, 15: 830, 20: 880, 30: 910, 45: 900, 65: 1500, 80: 2800}),
+    "m": _by_group({0: 21000, 1: 4300, 5: 1040, 10: 590, 15: 830, 20: 880, 30: 910, 45: 950, 65: 1600, 80: 2900}),
 }
 # Work accidents per 100k people aged 15-64, before the split between the sexes (§2.4).
 WORK_BASE = _by_group({0: 0, 15: 160, 65: 0})
 # Other external causes: violence, traffic, accidents; 15-44 men three times women.
 EXTERNAL = {
-    "f": _by_group({0: 60, 5: 40, 15: 60, 45: 50, 65: 80}),
-    "m": _by_group({0: 70, 5: 50, 15: 180, 45: 110, 65: 110}),
+    "f": _by_group({0: 60, 5: 40, 15: 40, 45: 50, 65: 80}),
+    "m": _by_group({0: 70, 5: 50, 15: 120, 45: 110, 65: 110}),
 }
 # Chronic and old age: rising from 40, doubling about every 8 years; men higher.
-_CHRONIC_F = {0: 0, 5: 60, 20: 120, 30: 180, 40: 320, 45: 480, 50: 720, 55: 1100, 60: 1700,
+_CHRONIC_F = {0: 0, 5: 20, 20: 40, 30: 80, 40: 220, 45: 480, 50: 720, 55: 1100, 60: 1700,
               65: 2600, 70: 4000, 75: 6200, 80: 9600, 85: 14800, 90: 22000, 95: 32000,
               100: 42000, 105: 50000, 110: 56000}
 CHRONIC = {
@@ -166,6 +172,11 @@ NATURAL_FERTILITY_BY_LAW = {
     "law_women_in_the_workplace": -0.10, "law_womens_suffrage": -0.10, "law_protected_class": -0.15,
 }
 DEMOG_FERTILITY_TYPES = (CONTRACEPTION_TYPE, MEANS_SHIFT_TYPE, NATURAL_FERTILITY_TYPE)
+# Contraception's spread (#2272): the census uses a drifted figure, te_dg_contra, that moves CONTRACEPTION_DRIFT of the
+# gap to the technologies' sum a year (demographics_model.contraception_drift), so Vulcanization's and Feminism's
+# methods reach families over decades rather than in the year they're researched; a seed, a new state and an old save's
+# state start at the target. Fitted on the owner's saves and the fertility anchors (the harness's fertility, anchors).
+CONTRACEPTION_DRIFT = 0.04
 # The spread of medicine (the Causes of Death plan): the share of the gap health-care access and treatments close at a
 # census step, beyond DIFFUSION_BASE (below, with the rest of the drift's numbers).
 DIFFUSION_TYPE = "state_medical_diffusion_add"
@@ -586,7 +597,10 @@ LITERACY_INFECTION_WEIGHT = 0.3   # mothers' literacy: infection x (1 - 0.3 x li
 # anchors are fitted to it), and so do the old (pneumonia still kills the rich world's old). Fitted on
 # demographics_late.py's rich state today: 15-44s' infection deaths 4.7 per 100,000 a year, 35q15 from infection 0.0017
 # (the rich world's 0.001-0.002). The bounds sit on the age groups' and the bands' five-year edges.
-INFECTION_ADULT_AGES = (15, 65)
+# From 5 since #2281 (15 before): schoolchildren's deaths were the same typhoid, scarlet fever and tuberculosis, and at
+# 5-14 they ran at 5 times history's in 1952-1982. Not from 1: the ages 1-4 still die too often in a rich country (5
+# times history's), but there the same step takes India 1975 to the top of its band.
+INFECTION_ADULT_AGES = (5, 65)
 INFECTION_ADULT_MEDICINE = 0.8
 # Crowding (owner, 2026-10-10: a function of how crowded the state is, not a switch): infection rises by the
 # state's migration penalty from crowding. migration_crowding takes state_migration_pull_mult -0.1 a unit of its

@@ -1090,6 +1090,47 @@ sr_fleet_pursue_sgui = {
 	}
 }
 
+# A fleet's Leg Out order (#2419): Fast, a new fleet's, or Ordinary. Only a
+# fleet of rapid response alone has a choice (sr_fl_<n>_all_rapid): Fast flies
+# its rapid leg when it carries that leg's propellant, Ordinary always flies its
+# drive's ordinary leg, to keep propellant for the way home. Every leg reader
+# reads it (sr_fl_<n>_flies_fast), so the destination popup and the leg shown
+# under Destination follow it at once. On the Fleets window's page, under
+# Pursue. A fleet in flight keeps the leg it is on.
+sr_fleet_slow_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_full_enabled = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sr_fl_req_all_rapid_tt
+			sr_fl_op_check = { TEST = all_rapid }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { sr_fl_op_check = { TEST = flies_fast } }
+			custom_tooltip = sr_fl_slow_on_tt
+		}
+		else = {
+			custom_tooltip = sr_fl_slow_off_tt
+		}
+		hidden_effect = {
+			sr_fl_by_op = { DO = toggle_slow }
+		}
+	}
+}
+
 # Space Command's build mix (the owner, 2026-11-25: - and + in the table's Mix
 # column; one button a role until then, stepping 0, 1, 2, 3, 0): scope:op the
 # role (gen_space_fleets.ROLE_CODE), scope:pick 1 a step off its weight, 2 a

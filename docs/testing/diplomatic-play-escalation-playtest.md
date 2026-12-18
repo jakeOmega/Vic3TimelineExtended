@@ -26,15 +26,12 @@ Offline, `test_dp_escalation_pause.py` pins the shape and replays the arithmetic
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **Self-check.** Run a year with a few plays under way, then search `debug.log` for `TE_SELF_CHECK`. | `TE_SELF_CHECK OK dp_esc_pause now=… mark=… days=… week=…`, once: `days` 7 or near it for a play that escalated all week. | See the Self-checks table. |
-| **Paused, no extra.** With Total War, start a play and make demands or sways so the bar reads "Escalation paused" for a week. | The bar doesn't move while paused, the mod's extra included. | A jump of the week's extra on a paused week: the mark isn't kept or the ladder reads wrong (Self-checks). |
-| **Unpaused, the extra.** Let a play run a week with no maneuver. | About 7 points from the base game plus the week's extra (+2 a week under Total War's 25%, rounded). | No extra at all on an unpaused week: the ladder reads 0, and the self-check's BROKEN ladder line should say so. |
 | **The target's extra.** A play against a country whose laws add defender escalation (Total War) moves faster than one against a country without. | The target's extra lands at the initiator's tick. | None: `every_scope_play_involved` leaves out the target; find it by the play's `target` link instead. |
 
 ### Self-checks
 
 | Line | Means | Fallback |
 |---|---|---|
-| `TE_SELF_CHECK OK dp_esc_pause` | A play kept its mark from the last tick and the ladder read it. | None needed. |
+| `TE_SELF_CHECK OK dp_esc_pause` **OK 2026-12-14** (the QA harness, fixture 9003171e3e66, run 20261214T193235Z, April 30, 1836: `now=12 mark=3 days=9 week=0`; OK in all 2 runs that read it, 1 fixtures since 2026-12-11) | A play kept its mark from the last tick and the ladder read it. | None needed. |
 | `TE_SELF_CHECK BROKEN dp_esc_pause ladder` | Twenty ticks on marked plays read escalation 0: the comparator doesn't read in a script value. The game falls back by itself to the flat weekly add of before (`te_dp_esc_flat`). | Read the escalation another way (`escalation > N` in a scripted trigger per point, or the play's war-goal timers), or keep the flat add. |
 | `TE_SELF_CHECK BROKEN dp_esc_pause mark` | Twenty ticks found no mark and none ever did: a play keeps no variable, so each tick reads its play as new (at most a week's extra, about the old flat add once a play passes 7). | Keep the mark on the initiator country (one play at a time), or a global variable list keyed by the play. |

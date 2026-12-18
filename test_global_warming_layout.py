@@ -35,6 +35,14 @@ NATIONAL = ["carbon_tax", "renewable_investment", "emission_standards", "climate
             "green_building_codes"]
 NATIONAL.insert(5, "carbon_removal")
 NATIONAL.append("aerosol_injection")   # Geoengineering (era 13 spec § 7.5)
+# The Capture Standard (2026-12-17): one row per tier, after Carbon Removal
+# Support, each a law (te_capture_standard_laws.txt); the AI's one button pair
+# is "capture_standard". Its rows show the capture methods' own tier icons.
+CAPTURE = ["capture_standard_1", "capture_standard_2", "capture_standard_3"]
+CAPTURE_ICONS = {f"capture_standard_{n}": f"gfx/interface/icons/production_method_icons/carbon_capture_{t}.dds"
+                 for n, t in ((1, "partial"), (2, "storage"), (3, "advanced"))}
+ROWS = MARKET_WIDE + NATIONAL[:NATIONAL.index("carbon_removal") + 1] + CAPTURE + \
+    NATIONAL[NATIONAL.index("carbon_removal") + 1:]
 # Textures in the widget that are not icons: frames, fills and blanks.
 NOT_ICONS = {"gfx/interface/backgrounds/round_frame_dec.dds",
                     "gfx/interface/backgrounds/white.dds",   # the threshold line, a tinted flat fill
@@ -252,7 +260,7 @@ class PolicyRowTest(unittest.TestCase):
     def test_eleven_rows_tariffs_first_each_wired_to_its_own_handlers(self):
         body = _type_body(_read(GUI), "te_gw_sec_policies")
         rows = re.findall(r"gw_policy_row = \{\s*datacontext = \"\[GetScriptedGui\('gw_active_(\w+)_sgui'\)\]\"", body)
-        self.assertEqual(rows, MARKET_WIDE + NATIONAL)
+        self.assertEqual(rows, ROWS)
         national_heading = body.index('"gw_pol_sub_national"')
         for p in rows:
             start = body.index(f"GetScriptedGui('gw_active_{p}_sgui')")
@@ -266,7 +274,7 @@ class PolicyRowTest(unittest.TestCase):
     def test_rows_cover_the_entrys_policies(self):
         buttons = set(re.findall(r"(?m)^\s*scripted_button = gw_(\w+)_button", _read(JE)))
         policies = {b for b in buttons if not b.startswith("remove_")}
-        self.assertEqual(policies, set(MARKET_WIDE + NATIONAL))
+        self.assertEqual(policies, set(MARKET_WIDE + NATIONAL) | {"capture_standard"})
 
     def test_icon_lit_and_dimmed_on_the_in_force_question(self):
         row = _type_body(_read(GUI), "gw_policy_row")
@@ -688,7 +696,7 @@ class WidthBudgetTest(unittest.TestCase):
             ("gw_te_show_more", "large", 148),            # Top Emitters' Show More (2026-12-04)
             ("gw_te_show_less", "large", 148),
         ]
-        for p in MARKET_WIDE + NATIONAL:
+        for p in ROWS:
             cases.append((f"GW_{p.upper()}_ROW", "row", self.name_cell))     # the policy row name
             cases.append((f"GW_{p.upper()}_ROW", "row", self.label_cell))    # Around the World's label
         for key, font, cell in cases:
@@ -845,15 +853,15 @@ class GwIconsTest(unittest.TestCase):
     def test_every_policy_has_its_own_file(self):
         """GW-12: no two rows share an icon. A row on a placeholder says so."""
         seen = []
-        for p in MARKET_WIDE + NATIONAL:
-            path = PLACEHOLDER_POLICY_ICONS.get(p, f"{GW_ICONS}policy_{p}.dds")
+        for p in ROWS:
+            path = CAPTURE_ICONS.get(p) or PLACEHOLDER_POLICY_ICONS.get(p, f"{GW_ICONS}policy_{p}.dds")
             mark = r" # Placeholder Icon" if p in PLACEHOLDER_POLICY_ICONS else ""
             self.assertRegex(self.policies, rf"GetScriptedGui\('gw_active_{p}_sgui'\)\]\"\s*(?:#[^\n]*\n\s*)?"
                                             rf'blockoverride "row_icon" \{{\s*texture = "{re.escape(path)}"{mark}', p)
             seen.append(path)
         self.assertEqual(len(seen), len(set(seen)))
         # A placeholder is borrowed from outside the widget's own set.
-        for path in PLACEHOLDER_POLICY_ICONS.values():
+        for path in [*PLACEHOLDER_POLICY_ICONS.values(), *CAPTURE_ICONS.values()]:
             self.assertFalse(path.startswith(GW_ICONS), path)
 
     def test_pies(self):
@@ -872,7 +880,7 @@ class GwIconsTest(unittest.TestCase):
         self.assertEqual(textures & OLD_PLACEHOLDERS, set())
         icons = textures - NOT_ICONS - VANILLA_MARKS - set(TRANSITION_ICONS.values()) - {
             "gfx/interface/icons/un_icons/pie_rest.dds", "gfx/interface/icons/un_icons/pie_members.dds"} - set(
-            PLACEHOLDER_POLICY_ICONS.values())
+            PLACEHOLDER_POLICY_ICONS.values()) - set(CAPTURE_ICONS.values())
         self.assertTrue(all(t.startswith(GW_ICONS) for t in icons), sorted(icons))
         self.assertEqual(len(icons), 7 + 2 + 1 + 11 + 2)   # tiers, roles, penalty, policies, pies
 
@@ -956,7 +964,7 @@ def _widget_with(text, line, start=None):
 
 
 def _market_cells(overview):
-    """The bodies of the overview's four market-cell widgets (those carrying
+    """The bodies of the overview's five market-part widgets (those carrying
     block "gw_market_country"). Since GW-15 the tier and penalty cells, which
     read the player's own entry, sit in a row of their own, outside them."""
     cells = [_widget_with(overview, MARKET_BLOCK, start=m.start())
@@ -1182,16 +1190,16 @@ class MarketTabTest(unittest.TestCase):
         self.assertIn(f"{LEADER}.MakeScope", LEADER_GATE)
 
     def test_each_market_part_reads_country_from_a_block(self):
-        """The overview's four market cells and the policies' root carry block
+        """The overview's five market parts and the policies' root carry block
         gw_market_country, whose default is the entry's own country, so the
         journal and the own-market view read as they did. Inside them every
         read is `Country`; outside them, the overview still reads the player's
         JournalEntry (the temperature, the tier, the penalty, the world rows)."""
         gui = _read(GUI)
         ov = _type_body(gui, "te_gw_overview_panel")
-        self.assertEqual(ov.count(MARKET_BLOCK), 4)
+        self.assertEqual(ov.count(MARKET_BLOCK), 5)
         cells = [_block_from(ov, m.end()) for m in re.finditer(re.escape(MARKET_BLOCK), ov)]
-        self.assertEqual([" ".join(c.split()) for c in cells], [MARKET_DEFAULT] * 4)
+        self.assertEqual([" ".join(c.split()) for c in cells], [MARKET_DEFAULT] * 5)
         self.assertRegex(ov, r"### Row 2:[^\n]*\n[^\n]*\n\t+flowcontainer = \{[^{}]*" + re.escape(MARKET_BLOCK))
         self.assertRegex(ov, r"### Row 5:[^\n]*\n[^\n]*\n\t+flowcontainer = \{[^{}]*" + re.escape(MARKET_BLOCK))
         for tip in ("gw_cond_emis_tt", "gw_emis_capture_tt"):
@@ -1259,7 +1267,7 @@ class MarketTabTest(unittest.TestCase):
             self.assertTrue(body.rstrip().endswith("'gw_btn_not_ours_tt' )]\""), name)
         self.assertIn("[Country.GetName]", _loc_value("gw_btn_not_ours_tt"))
         sguis = _read(SGUIS)
-        for p in MARKET_WIDE + NATIONAL:
+        for p in ROWS:
             handler = _top_level(sguis, f"gw_policy_{p}_sgui")
             effect = _block_from(handler, handler.index("effect = {") + len("effect = {"))
             limits = re.findall(r"limit = \{ ([^}]*) \}", effect)
@@ -1363,9 +1371,9 @@ class MarketTabTest(unittest.TestCase):
         # The status text is empty while the entry is active.
         self.assertEqual(_loc_value("je_global_warming_status_none"), "")
         # Every scripted button is the AI's.
-        # Twenty-two climate buttons and six retirement programme buttons (#660).
+        # Twenty-four climate buttons and six retirement programme buttons (#660).
         names = re.findall(r"(?m)^\tscripted_button = (\w+)", je)
-        self.assertEqual(len(names), 28)
+        self.assertEqual(len(names), 30)
         buttons = _read(BUTTONS) + "\n" + _read(RT_BUTTONS)
         for name in names:
             self.assertRegex(_top_level(buttons, name), r"visible = \{\s*is_ai = yes", name)

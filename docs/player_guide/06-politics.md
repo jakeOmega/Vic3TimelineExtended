@@ -292,7 +292,7 @@ or subjugate it, and back to another law once it is at peace.
 | Law group | Laws | What it governs |
 |---|---|---|
 | Antitrust & Market Structure | Guilds and Chartered Monopolies, Freedom of Contract, Antitrust Enforcement, Regulated Utilities, Dirigiste Policy, Command/Cooperative Economy | Companies and monopolies. |
-| Intellectual Property | No IP Protection, Creative Commons, Traditional IP Protection, Strict IP Protection, Open Source Innovation, State Intellectual Property | Innovation and technology spread against capitalist investment. |
+| Intellectual Property | Minimal IP Protection, Creative Commons, Traditional IP Protection, Strict IP Protection, Open Source Innovation, State Intellectual Property | Innovation and technology spread against capitalist investment. Creative Commons opens copyright, Open Source Innovation opens patents. |
 | Genetic Rights | Traditional Heredity, Ban on Genetic Modification, Corporate Genetic Licensing, Open-Source Genetics, State Eugenics Program | Biotechnology output and companies ([Companies added by the mod](02-timeline.md#companies-added-by-the-mod)), birth rate, authority and minority acceptance. |
 | Monetary Policy | Commodity Money, Gold Standard, Fiat Money, Digital Currency, Decentralized Cryptocurrency | Currency regime. |
 | Financial Regulation | Unregulated Banking, Free & Mutual Banking, Universal Banking (Light Prudence), Prudential / Narrow Banking, Directed Credit & Development Banks, State-Owned Banking, Central Bank Independence | How banks are supervised. |
@@ -599,8 +599,9 @@ Division under Forced Heirship (one answer attaches Undivided Farm Succession)
 The Founder's Will under Freedom of Testation, The Hidden Estates under State
 as Universal Heir and The Empty Holding under Possession by Use. The Great
 Estates for Sale comes after 15 years of an estate duty, and The First Cohort
-once, five years after you attach the Birthright Endowment. Their answers move
-the score, a pop group or a modifier for up to ten years.
+once, five years after you attach the Birthright Endowment. At most one of
+them comes in a year. Their answers move the score, a pop group or a modifier
+for up to ten years.
 
 With Biological Immortality, Posthumous Title asks whether a
 person can outlive their estate. Recognizing continuity of title freezes

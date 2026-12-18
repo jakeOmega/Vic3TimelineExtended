@@ -23,14 +23,6 @@
   "en": "A multiplier applied to the matching #V _add#! amount of weekly [concept_escalation] for plays this country initiated.",
   "zh": "对该国发起的外交博弈每周[concept_escalation]的对应#V _add#!数额生效的倍数。"
  },
- "country_antimatter_facility_max_level_add": {
-  "en": "[concept_antimatter_facility] Slots",
-  "zh": "[concept_antimatter_facility]栏位"
- },
- "country_antimatter_facility_max_level_add_desc": {
-  "en": "Available capacity for antimatter-powered sub-buildings. Each Antimatter Containment Facility level provides 5 slots. Each Antimatter Engine or Warhead Plant level consumes 1 slot.",
-  "zh": "反物质动力子建筑的可用容量。每级反物质约束设施提供5个栏位。每级反物质发动机或弹头工厂消耗1个栏位。"
- },
  "country_authority_if_unelected_add": {
   "en": "[concept_authority], without an Elected Government",
   "zh": "[concept_authority]（无民选政府时）"
@@ -1268,8 +1260,8 @@
   "zh": "每个拥有排他代表权的组织所占用的权威力增加或减少多少。"
  },
  "country_pv_gold_cost_mult": {
-  "en": "Golden Share Upkeep",
-  "zh": "黄金股维持费"
+  "en": "State Golden Share Upkeep",
+  "zh": "国有黄金股维持费"
  },
  "country_pv_gold_cost_mult_desc": {
   "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",
@@ -1634,6 +1626,22 @@
  "country_st_res_ammunition_decay_add_desc": {
   "en": "Fraction of the ammunition stockpile lost to degradation per year.",
   "zh": "每年因变质而损失的弹药库存比例。"
+ },
+ "country_st_res_antimatter_capacity_add": {
+  "en": "$antimatter$ Reserve Capacity",
+  "zh": "$antimatter$储备容量"
+ },
+ "country_st_res_antimatter_capacity_add_desc": {
+  "en": "Maximum antimatter that can be held in the national strategic reserve.",
+  "zh": "国家战略储备中可存放的反物质最大量。"
+ },
+ "country_st_res_antimatter_decay_add": {
+  "en": "$antimatter$ Reserve Decay",
+  "zh": "$antimatter$储备损耗"
+ },
+ "country_st_res_antimatter_decay_add_desc": {
+  "en": "Fraction of the antimatter stockpile lost per year. Magnetic traps leak, and whatever touches the walls annihilates.",
+  "zh": "每年损失的反物质库存比例。磁阱会泄漏，任何接触到器壁的反物质都会湮灭。"
  },
  "country_st_res_artillery_capacity_add": {
   "en": "$artillery$ Reserve Capacity",
@@ -2115,6 +2123,22 @@
   "en": "The amount of @aeroplanes! $aeroplanes$ consumed by buildings",
   "zh": "建筑所消耗的@aeroplanes! $aeroplanes$数量"
  },
+ "goods_input_antimatter_add": {
+  "en": "@antimatter! $antimatter$ Input",
+  "zh": "@antimatter! $antimatter$投入"
+ },
+ "goods_input_antimatter_add_desc": {
+  "en": "The amount of @antimatter! $antimatter$ consumed by buildings",
+  "zh": "建筑消耗的@antimatter! $antimatter$数量"
+ },
+ "goods_input_antimatter_mult": {
+  "en": "@antimatter! $antimatter$ Input",
+  "zh": "@antimatter! $antimatter$投入"
+ },
+ "goods_input_antimatter_mult_desc": {
+  "en": "The amount of @antimatter! $antimatter$ consumed by buildings",
+  "zh": "建筑消耗的@antimatter! $antimatter$数量"
+ },
  "goods_input_coal_mult": {
   "en": "@coal! $coal$ Input",
   "zh": "@coal! $coal$投入"
@@ -2394,6 +2418,22 @@
  "goods_output_advanced_materials_mult_desc": {
   "en": "The amount of @advanced_materials! $advanced_materials$ produced by buildings",
   "zh": "建筑所生产的@advanced_materials! $advanced_materials$数量"
+ },
+ "goods_output_antimatter_add": {
+  "en": "@antimatter! $antimatter$ Output",
+  "zh": "@antimatter! $antimatter$产出"
+ },
+ "goods_output_antimatter_add_desc": {
+  "en": "The amount of @antimatter! $antimatter$ produced by buildings",
+  "zh": "建筑生产的@antimatter! $antimatter$数量"
+ },
+ "goods_output_antimatter_mult": {
+  "en": "Building @antimatter! $antimatter$ output",
+  "zh": "建筑@antimatter! $antimatter$产出"
+ },
+ "goods_output_antimatter_mult_desc": {
+  "en": "A bonus or penalty to the amount of @antimatter! $antimatter$ produced by buildings",
+  "zh": "建筑生产的@antimatter! $antimatter$数量的加成或减益"
  },
  "goods_output_clothes_mult": {
   "en": "Building @clothes! $clothes$ output",
@@ -2822,6 +2862,14 @@
  "goods_output_wood_mult_desc": {
   "en": "A bonus or penalty to the amount of @wood! $wood$ produced by buildings",
   "zh": "对建筑所生产的@wood! $wood$数量的加成或惩罚"
+ },
+ "goods_output_works_investment_add": {
+  "en": "$works_investment$ Output",
+  "zh": "$works_investment$产出"
+ },
+ "goods_output_works_investment_add_desc": {
+  "en": "The amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works buy",
+  "zh": "总部为偿还其企业的建设工程所购建造力而产出的$works_investment$数量"
  },
  "goods_trade_advantage_aeroplanes_mult": {
   "en": "[concept_trade_advantage] for [GetGoods('aeroplanes').GetName]",

@@ -413,6 +413,23 @@ class ScopeReaderTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIsNone(self._reason(text))
 
+    def test_makescope_on_a_scope_flags(self):
+        # #2316: the opposite mistake; the engine has no MakeScope on a Scope
+        for text in ("[THIS.MakeScope.ScriptValue('x')|0]",
+                     "[ROOT.MakeScope.Var('x').GetValue]",
+                     "[PREV.MakeScope.GetName]",
+                     "[ROOT.GetCountry.MakeScope.Var('x').MakeScope.GetCountry.GetName]",
+                     "[GetPlayer.MakeScope.MakeScope.ScriptValue('x')]",
+                     "[SCOPE.GetRootScope.MakeScope.ScriptValue('x')]"):
+            with self.subTest(text=text):
+                self.assertIn("already a script scope", self._reason(text) or "")
+        # SCOPE may be an object a GUI binds; an object's MakeScope is the fix itself
+        for text in ("[SCOPE.MakeScope.ScriptValue('x')|0]",
+                     "[THIS.GetCountry.MakeScope.ScriptValue('x')|0]",
+                     "[JournalEntry.GetTarget.MakeScope.Var('x').GetValue]"):
+            with self.subTest(text=text):
+                self.assertIsNone(self._reason(text))
+
     def test_the_sets_are_the_data_types(self):
         from scripts.generators import fold_vanilla_loc_accessors as fold
         data_types = fold.load_data_types(fold.default_data_types_dir())

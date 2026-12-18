@@ -102,6 +102,35 @@ OVERFLOW_GRADE: float = gss.OVERFLOW_GRADE / 100
 
 _SITE_GRADE: dict[str, float] = {s.key: s.ebase_grade / 100 for s in gss.SITES}
 
+# Goods a place makes, not a ground type (antimatter phase 2, 2026-12-17): a good a
+# mining method makes that only the places listed keep, at the mix given (0, the
+# method's own output); every other place, and the levels past the room, at -1,
+# none. Outside the basket, so the normalization never sees it and no basket good is
+# cut to pay for it, and outside the type's margin (margin_terms); a place that keeps
+# one adds its value to its own profit a level instead (place_terms, profit_a_level),
+# so Assign for the most profit counts Io's antimatter. Io sits in Jupiter's radiation
+# belts, where antiprotons really are trapped.
+PLACE_GOODS: dict[str, dict[str, float]] = {
+    "antimatter": {"io": 0.0},
+}
+
+# Every good the base's mix covers: the basket's, then the place goods.
+MIX_GOODS: tuple[str, ...] = (*GOODS, *PLACE_GOODS)
+
+
+def place_mix(place: str, good: str) -> float:
+    """A good's mix at a place: its type's for a basket good; for a place good, the
+    figure PLACE_GOODS gives the place, else -1."""
+    if good in PLACE_GOODS:
+        return PLACE_GOODS[good].get(place, -1.0)
+    return mix(GROUND[place])[good]
+
+
+def over_mix(good: str) -> float:
+    """A good's mix for the levels past the room, which count as Mixed: 0 for a basket
+    good (Mixed's, exactly), -1 for a place good."""
+    return -1.0 if good in PLACE_GOODS else 0.0
+
 
 def shares(outputs: dict[str, float]) -> dict[str, float]:
     """Each good's share of the outputs' value at base prices (fractions summing to 1).
@@ -209,10 +238,10 @@ def base_methods() -> dict[str, MethodGoods]:
 
 
 def mining_methods() -> dict[str, MethodGoods]:
-    """The base methods whose outputs are all within GOODS, in the group's order: the
-    ones the basket, the mix and the month count. Methods with goods outside the seven
+    """The base methods whose outputs are all within MIX_GOODS, in the group's order:
+    the ones the basket, the mix and the month count. Methods with goods outside them
     are left out."""
-    return {pm: m for pm, m in base_methods().items() if set(m.outputs) <= set(GOODS)}
+    return {pm: m for pm, m in base_methods().items() if set(m.outputs) <= set(MIX_GOODS)}
 
 
 BUILDING = "building_space_mine"
@@ -383,6 +412,8 @@ def margin_terms(type_: str, cuts: Cuts = None) -> dict[str, dict[str, float]]:
     for pm, m in mining_methods().items():
         row: dict[str, float] = {}
         for g, qty in m.outputs.items():
+            if g in PLACE_GOODS:  # a place's, not the type's: left out of the profit
+                continue
             row[g] = row.get(g, 0.0) + qty * good_base_price(g) * (1 + mix_t[g])
         for g, qty in m.inputs.items():
             row[g] = row.get(g, 0.0) - qty * good_base_price(g) * cuts.get(pm, {}).get(g, 1.0)
@@ -405,10 +436,35 @@ def margin(type_: str, method_shares: dict[str, float], price_rel: dict[str, flo
                for pm, f in method_shares.items())
 
 
+def place_terms(place: str) -> dict[str, dict[str, float]]:
+    """For each mining method that makes a place good `place` keeps (PLACE_GOODS), a
+    level's £ a week of it at grade 0 and base prices: out × price × (1 + place_mix).
+    Empty for a place that keeps none. The generator bakes these into
+    sr_eb_place_margin_<place>."""
+    terms = {}
+    for pm, m in mining_methods().items():
+        row = {g: qty * good_base_price(g) * (1 + place_mix(place, g))
+               for g, qty in m.outputs.items() if g in PLACE_GOODS and place in PLACE_GOODS[g]}
+        if row:
+            terms[pm] = row
+    return terms
+
+
+def place_margin(place: str, method_shares: dict[str, float], price_rel: dict[str, float]) -> float:
+    """A level's value a week at grade 0 of the place goods `place` keeps, at our
+    market's prices: Σ_m f(m) × Σ_g place_term(m, g) × (1 + price_rel(g)). 0 at a place
+    that keeps none."""
+    terms = place_terms(place)
+    return sum(f * sum(v * (1 + price_rel.get(g, 0.0)) for g, v in terms.get(pm, {}).items())
+               for pm, f in method_shares.items())
+
+
 def profit_a_level(place: str, method_shares: dict[str, float], price_rel: dict[str, float],
                    cuts: Cuts = None) -> float:
-    """§ 8.3: a level's profit a week at `place`, (1 + G) × its type's margin."""
-    return (1 + grade(place)) * margin(GROUND[place], method_shares, price_rel, cuts)
+    """§ 8.3: a level's profit a week at `place`, (1 + G) × (its type's margin + the
+    place goods it keeps, place_margin: Io's antimatter)."""
+    return (1 + grade(place)) * (margin(GROUND[place], method_shares, price_rel, cuts)
+                                 + place_margin(place, method_shares, price_rel))
 
 
 def profits(method_shares: dict[str, float], price_rel: dict[str, float], cuts: Cuts = None) -> dict[str, float]:
@@ -745,7 +801,7 @@ def output_a_level(method_shares: dict[str, float]) -> dict[str, float]:
     """A level's output of each good a week at grade 0 on Mixed ground, our mining
     methods weighted by their share of our mining levels (`method_shares`, f(m))."""
     methods = mining_methods()
-    return {g: sum(f * methods[pm].outputs.get(g, 0.0) for pm, f in method_shares.items()) for g in GOODS}
+    return {g: sum(f * methods[pm].outputs.get(g, 0.0) for pm, f in method_shares.items()) for g in MIX_GOODS}
 
 
 def totals(state: BaseState, method_shares: dict[str, float], price_rel: dict[str, float],
@@ -758,8 +814,9 @@ def totals(state: BaseState, method_shares: dict[str, float], price_rel: dict[st
     "If prices hold" and "At our assignments" are totals of forecast()."""
     out = output_a_level(method_shares)
     past = state.over * (1 + OVERFLOW_GRADE)
-    result = {g: out[g] * (sum(n * (1 + grade(p)) * (1 + mix(GROUND[p])[g]) for p, n in state.at.items()) + past)
-              for g in GOODS}
+    result = {g: out[g] * (sum(n * (1 + grade(p)) * (1 + place_mix(p, g)) for p, n in state.at.items())
+                           + past * (1 + over_mix(g)))
+              for g in MIX_GOODS}
     result["profit"] = (sum(n * profit_a_level(p, method_shares, price_rel, cuts) for p, n in state.at.items())
                         + past * margin("mixed", method_shares, price_rel, cuts))
     return result
@@ -818,15 +875,16 @@ def notice_good(src: str, dst: str, price_rel: dict[str, float]) -> str:
 
 def mix_now(state: BaseState) -> tuple[float, dict[str, float]]:
     """§ 5.2: T, the average grade over the levels, and D(g), the base's mix: its
-    places' types' mixes weighted by levels × (1 + grade). Levels past the room count
-    at OVERFLOW_GRADE and as Mixed. Fractions; no levels, all zero."""
+    places' mixes (place_mix) weighted by levels × (1 + grade), for every good of
+    MIX_GOODS. Levels past the room count at OVERFLOW_GRADE and as Mixed (over_mix).
+    Fractions; no levels, all zero."""
     levels = state.levels
     if levels == 0:
-        return 0.0, {g: 0.0 for g in GOODS}
+        return 0.0, {g: 0.0 for g in MIX_GOODS}
     t = (sum(n * grade(p) for p, n in state.at.items()) + state.over * OVERFLOW_GRADE) / levels
     weight = sum(n * (1 + grade(p)) for p, n in state.at.items()) + state.over * (1 + OVERFLOW_GRADE)
     d = {}
-    for g in GOODS:
-        made = sum(n * (1 + grade(p)) * (1 + mix(GROUND[p])[g]) for p, n in state.at.items())
-        d[g] = (made + state.over * (1 + OVERFLOW_GRADE)) / weight - 1
+    for g in MIX_GOODS:
+        made = sum(n * (1 + grade(p)) * (1 + place_mix(p, g)) for p, n in state.at.items())
+        d[g] = (made + state.over * (1 + OVERFLOW_GRADE) * (1 + over_mix(g))) / weight - 1
     return t, d

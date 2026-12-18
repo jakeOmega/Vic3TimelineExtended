@@ -353,7 +353,10 @@ class AIGrantTest(unittest.TestCase):
     def test_at_0_or_below_the_grant_is_stand_aside(self):
         answer = block(MOVES_EFFECTS, "te_pa_move_ai_answer")
         branches = re.findall(r"(?:if|else_if|else) = \{", answer)
-        self.assertEqual(branches[:4], ["if = {", "else_if = {", "else_if = {", "else = {"])
+        # Not Now and No (2026-12-17): before the last branch, a government that has put the same thing off twice
+        # says No (reason 26)
+        self.assertEqual(branches[:5], ["if = {", "else_if = {", "else_if = {", "else_if = {", "else = {"])
+        self.assertIn("te_pa_move_ai_tired = { KIND = $KIND$ }", answer)
         grant_at = answer.index("te_pa_move_grant = { KIND = $KIND$ }")
         withheld_at = answer.index("te_pa_move_stand = { KIND = $KIND$ }")
         refuse_at = answer.index("te_pa_move_refuse = { KIND = $KIND$ }")

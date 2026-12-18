@@ -36,7 +36,7 @@ DIVIDEND_REF = 0.566          # the 1836 agrarian reference structure's share ag
 DIVIDEND_RISE = 1.1           # §9: "passes the reference by 10%"
 DIVIDEND_BAR = 0.623          # DIVIDEND_REF x DIVIDEND_RISE, rounded
 GREYING_PENSIONERS = 0.2      # §9's "65+ passes 20%", read through the pension age (late-game §2.2)
-GREYING_OLD = 0.14            # without a pension law: the share past the old-age threshold (greying_old_bar)
+GREYING_OLD = 0.15            # without a pension law: the share past the old-age threshold (greying_old_bar)
 YOUTH_SHARE = 0.2             # §9: ages 20-29 above 20%
 YOUTH_UNEMPLOYMENT = 0.1      # "and unemployment high": half of the youth bulge's full unemployment (P.YOUTH_UNEMPLOYMENT_FULL)
 GIRLS_SRB = 110               # §9: the sex ratio at birth at 110 (Birth Limit's) or more
@@ -143,6 +143,8 @@ def transition_rows(carriers=None, years=120):
         bar = None
         for t in range(1, years + 1):
             inp = inp_early if t < fall else inp_late
+            if t == fall:   # #2272: the methods arrive held, as in demographics_harness.consequence_transitions
+                ring.contraception = M.contraception_target(inp_late)
             M.step(ring, inp, y0 + t)
             fig = figures(ring, inp)
             for k in peak:

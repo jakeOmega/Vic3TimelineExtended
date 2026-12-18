@@ -45,13 +45,15 @@ te_crim_cap_w_hold = 0.7
 te_crim_cap_w_stand = 0.3
 
 # Heat's target: Enforcers' share, Militarized Police, a punishing justice law, turf war under low Standing, the Armed
-# stage; Lay Low halves it. Heat moves heat_step of the way to it a year.
+# stage, its Grievance (w_griev a point, at most griev_max; the owner, 2026-12-17); Lay Low halves it. Heat moves heat_step of the way to it a year.
 te_crim_ht_w_cen = 0.4
 te_crim_ht_police = 15
 te_crim_ht_justice = 5
 te_crim_ht_stand_line = 30
 te_crim_ht_w_turf = 0.5
 te_crim_ht_armed = 10
+te_crim_ht_w_griev = 4
+te_crim_ht_griev_max = 20
 te_crim_ht_lay_low = 0.5
 te_crim_heat_step = 0.34
 
@@ -281,6 +283,16 @@ te_crim_ht_armed_value = {
 	value = 0
 	if = { limit = { te_crim_v_stage >= 3 } value = te_crim_ht_armed }
 }
+# A grudge: each point of Grievance (rulings, raids, prosecutions and liabilities against it) adds w_griev, at most griev_max
+te_crim_ht_griev_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_griev }
+		value = var:te_pa_griev
+		multiply = te_crim_ht_w_griev
+		max = te_crim_ht_griev_max
+	}
+}
 # Lay Low (aim 4) takes back half the sum: negative, so the terms add up to the target
 te_crim_ht_low_value = {
 	value = 0
@@ -291,6 +303,7 @@ te_crim_ht_low_value = {
 		add = te_crim_ht_justice_value
 		add = te_crim_ht_turf_value
 		add = te_crim_ht_armed_value
+		add = te_crim_ht_griev_value
 		multiply = te_crim_ht_lay_low
 		multiply = -1
 	}
@@ -301,6 +314,7 @@ te_crim_heat_target = {
 	add = te_crim_ht_justice_value
 	add = te_crim_ht_turf_value
 	add = te_crim_ht_armed_value
+	add = te_crim_ht_griev_value
 	add = te_crim_ht_low_value
 	# step 4a: its privileges (te_crim_pv_values.txt)
 	add = te_crim_ht_pv_value

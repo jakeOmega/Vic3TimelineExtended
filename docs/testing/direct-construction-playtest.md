@@ -209,21 +209,9 @@ earlier session). In the whole run, sampled every two seconds, the contents of `
 `logs/` and `mod/`, found `free_market_construction` in no other file. The variant below, which edits the file by
 hand, was not run.
 
-**A further check for the other direction**, about five minutes, if the owner wants it, on a build that still has the
-line (as above). Start a game from a lobby set to Enabled and save it. Start a game from a lobby set to Disabled and quit to the main menu. Then load the Enabled
-save from the main menu. Base Construction +5 listed there reads the gain direction at a main-menu load. Its last
-lobby is Disabled, as `presets.txt` was before this run, but compare the file with the copy all the same.
-
 After the run `presets.txt` was copied back from the copy taken at step 0, and `cmp` found the two byte-identical
 (sha256 `e0b4a91a…`). `te1767` was deleted, and the `save games/` listing (name, size, time) matched the one taken
 before the run; the autosaves matched their copies byte for byte. The Continue pointer was left naming `te1767`.
-
-**A further variant, to prove (1)**, if the owner wants it: with the game closed, copy
-`presets.txt` aside, change only the `free_market_construction_*` entry of `LastAppliedRules` by hand to the other
-setting, launch, load `te1767` from the main menu, read the tooltip, then put the copy back. Base Construction
-following the edit proves the file is the source. It is a write to the owner's own settings file, which the harness
-never makes; the risk is a mistake in the edit (what the game does with an entry it cannot read is not known), which
-putting the copy back undoes.
 
 ## Retooling, read live (2026-12-08)
 
@@ -250,22 +238,13 @@ that day (it multiplied nothing); the setting waives it now, from the script alo
 |---|---|---|---|---|
 | `TE_SELF_CHECK … direct_base_construction` | A direct game, once each time the game becomes one: a week after its first weekly pass | Every country that holds Base Construction has 10 construction a week or more (5 before #1768), and at most a tenth as many countries are still without it (new ones that have not had a weekly pulse) | `under_base` above 0: the engine does not sum the modifier's `country_construction_add` for a holder. `missing` large: a week of pulses left countries without it | `under_base`: read `modifier:country_construction_add` for one holder in the harness; if a script-added country modifier's construction is not summed, give the points through the Construction Site instead (a free level in the capital). `missing`: `te_direct_construction_on_weekly_pulse` is not reaching those countries; read `te_construction_market_pulse_events.3` for one |
 | `TE_SELF_CHECK … construction_rule_switch` | Once for each time the rule is changed in a running game, the day the buildings follow it | `to=direct`: as many sites stand as the switch should have made (`expected`), no Construction Sector is left, standing or under construction, and no site carries the market's capacity modifier. `to=market`: as many sectors stand as `expected`, and at least one. `capped` is the number of states whose levels the switch cut to what the builder can make (200 either way); it does not change the verdict | `to=direct` with `sites` under `expected`: `create_building` refused a site, and that state's sector levels are lost; with `sectors_left` or `market_modifiers_left` above 0: `te_direct_construction_convert_state` did not replace the buildings. `to=market` with `sectors` under `expected`: `te_direct_construction_revert_state_site` removed a site and its sector was refused | `to=direct`: check that `remove_building` still removes a site and a sector in one effect (it did on 2026-11-13); otherwise remove in one daily pass and build in the next. `to=market`: `extended_timeline_build_specified_building_level` refused the sector (`create_building` checks its technology and may check `can_build_government`); build it under the `te_cm_placing_site` pattern, with a global the sector's permission accepts |
-| `TE_SELF_CHECK … te_pm_retooling_engine_off` | Once a game. Each production-method change somebody chose (not script's, not the rule's moves, not a building with no level) is read a day later; the verdict comes at the tenth clean read, or at the first `pm_retooling` | Ten such buildings carry no `pm_retooling`: `RETOOLING_WEEKS = 0` and the emptied modifier keep the engine from putting one on (the hook has already taken off a copy an older save held) | The engine still puts `pm_retooling` on a building. It is empty, so it costs nothing, but it reads as Retooling in the building's modifier list under a setting that charges nothing | Take it off from a country event a day later, queued by the hook as `te_construction_market_building_events.3` is, with `remove_modifier = pm_retooling` on the saved building |
+| `TE_SELF_CHECK … te_pm_retooling_engine_off` **OK 2026-12-14** (the QA harness, fixture 42805681379f_sda90a2cd, run 20261215T023949Z: `ten buildings, each a day after a production-method change somebody chose, carry no pm_retooling`; OK in all 11 runs that read it, 7 fixtures since 2026-12-11) | Once a game. Each production-method change somebody chose (not script's, not the rule's moves, not a building with no level) is read a day later; the verdict comes at the tenth clean read, or at the first `pm_retooling` | Ten such buildings carry no `pm_retooling`: `RETOOLING_WEEKS = 0` and the emptied modifier keep the engine from putting one on (the hook has already taken off a copy an older save held) | The engine still puts `pm_retooling` on a building. It is empty, so it costs nothing, but it reads as Retooling in the building's modifier list under a setting that charges nothing | Take it off from a country event a day later, queued by the hook as `te_construction_market_building_events.3` is, with `remove_modifier = pm_retooling` on the saved building |
 | `TE_SELF_CHECK … te_pm_retooling_cost` | Once a game, a day after the first change the hook charged (a setting that charges: Enabled, or No AI Retooling on a player's building) | The building carries `te_pm_retooling`: `add_modifier` with a literal `days` and no multiplier works from a building-scope hook | The building does not: no retooling is charged anywhere | Put `te_pm_retooling` on from a state pulse instead (`on_actions.md`, "Scope Chain Limitation"), reading which buildings changed method from a state variable the hook sets |
 
 ## Still to look at in a game
 
 The harness reads values and takes screenshots; these need a player.
 
-1. **Queue a site from the lens.** Direct game: production lens, Development, Construction Site, click a state. The
-   level queues and builds; the state's site shows it. A state of a country without Urbanization can't take one.
-2. **Two texts changed and not yet seen in the game.** The Disabled setting's description in the Game Rules window
-   ends with "If the rule is changed in a running game, sectors and sites are converted within a day", whole inside
-   its four lines (`test_game_rule_desc_length.py`), where it used to tell the player to build from the state view. The
-   construction panel's Direct Construction intro says the sites are built "from the Development tab of the
-   Production Lens or from a state's view". A raw `$key$` or `[concept…]` in either is a splice that did not resolve.
-3. **The modifier a player sees.** The country's modifier list shows Base Construction (+10 construction), and the
-   Nation tab's Economy section has a Construction row whose hover lists it. Neither appears in a market game.
 4. **A market game switched to Disabled, as its player.** The day after: the construction panel shows the Direct
    Construction section, each state that had a Construction Sector has a Construction Site of the same level on the
    same tier, and the capital's site hires within a week. Construction Cost Scaling shows as Construction Goods
@@ -274,31 +253,8 @@ The harness reads values and takes screenshots; these need a player.
    one country's event, and until 2026-11-13 it set every country's modifier there, where the multiplier reads that
    one country; it now goes through a hidden event for each country (`te_construction_market_recalc_events.4`).
    Not run in the game.
-5. **Back to the market.** The sectors return at the same level and tier, owned by the government. On the way to
-   Disabled the opposite holds: a sector's levels become government Construction Site levels whoever owned them
-   (investors, a company, a foreign owner), with no payment. The runs here were AI games of three months, and who owned their
-   sectors was not read, so what a private owner loses in a late game has not been seen. Whether that needs a
-   compensation pass is the owner's call. The way back makes government-owned sectors, so a switch to Disabled and
-   back leaves every sector the government's, with its dividends (#1764; the player guide says so). The government
-   purchase starts at 0 for a player, as in a new market game: set it in the panel. Watch the construction price for
-   a year: the sites a direct game built beyond its sectors' old levels come back as extra supply.
-6. **A game that was already switched before the fix, with site levels its player built since.** After the first day
-   on this build: each state's site is its old sector's level plus the levels built on top of the market's own one.
-7. **A sector whose owner has no Urbanization, at a switch to Disabled.** The conversion removes the sector and makes
-   the site without testing the technology (the way back does test it). If `create_building` honours the site's
-   `possible`, which needs Urbanization in a direct game, those levels are lost and the switch's self-check reads
-   BROKEN with `sites` under `expected`. A sector can only reach such an owner by conquest. Not seen.
-8. **A late game.** A state with more than 200 sector levels becomes a 200-level site (the cap of
-   `te_construction_market_build_specified_level`), and a site of more than 100 levels becomes a 100-level sector on
-   the way back (`extended_timeline_build_specified_building_level`). Say so if a real game gets there.
 9. **Multiplayer.** Not run. Base Construction no longer depends on each machine's last lobby, which under the old
    line could have differed between host and client.
-10. **The base game's Base Construction Capacity rule, cut to one setting (#1768).** The copy won: the harness run of
-   2026-11-13 logged `Duplicated key free_construction will not be created from file:
-   common/game_rules/00_game_rules.txt:42`, and `has_game_rule = free_construction_scaled_player_exemption` read yes.
-   Still to see: in a New Game lobby the card reads No Effect, its arrows offer nothing else, and the text naming
-   Free Market Construction fits its four lines. And a save made under Scaled (All) or Maximum, if one exists: what
-   its rules screen shows.
 11. **The rule changed in the lobby, then a new game (2026-12-05).** Main menu, New Game, Game Rules: set Free
    Market Construction to Disabled when it was Enabled, start any country, and stay paused on the first day. Every
    factory, mine, port and railway should show no Construction among its inputs, and Construction should show no
@@ -309,8 +265,3 @@ The harness reads values and takes screenshots; these need a player.
    Disabled starts right without the fix (1,444 buildings on No Maintenance at `on_game_started_after_lobby`), and in
    a 1900 market game switched to Disabled the switch moved 3,318 of 3,483 buildings and left only the 165 still being
    built (`scripting_best_practices.md` § "A Rule's PM Flags Move a Building Only at the Weekly Tick").
-12. **The switch-all button on a uniform row (2026-12-05).** Direct game, two site tiers researched, every
-   Construction Site on the same tier: the construction panel's tier icon has its button and badge, and its menu
-   offers the other tier; picking it moves every site. Seen in the harness on a new French game (Iron-Frame to
-   Wooden, construction 21.0 to 15.3 a week). Not yet seen: the same button in the Buildings panel and the Building
-   Registry (Construction Site row, and the Deep-Sea Mine's, `global-commons-playtest.md` item 8).

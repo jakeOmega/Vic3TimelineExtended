@@ -46,9 +46,16 @@ Checks, per `localization/**/*.yml`:
      (`goods_output_fertilizer_mult`, #1406), after the migration had cleaned
      up `goods_output_fine_art_mult` by hand.
 
-Check 9 also runs over the translation memories (`i18n/<language>/tm/**/*.json`,
-every field of every record), since the deploy swaps their text in: an
-unescaped translation would bring the error back in that language's game.
+ 11. every `[` in a value has its `]` and no `]` comes without one. The game
+     logs "Unexpected extra `]` at position N" for the key at load and draws
+     the bracket; three Map Room tooltips shipped `[…|0]%]` for a week
+     (2026-12-18 log). check_gui_lint.py counts the brackets of a branch's
+     added lines, but CI doesn't run it.
+
+Checks 9 and 11 also run over the translation memories
+(`i18n/<language>/tm/**/*.json`, every field of every record), since the deploy
+swaps their text in: a translation with the fault would bring the error back in
+that language's game.
 
 Pass a directory to check other trees too, e.g. the deploy-time language copies
 `scripts/generators/gen_non_english_loc.py` stages under `build/localization/`.
@@ -148,6 +155,27 @@ def _quote_escaping_problem(where: str, key: str, splices: list[str]) -> str:
         f"{where}: {listed} in '{key}' sits inside a quoted argument of a loc "
         f"function and needs quote-escaping: add `q` to its flags (`$x|q$`, "
         f"`$x|vq$`); the game logs \"missing required quote-escaping\" otherwise"
+    )
+
+
+def bracket_problem(value: str) -> str | None:
+    """Check 11: what is wrong with the square brackets of one loc value, or
+    None. Brackets are counted in order, so `]x[` fails though its counts match."""
+    depth = 0
+    for position, ch in enumerate(value):
+        if ch == "[":
+            depth += 1
+        elif ch == "]":
+            depth -= 1
+            if depth < 0:
+                return f"an extra `]` at position {position}"
+    return f"{depth} `[` left open" if depth else None
+
+
+def _bracket_message(where: str, key: str, problem: str) -> str:
+    return (
+        f"{where}: '{key}' has {problem}: the game logs \"Unexpected extra `]`\" (or reads the "
+        f"rest of the text as a data expression) and draws the stray bracket"
     )
 
 
@@ -268,6 +296,9 @@ def check_file(path: str) -> list[str]:
         unescaped = unescaped_quoted_splices(value)
         if unescaped:
             problems.append(_quote_escaping_problem(f"{rel}:{index}", key, unescaped))
+        brackets = bracket_problem(value)
+        if brackets:
+            problems.append(_bracket_message(f"{rel}:{index}", key, brackets))
         if re.search(rf"\${re.escape(key)}(\|[^$]*)?\$", value):
             problems.append(
                 f"{rel}:{index}: '{key}' splices itself (`${key}$`): the text never resolves; "
@@ -339,8 +370,8 @@ def iter_tm_files(roots: list[str]) -> list[str]:
 
 
 def check_tm_file(path: str) -> list[str]:
-    """Check 9 over one translation memory: every text field of every record
-    (`en` and the translation; `base` names a key, not text)."""
+    """Checks 9 and 11 over one translation memory: every text field of every
+    record (`en` and the translation; `base` names a key, not text)."""
     rel = os.path.relpath(path, REPO_ROOT)
     try:
         with open(path, encoding="utf-8") as fh:
@@ -357,6 +388,9 @@ def check_tm_file(path: str) -> list[str]:
             unescaped = unescaped_quoted_splices(text)
             if unescaped:
                 problems.append(_quote_escaping_problem(f"{rel}: {key}.{field}", key, unescaped))
+            brackets = bracket_problem(text)
+            if brackets:
+                problems.append(_bracket_message(f"{rel}: {key}.{field}", key, brackets))
     return problems
 
 

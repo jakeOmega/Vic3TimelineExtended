@@ -1508,6 +1508,8 @@ types space_race_widget_types
 		ignoreinvisible = yes
 		spacing = 1
 		margin = { 4 3 }
+		### The box runs the 480 column's width whichever view is up (GUI review B4).
+		minimumsize = { 480 -1 }
 		block "colony_visible" {}
 
 		background = {
@@ -5703,6 +5705,18 @@ types space_race_widget_types
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_glass')|K]"
 					}
 				}
+				### Io's antimatter (antimatter phase 2): only Self-Replicating Miners
+				### working at Io make it, so the line shows only while there is some.
+				te_sr_eb_total_row = {
+					visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_now_antimatter'), '(CFixedPoint)0' )]"
+					tooltip = "je_space_race_widget_eb_io_antimatter_tt"
+					blockoverride "total_label" {
+						text = "je_space_race_widget_eb_io_antimatter"
+					}
+					blockoverride "total_value" {
+						text = "je_space_race_widget_eb_now_antimatter"
+					}
+				}
 				te_sr_eb_total_row = {
 					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_manual'), '(CFixedPoint)0' )]"
 					tooltip = "je_space_race_widget_eb_if_prices_hold_tt"
@@ -5744,6 +5758,18 @@ types space_race_widget_types
 					}
 					blockoverride "g_glass" {
 						raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_glass')|K]"
+					}
+				}
+				### Io's antimatter (antimatter phase 2): only Self-Replicating Miners
+				### working at Io make it, so the line shows only while there is some.
+				te_sr_eb_total_row = {
+					visible = "[GreaterThan_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_eb_end_antimatter'), '(CFixedPoint)0' )]"
+					tooltip = "je_space_race_widget_eb_io_antimatter_tt"
+					blockoverride "total_label" {
+						text = "je_space_race_widget_eb_io_antimatter"
+					}
+					blockoverride "total_value" {
+						text = "je_space_race_widget_eb_end_antimatter"
 					}
 				}
 
@@ -6031,7 +6057,9 @@ types space_race_widget_types
 					align = left|nobaseline
 					using = te_sr_fontsize_row
 					elide = right
-					tooltip = "je_space_race_widget_ss_free_tt"
+					block "site_free_tooltip" {
+						tooltip = "je_space_race_widget_ss_free_tt"
+					}
 					text = "je_space_race_widget_ss_free"
 					block "site_free_visible" {}
 				}
@@ -6249,7 +6277,7 @@ types space_race_widget_types
 	### the four states of Next Windows' row (te_sr_window_row,
 	### sr_launch_window_widgets.gui) on sr_disp_win_state_<body> for the body
 	### our transit to the site is read for (gen_solar_sites.transit_body).
-	### 152 wide: "+999% now, 99 mo" with depots, at its longest.
+	### 152 wide: "+999% now, 99 mo" with depots, at its longest ("Over 10×, 99 mo" at the cap).
 	type te_sr_site_window_cell = widget {
 		size = { 152 24 }
 		parentanchor = vcenter
@@ -7266,13 +7294,13 @@ types space_race_widget_types
 				ignoreinvisible = yes
 				tooltip = "je_space_race_widget_cf_costs_tt"
 
-				textbox = {
-					autoresize = yes
-					max_width = 470
-					margin_left = 4
-					align = left|nobaseline
-					using = te_sr_fontsize_row
-					text = "je_space_race_widget_cf_costs_header"
+				### A subheading as the tab's others are (GUI review C2), not a
+				### bold line of row text.
+				te_sr_subheader = {
+					blockoverride "subheader_margin" {}
+					blockoverride "subheader_text" {
+						text = "je_space_race_widget_cf_costs_header"
+					}
 				}
 				te_sr_value_row = {
 					blockoverride "row_label" {
@@ -7354,6 +7382,18 @@ types space_race_widget_types
 	### at 100 it asks to join us), and Supply or Stop (sr_free_supply_sgui,
 	### scope:site = the world's index). 24 + 180 + 60 + 44 + 66 + 4 × 4 spacing
 	### + 2 × 4 margin = 398. Instances in te_sr_free_rows (sr_sites_generated_rows.gui).
+	### A free colony confederation's line above the free rows (#2061): its
+	### name and what it is, the rules on hover. Instances in te_sr_free_rows
+	### (sr_sites_generated_rows.gui) set visible, text and tooltip.
+	type te_sr_confed_line = textbox {
+		autoresize = yes
+		max_width = 398
+		margin = { 4 1 }
+		align = left|nobaseline
+		using = te_sr_fontsize_row
+		elide = right
+	}
+
 	type te_sr_free_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -7665,7 +7705,8 @@ types space_race_widget_types
 	### and at their width (te_sr_stance_choice's 180). Flowed, not anchored:
 	### the stances' column is a vertical flowcontainer, where a vcenter anchor
 	### drew it 15 below its place, over the Destination row (play-test,
-	### 2026-12-03; gui_modding_guide.md gotcha #52).
+	### 2026-12-03; gui_modding_guide.md gotcha #52). Leg Out (#2419) is the
+	### same button with its own words (pt_on_text, pt_off_text).
 	type te_sr_pursue_toggle = button {
 		using = default_button_action
 		size = { 180 26 }
@@ -7678,7 +7719,9 @@ types space_race_widget_types
 			max_width = 172
 			elide = right
 			using = te_sr_fontsize_row
-			text = "je_space_race_widget_fw_pursue_on"
+			block "pt_on_text" {
+				text = "je_space_race_widget_fw_pursue_on"
+			}
 			block "pt_on" {}
 		}
 		textbox = {
@@ -7688,7 +7731,9 @@ types space_race_widget_types
 			max_width = 172
 			elide = right
 			using = te_sr_fontsize_row
-			text = "je_space_race_widget_fw_pursue_off"
+			block "pt_off_text" {
+				text = "je_space_race_widget_fw_pursue_off"
+			}
 			block "pt_off" {}
 		}
 	}
@@ -12425,6 +12470,27 @@ types space_race_widget_types
 							}
 							blockoverride "pt_off" {
 								block "fp_pursue_off_visible" {}
+							}
+						}
+						### Leg Out (#2419), for a fleet of rapid response alone: Fast
+						### flies its rapid leg when it carries the propellant,
+						### Ordinary its drive's leg, keeping propellant for the way home.
+						te_sr_pursue_toggle = {
+							blockoverride "pt_button" {
+								block "fp_slow_button" {}
+								block "fp_slow_visible" {}
+							}
+							blockoverride "pt_on_text" {
+								text = "je_space_race_widget_fw_slow_fast"
+							}
+							blockoverride "pt_on" {
+								block "fp_slow_fast_visible" {}
+							}
+							blockoverride "pt_off_text" {
+								text = "je_space_race_widget_fw_slow_ordinary"
+							}
+							blockoverride "pt_off" {
+								block "fp_slow_ordinary_visible" {}
 							}
 						}
 					}

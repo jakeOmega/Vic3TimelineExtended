@@ -3597,6 +3597,10 @@ te_pa_gen_pz_scan = {
 			limit = { te_pa_pz_site_seen = { B = building_aerospace_industry } }
 			te_pa_pz_line_new = { B = building_aerospace_industry N = 2 }
 		}
+		every_scope_state = {
+			limit = { te_pa_pz_site_seen = { B = building_antimatter_facility } }
+			te_pa_pz_line_new = { B = building_antimatter_facility N = 86 }
+		}
 	}
 	else_if = {
 		limit = { scope:te_pa_act_firm = { is_company_type = company_type:company_zastava } }
@@ -5241,11 +5245,12 @@ te_pa_gen_pz_give = {
 	else_if = {
 		limit = { scope:te_pa_act_firm = { is_company_type = company_type:company_yoyodyne_propulsion } }
 		if = { limit = { var:te_pa_pz_bt_n ?= 2 } scope:te_pa_pz_st = { te_pa_pz_move = { B = building_aerospace_industry P = 655 N = 2 } } }
+		else_if = { limit = { var:te_pa_pz_bt_n ?= 86 } scope:te_pa_pz_st = { te_pa_pz_move = { B = building_antimatter_facility P = 656 N = 86 } } }
 	}
 	else_if = {
 		limit = { scope:te_pa_act_firm = { is_company_type = company_type:company_zastava } }
-		if = { limit = { var:te_pa_pz_bt_n ?= 4 } scope:te_pa_pz_st = { te_pa_pz_move = { B = building_arms_industry P = 656 N = 4 } } }
-		else_if = { limit = { var:te_pa_pz_bt_n ?= 40 } scope:te_pa_pz_st = { te_pa_pz_move = { B = building_munition_plant P = 657 N = 40 } } }
+		if = { limit = { var:te_pa_pz_bt_n ?= 4 } scope:te_pa_pz_st = { te_pa_pz_move = { B = building_arms_industry P = 657 N = 4 } } }
+		else_if = { limit = { var:te_pa_pz_bt_n ?= 40 } scope:te_pa_pz_st = { te_pa_pz_move = { B = building_munition_plant P = 658 N = 40 } } }
 	}
 }
 
@@ -5875,7 +5880,7 @@ te_pa_gen_pz_firm_write = {
 			else_if = { limit = { root.var:te_pa_pz_fp ?= 600 } te_pa_pz_firm_to = { TYPE = company_thyssen B = building_iron_mine } }
 		}
 		else_if = {
-			limit = { root.var:te_pa_pz_fp <= 657 }
+			limit = { root.var:te_pa_pz_fp <= 658 }
 			if = { limit = { root.var:te_pa_pz_fp ?= 601 } te_pa_pz_firm_to = { TYPE = company_tokyo_electric_light_company B = building_power_plant } }
 			else_if = { limit = { root.var:te_pa_pz_fp ?= 602 } te_pa_pz_firm_to = { TYPE = company_toyota B = building_automotive_industry } }
 			else_if = { limit = { root.var:te_pa_pz_fp ?= 603 } te_pa_pz_firm_to = { TYPE = company_toyota B = building_robotics_industry } }
@@ -5931,8 +5936,9 @@ te_pa_gen_pz_firm_write = {
 			else_if = { limit = { root.var:te_pa_pz_fp ?= 653 } te_pa_pz_firm_to = { TYPE = company_ynchausti_y_compania B = building_port } }
 			else_if = { limit = { root.var:te_pa_pz_fp ?= 654 } te_pa_pz_firm_to = { TYPE = company_ynchausti_y_compania B = building_sugar_plantation } }
 			else_if = { limit = { root.var:te_pa_pz_fp ?= 655 } te_pa_pz_firm_to = { TYPE = company_yoyodyne_propulsion B = building_aerospace_industry } }
-			else_if = { limit = { root.var:te_pa_pz_fp ?= 656 } te_pa_pz_firm_to = { TYPE = company_zastava B = building_arms_industry } }
-			else_if = { limit = { root.var:te_pa_pz_fp ?= 657 } te_pa_pz_firm_to = { TYPE = company_zastava B = building_munition_plant } }
+			else_if = { limit = { root.var:te_pa_pz_fp ?= 656 } te_pa_pz_firm_to = { TYPE = company_yoyodyne_propulsion B = building_antimatter_facility } }
+			else_if = { limit = { root.var:te_pa_pz_fp ?= 657 } te_pa_pz_firm_to = { TYPE = company_zastava B = building_arms_industry } }
+			else_if = { limit = { root.var:te_pa_pz_fp ?= 658 } te_pa_pz_firm_to = { TYPE = company_zastava B = building_munition_plant } }
 		}
 	}
 }
@@ -5943,7 +5949,7 @@ te_pa_gen_pz_gov_write = {
 	if = {
 		limit = { root = { has_variable = te_pa_pz_gb } }
 		if = {
-			limit = { root.var:te_pa_pz_gb <= 85 }
+			limit = { root.var:te_pa_pz_gb <= 86 }
 			if = { limit = { root.var:te_pa_pz_gb ?= 1 } te_pa_pz_gov_to = { B = building_advanced_material_fabricator } }
 			else_if = { limit = { root.var:te_pa_pz_gb ?= 2 } te_pa_pz_gov_to = { B = building_aerospace_industry } }
 			else_if = { limit = { root.var:te_pa_pz_gb ?= 3 } te_pa_pz_gov_to = { B = building_airport } }
@@ -6029,6 +6035,7 @@ te_pa_gen_pz_gov_write = {
 			else_if = { limit = { root.var:te_pa_pz_gb ?= 83 } te_pa_pz_gov_to = { B = building_vineyard } }
 			else_if = { limit = { root.var:te_pa_pz_gb ?= 84 } te_pa_pz_gov_to = { B = building_whaling_station } }
 			else_if = { limit = { root.var:te_pa_pz_gb ?= 85 } te_pa_pz_gov_to = { B = building_wheat_farm } }
+			else_if = { limit = { root.var:te_pa_pz_gb ?= 86 } te_pa_pz_gov_to = { B = building_antimatter_facility } }
 		}
 	}
 }
@@ -19623,10 +19630,11 @@ te_pa_gen_wk_place = {
 	else_if = {
 		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
 		if = { limit = { var:te_pa_wk_bt ?= 2 } scope:te_pa_wk_s = { te_pa_wk_place_at = { B = building_aerospace_industry P = 655 } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 86 } scope:te_pa_wk_s = { te_pa_wk_place_at = { B = building_antimatter_facility P = 656 } } }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_zastava }
-		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { B = building_arms_industry P = 656 } } }
-		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { B = building_munition_plant P = 657 } } }
+		if = { limit = { var:te_pa_wk_bt ?= 4 } scope:te_pa_wk_s = { te_pa_wk_place_at = { B = building_arms_industry P = 657 } } }
+		else_if = { limit = { var:te_pa_wk_bt ?= 40 } scope:te_pa_wk_s = { te_pa_wk_place_at = { B = building_munition_plant P = 658 } } }
 	}
 }

@@ -6048,11 +6048,11 @@ te_pa_row_camp_mv = {
 	}
 	text = {
 		trigger = { var:te_pa_r_camp_opp_mv ?= 38 }
-		localization_key = te_pa_mvname_movement_royalist_absolutist
+		localization_key = movement_royalist_absolutist
 	}
 	text = {
 		trigger = { var:te_pa_r_camp_opp_mv ?= 39 }
-		localization_key = te_pa_mvname_movement_royalist_constitutional
+		localization_key = movement_royalist_constitutional
 	}
 	text = {
 		trigger = { var:te_pa_r_camp_opp_mv ?= 40 }
@@ -6245,11 +6245,11 @@ te_pa_ledger_mv = {
 	}
 	text = {
 		trigger = { var:te_pa_l_mv ?= 38 }
-		localization_key = te_pa_mvname_movement_royalist_absolutist
+		localization_key = movement_royalist_absolutist
 	}
 	text = {
 		trigger = { var:te_pa_l_mv ?= 39 }
-		localization_key = te_pa_mvname_movement_royalist_constitutional
+		localization_key = movement_royalist_constitutional
 	}
 	text = {
 		trigger = { var:te_pa_l_mv ?= 40 }
@@ -6442,11 +6442,11 @@ te_pa_pt_mv_name = {
 	}
 	text = {
 		trigger = { var:te_pa_pt_opp_mv ?= 38 }
-		localization_key = te_pa_mvname_movement_royalist_absolutist
+		localization_key = movement_royalist_absolutist
 	}
 	text = {
 		trigger = { var:te_pa_pt_opp_mv ?= 39 }
-		localization_key = te_pa_mvname_movement_royalist_constitutional
+		localization_key = movement_royalist_constitutional
 	}
 	text = {
 		trigger = { var:te_pa_pt_opp_mv ?= 40 }
@@ -6639,11 +6639,11 @@ te_pa_pv_mv_name = {
 	}
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 38 }
-		localization_key = te_pa_mvname_movement_royalist_absolutist
+		localization_key = movement_royalist_absolutist
 	}
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 39 }
-		localization_key = te_pa_mvname_movement_royalist_constitutional
+		localization_key = movement_royalist_constitutional
 	}
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 40 }
@@ -10612,6 +10612,10 @@ te_pa_row_main_name = {
 		localization_key = building_wheat_farm
 	}
 	text = {
+		trigger = { var:te_pa_r_main ?= 408 }
+		localization_key = building_antimatter_facility
+	}
+	text = {
 		localization_key = te_pa_building_unknown
 	}
 }
@@ -12833,7 +12837,6 @@ te_pa_cn_draw_groups = {
 				var:te_pa_ab_type ?= 285
 				var:te_pa_ab_type ?= 286
 				var:te_pa_ab_type ?= 303
-				var:te_pa_ab_type ?= 325
 			}
 		}
 		localization_key = te_pa_cn_groups_high_tech
@@ -12852,6 +12855,7 @@ te_pa_cn_draw_groups = {
 				var:te_pa_ab_type ?= 297
 				var:te_pa_ab_type ?= 298
 				var:te_pa_ab_type ?= 305
+				var:te_pa_ab_type ?= 325
 			}
 		}
 		localization_key = te_pa_cn_groups_high_tech_infrastructure
@@ -28751,15 +28755,7 @@ te_pa_gen_pv_name_champ = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_champ_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_champ_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_champ_1
+		localization_key = te_pa_pv_name_champ
 	}
 }
 
@@ -28769,15 +28765,7 @@ te_pa_gen_pv_name_seat = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_seat_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_seat_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_seat_1
+		localization_key = te_pa_pv_name_seat
 	}
 }
 
@@ -28787,15 +28775,7 @@ te_pa_gen_pv_name_proc = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_proc_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_proc_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_proc_1
+		localization_key = te_pa_pv_name_proc
 	}
 }
 
@@ -28805,15 +28785,7 @@ te_pa_gen_pv_name_rsg = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_rsg_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_rsg_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_rsg_1
+		localization_key = te_pa_pv_name_rsg
 	}
 }
 
@@ -28823,15 +28795,7 @@ te_pa_gen_pv_name_ext = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_ext_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_ext_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_ext_1
+		localization_key = te_pa_pv_name_ext
 	}
 }
 
@@ -28841,15 +28805,7 @@ te_pa_gen_pv_name_tax = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_tax_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_tax_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_tax_1
+		localization_key = te_pa_pv_name_tax
 	}
 }
 
@@ -28860,7 +28816,7 @@ te_pa_gen_pv_name_llc = {
 	random_valid = no
 	text = {
 		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_llc_3
+		localization_key = te_pa_pv_name_llc_2
 	}
 	text = {
 		trigger = { has_technology_researched = corporate_management }
@@ -28877,15 +28833,7 @@ te_pa_gen_pv_name_ovs = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_ovs_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_ovs_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_ovs_1
+		localization_key = te_pa_pv_name_ovs
 	}
 }
 
@@ -28895,15 +28843,7 @@ te_pa_gen_pv_name_gold = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_gold_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_gold_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_gold_1
+		localization_key = te_pa_pv_name_gold
 	}
 }
 
@@ -28913,15 +28853,7 @@ te_pa_gen_pv_name_ip = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_ip_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_ip_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_ip_1
+		localization_key = te_pa_pv_name_ip
 	}
 }
 
@@ -28941,15 +28873,7 @@ te_pa_gen_pv_name_scr = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_scr_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_scr_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_scr_1
+		localization_key = te_pa_pv_name_scr
 	}
 }
 
@@ -28959,15 +28883,7 @@ te_pa_gen_pv_name_util = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_util_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_util_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_util_1
+		localization_key = te_pa_pv_name_util
 	}
 }
 
@@ -28977,15 +28893,7 @@ te_pa_gen_pv_name_lcd = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_lcd_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_lcd_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_lcd_1
+		localization_key = te_pa_pv_name_lcd
 	}
 }
 
@@ -28995,15 +28903,7 @@ te_pa_gen_pv_name_pol = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_pol_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_pol_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_pol_1
+		localization_key = te_pa_pv_name_pol
 	}
 }
 
@@ -29023,15 +28923,7 @@ te_pa_gen_pv_name_pat = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_pat_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_pat_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_pat_1
+		localization_key = te_pa_pv_name_pat
 	}
 }
 
@@ -29042,7 +28934,7 @@ te_pa_gen_pv_name_media = {
 	random_valid = no
 	text = {
 		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_media_3
+		localization_key = te_pa_pv_name_media_2
 	}
 	text = {
 		trigger = { has_technology_researched = corporate_management }
@@ -29059,15 +28951,7 @@ te_pa_gen_pv_name_excl = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_excl_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_excl_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_excl_1
+		localization_key = te_pa_pv_name_excl
 	}
 }
 
@@ -29077,15 +28961,7 @@ te_pa_gen_pv_name_fund = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_fund_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_fund_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_fund_1
+		localization_key = te_pa_pv_name_fund
 	}
 }
 
@@ -29095,15 +28971,7 @@ te_pa_gen_pv_name_dep = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_dep_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_dep_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_dep_1
+		localization_key = te_pa_pv_name_dep
 	}
 }
 
@@ -29113,15 +28981,7 @@ te_pa_gen_pv_name_adm = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_adm_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_adm_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_adm_1
+		localization_key = te_pa_pv_name_adm
 	}
 }
 
@@ -29131,15 +28991,7 @@ te_pa_gen_pv_name_rsv = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_rsv_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_rsv_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_rsv_1
+		localization_key = te_pa_pv_name_rsv
 	}
 }
 
@@ -29149,15 +29001,7 @@ te_pa_gen_pv_name_ovo = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_ovo_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_ovo_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_ovo_1
+		localization_key = te_pa_pv_name_ovo
 	}
 }
 
@@ -29168,7 +29012,7 @@ te_pa_gen_pv_name_thr = {
 	random_valid = no
 	text = {
 		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_thr_3
+		localization_key = te_pa_pv_name_thr_2
 	}
 	text = {
 		trigger = { has_technology_researched = corporate_management }
@@ -29185,15 +29029,7 @@ te_pa_gen_pv_name_pob = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_pob_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_pob_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_pob_1
+		localization_key = te_pa_pv_name_pob
 	}
 }
 
@@ -29203,15 +29039,7 @@ te_pa_gen_pv_name_asm = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_asm_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_asm_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_asm_1
+		localization_key = te_pa_pv_name_asm
 	}
 }
 
@@ -29221,15 +29049,7 @@ te_pa_gen_pv_name_frz = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_frz_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_frz_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_frz_1
+		localization_key = te_pa_pv_name_frz
 	}
 }
 
@@ -29239,15 +29059,7 @@ te_pa_gen_pv_name_inj = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_inj_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_inj_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_inj_1
+		localization_key = te_pa_pv_name_inj
 	}
 }
 
@@ -29257,15 +29069,7 @@ te_pa_gen_pv_name_neu = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_neu_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_neu_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_neu_1
+		localization_key = te_pa_pv_name_neu
 	}
 }
 
@@ -29285,15 +29089,7 @@ te_pa_gen_pv_name_fis = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_fis_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_fis_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_fis_1
+		localization_key = te_pa_pv_name_fis
 	}
 }
 
@@ -29303,15 +29099,7 @@ te_pa_gen_pv_name_blk = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_blk_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_blk_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_blk_1
+		localization_key = te_pa_pv_name_blk
 	}
 }
 
@@ -29321,15 +29109,7 @@ te_pa_gen_pv_name_rco = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_rco_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_rco_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_rco_1
+		localization_key = te_pa_pv_name_rco
 	}
 }
 
@@ -29339,15 +29119,7 @@ te_pa_gen_pv_name_veto = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_veto_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_veto_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_veto_1
+		localization_key = te_pa_pv_name_veto
 	}
 }
 
@@ -29357,15 +29129,7 @@ te_pa_gen_pv_name_lpc = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_lpc_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_lpc_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_lpc_1
+		localization_key = te_pa_pv_name_lpc
 	}
 }
 
@@ -29375,15 +29139,7 @@ te_pa_gen_pv_name_icp = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_icp_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_icp_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_icp_1
+		localization_key = te_pa_pv_name_icp
 	}
 }
 
@@ -29393,15 +29149,7 @@ te_pa_gen_pv_name_rcl = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_rcl_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_rcl_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_rcl_1
+		localization_key = te_pa_pv_name_rcl
 	}
 }
 
@@ -29411,15 +29159,7 @@ te_pa_gen_pv_name_cgr = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_cgr_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_cgr_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_cgr_1
+		localization_key = te_pa_pv_name_cgr
 	}
 }
 
@@ -29429,15 +29169,7 @@ te_pa_gen_pv_name_rcv = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_rcv_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_rcv_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_rcv_1
+		localization_key = te_pa_pv_name_rcv
 	}
 }
 
@@ -29447,15 +29179,7 @@ te_pa_gen_pv_name_hrc = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_hrc_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_hrc_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_hrc_1
+		localization_key = te_pa_pv_name_hrc
 	}
 }
 
@@ -29466,11 +29190,11 @@ te_pa_gen_pv_name_sez = {
 	random_valid = no
 	text = {
 		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_sez_3
+		localization_key = te_pa_pv_name_sez_2
 	}
 	text = {
 		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_sez_2
+		localization_key = te_pa_pv_name_sez_1
 	}
 	text = {
 		localization_key = te_pa_pv_name_sez_1
@@ -29483,15 +29207,7 @@ te_pa_gen_pv_name_min = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_min_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_min_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_min_1
+		localization_key = te_pa_pv_name_min
 	}
 }
 
@@ -29501,15 +29217,7 @@ te_pa_gen_pv_name_rap = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_rap_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_rap_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_rap_1
+		localization_key = te_pa_pv_name_rap
 	}
 }
 
@@ -29519,15 +29227,7 @@ te_pa_gen_pv_name_apg = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_apg_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_apg_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_apg_1
+		localization_key = te_pa_pv_name_apg
 	}
 }
 
@@ -29538,7 +29238,7 @@ te_pa_gen_pv_name_gfd = {
 	random_valid = no
 	text = {
 		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_gfd_3
+		localization_key = te_pa_pv_name_gfd_2
 	}
 	text = {
 		trigger = { has_technology_researched = corporate_management }
@@ -29555,15 +29255,7 @@ te_pa_gen_pv_name_ufm = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_ufm_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_ufm_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_ufm_1
+		localization_key = te_pa_pv_name_ufm
 	}
 }
 
@@ -29573,15 +29265,7 @@ te_pa_gen_pv_name_trc = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_trc_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_trc_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_trc_1
+		localization_key = te_pa_pv_name_trc
 	}
 }
 
@@ -29591,15 +29275,7 @@ te_pa_gen_pv_name_cor = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_cor_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_cor_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_cor_1
+		localization_key = te_pa_pv_name_cor
 	}
 }
 
@@ -29609,15 +29285,7 @@ te_pa_gen_pv_name_inf = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_inf_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_inf_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_inf_1
+		localization_key = te_pa_pv_name_inf
 	}
 }
 
@@ -29627,15 +29295,7 @@ te_pa_gen_pv_name_mch = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_mch_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_mch_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_mch_1
+		localization_key = te_pa_pv_name_mch
 	}
 }
 
@@ -29645,15 +29305,7 @@ te_pa_gen_pv_name_vic = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_vic_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_vic_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_vic_1
+		localization_key = te_pa_pv_name_vic
 	}
 }
 
@@ -29663,15 +29315,7 @@ te_pa_gen_pv_name_len = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_len_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_len_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_len_1
+		localization_key = te_pa_pv_name_len
 	}
 }
 
@@ -29681,15 +29325,7 @@ te_pa_gen_pv_name_mus = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_mus_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_mus_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_mus_1
+		localization_key = te_pa_pv_name_mus
 	}
 }
 
@@ -29699,15 +29335,7 @@ te_pa_gen_pv_name_dna = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_dna_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_dna_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_dna_1
+		localization_key = te_pa_pv_name_dna
 	}
 }
 
@@ -29717,15 +29345,7 @@ te_pa_gen_pv_name_stf = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_stf_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_stf_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_stf_1
+		localization_key = te_pa_pv_name_stf
 	}
 }
 
@@ -29735,15 +29355,7 @@ te_pa_gen_pv_name_afo = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_afo_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_afo_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_afo_1
+		localization_key = te_pa_pv_name_afo
 	}
 }
 
@@ -29753,15 +29365,7 @@ te_pa_gen_pv_name_wit = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_wit_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_wit_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_wit_1
+		localization_key = te_pa_pv_name_wit
 	}
 }
 
@@ -29771,15 +29375,7 @@ te_pa_gen_pv_name_mcr = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_mcr_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_mcr_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_mcr_1
+		localization_key = te_pa_pv_name_mcr
 	}
 }
 
@@ -29790,11 +29386,11 @@ te_pa_gen_pv_name_aml = {
 	random_valid = no
 	text = {
 		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_aml_3
+		localization_key = te_pa_pv_name_aml_2
 	}
 	text = {
 		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_aml_2
+		localization_key = te_pa_pv_name_aml_1
 	}
 	text = {
 		localization_key = te_pa_pv_name_aml_1
@@ -29807,15 +29403,7 @@ te_pa_gen_pv_name_cus = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_cus_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_cus_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_cus_1
+		localization_key = te_pa_pv_name_cus
 	}
 }
 
@@ -29825,15 +29413,7 @@ te_pa_gen_pv_name_csp = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_csp_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_csp_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_csp_1
+		localization_key = te_pa_pv_name_csp
 	}
 }
 
@@ -29843,15 +29423,7 @@ te_pa_gen_pv_name_acc = {
 	type = country
 	random_valid = no
 	text = {
-		trigger = { has_technology_researched = computer_networks }
-		localization_key = te_pa_pv_name_acc_3
-	}
-	text = {
-		trigger = { has_technology_researched = corporate_management }
-		localization_key = te_pa_pv_name_acc_2
-	}
-	text = {
-		localization_key = te_pa_pv_name_acc_1
+		localization_key = te_pa_pv_name_acc
 	}
 }
 

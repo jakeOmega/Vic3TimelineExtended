@@ -238,8 +238,8 @@ class FullColoniesGateTest(unittest.TestCase):
         # sr_fleet_set_stance_sgui, § 5.1); 25 with Pursue (sr_fleet_pursue_sgui, § 6)
         # 28 with colony ships' Dispatch and Found (sr_cf_dispatch_mode_sgui,
         # sr_fleet_found_sgui, sr_fleet_found_on_sgui; colony ships Stage 3); 29 with
-        # Disband (sr_fleet_disband_sgui, #2387)
-        self.assertEqual(len(names), 29)
+        # Disband (sr_fleet_disband_sgui, #2387); 30 with Leg Out (sr_fleet_slow_sgui, #2419)
+        self.assertEqual(len(names), 30)
         for name in names:
             with self.subTest(sgui=name):
                 self.assertIn("sr_colonies_full_enabled = yes", _block(sguis, name))
@@ -2064,6 +2064,26 @@ class LunarAtEarthTest(unittest.TestCase):
         self.assertRegex(check, r"limit = \{ sr_fl_\$N\$_at_earth = yes \}\s*"
                                 r"set_variable = \{ name = sr_fl_\$N\$_posture value = 1 \}\s*\}\s*else = \{\s*"
                                 r"set_variable = \{ name = sr_fl_\$N\$_posture value = 2 \}")
+
+    def test_a_target_away_from_the_fleets_location_is_let_go(self):
+        """#2430: #2422 split three locations, and a saved fleet closing in on (or interdicting) a world that moved
+        kept its target from the wrong place. The monthly checks take each world's location code and let go of a
+        target that is not at the slot's own."""
+        generated = (ROOT / "common/scripted_effects/sr_fleets_generated.txt").read_text(encoding="utf-8-sig")
+        codes = {lc.key: lc.code for lc in gsf.LOCATIONS}
+        for site in gsf.gss.SITES:
+            code = codes[gsf.gss.fleet_location(site)]
+            for effect in ("sr_cb_check_target", "sr_cb_check_icpt"):
+                with self.subTest(world=site.key, effect=effect):
+                    self.assertIn(f"{effect} = {{ N = $N$ KEY = {site.key} LOC = {code} }}", generated)
+        for effect, trigger in (("sr_cb_check_target", "sr_site_hostile_target"),
+                                ("sr_cb_check_icpt", "sr_site_interdict_target")):
+            body = re.sub(r"\s+", " ", _block(self.combat, effect))
+            self.assertIn(f"limit = {{ OR = {{ NOT = {{ {trigger} = {{ KEY = $KEY$ }} }} "
+                          "NOT = { var:sr_fl_$N$_loc = $LOC$ } } }", body)
+        # the caller has tested that the slot has a location before either check runs
+        gather = _block(self.combat, "sr_fl_gather_at")
+        self.assertLess(gather.index("has_variable = sr_fl_$N$_loc"), gather.index("sr_fl_check_target_at"))
 
     def test_the_earth_posture_options(self):
         # The posture line is shown at Earth only while a lunar world there may be

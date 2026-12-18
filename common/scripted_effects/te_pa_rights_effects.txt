@@ -139,17 +139,18 @@ te_pa_answer_rights_grant = {
 	}
 }
 
-# Stand aside: nothing is promised, and the firm waits five years before it asks again.
+# Not Now: nothing is promised, and the firm may ask again in two years; putting it off again costs Grievance.
 te_pa_answer_rights_stand = {
 	custom_tooltip = te_pa_rp_stand_tt
+	te_pa_nn_actor = { KIND = rights }
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
+		text = te_pa_answer_not_now_tt
+		set_variable = { name = te_pa_rights_again value = te_pa_move_not_now_until }
 	}
 }
 
 # Refuse: the Connections every refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1), so Refuse is more
-# than Stand aside (the owner, 2026-11-29), and the same wait. A broken pledge costs the same two (te_pa_rights_break),
+# than Stand aside (the owner, 2026-11-29), and twenty years' wait (2026-12-17). A broken pledge costs the same two (te_pa_rights_break),
 # so "counts as a refusal" means one thing.
 te_pa_answer_rights_refuse = {
 	custom_tooltip = te_pa_rp_refuse_tt
@@ -158,8 +159,8 @@ te_pa_answer_rights_refuse = {
 		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
 	}
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
+		text = te_pa_answer_no_tt
+		set_variable = { name = te_pa_rights_again value = te_pa_move_no_until }
 	}
 }
 

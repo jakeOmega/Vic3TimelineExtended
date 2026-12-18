@@ -47,6 +47,7 @@ class Inputs:
     turmoil: float = 0.0                 # 0..1: the state's turmoil at the step (te_dg_in_turm)
     medicine: dict | None = None         # the drifted access and treatments the step holds; None = at the targets
     public_health: float | None = None   # #2234: the drifted public-health share te_dg_ph; None = at the target
+    contraception: float | None = None   # #2272: the drifted contraception te_dg_contra; None = at the target
     practices: dict = field(default_factory=dict)   # {practice: share 0-1}: lm Late Marriage, bs Birth Spacing
     agrarian_share: float = 0.0          # Peasants and Farmers over the state's people (the walk's te_dg_agr_share)
     low_share: float = 0.0               # the lower strata's share of people (te_dg_low_share, from the walk)
@@ -160,6 +161,29 @@ def public_health_drift(prev, inp):
         return t
     x = (t - prev) * P.PUBLIC_HEALTH_DRIFT + prev
     return t if -P.MEDICINE_SNAP < t - x < P.MEDICINE_SNAP else x
+
+def contraception_target(inp):
+    """Where contraception is heading (#2272; te_demog_contraception_target): the technologies' P.CONTRACEPTION_TYPE."""
+    return inp.mods.get(P.CONTRACEPTION_TYPE, 0.0)
+
+
+def contraception(inp):
+    """The contraception the census uses (#2272; te_demog_contraception): the drifted figure the step holds, or with
+    none its target."""
+    return inp.contraception if inp.contraception is not None else contraception_target(inp)
+
+
+def contraception_drift(prev, inp):
+    """One census step of contraception (#2272; te_demog_medicine_drift): P.CONTRACEPTION_DRIFT of the way to its target,
+    the target once within P.MEDICINE_SNAP of it; prev None starts at the target. A new method reached families over
+    decades, not in the year it was invented: the condom of vulcanised rubber (1855) and the diaphragm were in wide use
+    only from the 1890s, and Britain's fertility fell from 4.8 children in 1876 to 2.4 in 1921."""
+    t = contraception_target(inp)
+    if prev is None:
+        return t
+    x = (t - prev) * P.CONTRACEPTION_DRIFT + prev
+    return t if -P.MEDICINE_SNAP < t - x < P.MEDICINE_SNAP else x
+
 
 def reach(inp):
     """How far infection's medicine reaches past formal care (#2234 stage 3): P.REACH_TYPE (0 to 1) x literacy
@@ -452,7 +476,7 @@ def cause_deaths(raw, deaths, maternal, war_dead=0.0, kills=0.0, on_top=None, en
 
 def means(inp):
     """The share of the gap to desired fertility a population can close (§2.3; stage 2's types)."""
-    tier = clamp(P.TRADITIONAL_MEANS + inp.mods.get(P.CONTRACEPTION_TYPE, 0.0), 0.0, 1.0)
+    tier = clamp(P.TRADITIONAL_MEANS + contraception(inp), 0.0, 1.0)
     # Sex Education (phase 2 step 3b): access as if literacy were the type higher, at most full
     literacy = min(1.0, inp.literacy + inp.mods.get(P.MEANS_LITERACY_TYPE, 0.0))
     access = P.MEANS_ACCESS_BASE + (1 - P.MEANS_ACCESS_BASE) * literacy
@@ -543,8 +567,8 @@ def bs_held_group(state_region, strategic_region):
 
 
 def contraception_beyond(inp):
-    """The means beyond traditional methods: the techs' contraception x access by literacy (§4.2)."""
-    return inp.mods.get(P.CONTRACEPTION_TYPE, 0.0) * (P.MEANS_ACCESS_BASE + (1 - P.MEANS_ACCESS_BASE) * inp.literacy)
+    """The means beyond traditional methods: the techs' contraception (drifted since #2272) x access by literacy (§4.2)."""
+    return contraception(inp) * (P.MEANS_ACCESS_BASE + (1 - P.MEANS_ACCESS_BASE) * inp.literacy)
 
 
 def contraception_erosion(inp):
@@ -1146,6 +1170,7 @@ class Ring:
     total: float = 0.0
     medicine: dict | None = None        # the drifted access and treatments (medicine_drift); None = at the targets
     public_health: float | None = None   # #2234: the drifted public-health share (public_health_drift)
+    contraception: float | None = None   # #2272: the drifted contraception (contraception_drift)
     # phase 3, the late game (late-game §1.2-§1.4; te_dg_s<j>, te_dg_d<j>, te_dg_lx_ps/_pd, te_dg_elig, te_dg_cover,
     # te_dg_lx_sbar): per five-year birth band the treated share and their mean deficit (None: no variable), the
     # pool's, eligibility, cover and the adults' ever-treated share. lx_elig None: the late game hasn't started here.
@@ -1253,18 +1278,19 @@ def seed(inp, year, engine_pop):
 
     The women's survivorship includes maternal deaths, so the seed is the step's own
     equilibrium; nrr and life_table leave them out (a documented approximation). Medicine starts at its targets,
-    as the script's seed sets it (te_demog_medicine_at_target before te_demog_prepare), whatever inp.medicine holds.
-    Public health (#2234) starts at its target too, but a share the state already holds (inp.public_health) stays:
-    a reseed after the rule was off keeps it, so switching the rule off and on pays nothing.
+    as the script's seed sets it (te_demog_medicine_at_target before te_demog_prepare), but the figures the state
+    already holds (inp.medicine) stay (#2282): a reseed after the rule was off keeps them, so switching the rule off
+    and on pays nothing. Public health (#2234) the same: its target, or the share the state holds
+    (inp.public_health). Contraception (#2272) too (inp.contraception).
     """
-    inp = replace(inp, medicine=None)
     qf, qm, mmr = group_rates(inp)
     e0 = life_table(qf)["e0"] * 0.5 + life_table(qm)["e0"] * 0.5
     tfr = fertility(inp, e0)["tfr"]
     d = growth_factor(nrr(tfr, qf))
     ring = Ring(year=year)
-    ring.medicine = medicine_targets(inp)
+    ring.medicine = dict(inp.medicine) if inp.medicine is not None else medicine_targets(inp)
     ring.public_health = inp.public_health if inp.public_health is not None else public_health_target(inp)
+    ring.contraception = inp.contraception if inp.contraception is not None else contraception_target(inp)
     lf = lm = 100000.0
     dpow = 1.0
     # phase 3: once ageing is slowed, the adults' survivorship blends in the treated share E at the steady biological age
@@ -1597,7 +1623,9 @@ def step(ring, inp, year, engine_pop=None, war_dead=0.0, kills=0.0, migration=0.
         # medicine spreads (the Causes of Death plan): the drifted values move, then the year's rates use them
         ring.medicine = medicine_drift(ring.medicine, inp)
         ring.public_health = public_health_drift(ring.public_health, inp)
-        inp = replace(inp, medicine=ring.medicine, public_health=ring.public_health)
+        # #2272: contraception spreads too, before the year's fertility and the practices' erosion read it
+        ring.contraception = contraception_drift(ring.contraception, inp)
+        inp = replace(inp, medicine=ring.medicine, public_health=ring.public_health, contraception=ring.contraception)
         qf, qm, mmr = group_rates(inp)
         lt_f, lt_m = life_table(qf), life_table(qm)
         e0 = (lt_f["e0"] + lt_m["e0"]) / 2

@@ -132,7 +132,10 @@ class TestGenerated(unittest.TestCase):
         self.assertNotIn("has_law", body)
         # the tier is clamped inside its own block, before literacy multiplies it
         tier = body.split("value = {", 1)[1].split("}", 1)[0]
-        self.assertIn(f"value = modifier:{P.CONTRACEPTION_TYPE}", tier)
+        # the drifted figure (#2272), whose target reads the type
+        self.assertIn("value = te_demog_contraception", tier)
+        self.assertIn(f"value = modifier:{P.CONTRACEPTION_TYPE}",
+                      self.values.split("te_demog_contraception_target = {", 1)[1].split("\n}\n", 1)[0])
         self.assertIn(f"add = {gen.lit(P.TRADITIONAL_MEANS)}", tier)
         self.assertIn("min = 0", tier)
         self.assertIn("max = 1", tier)

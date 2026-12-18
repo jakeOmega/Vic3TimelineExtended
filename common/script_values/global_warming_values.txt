@@ -72,26 +72,41 @@ gw_global_emis_raw = {
 	}
 }
 
+# World gross emissions last year (#2013): what the emitting countries put into the air, before any capture
+# (gw_g_gross_emis, summed each January from the countries' yearly snapshots). The shares below are of this, not of
+# the net figure, which capture can take to zero or under while countries still emit. A save from before the sum
+# reads the net figure until its first January.
+# Scope: any
+gw_gross_emis_raw = {
+	value = 0
+	if = {
+		limit = { has_global_variable = gw_g_gross_emis }
+		add = global_var:gw_g_gross_emis
+	}
+	else_if = {
+		limit = { has_global_variable = gw_g_global_emis }
+		add = global_var:gw_g_global_emis
+	}
+	min = 0
+}
+
 # Formatted emission amount only; raw readers above retain internal units.
 gw_global_emis_display = {
 	value = gw_global_emis_raw
 	multiply = gw_emission_display_scale
 }
 
-# This market's share of world annual emissions, in per cent. Clamped to 0-100
-# so the unsigned history chart has a fixed, honest scale; a market that is a
-# net carbon sink reads 0 here and shows its negative figure in the emissions
-# row instead.
+# This market's share of the world's gross annual emissions (gw_gross_emis_raw),
+# in per cent. Clamped to 0-100 so the unsigned history chart has a fixed,
+# honest scale; a market that is a net carbon sink reads 0 here and shows its
+# negative figure in the emissions row instead.
 # Scope: country
 gw_share_pct_display = {
 	value = 0
 	if = {
-		limit = {
-			has_global_variable = gw_g_global_emis
-			global_var:gw_g_global_emis > 0
-		}
+		limit = { gw_gross_emis_raw > 0 }
 		add = gw_market_emis_raw
-		divide = global_var:gw_g_global_emis
+		divide = gw_gross_emis_raw
 		multiply = 100
 	}
 	min = 0
@@ -133,8 +148,8 @@ gw_emissions_cut_pct_display = {
 	multiply = 100
 }
 
-# How many of the eleven policies are in force for this country. Live: eleven
-# journal-entry modifier lookups, and it must react to a click immediately.
+# How many of the twelve policies are in force for this country (the Capture
+# Standard counts once, at any tier). Live: twelve lookups, and it must react to a click immediately.
 # Scope: country
 gw_policies_active_count_display = {
 	value = 0
@@ -146,6 +161,7 @@ gw_policies_active_count_display = {
 	if = { limit = { gw_policy_climate_adaptation_active = yes } add = 1 }
 	if = { limit = { gw_policy_reforestation_active = yes } add = 1 }
 	if = { limit = { gw_policy_carbon_removal_active = yes } add = 1 }
+	if = { limit = { gw_policy_capture_standard_active = yes } add = 1 }
 	if = { limit = { gw_policy_public_transit_active = yes } add = 1 }
 	if = { limit = { gw_policy_fossil_fuel_divestment_active = yes } add = 1 }
 	if = { limit = { gw_policy_green_building_codes_active = yes } add = 1 }
@@ -448,18 +464,18 @@ gw_disp_own_emis = {
 	multiply = gw_emission_display_scale
 }
 
-# Its share of the world's annual emissions, in per cent (0-100, as the
-# overview's pie).
+# Its share of the world's gross annual emissions (gw_gross_emis_raw), in per
+# cent (0-100, as the overview's pie): who emits most, in a net-negative world
+# too (#2013). A country that is a net sink reads 0.
 gw_disp_own_share_pct = {
 	value = 0
 	if = {
 		limit = {
 			has_variable = gw_disp_country_emis
-			has_global_variable = gw_g_global_emis
-			global_var:gw_g_global_emis > 0
+			gw_gross_emis_raw > 0
 		}
 		add = var:gw_disp_country_emis
-		divide = global_var:gw_g_global_emis
+		divide = gw_gross_emis_raw
 		multiply = 100
 	}
 	min = 0
@@ -545,6 +561,14 @@ gw_world_n_carbon_removal_display = {
 	if = {
 		limit = { has_global_variable = gw_g_n_carbon_removal }
 		add = global_var:gw_g_n_carbon_removal
+	}
+}
+
+gw_world_n_capture_standard_display = {
+	value = 0
+	if = {
+		limit = { has_global_variable = gw_g_n_capture_standard }
+		add = global_var:gw_g_n_capture_standard
 	}
 }
 

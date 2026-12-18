@@ -80,7 +80,7 @@ te_pa_ct_cartel_power_value = {
 	multiply = 100
 }
 # The Intellectual Property law's term (the owner, 2026-12-04: "Less strict IP laws should weaken cartels"): its
-# country's country_cartel_ceiling_add, which No IP Protection, Creative Commons and Open Source Innovation carry at -20
+# country's country_cartel_ceiling_add, which Minimal IP Protection, Creative Commons and Open Source Innovation carry at -20
 # (te_pa_secrets_modifier_types.txt; a first guess, on the laws): a weak IP law lowers whatever the ceiling would be.
 # 0 under the other IP laws.
 te_pa_ct_cartel_ip_value = {
@@ -220,14 +220,16 @@ te_pa_cartel_funds_rise_max = { value = te_pa_cartel_funds_extra multiply = te_p
 # Company scope. Its country's company bonus as its cartel's quarter read it (te_pa_co_bonus, the one read), 0 unset.
 te_pa_v_co_bonus = { value = 0 if = { limit = { has_variable = te_pa_co_bonus } value = var:te_pa_co_bonus } }
 # Company scope, at the cartel's quarter, its headquarters looked for (te_pa_hq_locate). The share of its sector it
-# owns, held type by type (#2288): on each of its type's building types, the levels its headquarters owns held to the
+# owns, held type by type (#2288): on each of its type's building types, the levels it owns at home held to the
 # country's levels of it (te_pa_gen_held_levels), summed, over those types' levels in its home country
 # (te_pa_gen_home_levels); 0 to 1, 0 where the country has none or the headquarters isn't found. It is the firm's own
 # cut on each type averaged by the country's levels of the types, so the firm's figures and its part of the
 # country's cut on each type (te_pa_gen_cut_add) come from the same reads. The asset count is worldwide (#2289; the
 # 1900 soak save: Bolckow Vaughan's 1,097 read at its turn against 380 owned at home and 715 abroad), and the engine
-# has no read of a company's levels in one country, so levels it owns abroad count too, held on each type to the
-# country's levels of that type: they never fill another type.
+# has no read of a company's levels in one country, so a type's levels at home are the count times the part of its
+# country's investors' levels of the type that is at home (te_pa_hf_<type>, kept by its yearly turn's walk,
+# te_pa_hold_type: the split Hold uses for its market). A firm before its first turn on this build reads the worldwide
+# count, held on each type to the country's levels of that type.
 te_pa_cartel_sector_value = {
 	value = 0
 	if = {

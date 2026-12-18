@@ -146,7 +146,17 @@ te_pa_retrench_step = {
 		owner = { save_scope_as = te_pa_home }
 		set_variable = { name = te_pa_cn_best value = 1000 }
 		clear_saved_scope = te_pa_cn_weak
+		# Issue #2383: its own index of them where it is whole (te_pa_cn_is_listed), else the world's.
 		if = {
+			limit = { te_pa_cn_is_listed = yes }
+			every_in_list = {
+				variable = te_pa_cn_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_weak_try = { N = 1 }
+				te_pa_cn_weak_try = { N = 2 }
+			}
+		}
+		else_if = {
 			limit = { has_global_variable_list = te_pa_concession_states }
 			every_in_global_list = {
 				variable = te_pa_concession_states
@@ -525,12 +535,13 @@ te_pa_answer_relief_grant = {
 	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
 }
 
-# Stood aside: nothing changes; retrenchment goes on, and the firm waits five years before it asks again.
+# Not Now: nothing changes; retrenchment goes on, and the firm may ask again in two years.
 te_pa_answer_relief_stand = {
 	custom_tooltip = te_pa_relief_stand_tt
+	te_pa_nn_actor = { KIND = relief }
 	custom_tooltip = {
-		text = te_pa_answer_wait_tt
-		set_variable = { name = te_pa_relief_again value = te_pa_move_again_until }
+		text = te_pa_answer_not_now_tt
+		set_variable = { name = te_pa_relief_again value = te_pa_move_not_now_until }
 	}
 	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
 }
@@ -573,19 +584,21 @@ te_pa_holdings_scale = {
 	# Company scope (Task 8's te_pa_holdings_scale): each of its concessions keeps KEEP of its strength.
 	save_scope_as = te_pa_cn_firm
 	owner = { save_scope_as = te_pa_home }
+	# Issue #2383: its own index of them where it is whole (te_pa_cn_is_listed), else the world's.
 	if = {
+		limit = { te_pa_cn_is_listed = yes }
+		every_in_list = {
+			variable = te_pa_cn_states
+			limit = { te_pa_cn_holds_firm = yes }
+			te_pa_cn_scale_here = { KEEP = $KEEP$ }
+		}
+	}
+	else_if = {
 		limit = { has_global_variable_list = te_pa_concession_states }
 		every_in_global_list = {
 			variable = te_pa_concession_states
 			limit = { te_pa_cn_holds_firm = yes }
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 1 } }
-				set_variable = { name = te_pa_c1_str value = { value = var:te_pa_c1_str multiply = $KEEP$ } }
-			}
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 2 } }
-				set_variable = { name = te_pa_c2_str value = { value = var:te_pa_c2_str multiply = $KEEP$ } }
-			}
+			te_pa_cn_scale_here = { KEEP = $KEEP$ }
 		}
 	}
 	te_pa_holding_scale_one = { H = cartel KEEP = $KEEP$ }

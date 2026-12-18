@@ -91,6 +91,38 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "zh": "LGBTQ+人士享有基本的法律保护，例如同性关系不再入罪。然而，对[concept_lgbtq_rights_movement]的保护范围可能有限，也未必得到充分执行。"
  },
+ "law_capture_standard_1": {
+  "en": "Capture Standard I",
+  "zh": "碳捕集标准一级"
+ },
+ "law_capture_standard_1_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Partial Carbon Capture.",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须至少采用部分碳捕集。"
+ },
+ "law_capture_standard_2": {
+  "en": "Capture Standard II",
+  "zh": "碳捕集标准二级"
+ },
+ "law_capture_standard_2_desc": {
+  "en": "Every eligible coal- or oil-burning source must run at least Carbon Capture and Storage.",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须至少采用碳捕集与封存。"
+ },
+ "law_capture_standard_3": {
+  "en": "Capture Standard III",
+  "zh": "碳捕集标准三级"
+ },
+ "law_capture_standard_3_desc": {
+  "en": "Every eligible coal- or oil-burning source must run Advanced Carbon Capture.",
+  "zh": "每个符合条件的燃煤或燃油排放源，都必须采用先进碳捕集。"
+ },
+ "law_capture_standard_none": {
+  "en": "No Capture Standard",
+  "zh": "无碳捕集标准"
+ },
+ "law_capture_standard_none_desc": {
+  "en": "Owners decide for themselves whether their furnaces and boilers capture any of the carbon they burn.",
+  "zh": "业主自行决定其炉窑和锅炉是否捕集所燃烧的碳。"
+ },
  "law_central_bank_independence": {
   "en": "Central Bank Independence",
   "zh": "央行独立"
@@ -176,8 +208,8 @@
   "zh": "知识共享"
  },
  "law_creative_commons_desc": {
-  "en": "Intellectual property protection is based on a Creative Commons philosophy, which encourages sharing and collaboration. Creators can choose from various licenses to determine how their works may be used, adapted, or redistributed by others.",
-  "zh": "知识产权保护建立在知识共享理念之上，鼓励分享与协作。创作者可以从多种许可中选择，以决定他人如何使用、改编或再分发其作品。"
+  "en": "Copyright is short and full of exceptions, and the works the state pays for, from textbooks to broadcasts, are released for anyone to share and adapt. Patents are granted and enforced as usual.",
+  "zh": "版权期限短且例外众多，国家出资的作品，从教科书到广播节目，均开放供任何人分享和改编。专利照常授予和执行。"
  },
  "law_decentralized_cryptocurrency": {
   "en": "Decentralized Cryptocurrency",
@@ -768,12 +800,12 @@
   "zh": "国家对全球数字网络的治理没有任何政策。"
  },
  "law_no_ip_protection": {
-  "en": "No IP Protection",
-  "zh": "无知识产权保护"
+  "en": "Minimal IP Protection",
+  "zh": "最低限度知识产权保护"
  },
  "law_no_ip_protection_desc": {
-  "en": "Intellectual property is not recognized or protected, allowing for open creation, distribution, and use of inventions, artistic works, and other forms of intellectual property without legal consequences or restrictions.",
-  "zh": "知识产权不被承认或保护，发明、艺术作品和其他形式的知识产权可以自由创作、分发和使用，没有法律后果或限制。"
+  "en": "Patents, copyrights and trademarks are weak or absent. Terms are short, registration is costly and the courts seldom act on infringement, so what one firm invents or publishes, its rivals copy freely.",
+  "zh": "专利、版权和商标薄弱或根本不存在。保护期短，注册费用高昂，法院很少受理侵权案件，因此一家企业发明或出版的东西，竞争对手可以随意复制。"
  },
  "law_no_ministry_of_commerce": {
   "en": "No Ministry of Commerce",
@@ -932,8 +964,8 @@
   "zh": "开源创新"
  },
  "law_open_source_innovation_desc": {
-  "en": "Intellectual property protection is geared towards fostering innovation and collaboration, with a focus on open-source [Concept('concept_power_bloc_principle', 'principles')]. Creators are encouraged to share their work, while still retaining certain rights and receiving recognition for their contributions.",
-  "zh": "知识产权保护旨在促进创新与协作，侧重于开源[Concept('concept_power_bloc_principle', '原则')]。鼓励创作者分享作品，同时仍保留某些权利并因其贡献获得认可。"
+  "en": "Patents are narrow and easily licensed. The state can compel a holder to license a medicine or a machine, software cannot be patented, and the research it funds is published openly. Copyright is protected as usual.",
+  "zh": "专利范围狭窄，容易获得许可。国家可以强制持有人授权一种药品或一台机器，软件不能获得专利，国家资助的研究会公开发表。版权照常受到保护。"
  },
  "law_open_weights": {
   "en": "Open Weights",
@@ -1386,6 +1418,14 @@
  "lawgroup_bodily_autonomy_desc": {
   "en": "How far people may change the way their bodies look, from skin and sex characteristics to fur and tails. At the far end, the question is whether a change may be passed on to children, who are then born citizens in a body of their own. What a body can do is a separate question, for the [concept_human_augmentation_system] laws.",
   "zh": "人们可以在多大程度上改变自己身体的样貌，从皮肤和性征到毛发和尾巴。在最极端的情况下，问题在于这种改变能否遗传给子女，使他们生来就是拥有独特身躯的公民。身体能做什么则是另一个问题，由[concept_human_augmentation_system]法律规定。"
+ },
+ "lawgroup_capture_standard": {
+  "en": "Capture Standard",
+  "zh": "碳捕集标准"
+ },
+ "lawgroup_capture_standard_desc": {
+  "en": "How much of their carbon the country's coal- and oil-burning sources must capture. Set from the Mitigation Policies of the Global Warming journal entry.",
+  "zh": "国内燃煤和燃油排放源必须捕集多少所排放的碳。可在全球变暖日志条目的缓解政策中设定。"
  },
  "lawgroup_criminal_justice": {
   "en": "Criminal Justice",

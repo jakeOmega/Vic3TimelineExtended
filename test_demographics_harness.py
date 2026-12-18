@@ -210,11 +210,13 @@ class TestHarness(unittest.TestCase):
     def test_britain_1836_keeps_its_figures(self):
         """#2234 (spec § 6): Britain 1836 keeps its figures through every stage. Pinned, so a stage that moves them
         has to say so. Stage 3's Charitable access did (Charity Hospitals at Ministry of Health level 1, +0.03 access):
-        39.8978 and 169.488 before, 39.9 and 169 in the approved spec's table either way."""
+        39.8978 and 169.488 before, 39.9 and 169 in the approved spec's table either way. #2281 did: its working ages'
+        deaths moved from accidents and chronic disease to infection, with a few fewer in all (39.9208 before); the
+        infants keep their rate."""
         label, kw, _bands = H.MEDICINE_SCENARIOS[0]
         self.assertEqual(label, "Britain 1836")
         got = H.life(H.scenario_inputs(H.DM.load_carriers(), **kw))
-        self.assertAlmostEqual(got["e0"], 39.9208, places=3)
+        self.assertAlmostEqual(got["e0"], 40.0858, places=3)
         self.assertAlmostEqual(got["imr"], 169.334, places=2)
 
     def test_britain_1900_holds_sewerage_drifted_from_the_year_ai_britain_had_it(self):
@@ -1295,6 +1297,15 @@ class TestFidelity(unittest.TestCase):
         got["te_dg_ph"] = 0.35
         self.assertEqual(H.census_inputs(inp, got).public_health, 0.35)
         self.assertIn("te_dg_ph", H.FIDELITY_VARS)
+
+    def test_census_inputs_read_the_held_contraception(self):
+        """#2272: a step's stored te_dg_contra replaces the target; a census whose step stored none keeps the input's."""
+        inp = M.Inputs(sol=40.0, literacy=1.0, contraception=0.2)
+        got = {v: 0.0 for v in H.CENSUS_INPUT_VARS}
+        self.assertEqual(H.census_inputs(inp, got).contraception, 0.2)
+        got["te_dg_contra"] = 0.3
+        self.assertEqual(H.census_inputs(inp, got).contraception, 0.3)
+        self.assertIn("te_dg_contra", H.FIDELITY_VARS)
 
     def test_reach_comes_from_the_step_where_it_stored_it(self):
         """#2234 stage 3: a step stores reach as the type x its literacy; census_inputs reads the type back, so the

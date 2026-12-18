@@ -27,8 +27,8 @@ te_pa_pv_proc_law = {
 }
 
 # Actor scope (a firm or an organization), an AI government's (§ 10, as the owner ruled on 2026-12-08). Room for a
-# privilege of weight W (1 or 2): its privileges weigh at most te_pa_pv_ai_most_w less W, so with the new one they stay
-# at or under it and the actor never reaches the Entitled line.
+# privilege of weight W (1 or 2): its privileges weigh at most te_pa_pv_ai_most_w_here (the cap over the actor's size)
+# less W, so with the new one they stay at or under it and the actor never reaches the Entitled line.
 te_pa_pv_ai_room = {
 	te_pa_gen_pv_priv_w <= te_pa_pv_ai_room_$W$
 }
@@ -694,9 +694,10 @@ te_pa_pv_can_unrsv_row = {
 # The overmighty line (§ 8; package 5)
 # ---------------------------------------------------------------------------
 
-# Actor scope, a firm or an organization: past the overmighty line, its Entrenchment at te_pa_pv_line or more.
+# Actor scope, a firm or an organization: past the overmighty line, its Entitlement (Entrenchment x size,
+# te_pa_pv_entitle_value) at te_pa_pv_line or more.
 te_pa_pv_overmighty = {
-	te_pa_gen_pv_entr_value >= te_pa_pv_line
+	te_pa_pv_entitle_value >= te_pa_pv_line
 }
 # A firm past the line: the frame's firm-only effects (§ 8.1) test the kind first.
 te_pa_pv_om_firm = {

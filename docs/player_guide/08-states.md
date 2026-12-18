@@ -956,7 +956,7 @@ them, and some break the figure down for your capital.
 | Longevity | Once longevity care exists: Living to 100, the mean biological age beside the calendar one, the share of people within the care's reach, with the health system's part and the wealth from which the market brings it, and the longevity gap. |
 | Family Policy | Under Full, your Family & Reproductive Policy law and the measures it allows, each with its running cost, its term and a button; the measures only other laws allow, dimmed. See [Family policy measures](#family-policy-measures). |
 | History | Eight charts by year, over 5, 20 or 100 years: births and deaths per 1,000 people, net migration, life expectancy, children per woman, median age, deaths by cause, the Gini coefficient and Dynastic Wealth. A mark over a year shows war dead (your wars killed more than 1 in 100,000 of your people that year), a famine or a demographic event. |
-| Wealth | The Gini coefficient, the average income of each stratum, and what sets the Dynastic Wealth target, with your states highest and lowest in it; the arrow beside each opens it. |
+| Wealth | The Gini coefficient, the average income of each stratum, a line naming which of four kinds of inequality the two figures make (Old Money, New Money, Quiet Dynasties or Broad Middle; the Gini is high from 0.40 and Dynastic Wealth above 50), and what sets the Dynastic Wealth target, with your states highest and lowest in it; the arrow beside each opens it. |
 | Where people live | Urban share, the largest city's share of urban people, the effective number of cities, the urban pattern, how many of your states are Metropolises with up to ten of them listed, your largest cities (three, and up to ten under Show All), each a town named on the map with the people it is estimated to hold, and your three largest urban states. Under Full, the urban pattern's tooltip shows its effects. |
 | States | Your ten largest states, with people, life expectancy, median age, children per woman and Gini; hover a row for its age shares, men per 100 women (aged 20 to 59 and at all ages) and Dynastic Wealth, and click it to open the state. Show All lists up to 40. |
 
@@ -1027,8 +1027,9 @@ The figure then falls with literacy, child survival and city life, and family po
 year, so decrees, famine and other effects on births count in it; its tooltip
 lists them as births added on top of the census. The means to plan a family
 grow with literacy and with contraception: Vulcanization, Feminism, the
-Contraceptive Pill and Modern Pharmaceuticals each add some, in any order, and
-State-Sponsored Family Planning adds more, whoever can read. Their tooltips show
+Contraceptive Pill and Modern Pharmaceuticals each add some, in any order,
+spreading over decades after they are researched (about half in use after 17
+years), and State-Sponsored Family Planning adds more, whoever can read. Their tooltips show
 each line. Under Full, family limitation adds to them too: the share of couples
 who stop at the family size they want by older methods, which France starts with
 at 60%. It spreads from neighboring countries that practice it, grows under
@@ -1074,9 +1075,10 @@ from accidents and violence, half once Autonomous Vehicles is researched. One
 law goes further: under Clade Citizenship, people born to bodies built for the
 work raise those to nineteen in twenty deaths at work and thirteen in twenty
 from accidents and violence. Medicine
-cuts adults' deaths from infection by more than children's, since it cures the
-tuberculosis and pneumonia that killed adults in 1836, so in a rich country
-adults die of infection about as rarely as in the rich world today; Personalized
+cuts deaths from infection from age 5 by more than infants' and small
+children's, since it cures the tuberculosis, typhoid and pneumonia that killed
+the young and adults in 1836, so in a rich country they die of infection about
+as rarely as in the rich world today; Personalized
 Medicine and Advanced Nanofabrication cut deaths from infection to about a sixth
 of that. Genetic Engineering and Rejuvenation Therapies let medicine prevent nine
 in ten deaths from chronic disease where it reaches, and Molecular Assemblers and

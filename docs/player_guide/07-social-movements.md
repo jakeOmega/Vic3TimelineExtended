@@ -426,6 +426,32 @@ organization's page counts down the months. Against an organization
 underground or armed, Prosecute and Sweep need an exposure in those three
 years, or a militia marching in the open, which needs no finding.
 
+### An organization and its movement
+
+An organization keeps its movement stirred up. Each quarter it lifts the
+movement's activism toward a floor set by its stage: 15% when Moderate, 25%
+when Militant, 35% when Underground, and 40% to 80% when Armed, rising with its
+militancy. Activism moves law enactment from 10%, brings protests from 50%,
+turns militant from 75% and starts a revolution at 100%, so a strong moderate
+organization keeps its movement's voice in your law debates without putting
+people on the streets. A weak organization lifts it less: the floor scales with
+its open body's or its network's strength, in full from 50. Above 45% (60% when
+Militant, 30% while it holds back at your request) an organization in the open
+holds its people back, by up to 14 points. That is not enough to calm a
+movement you give real cause for anger, such as by enacting a law it opposes.
+Underground and armed organizations hold nobody back.
+
+With money to spare above a year's dues, an organization in the open also
+spends part of each quarter's dues on a recruitment drive: up to 22.5% more
+attraction for its movement, more with a bolder leadership and a stronger open
+body. In turn, a stirred-up movement sends it volunteers: new strength for its
+open body and its network costs 1.25 times the usual price with no activism,
+falling to 0.75 times from 50%. The organization's page shows the movement's
+activism, what the organization adds or holds back, and the drive. In your
+movement panel, the organization's part shows as Organized Mobilization or
+Organization's Restraint in the activism breakdown, and as Recruitment Drive in
+the attraction breakdown.
+
 ### What a Union does
 
 Once a year the Union chooses an aim (Its Demand, Recognition, Growth,
@@ -705,11 +731,13 @@ or an organization's, runs at a time. It asks for one of three things:
 
 A notification and an alert announce the petition, and a petition mark sits on
 the organization's row in the Movements lists while it runs. A click on the
-alert opens its page, which shows it with Grant, Stand Aside and Refuse, and its
-event comes six months later. Refusing
-costs Grievance, Connections and Favor, and a Union you stood aside on or
-refused waits five years to ask again, half that if it holds Guaranteed
-Representation.
+alert opens its page, which shows it with Grant, Not Now and No, and its
+event comes six months later. Not Now lets it ask again in two years, but each
+put-off after the first raises its Grievance. No costs Grievance, Connections
+and Favor, and the Union waits twenty years to ask again; both waits are halved
+if it holds Guaranteed Representation. A No to a Demand bars that law for
+twenty years to every firm and organization, as in [Petitions and the state's actions](03-economy.md#petitions-and-the-states-actions):
+its other backers gain Grievance and those against it gain Favor.
 
 An organization your privileges have made Entitled (see [Privileges and
 liabilities](03-economy.md#privileges-and-liabilities)) stops moderating. In

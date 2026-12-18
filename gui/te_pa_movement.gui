@@ -72,7 +72,9 @@ types te_pa_movement_types
 	### the stored-capital route to a country, gotcha #15); its list is that
 	### country's te_pa_ma_rows, each row shown while it is an organization we
 	### could act on (te_pa_fb_view_sgui). The organization it was opened on
-	### is marked. 640 wide, the popup's default; its rows 600.
+	### is marked. Its text and rows are 610 wide, so the window is 720: the
+	### 610, the window's margins (2 x 35), the list's (2 x 10) and a
+	### scrollbar (16). At 660 the right of every row, Undermine, was cut off.
 	type te_pa_fb_act_popup = te_ui_popup {
 		blockoverride "popup_visible" {
 			visible = "[GetVariableSystem.HasValue('te_popup', 'pa_fb_act')]"
@@ -81,7 +83,7 @@ types te_pa_movement_types
 			text = "te_pa_fb_act_title"
 		}
 		blockoverride "popup_size" {
-			size = { 660 620 }
+			size = { 720 620 }
 		}
 		blockoverride "popup_list" {
 			flowcontainer = {
@@ -308,7 +310,7 @@ types te_pa_movement_types
 				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
 			### Organizations A1a (§ 16): an organization's own name. Its hover
@@ -326,7 +328,7 @@ types te_pa_movement_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
@@ -338,7 +340,7 @@ types te_pa_movement_types
 				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
@@ -616,7 +618,7 @@ types te_pa_movement_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
 			textbox = {
@@ -626,7 +628,7 @@ types te_pa_movement_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
@@ -1011,11 +1013,17 @@ types te_pa_movement_types
 	### to it, as the firm's does.
 	type te_pa_ma_switch_row = button {
 		using = clean_button
-		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_ma_switch_tt"
+
+		### The actor whose page is open: the selection's frame, and the row
+		### stays as bright as the others (a click on it changes nothing).
+		icon = {
+			using = highlighted_square_selection
+			visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+		}
 
 		container = {
 			resizeparent = yes
@@ -1231,7 +1239,7 @@ types te_pa_movement_types
 				maximumsize = { 432 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
 			### An organization's page is headed by its own name (the owner's
@@ -1248,7 +1256,7 @@ types te_pa_movement_types
 				maximumsize = { 432 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
-				default_format = "#title"
+				default_format = "#header"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
@@ -1278,7 +1286,10 @@ types te_pa_movement_types
 				text = "te_pa_org_page_movement"
 			}
 		}
+		### A movement's posture, read only; an organization's is on its
+		### buttons' row below (te_pa_org_posture_buttons), as the firm's is.
 		te_pa_line = {
+			visible = "[Not( ScriptContainer.HasVariable('te_pa_r_stage') )]"
 			tooltip = "te_pa_ma_page_posture_tt"
 			text = "te_pa_ma_page_posture"
 		}
@@ -1336,6 +1347,18 @@ types te_pa_movement_types
 				tooltip = "te_pa_ma_page_support_tt"
 				text = "te_pa_ma_page_support"
 			}
+		}
+		### The movement link (2026-12-17): its movement's activism, what the
+		### organization adds or holds back, and its recruitment drive.
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+			tooltip = "te_pa_org_link_act_tt"
+			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_mob'), '(CFixedPoint)0' ), 'te_pa_org_link_act_up', SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_mob'), '(CFixedPoint)0' ), 'te_pa_org_link_act_down', 'te_pa_org_link_act' ) )]"
+		}
+		te_pa_line = {
+			visible = "[And( ScriptContainer.HasVariable('te_pa_r_stage'), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_org_link_drive_tt"
+			text = "te_pa_org_link_drive"
 		}
 		te_pa_line = {
 			tooltip = "te_pa_ma_page_griev_tt"
@@ -2536,22 +2559,33 @@ types te_pa_movement_types
 	}
 
 	### Organizations A1b (§ 10.1, § 21.14): the posture's three buttons on
-	### an organization's page, the firms' size (92 each, as the firm's
-	### header has them), under the own-country guard; each sets the posture
-	### by hand (te_pa_osa_posture_<name>_sgui) and greys the one in force.
+	### an organization's page after the posture in force (te_pa_posture_word,
+	### 192, 4, then 92 each: the firm's row), under the own-country guard; each sets the posture
+	### by hand (te_pa_osa_posture_<name>_sgui) and marks the one in force
+	### (te_pa_current_mark).
 	type te_pa_org_posture_buttons = widget {
 		size = { 480 28 }
 
+		### The posture in force at the left, as the firm's row has it.
+		te_pa_posture_word = {
+			tooltip = "te_pa_ma_page_posture_tt"
+			blockoverride "posture_text" {
+				text = "te_pa_ma_page_posture"
+			}
+		}
 		flowcontainer = {
 			using = te_own_country_only
+			position = { 196 0 }
 			direction = horizontal
 
 			flowcontainer = {
 				visible = "[Not( GetMetaPlayer.IsObserver )]"
 				direction = horizontal
 				spacing = 4
+				ignoreinvisible = yes
 
 				button = {
+					visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) )]"
 					using = default_button_action
 					size = { 92 28 }
 					datacontext = "[GetScriptedGui('te_pa_osa_posture_favored_sgui')]"
@@ -2568,8 +2602,18 @@ types te_pa_movement_types
 						text = "te_pa_posture_favored_btn"
 					}
 				}
+				te_pa_current_mark = {
+					datacontext = "[GetScriptedGui('te_pa_osa_posture_favored_sgui')]"
+					tooltip = "te_pa_osa_posture_favored_btn_tt"
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+					blockoverride "mark_text" {
+						max_width = 84
+						text = "te_pa_posture_favored_btn"
+					}
+				}
 
 				button = {
+					visible = "[Not( And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) ) )]"
 					using = default_button_action
 					size = { 92 28 }
 					datacontext = "[GetScriptedGui('te_pa_osa_posture_tolerated_sgui')]"
@@ -2586,8 +2630,18 @@ types te_pa_movement_types
 						text = "te_pa_posture_tolerated_btn"
 					}
 				}
+				te_pa_current_mark = {
+					datacontext = "[GetScriptedGui('te_pa_osa_posture_tolerated_sgui')]"
+					tooltip = "te_pa_osa_posture_tolerated_btn_tt"
+					visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+					blockoverride "mark_text" {
+						max_width = 84
+						text = "te_pa_posture_tolerated_btn"
+					}
+				}
 
 				button = {
+					visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) )]"
 					using = default_button_action
 					size = { 92 28 }
 					datacontext = "[GetScriptedGui('te_pa_osa_posture_restrained_sgui')]"
@@ -2601,6 +2655,15 @@ types te_pa_movement_types
 						autoresize = yes
 						max_width = 84
 						using = te_pa_fontsize_row
+						text = "te_pa_posture_restrained_btn"
+					}
+				}
+				te_pa_current_mark = {
+					datacontext = "[GetScriptedGui('te_pa_osa_posture_restrained_sgui')]"
+					tooltip = "te_pa_osa_posture_restrained_btn_tt"
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+					blockoverride "mark_text" {
+						max_width = 84
 						text = "te_pa_posture_restrained_btn"
 					}
 				}
@@ -3396,7 +3459,7 @@ types te_pa_movement_types
 			text = "te_pa_pv_card_eb"
 		}
 		te_pa_line = {
-			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_e'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pv_ent'), GetPlayer.MakeScope.ScriptValue('te_pa_pv_line') )]"
 			tooltip = "te_pa_pv_card_om_org_tt"
 			text = "te_pa_pv_card_om"
 		}

@@ -1181,6 +1181,12 @@ REPLACE_OR_CREATE:building_antimatter_facility = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+	# The engine's base, then a concession's pull in this state (gen_pa_concession_pull.py): Yoyodyne
+	# Propulsion lists the Facility since antimatter phase 2. Its levels still come only from its site.
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_antimatter_facility
+	}
 }
 
 REPLACE_OR_CREATE:building_antimatter_engine = {

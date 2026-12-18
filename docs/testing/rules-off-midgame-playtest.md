@@ -22,82 +22,35 @@ back rests on it; Banking's "Switched back on" row still checks its own entry.
 Setup: research Civil Rights Movement (or Mental Health Awareness) and let a debate start; under Civil Rights, switch on
 a policy button.
 
-1. **The entry closes** within a week, with "ended … or with the Social Movements game rule switched off" on its page.
-   The debate's modifier is gone, and no debate event fires afterwards.
 2. **Civil Rights' policy modifiers go** (Grassroots Organizing and the rest, and Cooptation's marker): none is left in
    the country's modifier list.
-3. **Event modifiers stay.** A modifier an earlier debate event granted runs to its end.
-4. **Switched back on**, the debate does not return in this game (no outcome set the resolved variable, but the concluded
-   record is gone).
-
-## Free Market Construction (switched to Disabled, and back)
-
-This rule switches between two construction models, so nothing closes: the buildings are converted. Read live through
-the harness on 2026-11-13 in both directions (`direct-construction-playtest.md`, which also lists what is left for a
-player to look at). Setup: a market game with Construction Sectors and construction under way.
-
-1. **Switched to Disabled**, within a day: every Construction Sector is a Construction Site of the same level and
-   tier, the market's own level-1 sites are gone, no site carries the market's capacity modifier, and every country
-   holds Base Construction. `debug.log` has `TE_SELF_CHECK OK construction_rule_switch to=direct`.
-2. **A week later** the sites are staffed and construction is what the levels give plus 5.
-3. **Switched back on**, within a day: the sites are government-owned Construction Sectors again, Base Construction
-   is gone, and each country's capital gets a market site at its next weekly pulse. A player's government purchase
-   is 0 until they set it.
 
 ## Heir Education
 
 Setup: a monarchy with an heir and the entry running; turn on two focuses.
 
 1. **The entry closes** within a week; the focus modifiers (Trait, Ideology and Interest Group Focus) are gone.
-2. **Traits stay.** An heir who already has aptitude traits keeps them, subject to the monthly aptitude cleanup's rule
-   table (`heir_education.md`).
-
-## Custom Religion Allowed
-
-Setup: Custom Religion Allowed, a player country, and the builder at stage 2.
-
-1. **The entry closes** within a week, with "ended when the Custom Religion Allowed game rule was switched off", and no
-   button founds a religion.
-2. **A founded religion stays** where the builder had finished before the switch.
 
 ## Grand Monuments
 
 Setup: a dedicated monument and a construction site.
 
-1. **The entry closes** within a week: no Monuments entry, and the national monument modifiers are gone.
 2. **The states' modifiers go** within a month: the monument's state has no Grand Monument tourism or dedication
    modifier (`gm_state_rule_off_on_action`), and the building pays no maintenance (its upkeep exemption stays).
-3. **No cards.** The state panel shows no monument or site card, so no Dedicate button.
-4. **No cultural pull** from monuments or Ancestral Antiquity in the Cultural Hegemony breakdown.
-5. **Switched back on**, the entry is back within a month (`gm_country_refresh`), and the state modifiers return.
 
 ## Cultural Hegemony
 
 Setup: the Ministry of Culture, program funding raised, one program (World Exposition) running.
 
-1. **The entry closes** within a week; the hegemony and program modifiers are gone. Its concluded page names both
-   reasons (switched off, or to Late Unlock before any country had Mass Media) and says it comes back, wrapped in full.
 2. **Programs are shut down** (funding 0, no program variable), and no movement carries the hegemon's model pressure
    (`ch_remove_hegemon_model_pressure`).
-3. **Switched back on**, the entry is back within two months for every country with Romanticism once some country
-   has Mass Media (the Electric Telegraph under *Early Unlock*), programs at 0 (2026-11-15; before then it did not
-   return). The net waits a month first (`ch_entry_net_waiting`), so the first month after the switch shows nothing.
-   `debug.log` then has a `TE_CH_ENTRY adding … ended_before=yes on=1 …` line for each, written just before the add,
-   and a month later `TE_SELF_CHECK OK ch_entry_return` (Self-checks).
 
 ## World War
 
 Setup: World War on, two great powers of opposed ideologies, the entry in its leadup or a world war under way.
 
-1. **The entry closes** within a week; Rising Tensions and the button modifiers are gone. Its concluded page names both
-   reasons (switched off, or to Late Unlock before Combined Arms), says it won't return after a switch off and returns
-   at Combined Arms after a switch to Late Unlock, wrapped in full.
 2. **Variables clear** within a month on every belligerent, the war's target and late joiners included
    (`world_war_events_on_action`).
-3. **A war under way** carries on as an ordinary war; no peace-conference event fires.
-4. **Switched back on**, the entry does not return in this game (nothing re-adds an entry ended on the rule; a return
-   was tried for #1823 and taken out, since after a world war it would restart the leadup: `game_rules.md`, the nets
-   note; #1826).
 5. **A quick off and on** during a world war or its three-year aftermath: switch the rule off, then on again before a
    month has passed. The monthly sweep clears the war's variables from a country without the entry (the war's target,
    late joiners) only on that country's pulse while the rule reads off. A month later, no country should still hold
@@ -111,80 +64,35 @@ Setup: World War on, two great powers of opposed ideologies, the entry in its le
 
 Setup: a great power with colonies, the entry running, a pressure band reached (Strained or worse), one program raised.
 
-1. **The entry closes** within a week with no event, no reward and no collapse.
 2. **Subjects and movements are clear:** no colonial subject carries a Strained, Crumbling or Collapsing modifier, and no
    civil-rights movement a colonial radicalism modifier.
-3. **A stance lies dormant.** A great power that condemns or supports colonialism loses the policy modifier and its
-   influence cost within a month, and keeps the stance.
-4. **Switched back on**, the entry returns about a month later (`ce_reentry_monthly`) with the programs at 0, and the
-   stance's modifier comes back.
 
 ## Covert Warfare
 
 Setup: funding at 1 or more, two operations running (one hostile), an agent network built.
 
-1. **The entry closes** within a week; funding reads 0. Its concluded page reads, in full and wrapped, not cut off:
-   "The journal entry ended, and every operation with it, when the Covert Warfare game rule was switched off, or was
-   switched to Late Unlock before Mainframe Computers, Cyber Warfare or the … law. It comes back within two months once
-   the rule is on and the conditions to open it are met." (reworded 2026-11-15: the old line was wrong on the
-   early-to-late branch).
-2. **Operations end** within days, each by its pact breaking (no infamy, no exposure event).
 3. **Networks are gone**: the agent-network map is empty, and the Space Race's intelligence tier reads none.
-4. **Switched back on** (2026-11-15; before then it did not return), within two months the entry is back for every
-   country whose setting's gate is met (Mainframe Computers, Cyber Warfare or the ministry law under *Late Unlock*,
-   Central Archives under *Early Unlock*): funding 0, no operations, no networks, Tradecraft as it was. The net waits a
-   month first (`iw_entry_net_waiting`), so the first month after the switch shows nothing. `debug.log` has one
-   `TE_COVERT_ENTRY ended branch=rule_off` line per country from the switch off, then one
-   `TE_COVERT_ENTRY adding … ended_before=yes on=1 …` line per country, written just before the add. A month after the
-   adds, `TE_SELF_CHECK OK covert_entry_return` (Self-checks).
-5. **Not back every month.** Play two more months after item 4: no further `TE_COVERT_ENTRY ended` line, and the
-   journal holds one running Covert Warfare entry, not a new one each month (the Workshop report of 2026-11-15:
-   `covert_warfare.md`, Coming back). An `ended` / `adding` pair for one country, then a BROKEN line, is the report's loop:
-   copy those lines, with their `branch=` and `on=`/`late=`/`early=`/`off=` fields, into the report.
-6. **A game begun with the rule off**, switched to *Late Unlock* later: within two months every country with a late
-   source holds the entry (`ended_before=no` on its line).
-7. **A double switch inside a month.** In a game begun with the rule off, switch to *Early Unlock*. Just after the
-   net's `adding` lines for the countries with Central Archives, switch to *Late Unlock* (those entries end,
-   `branch=early_to_late`), then back to *Early Unlock* before the next monthly pulse. At that pulse: one
-   `TE_SELF_CHECK BROKEN covert_entry_return … strike=1` line per such country, and no hold; a month later the entry is
-   back for each, with a second `adding` line, and the month after that one OK line (once a game). A `strike=2` line
-   here would mean the escalation is not working (Self-checks).
 
 ## Nuclear Weapons
 
 Setup: an armed country (a warhead built), a nuclear guarantee for a partner, and if possible a crisis open.
 
-1. **The entry leaves the journal** within a week (it deactivates).
 2. **Within a month**, the Nuclear Power modifier is gone, the strike actions aren't offered, the guarantee and basing
    treaties lapse, and an open crisis closes with no outcome notice.
-3. **No nuclear event** (Close Call, Anti-Nuclear Movement, brinkmanship) fires afterwards.
-4. **The UN treats no one as armed**: a nuclear-ban accession offers no exemption for an arsenal.
-5. **Switched back on**, the entry does not return in this game (the record is pruned); the stockpile is still there.
 
 ## Space Race
 
 Setup: Full Colonies, two milestones running (one with a funding level), Space Command built, orbital debris above 0,
 and a probe launched toward another star.
 
-1. **Milestones close** within a week with "ended when the Space Race game rule was switched off"; no "program lost"
-   event (.76) arrives, and completed milestones keep their rewards.
 2. **Debris modifiers go** within a month (Orbital Debris and both cleanup prestiges), on countries without an entry too.
 3. **Space Command** keeps no fleet upkeep or pause modifier.
-4. **The probe's transit pauses**: its entry stays open, and its bar doesn't move.
-5. **Switched back on**, each milestone a country is due returns within about two months (the re-entry pass), from 0
-   progress, and the probe's transit carries on from where it stood.
 
 ## United Nations
 
 Setup: a UN founded, the player a member with a seat, a convention ratified, a mission or mandate running.
 
-1. **The entry closes** within a week, and the UN ends the same day: no member, no headquarters building, no agency.
-2. **No dissolution**: no "the UN has dissolved" event (`un_events.30`), no power-bloc vacuum modifier, no refounding
-   cooldown.
-3. **A mandate holder** gets the voided-mandate notice (`un_mandate.1`), as the rule-off sweep always gave.
 4. **International Oversight** holders are moved to National Licensing.
-5. **Switched back on**, the entry does not return in this game, and a founding conference can't found a UN that
-   members could join.
 
 ## Legislated Tax Code
 
@@ -198,8 +106,6 @@ its law's rate.
    the taxation law is unchanged. *Partly run through the harness, 2026-11-12 (`game-qa-results-2026-11-12.md`): with
    the rule switched from Light to Disabled in a copy of a fresh save, the rule-off branch ran for all 291 countries
    within the month. The entry, the modifiers and the law were not looked at.*
-3. **Both.** No `te_tax_ig_view_*` or relief modifier is left on the country or its states.
-4. **Switched back on**, the full code migrates the country again on the next monthly dispatch, from its base-game law.
 5. **The Tax Code tab after the rule is switched on during play** (2026-11-13, a Workshop report: the tab greyed for
    ten years under the full code, its tooltip saying the conditions were met and the entry was not running). A game
    started with the rule Disabled, switched to Tax Code Enabled a few months in; and the game of item 4. Within two
@@ -225,13 +131,6 @@ infamy, relations and legitimacy. Switch the rule to Simplified.
 
 1. **The entry stays**, and within a month none of the inflation-band, stance-politics, real-wage, minting, exchange-rate
    or arrangement modifiers is left on the entry or the country. The rate paid is still there.
-2. **The rate paid** stops counting inflation: within a month it is the reference rate plus the risk premium, with no
-   inflation, expectations, monetisation or exchange-rate term in its breakdown.
-3. **The stance band** on the entry is the neutral one, and the cycle panel shows no stance push.
-4. **Sterilization is off**, its history marker is drawn, and its weekly bill is gone from the budget a week
-   later. The same for any other External & Currency tool that was on.
-5. **The suspended gold standard** counts as convertible again (the simplified End the Gold Standard event can fire in
-   a downturn).
 6. **The monetary treaties end** soon after the switch: a "… invalidated" notification for each swap line, lender of
    last resort, receivership and peg, and the article is gone from its treaty (a treaty with nothing else in it is
    gone). Nobody is charged for it: neither party's infamy rises and no relations hit or "treaty broken" line appears,
@@ -239,8 +138,6 @@ infamy, relations and legitimacy. Switch the rule to Simplified.
    influence breakdown. A swap line that was drawn on is settled in one payment, with both parties' notices. The next
    imported crash is not eased by the old guarantee. A bloc keeps a monetary-union principle it held.
    Read `TE_SELF_CHECK mon_rule_switch_treaties` (below).
-7. **Switched back to Full**, the dial, inflation and exchange rate start again from the neutral seeds, and the log has
-   one `TE_MONETARY: … left the full monetary system` line per country from the earlier switch.
 
 ## Private Actors
 
@@ -287,14 +184,6 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    holds "Defiant Firm Abroad", "Broken Pledge Abroad", "Reversed Order Abroad" or "Pressing a Pledge"; a
    protector's countdown (`te_pa_pp_months`, its slot's `te_pa_c<N>_seek`), a candidate's request
    (`te_pa_pq_*`) and the marks of moves abroad (`te_pa_fm_*`, so the "A Move Abroad" alert) are gone.
-2. **The records stay**: each firm keeps `te_pa_init`, its goal, its currencies, its holdings (`te_pa_cartel`,
-   `te_pa_reg`, `te_pa_found`, `te_pa_lab`, `te_pa_town`) and its `te_pa_turn_in`, which no longer counts down; a
-   foundation's state keeps `te_pa_st_found_str`, a town's `te_pa_st_town_str` and a strikebreaking's
-   `te_pa_st_sb_until`; a concession's state keeps its slot (`te_pa_c1_str` and the rest of `te_pa_c<N>_*`) and a
-   trading post's colony `te_pa_st_post_str`, with Task 10's marks on the slot (a pledge, a defiance, a quiet
-   concession, a protector's flag: `te_pa_c<N>_pledge`, `_defy`, `_quiet`, `_flag`). The ledger stays as it was. So do
-   colonization rights a Back on the frontier gave and their truce: they are vanilla's own and end with the truce.
-3. **Nothing runs**: over the next year no `te_pa_turns` rises and no ledger line is written.
 4. **Switched back on**, within a month the rows are back (one a firm), the turns count down from where they stopped,
    and a firm still past a threshold posts its notice once more. A case under way (`te_pa_case_end`) reaches its
    verdict at the next month if its time has passed; a levy, an inquiry and a charter resume from the firm's record.

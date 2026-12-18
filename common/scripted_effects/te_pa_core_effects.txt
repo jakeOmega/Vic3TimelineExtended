@@ -1353,6 +1353,10 @@ te_pa_read_power = {
 # h: te_pa_hsum starts at -1, so a read of owner.var that fails shows), te_pa_hold_share_flat (a type shared out whose
 # count did not fall, with S a hundredth and a level over m) and te_pa_hold_inv_short (its country's investors read
 # fewer levels of the type than its headquarters owns: levels_owned_by_country does not count them as its country's).
+# Keeps hc / hw, the part of its country's investors' levels of the type that is in the home country itself (var:te_pa_hc,
+# read in the same walk), as $HOME$ (te_pa_hf_<building type>) for its cartel's share of the sector and its part of the
+# cut (issue #2289: te_pa_gen_held_levels and te_pa_gen_cut_add take the worldwide asset count times it at the cartel's
+# quarter, so the count is the quarter's and the split the last turn's).
 te_pa_hold_type = {
 	set_variable = { name = te_pa_hin value = var:te_pa_ho }
 	if = {
@@ -1362,6 +1366,15 @@ te_pa_hold_type = {
 	if = {
 		limit = { var:te_pa_hw < te_pa_hold_inv_line }
 		change_variable = { name = te_pa_hold_inv_short add = 1 }
+	}
+	# Issue #2289, the cartel's share: the part of its levels of the type that is at home, as its country's investors'
+	# are; with hw 0 none is kept, and the share reads the worldwide count.
+	if = {
+		limit = { var:te_pa_hw > 0 }
+		set_variable = { name = $HOME$ value = { value = var:te_pa_hc divide = var:te_pa_hw min = 0 max = 1 } }
+	}
+	else = {
+		te_pa_drop = { VAR = $HOME$ }
 	}
 	set_variable = { name = te_pa_hh value = var:te_pa_hin }
 	if = {
@@ -4492,18 +4505,20 @@ te_pa_clear_firm = {
 			has_global_variable_list = te_pa_concession_states
 		}
 		save_scope_as = te_pa_cn_firm
-		every_in_global_list = {
-			variable = te_pa_concession_states
-			limit = { te_pa_cn_holds_firm = yes }
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 1 } }
-				te_pa_debug_shc_gone_arm = { N = 1 }
-				set_variable = { name = te_pa_c1_str value = 0 }
+		# Issue #2383: its own index of them where it is whole (te_pa_cn_is_listed), else the world's.
+		if = {
+			limit = { te_pa_cn_is_listed = yes }
+			every_in_list = {
+				variable = te_pa_cn_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_gone_here = yes
 			}
-			if = {
-				limit = { te_pa_cn_slot_of = { N = 2 } }
-				te_pa_debug_shc_gone_arm = { N = 2 }
-				set_variable = { name = te_pa_c2_str value = 0 }
+		}
+		else = {
+			every_in_global_list = {
+				variable = te_pa_concession_states
+				limit = { te_pa_cn_holds_firm = yes }
+				te_pa_cn_gone_here = yes
 			}
 		}
 	}
@@ -4630,8 +4645,8 @@ te_pa_gen_ver_firm = {
 # use current numbers. What a firm or the country holds by an old number lapses, with no cost to anyone:
 #   - the move under way, if it asks for a law or a good by number (Task 5b's and Task 8's asks), with its line (19),
 #     and the petition's record;
-#   - a firm's staged ask, its pledge (Task 5b), its law at stake (Task 5a), its research and theft aims (Task 7),
-#     and the reason its row gives, each rewritten at its next turn;
+#   - a firm's staged ask, its pledge (Task 5b), its campaign for a law (#2217), its law at stake (Task 5a), its
+#     research and theft aims (Task 7), and the reason its row gives, each rewritten at its next turn;
 #   - the country's marks of the last stalled and sped law (Task 5a), and the sides' law: renumbered while a law is
 #     being enacted (the sides are on it), dropped with the sides otherwise;
 #   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after;
@@ -4675,7 +4690,10 @@ te_pa_gen_ver_check = {
 		}
 		every_company = {
 			limit = { has_variable = te_pa_init }
-			te_pa_gen_ver_firm = yes
+			# Its staged ask, its pledge and its campaign's law go before it is assessed afresh (#2217): the
+			# assessment's law pick (te_pa_gen_law_pick) reads the ask's and the pledge's laws, and the campaign's
+			# keep rule holds a law it already names, each by a number that now names another law. The campaign
+			# lapses with no line, as the ledger's would name the wrong law; the firm may begin one again at its turn.
 			if = {
 				limit = {
 					OR = {
@@ -4694,6 +4712,11 @@ te_pa_gen_ver_check = {
 				}
 				te_pa_pledge_drop = yes
 			}
+			if = {
+				limit = { has_variable = te_pa_camp_law }
+				te_pa_camp_drop = yes
+			}
+			te_pa_gen_ver_firm = yes
 			te_pa_gen_ver_zero = { VAR = te_pa_stake_law }
 			te_pa_gen_ver_zero = { VAR = te_pa_rs_tech }
 			te_pa_gen_ver_zero = { VAR = te_pa_sp_tech }

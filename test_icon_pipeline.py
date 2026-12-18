@@ -51,6 +51,8 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(report["bad_entry"], [], "empty subject, or seed not None/int/'keep'")
         self.assertEqual(report["missing_dds"], [],
                          "accepted icons whose DDS is not committed: run generate_icons.py --stage write")
+        self.assertEqual(report["byte_copy"], [],
+                         "accepted icons whose DDS is a copy of another entry's: set the seed to None, remove it")
 
     def test_every_generated_category_names_its_entities(self):
         for cat in ip.ICONS:
@@ -139,6 +141,34 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(r["missing_dds"], [("technology", "accepted")])
         self.assertEqual(r["states"]["technology"],
                          {"unreviewed": 2, "accepted": 1, "kept": 1, "reused": 1, "derived": 0})
+
+    def test_check_finds_an_accepted_seed_on_a_copied_dds(self):
+        # #2590: Fund Organization's DDS was Financial Subversion's, byte for byte, under an accepted seed
+        saved = ip.ICONS
+        try:
+            ip.ICONS = {"technology": {
+                "picked": {"subject": "a lamp", "seed": 1},
+                "copy": {"subject": "a quill", "seed": 2},
+                "twin_a": {"subject": "a key", "seed": 3},
+                "twin_b": {"subject": "a key", "seed": 3},
+                "unreviewed": {"subject": "a bell", "seed": None},
+                "reuses": {"use": "gfx/interface/icons/x.dds"},
+            }}
+            d = tempfile.mkdtemp()
+            on_disk = set()
+            for key, data in (("picked", b"A"), ("copy", b"A"), ("twin_a", b"K"), ("twin_b", b"K"),
+                              ("unreviewed", b"K")):
+                path = ip.icon_path("technology", key)
+                Path(d, path).parent.mkdir(parents=True, exist_ok=True)
+                Path(d, path).write_bytes(data)
+                on_disk.add(path)
+            r = ip.check(d, on_disk=on_disk)
+        finally:
+            ip.ICONS = saved
+        # Both sides of a copy are named: the registry cannot say which was rendered. Same prompt and seed may
+        # match (one picture for five seabed basins); a match with an unreviewed entry's file still counts.
+        self.assertEqual(sorted(r["byte_copy"]), [("technology", "copy"), ("technology", "picked"),
+                                                  ("technology", "twin_a"), ("technology", "twin_b")])
 
     def test_check_knows_replace_or_create_definitions(self):
         saved = ip.ICONS
@@ -604,6 +634,40 @@ class BannerTests(unittest.TestCase):
         self.assertLess(abs(gw / gh - w / h), 0.1)
         self.assertEqual(ip.icon_path("mobilization_group", "training"),
                          "gfx/interface/illustrations/mobilization_options/training.dds")
+
+    @unittest.skipIf(icon_dds is None, "Pillow is not installed")
+    def test_the_paint_filter_flattens_texture_and_keeps_edges(self):
+        import icon_render
+        rng = np.random.default_rng(0)
+        a = np.zeros((40, 40, 3), dtype=np.uint8)
+        a[:, 20:] = 200                                                    # a hard edge down the middle
+        noisy = np.clip(a.astype(int) + rng.integers(-30, 31, a.shape), 0, 255).astype(np.uint8)
+        out = np.asarray(icon_render.kuwahara(Image.fromarray(noisy), 4)).astype(int)
+        self.assertEqual(out.shape, noisy.shape)
+        self.assertLess(out[5:35, 5:15].std(), noisy[5:35, 5:15].std() / 2)   # dabs of flat colour
+        self.assertLess(out[5:35, 5:18].mean(), 40)                        # the dark side stays dark
+        self.assertGreater(out[5:35, 22:35].mean(), 160)                   # up to the edge, not blurred over it
+        flat = Image.new("RGB", (12, 12), (90, 120, 30))
+        self.assertTrue((np.asarray(icon_render.kuwahara(flat, 3)) == (90, 120, 30)).all())
+
+    @unittest.skipIf(icon_dds is None, "Pillow is not installed")
+    def test_a_painted_banner_keeps_its_size(self):
+        import icon_render
+        spec = ip.CATEGORIES["je_group"]
+        self.assertEqual(spec["paint"], 4)
+        out = icon_render.compose_banner(Image.new("RGB", spec["gen_size"], (120, 80, 40)),
+                                         {"size": spec["size"], "paint": spec["paint"]})
+        self.assertEqual(out.size, spec["size"])
+
+    def test_the_journal_sections_shape(self):
+        spec = ip.CATEGORIES["je_group"]
+        (w, h), (gw, gh) = spec["size"], spec["gen_size"]
+        self.assertEqual((w, h), (1108, 200))               # 1.15's required illustration size
+        self.assertEqual((w % 4, h % 4), (0, 0))            # block compression
+        self.assertEqual((gw % 16, gh % 16), (0, 0))
+        self.assertLess(abs(gw / gh - w / h), 0.1)
+        self.assertEqual(ip.icon_path("je_group", "je_group_te_systems"),
+                         "gfx/interface/illustrations/journal/je_group_te_systems.dds")
 
     def test_a_pop_type_s_small_copy_sits_beside_its_icon(self):
         self.assertEqual(ip.small_path("pop_type", "spacers"), "gfx/interface/icons/pops_icons/spacers_15.dds")

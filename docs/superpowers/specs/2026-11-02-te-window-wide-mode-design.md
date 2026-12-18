@@ -228,7 +228,7 @@ The table is the 2026-11-02 proposal; § 7.1 gives the rules since
 | Strategic Reserve | overview, inventory | how | (two columns) |
 | Global Warming | overview, policies | emitters, transition | history, how |
 | Demographics | `te_demog_browser_sections`, unchanged | | |
-| Cultural Hegemony | overview, board | programmes, breakdown, models | history, how |
+| Cultural Hegemony | overview, board, breakdown | specialties, soft power, programmes | world events, models (pie and history in one section); the owner's split, 2026-12-18 |
 | United Nations | overview, Status, assembly | why, missions, programmes, mandates | obligations, dev fund, exposure, authority history, archive, how |
 | Nuclear Weapons | overview, programme and goal bar, crisis, strike, world crises | posture, forces, home, reputation | taboo, delivery, powers, how |
 | Covert Warfare | overview, operations | funding, networks, counterintel | known, how |

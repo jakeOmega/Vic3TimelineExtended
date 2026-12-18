@@ -130,7 +130,7 @@ types te_pa_ca_types
 				maximumsize = { 150 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				text = "[ScriptContainer.GetCustom('te_pa_ca_name')]"
 			}
 		}
@@ -275,7 +275,7 @@ types te_pa_ca_types
 			elide = right
 			align = left|nobaseline
 			using = te_pa_fontsize_row
-			default_format = "#title"
+			default_format = "#header"
 			text = "[ScriptContainer.GetCustom('te_pa_ca_name')]"
 		}
 		te_pa_rx_posture = {
@@ -595,11 +595,17 @@ types te_pa_ca_types
 	### wraps and the row grows to it, as the others' do.
 	type te_pa_ca_switch_row = button {
 		using = clean_button
-		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_ca_switch_tt"
+
+		### The actor whose page is open: the selection's frame, and the row
+		### stays as bright as the others (a click on it changes nothing).
+		icon = {
+			using = highlighted_square_selection
+			visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
+		}
 
 		container = {
 			resizeparent = yes
@@ -894,7 +900,7 @@ types te_pa_ca_types
 				maximumsize = { 440 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
-				default_format = "#title"
+				default_format = "#header"
 				text = "[ScriptContainer.GetCustom('te_pa_ca_name')]"
 			}
 			### A Regional Bloc's states on the Map Room's Regional Blocs map (te_map_widgets.gui).
@@ -935,7 +941,10 @@ types te_pa_ca_types
 				size = { 480 2 }
 			}
 		}
+		### A bloc's posture is on its buttons' row (te_pa_ca_page_rb_posture,
+		### next under this header), as the firm's is.
 		te_pa_line = {
+			visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' ) )]"
 			tooltip = "te_pa_ca_page_posture_tt"
 			text = "te_pa_ca_page_posture"
 		}
@@ -1178,8 +1187,10 @@ types te_pa_ca_types
 				flowcontainer = {
 					direction = horizontal
 					spacing = 6
+					ignoreinvisible = yes
 
 					te_rb_act_button = {
+						visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) )]"
 						datacontext = "[GetScriptedGui('te_crim_posture_favored_sgui')]"
 						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1188,7 +1199,18 @@ types te_pa_ca_types
 							text = "te_pa_posture_favored_btn"
 						}
 					}
+					te_pa_current_mark = {
+						blockoverride "mark_size" { size = { 156 28 } }
+						datacontext = "[GetScriptedGui('te_crim_posture_favored_sgui')]"
+						tooltip = "te_crim_posture_favored_btn_tt"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+						blockoverride "mark_text" {
+							max_width = 148
+							text = "te_pa_posture_favored_btn"
+						}
+					}
 					te_rb_act_button = {
+						visible = "[Not( And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) ) )]"
 						datacontext = "[GetScriptedGui('te_crim_posture_tolerated_sgui')]"
 						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
@@ -1197,12 +1219,33 @@ types te_pa_ca_types
 							text = "te_pa_posture_tolerated_btn"
 						}
 					}
+					te_pa_current_mark = {
+						blockoverride "mark_size" { size = { 156 28 } }
+						datacontext = "[GetScriptedGui('te_crim_posture_tolerated_sgui')]"
+						tooltip = "te_crim_posture_tolerated_btn_tt"
+						visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+						blockoverride "mark_text" {
+							max_width = 148
+							text = "te_pa_posture_tolerated_btn"
+						}
+					}
 					te_rb_act_button = {
+						visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) )]"
 						datacontext = "[GetScriptedGui('te_crim_posture_restrained_sgui')]"
 						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 						tooltip = "te_crim_posture_restrained_btn_tt"
 						blockoverride "action_text" {
+							text = "te_pa_posture_restrained_btn"
+						}
+					}
+					te_pa_current_mark = {
+						blockoverride "mark_size" { size = { 156 28 } }
+						datacontext = "[GetScriptedGui('te_crim_posture_restrained_sgui')]"
+						tooltip = "te_crim_posture_restrained_btn_tt"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+						blockoverride "mark_text" {
+							max_width = 148
 							text = "te_pa_posture_restrained_btn"
 						}
 					}
@@ -1597,14 +1640,31 @@ types te_pa_ca_types
 	### A Regional Bloc's Leverage and aim (its row the datacontext; slice c1): Leverage as a
 	### meter, its terms on its hover (te_pa_r_rb_lev_*, so they add up to the figure); its aim
 	### (custom loc te_rb_aim_name) and the pressure behind it; its cooperation (slice b's, with
-	### its Regional Administration).
+	### its Regional Administration). The owner (2026-12-17) asked for Leverage to open like a
+	### firm's Market Power: the drop-down at the heading's left shows its terms under the meter
+	### as Boldness's signed bars (te_pa_page_signed_row, -40 to +40), a row for each term the
+	### last quarter read while it is not 0, each row's hover the whole table. Closed by default,
+	### on a client-side flag (te_pa_ca_rb_lev_open) shared by every bloc's page.
 	type te_pa_ca_page_rb_lev = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 2
 
 		te_pa_heading = {
+			blockoverride "heading_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_ca_rb_lev_open')]"
+					tooltip = "te_pa_terms_expand_tt"
+					blockoverride "toggle_closed" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_ca_rb_lev_open') )]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[GetVariableSystem.Exists('te_pa_ca_rb_lev_open')]"
+					}
+				}
+			}
 			blockoverride "heading_text" {
+				position = { 28 0 }
 				text = "te_pa_ca_rb_lev_head"
 			}
 		}
@@ -1623,6 +1683,173 @@ types te_pa_ca_types
 			blockoverride "meter_values" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_rb_lev') )]"
 				max = 100
+			}
+		}
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('te_pa_ca_rb_lev_open')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_griev'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_griev"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_griev'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_griev'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_griev')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_drag'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_drag"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_drag'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_drag'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_drag')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_aim'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_aim"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_aim'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_aim'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_aim')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cau'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_cau"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cau'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cau'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cau')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_law'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_law"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_law'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_law'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_law')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cmp'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_cmp"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cmp'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cmp'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_cmp')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_fis'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_fis"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_fis'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_fis'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_fis')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_dir'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_dir"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_dir'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_dir'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_dir')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_pv'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_pv"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_pv'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_pv'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_pv')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_held'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ca_rb_lev_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_ca_rb_l_lev_held"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_held'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_lev_held'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_rb_lev_held')|+=0]"
+				}
 			}
 		}
 		te_pa_line = {
@@ -1694,70 +1921,113 @@ types te_pa_ca_types
 		}
 	}
 
-	### A Regional Bloc's posture (its row the datacontext; the polish brief of 2026-12-12 put it under the header): for
-	### the player's own country, Favor, Tolerate and Restrain (3 x 156 + 2 x 6 = 480; te_rb_sguis.txt).
+	### A Regional Bloc's posture (its row the datacontext; the polish brief of 2026-12-12 put it under the header): the
+	### posture in force (te_pa_posture_word, 192), 4, then for the player's own country Favor, Tolerate and Restrain,
+	### 92 each (284: the firm's row; te_rb_sguis.txt). It stands in the header's posture line's place for a bloc.
 	type te_pa_ca_page_rb_posture = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
 
 		widget = {
-			using = te_own_country_only
 			size = { 480 28 }
 
+			te_pa_posture_word = {
+				tooltip = "te_pa_ca_page_posture_tt"
+				blockoverride "posture_text" {
+					text = "te_pa_ca_page_posture"
+				}
+			}
 			flowcontainer = {
-				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				using = te_own_country_only
+				position = { 196 0 }
 				direction = horizontal
-				spacing = 6
 
-				button = {
-					using = default_button_action
-					size = { 156 28 }
-					datacontext = "[GetScriptedGui('te_rb_posture_favored_sgui')]"
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-					tooltip = "te_rb_posture_favored_btn_tt"
+				flowcontainer = {
+					visible = "[Not( GetMetaPlayer.IsObserver )]"
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
 
-					textbox = {
-						parentanchor = center
-						align = center|nobaseline
-						autoresize = yes
-						max_width = 148
-						using = te_pa_fontsize_row
-						text = "te_pa_posture_favored_btn"
+					button = {
+						visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) )]"
+						using = default_button_action
+						size = { 92 28 }
+						datacontext = "[GetScriptedGui('te_rb_posture_favored_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_rb_posture_favored_btn_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 84
+							using = te_pa_fontsize_row
+							text = "te_pa_posture_favored_btn"
+						}
 					}
-				}
-				button = {
-					using = default_button_action
-					size = { 156 28 }
-					datacontext = "[GetScriptedGui('te_rb_posture_tolerated_sgui')]"
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-					tooltip = "te_rb_posture_tolerated_btn_tt"
-
-					textbox = {
-						parentanchor = center
-						align = center|nobaseline
-						autoresize = yes
-						max_width = 148
-						using = te_pa_fontsize_row
-						text = "te_pa_posture_tolerated_btn"
+					te_pa_current_mark = {
+						datacontext = "[GetScriptedGui('te_rb_posture_favored_sgui')]"
+						tooltip = "te_rb_posture_favored_btn_tt"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_favored_btn"
+						}
 					}
-				}
-				button = {
-					using = default_button_action
-					size = { 156 28 }
-					datacontext = "[GetScriptedGui('te_rb_posture_restrained_sgui')]"
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-					tooltip = "te_rb_posture_restrained_btn_tt"
+					button = {
+						visible = "[Not( And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) ) )]"
+						using = default_button_action
+						size = { 92 28 }
+						datacontext = "[GetScriptedGui('te_rb_posture_tolerated_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_rb_posture_tolerated_btn_tt"
 
-					textbox = {
-						parentanchor = center
-						align = center|nobaseline
-						autoresize = yes
-						max_width = 148
-						using = te_pa_fontsize_row
-						text = "te_pa_posture_restrained_btn"
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 84
+							using = te_pa_fontsize_row
+							text = "te_pa_posture_tolerated_btn"
+						}
+					}
+					te_pa_current_mark = {
+						datacontext = "[GetScriptedGui('te_rb_posture_tolerated_sgui')]"
+						tooltip = "te_rb_posture_tolerated_btn_tt"
+						visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_tolerated_btn"
+						}
+					}
+					button = {
+						visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) )]"
+						using = default_button_action
+						size = { 92 28 }
+						datacontext = "[GetScriptedGui('te_rb_posture_restrained_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_rb_posture_restrained_btn_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 84
+							using = te_pa_fontsize_row
+							text = "te_pa_posture_restrained_btn"
+						}
+					}
+					te_pa_current_mark = {
+						datacontext = "[GetScriptedGui('te_rb_posture_restrained_sgui')]"
+						tooltip = "te_rb_posture_restrained_btn_tt"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+						blockoverride "mark_text" {
+							max_width = 84
+							text = "te_pa_posture_restrained_btn"
+						}
 					}
 				}
 			}

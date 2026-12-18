@@ -1000,15 +1000,21 @@ class TestCausesOfDeath(unittest.TestCase):
         self.assertEqual(ring.medicine, M.medicine_targets(inp))
         self.assertEqual(M.medicine_drift(None, inp), M.medicine_targets(inp))
 
-    def test_a_seed_ignores_drifted_medicine(self):
-        # the script's seed sets medicine at its targets before its rates (te_demog_medicine_at_target, then
-        # te_demog_prepare), so a seed given drifted values (a harness reading a save's te_dg_acc) seeds as the script
-        # does (review of Tasks 4-5, minor 4)
+    def test_a_seed_keeps_drifted_medicine(self):
+        # the script's seed sets medicine at its targets only where the state holds none (te_demog_medicine_at_target,
+        # then te_demog_prepare), so a reseed after the rule was off keeps the drifted values and seeds at their rates
+        # (#2282: a snap to the targets paid the toggle the whole drift at once)
         inp = M.Inputs(sol=12, literacy=0.3, mods=dict(self.MODS))
-        held = dataclasses.replace(inp, medicine={"access": 0.41, "infection": 0.01, "maternal": 0.0, "chronic": 0.0})
+        medicine = {"access": 0.41, "infection": 0.01, "maternal": 0.0, "chronic": 0.0}
+        held = dataclasses.replace(inp, medicine=medicine)
         a, b = M.seed(inp, 1836, 1e6), M.seed(held, 1836, 1e6)
-        self.assertEqual(b.medicine, M.medicine_targets(inp))
-        self.assertEqual((b.f, b.m, b.scale), (a.f, a.m, a.scale))
+        self.assertEqual(a.medicine, M.medicine_targets(inp))
+        self.assertEqual(b.medicine, medicine)
+        self.assertIsNot(b.medicine, medicine)
+        self.assertNotEqual(b.f, a.f)
+        at_target = dataclasses.replace(inp, medicine=M.medicine_targets(inp))
+        c = M.seed(at_target, 1836, 1e6)
+        self.assertEqual((c.f, c.m, c.scale), (a.f, a.m, a.scale))
 
     def test_medicine_moves_a_share_of_the_gap_each_step(self):
         inp0 = M.Inputs(sol=12, literacy=0.3)
@@ -1669,6 +1675,39 @@ class TestPublicHealth(unittest.TestCase):
         at_target = dataclasses.replace(inp, public_health=None)
         self.assertAlmostEqual(M.cause_factors(at_target)["infection"]["public"], 0.6)
         self.assertEqual(M.cause_factors(M.Inputs())["infection"]["public"], 1.0)
+
+
+class TestContraceptionDrift(unittest.TestCase):
+    """#2272: a new contraceptive method reaches families over decades, not in the year it is researched."""
+
+    INP = M.Inputs(sol=12, literacy=0.6, mods={P.CONTRACEPTION_TYPE: 0.35})
+
+    def test_it_arrives_slowly(self):
+        self.assertAlmostEqual(M.contraception_drift(0.0, self.INP), 0.35 * P.CONTRACEPTION_DRIFT)
+        self.assertEqual(M.contraception_drift(None, self.INP), 0.35)
+        x = 0.0
+        for _ in range(10):
+            x = M.contraception_drift(x, self.INP)
+        self.assertLess(x, 0.35 / 2, "under half the target after ten years")
+        self.assertEqual(M.contraception_drift(0.35 - P.MEDICINE_SNAP / 2, self.INP), 0.35)
+        # a state whose new owner lacks the technologies forgets them slowly
+        self.assertAlmostEqual(M.contraception_drift(0.35, M.Inputs()), 0.35 * (1 - P.CONTRACEPTION_DRIFT))
+
+    def test_the_means_and_the_erosion_read_the_held_figure(self):
+        held = dataclasses.replace(self.INP, contraception=0.0)
+        bare = dataclasses.replace(self.INP, mods={})
+        self.assertAlmostEqual(M.means(held), M.means(bare))
+        self.assertAlmostEqual(M.contraception_beyond(held), 0.0)
+        self.assertGreater(M.means(self.INP), M.means(held), "with none held, the target")
+        self.assertEqual(M.contraception(self.INP), 0.35)
+
+    def test_a_seed_holds_its_target_a_reseed_a_held_figure_and_a_step_drifts(self):
+        self.assertAlmostEqual(M.seed(self.INP, 1880, 1e6).contraception, 0.35)
+        self.assertAlmostEqual(M.seed(dataclasses.replace(self.INP, contraception=0.1), 1880, 1e6).contraception, 0.1)
+        ring = M.seed(dataclasses.replace(self.INP, mods={}), 1880, 1e6)
+        self.assertEqual(ring.contraception, 0.0)
+        M.step(ring, self.INP, 1881)
+        self.assertAlmostEqual(ring.contraception, 0.35 * P.CONTRACEPTION_DRIFT)
 
 
 if __name__ == "__main__":

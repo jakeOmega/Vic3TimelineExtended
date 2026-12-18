@@ -1,6 +1,6 @@
 """Tests for scripts/analysis/econ_save_series.py (the economy growth sim's save reader, issue #1034).
 
-The reader decodes 1.14.5 binary saves from token numbers worked out by hand. A
+The reader decodes 1.14.5 and 1.15 binary saves from token numbers worked out by hand. A
 wrong number doesn't crash anything: a field just stops resolving and reads as
 absent, or a fixed-point value reads as a float and comes out as garbage. These
 tests build the binary layout byte by byte and check the values come back out.
@@ -79,9 +79,9 @@ def _variable(name, value):
     return _obj([_kv(0x0384, _str(name)), _kv(0x00F0, [wrap])])
 
 
-def _ring(values, index, count, hours=60599496):
+def _ring(values, index, count, hours=60599496, rate=28):
     channel = _obj([_kv(0x06B5, _i32(hours)), _kv(0x020C, _i32(index)), _kv(0x06EE, [_fx(v) for v in values])])
-    return _kv(0x3F16, [_kv(0x3F14, _i32(28)), _kv(0x045A, _i32(count)), _kv(0x3F15, [_i32(0) + EQ + channel])])
+    return _kv(0x3F16, [_kv(0x3F14, _i32(rate)), _kv(0x045A, _i32(count)), _kv(0x3F15, [_i32(0) + EQ + channel])])
 
 
 def _element(state, speed=None, base=None):
@@ -94,7 +94,7 @@ def _element(state, speed=None, base=None):
 WORKFORCE = {"clerks": 300, "laborers": 500, "peasants": 1000}
 
 
-def _country_items(ring=((100, 110, 120), 3, 5214), states=(7, 8)):
+def _country_items(ring=((100, 110, 120), 3, 5214), states=(7, 8), rate=28):
     """pop_statistics, budget, a gdp ring, two queues, states and two variables."""
     prof = [_i32(15)] + [_i32(S.PROFESSIONS.index(n)) + EQ + _fx(v) for n, v in WORKFORCE.items()]
     pop_stats = _kv(0x330D, [
@@ -113,7 +113,7 @@ def _country_items(ring=((100, 110, 120), 3, 5214), states=(7, 8)):
     private = _kv(0x5721, [_kv(0x567F, [_element(7, 35, 30)])])
     variables = _kv(0x0555, [_kv(0x00F0, [_variable("prior_construction_scaling", 0.666),
                                           _variable("unrelated", 2.0)])])
-    return [budget, _ring([v * FX for v in values], index, count), variables, pop_stats,
+    return [budget, _ring([v * FX for v in values], index, count, rate=rate), variables, pop_stats,
             _kv(0x09CD, [_u32(s) for s in states]), gov, private]
 
 
@@ -143,10 +143,10 @@ def _tmp_binary_save(version="1.14.5", gamestate=b""):
     return _tmp_file(b"SAV0105" + b"0" * 16 + b"\n" + _zip({"gamestate": gamestate, "meta": meta}))
 
 
-def _tmp_sav0103(meta):
+def _tmp_sav0103(meta, gamestate=b""):
     """An autosave layout: the meta sits between the header and the zip, its length in header chars 15..23."""
     head = b"SAV0103" + b"0" * 8 + b"%08x" % len(meta) + b"\n"
-    return _tmp_file(head + meta + _zip({"gamestate": b""}))
+    return _tmp_file(head + meta + _zip({"gamestate": gamestate}))
 
 
 def _binary_meta(version):
@@ -169,6 +169,34 @@ class TestTokens(unittest.TestCase):
 
     def test_ring_exactly_full(self):
         self.assertEqual(S.unwrap_ring([1, 2, 3, 4], index=4, count=4), [1, 2, 3, 4])
+
+    def test_rebuilt_prefix(self):
+        """1.15 (#2361): at every load the player's weekly ring is rebuilt as a monthly history written four times
+        over, then real weekly samples follow."""
+        months = [m for month in (10, 20, 30, 40) for m in [month] * 4]
+        self.assertEqual(S.rebuilt_prefix(months + [41, 42, 43]), 16)
+        self.assertEqual(S.rebuilt_prefix(months), 16)
+        self.assertEqual(S.rebuilt_prefix(months[2:] + [41, 42]), 14)       # a wrapped ring cut the first run short
+        self.assertEqual(S.rebuilt_prefix(months[4:] + [41, 42]), 0)        # three runs, two changes: no proof
+        # A GDP that stood still is no history: 1.14.5 rings open with 12 to 16 equal weeks, and a
+        # one-province country's can hold hundreds (LAH 428 and SAF 884 in the owner's 1.14.5 saves).
+        self.assertEqual(S.rebuilt_prefix([7] * 12 + [8, 9, 10]), 0)
+        self.assertEqual(S.rebuilt_prefix([7] * 15 + [8, 9, 10]), 0)
+        self.assertEqual(S.rebuilt_prefix([7] * 428 + [8] * 8 + [9, 10]), 0)
+        self.assertEqual(S.rebuilt_prefix([7] * 8 + months[4:] + [41]), 20)   # two months alike, inside a history
+        self.assertEqual(S.rebuilt_prefix([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]), 0)  # a 1.14.5 ring
+        self.assertEqual(S.rebuilt_prefix([]), 0)
+        self.assertEqual(S.rebuilt_prefix([5, 5]), 0)
+
+    def test_rebuilt_history_in_record(self):
+        ring = [m for month in (10, 20, 30, 40) for m in [month] * 4] + [41, 42]
+        rec = S.country_record(_synthetic_country(ring=(ring, 18, 5214)), 0)
+        self.assertEqual((rec["gdp_rebuilt_samples"], rec["gdp"]), (16, 42.0))
+        monthly = S.country_record(_synthetic_country(ring=(ring, 18, 1216), rate=120), 0)
+        self.assertEqual(monthly["gdp_rebuilt_samples"], 0)    # only the player's weekly ring is rebuilt
+        self.assertEqual(S.country_record(_synthetic_country(), 0)["gdp_rebuilt_samples"], 0)
+        old = S.country_record(_synthetic_country(ring=(ring, 18, 5214)), 0, rebuilt_history=False)
+        self.assertEqual(old["gdp_rebuilt_samples"], 0)        # a 1.14.5 ring is never rebuilt, whatever it holds
 
     def test_country_record_fields(self):
         blob = _synthetic_country()   # pop_statistics, budget, a 3-sample gdp ring, two queues
@@ -205,6 +233,12 @@ class TestTokens(unittest.TestCase):
         self.assertEqual(rec["gdp_weekly"], [3.0, 4.0, 5.0, 6.0])
         self.assertEqual(rec["gdp"], 6.0)
 
+    def test_ring_rate_reported(self):
+        """1.15 (#2361): only the player's ring is weekly (28 ticks); every other country's is monthly (120)."""
+        self.assertEqual(S.country_record(_synthetic_country(), 0)["gdp_sample_ticks"], 28)
+        rec = S.country_record(_synthetic_country(ring=((5, 6, 7), 3, 1216), rate=120), 0)
+        self.assertEqual((rec["gdp_sample_ticks"], rec["gdp_weekly"], rec["gdp"]), (120, [5.0, 6.0, 7.0], 7.0))
+
     def test_partial_block_has_absent_sections(self):   # R8: a budget-only block
         rec = S.country_record(_block(4, [_kv(0x3171, [_kv(0x56C3, _fx(1))])]), 0)
         self.assertIsNone(rec["tag"])
@@ -239,6 +273,21 @@ class TestSupported(unittest.TestCase):
         p = _tmp_binary_save(version="1.14.5")
         S.check_supported(p)
         self.assertEqual(S.save_version(p), "1.14.5")
+
+    def test_1_15_passes(self):
+        """#2361: the token map was checked on 1.15.3 saves, so the 1.15 line is read."""
+        for version in ("1.15.3", "1.15.1", "1.15.0"):
+            S.check_supported(_tmp_binary_save(version=version))
+        p = _tmp_sav0103(_binary_meta("1.15.3"))            # an autosave: binary meta before the zip
+        self.assertEqual(S.save_version(p), "1.15.3")
+        S.check_supported(p)
+
+    def test_unvalidated_versions_refused(self):
+        """A later release line is refused until someone checks it, and 1.14 is 1.14.5 alone."""
+        for version in ("1.16.0", "1.150.1", "1.14.50", "1.14.6", "2.1.15."):
+            with self.assertRaises(S.UnsupportedSave, msg=version) as caught:
+                S.check_supported(_tmp_binary_save(version=version))
+            self.assertIn("validated on 1.14.5 and 1.15 only", str(caught.exception))
 
     def test_binary_meta_version_token(self):
         """Real binary meta has no ASCII `version`: the string sits under token 0x00ee."""
@@ -478,6 +527,35 @@ class TestExtract(unittest.TestCase):
         self.assertEqual(len(raws), 1)
         self.assertEqual(raws[0]["countries"]["4"]["population"], 3820)
 
+    def test_cli_reads_a_1_15_autosave(self):
+        """#2361: a 1.15.3 autosave (SAV0103, binary meta) is read, the player's weekly ring and another country's
+        monthly one each with its own rate."""
+        blob = (_synthetic_country(4, "FRA") + _synthetic_country(5, "A01", states=(25,), ring=((7, 8), 2, 1216),
+                                                                  rate=120))
+        save, out_path = _tmp_sav0103(_binary_meta("1.15.3"), gamestate=blob), Path(_TMP.name) / "raw_115.json"
+        rc, out = _run_cli([save], "--country-id", "4", "--country-id", "5", "--out", str(out_path))
+        self.assertEqual(rc, 0)
+        self.assertNotIn("skip", out)
+        raw = json.loads(out_path.read_text())[0]
+        self.assertEqual(raw["version"], "1.15.3")
+        ticks = {cid: rec["gdp_sample_ticks"] for cid, rec in raw["countries"].items()}
+        self.assertEqual(ticks, {"4": 28, "5": 120})
+        self.assertEqual(raw["countries"]["5"]["gdp_weekly"], [7.0, 8.0])
+        self.assertEqual(raw["world"]["gdp"], 128.0)
+
+    def test_rebuilt_history_by_version(self):
+        """Four runs of four at a ring's start are a rebuilt history on 1.15 and plain weeks on 1.14.5, where a
+        dozen countries' rings open that way."""
+        ring = [m for month in (10, 20, 30, 40) for m in [month] * 4] + [41, 42]
+        blob, found = _synthetic_country(ring=(ring, 18, 5214)), {}
+        for version in ("1.14.5", "1.15.3"):
+            out_path = Path(_TMP.name) / f"raw_rebuilt_{version}.json"
+            rc, out = _run_cli([_tmp_binary_save(version=version, gamestate=blob)], "--country-id", "4",
+                               "--out", str(out_path))
+            found[version] = (json.loads(out_path.read_text())[0]["countries"]["4"]["gdp_rebuilt_samples"],
+                              "stale monthly history" in out)
+        self.assertEqual(found, {"1.14.5": (0, False), "1.15.3": (16, True)})
+
     def test_cli_core_from_json_extract(self):
         good = _tmp_binary_save(gamestate=_blob_with_countries([4, 5]))
         first, second = Path(_TMP.name) / "core_a.json", Path(_TMP.name) / "core_b.json"
@@ -606,6 +684,42 @@ class TestDataset(unittest.TestCase):
         self.assertEqual(gdp["union"], gdp["FRA"])
         # Owner 1's four weeks, then owner 9's two (its ring is that short); the player's save is past the stop.
         self.assertEqual(gdp["GBR"]["1900"], round((1 + 1 + 1 + 1 + 5 + 5) / 6, 2))
+
+    def test_monthly_ring_spaced_by_its_rate(self):
+        """A 1.15 ring of a country the player doesn't play holds a sample a month (120 ticks = 30 days), so
+        three of them reach back two months, where three weekly ones reach back two weeks. A record without
+        the rate (an extract written before #2361) is weekly."""
+        hours = S.save_world_report.date_hours("1900.3.1")
+        weekly = {"gdp_weekly": [1.0, 2.0, 3.0]}
+        monthly = dict(weekly, gdp_sample_ticks=120)
+        self.assertEqual(S._ring_since(weekly, hours, hours - 8 * 24), [(1900, 2.0), (1900, 3.0)])
+        self.assertEqual(S._ring_since(dict(weekly, gdp_sample_ticks=28), hours, hours - 8 * 24),
+                         [(1900, 2.0), (1900, 3.0)])
+        self.assertEqual(S._ring_since(monthly, hours, hours - 8 * 24), [(1900, 3.0)])
+        self.assertEqual(S._ring_since(monthly, hours, hours - 31 * 24), [(1900, 2.0), (1900, 3.0)])
+        self.assertEqual([y for y, _ in S._ring_since(monthly, hours, None)], [1899, 1900, 1900])
+
+    def test_rebuilt_history_left_out(self):
+        """The player's 1.15 ring: a stale monthly history four times over, which no date fits, then this
+        session's weeks. Only those are placed."""
+        hours = S.save_world_report.date_hours("1900.3.1")
+        rec = {"gdp_weekly": [9.0] * 4 + [8.0] * 4 + [7.0] * 4 + [1.0, 2.0], "gdp_sample_ticks": 28,
+               "gdp_rebuilt_samples": 12}
+        self.assertEqual(S._ring_since(rec, hours, None), [(1900, 1.0), (1900, 2.0)])
+
+    def test_rebuilt_history_warned_of(self):
+        ring = [m for month in (10, 20, 30, 40) for m in [month] * 4] + [41, 42]
+        out = S.extract_from_blob(_synthetic_country(ring=(ring, 18, 5214)), "1900.1.1", country_ids=[4])
+        self.assertEqual([w for w in out["warnings"] if "GDP samples" in w],
+                         ["country 4 (FRA): the oldest 16 of its 18 GDP samples are a stale monthly history "
+                          "rebuilt at load (1.15); gdp_yearly leaves them out"])
+        plain = S.extract_from_blob(_synthetic_country(), "1900.1.1", country_ids=[4])
+        self.assertEqual([w for w in plain["warnings"] if "GDP samples" in w], [])
+
+    def test_monthly_owner_ring_in_the_dataset(self):
+        """GBR's second owner keeps a monthly ring: of its two samples only the newest falls after the first save."""
+        self.saves[1]["countries"]["9"]["gdp_sample_ticks"] = 120
+        self.assertEqual(self.build()["gdp_yearly"]["GBR"]["1900"], round((1 + 1 + 1 + 1 + 5) / 5, 2))
 
     def test_missing_owner_record_refused(self):
         del self.saves[0]["countries"]["1"]

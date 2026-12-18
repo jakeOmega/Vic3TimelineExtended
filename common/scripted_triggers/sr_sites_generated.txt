@@ -9975,6 +9975,210 @@ sr_aut_scope_site_chartered = {
 	}
 }
 
+# ===== World groups (#2061, colony sets) =====
+# Country scope: THIS country holds every world of the set (COLONY_SETS).
+# the Moon
+sr_holds_set_moon = {
+	global_var:sr_site_holder_shackleton ?= this
+	global_var:sr_site_holder_peary ?= this
+	global_var:sr_site_holder_tranquility ?= this
+	global_var:sr_site_holder_marius_hills ?= this
+	global_var:sr_site_holder_daedalus ?= this
+	global_var:sr_site_holder_imbrium ?= this
+}
+# Mars
+sr_holds_set_mars = {
+	global_var:sr_site_holder_valles_marineris ?= this
+	global_var:sr_site_holder_olympus_mons ?= this
+	global_var:sr_site_holder_hellas_planitia ?= this
+	global_var:sr_site_holder_utopia_planitia ?= this
+	global_var:sr_site_holder_arcadia_planitia ?= this
+}
+# the Asteroid Belt
+sr_holds_set_belt = {
+	global_var:sr_site_holder_ceres ?= this
+	global_var:sr_site_holder_vesta ?= this
+	global_var:sr_site_holder_psyche ?= this
+	global_var:sr_site_holder_pallas ?= this
+	global_var:sr_site_holder_hygiea ?= this
+}
+# the moons of Jupiter
+sr_holds_set_jupiter = {
+	global_var:sr_site_holder_io ?= this
+	global_var:sr_site_holder_europa ?= this
+	global_var:sr_site_holder_ganymede ?= this
+	global_var:sr_site_holder_callisto ?= this
+	global_var:sr_site_holder_himalia ?= this
+	global_var:sr_site_holder_amalthea ?= this
+}
+# the moons of Saturn
+sr_holds_set_saturn = {
+	global_var:sr_site_holder_titan ?= this
+	global_var:sr_site_holder_enceladus ?= this
+	global_var:sr_site_holder_rhea ?= this
+	global_var:sr_site_holder_mimas ?= this
+	global_var:sr_site_holder_iapetus ?= this
+}
+# the moons of Uranus
+sr_holds_set_uranus = {
+	global_var:sr_site_holder_titania ?= this
+	global_var:sr_site_holder_oberon ?= this
+	global_var:sr_site_holder_miranda ?= this
+	global_var:sr_site_holder_ariel ?= this
+}
+# the moons of Neptune
+sr_holds_set_neptune = {
+	global_var:sr_site_holder_triton ?= this
+	global_var:sr_site_holder_proteus ?= this
+}
+# the Kuiper Belt
+sr_holds_set_kuiper = {
+	global_var:sr_site_holder_pluto ?= this
+	global_var:sr_site_holder_eris ?= this
+	global_var:sr_site_holder_makemake ?= this
+	global_var:sr_site_holder_haumea ?= this
+	global_var:sr_site_holder_sedna ?= this
+}
+# the whole solar system
+sr_holds_set_system = {
+	global_var:sr_site_holder_valles_marineris ?= this
+	global_var:sr_site_holder_olympus_mons ?= this
+	global_var:sr_site_holder_hellas_planitia ?= this
+	global_var:sr_site_holder_utopia_planitia ?= this
+	global_var:sr_site_holder_arcadia_planitia ?= this
+	global_var:sr_site_holder_ceres ?= this
+	global_var:sr_site_holder_vesta ?= this
+	global_var:sr_site_holder_psyche ?= this
+	global_var:sr_site_holder_pallas ?= this
+	global_var:sr_site_holder_hygiea ?= this
+	global_var:sr_site_holder_io ?= this
+	global_var:sr_site_holder_europa ?= this
+	global_var:sr_site_holder_ganymede ?= this
+	global_var:sr_site_holder_callisto ?= this
+	global_var:sr_site_holder_himalia ?= this
+	global_var:sr_site_holder_amalthea ?= this
+	global_var:sr_site_holder_venus ?= this
+	global_var:sr_site_holder_mercury ?= this
+	global_var:sr_site_holder_titan ?= this
+	global_var:sr_site_holder_enceladus ?= this
+	global_var:sr_site_holder_rhea ?= this
+	global_var:sr_site_holder_mimas ?= this
+	global_var:sr_site_holder_iapetus ?= this
+	global_var:sr_site_holder_titania ?= this
+	global_var:sr_site_holder_oberon ?= this
+	global_var:sr_site_holder_miranda ?= this
+	global_var:sr_site_holder_ariel ?= this
+	global_var:sr_site_holder_triton ?= this
+	global_var:sr_site_holder_proteus ?= this
+	global_var:sr_site_holder_pluto ?= this
+	global_var:sr_site_holder_eris ?= this
+	global_var:sr_site_holder_makemake ?= this
+	global_var:sr_site_holder_haumea ?= this
+	global_var:sr_site_holder_sedna ?= this
+	global_var:sr_site_holder_shackleton ?= this
+	global_var:sr_site_holder_peary ?= this
+	global_var:sr_site_holder_tranquility ?= this
+	global_var:sr_site_holder_marius_hills ?= this
+	global_var:sr_site_holder_daedalus ?= this
+	global_var:sr_site_holder_imbrium ?= this
+}
+# Country scope: THIS country supplies a free colony on the world's other
+# sites (a confederation's member besides KEY: _confed_spill).
+sr_confed_supplies_other_shackleton = {
+	OR = {
+		AND = { has_variable = sr_free_supply_peary has_global_variable = sr_site_free_peary }
+		AND = { has_variable = sr_free_supply_tranquility has_global_variable = sr_site_free_tranquility }
+		AND = { has_variable = sr_free_supply_marius_hills has_global_variable = sr_site_free_marius_hills }
+		AND = { has_variable = sr_free_supply_daedalus has_global_variable = sr_site_free_daedalus }
+		AND = { has_variable = sr_free_supply_imbrium has_global_variable = sr_site_free_imbrium }
+	}
+}
+sr_confed_supplies_other_peary = {
+	OR = {
+		AND = { has_variable = sr_free_supply_shackleton has_global_variable = sr_site_free_shackleton }
+		AND = { has_variable = sr_free_supply_tranquility has_global_variable = sr_site_free_tranquility }
+		AND = { has_variable = sr_free_supply_marius_hills has_global_variable = sr_site_free_marius_hills }
+		AND = { has_variable = sr_free_supply_daedalus has_global_variable = sr_site_free_daedalus }
+		AND = { has_variable = sr_free_supply_imbrium has_global_variable = sr_site_free_imbrium }
+	}
+}
+sr_confed_supplies_other_tranquility = {
+	OR = {
+		AND = { has_variable = sr_free_supply_shackleton has_global_variable = sr_site_free_shackleton }
+		AND = { has_variable = sr_free_supply_peary has_global_variable = sr_site_free_peary }
+		AND = { has_variable = sr_free_supply_marius_hills has_global_variable = sr_site_free_marius_hills }
+		AND = { has_variable = sr_free_supply_daedalus has_global_variable = sr_site_free_daedalus }
+		AND = { has_variable = sr_free_supply_imbrium has_global_variable = sr_site_free_imbrium }
+	}
+}
+sr_confed_supplies_other_marius_hills = {
+	OR = {
+		AND = { has_variable = sr_free_supply_shackleton has_global_variable = sr_site_free_shackleton }
+		AND = { has_variable = sr_free_supply_peary has_global_variable = sr_site_free_peary }
+		AND = { has_variable = sr_free_supply_tranquility has_global_variable = sr_site_free_tranquility }
+		AND = { has_variable = sr_free_supply_daedalus has_global_variable = sr_site_free_daedalus }
+		AND = { has_variable = sr_free_supply_imbrium has_global_variable = sr_site_free_imbrium }
+	}
+}
+sr_confed_supplies_other_daedalus = {
+	OR = {
+		AND = { has_variable = sr_free_supply_shackleton has_global_variable = sr_site_free_shackleton }
+		AND = { has_variable = sr_free_supply_peary has_global_variable = sr_site_free_peary }
+		AND = { has_variable = sr_free_supply_tranquility has_global_variable = sr_site_free_tranquility }
+		AND = { has_variable = sr_free_supply_marius_hills has_global_variable = sr_site_free_marius_hills }
+		AND = { has_variable = sr_free_supply_imbrium has_global_variable = sr_site_free_imbrium }
+	}
+}
+sr_confed_supplies_other_imbrium = {
+	OR = {
+		AND = { has_variable = sr_free_supply_shackleton has_global_variable = sr_site_free_shackleton }
+		AND = { has_variable = sr_free_supply_peary has_global_variable = sr_site_free_peary }
+		AND = { has_variable = sr_free_supply_tranquility has_global_variable = sr_site_free_tranquility }
+		AND = { has_variable = sr_free_supply_marius_hills has_global_variable = sr_site_free_marius_hills }
+		AND = { has_variable = sr_free_supply_daedalus has_global_variable = sr_site_free_daedalus }
+	}
+}
+sr_confed_supplies_other_valles_marineris = {
+	OR = {
+		AND = { has_variable = sr_free_supply_olympus_mons has_global_variable = sr_site_free_olympus_mons }
+		AND = { has_variable = sr_free_supply_hellas_planitia has_global_variable = sr_site_free_hellas_planitia }
+		AND = { has_variable = sr_free_supply_utopia_planitia has_global_variable = sr_site_free_utopia_planitia }
+		AND = { has_variable = sr_free_supply_arcadia_planitia has_global_variable = sr_site_free_arcadia_planitia }
+	}
+}
+sr_confed_supplies_other_olympus_mons = {
+	OR = {
+		AND = { has_variable = sr_free_supply_valles_marineris has_global_variable = sr_site_free_valles_marineris }
+		AND = { has_variable = sr_free_supply_hellas_planitia has_global_variable = sr_site_free_hellas_planitia }
+		AND = { has_variable = sr_free_supply_utopia_planitia has_global_variable = sr_site_free_utopia_planitia }
+		AND = { has_variable = sr_free_supply_arcadia_planitia has_global_variable = sr_site_free_arcadia_planitia }
+	}
+}
+sr_confed_supplies_other_hellas_planitia = {
+	OR = {
+		AND = { has_variable = sr_free_supply_valles_marineris has_global_variable = sr_site_free_valles_marineris }
+		AND = { has_variable = sr_free_supply_olympus_mons has_global_variable = sr_site_free_olympus_mons }
+		AND = { has_variable = sr_free_supply_utopia_planitia has_global_variable = sr_site_free_utopia_planitia }
+		AND = { has_variable = sr_free_supply_arcadia_planitia has_global_variable = sr_site_free_arcadia_planitia }
+	}
+}
+sr_confed_supplies_other_utopia_planitia = {
+	OR = {
+		AND = { has_variable = sr_free_supply_valles_marineris has_global_variable = sr_site_free_valles_marineris }
+		AND = { has_variable = sr_free_supply_olympus_mons has_global_variable = sr_site_free_olympus_mons }
+		AND = { has_variable = sr_free_supply_hellas_planitia has_global_variable = sr_site_free_hellas_planitia }
+		AND = { has_variable = sr_free_supply_arcadia_planitia has_global_variable = sr_site_free_arcadia_planitia }
+	}
+}
+sr_confed_supplies_other_arcadia_planitia = {
+	OR = {
+		AND = { has_variable = sr_free_supply_valles_marineris has_global_variable = sr_site_free_valles_marineris }
+		AND = { has_variable = sr_free_supply_olympus_mons has_global_variable = sr_site_free_olympus_mons }
+		AND = { has_variable = sr_free_supply_hellas_planitia has_global_variable = sr_site_free_hellas_planitia }
+		AND = { has_variable = sr_free_supply_utopia_planitia has_global_variable = sr_site_free_utopia_planitia }
+	}
+}
+
 # ===== The room buildings' build gates (#1951; ROOM_BUILDINGS) =====
 
 # Country scope. One more Extraplanetary Base level, counting those queued, fits in the

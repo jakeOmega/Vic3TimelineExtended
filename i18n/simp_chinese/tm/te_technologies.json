@@ -1467,6 +1467,14 @@
   "en": "State-issued digital identity becomes the substrate for voting, banking, healthcare, and movement. Privacy collapses into a binary: state-trusted or state-suspect.",
   "zh": "国家签发的数字身份成为投票、银行、医疗和出行的基础。隐私坍缩成非此即彼：要么受国家信任，要么受国家怀疑。"
  },
+ "universal_translation": {
+  "en": "Universal Translation",
+  "zh": "通用翻译"
+ },
+ "universal_translation_desc": {
+  "en": "Real-time translation in every earpiece and on every screen, cheap enough that the language a person was raised in no longer decides whom they can work, study or argue with. A farmer in Anatolia reads the Basque press, and a nurse from Kerala takes a shift in Tamil Nadu without learning a word of Tamil. Peoples kept apart for centuries by grammar can now meet as neighbors.",
+  "zh": "每个耳机和每块屏幕中都有实时翻译，成本低廉，以至于一个人从小说的语言不再决定他能与谁共事、求学或争论。安纳托利亚的农夫读着巴斯克语的报纸，喀拉拉邦的护士在泰米尔纳德邦轮班，却不必学会一个泰米尔语单词。被语法隔绝了几个世纪的民族，如今可以像邻居一样相会。"
+ },
  "unmanned_aerial_vehicles": {
   "en": "Unmanned Aerial Vehicles",
   "zh": "无人机"

@@ -318,6 +318,7 @@ te_pa_org_pt_suspend = {
 # two years (te_pa_org_pl_month). Recognition: Recognize (§ 10.5), its own line, costs and Favor. Terms: accepted terms
 # (§ 10.5), with its Demand pledged and its recognition where the offer can give them.
 te_pa_org_pt_grant = {
+	hidden_effect = { te_pa_org_nn_clear = yes }
 	if = {
 		limit = { var:te_pa_org_pt_ask ?= 1 }
 		custom_tooltip = {
@@ -350,13 +351,36 @@ te_pa_org_pt_grant = {
 	hidden_effect = { te_pa_org_pt_answered = { VERB = 397 } }
 }
 
-# Stood aside: nothing changes, and it petitions again in five years at the earliest.
+# Not Now (the owner, 2026-12-17): nothing is settled, and it may petition again in two years. Its Demand put off again
+# costs more each time, the same law whoever asks (te_pa_gen_od_not_now); recognition or terms put off again cost it
+# (te_pa_nn_actor).
 te_pa_org_pt_stand = {
+	if = {
+		limit = {
+			var:te_pa_org_pt_ask ?= 1
+			has_variable = te_pa_org_pt_law
+		}
+		te_pa_no_mark_asker = yes
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_no_od value = scope:te_pa_no_asker_sc.var:te_pa_org_pt_law }
+			te_pa_gen_od_not_now = { VAR = te_pa_no_od }
+			hidden_effect = { te_pa_drop = { VAR = te_pa_no_od } }
+		}
+		hidden_effect = { te_pa_no_unmark_asker = yes }
+	}
+	else_if = {
+		limit = { var:te_pa_org_pt_ask ?= 2 }
+		te_pa_nn_actor = { KIND = org_recog }
+	}
+	else_if = {
+		limit = { var:te_pa_org_pt_ask ?= 3 }
+		te_pa_nn_actor = { KIND = org_terms }
+	}
 	custom_tooltip = {
 		text = te_pa_org_pt_stand_tt
-		set_variable = { name = te_pa_org_pt_again value = te_pa_org_pt_again_end }
+		set_variable = { name = te_pa_org_pt_again value = te_pa_org_pt_not_now_end }
 	}
-	# Guaranteed Representation (2026-12-09) halves the wait (te_pa_org_pt_again_end)
+	# Guaranteed Representation (2026-12-09) halves the wait (te_pa_org_pt_not_now_end)
 	if = {
 		limit = { has_variable = te_pa_pv_rsv }
 		custom_tooltip = te_pa_pv_rsv_wait_tt
@@ -364,9 +388,24 @@ te_pa_org_pt_stand = {
 	hidden_effect = { te_pa_org_pt_answered = { VERB = 398 } }
 }
 
-# Refused: the frame's Grievance +1, Connections -10 and Favor -10; the Demand refused at Militant is an ultimatum
-# ignored (outrage +5), Terms refused outrage +10; five years before it petitions again.
+# No: the frame's Grievance +1, Connections -10 and Favor -10; the Demand refused at Militant is an ultimatum ignored
+# (outrage +5), Terms refused outrage +10. A Demand refused is off the table for twenty years for every actor, and its
+# other backers and opponents feel it (te_pa_gen_od_no, the owner, 2026-12-17). Twenty years before it petitions again.
 te_pa_org_pt_refuse = {
+	hidden_effect = { te_pa_org_nn_clear = yes }
+	if = {
+		limit = {
+			var:te_pa_org_pt_ask ?= 1
+			has_variable = te_pa_org_pt_law
+		}
+		te_pa_no_mark_asker = yes
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_no_od value = scope:te_pa_no_asker_sc.var:te_pa_org_pt_law }
+			te_pa_gen_od_no = { VAR = te_pa_no_od }
+			hidden_effect = { te_pa_drop = { VAR = te_pa_no_od } }
+		}
+		hidden_effect = { te_pa_no_unmark_asker = yes }
+	}
 	custom_tooltip = {
 		text = te_pa_org_pt_griev_tt
 		if = {
@@ -401,10 +440,10 @@ te_pa_org_pt_refuse = {
 		}
 	}
 	custom_tooltip = {
-		text = te_pa_org_pt_again_tt
-		set_variable = { name = te_pa_org_pt_again value = te_pa_org_pt_again_end }
+		text = te_pa_org_pt_no_again_tt
+		set_variable = { name = te_pa_org_pt_again value = te_pa_org_pt_no_end }
 	}
-	# Guaranteed Representation (2026-12-09) halves the wait (te_pa_org_pt_again_end)
+	# Guaranteed Representation (2026-12-09) halves the wait (te_pa_org_pt_no_end)
 	if = {
 		limit = { has_variable = te_pa_pv_rsv }
 		custom_tooltip = te_pa_pv_rsv_wait_tt
@@ -479,6 +518,12 @@ te_pa_org_pt_ai_answer = {
 	else_if = {
 		limit = { local_var:te_pa_org_ai_lean <= te_pa_ai_refuse_line }
 		te_pa_org_pt_ai_why = { SHAPE = -1 }
+		te_pa_org_pt_refuse = yes
+	}
+	# Not Now and No (the owner, 2026-12-17): put off twice already, it says No (te_pa_org_pt_ai_tired; reason 26).
+	else_if = {
+		limit = { te_pa_org_pt_ai_tired = yes }
+		set_local_variable = { name = te_pa_org_pt_why value = 26 }
 		te_pa_org_pt_refuse = yes
 	}
 	else = {
@@ -1073,3 +1118,8 @@ te_pa_ofv_cm_secret_tt = {
 	}
 }
 
+# Political movement scope, an organization. A Grant or a No forgets its put-offs of recognition and terms.
+te_pa_org_nn_clear = {
+	te_pa_nn_actor_clear = { KIND = org_recog }
+	te_pa_nn_actor_clear = { KIND = org_terms }
+}

@@ -32,7 +32,6 @@ LOC_DIR = ROOT / "localization/english"
 # programme -> (its modifier, its country variable, the op its end tooltip is named for)
 PROGRAMMES = {
     "world_exposition": ("ch_world_exposition", "ch_world_exposition_on", "outreach"),
-    "cultural_institutes": ("ch_cultural_institutes_program", "ch_cultural_institutes_on", "institutes"),
     "global_media_campaign": ("ch_global_media_campaign", "ch_global_media_campaign_on", "media"),
     "cultural_protectionism": ("ch_cultural_protectionism_program", "ch_cultural_protectionism_on", "protectionism"),
 }
@@ -50,6 +49,12 @@ KEYS = {
     "ch_sponsor_orgs_cost": ("ch_active_sponsor_orgs", "ch_program_funding_cost_mult"),
 }
 KEYS.update({modifier: (f"ch_active_{prog}", "1") for prog, (modifier, _, _) in PROGRAMMES.items()})
+# The eighteen specialties, each at its fit (ch_sp_<k>_fit_value): test_cultural_hegemony_specialties.py.
+SPECIALTIES = ("art", "language", "cuisine", "tourism", "faith", "science", "finance", "commerce", "fashion", "industry",
+               "martial", "ideology", "prosperity", "sport", "cinema", "music", "digital", "space")
+KEYS.update({f"ch_sp_{k}_modifier": None for k in SPECIALTIES})
+# Cultural Institutes abroad, once for each standing (test_cultural_hegemony_soft_power.py).
+KEYS["ch_institutes_standing"] = None
 
 WRAPPERS = ("ch_program_funding_level_value_for_je", "ch_program_funding_cost_mult_for_je",
             "ch_program_funding_total_cost_mult_for_je")
@@ -99,7 +104,7 @@ def _pulse():
 
 
 class DeclarationTests(unittest.TestCase):
-    def test_the_entry_declares_exactly_the_ten_once_each(self):
+    def test_the_entry_declares_exactly_these_once_each(self):
         declared = _declarations()
         self.assertEqual(set(declared), set(KEYS))
         for modifier, values in declared.items():
@@ -113,8 +118,10 @@ class DeclarationTests(unittest.TestCase):
                 value = _declarations()[modifier][0]
                 self.assertIsNone(value.value, "an inline value block")
                 if spec is None:
-                    self.assertEqual([(c.key, c.value) for c in value.children],
-                                     [("value", "cultural_hegemony_modifier_mult")])
+                    named = (modifier.replace("_modifier", "_fit_value") if modifier.startswith("ch_sp_")
+                             else "ch_institute_count_value" if modifier == "ch_institutes_standing"
+                             else "cultural_hegemony_modifier_mult")
+                    self.assertEqual([(c.key, c.value) for c in value.children], [("value", named)])
                     continue
                 gate, add = spec
                 self.assertEqual([(c.key, c.value) for c in value.children if c.key != "if"], [("value", "0")])
@@ -180,7 +187,7 @@ class ProgrammeVariableTests(unittest.TestCase):
                 self.assertEqual(self.REMOVE.findall(off), [variable])
                 self.assertEqual(self.SET.findall(off), [])
 
-    def test_losing_the_ministry_ends_all_five(self):
+    def test_losing_the_ministry_ends_all_four(self):
         pulse = _pulse()
         strip = pulse[pulse.index("limit = { NOT = { has_law = law_type:law_ministry_of_culture } }"):]
         strip = strip[: strip.index("\n\t\t\t}\n")]
@@ -260,7 +267,7 @@ class ReaderTests(unittest.TestCase):
         EVENTS: 8,   # cultural_hegemony .2 .4 .6 .7 .14 .15 .16 .18
         BUTTONS: 3,
         SGUIS: 1,
-        EFFECTS: 1,  # ch_refresh_baseline_model_pressure
+        EFFECTS: 2,  # the census's pressure pass: the world leader's branch and a benchmark power's
         ROOT / "events/social_tensions_events.txt": 1,
         ROOT / "events/un_events.txt": 2,
         ROOT / "common/script_values/un_dossier_values.txt": 1,
@@ -314,10 +321,10 @@ class LateCostTests(unittest.TestCase):
     """A programme's influence use reaches the country a few days after it starts (the entry declares it), so
     the influence gates count what was started in the last week (review of PR 3, #1404)."""
 
-    def test_both_influence_programmes_book_their_cost(self):
+    def test_the_influence_programme_books_its_cost(self):
+        # Global Media Campaign is the one left: the world-wide Cultural Institutes went on 2026-12-18.
         effects = _text(EFFECTS)
-        for prog, cost in (("cultural_institutes", "ch_cultural_institutes_influence_cost"),
-                           ("global_media_campaign", "ch_global_media_influence_cost")):
+        for prog, cost in (("global_media_campaign", "ch_global_media_influence_cost"),):
             with self.subTest(programme=prog):
                 block = _top_level_block(effects, f"ch_effect_{prog} = {{")
                 self.assertIn(f"value = {{ value = var:ch_influence_pending add = {cost} }}", block)

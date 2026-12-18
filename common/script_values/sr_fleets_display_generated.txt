@@ -188,6 +188,12 @@ sr_disp_fl_1_pursue = {
 	value = 0
 	if = { limit = { sr_fl_1_pursuing = yes } value = 1 }
 }
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_1_slow = {
+	value = 0
+	if = { limit = { sr_fl_1_all_rapid = yes sr_fl_1_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_1_all_rapid = yes } value = 2 }
+}
 sr_disp_fl_1_fire_fleets = {
 	value = sr_fl_1_fire_fleets
 	multiply = sr_fleet_quality
@@ -363,6 +369,12 @@ sr_disp_fl_2_stance = { value = sr_fl_2_stance_value }
 sr_disp_fl_2_pursue = {
 	value = 0
 	if = { limit = { sr_fl_2_pursuing = yes } value = 1 }
+}
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_2_slow = {
+	value = 0
+	if = { limit = { sr_fl_2_all_rapid = yes sr_fl_2_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_2_all_rapid = yes } value = 2 }
 }
 sr_disp_fl_2_fire_fleets = {
 	value = sr_fl_2_fire_fleets
@@ -540,6 +552,12 @@ sr_disp_fl_3_pursue = {
 	value = 0
 	if = { limit = { sr_fl_3_pursuing = yes } value = 1 }
 }
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_3_slow = {
+	value = 0
+	if = { limit = { sr_fl_3_all_rapid = yes sr_fl_3_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_3_all_rapid = yes } value = 2 }
+}
 sr_disp_fl_3_fire_fleets = {
 	value = sr_fl_3_fire_fleets
 	multiply = sr_fleet_quality
@@ -715,6 +733,12 @@ sr_disp_fl_4_stance = { value = sr_fl_4_stance_value }
 sr_disp_fl_4_pursue = {
 	value = 0
 	if = { limit = { sr_fl_4_pursuing = yes } value = 1 }
+}
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_4_slow = {
+	value = 0
+	if = { limit = { sr_fl_4_all_rapid = yes sr_fl_4_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_4_all_rapid = yes } value = 2 }
 }
 sr_disp_fl_4_fire_fleets = {
 	value = sr_fl_4_fire_fleets
@@ -892,6 +916,12 @@ sr_disp_fl_5_pursue = {
 	value = 0
 	if = { limit = { sr_fl_5_pursuing = yes } value = 1 }
 }
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_5_slow = {
+	value = 0
+	if = { limit = { sr_fl_5_all_rapid = yes sr_fl_5_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_5_all_rapid = yes } value = 2 }
+}
 sr_disp_fl_5_fire_fleets = {
 	value = sr_fl_5_fire_fleets
 	multiply = sr_fleet_quality
@@ -1067,6 +1097,12 @@ sr_disp_fl_6_stance = { value = sr_fl_6_stance_value }
 sr_disp_fl_6_pursue = {
 	value = 0
 	if = { limit = { sr_fl_6_pursuing = yes } value = 1 }
+}
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_6_slow = {
+	value = 0
+	if = { limit = { sr_fl_6_all_rapid = yes sr_fl_6_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_6_all_rapid = yes } value = 2 }
 }
 sr_disp_fl_6_fire_fleets = {
 	value = sr_fl_6_fire_fleets
@@ -1244,6 +1280,12 @@ sr_disp_fl_7_pursue = {
 	value = 0
 	if = { limit = { sr_fl_7_pursuing = yes } value = 1 }
 }
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_7_slow = {
+	value = 0
+	if = { limit = { sr_fl_7_all_rapid = yes sr_fl_7_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_7_all_rapid = yes } value = 2 }
+}
 sr_disp_fl_7_fire_fleets = {
 	value = sr_fl_7_fire_fleets
 	multiply = sr_fleet_quality
@@ -1420,6 +1462,12 @@ sr_disp_fl_8_pursue = {
 	value = 0
 	if = { limit = { sr_fl_8_pursuing = yes } value = 1 }
 }
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_8_slow = {
+	value = 0
+	if = { limit = { sr_fl_8_all_rapid = yes sr_fl_8_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_8_all_rapid = yes } value = 2 }
+}
 sr_disp_fl_8_fire_fleets = {
 	value = sr_fl_8_fire_fleets
 	multiply = sr_fleet_quality
@@ -1595,6 +1643,12 @@ sr_disp_fl_9_stance = { value = sr_fl_9_stance_value }
 sr_disp_fl_9_pursue = {
 	value = 0
 	if = { limit = { sr_fl_9_pursuing = yes } value = 1 }
+}
+# Leg Out (#2419): 0 hidden (not rapid response alone), 1 Fast, 2 Ordinary.
+sr_disp_fl_9_slow = {
+	value = 0
+	if = { limit = { sr_fl_9_all_rapid = yes sr_fl_9_flies_fast = yes } value = 1 }
+	else_if = { limit = { sr_fl_9_all_rapid = yes } value = 2 }
 }
 sr_disp_fl_9_fire_fleets = {
 	value = sr_fl_9_fire_fleets
