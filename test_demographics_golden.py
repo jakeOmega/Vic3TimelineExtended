@@ -122,7 +122,13 @@ The young adults' causes (#2281, 2026-12-17) change all five census and model ca
 at 5 (YOUNG_ADULTS_DIGESTS). The farm cases, with no medicine, take the few more deaths the Britain 1836 fit leaves
 there (model_farm's life expectancy 32.63 to 32.52, its births after sixty years -1.7%); the rich ones lose young
 deaths (model_rich 69.90 to 71.43). Infant deaths per 1,000 stay as they were. The five were re-recorded on this tree
-(TE_RECORD_GOLDEN_CASES); the lines' two cases are as they were."""
+(TE_RECORD_GOLDEN_CASES); the lines' two cases are as they were.
+
+Contraception's spread (#2272, 2026-12-17): the census reads a drifted te_dg_contra in place of the technologies' line,
+in the means and in the practices' erosion (te_demog_means, te_demog_pr_erosion_contraception), and the seed and the
+step set it (te_demog_medicine_at_target, te_demog_medicine_drift; CONTRACEPTION_DIGESTS, CONTRACEPTION_VARS). Every
+case seeds at the target and steps once with the same technologies, so te_dg_contra is the target and no number
+changes."""
 
 import functools
 import hashlib
@@ -406,6 +412,16 @@ YOUNG_ADULTS_DIGESTS = {
     ("generated_effects", "te_demog_enter_group"): "d444aba74d6917b499acd2e209ec628a936388ee61bf659fb004374a37f791cd",
 }
 PUBLIC_HEALTH_VARS = {"te_dg_ph"}
+# Contraception's spread (#2272; the docstring)
+CONTRACEPTION_DIGESTS = {
+    ("generated_effects", "te_demog_medicine_at_target"):
+        "063f765ce0ab2d364d3c214b67e4d51ebc5ca344a6f14bcef3587b64c67b4442",
+    ("generated_effects", "te_demog_medicine_drift"): "f2783071e31023167badc8636261ec637c91d6955f1ba1a6a7e55761d7b78219",
+    ("generated_values", "te_demog_means"): "4633f8e1627095c4edf5c5952ac43e83d7202211b36e05b912acb0cdadc9eed1",
+    ("generated_values", "te_demog_pr_erosion_contraception"):
+        "2f3cc576084ca83f8de2df0adaae590c2081a4c68942488724528944c2faff1b",
+}
+CONTRACEPTION_VARS = {"te_dg_contra"}
 REACH_VARS = {"te_dg_in_reach"}
 
 
@@ -573,7 +589,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
             recorded = {_ring300(name) for name in rec["vars"]}
             self.assertEqual(set(now["vars"]) - recorded - NEW_VARS - STEP3_VARS - STEP4_NEW_VARS - PHASE3_VARS
                              - SAFETY_VARS - CAUSE_DEATH_VARS - RING300_VARS - PUBLIC_HEALTH_VARS
-                             - REACH_VARS,
+                             - REACH_VARS - CONTRACEPTION_VARS,
                              set(), case)
             self.assertEqual(set(now["modifiers"]) - set(rec["modifiers"]) - NEW_MODIFIERS, set(), case)
 
@@ -620,6 +636,7 @@ class TestStepOneChangesNoNumber(unittest.TestCase):
                 want = SPACERS_DIGESTS.get((key, name), want)
                 want = MORTALITY_2234_DIGESTS.get((key, name), want)
                 want = YOUNG_ADULTS_DIGESTS.get((key, name), want)
+                want = CONTRACEPTION_DIGESTS.get((key, name), want)
                 self.assertEqual(self.now["blocks"][key][name], want, f"{key}: {name} changed")
 
     def test_the_walk_changes_only_by_its_three_calls(self):

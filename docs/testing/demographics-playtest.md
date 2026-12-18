@@ -2123,3 +2123,21 @@ migration: a state's next count uses the new schedules. What only the game can s
    a year of it.
 3. **The hover's line.** Infection and Hunger's hover in a state with antibiotics ends "Aged 5–64, a further ×0.xx".
 4. **The Greying of the Nation without a pension law** now waits for 15% past the old-age threshold (14% before).
+
+## Contraception spreads over decades (#2272, 2026-12-17)
+
+The census no longer gives a state a contraceptive technology's full line the year it is researched: the figure it uses
+(`te_dg_contra`) moves 4% of the gap a year, so Vulcanization and Feminism take about 17 years to be half felt.
+`test_demographics_registry`'s `TestContraceptionDriftScript` holds the script to the model. What only the game can show:
+
+1. **An old save (Full or Display only).** Load a save from before this build with a country that already holds
+   Vulcanization: at each state's next count its Children per Woman stays where it was (the held figure starts at the
+   target), and the hover shows no "still spreading" line.
+2. **A new technology.** In a country that has just researched Vulcanization or Feminism, the next count's Children per
+   Woman falls by under a tenth of a child, not by half a child, and the hover's terms end "Modern contraception still
+   spreading: x% of the y% the state's technologies give". Each later count moves x about 4% of the gap.
+3. **Britain's curve (an observer run to 1910, plain-text autosaves).** Great Britain's children per woman stays above 4
+   until the 1880s and falls without one-year drops of 0.3 or more from contraception (`demographics_harness.py history`
+   or the overnight reader). The 1836-1900 world multiple stays in its gate (×1.40-1.65): the drift only raises births,
+   and only where the methods are known before 1900.
+4. **A conquered state.** A state taken by a country without the technologies forgets them over decades, no jump up.

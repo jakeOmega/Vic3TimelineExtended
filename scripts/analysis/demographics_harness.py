@@ -1385,6 +1385,10 @@ def consequence_transitions(carriers=None, years=80, unemployment=0.2):
         inp_early, inp_late = scenario_inputs(carriers, **early), scenario_inputs(carriers, **late)
         peak, term = (0.0, 0), (-9.0, 0)
         for t in range(1, years + 1):
+            if t == fall:
+                # #2272: the census spreads a new method over decades (contraception_drift); these are §5's transitions
+                # once the methods are in families' hands, as the 1950s-1970s programmes put them, so they arrive held
+                ring.contraception = M.contraception_target(inp_late)
             M.step(ring, inp_early if t < fall else inp_late, y0 + t)
             f = M.consequence_figures(ring)
             if f["youth"] > peak[0]:
@@ -2630,6 +2634,8 @@ SAFETY_VARS = tuple(f"te_dg_in_saf_{P.CAUSE_SHORT[c]}" for c in P.SAFETY_TYPES)
 PUBLIC_HEALTH_VARS = ("te_dg_ph",)
 # #2234 stage 3: the reach the step stored, the type x the step's literacy
 REACH_VARS = ("te_dg_in_reach",)
+# Contraception's drifted figure (#2272), read on its own: a census from before holds the rest without it
+CONTRACEPTION_VARS = ("te_dg_contra",)
 # The practices' shares a census state holds (te_demog_practice_effects.txt; Stop B, M2): history and practices-fit start
 # from them where a save has them, under a replay's (--shares) and over the seed.
 PRACTICE_VARS = tuple(f"te_dg_pr_{p}" for p in P.PRACTICES)
@@ -2646,7 +2652,8 @@ def saved_shares(walked):
 # whose check is all or nothing, so a census from before it keeps its other inputs.
 OPTIONAL_INPUT_VARS = ("te_dg_in_mat",)
 FIDELITY_VARS = (("te_dg_sol", "te_dg_lit") + STEP_SOL_VARS + tuple(var for _c, var, _s in FIDELITY_CAUSES)
-                 + CENSUS_INPUT_VARS + MALARIA_VARS + SAFETY_VARS + PUBLIC_HEALTH_VARS + REACH_VARS + OPTIONAL_INPUT_VARS)
+                 + CENSUS_INPUT_VARS + MALARIA_VARS + SAFETY_VARS + PUBLIC_HEALTH_VARS + REACH_VARS + OPTIONAL_INPUT_VARS
+                 + CONTRACEPTION_VARS)
 
 
 def census_inputs(inp, got):
@@ -2678,13 +2685,16 @@ def census_inputs(inp, got):
             mods[t] = got[stored]
     # public health's drifted share (#2234); a census from before stored none, so the state keeps the input's
     public = got.get("te_dg_ph", inp.public_health)
+    # contraception's drifted figure (#2272); a census from before stored none, so the state keeps the input's
+    contra = got.get("te_dg_contra", inp.contraception)
     # reach (#2234 stage 3), stored as the type x the step's literacy: the type is the stored figure over that literacy
     # (with none read, reach is 0 whatever the type); a census from before stored none, so the state keeps its owner's
     if "te_dg_in_reach" in got:
         lit = got.get("te_dg_in_lit", inp.literacy)
         mods[P.REACH_TYPE] = got["te_dg_in_reach"] / lit if lit > 0 else 0.0
     return dataclasses.replace(inp, medicine=medicine, turmoil=got["te_dg_in_turm"], crowding=got["te_dg_in_crowd"],
-                               mods=mods, malaria=malaria, public_health=public)
+                               mods=mods, malaria=malaria, public_health=public,
+                               contraception=contra)
 
 
 def fidelity_rows(path, carriers=None, tags=(), counts=None):

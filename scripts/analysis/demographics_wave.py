@@ -143,6 +143,8 @@ def transition_rows(carriers=None, years=120):
         bar = None
         for t in range(1, years + 1):
             inp = inp_early if t < fall else inp_late
+            if t == fall:   # #2272: the methods arrive held, as in demographics_harness.consequence_transitions
+                ring.contraception = M.contraception_target(inp_late)
             M.step(ring, inp, y0 + t)
             fig = figures(ring, inp)
             for k in peak:

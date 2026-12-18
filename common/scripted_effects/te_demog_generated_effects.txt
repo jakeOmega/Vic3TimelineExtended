@@ -10373,6 +10373,11 @@ te_demog_medicine_at_target = {
 		limit = { NOT = { has_variable = te_dg_ph } }
 		set_variable = { name = te_dg_ph value = te_demog_public_health_target }
 	}
+	# #2272: contraception the same way, at its target where the state holds none
+	if = {
+		limit = { NOT = { has_variable = te_dg_contra } }
+		set_variable = { name = te_dg_contra value = te_demog_contraception_target }
+	}
 }
 
 # THIS = a state at the start of its step (te_demog_step_begin): health-care access and each cause's treatment
@@ -10405,6 +10410,16 @@ te_demog_medicine_drift = {
 	}
 	else = {
 		set_variable = { name = te_dg_ph value = te_demog_public_health_target }
+	}
+	# #2272: contraception at its own share (demographics_model.contraception_drift); a state without te_dg_contra (a
+	# step from before #2272) starts at its target, so an old save's fertility doesn't jump
+	if = {
+		limit = { has_variable = te_dg_contra }
+		set_local_variable = { name = te_dg_diff value = te_demog_k_contraception_drift }
+		te_demog_medicine_drift_one = { VAR = te_dg_contra TARGET = te_demog_contraception_target }
+	}
+	else = {
+		set_variable = { name = te_dg_contra value = te_demog_contraception_target }
 	}
 }
 

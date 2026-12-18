@@ -21,6 +21,10 @@ te_pa_pv_tf_revoke_rise = 1
 # Revocation's fallout: x (1 + E / 4), E counting the actor's other privileges (te_pa_gen_pv_rv_mult_<id>), so a grant
 # revoked at tenure 0 from an actor holding nothing else costs its row's base, today's cost (call 3).
 te_pa_pv_fallout_div = 4
+# A revocation's Favor shortfall (the owner, 2026-12-17): each point of the revocation's Favor cost the actor can't
+# pay, Favor stopping at 0, becomes this much Grievance on top of the row's (te_pa_gen_pv_rvs_<id>; Recognition's
+# te_pa_osa_revoke_short). Every row's Favor cost is 10x its Grievance, so an actor with no Favor left takes +50%.
+te_pa_pv_rv_short_griev = 0.05
 # The same figure as a share, for the text: a point of the others' Entrenchment adds this much to a revocation's cost
 # (the Entrenchment concept reads it; test_pa_privileges.py holds it to 1 / te_pa_pv_fallout_div).
 te_pa_pv_fallout_per_point = {
