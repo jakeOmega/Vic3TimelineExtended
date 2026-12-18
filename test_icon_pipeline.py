@@ -635,6 +635,16 @@ class BannerTests(unittest.TestCase):
         self.assertEqual(ip.icon_path("mobilization_group", "training"),
                          "gfx/interface/illustrations/mobilization_options/training.dds")
 
+    def test_the_journal_sections_shape(self):
+        spec = ip.CATEGORIES["je_group"]
+        (w, h), (gw, gh) = spec["size"], spec["gen_size"]
+        self.assertEqual((w, h), (1108, 200))               # 1.15's required illustration size
+        self.assertEqual((w % 4, h % 4), (0, 0))            # block compression
+        self.assertEqual((gw % 16, gh % 16), (0, 0))
+        self.assertLess(abs(gw / gh - w / h), 0.1)
+        self.assertEqual(ip.icon_path("je_group", "je_group_te_systems"),
+                         "gfx/interface/illustrations/journal/je_group_te_systems.dds")
+
     def test_a_pop_type_s_small_copy_sits_beside_its_icon(self):
         self.assertEqual(ip.small_path("pop_type", "spacers"), "gfx/interface/icons/pops_icons/spacers_15.dds")
         saved = ip.ICONS
