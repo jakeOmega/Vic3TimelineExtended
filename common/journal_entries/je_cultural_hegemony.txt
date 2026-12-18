@@ -40,8 +40,6 @@ je_cultural_hegemony = {
 	scripted_button = ch_decrease_program_funding_button
 	scripted_button = ch_world_exposition_button
 	scripted_button = ch_disable_world_exposition_button
-	scripted_button = ch_cultural_institutes_button
-	scripted_button = ch_disable_cultural_institutes_button
 	scripted_button = ch_global_media_campaign_button
 	scripted_button = ch_disable_global_media_campaign_button
 	scripted_button = ch_cultural_protectionism_button
@@ -114,6 +112,13 @@ je_cultural_hegemony = {
 				limit = { ch_trails_hegemon = yes }
 				add = var:ch_benchmark_applied
 			}
+		}
+	}
+	# Cultural Institutes abroad (ch_soft_power_values.txt): once for each standing.
+	scaling_modifiers_while_active = {
+		modifier = ch_institutes_standing
+		value = {
+			value = ch_institute_count_value
 		}
 	}
 	# Specialties (ch_specialty_values.txt): each slotted specialty's modifier at
@@ -282,16 +287,6 @@ je_cultural_hegemony = {
 			if = {
 				limit = { ch_active_sponsor_orgs = yes }
 				add = ch_program_funding_cost_mult
-			}
-		}
-	}
-	scaling_modifiers_while_active = {
-		modifier = ch_cultural_institutes_program
-		value = {
-			value = 0
-			if = {
-				limit = { ch_active_cultural_institutes = yes }
-				add = 1
 			}
 		}
 	}

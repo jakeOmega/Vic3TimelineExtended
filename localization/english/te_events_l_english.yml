@@ -5807,7 +5807,7 @@
 #
 # TE_DEBUG_CH
 #
- te_debug_ch.1.a:0 "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Institutes + Protectionism running"
+ te_debug_ch.1.a:0 "A — Set up: Ministry of Culture, funding cap 4, funding at 2, Outreach + Protectionism running"
  te_debug_ch.1.b:0 "B — Put us at rank 1 on the board"
  te_debug_ch.1.c:0 "C — Fill the board with others and put us at rank 14 of 168"
  te_debug_ch.1.d:0 "#lore Console-only. Nothing in the mod fires this event; it exists so the Cultural Hegemony journal entry's widget can be driven into its awkward states by hand.#!\n\nPick one effect per firing, then re-run #v event te_debug_ch.1#! for the next. The next yearly cultural-hegemony pulse recomputes the real leaderboard over anything set here."

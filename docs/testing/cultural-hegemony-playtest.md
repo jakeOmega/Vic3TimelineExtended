@@ -109,3 +109,20 @@ recount with `event te_debug_ch.1`, option F.
 | **The AI.** In an observer game, ten years after the first Ministries, check several countries' tabs. | Slots filled, different countries holding different specialties, small countries with a Signature. | Everyone in the same few: the "would win" figure favors scale too much; raise the weight of specialization. |
 | **The leader's share.** Compare the leader's share before and after this slice in the same save. | Lower with specialties: the prizes it does not hold go to others. | Higher: the leader's six cuts outweigh the rest; lower `ch_sp_prize_share` or the slot count. |
 | **Cost of the census.** Watch for a hitch at a recount in a late save. | None noticeable. | Eighteen passes over the countries, some walking buildings: compute the field figures on a rotating subset each recount. |
+
+## Soft Power and placed institutes (2026-12-18)
+
+Slice 3 of the same spec. Built offline; none of it has been seen in game.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The stock.** With the Ministry of Culture, open the tab and let two months pass. | A Soft Power section: "Soft Power: N of M, +X a month", N rising by X each month and stopping at M. | Stuck at 0: `ch_soft_power_monthly` is not reached from `ch_monthly_country_update`. |
+| **Opening an institute.** Open another country's diplomatic actions. | "Open a Cultural Institute" with its conditions listed; on confirming, Soft Power falls by 100 / reach, influence in use rises by 50 (100 for a great power, as for every pact), the panel reads "Cultural Institutes abroad: 1 of 2", and the country's modifiers list "Cultural Institutes Abroad". | The count stays 0: `first_country = prev` does not hold in `ch_institute_count_value` where the panel reads it; cache the count in a variable from the monthly update. |
+| **Whose institute.** As the host of someone else's institute, read your own count and the cost of an act aimed at the opener. | Count 0, and no 25% discount. | A count or a discount: `has_diplomatic_pact` is true from the target's side too; add the first-country test to `ch_reach_into_target` and the cost values. |
+| **Closing.** Declare war on the host, or have the host enact Cultural Protectionism. | The pact breaks and the count falls. | |
+| **An act's cost.** Hover Charm Offensive on a country that shares your language and on one with no ties. | The gate line shows the stock; the act costs about 136 and 250 (150 / 1.1 and 150 / 0.6). | The same cost everywhere: `ch_reach_into_target`'s `root` is not the acting country in `possible`. |
+| **Acts.** Run each of the four acts abroad and the three at home. | Each takes its cost, shows as running in the panel (abroad: "Charm Offensive: France"), cannot be started again, and frees up after five years. Rehabilitation removes 10% of infamy at once. | An act that can be repeated at once: the timed `set_variable` with `days = ch_act_days` did not take a bare script value here; write 1825. |
+| **Champion a Movement.** Use it on a country with movements. | The movement your model raises there shows "Championed from Abroad" for five years. | No modifier: `scope:cultural_hegemon` saved in `accept_effect` did not reach the helper. |
+| **Court a Bloc Member.** As a bloc leader, use it on a country outside the bloc. | Leverage over it rises by 100 at once. | |
+| **The AI.** In an observer game, some years after the first Ministries. | Institutes among the pacts of the leading cultural powers, mostly in countries that share their language; no country with influence below zero because of them. | |
+| **Icons.** Look at the five new actions in the diplomatic lens bar. | Each has an icon. They are stand-ins copied from Humanitarian Aid, Diplomatic Alignment and Force Cultural Acceptance until an icon pass draws their own; the actions' own pictures are vanilla's. | |

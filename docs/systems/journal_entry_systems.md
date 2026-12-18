@@ -462,7 +462,7 @@ The player's window into the cultural-hegemony system: the country's share of gl
 
 ### Buttons (10, AI-only)
 - `ch_increase_program_funding_button`, `ch_decrease_program_funding_button`
-- 4 enable/disable pairs: `ch_world_exposition_button`, `ch_cultural_institutes_button`, `ch_global_media_campaign_button`, `ch_cultural_protectionism_button` (each with a `ch_disable_*` counterpart)
+- 4 enable/disable pairs: `ch_world_exposition_button`, `ch_global_media_campaign_button`, `ch_cultural_protectionism_button`, `ch_sponsor_orgs_button` (each with a `ch_disable_*` counterpart)
 
 All ten carry `is_ai = yes` in `visible`, so the vanilla button grid shows nothing to a human — the widget below is the human surface. **Never delete a `scripted_button = …` line from the entry:** those `ai_chance` blocks are the AI's only path into the system. Each button's `possible` lives in `ch_possible_<button>` (`common/scripted_triggers/cultural_hegemony_triggers.txt`) and its `effect` in `ch_effect_<button>` (`common/scripted_effects/cultural_hegemony_effects.txt`); the widget's controls call the same two helpers, so the AI's path and the player's cannot drift. `ch_shown_<programme>` mirrors the enable/disable swap for both surfaces.
 
@@ -475,7 +475,7 @@ All five programmes are **persistent toggles**, not timed one-shots — includin
 | `ch_raw_at_census` | country (every country) | `ch_yearly_global_update`, in the census sweep | the country's raw pull at the last census. `ch_world_raw_live` swaps it for the live pull, so a share is measured against everyone else as counted then plus the country as it stands |
 | `ch_tech_firsts_recent` | country | `cultural_hegemony_tech_first_on_action`, decayed yearly | world-first tech bonus |
 | `ch_program_funding_level` | country | the two funding steppers; zeroed by the monthly pulse when the Ministry goes | 0…cap |
-| `ch_world_exposition_on`, `ch_cultural_institutes_on`, `ch_global_media_campaign_on`, `ch_cultural_protectionism_on`, `ch_sponsor_orgs_on` | country | `ch_effect_<programme>` sets, `ch_effect_disable_<programme>` removes; all five removed by the monthly pulse when the Ministry goes | the programme runs: the entry declares its modifier (and Outreach's cost) while it is set (`ch_active_<programme>`) |
+| `ch_world_exposition_on`, `ch_global_media_campaign_on`, `ch_cultural_protectionism_on`, `ch_sponsor_orgs_on` | country | `ch_effect_<programme>` sets, `ch_effect_disable_<programme>` removes; all four removed by the monthly pulse (with `ch_cultural_institutes_on`, a programme removed 2026-12-18, for older saves) when the Ministry goes | the programme runs: the entry declares its modifier (and Outreach's cost) while it is set (`ch_active_<programme>`) |
 | `ch_benchmark_applied` | country | the entry's monthly pulse, every month | the Foreign Cultural Benchmark's strength, `cultural_hegemony_benchmark_mult` or 0 below 0.1; the entry declares the modifier at it, and `ch_trails_hegemon` reads it |
 | `ch_tier` | country | **`ch_set_display_state` only** | 0 negligible … 5 hegemon. The 2/5/10/15/25 share thresholds exist nowhere else |
 | `ch_prog_count` | country | **`ch_set_display_state` only** | active programmes, 0…4 |
@@ -532,7 +532,7 @@ Op table — `ch_policy_sgui` (interactive; `is_valid` → the trigger, `effect`
 |---|---|---|
 | 0 / 1 | programme funding − / + | `decrease_program_funding` / `increase_program_funding` |
 | 2 / 3 | International Cultural Outreach begin / end | `world_exposition` / `disable_world_exposition` |
-| 4 / 5 | Cultural Institutes fund / end | `cultural_institutes` / `disable_cultural_institutes` |
+| 4 / 5 | retired (the world-wide Cultural Institutes programme, removed 2026-12-18); not reused | none |
 | 6 / 7 | Global Media Campaign launch / end | `global_media_campaign` / `disable_global_media_campaign` |
 | 8 / 9 | Cultural Protectionism enact / end | `cultural_protectionism` / `disable_cultural_protectionism` |
 | 10 / 11 | Sponsor Kindred Organizations begin / end | `sponsor_orgs` / `disable_sponsor_orgs` |

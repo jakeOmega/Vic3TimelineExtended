@@ -563,6 +563,13 @@ pull, establishment, Fit and the modifiers, Foremost, the Signature, the AI's ch
 section. Not built from § 11: the World Specialties list (each row's hover names the Foremost instead), and
 closed specialties are hidden rather than listed with what opens them. How it works and the play-test checks:
 `docs/systems/mod_systems/cultural_hegemony.md` § Specialties, `docs/testing/cultural-hegemony-playtest.md`.
+
+Slice 3 is built in part and not yet seen in game: the Soft Power stock, Cultural Institutes as pacts in other
+countries (the old program is gone), four acts abroad (Charm Offensive, Champion a Movement, Scholarships, Court a
+Bloc Member) and three at home (Cultural Renaissance, Rehabilitation, Rally the Assembly), with the panel's Soft
+Power section. One of each act runs at a time per country, which is narrower than § 7's "not on the same target".
+Still to build from §§ 6 and 7: Offer Mediation, World Heritage, Institute as Cover, the host's say over an
+institute, an institute's two-year build-up, and § 11.5's institute table and block on another country's tab.
 `docs/systems/mod_systems/cultural_hegemony.md` has the as-built detail.
 
 Each slice ships on its own and leaves the system working.

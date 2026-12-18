@@ -635,3 +635,5 @@ concept_ch_establishment = {}
 concept_ch_fit = {}
 concept_ch_foremost = {}
 concept_ch_signature = {}
+concept_ch_soft_power = {}
+concept_ch_institute = {}

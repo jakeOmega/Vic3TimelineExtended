@@ -32,7 +32,6 @@ LOC_DIR = ROOT / "localization/english"
 # programme -> (its modifier, its country variable, the op its end tooltip is named for)
 PROGRAMMES = {
     "world_exposition": ("ch_world_exposition", "ch_world_exposition_on", "outreach"),
-    "cultural_institutes": ("ch_cultural_institutes_program", "ch_cultural_institutes_on", "institutes"),
     "global_media_campaign": ("ch_global_media_campaign", "ch_global_media_campaign_on", "media"),
     "cultural_protectionism": ("ch_cultural_protectionism_program", "ch_cultural_protectionism_on", "protectionism"),
 }
@@ -54,6 +53,8 @@ KEYS.update({modifier: (f"ch_active_{prog}", "1") for prog, (modifier, _, _) in 
 SPECIALTIES = ("art", "language", "cuisine", "tourism", "faith", "science", "finance", "commerce", "fashion", "industry",
                "martial", "ideology", "prosperity", "sport", "cinema", "music", "digital", "space")
 KEYS.update({f"ch_sp_{k}_modifier": None for k in SPECIALTIES})
+# Cultural Institutes abroad, once for each standing (test_cultural_hegemony_soft_power.py).
+KEYS["ch_institutes_standing"] = None
 
 WRAPPERS = ("ch_program_funding_level_value_for_je", "ch_program_funding_cost_mult_for_je",
             "ch_program_funding_total_cost_mult_for_je")
@@ -118,6 +119,7 @@ class DeclarationTests(unittest.TestCase):
                 self.assertIsNone(value.value, "an inline value block")
                 if spec is None:
                     named = (modifier.replace("_modifier", "_fit_value") if modifier.startswith("ch_sp_")
+                             else "ch_institute_count_value" if modifier == "ch_institutes_standing"
                              else "cultural_hegemony_modifier_mult")
                     self.assertEqual([(c.key, c.value) for c in value.children], [("value", named)])
                     continue
@@ -185,7 +187,7 @@ class ProgrammeVariableTests(unittest.TestCase):
                 self.assertEqual(self.REMOVE.findall(off), [variable])
                 self.assertEqual(self.SET.findall(off), [])
 
-    def test_losing_the_ministry_ends_all_five(self):
+    def test_losing_the_ministry_ends_all_four(self):
         pulse = _pulse()
         strip = pulse[pulse.index("limit = { NOT = { has_law = law_type:law_ministry_of_culture } }"):]
         strip = strip[: strip.index("\n\t\t\t}\n")]
@@ -194,7 +196,10 @@ class ProgrammeVariableTests(unittest.TestCase):
         shut = _top_level_block(_text(EFFECTS), "ch_shut_down_programmes = {")
         self.assertIn("set_variable = { name = ch_program_funding_level value = 0 }", shut)
         self.assertEqual(sorted(self.REMOVE.findall(shut)),
-                         sorted([v for _, v, _ in PROGRAMMES.values()] + ["ch_sponsor_orgs_on"]))
+                         # ch_cultural_institutes_on: the world-wide programme went on 2026-12-18, and its
+                         # variable is still cleared for saves from before then.
+                         sorted([v for _, v, _ in PROGRAMMES.values()]
+                                + ["ch_sponsor_orgs_on", "ch_cultural_institutes_on"]))
         self.assertEqual(_text(JE).count("ch_shut_down_programmes = yes"), 2, "the pulse and the invalid outcome")
 
     def test_nothing_else_writes_them(self):
@@ -319,10 +324,10 @@ class LateCostTests(unittest.TestCase):
     """A programme's influence use reaches the country a few days after it starts (the entry declares it), so
     the influence gates count what was started in the last week (review of PR 3, #1404)."""
 
-    def test_both_influence_programmes_book_their_cost(self):
+    def test_the_influence_programme_books_its_cost(self):
+        # Global Media Campaign is the one left: the world-wide Cultural Institutes went on 2026-12-18.
         effects = _text(EFFECTS)
-        for prog, cost in (("cultural_institutes", "ch_cultural_institutes_influence_cost"),
-                           ("global_media_campaign", "ch_global_media_influence_cost")):
+        for prog, cost in (("global_media_campaign", "ch_global_media_influence_cost"),):
             with self.subTest(programme=prog):
                 block = _top_level_block(effects, f"ch_effect_{prog} = {{")
                 self.assertIn(f"value = {{ value = var:ch_influence_pending add = {cost} }}", block)

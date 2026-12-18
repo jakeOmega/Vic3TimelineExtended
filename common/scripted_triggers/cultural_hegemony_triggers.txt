@@ -169,22 +169,6 @@ ch_possible_disable_sponsor_orgs = {
 	hidden_trigger = { ch_active_sponsor_orgs = yes }
 }
 
-ch_possible_cultural_institutes = {
-	custom_tooltip = {
-		text = CH_REQUIRES_MINISTRY_TT
-		has_law = law_type:law_ministry_of_culture
-	}
-	custom_tooltip = {
-		text = CH_INSTITUTES_INFLUENCE_TT
-		influence >= ch_cultural_institutes_influence_gate
-	}
-}
-
-ch_possible_disable_cultural_institutes = {
-	has_journal_entry = je_cultural_hegemony
-	hidden_trigger = { ch_active_cultural_institutes = yes }
-}
-
 ch_possible_global_media_campaign = {
 	custom_tooltip = {
 		text = CH_REQUIRES_MINISTRY_TT
@@ -251,11 +235,6 @@ ch_active_world_exposition = {
 	has_variable = ch_world_exposition_on
 }
 
-ch_active_cultural_institutes = {
-	has_journal_entry = je_cultural_hegemony
-	has_variable = ch_cultural_institutes_on
-}
-
 # Off with the Private Actors rule too, so its cost stops with the backing.
 ch_active_sponsor_orgs = {
 	has_journal_entry = je_cultural_hegemony
@@ -298,10 +277,6 @@ ch_trails_hegemon = {
 
 ch_shown_world_exposition = {
 	NOT = { ch_active_world_exposition = yes }
-}
-
-ch_shown_cultural_institutes = {
-	NOT = { ch_active_cultural_institutes = yes }
 }
 
 ch_shown_sponsor_orgs = {

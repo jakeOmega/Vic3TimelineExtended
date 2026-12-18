@@ -18,6 +18,7 @@
 ###     te_ch_sec_board           the top ten cultural powers as a table (first:
 ###                               owner, 2026-09-29; a table: CH-2)
 ###     te_ch_sec_programmes      funding stepper and the four programs
+###     te_ch_sec_softpower       the Soft Power stock, institutes and acts
 ###     te_ch_sec_specialties     slots, chosen specialties and those on offer
 ###     te_ch_sec_breakdown       where our pull comes from, a bar per component
 ###     te_ch_sec_models          political models of the world, pie and legend
@@ -91,7 +92,8 @@
 ### ---- ch_policy_sgui op table (mirrored in the sgui file and the system doc) --
 ###   0 / 1   programme funding   decrease / increase
 ###   2 / 3   International Cultural Outreach   begin / end
-###   4 / 5   Cultural Institutes               fund  / end
+###   4 / 5   retired (the world-wide Cultural Institutes programme, removed
+###           2026-12-18); not reused, so the other numbers stand
 ###   6 / 7   Global Media Campaign             launch / end
 ###   8 / 9   Cultural Protectionism            enact / end
 ###
@@ -1820,37 +1822,6 @@ types cultural_hegemony_widget_types
 				}
 			}
 
-			### Cultural Institutes — ops 4 / 5
-			ch_programme_row = {
-				blockoverride "programme_label" {
-					text = "je_ch_widget_prog_institutes"
-					tooltip = "je_ch_prog_institutes_tt"
-				}
-				blockoverride "programme_status" { text = "je_ch_widget_prog_institutes_status" }
-				blockoverride "programme_controls" {
-					widget = {
-						size = { 112 28 }
-						parentanchor = vcenter
-						using = te_own_country_only
-
-						ch_action_button = {
-							visible = "[Not(GetScriptedGui('ch_active_cultural_institutes_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
-							text = "ch_policy_institutes_on"
-						}
-						ch_action_button = {
-							visible = "[GetScriptedGui('ch_active_cultural_institutes_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
-							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) )]"
-							text = "ch_policy_institutes_off"
-						}
-					}
-				}
-			}
-
 			### Global Media Campaign — ops 6 / 7. Mutually exclusive with Cultural
 			### Protectionism; the Enable control stays visible and greys out, and
 			### ch_possible_global_media_campaign carries the reason.
@@ -1950,6 +1921,198 @@ types cultural_hegemony_widget_types
 	### Where our pull comes from: one row per component that adds anything, as
 	### the UN draws its authority pillars (owner, 2026-09-30): the name, a bar
 	### with zero at the centre line, the value. Then the totals under a rule.
+	### Soft Power: the stock against its cap with the month's income, the
+	### institutes standing, the acts running abroad (each launched from the
+	### target's diplomatic actions), and the three acts on ourselves
+	### (ch_soft_power_sgui: op 1 Cultural Renaissance, 2 Rehabilitation, 3
+	### Rally the Assembly). Design: docs/superpowers/specs/
+	### 2026-12-18-cultural-hegemony-specialties-design.md § 11.6.
+	type te_ch_sec_softpower = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		ch_section_header = {
+			blockoverride "left_text" {
+				text = "je_ch_widget_softpower_header"
+				using = elide_fontsize_min
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('ch_softpower_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('ch_softpower_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not(GetVariableSystem.Exists('ch_softpower_closed'))]"
+			}
+		}
+
+		ch_panel = {
+			visible = "[Not(GetVariableSystem.Exists('ch_softpower_closed'))]"
+
+			textbox = {
+				visible = "[GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = hcenter|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_needs_ministry"
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_stock"
+				tooltip = "je_ch_softpower_stock_tt"
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_institutes"
+				tooltip = "je_ch_softpower_institutes_tt"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('ch_act_charm_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_running_charm"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('ch_act_champion_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_running_champion"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('ch_act_scholarships_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_running_scholarships"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('ch_act_court_target_running_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_running_court"
+			}
+			ch_programme_row = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				blockoverride "programme_label" {
+					text = "je_ch_softpower_act_renaissance"
+					tooltip = "je_ch_softpower_act_renaissance_tt"
+				}
+				blockoverride "programme_status" { text = "je_ch_softpower_act_renaissance_status" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_soft_power_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+							text = "ch_act_btn_begin"
+						}
+					}
+				}
+			}
+			ch_programme_row = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				blockoverride "programme_label" {
+					text = "je_ch_softpower_act_rehabilitation"
+					tooltip = "je_ch_softpower_act_rehabilitation_tt"
+				}
+				blockoverride "programme_status" { text = "je_ch_softpower_act_rehabilitation_status" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_soft_power_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+							text = "ch_act_btn_begin"
+						}
+					}
+				}
+			}
+			ch_programme_row = {
+				visible = "[And( Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )), GetScriptedGui('ch_act_rally_shown_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+				blockoverride "programme_label" {
+					text = "je_ch_softpower_act_rally"
+					tooltip = "je_ch_softpower_act_rally_tt"
+				}
+				blockoverride "programme_status" { text = "je_ch_softpower_act_rally_status" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+						datacontext = "[GetScriptedGui('ch_soft_power_sgui')]"
+
+						ch_action_button = {
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+							text = "ch_act_btn_begin"
+						}
+					}
+				}
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('ch_ministry_missing_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_ch_softpower_abroad_note"
+			}
+		}
+	}
+
 	### One specialty: its name, what it wins (or would), and its controls. Three
 	### columns (190 / 150 / the controls, at most 84 + 96), as ch_programme_row's
 	### are fixed, so the rows of both lists line up.
@@ -4571,6 +4734,7 @@ types cultural_hegemony_widget_types
 
 		te_ch_sec_board = {}
 		te_ch_sec_programmes = {}
+		te_ch_sec_softpower = {}
 		te_ch_sec_specialties = {}
 		te_ch_sec_breakdown = {}
 		te_ch_sec_models = {}
@@ -4677,6 +4841,7 @@ types cultural_hegemony_widget_types
 				visible = "[GetScriptedGui('te_society_ch_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 
 				te_ch_sec_programmes = {}
+				te_ch_sec_softpower = {}
 				te_ch_sec_specialties = {}
 				te_ch_sec_breakdown = {}
 				te_ch_sec_models = {}

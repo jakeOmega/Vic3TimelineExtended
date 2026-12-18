@@ -101,23 +101,14 @@ ch_lf_reach_per_point = 0.01
 # Asymptote of the diminished share as x → ∞ is 33 + 1/c ≈ 55.78.
 cultural_pull_art_dr_steepness = 0.04390
 
-# Influence the two outward programmes use while they run (owner, 2026-10-12):
-# each restates its modifier's country_influence_cost_add for the gate
-# (ch_possible_cultural_institutes / ch_possible_global_media_campaign).
+# Influence the Global Media Campaign uses while it runs (owner, 2026-10-12):
+# it restates the modifier's country_influence_cost_add for the gate
+# (ch_possible_global_media_campaign).
 # test_international_influence_costs.py pins them together.
-ch_cultural_institutes_influence_cost = 150
 ch_global_media_influence_cost = 200
-# What each gate asks for: the programme's cost, plus the cost of a programme
+# What the gate asks for: the programme's cost, plus the cost of a programme
 # started in the last week, which the entry's declaration may not carry yet
-# (ch_influence_pending, set by ch_effect_cultural_institutes and
-# ch_effect_global_media_campaign).
-ch_cultural_institutes_influence_gate = {
-	value = ch_cultural_institutes_influence_cost
-	if = {
-		limit = { has_variable = ch_influence_pending }
-		add = var:ch_influence_pending
-	}
-}
+# (ch_influence_pending, set by ch_effect_global_media_campaign).
 ch_global_media_influence_gate = {
 	value = ch_global_media_influence_cost
 	if = {
@@ -125,10 +116,9 @@ ch_global_media_influence_gate = {
 		add = var:ch_influence_pending
 	}
 }
-# The AI takes one up only with 200 to spare after its cost, so dropping it in
+# The AI takes it up only with 200 to spare after its cost, so dropping it in
 # deficit (te_ai_influence_deficit_repeal_weight) never leaves enough to take
 # it straight back up.
-ch_cultural_institutes_ai_influence_start = 350
 ch_global_media_ai_influence_start = 400
 
 # Cultural program funding cap and live level
@@ -823,6 +813,20 @@ ch_reach_from_leader = {
 			limit = { is_subject_of = global_var:ch_rank_1 }
 			add = ch_reach_subject
 		}
+		# the leader's Cultural Institute here, and its Scholarships
+		if = {
+			limit = {
+				has_diplomatic_pact = {
+					who = global_var:ch_rank_1
+					type = ch_cultural_institute_action
+				}
+			}
+			add = ch_institute_reach
+		}
+		if = {
+			limit = { global_var:ch_rank_1.var:ch_act_scholarships_target ?= this }
+			add = 0.1
+		}
 		add = ch_reach_lingua_franca
 		if = {
 			limit = { ch_active_cultural_protectionism = yes }
@@ -994,6 +998,11 @@ cultural_hegemony_benchmark_mult = {
 		multiply = ch_ideology_resistance_factor
 		# how hard the leader's culture lands here; never past the maximum
 		multiply = ch_reach_from_leader
+		# a Cultural Renaissance (Soft Power) halves it
+		if = {
+			limit = { has_variable = ch_act_renaissance }
+			multiply = ch_renaissance_benchmark_mult
+		}
 		# a Signature leans on the leader's channels
 		if = {
 			limit = { has_variable = ch_signature }

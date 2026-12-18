@@ -55,6 +55,11 @@ ch_sp_census_one = {
 				set_variable = { name = ch_sp_$K$_est value = 0 }
 			}
 			change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step_up }
+			# a Cultural Renaissance (Soft Power) doubles the step
+			if = {
+				limit = { has_variable = ch_act_renaissance }
+				change_variable = { name = ch_sp_$K$_est add = ch_sp_est_step_up }
+			}
 			if = {
 				limit = { var:ch_sp_$K$_est > 1 }
 				set_variable = { name = ch_sp_$K$_est value = 1 }

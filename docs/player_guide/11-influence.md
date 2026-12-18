@@ -204,24 +204,22 @@ country that trails a leading cultural power running Technocracy.
 ### Cultural programs
 
 Every program needs the Ministry of Culture Established law (unlocked by Mass
-Propaganda). If you repeal it, funding drops to zero and all five programs stop
+Propaganda). If you repeal it, funding drops to zero and all four programs stop
 at the next monthly update.
 
 | Program | Controls | Effect | Cost |
 |---|---|---|---|
 | Program Funding | − and + | Each step adds +1 cultural pull and +5% pull. | A weekly expense per step that grows with your GDP, so the bill rises with every step. The tooltip shows the cost of one step and of your current level. |
 | International Cultural Outreach | Begin / End | +10% pull, +5% prestige, +10% mass migration attraction. Needs Mass Media (the Electric Telegraph under *Early Unlock*). | The weekly cost of one funding step. |
-| Cultural Institutes | Fund / End | +10% pull. | 150 influence. |
 | Global Media Campaign | Launch / End | +15% pull, +5% prestige. Needs Mass Media. | 200 influence. |
 | Cultural Protectionism | Enact / End | +10% pull, +100 authority. | −5% society research speed, −10% mass migration attraction. |
 | Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | The weekly cost of one funding step. |
 
 The funding cap is one step per level of the Ministry of Culture institution,
-plus one each from Mass Media and Television; the panel shows it. The five
-programs run until you end them. Cultural Institutes and Global Media Campaign
-need their influence available to start. Global Media Campaign and Cultural
-Protectionism exclude each other: while one runs, the other's button is grayed
-out.
+plus one each from Mass Media and Television; the panel shows it. The four
+programs run until you end them. Global Media Campaign needs its influence
+available to start. Global Media Campaign and Cultural Protectionism exclude
+each other: while one runs, the other's button is grayed out.
 
 ### Specialties
 
@@ -282,6 +280,41 @@ harder, and it cannot run beside Cultural Protectionism. The button's tooltip
 compares what the Signature would win with what your specialties win now.
 
 If you repeal the Ministry, every slot empties.
+
+### Soft Power
+
+With the Ministry of Culture you also earn **Soft Power**, a stock shown in
+the Soft Power section of the panel. Each month it grows by 2 plus your
+cultural share in points, so a country with 10% of world culture earns 12.
+Art and Tourism each add 1 while chosen as a specialty, a Signature doubles
+the income, and infamy above 25 halves it. The stock holds three years of
+income, and at least 100. A full stock earns nothing, so spend it.
+
+Soft Power pays for acts. Each lasts five years, and you can run one of each
+at a time. Acts aimed at a country are launched from that country's
+diplomatic actions; their cost is the base below divided by your Reach into
+the target (a shared language makes them much cheaper), and 25% less where
+you have a Cultural Institute.
+
+| Act | On | Base cost | Effect |
+|---|---|---|---|
+| Open a Cultural Institute | A country | 100 | See below. |
+| Charm Offensive | A country | 150 | Relations with it rise by 30 at once. |
+| Champion a Movement | A country | 200 | The movement your political model raises there gains support, openly. Relations fall by 10. |
+| Scholarships | A country | 150 | Technology spreads 10% faster to it; you gain 5% mass migration attraction and 2% innovation. |
+| Court a Bloc Member | A country outside your power bloc | 200 | Your bloc gains 100 leverage over it, and you generate 10% more leverage. You must lead a bloc. |
+| Cultural Renaissance | Yourself | 250 | The Foreign Cultural Benchmark costs half the legitimacy, and Establishment in your specialties rises twice as fast. |
+| Rehabilitation | Yourself | 300 | 10% of your infamy goes at once, and infamy decays 25% faster. Not while at war. |
+| Rally the Assembly | Yourself | 150 | Your lobbying at the United Nations is 30% more effective. Needs the United Nations rule. |
+
+A **Cultural Institute** is opened in another country and stands until you
+close it. Each takes 50 influence while it stands, adds 3% to your Pull
+Multiplier, slowly improves relations with the host, and raises your Reach
+into it by 0.4. The Ministry allows two institutes, and its institution one
+more at each of levels 3 and 5. The host must not be at war with you, have
+poor relations with you, or be running Cultural Protectionism; an institute
+closes if any of those comes about. Institutes replace the old Cultural
+Institutes program.
 
 ### Cultural hegemony events
 
