@@ -61,7 +61,9 @@ BINARY LAYOUT (on top of save_country_probe.py's, whose decoder this uses; read 
              0x6098, 0x6099, 0x609a, 0x609c and 0x609d, are about 39 KB of a 50 KB record.
   containers 0x6553 = { 0x05ab = { u32:<id> = { 0x0555 = { <variables and lists> }
                                                 0x0087 = { 0x00e1 = <kind>  0x00db = <parent id> }
-                                                0x01cf = { "<tag>" } ... } } }
+                                                0x01cf = { "<tag>" ["<tag>" ...] } ... } } }
+             A container holds every tag script gave it, in the order given: a covert operation's is tagged
+             iw_op and iw_op_<type> (#2395). A record's `tags` is all of them and its `tag` the first.
              The parent of every Private Actors container is a country (kind 0x333c: 1,177 ledger lines, 176
              Abroad rows, 88 roster rows and 82 Politics rows). 0x0555 comes first, the shape
              check_save_history_order.py finds a history container by.
@@ -91,7 +93,8 @@ quotes; a line may open with the braces that close the entry before it (`} {`). 
       item={ type=company identity=44 } duration={ 1 0=0 } } } } ... } } }
   political_movement_manager={ database={ <id>={ ... country=<owner id> identity={ type=<movement type> } ...
       variables={ ... } } } }   (read on the 1900 fixture of 2026-12-01, the actor chassis S4)
-  script_container_manager={ database={ <id>={ variables={ ... } parent={ type=ctry identity=<id> } tags={ "<tag>" } } } }
+  script_container_manager={ database={ <id>={ variables={ ... } parent={ type=ctry identity=<id> }
+      tags={ "<tag>" ["<tag>" ...] } } } }
   country_manager={ database={ <id>={ definition="<TAG>" ... variables={ ... } } } }
   states={ database={ <id>={ country=<owner id> ... variables={ ... } region="<STATE_X>" ... } } }
 
@@ -233,19 +236,32 @@ def read_companies(blob, tags, warnings):
     return out
 
 
+def container_tags(items):
+    """A container record's tags, in saved order: `0x01cf = { "iw_op" "iw_op_incite_autonomy" }` is both (#2395)."""
+    block = get(items, KEY_CONTAINER_TAG)
+    return [v[1] for k, v in block if k is None and not isinstance(v, list) and v[0] == "str"] \
+        if isinstance(block, list) else []
+
+
+def text_container_tags(fields):
+    """The same from a plain-text record's `tags={ "a" "b" }` line."""
+    return re.findall(r'"([^"]*)"', fields.get("tags", ""))
+
+
 def read_containers(blob, tags, warnings, prefix="te_pa_"):
-    """{str(id): record} for every script container whose tag starts with `prefix`, with its parent."""
+    """{str(id): record} for every script container with a tag that starts with `prefix`, with its parent. `tags`
+    is every tag it holds and `tag` the first of them."""
     out = {}
     for kid, items in database_records(blob, CONTAINER_DB_HDR, "script-container", warnings):
-        tag = get(items, KEY_CONTAINER_TAG)
-        tag = tag[0][1][1] if isinstance(tag, list) and tag and tag[0][0] is None and tag[0][1][0] == "str" else None
-        if not tag or not tag.startswith(prefix):
+        held = container_tags(items)
+        if not any(t.startswith(prefix) for t in held):
             continue
         parent = get(items, KEY_PARENT)
         pid = get(parent, KEY_VAL) if isinstance(parent, list) else None
         pkind = get(parent, KEY_KIND) if isinstance(parent, list) else None
         pid = pid[1] if pid and not isinstance(pid, list) else None
-        out[str(kid)] = {"id": kid, "tag": tag, "parent": pid, "parent_kind": pkind[1] if pkind else None,
+        out[str(kid)] = {"id": kid, "tag": held[0], "tags": held, "parent": pid,
+                         "parent_kind": pkind[1] if pkind else None,
                          "parent_tag": tags.get(pid), "vars": read_vars(items), "lists": read_lists(items)}
     return out
 
@@ -322,14 +338,22 @@ def at_top_level(blob, at):
     return False
 
 
-def read_globals(blob, prefix="te_pa_"):
-    """{name: value} of the `prefix` global variables: the gamestate's first variables block, in its head and at
-    depth 0 (a gamestate cut from the middle, as the test fixture is, has none)."""
+def read_global_scope(blob):
+    """({name: value}, {list name: [items]}) of the global variables and global variable lists, or None when the
+    gamestate has no global block: the gamestate's first variables block, in its head and at depth 0 (a gamestate
+    cut from the middle, as the test fixture is, has none). The block's own store, so a country's or a container's
+    variable of the same name is never read for a global (#2395)."""
     at = blob.find(GLOBALS_HDR, 0, GLOBALS_WITHIN)
     if at == -1 or not at_top_level(blob, at):
-        return {}
-    items, _ = parse_block(blob, at)
-    return {k: v for k, v in read_vars([(("tok", KEY_VARS), items)]).items() if k.startswith(prefix)}
+        return None
+    record = [(("tok", KEY_VARS), parse_block(blob, at)[0])]
+    return read_vars(record), read_lists(record)
+
+
+def read_globals(blob, prefix="te_pa_"):
+    """{name: value} of the `prefix` global variables (read_global_scope)."""
+    scope = read_global_scope(blob)
+    return {k: v for k, v in scope[0].items() if k.startswith(prefix)} if scope else {}
 
 
 def extract(blob):
@@ -535,12 +559,13 @@ def extract_text(path, prefix="te_pa_"):
                                              "owner": text_int(fields, "country"),
                                              "vars": {k: v for k, v in vs.items() if k.startswith(prefix)}})
             elif section == "script_container_manager":
-                tag = (re.findall(r'"([^"]*)"', fields.get("tags", "")) or [None])[0]
-                if tag and tag.startswith(prefix):
+                held = text_container_tags(fields)
+                if any(t.startswith(prefix) for t in held):
                     parent = parsed(blocks.get("parent", ""), "parent")
                     pid, pkind = text_child(parent, "identity"), text_child(parent, "type")
                     vs, ls = read_text_vars(parsed(text, "variables"))
-                    pending["containers"].append({"id": rid, "tag": tag, "parent": int(pid or 0) if parent else None,
+                    pending["containers"].append({"id": rid, "tag": held[0], "tags": held,
+                                                  "parent": int(pid or 0) if parent else None,
                                                   "parent_kind": KIND_COUNTRY if pkind == "ctry" else pkind,
                                                   "vars": vs, "lists": ls})
             elif section == "states" and prefix in text:
@@ -555,7 +580,7 @@ def extract_text(path, prefix="te_pa_"):
         out["companies"][str(c["id"])] = {"id": c["id"], "type": c["type"], "owner": c["owner"],
                                           "tag": tags.get(c["owner"]), "vars": c["vars"], "lists": c["lists"]}
     for c in pending["containers"]:
-        out["containers"][str(c["id"])] = {"id": c["id"], "tag": c["tag"], "parent": c["parent"],
+        out["containers"][str(c["id"])] = {"id": c["id"], "tag": c["tag"], "tags": c["tags"], "parent": c["parent"],
                                            "parent_kind": c["parent_kind"], "parent_tag": tags.get(c["parent"]),
                                            "vars": c["vars"], "lists": c["lists"]}
     for m in pending["movements"]:
@@ -687,7 +712,7 @@ def ledgers(data):
     """{parent country id: [numeric variables of each ledger line]}."""
     out = collections.defaultdict(list)
     for c in data["containers"].values():
-        if c.get("tag") == LEDGER_TAG:
+        if LEDGER_TAG in (c.get("tags") or [c.get("tag")]):  # an extract written before #2395 has no `tags`
             out[c.get("parent")].append(numeric(c["vars"]))
     return out
 
