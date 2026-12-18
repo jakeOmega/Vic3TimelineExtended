@@ -828,7 +828,7 @@ types te_pa_tab_types
 				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
@@ -1012,8 +1012,9 @@ types te_pa_tab_types
 	### ----------------------------------------------------------------------
 
 	### A currency on the expanded card (the owner's brief of 2026-12-12): its
-	### label at the left and its figure at the right (label 104, figure 76:
-	### "Standing" and "100 → 99"), over a slim bar of 150 by 6 ("cur_bar"),
+	### label and its figure straight after it, 6 between (label 104, figure
+	### 76: "Standing" and "100 → 99"; the GUI pass of 2026-12-18: a figure
+	### at its cell's right edge read as the next cell's), over a slim bar of 150 by 6 ("cur_bar"),
 	### since Connections and Standing are scales of 0 to 100. Funds puts its
 	### own figure, the money itself, in place of a bar of its share of a cap
 	### (a small firm at its cap read as rich), so it overrides "cur_bar" with
@@ -1025,21 +1026,25 @@ types te_pa_tab_types
 		widget = {
 			size = { 150 22 }
 
-			textbox = {
+			flowcontainer = {
 				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 104
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				block "cur_label" {}
-			}
-			textbox = {
-				parentanchor = right|vcenter
-				autoresize = yes
-				max_width = 76
-				align = right|nobaseline
-				using = te_pa_fontsize_row
-				block "cur_figure" {}
+				direction = horizontal
+				spacing = 6
+
+				textbox = {
+					autoresize = yes
+					max_width = 104
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					block "cur_label" {}
+				}
+				textbox = {
+					autoresize = yes
+					max_width = 76
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					block "cur_figure" {}
+				}
 			}
 		}
 		block "cur_bar" {
@@ -1059,7 +1064,8 @@ types te_pa_tab_types
 	}
 
 	### A headline figure on the expanded card: its label (a concept's link)
-	### at the left and its figure at the right, its hover the page's. The
+	### and its figure straight after it, 6 between (a figure at its cell's
+	### right edge read as the next label's), its hover the page's. The
 	### instance gives the size, the hover, the label and the figure.
 	type te_pa_rx_headline = widget {
 		block "hl_size" {
@@ -1067,22 +1073,26 @@ types te_pa_tab_types
 		}
 		block "hl_tooltip" {}
 
-		textbox = {
+		flowcontainer = {
 			parentanchor = left|vcenter
-			autoresize = yes
-			max_width = 114
-			align = left|nobaseline
-			using = te_pa_fontsize_row
-			block "hl_label" {}
-		}
-		textbox = {
-			parentanchor = right|vcenter
-			autoresize = yes
-			max_width = 40
-			align = right|nobaseline
-			using = te_pa_fontsize_row
-			default_format = "#v"
-			block "hl_figure" {}
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				autoresize = yes
+				max_width = 114
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				block "hl_label" {}
+			}
+			textbox = {
+				autoresize = yes
+				max_width = 40
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				block "hl_figure" {}
+			}
 		}
 	}
 
@@ -1423,7 +1433,7 @@ types te_pa_tab_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
@@ -1666,10 +1676,11 @@ types te_pa_tab_types
 
 	### A view of the roster, Compact or Expanded (the owner, 2026-11-29):
 	### a button each at the right of the Firms heading (gui_style_guide.md:
-	### a mode is chosen with visible buttons), the one in force greyed, as
-	### the charts' range buttons and the Grand Monuments' views are
-	### (te_history_range_button, gm_tr_view_button). 88 by 24, the label 80.
-	### The instance gives its enabled, onclick, hover and text.
+	### a mode is chosen with visible buttons), the one in force drawn
+	### pressed (the GUI pass of 2026-12-18: greyed, as the charts' range
+	### buttons and the Grand Monuments' views still are, it read as
+	### unavailable). 88 by 24, the label 80. The instance gives its down,
+	### onclick, hover and text.
 	type te_pa_view_button = button {
 		using = default_button_action
 		size = { 88 24 }
@@ -2803,7 +2814,7 @@ types te_pa_tab_types
 				maximumsize = { 352 26 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}

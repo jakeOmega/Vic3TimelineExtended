@@ -7414,7 +7414,10 @@ def _pv_section(g, pick) -> list:
         off += _pv_part("te_pa_pvg_h_year", j)
         off += _pv_upkeep_rows(g, _pv_axes(g), True, j)
         off += _pv_hand_rows(g, pick.year_rows, j)
-        off += _pv_row("te_pa_pvg_l_rest", f"te_pa_pvgen_w{g.weight}_rest_v", "te_pa_pvg_rest_tt", indent=j)
+        # only while the grant would move it: "44 → 44" (a level already at its cap) is a row with nothing to say
+        off += _pv_row("te_pa_pvg_l_rest", f"te_pa_pvgen_w{g.weight}_rest_v", "te_pa_pvg_rest_tt",
+                       visible=(f"NotEqualTo_CFixedPoint( {_sv('te_pa_gen_pvr_rest')}, "
+                                f"{_sv(f'te_pa_gen_pvr_rest_p{g.weight}')} )"), indent=j)
         off += _pv_part("te_pa_pvg_h_age", j)
         off += _pv_row("te_pa_pvg_l_entr", f"te_pa_pvgen_w{g.weight}_entr_v", f"te_pa_pvgen_{g.id}_entr_tt", indent=j)
         if firm:

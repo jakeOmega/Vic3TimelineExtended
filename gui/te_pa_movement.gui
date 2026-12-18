@@ -310,7 +310,7 @@ types te_pa_movement_types
 				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
 			### Organizations A1a (§ 16): an organization's own name. Its hover
@@ -328,7 +328,7 @@ types te_pa_movement_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
@@ -340,7 +340,7 @@ types te_pa_movement_types
 				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
@@ -618,7 +618,7 @@ types te_pa_movement_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
 			textbox = {
@@ -628,7 +628,7 @@ types te_pa_movement_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
@@ -1239,7 +1239,7 @@ types te_pa_movement_types
 				maximumsize = { 432 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
 			### An organization's page is headed by its own name (the owner's
@@ -1256,7 +1256,7 @@ types te_pa_movement_types
 				maximumsize = { 432 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
-				default_format = "#title"
+				default_format = "#header"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
@@ -1286,7 +1286,10 @@ types te_pa_movement_types
 				text = "te_pa_org_page_movement"
 			}
 		}
+		### A movement's posture, read only; an organization's is on its
+		### buttons' row below (te_pa_org_posture_buttons), as the firm's is.
 		te_pa_line = {
+			visible = "[Not( ScriptContainer.HasVariable('te_pa_r_stage') )]"
 			tooltip = "te_pa_ma_page_posture_tt"
 			text = "te_pa_ma_page_posture"
 		}
@@ -2556,15 +2559,23 @@ types te_pa_movement_types
 	}
 
 	### Organizations A1b (§ 10.1, § 21.14): the posture's three buttons on
-	### an organization's page, the firms' size (92 each, as the firm's
-	### header has them), under the own-country guard; each sets the posture
+	### an organization's page after the posture in force (te_pa_posture_word,
+	### 192, 4, then 92 each: the firm's row), under the own-country guard; each sets the posture
 	### by hand (te_pa_osa_posture_<name>_sgui) and marks the one in force
 	### (te_pa_current_mark).
 	type te_pa_org_posture_buttons = widget {
 		size = { 480 28 }
 
+		### The posture in force at the left, as the firm's row has it.
+		te_pa_posture_word = {
+			tooltip = "te_pa_ma_page_posture_tt"
+			blockoverride "posture_text" {
+				text = "te_pa_ma_page_posture"
+			}
+		}
 		flowcontainer = {
 			using = te_own_country_only
+			position = { 196 0 }
 			direction = horizontal
 
 			flowcontainer = {

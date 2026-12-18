@@ -7238,3 +7238,31 @@ given as `te_pa_row.var:te_pa_r_firm`.
 1401. **No group.** Impose Public Order Restrictions on an organization whose page reads "Its Group: none": the
       Approval row reads "None, as it speaks for no interest group", not "Politically Unaligned". With a group, it
       names the group as before.
+
+## The GUI pass: the setting in force, and the screenshots' finds (2026-12-18)
+
+None of this has been seen in game yet.
+
+1. **The mark.** A firm's page: the button of the posture in force is drawn pressed inside the cream selection frame,
+   its word readable, and the other two are plain. The same on Follow Orders / Exempt, on an organization's and a
+   bloc's posture, a crime network's, and the tab's Standing Orders. If the mark is tinted gray by its disabled
+   button, or the frame is too heavy on a 28-high button, say so (`te_pa_current_mark`).
+2. **The posture row.** An organization's and a Regional Bloc's page: "Posture: Tolerated" with its icon at the left
+   and the three buttons at its right on one row, as a firm's; no second "Posture:" line above it.
+3. **The lists.** The window's left list: the open actor's row is as bright as the rest and framed; a click on
+   another row moves the frame. The roster's Compact / Expanded: the view in use is pressed, neither is gray.
+4. **Tiles.** A grant we could make now is at full brightness with "Available" in green; one we can't is dim with
+   the red word; a held one is framed.
+5. **Names.** The page's actor name, the roster's and "What Our Actors Want"'s names and the grant popup's are white
+   and bold; section headings stay gray.
+6. **Bars.** "Cartel: 20 of 45" beside the bar while its ceiling is read; under Boldness's Total a line names the
+   three lines' figures. Boldness's terms: a positive one red, a negative one green.
+7. **The expanded card.** Each figure stands straight after its label ("Market Power 95", "Funds £1.68B"), and
+   Grievance's figure is whole at the card's right edge.
+8. **The popup.** National Champion on a firm whose resting Favor is at its cap: no "Resting Favor 44 → 44" row.
+9. **Property.** Recent stands above Property; Property, opened, has "Levels" over its figures.
+10. **The works line.** A firm that begins works after this build: its Recent line names the building, the money and
+    the months, not "a building type ... £0.00K over 0 months". Lines written before stay as they were.
+11. **Zero halves.** "Policies: +0.20 Grievance a year" where no Favor is earned; "Campaign Money: £1.87B in all"
+    while it backs no side of a law being enacted.
+12. **Privatize.** The popup's rows end short of the scrollbar and "£1.25M a level" is whole.

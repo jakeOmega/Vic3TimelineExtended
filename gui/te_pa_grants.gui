@@ -157,7 +157,7 @@ types te_pa_grant_types
 				maximumsize = { 572 -1 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
-				default_format = "#title"
+				default_format = "#header"
 				block "head_name" {}
 				block "head_name_tip" {}
 			}

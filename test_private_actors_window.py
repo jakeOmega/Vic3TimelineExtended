@@ -1074,7 +1074,7 @@ CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
 COLUMNS = [["te_pa_page_header", "te_pa_page_currencies", "te_pa_page_holdings"],
            ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_privatize", "te_pa_page_firm", "te_pa_page_ties", "te_pa_page_goals",
             "te_pa_page_boldness", "te_pa_page_power"],
-           ["te_pa_page_grants", "te_pa_page_property", "te_pa_page_recent"]]
+           ["te_pa_page_grants", "te_pa_page_recent", "te_pa_page_property"]]
 # A movement's page in kind (the owner, 2026-12-09, the firm's order): its actions, its ties, its Aims, its Militancy.
 MA_COLUMNS = [["te_pa_ma_page_header", "te_pa_ma_page_org", "te_pa_ma_page_currencies", "te_pa_ma_page_holdings",
                "te_pa_ma_page_locals"],
@@ -1166,7 +1166,9 @@ class WindowTest(unittest.TestCase):
         self.assertRegex(body, r"te_pa_actor_switch_row = \{\s*datacontext = \"\[Scope\.GetScriptContainer\]\"")
         row = _type_body(self.gui, "te_pa_actor_switch_row")
         self.assertIn("minimumsize = { 212 44 }", row)
-        self.assertIn(f'enabled = "[Not( {FOCUS} )]"', row)
+        # the open actor's row keeps its brightness and takes the selection frame (the GUI pass of 2026-12-18)
+        self.assertNotIn("enabled =", row)
+        self.assertIn(f'using = highlighted_square_selection\n\t\t\tvisible = "[{FOCUS}]"', row)
         self.assertIn("onclick = \"[GetVariableSystem.Set( 'te_pa_actor_focus', "
                       "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]\"", row)
         # the petition mark, read live from the country's move, as the roster's row reads it
@@ -1820,7 +1822,9 @@ class WindowWidthTest(unittest.TestCase):
             self.assertIn(f"private_actors_icons/posture_{posture}.dds", head)
         self.assertIn("size = { 284 28 }", head)
         self.assertEqual(head.count("size = { 92 28 }"), 3)
-        self.assertEqual(head.count("max_width = 84"), 3)
+        # each button's text and its "in force" mark's (te_pa_current_mark)
+        self.assertEqual(head.count("max_width = 84"), 6)
+        self.assertEqual(head.count("te_pa_current_mark = {"), 3)
         self.assertEqual(192 + 4 + 284, 480)
         self.assertEqual(3 * 92 + 2 * 4, 284)
         for posture in POSTURES:
@@ -1843,7 +1847,8 @@ class WindowWidthTest(unittest.TestCase):
         self.assertIn("size = { 192 28 }", row)
         self.assertIn("fontsize_min = 15", row)
         self.assertEqual(row.count("size = { 140 28 }"), 2)
-        self.assertEqual(row.count("max_width = 132"), 2)
+        # each button's text and its "in force" mark's (te_pa_current_mark)
+        self.assertEqual(row.count("max_width = 132"), 4)
         self.assertEqual(2 * 140 + 4, 284)
         for key in ("te_pa_ord_follow_btn", "te_pa_ord_exempt_btn"):
             self.fits(key, 132)
@@ -2458,11 +2463,13 @@ class RosterViewTest(unittest.TestCase):
         buttons = _instances(head, "te_pa_view_button")
         self.assertEqual(len(buttons), 2)
         compact, expanded = buttons
-        # each sets the key; the one in force is greyed, as the charts' range buttons are
+        # each sets the key; the one in force is drawn pressed (the GUI pass of 2026-12-18: greyed, it read as
+        # unavailable), and neither is disabled
         self.assertIn(f"onclick = \"[GetVariableSystem.Set( '{VIEW_KEY}', 'compact' )]\"", compact)
-        self.assertIn(f"enabled = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", compact)
+        self.assertIn(f"down = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"", compact)
         self.assertIn(f"onclick = \"[GetVariableSystem.Set( '{VIEW_KEY}', 'expanded' )]\"", expanded)
-        self.assertIn(f"enabled = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"", expanded)
+        self.assertIn(f"down = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", expanded)
+        self.assertNotIn("enabled =", compact + expanded)
         for button, view in ((compact, "compact"), (expanded, "expanded")):
             with self.subTest(view=view):
                 self.assertIn(f'text = "te_pa_roster_view_{view}"', button)

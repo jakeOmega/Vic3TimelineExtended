@@ -493,9 +493,12 @@ types te_pa_window_types
 			margin_top = 54
 			minimumsize = { 480 -1 }
 
+			### Recent before Property (the GUI pass of 2026-12-18): the
+			### ledger is a few lines and what the player came to read, and
+			### Property, opened, can run to dozens.
 			te_pa_page_grants = {}
-			te_pa_page_property = {}
 			te_pa_page_recent = {}
+			te_pa_page_property = {}
 		}
 	}
 
@@ -635,7 +638,7 @@ types te_pa_window_types
 				maximumsize = { 395 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 			### The firm's holdings on the Map Room's One Firm map (te_map_widgets.gui), 8 right of the name's 395.
@@ -971,7 +974,9 @@ types te_pa_window_types
 				}
 			}
 			blockoverride "sum_text" {
-				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' ), 'te_pa_sum_cartel', 'te_pa_sum_cartel_none' )]"
+				### With its ceiling beside it while one is read, so the line on
+				### the bar is named ("Cartel: 20 of 45").
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' ), SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil'), '(CFixedPoint)0' ), 'te_pa_sum_cartel_ceil', 'te_pa_sum_cartel' ), 'te_pa_sum_cartel_none' )]"
 			}
 			blockoverride "sum_bar" {
 				widget = {
@@ -2096,7 +2101,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_base'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_base')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_base')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2111,7 +2116,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_temper'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_temper')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_temper')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2126,7 +2131,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_swing'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_swing')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_swing')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2141,7 +2146,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_griev'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2156,7 +2161,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_power'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_power')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_power')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2171,7 +2176,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_funds'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_funds')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_funds')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2186,7 +2191,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_attach'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_attach')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_attach')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2201,7 +2206,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_cn'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_cn')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_cn')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2216,7 +2221,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_reach'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_reach')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_reach')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2231,7 +2236,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_entr'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_entr')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_entr')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2246,7 +2251,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_favor'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_favor')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_favor')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2262,7 +2267,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_gold'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_gold')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_gold')|=-0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2278,7 +2283,7 @@ types te_pa_window_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_pv'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_pv')|+=0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_pv')|=-0]"
 				}
 			}
 		}
@@ -2320,6 +2325,12 @@ types te_pa_window_types
 			blockoverride "bar_value" {
 				text = "[ScriptContainer.GetVariableValue('te_pa_r_ladder_bold')|0]"
 			}
+		}
+		### What the three lines on the Total's bar are, in words (the GUI pass
+		### of 2026-12-18: the lines had hovers only).
+		te_pa_note = {
+			tooltip = "te_pa_det_bold_tt"
+			text = "te_pa_aw_bd_marks"
 		}
 	}
 
@@ -3253,10 +3264,12 @@ types te_pa_window_types
 	### Confirm hands over there; lit while picked (te_pa_pz_on on the line),
 	### and a click picks it or drops it. A site that can't be offered
 	### (te_pa_pz_why) is grayed, its reason on the row and in the tooltip.
+	### 540 wide: at 560 the row ran under the popup's scrollbar and the
+	### price at its right was cut (seen 2026-12-18; the popup is 640).
 	type te_pa_pz_site = button {
 		datacontext = "[Scope.GetScriptContainer]"
 		using = clean_button
-		size = { 560 56 }
+		size = { 540 56 }
 		enabled = "[GetScriptedGui('te_pa_pz_pick_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
 		onclick = "[GetScriptedGui('te_pa_pz_pick_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]"
 		tooltip = "te_pa_pz_line_tt"
@@ -3274,7 +3287,7 @@ types te_pa_window_types
 		}
 		textbox = {
 			position = { 62 7 }
-			size = { 340 22 }
+			size = { 320 22 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			elide = right
@@ -3292,7 +3305,7 @@ types te_pa_window_types
 		}
 		textbox = {
 			position = { 62 29 }
-			size = { 490 20 }
+			size = { 470 20 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			default_format = "#weak"
@@ -3711,7 +3724,7 @@ types te_pa_window_types
 	}
 
 	### One headquarters' assets (a Building the datacontext): its header, then
-	### a line a building it owns: the building's icon 26, 6, its name and
+	### (with "Levels" over the figures) a line a building it owns: the building's icon 26, 6, its name and
 	### state 348, the levels owned 100 (vanilla's PROPERTY_SHARE_ENTRY_LABEL
 	### and its hover, PROPERTY_SHARE_CHART_TOOLTIP). A line not yet resolved
 	### reads vanilla's BUILDING_OWNERSHIP_INVALID_ENTRY.
@@ -3721,15 +3734,32 @@ types te_pa_window_types
 		ignoreinvisible = yes
 		spacing = 2
 
-		textbox = {
-			autoresize = yes
-			multiline = yes
-			maximumsize = { 480 -1 }
-			align = left|nobaseline
-			using = te_pa_fontsize_row
-			default_format = "#title"
-			block "hq_header" {
-				text = "COMPANY_HQ_HEADER"
+		### The header 374, 6, and the figures' column's name 100, over the
+		### lines' right edge ("Levels": the bare numbers were unlabeled).
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 374 -1 }
+				maximumsize = { 374 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#title"
+				block "hq_header" {
+					text = "COMPANY_HQ_HEADER"
+				}
+			}
+			textbox = {
+				autoresize = yes
+				minimumsize = { 100 -1 }
+				maximumsize = { 100 -1 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#lore"
+				text = "te_pa_aw_property_levels"
 			}
 		}
 		flowcontainer = {
