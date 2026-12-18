@@ -2367,8 +2367,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "policy_carbon_removal": {"subject": "a squat grey cylindrical air intake tower with wide fan vents, a thick blue ribbon of "
                                              "air flowing down from it into a pipe that enters a mound of brown earth",
                                   "seed": 3, "now": f"{_GI}/invention_icons/carbon_capture_and_storage.dds"},
-        "policy_fossil_fuel_tariffs": {"subject": "a red-and-white striped barrier arm lowered across a small black coal "
-                                                  "wagon heaped with coal", "seed": 0,
+        # The first pick, a thin barrier arm over a small wagon, read as an empty frame at the
+        # row's 26 px (GUI review 2026-12-18, M3 in #2702). Redrawn as one bold solid object;
+        # a coal wagon with a red customs seal was the runner-up (2026-12-18).
+        "policy_fossil_fuel_tariffs": {"subject": "a large heap of black coal lumps with a big red paper price tag "
+                                                  "on a string tied into it, bold simple shapes", "seed": 1,
                                        "now": f"{_GI}/trade_icons/max_tariffs.dds"},
         "policy_aerosol_injection": {"subject": "a small white jet aircraft high over a blue globe, a pale grey haze "
                                                 "spreading behind it under a dimmed yellow sun", "seed": 3,
