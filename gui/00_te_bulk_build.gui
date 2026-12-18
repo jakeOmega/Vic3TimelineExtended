@@ -7,6 +7,8 @@
 ### test_fixtures/vanilla_gui/map_list_panel.gui; only its
 ### `### MOD: Build in every state` block differs.
 
+@panel_width = 540
+
 types te_bulk_build {
 	type build_building_map_list_panel = map_list_panel {
 		name = "build_building_map_list_panel"

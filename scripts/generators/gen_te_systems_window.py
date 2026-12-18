@@ -185,10 +185,12 @@ class Tab:
                   them below the body; the mount for another country never.
     name_min      the size a long one-word name is drawn at on a six-slot
                   strip, where not TAB_NAME_SIZE (Demographics, owner
-                  2026-12-10). It is the starting size and the smallest:
-                  vanilla's tab text is multiline and breaks a single word
-                  across two lines before it shrinks it ("Demographi / cs",
-                  seen in game 2026-12-18), so a minimum alone never applied.
+                  2026-12-10). It is the starting size, and the smallest
+                  but one (the engine refuses a minimum that is not below
+                  the size): vanilla's tab text is multiline and breaks a
+                  single word across two lines before it shrinks it
+                  ("Demographi / cs", seen in game 2026-12-18), so a minimum
+                  alone never applied.
     ni_open       the scripted GUI National Info opens the tab on for another
                   country, where the tab's own gate would tell what the world
                   can't see (Nuclear: before the world's first warhead only a
@@ -445,7 +447,10 @@ TAB_NAME_SIZE = 14
 def _name(label: str, name_min: int | None = None) -> tuple[str, ...]:
     """A slot's name, the lines of both its "button" and its "button_selected" block."""
     lines = (f'text = "{label}"', f"fontsize = {name_min or TAB_NAME_SIZE}")
-    return lines + ((f"fontsize_min = {name_min}",) if name_min else ())
+    # The engine wants fontsize_min below fontsize: at the same size (or left at vanilla's 12 over a 10) it logs
+    # "Illegal Property Value: 'fontsize_min' should be greater than 0 and less than 10" each time the strip is
+    # drawn (the 2026-12-18 log). One under is legal, and a name that fits at its size never shrinks to it.
+    return lines + ((f"fontsize_min = {name_min - 1}",) if name_min else ())
 
 
 def _slot(slot: str, tab: Tab, root: str = PLAYER_ROOT, stored_key: str = STORED,
