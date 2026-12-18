@@ -6394,7 +6394,7 @@ def _eq(name: str, value: int) -> str:
     return f"EqualTo_CFixedPoint( {_sv(name)}, '(CFixedPoint){value}' )"
 
 
-def _ge(name: str, value: int) -> str:
+def _ge(name: str, value: float) -> str:
     return f"GreaterThanOrEqualTo_CFixedPoint( {_sv(name)}, '(CFixedPoint){value}' )"
 
 
@@ -6423,6 +6423,18 @@ def _override(name: str, *lines: str) -> list[str]:
     return [f'\t\t\tblockoverride "{name}" {{', *[f"\t\t\t\t{line}" for line in lines], "\t\t\t}"]
 
 
+def _paid_text(body: str, over: str = "win_paid_over") -> list[str]:
+    """The text and hover of a window's cell while leaving now costs a premium.
+    The cell's figure is capped (sr_disp_win_premium_<body>, +999%); at the cap
+    it reads "Over 10× now" instead (GUI review B5), and the hover gives
+    the uncapped figure either way. `over` is the key at the cap: the colony
+    target popup's narrower cell takes a shorter one (win_site_over)."""
+    under = f"Not( {_ge(f'sr_disp_win_premium_{body}', 9.99)} )"
+    return [f"text = \"[SelectLocalization( {under}, 'je_space_race_widget_win_paid_{body}', "
+            f"'je_space_race_widget_{over}_{body}' )]\"",
+            f'tooltip = "je_space_race_widget_win_paid_tt_{body}"']
+
+
 def _window_cell(body: str) -> list[str]:
     """A site's launch window in the colony target popup: the four states of
     Next Windows' row (_window_row) in te_sr_site_window_cell."""
@@ -6434,7 +6446,7 @@ def _window_cell(body: str) -> list[str]:
         cell += _override("win_paid", "visible = no")
     else:
         cell += _override("win_wait", f'visible = "[{_eq(state, 2)}]"', f'text = "je_space_race_widget_win_wait_{body}"')
-        cell += _override("win_paid", f'visible = "[{_eq(state, 3)}]"', f'text = "je_space_race_widget_win_paid_{body}"')
+        cell += _override("win_paid", f'visible = "[{_eq(state, 3)}]"', *_paid_text(body, "win_site_over"))
     # _override indents for a row's top level (three tabs); here one level in.
     return ["te_sr_site_window_cell = {", *["\t" + line[3:] for line in cell], "}"]
 
@@ -7016,7 +7028,7 @@ def _window_row(body: str) -> list[str]:
         out += _override("win_paid", "visible = no")
     else:
         out += _override("win_wait", f'visible = "[{_eq(state, 2)}]"', f'text = "je_space_race_widget_win_wait_{body}"')
-        out += _override("win_paid", f'visible = "[{_eq(state, 3)}]"', f'text = "je_space_race_widget_win_paid_{body}"')
+        out += _override("win_paid", f'visible = "[{_eq(state, 3)}]"', *_paid_text(body))
     out += _override("win_transit", f'text = "je_space_race_widget_win_transit_{body}"')
     return out + ["\t\t}"]
 
