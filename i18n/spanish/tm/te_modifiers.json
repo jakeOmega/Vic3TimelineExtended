@@ -1260,8 +1260,8 @@
   "es": "Cuánta más o menos autoridad consume cada organización con representación exclusiva."
  },
  "country_pv_gold_cost_mult": {
-  "en": "Golden Share Upkeep",
-  "es": "Mantenimiento de la acción de oro"
+  "en": "State Golden Share Upkeep",
+  "es": "Mantenimiento de la acción de oro estatal"
  },
  "country_pv_gold_cost_mult_desc": {
   "en": "How much more or less bureaucracy each golden share the state holds in a firm takes.",

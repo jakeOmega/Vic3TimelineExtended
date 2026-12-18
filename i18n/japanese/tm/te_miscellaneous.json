@@ -1583,6 +1583,38 @@
   "en": "Aerosol Injection",
   "ja": "エアロゾル散布"
  },
+ "GW_CAPTURE_STANDARD_1_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 25%#! of its emissions, with #v Partial Carbon Capture#! or better. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "ja": "対象となる石炭・石油燃焼源はすべて、排出量の#v 25%#!を回収しなければならず、#v 部分的炭素回収#!以上の方式が必要です。回収方式がそれより低い施設は上位の方式に切り替わり、所有者が回収の運営費を負担します。他の炭素回収基準を置き換えます。$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_1_ROW": {
+  "en": "Capture Standard I",
+  "ja": "炭素回収基準I"
+ },
+ "GW_CAPTURE_STANDARD_2_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 50%#! of its emissions, with #v Carbon Capture and Storage#! or better. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "ja": "対象となる石炭・石油燃焼源はすべて、排出量の#v 50%#!を回収しなければならず、#v 炭素回収・貯留#!以上の方式が必要です。回収方式がそれより低い施設は上位の方式に切り替わり、所有者が回収の運営費を負担します。他の炭素回収基準を置き換えます。$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_2_ROW": {
+  "en": "Capture Standard II",
+  "ja": "炭素回収基準II"
+ },
+ "GW_CAPTURE_STANDARD_3_DESC": {
+  "en": "Every eligible coal- or oil-burning source must capture #v 75%#! of its emissions, with #v Advanced Carbon Capture#!. A building on a lower capture method switches up, and its owner pays the capture's running costs. Replaces any other Capture Standard.$te_pa_gen_ps_sys_capture_standard$",
+  "ja": "対象となる石炭・石油燃焼源はすべて、排出量の#v 75%#!を回収しなければならず、#v 高度炭素回収#!が必要です。回収方式がそれより低い施設は上位の方式に切り替わり、所有者が回収の運営費を負担します。他の炭素回収基準を置き換えます。$te_pa_gen_ps_sys_capture_standard$"
+ },
+ "GW_CAPTURE_STANDARD_3_ROW": {
+  "en": "Capture Standard III",
+  "ja": "炭素回収基準III"
+ },
+ "GW_CAPTURE_STANDARD_DESC": {
+  "en": "Raise the Capture Standard by one tier.",
+  "ja": "炭素回収基準を1段階引き上げます。"
+ },
+ "GW_CAPTURE_STANDARD_ROW": {
+  "en": "Capture Standard",
+  "ja": "炭素回収基準"
+ },
  "GW_CARBON_REMOVAL_DESC": {
   "en": "Subsidize $building_synthetics_plant_coal$ to pull carbon dioxide out of the air.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$",
   "ja": "$building_synthetics_plant_coal$に補助金を出し、大気中の二酸化炭素を回収させます。\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$"
@@ -1666,6 +1698,14 @@
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
   "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
   "ja": "政策と、年にGDPの1%の維持費を終了します：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n他のどの国も航空機を飛ばし続けなければ、霞が隠していた温暖化が戻ります。1年以内に63%、3年以内に95%が戻ります。$te_pa_gen_ps_sys_aerosol_injection$"
+ },
+ "GW_REMOVE_CAPTURE_STANDARD": {
+  "en": "Lower the Capture Standard",
+  "ja": "炭素回収基準を引き下げる"
+ },
+ "GW_REMOVE_CAPTURE_STANDARD_DESC": {
+  "en": "Ends the Capture Standard. Owners may again run eligible sources with any capture level, or none.$te_pa_gen_ps_sys_capture_standard$",
+  "ja": "炭素回収基準を終了します。所有者は、対象の発生源を再び任意の回収水準で、あるいは回収なしで運用できます。$te_pa_gen_ps_sys_capture_standard$"
  },
  "GW_REMOVE_CARBON_REMOVAL": {
   "en": "End Atmospheric Carbon Removal Support",
@@ -5852,7 +5892,7 @@
   "ja": "#v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!へのカレンシーボード — 金利#v [Country.MakeScope.ScriptValue('te_mon_anchor_rate_display')|2]%#! + #v [Country.MakeScope.ScriptValue('te_mon_anchor_spread_display')|2]#!"
  },
  "banking_dash_mon_anchor_state_none": {
-  "en": "none — its money is its own",
+  "en": "None — its money is its own",
   "ja": "なし — 通貨は自国のもの"
  },
  "banking_dash_mon_anchor_state_peg": {
@@ -5912,7 +5952,7 @@
   "ja": "#G −[Country.MakeScope.ScriptValue('te_mon_arr_recipient_display')|2]#!を受領"
  },
  "banking_dash_mon_backstops_received_none": {
-  "en": "none received",
+  "en": "None received",
   "ja": "受領なし"
  },
  "banking_dash_mon_backstops_received_small": {
@@ -8904,8 +8944,8 @@
   "ja": "非合法化"
  },
  "concept_te_pa_pv_blk": {
-  "en": "Block Grants",
-  "ja": "一括補助金"
+  "en": "Development Grants",
+  "ja": "開発補助金"
  },
  "concept_te_pa_pv_burden": {
   "en": "Burden",
@@ -8976,16 +9016,16 @@
   "ja": "州兵の連邦化"
  },
  "concept_te_pa_pv_gold": {
-  "en": "Golden Share",
-  "ja": "黄金株"
+  "en": "State Golden Share",
+  "ja": "国家黄金株"
  },
  "concept_te_pa_pv_hrc": {
   "en": "Home Rule Charter",
   "ja": "内政自治認可"
  },
  "concept_te_pa_pv_icp": {
-  "en": "Interstate Commerce Preemption",
-  "ja": "州際通商の専占"
+  "en": "Internal Market Preemption",
+  "ja": "域内市場の専占"
  },
  "concept_te_pa_pv_imposed": {
   "en": "Imposed",
@@ -9052,8 +9092,8 @@
   "ja": "交渉による"
  },
  "concept_te_pa_pv_neu": {
-  "en": "Political Neutrality Covenant",
-  "ja": "政治的中立の誓約"
+  "en": "Political Neutrality Clause",
+  "ja": "政治的中立条項"
  },
  "concept_te_pa_pv_oversight": {
   "en": "Special Oversight",
@@ -9132,8 +9172,8 @@
   "ja": "在任保障"
  },
  "concept_te_pa_pv_thr": {
-  "en": "Targeted Throttling",
-  "ja": "標的を絞った絞り込み"
+  "en": "Media Blackout",
+  "ja": "報道管制"
  },
  "concept_te_pa_pv_trc": {
   "en": "Informal Truce",
@@ -17875,6 +17915,10 @@
   "en": "Global warming has reached #v 1.0 °C#!",
   "ja": "地球温暖化が#v 1.0 °C#!に達している"
  },
+ "gw_cs_set_on_climate_page_tt": {
+  "en": "Set from the Mitigation Policies of the Global Warming journal entry",
+  "ja": "「地球温暖化」ジャーナル記事の「緩和政策」から設定します"
+ },
  "gw_emis_aerosol_label": {
   "en": "Aerosol Mask",
   "ja": "エアロゾルの遮蔽"
@@ -17932,16 +17976,16 @@
   "ja": "世界が0.1 °C温暖化している、または我が国が[GetLawType('law_fossil_expansion_moratorium').GetName]か[GetLawType('law_managed_fossil_phaseout').GetName]を施行している"
  },
  "gw_hist_chart_share_legend": {
-  "en": "#lore per cent of world annual emissions, one bar a year#!",
-  "ja": "#lore 世界の年間排出量に占める割合（%）、1本が1年分#!"
+  "en": "#lore Per cent of world annual emissions, one bar a year.#!",
+  "ja": "#lore 世界の年間排出量に占める割合（%）、1本が1年分。#!"
  },
  "gw_hist_chart_share_title": {
   "en": "Our Share of World Emissions",
   "ja": "世界の排出量に占める我が国の割合"
  },
  "gw_hist_chart_temp_legend": {
-  "en": "#lore °C above pre-industrial, 0-4, one bar a year#!",
-  "ja": "#lore 産業革命前からの上昇（°C）、0〜4、1本が1年分#!"
+  "en": "#lore °C above pre-industrial, 0-4, one bar a year.#!",
+  "ja": "#lore 産業革命前からの上昇（°C）、0〜4、1本が1年分。#!"
  },
  "gw_hist_chart_temp_title": {
   "en": "Global Temperature",
@@ -18056,8 +18100,8 @@
   "ja": "排出削減#v [Country.MakeScope.ScriptValue('gw_emissions_cut_pct_display')|0]%#!"
  },
  "gw_ov_pie_cut_tt": {
-  "en": "The reduction to this country's remaining industrial [concept_greenhouse_gas_emissions]: its own climate policies, Ministry of the Environment and other reductions together.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! of 11\\n\\n#lore A live reading. Source capture, atmospheric removal and household reductions contribute separately to annual emissions. Tariffs grant no automatic emissions cut.#!",
-  "ja": "この国に残る産業由来の[concept_greenhouse_gas_emissions]に対する削減です。自国の気候政策、環境省、その他の削減の合計を示します。\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! 11件中#v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#!件\\n\\n#lore リアルタイムの値です。発生源での回収、大気中からの除去、家庭での削減は、年間排出量にそれぞれ別に反映されます。関税による自動的な排出削減はありません。#!"
+  "en": "The reduction to this country's remaining industrial [concept_greenhouse_gas_emissions]: its own climate policies, Ministry of the Environment and other reductions together.\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! #v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#! of 12\\n\\n#lore A live reading. Source capture, atmospheric removal and household reductions contribute separately to annual emissions. Tariffs grant no automatic emissions cut.#!",
+  "ja": "この国に残る産業由来の[concept_greenhouse_gas_emissions]に対する削減です。自国の気候政策、環境省、その他の削減の合計を示します。\\n#b [SelectLocalization( Country.IsLocalPlayer, 'gw_ov_cut_policies_ours', 'gw_ov_cut_policies_theirs' )]#! 12件中#v [Country.MakeScope.ScriptValue('gw_policies_active_count_display')|0]#!件\\n\\n#lore リアルタイムの値です。発生源での回収、大気中からの除去、家庭での削減は、年間排出量にそれぞれ別に反映されます。関税による自動的な排出削減はありません。#!"
  },
  "gw_ov_share_ours": {
   "en": "Our Share",
@@ -18280,48 +18324,52 @@
   "ja": "排出を削減する国が[GetTechnology('clean_energy_technologies').GetName]、[GetTechnology('pollution_control').GetName]、[GetTechnology('modern_urban_planning').GetName]を研究済みである（採用を強いられる政策に必要なため）"
  },
  "gw_world_n_aerosol_injection": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_aerosol_injection_display')|0]#!か国"
+ },
+ "gw_world_n_capture_standard": {
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_capture_standard_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_capture_standard_display')|0]#!か国"
  },
  "gw_world_n_carbon_removal": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_removal_display')|0]#!か国"
  },
  "gw_world_n_carbon_tax": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_carbon_tax_display')|0]#!か国"
  },
  "gw_world_n_climate_adaptation": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_climate_adaptation_display')|0]#!か国"
  },
  "gw_world_n_emission_standards": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_emission_standards_display')|0]#!か国"
  },
  "gw_world_n_fossil_fuel_divestment": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_divestment_display')|0]#!か国"
  },
  "gw_world_n_fossil_fuel_tariffs": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#! market leaders",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!の市場リーダー"
+  "en": "Market Leaders: #v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!",
+  "ja": "市場リーダー：#v [Country.MakeScope.ScriptValue('gw_world_n_fossil_fuel_tariffs_display')|0]#!か国"
  },
  "gw_world_n_green_building_codes": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_green_building_codes_display')|0]#!か国"
  },
  "gw_world_n_public_transit": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_public_transit_display')|0]#!か国"
  },
  "gw_world_n_reforestation": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_reforestation_display')|0]#!か国"
  },
  "gw_world_n_renewable_investment": {
-  "en": "#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#! nations",
-  "ja": "#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!か国"
+  "en": "Nations: #v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!",
+  "ja": "国：#v [Country.MakeScope.ScriptValue('gw_world_n_renewable_investment_display')|0]#!か国"
  },
  "hate_crime_investigation_modifier": {
   "en": "Hate Crime Investigation",
@@ -20476,43 +20524,43 @@
   "ja": "#tooltip_header 乗員の負担#!\\n$TOOLTIP_DELIMITER$\\n士官は、乗員の負担が50に達した後も厳戒態勢に置かれることに反対します。"
  },
  "nd_home_view_1": {
-  "en": "[Concept('concept_posture_militarist', 'militarist')]",
+  "en": "[Concept('concept_posture_militarist', 'Militarist')]",
   "ja": "[Concept('concept_posture_militarist', '軍国主義者の見解')]"
  },
  "nd_home_view_10": {
-  "en": "[Concept('concept_posture_business', 'business')]",
+  "en": "[Concept('concept_posture_business', 'Business')]",
   "ja": "[Concept('concept_posture_business', '経済界の見解')]"
  },
  "nd_home_view_2": {
-  "en": "[Concept('concept_posture_militarist', 'militarist')] (mild)",
+  "en": "[Concept('concept_posture_militarist', 'Militarist')] (mild)",
   "ja": "[Concept('concept_posture_militarist', '軍国主義者の見解')]（軽度）"
  },
  "nd_home_view_3": {
-  "en": "[Concept('concept_posture_restraint', 'restraint')]",
+  "en": "[Concept('concept_posture_restraint', 'Restraint')]",
   "ja": "[Concept('concept_posture_restraint', '自制派の見解')]"
  },
  "nd_home_view_4": {
-  "en": "[Concept('concept_posture_restraint', 'restraint')] (mild)",
+  "en": "[Concept('concept_posture_restraint', 'Restraint')] (mild)",
   "ja": "[Concept('concept_posture_restraint', '自制派の見解')]（軽度）"
  },
  "nd_home_view_5": {
-  "en": "[Concept('concept_posture_officers', 'officers')], hawkish",
+  "en": "[Concept('concept_posture_officers', 'Officers')], hawkish",
   "ja": "[Concept('concept_posture_officers', '士官の見解')]、タカ派"
  },
  "nd_home_view_6": {
-  "en": "[Concept('concept_posture_officers', 'officers')], restrained",
+  "en": "[Concept('concept_posture_officers', 'Officers')], restrained",
   "ja": "[Concept('concept_posture_officers', '士官の見解')]、抑制的"
  },
  "nd_home_view_7": {
-  "en": "[Concept('concept_posture_officers', 'officers')]",
+  "en": "[Concept('concept_posture_officers', 'Officers')]",
   "ja": "[Concept('concept_posture_officers', '士官の見解')]"
  },
  "nd_home_view_8": {
-  "en": "[Concept('concept_posture_business', 'business')], hawkish",
+  "en": "[Concept('concept_posture_business', 'Business')], hawkish",
   "ja": "[Concept('concept_posture_business', '経済界の見解')]、タカ派"
  },
  "nd_home_view_9": {
-  "en": "[Concept('concept_posture_business', 'business')], restrained",
+  "en": "[Concept('concept_posture_business', 'Business')], restrained",
   "ja": "[Concept('concept_posture_business', '経済界の見解')]、抑制的"
  },
  "nd_host_accident_silence": {
@@ -21052,12 +21100,12 @@
   "ja": "\\n\\n解体：残り#v [Country.MakeScope.ScriptValue('nd_disp_dismantle_months_left')|0]#!か月、今月は#v [Country.MakeScope.ScriptValue('nd_disp_dismantle_per_month')|0]#!発の弾頭を解体。"
  },
  "nd_taboo_hist_legend": {
-  "en": "#lore 0-100, the year's lowest month, one bar a year#!",
-  "ja": "#lore 0〜100、その年の最低の月、1年につき棒1本#!"
+  "en": "#lore 0-100, the year's lowest month, one bar a year.#!",
+  "ja": "#lore 0〜100、その年の最低の月、1年につき棒1本。#!"
  },
  "nd_taboo_hist_target_legend": {
-  "en": "#lore where the world's state was pulling it, 0-100#!",
-  "ja": "#lore 世界の状態が引き寄せていた方向、0〜100#!"
+  "en": "#lore Where the world's state was pulling it, 0-100.#!",
+  "ja": "#lore 世界の状態が引き寄せていた方向、0〜100。#!"
  },
  "nd_taboo_hist_target_title": {
   "en": "Where the Taboo Was Heading",
@@ -25707,6 +25755,62 @@
   "en": "Commercial Space Industry",
   "ja": "商業宇宙産業"
  },
+ "sr_confed_formed_mars_tt": {
+  "en": "While we supply any of the free colonies on Mars, our ties with each of the others rise #v 1#! a month.",
+  "ja": "火星の自由植民地のいずれかに物資を供給している間、それ以外の各植民地との関係が毎月#v 1#!上昇します。"
+ },
+ "sr_confed_formed_moon_tt": {
+  "en": "While we supply any of the Moon's free colonies, our ties with each of the others rise #v 1#! a month.",
+  "ja": "月の自由植民地のいずれかに物資を供給している間、それ以外の各植民地との関係が毎月#v 1#!上昇します。"
+ },
+ "sr_confed_member_mars_1": {
+  "en": "\\nIt belongs to the Martian Confederation, a confederation of free colonies.",
+  "ja": "\\n自由植民地の連合である火星連合に所属しています。"
+ },
+ "sr_confed_member_mars_2": {
+  "en": "\\nIt belongs to the Ares Compact, a confederation of free colonies.",
+  "ja": "\\n自由植民地の連合であるアレス協約に所属しています。"
+ },
+ "sr_confed_member_mars_3": {
+  "en": "\\nIt belongs to the Free Settlements of Mars, a confederation of free colonies.",
+  "ja": "\\n自由植民地の連合である火星自由入植地連合に所属しています。"
+ },
+ "sr_confed_member_moon_1": {
+  "en": "\\nIt belongs to the Lunar Compact, a confederation of free colonies.",
+  "ja": "\\n自由植民地の連合である月面協約に所属しています。"
+ },
+ "sr_confed_member_moon_2": {
+  "en": "\\nIt belongs to the Selene Accord, a confederation of free colonies.",
+  "ja": "\\n自由植民地の連合であるセレネ協定に所属しています。"
+ },
+ "sr_confed_member_moon_3": {
+  "en": "\\nIt belongs to the Free Lunar Assembly, a confederation of free colonies.",
+  "ja": "\\n自由植民地の連合である自由月面議会に所属しています。"
+ },
+ "sr_confed_name_mars_1": {
+  "en": "Martian Confederation",
+  "ja": "火星連合"
+ },
+ "sr_confed_name_mars_2": {
+  "en": "Ares Compact",
+  "ja": "アレス協約"
+ },
+ "sr_confed_name_mars_3": {
+  "en": "Free Settlements of Mars",
+  "ja": "火星自由入植地連合"
+ },
+ "sr_confed_name_moon_1": {
+  "en": "Lunar Compact",
+  "ja": "月面協約"
+ },
+ "sr_confed_name_moon_2": {
+  "en": "Selene Accord",
+  "ja": "セレネ協定"
+ },
+ "sr_confed_name_moon_3": {
+  "en": "Free Lunar Assembly",
+  "ja": "自由月面議会"
+ },
  "sr_destroyed_notice_tt": {
   "en": "The site lies ruined: no colony can be founded there for #v 25#! years.",
   "ja": "その地点は荒廃しており、#v 25#!年間は植民地を建設できない。"
@@ -26411,6 +26515,10 @@
   "en": "The fleet is not refitting",
   "ja": "艦隊は改修中ではない"
  },
+ "sr_fl_req_all_rapid_tt": {
+  "en": "The fleet is rapid response ships alone, with no colony ships aboard",
+  "ja": "艦隊が即応部隊の艦のみで構成され、植民船が搭乗していない"
+ },
  "sr_fl_req_colony_marines_tt": {
   "en": "Marines of ours stand at this colony",
   "ja": "この植民地に我が国の海兵隊がいる"
@@ -26538,6 +26646,18 @@
  "sr_fl_short_tt": {
   "en": "The fleet has at least the minimum strength, and carries the propellant the leg needs this month",
   "ja": "艦隊が最低限の戦力を備え、今月の区間に必要な推進剤を積んでいる"
+ },
+ "sr_fl_slow_off_tt": {
+  "en": "Leg Out is #v Ordinary#!: the fleet flies its drive's ordinary leg, like any other fleet on that drive. $sr_fl_slow_rule$ A click sets it to Fast.",
+  "ja": "往路は#v 通常#!：艦隊は、その推進方式の他の艦隊と同様に、通常の航程を飛行します。$sr_fl_slow_rule$クリックすると「高速」に切り替わります。"
+ },
+ "sr_fl_slow_on_tt": {
+  "en": "Leg Out is #v Fast#!: the fleet flies its rapid leg whenever it carries the propellant for it. $sr_fl_slow_rule$ A click sets it to Ordinary.",
+  "ja": "往路は#v 高速#!：艦隊は、必要な推進剤を積んでいるときは常に、急速な航程を飛行します。$sr_fl_slow_rule$クリックすると「通常」に切り替わります。"
+ },
+ "sr_fl_slow_rule": {
+  "en": "A fleet of rapid response ships alone carries twice its drive's propellant. The fast leg spends much of it to arrive sooner. The ordinary leg is slower and cheaper, and keeps propellant for the way home. A fleet in flight keeps the leg it is on.",
+  "ja": "即応部隊の艦のみの艦隊は、その推進方式の2倍の推進剤を積みます。高速の航程では、その多くを消費して早く到着します。通常の航程は遅い代わりに安価で、帰路のための推進剤が残ります。飛行中の艦隊は、そのとき飛んでいる航程を維持します。"
  },
  "sr_fl_stance_1_held_tt": {
   "en": "#header Avoid#!, the fleet's stance\\n$sr_fl_stance_1_rule$\\n$sr_fl_stance_break_note$",
@@ -28068,8 +28188,8 @@
   "ja": "$sr_window_name_vesta$：ウィンドウまで#v [THIS.GetCountry.MakeScope.ScriptValue('sr_window_wait_months_vesta')|0]#!か月"
  },
  "sr_window_list_fusion": {
-  "en": "#G Fusion drives:#! no launch windows. Fleets leave as soon as they are ready.",
-  "ja": "#G 核融合推進：#!打ち上げウィンドウなし。艦隊は準備ができ次第出発します。"
+  "en": "#G Fusion torch or antimatter drive:#! no launch windows. Fleets leave as soon as they are ready.",
+  "ja": "#G 核融合トーチまたは反物質推進機関：#!打ち上げウィンドウなし。艦隊は準備ができ次第出発します。"
  },
  "sr_window_list_pending": {
   "en": "The launch windows are worked out on the first of the month.",
@@ -28272,7 +28392,7 @@
   "ja": "戦略備蓄の穀物放出"
  },
  "st_res_hist_legend": {
-  "en": "#lore one bar per month: the share of capacity filled. Building Silos lowers the share of the same stock.#!",
+  "en": "#lore One bar per month: the share of capacity filled. Building Silos lowers the share of the same stock.#!",
   "ja": "#lore 1本の棒が1か月を表します。容量のうち埋まっている割合です。サイロを建てると、同じ在庫でも割合は下がります。#!"
  },
  "st_res_hist_title": {
@@ -30960,8 +31080,8 @@
   "ja": "ネットワークはまだ[concept_te_pa_pv_vic]を持っていない"
  },
  "te_crim_pv_revoke_cost_tt": {
-  "en": "Its Grievance rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "ja": "不満の上昇と好意の低下は上記の撤回費用のとおりで、特権を保持した年数と、ほかの特権の数に応じて増える。"
+  "en": "Its Grievance rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "ja": "不満の上昇と好意の低下は上記の撤回費用のとおりで、特権を保持した年数と、ほかの特権の数に応じて増える。支払えない好意は、代わりに不満になり、不足1ポイントにつき#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!となる。"
  },
  "te_crim_pv_trc_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]",
@@ -31271,6 +31391,18 @@
   "en": "Build a new seat of government away from our great city, as Washington, Canberra, Brasília, Abuja and Astana were built. The ministries, the courts and the parliament move to a planned city, and builders, clerks and settlers follow them to a region the old metropolis left behind. It costs #v [GetPlayer.MakeScope.ScriptValue('te_demog_pc_money_shown')|D]#! at once and #v 100#! [concept_authority] for the five years of building, and the new capital grows faster for 20 years. Another can't be founded for 50 years.",
   "ja": "ワシントン、キャンベラ、ブラジリア、アブジャ、アスタナのように、我々の大都市から離れた新しい政府所在地を建設する。省庁、裁判所、議会が計画都市に移り、建設業者、事務員、入植者がそれに続いて、旧大都市が見捨てた地域へ向かう。費用はただちに#v [GetPlayer.MakeScope.ScriptValue('te_demog_pc_money_shown')|D]#!と、建設の5年間にわたる[concept_authority]#v 100#!で、新首都は20年間、より速く成長する。別の首都は50年間設立できない。"
  },
+ "te_decision_restore_dar_al_islam": {
+  "en": "Restore the Name Dar al-Islam",
+  "ja": "ダール・アル＝イスラームの名を復活させる"
+ },
+ "te_decision_restore_dar_al_islam_desc": {
+  "en": "Our state holds to Islam once more, and the faithful ask that our [concept_power_bloc] take back its old name.",
+  "ja": "我が国は再びイスラームを奉じており、信徒たちは我々の[concept_power_bloc]が旧来の名を取り戻すよう求めています。"
+ },
+ "te_decision_restore_dar_al_islam_tt": {
+  "en": "Our [concept_power_bloc] is renamed $dar_al_islam$.",
+  "ja": "我々の[concept_power_bloc]は$dar_al_islam$に改称される。"
+ },
  "te_decision_restructure_debt": {
   "en": "Restructure the Public Debt",
   "ja": "公的債務を再編"
@@ -31286,6 +31418,22 @@
  "te_decision_resume_solar_colonization_desc": {
   "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
   "ja": "月より先のすべての拠点が領有され、月の拠点だけがまだ空いている。そこに入植するかどうかは今や選択であり、我々の宇宙機関はそれを提案している。我々の植民地化計画は、月が埋まるまで月を対象に進められる。"
+ },
+ "te_decision_secularize_bloc_name": {
+  "en": "Secularize the Bloc's Name",
+  "ja": "ブロック名を世俗化する"
+ },
+ "te_decision_secularize_bloc_name_crescent_tt": {
+  "en": "Our [concept_power_bloc] is renamed the $crescent_commonwealth$.",
+  "ja": "我々の[concept_power_bloc]は$crescent_commonwealth$に改称される。"
+ },
+ "te_decision_secularize_bloc_name_desc": {
+  "en": "Our [concept_power_bloc] still bears a name taken from the faith, though our state no longer holds to it. A name that speaks of the nations we lead, not of their religion, would suit us better.",
+  "ja": "我々の[concept_power_bloc]は今も信仰に由来する名を掲げていますが、我が国はもはやその信仰を奉じていません。宗教ではなく、我々が率いる諸国を表す名のほうがふさわしいでしょう。"
+ },
+ "te_decision_secularize_bloc_name_sublime_tt": {
+  "en": "Our [concept_power_bloc] is renamed the $sublime_union$.",
+  "ja": "我々の[concept_power_bloc]は$sublime_union$に改称される。"
  },
  "te_decision_space_mission_deep_space": {
   "en": "Begin $pm_deep_space_exploration$",
@@ -32130,6 +32278,26 @@
  "te_demog_how_work": {
   "en": "The workforce is counted in the game's units, the share of all people at work. It is the share of working age, times the share of them at work, plus those still at work past the working ages. Working age runs from 15, with children of 10 to 14 working at a share under the child labor laws, to the pension age. With no pension age, it runs to where old age begins, the age at which people have fifteen years of life left, so it rises as lives lengthen. Under the Full setting the census sets each state's workforce from these figures, in place of the laws' and technologies' own workforce lines. The game's own count moves toward it over the years that follow.",
   "ja": "労働力は、ゲームの単位、すなわち全人口に占める就労者の割合で数えます。生産年齢の割合に、そのうちの就労者の割合を掛け、生産年齢を過ぎてもなお働く人々を加えたものです。生産年齢は15歳から始まり、10〜14歳の子どもは児童労働の法律に従った割合で働き、年金受給年齢までです。年金受給年齢がない場合は、老齢が始まる年齢、すなわち人々の余命が15年となる年齢までで、寿命が延びるにつれて上がります。「フル」設定では、国勢調査が、法律や技術自体の労働力の項目に代わって、これらの数値から各州の労働力を定めます。ゲーム自身の数は、その後の年月をかけてそれに近づきます。"
+ },
+ "te_demog_ineq_hh": {
+  "en": "#b Old Money.#! Incomes are far apart, and the great fortunes pass down whole. Heirs live on rents and dividends while most people live on wages, and the gap carries over from one generation to the next.",
+  "ja": "#b 旧来の富。#!所得の格差が大きく、巨大な財産がそのまま受け継がれます。相続人は地代や配当で暮らし、大半の人々は賃金で暮らし、その格差は世代から世代へ持ち越されます。"
+ },
+ "te_demog_ineq_hl": {
+  "en": "#b New Money.#! Incomes are far apart, but fortunes do not last. Wealth is made and lost within a lifetime and split among heirs, so today's rich are seldom the children of yesterday's.",
+  "ja": "#b 新興の富。#!所得の格差は大きいものの、財産は長続きしません。富は一代のうちに築かれては失われ、相続人の間で分割されるため、今日の富裕層が昨日の富裕層の子であることはまれです。"
+ },
+ "te_demog_ineq_lh": {
+  "en": "#b Quiet Dynasties.#! Incomes are close, yet a few families still hold much of the property. Wages are fair, but the great firms and estates stay in the same hands from one generation to the next.",
+  "ja": "#b 静かな王朝。#!所得は近いものの、少数の家族が今も財産の多くを握っています。賃金は公正でも、大企業や大地所は世代を越えて同じ手の中にとどまります。"
+ },
+ "te_demog_ineq_ll": {
+  "en": "#b Broad Middle.#! Incomes are close and property is spread widely. Few families stand far above the rest, and none stays there for long.",
+  "ja": "#b 厚い中間層。#!所得は近く、財産は広く分散しています。他を大きく引き離す家族はほとんどなく、長くその地位にとどまる家族もありません。"
+ },
+ "te_demog_ineq_tt": {
+  "en": "#b Inequality at a Glance#!\\nThe Gini and [concept_inheritance_concentration] read together. The Gini counts as high from 0.40, where it starts to raise the [concept_inheritance_concentration] target. [concept_inheritance_concentration] counts as high above 50, where its effects change sides.\\n• Old Money: a high Gini and high [concept_inheritance_concentration].\\n• New Money: a high Gini and low [concept_inheritance_concentration].\\n• Quiet Dynasties: a low Gini and high [concept_inheritance_concentration].\\n• Broad Middle: a low Gini and low [concept_inheritance_concentration].",
+  "ja": "#b 不平等の概観#!\\nジニ係数と[concept_inheritance_concentration]を合わせて読みます。ジニ係数は0.40から高いと見なされ、そこから[concept_inheritance_concentration]の目標を押し上げ始めます。[concept_inheritance_concentration]は50を超えると高いと見なされ、効果の向きが変わります。\\n• 旧来の富：ジニ係数が高く、[concept_inheritance_concentration]も高い。\\n• 新興の富：ジニ係数が高く、[concept_inheritance_concentration]は低い。\\n• 静かな王朝：ジニ係数が低く、[concept_inheritance_concentration]は高い。\\n• 厚い中間層：ジニ係数が低く、[concept_inheritance_concentration]も低い。"
  },
  "te_demog_line_births_down": {
   "en": "Laws and Institutions",
@@ -34055,6 +34223,10 @@
   "en": " by the body's age (longevity care keeps bodies young: here the average body, counting children and those outside care, is #v [State.MakeScope.ScriptValue('te_demog_lx_body_gap')|1]#! years younger than its age)",
   "ja": "（長寿医療は身体を若く保つため、ここでは子どもと医療を受けていない人々を含めた平均の身体年齢が、実年齢より#v [State.MakeScope.ScriptValue('te_demog_lx_body_gap')|1]#!歳若い）身体年齢別に"
  },
+ "te_demog_st_contra_moving": {
+  "en": "\\n Modern contraception still spreading: #v [State.MakeScope.ScriptValue('te_demog_contraception')|%0]#! of the #v [State.MakeScope.ScriptValue('te_demog_contraception_target')|%0]#! the state's technologies give",
+  "ja": "\\n 近代的な避妊法はなお普及の途上：州の技術がもたらす#v [State.MakeScope.ScriptValue('te_demog_contraception_target')|%0]#!のうち#v [State.MakeScope.ScriptValue('te_demog_contraception')|%0]#!"
+ },
  "te_demog_st_dc_chr_deaths": {
   "en": "Last year: #v $te_demog_st_dc_chr_fig$#! deaths, #v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#! of all.[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]",
   "ja": "昨年：#v $te_demog_st_dc_chr_fig$#!人が死亡、全体の#v [State.MakeScope.ScriptValue('te_demog_dc_share_chr')|%0]#!。[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)1' ), 'te_demog_st_dc_chr_top_more', SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_dc_top_code_chr'), '(CFixedPoint)2' ), 'te_demog_st_dc_chr_top_less', 'te_tt_blank' ) )]"
@@ -34224,8 +34396,8 @@
   "ja": "#b ジニ係数#!\\n州の人々の間で所得がどれほど不平等に分配されているかを、全員が同じ0から1に向かって示します。"
  },
  "te_demog_st_inf_adult_line": {
-  "en": "\\nAged 15–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed adults, so it cuts their deaths twice over",
-  "ja": "\\n15～64歳ではさらに×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!：医療が、かつて成人を死に至らしめた結核、腸チフス、肺炎を治療し予防するため、その死亡が二重に減ります"
+  "en": "\\nAged 5–64, a further ×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!: medicine cures and prevents the tuberculosis, typhoid and pneumonia that killed schoolchildren and adults, so it cuts their deaths twice over",
+  "ja": "\\n5～64歳ではさらに×#v [State.MakeScope.ScriptValue('te_demog_infection_adult')|2]#!：医療が、かつて学童と成人を死に至らしめた結核、腸チフス、肺炎を治療し予防するため、その死亡が二重に減ります"
  },
  "te_demog_st_lead_pending_tt": {
   "en": "#b Leading Cause of Death#!\\nThe cause behind the most of last year's deaths in the state, from the census's next count.",
@@ -34696,8 +34868,8 @@
   "ja": "#grey （前回の国勢調査：[State.MakeScope.Var('te_dg_prev_tfr').GetValue|2]）#!"
  },
  "te_demog_st_tfr_terms": {
-  "en": " Wealth alone: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Women's legal standing: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Late marriage: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (women marry at about #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Birth spacing: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Few men to marry: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Education: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Child survival: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Urban life: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Family policy: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n The cultural hegemon's example: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Means to plan a family: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, family limitation's part #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!\\n Births added on top of the census: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!",
-  "ja": " 財力のみ：#v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n 女性の法的地位：×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n 晩婚：×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#!（女性は約#v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!歳で結婚）\\n 出産間隔：×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n 結婚相手となる男性の不足：×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n 教育：×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n 子どもの生存：×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n 都市生活：×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n 家族政策：×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n 文化的覇権国の手本：×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n 家族計画の手段：#v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!、うち出生制限の分#v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!\\n 国勢調査に上乗せされた出生：×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!"
+  "en": " Wealth alone: #v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n Women's legal standing: ×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n Late marriage: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#! (women marry at about #v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!)\\n Birth spacing: ×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n Few men to marry: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n Education: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n Child survival: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n Urban life: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n Family policy: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n The cultural hegemon's example: ×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n Means to plan a family: #v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!, family limitation's part #v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!$te_demog_st_contra$\\n Births added on top of the census: ×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!",
+  "ja": " 財力のみ：#v [State.MakeScope.Var('te_dg_wtfr').GetValue|2]#!\\n 女性の法的地位：×#v [State.MakeScope.ScriptValue('te_demog_natural_shown')|2]#!\\n 晩婚：×#v [State.MakeScope.ScriptValue('te_demog_pr_term_lm')|2]#!（女性は約#v [State.MakeScope.ScriptValue('te_demog_marriage_age')|0]#!歳で結婚）\\n 出産間隔：×#v [State.MakeScope.ScriptValue('te_demog_pr_term_bs')|2]#!\\n 結婚相手となる男性の不足：×#v [State.MakeScope.ScriptValue('te_demog_tfr_sex')|2]#!\\n 教育：×#v [State.MakeScope.ScriptValue('te_demog_tfr_education')|2]#!\\n 子どもの生存：×#v [State.MakeScope.ScriptValue('te_demog_tfr_survival')|2]#!\\n 都市生活：×#v [State.MakeScope.ScriptValue('te_demog_tfr_urban')|2]#!\\n 家族政策：×#v [State.MakeScope.ScriptValue('te_demog_tfr_policy_shown')|2]#!\\n 文化的覇権国の手本：×#v [State.MakeScope.ScriptValue('te_demog_hegemon_used')|2]#!\\n 家族計画の手段：#v [State.MakeScope.Var('te_dg_means').GetValue|%0]#!、うち出生制限の分#v +[State.MakeScope.ScriptValue('te_demog_fl_line_shown')|%0]#!$te_demog_st_contra$\\n 国勢調査に上乗せされた出生：×#v [State.MakeScope.ScriptValue('te_demog_tfr_on_top')|2]#!"
  },
  "te_demog_st_tfr_tt": {
   "en": "#b Children per Woman#! [SelectLocalization( Not( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_demog_trend_tfr'), '(CFixedPoint)2' ) ), 'te_demog_st_tfr_prev', '' )]\\nThe children a woman in this state would have over her life at this year's rates. Each × line below multiplies what wealth alone would give. The two customs that hold births down are late marriage and birth spacing.\\n$te_demog_st_tfr_terms$\\n[SelectLocalization( GetScriptedGui('te_demog_lx_state_mab_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_tfr_mab', 'te_demog_tfr_mab_pending' )]\\n\\n[SelectLocalization( GetScriptedGui('te_demog_state_stepped_sgui').IsShown( GuiScope.SetRoot( State.MakeScope ).End ), 'te_demog_st_births', 'te_demog_ov_births_pending' )]",
@@ -35892,8 +36064,8 @@
   "ja": "この中継所の範囲内に、独自のケーブルを持つ中継所はないか、接続できる中継所がありません。この[concept_market_area]にある我が国の中継所はすでに送電網上にあり、数に含まれません。"
  },
  "te_grid_card_balance": {
-  "en": "Stations: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
-  "ja": "中継所：週あたり@money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]"
+  "en": "Balance: @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=] a week",
+  "ja": "収支：週あたり@money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]"
  },
  "te_grid_card_balance_tt": {
   "en": "#b Stations' Balance#!\\nWhat the grid's stations made or lost in the week before the last monthly balancing, every owner's: #v @money![State.MakeScope.ScriptValue('te_grid_rec_balance_disp')|D+=]#!. Each government pays its own stations' losses as subsidies.\\nA station buys $electricity$ where it sends and is paid in $grid_power$ at the grid's price, so most come out about even. One that loses is usually paying more for its power than the grid's price, for example where a company's monopoly marks it up, or has too little to move to pay its staff.",
@@ -36664,8 +36836,8 @@
   "ja": "このシステムの仕組み：各数値とボタンの背後にあるルール。"
  },
  "te_hist_chart_bank_bubble_legend": {
-  "en": "#lore one bar per month#!",
-  "ja": "#lore 1本が1か月#!"
+  "en": "#lore Each bar is one month.#!",
+  "ja": "#lore 1本が1か月。#!"
  },
  "te_hist_chart_bank_bubble_title": {
   "en": "Bubble Pressure",
@@ -36680,24 +36852,24 @@
   "ja": "銀行業の勢い"
  },
  "te_hist_chart_bank_value_legend": {
-  "en": "#lore one bar per month, colored by the phase the reading falls in#!",
-  "ja": "#lore 1本が1か月で、測定値が属する局面ごとに色分け#!"
+  "en": "#lore Each bar is one month, colored by the phase the reading falls in.#!",
+  "ja": "#lore 1本が1か月で、測定値が属する局面ごとに色分け。#!"
  },
  "te_hist_chart_bank_value_title": {
   "en": "Banking Cycle Value",
   "ja": "銀行業の循環の値"
  },
  "te_hist_chart_colonial_drift_legend": {
-  "en": "#lore one bar per month, above or below the line#!",
-  "ja": "#lore 1本が1か月で、線の上か下か#!"
+  "en": "#lore Each bar is one month, above or below the line.#!",
+  "ja": "#lore 1本が1か月で、線の上か下か。#!"
  },
  "te_hist_chart_colonial_drift_title": {
   "en": "Monthly Stability Change",
   "ja": "月ごとの安定の変化"
  },
  "te_hist_chart_colonial_stability_legend": {
-  "en": "#lore one bar per month, sampled to the nearest 5#!",
-  "ja": "#lore 1本が1か月で、最も近い5の倍数に丸めて表示#!"
+  "en": "#lore Each bar is one month, sampled to the nearest 5.#!",
+  "ja": "#lore 1本が1か月で、最も近い5の倍数に丸めて表示。#!"
  },
  "te_hist_chart_colonial_stability_title": {
   "en": "Colonial Stability",
@@ -36744,11 +36916,11 @@
   "ja": "#lore まだ記録がありません。最初の棒は次の月次更新で表示されます。#!"
  },
  "te_hist_legend_crash": {
-  "en": "#lore a banking crash: the country's own, or one that reached it through contagion#!",
-  "ja": "#lore 銀行危機：その国自身のもの、または波及して到達したもの#!"
+  "en": "#lore A banking crash: the country's own, or one that reached it through contagion.#!",
+  "ja": "#lore 銀行危機：その国自身のもの、または波及して到達したもの。#!"
  },
  "te_hist_legend_marker": {
-  "en": "#lore something was recorded this month — a policy, an action or a crash. Hover the bar.#!",
+  "en": "#lore Something was recorded this month: a policy, an action or a crash. Hover the bar.#!",
   "ja": "#lore この月に何かが記録されました。政策、行動、または危機です。棒にカーソルを合わせてください。#!"
  },
  "te_hist_mk_action": {
@@ -39976,8 +40148,8 @@
   "ja": "[GetLawType('law_unitary_state').GetName]の下では、国は地域の多様性の効果の#v [Country.MakeScope.ScriptValue('te_rb_law_unitary')|%0]#!を受けます。これは、[Country.MakeScope.ScriptValue('te_rb_div_neutral')|0]を超えれば足かせ、下回れば結束力となり、ブロックによる軽減はありません。現在の数値では：#v [Country.MakeScope.ScriptValue('te_np_div_under_unitary')|%1]#!。"
  },
  "te_np_div_nat_row": {
-  "en": "Bureaucracy: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1], Movement Radicalism: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]",
-  "ja": "官僚制：[Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]、運動の急進性：[Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]"
+  "en": "Bureaucracy: [Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]\\nMovement Radicalism: [Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]",
+  "ja": "官僚制：[Country.MakeScope.ScriptValue('te_np_div_bur')|=%1]\\n運動の急進性：[Country.MakeScope.ScriptValue('te_np_div_rad')|=-%1]"
  },
  "te_np_div_nat_tt": {
   "en": "The country modifier Regional Diversity (a drag) or Regional Cohesion, at its size now. Hover it below for the full figures.",
@@ -39988,16 +40160,16 @@
   "ja": "地域の多様性は民間勢力の一部であり、このゲームのルールでは無効になっています。"
  },
  "te_np_div_out_row": {
-  "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
-  "ja": "外れ値の州：#v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!、税収能力は最大[Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
+  "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!\\nTax Capacity There: up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
+  "ja": "外れ値の州：#v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!\\nそこでの税収能力：最大[Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
  },
  "te_np_div_out_tt": {
   "en": "Each incorporated state that scores over [Country.MakeScope.ScriptValue('te_np_div_out_line')|0] on its own carries Outlier Region. The modifier scales with how far the score is past [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], measured against [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], times the share its state-power law takes and what relief leaves. At a score of 100 under Unitary State, it gives tax capacity −20% and bureaucracy cost +20%, and more past that score. The most divergent state collects [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1] tax and costs [Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1] more bureaucracy to run.",
   "ja": "単独でスコアが[Country.MakeScope.ScriptValue('te_np_div_out_line')|0]を超える編入州は、それぞれ外れ値地域を受けます。この補正は、スコアが[Country.MakeScope.ScriptValue('te_np_div_out_line')|0]をどれだけ超えたかを[Country.MakeScope.ScriptValue('te_np_div_out_line')|0]に対して測り、州権力に関する法律が適用する割合と、軽減後の残りを掛けたものに比例します。単一国家の下でスコアが100の場合、税収能力−20%、官僚制コスト+20%となり、それを超えるとさらに大きくなります。最も乖離した州は、[Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]の税収となり、運営に[Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1]多くの官僚制を要します。"
  },
  "te_np_div_rel_row": {
-  "en": "States of Cooperative Regional Blocs: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]",
-  "ja": "協力的な地域ブロックの州：#v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!、税収能力は最大[Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]"
+  "en": "States of Cooperative Regional Blocs: #v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!\\nTax Capacity There: up to [Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]",
+  "ja": "協力的な地域ブロックの州：#v [Country.MakeScope.ScriptValue('te_np_div_relieved')|0]#!\\nそこでの税収能力：最大[Country.MakeScope.ScriptValue('te_np_div_rel_tax_unit')|=%0]"
  },
  "te_np_div_rel_tt": {
   "en": "Each state of a regional bloc that gives back bureaucracy collects more tax, by how far its bloc cooperates.",
@@ -40048,8 +40220,8 @@
   "ja": "1以上になると、新来者に対する排外的な不安が発生することがあります。"
  },
  "te_np_fric_mil_row": {
-  "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!",
-  "ja": "組織の過激度：#v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!"
+  "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-1]#!",
+  "ja": "組織の過激度：#v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-1]#!"
  },
  "te_np_fric_mil_tt": {
   "en": "Each organization of the cultural majority or fascist movements adds this to its militancy. Each point of friction adds 7, to 21 at most.",
@@ -40186,6 +40358,10 @@
  "te_np_ov_div_cap": {
   "en": "Diversity",
   "ja": "多様性"
+ },
+ "te_np_ov_div_fig_on": {
+  "en": "Score #v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!",
+  "ja": "スコア#v [Country.MakeScope.ScriptValue('te_np_div_value')|0]#!"
  },
  "te_np_ov_div_tt": {
   "en": "#header Regional Diversity#!\\n[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)3' ), 'te_np_div_drag_tt', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)0' ), 'te_np_div_off', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)1' ), 'te_np_div_few', 'te_np_div_unset' ) ) )]",
@@ -40558,6 +40734,10 @@
  "te_pa_aw_bd_griev_tt": {
   "en": "#b Grievance#!\\nUp for each time the state has ruled against the firm, and down as its Grievance fades, by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#! of itself a year.",
   "ja": "#b 不満#!\\n国家が会社に不利な裁定を下すたびに上がり、不満が薄れるにつれて、毎年自身の#v [ScriptContainer.MakeScope.ScriptValue('te_pa_griev_fade')|%0]#!ずつ下がります。"
+ },
+ "te_pa_aw_bd_marks": {
+  "en": "The terms add up to the Total, which is held between #v 0#! and #v 100#!. Lines: Keep It Quietly #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!, Defy #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!, Seek a Protector #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!",
+  "ja": "各項目は合計に加算され、合計は#v 0#!から#v 100#!の間に保たれます。基準線：「ひそかに維持」#v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_quiet_line')|0]#!、「抗う」#v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_defy_line')|0]#!、「保護者を探す」#v [ScriptContainer.MakeScope.ScriptValue('te_pa_ld_protector_line')|0]#!"
  },
  "te_pa_aw_bd_power_tt": {
   "en": "#b Market Power#!\\nUp with its Market Power: a firm that can set its own prices fears its government less.",
@@ -40940,8 +41120,8 @@
   "ja": "優遇する"
  },
  "te_pa_aw_l_bd_gold": {
-  "en": "Golden Share",
-  "ja": "黄金株"
+  "en": "State Golden Share",
+  "ja": "国家黄金株"
  },
  "te_pa_aw_l_bd_griev": {
   "en": "Grievance",
@@ -41290,6 +41470,10 @@
  "te_pa_aw_property": {
   "en": "Property",
   "ja": "資産"
+ },
+ "te_pa_aw_property_levels": {
+  "en": "Levels",
+  "ja": "レベル"
  },
  "te_pa_aw_property_no_hq": {
   "en": "It has no headquarters.",
@@ -41884,8 +42068,8 @@
   "ja": "捜査圧力：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_heat')|0]#!（目標は#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_target')|0]#!）"
  },
  "te_pa_ca_crim_heat_tt": {
-  "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
-  "ja": "#b 捜査圧力#!\\nネットワークが用いる暴力の度合いです。毎年、目標に向かって34%ずつ近づきます。\\n執行役：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\n軍事化した警察：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\n懲罰的な刑事司法：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\n低い地位による縄張り争い：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\n武装：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n潜伏：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\n特権と負債：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\n捜査圧力は、活動する州の社会不安を高めます。"
+  "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n[concept_te_pa_grievance]: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_griev')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
+  "ja": "#b 捜査圧力#!\\nネットワークが用いる暴力の度合いです。毎年、目標に向かって34%ずつ近づきます。\\n執行役：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\n軍事化した警察：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\n懲罰的な刑事司法：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\n低い地位による縄張り争い：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\n武装：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\n[concept_te_pa_grievance]：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_griev')|=+1]#!\\n潜伏：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\n特権と責任：#v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\n捜査圧力は、活動する州の社会不安を高めます。"
  },
  "te_pa_ca_crim_hold_head": {
   "en": "Holdings",
@@ -42260,8 +42444,8 @@
   "ja": "[concept_te_pa_pv_blk]：週 @money!#v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_money')|K]#!"
  },
  "te_pa_ca_rb_fx_money_tt": {
-  "en": "#b Block Grants#!\\nThe treasury pays the bloc #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! of its member states' GDP a year while it holds [concept_te_pa_pv_blk].",
-  "ja": "#b 一括補助金#!\\n[concept_te_pa_pv_blk]を持つ間、国庫は毎年、ブロックの加盟州のGDPの #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! をブロックに支払います。"
+  "en": "#b Development Grants#!\\nThe treasury pays the bloc #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! of its member states' GDP a year while it holds [concept_te_pa_pv_blk].",
+  "ja": "#b 開発補助金#!\\n[concept_te_pa_pv_blk]を持つ間、国庫は毎年、ブロックの加盟州のGDPの#v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#!をブロックに支払います。"
  },
  "te_pa_ca_rb_fx_relief": {
   "en": "Regional Diversity Relief: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief')|=+%0]#!",
@@ -42383,6 +42567,42 @@
   "en": "Incorporated.",
   "ja": "編入州。"
  },
+ "te_pa_ca_rb_l_lev_aim": {
+  "en": "Its Unmet Aim",
+  "ja": "未達成の目標"
+ },
+ "te_pa_ca_rb_l_lev_cau": {
+  "en": "Its Regional Caucus",
+  "ja": "地域議員連盟"
+ },
+ "te_pa_ca_rb_l_lev_cmp": {
+  "en": "Interstate Compact",
+  "ja": "州間協定"
+ },
+ "te_pa_ca_rb_l_lev_dir": {
+  "en": "Capital's Directive",
+  "ja": "首都の指令"
+ },
+ "te_pa_ca_rb_l_lev_drag": {
+  "en": "Drag on Its States",
+  "ja": "州への足かせ"
+ },
+ "te_pa_ca_rb_l_lev_fis": {
+  "en": "Fiscal Balance",
+  "ja": "財政収支"
+ },
+ "te_pa_ca_rb_l_lev_held": {
+  "en": "The Bounds",
+  "ja": "限度"
+ },
+ "te_pa_ca_rb_l_lev_law": {
+  "en": "State-Power Law",
+  "ja": "州権の法律"
+ },
+ "te_pa_ca_rb_l_lev_pv": {
+  "en": "Its Privileges",
+  "ja": "特権"
+ },
  "te_pa_ca_rb_lev_head": {
   "en": "Regional Leverage and Aim",
   "ja": "地域の交渉力と目標"
@@ -42456,8 +42676,8 @@
   "ja": "還元：国の支出の #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_s')|%0]#!"
  },
  "te_pa_ca_rb_pm_s_tt": {
-  "en": "#b What It Gets Back#!\\nIts share of what the country spends, from:\\nGovernment-funded buildings in its states, by staffed level: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! of the country's (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! points)\\nGovernment building and state-owned industry over about the last five years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! of the country's\\nThe buildings count for 70%, recent building for 30%. Block Grants add 25% of what it pays in.",
-  "ja": "#b 還元される分#!\\n国の支出に占めるブロックの取り分で、次から算出します。\\nブロックの州にある政府出資の施設（稼働レベル別）：国全体の #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#!（#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! ポイント）\\nおよそ過去5年間の政府の建設と国営産業：国全体の #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#!\\n施設が70%、最近の建設が30%として数えます。一括補助金は、負担額の25%を加えます。"
+  "en": "#b What It Gets Back#!\\nIts share of what the country spends, from:\\nGovernment-funded buildings in its states, by staffed level: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#! of the country's (#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#! points)\\nGovernment building and state-owned industry over about the last five years: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#! of the country's\\nThe buildings count for 70%, recent building for 30%. Development Grants add 25% of what it pays in.",
+  "ja": "#b 還元される分#!\\n国の支出に占めるブロックの取り分で、次から算出します。\\nブロックの州にある政府出資の施設（稼働レベル別）：国全体の#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_ss')|%0]#!（#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_pub')|0]#!ポイント）\\nおよそ過去5年間の政府の建設と国営産業：国全体の#v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_rs')|%0]#!\\n施設が70%、最近の建設が30%として数えます。開発補助金は、負担額の25%を加えます。"
  },
  "te_pa_ca_rb_pm_small_tt": {
   "en": "\\nIts states produce under 5% of the country's GDP, too little for the balance to count.",
@@ -43334,6 +43554,14 @@
  "te_pa_det_money": {
   "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
   "ja": "運動資金：合計 @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#!、制定中の法律に @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#!"
+ },
+ "te_pa_det_money_all": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all",
+  "ja": "選挙資金：合計@money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#!"
+ },
+ "te_pa_det_money_side": {
+  "en": "Campaign Money: @money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#! in all, @money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#! on the law being enacted",
+  "ja": "選挙資金：合計@money!#v [ScriptContainer.GetVariableValue('te_pa_r_cm_total')|K]#!、うち制定される法律向けが@money!#v [ScriptContainer.GetVariableValue('te_pa_r_side_spent')|K]#!"
  },
  "te_pa_det_money_tt": {
   "en": "#b Campaign Money#!\\nWhat the firm is known to have given to parties and interest groups out of its Funds, and how much of that backs its side of the law being enacted. Money given in secret counts here only once it is exposed. If the side the firm backed ends up in government, or the law goes its way, the firm gains Connections. If not, it loses them.",
@@ -47156,8 +47384,8 @@
   "ja": "政府から財政自治を与えられる"
  },
  "te_pa_ledger_verb_831": {
-  "en": "is granted Block Grants by the government",
-  "ja": "政府から一括補助金を与えられる"
+  "en": "is granted Development Grants by the government",
+  "ja": "政府から開発補助金を与えられる"
  },
  "te_pa_ledger_verb_832": {
   "en": "is granted a Regulatory Carve-Out by the government",
@@ -47176,8 +47404,8 @@
   "ja": "財政自治を取り消される"
  },
  "te_pa_ledger_verb_836": {
-  "en": "has its Block Grants revoked",
-  "ja": "一括補助金を取り消される"
+  "en": "has its Development Grants revoked",
+  "ja": "開発補助金を取り消される"
  },
  "te_pa_ledger_verb_837": {
   "en": "has its Regulatory Carve-Out revoked",
@@ -47200,8 +47428,8 @@
   "ja": "単一国家の下で財政自治を失う"
  },
  "te_pa_ledger_verb_841": {
-  "en": "loses its Block Grants under a unitary state",
-  "ja": "単一国家の下で一括補助金を失う"
+  "en": "loses its Development Grants under a unitary state",
+  "ja": "単一国家の下で開発補助金を失う"
  },
  "te_pa_ledger_verb_842": {
   "en": "loses its Regulatory Carve-Out under a unitary state",
@@ -47212,8 +47440,8 @@
   "ja": "単一国家の下で地元警察の統制を失う"
  },
  "te_pa_ledger_verb_845": {
-  "en": "is put under Interstate Commerce Preemption by the government",
-  "ja": "政府により州際通商の専占の対象とされる"
+  "en": "is put under Internal Market Preemption by the government",
+  "ja": "政府により域内市場の専占の対象とされる"
  },
  "te_pa_ledger_verb_846": {
   "en": "is put under a Revenue Clawback by the government",
@@ -47232,8 +47460,8 @@
   "ja": "[ScriptContainer.MakeScope.Var('te_pa_l_target').GetCountry.GetName]の会社から[ScriptContainer.GetCustom('te_pa_ledger_tech')]の研究を盗んでいたことが露見する（進捗#v +$te_pa_ledger_progress$#!）"
  },
  "te_pa_ledger_verb_850": {
-  "en": "has its Interstate Commerce Preemption lifted",
-  "ja": "州際通商の専占が解除される"
+  "en": "has its Internal Market Preemption lifted",
+  "ja": "域内市場の専占が解除される"
  },
  "te_pa_ledger_verb_851": {
   "en": "has its Revenue Clawback lifted",
@@ -48647,6 +48875,14 @@
   "en": "At an organization's call, many in this state have stopped paying their taxes.",
   "ja": "組織の呼びかけで、この州の多くの人々が納税をやめた。"
  },
+ "te_pa_org_drive": {
+  "en": "Recruitment Drive",
+  "ja": "勧誘運動"
+ },
+ "te_pa_org_drive_desc": {
+  "en": "The movement's organization is paying for leaflets, halls and organizers to bring in new supporters.",
+  "ja": "運動の組織は、新たな支持者を集めるため、ビラ、会場、活動家の費用を負担しています。"
+ },
  "te_pa_org_ev_ban_tt": {
   "en": "It is not banned already",
   "ja": "すでに非合法化されていない"
@@ -48809,7 +49045,7 @@
  },
  "te_pa_org_l_ml_activism": {
   "en": "Activism",
-  "ja": "活動の活発化"
+  "ja": "活動度"
  },
  "te_pa_org_l_ml_base": {
   "en": "Its Kind",
@@ -48898,6 +49134,38 @@
  "te_pa_org_l_ml_warming": {
   "en": "Global warming",
   "ja": "地球温暖化"
+ },
+ "te_pa_org_link_act": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!",
+  "ja": "その運動の活動度：#v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!"
+ },
+ "te_pa_org_link_act_down": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_mob')|%0]#! held back by it",
+  "ja": "その運動の活動度：#v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!、うち#v [ScriptContainer.GetVariableValue('te_pa_r_mob')|%0]#!が組織によって抑えられている"
+ },
+ "te_pa_org_link_act_tt": {
+  "en": "#b The Movement's Activism#!\\nAn organization keeps its movement stirred up, and the movement's mood feeds the organization in turn.\\n\\nActivism moves law enactment from #v 10%#!, brings protests from #v 50%#!, turns militant from #v 75%#! and starts a revolution at #v 100%#!.\\n\\n[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' ), 'te_pa_org_link_band_open', 'te_pa_org_link_band_hidden' )]\\n\\nVolunteers: the more stirred up its movement, the more people come to it unpaid. New strength for its open body and its network costs #v [ScriptContainer.GetVariableValue('te_pa_r_vol')|2]#! times the usual price, from #v 1.25#! with no activism to #v 0.75#! from 50%.",
+  "ja": "#b 運動の活動度#!\\n組織は自らの運動を盛り上げ続け、運動の高まりは今度は組織を支えます。\\n\\n活動度が#v 10%#!から法律の制定が動き、#v 50%#!から抗議行動が起こり、#v 75%#!から過激化し、#v 100%#!で革命が始まります。\\n\\n[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_stage'), '(CFixedPoint)3' ), 'te_pa_org_link_band_open', 'te_pa_org_link_band_hidden' )]\\n\\nボランティア：運動が盛り上がるほど、無報酬で集まる人が増えます。公然組織とネットワークの新たな戦力は、通常価格の#v [ScriptContainer.GetVariableValue('te_pa_r_vol')|2]#!倍の費用がかかり、活動度がないときの#v 1.25#!から、50%以上での#v 0.75#!までの間で変わります。"
+ },
+ "te_pa_org_link_act_up": {
+  "en": "Its movement's activism: #v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!, #G [ScriptContainer.GetVariableValue('te_pa_r_mob')|+%0]#! from its organizing",
+  "ja": "その運動の活動度：#v [ScriptContainer.GetVariableValue('te_pa_r_mv_act')|%0]#!、組織化による上昇分#G [ScriptContainer.GetVariableValue('te_pa_r_mob')|+%0]#!"
+ },
+ "te_pa_org_link_band_hidden": {
+  "en": "Driven underground, it lifts its movement's activism toward #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! and holds nobody back. An armed organization's floor rises with its militancy, up to #v 80%#!. The stronger its network, the higher the floor.",
+  "ja": "地下に潜った組織は、運動の活動度を#v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#!へ引き上げ、誰も抑えません。武装した組織の下限は過激度に応じて上がり、最大#v 80%#!になります。ネットワークが強いほど、下限は高くなります。"
+ },
+ "te_pa_org_link_band_open": {
+  "en": "At its stage it lifts its movement's activism toward #v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#! and holds it back above #v [ScriptContainer.GetVariableValue('te_pa_r_mob_ceil')|%0]#!, by up to #v 14%#!, so a movement with reason enough to be angry can still go past it. The stronger its open body or network, the higher the floor.",
+  "ja": "その段階では、運動の活動度を#v [ScriptContainer.GetVariableValue('te_pa_r_mob_floor')|%0]#!へ引き上げ、#v [ScriptContainer.GetVariableValue('te_pa_r_mob_ceil')|%0]#!を超える分は最大#v 14%#!まで抑えます。そのため、怒るだけの十分な理由がある運動は、それを超えることもあります。公然組織やネットワークが強いほど、下限は高くなります。"
+ },
+ "te_pa_org_link_drive": {
+  "en": "Recruitment drive: #G [Multiply_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0.025' )|+%1]#! attraction to its movement this quarter",
+  "ja": "勧誘運動：今四半期の運動への引きつけが#G [Multiply_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_drive'), '(CFixedPoint)0.025' )|+%1]#!"
+ },
+ "te_pa_org_link_drive_tt": {
+  "en": "#b Recruitment Drive#!\\nWith money to spare above a year's dues, the organization spends part of each quarter's dues bringing people to its movement. A bolder leadership spends more, and a stronger open body gets more out of each pound.",
+  "ja": "#b 勧誘運動#!\\n1年分の会費を上回る余剰資金があるとき、組織は四半期ごとの会費の一部を、運動に人々を引き寄せるために使います。指導部が大胆であるほど多く使い、公然組織が強いほど、1ポンドあたりの効果が高まります。"
  },
  "te_pa_org_march": {
   "en": "Militia on the March",
@@ -49034,6 +49302,14 @@
  "te_pa_org_ml_name_warming": {
   "en": "global warming",
   "ja": "地球温暖化"
+ },
+ "te_pa_org_mobilize": {
+  "en": "Organized Mobilization",
+  "ja": "組織的動員"
+ },
+ "te_pa_org_mobilize_desc": {
+  "en": "The movement's organization keeps its supporters marching, meeting and signing.",
+  "ja": "運動の組織は、支持者に行進、集会、署名を続けさせています。"
  },
  "te_pa_org_name_none": {
   "en": "Organization",
@@ -49318,6 +49594,14 @@
  "te_pa_org_regicide_shock_desc": {
   "en": "An armed organization has killed the head of state, and the government's orders are obeyed less readily while the country recovers.",
   "ja": "武装組織が元首を殺害し、国が立ち直るまで、政府の命令は従われにくくなっている。"
+ },
+ "te_pa_org_restrain": {
+  "en": "Organization’s Restraint",
+  "ja": "組織の自制"
+ },
+ "te_pa_org_restrain_desc": {
+  "en": "The movement's organization is keeping its supporters off the streets.",
+  "ja": "運動の組織は、支持者を街頭から遠ざけています。"
  },
  "te_pa_org_revulsion": {
   "en": "Revulsion",
@@ -49860,8 +50144,8 @@
   "ja": "#b $te_pa_osa_revoke_btn$#!\\n今撤回すると、不満が#v +[ScriptContainer.GetVariableValue('te_pa_r_pv_recog_rg')|1]#!、好意が#v [ScriptContainer.GetVariableValue('te_pa_r_pv_recog_rf')|0]#!の費用がかかる。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_osa_revoke_does_tt": {
-  "en": "We withdraw its [concept_te_pa_pv_recog]. Its [concept_te_pa_grievance] rises and it loses Favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! at first, up to twice that once it has been recognized fifteen years, and more with its other [concept_te_pa_pv_privilege]s.",
-  "ja": "我々は組織の[concept_te_pa_pv_recog]を撤回する。組織の[concept_te_pa_grievance]が上昇し、好意を失う：当初はそれぞれ#v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#!と#v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#!で、承認から15年が経つとその最大2倍となり、他の[concept_te_pa_pv_privilege]があればさらに増える。"
+  "en": "We withdraw its [concept_te_pa_pv_recog]. Its [concept_te_pa_grievance] rises and it loses Favor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#! at first, up to twice that once it has been recognized fifteen years, and more with its other [concept_te_pa_pv_privilege]s. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "ja": "我々は組織の[concept_te_pa_pv_recog]を撤回する。組織の[concept_te_pa_grievance]が上昇し、好意を失う：当初はそれぞれ#v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_griev')|0]#!と#v [GetPlayer.MakeScope.ScriptValue('te_pa_osa_revoke_fv')|0]#!で、承認から15年が経つとその最大2倍となり、他の[concept_te_pa_pv_privilege]があればさらに増える。支払えない好意は、代わりに不満になり、不足1ポイントにつき#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!となる。"
  },
  "te_pa_osa_sweep_auth": {
   "en": "Sweeps Under Way",
@@ -50606,6 +50890,18 @@
  "te_pa_ps_line": {
   "en": "Policies: #v [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|+2]#! Grievance and up to #v [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|+2]#! Favor a year",
   "ja": "政策：不満#v [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|+2]#!、好意は年に最大#v [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|+2]#!"
+ },
+ "te_pa_ps_line_both": {
+  "en": "Policies: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Grievance and up to [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Favor a year",
+  "ja": "政策：年あたり不満[ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2]、好意は最大[ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2]"
+ },
+ "te_pa_ps_line_fv": {
+  "en": "Policies: up to [ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2] Favor a year",
+  "ja": "政策：年あたり好意は最大[ScriptContainer.GetVariableValue('te_pa_r_ps_fv')|=+2]"
+ },
+ "te_pa_ps_line_griev": {
+  "en": "Policies: [ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2] Grievance a year",
+  "ja": "政策：年あたり不満[ScriptContainer.GetVariableValue('te_pa_r_ps_griev')|=-2]"
  },
  "te_pa_ps_line_tt": {
   "en": "#b Policies in force#!\\nThe government's standing policies outside its laws that this actor takes a side on, each from #v -2#! to #v +2#!. Each year, each point of opposition adds #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_griev_per_point')|2]#! Grievance, and each point of support earns #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_fv_per_point')|2]#! Favor while its Favor is below its resting level. At most #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gen_ps_points_cap')|0]#! points of each count.$te_pa_gen_ps_lines$",
@@ -51615,41 +51911,17 @@
   "en": "The organization gains [concept_te_pa_pv_media].",
   "ja": "組織は[concept_te_pa_pv_media]を得ます。"
  },
- "te_pa_pv_name_acc_1": {
-  "en": "Commission of Inquiry into Corruption",
-  "ja": "汚職調査委員会"
- },
- "te_pa_pv_name_acc_2": {
+ "te_pa_pv_name_acc": {
   "en": "Anti-Corruption Commission",
   "ja": "汚職対策委員会"
  },
- "te_pa_pv_name_acc_3": {
-  "en": "Independent Anti-Corruption Agency",
-  "ja": "独立汚職対策機関"
- },
- "te_pa_pv_name_adm_1": {
-  "en": "Communal Self-Administration",
-  "ja": "共同体の自主管理"
- },
- "te_pa_pv_name_adm_2": {
+ "te_pa_pv_name_adm": {
   "en": "Delegated Administration",
   "ja": "委任行政"
  },
- "te_pa_pv_name_adm_3": {
-  "en": "Devolved Service Delivery",
-  "ja": "権限委譲型のサービス提供"
- },
- "te_pa_pv_name_afo_1": {
-  "en": "Seizure of Criminal Property",
-  "ja": "犯罪財産の押収"
- },
- "te_pa_pv_name_afo_2": {
+ "te_pa_pv_name_afo": {
   "en": "Asset Forfeiture",
   "ja": "資産没収"
- },
- "te_pa_pv_name_afo_3": {
-  "en": "Civil Asset Forfeiture",
-  "ja": "民事資産没収"
  },
  "te_pa_pv_name_aml_1": {
   "en": "Banking Disclosure Act",
@@ -51659,197 +51931,73 @@
   "en": "Anti-Money-Laundering Mandate",
   "ja": "資金洗浄対策の権限"
  },
- "te_pa_pv_name_aml_3": {
-  "en": "Financial Intelligence Mandate",
-  "ja": "金融情報の権限"
- },
- "te_pa_pv_name_apg_1": {
-  "en": "Crown Governors",
-  "ja": "王室任命の総督"
- },
- "te_pa_pv_name_apg_2": {
+ "te_pa_pv_name_apg": {
   "en": "Appointed Governors",
   "ja": "任命制知事"
  },
- "te_pa_pv_name_apg_3": {
-  "en": "Appointed Prefects",
-  "ja": "任命制長官"
- },
- "te_pa_pv_name_asm_1": {
-  "en": "Prohibition of Drilling",
-  "ja": "軍事教練の禁止"
- },
- "te_pa_pv_name_asm_2": {
-  "en": "Political Uniforms Ban",
-  "ja": "政治的制服の禁止"
- },
- "te_pa_pv_name_asm_3": {
+ "te_pa_pv_name_asm": {
   "en": "Public Order Restrictions",
-  "ja": "公共秩序の制限"
+  "ja": "治安維持制限"
  },
  "te_pa_pv_name_ban": {
   "en": "Proscription",
   "ja": "活動禁止"
  },
- "te_pa_pv_name_blk_1": {
-  "en": "Provincial Subsidy",
-  "ja": "州への補助金"
+ "te_pa_pv_name_blk": {
+  "en": "Development Grants",
+  "ja": "開発補助金"
  },
- "te_pa_pv_name_blk_2": {
-  "en": "Block Grants",
-  "ja": "一括補助金"
- },
- "te_pa_pv_name_blk_3": {
-  "en": "Revenue Sharing",
-  "ja": "歳入分与"
- },
- "te_pa_pv_name_cgr_1": {
-  "en": "Conditional Subsidies",
-  "ja": "条件付き助成"
- },
- "te_pa_pv_name_cgr_2": {
+ "te_pa_pv_name_cgr": {
   "en": "Conditional Grants",
   "ja": "条件付き補助金"
  },
- "te_pa_pv_name_cgr_3": {
-  "en": "Conditional Transfers",
-  "ja": "条件付き移転支出"
- },
- "te_pa_pv_name_champ_1": {
-  "en": "Protected Enterprise",
-  "ja": "保護企業"
- },
- "te_pa_pv_name_champ_2": {
+ "te_pa_pv_name_champ": {
   "en": "National Champion",
   "ja": "国家代表企業"
- },
- "te_pa_pv_name_champ_3": {
-  "en": "Strategic Enterprise",
-  "ja": "戦略企業"
  },
  "te_pa_pv_name_charter": {
   "en": "Monopoly Charter",
   "ja": "独占認可"
  },
- "te_pa_pv_name_cor_1": {
-  "en": "Protected Smuggling Route",
-  "ja": "保護された密輸ルート"
+ "te_pa_pv_name_cor": {
+  "en": "Smuggling Corridor",
+  "ja": "密輸回廊"
  },
- "te_pa_pv_name_cor_2": {
-  "en": "Protected Smuggling Corridor",
-  "ja": "保護された密輸回廊"
- },
- "te_pa_pv_name_cor_3": {
-  "en": "Protected Supply Line",
-  "ja": "保護された補給線"
- },
- "te_pa_pv_name_csp_1": {
-  "en": "Criminal Conspiracy Law",
-  "ja": "犯罪共謀法"
- },
- "te_pa_pv_name_csp_2": {
+ "te_pa_pv_name_csp": {
   "en": "Conspiracy Statute",
   "ja": "共謀罪法"
  },
- "te_pa_pv_name_csp_3": {
-  "en": "Racketeering Statute",
-  "ja": "組織的恐喝取締法"
- },
- "te_pa_pv_name_cus_1": {
-  "en": "Harbor Inspections",
-  "ja": "港湾検査"
- },
- "te_pa_pv_name_cus_2": {
+ "te_pa_pv_name_cus": {
   "en": "Customs Inspection Regime",
   "ja": "税関検査体制"
  },
- "te_pa_pv_name_cus_3": {
-  "en": "Container Screening Regime",
-  "ja": "コンテナ検査体制"
- },
- "te_pa_pv_name_dep_1": {
-  "en": "Special Constabulary",
-  "ja": "特別警察隊"
- },
- "te_pa_pv_name_dep_2": {
+ "te_pa_pv_name_dep": {
   "en": "Auxiliary Police",
   "ja": "補助警察"
  },
- "te_pa_pv_name_dep_3": {
-  "en": "Volunteer Security Auxiliary",
-  "ja": "ボランティア警備補助隊"
- },
- "te_pa_pv_name_dna_1": {
-  "en": "Smugglers in Service",
-  "ja": "使役下の密輸業者"
- },
- "te_pa_pv_name_dna_2": {
+ "te_pa_pv_name_dna": {
   "en": "Deniable Asset",
   "ja": "否認可能な資産"
  },
- "te_pa_pv_name_dna_3": {
-  "en": "Off-the-Books Operatives",
-  "ja": "帳簿外の工作員"
- },
- "te_pa_pv_name_excl_1": {
-  "en": "Sole Recognized Body",
-  "ja": "唯一の承認団体"
- },
- "te_pa_pv_name_excl_2": {
+ "te_pa_pv_name_excl": {
   "en": "Exclusive Representation",
   "ja": "排他的代表権"
  },
- "te_pa_pv_name_excl_3": {
-  "en": "Designated Social Partner",
-  "ja": "指定された社会的パートナー"
+ "te_pa_pv_name_ext": {
+  "en": "Overseas Charter",
+  "ja": "海外認可"
  },
- "te_pa_pv_name_ext_1": {
-  "en": "Overseas Company Charter",
-  "ja": "海外会社認可"
- },
- "te_pa_pv_name_ext_2": {
-  "en": "Extraterritorial Concession",
-  "ja": "治外法権の利権"
- },
- "te_pa_pv_name_ext_3": {
-  "en": "Special Economic Zone Charter",
-  "ja": "経済特区の認可"
- },
- "te_pa_pv_name_fis_1": {
-  "en": "Provincial Revenue Rights",
-  "ja": "州の歳入権"
- },
- "te_pa_pv_name_fis_2": {
+ "te_pa_pv_name_fis": {
   "en": "Fiscal Autonomy",
   "ja": "財政自治"
  },
- "te_pa_pv_name_fis_3": {
-  "en": "Fiscal Devolution",
-  "ja": "財政分権"
- },
- "te_pa_pv_name_frz_1": {
-  "en": "Sequestration of Funds",
-  "ja": "資金の差押え"
- },
- "te_pa_pv_name_frz_2": {
+ "te_pa_pv_name_frz": {
   "en": "Asset Freeze",
   "ja": "資産凍結"
  },
- "te_pa_pv_name_frz_3": {
-  "en": "Payment Debanking Order",
-  "ja": "決済からの排除命令"
- },
- "te_pa_pv_name_fund_1": {
-  "en": "Grant-in-Aid",
-  "ja": "補助金"
- },
- "te_pa_pv_name_fund_2": {
-  "en": "State Subsidy",
-  "ja": "国家補助金"
- },
- "te_pa_pv_name_fund_3": {
-  "en": "Core Public Funding",
-  "ja": "基幹公的資金"
+ "te_pa_pv_name_fund": {
+  "en": "Public Funding",
+  "ja": "公的資金"
  },
  "te_pa_pv_name_gfd_1": {
   "en": "Militia Act",
@@ -51859,105 +52007,37 @@
   "en": "Guard Federalization",
   "ja": "州兵の連邦化"
  },
- "te_pa_pv_name_gfd_3": {
-  "en": "National Guard Integration",
-  "ja": "国家警備の統合"
+ "te_pa_pv_name_gold": {
+  "en": "State Golden Share",
+  "ja": "国家黄金株"
  },
- "te_pa_pv_name_gold_1": {
-  "en": "State Shareholding",
-  "ja": "国家による株式保有"
- },
- "te_pa_pv_name_gold_2": {
-  "en": "Golden Share",
-  "ja": "黄金株"
- },
- "te_pa_pv_name_gold_3": {
-  "en": "Sovereign Equity Stake",
-  "ja": "国家の資本参加"
- },
- "te_pa_pv_name_hrc_1": {
-  "en": "Provincial Charter",
-  "ja": "州の認可"
- },
- "te_pa_pv_name_hrc_2": {
+ "te_pa_pv_name_hrc": {
   "en": "Home Rule Charter",
   "ja": "内政自治認可"
  },
- "te_pa_pv_name_hrc_3": {
-  "en": "Devolved Assembly",
-  "ja": "権限委譲された議会"
+ "te_pa_pv_name_icp": {
+  "en": "Internal Market Preemption",
+  "ja": "域内市場の専占"
  },
- "te_pa_pv_name_icp_1": {
-  "en": "Commerce Clause Preemption",
-  "ja": "通商条項の専占"
- },
- "te_pa_pv_name_icp_2": {
-  "en": "Interstate Commerce Preemption",
-  "ja": "州際通商の専占"
- },
- "te_pa_pv_name_icp_3": {
-  "en": "Single Market Preemption",
-  "ja": "単一市場の専占"
- },
- "te_pa_pv_name_inf_1": {
-  "en": "Police Informers",
-  "ja": "警察の密告者"
- },
- "te_pa_pv_name_inf_2": {
+ "te_pa_pv_name_inf": {
   "en": "Informant Network",
   "ja": "密告者ネットワーク"
  },
- "te_pa_pv_name_inf_3": {
-  "en": "Confidential Informant Program",
-  "ja": "秘密情報提供者プログラム"
+ "te_pa_pv_name_inj": {
+  "en": "Direct-Action Injunction",
+  "ja": "直接行動の差止命令"
  },
- "te_pa_pv_name_inj_1": {
-  "en": "Combination Injunction",
-  "ja": "結社差止命令"
- },
- "te_pa_pv_name_inj_2": {
-  "en": "No-Strike Order",
-  "ja": "ストライキ禁止命令"
- },
- "te_pa_pv_name_inj_3": {
-  "en": "Emergency Action Injunction",
-  "ja": "緊急行動の差止命令"
- },
- "te_pa_pv_name_ip_1": {
-  "en": "Patent Override",
-  "ja": "特許の無効化"
- },
- "te_pa_pv_name_ip_2": {
+ "te_pa_pv_name_ip": {
   "en": "Compulsory License",
-  "ja": "強制実施許諾"
+  "ja": "強制実施権"
  },
- "te_pa_pv_name_ip_3": {
-  "en": "Open Licensing Mandate",
-  "ja": "オープンライセンス義務"
+ "te_pa_pv_name_lcd": {
+  "en": "Labor Inspection Order",
+  "ja": "労働検査命令"
  },
- "te_pa_pv_name_lcd_1": {
-  "en": "Factory Inspection Order",
-  "ja": "工場検査命令"
- },
- "te_pa_pv_name_lcd_2": {
-  "en": "Workplace Compliance Monitor",
-  "ja": "職場コンプライアンス監視官"
- },
- "te_pa_pv_name_lcd_3": {
-  "en": "Workplace Compliance Monitor",
-  "ja": "職場コンプライアンス監視官"
- },
- "te_pa_pv_name_len_1": {
-  "en": "Pardons for Informers",
-  "ja": "密告者への恩赦"
- },
- "te_pa_pv_name_len_2": {
+ "te_pa_pv_name_len": {
   "en": "Leniency for Cooperation",
   "ja": "協力への減刑"
- },
- "te_pa_pv_name_len_3": {
-  "en": "Plea Bargaining Program",
-  "ja": "司法取引制度"
  },
  "te_pa_pv_name_levy": {
   "en": "Cartel Rent Levy",
@@ -51968,267 +52048,99 @@
   "ja": "有限責任の認可"
  },
  "te_pa_pv_name_llc_2": {
-  "en": "Statutory Indemnity",
-  "ja": "法定の免責"
- },
- "te_pa_pv_name_llc_3": {
   "en": "Liability Safe Harbor",
-  "ja": "責任のセーフハーバー"
+  "ja": "責任の安全港"
  },
- "te_pa_pv_name_lpc_1": {
-  "en": "Provincial Constabulary",
-  "ja": "州警察隊"
- },
- "te_pa_pv_name_lpc_2": {
+ "te_pa_pv_name_lpc": {
   "en": "Local Police Control",
   "ja": "地元警察の統制"
  },
- "te_pa_pv_name_lpc_3": {
-  "en": "Regional Policing Authority",
-  "ja": "地域警察当局"
- },
- "te_pa_pv_name_mch_1": {
-  "en": "Ward Boss Arrangement",
-  "ja": "地区ボスとの取り決め"
- },
- "te_pa_pv_name_mch_2": {
+ "te_pa_pv_name_mch": {
   "en": "Political Machine Deal",
   "ja": "政治マシーンとの取引"
  },
- "te_pa_pv_name_mch_3": {
-  "en": "Vote-Brokering Pact",
-  "ja": "票取りまとめ協定"
- },
- "te_pa_pv_name_mcr_1": {
-  "en": "Martial Law in the Slums",
-  "ja": "スラムでの戒厳令"
- },
- "te_pa_pv_name_mcr_2": {
+ "te_pa_pv_name_mcr": {
   "en": "Militarized Crackdown",
   "ja": "軍事化した弾圧"
- },
- "te_pa_pv_name_mcr_3": {
-  "en": "War on Organized Crime",
-  "ja": "組織犯罪との戦い"
  },
  "te_pa_pv_name_media_1": {
   "en": "Official Gazette Access",
   "ja": "官報へのアクセス"
  },
  "te_pa_pv_name_media_2": {
-  "en": "Public Broadcast Access",
-  "ja": "公共放送へのアクセス"
+  "en": "State Media Access",
+  "ja": "国営メディアへのアクセス"
  },
- "te_pa_pv_name_media_3": {
-  "en": "Platform Priority",
-  "ja": "プラットフォームの優先扱い"
- },
- "te_pa_pv_name_min_1": {
-  "en": "Office for the Provinces",
-  "ja": "地方事務局"
- },
- "te_pa_pv_name_min_2": {
+ "te_pa_pv_name_min": {
   "en": "Regional Affairs Ministry",
   "ja": "地域問題省"
  },
- "te_pa_pv_name_min_3": {
-  "en": "Ministry of Regional Affairs",
-  "ja": "地域担当省"
- },
- "te_pa_pv_name_mus_1": {
-  "en": "Hired Toughs",
-  "ja": "雇われたごろつき"
- },
- "te_pa_pv_name_mus_2": {
+ "te_pa_pv_name_mus": {
   "en": "Hired Muscle",
   "ja": "雇われ用心棒"
  },
- "te_pa_pv_name_mus_3": {
-  "en": "Private Security Contracts",
-  "ja": "民間警備契約"
+ "te_pa_pv_name_neu": {
+  "en": "Neutrality Clause",
+  "ja": "中立条項"
  },
- "te_pa_pv_name_neu_1": {
-  "en": "Non-Political Charter",
-  "ja": "非政治的認可"
- },
- "te_pa_pv_name_neu_2": {
-  "en": "Charitable-Status Covenant",
-  "ja": "慈善団体の地位に関する誓約"
- },
- "te_pa_pv_name_neu_3": {
-  "en": "Electoral Activity Bar",
-  "ja": "選挙活動の禁止"
- },
- "te_pa_pv_name_ovo_1": {
+ "te_pa_pv_name_ovo": {
   "en": "Police Surveillance",
   "ja": "警察の監視"
  },
- "te_pa_pv_name_ovo_2": {
-  "en": "Watch-List Designation",
-  "ja": "要注意者名簿への指定"
+ "te_pa_pv_name_ovs": {
+  "en": "Appointed Monitor",
+  "ja": "任命された監視役"
  },
- "te_pa_pv_name_ovo_3": {
-  "en": "Algorithmic Risk Flagging",
-  "ja": "アルゴリズムによる危険度判定"
+ "te_pa_pv_name_pat": {
+  "en": "Patronage Appointments",
+  "ja": "縁故任用"
  },
- "te_pa_pv_name_ovs_1": {
-  "en": "Resident Auditor",
-  "ja": "常駐監査人"
- },
- "te_pa_pv_name_ovs_2": {
-  "en": "Court-Appointed Monitor",
-  "ja": "裁判所任命の監視人"
- },
- "te_pa_pv_name_ovs_3": {
-  "en": "Compliance Telemetry",
-  "ja": "コンプライアンス・テレメトリ"
- },
- "te_pa_pv_name_pat_1": {
-  "en": "Sinecures and Prefectures",
-  "ja": "閑職と地方長官職"
- },
- "te_pa_pv_name_pat_2": {
-  "en": "Civil-Service Quotas",
-  "ja": "公務員の割当"
- },
- "te_pa_pv_name_pat_3": {
-  "en": "Directorate Appointments",
-  "ja": "取締役ポストの任命"
- },
- "te_pa_pv_name_pob_1": {
-  "en": "Disqualification from Office",
-  "ja": "公職就任資格の剥奪"
- },
- "te_pa_pv_name_pob_2": {
+ "te_pa_pv_name_pob": {
   "en": "Public-Office Ban",
   "ja": "公職就任禁止"
  },
- "te_pa_pv_name_pob_3": {
-  "en": "Security Clearance Denial",
-  "ja": "保安審査の拒否"
+ "te_pa_pv_name_pol": {
+  "en": "Political Activity Bar",
+  "ja": "政治活動の禁止"
  },
- "te_pa_pv_name_pol_1": {
-  "en": "Bar on Political Subscriptions",
-  "ja": "政治的購読料の禁止"
+ "te_pa_pv_name_proc": {
+  "en": "State Contract",
+  "ja": "国家契約"
  },
- "te_pa_pv_name_pol_2": {
-  "en": "Lobbying Prohibition",
-  "ja": "ロビー活動の禁止"
- },
- "te_pa_pv_name_pol_3": {
-  "en": "Political Spending Ban",
-  "ja": "政治支出の禁止"
- },
- "te_pa_pv_name_proc_1": {
-  "en": "Purveyance Charter",
-  "ja": "納入認可"
- },
- "te_pa_pv_name_proc_2": {
-  "en": "Standing State Contract",
-  "ja": "常設の国家契約"
- },
- "te_pa_pv_name_proc_3": {
-  "en": "Standing Procurement",
-  "ja": "常設調達"
- },
- "te_pa_pv_name_rap_1": {
-  "en": "Redistricting Act",
-  "ja": "選挙区再編法"
- },
- "te_pa_pv_name_rap_2": {
+ "te_pa_pv_name_rap": {
   "en": "Reapportionment",
   "ja": "議席再配分"
  },
- "te_pa_pv_name_rap_3": {
-  "en": "Electoral Boundary Review",
-  "ja": "選挙区境界の見直し"
- },
- "te_pa_pv_name_rcl_1": {
-  "en": "Revenue Recall",
-  "ja": "歳入の回収"
- },
- "te_pa_pv_name_rcl_2": {
+ "te_pa_pv_name_rcl": {
   "en": "Revenue Clawback",
   "ja": "収益の回収"
  },
- "te_pa_pv_name_rcl_3": {
-  "en": "Fiscal Equalization Clawback",
-  "ja": "財政調整の回収"
- },
- "te_pa_pv_name_rco_1": {
-  "en": "Local Exemption",
-  "ja": "地域限定の免除"
- },
- "te_pa_pv_name_rco_2": {
+ "te_pa_pv_name_rco": {
   "en": "Regulatory Carve-Out",
   "ja": "規制の適用除外"
  },
- "te_pa_pv_name_rco_3": {
-  "en": "Regulatory Opt-Out",
-  "ja": "規制のオプトアウト"
- },
- "te_pa_pv_name_rcv_1": {
+ "te_pa_pv_name_rcv": {
   "en": "Direct Rule",
   "ja": "直接統治"
- },
- "te_pa_pv_name_rcv_2": {
-  "en": "Federal Receivership",
-  "ja": "連邦管財"
- },
- "te_pa_pv_name_rcv_3": {
-  "en": "Federal Administration",
-  "ja": "連邦による行政"
  },
  "te_pa_pv_name_recog": {
   "en": "Legal Recognition",
   "ja": "法的承認"
  },
- "te_pa_pv_name_rsg_1": {
-  "en": "Trade Self-Regulation",
-  "ja": "同業者の自主規制"
+ "te_pa_pv_name_rsg": {
+  "en": "Self-Regulation",
+  "ja": "自主規制"
  },
- "te_pa_pv_name_rsg_2": {
-  "en": "Self-Regulatory Body",
-  "ja": "自主規制団体"
- },
- "te_pa_pv_name_rsg_3": {
-  "en": "Industry Code Authority",
-  "ja": "業界規約機関"
- },
- "te_pa_pv_name_rsv_1": {
+ "te_pa_pv_name_rsv": {
   "en": "Reserved Seats",
-  "ja": "議席の留保"
+  "ja": "留保議席"
  },
- "te_pa_pv_name_rsv_2": {
-  "en": "Functional Representation",
-  "ja": "職能代表"
- },
- "te_pa_pv_name_rsv_3": {
-  "en": "Guaranteed Representation",
-  "ja": "代表の保証"
- },
- "te_pa_pv_name_scr_1": {
-  "en": "Foreign Trading License",
-  "ja": "海外交易許可"
- },
- "te_pa_pv_name_scr_2": {
+ "te_pa_pv_name_scr": {
   "en": "Capital Export Controls",
   "ja": "資本輸出規制"
  },
- "te_pa_pv_name_scr_3": {
-  "en": "Investment Screening",
-  "ja": "投資審査"
- },
- "te_pa_pv_name_seat_1": {
-  "en": "Board of Trade Seat",
-  "ja": "商務院の議席"
- },
- "te_pa_pv_name_seat_2": {
-  "en": "Sectoral Advisory Board",
-  "ja": "部門別諮問委員会"
- },
- "te_pa_pv_name_seat_3": {
-  "en": "Policy Council Seat",
+ "te_pa_pv_name_seat": {
+  "en": "Council Seat",
   "ja": "評議会の議席"
  },
  "te_pa_pv_name_sez_1": {
@@ -52239,117 +52151,45 @@
   "en": "Special Economic Zone",
   "ja": "経済特区"
  },
- "te_pa_pv_name_sez_3": {
-  "en": "Enterprise Zone",
-  "ja": "企業特区"
- },
- "te_pa_pv_name_stf_1": {
-  "en": "Special Investigations Bureau",
-  "ja": "特別捜査局"
- },
- "te_pa_pv_name_stf_2": {
+ "te_pa_pv_name_stf": {
   "en": "Special Task Force",
   "ja": "特別対策班"
  },
- "te_pa_pv_name_stf_3": {
-  "en": "Joint Organized Crime Task Force",
-  "ja": "組織犯罪合同対策班"
- },
- "te_pa_pv_name_tax_1": {
-  "en": "Exemption from Duties",
-  "ja": "関税の免除"
- },
- "te_pa_pv_name_tax_2": {
-  "en": "Tax Abatement Agreement",
-  "ja": "減税協定"
- },
- "te_pa_pv_name_tax_3": {
-  "en": "Preferential Tax Ruling",
-  "ja": "優遇税制裁定"
+ "te_pa_pv_name_tax": {
+  "en": "Tax Exemption",
+  "ja": "免税"
  },
  "te_pa_pv_name_thr_1": {
-  "en": "Stamp-Duty Harassment",
-  "ja": "印紙税による嫌がらせ"
+  "en": "Press Harassment",
+  "ja": "報道への嫌がらせ"
  },
  "te_pa_pv_name_thr_2": {
-  "en": "Broadcast Exclusion",
-  "ja": "放送からの排除"
+  "en": "Media Blackout",
+  "ja": "報道管制"
  },
- "te_pa_pv_name_thr_3": {
-  "en": "Shadow-Banning",
-  "ja": "シャドウバン"
- },
- "te_pa_pv_name_trc_1": {
-  "en": "Looking the Other Way",
-  "ja": "見て見ぬふり"
- },
- "te_pa_pv_name_trc_2": {
+ "te_pa_pv_name_trc": {
   "en": "Informal Truce",
   "ja": "非公式停戦"
  },
- "te_pa_pv_name_trc_3": {
-  "en": "Quiet Accord",
-  "ja": "暗黙の合意"
- },
- "te_pa_pv_name_ufm_1": {
-  "en": "Unfunded Obligations",
-  "ja": "財源なき義務"
- },
- "te_pa_pv_name_ufm_2": {
+ "te_pa_pv_name_ufm": {
   "en": "Unfunded Mandates",
   "ja": "財源なき義務付け"
  },
- "te_pa_pv_name_ufm_3": {
-  "en": "Unfunded Mandates",
-  "ja": "財源なき義務付け"
+ "te_pa_pv_name_util": {
+  "en": "Public Utility Order",
+  "ja": "公益事業命令"
  },
- "te_pa_pv_name_util_1": {
-  "en": "Common Carrier Obligation",
-  "ja": "一般運送業者の義務"
- },
- "te_pa_pv_name_util_2": {
-  "en": "Public Utility Rate Order",
-  "ja": "公益事業料金命令"
- },
- "te_pa_pv_name_util_3": {
-  "en": "Universal Service Mandate",
-  "ja": "ユニバーサルサービス義務"
- },
- "te_pa_pv_name_veto_1": {
-  "en": "Provincial Veto",
-  "ja": "州の拒否権"
- },
- "te_pa_pv_name_veto_2": {
-  "en": "Upper-House Veto",
-  "ja": "上院の拒否権"
- },
- "te_pa_pv_name_veto_3": {
+ "te_pa_pv_name_veto": {
   "en": "Regional Veto",
   "ja": "地域の拒否権"
  },
- "te_pa_pv_name_vic_1": {
-  "en": "Tolerated Vice Quarter",
-  "ja": "容認された悪徳街"
- },
- "te_pa_pv_name_vic_2": {
+ "te_pa_pv_name_vic": {
   "en": "Tolerated Vice Districts",
   "ja": "容認された悪徳地区"
  },
- "te_pa_pv_name_vic_3": {
-  "en": "Red-Light Zoning",
-  "ja": "赤線地帯の指定"
- },
- "te_pa_pv_name_wit_1": {
-  "en": "Crown Witness Protection",
-  "ja": "王室証人保護"
- },
- "te_pa_pv_name_wit_2": {
+ "te_pa_pv_name_wit": {
   "en": "Witness Protection",
   "ja": "証人保護"
- },
- "te_pa_pv_name_wit_3": {
-  "en": "Witness Security Program",
-  "ja": "証人保安プログラム"
  },
  "te_pa_pv_neu_imp_btn": {
   "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_neu')]",
@@ -52708,8 +52548,8 @@
   "ja": "この集団は、政府が一部の民間勢力に与えている付与に反発しています。付与が続く限り、その重みの1単位につき1ポイントです。"
  },
  "te_pa_pv_revoke_cost_tt": {
-  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "ja": "[concept_te_pa_grievance]が上昇し、好意が上記の取り消し費用だけ低下します。この費用は、特権を保有した年数と他の特権の数に応じて増えます。"
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "ja": "[concept_te_pa_grievance]が上昇し、好意が上記の取り消し費用だけ低下します。この費用は、特権を保有した年数と他の特権の数に応じて増えます。支払えない好意は、代わりに不満となり、不足1ポイントにつき#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!です。"
  },
  "te_pa_pv_role_1_l": {
   "en": "the group [ScriptContainer.GetCustom('te_pa_pv_side_1')]",
@@ -53083,17 +52923,13 @@
   "en": ", from earlier money, which is fading: its money goes elsewhere now",
   "ja": "、以前の資金によるもので、薄れつつある。現在の資金は別の先へ向かっている"
  },
- "te_pa_pvg_acc_ceil": {
-  "en": "Bought Officials ceiling",
-  "ja": "買収された役人の上限"
+ "te_pa_pvg_abroad": {
+  "en": "abroad",
+  "ja": "海外"
  },
  "te_pa_pvg_acc_ex": {
   "en": "Its Exposure",
   "ja": "露見度"
- },
- "te_pa_pvg_adm_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ja": "[Concept('concept_te_pa_open_body','公然組織')]の上限"
  },
  "te_pa_pvg_adm_conn": {
   "en": "Connections a year",
@@ -53131,10 +52967,6 @@
   "en": "The Connections Money Laundering earns it, as a share of what it would earn.",
   "ja": "資金洗浄がもたらすコネを、本来得られる量に対する割合で表したもの。"
  },
- "te_pa_pvg_aml_ceil": {
-  "en": "Pipeline ceiling",
-  "ja": "パイプラインの上限"
- },
  "te_pa_pvg_aml_income": {
   "en": "Its income",
   "ja": "収入"
@@ -53154,10 +52986,6 @@
  "te_pa_pvg_aml_launder_v": {
   "en": "#P None#!",
   "ja": "#P なし#!"
- },
- "te_pa_pvg_apg_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ja": "[concept_te_pa_rb_admin]の上限"
  },
  "te_pa_pvg_apg_coop": {
   "en": "Cooperation",
@@ -53187,10 +53015,6 @@
   "en": "None until Armed, then Unlocated",
   "ja": "武装段階まではなし、その後は所在不明"
  },
- "te_pa_pvg_asm_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ja": "[Concept('concept_te_pa_open_body','公然組織')]の上限"
- },
  "te_pa_pvg_asm_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_asm_ceiling')|0]#! lower",
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_asm_ceiling')|0]#!低下"
@@ -53210,6 +53034,10 @@
  "te_pa_pvg_at_15": {
   "en": "at fifteen years",
   "ja": "15年で"
+ },
+ "te_pa_pvg_at_most": {
+  "en": "at most",
+  "ja": "最大"
  },
  "te_pa_pvg_axis_auth": {
   "en": "authority",
@@ -53283,9 +53111,9 @@
   "en": "Met, adds no Regional Leverage",
   "ja": "達成済み、地域の交渉力は増えない"
  },
- "te_pa_pvg_blk_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "ja": "[concept_te_pa_rb_devboard]の上限"
+ "te_pa_pvg_blocked": {
+  "en": "Blocked",
+  "ja": "不可"
  },
  "te_pa_pvg_bmil_tt": {
   "en": "The organization's [Concept('concept_te_pa_militancy','militancy')] rises with its [concept_te_pa_pv_burden]. The first figure is today's, and the second is the figure with this liability imposed.",
@@ -53302,6 +53130,10 @@
  "te_pa_pvg_burden_tt": {
   "en": "The summed weight of the liabilities imposed on the actor against its will. The first figure is today's, and the second is the figure with this one imposed.",
   "ja": "勢力の意に反して課された負担措置の重みの合計。最初の数値は現在のもの、2番目はこれを課した場合のもの。"
+ },
+ "te_pa_pvg_by_agreement": {
+  "en": "by agreement",
+  "ja": "合意による"
  },
  "te_pa_pvg_cancel": {
   "en": "Cancel",
@@ -53391,10 +53223,6 @@
   "en": "$ig_petty_bourgeoisie$, #R -2#! approval, fading",
   "ja": "$ig_petty_bourgeoisie$、支持#R -2#!、徐々に回復"
  },
- "te_pa_pvg_cor_ceil": {
-  "en": "Pipeline ceiling",
-  "ja": "パイプラインの上限"
- },
  "te_pa_pvg_covert_no": {
   "en": "Open",
   "ja": "公然"
@@ -53422,10 +53250,6 @@
  "te_pa_pvg_csp_shield_tt": {
   "en": "How much its Bought Officials and Connections still shield it from Prosecute.",
   "ja": "買収された役人とコネが、訴追からどれだけ守ってくれるか。"
- },
- "te_pa_pvg_cus_ceil": {
-  "en": "Pipeline ceiling",
-  "ja": "パイプラインの上限"
  },
  "te_pa_pvg_cus_ports": {
   "en": "Ports in its coastal states",
@@ -53455,17 +53279,13 @@
   "en": "Not open to us",
   "ja": "我々は手出しできない"
  },
- "te_pa_pvg_dep_others": {
-  "en": "Other organizations",
-  "ja": "他の組織"
- },
- "te_pa_pvg_dep_others_tt": {
+ "te_pa_pvg_dep_oceil_cells_tt": {
   "en": "Every other organization in the country, of any interest group, has its cells' and armed wing's ceilings this much lower while the auxiliaries patrol.",
-  "ja": "国内の、あらゆる利益集団に属する他のすべての組織は、補助部隊が巡回している間、秘密ネットワークと武装部門の上限がこの分だけ低下する。"
+  "ja": "補助部隊が巡回している間、国内の他のすべての組織は、所属する利益集団を問わず、秘密ネットワークと武装部門の上限がこれだけ低くなります。"
  },
- "te_pa_pvg_dep_others_v": {
-  "en": "Cells and armed wing #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#!",
-  "ja": "秘密ネットワークと武装部門#N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#!"
+ "te_pa_pvg_dep_open": {
+  "en": "Open at any stage",
+  "ja": "全段階で公然と活動可能"
  },
  "te_pa_pvg_dna_conn": {
   "en": "Its Connections a year",
@@ -53487,10 +53307,6 @@
   "en": "after fifteen years of [concept_te_pa_pv_tenure]. The first figure is today's [concept_te_pa_pv_entr], and the second is the figure with this privilege in force.",
   "ja": "[concept_te_pa_pv_tenure]の15年後。最初の数値は現在の[concept_te_pa_pv_entr]、2番目はこの特権が効力を持つ場合のもの。"
  },
- "te_pa_pvg_excl_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ja": "[Concept('concept_te_pa_open_body','公然組織')]の上限"
- },
  "te_pa_pvg_excl_ceil_tt": {
   "en": "As its group's one body, the organization can grow this much stronger in the open.",
   "ja": "集団の唯一の組織として、組織は公然とこの分だけ強くなれる。"
@@ -53507,17 +53323,13 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower",
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#!低下"
  },
- "te_pa_pvg_excl_rivals": {
-  "en": "Its group's other organizations",
-  "ja": "集団内の他の組織"
- },
- "te_pa_pvg_excl_rivals_tt": {
+ "te_pa_pvg_excl_rceil_tt": {
   "en": "Every other organization backing its interest group has its open body's ceiling this much lower, and we can't recognize any of them while the grant holds.",
-  "ja": "その利益集団を支援する他のすべての組織は、公然組織の上限がこの分だけ低下し、この付与が続く間は、我々はそのいずれも承認できない。"
+  "ja": "その利益集団を支持する他のすべての組織は、公然組織の上限がこれだけ低くなり、この付与が続く間、我々はそれらをどれも承認できません。"
  },
- "te_pa_pvg_excl_rivals_v": {
-  "en": "Ceilings #N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#!, never recognized",
-  "ja": "上限#N -[GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_rival_ceiling')|0]#!、承認不可"
+ "te_pa_pvg_excl_rrecog": {
+  "en": "Rivals' recognition",
+  "ja": "ライバルの承認"
  },
  "te_pa_pvg_ext_bold_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_ext_points')|0]#! higher",
@@ -53530,10 +53342,6 @@
  "te_pa_pvg_ext_cap_v": {
   "en": "#P +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! over its size's limit",
   "ja": "規模に応じた上限を#P +[GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#!超える"
- },
- "te_pa_pvg_ext_ceil": {
-  "en": "Concession ceilings",
-  "ja": "利権の上限"
  },
  "te_pa_pvg_ext_ceil_tt": {
   "en": "Each of its concessions abroad can grow this much stronger.",
@@ -53562,10 +53370,6 @@
  "te_pa_pvg_fis_aim_v": {
   "en": "Met, adds no Regional Leverage",
   "ja": "達成済み、地域の交渉力は増えない"
- },
- "te_pa_pvg_fis_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ja": "[concept_te_pa_rb_admin]の上限"
  },
  "te_pa_pvg_fis_tax": {
   "en": "Tax capacity in its states",
@@ -53610,10 +53414,6 @@
  "te_pa_pvg_fund_pay_v": {
   "en": "Half its dues again",
   "ja": "会費の半額を上乗せ"
- },
- "te_pa_pvg_gfd_ceil": {
-  "en": "[concept_te_pa_rb_guard] ceiling",
-  "ja": "[concept_te_pa_rb_guard]の上限"
  },
  "te_pa_pvg_gfd_enf": {
   "en": "Federal Enforcement",
@@ -53675,10 +53475,6 @@
   "en": "Met, adds no Regional Leverage",
   "ja": "達成済み、地域の交渉力は増えない"
  },
- "te_pa_pvg_hrc_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ja": "[concept_te_pa_rb_admin]の上限"
- },
  "te_pa_pvg_hrc_lobby": {
   "en": "Under a unitary law",
   "ja": "単一制の法律の下"
@@ -53691,10 +53487,6 @@
   "en": "Administration and relief",
   "ja": "行政と緩和"
  },
- "te_pa_pvg_icp_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "ja": "[concept_te_pa_rb_devboard]の上限"
- },
  "te_pa_pvg_imp_appr_firm_on": {
   "en": "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#! from the [ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter.GetInterestGroup.GetName] for five years",
   "ja": "5年間、[ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter.GetInterestGroup.GetName]からの支持#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#!"
@@ -53702,6 +53494,14 @@
  "te_pa_pvg_imp_appr_firm_tt": {
   "en": "Moving against a firm the public thinks well of costs us the approval of its executive's interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to the firm's Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. Some people at its seat also turn radical. At or below that Standing the public dislikes the firm, so no group objects and the seat gains loyalists instead.",
   "ja": "世間の評判が良い会社に対して動くと、その幹部の利益集団からの支持を5年間失う。その代償は最大#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#!ポイントで、会社の地位が#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!を上回る分に比例する。本拠地の一部の住民は急進化もする。地位がその水準以下であれば、世間は会社を嫌っているため、どの集団も反対せず、本拠地ではかわりに体制派が増える。"
+ },
+ "te_pa_pvg_imp_appr_noexec": {
+  "en": "None, with no executive",
+  "ja": "なし（執行部がないため）"
+ },
+ "te_pa_pvg_imp_appr_noig": {
+  "en": "None, as it speaks for no interest group",
+  "ja": "なし（利益集団を代弁しないため）"
  },
  "te_pa_pvg_imp_appr_off": {
   "en": "None, at its Standing",
@@ -53712,8 +53512,8 @@
   "ja": "5年間、[ScriptContainer.MakeScope.Var('te_pa_r_ma_ig').GetInterestGroup.GetName]からの支持#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_gen_pvr_imp_appr')|0]#!"
  },
  "te_pa_pvg_imp_appr_org_tt": {
-  "en": "Moving against an organization the public thinks well of costs us the approval of its own interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to its Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. At or below that Standing no group objects.",
-  "ja": "世間の評判が良い組織に対して動くと、その利益集団からの支持を5年間失う。その代償は最大#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#!ポイントで、組織の地位が#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!を上回る分に比例する。地位がその水準以下であれば、どの集団も反対しない。"
+  "en": "Moving against an organization the public thinks well of costs us the approval of its own interest group for five years. The cost is up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#! points, in proportion to its Standing above #v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!. At or below that Standing no group objects, and none does while its movement influences no interest group.",
+  "ja": "世間の評判が良い組織に対して動くと、その利益集団からの支持を5年間失う。その代償は最大#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_backers_max')|0]#!ポイントで、組織の地位が#v [GetPlayer.MakeScope.ScriptValue('te_pa_sa_cost_line')|0]#!を上回る分に比例する。地位がその水準以下であれば、どの集団も反対しない。また、その運動がどの利益集団にも影響を及ぼさない間も、反対する集団はない。"
  },
  "te_pa_pvg_imp_once_bloc_tt": {
   "en": "Imposed against its will, the liability raises the bloc's Grievance and costs Favor with it. The button's hover lists each cost.",
@@ -53779,14 +53579,6 @@
   "en": "None",
   "ja": "なし"
  },
- "te_pa_pvg_ip_ceil": {
-  "en": "Laboratory and cartel ceilings",
-  "ja": "研究所とカルテルの上限"
- },
- "te_pa_pvg_ip_ceil_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_ceiling')|0]#! lower",
-  "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ip_ceiling')|0]#!低下"
- },
  "te_pa_pvg_ip_lab": {
   "en": "Its [Concept('concept_te_pa_laboratory','laboratory')]",
   "ja": "[Concept('concept_te_pa_laboratory','研究所')]"
@@ -53816,8 +53608,8 @@
   "ja": "支持"
  },
  "te_pa_pvg_l_bgriev": {
-  "en": "Grievance a year from Burden",
-  "ja": "負担による年間の不満"
+  "en": "[concept_te_pa_grievance] a year from Burden",
+  "ja": "負担による年間の[concept_te_pa_grievance]"
  },
  "te_pa_pvg_l_bmil": {
   "en": "[Concept('concept_te_pa_militancy','Militancy')] from Burden",
@@ -53827,6 +53619,10 @@
   "en": "[concept_te_pa_boldness] from Entrenchment",
   "ja": "既得権化による[concept_te_pa_boldness]"
  },
+ "te_pa_pvg_l_ceil": {
+  "en": "Ceilings",
+  "ja": "上限"
+ },
  "te_pa_pvg_l_favor": {
   "en": "Favor",
   "ja": "好意"
@@ -53834,6 +53630,10 @@
  "te_pa_pvg_l_gives_bur": {
   "en": "Gives",
   "ja": "付与"
+ },
+ "te_pa_pvg_l_goal": {
+  "en": "Goal pressure",
+  "ja": "目標への圧力"
  },
  "te_pa_pvg_l_held": {
   "en": "Years held",
@@ -53847,6 +53647,10 @@
   "en": "Favor a year",
   "ja": "年間の好意"
  },
+ "te_pa_pvg_l_oceil": {
+  "en": "Others' ceilings",
+  "ja": "他者の上限"
+ },
  "te_pa_pvg_l_once": {
   "en": "At once",
   "ja": "即時"
@@ -53854,6 +53658,10 @@
  "te_pa_pvg_l_part": {
   "en": "Its part of [concept_te_pa_pv_entr]",
   "ja": "[concept_te_pa_pv_entr]への寄与分"
+ },
+ "te_pa_pvg_l_rceil": {
+  "en": "Rivals' ceilings",
+  "ja": "ライバルの上限"
  },
  "te_pa_pvg_l_resent": {
   "en": "Resented by",
@@ -53874,6 +53682,10 @@
  "te_pa_pvg_l_rv_now": {
   "en": "Revoke cost",
   "ja": "取り消し費用"
+ },
+ "te_pa_pvg_l_upk": {
+  "en": "Upkeep",
+  "ja": "維持費"
  },
  "te_pa_pvg_l_upk_auth": {
   "en": "Upkeep",
@@ -53999,14 +53811,6 @@
   "en": "A cooperative bloc's State Guard damps the turmoil in its states. Under the bloc's own police it damps it more.",
   "ja": "協力的なブロックの州防衛隊は、その州の社会不安を抑える。ブロック独自の警察の下では、さらに強く抑える。"
  },
- "te_pa_pvg_lpc_ceil": {
-  "en": "[concept_te_pa_rb_guard] ceiling",
-  "ja": "[concept_te_pa_rb_guard]の上限"
- },
- "te_pa_pvg_mch_ceil": {
-  "en": "Bought Officials ceiling",
-  "ja": "買収された役人の上限"
- },
  "te_pa_pvg_mch_legit": {
   "en": "Legitimacy",
   "ja": "正当性"
@@ -54018,10 +53822,6 @@
  "te_pa_pvg_mch_legit_v": {
   "en": "#P +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mch_legit')|0]#! at most",
   "ja": "最大#P +[GetPlayer.MakeScope.ScriptValue('te_crim_pv_mch_legit')|0]#!"
- },
- "te_pa_pvg_mcr_ceil": {
-  "en": "Enforcers ceiling",
-  "ja": "執行役の上限"
  },
  "te_pa_pvg_mcr_heat": {
   "en": "Heat's target",
@@ -54059,10 +53859,6 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#! higher",
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_stand')|0]#!上昇"
  },
- "te_pa_pvg_min_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "ja": "[concept_te_pa_rb_caucus]の上限"
- },
  "te_pa_pvg_min_coop": {
   "en": "Cooperation",
   "ja": "協力"
@@ -54090,6 +53886,22 @@
  "te_pa_pvg_mus_unions_tt": {
   "en": "Its toughs break strikes, which weakens the unions in our politics.",
   "ja": "その用心棒がストライキを破るため、我々の政治における労働組合は弱まる。"
+ },
+ "te_pa_pvg_n_enforcers": {
+  "en": "Enforcers",
+  "ja": "執行役"
+ },
+ "te_pa_pvg_n_officials": {
+  "en": "Bought Officials",
+  "ja": "買収された役人"
+ },
+ "te_pa_pvg_n_pipeline": {
+  "en": "Pipeline",
+  "ja": "流通経路"
+ },
+ "te_pa_pvg_n_rackets": {
+  "en": "Rackets",
+  "ja": "恐喝事業"
  },
  "te_pa_pvg_neg_burden_tt": {
   "en": "An agreed liability adds nothing to the [concept_te_pa_pv_burden].",
@@ -54142,14 +53954,6 @@
  "te_pa_pvg_over_v": {
   "en": "Yes, at #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#! [concept_te_pa_pv_entr] times size or more",
   "ja": "はい、[concept_te_pa_pv_entr]が規模の#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_line')|0]#!倍以上の場合"
- },
- "te_pa_pvg_ovo_cells": {
-  "en": "[Concept('concept_te_pa_cells','Cells')] ceiling",
-  "ja": "[Concept('concept_te_pa_cells','秘密ネットワーク')]の上限"
- },
- "te_pa_pvg_ovo_cells_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower",
-  "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#!低下"
  },
  "te_pa_pvg_ovo_covert": {
   "en": "Under our laws",
@@ -54207,25 +54011,9 @@
   "en": "The chance of exposure builds to its full size",
   "ja": "露見の確率が最大まで高まっていく"
  },
- "te_pa_pvg_ovs_reg": {
-  "en": "[Concept('concept_te_pa_regulator','Captured regulator')] ceiling",
-  "ja": "[Concept('concept_te_pa_regulator','取り込まれた規制当局')]の上限"
- },
- "te_pa_pvg_ovs_reg_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower",
-  "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#!低下"
- },
- "te_pa_pvg_pat_ceil": {
-  "en": "Ceilings",
-  "ja": "上限"
- },
- "te_pa_pvg_pat_ceil_tt": {
+ "te_pa_pvg_pat_ceil_open_tt": {
   "en": "Its [Concept('concept_te_pa_open_body','open body')] can grow larger, while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.",
-  "ja": "[Concept('concept_te_pa_open_body','公然組織')]はより大きく成長できる一方、[Concept('concept_te_pa_cells','秘密ネットワーク')]と[Concept('concept_te_pa_armed_wing','武装部門')]は縮小する。"
- },
- "te_pa_pvg_pat_ceil_v": {
-  "en": "Open body #P +10#!, cells and armed wing #P -10#!",
-  "ja": "公然組織#P +10#!、細胞組織と武装部門#P -10#!"
+  "ja": "その[Concept('concept_te_pa_open_body','公然組織')]はより大きく成長でき、その[Concept('concept_te_pa_cells','秘密ネットワーク')]と[Concept('concept_te_pa_armed_wing','武装部門')]は縮小します。"
  },
  "te_pa_pvg_pat_conn": {
   "en": "Connections a year",
@@ -54263,10 +54051,6 @@
   "en": "Shut out",
   "ja": "締め出し"
  },
- "te_pa_pvg_pol_law_v": {
-  "en": "Pressed half as hard",
-  "ja": "圧力は半分"
- },
  "te_pa_pvg_pol_money": {
   "en": "Campaign money",
   "ja": "選挙資金"
@@ -54287,29 +54071,13 @@
   "en": "None",
   "ja": "なし"
  },
- "te_pa_pvg_proc_goals": {
-  "en": "[concept_te_pa_goal_survival] and [concept_te_pa_goal_market]",
-  "ja": "[concept_te_pa_goal_survival]と[concept_te_pa_goal_market]"
- },
- "te_pa_pvg_proc_goals_tt": {
+ "te_pa_pvg_proc_goal_surv_tt": {
   "en": "With the state as an assured buyer, the firm presses half as hard for these goals. The payments follow the firm's share of the country's buildings, and they are held to 0.25% of GDP a year.",
-  "ja": "国家が確実な買い手となるため、会社はこれらの目標を求める圧力が半分になる。支払額は国内の施設に占める会社の割合に応じて決まり、年間GDPの0.25%が上限となる。"
- },
- "te_pa_pvg_proc_goals_v": {
-  "en": "Pressed half as hard",
-  "ja": "圧力は半分"
- },
- "te_pa_pvg_rap_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "ja": "[concept_te_pa_rb_caucus]の上限"
+  "ja": "国家が確実な買い手であるため、会社はこれらの目標を求める圧力が半分になります。支払いは会社が国内の施設に占める割合に応じて決まり、年間でGDPの0.25%に抑えられます。"
  },
  "te_pa_pvg_rap_lev_tt": {
   "en": "Fewer seats are less weight to throw against the capital, so its Regional Leverage is lower while it holds.",
   "ja": "議席が少ないと首都にぶつける重みも減るため、効力のある間は地域の交渉力が低下する。"
- },
- "te_pa_pvg_rcl_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ja": "[concept_te_pa_rb_admin]の上限"
  },
  "te_pa_pvg_rcl_tax": {
   "en": "Tax capacity in its states",
@@ -54327,9 +54095,9 @@
   "en": "Met, adds no Regional Leverage",
   "ja": "達成済み、地域の交渉力は増えない"
  },
- "te_pa_pvg_rco_ceil": {
-  "en": "[concept_te_pa_rb_admin] ceiling",
-  "ja": "[concept_te_pa_rb_admin]の上限"
+ "te_pa_pvg_rcv_ends": {
+  "en": "and one running ends",
+  "ja": "進行中の1件が終了する"
  },
  "te_pa_pvg_rcv_hold": {
   "en": "Its holdings",
@@ -54354,10 +54122,6 @@
  "te_pa_pvg_rcv_mr_v": {
   "en": "Ended, cannot begin",
   "ja": "終了、開始不可"
- },
- "te_pa_pvg_recog_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ja": "[Concept('concept_te_pa_open_body','公然組織')]の上限"
  },
  "te_pa_pvg_recog_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_org_recog')|0]#! higher",
@@ -54423,13 +54187,9 @@
   "en": "Not open to us",
   "ja": "我々は手出しできない"
  },
- "te_pa_pvg_rsg_reg": {
-  "en": "[Concept('concept_te_pa_regulator','Captured regulator')] ceiling",
-  "ja": "[Concept('concept_te_pa_regulator','取り込まれた規制当局')]の上限"
- },
- "te_pa_pvg_rsg_reg_tt": {
+ "te_pa_pvg_rsg_ceil_tt": {
   "en": "With the industry writing its own rules, the firm's hold on the regulator can grow this much larger.",
-  "ja": "業界が自ら規則を定めるため、会社の規制当局への影響力は、この分だけ大きくなりうる。"
+  "ja": "業界が自ら規則を定めるため、会社の規制当局への影響力は、この分だけ大きくなりえます。"
  },
  "te_pa_pvg_rsv_clout": {
   "en": "Its interest group's clout",
@@ -54460,16 +54220,8 @@
   "ja": "15年後："
  },
  "te_pa_pvg_rv_tt": {
-  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. The figure for fifteen years assumes nothing else changes.",
-  "ja": "特権を取り消すと、勢力の不満が高まり、好意を失い、その幹部の利益集団は5年間、我々への支持が下がる。その代償は[concept_te_pa_pv_tenure]の15年間で倍になり、勢力の他の特権が増えるほど増える。[concept_te_pa_pv_entitled]の会社は、[concept_te_pa_pv_entr]の半分に当たる不満も加わる。15年後の数値は、他に何も変わらないことを前提としている。"
- },
- "te_pa_pvg_scr_abroad_v": {
-  "en": "Pressed half as hard",
-  "ja": "圧力は半分"
- },
- "te_pa_pvg_scr_ceil": {
-  "en": "Concession ceilings",
-  "ja": "利権の上限"
+  "en": "Revoking a privilege raises the actor's Grievance and costs its Favor, and its executive's interest group approves of us less for five years. The cost doubles over fifteen years of [concept_te_pa_pv_tenure], and it rises with the actor's other privileges. An [concept_te_pa_pv_entitled] firm also gains half its [concept_te_pa_pv_entr] in Grievance. Favor it can't pay becomes Grievance, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! a point. The figure for fifteen years assumes nothing else changes.",
+  "ja": "特権を取り消すと、勢力の不満が高まり、好意を失い、その幹部の利益集団は5年間、我々への支持が下がる。その代償は[concept_te_pa_pv_tenure]の15年間で倍になり、勢力の他の特権が増えるほど増える。[concept_te_pa_pv_entitled]の会社は、[concept_te_pa_pv_entr]の半分に当たる不満も加わる。支払えない好意は不満になり、不足1ポイントにつき#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!となる。15年後の数値は、他に何も変わらないことを前提としている。"
  },
  "te_pa_pvg_scr_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_scr_cn_ceiling')|0]#! lower",
@@ -54487,25 +54239,17 @@
   "en": "None",
   "ja": "なし"
  },
- "te_pa_pvg_seat_ceil": {
-  "en": "Press and foundation ceilings",
-  "ja": "新聞社と財団の上限"
- },
- "te_pa_pvg_seat_ceil_tt": {
+ "te_pa_pvg_seat_ceil_press_tt": {
   "en": "Its [Concept('concept_te_pa_press','press')] and [Concept('concept_te_pa_foundation','foundation')] can grow this much larger.",
-  "ja": "その[Concept('concept_te_pa_press','新聞社')]と[Concept('concept_te_pa_foundation','財団')]は、この分だけ大きくなりうる。"
+  "ja": "その[Concept('concept_te_pa_press','報道')]と[Concept('concept_te_pa_foundation','財団')]は、この分だけ大きく成長できます。"
  },
  "te_pa_pvg_seat_conn": {
   "en": "Connections a year",
   "ja": "年間コネ"
  },
- "te_pa_pvg_seat_law_tt": {
+ "te_pa_pvg_seat_goal_law_tt": {
   "en": "With a seat where laws are made, the firm presses 25% less hard for the laws it wants.",
-  "ja": "法律が作られる場に議席を持つと、会社は望む法律を求める圧力が25%弱まる。"
- },
- "te_pa_pvg_seat_law_v": {
-  "en": "Pressed 25% less",
-  "ja": "圧力が25%弱まる"
+  "ja": "法律が作られる場に席を持つため、会社は望む法律を求める圧力が25%弱まります。"
  },
  "te_pa_pvg_sez_aim": {
   "en": "Regional Development aim",
@@ -54522,10 +54266,6 @@
  "te_pa_pvg_sez_build_tt": {
   "en": "Investors build faster where the rules are easier, in every member state of the bloc.",
   "ja": "規則が緩い場所では、投資家はより速く建設する。ブロックのすべての加盟州が対象。"
- },
- "te_pa_pvg_sez_ceil": {
-  "en": "[concept_te_pa_rb_devboard] ceiling",
-  "ja": "[concept_te_pa_rb_devboard]の上限"
  },
  "te_pa_pvg_side_liab_bloc": {
   "en": "A liability on #b [ScriptContainer.GetCustom('te_pa_ca_name')]#!.",
@@ -54575,6 +54315,10 @@
   "en": "Its Exposure",
   "ja": "露見度"
  },
+ "te_pa_pvg_tax_funds": {
+  "en": "[concept_te_pa_funds] growth",
+  "ja": "[concept_te_pa_funds]の伸び"
+ },
  "te_pa_pvg_tax_funds_tt": {
   "en": "The treasury pays the firm #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#! of what it keeps back from its earnings, each week, and the money reaches its Funds each quarter as state payments. The payments above are what it pays now.",
   "ja": "国庫は毎週、会社が収益から留保した分の#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#!を会社に支払い、この金は国家からの支払いとして四半期ごとに資金に入る。上記の支払額は現在の支払額である。"
@@ -54603,10 +54347,6 @@
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#! slower",
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_media_attract')|%0]#!遅くなる"
  },
- "te_pa_pvg_thr_ceil": {
-  "en": "[Concept('concept_te_pa_open_body','Open body')] ceiling",
-  "ja": "[Concept('concept_te_pa_open_body','公然組織')]の上限"
- },
  "te_pa_pvg_thr_ceil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#! lower",
   "ja": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_thr_ceiling')|0]#!低下"
@@ -54630,10 +54370,6 @@
  "te_pa_pvg_title": {
   "en": "Privileges and Liabilities",
   "ja": "特権と責任"
- },
- "te_pa_pvg_trc_ceil": {
-  "en": "Rackets ceiling",
-  "ja": "恐喝事業の上限"
  },
  "te_pa_pvg_trc_heat": {
   "en": "Heat's target",
@@ -54703,29 +54439,13 @@
   "en": "and our laws multiply it by",
   "ja": "我が国の法律により次の倍率がかかる："
  },
- "te_pa_pvg_util_cartel": {
-  "en": "Cartel ceiling",
-  "ja": "カルテルの上限"
- },
- "te_pa_pvg_util_cartel_tt": {
+ "te_pa_pvg_util_ceil_tt": {
   "en": "However the other terms add up, the firm's cartel can grow no stronger than this.",
-  "ja": "他の条件をどう合計しても、会社のカルテルはこれ以上強くなれない。"
+  "ja": "他の条件の合計がどうであれ、会社のカルテルはこれ以上強くなりえません。"
  },
- "te_pa_pvg_util_cartel_v": {
-  "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_util_cartel_cap')|0]#! at most",
-  "ja": "最大#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_util_cartel_cap')|0]#!"
- },
- "te_pa_pvg_util_dom_v": {
-  "en": "Pressed half as hard",
-  "ja": "圧力は半分"
- },
- "te_pa_pvg_util_surv_tt": {
+ "te_pa_pvg_util_goal_surv_tt": {
   "en": "Only by agreement: with a fair return assured, the firm fears failure half as much.",
-  "ja": "合意した場合に限る。公正な利益が保証されるため、会社は破綻への恐れが半分になる。"
- },
- "te_pa_pvg_util_surv_v": {
-  "en": "Pressed half as hard, by agreement",
-  "ja": "合意した場合、圧力は半分"
+  "ja": "合意による場合のみ：公正な利益が保証されるため、会社は失敗を半分しか恐れません。"
  },
  "te_pa_pvg_veto_aim": {
   "en": "Jurisdictional Autonomy aim",
@@ -54734,10 +54454,6 @@
  "te_pa_pvg_veto_aim_v": {
   "en": "Met, adds no Regional Leverage",
   "ja": "達成済み、地域の交渉力は増えない"
- },
- "te_pa_pvg_veto_ceil": {
-  "en": "[concept_te_pa_rb_caucus] ceiling",
-  "ja": "[concept_te_pa_rb_caucus]の上限"
  },
  "te_pa_pvg_veto_lev_tt": {
   "en": "A veto is power the bloc can use against the capital, so it adds to the bloc's Regional Leverage while it holds.",
@@ -54864,8 +54580,8 @@
   "ja": "会社が引き受けられる#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_max')|0]#!のうち"
  },
  "te_pa_pz_amt_tt": {
-  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by five, Ctrl-click to go to the fewest or the most.",
-  "ja": "#b レベル#!\\n引き渡すレベル数。Shiftキーを押しながらクリックすると5ずつ、Ctrlキーを押しながらクリックすると最小または最大に変更する。"
+  "en": "#b Levels#!\\nHow many levels to hand over. Shift-click to change by ten, Alt-click by a hundred, Ctrl-click to go to the fewest or the most.",
+  "ja": "#b レベル#!\\n引き渡すレベル数。Shiftキーを押しながらクリックすると10ずつ、Altキーを押しながらクリックすると100ずつ、Ctrlキーを押しながらクリックすると最小または最大に変更する。"
  },
  "te_pa_pz_cf_disc": {
   "en": "Sell [SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_k'), '(CFixedPoint)1' ), 'te_pa_pz_one_level', 'te_pa_pz_pv_n_levels' )] at a discount for @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_pay')|K]#!, and the firm earns #v [GetPlayer.MakeScope.ScriptValue('te_pa_pz_pv_fv')|0]#! [concept_te_pa_favor].",
@@ -54940,8 +54656,8 @@
   "ja": "民間の保有を集産化する$law_cooperative_ownership$の下にない。"
  },
  "te_pa_pz_less_btn_tt": {
-  "en": "#b Fewer Levels#!\\nShift-click: five fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
-  "ja": "#b レベルを減らす#!\\nShiftキーを押しながらクリック：5減らす。Ctrlキーを押しながらクリック：1にする。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+  "en": "#b Fewer Levels#!\\nShift-click: ten fewer. Alt-click: a hundred fewer. Ctrl-click: one.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]",
+  "ja": "#b レベルを減らす#!\\nShiftキーを押しながらクリック：10減らす。Altキーを押しながらクリック：100減らす。Ctrlキーを押しながらクリック：1にする。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
  },
  "te_pa_pz_line_tt": {
   "en": "#b [ScriptContainer.GetCustom('te_pa_pz_bt_name')]#!\\nOur government owns #v [ScriptContainer.GetVariableValue('te_pa_pz_g')|0]#! of its #v [ScriptContainer.GetVariableValue('te_pa_pz_lv')|0]#! levels. A level sells for @money!#v [ScriptContainer.GetVariableValue('te_pa_pz_cost')|K]#!, what private investors would pay to privatize it.\\n[GetScriptedGui('te_pa_pz_pick_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_pz_line', ScriptContainer.MakeScope ).End )]",
@@ -54964,8 +54680,8 @@
   "ja": "売却"
  },
  "te_pa_pz_more_btn_tt": {
-  "en": "#b More Levels#!\\nShift-click: five more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
-  "ja": "#b レベルを増やす#!\\nShiftキーを押しながらクリック：5増やす。Ctrlキーを押しながらクリック：会社が引き受けられる最大にする。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+  "en": "#b More Levels#!\\nShift-click: ten more. Alt-click: a hundred more. Ctrl-click: the most the firm can take.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]",
+  "ja": "#b レベルを増やす#!\\nShiftキーを押しながらクリック：10増やす。Altキーを押しながらクリック：100増やす。Ctrlキーを押しながらクリック：会社が引き受けられる最大にする。\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
  },
  "te_pa_pz_more_tt": {
   "en": "The firm can take another level on these terms.",
@@ -55890,6 +55606,10 @@
  "te_pa_sum_cartel_card": {
   "en": "Its card under Holdings gives its ceiling, upkeep and where its strength is heading, and the state's actions against it.",
   "ja": "保有物の下にあるカードには、その上限、維持費、勢力が向かう先、およびそれに対する国家の措置が表示される。"
+ },
+ "te_pa_sum_cartel_ceil": {
+  "en": "$te_pa_holding_cartel$: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil')|0]#!",
+  "ja": "$te_pa_holding_cartel$：#v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!／#v [ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil')|0]#!"
  },
  "te_pa_sum_cartel_none": {
   "en": "$te_pa_holding_cartel$: None",
@@ -57632,8 +57352,8 @@
   "ja": "このブロックは[concept_te_pa_pv_rco]を得る。"
  },
  "te_rb_pv_revoke_cost_tt": {
-  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges.",
-  "ja": "[concept_te_pa_grievance]が上昇し、好意が上記の取り消し費用だけ低下します。この費用は、特権を保有した年数と他の特権の数に応じて増えます。"
+  "en": "Its [concept_te_pa_grievance] rises and its Favor falls by the revocation cost above, which grows with the years it has held the privilege and with its other privileges. Favor it can't pay becomes Grievance instead, #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#! for each point short.",
+  "ja": "[concept_te_pa_grievance]が上昇し、好意が上記の取り消し費用だけ低下します。この費用は、特権を保有した年数と他の特権の数に応じて増えます。支払えない好意は、代わりに不満となり、不足1ポイントにつき#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_rv_short_griev')|2]#!です。"
  },
  "te_rb_pv_sez_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_sez')]",
@@ -60304,8 +60024,8 @@
   "ja": "国連の国際秩序"
  },
  "un_hist_chart_auth_legend": {
-  "en": "#lore 0-100, one bar a year#!",
-  "ja": "#lore 0～100、1本が1年#!"
+  "en": "#lore 0-100, one bar a year.#!",
+  "ja": "#lore 0～100、1本が1年。#!"
  },
  "un_hist_chart_auth_title": {
   "en": "UN Authority",

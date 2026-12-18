@@ -289,7 +289,6 @@
  "Patronage Appointments": "Nombramientos clientelares",
  "Procurement Contract": "Contrato de compras públicas",
  "Legal Recognition": "Reconocimiento legal",
- "Targeted Throttling": "Estrangulamiento selectivo",
  "State Media Access": "Acceso a los medios estatales",
  "Cartel Rent Levy": "Gravamen sobre las rentas del cártel",
  "Compulsory IP Licensing": "Licencia obligatoria de propiedad intelectual",
@@ -312,5 +311,11 @@
  "Fiscal Share": "Reparto fiscal",
  "Jurisdictional Autonomy": "Autonomía jurisdiccional",
  "Policy Alignment": "Alineación de políticas",
- "Regional Audit": "Auditoría regional"
+ "Regional Audit": "Auditoría regional",
+ "Capture Standard": "Estándar de captura",
+ "Development Grants": "Subvenciones de desarrollo",
+ "State Golden Share": "Acción de oro estatal",
+ "Internal Market Preemption": "Primacía del mercado interno",
+ "Political Neutrality Clause": "Cláusula de neutralidad política",
+ "Media Blackout": "Apagón informativo"
 }
