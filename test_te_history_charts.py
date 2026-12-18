@@ -777,13 +777,17 @@ class ViewerTest(unittest.TestCase):
     def test_the_keys_are_the_sections(self):
         """The key under a large chart is the type its section shows, so the
         two can't drift: each defined in the section's file and instanced
-        there once."""
+        there once. Cultural Hegemony's is defined there and instanced only by
+        the viewer: since the owner's column split (2026-12-18) its section
+        opens on the models pie, whose legend names the colors, so the key of
+        all fifteen models went from the panel."""
         self.assertEqual(sorted(gen.KEYS), ["banking", "cultural_hegemony", "demographics"])
+        viewer_only = {"cultural_hegemony"}
         for system, (name, _height) in gen.KEYS.items():
             text = _strip_comments(_read(os.path.join(REPO, SECTIONS[system])))
             with self.subTest(system=system):
                 self.assertRegex(text, rf"(?m)^\ttype {name} = flowcontainer \{{")
-                self.assertEqual(len(re.findall(rf"(?<![\w.]){name} = \{{\}}", text)), 1)
+                self.assertEqual(len(re.findall(rf"(?<![\w.]){name} = \{{\}}", text)), 0 if system in viewer_only else 1)
                 self.assertNotIn(f"{name} = {{\n", text, "the instance adds nothing: the type is the key")
         bank = _type_body(_strip_comments(_read(os.path.join(REPO, SECTIONS["banking"]))), "te_banking_hist_marker_key")
         self.assertIn("te_history_marker_legend = {", bank)

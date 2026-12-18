@@ -455,6 +455,13 @@ That is ten sections where there are five. Cultural Programs joins Soft Power so
 is in one place (designer's call). If the tab still scrolls too far in game, the fallback is two views behind a
 toggle in the header, Ours (through World Events) and The World (the rest).
 
+**As built, 2026-12-18 (owner's split).** The tab runs: Overview, Top Cultural Powers, Where Our Pull Comes From,
+Specialties, Soft Power, Cultural Programs, World Events, and Political Models of the World with the history folded
+into it. Attention and Focus Countries are not built. In the Timeline Extended window's full screen the same sections
+stand in three columns by question: where we stand (the first three), what we choose (Specialties, Soft Power,
+Cultural Programs) and the world stage (World Events, Political Models). `test_cultural_hegemony_layout.WIDE_COLUMNS`
+holds both orders.
+
 ### 11.3 The overview and the Attention strip
 
 Three boxes join the overview's grid, each an icon with three short lines (rule 4):
@@ -560,8 +567,11 @@ save showed the Art hover and the Audience reading in game the same day.
 
 Slice 2 is built and not yet seen in game: the eighteen specialties, six slots, the prize as 3% of the world's raw
 pull, establishment, Fit and the modifiers, Foremost, the Signature, the AI's choices and the panel's Specialties
-section. Not built from § 11: the World Specialties list (each row's hover names the Foremost instead), and
-closed specialties are hidden rather than listed with what opens them. How it works and the play-test checks:
+section. § 11.4's panel followed the same day: the six slot tiles, the picker popup and the World Specialties
+grid. It differs from § 11.4 in two ways. The Signature's tile is tinted gold rather than drawn larger, with the
+held slots dimmed beside it. Declaring a Signature that would win less than the slots asks no confirmation; its button
+reads Declare Anyway and its tooltip repeats the two figures. The eighteen icons and the laurel are placeholders,
+listed with their subjects in `docs/systems/cultural_hegemony_gui_icons.md` § Specialties. How it works and the play-test checks:
 `docs/systems/mod_systems/cultural_hegemony.md` § Specialties, `docs/testing/cultural-hegemony-playtest.md`.
 
 Slice 3 is built in part and not yet seen in game: the Soft Power stock, Cultural Institutes as pacts in other
