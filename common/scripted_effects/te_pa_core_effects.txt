@@ -1673,10 +1673,10 @@ te_pa_notices = {
 				# te_pa_ledger_add instead, as un_ledger_log_add stages its amount.
 				if = {
 					limit = {
-						NOT = { has_global_variable = te_pa_sc_size_done }
+						NOT = { has_global_variable = te_pa_sc_lsize_done }
 						exists = scope:te_pa_l_new
 					}
-					set_global_variable = { name = te_pa_sc_size_done value = 1 }
+					set_global_variable = { name = te_pa_sc_lsize_done value = 1 }
 					set_global_variable = { name = te_pa_sc_size_want value = te_pa_v_power }
 					set_global_variable = { name = te_pa_sc_size_got value = -1 }
 					scope:te_pa_l_new = {
