@@ -196,10 +196,7 @@ class ProgrammeVariableTests(unittest.TestCase):
         shut = _top_level_block(_text(EFFECTS), "ch_shut_down_programmes = {")
         self.assertIn("set_variable = { name = ch_program_funding_level value = 0 }", shut)
         self.assertEqual(sorted(self.REMOVE.findall(shut)),
-                         # ch_cultural_institutes_on: the world-wide programme went on 2026-12-18, and its
-                         # variable is still cleared for saves from before then.
-                         sorted([v for _, v, _ in PROGRAMMES.values()]
-                                + ["ch_sponsor_orgs_on", "ch_cultural_institutes_on"]))
+                         sorted([v for _, v, _ in PROGRAMMES.values()] + ["ch_sponsor_orgs_on"]))
         self.assertEqual(_text(JE).count("ch_shut_down_programmes = yes"), 2, "the pulse and the invalid outcome")
 
     def test_nothing_else_writes_them(self):
