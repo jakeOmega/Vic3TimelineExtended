@@ -7241,7 +7241,12 @@ given as `te_pa_row.var:te_pa_r_firm`.
 
 ## The GUI pass: the setting in force, and the screenshots' finds (2026-12-18)
 
-None of this has been seen in game yet.
+Seen in game on 2026-12-18 (the 1998 Ottoman save): items 1 to 7, and the Privatize popup's rows. The mark was
+first a child of its disabled button and came out gray and striped, so it is now a stand-in button that shows in
+the real one's place (`te_pa_current_mark`). Still to see: item 8, the works line in a firm's Recent (it needs a
+firm to start new works: "begins works on a level of Nuclear Plant", a real cost and months), and the same
+pressed look on the charts' 1 / 5 / 20 year buttons and the Grand Monuments Full / Short / Collapsed buttons
+(the view in use pressed, none gray).
 
 1. **The mark.** A firm's page: the button of the posture in force is drawn pressed inside the cream selection frame,
    its word readable, and the other two are plain. The same on Follow Orders / Exempt, on an organization's and a
