@@ -420,6 +420,56 @@ def bare_vector_expressions(text):
     return hits
 
 
+CONSTANT_DEF = re.compile(r"^[ \t]*(@\w+)[ \t]*=", re.M)
+CONSTANT_USE = re.compile(r"@\w+")
+
+
+def undefined_constants(text):
+    """(line, name) for each `@name` a file uses and doesn't define.
+
+    A `@name = value` at a file's top is known only in that file, so a type
+    copied from vanilla needs the definitions copied with it: the engine logs
+    `Malformed token: @panel_width` at load and drops the property that named
+    it (the Build in Every State panel, the 2026-12-18 log). Takes
+    comment-stripped text; a text icon (`@money!`) sits in a string and is
+    not read."""
+    nostr = collapse_strings(text)
+    defined = set(CONSTANT_DEF.findall(nostr))
+    return [(nostr.count("\n", 0, m.start()) + 1, m.group())
+            for m in CONSTANT_USE.finditer(nostr) if m.group() not in defined]
+
+
+FONT_SIZE = re.compile(r"\b(fontsize|fontsize_min)[ \t]*=[ \t]*(\d+)\b")
+
+
+def font_minimum_not_below_size(text):
+    """(line, size, minimum) for each block that sets a literal `fontsize`
+    and a literal `fontsize_min` no smaller than it.
+
+    The engine wants the minimum below the size: `fontsize = 10` with
+    `fontsize_min = 10` logs "Illegal Property Value: 'fontsize_min' should be
+    greater than 0 and less than 10" each time the widget is built (the
+    Demographics tab's name, the 2026-12-18 log). Takes comment-stripped text.
+    Only a pair written in one block is judged: a size set over a template's
+    minimum (vanilla's tab_text_properties has 12) is not seen from here."""
+    nostr = collapse_strings(text)
+    stack, hits = [{}], []
+    for m in re.finditer(r"[{}]|\b(?:fontsize|fontsize_min)[ \t]*=[ \t]*\d+\b", nostr):
+        tok = m.group()
+        if tok == "{":
+            stack.append({})
+        elif tok == "}":
+            if len(stack) > 1:
+                stack.pop()
+        else:
+            name, value = FONT_SIZE.match(tok).groups()
+            block = stack[-1]
+            block[name] = (int(value), nostr.count("\n", 0, m.start()) + 1)
+            if "fontsize" in block and "fontsize_min" in block and block["fontsize_min"][0] >= block["fontsize"][0]:
+                hits.append((block[name][1], block["fontsize"][0], block["fontsize_min"][0]))
+    return hits
+
+
 def _read(path):
     with open(path, encoding="utf-8-sig", errors="replace") as f:
         return f.read()
@@ -618,6 +668,15 @@ class Linter:
                                            "\"A (flow)container can't have an hbox/vbox as a direct child\", and "
                                            "building one in the law panel overflowed the stack and crashed the game "
                                            "(2026-11-05). Make the parent a vbox or hbox, or the child a flowcontainer")
+        for ln, name in undefined_constants(text):
+            self.report("ERROR", path, ln, f"'{name}' is not defined in this file: a @constant is known only in "
+                                           "the file that defines it, and the engine logs \"Malformed token\" and "
+                                           "drops the property. Copy its definition to the top of this file")
+        for ln, size, minimum in font_minimum_not_below_size(text):
+            self.report("ERROR", path, ln, f"fontsize_min = {minimum} with fontsize = {size}: the engine wants the "
+                                           "minimum below the size and logs \"Illegal Property Value: "
+                                           f"'fontsize_min' should be greater than 0 and less than {size}\" each "
+                                           "time the widget is built")
         for ln, prop in bare_vector_expressions(text):
             self.report("ERROR", path, ln, f"unquoted data expression inside '{prop}' brace vector; "
                         "the engine reads its tokens as extra numeric components. Use literal "

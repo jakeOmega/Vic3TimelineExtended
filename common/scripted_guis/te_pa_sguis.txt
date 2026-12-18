@@ -2020,10 +2020,16 @@ te_pa_pv_neu_lift_sgui = {
 # would charge. The _ig ones test one group (scope:te_pa_ig) and show its name; the _any ones show the none line while
 # no group would. An organization's (demand_hostile): the governing groups below neutral on its Demand, the row's
 # organization read as te_pa_row.var:te_pa_r_firm. A firm's (business_hostile): te_pa_gen_ig_business_hostile.
+# Each is_shown tests that its saved scopes arrived before it reads them: the engine also runs a scripted GUI's
+# is_shown on the country alone, with no saved scope, and an unguarded read logged there on every one of
+# te_pa_gen_od_ig_hostile's 206 branches (8,500 lines in eleven minutes, the 2026-12-18 log). Without them a
+# test is false: no group is named.
 te_pa_resent_dem_ig_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row te_pa_ig }
 	is_shown = {
+		exists = scope:te_pa_row
+		exists = scope:te_pa_ig
 		scope:te_pa_ig = {
 			is_in_government = yes
 			te_pa_gen_od_ig_hostile = { MV = te_pa_row.var:te_pa_r_firm }
@@ -2036,6 +2042,7 @@ te_pa_resent_dem_any_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }
 	is_shown = {
+		exists = scope:te_pa_row
 		any_interest_group = {
 			is_in_government = yes
 			te_pa_gen_od_ig_hostile = { MV = te_pa_row.var:te_pa_r_firm }
@@ -2048,6 +2055,7 @@ te_pa_resent_biz_ig_sgui = {
 	scope = country
 	saved_scopes = { te_pa_ig }
 	is_shown = {
+		exists = scope:te_pa_ig
 		scope:te_pa_ig = { te_pa_gen_ig_business_hostile = yes }
 	}
 	ai_is_valid = { always = no }

@@ -5387,6 +5387,7 @@ Some sibling triggers/effects don't share scope rules. Two cases bitten repeated
 | `[THIS.GetCountry.MakeScope.Var('x').GetValue\|0]` | 7 |
 | `[SCOPE.ScriptValue('x_sv')\|0]`, `[THIS.GetCountry.MakeScope.ScriptValue('x_sv')\|0]` | 7 |
 | `[SCOPE.sCountry('c').GetVariable('x').GetValue]` (`c` saved) | `Data error in loc string` |
+| `[GetVariable('x').GetValue\|0]`, with no scope before it | `Could not find promote for 'GetVariable'`, then `Data error in loc string`: the line is dropped (TE_PA_PZ_NO_BLOCK, 2026-12-17; `test_engine_literal_forms.py`) |
 | `[SCOPE.sCountry('c').MakeScope.Var('x').GetValue\|0]` | 0, silently |
 | `[SCOPE.sCountry('c').MakeScope.ScriptValue('x_sv')\|0]` | the wrapper's fallback |
 
