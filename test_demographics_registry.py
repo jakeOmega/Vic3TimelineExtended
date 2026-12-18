@@ -7907,11 +7907,17 @@ class TestMedicineDriftScript(unittest.TestCase):
         for k, v in self._read(eng).items():
             self.assertAlmostEqual(v, demographics_model.medicine_targets(self.INP)[k], places=9, msg=k)
 
-    def test_a_seed_sets_the_targets(self):
+    def test_a_seed_sets_the_targets_a_state_lacks_and_keeps_the_ones_it_holds(self):
+        """#2282: a reseed (the rule off across a pulse) keeps drifted medicine; only a missing figure is set."""
         eng = _Engine(_mod_fixtures(self.INP))
-        eng.vars.update(te_dg_acc=0.9, te_dg_trt_inf=0.9, te_dg_trt_mat=0.9, te_dg_trt_chr=0.9)
         eng.call("te_demog_medicine_at_target")
         self.assertEqual(self._read(eng), demographics_model.medicine_targets(self.INP))
+        eng = _Engine(_mod_fixtures(self.INP))
+        eng.vars.update(te_dg_acc=0.9, te_dg_trt_inf=0.9, te_dg_trt_chr=0.9)
+        eng.call("te_demog_medicine_at_target")
+        want = {"access": 0.9, "infection": 0.9, "chronic": 0.9,
+                "maternal": demographics_model.medicine_targets(self.INP)["maternal"]}
+        self.assertEqual(self._read(eng), want)
 
     def test_each_step_closes_its_share_of_the_gap(self):
         prev = {"access": 0.4, "infection": 0.0, "maternal": 0.6, "chronic": 0.1}
@@ -8021,6 +8027,23 @@ class TestPublicHealthDriftScript(unittest.TestCase):
         eng = self._eng(self.INP, te_dg_ph=0.1)
         eng.call("te_demog_medicine_at_target")
         self.assertAlmostEqual(eng.vars["te_dg_ph"], 0.1, places=9)
+
+    def test_a_reseed_keeps_held_medicine(self):
+        """#2282: access and each treatment are set only where the state holds none, as demographics_model.seed
+        keeps inp.medicine, so the rule off and on doesn't pay the whole drift at once."""
+        held = {"te_dg_acc": 0.11, "te_dg_trt_inf": 0.12, "te_dg_trt_mat": 0.13, "te_dg_trt_chr": 0.14}
+        eng = self._eng(self.INP, **held)
+        eng.call("te_demog_medicine_at_target")
+        for var, value in held.items():
+            self.assertAlmostEqual(eng.vars[var], value, places=9, msg=var)
+        fresh = self._eng(self.INP)
+        fresh.call("te_demog_medicine_at_target")
+        targets = demographics_model.medicine_targets(self.INP)
+        self.assertAlmostEqual(fresh.vars["te_dg_acc"], targets["access"], places=9)
+        medicine = {"access": 0.11, **{c: 0.1 for c in P.MEDICINE_CAUSES}}
+        ring = demographics_model.seed(dataclasses.replace(self.INP, medicine=medicine), 1900, 1e6)
+        self.assertEqual(ring.medicine, medicine)
+        self.assertEqual(demographics_model.seed(self.INP, 1900, 1e6).medicine, targets)
 
     def test_the_first_step_after_a_seed_drifts_from_the_seeds_share_as_the_model_does(self):
         """The Task 5 review: the technology lands between the seed and the first step."""

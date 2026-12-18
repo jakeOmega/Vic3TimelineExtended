@@ -1,4 +1,4 @@
-"""Country emissions rank separately even inside one market. Annual snapshots
+﻿"""Country emissions rank separately even inside one market. Annual snapshots
 and cumulative totals receive exactly the contributions added to the world.
 The GUI draws the five largest from a list of their capitals, the bridges to
 country scopes (GW-11: a datamodel, the Demographics States table's shape)."""
@@ -190,8 +190,28 @@ class GuardTest(unittest.TestCase):
 
     def test_the_share_never_divides_by_zero(self):
         body = _body(_read(VALUES), "gw_disp_own_share_pct")
-        self.assertLess(body.index("global_var:gw_g_global_emis > 0"), body.index("divide"))
+        self.assertLess(body.index("gw_gross_emis_raw > 0"), body.index("divide = gw_gross_emis_raw"))
         self.assertRegex(body, r"min = 0\s*max = 100\s*$")
+
+    def test_the_shares_are_of_gross_emissions(self):
+        """#2013: with the world net negative every share read 0%. The shares are of the emitting countries' sum,
+        taken each January, and an older save reads the net figure until then."""
+        values = _read(VALUES)
+        for name in ("gw_disp_own_share_pct", "gw_share_pct_display"):
+            body = _body(values, name)
+            self.assertIn("divide = gw_gross_emis_raw", body, name)
+            self.assertNotIn("gw_g_global_emis", body, name)
+        gross = _body(values, "gw_gross_emis_raw")
+        self.assertRegex(gross, r"if = \{\s*limit = \{ has_global_variable = gw_g_gross_emis \}\s*"
+                                r"add = global_var:gw_g_gross_emis\s*\}\s*else_if = \{\s*"
+                                r"limit = \{ has_global_variable = gw_g_global_emis \}")
+        self.assertRegex(gross, r"min = 0\s*$")
+        pulse = _read("common/on_actions/extra_on_actions.txt")
+        walk = pulse[pulse.index("set_global_variable = { name = gw_g_gross_emis value = 0 }"):]
+        walk = walk[:walk.index("gw_refresh_global_counts_effect")]
+        self.assertRegex(walk, r"every_country = \{\s*limit = \{\s*has_variable = gw_disp_country_emis\s*"
+                               r"var:gw_disp_country_emis > 0\s*\}\s*"
+                               r"change_global_variable = \{ name = gw_g_gross_emis add = var:gw_disp_country_emis \}")
 
     def test_the_state_code(self):
         body = _body(_read(VALUES), "gw_disp_emitters_state")
