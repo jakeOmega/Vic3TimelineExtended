@@ -2002,9 +2002,6 @@ ch_remove_hegemon_model_pressure = {
 ch_shut_down_programmes = {
 	set_variable = { name = ch_program_funding_level value = 0 }
 	remove_variable = ch_world_exposition_on
-	# The world-wide Cultural Institutes programme is gone (placed institutes
-	# replace it); its variable is cleared for saves from before 2026-12-18.
-	remove_variable = ch_cultural_institutes_on
 	remove_variable = ch_global_media_campaign_on
 	remove_variable = ch_cultural_protectionism_on
 	remove_variable = ch_sponsor_orgs_on
