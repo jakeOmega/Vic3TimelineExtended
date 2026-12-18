@@ -6619,6 +6619,10 @@
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_environmental$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
   "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ организации, связанные с движением «$movement_environmental$» (#v -2#!). $te_pa_ps_sys_tail$"
  },
+ "te_pa_gen_ps_sys_capture_standard": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -1#!). $te_pa_ps_sys_tail$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ организации, связанные с движением «$movement_environmental$» (#v +1#!); $te_pa_ps_sys_against$ компании, добывающие ископаемое топливо (#v -1#!). $te_pa_ps_sys_tail$"
+ },
  "te_pa_gen_ps_sys_carbon_removal": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
   "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ организации, связанные с движением «$movement_environmental$» (#v +1#!). $te_pa_ps_sys_tail$"

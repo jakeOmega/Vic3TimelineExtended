@@ -185,13 +185,23 @@ crisis_resolution = {
 		# Since it's unilateral, we assume acceptance is based on need.
 		inherent_accept_score = {
 			value = 0
+
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
 			# Don't help hostile countries
 			if = {
 				limit = {
 					OR = {
-						has_attitude = { who = scope:other_country attitude = domineering }
-						has_attitude = { who = scope:other_country attitude = belligerent }
-						has_attitude = { who = scope:other_country attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
 					}
 				}
 				add = {
@@ -199,23 +209,23 @@ crisis_resolution = {
 					value = -1000
 				}
 			}
-			# AI is more likely to propose to countries with turmoil or low legitimacy.
+			# The recipient's need: turmoil, low legitimacy or a revolution.
 			if = {
-				limit = { scope:other_country = { any_scope_state = { turmoil > 0.25 } } }
+				limit = { scope:target_country = { any_scope_state = { turmoil > 0.25 } } }
 				add = {
 					desc = "AI_TARGET_TURMOIL"
 					value = 20
 				}
 			}
 			if = {
-				limit = { scope:other_country = { legitimacy < 50 } }
+				limit = { scope:target_country = { legitimacy < 50 } }
 				add = {
 					desc = "AI_LOW_LEGITIMACY"
 					value = 15
 				}
 			}
 			if = {
-				limit = { scope:other_country = { has_revolution = yes } }
+				limit = { scope:target_country = { has_revolution = yes } }
 				add = {
 					desc = "AI_REVOLUTION"
 					value = 30
@@ -293,14 +303,24 @@ extend_influence = {
 		inherent_accept_score = {
 			# Based on old 'propose_score' logic
 			value = -5
+
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
 			# Don't extend influence to hostile countries
 			if = {
 				limit = {
 					root = {
 						OR = {
-							has_attitude = { who = scope:other_country attitude = domineering }
-							has_attitude = { who = scope:other_country attitude = belligerent }
-							has_attitude = { who = scope:other_country attitude = antagonistic }
+							has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+							has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+							has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
 						}
 					}
 				}
@@ -310,21 +330,21 @@ extend_influence = {
 				}
 			}
 			if = {
-				limit = { root = { has_attitude = { who = scope:other_country attitude = protective } } }
+				limit = { root = { has_attitude = { who = scope:te_treaty_partner attitude = protective } } }
 				add = {
 					desc = "AI_PROTECTIVE_ATTITUDE"
 					value = 20
 				}
 			}
 			if = {
-				limit = { root = { has_attitude = { who = scope:other_country attitude = conciliatory } } }
+				limit = { root = { has_attitude = { who = scope:te_treaty_partner attitude = conciliatory } } }
 				add = {
 					desc = "AI_CONCILIATORY_ATTITUDE"
 					value = 20
 				}
 			}
 			if = {
-				limit = { root = { has_attitude = { who = scope:other_country attitude = genial } } }
+				limit = { root = { has_attitude = { who = scope:te_treaty_partner attitude = genial } } }
 				add = {
 					desc = "AI_FRIENDLY_ATTITUDE"
 					value = 20
@@ -417,13 +437,23 @@ education_aid = {
 		}
 		inherent_accept_score = {
 			value = 0
+
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
 			# Don't help hostile countries
 			if = {
 				limit = {
 					OR = {
-						has_attitude = { who = scope:other_country attitude = domineering }
-						has_attitude = { who = scope:other_country attitude = belligerent }
-						has_attitude = { who = scope:other_country attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
 					}
 				}
 				add = {
@@ -434,7 +464,7 @@ education_aid = {
 			# Same power bloc bonus
 			if = {
 				limit = {
-					is_in_same_power_bloc = scope:other_country
+					is_in_same_power_bloc = scope:te_treaty_partner
 				}
 				add = {
 					desc = "AI_SAME_POWER_BLOC"
@@ -551,13 +581,23 @@ healthcare_aid = {
 		}
 		inherent_accept_score = {
 			value = 0
+
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
 			# Don't help hostile countries
 			if = {
 				limit = {
 					OR = {
-						has_attitude = { who = scope:other_country attitude = domineering }
-						has_attitude = { who = scope:other_country attitude = belligerent }
-						has_attitude = { who = scope:other_country attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
 					}
 				}
 				add = {
@@ -568,7 +608,7 @@ healthcare_aid = {
 			# Same power bloc bonus
 			if = {
 				limit = {
-					is_in_same_power_bloc = scope:other_country
+					is_in_same_power_bloc = scope:te_treaty_partner
 				}
 				add = {
 					desc = "AI_SAME_POWER_BLOC"
@@ -678,13 +718,23 @@ security_aid = {
 		}
 		inherent_accept_score = {
 			value = 0
+
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
 			# Don't help hostile countries
 			if = {
 				limit = {
 					OR = {
-						has_attitude = { who = scope:other_country attitude = domineering }
-						has_attitude = { who = scope:other_country attitude = belligerent }
-						has_attitude = { who = scope:other_country attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
 					}
 				}
 				add = {
@@ -695,7 +745,7 @@ security_aid = {
 			# Same power bloc bonus
 			if = {
 				limit = {
-					is_in_same_power_bloc = scope:other_country
+					is_in_same_power_bloc = scope:te_treaty_partner
 				}
 				add = {
 					desc = "AI_SAME_POWER_BLOC"
@@ -796,13 +846,23 @@ development_assistance = {
 		}
 		inherent_accept_score = {
 			value = 0
+
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
 			# Don't help hostile countries
 			if = {
 				limit = {
 					OR = {
-						has_attitude = { who = scope:other_country attitude = domineering }
-						has_attitude = { who = scope:other_country attitude = belligerent }
-						has_attitude = { who = scope:other_country attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
 					}
 				}
 				add = {
@@ -813,7 +873,7 @@ development_assistance = {
 			# Same power bloc bonus
 			if = {
 				limit = {
-					is_in_same_power_bloc = scope:other_country
+					is_in_same_power_bloc = scope:te_treaty_partner
 				}
 				add = {
 					desc = "AI_SAME_POWER_BLOC"
@@ -920,13 +980,23 @@ science_aid = {
 		}
 		inherent_accept_score = {
 			value = 0
+
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
 			# Don't help hostile countries
 			if = {
 				limit = {
 					OR = {
-						has_attitude = { who = scope:other_country attitude = domineering }
-						has_attitude = { who = scope:other_country attitude = belligerent }
-						has_attitude = { who = scope:other_country attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
 					}
 				}
 				add = {
@@ -937,7 +1007,7 @@ science_aid = {
 			# Same power bloc bonus
 			if = {
 				limit = {
-					is_in_same_power_bloc = scope:other_country
+					is_in_same_power_bloc = scope:te_treaty_partner
 				}
 				add = {
 					desc = "AI_SAME_POWER_BLOC"
@@ -1080,13 +1150,23 @@ science_aid_2 = {
 		}
 		inherent_accept_score = {
 			value = 0
+
+			# The other party: scope:other_country is not set in a directed article's
+			# inherent_accept_score, which binds source and target (#2359).
+			if = {
+				limit = { scope:source_country ?= this }
+				scope:target_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:source_country = { save_temporary_scope_as = te_treaty_partner }
+			}
 			# Don't help hostile countries
 			if = {
 				limit = {
 					OR = {
-						has_attitude = { who = scope:other_country attitude = domineering }
-						has_attitude = { who = scope:other_country attitude = belligerent }
-						has_attitude = { who = scope:other_country attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
 					}
 				}
 				add = {
@@ -1097,7 +1177,7 @@ science_aid_2 = {
 			# Same power bloc bonus
 			if = {
 				limit = {
-					is_in_same_power_bloc = scope:other_country
+					is_in_same_power_bloc = scope:te_treaty_partner
 				}
 				add = {
 					desc = "AI_SAME_POWER_BLOC"

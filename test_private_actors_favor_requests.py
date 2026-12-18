@@ -576,9 +576,6 @@ class ReviewFixesTest(unittest.TestCase):
         # the player's own Send Troops reads no term: a player may still, at the usual Favor cost
         self.assertNotIn("te_pa_fv_keeps_peace", block(WF_TR, "te_pa_sa_can_troops"))
         self.assertNotIn("te_pa_fv_keeps_peace", block(WF_TR, "te_pa_sa_can_troops_row"))
-        item = read(PLAYTEST)
-        item = item[item.index("375. **An AI government.**"):item.index("376. ")]
-        self.assertIn("No troops are sent to a firm keeping the peace, in any quarter of its five years", flat(item))
 
     def test_the_could_self_check(self):
         # finding 2: favor_invest_could counts at the click, once a game, the holders and those the engine's

@@ -1095,10 +1095,15 @@ def medicine_effects(o):
     pairs = [("te_dg_acc", "te_demog_access_target")]
     pairs += [(f"te_dg_trt_{P.CAUSE_SHORT[c]}", f"te_demog_treatment_target_{c}") for c in P.MEDICINE_CAUSES]
     o("# THIS = a state: the drifted medicine at its targets (te_demog_seed; te_demog_medicine_drift for a state")
-    o("# without it: a census from before the Causes of Death plan).")
+    o("# without it: a census from before the Causes of Death plan). Each figure only where the state holds none")
+    o("# (#2282): the rule off across a pulse reseeds every state, and a snap to the targets would pay the toggle the")
+    o("# whole drift at once (demographics_model.seed keeps inp.medicine).")
     o("te_demog_medicine_at_target = {")
     for var, target in pairs:
+        o("if = {")
+        o(f"limit = {{ NOT = {{ has_variable = {var} }} }}")
         o(f"set_variable = {{ name = {var} value = {target} }}")
+        o("}")
     o("# #2234: public health at its target where the state holds none; a reseed keeps a held share, since the rule off")
     o("# across a pulse reseeds every state and a snap to the target would pay the toggle (demographics_model.seed)")
     o("if = {")

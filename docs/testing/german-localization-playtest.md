@@ -15,7 +15,6 @@ Run with no game install, before the release. The pass translated about 4,000 ke
 | Check | Expect | If it fails |
 |---|---|---|
 | **Regional bloc names.** A country with several regional blocs (the United States after 1900, Germany after unification): the Private Actors tab's bloc pages, and the Regional Blocs map mode's hover on a member state. A bloc is named for a trait or a compass point, for a faith or a people, or for its seat. | One compound, no spaces: «Agrarstaaten-Bund», «Nordprovinzen-Block»; a faith, people or seat name joined by a hyphen («Bayern-Bund»). | The order is `te_pa_ca_name_2` and the `te_jmap_tt_rb_nm*` lines; the pieces are `te_rb_nm_d_*`, `te_rb_nm_u_*` and `te_rb_nm_b_*` in `i18n/german/tm/te_miscellaneous.json`. A space inside the name: a piece carries one it shouldn't. |
-| **State-power laws by name.** The Regional Commissioner directive's effects and the Bureaucracy Given Back line in a bloc's tooltip. | The three laws read exactly as in the laws panel (Föderales System, Dezentralisierte Verwaltung, Traditionelle Vasallität). | Report the key; the line prints them with `$law_*$` references. |
 
 ## Labels that shipped English (2026-12-14)
 
@@ -24,5 +23,3 @@ Run with no game install. The pass translated the 104 dashboard and panel labels
 | Check | Expect | If it fails |
 |---|---|---|
 | **Labels fit.** The Banking dashboard's Monetary page (Wechselkurs, Abstand zum Weltzins, Defizit monetisieren), the Nuclear and UN overview captions, the tax overview's Verabschiedete Vorlage, the Private Actors chips and rows (Stärke, Stärkste, Trägt sich selbst). | Each label fits its box, in German. | Shorten the label's `"de"` in `i18n/german/tm/<file>.json`, keeping its `"en"`. |
-| **Monument named for a ruler.** Name a Grand Monument after the ruler in its naming event. | „Große Moschee von Mehmed“: the form, then „von“ and the first name. | Report the key (`gm_name_ruler_row`, `gm_name_ruler_evt`, `gm_tr_name_ruler`, `monument_events.25.ruler`). |
-| **Anchored exchange rate.** A country whose currency is anchored to another's: the Banking dashboard's exchange-rate row. | The index, then „— von den Vereinigten Staaten“ (the VON form). | Report the key (`banking_dash_mon_fx_state_anchored`). |

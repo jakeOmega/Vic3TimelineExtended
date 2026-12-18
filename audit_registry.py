@@ -321,7 +321,10 @@ AUDITS: tuple[Audit, ...] = (
         "iterated pop's own choosing a country, a list's element or its own organization), one of those names "
         "filled from anything but the acting organization (`c_fill`), a law of a group that acts "
         "by kind, or a modifier that acts by kind; and either line past its "
-        "bound or not a plain number. It fails closed on what it cannot read: an event the mod does not define "
+        "bound or not a plain number. In both, harm chosen by enslavement (`b_enslaved`, `c_enslaved`, #2294): a "
+        "removal, a move, radicals, a change of culture or religion, or a wealth, literacy or qualification cut "
+        "below a limit in which `is_pop_type = slaves` holds or with `pop_type = slaves` as its argument; what frees "
+        "or helps the enslaved passes. It fails closed on what it cannot read: an event the mod does not define "
         "(`v_unresolved`, the snapshot holds no events), a call that names nothing the mod, the snapshot or the "
         "engine has (an event's, a button's or a journal entry's own fields are not calls), an entity nothing "
         "defines or named through a scope, and a modifier name no static modifier has "
@@ -528,11 +531,13 @@ AUDITS: tuple[Audit, ...] = (
         "in `visible` / `possible` (use root and `scope:other_country`), or `scope:other_country` in "
         "`can_ratify` / `requirement_to_maintain` / `can_propose` (use source / target; first / "
         "second on a mutual article); or `scope:treaty` in the AI's `inherent_accept_score`, which has "
-        "no treaty (read it, the binding period included, in `contextual_accept_score`).",
+        "no treaty (read it, the binding period included, in `contextual_accept_score`); or, in either "
+        "accept score, `scope:other_country` / first / second on a directed article (it binds source "
+        "and target: save the other party first) or source / target on a mutual one.",
         post_load=False,
         where="trailing on the flagged line, for a read in `visible`, `possible`, `can_ratify`, "
-              "`requirement_to_maintain` or `can_propose`; a read in `evaluation_chance` or "
-              "`inherent_accept_score` takes none",
+              "`requirement_to_maintain` or `can_propose`, or a party scope in an accept score; a read "
+              "in `evaluation_chance`, or of `scope:treaty` in `inherent_accept_score`, takes none",
         tags=("treaty_scope",),
         report=None,
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",
@@ -592,6 +597,23 @@ AUDITS: tuple[Audit, ...] = (
               "(a method's comment covers every building that uses it)",
         note="Builds a ModState from vanilla_parsed/ (about 7 s). Also fails when a building is "
              "skipped for exceeding the combination cap, since it went unaudited (#681).",
+        builds_mod_state=True,
+    ),
+    Audit(
+        "good_unlock_order_audit",
+        "A production method, combat unit, mobilization option, ship type or ship modification that takes "
+        "a good and unlocks in an earlier technology era than the first building any country can put up "
+        "that makes it (a company flagship, a unique or unbuildable building and a script-placed one do "
+        "not count as makers), or a good nothing open makes at all. A country that picks it runs short of "
+        "an input almost nobody can supply: Arcologies took Advanced Materials an era before its "
+        "fabricator (#2344).",
+        where="trailing on the consumer's opening line (the production method, unit type, mobilization "
+              "option, ship type or ship modification); it covers every good that consumer is flagged for",
+        tags=("good_unlock_order",),
+        note="Builds a small ModState from vanilla_parsed/ (about 1 s). Era is the grain: a consumer and a "
+             "producer of one era pass. A consumer behind a gate the files do not date (a principle, a "
+             "bloc identity, a monument) is listed in the report as not judged, and a flag whose "
+             "consumer, buildings and good are all vanilla's is listed and never fails.",
         builds_mod_state=True,
     ),
     # --- localization --------------------------------------------------------
@@ -680,10 +702,14 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "long_tooltip_audit",
-        "Live GUI text or a tooltip over 500 rendered characters outside a How section. The rules "
-        "belong in How, or in a concept the tooltip links.",
+        "Live GUI text or a tooltip over 500 rendered characters outside a How section, a `GetCustom` "
+        "counted as its entry's longest loc line and a concept link as its name. The rules belong in "
+        "How, or in a concept the tooltip links.",
         where="trailing on the key's loc line",
         tags=("long_tooltip",),
+        note="Keys over the limit only since custom loc is counted (#2293) sit in "
+             "docs/audits/long_tooltip_backlog.json: each passes while no longer than recorded there. "
+             "Trim one, then run `--prune-backlog`; never add to the list.",
     ),
     Audit(
         "modifier_name_audit",
