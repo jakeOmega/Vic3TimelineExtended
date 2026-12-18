@@ -7414,7 +7414,10 @@ def _pv_section(g, pick) -> list:
         off += _pv_part("te_pa_pvg_h_year", j)
         off += _pv_upkeep_rows(g, _pv_axes(g), True, j)
         off += _pv_hand_rows(g, pick.year_rows, j)
-        off += _pv_row("te_pa_pvg_l_rest", f"te_pa_pvgen_w{g.weight}_rest_v", "te_pa_pvg_rest_tt", indent=j)
+        # only while the grant would move it: "44 → 44" (a level already at its cap) is a row with nothing to say
+        off += _pv_row("te_pa_pvg_l_rest", f"te_pa_pvgen_w{g.weight}_rest_v", "te_pa_pvg_rest_tt",
+                       visible=(f"NotEqualTo_CFixedPoint( {_sv('te_pa_gen_pvr_rest')}, "
+                                f"{_sv(f'te_pa_gen_pvr_rest_p{g.weight}')} )"), indent=j)
         off += _pv_part("te_pa_pvg_h_age", j)
         off += _pv_row("te_pa_pvg_l_entr", f"te_pa_pvgen_w{g.weight}_entr_v", f"te_pa_pvgen_{g.id}_entr_tt", indent=j)
         if firm:
@@ -7576,7 +7579,9 @@ def _pv_tile(g, pick) -> list:
         f'\t\t\t\tenabled = "[{mine}]"',
         f'\t\t\t\ttooltip = "te_pa_pvgen_{g.id}_tile_tt"',
         f'\t\t\t\tblockoverride "tile_icon" {{ texture = "{pick.icon}" }}',
-        f'\t\t\t\tblockoverride "tile_alpha" {{ alpha = "[Select_float( {held}, \'(float)1\', \'(float)0.45\' )]" }}',
+        # full brightness while held or while we may make it now; dimmed only where it is out of reach (the GUI pass
+        # of 2026-12-18: a dim tile read as disabled, and most of the grid is on offer)
+        f'\t\t\t\tblockoverride "tile_alpha" {{ alpha = "[Select_float( Or( {held}, And( {mine}, {valid_any} ) ), \'(float)1\', \'(float)0.45\' )]" }}',
         f'\t\t\t\tblockoverride "tile_held" {{ visible = "[{held}]" }}',
         # the grant's name in our era, as its popup's buttons give it (the owner, 2026-12-09: "Standing Procurement"
         # on the tile, not the concept's "Procurement Contract")

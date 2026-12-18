@@ -485,8 +485,8 @@ types te_pa_tab_types
 	### once and run each month, so a large economy's yearly round of suits,
 	### inquiries and audits runs itself (principle 10). A row an order, 480 x
 	### 30: its name and the setting in force at the left (188), then its
-	### buttons at the right, the setting in force grayed (the mode choice's
-	### "you are here"), own country only and not for an observer; another
+	### buttons at the right, the setting in force marked (te_pa_current_mark,
+	### the mode choice's "you are here"), own country only and not for an observer; another
 	### country's tab shows the words alone. Each button's hover gives why it
 	### is grayed and what it does (te_pa_ord_<x>_btn_tt: IsValidTooltip then
 	### ExecuteTooltip, as the state's actions' hovers are).
@@ -539,8 +539,10 @@ types te_pa_tab_types
 						visible = "[Not( GetMetaPlayer.IsObserver )]"
 						direction = horizontal
 						spacing = 4
+						ignoreinvisible = yes
 
 						te_pa_ord_button = {
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_off_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -549,7 +551,17 @@ types te_pa_tab_types
 								text = "te_pa_ord_btn_off"
 							}
 						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_off_sgui')]"
+							tooltip = "te_pa_ord_suit_off_btn_tt"
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' ) )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_off"
+							}
+						}
 						te_pa_ord_button = {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_low') ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_low_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -558,12 +570,31 @@ types te_pa_tab_types
 								text = "te_pa_ord_btn_low"
 							}
 						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_low_sgui')]"
+							tooltip = "te_pa_ord_suit_low_btn_tt"
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_low') )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_low"
+							}
+						}
 						te_pa_ord_button = {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_high') ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_suit_high_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							tooltip = "te_pa_ord_suit_high_btn_tt"
 							blockoverride "ord_text" {
+								text = "te_pa_ord_btn_high"
+							}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_high_sgui')]"
+							tooltip = "te_pa_ord_suit_high_btn_tt"
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), Country.MakeScope.ScriptValue('te_pa_ord_suit_high') )]"
+							blockoverride "mark_text" {
+								max_width = 84
 								text = "te_pa_ord_btn_high"
 							}
 						}
@@ -592,8 +623,10 @@ types te_pa_tab_types
 						visible = "[Not( GetMetaPlayer.IsObserver )]"
 						direction = horizontal
 						spacing = 4
+						ignoreinvisible = yes
 
 						te_pa_ord_button = {
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_watch_off_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -602,12 +635,31 @@ types te_pa_tab_types
 								text = "te_pa_ord_btn_off"
 							}
 						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_watch_off_sgui')]"
+							tooltip = "te_pa_ord_watch_off_btn_tt"
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ) )]"
+							blockoverride "mark_text" {
+								max_width = 84
+								text = "te_pa_ord_btn_off"
+							}
+						}
 						te_pa_ord_button = {
+							visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ) )]"
 							datacontext = "[GetScriptedGui('te_pa_ord_watch_on_sgui')]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 							tooltip = "te_pa_ord_watch_on_btn_tt"
 							blockoverride "ord_text" {
+								text = "te_pa_ord_btn_on"
+							}
+						}
+						te_pa_current_mark = {
+							datacontext = "[GetScriptedGui('te_pa_ord_watch_on_sgui')]"
+							tooltip = "te_pa_ord_watch_on_btn_tt"
+							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' )]"
+							blockoverride "mark_text" {
+								max_width = 84
 								text = "te_pa_ord_btn_on"
 							}
 						}
@@ -793,7 +845,7 @@ types te_pa_tab_types
 				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
@@ -977,8 +1029,9 @@ types te_pa_tab_types
 	### ----------------------------------------------------------------------
 
 	### A currency on the expanded card (the owner's brief of 2026-12-12): its
-	### label at the left and its figure at the right (label 104, figure 76:
-	### "Standing" and "100 → 99"), over a slim bar of 150 by 6 ("cur_bar"),
+	### label and its figure straight after it, 6 between (label 104, figure
+	### 76: "Standing" and "100 → 99"; the GUI pass of 2026-12-18: a figure
+	### at its cell's right edge read as the next cell's), over a slim bar of 150 by 6 ("cur_bar"),
 	### since Connections and Standing are scales of 0 to 100. Funds puts its
 	### own figure, the money itself, in place of a bar of its share of a cap
 	### (a small firm at its cap read as rich), so it overrides "cur_bar" with
@@ -990,21 +1043,25 @@ types te_pa_tab_types
 		widget = {
 			size = { 150 22 }
 
-			textbox = {
+			flowcontainer = {
 				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 104
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				block "cur_label" {}
-			}
-			textbox = {
-				parentanchor = right|vcenter
-				autoresize = yes
-				max_width = 76
-				align = right|nobaseline
-				using = te_pa_fontsize_row
-				block "cur_figure" {}
+				direction = horizontal
+				spacing = 6
+
+				textbox = {
+					autoresize = yes
+					max_width = 104
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					block "cur_label" {}
+				}
+				textbox = {
+					autoresize = yes
+					max_width = 76
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					block "cur_figure" {}
+				}
 			}
 		}
 		block "cur_bar" {
@@ -1024,7 +1081,8 @@ types te_pa_tab_types
 	}
 
 	### A headline figure on the expanded card: its label (a concept's link)
-	### at the left and its figure at the right, its hover the page's. The
+	### and its figure straight after it, 6 between (a figure at its cell's
+	### right edge read as the next label's), its hover the page's. The
 	### instance gives the size, the hover, the label and the figure.
 	type te_pa_rx_headline = widget {
 		block "hl_size" {
@@ -1032,22 +1090,26 @@ types te_pa_tab_types
 		}
 		block "hl_tooltip" {}
 
-		textbox = {
+		flowcontainer = {
 			parentanchor = left|vcenter
-			autoresize = yes
-			max_width = 114
-			align = left|nobaseline
-			using = te_pa_fontsize_row
-			block "hl_label" {}
-		}
-		textbox = {
-			parentanchor = right|vcenter
-			autoresize = yes
-			max_width = 40
-			align = right|nobaseline
-			using = te_pa_fontsize_row
-			default_format = "#v"
-			block "hl_figure" {}
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				autoresize = yes
+				max_width = 114
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				block "hl_label" {}
+			}
+			textbox = {
+				autoresize = yes
+				max_width = 40
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				block "hl_figure" {}
+			}
 		}
 	}
 
@@ -1388,7 +1450,7 @@ types te_pa_tab_types
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
@@ -1631,10 +1693,11 @@ types te_pa_tab_types
 
 	### A view of the roster, Compact or Expanded (the owner, 2026-11-29):
 	### a button each at the right of the Firms heading (gui_style_guide.md:
-	### a mode is chosen with visible buttons), the one in force greyed, as
-	### the charts' range buttons and the Grand Monuments' views are
-	### (te_history_range_button, gm_tr_view_button). 88 by 24, the label 80.
-	### The instance gives its enabled, onclick, hover and text.
+	### a mode is chosen with visible buttons), the one in force drawn
+	### pressed (the GUI pass of 2026-12-18: greyed, as the charts' range
+	### buttons and the Grand Monuments' views still are, it read as
+	### unavailable). 88 by 24, the label 80. The instance gives its down,
+	### onclick, hover and text.
 	type te_pa_view_button = button {
 		using = default_button_action
 		size = { 88 24 }
@@ -1708,7 +1771,7 @@ types te_pa_tab_types
 				te_pa_view_button = {
 					tooltip = "te_pa_roster_view_compact_tt"
 					blockoverride "view_button" {
-						enabled = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
+						down = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
 						onclick = "[GetVariableSystem.Set( 'te_pa_roster_view', 'compact' )]"
 					}
 					blockoverride "view_button_text" {
@@ -1718,7 +1781,7 @@ types te_pa_tab_types
 				te_pa_view_button = {
 					tooltip = "te_pa_roster_view_expanded_tt"
 					blockoverride "view_button" {
-						enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
+						down = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
 						onclick = "[GetVariableSystem.Set( 'te_pa_roster_view', 'expanded' )]"
 					}
 					blockoverride "view_button_text" {
@@ -2768,7 +2831,7 @@ types te_pa_tab_types
 				maximumsize = { 352 26 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				default_format = "#title"
+				default_format = "#header"
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
